@@ -4,48 +4,50 @@ Bev compared 100 zones and collected these. None is decided: an editor confirms,
 
 ## 1. In the guide as proposed
 
-| criterion | sentence | seen on |
-|---|---|---|
-| W-05 | A ledge has a gap only where the height map at full size has a walkable slope right through it. The walkable data does not show this: it closes narrow steep strips. | 102, 104, 110, 118, 119, 120, 91, 83, 79 |
-| W-08 | Thin walls that only the collision data has, such as along rows of plants, count too, and the ground behind them is no floor. | 291, 51 |
-| E-11 | A crossing, log or bridge of the original stays only if this map's own height map has it. | 82 |
+| criterion | sentence | picture | seen on |
+|---|---|---|---|
+| W-05 | A ledge has a gap only where the full-size height map shows a smooth slope, with no sharp edge, from its top to its foot. The walkable data does not tell: it fills narrow steep strips in, so a cliff can look walkable. | ![](pics/ledge-gap.svg) | 102, 104, 110, 118, 119, 120, 91, 83, 79 |
+| W-08 | A thin wall that only the collision data has, such as along a row of plants, is drawn where people cannot walk through it, single posts not. It has floor on both sides; only ground closed in all round has none. | ![](pics/thin-walls.svg) | 291, 51 |
+| E-11 | A crossing, log or bridge of the original stays only where this map's own height map shows a way over the water. | ![](pics/crossing.svg) | 82 |
 
 ## 2. Suggested, not in the guide
 
-| criterion | sentence | seen on |
-|---|---|---|
-| W-12 | A crack in the ground that nobody can walk in, such as one with lava, is a pit too, drawn a little wider than it is so that the fill shows. | 265 |
-| E-01 | Where the ground itself ends without an exit, the way is closed. A gate shut for good, with no exit behind it, is a line across the way. | 121, 26 |
-| E-02 | Leaves and branches are no cover. A room behind the exit is not drawn. | 241, 233 |
-| E-08 | Tunnels between the clearings of a jungle or forest are covered ways too. Under other floor a tunnel is drawn like a way under a bridge (F-07), and its exit is shown at the mouth, with a leader and no arrow on the floor above. | 124, 236, 52/1, 141 |
-| E-09 | One-way drops are also a fence or rock step with a ramp and a platform on one side, a step of more than 1 yalm in a tunnel, and an exit whose marker says that it works one way. | 82, 5, 100, 101, 125, 148 |
-| R-06 | The gold keeps a porch the game map draws, and leaves a notch for a public stair between two levels of the street. | 248, 234 |
-| F-03 | Floor that people can drop into, or that has an exit or a home point, keeps its full lines. Land that the game map leaves without its floor colour, and to which the data has no way, counts as unreached. | 5, 30/1 |
-| F-08 | A flight that joins two floors of a hall people walk through is drawn. | 243 |
-| S-05 | A river that goes on past the end of the data keeps its banks apart: they end in the open and never meet in a point. | 262 |
-| L-01 | A landmark that runs on into rock ends as the game map shows it, narrowing or open, never with a straight line across. The Crags look alike on all maps, seen from the front. | 127, 102 |
-| L-05 | A road is clearly lighter than the ground beside it at every height. | 108, 102 |
-| L-07 | No tree or other stencil stands on a road so that the road seems to break off. | 81 |
-| N-08 | A name of water that is smaller here than on the game map keeps the end nearest the water in its place, so that it does not drift away. | 116, 94, 238, 24 |
-| N-02 | An outpost in the zone's markers has its name, also where the game map prints none. | 112 |
-| N-03 | When the next smaller type misses its place by only a few px, the name moves those px instead. A label never takes the type of another kind to become smaller, and the name of a main street or square never goes below the region type. | 236, 256, 244, 87, 102 |
-| N-11 | A leader over walkable floor runs slanted, without a square corner, where built walls or ruins stand near, so that it does not look like one of them. | 105, 84 |
-| E-04 | An exit through a door, a gate or a boat for which the data has no zone line has a label too, when the zone's list of exits has it. | 51, 52/1, 50, 260 |
+Their pictures are in `proposals/`, all together in `proposals/sheet-lines.png` (walls, floor, exits) and `proposals/sheet-things.png` (water, the open land, labels). When a rule goes into the guide, its picture goes into `pics/`, and `tools/style/guide.py` sets it on the sheet of its page.
 
-These need a change of compose, a new stencil, or an editor's choice first, or add a detail to a rule:
+| criterion | sentence | picture | seen on |
+|---|---|---|---|
+| W-12 | A crack that people can neither walk in nor cross, such as one with lava, is a pit too. One narrower than 12 px is drawn 12 px wide, so that the fill shows. A seam along a ledge is no crack, nor is a row of rock, which leaves the same narrow gap in the height map: the game map tells them apart. A lake of lava is no pit. | ![](proposals/crack.svg) | 265 |
+| E-01 | Where the ground itself ends and neither an exit nor a passage to another map lies there, a wall line at the end of the floor closes the way. A gate that never opens, with no exit behind it, is a wall line at the gate. | ![](proposals/shut.svg) | 121, 26 |
+| E-02 | Leaves and branches over a way are no roof: its sides stay solid. Only a way closed in by growth on both sides and above, as the 3D pictures show it, is a covered way (E-08). Behind an exit the short way on is drawn, never the room it leads into; for the Residential Area see E-07. | ![](proposals/leaves.svg) | 241, 233 |
+| E-08 | In a jungle or forest a way closed in by growth on both sides and above is a covered way too; a narrow path under the open sky is not. Where it runs under other floor, its sides are dashed as under a bridge (F-07). An exit inside such a tunnel is shown at the tunnel's mouth: its name with a leader, and no arrow on the floor above. | ![](proposals/jungle-tunnel.svg) | 124, 236, 52/1, 141 |
+| E-09 | Three more things are one-way drops and get the red arrow, in the direction people can go: a fence or rock step across a way, with a ramp up on one side and only a jump down on the other; a step of more than 1 yalm in a tunnel; and the mouth of an exit that the data marks for one direction only. Where people only arrive, no brown exit arrow stands. | ![](proposals/other-drops.svg) | 82, 5, 100, 101, 125, 148 |
+| R-06 | A gold building keeps the porch or step at its entrance that the game map draws. Where a public stair between two levels of the street runs through its outline, the gold is left out on the stair. A part of the building that bridges over the stair stays gold. | ![](proposals/gold-porch.svg) | 248, 234 |
+| F-03 | Floor that people can drop onto, or that has an exit or a home point, is reached: its walls have full strength. An exit still fades at its end, and tunnels keep their dashes. Land that the data gives no way to, and that the game map leaves without its floor colour, is drawn as a part nobody can reach. If only one of the two holds, an editor decides. | ![](proposals/unreached.svg) | 5, 30/1 |
+| F-08 | A flight of stairs on a way that people walk, between two levels of a hall, yard or passage, is drawn, also when it lies wholly inside a building. A ramp, a door step and the stairs in a shop or another room (R-01) are not meant. | ![](proposals/hall-stairs.svg) | 243 |
+| S-05 | Where the game map lets a river run on beyond the end of the data, its two banks stop apart and the water fades out between them, with no point and no line across. Where the game map closes the end of a river, ours is closed too. | ![](proposals/river-end.svg) | 262 |
+| L-01 | A cliff, ridge or other landmark that runs on into rock ends as on the game map, narrowing or open. A straight line closes it only where the game map has that line. The Crags (Holla, Dem, Mea) are drawn from the front on every map, in the shape and size of the game map; the floor people walk on round them stays. | ![](proposals/into-rock.svg) | 127, 102 |
+| L-07 | No tree or other stencil covers a part of a road, not even with its crown, so that the road never seems to break off. It moves to the side, no farther than it must. A bridge that carries the road is not meant. | ![](proposals/clear-road.svg) | 81 |
+| N-08 | When the name of a water stands beside it and is smaller than on the game map, the side of the name that faces the water stays where the game map has it, also when it has a leader. A name that lies on the water keeps its middle. A name that a remark moved stays there. | ![](proposals/water-name.svg) | 116, 94, 238, 24 |
+| N-02 | An outpost in the zone's markers has its name, also where the game map prints none. | ![](proposals/outpost.svg) | 112 |
+| N-03 | A name that is too long or too tall for its place by no more than about 10 px moves by those px before it takes a smaller type. The name of a street, square, bridge or exit never takes the type of a building or a door. The name of a street or square stays inside it, turned along it where that helps, in the largest type that crosses no wall. | ![](proposals/small-move.svg) | 236, 256, 244, 87, 102 |
+| N-11 | In the open, a leader that runs within about 30 px of a wall of a ruin or fort is slanted there and has no square corner, so that it does not look like one of its walls. On a City map leaders may stay straight. | ![](proposals/leader-ruins.svg) | 105, 84 |
+| E-04 | An exit to another zone through a door, a gate or a boat has a label too when only the zone's list of exits has it and the data has no zone line for it. If the place in the list lies on no floor, door or boat of the map, it is left out and noted. A lift or stairs to another map of the same zone is no such exit. | ![](proposals/gate-name.svg) | 51, 52/1, 50, 260 |
+| E-02 | Past an exit the sides of the short way on are solid while it lies in the open, and dashed only where rock, a building or closed growth (E-08) lies over it. Both fade out at the end as before. Ground of another map that the game map draws pale beyond the exit is not meant. | ![](proposals/dash-start.svg) | 249 (H-7) |
+| F-03, F-04, F-05, H-03 | Raised ground beside the walked floor that nobody can get onto, such as the top of a cliff or a large rock, has a full outline and bare paper inside, also where the data has some ground on it. All such ground on one map looks the same. Ground that is only cut off and not raised is not meant (F-03), nor are the small rock stencils. | ![](proposals/bare-heights.svg) | 136 (J-7 has floor, the others none) |
+| N-15, E-11, F-03, W-06 | A zone and its [S] zone show the rocks and far cliffs that both have alike: both maps use the shape and the line strength of the present-day map. Where their height maps differ, each map follows its own. | ![](proposals/two-eras.svg) | 137 (F-8, G-9, H-7, H-8) against 112 |
+| W-05 | When an editor has tried in the game whether people can get up or down a ledge, the feedback of one map says so. That holds for the same place on the zone's other maps too. | ![](proposals/tried-ledge.svg) | 79/2 F-7 for 79/1 I-9, K-6, J-6 |
+| L-01 | Things of one kind that the game map also draws in one shape, such as the pools of a hall, have one fill on a map, also those that it leaves without colour. Things that only look alike, such as a pillar and a hut, are not meant. | ![](proposals/one-fill.svg) | 149 (I-6: three pools gold, the fourth green) |
 
-| criterion | suggestion | seen on |
-|---|---|---|
-| E-05, E-06 | The arrow of an exit has the colour of its label: red to a World or Dungeon zone, dark to a City, blue to the Residential Area. | 230 (E-11), 236 (M-6), 245 (E-12) |
-| W-10 | The open end of a landmark's long line, such as a tower's arc, tapers or fades like a wall's open end. | 245 (H-3, I-2, N-5), 244 (rings round the plaza), 246 |
-| R-06, W-10 | A gold block that the game map lets fade out fades out on ours too, and its outline tapers. | 234 (J-6 to K-8) |
-| E-02 | A way past an exit is dashed only from the place where the rock or building begins; a stretch in the open before it keeps solid sides. | 249 (H-7) |
-| F-03, F-04, F-05, H-03 | High ground beside the walked floor that nobody can reach has no floor colour, also where the data has some ground on it; only its outline is drawn, and all such ground on a map is treated alike. | 136 (J-7 has floor, the others none) |
-| N-15, E-11, F-03, W-06 | Two maps of the same land in two eras (a zone and its [S] zone) show the same rocks and far cliffs, with the same lines, dark or pale. | 137 (F-8, G-9, H-7, H-8) against 112 |
-| L-07, F-01 | In a wood with narrow paths the land between the paths is filled too, with the plain crown colour, so that path and land can be told apart. | 263 (G-6 to J-11) |
-| W-05 | When an editor has tried a ledge in the game, the result counts for the same piece of ground elsewhere in the zone. | 79/2 F-7 for 79/1 I-9, K-6, J-6 |
-| L-01 | Things of one kind on one map have one colour, also where the game map shows only some of them. | 149 (I-6: three pools gold, the fourth green) |
-| L-07 | A bamboo stencil for maps whose game map draws bamboo. | 291 |
+These need a change of compose or a new stencil first:
+
+| criterion | sentence | picture | needs | seen on |
+|---|---|---|---|---|
+| L-05 | A road, the painted pale track, is lighter than the ground beside it on low and high ground alike, so that the eye can follow it on the whole map. Where high ground is as light as the road, that whole level is toned down a little, not only a strip and not the road. | ![](proposals/road-light.svg) | compose: the height tone | 108, 102 |
+| E-05, E-06 | The arrow of an exit has the same colour as its label, whatever that is: on a City map red to a World or Dungeon zone, dark brown to a City, blue to the Residential Area; on every other map dark brown. | ![](proposals/arrow-colour.svg) | compose: the colour of the arrow | 230 (E-11), 236 (M-6), 245 (E-12) |
+| W-10 | The open end of a landmark's long line, such as the arc of a tower or a ring that is not closed, tapers to a point over its last 28 px, as a wall's open end does. A closed ring, and an end that meets another line, stay as they are. | ![](proposals/arc-end.svg) | compose: it tapers only walls | 245 (H-3, I-2, N-5), 244 (rings round the plaza), 246 |
+| R-06, W-10 | A gold block that the game map lets fade out fades out on ours too, and its outline thins to nothing with it. | ![](proposals/gold-fades.svg) | compose: a gold fill that fades | 234 (J-6 to K-8) |
+| L-07, F-01 | In a jungle or wood where the game map covers the land between the ways with tree crowns, that land is filled from wall to wall with the plain colour of the crowns, and the drawn trees stay on top. This is decided once for the whole map: with pale land round groups of trees, or single trees, there is no fill. | ![](proposals/wood-fill.svg) | compose: the fill | 263 (G-6 to J-11) |
+| L-07 | Where the game map draws bamboo, with its jointed stems, ours has the bamboo stencil, not palms, trees or tufts, clear of paths and walls. | ![](proposals/bamboo.svg) | a bamboo stencil (291) | 291 |
 
 ## 3. Questions for the editors (52)
 

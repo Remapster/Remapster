@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 158" width="710" height="158">
+<title>Right: Leaves over a way: solid sides; Wrong: Dashed, like a tunnel; Right: Behind the exit: a short way; Wrong: The room behind it</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-canopy{fill:#d1ac64}
+</style>
+<defs class="stencils">
+<symbol id="rm-canopy" viewBox="0 0 60 56" style="overflow:visible"><path class="rm-f-tree" d="M27 54 L27.8 42 L24 39 L26 38.4 L28.8 40.2 L29.4 34 L31.4 34 L31.6 40.4 L35 38 L36.4 39.4 L32.6 42.4 L33.2 54 Q30 55.4 27 54 Z"/><path class="rm-f-canopy rm-s-detail" d="M9 33 C3.6 31.4 3.6 23.6 9.4 22.6 C7.6 16 14.4 11.4 19.6 14.6 C20.6 7.2 30 4.6 34 10.6 C38.8 6.8 46.8 10.2 45.8 16.6 C52.6 16.4 55.4 24 51 27.6 C55.6 31.6 51.6 39 45.6 37.2 C43.4 42.2 36 42.6 33.2 39 C29.6 42.8 22.4 42 21.4 37.6 C16.4 40.4 9.6 38 9 33 Z"/><g class="rm-s-detail"><path d="M14 30 Q18 26.6 22.6 29"/><path d="M27 21 Q30.6 17.6 35 20.4"/><path d="M38 30.6 Q42.4 27.4 46.2 30.4"/><path d="M19.4 20.6 Q21.6 18.4 24.4 19.4"/><path d="M40 19.6 Q42.4 17.4 45 18.8"/></g></symbol>
+</defs>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="170" height="112" viewBox="0 0 170 112">
+<rect class="rm-f-paper" x="0" y="0" width="170" height="112"/><use href="#rm-canopy" x="10" y="16.8" width="48" height="44.8"/><use href="#rm-canopy" x="116" y="12.8" width="48" height="44.8"/><rect class="rm-f-floor_field" x="0" y="62" width="170" height="30"/><path class="rm-s-wall" d="M-4 62H174"/><path class="rm-s-wall" d="M-4 92H174"/><use href="#rm-canopy" x="43" y="44.2" width="42" height="39.2"/><use href="#rm-canopy" x="87" y="50.2" width="42" height="39.2"/>
+</svg>
+<path class="right" d="M2 125l4.5 5 8-11"/>
+<text class="cap" x="19" y="130">Leaves over a</text>
+<text class="cap" x="19" y="148">way: solid sides</text>
+<svg x="180" width="170" height="112" viewBox="0 0 170 112">
+<rect class="rm-f-paper" x="0" y="0" width="170" height="112"/><use href="#rm-canopy" x="10" y="16.8" width="48" height="44.8"/><use href="#rm-canopy" x="116" y="12.8" width="48" height="44.8"/><rect class="rm-f-floor_field" x="0" y="62" width="170" height="30"/><path class="rm-s-wall" d="M-4 62H174" style="stroke-dasharray:5 3;stroke-linecap:butt"/><path class="rm-s-wall" d="M-4 92H174" style="stroke-dasharray:5 3;stroke-linecap:butt"/><use href="#rm-canopy" x="43" y="44.2" width="42" height="39.2"/><use href="#rm-canopy" x="87" y="50.2" width="42" height="39.2"/>
+</svg>
+<path class="wrong" d="M183 120l10 10M193 120l-10 10"/>
+<text class="cap" x="199" y="130">Dashed, like a</text>
+<text class="cap" x="199" y="148">tunnel</text>
+<svg x="360" width="170" height="112" viewBox="0 0 170 112">
+<rect class="rm-f-paper" x="0" y="0" width="170" height="112"/><rect class="rm-f-floor_built" x="0" y="0" width="62" height="112"/><defs><linearGradient id="leaves2g" gradientUnits="userSpaceOnUse" x1="62" y1="0" x2="112" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="leaves2" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="200"><rect width="300" height="200" fill="url(#leaves2g)"/></mask></defs><g mask="url(#leaves2)"><rect class="rm-f-floor_built" x="62" y="40" width="60" height="32"/><path class="rm-s-wall_built" d="M62 40H120M62 72H120"/></g><path class="rm-s-wall_built" d="M62 -4V40M62 72V116"/>
+</svg>
+<path class="right" d="M362 125l4.5 5 8-11"/>
+<text class="cap" x="379" y="130">Behind the exit: a</text>
+<text class="cap" x="379" y="148">short way</text>
+<svg x="540" width="170" height="112" viewBox="0 0 170 112">
+<rect class="rm-f-paper" x="0" y="0" width="170" height="112"/><rect class="rm-f-floor_built" x="0" y="0" width="62" height="112"/><defs><linearGradient id="leaves3g" gradientUnits="userSpaceOnUse" x1="62" y1="0" x2="112" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="leaves3" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="200"><rect width="300" height="200" fill="url(#leaves3g)"/></mask></defs><g mask="url(#leaves3)"><rect class="rm-f-floor_built" x="62" y="40" width="60" height="32"/><path class="rm-s-wall_built" d="M62 40H120M62 72H120"/></g><path class="rm-s-wall_built" d="M62 -4V40M62 72V116"/><rect class="rm-f-floor_built" x="62" y="40" width="42" height="32"/><rect class="rm-f-floor_built" x="104" y="18" width="54" height="76"/><path class="rm-s-wall_built" d="M62 40H104V18H158V94H104V72H62"/>
+</svg>
+<path class="wrong" d="M543 120l10 10M553 120l-10 10"/>
+<text class="cap" x="559" y="130">The room behind</text>
+<text class="cap" x="559" y="148">it</text>
+</svg>

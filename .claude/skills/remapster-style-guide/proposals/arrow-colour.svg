@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 130" width="560" height="130">
+<title>Right: A City map: both red; Wrong: A brown arrow at a red name; Right: Any other map: both dark</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-t-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#6e4523;font-weight:600;font-style:normal}
+</style>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="180" height="84" viewBox="0 0 180 84">
+<rect class="rm-f-paper" x="0" y="0" width="180" height="84"/><rect class="rm-f-floor_built" x="0" y="0" width="40" height="84"/><path class="rm-s-wall_built" d="M40 -4V30M40 54V88"/><path class="rm-s-leader rm-c-label_exit_field" d="M34 42L60.0 42.0"/><path class="rm-f-label_exit_field" d="M72.0 42.0L54.0 48.5L58.5 42.0L54.0 35.5Z"/><text class="rm-t-exit" x="84" y="50" text-anchor="start" style="font-size:25px;fill:#9c4c36">Moor</text>
+</svg>
+<path class="right" d="M2 97l4.5 5 8-11"/>
+<text class="cap" x="19" y="102">A City map: both</text>
+<text class="cap" x="19" y="120">red</text>
+<svg x="190" width="180" height="84" viewBox="0 0 180 84">
+<rect class="rm-f-paper" x="0" y="0" width="180" height="84"/><rect class="rm-f-floor_built" x="0" y="0" width="40" height="84"/><path class="rm-s-wall_built" d="M40 -4V30M40 54V88"/><path class="rm-s-leader" d="M34 42L60.0 42.0"/><path class="rm-f-label" d="M72.0 42.0L54.0 48.5L58.5 42.0L54.0 35.5Z"/><text class="rm-t-exit" x="84" y="50" text-anchor="start" style="font-size:25px;fill:#9c4c36">Moor</text>
+</svg>
+<path class="wrong" d="M193 92l10 10M203 92l-10 10"/>
+<text class="cap" x="209" y="102">A brown arrow at</text>
+<text class="cap" x="209" y="120">a red name</text>
+<svg x="380" width="180" height="84" viewBox="0 0 180 84">
+<rect class="rm-f-paper" x="0" y="0" width="180" height="84"/><rect class="rm-f-floor_built" x="0" y="0" width="40" height="84"/><path class="rm-s-wall_built" d="M40 -4V30M40 54V88"/><path class="rm-s-leader" d="M34 42L60.0 42.0"/><path class="rm-f-label" d="M72.0 42.0L54.0 48.5L58.5 42.0L54.0 35.5Z"/><text class="rm-t-exit" x="84" y="50" text-anchor="start" style="font-size:25px">Moor</text>
+</svg>
+<path class="right" d="M382 97l4.5 5 8-11"/>
+<text class="cap" x="399" y="102">Any other map:</text>
+<text class="cap" x="399" y="120">both dark</text>
+</svg>
