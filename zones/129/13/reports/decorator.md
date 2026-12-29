@@ -10,3 +10,7 @@ Left out: the pale discs and low ridges in the north-west of the chamber, and th
 
 - The ledges above the north and east shelves are one-way drops, and E-09 asks for a red arrow at each. I tried the small arrow at both: the shelves are only 10 to 15 px wide, so its head lies in or beyond the pit. I left both out. An arrow there would need a smaller stencil.
 - The shrubs do grow in the cave, so L-09 would allow a few tufts. The game map has none, so I added none.
+
+## Round r1
+
+No findings or remarks for this role. The only change in the drawing is the ledge of the mound, which now winds in to its raised middle (F001, the cartographer's). It needs nothing from the decorator: decor and labels stay empty, and the handoff still holds. Looked at in a new preview.
