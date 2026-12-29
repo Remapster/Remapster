@@ -14,6 +14,17 @@
    "summary": "The two maps do not overlap and agree in name, walls, level of detail and tones, and each central corridor is open where it leaves its map. One place is on neither map: the large hall in the east of 276/1 with its bridge, which the game map draws and the cut leaves out. Three small differences in style remain between the maps.",
    "taken": 1,
    "end": "no open medium+"
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:27Z",
+   "reviewed": {
+    "276/1": "c9cc2e5ca5a60389a051e07f8412e7e664ce2d58",
+    "276/2": "fb55ca7d3d90400ce20651ca170f124bb5a3db59"
+   },
+   "summary": "The large east hall of 276/1, its corridor and its platform are now drawn as on the game map, so no floor the game maps show is missing from both maps. The maps do not overlap, and agree in name, walls and level of detail. The three small differences in style between them are still there.",
+   "taken": 1
   }
  ],
  "findings": [
@@ -30,7 +41,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The large east hall and its bridge are on no map",
@@ -42,6 +53,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "276/1 now has the diamond platform at (1364, 888), the corridor and the square hall (1460 to 1652, 792 to 984), open to each other, in the place and size of the game map and of the walls in the texture. mg view with --of 1 now shows them too, so the cut gives them to this map."
     }
    ]
   },
@@ -73,6 +91,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "276/2 has not changed: shaft.outline is still rm-s-decoration, lighter and thinner than west-square on 276/1."
     }
    ]
   },
@@ -104,6 +129,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The sides of floor-90 are still solid where the corridor enters the square at (1118, 888); in the finished map it has data-covered=\"no\". 276/2 has dashes at the same kind of doorway."
     }
    ]
   },
@@ -152,6 +184,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The alcoves of the diamond halls on 276/1 still have a neck with level or upright sides, for instance at (1204, 513) and (1163, 472). The texture has slanted steps there, as 276/2 draws them at (1054, 750)."
     }
    ]
   }
