@@ -1,0 +1,216 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0a136205e64a88d819555e98e9f21385e3537edd",
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "bda176027233afbfbafd37f1a0e4377fabdeba91",
+    "trim.json": "2b33626eda3f15ed31d00aa1dc03ee3319e653b3",
+    "walkable.geojson": "506fe512a465f57230747f07245d7c4f6fcaf1f3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "east-hall-missing",
+   "text": "The game map draws a platform, a corridor and a large square hall here. The floor data of this map has none of it: the surveyor found the platform and corridor given to map 276/0. Left out on purpose (F-04, no floor without data). If the division of the zone is corrected, this place is to be drawn.",
+   "applies_to": {
+    "box": [
+     1340,
+     784,
+     1660,
+     992
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-square",
+   "text": "The game map draws a thin, unfilled square here. In 3D it is a tall open shaft with no floor. It is not drawn. If it is to show, it is a landmark, not floor.",
+   "applies_to": {
+    "box": [
+     968,
+     812,
+     1120,
+     964
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-way",
+   "text": "The corridor is open at x 1140, where the data ends, and runs on, fading, to x 1106 as on the game map. A zone marker lies at (1118, 888), but no exit is listed, so its target is unknown.",
+   "applies_to": {
+    "box": [
+     1100,
+     876,
+     1146,
+     900
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "broken-bridges",
+   "meant": true,
+   "text": "Piece of a broken bridge nobody reaches, kept as on the game map, with pale lines (F-03, F-06).",
+   "applies_to": {
+    "box": [
+     1018,
+     1072,
+     1050,
+     1094
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "broken-bridge-north",
+   "meant": true,
+   "text": "Piece of a broken bridge nobody reaches, kept as on the game map.",
+   "applies_to": {
+    "box": [
+     1222,
+     914,
+     1244,
+     952
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "broken-bridge-south",
+   "meant": true,
+   "text": "Piece of a broken bridge nobody reaches, kept as on the game map. The game map's second piece at (1192, 1408) is not in this map's data and is left out. Two more pieces, at (1124, 1064) and (1236, 1432), are in the data but not on the game map and are left out.",
+   "applies_to": {
+    "box": [
+     1158,
+     1366,
+     1186,
+     1398
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-in-table",
+   "text": "The 45 passages to 276/0 in the brief lie at height 338.9, about 90 yalms or more under this map's floor. They are taken as places where the two maps only cross seen from above, so the walls are closed there, except at the west way (1140, 888). Put no links there on the strength of that table.",
+   "applies_to": {
+    "box": [
+     376,
+     220,
+     1712,
+     1556
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shaft-platforms",
+   "text": "Platforms with a funnel in the middle, at (468,440), (1364,440), (1620,504), (724,1336), (1556,1336) and (1428,1016). Drawn as plain floor, as on the game map and as the surveyor asks. Whether they are lifts, teleporters or holes to drop through (W-11) is not confirmed.",
+   "applies_to": {
+    "box": [
+     446,
+     418,
+     490,
+     462
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-corridors",
+   "text": "The four door boxes are wider (19 px) than the corridors they stand in (12 px). The corridor walls run on past the door and the way is open; svgq doors reports them as wall through.",
+   "applies_to": {
+    "box": [
+     810,
+     236,
+     846,
+     260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0a136205e64a88d819555e98e9f21385e3537edd",
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "bda176027233afbfbafd37f1a0e4377fabdeba91",
+    "trim.json": "2b33626eda3f15ed31d00aa1dc03ee3319e653b3",
+    "walkable.geojson": "506fe512a465f57230747f07245d7c4f6fcaf1f3"
+   },
+   "outputs": {
+    "drawing.svg": "f3ad19ffaa697dee5281715f1bf61ef12c5a5cb9"
+   }
+  }
+ ]
+}
