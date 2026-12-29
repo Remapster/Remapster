@@ -21,3 +21,7 @@ First drawing. There were no remarks and no findings.
 
 ## r1
 - F001, fixed: the line between the second and the third flight of steps (`ledge-1`) runs on to y 999. Nothing else is changed. The brief's only change is this role's own handoff, now listed in it.
+
+## r2
+- F002, fixed: the sides of the way under the upper east terrace (`wall-20`, `wall-21`) are natural walls on `walls-hidden`, and its floor (`floor-13`) is natural ground. Nothing else is changed.
+- Unsure: the ways behind the three gates under the west deck (`wall-12` to `wall-17`) are still thin `rm-s-trail` lines. F002 does not name them; if 93/3 and 93/7 have such gates, the style should be the same there.
