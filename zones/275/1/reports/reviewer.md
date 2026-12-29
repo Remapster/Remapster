@@ -1,12 +1,18 @@
-# Review r0 of map 275/1, Outer Ra'Kaznar [U1]
+# Review r0 (loop 2) of map 275/1, Outer Ra'Kaznar [U1]
 
-No findings. All 16 cells looked at; lint, reach, doors, labels, leaders and decor-check are clean.
+F001 and F002 are fixed. Three new findings, all low: one for the cartographer, one for compose, one for data. All 19 cells looked at. Lint, reach, doors, labels and decor-check are clean; the drops check lists the same 14 places as before, none of which needs a line.
 
-The drops check lists 14 places without a line. None needs one: four are the hole in the ring's south-east chamber, eight the low blocks on the big hall's slope, and two, at (857, 891) and (795, 953), look like small ornaments on the hall's floor.
+## For the editors: which edge does a corridor's wall follow?
+
+The corridors are now 18 px wide and the chambers 54 px across, on the edge of the walkable floor. In 3D the visible walls stand further in: a corridor is about 13 px wide between them and a chamber about 44 px. The floor data runs on behind the walls. I measured this in two corridors and one chamber, with the camera standing behind the wall.
+
+The first drawing followed the visible walls. F001 asked for the wider one, because the zone's other maps are drawn so. I ruled it fixed, as one zone should look as if one hand drew it. If walls are to stand where players see them, every map of the zone is affected.
+
+The cartographer's reply says its first measurement was wrong. By my measurements it was right for the visible walls.
 
 ## Unsure
 
-- **The ledge in the big hall** (x 857, y 953). The heights show a step from 183.2 to 180.1 yalm at the foot of the slope, so the line and the one-way arrow are right by the data. Nobody tried in the game whether people can drop down there, or climb up. The game map draws no line.
-- **The hole in the south-east chamber of the ring** (1244, 1088). A thick tree root fills most of it, and the game map does not draw it. I agree with leaving it out. If people can fall in, it needs a line and a fill (W-11 or W-12).
-- **Corridor width.** The floor data is about 18 px wide, the drawing 12. Seen in 3D in the ring's east corridor, the wall stands on the drawn line and the floor runs on behind it. The other corridors I judged by the same pattern in the heights.
-- **The way to 275/4** (860, 1172). In 3D a closed door stands there. The brief lists it as a passage, so it is drawn open; the game map draws it closed.
+- **The other maps** are not in this sandbox. That they draw corridors 18 px wide, and the root in this shape, I take from F001 and F002.
+- **The frame ends at every mouth**: the data lists only two doors here, but 3D shows a frame at the mouths I looked at. Whether the other maps draw them, I cannot see.
+- **The root** (1244, 1089) is drawn about 18 px across. That covers the broken floor round it as well as the root.
+- **The ledge in the big hall**: that people can drop down and not climb back is read from the heights, not tried in the game.
