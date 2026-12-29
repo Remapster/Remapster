@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f987356c73246fb165397ac3030f688d34e446a2",
+    "edges.geojson": "5197dd2494ff48b1c0a6588734323f5f8cf76883",
+    "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+    "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+    "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75",
+    "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "Meant: labels.json is empty. The game map prints no name but the title, which mapgen adds, and the brief lists no exits to other zones. The three passages lead to maps of this zone and get no label (E-04).",
+   "applies_to": {
+    "box": [
+     780,
+     700,
+     1240,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond-edge-over-floor",
+   "text": "Meant: each pond is a fill on water and a separate edge line on decorations. On water, the floor hid half of the line. The edge runs through the points of the hole in the floor and is only rounded between them.",
+   "applies_to": {
+    "box": [
+     930,
+     738,
+     1182,
+     1054
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs-or-arrows",
+   "text": "Meant: no stairs and no one-way arrows. The texture shows no treads on any slope, so the slopes are ramps. The ledges round the pools have ramps down to the bank, and neither the game map nor the brief marks a one-way drop.",
+   "applies_to": {
+    "box": [
+     780,
+     700,
+     1240,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f987356c73246fb165397ac3030f688d34e446a2",
+    "edges.geojson": "5197dd2494ff48b1c0a6588734323f5f8cf76883",
+    "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+    "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+    "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75",
+    "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+   },
+   "outputs": {
+    "decor.svg": "cc4359ef45e5296f92a1b522666e59ff6069d8b3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
