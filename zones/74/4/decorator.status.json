@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4d43d6d577fea2970d308d7746be9c780d2b4e41",
+    "edges.geojson": "41497e80373d09c9b277a2e2e350314f3596a7a7",
+    "features.geojson": "f9ddb24790a5b9c34406bb2248779539e88cc040",
+    "frame.json": "95eaf19b301b9bb2c771f6b5974f27adfad06cb3",
+    "trim.json": "b031dbb77b9fcfb723c464cf33afc11931bdbe65",
+    "walkable.geojson": "b4f7ffd4b7c6206b14647ed5576b6dbcc41ee76e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "teleporter-platforms",
-   "text": "The four platforms are not on the game map. They are drawn small and without a fill, since people can walk on them and they carry the four markers of this map. Those in H-9 and I-7 are the teleporters, with four posts each. Their blue tops are no water.",
+   "text": "The four platforms are not on the game map. They are drawn as on 74/5 and 74/6, with paper inside, though people can walk on them. Those in H-9 and I-7 are the teleporters, with four posts each. Their blue tops are no water.",
    "applies_to": {
     "box": [
      928,
@@ -113,6 +131,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "columns",
+   "text": "The ten wide columns are not on the game map. They are drawn as on 74/5 and 74/6. The four thinner columns in each of the six chambers are left out.",
+   "applies_to": {
+    "box": [
+     826,
+     762,
+     1222,
+     1286
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -130,6 +166,23 @@
    },
    "outputs": {
     "decor.svg": "f5ca38d2644e36cd8fc0bb00f96d6e3583df6521",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4d43d6d577fea2970d308d7746be9c780d2b4e41",
+    "edges.geojson": "41497e80373d09c9b277a2e2e350314f3596a7a7",
+    "features.geojson": "f9ddb24790a5b9c34406bb2248779539e88cc040",
+    "frame.json": "95eaf19b301b9bb2c771f6b5974f27adfad06cb3",
+    "trim.json": "b031dbb77b9fcfb723c464cf33afc11931bdbe65",
+    "walkable.geojson": "b4f7ffd4b7c6206b14647ed5576b6dbcc41ee76e"
+   },
+   "outputs": {
+    "decor.svg": "cddd70a7f1b2adb7bca0ba6568baa268138862d8",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

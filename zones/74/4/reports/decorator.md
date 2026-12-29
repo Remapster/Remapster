@@ -1,11 +1,8 @@
-# Decorator report, map 74/4, r0
+# Decorator report, map 74/4, r1
 
-There were no remarks and no findings.
+- F001, fixed: the four platforms have a dark outline and paper inside, the discs r 5, the posts dark ink.
+- F002, fixed: ten wide columns added, r 6, at the places the finding gives.
 
-- Water: none. The blue discs are the tops of the teleporter platforms.
-- Stairs: two flights, five lines each, 5 px apart, at the true width of the treads.
-- Landmarks: the four platforms, as a square with a disc. The two teleporters (I-7 and H-9) also have their four posts.
-- Labels: none. The game map prints no names, and the map has no exits.
-- Left out: columns, column bases and floor patterns. The game map does not draw them.
+As before: two flights of stairs at the true width of their treads, no water, and no labels, as the game map prints no names and the map has no exits.
 
-Unsure of: the platforms are not on the game map either. They are drawn because people use them to get on. If the map should show only what the game map draws, take out the shapes whose ids start with `platform-`.
+Unsure of: each of the six chambers also has four thinner columns. The finding lists only the wide ones, so the thinner ones are left out. If 74/5 draws them in chambers like these, they belong here too, with r 4.
