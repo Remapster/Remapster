@@ -51,6 +51,54 @@
     "L-10": "south-east corner of the plain, clean"
    },
    "summary": "The ways are right: both plains, the chasm with its five bridges and ledge ways, the covered ways and all three exits agree with the data, and names, leaders and arrows are clear. What is missing lies inside the plains: most of the tall standing rocks, two faces in the cliff line of Parradamo Tor, and the mound arches in K-10."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T01:37Z",
+   "reviewed": {
+    "decor.svg": "9dfadd6fe98b9e650027fb1ce2c4cb2441762b54",
+    "drawing.svg": "e41d6da0907514ffba739b0fc691bd5765788e04",
+    "labels.json": "8a44ff251c880efb8589235ddbc1b9729353e55e",
+    "map.svg": "053da2ddfe04398879e463e7a2e52221e1e45e12"
+   },
+   "coverage": {
+    "E-6": "unchanged north edge of the west plain, clean",
+    "F-6": "unchanged; north tip, tunnel mouth and chasm end right",
+    "D-7": "unchanged plain edge, clean",
+    "E-7": "four new rocks at their places in the data, open inside and readable; the shortened arch ledge-13 clears wall-31",
+    "D-8": "unchanged plain edge, clean",
+    "E-8": "six new rocks at their places, small outlines that stay open; arches clear of them",
+    "F-7": "unchanged: plain edge, covered way and mouth right",
+    "G-7": "unchanged: bridges, ledge ways and exit way right",
+    "F-8": "three new rocks in a1, a2 and a3, small closed outlines at their places, clear of the arches",
+    "G-8": "unchanged: chasm bend, mountains and plain edge right",
+    "H-7": "unchanged: exit way of z074 and its arrow right",
+    "I-7": "unchanged: mountains and the plain's corner right",
+    "H-8": "unchanged: bridge, chasm bend and the one-way drop with its red arrow right",
+    "I-8": "one new small rock, wall-58, at its place; the shortened arch ledge-38 stops clear of it",
+    "J-7": "unchanged: north end of the east plain right",
+    "K-7": "unchanged: plain edge right",
+    "J-8": "four new rocks right; ledge-t04201 now runs west along the rock face of the Tor and leaves the strip beside it open",
+    "K-8": "six new rocks right, wall-29 stands free beside the large rock as in the data; the leader of the Tor crosses none of them",
+    "L-8": "unchanged: plain edge and the Tor's leader and label right",
+    "E-9": "two new rocks right; the leader and dot of Kabhukka's Claws keep clear of wall-49",
+    "F-9": "six new rocks at their places, the shortened arches ledge-40 and ledge-50 clear of them",
+    "F-10": "unchanged: south edge right",
+    "G-9": "unchanged: plain edge and tunnels right",
+    "H-9": "unchanged: bridges, ledge ways and mouths right",
+    "G-10": "unchanged: way to exit z070 and its arrow right",
+    "H-10": "unchanged: chasm end, tunnel loop and its mouth right",
+    "I-9": "ledge-66 is gone and the long slope is plain; three new rocks right, wall-30 clear of its arch",
+    "J-9": "ledge-te2216 closes the south face of the Tor to (1308,1170) along the strip nobody can walk, the gaps beside it stay open; three new rocks right",
+    "I-10": "unchanged: plain edge right",
+    "J-10": "wall-61 and wall-tc0a6e are closed rocks at their places, arches clear of them",
+    "K-9": "three rocks in a2 to d2 right and ledge-76 at its mound; its arch passes close under wall-34, looked at closer",
+    "L-9": "unchanged: plain edge right",
+    "K-10": "the mounds have their arches now, each where a ridge rises in the heights; five new rocks right; ledge-74 passes close under wall-39",
+    "L-10": "unchanged: south-east corner right"
+   },
+   "summary": "All four findings are fixed. Both plains now show their standing rocks, the cliff line of Parradamo Tor closes the two faces it left open, and the mounds in K-10 have their arches. The ways, bridges, exits, names and arrows are as right as before, and nothing new is wrong."
   }
  ],
  "findings": [
@@ -66,7 +114,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Most of the tall standing rocks in both plains are not drawn",
@@ -150,6 +198,13 @@
       "floor-16",
       "floor-17"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "I held the outlines against the white holes of the height map: every listed rock has its small closed outline in its place, and the ones of about 4 by 4 px are drawn too and stay open inside. The one listed spot without an outline, (1286,1029), was my mistake: it is the north cliff of Parradamo Tor, which ledge-t839bd already lines. The holes under about 15 square yalms may stay out."
     }
    ]
   },
@@ -169,7 +224,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two cliff faces of Parradamo Tor have no line and read as ways up",
@@ -192,6 +247,13 @@
       "ledge-te2216",
       "ledge-t04201"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-te2216 now runs west to (1308,1170) along the strip nobody can walk, which holds unbroken there, and ledge-t04201 follows the rock face to (1340,1040). The gaps beside both stay open, as the walkable floor has them."
     }
    ]
   },
@@ -207,7 +269,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The mounds in K-10 have no arches",
@@ -235,6 +297,13 @@
       "ledge-77",
       "ledge-78"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-72 to ledge-78 each stand north of a mound that the heights show, and K-10 no longer reads as flat ground. ledge-63 serves the north end of the ridge at x 1424."
     }
    ]
   },
@@ -253,7 +322,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-66 marks a mound where there is only a long slope",
@@ -275,6 +344,13 @@
      "changed": [
       "ledge-66"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-66 is gone and the slope is plain."
     }
    ]
   }
