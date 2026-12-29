@@ -1,6 +1,8 @@
-# Report: 259/15, r0
+# Report: 259/15, r1
 
-No remarks or findings were open.
+- F001, fixed: the west walk is open as the passage to map 1, with a short way on in `context`. Closing it in r0 was my mistake.
+
+The rest of the drawing is as in r0.
 
 ## Drawn
 - One floor on level 0: the west walkway, the garden, the three winding walkways, the stone platform and the east tunnel. The four planting beds are holes in it.
@@ -10,7 +12,7 @@ No remarks or findings were open.
 ## Moved or left out on purpose
 - Wall lines straightened by 1 to 3 px, and the gate grooves (4 px) taken out.
 - The four stone pillars, the wall buttresses, the timber frames and the crops are left out; the game map draws none of the first three.
-- The west end is closed: the deck ends at an open gap, with the next map's deck beyond it.
+- The gap of about 7 yalm between the west deck and map 1's deck is not drawn: it is the open gate.
 
 ## Unsure
 - East stairs: the data has no exit and no walkable floor on them. I left the end open and fading; the game map closes it with a line.

@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2383e8c2f8c4c2f7deed80caa95aab8ca8a0f4ed",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1c2e60722bbb0c0b548d2a36eaf09f8e89b9b616",
+    "trim.json": "7eeb60bab80a5f1a2fc5f41007644c1d11ce6f32",
+    "walkable.geojson": "43572c2296388a415d84dc8115882022c136021e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "no-exit",
-   "text": "The whole walkable floor hangs together, but the data lists no exit or passage from it: this is a [U] zone, and people are brought in. That reach finds no exit is no mistake.",
+   "text": "The data lists no exit or passage, so reach may report the whole walkable floor as an island. That is no mistake: the floor hangs together, and its way on is the passage west to map 1 (finding F001).",
    "applies_to": {
     "box": [
      724,
@@ -40,7 +57,7 @@
   },
   {
    "id": "low-ground",
-   "text": "The ground round the walkways lies at -5 yalm, 6 to 11 yalm below them, and nobody can walk there. The game map draws it green, so the outer lines of the three chambers are drawn with no floor inside. The data has no water surface here; what fills the low ground is the decorator's choice.",
+   "text": "The ground round the walkways lies at -5 yalm, 6 to 11 yalm below them, and nobody can walk there. The game map draws it green, so the outer lines of the three chambers are drawn with no floor inside. The data has no water surface here; finding F002 asks for water there, as on the zone's other maps.",
    "applies_to": {
     "box": [
      724,
@@ -78,10 +95,10 @@
   },
   {
    "id": "west-end",
-   "text": "The west walkway is closed with a line on purpose. The deck ends at an open gap, and the deck beyond it is on another map of the zone. The data lists no exit or passage, and the game map draws a line there too.",
+   "text": "The west walkway is a passage to map 1, through door _77s. The wall is open there and a short piece of floor in context runs on west. The gap of about 7 yalm between the two decks, seen in the 3D view, is the open gate and is left out. The game map draws a line across here, and the data lists no passage.",
    "applies_to": {
     "box": [
-     716,
+     692,
      944,
      734,
      976
@@ -177,6 +194,21 @@
    },
    "outputs": {
     "drawing.svg": "9662c0b5dd5e50a84ecf7cbb146d294ea27d9df1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2383e8c2f8c4c2f7deed80caa95aab8ca8a0f4ed",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1c2e60722bbb0c0b548d2a36eaf09f8e89b9b616",
+    "trim.json": "7eeb60bab80a5f1a2fc5f41007644c1d11ce6f32",
+    "walkable.geojson": "43572c2296388a415d84dc8115882022c136021e"
+   },
+   "outputs": {
+    "drawing.svg": "0ad41dd0be2581b3a0ebd2add39ad9f2ccb2d8f6"
    }
   }
  ]
