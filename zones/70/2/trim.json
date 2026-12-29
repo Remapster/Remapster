@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "the two halls, their side rooms and the corridor between them, all on one level",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "h": 2.6, "why": "ceilings, cornices, lamps, door lintels and the hanging rail over the counter; the floor is at 0 and the counter about 1 yalm high"},
+           {"op": "notfloor", "box": [234, 248, 271, 293], "h": [4, 8], "why": "tops of cornices and pillars under the ceiling and the hanging rail over the counter: nobody gets up there"}]}]}
