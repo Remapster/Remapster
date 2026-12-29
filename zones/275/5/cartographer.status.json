@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "013a8e5f0d4f277f6d201ebb47d0c2d35351a111",
+    "features.geojson": "d427e14da6f4276129124b64d86222f5c810231b",
+    "frame.json": "b9ed20dcbabbccb4870043299c7bb06c45947b83",
+    "trim.json": "81f1d36d706d52447a2760d4825ec2209b847f0a",
+    "walkable.geojson": "a72d83e03d6c2c6a756b16e7fc5adff0d7ebc46d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "inner-wall-line",
+   "text": "The corridors and round chambers are drawn on the foot of the visible wall, 8 yalms between the walls, as wide as the doors. The texture map and the walkable floor show 1 to 2.5 yalms more on each side: that strip lies behind the wall. The game map draws the corridors wider.",
+   "applies_to": {
+    "box": [
+     916,
+     690,
+     1156,
+     1252
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-ledges",
+   "text": "In the large hall a ramp climbs north from the floor at 160 to the floor at 170. The two lines beside it are the drops from the terraces at 168; their north ends stop free where the ramp meets the terrace height. The game map has no such lines. No stairs: a ramp is plain floor.",
+   "applies_to": {
+    "box": [
+     1012,
+     850,
+     1092,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corner-blocks",
+   "text": "The bare corners at the foot of the ramp are solid blocks nobody can stand on, so the hall narrows there. The game map draws the hall as a plain rectangle; the texture map shows floor inside the blocks because the trim cuts them open.",
+   "applies_to": {
+    "box": [
+     1000,
+     884,
+     1104,
+     920
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-ways",
+   "text": "Seven ways lead on to other maps of the zone and are open here, though the game map closes them: (956,757), (1148,692), (1084,948), (828,1028), (804,1116), (916,1244), (1073,1180).",
+   "applies_to": {
+    "box": [
+     768,
+     656,
+     1156,
+     1252
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-gate",
+   "text": "The way at (1073,1180) is open because the brief lists a passage to 275/0 there. In 3D a shut gate fills its end and the zone's geometry has nothing behind it. If it never opens, take out its context floor and draw a wall across x 1073.",
+   "applies_to": {
+    "box": [
+     1060,
+     1170,
+     1112,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-feet",
+   "text": "Left out on purpose: the ends of the plinths past the hall corners, the small diamonds and buttress feet along the hall walls, and the low feet in the corners of the round chambers. The drops report still names some.",
+   "applies_to": {
+    "box": [
+     772,
+     740,
+     1116,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "013a8e5f0d4f277f6d201ebb47d0c2d35351a111",
+    "features.geojson": "d427e14da6f4276129124b64d86222f5c810231b",
+    "frame.json": "b9ed20dcbabbccb4870043299c7bb06c45947b83",
+    "trim.json": "81f1d36d706d52447a2760d4825ec2209b847f0a",
+    "walkable.geojson": "a72d83e03d6c2c6a756b16e7fc5adff0d7ebc46d"
+   },
+   "outputs": {
+    "drawing.svg": "26cc6914b5568cf48bd9538e9d0b38c7126611dd"
+   }
+  }
+ ]
+}
