@@ -1,28 +1,31 @@
-# Attohwa Chasm, 7/0, round r0 (third run)
+# Attohwa Chasm, 7/0, round r0 (fourth run)
 
 ## The remarks
-- gas-blocked: done. At all 16 places the floor runs on through the gap, the hills on both sides are apart and no wall crosses it. The 14 that were shut are cut open; (1303,967) is a little wider; (754,956) was open and is unchanged. The decorator draws the marks; the handoff says which way each gap runs.
-- tor-lowest-ledge: done. The ledge goes on round the bay, is one ledge from (1369,1114) to (1357,1129), and joins the ground at both tested ways up.
-- tor-small-steps: done. The place at (1366,1078) is open. The same mistake was all round the Tor, for two reasons: the old cut at 50 degrees lost ledges narrower than about 1 px, and it kept cliffs of less than 1 yalm. Both are put right on the whole Tor, by the heights.
-- miasmas: nothing drawn, all 22 open as before.
-- boulders: both chains still closed.
-- ways-darker: the ground of the plains and the ledges of the Tor are separate floors now. The strip of ground round the Tor's foot was among the Tor's floors and went to the plain.
-- hill-maze, tor-ledges, tor-cliff-lines, tor-no-route: still followed. No cliff line, wall or route is on the Tor.
+- tor-fine-lines: done. The ledges and the top of the Tor, and the edge of the plain round its foot, are traced anew from the heights, on quarter px. Half of the pieces are now over 2 px long (0.6 before), the middle turn is 29 degrees (51 before), and there are 1835 points instead of 6129. About a third of the turns are still over 40 degrees: ends of ledges, corners of the cracks, and a few places where vines hang over a ledge.
+- The spots to look at again:
+  - (1352,1134) to (1355,1142): the lowest ledge is there at -16 yalm, right under the ledge above. Its place is measured now; before, it came only from the remark.
+  - (1319,1035): the ledge touched the ground of the plain. It does not: a face of about 2 yalm lies between, and now shows.
+  - (1262,1044): a ledge was drawn that is not there. The plain ends at a cliff; the real ledge, at -7, runs about 2 px further east.
+  - (1377,1166): see F009.
+- tor-lowest-ledge, tor-small-steps: the tested ways are open. The floor also joins from the ground to the top.
+- All other remarks: still followed, nothing changed for them.
 
-## New
-- The drawn ledges now join from the ground to the top of the Tor. In the last run they did not. A narrow ramp from the lowest ledge to the next, at (1368,1104) to (1369,1099), was missing; it shows clearly in 3D. The steps of the climb are in the handoff, not on the map.
+## The findings
+- F008 and F009: fixed. See replies.json.
 
-## Moved on purpose
-- Two small standing rocks beside the gas, at (701,989) and (1437,1156), are 1 to 3 px off their place, so that the way past them stays open.
+## Changed on purpose
+- Where one ledge hangs over another, both cannot show at full width. In the east, north and west bays the lower one is drawn along the shared edge, and the upper one is narrower than it is.
+- Four strips at the Tor's foot that were drawn as ledges are gone or are ground of the plain now: floor-306, floor-434, floor-436, floor-437.
+- Outside the Tor only the two findings' shapes changed. The decorator's cliff lines and rock tone must be taken anew from the new edges.
 
 ## Unsure
-- The Tor above the lowest ledge is not tested in the game. Its joins come from the heights, whose steps are a third of a yalm. The steepest are at (1355,1143), about 60 degrees over a short piece, and at the edge of the top near (1357,1155), 47 to 54 degrees.
-- The ramp's twin in the south, (1325,1174) to (1328,1177), is joined because its heights are the same. I did not see it clearly in 3D.
-- The lowest ledge comes near the ground at (1366,1143) and (1284,1177) too, over a face of 1 to 2 yalm. I left both as cliffs. If people walk up there, they should be opened.
-- In the bay a higher ledge hides the lowest one from above, so its line there follows the points of the remark.
+- The way up above the lowest ledge comes from the heights. The remarks name only the lowest ledge and its two ways up as tested.
+- In the south bay the ledge at -9 goes on hidden under another, from (1291,1161) to about (1286,1169). The map does not show that part.
+- Vines hide the ground in places, most at (1252,1130), (1255,1068), (1305,1165) and (1359,1089). I carried the ledges through there along their run.
+- The ground meets the lowest ledge at (1257,1139), (1325,1175) and (1335,1179) too, by the heights. Nobody has tested these.
 
 ## Reports
-- lint: 53 slivers, narrow ledges of the Tor.
-- reach: OK. What it lists is meant: exit z074, the ledges of the Tor, and two nooks in the bend of a rock that were there before.
-- doors: the same as before this round; all 22 stand in the open.
-- drops: 2254 places beside walked floor with no line. The tallest are the Tor's cliffs and cracks, whose lines are the decorator's. I did not go through the rest one by one.
+- lint: 30 slivers (53 before), narrow ledges of the Tor.
+- reach: OK, what it lists is meant.
+- doors: none shut since the last round. The 20 it lists are miasmas.
+- drops: about 2250 places with no line, as before. I did not go through them one by one.
