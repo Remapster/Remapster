@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "01c3921d19c2a6aadccae9609dfec4d36434c8f3",
+    "features.geojson": "1fbe3e99eb5e277e791fc770ccf992915568552d",
+    "frame.json": "1f52665e9f0e2b056b229af03d1641d7931636e6",
+    "trim.json": "4a9a8ae816a25d1b91107105818fec6b6b767665",
+    "walkable.geojson": "72bb8585a1392e81bf1231f7527826b26c631c66"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-tunnels",
+   "text": "The exits in F-4, E-7, D-10 and J-12 are gone. People can still walk a short piece of each tunnel, so each covered way is drawn up to the lid and ends there with a line of its own class. Nothing is drawn behind the lids: take out the exit names and arrows of the original there.",
+   "applies_to": {
+    "box": [
+     1216,
+     1480,
+     1244,
+     1510
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-tunnel-f4",
+   "text": "Row 26: the gone exit in F-4 ends at its lid, y 480. See closed-tunnels.",
+   "applies_to": {
+    "box": [
+     744,
+     476,
+     772,
+     502
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-tunnel-e7",
+   "text": "Row 25: the gone exit in E-7 ends at its lid, y 896. See closed-tunnels.",
+   "applies_to": {
+    "box": [
+     584,
+     874,
+     612,
+     900
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-tunnel-d10",
+   "text": "Row 24: the gone exit in D-10 ends at its lid, x 544. See closed-tunnels.",
+   "applies_to": {
+    "box": [
+     540,
+     1320,
+     568,
+     1348
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "fort-tunnel-k5",
+   "meant": true,
+   "text": "Row 17: the way behind the closed gate in K-5 cannot be reached in the approved original either, so it stays with its paler lines. Its tunnel now ends at the lid, x 1376, where the original goes on to (1390, 640). If the reviewer reads E-11 as leaving out the whole way behind the gate, that is floor-100, wall-74, wall-151, wall-136, wall-137, wall-205 and the part of floor-23 behind the gate.",
+   "applies_to": {
+    "box": [
+     1342,
+     650,
+     1396,
+     709
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-i11",
+   "text": "Row 9: the ledge of the original is open here on purpose. The new tile has a grass ramp between two rock ends, from about 46 down to 40 yalms over some 30 yalms, with no step over 1 yalm. The two rock ends keep a ledge each: ledge-126 and ledge-127.",
+   "applies_to": {
+    "box": [
+     1130,
+     1418,
+     1168,
+     1455
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "places-unchanged",
+   "text": "Rows 1, 4 to 8, 10 to 13, 15 and 18 to 23 of the brief's table change no wall or floor in the drawing. Judged from the pictures and some 3D views, what differs there is small: camp gear and the ground under it, or parts of the gates. The drawn cliffs still fit and the floor runs on. The four doors stay open. Rows 2, 3, 14, 16 and 17 are the closed tunnels.",
+   "applies_to": {
+    "box": [
+     490,
+     440,
+     1390,
+     1520
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "island-landmark",
+   "text": "Row 1: the structures on the lake island (tr_gia_01a1_h, gia_bar_kab1, gia_bar_chu2) are gone in this map; the 3D view shows only grass and the wooden bridge. Look whether the original's decor has a landmark there or at the other camps (rows 4, 5, 7 and 8) that has to go.",
+   "applies_to": {
+    "box": [
+     868,
+     1252,
+     948,
+     1308
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "01c3921d19c2a6aadccae9609dfec4d36434c8f3",
+    "features.geojson": "1fbe3e99eb5e277e791fc770ccf992915568552d",
+    "frame.json": "1f52665e9f0e2b056b229af03d1641d7931636e6",
+    "trim.json": "4a9a8ae816a25d1b91107105818fec6b6b767665",
+    "walkable.geojson": "72bb8585a1392e81bf1231f7527826b26c631c66"
+   },
+   "outputs": {
+    "drawing.svg": "8ea5edd7765134a67945fc3598c4b7ed7e65874e"
+   }
+  }
+ ]
+}
