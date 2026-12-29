@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "264/3",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -26,6 +26,31 @@
     "G-10": "passage at 916,1244 open and fading east, wall-12 meets it"
    },
    "summary": "The paths, the four passages and the wood read well, and every wall joins. One question is open: the land above the banks is left out as unreachable, but near 1066,1104 the ground rises to it gently enough to walk."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T05:46Z",
+   "reviewed": {
+    "decor.svg": "2cea59f1a788e6036fb143095cb76e2b290e3f2c",
+    "drawing.svg": "82df086b8d968b3a722b09ac5d575f7c240e9032",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a9d05b32fcfacc358cb3add15634bc738130bc14"
+   },
+   "coverage": {
+    "H-7": "wall-25 and wall-2 hold the shelf west of the hollow; the strip at 1043,872 is a corner of the next map's floor; its floor ends straight at the cut (finding for compose)",
+    "G-8": "passage at 948,1020 open; the middle hill has its foot and its second ledge, both join",
+    "H-8": "shelf between wall-t1eaea and wall-tc37a0 follows the height map; the path north-east is open",
+    "I-7": "passage at 1140,892 open; shelves behind wall-26 and wall-27 closed; the gap at 1130,913 is a real slope, about 1.2 to 7.9 yalm over 17 yalm",
+    "J-7": "the path bends south to the passage at 1268,956 as in the data; floor above ends straight at the cut",
+    "I-8": "hollow closed by wall-7 and wall-8, open to the west; the floor above ends straight at the cut",
+    "J-8": "way past to 264/4 fades between two open sides",
+    "G-9": "the way at gate _7b3 is open, shelves behind wall-33 and wall-34 follow the bank",
+    "H-9": "the gaps at 987,1123, 1056,1099 and 966,1167 lie on real slopes in the height map; the giant root is drawn where the texture has it",
+    "G-10": "passage at 916,1244 open; the floor above ends straight at the cut",
+    "I-9": "only a corner of the hilltop floor, ending straight at the cut; wall-30 ends in the open where its bank runs out"
+   },
+   "summary": "The hilltops are floor now, with ledges along the banks and gaps where the ground slopes up; paths, passages and gaps agree with the height map. The floor ends in hard straight steps where the data was cut, which looks like a scan and not like open land. Whether people can climb the banks is still untested in the game."
   }
  ],
  "findings": [
@@ -44,7 +69,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The bank at 1066,1104 is less steep than the hilltops handoff says, so the hilltops may be walkable floor",
@@ -66,6 +91,73 @@
      "changed": [
       "wall-t0dd80"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hilltops are floor again and the bank is open at 1056,1099, between wall-10 and wall-9. The surveyor's 34 to 40 degrees stand in place of my 20: my line of samples zigzagged between points 1 px apart and could step onto roots, so it read too gentle. The slope is still walkable by the data. Not tested in the game."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-8/c2",
+   "box": [
+    852,
+    892,
+    1300,
+    1276
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The hilltop floor ends in hard straight steps where the data was cut",
+   "text": "floor-1 ends along the straight cuts of the data, and its colour stops there at once against the bare paper, in right-angled steps round the whole wood. The hilltop goes on into the next maps there, but it reads as a pasted block of floor, not as open land. The darker edge of the ground is cut off straight as well, beside the passages at 948,1020 and 1140,892. F-04 shows floor that ends with the data fading out, and E-02 fades the open end of a way; here only the four passages at path height fade. The cartographer left the edge plain on purpose, since floor drawn past it in context would get side walls that do not exist. Right looks like this: where floor-1 ends at the cut with no wall, its colour and the darker edge fade softly to paper, with no side lines. Also in: G-8, G-9, G-10, H-7, H-8, H-9, I-7, I-9, J-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "G-9/d3",
+   "box": [
+    852,
+    892,
+    1300,
+    1276
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Paths and hilltops have nearly the same tone",
+   "text": "The hilltops lie 6 to 10 yalm above the paths, but on the map the two differ only slightly: about 234,201,133 on the hills and 227,190,121 on the path at 980,1050. With floor on both sides of each ledge it is hard to see at a glance which side is the path. mg tone shows no heights set, with the points in use from -54 to 66 yalm, far wider than the map's own -5 to 22. If it allows a narrower range, set the three heights so that the paths keep the plain tone and the hilltops are clearly lighter; if it does not, say so and leave it. Also in: G-8, H-8, H-9, I-7, J-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

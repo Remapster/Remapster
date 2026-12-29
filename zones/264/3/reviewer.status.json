@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -43,8 +43,66 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "2cea59f1a788e6036fb143095cb76e2b290e3f2c",
+      "drawing.svg": "82df086b8d968b3a722b09ac5d575f7c240e9032",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a9d05b32fcfacc358cb3add15634bc738130bc14"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-8/c2",
+       "severity": "medium",
+       "category": "design",
+       "title": "The hilltop floor ends in hard straight steps where the data was cut"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-9/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Paths and hilltops have nearly the same tone"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+      "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+      "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+     },
+     "cartographer": {
+      "edges.geojson": "13bb0f746087c490f2429e1b909a076510267e77",
+      "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+      "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+      "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74",
+      "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+     },
+     "decorator": {
+      "drawing.svg": "82df086b8d968b3a722b09ac5d575f7c240e9032",
+      "edges.geojson": "13bb0f746087c490f2429e1b909a076510267e77",
+      "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+      "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+      "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74",
+      "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -57,6 +115,16 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
