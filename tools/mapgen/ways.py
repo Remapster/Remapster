@@ -27,9 +27,10 @@ from . import walkable as W
 FAR = 8.0                                         # yalm: how far out the lower floor may begin (a slope of 45 degrees, 8 yalm high)
 DEEP = 25.0                                       # yalm: a deeper fall is the edge of the world, not a way
 GROUND = 60.0                                     # yalm²: a smaller piece of floor is a crate, a ledge, a roof ornament
-LARGE, SHARE = 4000.0, .02                        # yalm², and of the largest: a piece this large is ground, whatever it holds
+LARGE = 3600.0                                    # yalm²: a piece this large is ground, whatever it holds
 SHORT = 2.5                                       # yalm: a drop narrower than a doorway is a gap between two rocks
 STEEP = 0.5                                       # yalm: a higher step from one cell to the next, 0.25 yalm on, is a rock face, not a way up
+HOLDS = .6                                        # the largest ground keeps this share without the steep steps, or they are ways up here
 MANY = 15                                         # rows of the table of drops in the brief
 FILE = 'drops.json'                               # in the map's cache, geometry/: made again by every setup, never in git
 JOIN = 1.5                                        # yalm: drops this near, between the same floors, are one
@@ -92,7 +93,7 @@ def not_steep(s):
 
 def visited(s, piece, area, floor, boxes, cs, least=GROUND):
     """Which pieces people come to: those that hold most of an exit, a door, a lift or a room's entrance, and the large ones."""
-    out = area * cs * cs >= max(LARGE, SHARE * area.max() * cs * cs)
+    out = area * cs * cs >= LARGE
     geo = (*R.centres(s), R.floor_h(s))
     for b in boxes:
         at = piece[R.box_spans(s, b, mask=floor, geo=geo)]
@@ -104,8 +105,12 @@ def visited(s, piece, area, floor, boxes, cs, least=GROUND):
 def drops(s, walked, floor, boxes, params):
     """[{at: (x, north), h: (upper, lower), long, area: (yalm² above, below), reached: whether people walk to the lower floor too}],
     the largest ground below first."""
-    cs, s = float(s['cs']), not_steep(s)
-    piece, area = grounds(s, floor, [b for b in boxes if b.kind == '_'], params['climb'])
+    cs, doors = float(s['cs']), [b for b in boxes if b.kind == '_']
+    joined, whole = grounds(s, floor, doors, params['climb'])
+    s = not_steep(s)
+    piece, area = grounds(s, floor, doors, params['climb'])
+    if len(area) and area.max() < HOLDS * whole.max():          # terraces with rough ramps all over (51/0): the bake's own steps then
+        piece, area = joined, whole
     if not len(area):
         return []
     big = visited(s, piece, area, floor, boxes, cs)

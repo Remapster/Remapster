@@ -106,8 +106,9 @@ class DropTests(Ground):
 
     def test_rough_rock_is_no_way_up(self):
         """Three ledges of 0.9 yalm each: the bake steps over them, and the ground beyond still counts as cut off."""
-        s = Soup().floor(0, 0, 20, 40, 0).stairs(20, 0, 21.5, 40, 0, 2.7, 3).floor(21.5, 0, 40, 40, 2.7)
-        got, = self.rows(s, (35, 20, 4))
+        ledges = lambda x: Soup().floor(0, 0, x, 40, 0).stairs(x, 0, x + 1.5, 40, 0, 2.7, 3).floor(x + 1.5, 0, 40, 40, 2.7)
+        got, = self.rows(ledges(26), (35, 20, 4))
+        self.assertEqual(self.rows(ledges(20), (35, 20, 4)), [])              # half of all the ground lies behind it: ways up are rough here
         self.assertEqual(got['high'], 'east')
 
     def test_walls_and_small_tops_give_none(self):
