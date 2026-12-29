@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "fa75feaee23f6ab3af8242b3f023b084e75a5469",
+      "drawing.svg": "b6757e64fe1f0f28def1000d0a74920e7a03688f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8211a7367ec5aad294dd38f9e41acf2cbbaabc30"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-7/d3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "wall-20 marks the pool in the east cave as a pit"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-7/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The pool in the east cave has no water"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  }
+ ]
+}
