@@ -1,0 +1,73 @@
+{
+ "format": "remapster-findings/2",
+ "map": "259/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:18Z",
+   "reviewed": {
+    "decor.svg": "6c6508102536dff5edffe95dc65faf4cedb5a62a",
+    "drawing.svg": "280e2f1807a5ef6b4b4bcac13e073570b33c9710",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "1aee2fd7975e30bd739117c0f710e820b823ec04"
+   },
+   "coverage": {
+    "B-8": "west gate in two halves, the way open between them and dashed beyond; canal and walkway joined; clean",
+    "C-8": "square hall with the canal round it as on the game map, both ways open, corners joined; clean",
+    "E-7": "northwest gate as the game map's bar in two halves, way open and dashed beyond; canal closed at the data's edge; clean",
+    "E-8": "stepped crossing with four open ways and the canal in its corners, as on the game map; clean",
+    "F-7": "short way north, fading; water stops where the data ends",
+    "G-8": "west end of the great hall, open to the walkway, canal round it; the traced bits inside are crates, rightly left out",
+    "H-8": "middle of the great hall, straight walls and canal on both sides; the 1.9 yalm drop is a crate; clean",
+    "I-8": "east end of the great hall mirrors the west end, open to the walkway; crates left out; clean",
+    "F-8": "junction with the north walkway, all three ways open, canal as on the game map; the necks are thin but clear",
+    "J-8": "walkway between the great hall and the east crossing, canal on both sides; wall supports left out; clean",
+    "K-7": "northeast gate as a bar in two halves, way open and dashed beyond, like the northwest one; clean",
+    "K-8": "stepped crossing, four ways open, same drawing as the west crossing; clean",
+    "M-8": "square hall like the west one, both ways open, canal closed round it; clean",
+    "N-8": "east gate mirrors the west one, way open and dashed beyond; clean",
+    "D-8": "straight walkway with canal on both sides, joined to its neighbours; wall supports left out; clean",
+    "E-9": "southwest gate as a bar in two halves, way open and dashed beyond; clean",
+    "L-8": "straight walkway with canal on both sides, joined to the crossing and the east hall; clean",
+    "K-9": "southeast gate as a bar in two halves, way open and dashed beyond; the standing gate's bars are rightly not walls; clean"
+   },
+   "summary": "The map follows the game map closely: two square halls, two stepped crossings and the great hall on one walkway over the canal, with all seven passages open. No wall closes a way and nothing misleads. One blemish is left, the blunt end of the canal at the north passage."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "F-7/c4",
+   "box": [
+    748,
+    946,
+    788,
+    968
+   ],
+   "ids": [
+    "water.north-walk",
+    "wall-20",
+    "wall-21"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The canal ends blunt beside the fading north passage",
+   "text": "At the north passage the walkway fades out at its open end, but the narrow canal beside it is cut off in a straight line at y 951, and its two outer walls, wall-20 and wall-21, stop square there. The canal runs on in map 259/0, so this reads as an edge that is not there. Right would be the last few px of water and of both walls fading out like the walkway (E-02). The place where they end is right, as this map's data ends there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
