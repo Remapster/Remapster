@@ -19,18 +19,54 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "490bbcdded62c153474e4d6ef05ec4a56d894819",
+    "features.geojson": "d776a9ccc6b771e5d9da69b8e19aaaed4b844e45",
+    "frame.json": "344e4934117f1579a204a5fda9f34932820c0dfa",
+    "trim.json": "958a925d8044dbae86fc1c73df2b01fab8c874e4",
+    "walkable.geojson": "b5b18f1d7ab01912e63b031c490971e4b545c0b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "side-holes-left-out",
-   "text": "Two dark side holes in the rock, one northeast at floor level and one west above a step, are left out on purpose: they end after a few yalms and the game map draws neither. The wall runs across both mouths. The small walkable piece at (964, 1008) lies in the west hole and is left out with it.",
+   "id": "west-hole-left-out",
+   "text": "The dark side hole in the west rock is left out on purpose: it lies above a step of about 3 to 4 yalm, ends after a few yalms, and the game map does not draw it. The wall runs across its mouth, and the small walkable piece at (964, 1008) is left out with it.",
    "applies_to": {
     "box": [
      958,
-     984,
+     1002,
+     975,
+     1014
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "northeast-bay",
+   "text": "The small bay is a side hole level with the cave floor. The game map leaves it out. It is a dead end, closed by rock: no passage, no label, no water.",
+   "applies_to": {
+    "box": [
+     986,
+     986,
      1012,
-     1016
+     1002
     ]
    },
    "for": [
@@ -132,6 +168,21 @@
    },
    "outputs": {
     "drawing.svg": "069173e59231aed7e638ac2cf276fe930fbc65f8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "490bbcdded62c153474e4d6ef05ec4a56d894819",
+    "features.geojson": "d776a9ccc6b771e5d9da69b8e19aaaed4b844e45",
+    "frame.json": "344e4934117f1579a204a5fda9f34932820c0dfa",
+    "trim.json": "958a925d8044dbae86fc1c73df2b01fab8c874e4",
+    "walkable.geojson": "b5b18f1d7ab01912e63b031c490971e4b545c0b4"
+   },
+   "outputs": {
+    "drawing.svg": "8837a00430ce6bc06fb009591ae68cca27ba1538"
    }
   }
  ]

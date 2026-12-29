@@ -1,6 +1,9 @@
-# Everbloom Hollow, map 86/6, round r0
+# Everbloom Hollow, map 86/6, round r1
 
-There was no feedback and there were no findings.
+There was no feedback.
+
+## Findings
+- F001, fixed: the northeast side hole is now a closed bay with floor. Its ground is level with the cave, and rock closes its far end.
 
 ## Drawn
 - One cave: natural floor and natural walls, from the six traced lines, simplified to whole px and few points.
@@ -9,9 +12,9 @@ There was no feedback and there were no findings.
 ## Moved or left out on purpose
 - The floor goes through the gap in the walkable data near (984, 1005), and the traced lines round that gap are gone.
 - The wall runs along the outside of the boulder near (980, 1044).
-- The two side holes near (1000, 992) and (964, 1008) are not drawn, as on the game map.
-- Short drops of 1.1 to 1.2 yalm at rocks inside the cave have no line.
+- The west side hole near (964, 1008) is not drawn: it lies above a step of about 3 to 4 yalm, and the game map leaves it out.
+- Short drops of 1.0 to 1.7 yalm at rocks and along the walls have no line.
 
 ## Unsure
-- The northeast side hole opens at floor level. The data flags its ground as water, so it does not say whether people can step in. If they can, it should be a small bay.
+- The data flags the ground of the northeast bay as water and has no walkable floor there. That people can step in is judged from the heights and the pictures.
 - The southwest way opens into a hall of 86/8 soon after the cut. The drawing keeps it as wide as the passage.
