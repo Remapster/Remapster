@@ -1,0 +1,61 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/15",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:47Z",
+   "reviewed": {
+    "decor.svg": "36d9f4d1007492d44f9240e70c3ba5a615c54e93",
+    "drawing.svg": "c5ece43c023e898fed11231d146a359787da7f60",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e11ed4e9aff681b95c64f3b464595c6348d2dc13"
+   },
+   "coverage": {
+    "H-7": "the tunnel follows the floor of the data; the passage to the north-east is open, dashed and fades out in the direction of the tunnel beyond",
+    "G-8": "the cave has the shape of the data and the pond stands where the game map tints green, closed all round; the narrow strip of floor south of it is in the data. The two drops with no line are fine: (867, 985) is the ledge high in the rock that is left out with reason, (893, 1033) is a boulder",
+    "H-8": "both junctions are open, the walls join and follow the texture; the roof timbers are rightly left out",
+    "I-8": "the passage to the east is open and bends north as the tunnel beyond does",
+    "H-9": "the long tunnel and its lower junction fit the data, no wall crosses the way",
+    "I-9": "the arm bends north to its passage as in the data; the last dash of the passage's east side turns in at the end, see the finding on H-10",
+    "H-10": "the ramp down to the south fits the data and is rightly without stairs; its one step of tone follows the height. The last dash of the passage's east side turns in across the open end"
+   },
+   "summary": "The tunnels, the cave and its pond have the shape of the data and the composition of the game map. Every way is open, and the four passages run on in the direction of the zone's own tunnels. Only a blemish is left: at two passages the last dash of one side turns in across the open end."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-10/d3",
+   "box": [
+    1069,
+    1300,
+    1076,
+    1309
+   ],
+   "ids": [
+    "floor-5",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The last dash of a passage's side turns in across the open end",
+   "text": "At the end of the south passage (floor-5) the east side does not stop at the corner of the floor at (1074, 1304): its last dash turns there and runs about 3 px back along the end edge, so it shows as a small hook at zoom 4. The side line should stop at the corner and fade out straight on, as the west side does, so that the end stays open (E-02). Also in: I-9, on floor-4, where the east side turns in at (1135, 1129) by about 1 px and is hardly seen.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
