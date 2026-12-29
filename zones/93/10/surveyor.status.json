@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (mine 0.996; all floor 0.996); marked not floor, in none of these shares: 72.1 m.u.² of reached floor: mine.ops[1] 10.5 (folds high in the rock wall of the west cave and its tunnel; the floor there is at -0.7 to 0.5); mine.ops[2] 16.9 (folds high in the rock walls and beams of the southwest tunnels; the floor there is at -0.5 to 0.5); mine.ops[3] 26.4 (folds high in the rock walls and beams of the southeast tunnels; the floor there is at -0.5 to 0.5); mine.ops[4] 2.6 (folds high in the rock wall of the east tunnel; the floor there is at -0.5 to 0); mine.ops[5] 4.5 (beams, drum and bucket of the two hoists; their decks at -1 stay floor); mine.ops[6] 11.2 (top of the small wooden stand and roof of the open shed); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+    "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+    "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, mine, shows the whole map: a cavern, a round cave in the west and tunnels, all natural rock, under a rock ceiling that is cut away. No floor people use lies over other floor. The level 1 and 2 pieces listed in the brief are folds high in the tunnel walls, the frame of a hoist, the top of a wooden stand and the roof of a shed: draw no bridge and no upper level for them. The traced lines carry the class for built walls; the walls are rock, so judge them as natural.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-objects",
+   "text": "The game map draws only the outline of the cavern and tunnels, and no shape it draws was removed. Taken away besides the ceiling: the pit props and planks in the tunnels, a small wooden stand near (271, 246) and an open shed near (257, 261), both with cavern floor under them, and the frames of the two hoists. All positions are in map units.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hoists",
+   "text": "The two dark planked rectangles in the cavern, near (270, 238) and (263, 256) in map units, are the low decks of two hoists. They lie under 1 yalm above the ground and are plain floor. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     258,
+     236,
+     276,
+     259
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The three white holes in the cavern, near (260.5, 236.3), (268.3, 251.5) and (267.6, 259.6) in map units, are rock pillars from floor to ceiling, about 5 yalm wide. People walk round them. The game map does not draw them, and the default wall lines leave them out as too small.",
+   "applies_to": {
+    "box": [
+     259,
+     235,
+     270,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rubble-heap",
+   "text": "The dark round patch near (254, 247) in map units is a heap of rubble, up to about 5 yalm over the cavern floor. The only floor still hidden there is the ground inside the heap.",
+   "applies_to": {
+    "box": [
+     250.5,
+     243.5,
+     258.5,
+     250.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "northwest-stub",
+   "text": "The northwest tunnel ends at a pile of rock at (240, 232) in map units, where the brief has the passage _klc to 93/9. The trim cuts the upper part of the pile, so it looks ragged there. The game map draws this end closed.",
+   "applies_to": {
+    "box": [
+     238.5,
+     229.5,
+     246,
+     234.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The straight ends at (288, 248), (232, 272), (256, 280), (296, 288) and (312, 272) in map units are where the data was cut at passages, not walls. The game map draws only the one at (288, 248) open. The two ends of the southwest branch, at (239, 296) and (232, 303), are closed by rock; that branch climbs from about 0 to 2.4 yalm between v 289 and 293.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-banks",
+   "text": "The grey bands along the inside of the cavern wall are banks and terraces, mostly 1 to 2 yalm high. They have no wall line in the preview; a lower waist_yalm broke the outline into more pieces and was not kept.",
+   "applies_to": {
+    "box": [
+     246,
+     229,
+     283,
+     267
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+    "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+    "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+   },
+   "outputs": {
+    "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3"
+   }
+  }
+ ]
+}
