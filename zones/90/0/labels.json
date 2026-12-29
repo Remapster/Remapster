@@ -103,32 +103,122 @@
     {
       "anchor": {
         "map": [
-          1406.5,
-          729.5
+          826,
+          1451
         ]
       },
-      "id": "building.outpost",
+      "arrow": {
+        "angle": 90.0,
+        "gap": 28,
+        "length": 112
+      },
+      "id": "exit.zone_line:z2i0",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          156
+        ],
+        "text": "Grauberg [S]",
+        "valign": "top",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 89
+      },
+      "note": "exits: Grauberg [S] (rid:z2i0>z2h3); not on the game map; anchor moved 25 px west, so that the arrow starts under the end of the drawn road",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1095,
+          1483
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 24,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2i2",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          124
+        ],
+        "text": "Grauberg [S]",
+        "valign": "top",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 89
+      },
+      "note": "exits: Grauberg [S] (rid:z2i2>z2h5); not on the game map; anchor moved 26 px east, so that the arrow starts under the end of the drawn road",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1465,
+          498.36
+        ]
+      },
+      "arrow": {
+        "angle": 0.0,
+        "gap": 44,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2i6",
       "label": {
         "align": "left",
         "offset": [
-          165,
-          -106
+          171,
+          0
         ],
-        "text": "Outpost",
-        "valign": "middle"
+        "text": "Rolanberry Fields [S]",
+        "valign": "middle",
+        "wrap": 320
       },
-      "leader": {
-        "points": [
-          [
-            113.5,
-            -99.5
-          ]
+      "link": {
+        "zone": 91
+      },
+      "note": "exits: Rolanberry Fields [S] (rid:z2i6>z2j1); gamemap: starts where the printed Rolanberry Fields starts, x 1636; lower, between two grid lines",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1490,
+          1358.28
+        ]
+      },
+      "arrow": {
+        "angle": 0.0,
+        "gap": 44,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2i4",
+      "label": {
+        "align": "left",
+        "offset": [
+          146,
+          10
         ],
-        "shape": "elbow",
-        "start": "dot"
+        "text": "Beadeaux [S]",
+        "valign": "middle",
+        "wrap": 320
       },
-      "note": "gamemap: printed at (1647, 614); 9 px lower, so that the leader passes between two mounds",
-      "type": "building"
+      "link": {
+        "zone": 92
+      },
+      "note": "exits: Beadeaux [S] (rid:z2i4>z2k1); not on the game map; 10 px under its arrow, clear of the grid line y 1344",
+      "style": "label.exit",
+      "type": "exit"
     }
   ],
   "units": "px"

@@ -1,6 +1,6 @@
 alternate 90/0 of 109/0, layout 1
 drawing.svg   from 5447568196027975d2f6d3c88c25e9eeb2bfd017 gives 0f868092cae8a200134658821672497e40d8c66c
-decor.svg     from b77b199920c769ccf08589e8b0f758a2dc5a4ed6 gives 23b3dcc6c90f4e0d934ab665a5ee6c85795a2ed2
+decor.svg     from b77b199920c769ccf08589e8b0f758a2dc5a4ed6 gives fb203e233c6190284653357c050d536a86865f2a
 labels.json   from aa02dcbb3c1dcf757b54d9a35395c8edcd8a226b
 --- 109/0/drawing.svg
 +++ 90/0/drawing.svg
@@ -771,6 +771,142 @@ labels.json   from aa02dcbb3c1dcf757b54d9a35395c8edcd8a226b
 -L1405,738
 -L1398,730
 +<path id="wall-11" data-layer="walls" class="rm-s-wall_built" d="
++M1378,738
++L1384,738
++L1388,742
++L1388,748
++L1384,752
++L1378,752
++L1374,748
++L1374,742
+ Z
+ "/>
+ </g>
+--- 109/0/decor.svg
++++ 90/0/decor.svg
+@@ -447,6 +447,51 @@ <path id="road.southwest" data-layer="decorations" class="rm-f-road" d="
+ L795,1283
+ Z
+ "/>
++<path id="road.north-round" data-layer="decorations" class="rm-f-road" d="
++M1078,553
++L1076,541
++L1078,536
++L1082,533
++L1090,532
++L1096,534
++L1099,539
++L1100,552
++L1103,564
++L1100,574
++L1101,584
++L1102,587
++L1107,593
++L1115,596
++L1128,595
++L1136,593
++L1138,591
++L1139,588
++L1137,586
++L1134,585
++L1126,587
++L1116,588
++L1112,587
++L1109,582
++L1108,574
++L1111,563
++L1108,551
++L1107,537
++L1106,534
++L1100,527
++L1091,524
++L1080,525
++L1077,526
++L1071,531
++L1070,533
++L1068,542
++L1070,553
++L1069,561
++L1070,563
++L1073,565
++L1075,564
++L1077,561
++Z
++"/>
+ <path id="water.hoaxmarsh" data-layer="water" class="rm-f-pond" d="
+ M683,627
+ L675,621
+@@ -769,13 +814,76 @@ <path id="water.outpost-pool-edge" data-layer="decorations" class="rm-s-water_ed
+ Q1365,786 1365,785.5
+ L1365,785
+ "/>
++<path id="gate.rolanberry" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
++M1408,542
++L1422,542
++L1422,548
++L1408,548
++Z
++M1428,542
++L1442,542
++L1442,548
++L1428,548
++Z
++"/>
++<path id="gate.grauberg-west" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
++M836,1401
++L846,1401
++L846,1409
++L836,1409
++Z
++M852,1401
++L862,1401
++L862,1409
++L852,1409
++Z
++"/>
++<path id="gate.grauberg-east" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
++M1059,1430
++L1069,1430
++L1069,1438
++L1059,1438
++Z
++M1075,1430
++L1085,1430
++L1085,1438
++L1075,1438
++Z
++"/>
++<path id="gate.beadeaux" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
++M1443,1337
++L1453,1337
++L1453,1345
++L1443,1345
++Z
++M1459,1337
++L1469,1337
++L1469,1345
++L1459,1345
++Z
++"/>
++<path id="hut.hoaxmarsh-way" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
++M709,703
++L709,694
++L712,690
++L719,690
++L722,694
++L722,703
++Z
++"/>
++<circle id="boulder.north-way-1" data-layer="decorations" class="rm-f-rock rm-s-decoration" cx="998" cy="654.5" r="3"/>
++<circle id="boulder.north-way-2" data-layer="decorations" class="rm-f-rock rm-s-decoration" cx="999" cy="660.5" r="3"/>
+ </g>
+ <g id="outpost" data-name="Outpost">
+-<path id="outpost.house" data-layer="landmarks" class="rm-f-paper" d="
+-M1408,721
+-L1415,729
+-L1405,738
+-L1398,730
++<path id="outpost.tower" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
 +M1378,738
 +L1384,738
 +L1388,742
