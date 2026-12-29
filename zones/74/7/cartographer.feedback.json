@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "south-part-unreached",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Nobody gets down to the south part of the great hall, so it is not floor and its lines are pale (F-03, but without the floor, as on 30/2). Take out floor-8 and put data-unreached=\"1\" on wall-tc656e, wall-t0442f and wall-1. The outlines stay where they are. The round place with its ramp, which people do reach, stays as it is: floor-9, floor-10, ledge-2 and wall-2. ledge-tff724 and ledge-1 stay dark walls, since people stand at them. Correct the handoffs hall-drop, south-part and machine too. Change nothing else on the map in this correction of 2026-12-29.",
+   "why": "tried in the game client on 2026-12-29 by the tester of remy, at the request of Akaden, who said yes to this correction. The client's own collision stopped the tester. The raised kerb on the edge stops people: 0 of 6 lines went down to the south part, and nobody gets up either.",
+   "applies_to": {
+    "box": [
+     240.0,
+     262.0,
+     272.0,
+     279.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
