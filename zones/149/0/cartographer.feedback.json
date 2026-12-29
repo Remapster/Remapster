@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "abbey-trench-pit",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "H-8 and H-9: the space between the two lines round the abbey hilltop is an open trench, but it is drawn as floor, so it looks like a path. Take out its three pieces of floor (floor-29, floor-30 and floor-31). Draw each piece as one closed wall line, rm-s-wall with data-pit=\"1\", with the same points as that piece of floor has now, in place of the two ledges on its sides, so that no line is there twice: (1) north and east, from (1030, 1027) by (1050, 1012) and (1080, 1042) to (1073, 1058) and back along the hilltop; (2) west, from (1020, 1040) by (1012, 1052) to (1017, 1063) and back; (3) south, from (1026, 1086) by (1046, 1107) and (1088, 1083) to (1082, 1078) and back along the hilltop. The single ledge between the three pieces, the lift and the cave mouth stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: an open pit that nobody can walk on is filled brown (W-12), and where the data has no floor, none is drawn (F-04). The bottom of the trench is about 3 yalm below the ground round the hill and 7 below the hilltop, and invisible walls on both sides keep people out.",
+   "applies_to": {
+    "box": [
+     251.5,
+     251.5,
+     273.5,
+     278.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
