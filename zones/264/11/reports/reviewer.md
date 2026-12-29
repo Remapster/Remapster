@@ -1,18 +1,20 @@
-# Review r0 of 264/11, Yorcia Weald [U]
+# Review r1 of 264/11, Yorcia Weald [U]
 
-All 14 cells were looked at. The ways, basins and both passages match the data. There are two findings.
+All 9 cells of this review were looked at. Only I-8 had changed.
 
-- **Decorator, medium:** the two root legs of the great tree in I-8 are in the right place but read as a scribble across the way.
-- **Data, medium:** somebody has to check in the game whether people can walk up onto the grassy bank tops.
+- **F001 is fixed.** The root legs of the great tree read as roots, and the way between them is clearly open.
+- **F002 stays open, for the editors.** Somebody has to check in the game whether people can walk up onto the grassy bank tops.
+- There are no new findings.
 
 ## Unsure of
 
-- **Bank tops.** The data has them as walkable, and the ramp at about 960,1108 climbs from 0.2 to 9.0 yalm with no step over 1 yalm. The game map draws trees and hills there. I could not settle it from the files.
+- **Bank tops (F002).** The data has them as walkable, and the ramp at about 960,1108 climbs from 0.2 to 9.0 yalm with no step over 1 yalm. The game map draws trees and hills there. The files cannot settle it. If people can walk up, floor and walls change in many cells.
 - **The three rocks** on the small banks (rock.central, rock.east, rock.south). The game map is too coarse to tell what it draws there. I let them stand.
-- **The game map does not line up with the data**, so the outer edge of the wood was judged by its general shape only.
+- **The outer edge of the wood.** The game map does not line up with the data, so this was judged by its general shape only.
 
 ## What the checks flagged, and why it is no finding
 
-- `doors` says a wall runs through door _peg. The door's box is wider than the way; the two lines are the sides of the way, and it is open.
-- `reach` lists three ways at about 8 yalm at the data's edge. They are bank tops, and hang on the question above.
-- `drops` lists 494 places beside floor. I read the tallest ones, not all. Those I placed are on the bank tops, or at small posts and trunks that get no line.
+- `decor-check` lists the fills of both root legs on the walls. They reach under the wall's edge on purpose, so that no floor shows between, and nothing shows on the far side.
+- `doors` lists door _peg. The door's box is wider than the way; the two lines are the sides of the way, and it is open.
+- `reach` lists three ways at about 8 yalm at the data's edge. They are bank tops, and hang on F002.
+- `drops` lists 494 places beside floor, as in r0; the drawing has not changed since. I read the tallest ones, not all.

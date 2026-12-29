@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -47,8 +47,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "8a528055005ed467df97509f6905764b64378acf",
+      "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "afd2580598380143504ad200011337204dcc0410"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "H-9/a2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "To check in the game: can people walk up onto the grassy bank tops?"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+      "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+      "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+     },
+     "cartographer": {
+      "edges.geojson": "46c5b809926d2537ed4254ea003a241a1a148762",
+      "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+      "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+      "trim.json": "926e5b8da754263141d8e7e07dd581059637bde7",
+      "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+     },
+     "decorator": {
+      "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+      "edges.geojson": "46c5b809926d2537ed4254ea003a241a1a148762",
+      "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+      "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+      "trim.json": "926e5b8da754263141d8e7e07dd581059637bde7",
+      "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -61,6 +111,16 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
