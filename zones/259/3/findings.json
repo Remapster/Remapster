@@ -57,6 +57,27 @@
     "I-8": "unchanged east end of the great hall, open to the walkway; clean"
    },
    "summary": "The north chamber, its corridor and stairs are now drawn with the canal round them, at the edges of the game map. With them the map shows everything the game map draws, and the six gates to other maps stay open. All three open findings are fixed and nothing new was found."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-29T04:39Z",
+   "reviewed": {
+    "decor.svg": "f4df7416080edb304592a334be9d1661dc043d8f",
+    "drawing.svg": "f06fe50afee31bc3e2f5bd2846e9915d62ac1c21",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a0c4e1feed211a3e7d2c5832bb6c8abce3f73070"
+   },
+   "coverage": {
+    "F-7": "north chamber with the canal round it, open to the walk and to the corridor; splitting the wall left no gap",
+    "G-7": "corridor open to the east past its six stair lines, both side walls straight and unbroken; clean",
+    "F-8": "unchanged junction with the way north, canal joined through the neck; clean",
+    "G-8": "unchanged west end of the great hall, open to the walkway; clean",
+    "H-7": "the corridor's floor and both walls run on without a seam and fade out by about x 994; clean",
+    "H-8": "unchanged middle of the great hall, clear of the corridor's end; clean",
+    "I-8": "unchanged east end of the great hall, open to the walkway; clean"
+   },
+   "summary": "The corridor of the north chamber is now open past its stairs and fades out to the east. The rest of the map is as it was approved. The open finding is fixed and nothing new was found."
   }
  ],
  "findings": [
@@ -244,6 +265,13 @@
       "wall-56",
       "floor-57"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No wall stands behind the stairs any more. The corridor is open at x 960 between wall-55 and wall-56, and floor-57 carries its floor and walls on without a seam until they fade out by about x 994."
     }
    ],
    "role": "cartographer",
@@ -262,7 +290,7 @@
    "category": "correctness",
    "title": "The stairs of the north chamber end at a wall",
    "text": "wall-55 closes the new corridor at x 960, right behind the stairs. Maps 2, 5 and 15 have the same corridor with the same stairs, and all three leave the end open and fading out. In mg view the stairs climb on past the edge here too. My earlier finding gave x 960 as the end of the corridor and did not say that it is open; the game map draws all four closed. Right: open the end between y 887 and 905 and let a short piece of floor run on in context, as map 5 now does (E-01, Z-01).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
