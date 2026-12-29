@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e0969cd93b2343b87030a6d9eb1e37cfa6f71b8a",
+    "features.geojson": "1ece9b4515347fe8bd01079df13ef0d773620c6f",
+    "frame.json": "488b986eb7cc371ea045a556bb98cf56543fc6fe",
+    "trim.json": "146fdb7b3e71b11439192eb0f384eac952d9a592",
+    "walkable.geojson": "db3c8c5ee6194e500b3d17a5b3b26e048fabd42c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "This map has no zone exit and no passage in the data: people come and go by the teleporters in the north and south middle chambers. So the outline is closed all round, and the island that svgq reach reports is the whole map.",
+   "applies_to": {
+    "box": [
+     730,
+     890,
+     1190,
+     1285
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "The game map draws every joint between chamber and corridor as wide as the corridor. In the data each is a doorway about 6 px wide, so the drawing has a wall with a gap there (dungeon R-06). The wall is a single line: the two sides are only about 5 px apart, too close for two. The gap in the corridor at (896, 992) and at (1024, 1184) is the door _22a and _229; the straight corridors have the same gap at (864, 1088) and (1056, 1088).",
+   "applies_to": {
+    "box": [
+     730,
+     890,
+     1190,
+     1285
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-chambers-closed",
+   "text": "The three middle chambers are not joined to each other: a wall with a pillar stands at (960, 1056) and (960, 1120), seen in 3D at the first one, and the game map has walls there too. The narrow strip of paper between their walls is meant.",
+   "applies_to": {
+    "box": [
+     931,
+     1050,
+     989,
+     1126
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs",
+   "text": "Two flights go down to the middle chamber, from 4 yalm to 0: in the west straight corridor at about x 884 to 912, down to the east, and in the east one at about x 1012 to 1040, down to the west. Both are plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     880,
+     1076,
+     1044,
+     1100
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose, as on the game map: the feet of the round pillars, also the one in the middle of the west and of the east chamber (traced lines wall-te0252 and wall-t6eceb, under 9 square yalm), the pedestals round the teleporters, and the short stubs of floor in outer walls with nothing behind them. The blue-green discs are the tops of low platforms, not water.",
+   "applies_to": {
+    "box": [
+     730,
+     890,
+     1190,
+     1285
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e0969cd93b2343b87030a6d9eb1e37cfa6f71b8a",
+    "features.geojson": "1ece9b4515347fe8bd01079df13ef0d773620c6f",
+    "frame.json": "488b986eb7cc371ea045a556bb98cf56543fc6fe",
+    "trim.json": "146fdb7b3e71b11439192eb0f384eac952d9a592",
+    "walkable.geojson": "db3c8c5ee6194e500b3d17a5b3b26e048fabd42c"
+   },
+   "outputs": {
+    "drawing.svg": "d15ffe50961f7e38ca9c6986b44b56dcba753142"
+   }
+  }
+ ]
+}
