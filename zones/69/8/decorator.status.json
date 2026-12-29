@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6560d660749ef233cbafe5ab843c97db9d04bc1a",
+    "edges.geojson": "df6478b55755a16104dd9614ff700564bf6c3cf6",
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name inside the map, the brief lists no exit to another zone, and passages to 69/5 and 69/9 get no label (E-04). No water, building or landmark is drawn on the game map either.",
+   "applies_to": {
+    "box": [
+     812,
+     780,
+     1384,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-steps",
+   "text": "The game map does not draw the steps in the nine tunnel bends. The texture shows rock treads across the climb there, and the height map rises over them, so they are drawn as stairs (F-08). They are natural rock, evenly spaced and fanned, not traced tread by tread.",
+   "applies_to": {
+    "box": [
+     850,
+     785,
+     1130,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "banks",
+   "text": "Four short steep banks cross the floor with no line drawn: middle hall at v 998 (about 25 to 27 yalm), east hall at v 1050 (about -1 to -4 yalm), north ring at u 1001 (about 27.5 to 30 yalm) and the way to 69/9 at u 1321 (about 0 to 2 yalm). The walkable floor runs across all of them as one piece, so they are taken as slopes: no stairs and no one-way arrow. Please check whether any should be a ledge; if one is, it needs an arrow from the decorator.",
+   "applies_to": {
+    "box": [
+     1000,
+     990,
+     1054,
+     1004
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "frozen-waterfall",
+   "text": "A big frozen waterfall stands at the west end of the west hall. The game map does not draw it, so it is left out (M-03). It could be added as a landmark if the editors want it.",
+   "applies_to": {
+    "box": [
+     812,
+     1000,
+     856,
+     1044
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6560d660749ef233cbafe5ab843c97db9d04bc1a",
+    "edges.geojson": "df6478b55755a16104dd9614ff700564bf6c3cf6",
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   },
+   "outputs": {
+    "decor.svg": "d386a05fe9e8c58bf2aa640f37a31282bccc79b1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
