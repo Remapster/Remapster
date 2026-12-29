@@ -109,9 +109,10 @@ def covered(polys, cf, corner, shape):
         return [*map(tuple, np.stack([(x - cf.x0) / cf.cs - corner[0] - .5, (n - cf.n0) / cf.cs - corner[1] - .5], axis=1))]
     im = Image.new('1', shape[::-1])
     d = ImageDraw.Draw(im)
-    for rings, fill in (([p.exterior for p in polys], 1), ([q for p in polys for q in p.interiors], 0)):
-        for ring in rings:
-            d.polygon(cells(ring), fill=fill)
+    for p in sorted(polys, key=lambda p: -p.envelope.area):       # an island in a hole of another one comes after it
+        d.polygon(cells(p.exterior), fill=1)
+        for q in p.interiors:
+            d.polygon(cells(q), fill=0)
     return np.asarray(im)
 
 
@@ -200,7 +201,10 @@ def advice(stage, bundle, client=None):
     from . import ways
     t0, name = time.time(), FILE if stage == 'barriers' else ways.FILE
     try:
-        return build(bundle) if stage == 'barriers' else ways.build(bundle, client)
+        if stage == 'barriers':
+            return build(bundle)
+        from tools.gatherers.dat import Client
+        return ways.build(bundle, client or Client())
     except Exception as e:
         bundle.log(f'{stage}-failed', t0, error=f'{type(e).__name__}:{e}'.replace(' ', '_')[:200])
         if bundle.exists('geometry', name):       # of an older floor

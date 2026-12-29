@@ -99,9 +99,11 @@ def _changes(was, now):
 
 def _ids_apart(n, b, was, mine, now):
     """(the original's version `b` with a free id for each new piece that the alternate has another new one by, {the new id: the old}).
-    Only where the two lie apart: near each other they are likely one wall, drawn twice, and somebody has to decide."""
+    Only where the two lie apart: near each other they are likely one wall, drawn twice, and somebody has to decide. Where the
+    alternate has the piece already, from an update that was stopped, it is that one."""
     out, taken = {}, {*was[1], *mine[1], *now[1], *was[0], *mine[0], *now[0]}
-    if isinstance(b, str):
+    drawn = isinstance(b, str)
+    if drawn:
         taken |= {i for x in (was, mine, now) for t in x[1].values() for i in re.findall(r' id="([^"]*)"', t[0][0])}
     else:
         b = [dict(x) for x in b]
@@ -110,20 +112,27 @@ def _ids_apart(n, b, was, mine, now):
         if i in was[1] or not x or x[0] == y[0]:
             continue
         p, q = (shapely.union_all(v[2]) if v[2] else shapely.Point() for v in (x, y))
-        if p.is_empty or q.is_empty or p.distance(q) <= NEAR:
+        words = lambda v: (v[0].get('label') or {}).get('text')
+        if p.is_empty or q.is_empty or p.distance(q) <= NEAR or not drawn and words(x) == words(y):       # one name at two places
             continue
-        if isinstance(b, str):
-            if not (got := merge.renamed(b, i, taken)):
+        new = next((j for j in mine[1] if j not in was[1] and _as(y, i, j) == mine[1][j][0]), None) or merge.free_id(i, taken)
+        if drawn:
+            if not (got := merge.renamed(b, i, new)):
                 continue
-            b, new = got
+            b = got
         else:
-            if (x[0].get('label') or {}).get('text') == (y[0].get('label') or {}).get('text'):
-                continue                              # one name at two places
-            new = merge.free_id(i, taken)
             next(z for z in b if z['id'] == i)['id'] = new
         taken.add(new)
         out[new] = i
     return b, out
+
+
+def _as(piece, i, j):
+    """What `piece` (of `_drawn` or `_named`) with the id i is under the id j."""
+    if isinstance(piece[0], dict):
+        return {**piece[0], 'id': j}
+    (text, group), *_ = piece
+    return text.replace(f' id="{i}"', f' id="{j}"', 1), group
 
 
 def _exits(old, labels, new):
@@ -197,7 +206,12 @@ def plan(bundle, patch, files, labels):
             why.setdefault(i, w)
         for i, (what, _, where) in change.items():
             if i in why or what != 'moved' and (TOKENS.sub('', x) if isinstance(x := has.get(i), str) else x) != wanted.get(i):
-                dropped.append(_dropped(n, i, what, where, why.get(i, 'the alternate has another one')))
+                copy = i in a[1] and next((j for j in c[1] if j not in a[1] and _as(a[1][i], i, j) == c[1][j][0]), None)
+                dropped.append(_dropped(n, i, what, where, why.get(i, 'the alternate has another one') + (f' (the original\'s old one is `{copy}` here)' if copy else '')))
+        for i in why:                             # by its group, or its place in the order
+            if i not in change:
+                some = [v for x in (b, c) for j, v in x[1].items() if i in (j, v[0][1] if n in AL.FILES else None)]
+                dropped.append(_dropped(n, i, 'changed', shapely.union_all([g for v in some for g in v[2]]) if some else shapely.Point(), why[i]))
         theirs.update({(n, i): x for i, x in change.items()})
         own.update({(n, i): x for i, x in _changes(a, c).items()})
         same |= {(n, i) for i in {**a[1], **b[1]} if b[1].get(i, [None])[0] == c[1].get(i, [None])[0]}
@@ -245,9 +259,7 @@ def text(doc):
         out.append(f'  {k}. {p["what"]} `{p["id"]}` ({p["kind"] or p["file"]}){", " + p["cell"] if p["cell"] else ""}: {SAID[p["goes"]]}'
                    + (f' under this new id, since the alternate has another `{p["was"]}`' if p.get('was') else '')
                    + (f', beside `{p["beside"]}`' if p['goes'] == 'look' and p.get('beside') not in (None, p['id']) else ''))
-    said = {(d['file'], d['id']) for d in doc['dropped']}
-    rest = [f'  - `{d["id"]}` ({d["file"]}): {d["why"]}' for d in doc['decide'] if (d['file'], d['id']) not in said]
-    return out + dropped_lines(doc['dropped']) + (['  To look at, by its group or order:', *rest] if rest else [])
+    return out + dropped_lines(doc['dropped'])
 
 
 def dropped_lines(dropped):
@@ -257,8 +269,35 @@ def dropped_lines(dropped):
         for d in dropped]
 
 
+def _by_hand(doc, merged, put):
+    """The labels of the original's change that byhand.keep took out of the `merged` ones, as `dropped` lists them."""
+    stands, said = {x['id']: byhand.unmarked([x])[0] for x in put}, {(d['file'], d['id']) for d in doc['dropped']}
+    what = {p['id']: p['what'] for p in doc['pieces'] if p['file'] == 'labels.json'}
+    out = []
+    for x in merged:
+        i, at = x['id'], (x.get('anchor') or {}).get('map')
+        if i in what and ('labels.json', i) not in said and stands.get(i) != byhand.unmarked([x])[0]:
+            out.append(_dropped('labels.json', i, what[i], shapely.Point(at) if at else shapely.Point(),
+                                'an editor placed this label here' if i in stands else 'an editor removed this label here'))
+    return out
+
+
+def _keep(bundle, said):
+    """The list of an update as a file of the run folder; its path. What the update before it left out stands in it too when no brief
+    was made since, as no role has read that."""
+    old, brief = last_dropped(bundle), bundle.path('brief.md')
+    path = os.path.join(bundle.root, f'update-{time.strftime("%Y%m%d-%H%M%S")}.md')
+    if old and (not os.path.exists(brief) or os.path.getmtime(old[2]) > os.path.getmtime(brief)):
+        ids = {x.strip().split(': ')[0] for x in said}
+        rows = ['  ' + x for x in old[1] if x.split(': ')[0] not in ids]
+        first = next((k for k, x in enumerate(said) if x.startswith(DROPPED)), None)
+        said = said + [f'{DROPPED}, by the update before:'] * (first is None and bool(rows)) + rows if first is None else said[:first + 1] + rows + said[first + 1:]
+    atomic_write(path, '\n'.join(said) + '\n')
+    return path
+
+
 def last_dropped(bundle):
-    """(when the last update was, its lines of what was not carried over), for the brief; None when it dropped nothing."""
+    """(when the last update was, its lines of what was not carried over, its file), for the brief; None when it dropped nothing."""
     kept = sorted(f for f in os.listdir(bundle.root) if re.match(r'update-.*\.md$', f)) if os.path.isdir(bundle.root) else []
     if not kept:
         return None
@@ -268,7 +307,7 @@ def last_dropped(bundle):
     if first is None:
         return None
     last = next((k for k in range(first + 1, len(rows)) if not rows[k].startswith('  - `')), len(rows))
-    return re.sub(r'update-(\d{4})(\d\d)(\d\d).*', r'\1-\2-\3', kept[-1]), [x.strip() for x in rows[first + 1:last]]
+    return re.sub(r'update-(\d{4})(\d\d)(\d\d).*', r'\1-\2-\3', kept[-1]), [x.strip() for x in rows[first + 1:last]], os.path.join(bundle.root, kept[-1])
 
 
 def pictures(bundle, doc, files, merged):
@@ -326,17 +365,20 @@ def update(bundle):
             raise SystemExit(f'{bundle.map}: the change of {patch[0]} cannot be merged: {e}. Nothing was changed') from None
         if not got:
             names = _only_exits(bundle, patch, labels['labels'])
-            return out + dropped_lines(names) + [f'{bundle.map}: nothing {"else " if names else ""}in {patch[0]} has changed since'
+            if (rows := dropped_lines(names)) and [x.strip() for x in rows[1:]] != (last_dropped(bundle) or (0, 0))[1]:
+                _keep(bundle, rows)
+            return out + rows + [f'{bundle.map}: nothing {"else " if names else ""}in {patch[0]} has changed since'
                           + (f'. The list of the last update is in {os.path.join(bundle.root, kept[-1])}' if kept else '')]
         doc, merged, new = got
-        new, back = byhand.keep(labels, {**labels, 'labels': new})
-        new = new['labels']
+        put, back = byhand.keep(labels, {**labels, 'labels': new})
+        doc['dropped'] += (gone := _by_hand(doc, new, put['labels']))
+        back = [x for x in back if x.split('`')[1] not in {d['id'] for d in gone}]
+        new = put['labels']
         now = AL._text(bundle, patch[0], doc['to'], merged)
         for n in AL.FILES:
             AL._build(bundle, AL.parse(now.encode('utf-8')), n)         # it gives the files, or nothing is written
         said = text(doc) + [f'  - {x}' for x in back]
-        kept = os.path.join(bundle.root, f'update-{time.strftime("%Y%m%d-%H%M%S")}.md')
-        atomic_write(kept, '\n'.join(said) + '\n')
+        kept = _keep(bundle, said)
         if new != labels['labels']:                                      # first: stopped after it, the same command goes on
             AL._put(path('labels.json'), json_text({**labels, 'labels': new}), names)
         for n in AL.FILES:

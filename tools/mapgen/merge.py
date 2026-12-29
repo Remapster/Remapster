@@ -199,16 +199,19 @@ def svg(a, c, b):
     return text, list(dict.fromkeys(told))
 
 
-def renamed(text, old, taken):
-    """(the SVG `text` with a free id for its piece `old`, that id). None where another piece names the old one, as a clip does."""
+def renamed(text, old, new):
+    """The SVG `text` with the id `new` for its piece `old`. None where another piece names the old one, as a clip does."""
     row = f' id="{old}"'
     if text.count(row) != 1 or re.search(rf'[("\']#{re.escape(old)}[)"\']', text):
         return None
-    new = free_id(old, taken)
-    return text.replace(row, f' id="{new}"'), new
+    return text.replace(row, f' id="{new}"')
 
 
 def free_id(old, taken):
+    """An id like `old` that nothing has: the next number of its kind for a wall, ledge or floor (`wall-t3f9a` too), as compose takes no
+    other name for these, else `old` with a number."""
+    if m := re.match(r'(wall|ledge|floor)-', old):
+        return f'{m[1]}-{max((int(n[1]) for i in taken if (n := re.match(rf"{m[1]}-(\d+)(?:\.\d+)*$", i))), default=0) + 1}'
     return next(x for n in itertools.count(2) if (x := f'{old}-{n}') not in taken)
 
 

@@ -793,7 +793,7 @@ def text(bundle, repo='.'):
 def not_carried_over(bundle):
     """What the last `mg patch --update` of an alternate left out of its original's change (SPEC 46)."""
     from . import late
-    day, rows = late.last_dropped(bundle) or ('', [])
+    day, rows, _ = late.last_dropped(bundle) or ('', [], '')
     return ['', '## Not carried over from the original', '', f'The original changed, and this map took the change over on {day}, but not these. Look at each place '
             'in your part of the map, and bring over what belongs here too. Some may be done already.', '', *rows] if rows else []
 

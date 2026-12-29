@@ -59,11 +59,21 @@ class BarrierTests(Ground):
             self.assertIn('barriers-failed', fh.read())
 
     def test_made_again_with_the_floor(self):
-        with mock.patch('tools.mapgen.walkable.build'), mock.patch('tools.mapgen.heights.build'), \
+        """The drops too, which leave out what is not floor."""
+        with mock.patch('tools.mapgen.walkable.build'), mock.patch('tools.mapgen.heights.build'), mock.patch.object(ways, 'build') as drops, \
                 mock.patch.object(notfloor, 'out_of_date', return_value=True), mock.patch.object(barriers, 'build') as built:
-            b = mock.Mock(**{'frame.return_value': {}})
-            notfloor.refresh(b, None)
+            b, client = mock.Mock(**{'frame.return_value': {}}), object()
+            notfloor.refresh(b, None, client)
         built.assert_called_once_with(b)
+        drops.assert_called_once_with(b, client)
+
+    def test_an_island_in_a_hole(self):
+        """A courtyard's floor inside the ring of floor round it, whichever comes first."""
+        ring, island = shapely.box(0, 480, 32, 512).difference(shapely.box(8, 488, 24, 504)), shapely.box(12, 492, 20, 500)
+        cf = mock.Mock(frame={'record': {'off_x': 0, 'off_y': -512}, 's': 1.0}, x0=0.0, n0=0.0, cs=1.0)
+        for polys in ([ring, island], [island, ring]):
+            got = barriers.covered(polys, cf, (0, 0), (32, 32))
+            self.assertEqual([bool(got[k, k]) for k in (4, 10, 16)], [True, False, True])
 
 
 @unittest.skipUnless(HAVE_RECAST, 'Recast not fetched (python -m tools.mapgen build-recast)')

@@ -30,7 +30,7 @@ GROUND = 60.0                                     # yalm²: a smaller piece of f
 LARGE, SHARE = 4000.0, .02                        # yalm², and of the largest: a piece this large is ground, whatever it holds
 SHORT = 2.5                                       # yalm: a drop narrower than a doorway is a gap between two rocks
 STEEP = 0.5                                       # yalm: a higher step from one cell to the next, 0.25 yalm on, is a rock face, not a way up
-MANY = 25                                         # rows of a table in the brief
+MANY = 15                                         # rows of the table of drops in the brief
 FILE = 'drops.json'                               # in the map's cache, geometry/: made again by every setup, never in git
 JOIN = 1.5                                        # yalm: drops this near, between the same floors, are one
 
@@ -90,7 +90,7 @@ def not_steep(s):
     return {**s, 'nbr': nbr}
 
 
-def visited(s, piece, area, floor, boxes, cs):
+def visited(s, piece, area, floor, boxes, cs, least=GROUND):
     """Which pieces people come to: those that hold most of an exit, a door, a lift or a room's entrance, and the large ones."""
     out = area * cs * cs >= max(LARGE, SHARE * area.max() * cs * cs)
     geo = (*R.centres(s), R.floor_h(s))
@@ -98,7 +98,7 @@ def visited(s, piece, area, floor, boxes, cs):
         at = piece[R.box_spans(s, b, mask=floor, geo=geo)]
         if len(at):
             out[np.bincount(at).argmax()] = True
-    return out & (area * cs * cs >= GROUND)
+    return out & (area * cs * cs >= least)
 
 
 def drops(s, walked, floor, boxes, params):
@@ -108,7 +108,9 @@ def drops(s, walked, floor, boxes, params):
     piece, area = grounds(s, floor, [b for b in boxes if b.kind == '_'], params['climb'])
     if not len(area):
         return []
-    pair = edges(s, piece, visited(s, piece, area, floor, boxes, cs), walked, params)
+    big = visited(s, piece, area, floor, boxes, cs)
+    past = visited(s, piece, np.zeros(len(area)), floor, [b for b in boxes if b.kind == 'z'], cs, 0) & big       # people come out of these
+    pair = edges(s, piece, big, walked | past[np.maximum(piece, 0)] & (piece >= 0), params)
     pair = pair[piece[pair[:, 0]] != piece[pair[:, 1]]]
     fh, out = R.floor_h(s), []
     x, n = R.centres({k: s[k] for k in ('bmin', 'i', 'j', 'cs')})
@@ -146,7 +148,7 @@ def build(bundle, client):
     dry, off = s['area'] == B.AREA_FLOOR, NF.by_bake(bundle)[0].get('main')
     if off is not None:
         dry = dry & ~off
-    boxes = [b for b in R.rid_boxes(client, frame['zone']) if b.kind in '_zm@']
+    boxes = [b for some in R.zone_boxes(bundle, client) for b in some or () if b.kind in '_zm@']
     rows = []
     for d in drops(s, rc['main_reached'] & dry, dry, boxes, frame['params']):
         px = lambda p: [float(v) * PX for v in project(frame, *p)]
@@ -193,7 +195,6 @@ def exits(bundle, feats, repo='.'):
         p, c = f['properties'], f['geometry'].centroid
         out.append({'rid': p['rid'], 'to': {'zone': p['dest_zone']} if p.get('dest_zone') else None, 'at': [round(c.x * PX), round(c.y * PX)],
                     'way': '', 'note': '', 'role': p.get('role'), 'angle': p.get('angle')})
-    known = {x['rid'] for x in out}
     for e in zonedata.generated(zone, repo):
         rid, at = str(e.get('ref', '')).split('->')[0], px(e)
         if not zonedata.is_exit(e) or e['map'] not in (me, None) or not at or not all(0 <= v < 512 * PX for v in at):
@@ -201,7 +202,7 @@ def exits(bundle, feats, repo='.'):
         row = next((x for x in out if x['rid'] == rid), None)
         if row:
             row['to'] = {**(row['to'] or {}), **e['to']}
-        elif rid not in known:
+        else:
             out.append({'rid': rid, 'to': e['to'], 'at': at, 'way': '', 'note': 'the data puts it on no map' if e['map'] is None else ''})
     hand = [(e, px(e)) for e in zonedata.placed(zone, repo) if zonedata.is_exit(e) and e['map'] == me]
     pairs = sorted((math.dist(at, x['at']), i, j) for i, (e, at) in enumerate(hand) if at for j, x in enumerate(out)
