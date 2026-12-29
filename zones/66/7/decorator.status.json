@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "de7c39bbd54eb77091f6d710b51947587073ff16",
+    "edges.geojson": "4fd44e27b9ea2dcb28d79ae858d6a1b5ddc3c90b",
+    "features.geojson": "58f907b00cdf2ba95b5c01203a5e5db900b04680",
+    "frame.json": "81056885446e7c4b48992f86a6bf6e0aa36bc72f",
+    "trim.json": "39ab4b4b5c3f315a5dd455a8ad26e670d8a98020",
+    "walkable.geojson": "aae043657cb584b60dcf29cc9d5742bcab16ce35"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints only the title, the brief lists no exits, and the two passages to 66/8 get no label (E-04).",
+   "applies_to": {
+    "box": [
+     840,
+     776,
+     1206,
+     1292
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hut-west",
+   "text": "The paper-coloured shape is the beastmen hut against the west wall, laid on the cartographer's lines. Only its foot is drawn: its upper storey is wider and hangs over the ledge people walk on. The game map draws the bulge but no hut.",
+   "applies_to": {
+    "box": [
+     840,
+     914,
+     857,
+     943
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "barred-jar",
+   "text": "The small circle is the large jar with the barred door _juo, which stands on the floor of the cave. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     936,
+     1247,
+     946,
+     1257
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-left-out",
+   "text": "Seven tall trees do stand in the north and southwest courts, with trunks at 952,913, 895,962, 1026,829, 1051,898, 1102,1000, 897,1099 and 964,1087. The game map draws none, and at its fixed size the conifer stencil would lie over ledges, walls or a walkway at five of the seven, so none is drawn. The cart, the crates and the big jar on legs are left out as small objects.",
+   "applies_to": {
+    "box": [
+     860,
+     800,
+     1120,
+     1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pit-not-water",
+   "text": "The dark shape in the south court is a dry pit, which the brief lists as water. It has no water from me; compose fills it. The ways up to the ledges are grass slopes without steps, so there are no stairs.",
+   "applies_to": {
+    "box": [
+     996,
+     1124,
+     1116,
+     1244
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "de7c39bbd54eb77091f6d710b51947587073ff16",
+    "edges.geojson": "4fd44e27b9ea2dcb28d79ae858d6a1b5ddc3c90b",
+    "features.geojson": "58f907b00cdf2ba95b5c01203a5e5db900b04680",
+    "frame.json": "81056885446e7c4b48992f86a6bf6e0aa36bc72f",
+    "trim.json": "39ab4b4b5c3f315a5dd455a8ad26e670d8a98020",
+    "walkable.geojson": "aae043657cb584b60dcf29cc9d5742bcab16ce35"
+   },
+   "outputs": {
+    "decor.svg": "0c4f655a73a6000837acc1268f291b291bff8d00",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
