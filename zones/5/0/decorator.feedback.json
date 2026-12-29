@@ -1,0 +1,48 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "tunnel-drops",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Draw a small red one-way arrow (stencil rm-one-way) at each of the five drops inside the ice tunnels. Anchor and direction: K-5 at (1360,699), pointing down (south), rotate 90; L-8 at (1552,987), down (south), rotate 90; I-7 at (1104,955), down (south), rotate 90; K-11 at (1349,1360), left (west), rotate 180; H-9 at (1060,1104), left (west), rotate 180. The ways are only 8 px wide, so use 0.3 of the stencil's size, the smallest allowed: width 33.6, height 12, which gives an arrow about 15 px long. Draw no line across the ways, and leave the ledges as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: at each of these places the tunnel floor drops 1.8 to 1.9 yalms in one upright step, more than people can walk up (about 1 yalm). They get through in the direction of the arrow and not back (E-09, L-06). Without the arrows the map shows ways open to both sides."
+  },
+  {
+   "id": "z05c-arrow",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Draw an exit arrow for exit z05c, whose dashed way ends at about (1190,944), heading east. A label carries only one arrow, so draw this one by hand, in the layer decorations, as two paths: the shaft, class rm-s-leader, d=\"M1196,944 L1218,944\", and the head, a filled triangle, class rm-f-label, d=\"M1234,944 L1218,939 L1218,949 Z\". compose gives it the head of all exit arrows. It goes on in the direction of the way, in the free row between the two names Bearclaw Pinnacle. All names and the other arrows stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the game has an exit to Bearclaw Pinnacle here, at (1167,959). Without an arrow the way looks like a dead end (E-05).",
+   "applies_to": {
+    "box": [
+     296.5,
+     233.5,
+     310.0,
+     238.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "bearclaw-pinnacle",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "H-8 to I-9: draw Bearclaw Pinnacle, the high mountain in the middle of the range, as the landmark it is on the game map: five or six joined peaks with shaded sides, higher and larger than the mountains round it, from about px x 1095 to 1225 and y 1085 to 1205, with the highest peak near (1160, 1085). To make room, take away the name of the exit z052 that stands there now. Its arrow at (1255, 1108) stays and points at the mountain, and the name above it, of the exit z054 at about (1097 to 1243, 985 to 1080), then names the mountain and both exits. The name of the exit z05a west of it, at about (921 to 1087, 1116 to 1204), stays.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29: Bearclaw Pinnacle is a landmark and should be drawn. The game map has it at this place, with the name right above it.",
+   "applies_to": {
+    "box": [
+     260.0,
+     245.0,
+     322.5,
+     302.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
