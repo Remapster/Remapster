@@ -364,6 +364,18 @@ class LintTests(Folder):
 
 
 class LabelTests(Folder):
+    def test_an_exit_has_the_second_line_of_exits_json(self):
+        """compose writes it (E-04), so the label is as high as it will be. An arrow alone, a label without a text, has none."""
+        name = lambda i, text, **more: {'id': f'exit.zone_line:{i}', 'type': 'exit', 'anchor': {'map': [400, 600]}, 'label': {'text': text, **more}}
+        with open(self.path('exits.json'), 'w') as fh:
+            json.dump({'units': 'px', 'exits': [name(i, 'Tower', sub='Map #2') for i in ('z1', 'z2')]}, fh)
+        with open(self.path('labels.json'), 'w') as fh:
+            json.dump({'units': 'px', 'labels': [name('z1', 'Tower'), name('z2', ''), name('z3', 'Tower')]}, fh)
+        labels = Q.read_labels(self.path('labels.json'))
+        self.assertEqual([lab['label'].get('sub') for lab in labels], ['Map #2', None, None])
+        high = lambda lab: (lambda b: b[3] - b[1])(Q.label_layout(lab)['box'])
+        self.assertGreater(high(labels[0]), high(labels[2]))
+
     def test_boxes_match_compose(self):
         """svgq lays a label out as draw.label_layout does, at 4 px a map unit, for every type, alignment and wrap."""
         tokens = json.load(open(os.path.join(REPO, 'assets', 'style', 'tokens.json')))
