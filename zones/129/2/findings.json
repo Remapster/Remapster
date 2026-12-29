@@ -1,0 +1,63 @@
+{
+ "format": "remapster-findings/2",
+ "map": "129/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:52Z",
+   "reviewed": {
+    "decor.svg": "7584c90fc55a730a345c98cdcf7d6bdef4c0486f",
+    "drawing.svg": "a4a97c176f646d3d08a3e10a92787ad6261419ae",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "15630395cc0f7d6c4acff497f6a93d1c908a75f0"
+   },
+   "coverage": {
+    "G-7": "only the way past to 129/1: open, fades out, walls go on from G-8",
+    "H-7": "north chamber and the way east follow the floor and the game map; the gap at (1000-1016, 912-920) is closed; the tone step in c3/c4 is the slope going shade to shade (H-02)",
+    "G-8": "northwest chamber, passage _3l1 open, west way whole; the slab at (898-914, 1002-1012) is rightly behind the wall, which is also the 2.9 yalm drop listed there; tone step in b3 is the slope (H-02)",
+    "I-7": "the bend down to the east chamber lies on the floor of the data, clean",
+    "H-8": "way with door _3l2 is open at its true width of about 17 px: the doors tool says wall through only because the box of the door is wider than the way; the 1.9 yalm drops there are thin rims of the door frame, in 3D the ground runs through without a ledge",
+    "I-8": "east chamber with its south bulge right, passage _3l3 open and fading; way past to 129/8 in d4 open; the 1.4 yalm drop at (1118, 1005) is one small bump, no ledge",
+    "G-9": "southwest chamber right, _3la and _3lb open, way past to 129/6 fades; the rock column stands free and high in 3D, about 15 square yalms, so its outline is right; the drops at both doors are rims of the door frames",
+    "H-9": "south half of the hall and the crooked way to 129/7 follow the floor, with the small bay at (1058, 1132) that the data has; the shells are left out rightly: the game map draws none, and the 1.6 yalm drops are the thin upright shell",
+    "I-9": "east arm climbs to 129/8 on the floor of the data, the gap at (1144-1164, 1108-1112) is closed; the hall wall runs across the shell, its rim outside is rightly left out; one hard corner at (1160, 1110), see the finding"
+   },
+   "summary": "The cave is drawn as the game map has it, on the true floor of the data: every way is open, all five passages run on and fade, and no wall is missing or in the way. Leaving decor.svg and labels.json empty is right, as the game map draws only walls and the title. One small blemish is left, a hard corner in the east arm."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-9/c1",
+   "box": [
+    1152,
+    1102,
+    1170,
+    1116
+   ],
+   "ids": [
+    "wall-t86d56",
+    "wall-te777c"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Hard corner where wall-t86d56 and wall-te777c meet",
+   "text": "The north wall of the east arm has a sharp point at (1160, 1110), while every other bend of the cave is rounded. The wall is two lines that end on each other there, and compose rounds only the corners inside one line (W-01). Right would be one line: put the points of wall-te777c, (1168,1105) (1175,1097) (1175,1088), at the end of wall-t86d56 and take wall-te777c out. The floor's edge stays as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
