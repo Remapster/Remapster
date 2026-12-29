@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "east-basin-south-ledge",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "I-8, the south end of the east basin. Nobody gets over the ledge at about y 1000, in its drawn gap (px x 1157 to 1166) as little as elsewhere. Join ledge-10 and ledge-11 to one ledge from wall-6 to wall-5 without a gap, and let the floor of the east basin end at it: leave out the strip of floor south of it, down to the straight edge at y 1024, with the pieces of wall-5 and wall-6 beside that strip. The basin north of the ledge stays floor. Change nothing else on the map.",
+   "why": "tried in the game client on 2026-12-29 by the tester of remy, at the request of Akaden, who said yes to this correction. The client's own collision stopped the tester. 34 of 34 lines at the ledge were stopped, those in the gap too.",
+   "applies_to": {
+    "box": [
+     281.0,
+     243.0,
+     299.0,
+     257.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "both-basins-floor",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "note",
+   "text": "The north basin (I-6) and the east basin (I-7 to the ledge at y 1000) are floor, as drawn: people walk from the hollow into both and back.",
+   "why": "tried in the game client on 2026-12-29 by the tester of remy, at the request of Akaden, who said yes to this correction. The client's own collision stopped the tester. The ways at (1108, 840) and (1120, 916) were walked in 3 of 3 tries each, and back out.",
+   "applies_to": {
+    "box": [
+     266.0,
+     186.0,
+     299.0,
+     251.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
