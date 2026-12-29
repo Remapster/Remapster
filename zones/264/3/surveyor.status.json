@@ -1,0 +1,187 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (weald 0.995; all floor 0.994); marked not floor, in none of these shares: 2858.1 m.u.² of reached floor: weald.ops[1] 2858.1 (hilltops on the rock banks (mostly 6 to 10 yalm), their ledges, tree trunks and roots. The paths lie at about -5 to 1.5 yalm; the banks beside them rise 3 to 7 yalm almost upright, and the gates close only the paths. One root near 264 275 is less steep, see handoff hilltops); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+    "frame.json": "3eaa3c7957029537b983510d8b61bb11364c49bf",
+    "walkable.geojson": "fb265b89e54e76c25cf7ba4b5b35942a90647656"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (weald 0.982; all floor 0.982); marked not floor, in none of these shares: 200.4 m.u.² of reached floor: weald.ops[1] 200.4 (trunks, branches and roots of the big trees, and the hollow stump near 235 266: one could stand on them in the data, but they are no ground); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+    "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+    "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hilltops",
+   "text": "Changed in r1: the grass on top of the rock banks, mostly 6 to 10 yalm up, is floor and shows in the trim. By the floor heights people can walk up to it. Draw it with ledges along the banks. The bank lines of the last drawing still follow the foot of the banks, except where the handoff ways-up says. Many banks have terraces, so a second ledge often lies behind the first. Not tested in the game: an unseen barrier is possible, and the editors are asked to try both ways up.",
+   "applies_to": {
+    "box": [
+     205,
+     210,
+     332,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-up",
+   "text": "Two ways lead from the paths up to the hilltops; no wall may close them. 1: a grass ramp on the middle hill, foot near px 987,1123, then by 978,1118 and 966,1110 to the top near 953,1100, steepest part about 22 to 25 degrees. 2: the grass shelf by the big roots, foot near px 1056,1098, by 1062,1106 to about 6 yalm near 1064,1108 (steepest about 34 degrees to 5.2 yalm, 40 above), then on to the 8 yalm tops. Only these two places were measured closely; there may be more.",
+   "applies_to": {
+    "box": [
+     236,
+     268,
+     274,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "Changed in r1, this replaces the older note that only four passages are open. The four at path height stay as they are: px 948,1020 and 1140,892 to 264/2, 1268,956 to 264/4, 916,1244 to 264/5. The others in the brief, 8 to 10 yalm up, are where the hilltop floor goes on into the next map: leave the floor open there and draw no wall along the cut. The brief calls some of them stairs; the ground there is a grass slope, so draw no stairs.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates",
+   "text": "Gates of roots cross the path at _7b0 (px 1204,924) and _7b3 (px 884,1180); the trim removes them, the path runs on under them. The thicket at _7bx (px 1076,1020) still shows as leaves on the path: it is a gate too, no wall.",
+   "applies_to": {
+    "box": [
+     214,
+     223,
+     303,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-steps",
+   "text": "The pale curved bands beside the two root gates, near 299 232 and 222 292, are steps of about 0.7 yalm that people walk over: no wall. The pale corner near 252 278 is a low bank of about 1 yalm with a slope, no wall either.",
+   "applies_to": {
+    "box": [
+     214,
+     226,
+     303,
+     296
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees",
+   "text": "The trim removes the big trees with their branches and hanging roots, so the ground under them shows. Not removed: the hollow stump near 235 266 at the edge of the path, the trunk feet near 218 277, 226 283 and 263 232, and the giant root lying across the hill near 246 294, which hides about 26 square map units of floor under it. The floor goes on under that root. The bits of picture outside the straight edges of the ground are remains of trees, no floor.",
+   "applies_to": {
+    "box": [
+     205,
+     205,
+     332,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-lines",
+   "text": "The traced lines along the banks have more gaps than in r0, since the ground on both sides of a bank is now floor. Other tracing settings did not help. Use the drawing you have and the height map for the missing parts.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map",
+   "text": "The game map draws only a round wood of tree crowns, no paths, walls or names, and does not line up with the data. The trim removes all crowns, since they cover every path; no other shape of the game map is lost. The shape of this map comes from the data alone.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+    "frame.json": "3eaa3c7957029537b983510d8b61bb11364c49bf",
+    "walkable.geojson": "fb265b89e54e76c25cf7ba4b5b35942a90647656"
+   },
+   "outputs": {
+    "trim.json": "b84542a8a332ac1992f50f9650dd6c3db0f01dbb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+    "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+    "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+   },
+   "outputs": {
+    "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74"
+   }
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "format": "remapster-findings/2",
+ "map": "264/4",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:14Z",
+   "reviewed": {
+    "decor.svg": "ed433a192308452c9d8a4b7101168892240d16c9",
+    "drawing.svg": "2cfda945fb0dc4f979e66538f41a1a6035573d7d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bdf07ee5b4bc7ec9f6021777eeb21f04f1d1d455"
+   },
+   "coverage": {
+    "G-7": "only wood, no way here in the data; clean",
+    "G-8": "both walls of the west way and the north-west hollow follow the height map; the way is open all along",
+    "H-8": "the loop round the island is open on all four sides and matches the heights; the door _pe1 stands in the 12 px way south of the island, which is open: the walls doors reports are its two sides",
+    "I-7": "the west and north arms of the clearing follow the heights; the four stone pieces are in the texture, up to about 5 px from where they are drawn",
+    "J-7": "the east arm closes as in the data; the passages listed here are bank tops at 7 to 10 yalm, no way",
+    "I-8": "the way from the clearing to the west is open, 12 px wide as in the heights; _pe0 stands in it, the walls doors reports are its two sides",
+    "J-8": "the south-east wall of the clearing follows the bank foot; clean",
+    "F-9": "the way north to 264/3 is open at 784,1144 and fades out; the other passages listed here are bank tops",
+    "G-9": "the hall and the way east to 264/6 are open and follow the heights; the narrow way south to G-10 is open",
+    "F-10": "the south-west corner and south wall follow the bank foot; few trees here, as on the game map",
+    "G-10": "the way south to 264/0 is open at 912,1272 and fades out; the hollow in c1 is dry ground",
+    "H-9": "the south-east hollow closes at a sheer rock bank, seen in 3D; the mound at 980,1104 is rightly part of the bank; the way in from G-9 fades out",
+    "I-9": "the way south to 264/6 is open at 1104,1144 and fades out; its walls follow the bank foot"
+   },
+   "summary": "The ways between the banks are all drawn, joined and open, and their walls follow the bank foot in the height map. The four passages at 784,1144, 912,1272, 944,1176 and 1104,1144 are open and fade out. The wood, the island and the clearing sit where the game map has them; no fault found."
+  }
+ ],
+ "findings": []
+}

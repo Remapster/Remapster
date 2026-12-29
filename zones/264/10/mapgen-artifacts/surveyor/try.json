@@ -1,0 +1,82 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "woods",
+   "why": "the forest floor, under its trees and arches",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_yok_rof*",
+      "_yok_tr_leaf*"
+     ],
+     "why": "the leaf roof and the tree crowns over the forest"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yok_stb_tre*",
+      "yok_tree*",
+      "_yok_tree*",
+      "yok_kirikabu*",
+      "yok_touboku*",
+      "yok_ki_ana",
+      "yok_ne*"
+     ],
+     "why": "trees with their trunks and arching roots, hollow stumps and fallen logs: things that stand on the forest floor, no floor themselves"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "yok_stb_tre*",
+      "yok_tree*",
+      "_yok_tree*",
+      "yok_kirikabu*",
+      "yok_touboku*",
+      "yok_ki_ana",
+      "yok_ne*"
+     ],
+     "why": "tops of trunks, stumps, logs and roots, which nobody walks on"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_yok_poi*",
+      "_yok_thic*",
+      "_yok_sida*",
+      "_yok_tatiki*",
+      "_yok_leaf*"
+     ],
+     "why": "bushes, ferns and other plants on the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yok_wl_is02"
+     ],
+     "why": "the two high roots that arch over the hollows at (195,275) and (260,275)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180,
+      212,
+      330,
+      348
+     ],
+     "h": [
+      2.5,
+      40
+     ],
+     "why": "green hilltops"
+    }
+   ]
+  }
+ ]
+}

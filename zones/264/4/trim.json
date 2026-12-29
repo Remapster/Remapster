@@ -1,0 +1,47 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "weald",
+   "why": "the ways between the banks, under the trees and roots",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 9,
+     "why": "tree crowns, trunks and high roots; the banks beside the ways, about 8 yalm high, stay"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_yok_tatiki1",
+      "_yok_tatiki2",
+      "yok_stb_tre5"
+     ],
+     "why": "slender trees that stand on the ways, and the leaning trunks at 212,313 and 263,278; the floor goes on under them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      170,
+      195,
+      345,
+      330
+     ],
+     "h": [
+      3.0,
+      60
+     ],
+     "why": "tops and ledges of the banks, roots, trunks and logs: hilltops nobody can reach, behind steep rock sides. The ways lie at about 0, two mounds on them reach 2.8; the doors stand at about 0"
+    }
+   ]
+  }
+ ]
+}
