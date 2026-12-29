@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -59,7 +59,38 @@
    "at": "2026-12-28",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "663c36e75fe570cdedd8db20ac485ed2bffcd054",
+      "drawing.svg": "c29cb5b0ca47352e97f36086643004cfaa4ad6ad",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "72d813eb43ae1bb9e2e2fc8c907b04375a44ea4e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-7/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The door to 275/13 shows as two blots of ink"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "K-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "A tone edge runs slantwise over a flat landing"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -74,7 +105,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+      "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+      "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+     },
+     "cartographer": {
+      "edges.geojson": "c1b8da8f653d5900f321bc0a2d490d49edaafda3",
+      "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+      "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+      "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902",
+      "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+     },
+     "decorator": {
+      "drawing.svg": "c29cb5b0ca47352e97f36086643004cfaa4ad6ad",
+      "edges.geojson": "c1b8da8f653d5900f321bc0a2d490d49edaafda3",
+      "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+      "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+      "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902",
+      "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -97,6 +156,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-28",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/15",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -33,6 +33,37 @@
     "K-9": "south-east chamber closed on its south and east, ramp north and corridor west open"
    },
    "summary": "Two halls, two rings of four chambers and the corridors between them stand on the walls of the data, and every way is open, also the two passages. Nothing of the game map is missing. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:48Z",
+   "reviewed": {
+    "decor.svg": "663c36e75fe570cdedd8db20ac485ed2bffcd054",
+    "drawing.svg": "c29cb5b0ca47352e97f36086643004cfaa4ad6ad",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "72d813eb43ae1bb9e2e2fc8c907b04375a44ea4e"
+   },
+   "coverage": {
+    "F-7": "north-west chamber now a full octagon, corridor east about 18 px on the floor's edge; clean",
+    "G-7": "north-east chamber a full octagon; the 3 px deep narrowing at the door to 275/13 reads as two blots of ink",
+    "F-8": "ramp 18 px wide, slanted sides run to its mouths; clean",
+    "G-8": "ramp 18 px wide, slanted sides run to its mouths; clean",
+    "K-7": "corridor 18 px wide with both bends, narrows to the door's 12 px at _pmb and fades past it; way open; tone edge at the bend, see K-8",
+    "J-8": "north-west chamber of the east ring a full octagon, both corridors open; clean",
+    "K-8": "north-east chamber a full octagon, three ways open; the tone changes at the bend north of it",
+    "E-8": "west hall unchanged, its corridor mouth now 18 px wide",
+    "E-9": "south wall of the west hall closed, short return to the corridor's wall joins",
+    "F-9": "south side of the south-west chamber closed, slanted sides run to the corridors west and east",
+    "G-9": "south side of the south-east chamber closed, slanted sides run to the corridors west and east; clean",
+    "H-8": "corridor with two bends now 18 px wide, its mouth in the hall's west side open; hall outline unchanged",
+    "I-8": "north side and waist of the middle hall unchanged, corridor east 18 px wide",
+    "H-9": "corridor bend and south-west corner of the hall join; no gap",
+    "I-9": "south side of the waist mirrors the north; the short return at the corridor joins",
+    "J-9": "corridor from the middle hall 18 px wide through both bends into the south-west chamber, a full octagon; clean",
+    "K-9": "south-east chamber a full octagon, closed south and east, ramp north and corridor west open"
+   },
+   "summary": "The corridors now have the width of the walkable floor and the eight chambers are full octagons, so F001 is fixed. Every way is open and all walls join. Two blemishes are left: the ink at the door to 275/13 and a tone edge across a flat landing."
   }
  ],
  "findings": [
@@ -76,6 +107,13 @@
       "floor-4",
       "floor-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Every corridor is 18 px wide on the edge of the walkable floor and all eight chambers are octagons 54 px across, their slanted sides running to the corridor's mouth. Only the two doors narrow to 12 px. Checked in all 17 cells; the other maps of the zone are not in this folder, so the match with 275/13 and 275/14 was not compared on their drawings."
     }
    ],
    "role": "cartographer",
@@ -102,7 +140,70 @@
    "category": "correctness",
    "title": "The corridors are narrower than on the other maps",
    "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. The round chambers are too small as well: they are drawn about 44 px across with short cut corners, and the floor is a true octagon about 54 px across, its slanted sides running right to the corridor's mouth (see 275/2, H-7 to I-8). Right: the corridor walls on the edge of the walkable floor, about 18 px apart, and the chambers as full octagons. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "G-7/d4",
+   "box": [
+    912,
+    922,
+    936,
+    932
+   ],
+   "ids": [
+    "wall-tbcfc7",
+    "wall-t458d2",
+    "floor-2",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The door to 275/13 shows as two blots of ink",
+   "text": "The narrowing at door _pmc is only 3 px deep, from y 926 to 929, and the wall line runs round it with 3 px of ink. Both sides fill in to solid squares of about 6 px, and only about 9 px stay clear between them. The door to 275/14 (K-7) has one short line on each side and reads well. Right: the same here, one short line on each side from the chamber's corner to the door, at (915, 929) to (918, 929) and (933, 929) to (930, 929), with the way past the door beginning at that line. The opening stays 12 px wide and the way beyond 18 px.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "K-8/d1",
+   "box": [
+    1427,
+    947,
+    1445,
+    965
+   ],
+   "ids": [
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "A tone edge runs slantwise over a flat landing",
+   "text": "The landing in the corridor's bend is flat, at -95.0 to -95.1 yalm. The step from the plain tone to the darker one lies at about that height, so its edge crosses the landing in a crooked line, from (1428, 964) over (1434, 959) to the east wall at (1444, 958). On flat floor the tone is even (H-01). Right: the whole landing in one tone, with the change on the ramp beside it. Also in: K-7.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
