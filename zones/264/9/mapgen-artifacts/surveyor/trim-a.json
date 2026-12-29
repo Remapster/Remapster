@@ -1,0 +1,11 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "forest", "why": "the paths of the forest and the banks beside them, under the tree canopy",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "branches and roots over the paths"},
+    {"op": "drop", "names": ["_yok_rof01","_yok_rof03","_yok_rof_coi01","_yok_rof_coo1","_yok_rof_st00","_yok_rof_st01"], "why": "the leaf canopy over the whole forest, with its hanging edges outside the floor"},
+    {"op": "notfloor", "names": ["yok_tree00","yok_stb_tre2","yok_stb_tre3","yok_stb_tre4","yok_stb_tre5","yok_stb_tre6"], "why": "trunks, branches and roots of trees: nobody walks on them"},
+    {"op": "notfloor", "names": ["yok_ne01","yok_ne02","yok_ne03","yok_ne_long1"], "why": "great roots lying over the banks: nobody walks on them"},
+    {"op": "notfloor", "names": ["yok_ne_door1"], "why": "the gate of roots across the path, door _7b1: its top is no floor"},
+    {"op": "drop", "names": ["yok_ne_door1"], "why": "the gate of roots, door _7b1, lies over the path that runs on under it"}
+   ]}]}

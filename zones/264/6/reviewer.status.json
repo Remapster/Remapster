@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "f93110154c087ec438276939342ae0ab67ff88f6",
+      "drawing.svg": "cabdf773d7449aedf8a8f10398446291ede7c179",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "c2e6a609cec00247aff713083d90301b027b0356"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-8/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The east side of the fallen log stands about 6 px too far east"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a3805ace2495c2aaf176e13ace7a515f06dccabd",
+      "frame.json": "bfbb9cb6679b86face28750a71f44e0345463651",
+      "walkable.geojson": "8cf067bece1c8fb0e4300fb75a71c2726cab4965"
+     },
+     "cartographer": {
+      "edges.geojson": "ec34a503b63d78f9cd5c593e388debc0cec34631",
+      "features.geojson": "a3805ace2495c2aaf176e13ace7a515f06dccabd",
+      "frame.json": "bfbb9cb6679b86face28750a71f44e0345463651",
+      "trim.json": "7f1307d43823b8fedb71a72eb6207e37bded2e0d",
+      "walkable.geojson": "8cf067bece1c8fb0e4300fb75a71c2726cab4965"
+     },
+     "decorator": {
+      "drawing.svg": "cabdf773d7449aedf8a8f10398446291ede7c179",
+      "edges.geojson": "ec34a503b63d78f9cd5c593e388debc0cec34631",
+      "features.geojson": "a3805ace2495c2aaf176e13ace7a515f06dccabd",
+      "frame.json": "bfbb9cb6679b86face28750a71f44e0345463651",
+      "trim.json": "7f1307d43823b8fedb71a72eb6207e37bded2e0d",
+      "walkable.geojson": "8cf067bece1c8fb0e4300fb75a71c2726cab4965"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

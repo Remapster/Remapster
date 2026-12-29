@@ -1,0 +1,219 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "330b77d2bf9b75c503d427c0c67483bcd1ac415b",
+      "drawing.svg": "822fdd74620a0ffb3644a00e1599a83f2fd66338",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b57c4398502775a371c71b28fea4d858c46ffbf2"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "surveyor",
+       "cell": "H-9/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The bank at 1066,1104 is less steep than the hilltops handoff says, so the hilltops may be walkable floor"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "surveyor",
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "surveyor",
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "2cea59f1a788e6036fb143095cb76e2b290e3f2c",
+      "drawing.svg": "82df086b8d968b3a722b09ac5d575f7c240e9032",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a9d05b32fcfacc358cb3add15634bc738130bc14"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-8/c2",
+       "severity": "medium",
+       "category": "design",
+       "title": "The hilltop floor ends in hard straight steps where the data was cut"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-9/d3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Paths and hilltops have nearly the same tone"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+      "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+      "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+     },
+     "cartographer": {
+      "edges.geojson": "13bb0f746087c490f2429e1b909a076510267e77",
+      "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+      "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+      "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74",
+      "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+     },
+     "decorator": {
+      "drawing.svg": "82df086b8d968b3a722b09ac5d575f7c240e9032",
+      "edges.geojson": "13bb0f746087c490f2429e1b909a076510267e77",
+      "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+      "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+      "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74",
+      "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-29",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-29",
+     "reviewed": {
+      "decor.svg": "330b77d2bf9b75c503d427c0c67483bcd1ac415b",
+      "drawing.svg": "2b1f5bd34a68a9cb607b9dd5468c9e3652d0af40",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "52a37c0cec917e856dd7d6ed58fae74e943723b2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "data",
+       "cell": "H-9/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "To test in the game: can players walk up onto the hilltops?"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-29",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+      "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+      "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+     },
+     "cartographer": {
+      "edges.geojson": "13bb0f746087c490f2429e1b909a076510267e77",
+      "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+      "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+      "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74",
+      "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+     },
+     "decorator": {
+      "drawing.svg": "2b1f5bd34a68a9cb607b9dd5468c9e3652d0af40",
+      "edges.geojson": "13bb0f746087c490f2429e1b909a076510267e77",
+      "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+      "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+      "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74",
+      "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

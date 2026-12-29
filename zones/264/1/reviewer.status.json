@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "5cf3bf1ba80d758b2879452949961e3751f6c8fc",
+      "drawing.svg": "c401c8a5fd021e0150cfbda277a58a40125e465a",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "ababa849190a449ab3a817c3c58503b422eb4029"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-9/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The free ends of two short ledges are blunt"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d6f1eded329c25d7c1eac3e2801a7e8c031038ad",
+      "frame.json": "6a0df2895979f8d93b4fed1f9f3a9fcbb0c1d02e",
+      "walkable.geojson": "35c546b7cd5a981f6c70e060ed87f821df3db881"
+     },
+     "cartographer": {
+      "edges.geojson": "4fc5b22618e8445801913439049438f7617357ba",
+      "features.geojson": "d6f1eded329c25d7c1eac3e2801a7e8c031038ad",
+      "frame.json": "6a0df2895979f8d93b4fed1f9f3a9fcbb0c1d02e",
+      "trim.json": "40a018510a7bc480c86e2934a068ecf9270735f3",
+      "walkable.geojson": "35c546b7cd5a981f6c70e060ed87f821df3db881"
+     },
+     "decorator": {
+      "drawing.svg": "c401c8a5fd021e0150cfbda277a58a40125e465a",
+      "edges.geojson": "4fc5b22618e8445801913439049438f7617357ba",
+      "features.geojson": "d6f1eded329c25d7c1eac3e2801a7e8c031038ad",
+      "frame.json": "6a0df2895979f8d93b4fed1f9f3a9fcbb0c1d02e",
+      "trim.json": "40a018510a7bc480c86e2934a068ecf9270735f3",
+      "walkable.geojson": "35c546b7cd5a981f6c70e060ed87f821df3db881"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

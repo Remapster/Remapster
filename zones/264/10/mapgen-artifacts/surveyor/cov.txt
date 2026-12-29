@@ -1,0 +1,41 @@
+trim: out/trim.json
+Floor no picture shows: 16 places of 20 m.u.² or more, 4733.2 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+16 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1175,1254 px (box [924, 1092, 1308, 1372]): 1910.4 m.u.², height 3 to 13.6, under it nothing; the data says players reach it; marked as not floor
+  at 822,1067 px (box [732, 898, 938, 1180]): 1345.4 m.u.², height 3 to 14.4, under it nothing; the data says players reach it; marked as not floor
+  at 1045,1083 px (box [975, 988, 1140, 1156]): 695.7 m.u.², height 3 to 11.9, under it nothing; the data says players reach it; marked as not floor
+  at 887,910 px (box [796, 860, 959, 1016]): 391.4 m.u.², height 3 to 11.9, under it nothing; the data says players reach it; marked as not floor
+  at 1148,1269 px (box [1108, 1261, 1189, 1278]): 60.9 m.u.², height 13.5 to 18.5, under it other floor at 8.1; the data says players reach it; marked as not floor
+  at 989,997 px (box [964, 988, 1012, 1012]): 49.2 m.u.², height 3.6 to 9, under it nothing; the data says players reach it; marked as not floor
+  at 1275,1246 px (box [1254, 1225, 1287, 1273]): 37.4 m.u.², height 4.8 to 18.6, under it other floor at 7; the data says players reach it; marked as not floor
+  at 1168,1064 px (box [1153, 1052, 1180, 1078]): 35.9 m.u.², height 3 to 8.9, under it nothing; the data says players reach it; marked as not floor
+  at 825,956 px (box [812, 941, 840, 972]): 30.5 m.u.², height 4.9 to 9.8, under it nothing; the data says players reach it; marked as not floor
+  at 895,892 px (box [880, 876, 908, 907]): 30.5 m.u.², height 4.9 to 9.8, under it nothing; the data says players reach it; marked as not floor
+  and 6 smaller, 145.9 m.u.² in all
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+woods | 2414.5 | 0.0 | 0.9931 | 0.0069 | 0.0000 | 0.0000 | 5245.2
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 2414.5 m.u.² (bare 0.0 left out), visible in a layer 0.9931, in no trim's target 0.0000; by bake {'main': 0.9931}; unreached floor visible in a trim 0.9935
+
+woods: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:4424 yok_rock02 2.9 [282.2, 277.4, 283.6, 279.9] floor [-0.1, 0.4] surface [2.3, 4.0]
+  0:78 yok_wl_os02 2.5 [302.2, 318.6, 305.0, 320.9] floor [-1.1, 1.1] surface [10.0, 12.4]
+  0:161 yok_ro_tf04 1.1 [231.7, 271.9, 233.9, 278.2] floor [-0.5, 2.3] surface [4.4, 9.4]
+  0:4313 yok_rock02 1.1 [218.2, 246.2, 219.1, 247.7] floor [0.0, 0.6] surface [2.6, 3.5]
+  0:235 yok_ro_ed01 1.0 [217.1, 267.4, 226.7, 275.6] floor [-4.0, 2.9] surface [2.6, 7.0]
+  0:4424 yok_rock02 1.0 [282.4, 277.8, 283.8, 280.1] floor [-0.1, 0.2] surface [2.1, 3.7]
+  0:4332 yok_rock02 0.8 [234.2, 277.9, 234.7, 280.4] floor [0.0, 0.6] surface [2.3, 3.8]
+  0:7534 yok_rock02 0.8 [217.8, 239.6, 218.4, 241.7] floor [-0.6, 1.8] surface [2.2, 4.1]
+  0:155 yok_ro_tf03 0.6 [238.9, 247.1, 246.6, 256.6] floor [0.0, 2.9] surface [3.5, 8.0]
+  0:161 yok_ro_tf04 0.5 [231.8, 271.8, 233.2, 278.9] floor [-0.4, 2.3] surface [4.4, 7.9]
+  0:1325 yok_ob_rot01 0.4 [281.5, 274.9, 282.1, 275.4] floor [1.4, 2.5] surface [4.4, 6.2]
+  0:4313 yok_rock02 0.4 [218.2, 246.2, 219.2, 247.8] floor [0.0, 0.0] surface [2.1, 3.0]
+  0:4332 yok_rock02 0.4 [234.1, 277.8, 234.4, 279.9] floor [0.0, 0.8] surface [2.5, 3.9]
+  0:156 yok_ro_tf03 0.3 [216.4, 247.1, 216.7, 247.9] floor [1.2, 2.0] surface [4.5, 7.1]
+  0:7534 yok_rock02 0.3 [218.2, 239.8, 218.7, 241.1] floor [-0.6, 1.1] surface [1.9, 3.8]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  woods.ops[4] | box [180, 212, 330, 348] h [3, 40] | 5279.6 | the green tops of the banks, 3 to 14 yalms over the sunken ways and behind steep rock and root sides, and the tops of stumps, logs and trees: hilltops and things nobody walks on. The ways lie between -5 and 2.7. The data did not test whether players get up (reach is off in frame.json)
+passed (each layer and all floor at least 0.98): True
+cover run 5 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 5` brings it back); this text is in scratch/cover-history/005/cover.txt: read or grep it there rather than run cover again

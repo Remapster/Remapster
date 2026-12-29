@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "85898127b6066a6b33303958cd0d3ba8921757ee",
+    "features.geojson": "0d95fee4cdfb6684e494e4f0c2a07a1a23b3cc73",
+    "frame.json": "c39c7c0cb1e0f93a55272390d3a6fb5c39518433",
+    "trim.json": "b3d32d0b70dc59fcbce951936a37802accf921e7",
+    "walkable.geojson": "581b92976f82a806b7c1f2be9e4ad04c2e869fc0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bank-tops-left-out",
+   "text": "Only the ways between the banks are floor. The bank tops at about 8 yalm, which the brief counts as reached floor, are left out on purpose, and so are the passages the brief lists up there. The game map shows only a wood seen from above, so it does not match the walls. The four ways out are at 784,1144 to 264/3, 912,1272 to 264/0, 944,1176 and 1104,1144 to 264/6.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trunk-mounds-in-bank",
+   "text": "The two mounds under the big trees at 1034,992 and 980,1104 are drawn as part of the bank beside them. The surveyor says people walk round them, but behind each the ground stays at 4 yalm or more: there is no way between tree and bank. A big tree stands on each.",
+   "applies_to": {
+    "box": [
+     968,
+     980,
+     1048,
+     1114
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-terraces",
+   "text": "North of the two hollows at 976,975 and 1104,1040 the wall runs along the foot of the lowest grass terrace, south of the traced height edge. The terrace is a strip of 2 to 5 px and part of the bank.",
+   "applies_to": {
+    "box": [
+     950,
+     958,
+     1130,
+     1042
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots-and-ring",
+   "text": "Roots that reach into the ways, bushes and ferns have no outline. A low ring of about 60 px across lies round 1200,952 in the middle of the big clearing; it is under 1 yalm, so it has no line.",
+   "applies_to": {
+    "box": [
+     1168,
+     918,
+     1234,
+     984
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-past-not-dashed",
+   "text": "The ways past the four passages are marked as not covered: only the leaf roof lies over them, as over the whole map. How far they go on straight is a short piece only, not measured on the other maps.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "85898127b6066a6b33303958cd0d3ba8921757ee",
+    "features.geojson": "0d95fee4cdfb6684e494e4f0c2a07a1a23b3cc73",
+    "frame.json": "c39c7c0cb1e0f93a55272390d3a6fb5c39518433",
+    "trim.json": "b3d32d0b70dc59fcbce951936a37802accf921e7",
+    "walkable.geojson": "581b92976f82a806b7c1f2be9e4ad04c2e869fc0"
+   },
+   "outputs": {
+    "drawing.svg": "2cfda945fb0dc4f979e66538f41a1a6035573d7d"
+   }
+  }
+ ]
+}
