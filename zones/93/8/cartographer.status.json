@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "eba6f2f7d951640660129234467c36bd64c2068d",
+    "features.geojson": "1dac6459b390c563c67186cb4421325213fb7be7",
+    "frame.json": "01125e2848417a14b6c760491cad7bdd7cc9e2dc",
+    "trim.json": "59b2bd1a3c1f26e190733693a5ec8c0e260564d8",
+    "walkable.geojson": "e9ed8da8de1c9e06f4a6b34a4a097a68c7b8fd5f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -99,7 +116,7 @@
   },
   {
    "id": "no-ledges",
-   "text": "What the drops report still lists inside the halls has no line on purpose: rubble banks at the foot of the walls and small heaps, 1.4 yalms at most, which the game map does not draw. The 5.7 yalm drop at (938, 960) is the edge of a wooden shed.",
+   "text": "Besides ledge-3 the halls have no ledge on purpose. The banks along the walls are at most a few px wide and merge with the wall line, and the rest are small rock heaps; the game map draws neither. The 5.7 yalm drop at (938, 960) is the edge of a wooden shed.",
    "applies_to": {
     "box": [
      912,
@@ -132,6 +149,26 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "hall-terrace",
+   "meant": true,
+   "text": "F001: ledge-3 is the upper edge of the rock terrace in the bulge of the hall's east wall. The top is at 3.5 to 4 yalms, a shelf in front at about 2, the hall floor at about -1. The strip behind the ledge is cut off on purpose: it is a real drop. The lower edge of the shelf, about 6 px further west at (1046, 988), has no line, as the finding asks for one ledge.",
+   "applies_to": {
+    "box": [
+     1050,
+     968,
+     1068,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -148,6 +185,21 @@
    },
    "outputs": {
     "drawing.svg": "7240bcde51d91faf6f576d5c4fa2aacf4eab12da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "eba6f2f7d951640660129234467c36bd64c2068d",
+    "features.geojson": "1dac6459b390c563c67186cb4421325213fb7be7",
+    "frame.json": "01125e2848417a14b6c760491cad7bdd7cc9e2dc",
+    "trim.json": "59b2bd1a3c1f26e190733693a5ec8c0e260564d8",
+    "walkable.geojson": "e9ed8da8de1c9e06f4a6b34a4a097a68c7b8fd5f"
+   },
+   "outputs": {
+    "drawing.svg": "f3cc718c7cf61f7eeb957ac51689e2e24978c0bf"
    }
   }
  ]
