@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.992; all floor 0.992); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6b2180912356af8e5cdec71cb0f6a4204ab13d62",
+    "frame.json": "7b5b79ff15ce8f680c1fd8e5297bc0a06666ee12",
+    "walkable.geojson": "f138bd9acb8875dd0910b8cea288761f7bdb2368"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "boulder-no-bridge",
+   "text": "The level 1 piece P2, which the brief says crosses the floor, is the top of a boulder (mesh 0:7572) lying on the cave floor. It is no bridge and there is no way under it. Draw no bar in floor-L1 and no dashed walls in walls-hidden: this is plain cave floor. The cave trim removes the boulder; the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     261.5,
+     259.5,
+     266,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-burrows",
+   "text": "Two small dead-end holes in the west wall, at about (250, 261.7) and (250, 265.6) map units, with their bottoms about 4 and 7 to 9 yalms up. They show dark in the texture and the wall lines run into them as two spikes. They are no passages: nothing lies beyond in the zone's geometry. The game map has only a small point at the upper one and a plain rounded wall at the lower one. Suggestion: close the wall across both, with at most a slight point at the upper one.",
+   "applies_to": {
+    "box": [
+     249,
+     261,
+     252.5,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-wall-gap",
+   "text": "The preview wall lines have a gap on the west wall between about (259.3, 284.5) and (259.5, 290). The cave wall is unbroken there, on the edge of the texture, so the line goes on through the gap. A higher waist_yalm (2) closed the gap but drew lines across passages and lost some of the east wall, so the settings stay as they are.",
+   "applies_to": {
+    "box": [
+     258.5,
+     283.5,
+     260.5,
+     291
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-rock-spur",
+   "text": "The notch in the west wall line at about (261, 250.5) is a steep rock leaning on the wall, about 7 yalms high. It is really there; the game map draws the wall straight past it.",
+   "applies_to": {
+    "box": [
+     259,
+     248.5,
+     263,
+     253.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-rock-steps",
+   "text": "The grey bands along both sides of the cave are low rock steps between the sandy middle and higher sandy strips by the walls. The data's floor runs over them as one piece, and the game map draws none of them. The wall is the outer edge of the texture. The mound at about (266, 268) is part of the ground.",
+   "applies_to": {
+    "box": [
+     256,
+     243,
+     278,
+     293
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-passages",
+   "text": "The four tunnel ends, at about (264, 240), (288, 232), (272, 280) and (256, 296), are the passages of the brief, each with a door id. In the geometry a thin rock slab (mesh mg2_t_ed2) stands across each end, with its twin back to back on the next map: the thin grey strip across the texture is its top. The cave goes on behind it on the other maps. The game map draws all four ends closed and rounded. I take the slabs for the doors themselves, seen shut, so I suggest leaving the wall open there, as the brief and rule E-02 have it. The data does not prove that every slab opens: the reviewer may want to ask the editors.",
+   "applies_to": {
+    "box": [
+     255,
+     229,
+     289,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6b2180912356af8e5cdec71cb0f6a4204ab13d62",
+    "frame.json": "7b5b79ff15ce8f680c1fd8e5297bc0a06666ee12",
+    "walkable.geojson": "f138bd9acb8875dd0910b8cea288761f7bdb2368"
+   },
+   "outputs": {
+    "trim.json": "7c0058579f38edcd407bb3613907451c2611f802"
+   }
+  }
+ ]
+}
