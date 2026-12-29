@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3ca647d16f7b5d5357e2838ae3c0d0165fd6f724",
+    "edges.geojson": "142e9228c99a666e4f7a34b5cc0a9016e2dd8af1",
+    "features.geojson": "26ee0dd7b025c8b457d847f26745cea301cbfeb3",
+    "frame.json": "4802462fa25259923f37ae6aa4773539611b23a0",
+    "trim.json": "d3cbfdad8971dc5e37a7140cc428aa2869b885eb",
+    "walkable.geojson": "99489ea0109f86ed0d9564621ff5a01b590ac89f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basin-water",
+   "text": "The data has no water surface in the basin (bottom at about -5 yalm). It is drawn as water because the game map fills it green, up to the outer wall. The class is rm-f-water, the colour of rivers and canals, not the greener pond colour. The two pieces of land between the chambers, at (1108, 1024) and (908, 1216), stay paper as on the game map.",
+   "applies_to": {
+    "box": [
+     672,
+     768,
+     1368,
+     1464
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-bars",
+   "text": "The game map marks the round stone gate at each of the three passages with one thick brown bar across the way. Each is drawn as that bar in two halves, left open where the way goes through, because passages stay open (E-01). Shapes: gate-west, gate-southwest, gate-north.",
+   "applies_to": {
+    "box": [
+     660,
+     756,
+     1102,
+     1454
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels-no-stairs",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the map has no exits to other zones. There are no stairs: the slopes at the two stone platforms and at the northeast hall are plain plank ramps in the texture and in 3D.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3ca647d16f7b5d5357e2838ae3c0d0165fd6f724",
+    "edges.geojson": "142e9228c99a666e4f7a34b5cc0a9016e2dd8af1",
+    "features.geojson": "26ee0dd7b025c8b457d847f26745cea301cbfeb3",
+    "frame.json": "4802462fa25259923f37ae6aa4773539611b23a0",
+    "trim.json": "d3cbfdad8971dc5e37a7140cc428aa2869b885eb",
+    "walkable.geojson": "99489ea0109f86ed0d9564621ff5a01b590ac89f"
+   },
+   "outputs": {
+    "decor.svg": "796399c7c2bfe9b52baa4fe7585e52d8497f51e9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
