@@ -1,0 +1,71 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "7368c1115efca82f3d00c7b3e790eaca3e34d2da",
+      "drawing.svg": "3e6ebf1aa7ebae49876fbcba92f7927e57b7c292",
+      "labels.json": "a89584c91d48bb5d93cf9a9b28ad136d7ac8d3f0",
+      "map.svg": "54999425025abf68713c14264b1d578300a38161"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "D-7/a2",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The arrow of exit z2ck starts outside the rock wall, 90 px from its mound"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "E-9/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The arrow to Jugner Forest [S] starts 60 px past the end of the road"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "F-6/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "Some short walls end square in the open"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  }
+ ]
+}
