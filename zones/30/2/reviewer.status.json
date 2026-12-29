@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -105,8 +105,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
+      "drawing.svg": "ce6effd22322e8482088e3165183c34176595758",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "428b0fe04f389558ae5348c7ca930fca0bcceaca"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "L-8/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Dark dots where pale lines meet"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r2: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+      "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+      "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+     },
+     "cartographer": {
+      "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+      "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+      "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+      "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+      "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+     },
+     "decorator": {
+      "drawing.svg": "ce6effd22322e8482088e3165183c34176595758",
+      "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+      "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+      "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+      "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+      "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -124,6 +174,16 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r2: no open medium+"
   }
  ]
 }
