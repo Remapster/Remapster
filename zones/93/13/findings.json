@@ -1,0 +1,93 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/13",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:49Z",
+   "reviewed": {
+    "decor.svg": "5e972800cae4273d190b9df05e689565e440e857",
+    "drawing.svg": "7d3ed80b04a51cc557976a88db5ec57f9f08af1e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "eb411850c5c7a837a7dc69447dc4f6caf97f1b17"
+   },
+   "coverage": {
+    "G-6": "north-west passage to 93/10 is open and fades out past the door; its bend lies beyond this map's data",
+    "H-6": "tunnel walls follow the rock edge of the data and the game map, no gap",
+    "G-7": "west chamber and its tunnel match the data and the game map, closed at the end as they should be",
+    "H-7": "hall rim, pillar and south opening fit; ledge-1 stops before the shelf's rock face does, and the step below it has no line (both raised). The loose boulders at (1054, 887) and (1010, 897) that drops lists are clutter and rightly left out",
+    "I-6": "north-east passage to 93/10 is open, runs on and fades, both sides solid",
+    "I-7": "hall's east side and the tunnel mouth match the data; the way north is clear",
+    "H-8": "winding tunnel keeps its width and shape, both walls run through without a gap",
+    "I-8": "the bend matches the data and the game map",
+    "H-9": "crossing and both forks are open; the west passages to 93/12 and 93/16 run on and fade",
+    "I-9": "east passages to 93/14 and 93/5 (_kl7) are open at the gate and fade; no line across",
+    "G-9": "passage to 93/16 is open, its two walls run on and fade",
+    "H-10": "south-west bend and the long south tunnel fit the data, both walls whole",
+    "I-10": "passage to 93/5 (_kl8) is open at the gate and fades past it"
+   },
+   "summary": "The map shows the tunnels, hall and west chamber true to the data and the game map; all seven passages are open and no wall crosses a way. The only faults are at the rock shelf in the north of the hall: its ledge stops halfway along the rock face, and the step below it has no line."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/d1",
+   "box": [
+    1054,
+    856,
+    1074,
+    868
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-1 stops halfway along the shelf's rock face",
+   "text": "ledge-1 ends in the open at (1056, 864), as if people could walk up to the shelf there. The handoff shelf-ledge gives a walkable slope as the reason, but the height map and the 3D view show none: the rock face runs on east without a break until it meets the hall's north wall. Heights: at x 1056 from 2.8 (y 862) to 1.4 yalm (y 864); at x 1060 from 2.8 (y 860) to 0.4 (y 862); at x 1064 from 3.1 (y 859) to 0.4 (y 861). That is a drop of 1.4 to 2.7 yalms (W-05). `./mg view 93/13 --at 1066,872 --yaw 320 --pitch -15 --height 5` shows it. Right: carry ledge-1 on along the edge, through about (1059, 862) and (1062, 860), and end it on the north wall wall-t7684d near (1069, 860), so that it closes the shelf and has no loose end. The shelf narrows to about 2 px at the east, so the line may join the wall a little earlier if the two would run into one thick stroke. lint lists the same loose end.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-7/c2",
+   "box": [
+    1040,
+    866,
+    1060,
+    876
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the step below the shelf has no line at its front",
+   "text": "Below ledge-1 lies a second, lower step at about 1.4 yalm. Its front is a rock face down to the hall's floor at -1.0: 2.4 yalms at (1050, 872) to (1050, 874) and 2.1 at (1044, 870) to (1044, 872), about 1 yalm along its east side at x 1056. The handoff boulders-left-out calls it the 3 px tip of a slope; the face is about 12 px long, from (1042, 871) to (1054, 873), as `./mg view 93/13 --at 1050,890 --yaw 0 --pitch -10 --height 4` shows. To the west the step runs out as a slope, so a line there may end in the open. Right: one short ledge along that front (W-05). It passes about 3 px north of the pillar wall-1; if the two lines cannot be kept apart at that size, say so and leave it out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
