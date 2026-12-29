@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -124,7 +124,38 @@
    "at": "2026-12-28",
    "why": "regeneration ticket #86",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "ac4aab364df891b42240f619e7a444779a22f2a3",
+      "drawing.svg": "46c194edc1b45779b5824a9f15db7c0913293ae5",
+      "labels.json": "4586256f9a8e7cc26a4f1960f8a4db02bb61dd2a",
+      "map.svg": "a90ae82fddb259a91482b3079b9cc258dfe69de4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/b2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Straight wedges of light and dark tone on the flat north plateau"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-9/b2",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The climbed high ground has the tone of the lower ground beside it"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -137,7 +168,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+      "frame.json": "c6124c57a85696d9fc9028f2390c7d1f7ccd56c9",
+      "walkable.geojson": "c2f1af1e412b5d07a4e0060129faa06c952fa3e9"
+     },
+     "cartographer": {
+      "edges.geojson": "f626a26d85ac804bda7a8f40e55e7b4713eedb5f",
+      "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+      "frame.json": "c6124c57a85696d9fc9028f2390c7d1f7ccd56c9",
+      "trim.json": "1bd2b1ccbd5cc9c4ae0e3879403c222b60ec1fe3",
+      "walkable.geojson": "c2f1af1e412b5d07a4e0060129faa06c952fa3e9"
+     },
+     "decorator": {
+      "drawing.svg": "46c194edc1b45779b5824a9f15db7c0913293ae5",
+      "edges.geojson": "f626a26d85ac804bda7a8f40e55e7b4713eedb5f",
+      "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+      "frame.json": "c6124c57a85696d9fc9028f2390c7d1f7ccd56c9",
+      "trim.json": "1bd2b1ccbd5cc9c4ae0e3879403c222b60ec1fe3",
+      "walkable.geojson": "c2f1af1e412b5d07a4e0060129faa06c952fa3e9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -165,6 +224,16 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "loop 2 started: regeneration ticket #86; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
