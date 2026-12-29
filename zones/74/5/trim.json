@@ -1,0 +1,7 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "the halls, stairs and corridors, ceilings off; no floor people walk on lies over other floor",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "why": "ceilings, vaults, columns and upper walls of the halls and corridors"},
+    {"op": "notfloor", "box": [205, 196, 307, 316], "h": [5, 25], "why": "cornices, vault tops and door lintels; the highest walked floor is the north middle hall at 4"},
+    {"op": "notfloor", "box": [247, 264, 265, 279.3], "h": [-1, 5], "why": "door lintels and cornices of the south middle hall, whose floor is at -4"},
+    {"op": "notfloor", "box": [252.5, 252.5, 259.5, 259.5], "h": [2.8, 4.5], "why": "tops of the four big pillar stumps round the middle hall's teleporter"}]}]}

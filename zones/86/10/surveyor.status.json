@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (hollow 0.991; all floor 0.991); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a35b5e59f6b3ec144117a772d5db9deec0a57349",
+    "frame.json": "9093fa59bd9d772d751bb3c4250dda0b6fbee1a4",
+    "walkable.geojson": "c64c3401bf9a29a8b1b5375699221534fc1c386b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-no-line",
+   "text": "A cliff of about 9 yalm crosses the way here: the west side is at about -1, the east side at about -10. It runs from the north wall near (260, 276) south-west to (259, 280), then south-east to the south wall near (262, 284). The wall lines have none here, so draw it by hand along the foot of the rock in the texture picture; the game map draws it too. The low side cannot be climbed from the east. That people drop down it from the west is read from the shape, not tested.",
+   "applies_to": {
+    "box": [
+     257,
+     275,
+     264,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-way",
+   "text": "The two parts of the walkable floor stop at a pool here, because water is taken out of the floor data. The game map draws one open way through, with no pool, and the bed is ground on a level with the banks to about 1 yalm. Do not close the way: the traced lines across it at the pool's north and south edge are no walls. The brief says the north-west chamber is a separate piece behind a door; the game map draws it as a way people walk through, so treat it as floor with walls.",
+   "applies_to": {
+    "box": [
+     246,
+     257,
+     254,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-2ep",
+   "text": "Door _2ep stands in the way here, between two rock ribs. It is an opening inside the map, no passage to another map.",
+   "applies_to": {
+    "box": [
+     255,
+     261,
+     257,
+     267
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "side-holes",
+   "text": "Two dark side holes open off the pool, one to the south-west and one to the east. The floor data has no reached floor in the south-west one and only a separate scrap of 14 square yalm at the mouth of the east one, and the game map draws neither.",
+   "applies_to": {
+    "box": [
+     243,
+     258,
+     256,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-pools",
+   "text": "The floor ends in two water corners at the east end, (306-312, 248-254) and (305-311, 257-263). The game map leaves the wall open at both and paints soft green there. The brief calls them plain ground on the game map; the green says otherwise.",
+   "applies_to": {
+    "box": [
+     303,
+     246,
+     314,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-cave-east",
+   "text": "The dark cave past the south-east pool, with two hexagonal openings in the picture, is seen through the gap from the chamber. It has no reached floor and lies lower than the chamber. The game map draws no outline for it, only green at its mouth. It stays in the picture; it is no part of the floor to draw.",
+   "applies_to": {
+    "box": [
+     303,
+     260,
+     318,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-upper-pieces",
+   "text": "The level 1 pieces are no bridges: P3 and the piece at (259, 277) are the rock lip of the cliff in ledge-no-line, the one at (270, 268) is a rock shelf on the wall of the island, and the one at (255, 297) is the top of a loose rock. None needs an outline as upper floor.",
+   "applies_to": {
+    "box": [
+     254,
+     267,
+     272,
+     298
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-lost",
+   "text": "The cut removes only the cave's roof. No shape that the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a35b5e59f6b3ec144117a772d5db9deec0a57349",
+    "frame.json": "9093fa59bd9d772d751bb3c4250dda0b6fbee1a4",
+    "walkable.geojson": "c64c3401bf9a29a8b1b5375699221534fc1c386b"
+   },
+   "outputs": {
+    "trim.json": "57930a24e7544b7367689003ceed5da5dc4c9c38"
+   }
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8f131e8e555e47ed04b28dd22ba7f13a257e3ccc",
+    "features.geojson": "98da4e48b8e09522f1cb209e94c2eb4bf9ea9472",
+    "frame.json": "617081ba51cf59517cb3d26aeb835211692473ff",
+    "trim.json": "4a2be106f22310fd06f74a99d95e72444bfba62e",
+    "walkable.geojson": "ae2e11d27e09b1c8736d190c98b6dfbce12b8c2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exit",
+   "meant": true,
+   "text": "The data gives this map no exit and no passage, so the whole floor is one closed piece with no opening in its outer wall. People come and go by teleporter.",
+   "applies_to": {
+    "box": [
+     860,
+     764,
+     1190,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "The doorways at (1024, 832), (928, 928) and (1120, 992) are narrow on purpose: 4 yalm (6.4 px) in the data, though the game map draws them as wide as the corridor (dungeon R-06). Their wall lines stand 8 px apart, so that about 5 px stay open between the strokes. Keep them clear.",
+   "applies_to": {
+    "box": [
+     920,
+     824,
+     1128,
+     1000
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sham-doors",
+   "text": "The short corridors, east at (1117, 928) and west at (931, 992), end at a straight wall, as on the game map. The sham doors there lead nowhere. The traced lines are open at both; closed on purpose.",
+   "applies_to": {
+    "box": [
+     924,
+     912,
+     1124,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "niches",
+   "text": "The niches and sham doors on the outer sides of the three square halls are left out and the walls run straight, as on the game map (W-07).",
+   "applies_to": {
+    "box": [
+     860,
+     764,
+     1190,
+     1028
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "floor-objects",
+   "text": "Plain floor, with no line from me: the blue platforms at (1024, 800), 1 yalm high with a short ramp on its south side, and at (1024, 928), 0.5 yalm; eight round pillars in the great hall, at x 1006 and 1042, y 910, 946, 974 and 1010; one pillar each at (896, 928) and (1152, 992). The game map draws none of them. The platforms are the best candidates for a landmark. The dark squares are floor grilles, no pits.",
+   "applies_to": {
+    "box": [
+     864,
+     768,
+     1184,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "group-names",
+   "text": "Great Hall, North Hall, West Hall and East Hall are only my names for the groups. Neither the game map nor the brief names an area: make no labels of them.",
+   "applies_to": {
+    "box": [
+     860,
+     764,
+     1190,
+     1062
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8f131e8e555e47ed04b28dd22ba7f13a257e3ccc",
+    "features.geojson": "98da4e48b8e09522f1cb209e94c2eb4bf9ea9472",
+    "frame.json": "617081ba51cf59517cb3d26aeb835211692473ff",
+    "trim.json": "4a2be106f22310fd06f74a99d95e72444bfba62e",
+    "walkable.geojson": "ae2e11d27e09b1c8736d190c98b6dfbce12b8c2d"
+   },
+   "outputs": {
+    "drawing.svg": "b74ecd3d96095489a51ccec170cfa4743bec05a5"
+   }
+  }
+ ]
+}

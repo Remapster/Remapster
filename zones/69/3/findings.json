@@ -1,0 +1,71 @@
+{
+ "format": "remapster-findings/2",
+ "map": "69/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:38Z",
+   "reviewed": {
+    "decor.svg": "a6d4121944251fa5327c238a13c06aa3c961cb09",
+    "drawing.svg": "ce42293a20806e968fb79ce472062a86f3620eb1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9f0e88f96deb7dad90690253f6aeb13c7637ba06"
+   },
+   "coverage": {
+    "I-5": "the passage to the north is open and fades out; its bend is only the way past, no fault seen",
+    "I-6": "hall outline follows the data and the game map, the ledge meets the wall, the ice column stands at its place",
+    "J-6": "the open end of the passage at _1xa, straight and fading, clean",
+    "H-6": "west half of the north hall, ledge runs wall to wall, arrow goes from the high south to the low north, as the heights say",
+    "H-7": "tunnel and its bend follow the data; the texture shows steps at the bend where the stair lines are",
+    "I-7": "tunnel, hall edge and ledge follow the data; west half of ice-column.east, raised under J-7",
+    "J-7": "ledge and arrow right, high north to low south; ice-column.east sits a few px too far north, raised",
+    "I-8": "stairs match the texture steps, the rock column at (1203,968) is a real small outline",
+    "J-8": "passage to 69/4 open and fading",
+    "G-7": "passage to 69/2 open and fading, hall corner as in the data",
+    "G-8": "hall edge and the bend of the tunnel follow the data and the game map",
+    "H-8": "ledge joins both walls, arrow from the high south to the low north, clean",
+    "G-9": "two halls and the way through the ice ring _jxk open, 16 px against the 12.8 px of its box; the narrowing is under 2 px a side, too little to draw; stairs match the texture",
+    "H-9": "passage to 69/4 open and fading",
+    "F-9": "passage to 69/1 through the ice ring _1x5 open and fading; the lines svgq doors names are the two side walls",
+    "G-10": "round hall and its three ways follow the data, clean",
+    "F-10": "both tunnels and the loop follow the data, clean",
+    "F-11": "dead end, closed in the data and on the game map"
+   },
+   "summary": "The map follows the data and the game map closely: every way is open, the three hall drops have their ledges and arrows, and the six passages run on and fade. One blemish: the ice column of the east hall is drawn too far north and nearly touches the wall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "J-7/a2",
+   "box": [
+    1200,
+    868,
+    1230,
+    902
+   ],
+   "ids": [
+    "ice-column.east"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ice-column.east nearly touches the north wall",
+   "text": "The outline runs from y 875.5 to 896, so only about 2 px of floor show between its line and the north wall of the hall (y 871 to 873), and the way round the north side looks shut. In the data the ice lies about 4 px farther south: the texture shows it from y 877 to 900 and x 1202 to 1227, and the steep part in the height map runs from y 880 to 897 and x 1205 to 1223. Right is the same column moved about 4 px south, centre near (1214,889), and no wider than now, so that floor shows all round it. The tail of one-way.east at (1224,898) then comes close: keep it clear of the column's line. Also in: I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

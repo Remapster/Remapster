@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "730ba5d28642d9cd5fea20bc1ebfba5c3e5dbe70",
+    "edges.geojson": "8523a3cdfc7b192cc004571cc25b15ed18111606",
+    "features.geojson": "45e0482dcbddb8c7b872545430e40d638a3fcd9a",
+    "frame.json": "32397c7f1c1ce99b0f07ec3ce1c85e2d9942a2de",
+    "trim.json": "00346f9e685b4459997cce5066bff644016d94b4",
+    "walkable.geojson": "f883bd56418106abec95cc998c547cb3b340ace8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-wood-no-names",
+   "text": "The decor is one wood (canopy) and nothing else. The game map draws only tree crowns here and prints no name; the brief lists no exit and no water. So labels.json is empty on purpose, and the passages to maps 264/0, 264/8 and 264/9 carry no name (E-04).",
+   "applies_to": {
+    "box": [
+     728,
+     850,
+     1370,
+     1370
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-shows-the-ways",
+   "text": "Differs from the handoff game-map-differs: with the filter detail and more contrast, the game map does show the ways, as pale gaps between the crowns. By eye they fit the drawn ways without a clear shift. Nothing in the floorplan has to change for it.",
+   "applies_to": {
+    "box": [
+     728,
+     856,
+     1312,
+     1384
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-is-dry",
+   "text": "The hollow, about 5 yalms lower than the way, shows the same leafy ground as the ways in the texture map, and the folder has no water picture. It is no pond, and its slope has no lines across it, so no stairs are drawn.",
+   "applies_to": {
+    "box": [
+     864,
+     1060,
+     944,
+     1108
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stump-and-log-left-out",
+   "text": "The hollow stump at (884, 952) and the hollow log at (1168, 1212) are not drawn: people walk through both, and the game map does not show them.",
+   "applies_to": {
+    "box": [
+     872,
+     936,
+     1180,
+     1220
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "730ba5d28642d9cd5fea20bc1ebfba5c3e5dbe70",
+    "edges.geojson": "8523a3cdfc7b192cc004571cc25b15ed18111606",
+    "features.geojson": "45e0482dcbddb8c7b872545430e40d638a3fcd9a",
+    "frame.json": "32397c7f1c1ce99b0f07ec3ce1c85e2d9942a2de",
+    "trim.json": "00346f9e685b4459997cce5066bff644016d94b4",
+    "walkable.geojson": "f883bd56418106abec95cc998c547cb3b340ace8"
+   },
+   "outputs": {
+    "decor.svg": "b67118826aa12345f5d160cba5407e57176492cd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

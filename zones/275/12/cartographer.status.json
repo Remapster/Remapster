@@ -1,0 +1,202 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f96538a06c479f06cbe8a5b831ed6e84689cb983",
+    "features.geojson": "1ed583b8abd493d3728b96f0131aaacd2bb9a79b",
+    "frame.json": "fd3770e087ce89ba962e18613faae6c9ee67930d",
+    "trim.json": "13561616a584676224867ee19c7a2a4317652d0b",
+    "walkable.geojson": "60c5abffcbd82444800df02e2c1fb80c254b90f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f96538a06c479f06cbe8a5b831ed6e84689cb983",
+    "features.geojson": "1ed583b8abd493d3728b96f0131aaacd2bb9a79b",
+    "frame.json": "fd3770e087ce89ba962e18613faae6c9ee67930d",
+    "trim.json": "13561616a584676224867ee19c7a2a4317652d0b",
+    "walkable.geojson": "60c5abffcbd82444800df02e2c1fb80c254b90f7"
+   }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f96538a06c479f06cbe8a5b831ed6e84689cb983",
+    "features.geojson": "1ed583b8abd493d3728b96f0131aaacd2bb9a79b",
+    "frame.json": "fd3770e087ce89ba962e18613faae6c9ee67930d",
+    "trim.json": "13561616a584676224867ee19c7a2a4317652d0b",
+    "walkable.geojson": "60c5abffcbd82444800df02e2c1fb80c254b90f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-wall-bulges",
+   "text": "The middle of the outer walls of both big halls stands out about 9 px (5.6 yalm) into the hall: all four sides of the northeast hall, the west and east side of the south hall. The surveyor's small-things-on-floor calls these low sloping stones and no walls. Seen in 3D from above and from inside, the wall itself comes forward there over its full height, and the stone is only its foot. The game map draws these sides straight. Drawn as in the data, on purpose.",
+   "applies_to": {
+    "box": [
+     1066,
+     838,
+     1174,
+     946
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-hall-dividing-wall",
+   "text": "The game map shows the south hall as one rectangle. In the data a wall up to the ceiling divides it, with one opening at door _7m0 (896, 1148), and the north and south walls come in by 13 px on both sides of it. The space between the two faces of the wall is solid, so it has no floor. Both halves are floor with walls, not rooms: people walk through them.",
+   "applies_to": {
+    "box": [
+     852,
+     1092,
+     940,
+     1204
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-not-on-game-map",
+   "text": "Four passages are open where the game map draws a closed wall: northwest chamber west (805, 860) to 275/11, south hall west (813, 1180) to 275/10 at door _7mr, south hall south (960, 1199) to 275/14, southeast chamber south (1216, 1207) to 275/0. Their floor is marked as not covered, so that all four look like the other corridors of this map. The brief's fifth passage, at (1214, 1202), is a wall bracket 18 yalm up and is not drawn.",
+   "applies_to": {
+    "box": [
+     760,
+     836,
+     1250,
+     1252
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "floor-ends-at-walls",
+   "text": "The long stone strips the texture shows outside the two halls are the model running on behind the solid wall. The drawing ends at the hall wall. svgq doors names _7mr as having no line: it is an open passage 12 px wide.",
+   "applies_to": {
+    "box": [
+     776,
+     800,
+     1244,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-things-left-out",
+   "text": "No line round the six lamps at (1120, 876), (1120, 908), (868, 1124), (868, 1172), (924, 1124), (924, 1172), nor round the rubble in the northwest chamber. The drops report names four of the lamps and the sill of door _7m0. No stairs seen: the corridors that climb are ramps.",
+   "applies_to": {
+    "box": [
+     812,
+     840,
+     1172,
+     1204
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-width",
+   "text": "The corridors are 18 px wide and the chambers 54 px across on purpose, so that all maps of the zone agree (F001). In 3D the corridor walls stand only about 12.7 px apart, and the outer 3 px on each side lie behind the wall. The doorways in the hall walls are 12 px, so a corridor is a little wider than its opening. The arches between chambers and corridors are not drawn as narrower.",
+   "applies_to": {
+    "box": [
+     765,
+     833,
+     1243,
+     1247
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f96538a06c479f06cbe8a5b831ed6e84689cb983",
+    "features.geojson": "1ed583b8abd493d3728b96f0131aaacd2bb9a79b",
+    "frame.json": "fd3770e087ce89ba962e18613faae6c9ee67930d",
+    "trim.json": "13561616a584676224867ee19c7a2a4317652d0b",
+    "walkable.geojson": "60c5abffcbd82444800df02e2c1fb80c254b90f7"
+   },
+   "outputs": {
+    "drawing.svg": "241facce08732b905c8c940a7f980f7b44225e9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f96538a06c479f06cbe8a5b831ed6e84689cb983",
+    "features.geojson": "1ed583b8abd493d3728b96f0131aaacd2bb9a79b",
+    "frame.json": "fd3770e087ce89ba962e18613faae6c9ee67930d",
+    "trim.json": "13561616a584676224867ee19c7a2a4317652d0b",
+    "walkable.geojson": "60c5abffcbd82444800df02e2c1fb80c254b90f7"
+   },
+   "outputs": {
+    "drawing.svg": "0c09211e13fa95aeb62ef64c161165e14172691e"
+   }
+  }
+ ]
+}

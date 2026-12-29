@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "49d5f6e6820cca60671239464ac2db40f91b297a",
+    "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+    "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+    "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+    "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+    "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d8a9aeed323a1393acc723cc503e4fcc68a096d4",
+    "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+    "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+    "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+    "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+    "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-nearly-empty",
+   "text": "The game map prints no names here but the title, and draws no landmarks, water or gold buildings. The map has no exits to other zones. So labels.json is empty and the only decor is one arrow and the tree root in the south-east chamber of the ring.",
+   "applies_to": {
+    "box": [
+     704,
+     800,
+     1384,
+     1211
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-not-stairs",
+   "text": "The sloping corridors are smooth ramps: along their middles the height map has no steps from tread to tread, and neither the texture nor the two corridors looked at in 3D show treads. No stair lines are drawn.",
+   "applies_to": {
+    "box": [
+     723,
+     855,
+     1348,
+     1157
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-one-way",
+   "text": "One one-way arrow (E-09) stands for the whole ledge, on its west side; the north side is the same drop (183.2 to 180.1 yalm). It is the small stencil, 65 %: the full one is 112 px long and its head would come close to the south-east door. That the drop can be used, and cannot be climbed, is read from the heights and the cartographer's note, not tried in the game.",
+   "applies_to": {
+    "box": [
+     828,
+     940,
+     930,
+     1030
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root-shape",
+   "text": "The root (roots, F002) is drawn from this map's own data. The game map does not show it. Whether its shape matches the root on 275/2 and 275/8 (Z-01) cannot be checked from this sandbox.",
+   "applies_to": {
+    "box": [
+     1234,
+     1078,
+     1255,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "49d5f6e6820cca60671239464ac2db40f91b297a",
+    "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+    "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+    "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+    "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+    "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+   },
+   "outputs": {
+    "decor.svg": "10e457685eb32442b343c48b0145cad68579b1c0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d8a9aeed323a1393acc723cc503e4fcc68a096d4",
+    "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+    "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+    "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+    "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+    "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+   },
+   "outputs": {
+    "decor.svg": "9629d82736e182e55f81b72098f01ddb525b0262",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "845f85560f6671ac943523fa6578736921e5e5a1",
+      "drawing.svg": "222522db7dec20ed40183199e4e86a1f8b816891",
+      "labels.json": "fa174d41e8757c2f9268a5af9cf77b73a60bcdfb",
+      "map.svg": "b05e5fa47d9a9e006c27cf30f72c5246578f5a0a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "K-7/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "small step in the north wall of the eastern way"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "I-10/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "no shadow at the foot of the drops into floor that no path reaches"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+      "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+      "walkable.geojson": "9a1177569e68e24c47c0653f12f592f9afae359a"
+     },
+     "cartographer": {
+      "edges.geojson": "b4d75bc88cf460ee7e0b5ef72e43df354edb7cbf",
+      "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+      "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+      "trim.json": "20caf80f55c381a718541bf595f574a31639ff38",
+      "walkable.geojson": "9a1177569e68e24c47c0653f12f592f9afae359a"
+     },
+     "decorator": {
+      "drawing.svg": "222522db7dec20ed40183199e4e86a1f8b816891",
+      "edges.geojson": "b4d75bc88cf460ee7e0b5ef72e43df354edb7cbf",
+      "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+      "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+      "trim.json": "20caf80f55c381a718541bf595f574a31639ff38",
+      "walkable.geojson": "9a1177569e68e24c47c0653f12f592f9afae359a"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

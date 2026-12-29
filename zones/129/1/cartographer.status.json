@@ -1,0 +1,216 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5832fa95f42ff78f17071e6c58896e0dacf81fde",
+    "features.geojson": "05a163501e78930a08ed1511798feafbc1ebe96f",
+    "frame.json": "f11f7ebd66122a223582da3bfa5572795ee197a0",
+    "trim.json": "dd76ccddf0814909ae681039bb52afe5ab914005",
+    "walkable.geojson": "84d38d972fdb8bb77e6ca3c916737df86986c00c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "clefts-as-pits",
+   "text": "The five clefts are pits (W-12): bottoms at -41 to -54 yalm, no way down found. They are drawn only as far as the neck behind the hall wall, ending in a point like the cracks on the game map; the data runs on further behind the rock. A known difference from both.",
+   "applies_to": {
+    "box": [
+     976,
+     866,
+     1200,
+     1138
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelves-north",
+   "text": "A small shelf 2 to 4 yalm under the hall floor, at the rim of a cleft. The heights show no way back up. The ledge round it is meant, and so is the cut-off floor.",
+   "applies_to": {
+    "box": [
+     1100,
+     936,
+     1132,
+     952
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelves-east",
+   "text": "A small shelf 2 to 4 yalm under the hall floor, at the rim of a cleft. The heights show no way back up. The ledge round it is meant, and so is the cut-off floor.",
+   "applies_to": {
+    "box": [
+     1160,
+     910,
+     1179,
+     940
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelves-south-west",
+   "text": "A small shelf 2 to 4 yalm under the hall floor, at the rim of a cleft. The heights show no way back up. The ledge round it is meant, and so is the cut-off floor.",
+   "applies_to": {
+    "box": [
+     996,
+     1100,
+     1020,
+     1139
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-west-tunnel",
+   "text": "Ledge across the whole tunnel, meant: 6 to 7 yalm down from east to west, with an overhang, so one way. The game map does not show it. It wants the one-way arrow (E-09).",
+   "applies_to": {
+    "box": [
+     974,
+     981,
+     982,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-east-tunnel",
+   "text": "Ledge across the whole tunnel, meant: 6 to 7 yalm down from south to north, with an overhang, so one way. The game map does not show it. It wants the one-way arrow (E-09).",
+   "applies_to": {
+    "box": [
+     1108,
+     1038,
+     1130,
+     1046
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-wall-foot",
+   "text": "The wall is drawn about 5 px south of the traced line on purpose: a narrow rock shelf about 3 yalm high runs along it, and the floor ends at its foot.",
+   "applies_to": {
+    "box": [
+     1056,
+     928,
+     1102,
+     943
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "spires",
+   "text": "Free-standing rock spires in the halls, about 4 yalm wide, are left out as small things (W-08); the game map has none. Centres: 1145,892; 1137,917; 1024,964; 1050,1079; 1015,1129; 1022,1161.",
+   "applies_to": {
+    "box": [
+     1010,
+     885,
+     1152,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-passages",
+   "text": "The game map closes the three tunnel ends with a line; they are passages to 129/2, 129/5 and 129/6 and stay open. The floor past them is a straight piece of 36 px, not measured.",
+   "applies_to": {
+    "box": [
+     980,
+     1020,
+     1260,
+     1255
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5832fa95f42ff78f17071e6c58896e0dacf81fde",
+    "features.geojson": "05a163501e78930a08ed1511798feafbc1ebe96f",
+    "frame.json": "f11f7ebd66122a223582da3bfa5572795ee197a0",
+    "trim.json": "dd76ccddf0814909ae681039bb52afe5ab914005",
+    "walkable.geojson": "84d38d972fdb8bb77e6ca3c916737df86986c00c"
+   },
+   "outputs": {
+    "drawing.svg": "a281a71255780b5cc0cc4d1104679004917d0903"
+   }
+  }
+ ]
+}

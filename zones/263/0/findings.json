@@ -1,0 +1,91 @@
+{
+ "format": "remapster-findings/2",
+ "map": "263/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:29Z",
+   "reviewed": {
+    "decor.svg": "34790bc35efb4db99cfcd7cfc339a7c1af9ad80f",
+    "drawing.svg": "d978c23e77354ae03bc51841403a710660920217",
+    "labels.json": "d2af5486e337931760eecca89c1bdb46969e895e",
+    "map.svg": "b03eeebe001c95fc25f1c35b36830da414f06994"
+   },
+   "coverage": {
+    "H-5": "only the wood's edge, light and loose toward the outside; no floor in the data here",
+    "I-5": "only the wood's edge and the top of the north arena's wall; clean",
+    "J-5": "only the wood's northern edge; clean",
+    "K-5": "only the wood's edge, sloping away east; clean",
+    "E-7": "the tunnel to Woh Gates bends north as in the height map, dashed and fading at its open end; the arrow starts there and points the way it leaves",
+    "F-7": "tunnel mouth open onto the first path; the walls follow the foot of the banks; clean",
+    "G-6": "arena and pond as in the height map, shore and wall join; doors _7bk and _7by: the box reaches into the bank, the path itself is open",
+    "H-6": "paths and the island wall-32 match the height map; door _pe9: its box reaches into the bank, the path is open",
+    "G-7": "dead end, arena and the way south match the height map; root gate _7b3: only the box ends lie in the banks, the way is open",
+    "H-7": "the hollow end, the island wall-36 and the ring of paths match the height map; clean",
+    "I-6": "north arena and the way south match the height map; root gate _7b0: only the box ends lie in the banks, the way is open",
+    "J-6": "ring round wall-28, dead end and the way to the north-east arena match the height map; doors _pe0 and _pe1 open",
+    "I-7": "paths match the height map; door _7bh: the box reaches into the bank, the path is open",
+    "J-7": "paths and the hollow end match the height map; door _7bg: the box reaches into the bank, the path is open",
+    "E-9": "arena and its path match the height map, the root ring is there and open in the south-east; thin slivers of floor colour show between arena-roots and the wall",
+    "F-8": "path and wall-43 match the height map; door _pec: the box reaches into the bank, the path is open",
+    "F-9": "the covered way matches the tunnel in the height map, both mouths open; clean",
+    "G-8": "square maze, wall-41 and the small island wall-42 match the height map; clean",
+    "H-8": "paths and islands wall-34, wall-35 and wall-30 match the height map; door _7bo: the box reaches into the bank, the path is open",
+    "G-9": "paths match the height map; door _7bq: the box reaches into the bank, the path is open",
+    "H-9": "paths and islands wall-33 and wall-37 match the height map; clean",
+    "I-8": "arena, and the tunnel to Cirdas Caverns as in the height map, dashed and fading at its open end",
+    "J-8": "arena and paths match the height map; door _7b5 stands in the open arena, so no wall belongs there; the Cirdas Caverns leader crosses three lines, but the tunnel is shut in by paths on every side, so any leader out crosses two walls, and the land inside is too narrow for the name",
+    "I-9": "paths and wood match the height map; clean",
+    "J-9": "paths and island wall-25 match the height map; root gate _7b1: only the box ends lie in the banks, the way is open",
+    "K-8": "the name Cirdas Caverns stands clear of walls and trees, between two grid lines, with its leader; clean",
+    "K-9": "bend and east arena match the height map; clean",
+    "G-10": "paths match the height map; clean",
+    "H-10": "paths and the hollow end match the height map; root gate _7b2: only the box ends lie in the banks, the way is open",
+    "G-11": "paths, dead ends and island wall-40 match the height map; clean",
+    "H-11": "ring round wall-38 and the south arena match the height map; clean",
+    "I-10": "paths and dead ends match the height map; the thin root fence at (1206,1312) stays undrawn, as small free-standing things do",
+    "J-10": "paths and island wall-27 match the height map; clean",
+    "I-11": "dead end matches the height map, wood round it; clean",
+    "J-11": "way to the south-east arena matches the height map; clean",
+    "K-6": "north-east arena matches the height map, dense wood east of it; clean",
+    "K-10": "arena matches the height map, dense wood east and south of it; clean",
+    "K-11": "south-east arena matches the height map, wood loosening toward the edge; clean"
+   },
+   "summary": "The maze of paths, its arenas, dead ends and three tunnels match the height map cell by cell, and both exits are reachable. The wood and the great tree of the game map are there, and both labels are clear. Only a small blemish in the west arena is left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "E-9/a3",
+   "box": [
+    592,
+    1116,
+    656,
+    1179
+   ],
+   "ids": [
+    "arena-roots"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Slivers of floor colour between the root ring and the wall",
+   "text": "The paper-coloured band arena-roots stops about 2 px short of the arena's wall (wall-1), so thin slivers of floor colour show along the inside of the wall, clearest in the four corners, for instance at (596,1172), (600,1121) and (653,1127). Nobody walks behind the roots, so it reads as a leftover strip of floor. Right would be: the outer edge of arena-roots lies on the line of wall-1 (592,1132 / 597,1121 / 608,1117 / 635,1116 / 650,1120 / 656,1133 on the north side, 592,1164 / 599,1177 / 610,1179 on the south-west), with the opening in the south-east left as it is. The inner edge and the root lines are fine.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

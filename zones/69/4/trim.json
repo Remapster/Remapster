@@ -1,0 +1,38 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the ways, chambers and rooms of the sanctum, under their ceilings",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper walls over the ways and chambers"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185,
+      125,
+      320,
+      400
+     ],
+     "h": [
+      12.3,
+      18
+     ],
+     "why": "tops of rock ledges and of one ice frame, 5 to 9 yalms up the tunnel sides; the highest floor people reach is 11.75"
+    }
+   ]
+  }
+ ]
+}

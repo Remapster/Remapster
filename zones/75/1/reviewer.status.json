@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "d88b9f1c123a8dc18ae403c3231d72ef8ffb4157",
+      "drawing.svg": "ec89eb8f2e25689a11256c18537d5d8b43275cb5",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "64cc9774738108aa848ae58c6fca83960b015a5c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-7/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The free ends of the cross screens are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b6b2a867f193823bc48e329bbd126b80aa66aae0",
+      "frame.json": "dfa15eea2e7aae567300384e56d25ef5723c6d98",
+      "walkable.geojson": "02758e374481b99fbdbd78e638d03ab8a08c03b7"
+     },
+     "cartographer": {
+      "edges.geojson": "66dbe428aac42b2a9eeb7d0bd8b7befceecbba14",
+      "features.geojson": "b6b2a867f193823bc48e329bbd126b80aa66aae0",
+      "frame.json": "dfa15eea2e7aae567300384e56d25ef5723c6d98",
+      "trim.json": "6582f8633e1633baab00dd9e5ce4c749f3d39dad",
+      "walkable.geojson": "02758e374481b99fbdbd78e638d03ab8a08c03b7"
+     },
+     "decorator": {
+      "drawing.svg": "ec89eb8f2e25689a11256c18537d5d8b43275cb5",
+      "edges.geojson": "66dbe428aac42b2a9eeb7d0bd8b7befceecbba14",
+      "features.geojson": "b6b2a867f193823bc48e329bbd126b80aa66aae0",
+      "frame.json": "dfa15eea2e7aae567300384e56d25ef5723c6d98",
+      "trim.json": "6582f8633e1633baab00dd9e5ce4c749f3d39dad",
+      "walkable.geojson": "02758e374481b99fbdbd78e638d03ab8a08c03b7"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

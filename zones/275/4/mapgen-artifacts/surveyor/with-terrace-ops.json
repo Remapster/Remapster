@@ -1,0 +1,217 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls, corridors and the great hall, with their ceilings off",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, door frames and upper walls over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me1_enter01",
+      "me1_enter02",
+      "light_kabe"
+     ],
+     "why": "lintel tops and the sheets of light in the doorways, 12 yalms over the floor, and wall brackets 7.5 yalms over it in the corners of the octagonal halls; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239.8,
+      228.4,
+      242.4,
+      233.6
+     ],
+     "h": [
+      136,
+      141.2
+     ],
+     "why": "the end of a door frame 34 yalms under the great hall, no way leads there from this map"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me1_pil01",
+      "me1_wal_obj01",
+      "me1_wal_obj02",
+      "me1_wal_obj06",
+      "me1_wal_obj08"
+     ],
+     "why": "the great hall: faces of the two big pillars and the ornaments on its walls, 5 yalms and more over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180.5,
+      243.5,
+      187.5,
+      250.5
+     ],
+     "h": [
+      195,
+      200.5
+     ],
+     "why": "top of the device that hangs over the middle of the west octagonal hall (mei1_startup)"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me1_root_ne1",
+      "me1_sceil02"
+     ],
+     "why": "the root that breaks through the northeast hall of the south ring, and the broken ceiling over it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      220,
+      262,
+      276
+     ],
+     "h": [
+      185.9,
+      200
+     ],
+     "why": "the great hall: tops of the wall ledges beside the pillars and the insides of the pillars, 7 yalms and more over the floor there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239.9,
+      225,
+      247,
+      233.5
+     ],
+     "h": [
+      175.8,
+      176.5
+     ],
+     "why": "the great hall: ledge on the slanted north wall, 6 yalms over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239.9,
+      260.5,
+      247,
+      269
+     ],
+     "h": [
+      175.8,
+      176.5
+     ],
+     "why": "the great hall: ledge on the slanted south wall, 6 yalms over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262,
+      294,
+      266,
+      299
+     ],
+     "h": [
+      185,
+      187
+     ],
+     "why": "the edge of the broken ceiling, 30 yalms over the northeast hall of the south ring"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      231,
+      259,
+      234.5,
+      260.5
+     ],
+     "h": [
+      170.5,
+      175.95
+     ],
+     "why": "the great hall: the slope running on inside the solid base of the terrace beside the pillar; the terrace top over it (176 to 178) shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      234.5,
+      258.6,
+      237,
+      262.5
+     ],
+     "h": [
+      170.5,
+      175.95
+     ],
+     "why": "the great hall: the slope running on inside the solid base of the terrace beside the pillar; the terrace top over it (176 to 178) shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237,
+      260,
+      239,
+      262.5
+     ],
+     "h": [
+      170.5,
+      175.95
+     ],
+     "why": "the great hall: the slope running on inside the solid base of the terrace beside the pillar; the terrace top over it (176 to 178) shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      231,
+      233.5,
+      234.5,
+      235
+     ],
+     "h": [
+      170.5,
+      175.95
+     ],
+     "why": "the great hall: the slope running on inside the solid base of the terrace beside the pillar; the terrace top over it (176 to 178) shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      234.5,
+      231.5,
+      237,
+      235.4
+     ],
+     "h": [
+      170.5,
+      175.95
+     ],
+     "why": "the great hall: the slope running on inside the solid base of the terrace beside the pillar; the terrace top over it (176 to 178) shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237,
+      231.5,
+      239,
+      234
+     ],
+     "h": [
+      170.5,
+      175.95
+     ],
+     "why": "the great hall: the slope running on inside the solid base of the terrace beside the pillar; the terrace top over it (176 to 178) shows"
+    }
+   ]
+  }
+ ]
+}

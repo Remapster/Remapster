@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (bridge 0.995, ground 0.992; all floor 0.982); marked not floor, in none of these shares: 53 m.u.² of reached floor: bridge.ops[1] 22.1 (upper side of the rock roof, timber props, the hut's roof and the watchtower's top; the floor there is at 23 to 26); bridge.ops[2] 14 (upper side of the rock roof and props of the south tunnels; the floor there is at 15 to 19); bridge.ops[3] 12.6 (tops of the three great gates and the lamps on them; the floor there is at 0); bridge.ops[4] 4.4 (lookout on posts on the north-west deck, no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "00c5ef72ea4c83cadcfbb83f7b23f947d540f72b",
+    "frame.json": "78623d3c235c7b2cb5491e6f46874268b15b3515",
+    "walkable.geojson": "44f8d12d82ecf442c77d94eafa43ee1e79dc706a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bridge-over-cavern",
+   "text": "A footbridge at 12.4 yalm crosses the cavern from north to south, from landing to landing; the cavern floor runs on under it at 0. The bridge trim shows the bridge, the ground trim the floor under it. The short bars across the floor in the ground trim are feet of its posts, not walls.",
+   "applies_to": {
+    "box": [
+     261.4,
+     249.0,
+     265.0,
+     279.0
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "covered-way-west",
+   "text": "Under the top platform (20.1 yalm) a covered way at about 14 joins the north-west and the south-west deck; it is open at both ends. The bridge trim shows the platform whole, the ground trim the way below. The white strips beside the way in the ground trim are solid rock that was cut through, not gaps. The game map draws only the platform.",
+   "applies_to": {
+    "box": [
+     248.0,
+     260.5,
+     253.2,
+     267.0
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-west",
+   "text": "Four wooden flights go down from the top platform (20) by landings at about 16, 8 and 5 to the cavern floor (0). The decks at 14 to the north and south are not joined to these flights in the pictures; they are reached by their own tunnels and the covered way.",
+   "applies_to": {
+    "box": [
+     252.5,
+     258.0,
+     261.5,
+     269.0
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "balcony-east",
+   "text": "The game map draws one more strip east of the cavern, about x 278 to 286, behind the line at 277.5. It is a wooden gallery at about 20 yalm over the three gates, and its geometry belongs to map 93/4. This map's data has no floor there and no trim can show it.",
+   "applies_to": {
+    "box": [
+     277.5,
+     249.0,
+     287.0,
+     280.0
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-gates",
+   "text": "Three great wooden gates stand in the east wall at y 254, 264 and 274, at height 0: _kl1, _kl2 and _kl3, the passages to 93/12 and 93/16. Their frames are dropped from both trims so that the floor of the doorways shows. The wall is open there; traced wall lines may run across.",
+   "applies_to": {
+    "box": [
+     276.0,
+     252.0,
+     279.0,
+     276.0
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-door-south-east",
+   "text": "A boulder that serves as a door (_2lj, passage to 93/4) is dropped from both trims. The same kind of boulder stands at the other tunnel ends, but in the data of the neighbour maps. The floor is open at all four tunnel ends.",
+   "applies_to": {
+    "box": [
+     271.0,
+     310.0,
+     273.0,
+     314.0
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lookouts-and-shed",
+   "text": "Dropped from both trims: two lookouts on posts, at (252, 255) and (230, 231), and a small tool shed at (240, 234). They hid floor, and the game map draws none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-landing-overhang",
+   "text": "The planks of the north landing (12 yalm) hang over a thin strip of the cavern floor and its bank, about 3 square map units, which no trim shows. The cavern's edge runs on under the landing there.",
+   "applies_to": {
+    "box": [
+     260.5,
+     249.5,
+     266.5,
+     252.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "00c5ef72ea4c83cadcfbb83f7b23f947d540f72b",
+    "frame.json": "78623d3c235c7b2cb5491e6f46874268b15b3515",
+    "walkable.geojson": "44f8d12d82ecf442c77d94eafa43ee1e79dc706a"
+   },
+   "outputs": {
+    "trim.json": "e13734ffa4c1701bfacb3c6f5f37e356e9b813a8"
+   }
+  }
+ ]
+}

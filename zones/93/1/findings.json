@@ -1,0 +1,164 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:44Z",
+   "reviewed": {
+    "decor.svg": "381e4be3795a725171ed8c5f06685118ba328df3",
+    "drawing.svg": "9086e081439dd7958e0f89c84d2c8327ebf7a130",
+    "labels.json": "04e89dc2e51525563c5329e1ad1546b2e04d0e9a",
+    "map.svg": "4f3335c2c26d30408f57946ae110e9940677c24c"
+   },
+   "coverage": {
+    "F-7": "the way past the passage at (800, 960) curves west and fades out, open, no wall across it",
+    "F-8": "tunnel and west rim lie on the data's edge and join; wall-3 stands on its rock column; no gap; the rock step at about (802, 1062) has no line for the same reason as those in G-8",
+    "G-8": "north rim, east rim and wall-1, wall-2, wall-4 fit the texture; tunnel at (960, 992) open; door _2l8 stands on open floor with no wall near, so its 'no line' is right; the rock steps along the north and east rim have no line, which is fine: the walkable floor runs over them in one piece and the game map draws none",
+    "H-8": "round chamber and both tunnels lie on the data's edge, the south side's wall gap of the data is closed; passage at (1088, 1056) open; carts and shed rightly left out",
+    "I-7": "tunnel bend to (1216, 928) follows texture and game map, open",
+    "I-8": "east chamber, its small nook at (1169, 1008) and the way past the passage at (1088, 1056) are right; the closed shed is rightly not drawn",
+    "J-7": "the way past the passage at (1216, 928) goes on straight and fades, no wall across",
+    "F-9": "south-west rim follows the data's edge; the hoist platform is rightly plain floor: its dark square is a closed iron hatch in the 3D view, no shaft",
+    "G-9": "south rim, tunnel and south chamber fit the texture and the game map; the lift platform is outlined and its leader crosses one wall only; the small nook at (880, 1201) is in the walkable floor",
+    "H-9": "tunnel bend follows texture and game map; label Elevator stands on bare paper, clear of walls and grid lines",
+    "H-10": "the way past the passage at (992, 1216) follows the zone's tunnel and fades out, open"
+   },
+   "summary": "The map shows the chambers, the tunnels and the four open passages where the data and the game map have them, and it reads as drawn by hand. Walls join, no way is closed, and the lift is outlined and named by E-10. This review raises no finding."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:50Z",
+   "reviewed": {
+    "decor.svg": "c9c49a570b2fc00e74e09a4082d090ddfe005d68",
+    "drawing.svg": "c8e080e2585d8fadc6a0e6544c14e5cd8b98aae8",
+    "labels.json": "2328d83e7fa042e366a5beed570600d293876582",
+    "map.svg": "b6155ab7a8a3f228ee30a64d9e76c53408758c12"
+   },
+   "coverage": {
+    "F-7": "unchanged: the way past the passage at (800, 960) curves west and fades out, open",
+    "F-8": "ledge-3 closes the west terrace from wall to wall and lies on the edge of the upper shelf in the height map; it joins the wall at both ends",
+    "G-8": "ledge-1 and ledge-2 lie on the edges of the north and east terraces and join the walls; reach calls the three terraces islands, which is meant and right, as the edge is a drop all along; door _2l8 stands on open floor with no wall near, so its 'no line' is right",
+    "F-9": "unchanged: south-west rim follows the data's edge, the hoist platform is rightly plain floor",
+    "G-9": "the lift platform now has the building outline; its leader crosses one wall only and keeps clear of the rim; the rest is unchanged and right",
+    "H-8": "round chamber, both tunnels and the passage at (1088, 1056) are unchanged and right; its rim shelves are only 2 to 4 px deep, too narrow for a ledge of their own",
+    "I-8": "unchanged: east chamber and the way past the passage at (1088, 1056) are right",
+    "H-9": "Elevator, now of type building, stands on bare paper between two grid lines, clear of the walls; the tunnel is unchanged",
+    "H-10": "unchanged: the way past the passage at (992, 1216) follows the zone's tunnel and fades out, open"
+   },
+   "summary": "The three terraces of the big chamber now have their ledges, on the drops of the height map, and the lift and its label have the building style. Both findings are fixed. The rest of the map is as the last review saw it, and this review raises no new finding."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The platform outline is now rm-s-building and the label is of type building, as on 93/2. For its larger size the label moved down 6 px, clear of the grid line between rows 8 and 9.",
+     "changed": [
+      "lift-platform",
+      "lift.elevator"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lift-platform is rm-s-building and the label is of type building, as asked. The larger label is clear of walls, grid lines and the leader rules."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    889,
+    1062,
+    1060,
+    1112
+   ],
+   "ids": [
+    "lift-platform",
+    "lift.elevator"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The lift and its label are in another style than on 93/2",
+   "text": "The same kind of lift has a label of type door (small, pale italic) and a rm-s-decoration outline here, and labels of type building and rm-s-building outlines on 93/2. Z-01: one style for one kind of thing. Right: type building and rm-s-building here too, with the label placed anew for its larger size.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each of the three terraces now has one ledge from wall to wall, where its upper shelf falls about 2.3 yalm: north (842-872, 985-994), east (926-933, 1034-1066), west (794-802, 1046-1078). The west one lies further south than the finding says: by the height map the ground north of it is low. In front of each lies a lower shelf whose tip falls about 2.4 yalm more, at about (846-864, 999-1002), (918-920, 1046-1054) and (807-810, 1057-1067). I left that edge without a line, as you ask for one ledge per terrace. By W-05 it could have one: say so if 93/14 and 93/18 draw it, as their drawings are not in my folder and I could not compare.",
+     "changed": [
+      "ledge-1",
+      "ledge-2",
+      "ledge-3",
+      "wall-t4d07c",
+      "wall-ta0911"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1, ledge-2 and ledge-3 run from wall to wall where the height map falls from about 27.7 to 25.5 yalm, and join the wall at both ends. The west terrace does lie further south than the finding says, as the cartographer writes. One ledge per terrace is what was asked; the lower shelf's edge may stay without a line."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8",
+   "box": [
+    794,
+    982,
+    938,
+    1070
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The terraces along the hall have no ledge",
+   "text": "The halls of this zone are built from the same pieces: at the middle of a side, a rock terrace lies in the bulge of the wall, and its edge falls about 2.5 yalms to the ground in front, all along and at both ends (height map). 93/14 and 93/18 draw it as one ledge from wall to wall. Here there is none, so the bulge reads as level floor. It is at the north (about 842-872, 982-994), the east (about 924-938, 1040-1062) and likewise at the west (about 796-806, 1036-1062). Right: a ledge at each drop (W-05), drawn as on 93/18 (Z-01).",
+   "status": "fixed"
+  }
+ ]
+}

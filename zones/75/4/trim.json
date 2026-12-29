@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the one storey of halls and corridors, ceilings off",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the halls and corridors, 8 yalms and more over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      196,
+      204,
+      316,
+      324
+     ],
+     "h": [
+      7,
+      21
+     ],
+     "why": "tops of ceilings, wall mouldings, columns and teleporter posts; the floor people walk on ends at 5 yalms, on the middle teleporter"
+    }
+   ]
+  }
+ ]
+}

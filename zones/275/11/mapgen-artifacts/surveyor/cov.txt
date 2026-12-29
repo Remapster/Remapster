@@ -1,0 +1,38 @@
+trim: out/trim.json
+Floor no picture shows: 2 places of 20 m.u.² or more, 306.8 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+2 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1075,1024 px (box [1063, 970, 1116, 1078]): 153.7 m.u.², height -44, under it other floor at -70; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 1221,1024 px (box [1180, 970, 1234, 1077]): 153.1 m.u.², height -44, under it other floor at -70; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+main | 2302.2 | 22.2 | 0.9978 | 0.0021 | 0.0000 | 0.0000 | 419.2
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 2297.8 m.u.² (bare 22.2 left out), visible in a layer 0.9901, in no trim's target 0.0078; by bake {'main': 0.9901}; unreached floor visible in a trim 0.7826
+
+main: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:3951 me1_wl_st01_new 0.6 [292.5, 243.2, 297.1, 246.1] floor [-69.8, -69.8] surface [-67.4, -67.1]
+  0:3953 me1_wl_st01_new 0.5 [277.0, 243.2, 281.6, 246.1] floor [-69.8, -69.8] surface [-67.4, -67.1]
+  0:1276 me1_wl_st02_new 0.4 [266.1, 251.8, 268.1, 255.3] floor [-69.8, -69.0] surface [-67.3, -66.1]
+  0:1278 me1_wl_st02_new 0.4 [266.1, 256.6, 268.1, 260.2] floor [-69.8, -69.0] surface [-67.3, -66.1]
+  0:3952 me1_wl_st01_new 0.4 [277.1, 265.8, 281.6, 268.6] floor [-69.8, -69.8] surface [-67.4, -67.1]
+  0:3954 me1_wl_st01_new 0.4 [292.6, 265.9, 297.0, 268.6] floor [-69.8, -69.8] surface [-67.4, -67.1]
+  0:3974 light_shita2 0.4 [294.6, 251.6, 295.4, 252.3] floor [-70.0, -70.0] surface [-68.1, -68.1]
+  0:3976 light_shita2 0.4 [294.6, 259.6, 295.4, 260.4] floor [-70.0, -70.0] surface [-68.1, -68.1]
+  0:3986 light_shita2 0.4 [278.6, 251.6, 279.4, 252.3] floor [-70.0, -70.0] surface [-68.1, -68.1]
+  0:3987 light_shita2 0.4 [278.6, 259.6, 279.4, 260.4] floor [-70.0, -70.0] surface [-68.1, -68.1]
+  0:1275 me1_wl_st02_new 0.3 [305.9, 256.6, 307.8, 260.1] floor [-69.8, -69.0] surface [-67.3, -66.1]
+  0:1277 me1_wl_st02_new 0.3 [305.9, 251.8, 307.8, 255.3] floor [-69.8, -69.0] surface [-67.3, -66.1]
+  0:9 me1_ro_co01 0.0 [221.5, 281.6, 221.5, 281.6] floor [-100.0, -100.0] surface [-91.6, -91.6]
+  0:9 me1_ro_co01 0.0 [221.2, 281.6, 221.4, 281.6] floor [-100.0, -100.0] surface [-92.1, -92.1]
+  0:50 me1_ro_co01 0.0 [253.5, 233.5, 253.5, 233.5] floor [-80.0, -80.0] surface [-71.6, -71.6]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  main.ops[1] | box [198, 223, 248, 240] h [-78.5, -55] | 75.6 | stepped brackets, wall lamps and lintels on the walls of the two northern chambers, 2 to 18 yalms over their floor at -80
+  main.ops[2] | box [198, 256, 248, 272.5] h [-88.5, -60] | 76.3 | the same brackets, lamps and lintels in the two southern chambers, floor at -90
+  main.ops[3] | box [262, 238, 312, 274] h [-68.7, -40] | 353.4 | brackets, lamps and wall ornaments of the great hall (floor -70, steps at its walls -69), and the top side of its ceiling at -44
+  main.ops[4] | box [265.5, 233, 269.5, 243.1] h [-69.5, -68] | 12.5 | the end of the doorstep 0:4814 that sticks out through the north wall of the hall; no way or wall goes with it, and the game map does not draw it
+  main.ops[5] | box [304.5, 268.9, 308.5, 278] h [-69.5, -68] | 12.5 | the same doorstep end, 0:4815, through the south wall
+  main.ops[6] | box [265.5, 268.9, 269.5, 271] h [-69.5, -68] | 2.7 | the short end of the doorstep 0:3982 behind the south wall
+  main.ops[7] | box [304.5, 241, 308.5, 243.1] h [-69.5, -68] | 2.6 | the short end of the doorstep 0:3979 behind the north wall
+passed (each layer and all floor at least 0.98): True
+cover run 4 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 4` brings it back); this text is in scratch/cover-history/004/cover.txt: read or grep it there rather than run cover again

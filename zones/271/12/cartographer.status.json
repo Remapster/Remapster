@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bb562b74649e1a07f6c066e62d1c0b5d0093142e",
+    "features.geojson": "e8e2078630ecf43714cf7ea29644a95e7c3931ee",
+    "frame.json": "9ad74b616ba54ee55ab24990cbdee9d6dfa7258b",
+    "trim.json": "7f91248560f15b0555889ae61533266075343467",
+    "walkable.geojson": "a997db73c8e215f4bf60688b6ebc380f79f5731e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-drops-drawn",
+   "text": "Two sheer drops of 10 yalms cross the way from wall to wall: ledge-101 (low side west, into the west pocket) and ledge-102 (low side south). The game map draws neither; they are drawn by hand on purpose. People can only go down, so each wants the one-way sign: over ledge-101 pointing west at about (892, 1024), over ledge-102 pointing south at about (957, 1087).",
+   "applies_to": {
+    "box": [
+     880,
+     1000,
+     980,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-pocket-island",
+   "meant": true,
+   "text": "The west pocket is reached only by dropping over ledge-101. The data shows no way back up, so svgq reach reports an island. That is meant.",
+   "applies_to": {
+    "box": [
+     816,
+     1000,
+     896,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "inner-doors-open",
+   "text": "Doors _pig (1084, 928) and _pih (1084, 1056) stand inside tunnels and are as wide as the tunnel, so nothing is drawn there. svgq doors reports _pio (no line) and _pip (wall through): both are small things at the same spot as _pih, _pip is wider than the tunnel, and its box touches the tunnel's two sides. No wall crosses the way.",
+   "applies_to": {
+    "box": [
+     1064,
+     912,
+     1104,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-offset",
+   "text": "The game map lies off the data by some px and unevenly. The walls follow the data; do not take positions from the game map.",
+   "applies_to": {
+    "box": [
+     816,
+     796,
+     1248,
+     1252
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots-left-out",
+   "text": "Three small gaps in the walkable floor of the north-west cave, at (998, 899), (966, 926) and (941, 921), are under hanging roots that reach the ground. The rock floor runs on under them, so the floor is drawn whole. The tall spot at (954, 1142) is a root and mushrooms on the floor, no drop.",
+   "applies_to": {
+    "box": [
+     930,
+     890,
+     1010,
+     935
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-past",
+   "text": "The ways past the seven passages follow the tunnels of the neighbouring maps, seen with mg view --of zone. Those to 271/7 and the northern one to 271/11 turn west into a wider tunnel, so they widen on purpose. All are marked data-covered=no, so that the seven look alike, as on the game map.",
+   "applies_to": {
+    "box": [
+     780,
+     750,
+     1282,
+     1292
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bb562b74649e1a07f6c066e62d1c0b5d0093142e",
+    "features.geojson": "e8e2078630ecf43714cf7ea29644a95e7c3931ee",
+    "frame.json": "9ad74b616ba54ee55ab24990cbdee9d6dfa7258b",
+    "trim.json": "7f91248560f15b0555889ae61533266075343467",
+    "walkable.geojson": "a997db73c8e215f4bf60688b6ebc380f79f5731e"
+   },
+   "outputs": {
+    "drawing.svg": "b53a38ae76c49c01e297251f3a7b66316edaecce"
+   }
+  }
+ ]
+}

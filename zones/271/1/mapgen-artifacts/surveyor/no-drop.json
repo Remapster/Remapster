@@ -1,0 +1,35 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cavern",
+   "why": "the one storey of cave floor, with the cave's roof taken off",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -26,
+     "why": "the cave's roof and the walls that lean in over the floor; the floor lies at -30.5 to -26.4"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215,
+      210,
+      281,
+      299
+     ],
+     "h": [
+      -26,
+      -17
+     ],
+     "why": "tops of the wall roots and small ledges high on the cave walls, 4 yalm and more over the floor, which nobody can reach"
+    }
+   ]
+  }
+ ]
+}

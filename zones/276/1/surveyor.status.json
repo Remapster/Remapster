@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.990; all floor 0.986); marked not floor, in none of these shares: 949.4 m.u.² of reached floor: halls.ops[4] 301.9 (tops of the pillars in the corners of end rooms and halls); halls.ops[6] 342.2 (ornamental pedestals and the slabs hovering over them, in the corners of the halls); halls.ops[8] 305.3 (ledges on the frames of the four doors, up to 24 yalms over the corridor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "bda176027233afbfbafd37f1a0e4377fabdeba91",
+    "walkable.geojson": "506fe512a465f57230747f07245d7c4f6fcaf1f3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.990; all floor 0.986); marked not floor, in none of these shares: 953.6 m.u.² of reached floor: halls.ops[4] 301.9 (tops of the pillars in the corners of end rooms and halls); halls.ops[6] 342.2 (ornamental pedestals and the slabs hovering over them, in the corners of the halls); halls.ops[8] 305.3 (ledges on the frames of the four doors, up to 24 yalms over the corridor); halls.ops[16] 4.2 (ledges on the door leaves between the corridor and the square east hall); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+    "surveyor.feedback.json": "6ba26ab7b35d0f83821ee64e007f1c17e74f3b04",
+    "walkable.geojson": "7515d855b7aab6e62ed1bdb98e68ee4e2f671382"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "applies_to": {
+    "box": [
+     335,
+     196,
+     415,
+     248
+    ]
+   },
+   "id": "east-hall",
+   "text": "The platform at (341, 222) and the corridor east of it, height 460.5, are in the data now and show. The square hall has walls but no floor: its roof is cut off and the foot of its walls shows as a ring. The outer face of the ring is x 365 to 413, y 198 to 246, the same square as on the game map; the inner face is about 2 map units farther in. The wall preview gives this hall no usable lines, only a few short strokes at the north wall (384 to 394, 198), because lines are traced from floor: draw the square by hand and leave those strokes out. The teeth on the ring are cut wall relief, not shape. The hall is open to the corridor on its west side at y 219.5 to 224.5; the thin bar left at x 367.3 is the door frame, so draw no line across there. The door leaves are removed, and the ledges on them (P74 in the brief, at 463 to 472) are no floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     242,
+     203,
+     297,
+     241
+    ]
+   },
+   "id": "missing-west-hall",
+   "text": "The game map draws a square hall at about x 243 to 279, y 204 to 240, with the corridor from the east running into it. The data's corridor ends at x 285 and there is no floor in the square. The dark ribbed block at (290, 222) is the shell the corridor runs into, not floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     252,
+     228,
+     313,
+     361
+    ]
+   },
+   "id": "broken-bridges",
+   "text": "Pieces of broken bridges hang in the air. The game map draws those at (309, 236), (258, 271), (293, 345) and (298, 352), and all four show. The one at (298, 352) is in the data since this run, as a shape with no walkable floor: its place and outline are in the picture and in the wall preview. Two more are in the data and not on the game map: (281, 266) and (309, 358).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "four-doors",
+   "text": "The frames and leaves of the four doors, at (207, 62), (421, 168), (133, 262) and (315.5, 382), are removed, with the ledges on them: the thin bars across the corridors in walkable.geojson and in the brief's table of upper pieces are those ledges, not floor or bridges. The corridor runs on under each door as plain floor. The game map does not draw the frames.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-centres",
+   "text": "Six small platforms have an opening in the middle that the pictures show as a hole or as a surface far below: (117, 110), (341, 110), (405, 126), (181, 334), (389, 334) and (357, 254). At (341, 110) and (405, 126) the data has floor across it. They look like lifts or teleporters, which is not confirmed. The game map draws them all as whole platforms, so draw plain floor without an inner line.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stray-pieces",
+   "text": "Short pieces of corridor that touch no floor of this map belong to map 276/0 below, for example at (120, 124), (131, 190), (118, 259), (118, 283), (198, 347), (342, 251), (341, 330), (373, 336) and (321, 366). The two narrow walls at (341, 166) and (331, 200) and the red ornament at (313, 328) are no floor either. Draw none of them: walkable.floor-L0.png shows what is floor.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-objects",
+   "text": "Pillars, ornamental pedestals with hovering slabs, roofs and the huge floating blocks are removed, and the floor under them shows. The game map draws none of them. The small holes of about 1.6 map units in walkable.floor-L0.png are where the pillars and pedestals stand: draw no line round them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-corner-rims",
+   "text": "In the six diagonal halls, at (301, 118), (365, 166), (157, 198), (173, 358), (397, 310) and (333, 342), some floor at the four outer corners stays hidden: a recess 3 yalms down, partly under the hall's own floor. It cannot be shown without cutting the hall floor. Draw the corner as part of the hall, as the game map does.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "bda176027233afbfbafd37f1a0e4377fabdeba91",
+    "walkable.geojson": "506fe512a465f57230747f07245d7c4f6fcaf1f3"
+   },
+   "outputs": {
+    "trim.json": "2b33626eda3f15ed31d00aa1dc03ee3319e653b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+    "surveyor.feedback.json": "6ba26ab7b35d0f83821ee64e007f1c17e74f3b04",
+    "walkable.geojson": "7515d855b7aab6e62ed1bdb98e68ee4e2f671382"
+   },
+   "outputs": {
+    "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4"
+   }
+  }
+ ]
+}

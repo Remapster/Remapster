@@ -1,0 +1,149 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7cf1b05140426df22018a907c6d7413d5ce7d358",
+    "features.geojson": "42171f0a9c3c6c1ad6c58bd5767e0affb7a6f2a5",
+    "frame.json": "a1a3197d31b32a5c11c8d87aaf3a04b3ca0398a1",
+    "trim.json": "61198a7a8f7d0b7a1d80926a4b7b1735d31675e5",
+    "walkable.geojson": "bc25ffe481e2c4cb7b43fd052964bf73418ceddf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wing-ledges",
+   "text": "ledge-1 and ledge-2 are high drops: both wings (about 0 yalm) end over the main hall (about -10). The game map draws both lines. The drop looks one-way, from the wing down to the hall; I have not proved that people can jump there, so weigh the red arrow (E-09).",
+   "applies_to": {
+    "box": [
+     970,
+     972,
+     1080,
+     1012
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wing-lip",
+   "text": "The lip of the west wing (piece P7) overhangs the hall by a few px. It is drawn as the ledge only, with no floor-L1 piece and no hidden wall: the hall floor under it is a narrow strip.",
+   "applies_to": {
+    "box": [
+     968,
+     984,
+     988,
+     1012
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pools-in-the-way",
+   "text": "The floor runs on through four shallow pools, at (996, 876), (1044, 852), (944, 1048) and (1108, 1068), as on the game map. The heights measured across each have no step over 1 yalm. That people can wade through is not proved. Water put under this floor would not show.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond-chambers",
+   "text": "Two pond chambers nobody walks in, west and north. The game map has only a green patch and lets the walls end; I drew the true rock wall round them at half opacity (wall-1, wall-2, F-03). They need the pond fill up to the floor edge to make sense. The rock pillars in them are not drawn.",
+   "applies_to": {
+    "box": [
+     896,
+     1088,
+     1088,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond-south",
+   "text": "Small pond against the wall: the floor is cut out along its shore and needs the pond fill, up to wall-3.",
+   "applies_to": {
+    "box": [
+     1032,
+     1224,
+     1058,
+     1251
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-holes",
+   "text": "The short dark horns in the rock are left out on purpose and the wall is closed across them: they are no ways, and the game map has none.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-rock-steps",
+   "text": "Rock steps of about 1 to 2 yalm along the foot of the walls and on the ramps have no line: short, broken pieces that the game map leaves out. The drops report still lists them. The bars it lists at the doors and passages are the cut-off door frames.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7cf1b05140426df22018a907c6d7413d5ce7d358",
+    "features.geojson": "42171f0a9c3c6c1ad6c58bd5767e0affb7a6f2a5",
+    "frame.json": "a1a3197d31b32a5c11c8d87aaf3a04b3ca0398a1",
+    "trim.json": "61198a7a8f7d0b7a1d80926a4b7b1735d31675e5",
+    "walkable.geojson": "bc25ffe481e2c4cb7b43fd052964bf73418ceddf"
+   },
+   "outputs": {
+    "drawing.svg": "c5370f19b45d48b38623b022968e2a3430aacc57"
+   }
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "forest",
+   "why": "the forest paths and clearings between their banks",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "tree crowns, trunks and arching roots over the forest floor"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:19",
+      "0:20",
+      "0:28",
+      "0:53",
+      "0:54",
+      "0:59",
+      "0:60",
+      "0:65",
+      "0:68",
+      "0:69",
+      "0:71",
+      "0:74",
+      "0:79",
+      "0:91",
+      "0:124",
+      "0:139",
+      "0:140",
+      "0:157",
+      "0:179",
+      "0:180",
+      "0:229",
+      "0:230",
+      "0:269"
+     ],
+     "why": "the ground itself, paths and banks: the cut would take the bank tops away in ragged patches"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:187"
+     ],
+     "box": [
+      247.0,
+      286,
+      251,
+      302.5
+     ],
+     "why": "the bank behind the hollow tree; the trunk is the same object and is cut, since the path goes inside it"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:187"
+     ],
+     "box": [
+      235,
+      286,
+      251,
+      289.4
+     ],
+     "why": "the bank north of the hollow tree"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:187"
+     ],
+     "box": [
+      235,
+      298.8,
+      251,
+      302.5
+     ],
+     "why": "the bank south of the hollow tree"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      186,
+      205,
+      316,
+      286
+     ],
+     "h": [
+      4.5,
+      40
+     ],
+     "why": "tops of the banks, 6 to 10 yalms over the paths, with the roots and logs on them: doors stand only on the paths, and no stairs, path or bridge leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      186,
+      286,
+      238,
+      303
+     ],
+     "h": [
+      4.5,
+      40
+     ],
+     "why": "the same banks, west of the hollow tree"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238,
+      286,
+      251,
+      290.6
+     ],
+     "h": [
+      4.5,
+      40
+     ],
+     "why": "the same bank, north of the hollow tree"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238,
+      298.4,
+      251,
+      303
+     ],
+     "h": [
+      4.5,
+      40
+     ],
+     "why": "the same bank, south of the hollow tree"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247,
+      290.6,
+      251,
+      298.4
+     ],
+     "h": [
+      4.5,
+      40
+     ],
+     "why": "the same bank, behind the hollow tree"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238,
+      290.6,
+      247,
+      298.4
+     ],
+     "h": [
+      10,
+      40
+     ],
+     "why": "the trunk of the hollow tree; the floor inside it climbs to 9 yalms at the back and stays floor"
+    }
+   ]
+  }
+ ]
+}

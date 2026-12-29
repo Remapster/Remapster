@@ -1,0 +1,252 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "jungle",
+   "why": "the ways and clearings of the jungle, open to the sky, and the upper terraces of the temples",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      250,
+      330,
+      270,
+      339
+     ],
+     "h": [
+      2,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      306,
+      276,
+      313,
+      292
+     ],
+     "h": [
+      2,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      312.6,
+      346.8,
+      320.2,
+      366
+     ],
+     "h": [
+      0,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      320.2,
+      354.8,
+      330.2,
+      360
+     ],
+     "h": [
+      0,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      282,
+      266,
+      302,
+      281
+     ],
+     "h": [
+      -14.5,
+      -7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      327,
+      338,
+      350,
+      353
+     ],
+     "h": [
+      -14.5,
+      -7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      239.9,
+      265.8,
+      250.4,
+      269.4
+     ],
+     "h": [
+      -10.5,
+      1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      228,
+      235.6,
+      231.4,
+      242.3
+     ],
+     "h": [
+      -12,
+      -6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the leaf roof, trees and tunnel ceilings over the ways"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "kazan01",
+      "kazan02"
+     ],
+     "why": "Mount Yuhtunga, which the game map draws; it lies over no floor"
+    }
+   ]
+  },
+  {
+   "name": "below",
+   "why": "floor under other floor: the temple corridors under the three terraces, the two caves under the clearings, the tunnel under the swamp ground at H-8, and the ground under the fallen trunk at G-7",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      250,
+      330,
+      270,
+      339
+     ],
+     "h": [
+      2,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      306,
+      276,
+      313,
+      292
+     ],
+     "h": [
+      2,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      312.6,
+      346.8,
+      320.2,
+      366
+     ],
+     "h": [
+      0,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      320.2,
+      354.8,
+      330.2,
+      360
+     ],
+     "h": [
+      0,
+      8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      282,
+      266,
+      302,
+      281
+     ],
+     "h": [
+      -14.5,
+      -7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      327,
+      338,
+      350,
+      353
+     ],
+     "h": [
+      -14.5,
+      -7
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      239.9,
+      265.8,
+      250.4,
+      269.4
+     ],
+     "h": [
+      -10.5,
+      1
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      228,
+      235.6,
+      231.4,
+      242.3
+     ],
+     "h": [
+      -12,
+      -6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the terraces and the ground over these corridors, caves and the tunnel"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "court",
+   "why": "the halls, chambers and corridors: no floor lies over another",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, vaults and roofs over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me3_pil00_h"
+     ],
+     "why": "tops of the pillars in the corners of the halls, 8 yalms and more over their floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me3_is02_1_h"
+     ],
+     "why": "tops of the small carved stones at the walls of the chambers, about 4 yalms over their floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      340.3,
+      241.8,
+      342.4,
+      258.2
+     ],
+     "h": [
+      -88.0,
+      -65.0
+     ],
+     "why": "lintel and frame over door _7oc, whose floor is at -89.5"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      190.8,
+      184.6,
+      207.9,
+      187.0
+     ],
+     "h": [
+      -98.8,
+      -81.0
+     ],
+     "why": "lintel and frame over door _7o1, whose floor is at -100"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      349.6,
+      185.8,
+      352.0,
+      202.8
+     ],
+     "h": [
+      -98.8,
+      -78.0
+     ],
+     "why": "lintel and frame over door _7o0, whose floor is at -100"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      189.6,
+      329.8,
+      192.0,
+      346.9
+     ],
+     "h": [
+      -88.8,
+      -71.0
+     ],
+     "why": "lintel and frame over door _7o2, whose floor is at -90"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      334.8,
+      345.0,
+      351.9,
+      347.4
+     ],
+     "h": [
+      -88.8,
+      -71.0
+     ],
+     "why": "lintel and frame over door _7o3, whose floor is at -90"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "me3_dam*"
+     ],
+     "why": "the giant hanging blocks around the halls, scenery over and under the way; nobody stands on them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "me3_rf_*"
+     ],
+     "why": "roofs and vaults of the halls and corridors"
+    },
+    {
+     "op": "cut",
+     "h": -86,
+     "box": [
+      340.3,
+      241.8,
+      342.4,
+      258.2
+     ],
+     "why": "lintel and wall over door _7oc and the passage it closes"
+    },
+    {
+     "op": "cut",
+     "h": -96.5,
+     "box": [
+      179,
+      184.2,
+      219,
+      187.4
+     ],
+     "why": "lintel and wall over door _7o1 and the passage it closes"
+    },
+    {
+     "op": "cut",
+     "h": -96.5,
+     "box": [
+      349.4,
+      173,
+      352.2,
+      213
+     ],
+     "why": "lintel and wall over door _7o0 and the passage it closes"
+    },
+    {
+     "op": "cut",
+     "h": -86.5,
+     "box": [
+      189.4,
+      318,
+      192.2,
+      358
+     ],
+     "why": "lintel and wall over door _7o2 and the passage it closes"
+    },
+    {
+     "op": "cut",
+     "h": -86.5,
+     "box": [
+      323,
+      344.8,
+      363,
+      347.6
+     ],
+     "why": "lintel and wall over door _7o3 and the passage it closes"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "me3_dr_ktdr_h",
+      "me3_dr_kkdr_h"
+     ],
+     "why": "the leaves of the five doors, which stand on the floor of the doorway"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "me3_wl_st1",
+      "me3_wl_st2",
+      "me3_wl_st3"
+     ],
+     "why": "the great walls of the shaft, scenery 50 yalms and more below the halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      107,
+      246,
+      131,
+      270
+     ],
+     "h": [
+      -113.35,
+      -113.1
+     ],
+     "why": "closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      395,
+      134,
+      419,
+      158
+     ],
+     "h": [
+      -103.35,
+      -103.1
+     ],
+     "why": "closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251,
+      166,
+      275,
+      190
+     ],
+     "h": [
+      -133.35,
+      -133.1
+     ],
+     "why": "closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      283,
+      326,
+      307,
+      350
+     ],
+     "h": [
+      -113.35,
+      -113.1
+     ],
+     "why": "closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      235,
+      342,
+      259,
+      366
+     ],
+     "h": [
+      -113.35,
+      -113.1
+     ],
+     "why": "closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      139,
+      166,
+      163,
+      190
+     ],
+     "h": [
+      -93.35,
+      -93.1
+     ],
+     "why": "closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      219,
+      134,
+      243,
+      158
+     ],
+     "h": [
+      -123.35,
+      -123.1
+     ],
+     "why": "closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      347,
+      390,
+      371,
+      414
+     ],
+     "h": [
+      -103.35,
+      -103.1
+     ],
+     "why": "closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      171.3,
+      326.2,
+      211,
+      350
+     ],
+     "h": [
+      -93.35,
+      -93.1
+     ],
+     "why": "closed hollow inside the stone sill, 3.4 yalms under the floor of the double chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      187.2,
+      166.2,
+      211,
+      206
+     ],
+     "h": [
+      -103.35,
+      -103.1
+     ],
+     "why": "closed hollow inside the stone sill, 3.4 yalms under the floor of the double chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      331.2,
+      182.2,
+      371,
+      206
+     ],
+     "h": [
+      -103.35,
+      -103.1
+     ],
+     "why": "closed hollow inside the stone sill, 3.4 yalms under the floor of the double chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      331.2,
+      326.2,
+      355,
+      366
+     ],
+     "h": [
+      -93.35,
+      -93.1
+     ],
+     "why": "closed hollow inside the stone sill, 3.4 yalms under the floor of the double chamber"
+    }
+   ]
+  }
+ ]
+}

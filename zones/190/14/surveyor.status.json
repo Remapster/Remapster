@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tomb 0.992; all floor 0.992); marked not floor, in none of these shares: 27 m.u.² of reached floor: tomb.ops[1] 24.3 (the sills of the wall niches, about 4 yalm over the chamber floor with no way up: part of the wall); tomb.ops[2] 4.4 (the faces of the stone monument in the middle: a thing standing on the floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "cf8c6cf97b1c35a1eea3775b9c0d588fc21763f1",
+    "frame.json": "cf883e9d986c472fe1982fd4913ef03dfd4f0072",
+    "walkable.geojson": "6acb9696a8b804450ab596ddab741eea5dfca2da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "monument",
+   "text": "The thing in the middle of the round chamber is a tall stone monument (mesh 0:165) standing on the floor, about 10 yalm high, with two horns and a dark recess on its south side. The tomb trim slices it 2.7 yalm over the floor, so its hollow foot shows as an outline with floor inside. That inside is no floor people reach, and the dark spot at its south is the recess, not a hole. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     149.8,
+     213.4,
+     154.2,
+     217.6
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "niche-sills",
+   "text": "The level 1 pieces round the chamber (P2, P3, P6 to P12 in brief.md) are sills of wall niches, about 4 yalm over the floor with no way up seen. They are marked notfloor and cut away: draw no upper floor there. P30 is a face of the monument, not a bridge, though brief.md says it crosses the floor.",
+   "applies_to": {
+    "box": [
+     144,
+     208,
+     160,
+     223.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "chamber-wall",
+   "text": "Between the wall piers the picture shows floor running on to the outer rim. There it lies in low openings at the foot of the wall, lower than eye height (1.5 yalm), closed at the back by a stone lattice. The scallops are therefore the backs of these openings, and the piers are the wall one meets. The game map draws a plain circle.",
+   "applies_to": {
+    "box": [
+     144,
+     208,
+     160,
+     223.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "wall-line-gaps",
+   "text": "The wall lines have gaps that are not openings: on the chamber's east side, at its south-west, and along the west side of the antechamber. Take the wall there from the texture; the building is close to mirror-symmetric about x = 152. The only openings are the way between chamber and antechamber, the door _5a2 at (152, 229.5) and the passage to 190/2 at the south edge, (152, 240).",
+   "applies_to": {
+    "box": [
+     144,
+     208,
+     160,
+     240
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "cf8c6cf97b1c35a1eea3775b9c0d588fc21763f1",
+    "frame.json": "cf883e9d986c472fe1982fd4913ef03dfd4f0072",
+    "walkable.geojson": "6acb9696a8b804450ab596ddab741eea5dfca2da"
+   },
+   "outputs": {
+    "trim.json": "0fdf5af5d2f213ae01f2dc619fc8f4f5642e1d3c"
+   }
+  }
+ ]
+}

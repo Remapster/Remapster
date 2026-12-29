@@ -1,0 +1,207 @@
+alternate 215/0 of 7/0, layout 1
+drawing.svg   from e41d6da0907514ffba739b0fc691bd5765788e04 gives fb556b9565e8130277addf8556a014cec91ff77b
+decor.svg     from 9dfadd6fe98b9e650027fb1ce2c4cb2441762b54 gives 241725dd3014cfc67d21e9160a85aff6f0ac614d
+labels.json   from 8a44ff251c880efb8589235ddbc1b9729353e55e
+--- 7/0/drawing.svg
++++ 215/0/drawing.svg
+@@ -15,45 +15,6 @@ <style id="rm-tokens">
+ </style>
+ </defs>
+ <g id="tunnels" data-name="Tunnels">
+-<path id="floor-1" data-layer="context" class="rm-f-paper" data-exit="z072" d="
+-M910,831
+-L912,844
+-L921,852
+-L934,854
+-L938,849
+-L937,844
+-L924,842
+-L918,838
+-L917,827
+-L911,818
+-L903,814
+-L903,823
+-Z
+-"/>
+-<path id="floor-2" data-layer="context" class="rm-f-paper" data-exit="z074" d="
+-M1014,858
+-L1010,854
+-L1005,854
+-L1003,857
+-L1002,867
+-L1005,871
+-L1000,879
+-L999,882
+-L1002,886
+-L1002,893
+-L1013,893
+-Z
+-"/>
+-<path id="floor-3" data-layer="context" class="rm-f-paper" data-exit="z070" d="
+-M914,1296
+-L906,1304
+-L901,1322
+-L911,1326
+-L916,1309
+-L921,1303
+-L921,1293
+-Z
+-"/>
+ <path id="floor-4" data-layer="floor-L0" class="rm-f-paper" d="
+ M811,796
+ L810,805
+@@ -87,21 +48,17 @@ <path id="floor-4" data-layer="floor-L0" class="rm-f-paper" d="
+ Z
+ "/>
+ <path id="floor-5" data-layer="floor-L0" class="rm-f-paper" d="
+-M898,811
+-L891,810
+-L879,813
+-L875,819
++M875,825
++L877,822
++L883,822
++L885,825
++L885,833
++L882,839
++L872,847
++L864,845
++L864,838
++L872,838
+ L875,834
+-L872,838
+-L864,838
+-L864,845
+-L872,847
+-L882,839
+-L885,833
+-L885,821
+-L890,820
+-L903,823
+-L903,814
+ Z
+ "/>
+ <path id="floor-6" data-layer="floor-L0" class="rm-f-paper" d="
+@@ -288,8 +245,15 @@ <path id="floor-8" data-layer="floor-L0" class="rm-f-paper" d="
+ L1030,908
+ L1019,906
+ L1013,902
+-L1013,893
+-L1002,893
++L1014,858
++L1010,854
++L1005,854
++L1003,857
++L1002,867
++L1005,871
++L1000,879
++L999,882
++L1002,886
+ L1002,899
+ L1005,904
+ L1012,912
+@@ -478,20 +442,9 @@ <path id="floor-12" data-layer="floor-L0" class="rm-f-paper" d="
+ L919,1236
+ L935,1237
+ L939,1242
+-L940,1264
+-L938,1272
+-L939,1291
+-L936,1292
+-L926,1290
+-L921,1293
+-L921,1303
+-L922,1302
+-L934,1303
+-L943,1300
+-L948,1295
+-L950,1277
+-L947,1272
+-L952,1264
++L940,1255
++L941,1257
++L948,1257
+ Z
+ "/>
+ <path id="wall-t55349" data-layer="walls" class="rm-s-trail" d="
+@@ -526,11 +479,10 @@ <path id="wall-t0f26c" data-layer="walls" class="rm-s-trail" d="
+ L838,821
+ "/>
+ <path id="wall-tfb185" data-layer="walls" class="rm-s-trail" d="
+-M902,814
+-L898,811
+-L891,810
+-L879,813
+-L875,819
++M885,825
++L883,822
++L877,822
++L875,825
+ L875,834
+ L872,838
+ L866,838
+@@ -540,9 +492,7 @@ <path id="wall-tafb46" data-layer="walls" class="rm-s-trail" d="
+ L872,847
+ L882,839
+ L885,833
+-L885,821
+-L890,820
+-L902,823
++L885,825
+ "/>
+ <path id="wall-t66de3" data-layer="walls" class="rm-s-trail" d="
+ M841,876
+@@ -638,7 +588,14 @@ <path id="wall-t69212" data-layer="walls" class="rm-s-trail" d="
+ L866,887
+ "/>
+ <path id="wall-t32f10" data-layer="walls" class="rm-s-trail" d="
+-M1002,894
++M1010,854
++L1005,854
++L1003,857
++L1002,867
++L1005,871
++L1000,879
++L999,882
++L1002,886
+ L1002,899
+ L1005,904
+ L1012,912
+@@ -709,7 +666,8 @@ <path id="wall-t8b3de" data-layer="walls" class="rm-s-trail" d="
+ L1030,908
+ L1019,906
+ L1013,902
+-L1013,894
++L1014,858
++L1010,854
+ "/>
+ <path id="wall-t27609" data-layer="walls" class="rm-s-trail" d="
+ M1025,1129
+@@ -917,22 +875,13 @@ <path id="wall-tf3811" data-layer="walls" class="rm-s-trail" d="
+ L919,1236
+ L935,1237
+ L939,1242
+-L940,1264
+-L938,1272
+-L939,1291
+-L936,1292
+-L926,1290
+-L922,1293
++L940,1255
++L941,1257
++L948,1257
++L949,1255
+ "/>
+ <path id="wall-t242c0" data-layer="walls" class="rm-s-trail" d="
+-M922,1302
+-L934,1303
+-L943,1300
+-L948,1295
+-L950,1277
+-L947,1272
+-L952,1264
+-L949,1255
++M949,1255
+ L949,1243
+ L955,1238
+ L956,1234

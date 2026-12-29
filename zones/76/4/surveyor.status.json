@@ -1,0 +1,107 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 1.000; all floor 0.998); marked not floor, in none of these shares: 552.3 m.u.² of reached floor: halls.ops[1] 552.3 (upper sides of ceilings and vaults, wall ledges and pillar tops: the highest floor people walk on is under 6 yalms); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "30fa0814305f66baeddca721596684019dafa925",
+    "frame.json": "4da1129b6183cdba259f1fc6ae514be251230c63",
+    "walkable.geojson": "d29dddbd172500dccd72685ab97432f83a79e62e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The map has one storey. The level 1 and level 2 pieces over 7 yalms in the brief (such as P1, P2, P5 to P20) are upper sides of ceilings, vaults and wall ledges, not bridges. Draw no floor-L1 bar and no hidden walls for them. P233, at 4 yalms, is the top of a door frame.",
+   "applies_to": {
+    "box": [
+     198,
+     206,
+     314,
+     322
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "The small closed or broken marks inside the halls in the wall lines are round free-standing pillars, cut through: one at the middle of the halls at (240, 216), (272, 216), (240, 312) and (272, 312), two in each large hall at about (219.7, 272), (228.5, 272), (283.7, 272) and (292.5, 272). They are real, about 1.2 map units across. The game map does not draw them. More pillars stand along the walls of the large halls and corridors.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doorways",
+   "text": "Halls and corridors join through short doorways about 2 map units (5 yalms) wide. The game map draws most of them as wide as the corridor. The wall lines are ragged or broken there: the ways are open.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-gates",
+   "text": "Short stubs of floor stick out of the outer hall walls where no corridor follows, for instance at (256, 256), (200, 232) and (312, 232). They are niches of closed gates with nothing behind them on this map. The game map draws a plain wall there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "fountain-halls",
+   "text": "The halls at (208, 232), (304, 232) and (256, 264) have a low stepped platform in the middle with a blue round surface and four short pillars. In the first two the platform is 0.5 yalm over the floor, in the third about 1 yalm. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "The floor lies at two heights, about 0 and 4 yalms. The straight corridors at (240, 232), (272, 232), (256, 280), (224, 312) and (288, 312) climb from one to the other.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "30fa0814305f66baeddca721596684019dafa925",
+    "frame.json": "4da1129b6183cdba259f1fc6ae514be251230c63",
+    "walkable.geojson": "d29dddbd172500dccd72685ab97432f83a79e62e"
+   },
+   "outputs": {
+    "trim.json": "da31a2c02334874b4d2c027fd3a1d61c2bdde7d0"
+   }
+  }
+ ]
+}

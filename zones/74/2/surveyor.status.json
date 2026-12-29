@@ -1,0 +1,201 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.996; all floor 0.996); marked not floor, in none of these shares: 498.5 m.u.² of reached floor: halls.ops[3] 141 (the rock faces beside the arcades: steep backdrop out of reach); halls.ops[4] 357.6 (wall cornices, arch tops, column tops and ceiling ledges 7 to 18 yalms up; the highest real floor, the crossing, is at 5); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f70be68a15dc37586fab0725662f8f8bb8139821",
+    "frame.json": "7dc63d144a40e2e2d3c23c93526e7b24cd9903e9",
+    "walkable.geojson": "2659d476c7b9619d447b3a9bd10b8df69af06037"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "backdrop-removed",
+   "text": "The rock faces and the towers south of the arcades are removed. They are a backdrop in the void, seen through the arches; the data counts their tops as walkable, but no way leads there and the game map does not draw them. Draw nothing there, although brief.md and walkable.geojson list them as floor.",
+   "applies_to": {
+    "box": [
+     193,
+     315,
+     318,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "upper-pieces-not-floor",
+   "text": "Every piece the brief lists on levels 1 to 3 is a wall cornice, an arch top, a column top, a ceiling ledge or part of a tower. None is a floor or a bridge, also P8, P9, P12 and P17, which the brief says cross the floor: they are the cornices 9 yalms up round the four halls. The map has one level; no walls-hidden is needed for them.",
+   "applies_to": {
+    "box": [
+     206,
+     206,
+     306,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lower-terrace-west",
+   "text": "South end of the southwest hall. The hall floor (0) runs out in a round-ended platform; round it, 4.5 yalms lower, lies a terrace that reaches to the arcade. The platform's edge is a drop. The game map draws only the outer outline, not this edge.",
+   "applies_to": {
+    "box": [
+     207,
+     302,
+     241,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lower-terrace-east",
+   "text": "South end of the southeast hall: the same as lower-terrace-west, 64 map units further east.",
+   "applies_to": {
+    "box": [
+     271,
+     302,
+     305,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arcade-edge-west",
+   "text": "The walkable floor ends at the arcade, about y 318 at its middle. The paved strip behind the arches, its pointed ends at x 201 and 247, and the grey roof edge down to y 325 are outside the floor. The wall lines in the preview along the pointed ends and the two outer arcs belong to that outside; the game map ends in one arc at the arcade, with a corner at each side near y 311.",
+   "applies_to": {
+    "box": [
+     200,
+     303,
+     248,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arcade-edge-east",
+   "text": "The same as arcade-edge-west at the southeast hall; its pointed ends are at x 265 and 311.",
+   "applies_to": {
+    "box": [
+     264,
+     303,
+     312,
+     326
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-joints",
+   "text": "The corridors narrow at each joint between two pieces to a doorway, and the wall lines there are broken or have short stubs. All these joints are open ways; four of them are the doors in the brief. The game map draws the corridors at one width.",
+   "applies_to": {
+    "box": [
+     220,
+     220,
+     292,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-stairs",
+   "text": "The four straight corridor pieces next to the crossing are stairs: they climb from 0 at the outer end to 4 at the crossing, whose middle platform is at 5.",
+   "applies_to": {
+    "box": [
+     233,
+     233,
+     279,
+     279
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-way-back",
+   "text": "I found no stairs or ramp (3D view from both terraces and the heights) between the halls and the lower terraces, only the 4.5 yalm drop. Whether people can get back up is not settled by the data I have.",
+   "applies_to": {
+    "box": [
+     207,
+     302,
+     305,
+     319
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f70be68a15dc37586fab0725662f8f8bb8139821",
+    "frame.json": "7dc63d144a40e2e2d3c23c93526e7b24cd9903e9",
+    "walkable.geojson": "2659d476c7b9619d447b3a9bd10b8df69af06037"
+   },
+   "outputs": {
+    "trim.json": "ec51290825da16c550307811b2ae04c94bf8735a"
+   }
+  }
+ ]
+}

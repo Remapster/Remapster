@@ -1,0 +1,233 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/10",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:45Z",
+   "reviewed": {
+    "decor.svg": "ed7838bb322e5ccf8cefbce1c582f635e7852f50",
+    "drawing.svg": "a7c3619ddf3ef3f42e5f5e173dcfb7c6dc3a069a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e12111b6412d76a8e7776f857ec2860691dbf8d4"
+   },
+   "coverage": {
+    "G-7": "Only the northwest way runs in here and fades out; its sides are clean. The game map closes this end: see the finding on the five rock piles.",
+    "H-7": "North rim follows the rock edge, the northwest mouth is open, the pillar wall-2 stands at its white hole in the texture. The drops at the north rim are short folds of a bank close to the wall, which the game map leaves out too: right without a line.",
+    "G-8": "West cave closed all round and joined to the cavern by its tunnel, as on the game map; the way at (928, 1088) runs on and fades.",
+    "H-8": "West rim, both mouths and the pillars wall-3 and wall-4 sit on the data; no line in a way. The tallest drops listed here are the frame of the hoist at (1052, 1024). The rubble heap at (1016, 988) is walked floor in the data and not on the game map: right without a line.",
+    "I-7": "Northeast corner of the rim follows the rock; nothing else is here.",
+    "I-8": "East rim and the one mouth the game map draws open, at (1152, 992); the way bends on and fades.",
+    "G-9": "Southwest branch with its two rock ends closed, as on the game map; the fork is open on all sides.",
+    "H-9": "Tunnel fork is open, the way at (1024, 1120) runs on past the data's edge and fades.",
+    "J-8": "Only the way past (1248, 1088) runs in, bends east and fades out.",
+    "I-9": "Southeast tunnel and its fork are open on all three sides; the south way at (1184, 1152) runs on straight and fades.",
+    "J-9": "The bend up to (1248, 1088) follows the data, both sides are whole and the mouth is open."
+   },
+   "summary": "The cavern, the west cave and the tunnels have the shape of the data and of the game map, the lines are simple and joined, and every way is open. One question for the editors: five tunnel ends are drawn open where the game map closes them and the 3D view shows a pile of rock in the way."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:51Z",
+   "reviewed": {
+    "decor.svg": "cb474539dda2964625132b3e9feb6e4ad02c08d6",
+    "drawing.svg": "8723ac50c42a9230e418a28835307bac03cbda43",
+    "labels.json": "103ded1e9031899bd9623496c49269f5f82dd922",
+    "map.svg": "6fd7480272392ed496dcb2a68248e5b76b17e5d7"
+   },
+   "coverage": {
+    "G-7": "Unchanged: the northwest way runs in and fades out. A pile of rock stands at its start, see F001.",
+    "H-7": "ledge-1 meets the wall at both ends and follows the top edge of the north terrace. The lift stands on its deck in the texture, whole and clear of wall-2, but filled with paper: see the new finding.",
+    "G-8": "Unchanged: west cave closed, its tunnel open, the way at (928, 1088) fades.",
+    "H-8": "ledge-2 meets the wall at both ends, on the drop of the south terrace. \"Elevator\" is clear of walls, pillars and the lift. The tallest drops still listed are the frame of the crane at (1052, 1024).",
+    "I-7": "East end of the lift with its ramp, clear of the wall; the rim is as before.",
+    "I-8": "The end of \"Elevator\" keeps clear of the east wall; the way at (1152, 992) is open as before.",
+    "G-9": "Unchanged: the fork is open, the two rock ends in the southwest are closed.",
+    "H-9": "Unchanged: the fork is open, the way at (1024, 1120) runs on and fades.",
+    "J-8": "Unchanged: the way past (1248, 1088) bends east and fades.",
+    "I-9": "Unchanged: the fork is open on all three sides, the south way fades.",
+    "J-9": "Unchanged: the bend up to (1248, 1088) is whole and open."
+   },
+   "summary": "The hall now has its lift with a name and a ledge at both terraces, all at the right place and clear of each other. The rest of the map is as it was, and every way is open. Left are the lift's fill, which is a blemish, and the question to the editors about the five tunnel ends."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-7/a4",
+   "box": [
+    956,
+    921,
+    964,
+    935
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "floor-5",
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Five passages are drawn open where a pile of rock stands",
+   "text": "A question for the editors; the drawing follows the brief, E-01 and R-07 as they are. The brief lists passages at (960, 928), (928, 1088), (1024, 1120), (1184, 1152) and (1248, 1088), and all five are drawn open with a way running on. The game map closes all five and opens only (1152, 992). In the 3D view of the whole zone a pile of rock fills the tunnel at each of the five, also at (928, 1088) and (1248, 1088), which the cartographer had not seen clearly; at (1152, 992) the way is clear. The brief has a door at each of the five in its list of passages (_klb, _klc, _kle, _klf, _klg), so the piles are probably those doors. The folder does not say whether they ever open. If they do, the map is right as it is. If they stay shut, each way should end at a wall at its pile, and floor-2 to floor-6 go. Also in: G-8, H-9, I-9, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed at the five ends and no editor has answered: they are still drawn open, with a pile of rock in each. The question stays with the editors."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Agreed: the 3D view shows a roofed lift tower on the deck. The platform is drawn in one plain outline, deck and both ramps, from the texture, with the label \"Elevator\" just below it. The crane platform stays out. I cannot see 93/2 from this folder, so its exact outline, fill and label type are not matched by eye: here it is paper with the building outline, and the label is of type door, because the larger types span the whole cavern and would read as its name. If 93/2 differs, tell me its shape and type and I will match them.",
+     "changed": [
+      "lift",
+      "elevator"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lift lies on the plank platform of the texture, both ramps included, and \"Elevator\" stands just below it, clear of every line. The 3D view shows the roofed tower on this platform and an open crane on the other, which rightly stays out. The fill is a finding of its own. The match with 93/2 could not be checked from this folder."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1062,
+    945,
+    1101,
+    961
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The lift in the north-east of the hall is not drawn",
+   "text": "It is the same covered lift tower on a plank platform that 93/1 and 93/2 draw and name (seen with mg view). It stands here with its ramps at about 1062-1101, 945-961 in the texture, and the map shows bare floor. Right: a plain platform with the label \"Elevator\" as on 93/2 (E-10, Z-01). The other platform, at 1035-1066, 1016-1033, carries an open crane and is no lift: it stays out, as on 93/1.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both terraces now have one ledge from wall to wall along their top edge, at every part of the drop, ends included: ledge-1 in the north, ledge-2 in the south. The walls got a point where each ledge ends; their shape is the same. I cannot see 93/18 from this folder, so the match with it is by your description. In front of each terrace a lower shelf has a second drop of up to about 2.4 yalm, near (1050, 937) and (1062, 1046). It runs out into the slope, and you ask for one ledge, so it has no line.",
+     "changed": [
+      "ledge-1",
+      "ledge-2",
+      "wall-t0040c",
+      "wall-t13eaa",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 and ledge-2 run from wall to wall along the top edge of the two terraces, where the height map falls from about 3.6 to 2.4 yalm and on down the slope, and they join the wall at both ends. The lower shelf in front has a short second drop of about 1.6 yalm near (1050, 938) and (1062, 1046); one ledge is what the finding asks for, so leaving it out is fine. The match with 93/18 could not be checked from this folder."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1034,
+    918,
+    1080,
+    1068
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The terraces along the hall have no ledge",
+   "text": "The halls of this zone are built from the same pieces: at the middle of a side, a rock terrace lies in the bulge of the wall, and its edge falls about 2.5 yalms to the ground in front, all along and at both ends (height map). 93/14 and 93/18 draw it as one ledge from wall to wall. Here there is none, so the bulge reads as level floor. It is at the north (about 1034-1066, 918-930) and the south (about 1044-1078, 1054-1066). Right: a ledge at each drop (W-05), drawn as on 93/18 (Z-01).",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "H-7/d4",
+   "box": [
+    1059,
+    946,
+    1100,
+    961
+   ],
+   "ids": [
+    "lift"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The lift's deck has the paper colour and reads as a hole in the floor",
+   "text": "The deck and both ramps are floor people walk on (walkable.geojson, about -0.5 yalm), but lift is filled with rm-f-paper. That is the colour of the rock outside and inside the pillars wall-2, wall-3 and wall-4, so the lift looks like one more block to walk round. The sheet of E-10 shows the platform in the colour of the floor, and by L-01 paper is there so that a thing does not read as floor. Right: the same shape and outline with a floor colour; the deck is planks, so rm-f-floor_built (F-01). If the finished 93/2 has its lift in paper, the two should be alike (Z-01): then this is a question for both maps. Its drawing cannot be seen from this folder. Also in: I-7, H-8, I-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

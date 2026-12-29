@@ -31,21 +31,20 @@
       "type": "exit"
     },
     {
-      "id": "lift.elevator",
-      "type": "door",
       "anchor": {
         "map": [
           1119,
           1052
         ]
       },
+      "id": "lift.elevator",
       "label": {
-        "text": "Elevator",
+        "align": "left",
         "offset": [
           49,
           -28
         ],
-        "align": "left",
+        "text": "Elevator",
         "valign": "middle"
       },
       "leader": {
@@ -58,7 +57,8 @@
         "shape": "elbow",
         "start": "dot"
       },
-      "note": "brief: lift-platform, the lift to maps 2 and 3; not printed on the game map (E-10). Type door as on map 3 (F002, Z-01)"
+      "note": "brief: lift-platform, the lift to maps 2 and 3; not printed on the game map (E-10). Type door as on map 3 (F002, Z-01)",
+      "type": "door"
     }
   ],
   "units": "px"

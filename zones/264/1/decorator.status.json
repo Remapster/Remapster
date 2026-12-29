@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c401c8a5fd021e0150cfbda277a58a40125e465a",
+    "edges.geojson": "4fc5b22618e8445801913439049438f7617357ba",
+    "features.geojson": "d6f1eded329c25d7c1eac3e2801a7e8c031038ad",
+    "frame.json": "6a0df2895979f8d93b4fed1f9f3a9fcbb0c1d02e",
+    "trim.json": "40a018510a7bc480c86e2934a068ecf9270735f3",
+    "walkable.geojson": "35c546b7cd5a981f6c70e060ed87f821df3db881"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names-no-exits",
+   "text": "labels.json is empty on purpose: the game map prints only its title, the data lists no exit to another zone, and nothing says which map a passage leads to (E-04). There is no water in the data either.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-wood",
+   "text": "The game map draws one patch of wood; wood-1 follows its outer edge by eye, as that edge fades out. Light lanes in the game map east of about x 1180 are not drawn: they lie outside this map's floor.",
+   "applies_to": {
+    "feature": "wood-1"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-fits",
+   "text": "The brief says no fit of the game map stands out. With xi crop --filter detail --contrast 2 its light lanes follow the drawn valley unshifted: the west way, the north arena's way south, and the clumps of trees in the two islands near (975,1125) and (1085,1095). By eye only, not measured.",
+   "applies_to": {
+    "box": [
+     852,
+     870,
+     1160,
+     1262
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tree-giant-over-ring",
+   "text": "The crown of tree-giant covers the north part of the mound's ring on purpose: a stencil keeps its size, and its foot stands on the mound.",
+   "applies_to": {
+    "feature": "tree-giant"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "floor-trees-left-out",
+   "text": "About 15 small rings on the floor in the texture look like cut tree trunks, about 3 yalms wide. They are not drawn: a tree stencil is 44 px wide and would hide much of the narrow valley, and the game map shows none of them singly.",
+   "applies_to": {
+    "box": [
+     852,
+     870,
+     1160,
+     1262
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c401c8a5fd021e0150cfbda277a58a40125e465a",
+    "edges.geojson": "4fc5b22618e8445801913439049438f7617357ba",
+    "features.geojson": "d6f1eded329c25d7c1eac3e2801a7e8c031038ad",
+    "frame.json": "6a0df2895979f8d93b4fed1f9f3a9fcbb0c1d02e",
+    "trim.json": "40a018510a7bc480c86e2934a068ecf9270735f3",
+    "walkable.geojson": "35c546b7cd5a981f6c70e060ed87f821df3db881"
+   },
+   "outputs": {
+    "decor.svg": "5cf3bf1ba80d758b2879452949961e3751f6c8fc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

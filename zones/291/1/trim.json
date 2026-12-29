@@ -1,0 +1,143 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "island",
+   "why": "the whole island in one picture: forest floor, paths, river bed, bridges, ruin and shrine; no floor lies over other floor except under the small bridges",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree canopy and hill sides over the forest floor"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "pl_fla_4",
+      "pl_sla_coi1_m",
+      "pl_sla_coo1_m",
+      "pl_sla_di1_m",
+      "pl_sla_do1_m",
+      "pl_sla_st1_m",
+      "pl_slab_fbaa_m",
+      "pl_slab_joa1_m",
+      "pl_slab_job1_m",
+      "pl_slab_jod1_m",
+      "pl_slab_joe_m",
+      "pl_slb_coi1_m",
+      "pl_slb_coo1_m",
+      "pl_slb_di1_m",
+      "pl_slb_do1_m",
+      "pl_slb_jocoi_m",
+      "pl_slb_st1_m",
+      "ri_coi_aa_m",
+      "ri_coi_bb_m",
+      "ri_coi_wb_fl_m",
+      "ri_coo_aabb_m",
+      "ri_coo_ab1_m",
+      "ri_coo_aba_m",
+      "ri_coo_aca_m",
+      "ri_coo_bb_m",
+      "ri_coo_bcb_m",
+      "ri_coo_wb_m",
+      "ri_sr_end_bb",
+      "ri_sr_end_m",
+      "ri_sr_kei_m",
+      "ri_st_fl_aa1_m",
+      "ri_st_fl_aa2_m",
+      "ri_st_fl_ab_m",
+      "ri_st_fl_bb_m",
+      "ri_st_sr_aa1_m",
+      "ri_st_sr_aa2_m",
+      "ri_st_sr_ab_m",
+      "ri_st_sr_bb_m",
+      "ri_sts_bb_e_m",
+      "ro_coi_aa_m",
+      "ro_coi_bb_m",
+      "ro_coi_cc_m",
+      "ro_coo_aa_m",
+      "ro_coo_ab_m",
+      "ro_coo_aba_m",
+      "ro_coo_caa_m",
+      "ro_coo_cc_m",
+      "ro_fl_st_1_m",
+      "ro_fl_st_2_m",
+      "ro_fl_st_ab1_m",
+      "ro_fl_st_ac1_m",
+      "ro_fl_st_bb1_m",
+      "ro_fl_st_dd_m",
+      "ro_st_abd_m",
+      "ro_st_cad_m",
+      "ro_st_sr_a1_m",
+      "ro_st_sr_a3_m",
+      "ro_st_sr_aba2_m",
+      "ro_st_sr_aba_m",
+      "ro_st_sr_abb_m",
+      "ro_st_sr_ba1_m",
+      "ro_st_sr_cc_m",
+      "ro_st_sr_dad_m"
+     ],
+     "why": "the ground itself (pl_ land, ri_ river bed, ro_ path): the cut would bite holes into slopes and hills beside the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_ba_hst_fl2_h",
+      "_ba_hst_fl_h",
+      "_bah2_f",
+      "_bah2_s",
+      "_bah2sp_h",
+      "_bah3_m",
+      "_bah3s_h",
+      "_bah4_m",
+      "_bah5_m",
+      "_bah_f2_h",
+      "_bah_f_h",
+      "_bah_s_h",
+      "_bah_sp_h",
+      "_bahp_m",
+      "_bamboo1_h",
+      "_bamboo2_h",
+      "_bamboo3_h"
+     ],
+     "why": "bamboo leaves: on slopes they hang lower than 3 yalms over the ground and still hide it"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1448",
+      "0:1449",
+      "0:1452"
+     ],
+     "why": "the tops of the three dark domes (tama), up to 60 yalms over the ground: nobody can get there"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:590"
+     ],
+     "why": "eventball: a black ball in empty space east of the island, not on the game map"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "en_ya_co",
+      "en_ya_co_u",
+      "en_ya_coi",
+      "en_ya_coi_u",
+      "en_ya_st2",
+      "en_ya_st2_u",
+      "en_ya_st_a",
+      "en_ya_st_a1_u"
+     ],
+     "why": "the hills far round the island (en_ya): the cut leaves only slivers of them, and nobody walks there"
+    }
+   ]
+  }
+ ]
+}

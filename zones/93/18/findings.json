@@ -1,0 +1,137 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/18",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:50Z",
+   "reviewed": {
+    "decor.svg": "5056696ea35d9689a450a7a9d4ff00d830c789f3",
+    "drawing.svg": "3ec9054ae7c4a115854fc055dfdc0d7300f33be0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "1f259ee1a666bc2de1242697beac3771ca116dd2"
+   },
+   "coverage": {
+    "G-7": "tunnel to 93/15 follows the floor, open at its end and fading, mouth into the hall open; clean",
+    "H-7": "tunnel to 93/17 open and fading; shelf-n and its ledge fit the height map (3.9 to 1.4 yalm), pillar wall-1 right; the nose of the terrace below the shelf is a drop with no line (low)",
+    "G-8": "west wall, shelf-w and pillar wall-3 fit the data, the way south out of the hall is open; the terrace nose at (937,997) has no line (low, see H-7)",
+    "H-8": "pillars wall-2, wall-4, wall-5 and the shelves east and south fit the data; winches, spoil heap and shed left plain, as on the game map; the terrace noses at (1046,985) and (997,1046) have no line (low, see H-7); the drops the tool lists at the winches and the lean-to are objects, not ground",
+    "G-9": "west end of the side chamber follows texture and game map, open to the hall in the north; its low slopes need no line; clean",
+    "H-9": "east end of the chamber and the start of the tunnel fit the data; the climb goes from shade to shade, as H-02 has it, and is a ramp with no stairs; clean",
+    "H-10": "tunnel bends and width fit the texture; it climbs to 22 yalm as a ramp, lighter as it rises; clean",
+    "I-10": "passage to 93/7 is open, runs on 32 px and fades, as E-02 and E-03 ask; clean"
+   },
+   "summary": "The mine hall, its side chamber and the three tunnels are drawn true to the data and close to the game map; every way is open and all three passages run on and fade. The game map has no names or landmarks here, so none are missing. One short drop, the same on all four sides of the hall, has no line."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:41Z",
+   "reviewed": {
+    "decor.svg": "1710672bb978b342557d82eae56931d98ea9c36c",
+    "drawing.svg": "3ec9054ae7c4a115854fc055dfdc0d7300f33be0",
+    "labels.json": "cf88d2a494912552cfb6378dd96725088ae91290",
+    "map.svg": "cd20ed77495782239e95ae348f48e0439e3ed9f6"
+   },
+   "coverage": {
+    "G-7": "unchanged: tunnel to 93/15 open and fading, its mouth into the hall open; clean",
+    "H-7": "the platform's top edge fits the deck and keeps clear of pillar wall-1; the terrace nose still has no line (F001)",
+    "G-8": "the E of Elevator stands clear of ledge-4 and of pillar wall-3: the tool counts the text box, the letters keep about 6 px; terrace nose as in F001",
+    "H-8": "platform over the lift's deck, label just below it and clear of wall-2 and wall-4, where the tool again counts only the text box; the open crane stays out; terrace noses as in F001",
+    "G-9": "unchanged: west end of the side chamber fits the data; clean",
+    "H-9": "unchanged: chamber and tunnel fit the data, the ramp goes from shade to shade; clean"
+   },
+   "summary": "The lift in the north of the hall now stands at its true place as a plain platform, with the label Elevator clear beside it. Walls, floor and passages are as they were: true to the data, with every way open. Only the short terrace drops of F001 are still without a line."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b4",
+   "box": [
+    978,
+    933,
+    993,
+    940
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No line at the steep nose of the terrace below each shelf",
+   "text": "The lower terrace in front of the shelf ends in a drop of about 2.3 yalm (1.4 to -0.9) within some 2 px, from about (980,935) round (986,938) to (990,937), 10 to 12 px long. The height grid and the 3D view from (985,950) both show it as a rock face. W-05 asks for a line at every drop people cannot walk up and makes no exception for a short one. The handoff lower-terraces leaves it out as a loose fleck beside ledge-1. Right would be one short natural line along the steep part only, open at both ends, where the sides are slopes people walk up. If it reads as clutter 7 px from ledge-1, refuse this with that reason. The four sides have to stay alike. Also in: H-8 (1046,985) and (997,1046), G-8 (937,997).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer has not run since; ledge-1 to ledge-4 are as before and the terrace noses still have no line. It stays low: a short line, or a refusal because it would be clutter, settles it."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "You are right: in the 3D view it is a roofed lift tower, which I had taken for a winch. Drawn as a plain platform over its deck, with the label \"Elevator\" just below it, inside the hall. The low ramps at the ends are left out to keep the shape plain. I cannot see 93/2 from here, so please compare shape and label type with it. The open crane stays out.",
+     "changed": [
+      "elevator"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The rectangle elevator, 978-1008 by 956-970, lies on the deck in the texture and the height map, and the 3D view shows the roofed lift tower there. The label reads well, between the platform and the pillars. Leaving out the low end ramps is fine for a plain platform (E-10). Likeness to 93/1 and 93/2 cannot be seen from this sandbox."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    973,
+    954,
+    1013,
+    970
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The lift in the north of the hall is not drawn",
+   "text": "It is the same covered lift tower on a plank platform that 93/1 and 93/2 draw and name (seen with mg view). It stands here with its ramps at about 973-1013, 954-970 in the texture, and the map shows bare floor. Right: a plain platform with the label \"Elevator\" as on 93/2 (E-10, Z-01). The other platform, at 1012-1044, 1017-1033, carries an open crane and is no lift: it stays out, as on 93/1.",
+   "status": "fixed"
+  }
+ ]
+}

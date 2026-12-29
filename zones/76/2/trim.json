@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the one floor of the map: halls, corridors and lift rooms under their ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper wall parts over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180,
+      180,
+      332,
+      356
+     ],
+     "h": [
+      4.6,
+      25
+     ],
+     "why": "tops of wall mouldings, ceiling edges and column capitals; the highest floor people walk on is at 4 yalms (centre halls), and nothing leads up from it"
+    }
+   ]
+  }
+ ]
+}

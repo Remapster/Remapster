@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e6b4ba3322cbb65b8b7f16f29e42c9859cd4ee0e",
+    "edges.geojson": "374643b13d5e2a18e86903ab77f344a77e25b37a",
+    "features.geojson": "6c246597e4d95dafe082ab0f0bb700f90ceed97e",
+    "frame.json": "9072b55466ebbc2ce4070fe4213d78c4ad9f4a9f",
+    "trim.json": "d76eec737cb3665b847d4fdaa716a83454123cf8",
+    "walkable.geojson": "cdc88da4948be717802273fafcaa86db512c3675"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-no-labels",
+   "text": "decor.svg has no shapes and labels.json has no labels, on purpose. The game map prints no names inside the frame and draws only the cave's outline and the crack lines of the fissures, which the floorplan has. The brief lists no water and no exits to other zones; the eight openings are passages, which get no name (E-04). The slopes in the tunnels show no lines across them in the texture map, so they are ramps and stay plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     776,
+     864,
+     1376,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "giant-shells",
+   "text": "Two giant shells lie on the chamber's floor, about 27 and 22 px wide, round (1051, 1146) and (1092, 1138). The game map does not draw them, so they are left out (M-03, T-06). They are the only striking things in the cave: if an editor wants them, they can be added as two plain outlines.",
+   "applies_to": {
+    "box": [
+     1034,
+     1124,
+     1106,
+     1160
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-fissure-east-shelf",
+   "text": "The eastern point of the south fissure, from about x = 1002 to (1014, 1196), is drawn as pit, but the height map has a shallow shelf there at -4 yalm, about 4 below the chamber's floor, while the fissure beside it goes down to -24. walkable.geojson counts the shelf as floor. The game map draws no point to the east there. Consider ending the pit at about x = 1002, with floor or a ledge for the shelf. I did not test whether players can step out of it.",
+   "applies_to": {
+    "box": [
+     1001,
+     1188,
+     1016,
+     1203
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e6b4ba3322cbb65b8b7f16f29e42c9859cd4ee0e",
+    "edges.geojson": "374643b13d5e2a18e86903ab77f344a77e25b37a",
+    "features.geojson": "6c246597e4d95dafe082ab0f0bb700f90ceed97e",
+    "frame.json": "9072b55466ebbc2ce4070fe4213d78c4ad9f4a9f",
+    "trim.json": "d76eec737cb3665b847d4fdaa716a83454123cf8",
+    "walkable.geojson": "cdc88da4948be717802273fafcaa86db512c3675"
+   },
+   "outputs": {
+    "decor.svg": "0cc876c4a6368634211a894f30b2d9c157c69562",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

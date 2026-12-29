@@ -1,0 +1,226 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "aab3e70bf9ee06ee7d6c83db19a86f70fc5b9666",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ccb2a7d5a050caf37eb1516ecdb4fe95bdb72dad",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6b6206d4188d3b842f1e4dcfa2f6637ad02bce33",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "applies_to": {
+    "box": [
+     1386,
+     1170,
+     1430,
+     1222
+    ]
+   },
+   "id": "judenah-place",
+   "text": "Judenah Signal Tower stands at its place in the data, (1408, 1203). The game map prints its figure about 70 px further east. Its figure is the game map's, made smaller so that it covers neither the wall north of it nor the dashed tunnel beside it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1598,
+     920,
+     1634,
+     962
+    ]
+   },
+   "id": "tower-octagons",
+   "text": "The watchtowers are now upright figures (F011). They cover the octagons wall-t65229 and wall-329 and the outline of floor-33, so the opening of the eastern one at door _1f0 no longer shows. The octagons are not needed for the figures and can be taken out. decor-check lists them for that reason.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "aydeewa-names",
+   "text": "The label exit.zone_line:z1f4 stands for five tunnels and has the type building (34 px), as the exit size fits nowhere between them. It keeps its id and link. Its other four leaders are drawn in decor.svg as leader.z1fg, leader.z1fe, leader.z1fi and leader.z1f6, since a label can have one. The label of z1fa has the exit type again.",
+   "applies_to": {
+    "box": [
+     600,
+     1180,
+     975,
+     1430
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "hills",
+   "text": "162 hills are placed anew after the clusters of the game map. Each is moved at most 32 px to stay off floors, walls, tunnels, leaders and names; 14 without room are left out. The game map shows no trees, so no wood is drawn.",
+   "applies_to": {
+    "box": [
+     340,
+     500,
+     1700,
+     1860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "zfech-place",
+   "text": "The mountains of Zfech Rise stand south-east of the game map's figure, and the name south-west of its printed place. The tunnel of z1fa and its exit name take the room north of them.",
+   "applies_to": {
+    "box": [
+     765,
+     850,
+     1140,
+     1050
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "mamook-drop",
+   "text": "No red arrow is drawn at ledge-1. The ground south of it is higher in the height map, so an arrow would point north, but nobody has tried the drop in the game. If the editors agree to it, it can be added at about (706, 1656).",
+   "applies_to": {
+    "box": [
+     690,
+     1640,
+     722,
+     1670
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "aab3e70bf9ee06ee7d6c83db19a86f70fc5b9666",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "decor.svg": "dba82d57db5380ee1659fe98eeefe398807b5840",
+    "labels.json": "160e13d6ddc9485cfd85bd41ac48e0c03080e6a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ccb2a7d5a050caf37eb1516ecdb4fe95bdb72dad",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "decor.svg": "ec46da72975bd09ed36041717431a92eb12eb1e4",
+    "labels.json": "89391ebf564b1bef9d84196713482e60ce523168"
+   }
+  },
+  {
+   "by": "remy",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6b6206d4188d3b842f1e4dcfa2f6637ad02bce33",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "decor.svg": "77d59bcb95b1c91d40ab348fdef182ed275fdc9f",
+    "labels.json": "6fe84aad8f01c1efbe8c1468e4fc74e44f003795"
+   }
+  }
+ ]
+}

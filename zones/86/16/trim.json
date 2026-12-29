@@ -1,0 +1,130 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: the hall, its branches and chambers, and the two underground lakes",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock ceiling over the cave floor"
+    },
+    {
+     "op": "cut",
+     "h": -17,
+     "box": [
+      256,
+      324.4,
+      272.5,
+      336.5
+     ],
+     "why": "ceiling and the upper part of the three rock pillars over the south-east lake, so that its shore shows; nobody walks there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262.7,
+      304,
+      267,
+      319
+     ],
+     "h": [
+      -16.8,
+      -5
+     ],
+     "why": "burrows high in the east wall of the hall, 4 to 14 yalm over its floor, nobody reaches them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      245.5,
+      307,
+      250.3,
+      325.4
+     ],
+     "h": [
+      -16.8,
+      -5
+     ],
+     "why": "burrows high in the west wall of the hall, nobody reaches them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250.3,
+      325.4,
+      253.8,
+      329.5
+     ],
+     "h": [
+      -16.8,
+      -5
+     ],
+     "why": "burrow high in the south-west wall of the hall, nobody reaches it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      274.9,
+      284.7,
+      276.4,
+      287.3
+     ],
+     "h": [
+      -4.23,
+      -3.13
+     ],
+     "why": "ledge in the wall of the east chamber, about 4 yalm over the floor, nothing drawn on it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      242.9,
+      268.7,
+      244.4,
+      271.3
+     ],
+     "h": [
+      -4.23,
+      -3.13
+     ],
+     "why": "the same ledge in the wall of the crossing"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256.7,
+      274.9,
+      259.3,
+      276.4
+     ],
+     "h": [
+      -4.23,
+      -3.13
+     ],
+     "why": "the same ledge north of the way east"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      219.6,
+      272.7,
+      221.1,
+      275.3
+     ],
+     "h": [
+      -4.23,
+      -3.13
+     ],
+     "why": "the same ledge in the wall of the west chamber"
+    }
+   ]
+  }
+ ]
+}

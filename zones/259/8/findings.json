@@ -1,0 +1,132 @@
+{
+ "format": "remapster-findings/2",
+ "map": "259/8",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:25Z",
+   "reviewed": {
+    "decor.svg": "796399c7c2bfe9b52baa4fe7585e52d8497f51e9",
+    "drawing.svg": "3ca647d16f7b5d5357e2838ae3c0d0165fd6f724",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "be24cd5af37b8d1a158372966cb772f5adc69f5c"
+   },
+   "coverage": {
+    "E-7": "west gate bar in two halves, way to 259/2 open and fading, walls join",
+    "F-7": "west platform and basin closed where they should be, way open on both sides, clean",
+    "H-6": "north gate bar in two halves, way to 259/3 open and fading, clean",
+    "G-7": "bend of the walkway is open and even in width, walls join",
+    "H-7": "north stone platform open to all its ways, stepped corners join, clean",
+    "I-6": "east half of the north gate bar, clean",
+    "I-7": "way from the stone platform to the northeast hall open, ramp drawn plain, walls join",
+    "J-7": "north edge of the northeast hall simple and closed, crates left out rightly",
+    "K-7": "only the outer wall of the hall's basin, corner joins, clean",
+    "G-8": "middle platform open north and south, walls join, clean",
+    "F-9": "west stone platform with its stepped corners, open east and south, clean",
+    "G-9": "T-junction of the walkways open on all three arms, basin on both sides, clean",
+    "H-8": "north corridor even in width, open at the doorway _p79, land between the chambers stays paper",
+    "I-8": "southwest ramp out of the northeast hall open, barricades left out rightly",
+    "H-9": "doorways _p79 and _p7a open into the great hall, corners join",
+    "I-9": "great hall open to its north ways, basin notches as on the game map, clean",
+    "J-8": "southeast ramp out of the northeast hall open, runs on to the east platform, walls join",
+    "K-8": "outer wall of the hall's basin only, clean",
+    "J-9": "east platform open to the north only, as in the data, clean",
+    "K-9": "east side of the platform's basin closed, corner joins, clean",
+    "F-10": "south corridor open with its branch to the east, basin on both sides, clean",
+    "E-11": "southwest gate bar in two halves, way to 259/1 open and fading, clean",
+    "F-11": "southwest platform open north and west; its low decks, 1.0 to 1.2 yalm, are rightly without a line, the game map has none",
+    "G-10": "south platform open west and east, walls join, clean",
+    "H-10": "way from the south platform into the great hall open, clean",
+    "G-11": "east side of the southwest platform's basin closed, clean",
+    "I-10": "south edge of the great hall and its basin simple and closed, clean",
+    "J-10": "corner of the hall's outer wall joins, clean"
+   },
+   "summary": "The map has the chambers, walkways and basin of the game map in their true shape, all ways are open, and the walls join. The three stone gates are marked and the passages run on past them. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:32Z",
+   "reviewed": {
+    "decor.svg": "29f482633b2c02e064e7ba7fec8fd613c1520572",
+    "drawing.svg": "3ca647d16f7b5d5357e2838ae3c0d0165fd6f724",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a526b4defb2f3a342492b3584357be6d4da16fd7"
+   },
+   "coverage": {
+    "E-7": "gate-west is now two outlined paper bars, clear of the dashes, way open and fading",
+    "F-7": "unchanged, west platform open on both sides, clean",
+    "H-6": "gate-north is now two outlined paper bars, clear of the way, which is open and fading",
+    "G-7": "unchanged, bend of the walkway open, clean",
+    "H-7": "unchanged, north stone platform open to all its ways, clean",
+    "I-6": "east bar of gate-north, outlined paper like the west one, clean",
+    "I-7": "unchanged, way to the northeast hall open, clean",
+    "J-7": "unchanged, north edge of the northeast hall closed, clean",
+    "E-11": "gate-southwest is now two outlined paper bars, clear of the dashes, way open and fading",
+    "F-10": "unchanged, south corridor and its branch open, clean",
+    "F-11": "unchanged, southwest platform open north and west, clean"
+   },
+   "summary": "The three gates are now outlined paper bars, one on each side of the open way, as F001 asked. The rest of the map is as it was: true shapes, all ways open, walls joined. No new fault."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All three gates are now rm-f-paper rm-s-building on landmarks: one bar on each side of the way, 39 px long and 8 px thick, the way between them open. The files here do not show the other maps, so the exact distance of the bars from the wall and from the way was chosen here: the outline stands just clear of both.",
+     "changed": [
+      "gate-west",
+      "gate-southwest",
+      "gate-north"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "gate-west, gate-southwest and gate-north are rm-f-paper rm-s-building on landmarks, one bar of 39 by 8 px on each side of the way, and the way between them is open, as the finding describes."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    1006,
+    718,
+    1106,
+    818
+   ],
+   "ids": [
+    "gate-west",
+    "gate-southwest",
+    "gate-north"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The gate bars are drawn in another way than on the other maps",
+   "text": "The gates to the other maps are solid brown bars, rm-f-ink_deco, without an outline. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
+   "status": "fixed"
+  }
+ ]
+}

@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.997; all floor 0.995); marked not floor, in none of these shares: 372.3 m.u.² of reached floor: halls.ops[1] 335.8 (cornices and capitals high on the walls and pillars, 8 yalms and more over the floor beside them; no stair leads up); halls.ops[2] 27.4 (the same cornices in the north hall and its stair, which lie 4 yalms lower); halls.ops[3] 9.1 (tops of the four posts round the teleporter in the H-9 and I-7 chambers); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f9ddb24790a5b9c34406bb2248779539e88cc040",
+    "frame.json": "95eaf19b301b9bb2c771f6b5974f27adfad06cb3",
+    "walkable.geojson": "b4f7ffd4b7c6206b14647ed5576b6dbcc41ee76e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-upper-level",
+   "text": "The map has one storey. All level 1 and 2 pieces of the brief (P2 to P385, also those marked 'crosses the floor') are cornices on the walls, pillar capitals and the tops of the posts at two teleporters. Nobody stands there: no bridge, no floor-L1 and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     205,
+     188,
+     307,
+     323
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "two-halves",
+   "text": "The map is two separate halves of the same shape: north with west, and south with east. No way joins them on foot, and the game map draws them apart too. The brief calls the south and east half 'floor behind a door'; the game map draws it as street, so it is floor with walls, not interiors.",
+   "applies_to": {
+    "box": [
+     231,
+     240,
+     304,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Chambers and corridors meet in short doorways about 1.5 to 2 map units wide. The traced lines are broken or cut across some of them: all doorways between a chamber and its corridor are open, also the two with doors (_22b, _22c). The game map draws them as wide as the corridor; the true width is narrow.",
+   "applies_to": {
+    "box": [
+     231,
+     214,
+     283,
+     299
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blind-recesses",
+   "text": "The small recesses in the chamber walls that lead to no corridor are shut doors with no floor behind them, for example at (281, 224) and (232, 288). The game map shows no way there and the data has no exit: the wall goes on across them.",
+   "applies_to": {
+    "box": [
+     231,
+     216,
+     282,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter-platforms",
+   "text": "The blue discs in the middle of four chambers, at (256, 240), (272, 224), (256, 272) and (240, 288), are the tops of teleporter platforms, not water. They are floor, 0.5 to 1 yalm over the chamber. Those at (272, 224) and (240, 288) have four posts round them, about 4 yalms high, which stay in the picture.",
+   "applies_to": {
+    "box": [
+     232,
+     216,
+     280,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs",
+   "text": "Two flights of stairs: the north one goes down from the chamber (0 yalms) to the north hall (-4), the south one goes up to the south hall (4).",
+   "applies_to": {
+    "box": [
+     253,
+     217,
+     259,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only ceilings, cornices and wall tops. The game map draws none of these shapes, so nothing it draws is missing.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f9ddb24790a5b9c34406bb2248779539e88cc040",
+    "frame.json": "95eaf19b301b9bb2c771f6b5974f27adfad06cb3",
+    "walkable.geojson": "b4f7ffd4b7c6206b14647ed5576b6dbcc41ee76e"
+   },
+   "outputs": {
+    "trim.json": "b031dbb77b9fcfb723c464cf33afc11931bdbe65"
+   }
+  }
+ ]
+}

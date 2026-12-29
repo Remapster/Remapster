@@ -1,0 +1,83 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "forest",
+   "why": "the valley floor under the canopy, between its rock rims",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_yok_rof01",
+      "_yok_rof03",
+      "_yok_rof_coi01",
+      "_yok_rof_st01",
+      "_yok_rof_st00",
+      "_yok_rof_coo1",
+      "_yok_tr_leaf1"
+     ],
+     "why": "the canopy of leaves 31 to 60 yalms up, over the whole forest"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "trunks, limbs, giant flowers and leaning roots over the forest floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2433",
+      "0:705"
+     ],
+     "why": "the two giant fallen roots along the hills north and east of the north arena; ground lies under them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yok_tree00",
+      "yok_stb_tre5",
+      "yok_tree02",
+      "yok_kirikabu01",
+      "_yok_sida8"
+     ],
+     "why": "tree trunks, root arches over the ways, the hollow stump and the giant flowers; the ground runs on under them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "yok_ne_long1",
+      "yok_tree00",
+      "yok_stb_tre3",
+      "yok_stb_tre5",
+      "yok_stb_tre6",
+      "yok_kirikabu01",
+      "yok_ne03",
+      "yok_wl_is02",
+      "_yok_poi1"
+     ],
+     "why": "tops of trunks, roots and plants over the ground, not floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      200,
+      305,
+      325
+     ],
+     "h": [
+      3,
+      40
+     ],
+     "why": "hilltops behind the rock rims, 3 yalms and more up: the four doors in the valley's necks would close nothing if people walked over the hills. An inference: the data counts them as reachable. The cover passes without this op too"
+    }
+   ]
+  }
+ ]
+}

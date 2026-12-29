@@ -1,0 +1,186 @@
+{
+ "format": "remapster-findings/2",
+ "map": "129/4",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:55Z",
+   "reviewed": {
+    "decor.svg": "94d466dfcf6c583f06740647f910c8a3962ec579",
+    "drawing.svg": "c1e06ce0bfe200baa879fa6323291a309bda11e2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "99237aae09449a9cfadad269905256fa853f365d"
+   },
+   "coverage": {
+    "H-7": "Upper tunnel, dead end in the north, west bulge and the two ways south follow data and game map; both doors open. Standing rock (990,926) is clear.",
+    "I-7": "The tunnel bends south-east as in the data, both walls join, nothing across the way.",
+    "H-8": "Only the two passages running on; they are open and fade out.",
+    "I-8": "North-east chamber: pit wall-4 fits the hole in the heights, its cracks (free ends of wall-8, wall-9) are on the game map, both standing rocks sit right, ways in and out are open.",
+    "G-9": "The climb bends as in data and game map; the tone goes shade by shade up the ramp, no steps in the texture.",
+    "G-10": "The west way runs on open at the door (896,1248), walls join.",
+    "H-9": "West passage of the big chamber is open and fades; top of the climb's bend joins.",
+    "I-9": "Pits wall-5 and wall-7 fit the holes, the free ends of wall-10, wall-11, wall-14, wall-15 are the game map's cracks. The two shelves are real and are the broken rim of the pits, so no arrow is right. Wide way between them, door (1184,1088) open.",
+    "H-10": "West chamber and tunnel to the big chamber follow the data, south door open. The 2.6 yalm drop at (974,1228) is a small rock against the wall and needs no line.",
+    "I-10": "Pit wall-6 fits the hole, wall-12 and wall-13 are the game map's cracks, south passage open and fading. The low rock at (1131,1214) is rightly left out."
+   },
+   "summary": "The map is clear and true to the data: one winding cave with three chambers, all six passages open, and four pits that read as drops with no way on. The cracks and the overall shape are those of the game map. No faults found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:18Z",
+   "reviewed": {
+    "decor.svg": "d3037d2f9731ffd202fdb67aeef194c53703afee",
+    "drawing.svg": "bb2675209b291efa35584f7c04c9f1724cc086cb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e3b86afe44f17dfad40e93a1f3d1aa109255b7b2"
+   },
+   "coverage": {
+    "H-7": "The rock outline at (990,926) is gone, the floor is plain and even there. Tunnels, dead end and both ways south as before.",
+    "I-7": "Unchanged: the tunnel bends south-east, both walls join, nothing across the way.",
+    "H-8": "Unchanged: the two passages run on open and fade out.",
+    "I-8": "Both rock outlines are gone, the chamber floor is plain. Pit wall-4 is one closed shape that runs to a point in the crevice, no loose lines.",
+    "H-9": "Unchanged: west passage of the big chamber is open and fades, the bend of the climb joins.",
+    "I-9": "The loose lines are gone. Pits wall-5 and wall-7 are closed, filled up to their line and run on into the crevices as the heights show. Both shelves still join the pits' rims; the way between them is as wide as before.",
+    "H-10": "Unchanged: west chamber and tunnel follow the data, south door open.",
+    "I-10": "Pit wall-6 is closed and runs to a point in the crevice, no loose lines. South passage open."
+   },
+   "summary": "Both open findings are fixed: the pits are closed shapes without loose lines, and the three small rocks are plain floor. The rest of the map is as before, clear and true to the data, with all six passages open. No new faults."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The eight loose lines are gone. Each of the four pits is still one closed outline and now runs a little further into its crevice and closes there: three in a point, the north-west one (wall-7) with a short blunt end.",
+     "changed": [
+      "wall-4",
+      "wall-5",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-9",
+      "wall-10",
+      "wall-11",
+      "wall-12",
+      "wall-13",
+      "wall-14",
+      "wall-15"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-8 to wall-15 are gone. The four pits are each one closed, filled outline that runs on into its crevice, inside the hole of the data, and the chamber walls still meet them."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9",
+   "box": [
+    1090,
+    980,
+    1212,
+    1265
+   ],
+   "ids": [
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14",
+    "wall-15"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The pits are cut short and end in pairs of loose lines",
+   "text": "The four chasms (wall-4 to wall-7) are filled only near the floor; behind the fill two loose lines run on over bare paper (wall-8 to wall-15). Every other map with filled chasms closes the outline and draws no such lines, so here one chasm is drawn in two ways at once (Z-01). Right: no loose lines; let each closed outline run on into the chasm where it should look longer, as on maps 9 and 17. Also in: I-8.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The three rock outlines are gone and the floor is plain there.",
+     "changed": [
+      "wall-t4c9ab",
+      "wall-16",
+      "wall-17",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three outlines at (1157,1032), (1150,1014) and (990,926) are gone and the floor runs on under them without a hole or a patch of another tone. The drops the check now lists there are those rocks."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    984,
+    918,
+    1166,
+    1040
+   ],
+   "ids": [
+    "wall-t4c9ab",
+    "wall-16",
+    "wall-17"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Small rocks are outlined here and left out on the other maps",
+   "text": "The outlines at (1157,1032), (1150,1014) and (990,926) go round small standing rocks. The same rocks stand on nearly every map, for example at (986,863) on map 5, (1000,1057) on map 7, (906,1046) on map 10 and (1018,1022) on map 18, and only maps 2, 4 and 15 outline a few of them. Level of detail is to be the same on all maps (Z-01), and small free-standing things are left out (style guide, Walls). Right: take these outlines out and leave plain floor.",
+   "status": "fixed"
+  }
+ ]
+}

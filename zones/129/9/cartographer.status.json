@@ -1,0 +1,209 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6d0ce826934eccfb42c74937b6a6baba356200f0",
+    "features.geojson": "8d72c9fede5ad02b3b8f7fa8e5ce74f12f0942ef",
+    "frame.json": "8f0cf25f94e51b2c907b9ab31d4a71d7855e84c6",
+    "trim.json": "0fe9a5c6d40133f182b885d15473d9ef9a62d1f8",
+    "walkable.geojson": "0c4d9611b9e1b34b8d9e73679b15c7d4480e246e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6d0ce826934eccfb42c74937b6a6baba356200f0",
+    "features.geojson": "8d72c9fede5ad02b3b8f7fa8e5ce74f12f0942ef",
+    "frame.json": "8f0cf25f94e51b2c907b9ab31d4a71d7855e84c6",
+    "trim.json": "0fe9a5c6d40133f182b885d15473d9ef9a62d1f8",
+    "walkable.geojson": "0c4d9611b9e1b34b8d9e73679b15c7d4480e246e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-open",
+   "text": "The game map closes the ends of these four ways with a wall. They are open here because the way goes on through a door to maps 129/5 (twice), 129/10 and 129/14 (E-01). The floor past each follows the tunnel of the next map.",
+   "applies_to": {
+    "box": [
+     850,
+     860,
+     1190,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasms",
+   "text": "Five chasms, 16 to 24 yalm deep, that nobody can walk in. Each is one closed wall line marked as a pit, and compose fills it. The game map draws only short crack lines at each mouth; the full outline here is from the height map (finding F001). They are no ways out. Where the data is cut off straight, at the north of the west chasm and the west of the south one, the outline is drawn uneven on purpose.",
+   "applies_to": {
+    "box": [
+     778,
+     935,
+     1085,
+     1142
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "floor-over-chasms",
+   "text": "The walkable floor in the data runs on over the inner ends of the chasms. The drawn floor stops at the rim seen in the texture and height maps.",
+   "applies_to": {
+    "box": [
+     852,
+     968,
+     1085,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-door",
+   "text": "Door _3ly is an open arch across the tunnel. The door report says a wall runs through it: its box is 24 px long and the tunnel 17 px wide, so the two side walls of the tunnel lie inside the box. The way is open.",
+   "applies_to": {
+    "box": [
+     1018,
+     978,
+     1030,
+     1008
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-west",
+   "text": "West chasm: a shelf about 4 yalm below the hall. The ledge shuts it off on purpose; the game map leaves it out.",
+   "applies_to": {
+    "box": [
+     865,
+     972,
+     893,
+     1016
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-south",
+   "text": "South chasm: a shelf about 4 yalm below the hall. The ledge shuts it off on purpose; the game map leaves it out.",
+   "applies_to": {
+    "box": [
+     907,
+     1028,
+     953,
+     1055
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-north-east",
+   "text": "North-east chasm: two small shelves, about 2 and 4 yalm below the hall, drawn as one with one ledge. The ledge shuts it off on purpose; the game map leaves it out.",
+   "applies_to": {
+    "box": [
+     916,
+     997,
+     950,
+     1016
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6d0ce826934eccfb42c74937b6a6baba356200f0",
+    "features.geojson": "8d72c9fede5ad02b3b8f7fa8e5ce74f12f0942ef",
+    "frame.json": "8f0cf25f94e51b2c907b9ab31d4a71d7855e84c6",
+    "trim.json": "0fe9a5c6d40133f182b885d15473d9ef9a62d1f8",
+    "walkable.geojson": "0c4d9611b9e1b34b8d9e73679b15c7d4480e246e"
+   },
+   "outputs": {
+    "drawing.svg": "1baba61d0dff59a8333b29cee11accfb6fb783e5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6d0ce826934eccfb42c74937b6a6baba356200f0",
+    "features.geojson": "8d72c9fede5ad02b3b8f7fa8e5ce74f12f0942ef",
+    "frame.json": "8f0cf25f94e51b2c907b9ab31d4a71d7855e84c6",
+    "trim.json": "0fe9a5c6d40133f182b885d15473d9ef9a62d1f8",
+    "walkable.geojson": "0c4d9611b9e1b34b8d9e73679b15c7d4480e246e"
+   },
+   "outputs": {
+    "drawing.svg": "cb6c8c91c0e235d7aa5e4bebf46661470dd4bfe4"
+   }
+  }
+ ]
+}

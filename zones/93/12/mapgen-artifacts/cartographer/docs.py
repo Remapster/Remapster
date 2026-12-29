@@ -1,0 +1,10 @@
+import json
+h=json.load(open('out/handoff.json'))
+h[0].update(text="The line in the south bay of the hall (ledge-tfc332) is the edge of a rock terrace, about 2.5 yalms above the ground in front of it, from wall to wall. The game map does not draw it. The terrace behind it is cut off by the line on purpose, as on 93/14 and 93/18.",applies_to={"box":[980,1048,1016,1066]})
+json.dump(h,open('out/handoff.json','w'),indent=1)
+json.dump([{"id":"F001","reply":"fixed","text":"You are right: the height map and a 3D view show the drop at the west end too, from about 3 to 0.3 yalms. My note that the ground climbs there without a step was wrong, and the handoff is corrected. ledge-tfc332 now runs on to the wall in the west, at (983,1062).","changed":["ledge-tfc332"]}],open('out/replies.json','w'),indent=1)
+r=open('out/report.md').read()
+r=r.replace("round r0\n\nNo remarks and no findings to answer.","round r1\n\nF001, fixed: the ledge of the terrace in the south bay now runs from wall to wall. In r0 I left its west end open and took the ground there for a climb; it is a drop of about 2.5 yalms. Nothing else changed.")
+r=r.replace("and the rock step of the bay in the south of the hall, about 1.3 yalms.","and the edge of the rock terrace in the south bay of the hall, about 2.5 yalms high.")
+r=r.replace("- Whether the short ledge in the bay helps, or is too small for this map.","- Whether people can get up on the terrace in the bay: walkable.geojson joins it to the hall, but its edge is steep all along.")
+open('out/report.md','w').write(r)

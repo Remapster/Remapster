@@ -20,7 +20,7 @@ You draw the floorplan: walls and floors, nothing else. The goal is the game map
 - `START.md`: the message for this round. After a break in your context, read it and this file again.
 - `cartographer.feedback.json`: what the editors want on this map. It goes before the style guide and this role guide. A remark with `drawings` was made on the map: what its `text` calls the circle, the arrow or the line is there, with its place and shape in px of the 2048 px map, and `pin` is the spot it is about.
 - `style-guide/`: how the maps look. Its pages (`*.html`) hold the rules, and the picture of the same name in `sheets/` shows them under their ids, right and wrong. Yours are `index.html`, `walls.html`, `floor.html`, `exits.html` and the page of this map's type. Read them in two commands, half of them each, as a longer output is cut, and look at their sheets before you draw.
-- `brief.md`: levels, exits, the ways to the other maps of the zone, water, floor nobody walks, the doors and rooms, and what the surveyor tells you. Read it once, whole. Where the map is an alternate, "What differs from the original" lists the places to change: the drawing is the original's, finished and approved, and you leave the rest of it alone. The steps below are then for those places only.
+- `brief.md`: levels, exits, the ways to the other maps of the zone, water, floor nobody walks, the doors and rooms, and what the surveyor tells you. Read it once, whole. Where the map is an alternate, "What differs from the original" lists the places to change: the drawing is the original's, finished and approved, and you leave the rest of it alone. The list can miss a place: compare the ground people can reach in the whole zone with the original's floor in your drawing (`--maps floorplan,walkable`), and change what differs too. The steps below are then for those places only.
 - `walls.svg`: the wall lines traced from the geometry, your starting point. A wall that several trims have is there once: `data-also` names the other trims, and `--trim` finds it in each.
 - `texturemap.<trim>.webp`, `heightmap.<trim>.webp`: the map from above and its heights, one of each per trim.
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
@@ -76,7 +76,7 @@ Each piece sits in its area group and names its drawing layer:
 | `interiors` | room outlines, with `data-sub-area` | `rm-s-room`; `rm-s-room_below` for the whole outline of a room under another (R-04) |
 | `walls` | walls, ledges and edges | `rm-s-wall_built` or `rm-s-wall`, by the ground; `rm-s-water_edge`; `rm-s-trail` for the two sides of a covered way, dashed |
 | `walls-hidden` | walls that run on under a bridge; compose dashes them | as for `walls` |
-| `slopes` | in the open, the arch north of a round hillock (H-03); none on long slopes; id as a ledge's | `rm-s-slope` |
+| `slopes` | in the open, the arch north of a round hillock people can walk onto (H-03); none on long slopes; id as a ledge's | `rm-s-slope` |
 
 - Only `path`, `polygon`, `polyline`, `line`, `rect`, `circle` and `ellipse`, with classes from `tokens.css`. No text, images, transforms or inline styles.
 - Whole px, few points. Lines that meet share the same end point.
@@ -89,6 +89,8 @@ Each piece sits in its area group and names its drawing layer:
 - `data-kind="shore"` marks a shore line where one is traced; use it.
 - `traced list` and `traced copy` name the lines that lie more than 1.5 yalm under the floor round them: a room or corridor below, or a wall under a deck. Look at each before you keep it.
 - Cut stray traced lines by looking at each. Never filter them by size or distance: real drops go with them. Never wall every free floor edge by script. `svgq rm` warns when it removes more than five ids no open finding names.
+- **Unreachable ground** (H-03, F-05). Look at each large piece of ground, such as a hill, that people cannot reach on foot. Draw it closed, or say in your handoff why it is floor. `walkable.geojson` alone does not settle it: it can have the top of a steep hill as floor. Look at the heights, at the drops round it and at `mg view`. Many drops with no line round the same hills are no reason to pass over them: they may be the walls of a maze.
+- **Moving obstacles** (E-01), such as gas or a gate that opens and shuts. A door in the brief with no wall at it may be one: find out what it is, and never pass over it as "a door in the open". Leave the way open and name the place in your handoff, `for` the `editor` too, with what it is and where, so that it can become a marker.
 - **Bridges**: the piece goes on the upper level, its edges in `walls` (the tracer may miss them), the walls below it in `walls-hidden`.
 - **Holes and pits** (W-11, W-12): the outline is one closed line in `walls` with a mark, and the floor has a hole there. compose fills it. Look at each closed line inside the floor: does the ground drop away in it, or does rock or a pillar stand there? Only the first gets a mark. `data-hole="1"` where people can drop in and walk on: `walkable.geojson` has floor of a lower level under it, or `mg view --of zone` shows walked floor of another map below. `data-pit="1"` where neither has any, as in the open shaft round a lift.
 - **Rooms**, and floor the brief lists behind a door, go in `interiors`, unless the style guide makes it street. A building the game map fills with gold gets no outline (R-06): leave its floor plain and the street walls round it as they are. Remove the empty group of such a room, and of one the brief does not list.
@@ -110,6 +112,6 @@ Answer each finding in `out/replies.json`, in the form the message shows. Use `r
 
 ## Done
 
-You have looked at the preview of every part of the map, each remark and finding has its answer, and the map would guide a player.
+You have looked at the preview of every part of the map, each large piece of unreachable ground is settled, each remark and finding has its answer, and the map would guide a player.
 
 Before you finish, these look over the whole map for you, if you want them: `svgq.py lint` (loose ends), `svgq.py diff --traced` (traced lines nothing is drawn along), `svgq.py reach` (exits cut off) and `svgq.py doors` (doors shut since the last round). `./mgpy svgq.py finish` runs lint, reach, doors and the drops of every trim, and prints their verdicts first.

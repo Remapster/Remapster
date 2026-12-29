@@ -1,0 +1,220 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ponds",
+   "text": "The three side caves are ponds (F001). floor-1 ends at the shore in each mouth, and no wall runs along it on purpose: the thin edge comes with the water. The shores have new points this round (F003), between the same ends, up to 2 px off the old ones. Decorator: move the shore side of the ponds and their edges onto these points, so that no gap or overlap stays. pond-northeast: (1220,870) (1219,876) (1221,882) (1224,887) (1228,891) (1233,893) (1238,892) (1242,889). pond-south: (1050,1093) (1045,1092) (1040,1092) (1035,1094) (1031,1098) (1028,1102) (1028,1107) (1030,1112). pond-northwest: (934,948) (937,950) (941,950) (946,949) (950,945) (952,941) (952,936) (950,932). The rock walls wall-1 and wall-2 round the two large ponds are pale on purpose (F004, data-unreached), as nobody can walk in there; wall-3 round the small pond keeps its full strength. The rock pillars in the two large ponds are not drawn.",
+   "applies_to": {
+    "box": [
+     926,
+     832,
+     1282,
+     1152
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulder",
+   "text": "The three short ledges are the steep sides of a boulder people walk up. They are open on purpose where sandy ramps lead up, so their free ends are meant. The game map does not draw it. Its top is not a separate floor-L1 piece, as there is no way under it.",
+   "applies_to": {
+    "box": [
+     1014,
+     1012,
+     1068,
+     1063
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "damp-hollows",
+   "text": "The hollows of darker sand away from the three side caves are plain floor, about 1 yalm deep. The data flags them as water, but the game map shows plain floor there. Only the hollows in the mouths of the three side caves belong to the ponds.",
+   "applies_to": {
+    "box": [
+     925,
+     848,
+     1328,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "burrows",
+   "text": "The narrow burrows in the rock are left out, as on the game map. The wall runs straight past their mouths, so traced lines that run into them were cut.",
+   "applies_to": {
+    "box": [
+     896,
+     840,
+     1344,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "The game map closes the cave with a round end at all four passages. They are open here, as the data has a passage to another map at each: 86/9 and 86/11 in the north, 86/11 in the east, 86/14 in the west.",
+   "applies_to": {
+    "box": [
+     862,
+     798,
+     1378,
+     1201
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "southwest-tunnel",
+   "text": "The south-west part is cave floor with walls, not a room behind door _kec: the game map draws it as one with the rest and it leads on to 86/14.",
+   "applies_to": {
+    "box": [
+     896,
+     1120,
+     1052,
+     1272
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   },
+   "outputs": {
+    "drawing.svg": "04170942df8fd7d77a5cdbded12e7adde6f8dc07"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   },
+   "outputs": {
+    "drawing.svg": "bfd21ca9154a39483e1708975f3ad14b718c0246"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   },
+   "outputs": {
+    "drawing.svg": "1ad564da1f629b72a7b1a9b49d525d2c5cc76f39"
+   }
+  }
+ ]
+}

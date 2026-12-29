@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1155eda3bf43ffd7642a987cda5eff0232ff661c",
+    "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+    "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+    "trim.json": "e9ec32a2bcdeb7cb63a8266f34f6ae79134896fa",
+    "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "main-floor-no-exits",
+   "meant": true,
+   "text": "The map has no exits, so the main floor (four halls, corridors, middle room) counts as an island. It is one connected floor.",
+   "applies_to": {
+    "box": [
+     830,
+     836,
+     1218,
+     1218
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sunken-end-west",
+   "meant": true,
+   "text": "The north end lies 4.5 yalms below the hall. The game map does not draw this edge; the ledge with the round balcony is drawn on purpose. No stairs or ramp were found. Whether players can drop down is not proven, so the walls keep full strength and there should be no red arrow unless the drop is confirmed.",
+   "applies_to": {
+    "box": [
+     830,
+     772,
+     962,
+     838
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sunken-end-east",
+   "meant": true,
+   "text": "The same shape and the same drop as sunken-end-west.",
+   "applies_to": {
+    "box": [
+     1086,
+     772,
+     1218,
+     838
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Twelve doorways, 4 yalms wide in the data, are drawn as one thin wall with an 8 px gap (5 px clear). The real wall there is about 3 yalms thick; two lines would run together at this scale. The game map leaves the doorways out. Only four of them have a door in the data.",
+   "applies_to": {
+    "box": [
+     884,
+     884,
+     1164,
+     1164
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-room-walls",
+   "text": "The middle room's walls are moved out by up to 2 px so that room and corridors share one line.",
+   "applies_to": {
+    "box": [
+     990,
+     990,
+     1058,
+     1058
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs",
+   "text": "Four flights climb from the halls (0) to the middle room (4 yalms), each about 16 px wide between side ramps: north y 944 to 976, south y 1072 to 1104 (both at x 1024); west x 944 to 976, east x 1072 to 1104 (both at y 1024).",
+   "applies_to": {
+    "box": [
+     940,
+     940,
+     1108,
+     1108
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "disc-platforms",
+   "text": "The blue discs at the centre of each hall (896,896; 1152,896; 896,1152; 1152,1152) and of the middle room (1024,1024) are low stepped platforms, not water and not holes. They, the pillars and their bases have no wall line.",
+   "applies_to": {
+    "box": [
+     836,
+     836,
+     1214,
+     1214
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1155eda3bf43ffd7642a987cda5eff0232ff661c",
+    "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+    "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+    "trim.json": "e9ec32a2bcdeb7cb63a8266f34f6ae79134896fa",
+    "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+   },
+   "outputs": {
+    "drawing.svg": "733f2ba71c999b84305ccb3fe033f2e78f2244b4"
+   }
+  }
+ ]
+}

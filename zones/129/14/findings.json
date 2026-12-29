@@ -1,0 +1,62 @@
+{
+ "format": "remapster-findings/2",
+ "map": "129/14",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:57Z",
+   "reviewed": {
+    "decor.svg": "811b7bc06ae444d187cbeaddc6c9f8b8c0dbf4c3",
+    "drawing.svg": "1998661145558cabcab2370994ba3d1910126c29",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d123b52286a78177dd665af1616a8e80d26f3d4d"
+   },
+   "coverage": {
+    "H-7": "the tunnel follows the floor of the data and is open at the cut to 129/10; the way past fades out",
+    "H-8": "chamber, tunnel and chasm wall-2 sit on the height map; the chasm is a pit closed where the wall narrows; the door _ll3 is open, the tool only sees the tunnel's side wall",
+    "F-8": "only the way past the cut to 129/9: open, no line across, fades out",
+    "G-8": "west chamber and its three tunnels follow the data; all ways open",
+    "G-9": "tunnel under the arch at door _ll2 is open at full width; the hall's west wall fits the floor",
+    "H-9": "hall, chasms wall-1 and wall-3 and both shelves fit the height map to within a few px; the narrow ridges between the small shelves are left out, which W-07 allows; the shelves are darker than the hall. A small knob at the tip of wall-3 is raised",
+    "I-9": "the passage to 129/10 is open and fades out; the hall's east wall fits the floor",
+    "H-10": "chasms wall-4 and wall-tf2ed5 and the shelf cut in two by the tip fit the height map; no red arrow on the shelves is right: its head would lie in the pit and the shelves lead nowhere",
+    "I-10": "tunnel to 129/15 follows the data, door _llm is open, the way past bends as the zone goes on"
+   },
+   "summary": "A small cave of three chambers and four tunnels, true to the floor and the height map and close to the game map. Every way is open, the five chasms read as pits, and the four passages fade out. Only one blemish at the tip of a chasm, made by compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-9/d2",
+   "box": [
+    1072,
+    1147,
+    1084,
+    1158
+   ],
+   "ids": [
+    "wall-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tip of chasm wall-3 ends in a small square knob",
+   "text": "At the northeast tip of wall-3, near (1079, 1151), the finished map shows a small square knob, cut off at a slant, beyond the point where the two sides meet. In drawing.svg the outline has one plain point there, at (1080, 1151). In map.svg the two sides cross just before it, and the pit's fill has tiny loose pieces there. Right is a rounded tip, as at the other end of the same chasm, near (1054, 1205).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

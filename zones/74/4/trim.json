@@ -1,0 +1,68 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the only storey: all chambers, halls and corridors, ceilings off",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and wall tops over the chambers and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      184,
+      312,
+      328
+     ],
+     "h": [
+      7.8,
+      21
+     ],
+     "why": "cornices and capitals high on the walls and pillars, 8 yalms and more over the floor beside them; no stair leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      190,
+      272,
+      231.4
+     ],
+     "h": [
+      4.8,
+      7.8
+     ],
+     "why": "the same cornices in the north hall and its stair, which lie 4 yalms lower"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1982",
+      "0:1983",
+      "0:1984",
+      "0:1985",
+      "0:2124",
+      "0:2125",
+      "0:2126",
+      "0:2127"
+     ],
+     "h": [
+      2,
+      4.5
+     ],
+     "why": "tops of the four posts round the teleporter in the H-9 and I-7 chambers"
+    }
+   ]
+  }
+ ]
+}

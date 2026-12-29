@@ -1,0 +1,153 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "14f1202bf537e0ced66ff39ab6b5bfa633cad017",
+    "edges.geojson": "605eba3e7a21740787ae9b4a3a85e5333c39f501",
+    "features.geojson": "f2b946dee44a6c32fe0b768ee76ee6c35c7c9c1e",
+    "frame.json": "2991f131c53e4fbfcc46963e82979ace38493e60",
+    "trim.json": "47c1be453c89711c77ddb7823f74584e62978338",
+    "walkable.geojson": "c3a8d4d0172f1fe5cd3052e0525ce2950ec95fbd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "14f1202bf537e0ced66ff39ab6b5bfa633cad017",
+    "edges.geojson": "605eba3e7a21740787ae9b4a3a85e5333c39f501",
+    "features.geojson": "f2b946dee44a6c32fe0b768ee76ee6c35c7c9c1e",
+    "frame.json": "2991f131c53e4fbfcc46963e82979ace38493e60",
+    "trim.json": "47c1be453c89711c77ddb7823f74584e62978338",
+    "walkable.geojson": "c3a8d4d0172f1fe5cd3052e0525ce2950ec95fbd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "great-trees-from-above",
+   "text": "The two great trees are drawn from above, as a rounded brown outline with a dot (F001), and the hollow tree as its trunk from above, not as tree stencils. The stencil is 44 px wide and the path beside each tree about 14 to 20 px, so its crown hid the way; this was tried in the preview.",
+   "applies_to": {
+    "box": [
+     820,
+     980,
+     996,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "wood-from-game-map",
+   "text": "The game map shows only a faded wood of round crowns, with no names and no paths. The wood's outline follows it loosely. compose keeps the trees clear of the paths, so some banks between the paths stay bare.",
+   "applies_to": {
+    "box": [
+     610,
+     728,
+     1460,
+     1376
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "thickets-not-drawn",
+   "text": "The thickets of purple bushes that stand in for doors (_7by, _7bj, _pea, _pe9, and _7bl at the south passage) are not drawn: the map has no door symbols. The game map has no names and the zone no exits on this map, so labels.json is empty on purpose.",
+   "applies_to": {
+    "box": [
+     870,
+     970,
+     1140,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-tree-shares-the-wall",
+   "text": "decor-check lists the hollow tree as lying on a wall. Its inner edge uses the wall's own points on purpose: there the trunk is the wall, so the two lines are one.",
+   "applies_to": {
+    "box": [
+     945,
+     1155,
+     996,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "14f1202bf537e0ced66ff39ab6b5bfa633cad017",
+    "edges.geojson": "605eba3e7a21740787ae9b4a3a85e5333c39f501",
+    "features.geojson": "f2b946dee44a6c32fe0b768ee76ee6c35c7c9c1e",
+    "frame.json": "2991f131c53e4fbfcc46963e82979ace38493e60",
+    "trim.json": "47c1be453c89711c77ddb7823f74584e62978338",
+    "walkable.geojson": "c3a8d4d0172f1fe5cd3052e0525ce2950ec95fbd"
+   },
+   "outputs": {
+    "decor.svg": "0652a158a1a9e72ec77fffda4a8d353a1f3286ff",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "14f1202bf537e0ced66ff39ab6b5bfa633cad017",
+    "edges.geojson": "605eba3e7a21740787ae9b4a3a85e5333c39f501",
+    "features.geojson": "f2b946dee44a6c32fe0b768ee76ee6c35c7c9c1e",
+    "frame.json": "2991f131c53e4fbfcc46963e82979ace38493e60",
+    "trim.json": "47c1be453c89711c77ddb7823f74584e62978338",
+    "walkable.geojson": "c3a8d4d0172f1fe5cd3052e0525ce2950ec95fbd"
+   },
+   "outputs": {
+    "decor.svg": "64eff815098e269f08dafa93e22948de8d510e9d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

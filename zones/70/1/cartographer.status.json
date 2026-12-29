@@ -1,0 +1,211 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c259e9998aa6956d20600225161d5fb8db2107ed",
+    "features.geojson": "83b9d234d03c390f40d8391e19fe2a0b71be6820",
+    "frame.json": "dca86cb54dd6826193012871446cf490b0bff5fb",
+    "trim.json": "69d5299d9ad1f5366b2d1c24c87040d23d01327a",
+    "walkable.geojson": "714c76b7fe39ae36d18ebdfac8e6c8f60d2cc024"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The map has no zone line, so svgq reach calls the whole floor an island. That is right for this map: all halls are joined with one another.",
+   "applies_to": {
+    "box": [
+     715,
+     740,
+     1333,
+     1330
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-ends",
+   "text": "Five corridors end open because the data ends there, as on the game map: north, two in the west, two in the east. They are no exits: no exit label. The north corridor turns west at its end in the data; the game map shows it straight. Its fading piece runs 19 px past the data's edge, so that it can fade.",
+   "applies_to": {
+    "box": [
+     715,
+     740,
+     1333,
+     1110
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gateway-west",
+   "text": "Open gateway in the south wall, which fades to black in the game. Its floor ends at y 1302 in the data; the fading piece runs on to y 1325. No exit is listed for it: no exit label.",
+   "applies_to": {
+    "box": [
+     844,
+     1290,
+     865,
+     1328
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gateway-east",
+   "text": "The same open gateway as in the west race hall: fading piece to y 1325, no exit label.",
+   "applies_to": {
+    "box": [
+     1183,
+     1290,
+     1204,
+     1328
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "strip-west",
+   "text": "Known difference from the game map: it lets both ends of the earth strip run out open. In 3D a tiled wall closes each end, so they are closed here. All walls of the strip are plastered, tiled and straight, so they have the built class although the floor is earth. The short strokes north of it are the columns on their plinths, as on the game map; the walls between the outer ones and behind the feed stall are real.",
+   "applies_to": {
+    "box": [
+     778,
+     1260,
+     931,
+     1296
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "strip-east",
+   "text": "As in the west race hall: ends closed, built walls, columns as strokes.",
+   "applies_to": {
+    "box": [
+     1117,
+     1260,
+     1270,
+     1296
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "counters",
+   "text": "Counters have no line in the drawing. The game map draws them, so the decorator should: the ring in the hub, outer edge about (1011,1091) to (1037,1117) with cut corners, a stove (1019,1099) to (1029,1109) in its middle; in the desk hall from (999,1242) up to y 1226 and across to (1049,1242), corners cut; and two at the outer end of each of the five stables. In the north-west stable these run from (781,1045) to (806,1037) and from (781,1067) to (806,1075), corners cut; the other stables mirror this, the north one is turned. The gates in the brief's door list stand between these two counters; the way there is open.",
+   "applies_to": {
+    "box": [
+     715,
+     840,
+     1333,
+     1245
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platforms",
+   "text": "Low stone octagons of one or two steps, no drop: in the hub at (1024,1072), about 20 px wide, and in the alcoves at (896,1017), (1152,1017), (896,1159), (1152,1159) and (1031,960). The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     880,
+     945,
+     1168,
+     1175
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs",
+   "text": "Flights of stairs seen in the pictures, all plain floor here. West side; the east side mirrors it about x 1024: (746,1018) to (758,1043), (759,1050) to (771,1062), (925,1050) to (938,1062), (951,1062) to (963,1075); (720,1082) to (733,1107), (739,1114) to (765,1126), (925,1114) to (938,1126), (951,1101) to (963,1114); (771,1171) to (784,1197), (790,1203) to (816,1216), (925,1235) to (938,1248), (951,1222) to (963,1235). North: (986,765) to (998,790), (986,803) to (998,828), (986,986) to (998,1002), (998,1016) to (1011,1030). Four short flights stand inside each pair of stables, beside the carpet.",
+   "applies_to": {
+    "box": [
+     715,
+     740,
+     1333,
+     1250
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c259e9998aa6956d20600225161d5fb8db2107ed",
+    "features.geojson": "83b9d234d03c390f40d8391e19fe2a0b71be6820",
+    "frame.json": "dca86cb54dd6826193012871446cf490b0bff5fb",
+    "trim.json": "69d5299d9ad1f5366b2d1c24c87040d23d01327a",
+    "walkable.geojson": "714c76b7fe39ae36d18ebdfac8e6c8f60d2cc024"
+   },
+   "outputs": {
+    "drawing.svg": "7d116bcbc87e898e93ef0518915c9d70748644a2"
+   }
+  }
+ ]
+}

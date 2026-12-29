@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "52a1b38444f2d8c358b3b716e0e574b5880b7170",
+    "edges.geojson": "279a3d8a377ba7329459dadb46c6b6d72b3401fb",
+    "features.geojson": "ed661b1cc43a2ad21f96dcf50fa5a5df040367af",
+    "frame.json": "c9b8db4e8eeae73e6f75f1e416779a252647b3e1",
+    "trim.json": "49b8d6fed2a49a97691eadb71db54d9661ac7994",
+    "walkable.geojson": "cf0f6e16c4966e2e3b934e1a597ead5da350d663"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "meant": true,
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave outline and prints no name but the title, which mapgen adds. The data has no water, no room and no exit to another zone; the four open ends are passages, which get no label (E-04). The roots, mushrooms and stones seen in 3D are not on the game map, and L-09 leaves roots and trees out.",
+   "applies_to": {
+    "box": [
+     766,
+     712,
+     1260,
+     1250
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollows-no-stairs",
+   "meant": true,
+   "text": "The dark patches on the floor are hollows and ground texture, not water or pits. The height map changes there by a yalm or two without treads across it, so there are no stairs (F-08).",
+   "applies_to": {
+    "box": [
+     800,
+     729,
+     1236,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-walls-one-way",
+   "text": "The notes of the earlier roles name movable rock walls at the four passages and at (1056, 992). Nothing in this folder says whether one of them works one way only, so there is no one-way arrow (E-09, T-05). If the editors know of one, it needs the arrow.",
+   "applies_to": {
+    "box": [
+     780,
+     926,
+     1200,
+     1250
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "52a1b38444f2d8c358b3b716e0e574b5880b7170",
+    "edges.geojson": "279a3d8a377ba7329459dadb46c6b6d72b3401fb",
+    "features.geojson": "ed661b1cc43a2ad21f96dcf50fa5a5df040367af",
+    "frame.json": "c9b8db4e8eeae73e6f75f1e416779a252647b3e1",
+    "trim.json": "49b8d6fed2a49a97691eadb71db54d9661ac7994",
+    "walkable.geojson": "cf0f6e16c4966e2e3b934e1a597ead5da350d663"
+   },
+   "outputs": {
+    "decor.svg": "ba2439699861acdb6510c17d16bf87fda6bf3258",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

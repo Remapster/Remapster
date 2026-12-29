@@ -1,0 +1,108 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cavern 0.997; all floor 0.997); marked not floor, in none of these shares: 251.5 m.u.² of reached floor: cavern.ops[1] 240.8 (roots, ledges high on the walls and the back of the rock shell: the walked floor lies at about -20 and ends at -16.8 at the foot of the walls); cavern.ops[2] 3.9 (the back of the rock roof and a root over the foot of the ramp to map 10; the ramp is at -30 to -25.4 here); cavern.ops[3] 3.8 (the back of the rock roof over the middle of the ramp; the ramp is at -26.5 to -23 here); cavern.ops[4] 3 (the back of the rock roof over the top of the ramp; the ramp is at -24.5 to -21 here); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3fb55f9dfa10cecb8644b525a5aae8841f0b106f",
+    "frame.json": "cb278c434c639264cece9f77083a0e1e403ec216",
+    "walkable.geojson": "830cbb87aea95a844a78cc54940d58bca79be015"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "natural-rock",
+   "text": "The whole cavern is natural: rock walls and earth floor, nothing built. The traced lines carry the class for built walls; draw them as natural ones.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-floor",
+   "text": "There is only one floor to draw. The pieces the brief lists at levels 1 and 2, also those it says cross the floor (P4 to P10), are no bridges: they are the back of the rock ceiling, tops of roots and ledges high on the walls. A few low ones at the foot of the walls (P51, P53) belong to the floor's edge. Draw no bar over the tunnels and no dashed walls under one.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-mouths",
+   "text": "Six tunnels end at passages, all six open: two in the west (to maps 7 and 6), one in the south-west (map 10), one in the south (map 15), one in the north-east that turns south (map 12) and one in the south-east (map 12). In the first four a door that looks like a plain rock wall stands across the mouth (_7i6, _7i7, _7i8, _7ig); the trim removes these doors. The game map draws all six open and a little longer than the data's floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-west-ramp",
+   "text": "This tunnel is a ramp from -20 down to -30 yalms at the passage to map 10. It is plain floor without a drop; the rest of the map is nearly level at -20. Small bits of rock roof and roots still lie along its sides: they are wall, not floor.",
+   "applies_to": {
+    "box": [
+     236,
+     269,
+     247,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots",
+   "text": "The yellow-brown strips along the walls are roots, and the small rings on the floor are mushrooms. They are no walls. The game map draws neither, and the trim takes away no shape the game map draws.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "The traced walls have gaps where the cave wall goes on. Close them along the edge of the floor, in map units: the north and west side of the south-west tunnel, from (255, 267) to its mouth at (237, 280), where only a short piece is traced; the west side of the middle tunnel, (251, 241) to (253, 246); the south side of the north bend, (261, 212) to (266, 212); the west side of the south-east bend, (285, 282) to (285, 286). Only the six mouths stay open.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3fb55f9dfa10cecb8644b525a5aae8841f0b106f",
+    "frame.json": "cb278c434c639264cece9f77083a0e1e403ec216",
+    "walkable.geojson": "830cbb87aea95a844a78cc54940d58bca79be015"
+   },
+   "outputs": {
+    "trim.json": "9bdaceb2f34511f9735e4648e1a67e6ed29ed963"
+   }
+  }
+ ]
+}

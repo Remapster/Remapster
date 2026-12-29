@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "222522db7dec20ed40183199e4e86a1f8b816891",
+    "edges.geojson": "b4d75bc88cf460ee7e0b5ef72e43df354edb7cbf",
+    "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+    "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+    "trim.json": "20caf80f55c381a718541bf595f574a31639ff38",
+    "walkable.geojson": "9a1177569e68e24c47c0653f12f592f9afae359a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "terraces-climbed",
+   "text": "reach calls this terrace an island. The brief has climbing markers at its ledges, (907, 795), (951, 887) and (980, 824), so people probably climb to it. Not checked in the game. No red one-way arrow is drawn on any ledge: nothing in the data says that people may drop there.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     872,
+     692,
+     1199,
+     890
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-terrace-climbed",
+   "text": "The same for this terrace: climbing markers at (1165, 1371) and (1194, 1344).",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1133,
+     1169,
+     1223,
+     1427
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-place-names",
+   "text": "The game map prints no name but its title, and no file here names a pond or a place. The two exits are the only labels.",
+   "applies_to": {
+    "box": [
+     568,
+     580,
+     1500,
+     1448
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-shorter",
+   "text": "The trees outside the field stand with their foot where the game map has it. They look shorter than there, as the stencil keeps its own size.",
+   "applies_to": {
+    "box": [
+     470,
+     500,
+     1520,
+     1590
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-rocks",
+   "text": "The rocks at the small pools, (767, 1110) and (927, 1270), and at the north-west pond, (674, 803), overlap the water or the ledge on purpose, as on the game map. The last one stands for the small cone with lava.",
+   "applies_to": {
+    "box": [
+     640,
+     780,
+     950,
+     1282
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-wall-kink",
+   "text": "Small: the north wall of the eastern way has a step of 4 px at (1408, 958), where two lines meet. The ground and the game map show none.",
+   "applies_to": {
+    "box": [
+     1400,
+     950,
+     1416,
+     966
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "222522db7dec20ed40183199e4e86a1f8b816891",
+    "edges.geojson": "b4d75bc88cf460ee7e0b5ef72e43df354edb7cbf",
+    "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+    "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+    "trim.json": "20caf80f55c381a718541bf595f574a31639ff38",
+    "walkable.geojson": "9a1177569e68e24c47c0653f12f592f9afae359a"
+   },
+   "outputs": {
+    "decor.svg": "845f85560f6671ac943523fa6578736921e5e5a1",
+    "labels.json": "fa174d41e8757c2f9268a5af9cf77b73a60bcdfb"
+   }
+  }
+ ]
+}

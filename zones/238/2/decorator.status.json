@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "638b9bb9b9246c3298421fbc63c03c71fa4f19f3",
+    "drawing.svg": "ab348b1597e144ca90c2e4ec1db84a8cc72bacde",
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "638b9bb9b9246c3298421fbc63c03c71fa4f19f3",
+    "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "638b9bb9b9246c3298421fbc63c03c71fa4f19f3",
+    "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-moved-to-road-end",
+   "text": "The game map prints Port Windurst and its arrow under (1026, 1390). E-05 has the arrow start where the drawn way ends, at (895, 1372), so name and arrow stand there.",
+   "applies_to": {
+    "box": [
+     740,
+     1360,
+     1050,
+     1540
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "river-from-gamemap",
+   "text": "The Blacktea River is not in the water data of this map, which shows wooded hills there. Its shape and banks are traced from the game map; the banks have half opacity, as nobody reaches them. Rhinostery is named west of the river, as the game map prints that name across it.",
+   "applies_to": {
+    "box": [
+     1450,
+     436,
+     1600,
+     896
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond-colour",
+   "text": "Lake and river use rm-f-pond and nothing uses rm-f-water: the remark pond-green-water asks for it, before S-03.",
+   "applies_to": {
+    "box": [
+     770,
+     436,
+     1600,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "spit-south-east",
+   "text": "The game map draws a small spit of land into the lake at (1370-1405, 1165-1210). The shore line leaves it out; the texture shows only a green shallow there. The water follows the shore line as drawn.",
+   "applies_to": {
+    "box": [
+     1360,
+     1160,
+     1412,
+     1215
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "638b9bb9b9246c3298421fbc63c03c71fa4f19f3",
+    "drawing.svg": "ab348b1597e144ca90c2e4ec1db84a8cc72bacde",
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   },
+   "outputs": {
+    "decor.svg": "27c5c42aa40c979b67dae6901aff9c0c33a71472",
+    "labels.json": "be6a0a13b38a0492e9a8604c1ede7079c26e8416"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "638b9bb9b9246c3298421fbc63c03c71fa4f19f3",
+    "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   },
+   "outputs": {
+    "decor.svg": "c2115a54a6b73540a391c85ca7fd930b4856e248",
+    "labels.json": "ae9f01180d216f9389f351caad29c4e699fc12bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "638b9bb9b9246c3298421fbc63c03c71fa4f19f3",
+    "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   },
+   "outputs": {
+    "decor.svg": "782be6d442adf3bc1f744f5fb291e665f7b5e12d",
+    "labels.json": "ae9f01180d216f9389f351caad29c4e699fc12bb"
+   }
+  }
+ ]
+}

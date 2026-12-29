@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "ad15fc805d211cc3ca78b919df802aa32eb12462",
+      "drawing.svg": "1ab943b24b38db02cc0d7f18b1be4412f9cacc17",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f3324001fe3ac127b7795faeb072e30da7decb22"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-8/b2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The thick tree trunk at 759,1024 has no outline"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+      "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+      "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+     },
+     "cartographer": {
+      "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+      "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+      "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+      "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+      "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+     },
+     "decorator": {
+      "drawing.svg": "1ab943b24b38db02cc0d7f18b1be4412f9cacc17",
+      "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+      "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+      "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+      "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+      "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "91ebda7fca7b57f9b92846c29de5a396baba8c32",
+      "drawing.svg": "eb317813b79d2c641394f8c102779c0e0b4ac775",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "ef1a25b1f05e8d91c796840ed0822e0604b1e826"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "F-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The trunk rings show through the crowns of the trees"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+      "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+      "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+     },
+     "cartographer": {
+      "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+      "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+      "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+      "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+      "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+     },
+     "decorator": {
+      "drawing.svg": "eb317813b79d2c641394f8c102779c0e0b4ac775",
+      "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+      "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+      "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+      "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+      "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

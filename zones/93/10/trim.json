@@ -1,0 +1,14 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "mine", "why": "the cavern and its tunnels under the rock ceiling",
+   "target": [{"source": "main"}],
+   "ops": [
+    {"op": "cut", "above": 2, "why": "the rock ceiling over the cavern and the tunnels, and the frames of the two hoists"},
+    {"op": "notfloor", "box": [226, 243, 245.9, 252.5], "h": [2.5, 9], "why": "folds high in the rock wall of the west cave and its tunnel; the floor there is at -0.7 to 0.5"},
+    {"op": "notfloor", "box": [230, 266, 256.5, 288], "h": [2.5, 9], "why": "folds high in the rock walls and beams of the southwest tunnels; the floor there is at -0.5 to 0.5"},
+    {"op": "notfloor", "box": [276, 266, 314, 288.5], "h": [2.5, 9], "why": "folds high in the rock walls and beams of the southeast tunnels; the floor there is at -0.5 to 0.5"},
+    {"op": "notfloor", "box": [282.5, 245.5, 288.5, 250], "h": [2.5, 9], "why": "folds high in the rock wall of the east tunnel; the floor there is at -0.5 to 0"},
+    {"op": "notfloor", "ids": ["0:3095", "0:3099"], "h": [1.2, 20], "why": "beams, drum and bucket of the two hoists; their decks at -1 stay floor"},
+    {"op": "notfloor", "names": ["yagura1", "koya_b"], "why": "top of the small wooden stand and roof of the open shed"},
+    {"op": "drop", "names": ["yagura1", "koya_b"], "why": "the small wooden stand and the open shed: the cavern floor runs on under them"},
+    {"op": "drop", "names": ["ti_tua_cr2", "ti_tua_br2"], "why": "pit props and planks along the tunnel walls, over the tunnel floor"}
+   ]}]}

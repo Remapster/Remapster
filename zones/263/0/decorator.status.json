@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d978c23e77354ae03bc51841403a710660920217",
+    "edges.geojson": "de3fed8f3d05c33879ae287c61676c4986e8fa6f",
+    "features.geojson": "c40e04f9f8afa74a228e04e3f1e234ac079221ad",
+    "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+    "trim.json": "20d96ede94d657ed3b41d6fe9817a74aa60a10ae",
+    "walkable.geojson": "2f732a3f99c0c0653714f8c599fbb3cd6278ec86"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cirdas-label-leader",
+   "text": "The tunnel to Cirdas Caverns ends inside the maze, and no land there is wide enough for the name. It stands east of the maze with a leader to the tunnel, in place of the arrow. The leader crosses the tunnel's dashed side and the two walls of one path: the fewest lines of any straight way out.",
+   "applies_to": {
+    "box": [
+     1190,
+     1010,
+     1630,
+     1060
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "great-tree-place",
+   "text": "The game map draws a great mushroom-shaped tree at about (617, 1150), over the west arena. In the data its trunk stands north-west of the arena, at about (572, 1085). It has the shape and size of the game map and the place of the data, so it covers no floor.",
+   "applies_to": {
+    "box": [
+     516,
+     976,
+     624,
+     1108
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arena-root-ring",
+   "text": "The paper-coloured band inside the west arena's wall is the ring of great roots people cannot walk on. It is open in the south-east, where the path comes in.",
+   "applies_to": {
+    "box": [
+     592,
+     1116,
+     656,
+     1179
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates-not-drawn",
+   "text": "The four root gates (doors _7b0 to _7b3) and the thickets across the paths are doors, and the map draws no door symbols, so nothing stands there.",
+   "applies_to": {
+    "box": [
+     928,
+     810,
+     1250,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d978c23e77354ae03bc51841403a710660920217",
+    "edges.geojson": "de3fed8f3d05c33879ae287c61676c4986e8fa6f",
+    "features.geojson": "c40e04f9f8afa74a228e04e3f1e234ac079221ad",
+    "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+    "trim.json": "20d96ede94d657ed3b41d6fe9817a74aa60a10ae",
+    "walkable.geojson": "2f732a3f99c0c0653714f8c599fbb3cd6278ec86"
+   },
+   "outputs": {
+    "decor.svg": "34790bc35efb4db99cfcd7cfc339a7c1af9ad80f",
+    "labels.json": "d2af5486e337931760eecca89c1bdb46969e895e"
+   }
+  }
+ ]
+}

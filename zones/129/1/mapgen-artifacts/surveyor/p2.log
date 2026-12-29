@@ -1,0 +1,11 @@
+trim: out/trim.json
+point | floors within 1 m.u.: h and status | top surface | cut here
+250 280 | visible -54.0 | h -54.00, 0:381 ri_rob_st2 | -51.0 (ops[0])
+248 283 | visible -54.0 to -27.3, empty -32.1 | h -54.00, 0:381 ri_rob_st2 | -51.0 (ops[0])
+279 233 | visible -54.0 to -53.2 | h -54.00, 0:400 ri_rob_coo1b | -50.6 (ops[0])
+283 232.5 | visible -54.0 to -26.0, empty -30.0 to -29.9 | h -29.79, 0:400 ri_rob_coo1b | -26.8 (ops[0])
+295 231 | visible -54.0 to -53.2 | h -54.00, 0:401 ri_rob_coo1b | -50.7 (ops[0])
+295.5 235 | visible -54.0 to -25.9 | h -29.79, 0:401 ri_rob_coo1b | -26.3 (ops[0])
+252 236 | visible -41.0 to -39.5 | h -41.00, 0:364 ri_rob_coi2 | -38.0 (ops[0])
+291 219.5 | visible -46.0 to -25.5, empty -29.8, hidden -45.3 | h -46.00, 0:365 ri_rob_coi2 | -42.9 (ops[0])
+every surface over each point: scratch/probe.txt

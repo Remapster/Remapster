@@ -1,0 +1,198 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (bridge 0.988, under 0.994; all floor 0.989); marked not floor, in none of these shares: 79.5 m.u.² of reached floor: bridge.ops[1] 53.7 (the outer top of the tunnel roofs, 4 to 6 yalm over the tunnel floor); bridge.ops[2] 5.5 (the outer top of the west tunnel's roof, 5 yalm over its floor); bridge.ops[3] 11.5 (the beams and tops of the three gates in the north wall); bridge.ops[4] 8.9 (the tops of two small watchtowers on legs, with no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+    "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+    "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bridge-over-hall",
+   "text": "The wooden bridge (12.4 yalm) crosses the hall from the west tunnel to the east tunnel, over floor at 0 yalm. The bridge trim shows it, the under trim shows the floor below. Only its thin posts stand on that floor: they are no walls.",
+   "applies_to": {
+    "box": [
+     232,
+     245,
+     264,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "walkway-under-middle-deck",
+   "text": "Under the middle deck (20.1 yalm) a walkway with timber portals joins the west and the east deck, at about 14 yalm. Its floor shows in the under trim only, from about x 245 to 250, y 260 to 262.5. The preview has no wall lines along its two sides: draw them from the picture, as walls under other floor, and leave both mouths open. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     244.5,
+     259,
+     251.5,
+     263.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "under-trim-edges",
+   "text": "In the under trim the middle deck, its top stairs and the tunnels are cut off part way: the stubs south of y 264, the piece of tunnel and landing at x 260 to 267, y 249 to 252, and the hole at x 245 to 249, y 257 to 260 are edges of the cut, not walls. Take these places from the bridge trim.",
+   "applies_to": {
+    "box": [
+     232,
+     249,
+     267,
+     270
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-part-on-map-17",
+   "text": "The game map draws the hall on to about y 225, beyond the line at y 234. That northern part is not in this map's data: it is map 93/17, behind the three gates _kl4, _kl5 and _kl6. The north wall with its three gates is the edge of this map.",
+   "applies_to": {
+    "box": [
+     233,
+     224,
+     263,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates-removed",
+   "text": "The three wooden gates in the north wall are cut off above the floor; their sills and winch boxes remain. They are doors _kl4, _kl5 and _kl6 and passages to 93/17: leave the wall open there.",
+   "applies_to": {
+    "box": [
+     236,
+     233,
+     259.5,
+     235.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rockfall-doors",
+   "text": "Three piles of rock fill the tunnel at the doors _2ly (192, 296), _2lz (240, 280) and _kl0 (288, 280). The bridge trim removes them, since a door is an opening. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     191,
+     278,
+     289,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "watchtowers",
+   "text": "Two small wooden watchtowers on legs are removed, on the west deck (239, 260) and in the west chamber (198.5, 281). People walk between their legs, no way up was seen, and the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     197,
+     258,
+     240,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sand-mounds",
+   "text": "Four mounds of earth, about 5 yalm high with steep sides, lie between the gates. The preview traces the one at x 240 to 246 nearly whole and the others in part. The one at x 250 to 256 is its mirror image and needs the same line. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     233,
+     234,
+     263,
+     246
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "data-cuts",
+   "text": "Straight ends of the floor at (216, 256), (200, 272) and (192, 296) are passages where the data is cut, not walls.",
+   "applies_to": {
+    "box": [
+     191,
+     255,
+     218,
+     298
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+    "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+    "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+   },
+   "outputs": {
+    "trim.json": "8ec1119a38fa6b0beebd9ac66062ed2c5d6f02cd"
+   }
+  }
+ ]
+}

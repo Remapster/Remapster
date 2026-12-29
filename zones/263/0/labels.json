@@ -1,0 +1,65 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1233,
+          1030
+        ]
+      },
+      "id": "exit.zone_line:z7b0",
+      "label": {
+        "align": "left",
+        "offset": [
+          124,
+          0
+        ],
+        "text": "Cirdas Caverns",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 270
+      },
+      "note": "exits.json: the exit label; there is no room for it inside the maze, so it stands east of it with a leader to the tunnel, in place of the arrow",
+      "style": "label.exit",
+      "type": "exit",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          688,
+          866
+        ]
+      },
+      "arrow": {
+        "angle": 270,
+        "gap": 0,
+        "length": 60
+      },
+      "id": "exit.zone_line:z7b2",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          -106
+        ],
+        "text": "Woh Gates",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 273
+      },
+      "note": "exits.json: the exit label; arrow and name moved to the open end of the tunnel, which leaves northward",
+      "style": "label.exit",
+      "type": "exit"
+    }
+  ],
+  "units": "px"
+}

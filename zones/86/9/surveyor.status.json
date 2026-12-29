@@ -1,0 +1,149 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.992; all floor 0.991); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+    "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+    "walkable.geojson": "6bef8719ba2fadc734057ab9ed8a398873010da2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-ne",
+   "text": "The dark oval on the ground at the east end of the north way is a shallow dip that the data flags as water: about 1 yalm lower than the floor beside it, and its ground shows no water surface. The game map draws plain floor here and the way runs on over it to the passage at (296, 224). The wall lines preview closes the way along the west and south side of the dip, at u 291 and v 232: those are no walls. Keep the way open from the hall to the passage.",
+   "applies_to": {
+    "box": [
+     290,
+     226,
+     296,
+     234
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pools-west",
+   "text": "Two more shallow dips flagged as water, at (229, 261) and (219, 266), in the narrow west way. The game map draws the way unbroken over both. The preview has a line across the way at the second one, about u 218 to 219, v 263 to 268: that is no wall.",
+   "applies_to": {
+    "box": [
+     215,
+     258,
+     234,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-green",
+   "text": "The hollow in the south-east corner of the low hall is where the game map has its green patch, centred near (279, 280) once lined up, and where its wall stops on both sides. The brief says plain ground for the water there: that is wrong. The ground is flagged as water and falls from about -11 to -15.5 yalm at the back; no water surface shows. The preview has no wall line round the hollow, only the ends at (279, 275) and (274, 278). The rock round it is in the picture.",
+   "applies_to": {
+    "box": [
+     272,
+     272,
+     282,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "burrows",
+   "text": "The narrow dark arms that stick out of the walls are small holes in the rock: two at (278, 214) and (278, 220), one each at (292, 225) and (296, 234), four at the west dips, and five on the low hall, at (264, 260), (265, 265), (263, 268), (281, 260) and (280, 268). Those seen in 3D sit in the wall, and at least two are above the floor. No passage in the brief leads through any of them; I did not look into each. The game map draws none of them. The walls should run past their mouths. The way at (284, 264) is not one of them: it is the passage to map 10 and stays.",
+   "applies_to": {
+    "box": [
+     213,
+     208,
+     298,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-frames",
+   "text": "The bands of rock across the ways are the low parts of door frames (mg2_t_ed2), cut open at the top. Eight stand at the passages, one at each, and two back to back at (232, 256), the door _2em inside this map. They are no walls: every one is an opening.",
+   "applies_to": {
+    "box": [
+     213,
+     208,
+     304,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "The trim removes only what is more than 3 yalms over the floor: the cave roof and the tops of walls and door frames. No shape the game map draws is removed. The game map closes each passage with a rounded end; the data has an open edge there.",
+   "applies_to": {
+    "box": [
+     213,
+     208,
+     304,
+     304
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+    "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+    "walkable.geojson": "6bef8719ba2fadc734057ab9ed8a398873010da2"
+   },
+   "outputs": {
+    "trim.json": "bd87ac091c98f703b7bd8733e723c895a83656e8"
+   }
+  }
+ ]
+}

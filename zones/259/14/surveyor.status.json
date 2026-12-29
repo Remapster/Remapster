@@ -1,0 +1,197 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (waterways 0.997; all floor 0.996); marked not floor, in none of these shares: 767 m.u.² of reached floor: waterways.ops[1] 746.1 (tops of the timber beams, struts and arches (kiarch), wall caps and barrel racks (sizai03), under the ceilings; the walked floor lies at 1 to 6 yalm); waterways.ops[2] 21 (top of the timber stacked against the east wall of the south hall (sizai01)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "100acbb02a4f720252c7058bbdc306677c2173d4",
+    "frame.json": "67c986af95cdde6b9c80d1bd143138a831057350",
+    "walkable.geojson": "470009f2bccf3acfda786333f23ac530ceddba75"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drawbridges-not-drawn",
+   "text": "Drawbridge at door _p7r: the data has its floor (5.8 yalm) but no model, so the picture shows the channel bed there and the wall lines close off both ends. It is walkway: draw the floor straight through, as the game map does, and take out the two cross lines.",
+   "applies_to": {
+    "box": [
+     271,
+     252,
+     277,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drawbridge-south-not-drawn",
+   "text": "Drawbridge at door _p7s: the same. The floor runs straight through from north to south; take out the two cross lines.",
+   "applies_to": {
+    "box": [
+     287,
+     268,
+     293,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-northwest",
+   "text": "Passage to 259/4 (door _77o). The round sluice gate stands here and the last piece of the walkway is a hinged deck the model shows tilted down, so the picture ends short and a wall line crosses the way. The data has flat floor at 5.8 yalm up to the gate: draw it whole and open. The two thin bars are the gate cut through; the game map draws it as one bar. The small square west of it is the far side of the gate, not floor of this map.",
+   "applies_to": {
+    "box": [
+     185,
+     180,
+     204,
+     202
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-north",
+   "text": "Passage to 259/13 (door _77q): the same gate and deck as at gate-northwest. The small square north of it is the far side of the gate, not floor.",
+   "applies_to": {
+    "box": [
+     247,
+     178,
+     269,
+     202
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-west",
+   "text": "Passage to 259/5 (door _77m): the same gate and deck as at gate-northwest. The small square west of it is the far side of the gate, not floor.",
+   "applies_to": {
+    "box": [
+     153,
+     276,
+     173,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "channel-bed",
+   "text": "The walkways are timber decks on posts (floor at 5.8 yalm, the south hall at 1). Round them lies the channel bed at -5 yalm, which nobody reaches. The game map tints it green; the data has no water there and the 3D view shows bare stone. So there are two sets of lines: the edge of the deck, and the outer stone wall. The game map draws both.",
+   "applies_to": {
+    "box": [
+     160,
+     180,
+     342,
+     336
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "beams",
+   "text": "All level 1 floor in the data (the pieces P9 to P15 and P25 of the brief, and the crumbs) is no floor: tops of ceiling beams, struts and arches, wall caps, barrel racks and a timber stack. It is marked notfloor. Draw no floor-L1 and no bars across the floor, although the brief says they cross it. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     160,
+     180,
+     342,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "missing-deck-edges",
+   "text": "Where barrels and crates stand along the edge, the wall lines leave the deck's edge out in places: both halls, and the chambers at (226, 255) and (194, 287). In the chamber at (258, 223) lines follow the front of the barrel racks instead; the floor goes on under them. Take the edge from the floor.",
+   "applies_to": {
+    "box": [
+     185,
+     214,
+     325,
+     320
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-off-map",
+   "text": "The brief lists a door _77w at px (712, 1724). There is no floor and no geometry of this map there: ignore it.",
+   "applies_to": {
+    "box": [
+     174,
+     427,
+     182,
+     435
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "100acbb02a4f720252c7058bbdc306677c2173d4",
+    "frame.json": "67c986af95cdde6b9c80d1bd143138a831057350",
+    "walkable.geojson": "470009f2bccf3acfda786333f23ac530ceddba75"
+   },
+   "outputs": {
+    "trim.json": "51d5fca6fb14084afd2616612d67f87d38085906"
+   }
+  }
+ ]
+}

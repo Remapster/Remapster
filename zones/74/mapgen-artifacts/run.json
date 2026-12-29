@@ -1,0 +1,28 @@
+{
+ "format": "remapster-run-record/1",
+ "map": "74",
+ "run": "2026-12-28T20:47:46",
+ "ended": "2026-12-28T21:25:07",
+ "outcome": "ended",
+ "end": null,
+ "mapgen": "5ccee386",
+ "launcher": "claude-p",
+ "sessions": [
+  {"role": "zone-reviewer", "round": 0, "part": 1, "why": null, "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-28T21:15:08", "s": 244.1, "api_s": 177.1, "turns": 64, "tokens": {"input": 38, "cache_write": 205592, "cache_read": 1683378, "output": 21429, "thinking": 6094}, "cost_usd": 2.4101, "refused": false, "crashed": []},
+  {"role": "zone-reviewer", "round": 1, "part": 1, "why": null, "new_session": false, "model": "claude-opus-5-6", "start": "2026-12-28T21:22:59", "s": 42.2, "api_s": 37.8, "turns": 10, "tokens": {"input": 14, "cache_write": 40225, "cache_read": 1142685, "output": 4303, "thinking": 431}, "cost_usd": 0.6365, "refused": false, "crashed": []}
+ ],
+ "steps": [
+  {"step": "lock wait", "start": "2026-12-28T20:47:46", "s": 52.1},
+  {"step": "agent-in", "role": "zone-reviewer", "start": "2026-12-28T21:14:50", "s": 1.1},
+  {"step": "agent wait", "role": "zone-reviewer", "start": "2026-12-28T21:14:51", "s": 16.0},
+  {"step": "agent-in", "role": "zone-reviewer", "start": "2026-12-28T21:22:59", "s": 0.8},
+  {"step": "debrief", "start": "2026-12-28T21:23:42", "s": 85.1, "ok": true, "cost_usd": 0.078736, "sessions": 1, "from_reports": 0, "part": 1}
+ ],
+ "rounds": [
+  {"loop": 1, "round": 0, "maps_sent_back": ["74/1", "74/2", "74/3", "74/4", "74/5", "74/6", "74/7"]},
+  {"loop": 1, "round": 1, "maps_sent_back": []}
+ ],
+ "files": {
+  "zone-reviewer": {"run": "2026-12-28T20:47:46", "files": {"m.py": 357, "m2.py": 743, "fix.py": 854, "cells.py": 1098, "q.py": 1534, "w1.py": 4647, "w.py": 11371, "m7.json": 430, "m5ne.json": 432, "m3pillar.json": 434, "m4post.json": 434, "m6.json": 434, "m2cross.json": 435, "m2tele.json": 435, "m5small.json": 435, "m2drop.json": 436, "m6north.json": 436, "m4plain.json": 437, "m1oct.json": 438, "m1ring.json": 438, "m1tele.json": 438, "m3_832_1024.json": 438, "m3_960_1088.json": 438, "m5centre.json": 438, "m3_768_1088.json": 439, "m3_960_1152.json": 439, "m3_1088_1152.json": 440, "m5_1024_960.json": 440, "m3_1088_1024.json": 441, "m3_1152_1088.json": 441, "m4_960_1024.json": 441, "m1_768_896.json": 442, "m7hall.json": 442, "m7hallwest.json": 442, "m2hall.json": 443, "m1_1152_896.json": 444, "m1_768_1280.json": 445, "m1_1152_1024.json": 446, "m5_1024_1088.json": 446, "m1_1024_1280.json": 447, "m1_1152_1280.json": 447, "m4pillar.json": 447, "m3tele.json": 468}, "left_out": {}, "left_out_n": 0}
+ }
+}

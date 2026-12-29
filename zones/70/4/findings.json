@@ -1,0 +1,185 @@
+{
+ "format": "remapster-findings/2",
+ "map": "70/4",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:43Z",
+   "reviewed": {
+    "decor.svg": "49482aa62b5c750332f8155efcfe35085f9cdfa1",
+    "drawing.svg": "a92b419193217190b5aae8c73c023140321a846f",
+    "labels.json": "658606b5059beacb82c73da54d2f85ca9b0eed06",
+    "map.svg": "7c4366b018491063bac3a3626d80b37d6ae6d1d4"
+   },
+   "coverage": {
+    "H-7": "the way past the north door fades out and the arrow starts at its end, pointing north to the name as on the game map; the exit has no link, see the finding for data",
+    "H-8": "hall, both alcoves and the counter's front match the data and the game map; the north door is open. The strip behind the counter is cut off, which is meant (counter-line). The corners at 1088,1005 and 1088,1018 are square in close crops at zoom 2, 4, 8 and 16; the nubs of corridor-wall-ends come from the picture's scaling",
+    "I-8": "the corridor is open to the hall and to the east room and matches the game map; leaving out the narrow door frames is right (W-07). The corners at 1110,1040 and 1123,1040 are square at zoom 16",
+    "I-9": "the south end of the east room is closed and square, with the shallow recess on its west side as on the game map; clean"
+   },
+   "summary": "The map shows the hall, the corridor and the east room as the data and the game map have them, on one level. Both doorways and the north door are open, and the name Windurst Woods stands with its arrow above the door. The drawing needs no change; only the exit's entry and link are missing from the data."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:14Z",
+   "reviewed": {
+    "decor.svg": "367dcface7f05cc30fa65cebd5c5004306223d84",
+    "drawing.svg": "0acd0e1c3db0de3afd8e777325b53787c6ebc0bf",
+    "labels.json": "658606b5059beacb82c73da54d2f85ca9b0eed06",
+    "map.svg": "12075a7cbdcd73ce7708f26513917b737110682e"
+   },
+   "coverage": {
+    "H-7": "unchanged: the way past the north door fades out and the arrow starts at its end; the link is still missing (F001)",
+    "H-8": "wall-1 is gone and the counter stands in its place, on the raised band of the height map; it meets the south and east walls and the walls round it are whole",
+    "I-8": "with wall-1 gone the corridor's wall still meets the hall's east wall at 1088,1018 without a gap; both doorways are open",
+    "I-9": "unchanged: the south end of the east room is closed, with the shallow recess on its west side as on the game map"
+   },
+   "summary": "The map shows the hall, the corridor and the east room as the data and the game map have them, on one level, with every way open. The reception counter is now a narrow band in the paper colour with thin brown lines, and no longer reads as a walled-off room. Only the exit's entry and link are still missing from the data."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-7/c4",
+   "box": [
+    1024,
+    928,
+    1050,
+    976
+   ],
+   "ids": [
+    "exit.windurst-woods"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The exit to Windurst Woods is not in the data and has no link",
+   "text": "exits.json and the brief list no exit, but the game map prints Windurst Woods with an arrow to the north above the north alcove, and the surveyor found a double door there at about 1037,966. The decorator added the label exit.windurst-woods by hand, without a link, as no file here gives the zone it leads to. The drawing itself is right. Somebody with the zone data should confirm the exit, list it in exits.json and give the label its link.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "exits.json still lists no exit and exit.windurst-woods has no link; it needs somebody with the zone data"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-1 is out. The floor, wall-t0d06f and wall-t26522 are as they were. The handoff counter-line now gives the decorator the line of the counter's front.",
+     "changed": [
+      "wall-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 is out; the floor runs on under the counter, and wall-t0d06f and wall-t26522 are as they were and still join at 1088,1018"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1014,
+    1014,
+    1088,
+    1030
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The counter is drawn as a wall",
+   "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here wall-1 is a built wall of 3 px instead, in one line with the corridor's wall, so the floor behind the counter looks like a walled-off room with no door. A counter gets no wall line (W-05). Take wall-1 out and leave the floor, the hall's wall wall-t0d06f and the corridor's wall wall-t26522 as they are; the decorator draws the counter in its place (own finding).",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The counter is drawn: a band 4 px deep in the paper colour, with its front on the line you gave and its back line on the south side, both rm-s-decoration. It lies on the dark band in the texture. Both lines end at the hall's south and east walls; the fill stops 2 px short of the wall lines so that it does not lie on them. 70/5 is not in my sandbox, so I followed your description and could not compare the two.",
+     "changed": [
+      "counter-fill",
+      "counter-front",
+      "counter-back"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the counter is drawn as asked: paper fill between two rm-s-decoration lines, 4 px deep, its front on the given points and the band on the south side, as in the height map and the texture; both lines end at the walls. The other maps of the zone are not in this sandbox, so the match with 70/5 is not checked"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1014,
+    1014,
+    1088,
+    1030
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The counter is missing from the decor",
+   "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here the decor has none, and the cartographer's wall-1 stands in its place (own finding: it goes). Draw the counter as on 70/5: paper fill, front and back line in rm-s-decoration, about 4 px deep. Its front runs where wall-1 is now: (1014,1030), (1014,1018), (1018,1014), (1056,1014), (1060,1018), (1088,1018); the band lies on the inner, south side of it, as the dark band in the texture. End it at the walls.",
+   "status": "fixed"
+  }
+ ]
+}

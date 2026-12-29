@@ -1,0 +1,196 @@
+{
+ "format": "remapster-findings/2",
+ "map": "271",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:55Z",
+   "reviewed": {
+    "271/1": "7ae32f7764617a8aabd3fecc99a56c1fc4c6d4c6",
+    "271/10": "8cbcf7b6b14d1ef084e50af589c93e9010a98b69",
+    "271/11": "6273bf1451d09e111fe1e98e15f6d9406ccbd873",
+    "271/12": "f9d3b67bbcb85614ccb9cae4dca5553d31caf135",
+    "271/13": "471d704361c6eb4e170081fac20fc973c729a3c4",
+    "271/14": "3ed1f65edbb89630f4f38372d4b66b7f8ac85678",
+    "271/15": "43b5f5d2f50b48a364db25db10f7046f9d609aa8",
+    "271/16": "00bfa427c30ae8b3ec66904ee70d9e998145f6df",
+    "271/17": "7bc12441369da867ead898068842f7d8f1b65d5a",
+    "271/18": "d7a6e89bedceaea8be7fe3c1b3876d5e4fed0158",
+    "271/2": "75b96dbd70d6100fa265345cdb92c7ebcf1cdb51",
+    "271/3": "129e73d407dcdbe3b22f96f361db8201af0e8311",
+    "271/4": "b930e8022eb89f1e2e7f118e1bd8a306b576ce0e",
+    "271/5": "246f194ab8b55143fe923e981af01c000fdda9d0",
+    "271/6": "04cc0fb6329d3e512553a807ec5dd34037a576db",
+    "271/7": "c92ce3d061c4b9bdd70e143ad4ffa8088db7b304",
+    "271/8": "0567b48d4b0b31322ff70734fa4d7e2d36146e50",
+    "271/9": "dd7998f9057cc40794a8b478a65f9185bec1820e"
+   },
+   "summary": "The 18 maps fit together. Every passage in passages.json between two maps is open on both, at the same place and width, and the passages to floor without a map are open too. Walls, floor tone and level of detail look as if one hand drew them. One 10 yalm drop on map 7 has no red arrow, though the same drop has one twice on map 12; a low lip has a line on map 9 only.",
+   "taken": 1,
+   "sent": {
+    "271/7": 2,
+    "271/9": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T05:29Z",
+   "reviewed": {
+    "271/1": "7ae32f7764617a8aabd3fecc99a56c1fc4c6d4c6",
+    "271/10": "8cbcf7b6b14d1ef084e50af589c93e9010a98b69",
+    "271/11": "6273bf1451d09e111fe1e98e15f6d9406ccbd873",
+    "271/12": "f9d3b67bbcb85614ccb9cae4dca5553d31caf135",
+    "271/13": "471d704361c6eb4e170081fac20fc973c729a3c4",
+    "271/14": "3ed1f65edbb89630f4f38372d4b66b7f8ac85678",
+    "271/15": "43b5f5d2f50b48a364db25db10f7046f9d609aa8",
+    "271/16": "00bfa427c30ae8b3ec66904ee70d9e998145f6df",
+    "271/17": "7bc12441369da867ead898068842f7d8f1b65d5a",
+    "271/18": "d7a6e89bedceaea8be7fe3c1b3876d5e4fed0158",
+    "271/2": "75b96dbd70d6100fa265345cdb92c7ebcf1cdb51",
+    "271/3": "129e73d407dcdbe3b22f96f361db8201af0e8311",
+    "271/4": "b930e8022eb89f1e2e7f118e1bd8a306b576ce0e",
+    "271/5": "246f194ab8b55143fe923e981af01c000fdda9d0",
+    "271/6": "04cc0fb6329d3e512553a807ec5dd34037a576db",
+    "271/7": "88aa87cd087d15ab37062f070b6e29c2174e0287",
+    "271/8": "0567b48d4b0b31322ff70734fa4d7e2d36146e50",
+    "271/9": "f44e50d22552cecee02eb6d45187b6ccf85cbc76"
+   },
+   "summary": "Both changes on maps 7 and 9 are right, and their passages to the other maps are as they were. The 18 maps fit together. One blemish is left: the red arrows on map 12 are smaller than the one on map 7, at the same kind of drop.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "271/7",
+   "role": "decorator",
+   "cell": "H-9",
+   "box": [
+    1015,
+    1066,
+    1097,
+    1110
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The drop at ledge-1 has no red arrow, the same drops on map 12 have one",
+   "text": "ledge-1 crosses the whole way that leads to the passage to map 12. East of it the floor is at about -10 yalm, west of it at about -20: people can drop down to the west, not walk up to the east. Without an arrow the line reads as a wall that closes the way between map 7 and map 12. Map 12 has the same 10 yalm drop twice, with the same rope hanging from the edge, and shows a red arrow at both (drop.west-pocket and drop.south). Right is the same here (E-09, Z-01): the stencil rm-one-way across ledge-1 at about 1056,1088, in the size map 12 uses, tail on the east side, head pointing west, clear of the walls.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "drop.ledge-1 crosses ledge-1 from the upper floor in the east to the lower floor in the west, clear of both walls. The line now reads as a drop, as on map 12. The full size follows L-06; my text pointed to the small size of map 12, which was wrong, and map 12 has its own finding now."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "271/9",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1028,
+    996,
+    1046,
+    1030
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "A low lip has a line here, the same lip on maps 13 and 17 has none",
+   "text": "This short line stands free in the cave, on a lip of about 1 yalm beside the wall that runs out at both ends. The same piece of cave is on map 13 (near 842,1030) and map 17 (near 844,1160), with the same lip in the height map, and neither draws it. The game map shows no line here either. Right is one way on all three (Z-01): leave out this one line on map 9 and keep the cave wall west of it as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The free line is gone, the cave wall west of it is as it was, and the lip looks as on maps 13 and 17."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "271/12",
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    840,
+    1005,
+    980,
+    1130
+   ],
+   "ids": [
+    "drop.west-pocket",
+    "drop.south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The two red arrows are the small size, the one on map 7 has the full size",
+   "text": "drop.west-pocket and drop.south are 72.8 x 26 px, drop.ledge-1 on map 7 is 112 x 40 px, at the same 10 yalm drop in a way of about the same width. The small arrow is only for a way narrower than its head (L-06). The full head is about 21 px wide and both ways here are over 30 px, so the full size is right, as on map 7 (Z-01). Keep the anchors at 892,1024 and 957,1087 and the turns. If the head of a full one comes too close to the end of the west pocket or to the bend in the south, keep that one small and say so. Also in: G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "271/1",
+  "271/2",
+  "271/3",
+  "271/4",
+  "271/5",
+  "271/6",
+  "271/7",
+  "271/8",
+  "271/9",
+  "271/10",
+  "271/11",
+  "271/12",
+  "271/13",
+  "271/14",
+  "271/15",
+  "271/16",
+  "271/17",
+  "271/18"
+ ]
+}

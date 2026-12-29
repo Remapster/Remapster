@@ -1,0 +1,407 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "24bdd56ad2dd132c413a434930861fe132bd0f0e",
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ac628395d2395b2d0b9963a60f55903ab129cc41",
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "applies_to": {
+    "box": [
+     1060,
+     748,
+     1336,
+     1244
+    ]
+   },
+   "id": "river-course-drawn",
+   "text": "Remark river-course: where nobody can walk, both shores follow the game map, not the data, so they lie up to about 10 px off the texture. The shores of the North Landing, its headland and its dock stay on the data. The river water needs the new shores as its edge.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1134,
+     894,
+     1302,
+     1158
+    ]
+   },
+   "id": "east-bank-left-out",
+   "text": "Remark river-course: the east bank, real ground in the data that nobody can reach, is left out on purpose. Only the river's shore is drawn there, dark, with bare paper behind it. This replaces the light bank of the last run, and what F001 asked for on that side.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     904,
+     934,
+     950,
+     985
+    ]
+   },
+   "id": "rock-tunnel",
+   "text": "The covered way from the San d'Oria valley to the North Landing. The game map leaves it out and shows the two parts apart; people walk through it. Paper colour with dashed sides, open at both mouths (E-08).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     884,
+     846,
+     908,
+     884
+    ]
+   },
+   "id": "sandoria-gate",
+   "text": "The gatehouse to Northern San d'Oria stands across the north end of the valley. Its passage is under the hill, so its sides are dashed. The game map closes the valley there and has only the arrow.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1024,
+     1030,
+     1044,
+     1050
+    ]
+   },
+   "id": "dock",
+   "text": "The wooden dock of the North Landing, laid floor. Its true width is about 5 px; it is drawn about 1 px wider so that floor shows between its two lines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1028,
+     1008,
+     1067,
+     1046
+    ]
+   },
+   "id": "ferry",
+   "text": "The door _02u lies in the box of the ferry that ties up at this dock, not in a wall, so the end of the dock stays closed. No picture shows the ferry; no floor is drawn for it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1040,
+     1060,
+     1126,
+     1080
+    ]
+   },
+   "id": "narrow-shelf",
+   "text": "A shelf 5 px wide runs between river and cliff to the small headland and is walkable in the data. It is drawn 1 to 2 px wider so that it reads as a way. The game map does not show it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1096,
+     748,
+     1336,
+     1244
+    ]
+   },
+   "id": "river-ends",
+   "text": "The river runs on past both ends of the map, and its shores end open. North: at y 752 in the west and y 762 in the east, where the game map ends them. The narrowing that the data has north of there is left out. South: both shores run on to y 1240, the west one at x 1264, the east one at x 1329. Water should fade at both ends, with no line across, and in the south reach y 1240.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "west-bank-left-out",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1132,
+     1088,
+     1268,
+     1244
+    ]
+   },
+   "text": "Remark west-bank-strip: the low west bank, real ground in the data that nobody can reach, is left out on purpose, as on the east side. That includes its strip past y 1184. Only the river's shore is drawn, dark, as one line (wall-tbeb37), with bare paper behind it. This replaces the light bank of the last run and what F001 asked for here. The ways to 2/1 in the brief at y 1184 are this bank and the cliff over it, so no floor is drawn at them. No floor covers the water west of this line any more: the river water must end at it. Past y 1184 there is no measured data here: the shore turns east and then south as on the game map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "join-with-2-1",
+   "applies_to": {
+    "box": [
+     1190,
+     1180,
+     1336,
+     1244
+    ]
+   },
+   "text": "Remarks river-course and west-bank-strip: 2/1 was not in this folder. The last run's handoff said that the west bank is light on 2/1 too. If 2/1 still draws it as light land, the two maps no longer match at the join, and that is to be settled on 2/1.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1116,
+     1180,
+     1137,
+     1188
+    ]
+   },
+   "id": "south-cliffs",
+   "meant": true,
+   "text": "The other ways to 2/1 in the brief here are cliff tops at 13 to 43 yalms, no ways. No floor is drawn.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1204,
+     1180,
+     1326,
+     1188
+    ]
+   },
+   "id": "river-bed-south",
+   "meant": true,
+   "text": "The way to 2/1 listed here is the river bed, 12.8 yalms under water, no floor.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1332,
+     1180,
+     1350,
+     1188
+    ]
+   },
+   "id": "south-east-cliff",
+   "meant": true,
+   "text": "The way to 2/1 listed here is a cliff top at 41.6 yalms, no way. No floor is drawn.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1008,
+     1024,
+     1026,
+     1040
+    ]
+   },
+   "id": "logs",
+   "text": "Four logs float in the water beside the dock, with short rows of posts. Not drawn here.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   },
+   "outputs": {
+    "drawing.svg": "44a2a2f3471731e90e86f675ffbbe912043f18e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   },
+   "outputs": {
+    "drawing.svg": "a4f8d77532c2b46003eb775404c41b379c2feacb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "24bdd56ad2dd132c413a434930861fe132bd0f0e",
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   },
+   "outputs": {
+    "drawing.svg": "23b08831fd3ec6c79d66ce5871c9d1b74374059e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ac628395d2395b2d0b9963a60f55903ab129cc41",
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   },
+   "outputs": {
+    "drawing.svg": "74214ab9ab5ec41bf9f2ae0527f9c8e519e8ea20"
+   }
+  }
+ ]
+}

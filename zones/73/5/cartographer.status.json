@@ -1,0 +1,209 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4cbd63e2bb07186e715a9120457e3f6937d3e85b",
+    "features.geojson": "9cd5ef4e1cd5a8eef47b5b36620f28808d84bf3a",
+    "frame.json": "32a980d03fc018d403c84b6d9a9e1b55266aea7c",
+    "trim.json": "e0aa24b13d12f24be9c9bb900d17efd6eacffee0",
+    "walkable.geojson": "9459adecaf32816040218fe7fd8c70e3725887f3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The map has no exit and no passage in the data: the outer wall is closed all the way round, and what reach calls an island is the whole map.",
+   "applies_to": {
+    "box": [
+     832,
+     800,
+     1216,
+     1248
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-wall-doorways",
+   "text": "Each small doorway is a short neck, about 5 px long, between two walls. It is drawn as one wall line with a gap of about 7 px, so the corridors run 5 to 6 px further than in the texture map, up to the hall's wall. The game map draws these doorways as wide as the corridor; the narrow gap is the true width (R-06).",
+   "applies_to": {
+    "box": [
+     884,
+     803,
+     1164,
+     1245
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doors-beside-line",
+   "text": "Doors _21d (992, 1024) and _21e (1056, 1024) stand in the middle of their necks. The wall line with the opening is 3 px beside them, on the central hall's side (x 995 and x 1053), so svgq doors says 'no line'. Both ways are open.",
+   "applies_to": {
+    "box": [
+     986,
+     1012,
+     1062,
+     1036
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "centre-walls-closed",
+   "text": "The central hall is closed to the north and south: two walls with a strip of paper between them, as on the game map. The walkable floor in the data runs through there; in 3D the sunken hall's south wall and the raised hall's north wall are solid.",
+   "applies_to": {
+    "box": [
+     995,
+     985,
+     1053,
+     1063
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blind-doors-closed",
+   "text": "Plain wall at the four closed doors with nothing behind them, at (1120, 896), (928, 1152), (1056, 960) and (992, 1088), as on the game map.",
+   "applies_to": {
+    "box": [
+     924,
+     892,
+     1124,
+     1156
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "columns-left-out",
+   "text": "The columns in the halls, the round bases and the low platforms in the great halls have no line: each is small or low, and the game map draws none. This includes the two traced loops at (960, 896) and (1088, 1152).",
+   "applies_to": {
+    "box": [
+     835,
+     803,
+     1213,
+     1245
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-north",
+   "text": "Stairs: the middle of this corridor is steps, going down from 0 to -4 towards the south, treads across the way (east to west). In the texture map they run from about y 885 to y 907; the ends are level.",
+   "applies_to": {
+    "box": [
+     1012,
+     885,
+     1036,
+     907
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-south",
+   "text": "Stairs: the middle of this corridor is steps, going down from +4 to 0 towards the south, treads across the way (east to west). In the texture map they run from about y 1141 to y 1163; the ends are level.",
+   "applies_to": {
+    "box": [
+     1012,
+     1141,
+     1036,
+     1163
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporters",
+   "text": "Low platforms with a blue-green round plate at (1024, 1024), (1088, 896) and (960, 1152). They are not water. The floor runs on under them; the game map draws none.",
+   "applies_to": {
+    "box": [
+     952,
+     888,
+     1096,
+     1160
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4cbd63e2bb07186e715a9120457e3f6937d3e85b",
+    "features.geojson": "9cd5ef4e1cd5a8eef47b5b36620f28808d84bf3a",
+    "frame.json": "32a980d03fc018d403c84b6d9a9e1b55266aea7c",
+    "trim.json": "e0aa24b13d12f24be9c9bb900d17efd6eacffee0",
+    "walkable.geojson": "9459adecaf32816040218fe7fd8c70e3725887f3"
+   },
+   "outputs": {
+    "drawing.svg": "c01ebf8b3f19bf431094b63e2463d6f7875157bb"
+   }
+  }
+ ]
+}

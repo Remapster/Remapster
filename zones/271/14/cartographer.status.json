@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "57de20c12b128eb79e5a39c40a314afd5565fa5d",
+    "features.geojson": "590b5fdf63629c915ea3aef617095edc83f57731",
+    "frame.json": "1ea38657bf23bb4347feebcc922945f3cf48e4fe",
+    "trim.json": "e27a769902c9a71c3d6741af52559af7b59c0be1",
+    "walkable.geojson": "27af128d831719dfc91b4f721861f70560084564"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "game-map-offset",
+   "text": "The game map lies up to about 10 px off the data, by a different amount from place to place. The drawing follows the data; do not shift it to the game map.",
+   "applies_to": {
+    "box": [
+     888,
+     808,
+     1200,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-doors-open",
+   "text": "The rock doors at _pib and at the passage to 271/10 are left out on purpose: the tunnels are open there, as on the game map.",
+   "applies_to": {
+    "box": [
+     920,
+     808,
+     1000,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-beyond",
+   "text": "Past both passages the way bends north, as the tunnels of maps 10 and 15 do; the game map draws both straight. Both are marked data-covered=no, so that their sides are solid as on the game map: compose had dashed the west one only.",
+   "applies_to": {
+    "box": [
+     908,
+     808,
+     1130,
+     1036
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-storey-no-upper",
+   "text": "The upper-level pieces in the brief (P95, P96, P85, P55) are tops of roots and rock shelves in the walls. They have no floor-L1 and no line.",
+   "applies_to": {
+    "box": [
+     888,
+     808,
+     1200,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillar",
+   "text": "The closed line in the south chamber is solid rock that people walk round, no hole or pit.",
+   "applies_to": {
+    "box": [
+     1106,
+     1140,
+     1178,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "57de20c12b128eb79e5a39c40a314afd5565fa5d",
+    "features.geojson": "590b5fdf63629c915ea3aef617095edc83f57731",
+    "frame.json": "1ea38657bf23bb4347feebcc922945f3cf48e4fe",
+    "trim.json": "e27a769902c9a71c3d6741af52559af7b59c0be1",
+    "walkable.geojson": "27af128d831719dfc91b4f721861f70560084564"
+   },
+   "outputs": {
+    "drawing.svg": "1182a413118a5c083921134be84a94aad806668f"
+   }
+  }
+ ]
+}

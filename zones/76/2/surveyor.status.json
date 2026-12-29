@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.996; all floor 0.994); marked not floor, in none of these shares: 759.2 m.u.² of reached floor: halls.ops[1] 759.2 (tops of wall mouldings, ceiling edges and column capitals; the highest floor people walk on is at 4 yalms (centre halls), and nothing leads up from it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "42fbf35da03b0f8820c9fbffb8e0de30096230c1",
+    "frame.json": "26d3b745ab543491e581594317ca03bb103f5c36",
+    "walkable.geojson": "29dd68bcf156e3fdaadcc0d796adc4a429bb2692"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The map has one floor people walk on. Nearly all level 1 and 2 pieces in the brief, including those marked as crossing the floor, are tops of wall mouldings, ceiling edges and column capitals. They are no bridges: draw no floor-L1 bars and no walls-hidden for them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "apse-drop",
+   "text": "In each south hall the round south end lies at -8.5 yalms, 4.5 under the hall (-4). A half-round balcony at hall height, with a low rim, juts into it. I found no stairs between the two. The game map draws the whole as one area without a line; the drop itself is real. I did not find out how people get down, or whether they can.",
+   "applies_to": {
+    "box": [
+     208,
+     332,
+     240,
+     351
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "apse-drop-east",
+   "text": "The same drop and balcony as in apse-drop, in the east hall.",
+   "applies_to": {
+    "box": [
+     272,
+     332,
+     304,
+     351
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "outside-terrace",
+   "text": "The floor ends at the curved row of pillars, as on the game map. The paved ledge outside the pillars, the dark rock strips and the purple rings and discs further south (to v 396) are the view outside and carry no walkable floor. They still show in the picture and give stray wall lines.",
+   "applies_to": {
+    "box": [
+     194,
+     341,
+     318,
+     397
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter-rooms",
+   "text": "The round blue plates in five square rooms, at (240,192), (272,192), (256,224), (224,288) and (288,288), are raised platforms 0.5 to 1 yalm high with floor on top. The brief has a teleporter marker or map_to_a in each of these rooms. The red dots round four of them in the cover are thin posts.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "centre-columns",
+   "text": "The small closed loops at the centres of the four large halls, in the rooms at (208,272) and (304,272), and beside the south balconies at (217,338), (231,338), (281,338) and (295,338) are columns in the data (meshes ar_lrm_pol02_h and ar_srm_pol02_h), about 3.5 yalms wide. The 3D view shows no column at (224,224), the one I looked at, and the game map draws none at any of these spots. They may be there only at times; I could not tell. I would leave them out. The four rounded triangles in each large hall are low plinths carrying real columns, cut off 3 yalms over the floor.",
+   "applies_to": {
+    "box": [
+     200,
+     208,
+     312,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "42fbf35da03b0f8820c9fbffb8e0de30096230c1",
+    "frame.json": "26d3b745ab543491e581594317ca03bb103f5c36",
+    "walkable.geojson": "29dd68bcf156e3fdaadcc0d796adc4a429bb2692"
+   },
+   "outputs": {
+    "trim.json": "92061efd57637078f5749e78842893466a586455"
+   }
+  }
+ ]
+}

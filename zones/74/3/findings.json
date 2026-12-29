@@ -1,0 +1,407 @@
+{
+ "format": "remapster-findings/2",
+ "map": "74/3",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:10Z",
+   "reviewed": {
+    "decor.svg": "867a72fc4e3ff5908c4dd4599f6a1ab1be766cc9",
+    "drawing.svg": "d15ffe50961f7e38ca9c6986b44b56dcba753142",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9409e48e46c098c0d57a827e326bde2f7a7199c9"
+   },
+   "coverage": {
+    "G-7": "North hall, west half: outline closed, corners join, mouth to the corridor as wide as the corridor. The drops listed here are pillar feet and need no line.",
+    "H-7": "North hall, east half: outline and the mouth at x 1012 to 1036 fit the data and the game map. Listed drops are pillar feet.",
+    "G-8": "Door _22a leaves about 7 px clear for a door of 6.4; the check only finds no room line, and no room is meant. Joint to the north chamber open; walls join. The stair corridor turns off the north west chamber as in the data.",
+    "H-8": "North chamber closed to the east and south as on the game map; the corridor to the north east chamber is open at both doorways. The east flight lies where the height rises from 0 to 4.",
+    "F-8": "North west and west chambers with the corridor between them: two doorways open, walls join, as in the data. The pillar foot in the west chamber is rightly left out.",
+    "F-9": "West chamber and lower corridor joined to the south west chamber by open doorways; outline as on the game map.",
+    "G-9": "The west flight lies where the height falls from 4 to 0; south west corridor open at both doorways; south chamber closed to the west, as on the game map.",
+    "I-8": "North east and east chambers with the corridor between them: doorways open, walls join. The pillar foot in the east chamber is rightly left out.",
+    "H-9": "Door _229 leaves about 7 px clear for a door of 6.4; the check only finds no room line, and no room is meant. South chamber open to the east only, as in the data.",
+    "I-9": "East lower corridor and the way from the stair corridor into the south east chamber are open; outline as on the game map.",
+    "G-10": "South hall, west half: outline closed, mouth to the corridor open. Listed drops are pillar feet and need no line.",
+    "H-10": "South hall, east half: outline and the mouth at x 1012 to 1036 fit the data and the game map. Listed drops are pillar feet."
+   },
+   "summary": "A clean, faithful map: two halls, nine chambers and their corridors stand where the data has them, every doorway is open, and the shape is that of the game map. The two flights to the low middle chamber are drawn. I found no fault."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:22Z",
+   "reviewed": {
+    "decor.svg": "9438a58f17eb7b04895829667de6bb9b9f87d374",
+    "drawing.svg": "839542e683eeb9fe762e89c0d92c4516283dbd5b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fe3585eda0ac37ccce24bb472334b6b81601a6b8"
+   },
+   "coverage": {
+    "G-7": "North hall, west half: columns 1 and 2 stand on the round feet in the heights and the texture; outline closed, corridor mouth open. Listed drops are pillar feet and need no line.",
+    "H-7": "North hall, east half: columns 3 and 4 in place, outline closed, corridor mouth open. Listed drops are pillar feet.",
+    "F-8": "Necks at (800, 1024), (832, 1056) and (768, 1056) open and joined at every corner; the plain column stands on the pillar in the middle of the west chamber.",
+    "G-8": "Necks at (896, 992) with door _22a, at (864, 1088), (928, 1024) and (928, 1088) are open; the platform of the north chamber has its four posts on the pedestals of the heights.",
+    "F-9": "Necks at (768, 1120) and (800, 1152) open; walls join and floor ends at the necks without a gap.",
+    "G-9": "Necks at (864, 1152) and (896, 1184) open; wide column in the south west chamber in place; the west flight is 14 px wide and clear of the walls.",
+    "H-8": "Necks at (1024, 992), (1056, 1024), (992, 1088) and (1056, 1088) open; platforms of the north and middle chambers in place, the middle one rightly without posts.",
+    "I-8": "Necks at (1120, 1024) and (1152, 1056) open; wide column in the north east chamber and plain column in the east chamber in place.",
+    "H-9": "Necks at (992, 1152), (1088, 1120) and (1024, 1184) with door _229 open; the south platform has its four posts; the east flight is 14 px wide and clear of the walls.",
+    "I-9": "Necks at (1152, 1120) and (1120, 1152) open; walls join, floor ends at the necks without a gap.",
+    "G-10": "South hall, west half: columns 1 and 2 on the round feet of the data; outline closed, corridor mouth open. Listed drops are pillar feet.",
+    "H-10": "South hall, east half: columns 3 and 4 in place; outline closed, corridor mouth open. Listed drops are pillar feet."
+   },
+   "summary": "Halls, chambers and corridors now stand apart and are joined by short, narrow necks as in the data. The three platforms and the twelve columns are drawn where the heights and the texture have them. All four open findings are fixed, and I found no new fault."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three platforms are drawn as described: a 20 px square with a circle of r 5, and four dots of r 3 at the corners, 8 px out from the middle each way, on the north and the south one. The middle one has no dots.",
+     "changed": [
+      "north-chamber.platform",
+      "north-chamber.disc",
+      "north-chamber.pillar-1",
+      "north-chamber.pillar-2",
+      "north-chamber.pillar-3",
+      "north-chamber.pillar-4",
+      "middle-chamber.platform",
+      "middle-chamber.disc",
+      "south-chamber.platform",
+      "south-chamber.disc",
+      "south-chamber.pillar-1",
+      "south-chamber.pillar-2",
+      "south-chamber.pillar-3",
+      "south-chamber.pillar-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Platforms with their disc stand at (960, 1024), (960, 1088) and (960, 1152); the north and the south one have four posts on the pedestals of the height map, the middle one has none."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    950,
+    1014,
+    970,
+    1162
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The three platforms with the blue disc are not drawn",
+   "text": "The texture and the 3D view show a raised platform with a blue disc at (960, 1024), (960, 1088) and (960, 1152). Here they are missing, while 74/1, 74/4, 74/5, 74/6 and 74/7 draw the same platforms. Z-01 wants one drawing for one landmark. Take the one of 74/5, which shows both kinds the game has: a low, stepped one with slim columns, and a high one with a thick round post at each corner. The low one, without posts (north-east-hall.platform and north-east-hall.disc there): a 20 by 20 px square, rm-f-paper rm-s-building, with a circle of r 5 in it, rm-f-paper rm-s-decoration. The high one, with posts: the same, and four dots of r 3, rm-f-ink, 8 px left and right of and above and below the middle, at the corners (as centre-hall.pillar-1 to -4 there). Those at (960, 1024) and (960, 1152) have posts, the one at (960, 1088) has none. Also in: H-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All twelve columns are drawn at the places given: ten wide ones with r 6, and the plain ones in the west and the east chamber with r 4.",
+     "changed": [
+      "north-hall.column-1",
+      "north-hall.column-2",
+      "north-hall.column-3",
+      "north-hall.column-4",
+      "south-hall.column-1",
+      "south-hall.column-2",
+      "south-hall.column-3",
+      "south-hall.column-4",
+      "north-east-chamber.column-1",
+      "south-west-chamber.column-1",
+      "west-chamber.column-1",
+      "east-chamber.column-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All twelve columns are there: ten of r 6 and two of r 4, on the round feet that the heights and the texture show."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    762,
+    922,
+    1158,
+    1254
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The columns in the halls and chambers are missing",
+   "text": "74/5 and 74/6 draw the columns of the halls and chambers as small circles, rm-f-paper rm-s-decoration: r 6 for the wide column with a ring round its foot, and 74/5 r 4 for the plain one. Here all are missing. Wide ones: (864, 928), (928, 928), (992, 928), (1056, 928), (864, 1248), (928, 1248), (992, 1248), (1056, 1248), (1088, 1024), (832, 1152). Plain ones: (768, 1088) and (1152, 1088). Also in: H-7, G-10, H-10, I-8, G-9, F-9, I-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each of the 22 doorways is now a neck 5 px long, 8 px wide between the lines. Chambers and corridors stand apart, and their floors end at the neck. The end walls lie where the traced lines have them, within 1 px. The six short pieces wall-1 to wall-4, wall-t2cc18 and wall-t59778 are gone: the longer lines beside them now run round the neck.",
+     "changed": [
+      "wall-t39e61",
+      "wall-tb0523",
+      "floor-2",
+      "wall-t7bf29",
+      "wall-t8ccd7",
+      "floor-3",
+      "wall-t8cc1d",
+      "wall-t6b6ea",
+      "wall-t08b5e",
+      "wall-tc21eb",
+      "wall-tbf693",
+      "wall-t5a4d2",
+      "wall-tde618",
+      "floor-7",
+      "wall-tb3117",
+      "wall-t762de",
+      "floor-8",
+      "wall-t03827",
+      "wall-ted009",
+      "wall-t7eb6f",
+      "wall-tc983c",
+      "wall-t8e39c",
+      "wall-t65f9c",
+      "wall-t6a41d",
+      "wall-t7b34d",
+      "floor-12",
+      "wall-tdcb11",
+      "wall-t1b4d7",
+      "wall-t081e5",
+      "wall-tdbb16",
+      "floor-13",
+      "wall-tdf5dc",
+      "wall-t02ecd",
+      "wall-t1e0b5",
+      "wall-t7ac1e",
+      "floor-14",
+      "wall-t27ddd",
+      "wall-tdc5d3",
+      "floor-15",
+      "wall-t3c785",
+      "wall-t39074",
+      "wall-t424d8",
+      "wall-t5c94b",
+      "wall-t506d6",
+      "wall-te5c92",
+      "wall-t7f42b",
+      "floor-19",
+      "wall-t659e3",
+      "wall-tc3827",
+      "floor-20",
+      "wall-taeb1a",
+      "wall-t19a8d",
+      "wall-t095ae",
+      "wall-t67daf"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 22 doorways are necks about 5 px long and 8 px wide between the lines. Every one is open, the walls join and the floors end at the necks."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8",
+   "box": [
+    756,
+    985,
+    1164,
+    1191
+   ],
+   "ids": [
+    "wall-t39e61",
+    "wall-tb0523",
+    "wall-t7bf29",
+    "wall-t8ccd7",
+    "wall-t2cc18",
+    "wall-1",
+    "wall-t8cc1d",
+    "wall-t6b6ea",
+    "wall-t59778",
+    "wall-2",
+    "wall-t08b5e",
+    "wall-tc21eb",
+    "wall-tbf693",
+    "wall-t5a4d2",
+    "wall-tde618",
+    "wall-tb3117",
+    "wall-t762de",
+    "wall-t03827",
+    "wall-ted009",
+    "wall-t7eb6f",
+    "wall-tc983c",
+    "wall-t8e39c",
+    "wall-t65f9c",
+    "wall-t6a41d",
+    "wall-t7b34d",
+    "wall-tdcb11",
+    "wall-t1b4d7",
+    "wall-t081e5",
+    "wall-tdbb16",
+    "wall-tdf5dc",
+    "wall-t02ecd",
+    "wall-t1e0b5",
+    "wall-t7ac1e",
+    "wall-t27ddd",
+    "wall-tdc5d3",
+    "wall-t3c785",
+    "wall-t39074",
+    "wall-t424d8",
+    "wall-t5c94b",
+    "wall-t506d6",
+    "wall-te5c92",
+    "wall-t7f42b",
+    "wall-t659e3",
+    "wall-tc3827",
+    "wall-3",
+    "wall-taeb1a",
+    "wall-t19a8d",
+    "wall-4",
+    "wall-t095ae",
+    "wall-t67daf"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Doorways are gaps in one line, not the short necks of the other maps",
+   "text": "On 74/1, 74/4, 74/5 and 74/6 every doorway is a short neck about 5 px long and 8 px wide between two spaces that stand apart: at (1024, 864) of 74/4, wall-t62722 ends at y 861 and wall-tc7041 goes on at y 866. The floor of the data and the texture show the same neck here. On this map a doorway is a gap in one single line, so the same building looks drawn by another hand (Z-01; the true shape is that of the data, M-03). Draw the neck at each of the 22 doorways, 8 px wide, and end the floors on either side at it: (896, 992), (1024, 992), (864, 1088), (1056, 1088), (896, 1184), (1024, 1184), (800, 1024), (832, 1056), (928, 1024), (1056, 1024), (1120, 1024), (768, 1056), (1152, 1056), (928, 1088), (992, 1088), (768, 1120), (1152, 1120), (1088, 1120), (800, 1152), (864, 1152), (992, 1152), (1120, 1152). Also in: H-8, G-9, H-9, F-8, I-8, F-9, I-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F017",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All ten lines are now 14 px long, y 1081 to 1095, about the middle of the corridor at 1088.",
+     "changed": [
+      "stair-west-1",
+      "stair-west-2",
+      "stair-west-3",
+      "stair-west-4",
+      "stair-west-5",
+      "stair-east-1",
+      "stair-east-2",
+      "stair-east-3",
+      "stair-east-4",
+      "stair-east-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All ten lines run from y 1081 to 1095, 14 px long, about the middle of the corridor and clear of its walls."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-9",
+   "box": [
+    884,
+    1078,
+    1035,
+    1098
+   ],
+   "ids": [
+    "stair-west-1",
+    "stair-west-2",
+    "stair-west-3",
+    "stair-west-4",
+    "stair-west-5",
+    "stair-east-1",
+    "stair-east-2",
+    "stair-east-3",
+    "stair-east-4",
+    "stair-east-5"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Stairs are wider than on the other maps",
+   "text": "The lines are 20 px long and nearly touch the corridor walls. The same flight is 12 px wide on 74/2, 74/4 and 74/7 and 14 px on 74/1, and the steps in the texture are about 14 px wide between the side strips (Z-01, F-08). Make the lines 14 px long, about the middle of the corridor. Also in: H-9.",
+   "status": "fixed"
+  }
+ ]
+}

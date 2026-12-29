@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (hollow 0.997; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "0db432541c6d3a4abd494fae7d07a1ff5893032e",
+    "walkable.geojson": "58e7ec32bfd46793377b8cc65f8bf636a660f714"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "natural-cave",
+   "text": "The whole map is a natural cave: sand floor, rock walls and two rock pillars. The traced wall lines carry the class rm-s-wall_built, but nothing here is built; draw them as natural walls, and the floor as natural ground.",
+   "applies_to": {
+    "box": [
+     227,
+     239,
+     269,
+     285
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rim-boulders",
+   "text": "A big boulder leans on the rim at (267, 250.5) and another at (245, 283), in map units. At the first the traced wall breaks: one line stops at px (1063, 1005), the other at (1071, 997). There is no opening there; the rim is closed. Join the lines in front of the boulder or along the rim behind it. The small flat tops of both boulders, about 6.5 yalms up, count as floor in the data but are only rock.",
+   "applies_to": {
+    "box": [
+     243,
+     249,
+     269,
+     285
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "two-passages",
+   "text": "The floor ends in a straight cut at two passages: north at px (1056, 960) to map 8, and east at px (1024, 1120) to map 14. The game map closes both with a wall line, but in the data the way goes on through a rock frame, so both stay open. These are the only two ways out.",
+   "applies_to": {
+    "box": [
+     250,
+     240,
+     267,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-roof",
+   "text": "The trim removes only the cave roof and the upper part of the rock walls. No shape that the game map draws is removed.",
+   "applies_to": {
+    "box": [
+     227,
+     239,
+     269,
+     285
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "0db432541c6d3a4abd494fae7d07a1ff5893032e",
+    "walkable.geojson": "58e7ec32bfd46793377b8cc65f8bf636a660f714"
+   },
+   "outputs": {
+    "trim.json": "839bf1dbe810200a0ecdc044d014bb1379636b55"
+   }
+  }
+ ]
+}

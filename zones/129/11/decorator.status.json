@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "29b36a459bd28147efa71921309f81c722b02083",
+    "edges.geojson": "4c85ce6f758b9b5eb6e7738ff0d1bf5c93059b8e",
+    "features.geojson": "6f54b86af2fd374dfff742a94c5ae87b8d6fd528",
+    "frame.json": "1ecd771933debec9a0182e6d47eb3b57771e2337",
+    "trim.json": "de1aa6c1c14cdd2edd1493cdbe18d00c00f5482c",
+    "walkable.geojson": "b4464f76792c93f99918c34eaac17adb86451bec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-to-draw",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's outline: no water, landmark, stairs or name except the title, which mapgen adds. The brief lists no exits to other zones, and passages to other maps get no label (E-04).",
+   "applies_to": {
+    "box": [
+     832,
+     796,
+     1188,
+     1388
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars-no-decor",
+   "text": "The free-standing rock pillars at (890,899), (878,943), (926,1120) and (1020,1281) and the rock at (899,937) are not drawn as decorations either: the game map shows none and T-06 asks for no scenery beyond it. If they are wanted under W-08, they are small closed outlines of the cartographer's.",
+   "applies_to": {
+    "box": [
+     874,
+     894,
+     1024,
+     1285
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The slopes of the north tunnel and the east tunnel are ramps: the texture has no treads across the climb, so there are no stair lines (F-08). The pairs of lines across the floor near (960,1120) and (992,1216) are at the doors _llb and _lld, not steps.",
+   "applies_to": {
+    "box": [
+     909,
+     1030,
+     1152,
+     1220
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "29b36a459bd28147efa71921309f81c722b02083",
+    "edges.geojson": "4c85ce6f758b9b5eb6e7738ff0d1bf5c93059b8e",
+    "features.geojson": "6f54b86af2fd374dfff742a94c5ae87b8d6fd528",
+    "frame.json": "1ecd771933debec9a0182e6d47eb3b57771e2337",
+    "trim.json": "de1aa6c1c14cdd2edd1493cdbe18d00c00f5482c",
+    "walkable.geojson": "b4464f76792c93f99918c34eaac17adb86451bec"
+   },
+   "outputs": {
+    "decor.svg": "2d13db0424ff5789254b939539d29c87513a1b14",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

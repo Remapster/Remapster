@@ -1,0 +1,16 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+ground | 21888.5 | 5.4 | 0.9998 | 0.0000 | 0.0002 | 0.0000 | 4684.7
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 21883.1 m.u.² (bare 5.4 left out), visible in a layer 0.9998, in no trim's target 0.0000; by bake {'main': 0.9998}; unreached floor visible in a trim 0.9945
+
+ground: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:528 ke_ro_co_m 0.0 [316.4, 267.9, 316.4, 268.0] floor [2.2, 2.3] surface [6.3, 6.3]
+  0:765 ke_ro_co_m 0.0 [236.4, 235.9, 236.4, 236.0] floor [2.2, 2.3] surface [6.3, 6.3]
+  0:831 ke_ro_co_m 0.0 [268.4, 323.9, 268.4, 324.0] floor [2.2, 2.3] surface [6.3, 6.3]
+  0:838 ke_cave_en01_m 0.0 [249.8, 170.9, 249.8, 170.9] floor [-5.5, -5.1] surface [-2.3, -2.3]
+passed (each layer and all floor at least 0.98): True
+cover run 6 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 6` brings it back); this text is in scratch/cover-history/006/cover.txt: read or grep it there rather than run cover again

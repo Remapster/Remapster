@@ -1,0 +1,181 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (field 1.000; all floor 1.000); marked not floor, in none of these shares: 6083.9 m.u.² of reached floor: field.ops[5] 1461.3 (north: hilltops at 55 and 63 yalms above the cliffs; the ways and tunnels stay under 54); field.ops[6] 744.9 (middle: hilltops at 63 and 71 yalms above the cliffs; the ways stay under 58); field.ops[7] 3410 (south: hilltops at 64 and 71 yalms above the cliffs; the ways and tunnels stay under 62.5); field.ops[8] 85.9 (south-west: hilltops above the tunnel to Jugner Forest [S], which itself climbs to 69); field.ops[9] 381.9 (south: hilltops at 64 and 71 yalms above the cliffs; the ways and tunnels stay under 62.5); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+    "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hilltops-not-floor",
+   "text": "The data counts the flat tops above the cliffs (55, 63, 71 and 79 yalms, about 16 over the ways) as floor people reach, about a third of the counted floor. The game map draws none of it, and no marker or door stands there, so five notfloor boxes take it out. The pictures still show it as green ground: draw the ways between the cliffs, not the square terrain tiles. Some narrow flanks just under the limits still count as floor; they are cliff sides too. That nobody can climb up is judged from the game map and the cliffs, not tested in the game.",
+   "applies_to": {
+    "box": [
+     120,
+     110,
+     360,
+     420
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rolanberry-basin",
+   "text": "The south-east basin (floor 39 to 44 yalms), its way up and the tunnel to Rolanberry Fields [S] (exit z2b6) are ordinary open ground, but the data calls them unreached. They lead to a zone line: draw them as normal floor, not paler. The walkable floor has a hole here; take the shape from the pictures. The preview gives the tunnel few or no wall lines.",
+   "applies_to": {
+    "box": [
+     280,
+     350,
+     328,
+     386
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnels",
+   "text": "All tunnels are shown with their roof off: to Jugner Forest [S] in the north, west and south-west, to Rolanberry Fields [S], and those at (246,138), (205,190), (315,187), (203,352), (176,396) and (243,415). Under the rock they are covered ways.",
+   "applies_to": {
+    "box": [
+     128,
+     112,
+     328,
+     420
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-fort-gate",
+   "text": "North of the eastern fort a palisade with a closed gate at (340,177) bars a ramp to a tunnel at (346,163). The data has no door there and nobody reaches it. The tunnel is the one that keeps its roof in the picture. If drawn, it is a part players cannot reach.",
+   "applies_to": {
+    "box": [
+     334,
+     158,
+     350,
+     178
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "towers-cut",
+   "text": "The upper parts of towers, palisades and camps are cut 3 yalms over the ground, since the wide tower heads overhang floor. The game map marks one of them, the red spot at Nashron's Fist: the tower on the lake island at (223,320). Its foot is still in the wall lines, and is a landmark. The same tower stands at (342,188).",
+   "applies_to": {
+    "box": [
+     218,
+     315,
+     228,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-removed",
+   "text": "Trees, shrubs and the rock domes on the cliff tops are removed: they hid most of the floor. The small tree marks of the game map are for the decorator to place.",
+   "applies_to": {
+    "box": [
+     110,
+     100,
+     360,
+     430
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-area-extra",
+   "text": "The eastern fort is walkable and joined by the tunnel at (315,187), but the game map does not draw it. It is real floor and stays. The lighthouse and its causeway at (380 to 400, 160) are kept in the picture: nobody reaches them and the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     320,
+     160,
+     400,
+     216
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "false-water-edges",
+   "text": "The sea surface runs on as square sheets under the land and ends in straight or diagonal lines. The dark squares inland, at about (188,235), (250,247), (308,180) and (308,244), and the straight outer edges are the ends of these sheets, no shores and no pools.",
+   "applies_to": {
+    "box": [
+     180,
+     120,
+     424,
+     264
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+    "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+   },
+   "outputs": {
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09"
+   }
+  }
+ ]
+}

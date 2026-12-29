@@ -1,0 +1,225 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (jungle 0.996, below 1.000; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "'jungle' is the map: all ways and clearings, with the temples' upper terraces (18 yalms). 'below' only adds the floor that lies under other floor. Use it only in the seven places its target boxes name; the rest of its picture is context, cut off along straight or slanting edges that are no walls (such as the slanting edge at 296-308, 272-298 and 319-326, 326-350).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "temple-south",
+   "text": "The terrace at 18 yalms lies over a corridor at 4 to 5 yalms with three small chambers. The terrace is in 'jungle', the corridor in 'below'.",
+   "applies_to": {
+    "box": [
+     253,
+     330,
+     267,
+     337
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "temple-east",
+   "text": "The terrace at 18 yalms lies over a corridor at 4 to 5 yalms with small chambers on its east side. The terrace is in 'jungle', the corridor in 'below'.",
+   "applies_to": {
+    "box": [
+     306,
+     276,
+     313,
+     292
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "temple-south-east",
+   "text": "Three floors: the pond bed at -4, the bridge and stairs over it at 1 to 6 with the corridors and the round hall at 4, and the terraces at 16 to 19.5. 'jungle' shows the uppermost, 'below' the middle one. About 5 square map units of the pond bed under the bridge show in neither.",
+   "applies_to": {
+    "box": [
+     312.6,
+     346.8,
+     330.2,
+     366
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-east-clearing",
+   "text": "A cave at -8 to -14 runs under the clearing (ground at 0) and comes up at (300, 268). In 'jungle' only its mouth shows, as a dark gap in the ground; the cave is in 'below'. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     282,
+     266,
+     302,
+     281
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-south-east-clearing",
+   "text": "A cave at -9 to -14 runs under the clearing (ground at 0) and comes up at (332, 340). In 'jungle' only its mouth shows; the cave is in 'below'. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     327,
+     338,
+     350,
+     353
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-under-swamp",
+   "text": "A tunnel at -5 to -10 passes under the swamp ground (2 to 8.5). The tunnel is in 'below', the ground in 'jungle'.",
+   "applies_to": {
+    "box": [
+     239.9,
+     265.8,
+     250.4,
+     269.4
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "fallen-trunk",
+   "text": "A fallen trunk one can walk over crosses the swamp floor, which is at -10. The trunk is in 'jungle', the floor under it in 'below'.",
+   "applies_to": {
+    "box": [
+     228,
+     235.6,
+     231.4,
+     242.3
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "double-bank-lines",
+   "text": "In the clearings the wall lines come double: the outer one is the edge of the ground, the inner one the foot of the bank, which rises about 1 to 4 yalms and counts as walkable in places. waist_yalm 2 and cliff_drop_yalm 3 did not change this, so the defaults stay.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "swamp-edges",
+   "text": "In the swamps of the west and at H-8 the cut leaves ground tiles past the walls, with straight tile edges. They are not the shore of the floor: take the edge from the wall lines and walkable.geojson. The thin straight strokes on empty paper, such as at (144-166, 256), are ends of the leaf roof, no walls.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "loose-ground",
+   "text": "Ten squares of ground lie apart from the map, as at (192-200, 347-352), (272-280, 312-320), (288-296, 363-368), (316-320, 296-304) and (336-344, 363-368): ends of ground tiles behind the banks. No path reaches them, the game map does not draw them, and they are not a part of the place. I suggest leaving them out; the trim does not mark them, so the pictures show them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-ends",
+   "text": "Tunnels that end in a dark hole: (190, 251), (157, 285), (244, 291), (277, 363), (339, 325), (349, 346), (364, 317), (284, 269). The data has no exit there. They may be shafts one drops down or comes out of; I could not tell which.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "springs",
+   "text": "The black shapes at (299, 236) and (364, 332) are the water of Bloodlet Spring and Teardrop Spring.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The game map draws woods around all clearings. The trims remove the trees and the leaf roof, since they hide the floor. They are to be drawn as woods (canopy). Mount Yuhtunga is kept in 'jungle': it hides no floor.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   },
+   "outputs": {
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee"
+   }
+  }
+ ]
+}

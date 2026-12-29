@@ -1,0 +1,396 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "all halls, corridors and the great hall, with the broken floor round the roots in two round halls",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      222,
+      254.5,
+      226.5,
+      259.8
+     ],
+     "h": [
+      159.5,
+      161.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      238,
+      190.5,
+      242.5,
+      195.8
+     ],
+     "h": [
+      149.5,
+      151.2
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, door heads and arches over the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "me1_enter02"
+     ],
+     "why": "wall brackets, all 3 yalms or more over the floor: they hide the edge of the round halls and of the great hall"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me1_enter01",
+      "me1_enter02",
+      "light_kabe"
+     ],
+     "why": "door heads, the lamps on them and the wall brackets, 3 to 28 yalms over the floor: ornaments nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me1_wal_obj01",
+      "me1_wl_prt02"
+     ],
+     "why": "wall ornaments of the great hall, 8 to 18 yalms over its floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.8,
+      295.8,
+      270,
+      309
+     ],
+     "h": [
+      215.5,
+      216.5
+     ],
+     "why": "top of a wall over a door of the great hall, 26 yalms up: nothing is drawn there and nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      295.8,
+      265.8,
+      309,
+      270
+     ],
+     "h": [
+      215.5,
+      216.5
+     ],
+     "why": "top of a wall over a door of the great hall, 26 yalms up: nothing is drawn there and nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.4,
+      255.7,
+      225.6,
+      259.2
+     ],
+     "h": [
+      185.5,
+      186.5
+     ],
+     "why": "top end of the roots, at the ceiling"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      238.4,
+      191.7,
+      241.6,
+      195.2
+     ],
+     "h": [
+      175.5,
+      176.5
+     ],
+     "why": "top end of the roots, at the ceiling"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      308.9,
+      267,
+      317.6,
+      269.4
+     ],
+     "h": [
+      190.6,
+      191.4
+     ],
+     "why": "end of a wall plinth that sticks out behind the wall of the great hall: no way there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      306.6,
+      308.9,
+      308.9,
+      317.6
+     ],
+     "h": [
+      190.6,
+      191.4
+     ],
+     "why": "end of a wall plinth that sticks out behind the wall of the great hall: no way there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267.2,
+      308.9,
+      269.4,
+      317.6
+     ],
+     "h": [
+      190.6,
+      191.4
+     ],
+     "why": "end of a wall plinth that sticks out behind the wall of the great hall: no way there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      290.5,
+      267,
+      296.3,
+      269.4
+     ],
+     "h": [
+      190.6,
+      191.4
+     ],
+     "why": "end of a wall plinth that sticks out behind the wall of the great hall: no way there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      306.6,
+      290.5,
+      308.9,
+      296.3
+     ],
+     "h": [
+      190.6,
+      191.4
+     ],
+     "why": "end of a wall plinth that sticks out behind the wall of the great hall: no way there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267.2,
+      290.5,
+      269.4,
+      296.3
+     ],
+     "h": [
+      190.6,
+      191.4
+     ],
+     "why": "end of a wall plinth that sticks out behind the wall of the great hall: no way there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279.6,
+      266,
+      285.5,
+      270.4
+     ],
+     "h": [
+      180.6,
+      181.4
+     ],
+     "why": "end of a wall plinth that sticks out behind the wall of the great hall: no way there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      266,
+      279.6,
+      270.4,
+      285.5
+     ],
+     "h": [
+      180.6,
+      181.4
+     ],
+     "why": "end of a wall plinth that sticks out behind the wall of the great hall: no way there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      233,
+      185,
+      248,
+      231
+     ],
+     "h": [
+      162,
+      169
+     ],
+     "why": "ledges over the doors, 12 to 19 yalms over the floor: two western halls of the north loop"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      264,
+      185,
+      280,
+      231
+     ],
+     "h": [
+      172,
+      179
+     ],
+     "why": "ledges over the doors, 12 to 19 yalms over the floor: two eastern halls of the north loop"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185,
+      248,
+      231,
+      263
+     ],
+     "h": [
+      172,
+      179
+     ],
+     "why": "ledges over the doors, 12 to 19 yalms over the floor: two northern halls of the west loop"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185,
+      281,
+      232,
+      295
+     ],
+     "h": [
+      182,
+      189
+     ],
+     "why": "ledges over the doors, 12 to 19 yalms over the floor: two southern halls of the west loop"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      281,
+      233,
+      295,
+      247
+     ],
+     "h": [
+      182,
+      189
+     ],
+     "why": "ledges over the doors, 12 to 19 yalms over the floor: hall north of the great hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      233,
+      296,
+      248,
+      311
+     ],
+     "h": [
+      192,
+      199
+     ],
+     "why": "ledges over the doors, 12 to 19 yalms over the floor: hall west of the great hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270,
+      270,
+      277.6,
+      277.6
+     ],
+     "h": [
+      192,
+      199
+     ],
+     "why": "ledges over the doors, 12 to 19 yalms over the floor: north-west door of the great hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265,
+      301,
+      270,
+      307
+     ],
+     "h": [
+      202,
+      209
+     ],
+     "why": "ledges over the doors, 12 to 19 yalms over the floor: west door of the great hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      301,
+      265,
+      307,
+      270
+     ],
+     "h": [
+      202,
+      209
+     ],
+     "why": "ledges over the doors, 12 to 19 yalms over the floor: north door of the great hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      307,
+      301,
+      312,
+      307
+     ],
+     "h": [
+      202,
+      209
+     ],
+     "why": "ledges over the doors, 12 to 19 yalms over the floor: east door of the great hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      313,
+      312,
+      327,
+      327
+     ],
+     "h": [
+      212,
+      219
+     ],
+     "why": "ledges over the doors, 12 to 19 yalms over the floor: last hall in the south-east"
+    }
+   ]
+  }
+ ]
+}

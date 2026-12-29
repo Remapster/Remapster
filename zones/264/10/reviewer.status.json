@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "b67118826aa12345f5d160cba5407e57176492cd",
+      "drawing.svg": "730ba5d28642d9cd5fea20bc1ebfba5c3e5dbe70",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "db8b5c178c96d51a94eb2bfaeab5784bb6af2fb6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-8/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The wood leaves one lone tree between the western ways"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "45e0482dcbddb8c7b872545430e40d638a3fcd9a",
+      "frame.json": "32397c7f1c1ce99b0f07ec3ce1c85e2d9942a2de",
+      "walkable.geojson": "f883bd56418106abec95cc998c547cb3b340ace8"
+     },
+     "cartographer": {
+      "edges.geojson": "8523a3cdfc7b192cc004571cc25b15ed18111606",
+      "features.geojson": "45e0482dcbddb8c7b872545430e40d638a3fcd9a",
+      "frame.json": "32397c7f1c1ce99b0f07ec3ce1c85e2d9942a2de",
+      "trim.json": "00346f9e685b4459997cce5066bff644016d94b4",
+      "walkable.geojson": "f883bd56418106abec95cc998c547cb3b340ace8"
+     },
+     "decorator": {
+      "drawing.svg": "730ba5d28642d9cd5fea20bc1ebfba5c3e5dbe70",
+      "edges.geojson": "8523a3cdfc7b192cc004571cc25b15ed18111606",
+      "features.geojson": "45e0482dcbddb8c7b872545430e40d638a3fcd9a",
+      "frame.json": "32397c7f1c1ce99b0f07ec3ce1c85e2d9942a2de",
+      "trim.json": "00346f9e685b4459997cce5066bff644016d94b4",
+      "walkable.geojson": "f883bd56418106abec95cc998c547cb3b340ace8"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

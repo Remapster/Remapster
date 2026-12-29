@@ -1,0 +1,172 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "109142d86449dde4f979ad265baa3393588594e0",
+      "drawing.svg": "f408333cff3f7ffcbb5d672cad0debd2411523cb",
+      "labels.json": "745e4918af7078bcf6ca3b5689f48e0ca57f05da",
+      "map.svg": "960dd47e3e27243a7c25bc7ec5469655bc84776b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "E-9/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Towers in the unreached valley are in full ink"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+      "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+      "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+     },
+     "cartographer": {
+      "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+      "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+      "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+      "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+      "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+     },
+     "decorator": {
+      "drawing.svg": "f408333cff3f7ffcbb5d672cad0debd2411523cb",
+      "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+      "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+      "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+      "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+      "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "109142d86449dde4f979ad265baa3393588594e0",
+      "drawing.svg": "d116b95821ad7321a57dbe949cfcda1f92b7ca1e",
+      "labels.json": "745e4918af7078bcf6ca3b5689f48e0ca57f05da",
+      "map.svg": "9335cb6ac274cf6b0756ae85acc78f5915efe131"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "F-9/a3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The western covered way opens in the wrong place on the valley"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+      "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+      "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+     },
+     "cartographer": {
+      "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+      "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+      "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+      "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+      "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+     },
+     "decorator": {
+      "drawing.svg": "d116b95821ad7321a57dbe949cfcda1f92b7ca1e",
+      "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+      "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+      "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+      "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+      "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

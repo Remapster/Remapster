@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1c1dfd71ba60db8377d2b6d4e111dd68a5acc45b",
+    "edges.geojson": "ae0082611a618682f4ef06d3a5f68bbb71b3963c",
+    "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+    "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+    "trim.json": "dfd6979825754c8be660f7afe65f0c7a564cf5ea",
+    "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e1109e36e7c385950751d8e8b0cca830f55ffc65",
+    "edges.geojson": "ae0082611a618682f4ef06d3a5f68bbb71b3963c",
+    "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+    "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+    "trim.json": "dfd6979825754c8be660f7afe65f0c7a564cf5ea",
+    "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platform-not-pool",
+   "text": "The round blue-green shape at (1024, 960), called a pool or basin before, is drawn as a square platform with a round plate, in outline only and without water. The height map shows a flat top 1 yalm up, the plate level with its rim, and a short step up from the south, so people step on it. The game map does not draw it. teleporter_a stands beside it.",
+   "applies_to": {
+    "box": [
+     1012,
+     948,
+     1036,
+     974
+    ]
+   },
+   "for": [
+    "reviewer",
+    "surveyor",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief gives none, and the map has no exit. The markers assault_seal and teleporter_a are not named.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-plinths-columns",
+   "text": "The four low plinths of the central hall and the nine single columns are left out on purpose, as on the game map and in the same halls of the other maps.",
+   "applies_to": {
+    "box": [
+     992,
+     1056,
+     1056,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1c1dfd71ba60db8377d2b6d4e111dd68a5acc45b",
+    "edges.geojson": "ae0082611a618682f4ef06d3a5f68bbb71b3963c",
+    "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+    "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+    "trim.json": "dfd6979825754c8be660f7afe65f0c7a564cf5ea",
+    "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+   },
+   "outputs": {
+    "decor.svg": "21d5c07627b184ff4d9a3be50076aba046f71369",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e1109e36e7c385950751d8e8b0cca830f55ffc65",
+    "edges.geojson": "ae0082611a618682f4ef06d3a5f68bbb71b3963c",
+    "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+    "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+    "trim.json": "dfd6979825754c8be660f7afe65f0c7a564cf5ea",
+    "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+   },
+   "outputs": {
+    "decor.svg": "0292088d4946ea47b7c2e263da3d449356ce344c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

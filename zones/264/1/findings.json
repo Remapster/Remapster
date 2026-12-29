@@ -1,0 +1,65 @@
+{
+ "format": "remapster-findings/2",
+ "map": "264/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:01Z",
+   "reviewed": {
+    "decor.svg": "5cf3bf1ba80d758b2879452949961e3751f6c8fc",
+    "drawing.svg": "c401c8a5fd021e0150cfbda277a58a40125e465a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ababa849190a449ab3a817c3c58503b422eb4029"
+   },
+   "coverage": {
+    "F-7": "the west way fades out open past door _7b6, the wood keeps clear of it",
+    "G-7": "west way and first hall follow the rock rim, walls join, the way is open",
+    "G-8": "the halls step down to the southeast as in the height map, no wall across the way",
+    "H-7": "north arena closed all round but for its way south, its rim lies on the rock foot",
+    "H-8": "both necks at _peb and _pec are open from rock to rock; doors reports only that the game's boxes are wider than the necks",
+    "I-8": "east hall and its way south are open, the rim joins at the corner",
+    "G-9": "southwest arena and its two ways follow the rock foot, the tree hollows are left out rightly",
+    "I-9": "winding way and the arena's east end match the height map, all walls join",
+    "I-10": "the way past door _7bp is open and fades out, sides on the rock",
+    "H-9": "giant tree on its mound reads well; ledge-1 and ledge-2 stand on real drops of about 3 yalms, but their free ends are blunt; the tree's root to the south is thin and small, fine without a line",
+    "H-10": "the way south out of the arena is open, its west side joins at the corner, the wood keeps clear"
+   },
+   "summary": "The valley reads clearly: every arena, hall and neck follows the rock foot in the height map, all ways are open, and both ways out fade as they should. The wood lies where the game map has it. Only one small blemish, in the ends of two short ledges."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-9/b2",
+   "box": [
+    988,
+    1121,
+    1034,
+    1210
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The free ends of two short ledges are blunt",
+   "text": "ledge-1 ends at (996,1142) and ledge-2 at (1031,1204) in the open floor with a full-width round end. A line that ends in the open should run to a point (W-10). Both lines are only about 20 px long, shorter than the 28 px that compose tapers, which may be why it left them. Right would be a taper over most of the line, with full width kept where each one meets the wall. Their place is right: the shelves lie at about 0.5 yalm and the hollows below at about -2.5 to -3.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
