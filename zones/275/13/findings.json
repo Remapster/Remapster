@@ -1,0 +1,75 @@
+{
+ "format": "remapster-findings/2",
+ "map": "275/13",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:28Z",
+   "reviewed": {
+    "decor.svg": "8cde6f530139d918713568226a6da53feeed8cf4",
+    "drawing.svg": "7e0c3912a133d52797ce3b91c70c22fca266bbe1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "90867fb05f515f921038933ae5558421c330888c"
+   },
+   "coverage": {
+    "I-5": "only the faded end of the way past door _7mt, open, clean",
+    "I-6": "corridor has its two bends as in the data and on the game map; the way narrows at door _7mt, no gaps",
+    "I-7": "hall outline with its eight notches matches the texture and the game map; the red floor pattern is left plain",
+    "J-7": "corridor walls straight, but its east end is drawn open where a slab closes it",
+    "I-8": "corridor bends join, hall's stepped north side joins at each corner",
+    "J-8": "only the start of the faded way behind door _7mu, open",
+    "G-7": "only the faded end of the way past door _7mv, clean",
+    "H-7": "west corner of the hall closed, as on the game map; notches match the data",
+    "G-8": "corridor to door _7mv and the north side of the chamber join, one shade step on the ramp",
+    "H-8": "corridor enters the hall's north side open at its full width, walls meet",
+    "F-8": "corridor bends and the chamber's corner walls join, no gap",
+    "F-9": "chamber and the way south at true width, tone even",
+    "G-9": "ring corridor round the closed block, all corners join",
+    "I-9": "dividing wall with its door gap _7m3 real in 3D, steps follow the data, south corridor open and joined",
+    "J-9": "lower side of the faded way behind door _7mu, clean",
+    "F-10": "south-west chamber closed all round, walls join",
+    "G-10": "south-east chamber and the start of the corridor east join, clean",
+    "H-9": "corridor opens into the hall at full width, walls meet at both corners",
+    "H-10": "one corner of the corridor, joined, clean",
+    "I-10": "south corridor narrows at door _pmc and fades out, open; a hall lies behind the door"
+   },
+   "summary": "The halls, corridors and chambers have their true shape, every wall joins and every part can be reached. One fault: the corridor at J-7 is drawn as a way that runs on, but a slab closes its end and nothing lies behind it."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-7/c3",
+   "box": [
+    1290,
+    880,
+    1336,
+    912
+   ],
+   "ids": [
+    "floor-3",
+    "wall-tbf6e9",
+    "wall-t24bc3"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The east corridor is drawn open, but a slab closes its end",
+   "text": "The corridor from the hall at I-7 runs on past x 1297 and fades out, as if it led to another map. It is a dead end. In 3D with --of zone, a patterned slab fills the whole width and height of the corridor at about x 1296 to 1301; from the east, at (1330, 840), it stands in front of empty space, with only a narrow sill at its foot. --of 0 shows that this slab and its sill are all that 275/0 has here: no floor to walk on to. No door is listed at this spot, unlike at the four other ways out. The brief's line 'passage to 275/0' at (1296, 896) seems to come from that piece alone. The game map closes the corridor here too. Right: take out floor-3 and close the end with a straight built wall at x 1297, from (1297, 887) to (1297, 905), joined to wall-tbf6e9 and wall-t24bc3. The rest of the corridor stays as it is, and so do the ways past the doors _7mt, _7mu, _7mv and _pmc, which lead on into real halls and corridors.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
