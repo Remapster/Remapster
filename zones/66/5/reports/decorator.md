@@ -15,3 +15,7 @@ There were no remarks and no findings to answer.
 ## Round r1
 
 No remarks or findings for this role. The cartographer widened the 28 footbridges to reach the wall (F001). None of them touches the ponds or their edges, so the decor is unchanged. The new preview was looked at.
+
+## Round r2
+
+No remarks or findings for this role. The cartographer drew the sides of the gullies under the footbridges (F003) and dashed the sides of the ways past the passages (F004). None of this touches the ponds or their edges, so the decor is unchanged. The new preview was looked at.
