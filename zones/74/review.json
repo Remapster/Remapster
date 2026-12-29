@@ -1,0 +1,792 @@
+{
+ "format": "remapster-findings/2",
+ "map": "74",
+ "next_id": 20,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:18Z",
+   "reviewed": {
+    "74/1": "c2fb27115db159b9732f173ac33e7fde07962e1f",
+    "74/2": "bd247d9eca488ae8a74839717aa011d8c0553087",
+    "74/3": "9409e48e46c098c0d57a827e326bde2f7a7199c9",
+    "74/4": "b62a68c77b6a5ed35f847a607539079046a01d78",
+    "74/5": "524c10e77d1bdbda2125c293bd1afee62941b81e",
+    "74/6": "d0997f6429aaa1ba7c1ef29b8ec2d89b8ce51333",
+    "74/7": "9076a014baff7b92cf48197765031f3f1a4d0fb2"
+   },
+   "summary": "The seven maps do not meet on foot: no passage was found, and the game map closes the walls at every end. Names, titles and outlines agree with each other and with the game map. What differs is the hand: the same platforms, columns, doorways and stairs are drawn in several ways, and on 74/2 and 74/3 the platforms are missing.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "74/1",
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    822,
+    950,
+    1098,
+    1226
+   ],
+   "ids": [
+    "teleporter-nw-base",
+    "teleporter-nw-pad",
+    "teleporter-ne-base",
+    "teleporter-ne-pad",
+    "teleporter-sw-base",
+    "teleporter-sw-pad",
+    "teleporter-se-base",
+    "teleporter-se-pad"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Platforms with the blue disc are drawn otherwise than on the other maps",
+   "text": "The four platforms at (832, 960), (1088, 960), (832, 1216), (1088, 1216) are octagons with a circle. The same platform is a square with a circle on 74/4, 74/5 and 74/6, two rings on 74/7, and not drawn on 74/2 and 74/3. Z-01 wants one drawing for one landmark. Take the one of 74/5, which shows both kinds the game has: a low, stepped one with slim columns, and a high one with a thick round post at each corner. The low one, without posts (north-east-hall.platform and north-east-hall.disc there): a 20 by 20 px square, rm-f-paper rm-s-building, with a circle of r 5 in it, rm-f-paper rm-s-decoration. The high one, with posts: the same, and four dots of r 3, rm-f-ink, 8 px left and right of and above and below the middle, at the corners (as centre-hall.pillar-1 to -4 there). All four here have posts: the 3D view shows a thick round post at each corner. Also in: I-8, G-10, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "74/2",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    886,
+    886,
+    1162,
+    1162
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The five platforms with the blue disc are not drawn",
+   "text": "The texture and the 3D view show a raised platform with a blue disc in the middle of each hall, at (896, 896), (1152, 896), (896, 1152), (1152, 1152), and in the crossing at (1024, 1024). Here they are missing, while 74/1, 74/4, 74/5, 74/6 and 74/7 draw the same platforms. Z-01 wants one drawing for one landmark. Take the one of 74/5, which shows both kinds the game has: a low, stepped one with slim columns, and a high one with a thick round post at each corner. The low one, without posts (north-east-hall.platform and north-east-hall.disc there): a 20 by 20 px square, rm-f-paper rm-s-building, with a circle of r 5 in it, rm-f-paper rm-s-decoration. The high one, with posts: the same, and four dots of r 3, rm-f-ink, 8 px left and right of and above and below the middle, at the corners (as centre-hall.pillar-1 to -4 there). The four in the halls are without posts, the one in the crossing has posts. Also in: I-7, G-9, I-9, H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "74/3",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    950,
+    1014,
+    970,
+    1162
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The three platforms with the blue disc are not drawn",
+   "text": "The texture and the 3D view show a raised platform with a blue disc at (960, 1024), (960, 1088) and (960, 1152). Here they are missing, while 74/1, 74/4, 74/5, 74/6 and 74/7 draw the same platforms. Z-01 wants one drawing for one landmark. Take the one of 74/5, which shows both kinds the game has: a low, stepped one with slim columns, and a high one with a thick round post at each corner. The low one, without posts (north-east-hall.platform and north-east-hall.disc there): a 20 by 20 px square, rm-f-paper rm-s-building, with a circle of r 5 in it, rm-f-paper rm-s-decoration. The high one, with posts: the same, and four dots of r 3, rm-f-ink, 8 px left and right of and above and below the middle, at the corners (as centre-hall.pillar-1 to -4 there). Those at (960, 1024) and (960, 1152) have posts, the one at (960, 1088) has none. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "74/4",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    950,
+    886,
+    1098,
+    1162
+   ],
+   "ids": [
+    "platform-north",
+    "platform-north-disc",
+    "platform-northeast",
+    "platform-northeast-disc",
+    "platform-south",
+    "platform-south-disc",
+    "platform-southwest",
+    "platform-southwest-disc",
+    "platform-northeast-post-1",
+    "platform-northeast-post-2",
+    "platform-northeast-post-3",
+    "platform-northeast-post-4",
+    "platform-southwest-post-1",
+    "platform-southwest-post-2",
+    "platform-southwest-post-3",
+    "platform-southwest-post-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Platforms have a thin brown outline and no paper inside",
+   "text": "The shapes and the choice of which two have posts are right. But the squares are rm-s-decoration with no fill, and the posts rm-f-ink_deco, while 74/5 and 74/6 draw the same platforms with a dark outline and paper inside (L-01, Z-01). Give the squares rm-f-paper rm-s-building, the circles rm-f-paper rm-s-decoration with r 5, and the posts rm-f-ink, as on 74/5. Also in: I-7, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "74/6",
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    1014,
+    790,
+    1034,
+    938
+   ],
+   "ids": [
+    "platform-north",
+    "platform-north-disc",
+    "platform-great-disc"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "North platform lacks its posts, and both discs have the dark line",
+   "text": "In the 3D view the platform at (1024, 800) has a thick round post at each corner, like the one in the middle of 74/5 (centre-hall.pillar-1 to -4) and two on 74/4; here it looks the same as platform-great, which has none. Add four dots of r 3, rm-f-ink, at (1016, 792), (1032, 792), (1032, 808) and (1016, 808). Both discs are rm-s-building with r 6; on 74/5 they are rm-f-paper rm-s-decoration with r 5. Also in: H-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "74/7",
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    951,
+    855,
+    1097,
+    1043
+   ],
+   "ids": [
+    "teleporter-north",
+    "teleporter-north-inner",
+    "teleporter-west",
+    "teleporter-west-inner",
+    "teleporter-east",
+    "teleporter-east-inner",
+    "teleporter-hall-west",
+    "teleporter-hall-west-inner",
+    "teleporter-hall-east",
+    "teleporter-hall-east-inner"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Platforms with the blue disc are drawn as two rings",
+   "text": "The five platforms at (1024, 864), (960, 928), (1088, 928), (981, 1034) and (1066, 1034) are two rings. In the game they stand on a square base, and 74/4, 74/5 and 74/6 draw them so. Z-01 wants one drawing for one landmark. Take the one of 74/5, which shows both kinds the game has: a low, stepped one with slim columns, and a high one with a thick round post at each corner. The low one, without posts (north-east-hall.platform and north-east-hall.disc there): a 20 by 20 px square, rm-f-paper rm-s-building, with a circle of r 5 in it, rm-f-paper rm-s-decoration. The high one, with posts: the same, and four dots of r 3, rm-f-ink, 8 px left and right of and above and below the middle, at the corners (as centre-hall.pillar-1 to -4 there). Those at (960, 928), (1088, 928) and (1066, 1034) have posts; those at (1024, 864) and (981, 1034) have none. In the great hall keep the squares clear of the walls and of the arrows drop-west and drop-east. Also in: I-7, H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "74/1",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    762,
+    890,
+    1158,
+    1286
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Columns in the middle of the chambers are missing",
+   "text": "74/5 and 74/6 draw the columns of the halls and chambers as small circles, rm-f-paper rm-s-decoration: r 6 for the wide column with a ring round its foot, and 74/5 r 4 for the plain one. Here eight wide ones are missing, at (896, 896), (896, 1024), (1024, 1024), (1152, 1024), (768, 1152), (896, 1152), (1024, 1152), (1024, 1280). The four plain ones, at (1024, 896), (768, 1024), (1152, 1152), (896, 1280), are the cartographer's small octagons today; that role is asked to take them out, so draw them as circles of r 4. Also in: G-8, H-8, I-8, F-9, G-9, H-9, H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "74/1",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    762,
+    890,
+    1158,
+    1286
+   ],
+   "ids": [
+    "wall-ta46e2",
+    "wall-td0bf3",
+    "wall-t404e4",
+    "wall-t2ac73"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Four columns are drawn as small dark octagon walls",
+   "text": "At (1024, 896), (768, 1024), (1152, 1152), (896, 1280) a plain column is a closed wall of 6 px, which reads as a black dot. 74/5 has the same column at (960, 896) as a light circle by the decorator (Z-01). Take out these four walls and close the floor under them; the decorator is asked to draw the columns. Also in: F-8, I-9, G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "74/2",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    872,
+    872,
+    1176,
+    1176
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The columns in the four halls are missing",
+   "text": "74/5 and 74/6 draw the columns of the halls and chambers as small circles, rm-f-paper rm-s-decoration: r 6 for the wide column with a ring round its foot, and 74/5 r 4 for the plain one. Each hall here has four wide ones round its platform, as the halls of 74/5 have: (878, 878), (914, 878), (878, 914), (914, 914), (1134, 878), (1170, 878), (1134, 914), (1170, 914), (878, 1134), (914, 1134), (878, 1170), (914, 1170), (1134, 1134), (1170, 1134), (1134, 1170), (1170, 1170). Also in: I-7, G-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "74/3",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    762,
+    922,
+    1158,
+    1254
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The columns in the halls and chambers are missing",
+   "text": "74/5 and 74/6 draw the columns of the halls and chambers as small circles, rm-f-paper rm-s-decoration: r 6 for the wide column with a ring round its foot, and 74/5 r 4 for the plain one. Here all are missing. Wide ones: (864, 928), (928, 928), (992, 928), (1056, 928), (864, 1248), (928, 1248), (992, 1248), (1056, 1248), (1088, 1024), (832, 1152). Plain ones: (768, 1088) and (1152, 1088). Also in: H-7, G-10, H-10, I-8, G-9, F-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "74/4",
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    858,
+    794,
+    1190,
+    1254
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The columns in the halls and chambers are missing",
+   "text": "74/5 and 74/6 draw the columns of the halls and chambers as small circles, rm-f-paper rm-s-decoration: r 6 for the wide column with a ring round its foot, and 74/5 r 4 for the plain one. Here ten wide ones are missing: (992, 800), (1056, 800), (864, 992), (864, 1056), (1184, 992), (1184, 1056), (992, 1248), (1056, 1248), (960, 1024), (1088, 1024). Also in: G-8, I-8, H-10, H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "74/2",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    884,
+    884,
+    1164,
+    1164
+   ],
+   "ids": [
+    "wall-tbe64c",
+    "wall-t1efd7",
+    "wall-t6a3b3",
+    "wall-tea7b8",
+    "wall-t4a5a6",
+    "wall-t4087f",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-tb261e",
+    "wall-t78f1e",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-tb3d8d",
+    "wall-t304c3",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-t9fd5e",
+    "wall-t12383",
+    "wall-13",
+    "wall-14",
+    "wall-15",
+    "wall-16"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Doorways are gaps in one line, not the short necks of the other maps",
+   "text": "On 74/1, 74/4, 74/5 and 74/6 every doorway is a short neck about 5 px long and 8 px wide between two spaces that stand apart: at (1024, 864) of 74/4, wall-t62722 ends at y 861 and wall-tc7041 goes on at y 866. The floor of the data and the texture show the same neck here. On this map a doorway is a gap in one single line, so the same building looks drawn by another hand (Z-01; the true shape is that of the data, M-03). Draw the neck at each of the 12 doorways, 8 px wide, and end the floors on either side at it: (992, 896), (1024, 928), (1152, 992), (1120, 1024), (1056, 1152), (1024, 1120), (896, 1056), (928, 1024), (1024, 992), (1056, 1024), (1024, 1056), (992, 1024). Also in: I-8, H-9, G-8, H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "74/3",
+   "role": "cartographer",
+   "cell": "G-8",
+   "box": [
+    756,
+    985,
+    1164,
+    1191
+   ],
+   "ids": [
+    "wall-t39e61",
+    "wall-tb0523",
+    "wall-t7bf29",
+    "wall-t8ccd7",
+    "wall-t2cc18",
+    "wall-1",
+    "wall-t8cc1d",
+    "wall-t6b6ea",
+    "wall-t59778",
+    "wall-2",
+    "wall-t08b5e",
+    "wall-tc21eb",
+    "wall-tbf693",
+    "wall-t5a4d2",
+    "wall-tde618",
+    "wall-tb3117",
+    "wall-t762de",
+    "wall-t03827",
+    "wall-ted009",
+    "wall-t7eb6f",
+    "wall-tc983c",
+    "wall-t8e39c",
+    "wall-t65f9c",
+    "wall-t6a41d",
+    "wall-t7b34d",
+    "wall-tdcb11",
+    "wall-t1b4d7",
+    "wall-t081e5",
+    "wall-tdbb16",
+    "wall-tdf5dc",
+    "wall-t02ecd",
+    "wall-t1e0b5",
+    "wall-t7ac1e",
+    "wall-t27ddd",
+    "wall-tdc5d3",
+    "wall-t3c785",
+    "wall-t39074",
+    "wall-t424d8",
+    "wall-t5c94b",
+    "wall-t506d6",
+    "wall-te5c92",
+    "wall-t7f42b",
+    "wall-t659e3",
+    "wall-tc3827",
+    "wall-3",
+    "wall-taeb1a",
+    "wall-t19a8d",
+    "wall-4",
+    "wall-t095ae",
+    "wall-t67daf"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Doorways are gaps in one line, not the short necks of the other maps",
+   "text": "On 74/1, 74/4, 74/5 and 74/6 every doorway is a short neck about 5 px long and 8 px wide between two spaces that stand apart: at (1024, 864) of 74/4, wall-t62722 ends at y 861 and wall-tc7041 goes on at y 866. The floor of the data and the texture show the same neck here. On this map a doorway is a gap in one single line, so the same building looks drawn by another hand (Z-01; the true shape is that of the data, M-03). Draw the neck at each of the 22 doorways, 8 px wide, and end the floors on either side at it: (896, 992), (1024, 992), (864, 1088), (1056, 1088), (896, 1184), (1024, 1184), (800, 1024), (832, 1056), (928, 1024), (1056, 1024), (1120, 1024), (768, 1056), (1152, 1056), (928, 1088), (992, 1088), (768, 1120), (1152, 1120), (1088, 1120), (800, 1152), (864, 1152), (992, 1152), (1120, 1152). Also in: H-8, G-9, H-9, F-8, I-8, F-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "map": "74/7",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    948,
+    852,
+    1100,
+    967
+   ],
+   "ids": [
+    "wall-t7afc3",
+    "wall-t19557",
+    "wall-t4990c",
+    "wall-t328f4",
+    "wall-tc7b3e",
+    "wall-t6befd",
+    "wall-t7c8ef",
+    "wall-t8040e",
+    "wall-t4bfb2",
+    "wall-t6785c",
+    "wall-t2eab3",
+    "wall-t223c3",
+    "wall-tb409c",
+    "wall-t556e2",
+    "wall-tf4819"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Doorways are gaps in one line, not the short necks of the other maps",
+   "text": "On 74/1, 74/4, 74/5 and 74/6 every doorway is a short neck about 5 px long and 8 px wide between two spaces that stand apart: at (1024, 864) of 74/4, wall-t62722 ends at y 861 and wall-tc7041 goes on at y 866. The floor of the data and the texture show the same neck here. On this map a doorway is a gap in one single line, so the same building looks drawn by another hand (Z-01; the true shape is that of the data, M-03). Draw the neck at each of the 6 doorways, 8 px wide, and end the floors on either side at it: (992, 864), (1056, 864), (960, 896), (1088, 896), (1024, 896), (1024, 960). Also in: I-7, H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "74/1",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    948,
+    857,
+    972,
+    999
+   ],
+   "ids": [
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three doorways of the north corridor are gaps in one line",
+   "text": "At (960, 864), (960, 928) and (960, 992) the doorway is two stubs across the corridor, while every other doorway of this map is a short neck about 5 px long, as on 74/4, 74/5 and 74/6 (Z-01). The texture shows the same neck at these three. Draw them like the one at (896, 1056), and keep the openings. Also in: H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "map": "74/5",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    884,
+    820,
+    1164,
+    1230
+   ],
+   "ids": [
+    "wall-t778a8",
+    "wall-t3f48b",
+    "wall-td98f3",
+    "wall-t5936d",
+    "wall-t22ece",
+    "wall-t48ff3",
+    "wall-t54f94",
+    "wall-t1370f",
+    "wall-t4646e",
+    "wall-t47d3e",
+    "wall-tce66c",
+    "wall-t82502",
+    "wall-t9af5a",
+    "wall-t52ee0",
+    "wall-tc0ca3",
+    "wall-td41ee",
+    "wall-t86968",
+    "wall-t25b9f",
+    "wall-t4541c",
+    "wall-tb6f02",
+    "wall-t330dd",
+    "wall-t2853f",
+    "wall-t5ec48",
+    "wall-t94db5",
+    "wall-tde060",
+    "wall-t67543",
+    "wall-t1c618",
+    "wall-t4962a",
+    "wall-t068a2",
+    "wall-te49aa",
+    "wall-tc44e1",
+    "wall-t3db54",
+    "wall-te2635",
+    "wall-tdc9b3",
+    "wall-t43bba",
+    "wall-t5d939"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Doorways are narrower than on the other maps",
+   "text": "The necks are 6 px wide between the middles of their walls, so only about 3 px of floor shows. On 74/4 and 74/6 the same doorway is 8 px, on 74/1 it is 9. The floor of the data is about 8.5 px wide there, at (992, 1024), (1056, 1024) and (1024, 864). Move the two sides of each neck apart to 8 px and leave the rest of these walls as it is. Also in: H-8, I-7, G-7, H-9, I-9, H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "map": "74/3",
+   "role": "decorator",
+   "cell": "G-9",
+   "box": [
+    884,
+    1078,
+    1035,
+    1098
+   ],
+   "ids": [
+    "stair-west-1",
+    "stair-west-2",
+    "stair-west-3",
+    "stair-west-4",
+    "stair-west-5",
+    "stair-east-1",
+    "stair-east-2",
+    "stair-east-3",
+    "stair-east-4",
+    "stair-east-5"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Stairs are wider than on the other maps",
+   "text": "The lines are 20 px long and nearly touch the corridor walls. The same flight is 12 px wide on 74/2, 74/4 and 74/7 and 14 px on 74/1, and the steps in the texture are about 14 px wide between the side strips (Z-01, F-08). Make the lines 14 px long, about the middle of the corridor. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "map": "74/5",
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1014,
+    886,
+    1034,
+    1164
+   ],
+   "ids": [
+    "north-stairs.tread-1",
+    "north-stairs.tread-2",
+    "north-stairs.tread-3",
+    "north-stairs.tread-4",
+    "north-stairs.tread-5",
+    "north-stairs.tread-6",
+    "south-stairs.tread-1",
+    "south-stairs.tread-2",
+    "south-stairs.tread-3",
+    "south-stairs.tread-4",
+    "south-stairs.tread-5",
+    "south-stairs.tread-6"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Stairs are wider than on the other maps",
+   "text": "The lines are 20 px long and nearly touch the corridor walls. The same flight is 12 px wide on 74/2, 74/4 and 74/7 and 14 px on 74/1, and the steps in the texture are about 14 px wide between the side strips (Z-01, F-08). Make the lines 14 px long, about the middle of the corridor. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F019",
+   "map": "74/2",
+   "role": "decorator",
+   "cell": "G-9",
+   "box": [
+    843,
+    1190,
+    1205,
+    1252
+   ],
+   "ids": [
+    "one-way-southwest",
+    "one-way-southeast"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Only one side of each balcony has its red arrow",
+   "text": "In both south halls the ledge drops to the lower floor on the west and on the east side of the round balcony, but only the west side has an arrow. 74/7 has the same ledge and an arrow on each side, drop-west and drop-east (Z-01, E-09). Add the mirrored arrows on the east side, crossing the ledge at about (932, 1212) and (1188, 1212). Also in: I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "74/1",
+  "74/2",
+  "74/3",
+  "74/4",
+  "74/5",
+  "74/6",
+  "74/7"
+ ]
+}
