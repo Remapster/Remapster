@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,30 @@
    "at": "2026-12-28",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "367dcface7f05cc30fa65cebd5c5004306223d84",
+      "drawing.svg": "0acd0e1c3db0de3afd8e777325b53787c6ebc0bf",
+      "labels.json": "658606b5059beacb82c73da54d2f85ca9b0eed06",
+      "map.svg": "12075a7cbdcd73ce7708f26513917b737110682e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-7/c4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The exit to Windurst Woods is not in the data and has no link"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -83,7 +106,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+      "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+     },
+     "cartographer": {
+      "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+      "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+      "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+     },
+     "decorator": {
+      "drawing.svg": "0acd0e1c3db0de3afd8e777325b53787c6ebc0bf",
+      "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+      "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+      "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -106,6 +157,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-28",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

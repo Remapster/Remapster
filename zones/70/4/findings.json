@@ -20,6 +20,24 @@
     "I-9": "the south end of the east room is closed and square, with the shallow recess on its west side as on the game map; clean"
    },
    "summary": "The map shows the hall, the corridor and the east room as the data and the game map have them, on one level. Both doorways and the north door are open, and the name Windurst Woods stands with its arrow above the door. The drawing needs no change; only the exit's entry and link are missing from the data."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:14Z",
+   "reviewed": {
+    "decor.svg": "367dcface7f05cc30fa65cebd5c5004306223d84",
+    "drawing.svg": "0acd0e1c3db0de3afd8e777325b53787c6ebc0bf",
+    "labels.json": "658606b5059beacb82c73da54d2f85ca9b0eed06",
+    "map.svg": "12075a7cbdcd73ce7708f26513917b737110682e"
+   },
+   "coverage": {
+    "H-7": "unchanged: the way past the north door fades out and the arrow starts at its end; the link is still missing (F001)",
+    "H-8": "wall-1 is gone and the counter stands in its place, on the raised band of the height map; it meets the south and east walls and the walls round it are whole",
+    "I-8": "with wall-1 gone the corridor's wall still meets the hall's east wall at 1088,1018 without a gap; both doorways are open",
+    "I-9": "unchanged: the south end of the east room is closed, with the shallow recess on its west side as on the game map"
+   },
+   "summary": "The map shows the hall, the corridor and the east room as the data and the game map have them, on one level, with every way open. The reception counter is now a narrow band in the paper colour with thin brown lines, and no longer reads as a walled-off room. Only the exit's entry and link are still missing from the data."
   }
  ],
  "findings": [
@@ -50,6 +68,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "exits.json still lists no exit and exit.windurst-woods has no link; it needs somebody with the zone data"
     }
    ]
   },
@@ -79,6 +104,13 @@
      "changed": [
       "wall-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 is out; the floor runs on under the counter, and wall-t0d06f and wall-t26522 are as they were and still join at 1088,1018"
     }
    ],
    "role": "cartographer",
@@ -96,7 +128,7 @@
    "category": "wrong",
    "title": "The counter is drawn as a wall",
    "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here wall-1 is a built wall of 3 px instead, in one line with the corridor's wall, so the floor behind the counter looks like a walled-off room with no door. A counter gets no wall line (W-05). Take wall-1 out and leave the floor, the hall's wall wall-t0d06f and the corridor's wall wall-t26522 as they are; the decorator draws the counter in its place (own finding).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -126,6 +158,13 @@
       "counter-front",
       "counter-back"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the counter is drawn as asked: paper fill between two rm-s-decoration lines, 4 px deep, its front on the given points and the band on the south side, as in the height map and the texture; both lines end at the walls. The other maps of the zone are not in this sandbox, so the match with 70/5 is not checked"
     }
    ],
    "role": "decorator",
@@ -140,7 +179,7 @@
    "category": "missing",
    "title": "The counter is missing from the decor",
    "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here the decor has none, and the cartographer's wall-1 stands in its place (own finding: it goes). Draw the counter as on 70/5: paper fill, front and back line in rm-s-decoration, about 4 px deep. Its front runs where wall-1 is now: (1014,1030), (1014,1018), (1018,1014), (1056,1014), (1060,1018), (1088,1018); the band lies on the inner, south side of it, as the dark band in the texture. End it at the walls.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
