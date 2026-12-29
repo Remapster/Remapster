@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "74/4",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -29,5 +29,88 @@
    "summary": "The map is clean and complete: two separate halves of the same shape, with every hall, chamber and corridor of the game map at its true place. All 14 narrow doorways, two of them with doors, are open, the walls join, the stairs and the four platforms stand where the data has them. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    950,
+    886,
+    1098,
+    1162
+   ],
+   "ids": [
+    "platform-north",
+    "platform-north-disc",
+    "platform-northeast",
+    "platform-northeast-disc",
+    "platform-south",
+    "platform-south-disc",
+    "platform-southwest",
+    "platform-southwest-disc",
+    "platform-northeast-post-1",
+    "platform-northeast-post-2",
+    "platform-northeast-post-3",
+    "platform-northeast-post-4",
+    "platform-southwest-post-1",
+    "platform-southwest-post-2",
+    "platform-southwest-post-3",
+    "platform-southwest-post-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Platforms have a thin brown outline and no paper inside",
+   "text": "The shapes and the choice of which two have posts are right. But the squares are rm-s-decoration with no fill, and the posts rm-f-ink_deco, while 74/5 and 74/6 draw the same platforms with a dark outline and paper inside (L-01, Z-01). Give the squares rm-f-paper rm-s-building, the circles rm-f-paper rm-s-decoration with r 5, and the posts rm-f-ink, as on 74/5. Also in: I-7, H-9.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    858,
+    794,
+    1190,
+    1254
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The columns in the halls and chambers are missing",
+   "text": "74/5 and 74/6 draw the columns of the halls and chambers as small circles, rm-f-paper rm-s-decoration: r 6 for the wide column with a ring round its foot, and 74/5 r 4 for the plain one. Here ten wide ones are missing: (992, 800), (1056, 800), (864, 992), (864, 1056), (1184, 992), (1184, 1056), (992, 1248), (1056, 1248), (960, 1024), (1088, 1024). Also in: G-8, I-8, H-10, H-8.",
+   "status": "open"
+  }
+ ]
 }
