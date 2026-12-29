@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ddfdebb62b16aa5b904a7619708731c34b46e240",
+    "features.geojson": "dfa9ada49320996d1a1fe06aabb67818278f5b04",
+    "frame.json": "6c39b3adae5709934d101068747197dd565986ba",
+    "trim.json": "be31f135671888f3ebb43785a8280c7fccfade28",
+    "walkable.geojson": "ccb6030914dcddf2c6127a40a471f0e6b00e9c01"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-pillar",
+   "text": "The small closed outline in the hall is a natural rock pillar that reaches the ceiling: no floor in it, and no hole or pit, so it has no mark. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1034,
+     875,
+     1050,
+     890
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-ledge",
+   "text": "The short line in the north of the hall is the front of a rock shelf, a drop of about 2.2 yalms. It ends in the open on purpose: at its east end the shelf runs down as a slope that counts as walked floor. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1034,
+     855,
+     1060,
+     870
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulders-left-out",
+   "text": "svgq drops still lists two of the loose boulders, at (1054, 887) and (1010, 897), and the 3 px tip of the slope under the shelf, at (1050, 874). They are small and left without a line on purpose.",
+   "applies_to": {
+    "box": [
+     1005,
+     872,
+     1058,
+     902
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-solid",
+   "text": "All seven passages are the same kind of rock tunnel or gate and are open past the door on the next map, so their sides are solid. compose had dashed the two at the crossing (to 93/12 and 93/14); data-covered is set to no there. The rock doors and wooden gates are openings, without a line.",
+   "applies_to": {
+    "box": [
+     928,
+     784,
+     1184,
+     1256
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs",
+   "text": "I saw no stairs and no water on this map. The dark patches at the two forks are darker ground.",
+   "applies_to": {
+    "box": [
+     896,
+     784,
+     1184,
+     1264
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ddfdebb62b16aa5b904a7619708731c34b46e240",
+    "features.geojson": "dfa9ada49320996d1a1fe06aabb67818278f5b04",
+    "frame.json": "6c39b3adae5709934d101068747197dd565986ba",
+    "trim.json": "be31f135671888f3ebb43785a8280c7fccfade28",
+    "walkable.geojson": "ccb6030914dcddf2c6127a40a471f0e6b00e9c01"
+   },
+   "outputs": {
+    "drawing.svg": "7d3ed80b04a51cc557976a88db5ec57f9f08af1e"
+   }
+  }
+ ]
+}
