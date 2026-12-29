@@ -31,6 +31,35 @@
     "I-10": "only the way past the passage to 129/16, open and fading; clean"
    },
    "summary": "The cavern reads well: all seven passages are open, the walls follow the data, and the terraces, pits and tunnels are where the data has them. No way is closed and no walkable part is missing. One blemish is left: the south-east pit ends in a square stub."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:21Z",
+   "reviewed": {
+    "decor.svg": "ae1375ed5730c070a1de41e6dd7f7feaf675afda",
+    "drawing.svg": "5097b3ee4b4c4ffe367f354b66d78d4e590c4c68",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "230fcafc64e37b99c85b42acc7d0d4ca8e4d3f46"
+   },
+   "coverage": {
+    "I-6": "unchanged: the north tunnel is open to 129/11 and fades out",
+    "G-7": "unchanged: the way past the passage to 129/10 fades out; clean",
+    "H-7": "unchanged: chamber and tunnel follow the data, both ways to 129/10 are open",
+    "I-7": "the shell is out and the north terrace is plain floor; its two gaps are its slopes and its edge joins the walls",
+    "J-7": "unchanged: the way to 129/11 is open; clean",
+    "H-8": "the west half of the new ledge-20 follows the top of the spiral rise; the terrace edge and walls join as before",
+    "I-8": "ledge-20 winds in along the ridge; the two free ends lint lists are right, the outer one at the way up and the inner one at the middle of the spiral. The old thin line is out. The rock at (1143, 1031) is plain floor now; drops lists it, but free-standing rocks are left out on all maps. East pit and shelf unchanged",
+    "J-8": "unchanged: bay and east chamber follow the data, the way to 129/11 is open",
+    "G-9": "unchanged: the way to 129/14 is open; clean",
+    "H-9": "unchanged: west and south pits and the shelf lie on their chasms; the terrace's north gap is its slope",
+    "I-9": "the south-east pit now has a short blunt end, filled up to its line; the rising tunnel is unchanged and open",
+    "J-9": "unchanged: the tunnel's bend follows the data",
+    "G-10": "unchanged: the south-west tunnel ends closed, as in the data",
+    "H-10": "the rock at (1015, 1271) is plain floor now, with no patch left; drops lists it, but free-standing rocks are left out on all maps. The terrace edge and the way to 129/16 are fine",
+    "I-10": "unchanged: the way past the passage to 129/16 fades out; clean"
+   },
+   "summary": "All five findings are fixed and the changes brought no new fault. The seven passages are open, the walls, terraces and pits follow the data, and the spiral rise now has a ledge like its twins. The map is ready."
   }
  ],
  "findings": [
@@ -49,7 +78,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south-east pit ends in a square stub",
@@ -71,6 +100,13 @@
      "changed": [
       "wall-103"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-103 has a short blunt end from (1113, 1180) to (1106, 1183), the fill reaches it and the stub is gone"
     }
    ]
   },
@@ -100,6 +136,13 @@
      "changed": [
       "ledge-20"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-20 runs along the top of the steep outer side and winds in with the ridge of the height map; it is open at the south near (1100, 1004), where the rise is low. Maps 3 and 13 are not in this folder, so the match with them is for the zone review"
     }
    ],
    "role": "cartographer",
@@ -114,7 +157,7 @@
    "category": "missing",
    "title": "The spiral rise has no ledge, though its twins on maps 3 and 13 have one",
    "text": "The spiral at (1088,987) is raised ground: it stands 2 to 4 yalms above the floor round it, with a steep outer side. Maps 3 (ledge-1) and 13 (ledge-t031c2) draw the same rise as a ledge, rm-s-wall. Here only a thin decoration line shows it. Right: a ledge along the top of the outer side, winding in as on map 3 (W-05, Z-01), open where the rise can be walked up. The decorator has a finding to take the decoration out. Also in: I-8.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -142,6 +185,13 @@
      "changed": [
       "fossil"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "fossil is out of the decor; only ledge-20 shows the spiral"
     }
    ],
    "role": "decorator",
@@ -159,7 +209,7 @@
    "category": "design",
    "title": "The spiral is a thin decoration here and a ledge on maps 3 and 13",
    "text": "One thing is drawn in two ways (Z-01): fossil is a rm-s-decoration line, while maps 3 and 13 show the same raised spiral with a wall line, which fits its height of 2 to 4 yalms. Right: take fossil out, together with the ledge that the cartographer is asked to draw there. Also in: I-8.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -188,6 +238,13 @@
       "shell",
       "shell-ribs"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "shell and shell-ribs are out and the terrace is plain floor there"
     }
    ],
    "role": "decorator",
@@ -206,7 +263,7 @@
    "category": "design",
    "title": "One shell is drawn here, and none of those on maps 1, 3, 8 and 17",
    "text": "The texture has the same fan shells on map 1 (1224,953), on map 3 (five in the great hall), on map 8 ((1051,1146) and (1091,1138)) and on map 17 (three in the south hall), and none is drawn there, nor does the game map draw any. A player takes the single one for a special place. Right: take shell and shell-ribs out, so that the maps agree (Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -236,6 +293,13 @@
       "wall-3",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-2 and wall-3 are out and the floor runs on under both, without a patch"
     }
    ],
    "role": "cartographer",
@@ -254,7 +318,7 @@
    "category": "design",
    "title": "Small rocks are outlined here and left out on the other maps",
    "text": "The outlines at (1143,1031) and (1015,1271) go round small standing rocks. The same rocks stand on nearly every map, for example at (986,863) on map 5, (1000,1057) on map 7, (906,1046) on map 10 and (1018,1022) on map 18, and only maps 2, 4 and 15 outline a few of them. Level of detail is to be the same on all maps (Z-01), and small free-standing things are left out (style guide, Walls). Right: take these outlines out and leave plain floor.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

@@ -1,9 +1,8 @@
-# Review r0, map 129/15
+# Review r0 after the zone review, map 129/15
 
-The map is sound. One low finding: the lower tip of the south-east pit (wall-103).
+All five findings (F001 to F005) are fixed. Nothing new.
 
 Unsure of:
 
+- Whether the spiral's ledge looks the same as on maps 3 and 13: those maps are not in this folder. It fits the heights of this map.
 - Whether players can drop onto the two shelves beside the east and south pits, or down the terrace edges. The data does not say. The map shows no red arrows there, and I raised none.
-- The spiral and the shell are not on the game map. Both are real shapes in the data, so I left them. An editor may see it otherwise.
-- The walls lie 5 to 10 px off the game map in many places. They fit the texture and height maps, which count for position.
