@@ -1,8 +1,8 @@
-# Decorator's report, 271/7 Cirdas Caverns [U], r0
+# Decorator's report, 271/7 Cirdas Caverns [U], r1
 
-There were no remarks and no findings.
+**F001, fixed.** The cliff ledge-1 now has a red one-way arrow at (1056, 1088), pointing west, from the upper floor down to the lower one. It has the full size, because its head is narrower than the way (L-06).
 
-**Drawn: nothing.** The game map shows only the walls of the cave, and its title. It has no names, water or landmarks, and the brief lists no exits. `decor.svg` and `labels.json` therefore stay empty.
+**Otherwise nothing is drawn.** The game map shows only the walls of the cave, and its title. It has no names, water or landmarks, and the brief lists no exits. `labels.json` stays empty.
 
 **Looked at and left out**
 
@@ -12,4 +12,5 @@ There were no remarks and no findings.
 
 **Unsure**
 
-- The cliff at (1056, 1088), about 10 yalms high, with a climbing ivy on its face. The data does not say which way people can use it. I drew no one-way arrow. An editor who knows the place should say whether it needs one.
+- Whether people can climb the ivy on the cliff back up. The data does not say. The arrow rests on the finding and on the same drops on map 12.
+- Whether the arrows on map 12 have the same size: that map is not in this folder.
