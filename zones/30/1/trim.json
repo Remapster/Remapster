@@ -1,0 +1,57 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "islands",
+   "why": "the big island and the small ones around it, without trees and with the tunnel at 244, 244 open",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      186,
+      165,
+      400,
+      335
+     ],
+     "h": [
+      -80,
+      -5.4
+     ],
+     "why": "an invisible plane at -8 yalms under the rim of the big island, where nothing is drawn, the cliff ledges beside it, and loose rocks and a tree foot far below; the island people walk on ends at -5.3"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      242,
+      237.5,
+      245.6,
+      250.5
+     ],
+     "why": "the roof of the tunnel at 244, 244 between two valleys, and the hill over it: no floor lies on it"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_tab_*",
+      "_tu_*",
+      "_rat_*"
+     ],
+     "why": "trees and bushes: their crowns hide the floor, and the game map draws none"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "bah_*iwa*"
+     ],
+     "why": "tops of loose rocks, most of them floating beside the big island, that nobody can reach; the rocks stay in the picture"
+    }
+   ]
+  }
+ ]
+}

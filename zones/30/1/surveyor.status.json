@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (islands 0.998; all floor 0.998); marked not floor, in none of these shares: 2416 m.u.² of reached floor: islands.ops[0] 2244.7 (an invisible plane at -8 yalms under the rim of the big island, where nothing is drawn, the cliff ledges beside it, and loose rocks and a tree foot far below; the island people walk on ends at -5.3); islands.ops[3] 195.9 (tops of loose rocks, most of them floating beside the big island, that nobody can reach; the rocks stay in the picture); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-islands-cut-short",
+   "text": "The small islands at about (222, 340) and (292, 340) end in a straight edge near v 343, and those at about (342, 347) and (404, 347) are missing. The game map draws all four, and the picture of the whole zone has them whole. The cut of the zone took them from this map's data; a trim cannot bring them back. Until the cut is corrected, take their shapes from the whole zone ('extract view 30/1 --trim none --of zone').",
+   "applies_to": {
+    "box": [
+     208,
+     335,
+     418,
+     362
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-islands-no-floor-data",
+   "text": "The small islands around the big one are drawn in the pictures, but the data has no walkable floor on them, so neither the cover nor the floor layers hold them. The game map draws many of them as land of the same colour as the big island. Whether people can get to them is not known from the data. They are untouched but for their trees.",
+   "applies_to": {
+    "box": [
+     100,
+     165,
+     440,
+     365
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel",
+   "text": "A tunnel runs north to south from about (244, 238) to (244, 250), through the hill between two valleys. The trim takes off its roof and the strip of hill above it. The white slivers beside it are inside the hill and are no holes in the ground. It is a covered way. The game map draws the two valleys but not the tunnel.",
+   "applies_to": {
+    "box": [
+     242,
+     237.5,
+     245.6,
+     250.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "invisible-plane",
+   "text": "walkable.floor-L0.png and walkable.geojson hold a flat plane at -8 yalms that sticks out past the rim of the big island, fills the pit at (336, 280) and the gap around (272, 288). Nothing is drawn there and it lies below the cliff edge. It is marked as not floor. The edge of the island is the cliff line in the picture, not the edge of that floor. Many level 1 pieces of the brief that 'cross' the floor (P13, P10, P17, P18 and others at -1.2 to 2) are only the island's rim over this plane, not bridges.",
+   "applies_to": {
+    "box": [
+     186,
+     165,
+     400,
+     335
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-and-rocks",
+   "text": "Trees and larger bushes are removed on the whole map: the game map draws none. The tops of loose rocks, most of them floating beside the island, are marked as not floor; the rocks stay in the picture.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "straight-ends-north",
+   "text": "The land north of the valleys ends in straight steps, and has square holes near (284, 230), (307, 231) and (332, 244). That is where the 3D data ends, not walls. No walkable floor lies there. The game map lets its lines run out softly in the north.",
+   "applies_to": {
+    "box": [
+     230,
+     165,
+     385,
+     255
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   },
+   "outputs": {
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0"
+   }
+  }
+ ]
+}
