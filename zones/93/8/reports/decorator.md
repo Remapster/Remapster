@@ -14,3 +14,10 @@ There were no remarks and no findings.
 - The pond's fill goes up to the cave wall, as on the game map. The water in the data stops up to about 10 px short of it in the south-east.
 - The rock pillar in the big hall is only a small ring and could be read as a pit. The drawing's line is left as it is.
 - In the preview the floor changes its tone at a hard upright edge in the tunnel to the west hall, near (840, 990). It does not come from the decor.
+
+# r1
+
+There were no findings or remarks for the decorator. The drawing has one new line, ledge-3, the edge of the rock terrace in the east wall of the big hall. It touches nothing of the decor, which stays as it was.
+
+- No red arrow at the ledge: nobody can get up to the strip behind it (`svgq.py reach`), so it is no one-way route (E-09).
+- What is listed as unsure in r0 still holds.

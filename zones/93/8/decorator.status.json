@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f3cc718c7cf61f7eeb957ac51689e2e24978c0bf",
+    "edges.geojson": "eba6f2f7d951640660129234467c36bd64c2068d",
+    "features.geojson": "1dac6459b390c563c67186cb4421325213fb7be7",
+    "frame.json": "01125e2848417a14b6c760491cad7bdd7cc9e2dc",
+    "trim.json": "59b2bd1a3c1f26e190733693a5ec8c0e260564d8",
+    "walkable.geojson": "e9ed8da8de1c9e06f4a6b34a4a097a68c7b8fd5f"
+   }
   }
  ],
  "handoff": [
@@ -82,6 +95,24 @@
      980,
      850,
      1002
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-no-arrow",
+   "text": "No red arrow at ledge-3, on purpose: nobody can get up to the strip behind it, so it is no way down that people take (E-09).",
+   "applies_to": {
+    "box": [
+     1050,
+     968,
+     1068,
+     1008
     ]
    },
    "for": [
