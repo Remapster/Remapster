@@ -1,0 +1,217 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (landing 0.992; all floor 0.992); marked not floor, in none of these shares: 3943.7 m.u.² of reached floor: landing.ops[2] 1442.2 (cliff tops and slopes above the banks, over 15 yalms: nobody climbs them, and they lie over the tunnel mouths; west part); landing.ops[3] 427.2 (cliff tops and slopes above the banks, over 15 yalms: nobody climbs them, and they lie over the tunnel mouths; north part); landing.ops[4] 52.4 (cliff tops and slopes above the banks, over 15 yalms: nobody climbs them, and they lie over the tunnel mouths; hill north of the big island); landing.ops[5] 178.7 (cliff tops and slopes above the banks, over 15 yalms: nobody climbs them, and they lie over the tunnel mouths; east bank, north half); landing.ops[6] 94.8 (cliff tops and slopes above the banks, over 15 yalms: nobody climbs them, and they lie over the tunnel mouths; east bank, south half); landing.ops[7] 1748.3 (cliff tops and slopes above the banks, over 15 yalms: nobody climbs them, and they lie over the tunnel mouths; south part; the flat islands (15 to 21 yalms) are left out of these boxes); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cliff-tops",
+   "text": "The walkable data counts the cliff tops and slopes over 15 yalms as floor, although nobody climbs them. The trim marks them as not floor and cuts them away, so the banks end at the cliff foot, as on the game map. Leave out any part of floor-L0 or floor-L1 there. The brief's passages to 2/2 at 13 to 43 yalms (px 930 to 949 and 1149, y 608) are such slopes, not stairs.",
+   "applies_to": {
+    "box": [
+     170,
+     140,
+     400,
+     392
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "river-cliffs",
+   "text": "Where a cliff drops straight into the river with no bank at its foot, the preview has no wall line (for instance along the hill north of the big island, the east shore at the north end, and both sides of the south arm). The edge shows in the texture and height pictures: draw it from there.",
+   "applies_to": {
+    "box": [
+     230,
+     150,
+     385,
+     385
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "not-a-room",
+   "text": "The brief warns that 73182 yalm² behind door _02s are a separate room. They are the open South Landing with its tunnels: draw them as street. Doors _02s and _02t stand at the two piers and belong to the barge, so no wall needs an opening for them.",
+   "applies_to": {
+    "box": [
+     259,
+     283,
+     349,
+     384
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "barges",
+   "text": "At both piers the data has decks and sides of a vessel, 2 to 14 yalms, that no picture shows: collision only. We take it for the barge at its quay and count it as no floor. The game map does not draw it. Any traced scrap or floor over the water there is the barge; the wooden pier beside it is floor.",
+   "applies_to": {
+    "box": [
+     242,
+     196,
+     326,
+     327
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnels",
+   "text": "The tunnels west and south lie under rock, which the trim removes. The game map draws them in pale paper colour, so they are covered ways. Their mouths on the land are at map units (221,204), (213,244), (221,284), (229,300) and (300,339).",
+   "applies_to": {
+    "box": [
+     179,
+     200,
+     304,
+     382
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-tunnel-ends",
+   "text": "Five tunnel ends are the same dark piece: (196,338) and (261,372) lie at the exits to Jugner Forest. (196,261) and (181,285) have no zone line in the data. (291.5,340) stops at the back of the landing's rock face, and no opening shows from the landing side. Do not open that one onto the landing on the strength of the texture alone; the mouth beside it at (300,339) is open.",
+   "applies_to": {
+    "box": [
+     179,
+     258,
+     302,
+     375
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "knolls",
+   "text": "Three rock knolls stand on the landings, about 25 yalms high at the top: near (220,236), (244,308) and (292,332). The game map marks them with small arcs. They are kept in the picture; their tops are no floor.",
+   "applies_to": {
+    "box": [
+     216,
+     232,
+     296,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "island-hole",
+   "text": "The big island has a hole with straight edges in its middle: the game has no ground there, nothing was cut. The game map draws the island whole. Its straight edges are no walls.",
+   "applies_to": {
+    "box": [
+     256,
+     256,
+     280,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "islands-and-far-banks",
+   "text": "The game map colours as land only the west banks and the South Landing. The islands and the banks to the north and east are left as bare paper between the river arms. They look out of reach on foot, but the data does not tell. They stay in the trim: if drawn, they are parts players cannot reach.",
+   "applies_to": {
+    "box": [
+     232,
+     152,
+     384,
+     384
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed: tree tops over the banks, the rock over the tunnels, the cliff tops, and the far mountains round the map. The game map draws none of them as shapes.",
+   "applies_to": {
+    "box": [
+     170,
+     140,
+     410,
+     392
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   },
+   "outputs": {
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11"
+   }
+  }
+ ]
+}

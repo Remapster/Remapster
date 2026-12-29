@@ -1,0 +1,162 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "landing",
+   "why": "the river banks, the islands and the tunnels to Jugner Forest",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree tops over the banks, rock over the tunnels"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "pl_yama00",
+      "pl_yama01"
+     ],
+     "why": "the far mountains round the map: no floor on or under them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      170,
+      140,
+      252,
+      392
+     ],
+     "h": [
+      15,
+      60
+     ],
+     "why": "cliff tops and slopes above the banks, over 15 yalms: nobody climbs them, and they lie over the tunnel mouths; west part"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      252,
+      140,
+      400,
+      235.5
+     ],
+     "h": [
+      15,
+      60
+     ],
+     "why": "cliff tops and slopes above the banks, over 15 yalms: nobody climbs them, and they lie over the tunnel mouths; north part"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      252,
+      235.5,
+      283,
+      249
+     ],
+     "h": [
+      15,
+      60
+     ],
+     "why": "cliff tops and slopes above the banks, over 15 yalms: nobody climbs them, and they lie over the tunnel mouths; hill north of the big island"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      310,
+      235.5,
+      400,
+      262
+     ],
+     "h": [
+      15,
+      60
+     ],
+     "why": "cliff tops and slopes above the banks, over 15 yalms: nobody climbs them, and they lie over the tunnel mouths; east bank, north half"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      317,
+      262,
+      400,
+      284
+     ],
+     "h": [
+      15,
+      60
+     ],
+     "why": "cliff tops and slopes above the banks, over 15 yalms: nobody climbs them, and they lie over the tunnel mouths; east bank, south half"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      252,
+      284,
+      400,
+      392
+     ],
+     "h": [
+      15,
+      60
+     ],
+     "why": "cliff tops and slopes above the banks, over 15 yalms: nobody climbs them, and they lie over the tunnel mouths; south part; the flat islands (15 to 21 yalms) are left out of these boxes"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "pl_3mo1_m"
+     ],
+     "why": "the three knolls on the landings: the game map draws them, and they hide no floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      318.7,
+      316.5,
+      326,
+      327
+     ],
+     "h": [
+      -8,
+      20
+     ],
+     "why": "the barge at the south pier: collision only, nothing drawn; a vessel at its quay is no floor"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      245.7,
+      196.5,
+      252,
+      206
+     ],
+     "h": [
+      -8,
+      20
+     ],
+     "why": "the barge at the central pier: collision only, nothing drawn; a vessel at its quay is no floor (it lies at 45 degrees: two boxes keep clear of the pier)"
+    },
+    {
+     "op": "scenery",
+     "box": [
+      242.3,
+      196.5,
+      245.7,
+      202.6
+     ],
+     "h": [
+      -8,
+      20
+     ],
+     "why": "the barge at the central pier: collision only, nothing drawn; a vessel at its quay is no floor (it lies at 45 degrees: two boxes keep clear of the pier)"
+    }
+   ]
+  }
+ ]
+}
