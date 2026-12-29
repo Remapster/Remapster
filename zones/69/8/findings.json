@@ -1,0 +1,98 @@
+{
+ "format": "remapster-findings/2",
+ "map": "69/8",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:44Z",
+   "reviewed": {
+    "decor.svg": "d386a05fe9e8c58bf2aa640f37a31282bccc79b1",
+    "drawing.svg": "6560d660749ef233cbafe5ab843c97db9d04bc1a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d3b79dc731f4e34649015b768e265904bfaa87a1"
+   },
+   "coverage": {
+    "G-6": "tunnel bend follows data and game map; stairs-nn lie on the rock treads of the texture, thin and faint",
+    "H-6": "north tunnel with its bulge and the north-east corner as on the game map; both walls whole, way open",
+    "G-7": "two bends with stairs on the rock treads, the hall's three mouths open; walls follow data and game map",
+    "F-8": "west end of the hall: small nooks simplified, shape right; the very dark texture there is floor, drawn as floor; no waterfall, as the game map has none",
+    "G-8": "west hall whole, four ways open; wall-3 is the rock pillar to the roof (no floor in the height map), rightly unfilled",
+    "H-7": "north upper hall over the lower one as on the game map; hole wall-5 filled; wall-7 is a short dashed wall of the lower hall under the tunnel mouth, way open",
+    "I-7": "stairs-ne on the treads of the texture; tunnel opens into the lower hall; edge of the east upper hall right",
+    "H-8": "middle hall, upper halls and hole wall-6 right; the drop across the hall at v 998 has no line, see the finding on the four ledges",
+    "I-8": "tunnels and the link between them open; wall-9 and wall-t5a313 are dashed lower walls under the tunnels; wall-4 is a rock pillar",
+    "J-7": "north-east tunnel comes out from under the upper hall, whose rim stays solid as on the game map; the ledge at u 1320 has no line, see the finding on the four ledges",
+    "K-7": "passage to 69/9 at the ice gate is open, runs on 36 px dashed and fades",
+    "J-8": "east wall and hole wall-t03fd2 right; the drop at v 1050 has no line, see the finding on the four ledges",
+    "G-9": "dead-end tunnel, stairs-w and west arm as in data and game map; ends closed",
+    "H-9": "door _1xo: both walls run on along the way, not across it, and the way is open, so the doors warning is none; wall-8 is a short dashed wall of the lower way under the tunnel; stairs-se right",
+    "H-10": "south bend with stairs-sw and stairs-s on the rock treads, walls whole",
+    "I-9": "south hall, stairs-e, upper rim and hole wall-t78c48 right; tunnel open to the hall",
+    "J-9": "passage to 69/5 open, runs on 36 px dashed and fades; upper rim solid over the tunnel mouth as on the game map"
+   },
+   "summary": "Walls, tunnels, the two storeys, holes, stairs and passages follow the data and the game map well, and the map is easy to read. One thing misleads: four rock faces of about 3 to 5 yalm lie across the ways with no line, so the map shows open floor where people can only drop down. They need ledges and one-way arrows."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/b2",
+   "box": [
+    996,
+    992,
+    1056,
+    1002
+   ],
+   "ids": [
+    "wall-t9f32e",
+    "wall-t6baec"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Four ledges across the ways have no line",
+   "text": "The handoff low-steps takes four banks for gentle slopes of 1.2 to 2.1 yalm. That is only the rise from one sample to the next (0.3 yalm apart); the whole face is far higher. measure.py profile across them gives: middle hall at v 998, from 27.1 down to 23.1 yalm (4 yalm) within about 2 yalm; east hall at v 1050, from about -1 down to -4 or -5 yalm (3 to 4 yalm) within 1.5 to 2 yalm; north tunnel at u 1001, from 31.0 down to 27.5 yalm (3.5 yalm) within about 1.5 yalm; north-east tunnel at u 1320, from about 3.0 down to -0.5 yalm (3.5 yalm) within 1.5 to 2.5 yalm. That is 55 to 70 degrees. mg view from the low side shows an upright rock face from wall to wall at all four, with wall texture on it: try --at 1025,970 --yaw 180 --height 29; --at 1222,1075 --yaw 0 --height 0; --at 975,799 --yaw 90 --height 32; --at 1300,928 --yaw 90 --height 4. The brief's climb is 1 yalm, so W-05 asks for a line, also where the game map draws none. The walkable floor does run on over them as one piece, but that alone does not show that people can walk up a face this steep. Right: one natural ledge line along the top edge of each face, ending on the wall at both sides. Middle hall: wall-t9f32e traces it, from the west wall near (999, 996) to the east wall near (1054, 997). East hall: wall-t6baec traces its west part, on to the east wall near (1242, 1050). North tunnel: from the north wall near (999, 785) to the south wall near (1002, 815). North-east tunnel: from the north wall near (1320, 911) to the south wall near (1320, 943). Tell the decorator which side is low. Also in: H-6, J-7, J-8, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-8/c2",
+   "box": [
+    996,
+    980,
+    1062,
+    1016
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "One-way arrows at the four ledges",
+   "text": "Your handoff banks asks whether the four banks are ledges. They are: each is an upright face of 3 to 5 yalm from wall to wall, and the cartographer is asked to draw its line. People can drop down but not walk back up, so each needs the red one-way arrow (E-09), tail on the high side: middle hall at v 998, down to the north; east hall at v 1050, down to the south; north tunnel at u 1001, down to the west; north-east tunnel at u 1320, down to the west. Use the small arrow in the two tunnels if the head would be wider than the way. In the two halls the low floor soon runs under an upper hall (its rim is at about v 984 and v 1066), so keep the head off that rim: in the middle hall there is open low floor east of the upper hall, round (1062, 975), and a slanted arrow across the east end of the ledge fits. If none fits in the east hall without crossing the rim, say so in a handoff. If the cartographer shows that a face can be walked up, it needs no arrow. Also in: H-6, J-7, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
