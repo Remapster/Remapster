@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "0c1d21a4c8d30d515f59f9ea02de28199248c584",
+      "drawing.svg": "9fc2b0e3528e21d864239407a71c573e802d14c9",
+      "labels.json": "0add94331558db7c80e15c77bd37ada149f7bf69",
+      "map.svg": "cb014982914b1244f2b4ce8d4d017a7a9c5d0bac"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "A-5/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Half of the inlet's prong is missing, so wall-15 ends loose on the land"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "B-5/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The islet has full-strength lines"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-7/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The east basin's floor stops at two ruler-straight edges"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "format": "remapster-findings/2",
+ "map": "79/4",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:48Z",
+   "reviewed": {
+    "decor.svg": "0c1d21a4c8d30d515f59f9ea02de28199248c584",
+    "drawing.svg": "9fc2b0e3528e21d864239407a71c573e802d14c9",
+    "labels.json": "0add94331558db7c80e15c77bd37ada149f7bf69",
+    "map.svg": "cb014982914b1244f2b4ce8d4d017a7a9c5d0bac"
+   },
+   "coverage": {
+    "A-5": "wall-15's upper side of the prong stands alone on land; the inlet's water and the coast wall-12 are clean",
+    "B-5": "coast clean; the islet wall-17 is inked as strongly as the reachable coast",
+    "A-6": "south bank of the north inlet joins wall-14, plain land below",
+    "B-6": "plain land, coast at the east edge clean",
+    "C-5": "coast of wall-12 and its bays as on the game map, water up to the line",
+    "C-6": "the bay's water and coast clean",
+    "D-6": "the long narrow bay as on the game map, ends clean",
+    "E-6": "headland and east coast of Azouph Isle clean, water up to the line",
+    "H-5": "north coast of Hediva Isle clean",
+    "G-6": "north-west headland and its bay clean",
+    "H-6": "coast clean; hill-1 and hill-2 stand clear of coast and basin wall",
+    "I-6": "north basin and coast clean; Hediva Isle beside the isle on water, as the land has no room; door _27a has no wall near it and lies on open floor, so nothing is shut",
+    "A-7": "the small inlet wall-16 as faint on the game map, clean",
+    "E-7": "Azouph Isle's coast clean",
+    "E-8": "Azouph Isle's coast clean",
+    "F-7": "west point of Hediva Isle clean",
+    "F-8": "open water, tip of the coast at the east edge clean",
+    "G-7": "west corridor open and clean, wall-1 and wall-8 follow the banks, hills clear",
+    "H-7": "pond with edge and shore wall, ledge-1 and ledge-2 on real steps with the gap between them open",
+    "G-8": "west shelf, bays and hills clean; ledge-6 stands on a drop of about 3 yalm",
+    "H-8": "ledge-3 shuts the east side on a rise of 1.5 to 5 yalm, measured, so it stays; the way round by the west is open, as are the gaps at ledge-4, -5, -6 and -7",
+    "I-7": "narrow hollow into the east basin open and clean; the basin's north end is cut straight where the data ends",
+    "J-7": "coast clean",
+    "J-8": "coast and hill-13 clean",
+    "I-8": "ledges on real drops; the south end is cut straight where the data ends",
+    "A-9": "north shore of the west bay clean",
+    "A-10": "west bay wall-13 clean, water full; the loose ends of wall-13 are at the map edge",
+    "D-9": "coast and bay clean",
+    "E-9": "coast clean",
+    "E-10": "east point of Azouph Isle clean",
+    "F-9": "west point of the south coast clean",
+    "G-9": "way past the exit fades out, the arrow starts at its end and clears the coast; hills clear",
+    "G-10": "Alzadaal Undersea Ruins on coloured water, clear of coast and grid lines, near the arrow's tip; there is no room for it on the land",
+    "H-9": "tunnel is a covered way with open mouth and dashed sides; the hilltop floor in the south is rightly left out (F-05)",
+    "I-9": "tip of the south coast at the top edge, else open water, clean",
+    "D-11": "coast in the corner clean",
+    "E-11": "east coast clean",
+    "D-12": "east coast clean",
+    "A-13": "south coast clean, the water fades at the map's edge as it should",
+    "B-13": "south coast clean",
+    "C-13": "south coast and its cape clean",
+    "D-13": "south-east corner of the coast clean",
+    "C-14": "tip of the cape clean, water fades evenly"
+   },
+   "summary": "The hollow, the tunnel, the exit and both coasts read well, and every spot is reachable. One coast line on Azouph Isle stands alone on the land where the game map has a prong of water. The rest are two blemishes."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "A-5/b4",
+   "box": [
+    100,
+    678,
+    144,
+    710
+   ],
+   "ids": [
+    "wall-15"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Half of the inlet's prong is missing, so wall-15 ends loose on the land",
+   "text": "The game map draws a narrow prong of water here, with an upper side from about (116, 682) to (140, 706) and a lower side back from there by (128, 702) to (108, 703). wall-15 has only the upper side, and its piece from (108, 703) to (104, 691) shuts the prong off. What is left is a line that starts at the shore and stops on open land, with land on both sides. Right is one shore line round the prong: from wall-14's end at (104, 691) along the upper side to the tip, back along the lower side, then on to (64, 748) as now. The decorator proposes 104,691 116,682 126,694 140,706 128,702 108,703 90,722 64,748 in the handoff inlet-prong; that fits the game map. The decorator's water-sea must then fill the prong.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "B-5/d3",
+   "box": [
+    288,
+    627,
+    317,
+    668
+   ],
+   "ids": [
+    "wall-17"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The islet has full-strength lines",
+   "text": "wall-17 is an islet that only the game map has and nobody can reach. By S-02 its line has half the opacity, but it is as dark as the coast of the isle beside it. data-unreached=\"1\" on wall-17 does it. The shape and place are right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "I-7/c3",
+   "box": [
+    1138,
+    920,
+    1192,
+    1028
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The east basin's floor stops at two ruler-straight edges",
+   "text": "The data's floor ends at y 924 (x 1159 to 1190) and at y 1024 (x 1139 to 1184), and it is right to leave both ends open without a wall (E-01, F-04). But the floor is cut there in a hard, level line against the paper, which looks like a cropped picture. The sheet for F-04 shows the side lines fading out at such an end. A short, soft fade of the floor and its two side walls at an open data edge would look drawn. Also in: I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
