@@ -31,6 +31,37 @@
     "J-10": "only the faded end of the stairs, clean"
    },
    "summary": "The map is clean and reads at once: walkways, four green beds, platform, tunnel and stairs match the data and the shapes of the game map. No finding. The fill of the low ground is a choice for the editors, see the report."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:33Z",
+   "reviewed": {
+    "decor.svg": "4efa314707d485802956393f0fe5f1bc7ce3a980",
+    "drawing.svg": "0ad41dd0be2581b3a0ebd2add39ad9f2ccb2d8f6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e85c4dbccae4c70bf6faa19846c383dc624b3aa6"
+   },
+   "coverage": {
+    "E-7": "the passage's north side runs on faint and dashed and fades out, nothing else here",
+    "E-8": "the passage's south side fades out the same way, clean",
+    "F-7": "wall open at the west walk, wall kept to y 951, water strip north of the walk is clean",
+    "F-8": "wall open to y 969, short floor runs on west, water strip south of the walk is clean",
+    "G-7": "water fills the garden's low ground up to the walls and the bend, no gap along the lines",
+    "H-7": "water north of the walk is even and reaches the wall",
+    "G-8": "water west of the walk is clean, the west beds keep their green and read apart from it",
+    "H-8": "water east of the walk is clean, the east beds are unchanged",
+    "I-7": "water reaches the north-east corner of the garden wall, clean",
+    "I-8": "east garden wall with water up to it, clean",
+    "G-9": "water on both sides of the south-west walk, the closed gate keeps its line",
+    "H-9": "water runs through the neck beside the south passage without a seam, the way is open",
+    "H-10": "water round the platform is even up to the walls",
+    "I-9": "platform wall and tunnel join, water stops at the wall",
+    "J-9": "stairs fade out as before, clean",
+    "I-10": "tunnel's south wall and platform wall join, water stops at the wall",
+    "J-10": "only the faded end of the stairs, clean"
+   },
+   "summary": "Both findings are fixed: the west walk is open to map 1 and fades out past the wall, and the low ground is water. The rest of the drawing is as before and clean. No new finding."
   }
  ],
  "findings": [
@@ -62,6 +93,13 @@
       "wall-teae76",
       "floor-900"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The wall at x 724 is open from y 951 to 969 and stands on both sides; the floor runs 32 px on and fades out with dashed sides, right under the gate wall (E-02). The 3D view from map 1's side shows the way open through that wall."
     }
    ],
    "role": "cartographer",
@@ -79,7 +117,7 @@
    "category": "correctness",
    "title": "The passage to map 1 is closed at the west walk",
    "text": "wall-t6cbca runs down x 724 from y 928 to 992 and closes the west walk, which so reads as a dead end. In the game the walk goes on west through door _77s into the east chamber of map 1; mg view with --of zone shows it open from both sides. Right: break the line between y 951 and 969, keep it on both sides of the way, and let a short piece of floor run on west in context (E-01, E-02). Map 1 has its own finding for the other side.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -109,6 +147,13 @@
       "water.garden",
       "water.platform"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "water.west, water.garden and water.platform have rm-f-water on the water layer, reach the wall lines without a gap and stop at the floor. The four beds keep their green and read apart from the water."
     }
    ],
    "role": "decorator",
@@ -128,7 +173,7 @@
    "category": "wrong",
    "title": "The water round the walks is drawn as brown rock",
    "text": "ground.west, ground.garden and ground.platform have rm-f-rock. All 14 other maps draw this same ground beside the walks as water, with rm-f-water, and the game map gives it the same green on this map as on them. The texture map has the same dark surface here as on map 5, for instance. A player who comes from map 1 would take it for another kind of place. Right: the same three shapes as water, rm-f-water on the water layer (Z-01, S-03). The four planted beds bed.nw, bed.ne, bed.sw and bed.se are right: the plants are in the texture.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
