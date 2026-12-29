@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "75/3",
- "next_id": 1,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -43,5 +43,102 @@
    "summary": "The map shows every hall, chamber and corridor of the game map, at the place the data gives, with the true door widths and the two flights of stairs. Every spot can be reached, and the walls join. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8/c1",
+   "box": [
+    995,
+    931,
+    1053,
+    989
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The cross of walls in the middle chamber is missing",
+   "text": "The chamber round (1024, 960) has a column in its middle and four high panel walls from it to four more columns, a cross about 26 px wide. A player has to walk round it. ./mg view 75 3 --at 1010,979 --yaw 35 --pitch -15 shows it. 75/1 has the same cross in three chambers and draws it, as in its North Chamber (wall-84 and wall-85); here the chamber is empty. Right: two built walls that cross, from (1011, 960) to (1037, 960) and from (1024, 947) to (1024, 973). No other chamber of this map has one.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7/c3",
+   "box": [
+    886,
+    886,
+    906,
+    906
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The six teleporter platforms are missing",
+   "text": "Six chambers have the raised square platform with the round blue disc in the texture, at (896, 896), (1152, 896), (832, 1152), (1216, 1152), (960, 1280) and (1088, 1280). 75/1, 75/2 and 75/4 draw theirs; here the chambers look like any other, though these platforms are what a player looks for at the end of each way. Right: at each of the six positions a 20 by 20 px square (rm-f-paper rm-s-building) with a circle of radius 6 in its middle, as teleporter.base and teleporter.disc on 75/1 (Z-01). Also in: I-7, G-9, J-9, H-10, I-10.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6/c3",
+   "box": [
+    994,
+    738,
+    1054,
+    798
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The plinths in the four great halls are missing",
+   "text": "The great hall of 75/1 shows its four rounded plinths and the column in the middle (plinth.nw, plinth.ne, plinth.sw, plinth.se, hall-column). The four halls here, round (1024, 768), (832, 1024), (1216, 1024) and (1024, 1152), have the very same plinths and column (./mg view 75 3 --at 1024,798 --yaw 0 --pitch -20 --height 4) and are empty. Right: the five shapes of 75/1 in each hall, at the same distance from its middle, which is (1024, 1088) on 75/1 (Z-01, T-07). Also in: G-8, J-8, H-9.",
+   "status": "open"
+  }
+ ]
 }
