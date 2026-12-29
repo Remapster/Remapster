@@ -24,6 +24,27 @@
     "I-9": "The passage to 86/11 is open and fades out; the rock island wall-t8f981 is closed and in its place. Clean."
    },
    "summary": "The map shows the hollow as the game map does, with true shapes: all four passages are open, the cliff has its line and arrow, and both ponds are there. Every walked part can be reached. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:23Z",
+   "reviewed": {
+    "decor.svg": "3bdadcfd8d1f9c145dc9c5b146c5958f76bd7fed",
+    "drawing.svg": "940368e60171120424f518765fbf887a03dfe66c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0fb37739aa637f0010eff8d3094f7b1499688c42"
+   },
+   "coverage": {
+    "G-8": "Unchanged: the passage to 86/9 is open and fades out. Clean.",
+    "H-8": "Unchanged: the way past the pool is open, the walls join. Clean.",
+    "I-8": "Unchanged: both flights of treads and the walls are right. Clean.",
+    "J-8": "Unchanged: the wall ends are open at the two ponds on purpose, and the pond edges join them. Clean.",
+    "G-9": "Unchanged: the passage to 86/9 is open and fades out. Clean.",
+    "H-9": "The whole arrow crosses ledge-1 from the high side to the low one; its head touches no wall. Clean.",
+    "I-9": "The arrow's tip ends on open floor south of the rock island; the passage to 86/11 is open. Clean."
+   },
+   "summary": "Only the one-way arrow changed: it now has its whole size and stands well in the way. The rest of the map is as it was, and right. No new findings."
   }
  ],
  "findings": [
@@ -53,6 +74,13 @@
      "changed": [
       "drop-ledge-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop-ledge-1 is now the whole rm-one-way, 112 by 40, and still crosses the edge at (1038,1118). Its head stands clear of the walls on both sides."
     }
    ],
    "role": "decorator",
@@ -70,7 +98,7 @@
    "category": "design",
    "title": "The red arrow is smaller than on 86/11 and 86/12",
    "text": "The arrow has 65 % of its size, while those on 86/11 and 86/12 are whole. L-06 allows the small one only where the head is wider than the way. The way here is over 30 px wide and the whole head about 21, and 86/11 has whole arrows in ways as narrow. Right (Z-01): the whole rm-one-way, 112 by 40, at the same spot on the edge.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
