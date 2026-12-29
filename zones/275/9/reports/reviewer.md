@@ -1,11 +1,11 @@
-# Review r0 of map 275/9, Outer Ra'Kaznar [U1]
+# Review r0 of map 275/9, Outer Ra'Kaznar [U1], after the zone review
 
-The map matches the data and the game map. Two findings, both low: one for the decorator, one for compose.
+F001, F003 and F004 are fixed. F002 (square ends of the two drop lines, for compose) is still open. One new finding, medium, for the decorator: the two red arrows in the long hall make the ramp look one-way.
 
 What I am unsure of:
 
-- **Low steps in the long hall.** The texture has lines across the climb and the floor rises 1.4 yalm there, so F-08 makes them stairs. In the game's shapes the band is a smooth slope, and the game map draws nothing. An editor may prefer to leave them out.
-- **Square ends of the two drop lines.** I do not know why compose left them without a taper. It may take the two facing ends for the sides of an opening.
-- **Slanting walls and pedestal points.** The game map draws both halls as plain rectangles. The 3D view shows solid blocks and pedestals there, so I agree with the drawing.
-- **Corridor width.** The corridors are 14 px wide, the floor in the texture map 18 px. I accept the cartographer's reason, that the floor runs on behind the walls. I saw the thin raised lines along both sides in the height map, but did not measure each corridor.
-- **Side strips.** The data does not say whether people can step off them onto the ramp, so I ask for no one-way arrow.
+- **One arrow or two.** The zone review asked for an arrow on each ledge. Two small arrows that go plainly across their ledges do not fit beside each other, by my reckoning from their size; I did not draw it. I ask for one. An editor may prefer none, as the game map shows no drop here.
+- **Whether people can step off the strips at all.** The data here shows the drop, not that. The arrows rest on the zone review's word.
+- **Doorway sides at the chambers.** They are true to the data, but so small that they look like dark blocks at normal size. I raise nothing.
+- **Ways past the doors.** They are drawn as wide as the door. Behind _7mc and _7m5 the 3D view shows open halls, not corridors, so this fits; I did not look behind the other four.
+- **Corridor width on the other maps.** I see only this map's drawing and take the zone review's word that the others have 18 px.

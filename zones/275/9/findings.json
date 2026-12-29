@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/9",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -36,6 +36,40 @@
     "H-10": "south passage (door _pm0) open and fading, walls join"
    },
    "summary": "A clean, simple map: every corridor, chamber and hall of the game map is there in its true shape, the walls join, and all eight doors and the passages are open. Two blemishes in the long hall are left: low steps at the top of the ramp are not drawn, and the two drop lines beside the ramp are cut off square. The empty decor and labels are right, as the game map has no landmark, water or name here."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:51Z",
+   "reviewed": {
+    "decor.svg": "a8ae47bb0181c128a23da2a8c0fe3e68b053ce43",
+    "drawing.svg": "e8534b324936c9ad303a5838810bdbf6da5d8a0f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5f123f43cdd2b00448daaa584713c32bb05600c0"
+   },
+   "coverage": {
+    "G-6": "west passage now 18 px wide, open and fading, on the edge of the walkable floor",
+    "H-6": "corridors 18 px wide, doorways narrower at the chamber and at the door _7mc; walls join",
+    "I-6": "faded end of the north passage, now as wide as the door _7mc",
+    "F-7": "north-west corridor 18 px wide on the floor's edge, open and fading",
+    "G-7": "corridor and the middle chamber's west corner in place; doorway sides join the walls",
+    "F-8": "west corridor and chamber doorways join; the way past the door _7mf is as wide as the door and fades",
+    "G-8": "corridors into the long hall narrow at their doorways; the heads of the two red arrows stand here, see the new finding",
+    "H-7": "corridors 18 px wide, each narrowing to its doorway at the square hall and the middle chamber, as in the texture map",
+    "I-7": "square hall unchanged but for its doorways, which join the corridors without a gap",
+    "H-8": "corridor and hall corner join; nothing drawn outside",
+    "I-8": "south-east corridor on the floor's edge, open at the door _7mz and fading",
+    "J-7": "east corridor 18 px wide, narrowing to the door _7m5, open",
+    "K-7": "only the faded end of the east passage",
+    "J-8": "only the faded end of the south-east passage",
+    "F-9": "south-west corridor's corner joins, on the floor's edge",
+    "F-10": "west side of the south-west passage, narrowing to the door _7mg, open and fading",
+    "G-10": "hall's south wall and the passage's east side join and are clean",
+    "G-9": "low steps now drawn and in the right place; the two red arrows read as a one-way ramp (raised); the drop lines still end square (F002), which is what lint lists; the drops the tool lists are the stone blocks and two tiny pedestals",
+    "H-9": "south corridor on the floor's edge; the steps reach the side wall; tail of the east arrow, see G-9",
+    "H-10": "south passage narrows to the door _pm0, open and fading"
+   },
+   "summary": "The corridors now have their true width on the edge of the walkable floor, with narrower doorways, and all walls join; the low steps of the long hall are drawn. One thing misleads: the two new red arrows in the long hall lie almost along the ledges and point down the ramp, so the ramp looks one-way."
   }
  ],
  "findings": [
@@ -51,7 +85,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The low steps at the top of the long hall's ramp are not drawn",
@@ -74,6 +108,13 @@
       "stair-long-hall-1",
       "stair-long-hall-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Two thin stair lines follow the band from side wall to side wall. Measured again: at x 928 the floor rises from 168.5 to 169.4 yalm between y 1157 and 1161, where the lines meet, so running them to the middle is right."
     }
    ]
   },
@@ -105,6 +146,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-taad7e and wall-t2388c still end square at y 1126 in map.svg, with no taper."
     }
    ]
   },
@@ -162,6 +210,13 @@
       "wall-t85e8c",
       "wall-tbe69e"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All corridors are 18 px wide, on the edge of the floor in the height map, the texture map and walkable.geojson. They narrow to 12 px at the doorways; a 3D view of the north chamber shows the stone frame at a mouth without a door too. All 8 doors and all ways to other maps are open."
     }
    ],
    "role": "cartographer",
@@ -197,7 +252,7 @@
    "category": "correctness",
    "title": "The corridors are narrower than on the other maps",
    "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 14 px wide, so a corridor changes its width where a player goes from one map to the next. Right: the corridor walls on the edge of the walkable floor, about 18 px apart. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -226,6 +281,13 @@
       "drop-long-hall-west",
       "drop-long-hall-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each ledge has its arrow now. How the two lie is a fault of its own and is raised as a new finding."
     }
    ],
    "role": "decorator",
@@ -244,7 +306,38 @@
    "category": "missing",
    "title": "The ledges of the long hall have no one-way arrows",
    "text": "The raised sides of the long hall end in ledges that people can drop down and not climb. 275/4 has the same kind of ledge in its great hall, with a red arrow across each (948, 942 and 948, 1034). Here there is none (Z-01, E-09). Right: one rm-one-way across each ledge, from the raised side to the ramp, small if the full one does not fit.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "G-9/c1",
+   "box": [
+    890,
+    1076,
+    966,
+    1136
+   ],
+   "ids": [
+    "drop-long-hall-west",
+    "drop-long-hall-east"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The two red arrows make the long hall's ramp look one-way",
+   "text": "The arrows run from about (898, 1134) to (924, 1078) and mirrored in the east, only some 25 degrees off the ledges. Their tails start south of the ledges' open ends at y 1126, on the low steps, and their heads stand side by side in the middle of the ramp's foot, north of the ledges. So they read as one sign: from the upper hall down the ramp, no way back. But people walk the ramp both ways; only the step off the side strips is one-way (E-09: the arrow goes across the edge, with its tail on the level people come from). What right looks like: the tail on the raised strip, north of the steps or just at their first line, and the arrow plainly across the ledge. The small arrow fits at about 45 degrees: tail near (895, 1125), crossing wall-taad7e near y 1113, head near (937, 1081), clear of the east ledge. Two arrows at that angle would cross each other in the middle of the ramp, so keep only the west one then; the two ledges are alike, and one clear arrow says more than two that mislead. Also in: G-8, H-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
