@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "478ddae42c81ead6c1a5557a67d4ae9cde286d9b",
+      "drawing.svg": "fd615fae10d3f31503d2a1eaeefa1e4d3eb80eaf",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "cd7134f717d3eca3efeeba38e5146cb42df0056e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-7/c1",
+       "severity": "high",
+       "category": "wrong",
+       "title": "floor-3 joins the two halves of the north valley where no way is"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-7/b3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The north valley's south-west side has floor over open air"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-9/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The pit's south-west corner is cut off"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-7/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The hills' upper edges stop blunt beside the tunnel"
+      },
+      {
+       "id": "F005",
+       "role": "data",
+       "cell": "E-7/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Two zone markers, but no exit and no label"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 high, 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
