@@ -1,0 +1,330 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9d9538cfcc958a3c2b7e87f756a2618304d9ff0b",
+    "features.geojson": "ca452f9f7f9287f2113f3c2f4a5f74e73d886bd8",
+    "frame.json": "7af247cf512eabe9e9e06e1c975c273c9c6f9dc2",
+    "trim.json": "94fef154107da4da44f01ab0d36329443b1fdf13",
+    "walkable.geojson": "d8374366d404a5b120532227307d5fafc7a89a6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drop-n",
+   "text": "The line across the way is a ledge drawn on purpose, about 9 yalms high: high side south, low side north. The data shows nothing leading back up, so it looks like a one-way drop (south to north, E-09). Not tried in the game.",
+   "applies_to": {
+    "box": [
+     972,
+     934,
+     1012,
+     954
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-w-n",
+   "text": "The line across the way is a ledge drawn on purpose, about 9 yalms high: high side south, low side north. The data shows nothing leading back up, so it looks like a one-way drop (south to north, E-09). Not tried in the game.",
+   "applies_to": {
+    "box": [
+     908,
+     998,
+     948,
+     1016
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-mid-n",
+   "text": "The line across the way is a ledge drawn on purpose, about 9 yalms high: high side west, low side east. The data shows nothing leading back up, so it looks like a one-way drop (west to east, E-09). Not tried in the game.",
+   "applies_to": {
+    "box": [
+     1032,
+     972,
+     1052,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-mid-s",
+   "text": "The line across the way is a ledge drawn on purpose, about 9 yalms high: high side west, low side east. The data shows nothing leading back up, so it looks like a one-way drop (west to east, E-09). Not tried in the game.",
+   "applies_to": {
+    "box": [
+     1032,
+     1038,
+     1052,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-w-s",
+   "text": "The line across the way is a ledge drawn on purpose, about 9 yalms high: high side east, low side west. The data shows nothing leading back up, so it looks like a one-way drop (east to west, E-09). Not tried in the game.",
+   "applies_to": {
+    "box": [
+     872,
+     1038,
+     888,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-e",
+   "text": "The line across the way is a ledge drawn on purpose, about 9 yalms high: high side south, low side north. The data shows nothing leading back up, so it looks like a one-way drop (south to north, E-09). Not tried in the game.",
+   "applies_to": {
+    "box": [
+     1164,
+     1126,
+     1206,
+     1144
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-w",
+   "text": "A shallow pool lies across the way. Floor and side walls run on through it on purpose, as on the game map; the traced lines and the data stop at its edge. If water is drawn here, it must not look as if it closes the way.",
+   "applies_to": {
+    "box": [
+     796,
+     1048,
+     824,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-n",
+   "text": "A shallow pool lies across the way. Floor and side walls run on through it on purpose, as on the game map; the traced lines and the data stop at its edge. If water is drawn here, it must not look as if it closes the way.",
+   "applies_to": {
+    "box": [
+     1056,
+     904,
+     1080,
+     934
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-mid",
+   "text": "A shallow pool lies across the way. Floor and side walls run on through it on purpose, as on the game map; the traced lines and the data stop at its edge. If water is drawn here, it must not look as if it closes the way.",
+   "applies_to": {
+    "box": [
+     984,
+     1096,
+     1016,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-e",
+   "text": "A shallow pool lies across the way. Floor and side walls run on through it on purpose, as on the game map; the traced lines and the data stop at its edge. If water is drawn here, it must not look as if it closes the way.",
+   "applies_to": {
+    "box": [
+     1224,
+     1032,
+     1250,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "green-pools-ne",
+   "text": "Green pool on the game map, reached by nobody. The floor ends at a thin shore line (rm-s-water_edge) and the hall walls run on a little on both sides, as on the game map. Their ends are open on purpose. The pool is the decorator's: without it the two wall ends and the shore line make no sense.",
+   "applies_to": {
+    "box": [
+     1216,
+     764,
+     1280,
+     832
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "green-pools-sw",
+   "text": "Green pool on the game map, reached by nobody. The floor ends at a thin shore line (rm-s-water_edge) and the hall walls run on a little on both sides, as on the game map. Their ends are open on purpose. The pool is the decorator's: without it the two wall ends and the shore line make no sense.",
+   "applies_to": {
+    "box": [
+     1114,
+     1286,
+     1146,
+     1320
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pale-block",
+   "text": "The game map fills this block with the floor colour. The data has no floor in it, so it is rock here.",
+   "applies_to": {
+    "box": [
+     857,
+     984,
+     913,
+     1041
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-holes",
+   "text": "Burrows and dark spikes in the rock are left out on purpose all over the map, and the wall runs straight across them.",
+   "applies_to": {
+    "box": [
+     784,
+     720,
+     1264,
+     1328
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "The ways out of the two low halls are ramps with rough steps of about 1.3 yalms. The data's walkable floor runs through them and the game map draws nothing, so they are plain floor with no ledge.",
+   "applies_to": {
+    "box": [
+     1088,
+     700,
+     1280,
+     890
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9d9538cfcc958a3c2b7e87f756a2618304d9ff0b",
+    "features.geojson": "ca452f9f7f9287f2113f3c2f4a5f74e73d886bd8",
+    "frame.json": "7af247cf512eabe9e9e06e1c975c273c9c6f9dc2",
+    "trim.json": "94fef154107da4da44f01ab0d36329443b1fdf13",
+    "walkable.geojson": "d8374366d404a5b120532227307d5fafc7a89a6a"
+   },
+   "outputs": {
+    "drawing.svg": "a31286e1392e00787d180133eb0620bbdd5eb488"
+   }
+  }
+ ]
+}
