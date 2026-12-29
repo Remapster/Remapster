@@ -1,0 +1,114 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7240bcde51d91faf6f576d5c4fa2aacf4eab12da",
+    "edges.geojson": "eba6f2f7d951640660129234467c36bd64c2068d",
+    "features.geojson": "1dac6459b390c563c67186cb4421325213fb7be7",
+    "frame.json": "01125e2848417a14b6c760491cad7bdd7cc9e2dc",
+    "trim.json": "59b2bd1a3c1f26e190733693a5ec8c0e260564d8",
+    "walkable.geojson": "e9ed8da8de1c9e06f4a6b34a4a097a68c7b8fd5f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pond-extent",
+   "text": "The pond's fill goes out to the cave wall, as the game map draws it. The water in the data stops up to about 10 px short of the wall in the south-east, where a rock slope nobody walks on goes down to it. Its shore line is the cartographer's wall-2, so the pond has no second edge.",
+   "applies_to": {
+    "box": [
+     1164,
+     1104,
+     1196,
+     1136
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "No labels, on purpose: the game map prints no name but its title, the brief names no place and lists no exit, and the three passages lead to maps of the same zone, which get no name (E-04).",
+   "applies_to": {
+    "sub_area": "silvermines"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs, on purpose: the ways up to the west hall and to 93/1 climb some 17 and 8 yalm, but the texture has no lines across them. They are ramps (F-08) and stay plain floor.",
+   "applies_to": {
+    "box": [
+     780,
+     908,
+     916,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tone-seam",
+   "text": "In the preview the floor of the tunnel to the west hall turns lighter at a straight upright edge near x 840. No shape of the decor or the drawing has an edge there; it seems to come from the way compose lightens the floor with the height.",
+   "applies_to": {
+    "box": [
+     830,
+     980,
+     850,
+     1002
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7240bcde51d91faf6f576d5c4fa2aacf4eab12da",
+    "edges.geojson": "eba6f2f7d951640660129234467c36bd64c2068d",
+    "features.geojson": "1dac6459b390c563c67186cb4421325213fb7be7",
+    "frame.json": "01125e2848417a14b6c760491cad7bdd7cc9e2dc",
+    "trim.json": "59b2bd1a3c1f26e190733693a5ec8c0e260564d8",
+    "walkable.geojson": "e9ed8da8de1c9e06f4a6b34a4a097a68c7b8fd5f"
+   },
+   "outputs": {
+    "decor.svg": "6fe2221bb429eda432d3e8f7fdbdf6cc77717d5f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
