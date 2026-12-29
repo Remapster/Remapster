@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "35c0af7650ef2447fab7c7d92635a03cba1b2a70",
+    "edges.geojson": "df6478b55755a16104dd9614ff700564bf6c3cf6",
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -60,18 +78,36 @@
    "at": "2026-12-28"
   },
   {
-   "id": "banks",
-   "text": "Four short steep banks cross the floor with no line drawn: middle hall at v 998 (about 25 to 27 yalm), east hall at v 1050 (about -1 to -4 yalm), north ring at u 1001 (about 27.5 to 30 yalm) and the way to 69/9 at u 1321 (about 0 to 2 yalm). The walkable floor runs across all of them as one piece, so they are taken as slopes: no stairs and no one-way arrow. Please check whether any should be a ledge; if one is, it needs an arrow from the decorator.",
+   "id": "east-hall-no-arrow",
+   "text": "The ledge in the east hall (ledge-t6baec, down to the south) has no one-way arrow. The strip of low floor between the ledge and the rim of the upper hall is 19 px deep at most, and the head of the small arrow alone is 16 px long. Of the positions and angles tried, the only one that kept the small head off every line left it 0.2 px clear, so the arrow would touch the lines. A whole-size arrow only fits with its head on the upper hall, which would show the wrong level.",
    "applies_to": {
     "box": [
-     1000,
-     990,
-     1054,
-     1004
+     1184,
+     1044,
+     1243,
+     1070
     ]
    },
    "for": [
-    "cartographer",
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-arrows",
+   "text": "The arrows in the north and the north-east tunnel are the small ones: the ways narrow to 15 or 16 px just past the ledges, less than the 21 px of the whole head. Both stand a few px towards the high side, so that the head lies in the wider part of the tunnel.",
+   "applies_to": {
+    "box": [
+     970,
+     784,
+     1040,
+     816
+    ]
+   },
+   "for": [
     "reviewer"
    ],
    "units": "px",
@@ -112,6 +148,23 @@
    },
    "outputs": {
     "decor.svg": "d386a05fe9e8c58bf2aa640f37a31282bccc79b1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "35c0af7650ef2447fab7c7d92635a03cba1b2a70",
+    "edges.geojson": "df6478b55755a16104dd9614ff700564bf6c3cf6",
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   },
+   "outputs": {
+    "decor.svg": "8d92a3028fe889060a168712bb345f7b1c28d331",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
