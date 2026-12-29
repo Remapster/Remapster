@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "259/8",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -46,5 +46,43 @@
    "summary": "The map has the chambers, walkways and basin of the game map in their true shape, all ways are open, and the walls join. The three stone gates are marked and the passages run on past them. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    1006,
+    718,
+    1106,
+    818
+   ],
+   "ids": [
+    "gate-west",
+    "gate-southwest",
+    "gate-north"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The gate bars are drawn in another way than on the other maps",
+   "text": "The gates to the other maps are solid brown bars, rm-f-ink_deco, without an outline. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
+   "status": "open"
+  }
+ ]
 }
