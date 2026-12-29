@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275",
- "next_id": 32,
+ "next_id": 33,
  "rounds": [
   {
    "loop": 1,
@@ -44,6 +44,31 @@
     "275/15": 2,
     "275/16": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T05:53Z",
+   "reviewed": {
+    "275/1": "bcf12f2d905c1ca84d50a7612eb41303c91f33b0",
+    "275/10": "d16ca058c56757c110b5b79a3910d231e3292291",
+    "275/11": "9db672a4d49a759ad7863543bb7f8bb513ed4940",
+    "275/12": "9e6bff7190ef3d19c06a8e3419c3ec37c2e827e2",
+    "275/13": "90867fb05f515f921038933ae5558421c330888c",
+    "275/14": "eea057c40312dd4fabb7df66e808a0b42e713892",
+    "275/15": "72d813eb43ae1bb9e2e2fc8c907b04375a44ea4e",
+    "275/16": "7a0b1108d9594db8fc3fe081894304b227db6f3c",
+    "275/2": "fa782fc3d241a6a8d56190187fc04e56262b117b",
+    "275/3": "6553ac6b58960346b1e81746f6c13182b37f861d",
+    "275/4": "7568e5464188443d64d3ebb0a20aab42db191e37",
+    "275/5": "07773e9e9f9f101bfd4d7b62391a4f8c8ca8a44f",
+    "275/6": "0daa03776f04adcb65568fb3501891ac9bb96cd7",
+    "275/7": "764c3a49b4120643f24edac70215027440d7d11e",
+    "275/8": "bb52455d835c73b71e4451cc529ac12d0a279d89",
+    "275/9": "5f123f43cdd2b00448daaa584713c32bb05600c0"
+   },
+   "summary": "The maps now fit together: the ways to the middle are open on all of them, the drops have their arrows and the ways past passages look alike. 275/12 is the only map left with narrow corridors, the roots still have a different shape on each map, and 275/9 has stair lines where the same hall elsewhere is plain.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -82,7 +107,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridors are narrower than on the other maps",
@@ -94,6 +119,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridors are 18 px wide and the chambers full octagons 54 px across, as on the other maps. The short wall ends at the chamber mouths may stay: 275/6, 275/7, 275/8, 275/9, 275/11 and 275/16 have them too, and there is a frame in 3D."
     }
    ]
   },
@@ -140,7 +172,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridors are narrower than on the other maps",
@@ -152,6 +184,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridors are 18 px wide and the chambers full octagons 54 px across, as on the other maps, and the passages meet those of the maps beside it."
     }
    ]
   },
@@ -182,7 +221,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridors are narrower than on the other maps",
@@ -194,6 +233,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridors are 18 px wide and the chambers full octagons 54 px across, as on the other maps, and the passages meet those of the maps beside it."
     }
    ]
   },
@@ -221,7 +267,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridors are narrower than on the other maps",
@@ -233,6 +279,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridors are 18 px wide and the chambers full octagons 54 px across, as on the other maps, and the passages meet those of the maps beside it."
     }
    ]
   },
@@ -281,7 +334,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridors are narrower than on the other maps",
@@ -293,6 +346,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridors are 18 px wide and the chambers full octagons 54 px across, as on the other maps, and the passages meet those of the maps beside it."
     }
    ]
   },
@@ -321,7 +381,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridors are narrower than on the other maps",
@@ -333,6 +393,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridors are 18 px wide and the chambers full octagons 54 px across, as on the other maps, and the passages meet those of the maps beside it."
     }
    ]
   },
@@ -358,7 +425,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridors are narrower than on the other maps",
@@ -370,6 +437,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridors are 18 px wide and the chambers full octagons 54 px across, as on the other maps, and the passages meet those of the maps beside it."
     }
    ]
   },
@@ -407,7 +481,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridors are narrower than on the other maps",
@@ -419,6 +493,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridors are 18 px wide and the chambers full octagons 54 px across, as on the other maps, and the passages meet those of the maps beside it."
     }
    ]
   },
@@ -456,6 +537,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The refusal is right about the data, and my reason in r0 was wrong. I looked straight down at 880,860: the feet of the walls stand about 12.5 px apart, and the 18 px floor runs on behind them. 275/11 measures the same. What stays is the difference between the maps (Z-01): all fifteen others now draw 18 px, the width nearest to the game map, and 275/12 is the only narrow one, so its corridors change width at the passages to 275/10, 275/11 and 275/14. You offered to widen on a word from here: please do. Right: every corridor 18 px wide, the chambers octagons 54 px across, the doorways at 12 px. The editors are told in the report that 18 px is wider than the walls people see."
     }
    ]
   },
@@ -484,7 +572,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridors are narrower than on the other maps",
@@ -496,6 +584,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridors are 18 px wide and the chambers full octagons 54 px across, as on the other maps, and the passages meet those of the maps beside it."
     }
    ]
   },
@@ -524,7 +619,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridors are narrower than on the other maps",
@@ -536,6 +631,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridors are 18 px wide and the chambers full octagons 54 px across, as on the other maps, and the passages meet those of the maps beside it."
     }
    ]
   },
@@ -555,7 +657,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south corridor is closed at its door",
@@ -567,6 +669,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridor is open at its end and fades out, as on 275/5, 275/9 and 275/14."
     }
    ]
   },
@@ -586,7 +695,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south corridor of the east hall is closed at its door",
@@ -598,6 +707,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridor is open at its end and fades out, as on 275/5, 275/9 and 275/14."
     }
    ]
   },
@@ -618,7 +734,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The east corridor of the north hall is closed at its door",
@@ -630,6 +746,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The corridor is open at its end and fades out, as on 275/5, 275/9 and 275/14."
     }
    ]
   },
@@ -649,7 +772,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The drop in the north-east hall has no one-way arrow",
@@ -661,6 +784,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The arrow crosses the ledge from the high floor to the low one, as on 275/1 and 275/7. The west hall has no room for its two; that was asked only if they fit."
     }
    ]
   },
@@ -680,7 +810,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The drop in the great hall has no one-way arrow",
@@ -692,6 +822,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The arrow crosses the ledge from the high floor to the low one, as on 275/1 and 275/7."
     }
    ]
   },
@@ -712,7 +849,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledges of the north hall have no one-way arrows",
@@ -724,6 +861,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Every ledge has its arrow from the raised side to the ramp, as on 275/4."
     }
    ]
   },
@@ -744,7 +888,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledges of the south hall have no one-way arrows",
@@ -756,6 +900,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Every ledge has its arrow from the raised side to the ramp, as on 275/4."
     }
    ]
   },
@@ -776,7 +927,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledges of the large hall have no one-way arrows",
@@ -788,6 +939,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Every ledge has its arrow from the raised side to the ramp, as on 275/4."
     }
    ]
   },
@@ -808,7 +966,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledges of the long hall have no one-way arrows",
@@ -820,6 +978,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Every ledge has its arrow from the raised side to the ramp, as on 275/4."
     }
    ]
   },
@@ -848,6 +1013,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The root is there, but as a cross with square ends, and the five maps with a root show five different shapes. No role could see 275/8, which is my fault: I gave no path. One landmark has one drawing (Z-01). Right: the path of 275/8 moved to this place, same classes. roots: d=\"M1242,1084 C1244,1081 1249,1080 1251,1083 C1253,1086 1252,1089 1250,1091 C1249,1094 1247,1097 1242,1097 C1237,1097 1235,1093 1237,1089 C1238,1087 1241,1087 1242,1084 Z\""
     }
    ]
   },
@@ -876,6 +1048,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The root is there, but as a shape with four arms, and the five maps with a root show five different shapes. No role could see 275/8, which is my fault: I gave no path. One landmark has one drawing (Z-01). Right: the path of 275/8 moved to this place, same classes. roots: d=\"M1054,1180 C1056,1177 1061,1176 1063,1179 C1065,1182 1064,1185 1062,1187 C1061,1190 1059,1193 1054,1193 C1049,1193 1047,1189 1049,1185 C1050,1183 1053,1183 1054,1180 Z\""
     }
    ]
   },
@@ -904,6 +1083,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The root is there, but as a star with six points, and the five maps with a root show five different shapes. No role could see 275/8, which is my fault: I gave no path. One landmark has one drawing (Z-01). Right: the path of 275/8 moved to this place, same classes. roots: d=\"M894,1024 C896,1021 901,1020 903,1023 C905,1026 904,1029 902,1031 C901,1034 899,1037 894,1037 C889,1037 887,1033 889,1029 C890,1027 893,1027 894,1024 Z\" roots-north: d=\"M958,768 C960,765 965,764 967,767 C969,770 968,773 966,775 C965,778 963,781 958,781 C953,781 951,777 953,773 C954,771 957,771 958,768 Z\""
     }
    ]
   },
@@ -935,6 +1121,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The root is there, but as a plain circle, and the five maps with a root show five different shapes. No role could see 275/8, which is my fault: I gave no path. One landmark has one drawing (Z-01). Right: the path of 275/8 moved to this place, same classes. great-root (a path in place of the circle): d=\"M1086,892 C1088,889 1093,888 1095,891 C1097,894 1096,897 1094,899 C1093,902 1091,905 1086,905 C1081,905 1079,901 1081,897 C1082,895 1085,895 1086,892 Z\""
     }
    ]
   },
@@ -955,7 +1148,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A wall ring stands round the root",
@@ -967,6 +1160,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ring is gone and the floor is whole under the root."
     }
    ]
   },
@@ -990,7 +1190,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Ways past the passages are dashed, on the maps they lead to solid",
@@ -1002,6 +1202,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ways past the passages have solid sides that fade out, as on the maps they lead to."
     }
    ]
   },
@@ -1025,7 +1232,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Ways past the passages are dashed, on the maps they lead to solid",
@@ -1037,6 +1244,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ways past the passages have solid sides that fade out, as on the maps they lead to."
     }
    ]
   },
@@ -1060,7 +1274,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Ways past the passages are dashed, on the maps they lead to solid",
@@ -1072,6 +1286,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ways past the passages have solid sides that fade out, as on the maps they lead to."
     }
    ]
   },
@@ -1093,7 +1314,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Ways past the passages are dashed, on the maps they lead to solid",
@@ -1105,6 +1326,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ways past the passages have solid sides that fade out, as on the maps they lead to."
     }
    ]
   },
@@ -1125,7 +1353,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Ways past the passages are dashed, on the maps they lead to solid",
@@ -1137,6 +1365,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ways past the passages have solid sides that fade out, as on the maps they lead to."
     }
    ]
   },
@@ -1162,6 +1397,45 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Still so: only 275/1 and 275/2 have a map number under the title."
+    }
+   ]
+  },
+  {
+   "id": "F032",
+   "map": "275/9",
+   "role": "decorator",
+   "cell": "G-9",
+   "box": [
+    892,
+    1125,
+    964,
+    1163
+   ],
+   "ids": [
+    "stair-long-hall-1",
+    "stair-long-hall-2"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Stair lines on the ramp of the long hall",
+   "text": "Two V-shaped stair lines cross the long hall. In 3D from 928,1190 looking north there are no steps there, only a V-shaped band in the paving at the top of the ramp. The same hall on 275/3 (F-10), 275/5 (H-7) and 275/8 (G-6) has the same band and is drawn as plain floor. A ramp without steps is plain floor (F-08), and one kind of hall has one drawing (Z-01). Right: both lines gone.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
