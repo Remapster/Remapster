@@ -1,5 +1,10 @@
-# Carpenters' Landing, map 2/1: cartographer, r0
+# Carpenters' Landing, map 2/1: cartographer
 
+## Round r1
+- F002: fixed. The north arm of the southern island ends in a rounded tip at (1467,1319), closed by hand, as the data stops at y 1312. Nothing else in the drawing changed.
+- The new brief only adds the handoff entries of the last round.
+
+## Round r0
 First drawing. There were no remarks and no findings.
 
 ## What I drew

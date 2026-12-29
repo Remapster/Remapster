@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -283,7 +300,7 @@
   },
   {
    "id": "river",
-   "text": "The bare area between the banks is the river: fill it with water from bank to bank. It goes on past y 608 to map 2/2 and past the data's cut edges at (1009..1056, 1440), (1056, 1424..1440), (1440..1472, 1312..1376) and (1393..1424, 1536). The banks end open there on purpose, with no line across.",
+   "text": "The bare area between the banks is the river: fill it with water from bank to bank. It goes on past y 608 to map 2/2 and past the data's cut edges at (1009..1056, 1440), (1056, 1424..1440), (1440..1472, 1344..1376) and (1393..1424, 1536). The banks end open there on purpose, with no line across.",
    "applies_to": {
     "box": [
      910,
@@ -409,6 +426,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "island-south-tip",
+   "text": "The data stops at y 1312 in the north arm of the southern island. The rounded tip below it, to y 1319, is drawn by hand for F002.",
+   "applies_to": {
+    "box": [
+     1456,
+     1306,
+     1476,
+     1322
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -425,6 +461,21 @@
    },
    "outputs": {
     "drawing.svg": "687df7ae88754d62ca31ef4046f8057180af5231"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   },
+   "outputs": {
+    "drawing.svg": "afb5d78a215f13f978c3d5c1c912e10f4a1c251c"
    }
   }
  ]
