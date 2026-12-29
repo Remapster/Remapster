@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.998; all floor 0.997); marked not floor, in none of these shares: 558.9 m.u.² of reached floor: halls.ops[1] 558.9 (tops of ceilings, wall mouldings, columns and teleporter posts; the floor people walk on ends at 5 yalms, on the middle teleporter); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "790f92b7d929df8004c22ceb4d1f19345e258f31",
+    "frame.json": "8577c6a8b81aa7ca79c7ebe7e75bd22debc26e39",
+    "walkable.geojson": "fc8cd88ae09c827e1ee2995af1e70694f1b0beb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "narrow-doorways",
+   "text": "The halls and corridors are one storey, joined by doorways much narrower than the corridors: about 8 px, where the game map draws the full width of the corridor. brief.md lists only two doors, (992, 928) and (1056, 928). The other joints are open doorways with no door entry; leave them all open.",
+   "applies_to": {
+    "box": [
+     196,
+     204,
+     316,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shut-door-west",
+   "text": "The shallow niche on the outer side of the west teleporter hall is a shut door with no floor behind it. The game map has a plain wall there: draw no opening.",
+   "applies_to": {
+    "box": [
+     199,
+     294,
+     202,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shut-door-east",
+   "text": "As in the west: a shut door with no floor behind it. Draw no opening.",
+   "applies_to": {
+    "box": [
+     310,
+     294,
+     313,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shut-door-middle",
+   "text": "The niche in the south wall of the middle teleporter hall is a shut door with no floor behind it. Draw no opening.",
+   "applies_to": {
+    "box": [
+     254,
+     270,
+     258,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "The small closed shapes in the wall lines are free-standing pillars: one in the middle of each of four halls, at px (960, 864), (1088, 864), (960, 1248) and (1088, 1248), and two in each big hall, at px (879, 1024), (913, 1024), (1135, 1024) and (1169, 1024). They reach the ceiling. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     196,
+     204,
+     316,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporters",
+   "text": "The blue discs at px (832, 1184), (1216, 1184) and (1024, 1056) are teleporters: low platforms, 0.5 to 1 yalm high, with four posts each. They are floor, not water.",
+   "applies_to": {
+    "box": [
+     196,
+     204,
+     316,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "upper-levels",
+   "text": "Levels 1 and 2 in brief.md, its bars that cross the floor among them, are the tops of ceilings and wall mouldings. Nobody walks there: draw no floor-L1, no bridges and no dashed walls for them.",
+   "applies_to": {
+    "box": [
+     196,
+     204,
+     316,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "790f92b7d929df8004c22ceb4d1f19345e258f31",
+    "frame.json": "8577c6a8b81aa7ca79c7ebe7e75bd22debc26e39",
+    "walkable.geojson": "fc8cd88ae09c827e1ee2995af1e70694f1b0beb8"
+   },
+   "outputs": {
+    "trim.json": "1ee48f1ddc05144f783d123b354bf55cfdda98ad"
+   }
+  }
+ ]
+}

@@ -1,0 +1,433 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "66dbe428aac42b2a9eeb7d0bd8b7befceecbba14",
+    "features.geojson": "b6b2a867f193823bc48e329bbd126b80aa66aae0",
+    "frame.json": "dfa15eea2e7aae567300384e56d25ef5723c6d98",
+    "trim.json": "6582f8633e1633baab00dd9e5ce4c749f3d39dad",
+    "walkable.geojson": "02758e374481b99fbdbd78e638d03ab8a08c03b7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "text": "The whole map is one piece with no exit: the brief lists none, and the game map closes the south end of the entry corridor. Players come and go by teleporter.",
+   "applies_to": {
+    "box": [
+     736,
+     832,
+     1312,
+     1442
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doorways",
+   "text": "All doorways are about 8 px wide in the data (corridor joints too, with or without a door entry), where the game map draws them as wide as the corridor (R-06). Drawn as one line with a gap of 10 px between the line ends, about 7 px clear. In the data each is a short neck 6 to 9 px deep; the line stands on the chamber wall, 3 px from the door point, or on the joint. So svgq doors says \"no line\" at ten doors, and none is shut.",
+   "applies_to": {
+    "box": [
+     736,
+     832,
+     1312,
+     1442
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-west-1",
+   "text": "A real flight of steps, up to the north. Box read off the texture map, within about 2 px.",
+   "applies_to": {
+    "box": [
+     825,
+     1012,
+     839,
+     1040
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-west-1-east",
+   "text": "A real flight of steps, up to the north. Mirror of stairs-west-1.",
+   "applies_to": {
+    "box": [
+     1209,
+     1012,
+     1223,
+     1040
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-west-2",
+   "text": "A real flight of steps, up to the north. Box read off the texture map, within about 2 px.",
+   "applies_to": {
+    "box": [
+     825,
+     1074,
+     839,
+     1102
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-west-2-east",
+   "text": "A real flight of steps, up to the north. Mirror of stairs-west-2.",
+   "applies_to": {
+    "box": [
+     1209,
+     1074,
+     1223,
+     1102
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-dead-end",
+   "text": "A real flight of steps, down to the north. Box read off the texture map, within about 2 px.",
+   "applies_to": {
+    "box": [
+     889,
+     1074,
+     903,
+     1102
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-dead-end-east",
+   "text": "A real flight of steps, down to the north. Mirror of stairs-dead-end.",
+   "applies_to": {
+    "box": [
+     1145,
+     1074,
+     1159,
+     1102
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-far-west",
+   "text": "A real flight of steps, down to the south. Box read off the texture map, within about 2 px.",
+   "applies_to": {
+    "box": [
+     761,
+     1203,
+     775,
+     1230
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-far-west-east",
+   "text": "A real flight of steps, down to the south. Mirror of stairs-far-west.",
+   "applies_to": {
+    "box": [
+     1273,
+     1203,
+     1287,
+     1230
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-south-west",
+   "text": "A real flight of steps, down to the east. Box read off the texture map, within about 2 px.",
+   "applies_to": {
+    "box": [
+     885,
+     1209,
+     908,
+     1223
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-south-west-east",
+   "text": "A real flight of steps, down to the west. Mirror of stairs-south-west.",
+   "applies_to": {
+    "box": [
+     1140,
+     1209,
+     1163,
+     1223
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-centre",
+   "text": "A real flight of steps, up to the south, from the north chamber to the great hall.",
+   "applies_to": {
+    "box": [
+     1017,
+     949,
+     1031,
+     977
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-entry",
+   "text": "A real flight of steps, down to the south, in the entry corridor.",
+   "applies_to": {
+    "box": [
+     1017,
+     1394,
+     1031,
+     1421
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cross-wall-north",
+   "text": "The cross in this chamber is a screen of two walls about 5 yalms high and 16 yalms long, which people walk round (seen in mg view). The game map leaves it out; it is drawn because it is big (W-08). Its free ends are meant.",
+   "applies_to": {
+    "box": [
+     1009,
+     881,
+     1039,
+     911
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cross-wall-north-west",
+   "text": "The cross in this chamber is a screen of two walls about 5 yalms high and 16 yalms long, which people walk round (seen in mg view). The game map leaves it out; it is drawn because it is big (W-08). Its free ends are meant.",
+   "applies_to": {
+    "box": [
+     817,
+     945,
+     847,
+     975
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cross-wall-north-east",
+   "text": "The cross in this chamber is a screen of two walls about 5 yalms high and 16 yalms long, which people walk round (seen in mg view). The game map leaves it out; it is drawn because it is big (W-08). Its free ends are meant.",
+   "applies_to": {
+    "box": [
+     1201,
+     945,
+     1231,
+     975
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-plinths",
+   "text": "Left out on purpose, as on the game map: four low plinths with columns and the single pillar in the middle. The decorator may show them as decoration.",
+   "applies_to": {
+    "box": [
+     992,
+     1056,
+     1056,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "single-pillars",
+   "text": "Single round pillars about 5.6 px wide are left out, as on the game map: at (768,1152), (896,1152), (1152,1152), (1280,1152), (928,878), (928,914), (1120,878), (1120,914). Such small round things are no walls (W-08).",
+   "applies_to": {
+    "box": [
+     764,
+     872,
+     1284,
+     1156
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter-base",
+   "text": "The teleporter stands on a base 1 yalm high, plain floor in the drawing. It needs its landmark at (1024,1216).",
+   "applies_to": {
+    "box": [
+     1008,
+     1200,
+     1040,
+     1232
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-upper-level",
+   "text": "The brief lists P5 and P6 as upper-level bars that cross the north halls. In mg view they are the cornice round the south end of each hall, 9 yalms above the floor, which nobody reaches; the surveyor says the same in ceilings-removed. Nothing is drawn for them.",
+   "applies_to": {
+    "box": [
+     902,
+     925,
+     1146,
+     957
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "66dbe428aac42b2a9eeb7d0bd8b7befceecbba14",
+    "features.geojson": "b6b2a867f193823bc48e329bbd126b80aa66aae0",
+    "frame.json": "dfa15eea2e7aae567300384e56d25ef5723c6d98",
+    "trim.json": "6582f8633e1633baab00dd9e5ce4c749f3d39dad",
+    "walkable.geojson": "02758e374481b99fbdbd78e638d03ab8a08c03b7"
+   },
+   "outputs": {
+    "drawing.svg": "ec89eb8f2e25689a11256c18537d5d8b43275cb5"
+   }
+  }
+ ]
+}

@@ -1,0 +1,144 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7450bd44771cddf2cf05b4cf303e4c69acfe9019",
+    "features.geojson": "118bf9234379abe85af5d145e6542cbc30bec3fb",
+    "frame.json": "cbadfefb20d59103ce5fca144e59ba8fe7c4d67a",
+    "trim.json": "d09c80c7fceb3b8f7c784cb3e6f812e044940587",
+    "walkable.geojson": "189e22f35c880d91b165c5458c3c24e333f94b15"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ruins-gone",
+   "text": "The seven ruins of the original (F-6, G-6, H-7 to J-8, J-9, G-9 to H-9, C-10, D-12) are filled with sand in this map. Their trench walls, laid floor, the pit and all dashed covered ways are taken out, and the desert floor runs on over them. Leave out their stairs, names and arrows too.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ruin-ledges",
+   "text": "The ten short straight lines (ledge-t...) in the open sand are on purpose: tips of the buried ruin walls, brick, about 2 yalms high and 24 yalms long, each with a hollow on one side. People walk round them. The game map does not show them. Smaller ruin tips and loose stones are left out.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mouths-closed",
+   "text": "The cave mouths at H-4/I-4 (1068,570), K-5/L-5 (1482,660), K-7 (1445,909), M-8 (1670,972) and H-10 (1026,1293) are closed: the cliff runs through, traced in the data, and nothing is drawn behind it. The map has no exits, so no exit names or arrows.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "conflux-8-cliff",
+   "text": "One change outside the brief's table: the cliff east of the marker verdical_conflux_8 (461,1403) has one more point, at (465,1402), as the marker lay on the wall line. The cliff in the data stands there too.",
+   "applies_to": {
+    "box": [
+     455,
+     1392,
+     470,
+     1412
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plateau-cave",
+   "text": "The high plateau at D-11/D-12 is reached only by the covered way on its west side, from (456,1416) round to (464,1508). The cliff line wall-141 passes over that way, so the reach check counts the plateau as an island. The original has it so too.",
+   "applies_to": {
+    "box": [
+     424,
+     1386,
+     570,
+     1552
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-end-cave-stays",
+   "text": "The short covered way at F-12 ends at rock in the data, as in the original. It is no gone exit and stays.",
+   "applies_to": {
+    "box": [
+     744,
+     1484,
+     786,
+     1520
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-ground-change",
+   "text": "Row 13 of the brief's table (E-9, 668,1212): the cliff there runs as in the original, so nothing is changed.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7450bd44771cddf2cf05b4cf303e4c69acfe9019",
+    "features.geojson": "118bf9234379abe85af5d145e6542cbc30bec3fb",
+    "frame.json": "cbadfefb20d59103ce5fca144e59ba8fe7c4d67a",
+    "trim.json": "d09c80c7fceb3b8f7c784cb3e6f812e044940587",
+    "walkable.geojson": "189e22f35c880d91b165c5458c3c24e333f94b15"
+   },
+   "outputs": {
+    "drawing.svg": "e6eded05e22a8ac8245388dfe1ffdf1bd8c432c7"
+   }
+  }
+ ]
+}

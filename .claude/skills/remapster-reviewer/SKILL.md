@@ -47,10 +47,10 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
    - mg counts the pictures you Read, not what you list. A picture of the map counts for the cells it shows whole at zoom 4 or closer, up to six; a wider one only for its middle cell.
    - **On an alternate** the first review of a run needs spots instead of cells: `S1`, `S2` and so on, and `whole`. What the map has as its approved original has it needs no second review (Akaden, 2026-12-24).
      - A spot has listed places, exits and what the roles changed; `cells.py pictures` says which. Read the `map.webp` of up to six spots in one turn, then write their words. Where the game differs and the map shows nothing for it, open `sheet.webp` too: say why it is right to leave it out, or raise it. Hold a palisade or another barrier against the width of its way, not against the whole map: one that takes most of the way is drawn, however short it is, or the way looks open.
-     - `whole` comes last: read its `map.webp` and `original.webp` in one turn and compare them. Then look at `./xi crop 82 0 A-1 O-15 --zoom 1 --maps gamemap,texture`. You look for a way, wall, road, water or building that this zone has otherwise than the original's map, and that no spot covers. mg compares shapes only, so its list never has a thing that lies flat in the ground, such as a road. Follow each one up at full size. See too where each exit's arrow points and whether its name is the nearest one to the tip: no spot shows these.
+     - `whole` comes last: read its `map.webp` and `original.webp` in one turn and compare them. Then look at `./xi crop 82 0 A-1 O-15 --zoom 1 --maps gamemap,texture`. You look for a way, wall, road, water or building that this zone has otherwise than the original's map, and that no spot covers. Compare the ground people can reach in the whole zone (`--maps map,original,walkable`) with the original's floor too, not only the listed places. mg compares shapes only, so its list never has a thing that lies flat in the ground, such as a road. Follow each one up at full size. See too where each exit's arrow points and whether its name is the nearest one to the tip: no spot shows these.
      - Read the pages of the style guide in full, but only the sheets you need to judge a change.
 4. Write each fault down as you see it, and a few words on every cell.
-5. Run reach, doors, labels, leaders and drops (`svgq.py finish` runs lint, drops, reach and doors at once). Raise each door, leader or label they flag, or say in that cell's words why it is fine. A problem reach lists as meant has a handoff that says why: judge the reason.
+5. Run reach, doors, labels, leaders and drops (`svgq.py finish` runs lint, drops, reach and doors at once). Raise each door, leader or label they flag, or say in that cell's words why it is fine. "A door in the open" is no such reason: it may be a moving obstacle, such as gas or a gate that opens and shuts. Its way stays open (E-01), and the cartographer's handoff names it for a marker; if it does not, raise that. A problem reach lists as meant has a handoff that says why: judge the reason.
 
 | to | command |
 |---|---|
@@ -77,6 +77,7 @@ Judge by the style guide: what it asks for and the map lacks is a finding. **Wha
 1. The ways: no wall across one, and every spot can be reached.
 2. Walls that do not reach their corner or do not join.
 3. Drops with no line. The brief gives the climb.
+   Look too at each large piece of ground, such as a hill, that people cannot reach on foot: it is closed, with no floor inside (H-03, F-05), or a handoff or your words on its cell say why it is floor. `walkable` can have the top of a steep hill as floor, so look at the heights and `mg view`. A long list of drops round the same hills may be the walls of a maze.
 4. The floor: missing, invented, or on the wrong level. A patch of another tone on flat floor is a finding for `compose`. Two are meant and are none: the darker edge of natural ground along its walls (F-01) and the shadow at the foot of a drop (H-06). Levels that should differ more or less in tone, or the wrong floor plain, go to the `cartographer`, who can set the three heights (`./mg tone 246` shows them).
 5. Rooms: their place and their doors. A building the game map fills with gold is a gold shape (R-06): one that is missing is a finding for the `decorator`; the floor, room or door hidden in it is none.
 6. The landmarks and names of the game map: all there, at the right thing, and as it draws them. Check every label for lines through it or against it.
@@ -119,4 +120,4 @@ You keep your session and folder until the run is over. Read the new message: it
 
 ## Done
 
-`./mgpy skill/cells.py pictures --left` lists nothing more, and every open finding and new remark has its word.
+`./mgpy skill/cells.py pictures --left` lists nothing more, each large piece of unreachable ground is settled, and every open finding and new remark has its word.
