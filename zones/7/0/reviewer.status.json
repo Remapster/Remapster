@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -298,6 +298,42 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "why": "feedback changed since the last loop",
+   "new_remarks": [
+    "cartographer:miasmas",
+    "cartographer:gas-blocked",
+    "cartographer:tor-lowest-ledge",
+    "cartographer:tor-small-steps",
+    "cartographer:boulders",
+    "cartographer:ways-darker",
+    "decorator:miasmas",
+    "decorator:gas-blocked",
+    "decorator:ways-darker",
+    "decorator:tor-ledges-apart",
+    "decorator:tor-cliff-tone",
+    "decorator:tor-lowest-ledge",
+    "reviewer:miasmas",
+    "reviewer:gas-blocked",
+    "reviewer:tor-lowest-ledge",
+    "reviewer:ways-darker",
+    "reviewer:tor-ledges-apart",
+    "reviewer:tor-cliff-tone",
+    "reviewer:boulders"
+   ],
+   "rounds": [],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer"
+   ]
   }
  ],
  "history": [
@@ -340,6 +376,11 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "loop 3 started: feedback changed since the last loop; first the cartographer"
   }
  ]
 }
