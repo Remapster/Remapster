@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4149e83d1f5a5bcbbae943eef4c866ad422b48be",
+    "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   }
   }
  ],
  "handoff": [
@@ -61,7 +74,7 @@
   },
   {
    "id": "great-hall-bank",
-   "text": "The L-shaped bank round the lower north-west corner of the great hall is a paved slope with ornaments and no steps in 3D. No stairs, and no one-way arrow, as the data counts it as walkable. The game map draws nothing there.",
+   "text": "Corrected in r1: my r0 note that people can walk this bank was wrong. Its foot stands upright for about 2.7 yalms, where the cartographer's ledge now runs (ledge-t651b4), and a plain paved slope of 45 to 48 degrees goes on above it. No stairs: it has no steps. No one-way arrow (E-09) for now: 3D shows an open edge without a railing, so a drop from the higher floor looks possible, but nothing here proves that the game lets people down. If the reviewer or an editor knows that it does, the arrow belongs on the ledge, pointing to the lower corner.",
    "applies_to": {
     "box": [
      1080,
