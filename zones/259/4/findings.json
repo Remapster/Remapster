@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "259/4",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -102,6 +102,108 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "E-6",
+   "box": [
+    526,
+    718,
+    626,
+    818
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The gates to the other maps have no bars",
+   "text": "The game map draws a bar across each gate to another map, and the maps on the other side of these gates have it. This map has none, at: (576, 768), (576, 1024), (576, 1280), (960, 640), (960, 1408), (1344, 1024), (1472, 640), (1472, 1408). The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. (L-01, Z-01)",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-9",
+   "box": [
+    820,
+    1012,
+    972,
+    1164
+   ],
+   "ids": [
+    "wall-t41b74",
+    "wall-t47797",
+    "wall-tcf746",
+    "wall-t8141e"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Only this map draws the four corner pillars of its hall",
+   "text": "wall-t41b74, wall-t47797, wall-tcf746 and wall-t8141e are the corner pillars of the hall, 16 px squares standing in the water. The same pillars are in walls.svg of every other map with such a hall (1, 2 and 5 to 15), and none of them draws them; nor does the game map. Right: take out these four, so that the halls look alike (Z-01, W-08).",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F016",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "K-5",
+   "box": [
+    1284,
+    580,
+    1404,
+    700
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The way that crosses below is paler than on map 13",
+   "text": "Where the way of map 13 crosses under this map's walk, at (1344, 640) and again at (1344, 1408), its sides are pale lines over the whole basin. Only the piece under the walk is covered. Map 13 draws the same two crossings with solid sides beside the bridge and dashes only under it. Right: solid sides within the basin, dashed under the walk, and the fade only past the basin's wall (F-07, Z-01).",
+   "status": "open"
   }
  ]
 }
