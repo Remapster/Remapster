@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "dc535cc4556faeeaf9f724dabf9e164f67d713ef",
+    "features.geojson": "9b3c94e3b7d84826b043350fce83e1d9f9f2bb66",
+    "frame.json": "2d361eaa0c7eb52a308bc8177c9cdc873c351870",
+    "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600",
+    "walkable.geojson": "4c8e0f984695225e1b85f8add143a36ec253db5f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -63,12 +80,12 @@
   },
   {
    "id": "south-room-stairs",
-   "text": "Stairs climb east here, from about x 1248 to the end at 1280, over the full width of the way (y 1175 to 1193). The game map marks them with one cross line. The 3D ends in the dark at the top, no exit or passage is listed, and the game map closes the end, so the way is closed.",
+   "text": "Stairs climb east here, from about x 1248 to 1280, over the full width of the way (y 1175 to 1193). The game map marks them with one cross line and closes the end; the way is drawn open and fades out past 1280 on purpose, as on maps 2 and 15 (F002). No exit or passage is listed here, so no data says where it leads.",
    "applies_to": {
     "box": [
      1248,
      1175,
-     1280,
+     1316,
      1193
     ]
    },
@@ -188,6 +205,21 @@
    },
    "outputs": {
     "drawing.svg": "a778f104b5d7854f1e8e164f6b140c448d0903ac"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "dc535cc4556faeeaf9f724dabf9e164f67d713ef",
+    "features.geojson": "9b3c94e3b7d84826b043350fce83e1d9f9f2bb66",
+    "frame.json": "2d361eaa0c7eb52a308bc8177c9cdc873c351870",
+    "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600",
+    "walkable.geojson": "4c8e0f984695225e1b85f8add143a36ec253db5f"
+   },
+   "outputs": {
+    "drawing.svg": "07f11172b829ebd3751febfb71220a5a7a268fcd"
    }
   }
  ]

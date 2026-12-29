@@ -15,5 +15,8 @@ There was no feedback and no finding.
 
 ## Unsure
 - The south room's exact lines: taken by eye from 3D views and the game map, not measured from floor data. Check them when the cut is mended.
-- The ends of the south room's way and of the south-east way: closed as on the game map. No data says where the stairs or the carved slab lead.
+- Where the south room's stairs lead (no exit or passage is listed), and what lies behind the carved slab at the south-east end, which stays closed as on the game map.
 - Whether the bed should look like water: green on the game map, dry in 3D.
+
+## Round r1
+- F002: the end of the south room's stairs is open now and fades out, as the finding says maps 2 and 15 draw it. The game map closes it.
