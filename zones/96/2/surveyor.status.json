@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (upper 0.989, ground 0.983; all floor 0.984); marked not floor, in none of these shares: 1206.8 m.u.² of reached floor: upper.ops[3] 137.8 (the vault over a shut gate (tr_dalgate01, no door in the data): its roof stands 4 yalms over the terrace, and the ground inside it is sealed); upper.ops[4] 138.3 (the vault over a shut gate (tr_dalgate01, no door in the data): its roof stands 4 yalms over the terrace, and the ground inside it is sealed); upper.ops[5] 135.3 (the vault over a shut gate (tr_dalgate01, no door in the data): its roof stands 4 yalms over the terrace, and the ground inside it is sealed); upper.ops[6] 139 (the vault over a shut gate (tr_dalgate01, no door in the data): its roof stands 4 yalms over the terrace, and the ground inside it is sealed); upper.ops[7] 668.6 (window sills, tower ledges and roof ornaments; the highest ground people walk on is the centre at 80 to 81); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7991e04b4dffb28f193ab3c44fad8d226646cfd8",
+    "frame.json": "2994eca7a28b7d5d7739f263a995d37b922ec487",
+    "walkable.geojson": "de22798a62d1264d8fc257db3d3f0972c68a5161"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "towers-cut",
+   "text": "The five round towers (Rabbitear, Spiderleg, Tigermaw, Wolfsnout, Falconeye) are cut in both trims: each has a room at 68 yalms people enter by a door from the court. The game map draws each tower as a gold round shape. The ground trim shows the room; the dark block in the upper trim is only its ceiling at 76, no floor.",
+   "applies_to": {
+    "box": [
+     124,
+     124,
+     356,
+     388
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "spiritwell-cut",
+   "text": "The central tower, the Spiritwell, is cut 3 yalms over its foot in both trims, because the data has floor at 80 under it that counts as reached. No door leads in. The ring in the pictures is the foot of its wall: outline of the gold shape the game map draws.",
+   "applies_to": {
+    "box": [
+     248,
+     247,
+     265,
+     265
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-vaults",
+   "text": "Four stone vaults over shut gates stand on the courts' outer sides and stay in both trims. They are buildings: roof at 80, no floor inside, the gate leads nowhere and is not in the list of doors. The terrace at 76 ends at both sides of a vault. The game map draws them as gold squares. The other three boxes: 239.8 351.1 253 359.1, 319.2 163 327.2 176.2, 319.2 335.8 327.2 349.",
+   "applies_to": {
+    "box": [
+     239.8,
+     152.9,
+     253,
+     160.9
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rim-turrets",
+   "text": "Seven turrets set in the rock at the back of the terraces stay in both trims: the game map draws them as gold squares. Centres in map units: 148 227, 148 285, 195 242, 195 270, 256 196, 256 316, 316 256. The rock behind them is cut, so they show only as thin open rings, and no wall line is traced for them: draw them from the position and size of the ring (about 10 by 10 map units). No floor inside.",
+   "applies_to": {
+    "box": [
+     143,
+     191,
+     321,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "two-storeys",
+   "text": "Tunnels run at two heights, partly one over the other. At 76 the upper trim shows them, at 68 the ground trim. In the east the tunnels at 68 run on to map 96/1 at x 352; in the upper trim the coarse rock there is their roof, no floor.",
+   "applies_to": {
+    "box": [
+     312,
+     228,
+     352,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "under-ramps",
+   "text": "In the centre the ways up to 80 are ramps and rock arches over the court at 68, which goes on under them. The upper trim shows the ramps, the ground trim the court below. The round block in the middle is solid rock: its top at 80 shows in both trims.",
+   "applies_to": {
+    "box": [
+     218,
+     211,
+     294,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-scraps",
+   "text": "Thin strips of rock outside the courts and the loose pieces beyond them are what the cut leaves of the cliffs. No floor there; lines on them can go.",
+   "applies_to": {
+    "box": [
+     90,
+     100,
+     392,
+     412
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7991e04b4dffb28f193ab3c44fad8d226646cfd8",
+    "frame.json": "2994eca7a28b7d5d7739f263a995d37b922ec487",
+    "walkable.geojson": "de22798a62d1264d8fc257db3d3f0972c68a5161"
+   },
+   "outputs": {
+    "trim.json": "b7f79583e3fe747c1c88fabbb9e68cfe2542af20"
+   }
+  }
+ ]
+}

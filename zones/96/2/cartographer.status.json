@@ -1,0 +1,265 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "89214146f2e93083229f64fe594fcccd5da5bbcd",
+    "features.geojson": "7991e04b4dffb28f193ab3c44fad8d226646cfd8",
+    "frame.json": "2994eca7a28b7d5d7739f263a995d37b922ec487",
+    "trim.json": "b7f79583e3fe747c1c88fabbb9e68cfe2542af20",
+    "walkable.geojson": "de22798a62d1264d8fc257db3d3f0972c68a5161"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "89214146f2e93083229f64fe594fcccd5da5bbcd",
+    "features.geojson": "7991e04b4dffb28f193ab3c44fad8d226646cfd8",
+    "frame.json": "2994eca7a28b7d5d7739f263a995d37b922ec487",
+    "trim.json": "b7f79583e3fe747c1c88fabbb9e68cfe2542af20",
+    "walkable.geojson": "de22798a62d1264d8fc257db3d3f0972c68a5161"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "tunnels-covered",
+   "text": "The game map leaves out all tunnels between the courts and to map 96/1. They are drawn as covered ways: paper floor, two thin dashed sides (E-08).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stacked-tunnels",
+   "text": "Five tunnels run twice, at 76 yalms and at 68 right below: Falconeye court to centre, and centre to the other four courts' near corners. One pair of dashed sides stands for both. At 76 the way starts at the terrace wall; at 68 it goes on under the terrace to a door at the court.",
+   "applies_to": {
+    "box": [
+     678,
+     717,
+     1242,
+     1331
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-chambers",
+   "text": "Two chambers at 68 yalms lead east to map 96/1. The tunnels at 76 cross over their inner side, so the dashed lines cross there on purpose.",
+   "applies_to": {
+    "box": [
+     1253,
+     868,
+     1445,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-passages",
+   "text": "Passages at 68 yalms to map 96/1 at 768,576, 768,1472, 1216,639 and 1216,1408 go under the terrace, so the outer wall at 76 runs on over them without a gap. It is no closed exit.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "towers-plain",
+   "text": "The five round towers are gold on the game map, so they have plain floor and no room outline (R-06). The laid floor ends at the tower door; from there on it is the court's earth. They need their gold shapes; without them the pale blocks look unfinished. The Spiritwell in the centre at 1025,1024 is plain floor for the same reason.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "vault-boxes",
+   "text": "The four built boxes on the terraces are the stone vaults over shut gates, gold on the game map. No floor inside.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rim-turrets",
+   "text": "The seven turrets in the rock behind the terraces are gold squares on the game map and are not in this drawing.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "Beside each court's terrace a ramp climbs from 68 to 76 yalms, and in the centre two climb from west and east to 80. Their lines end open at the foot on purpose: that is where people walk on. They are ramps in the height data, no steps seen.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cut-off-terrace-rabbitear",
+   "meant": true,
+   "text": "This piece of terrace lies between tower and vault; the data has floor, but no way up to it was found. Its outer wall is paler on purpose (F-03); the ledge to the court is not.",
+   "applies_to": {
+    "box": [
+     930,
+     536,
+     1000,
+     613
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cut-off-terrace-wolfsnout",
+   "meant": true,
+   "text": "As at Rabbitear: terrace between vault and tower, no way up found. Its outer wall is paler on purpose (F-03); the ledge to the court is not.",
+   "applies_to": {
+    "box": [
+     928,
+     1436,
+     1000,
+     1512
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cut-off-terrace-spiderleg",
+   "meant": true,
+   "text": "As at Rabbitear: terrace between vault and tower, no way up found. Its outer wall is paler on purpose (F-03); the ledge to the court is not.",
+   "applies_to": {
+    "box": [
+     1308,
+     664,
+     1386,
+     736
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cut-off-terrace-tigermaw",
+   "meant": true,
+   "text": "As at Rabbitear: terrace between tower and vault, no way up found. Its outer wall is paler on purpose (F-03); the ledge to the court is not.",
+   "applies_to": {
+    "box": [
+     1308,
+     1312,
+     1384,
+     1384
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platforms-paved",
+   "text": "The 13 half-round and corner platforms at 76 yalms are laid stone, lighter than the earth terraces behind them. Their straight back edge is where the paving ends; there is no step.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "89214146f2e93083229f64fe594fcccd5da5bbcd",
+    "features.geojson": "7991e04b4dffb28f193ab3c44fad8d226646cfd8",
+    "frame.json": "2994eca7a28b7d5d7739f263a995d37b922ec487",
+    "trim.json": "b7f79583e3fe747c1c88fabbb9e68cfe2542af20",
+    "walkable.geojson": "de22798a62d1264d8fc257db3d3f0972c68a5161"
+   },
+   "outputs": {
+    "drawing.svg": "dd11cfa9efc62a85cd75a2a550c2d0061152e472"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "89214146f2e93083229f64fe594fcccd5da5bbcd",
+    "features.geojson": "7991e04b4dffb28f193ab3c44fad8d226646cfd8",
+    "frame.json": "2994eca7a28b7d5d7739f263a995d37b922ec487",
+    "trim.json": "b7f79583e3fe747c1c88fabbb9e68cfe2542af20",
+    "walkable.geojson": "de22798a62d1264d8fc257db3d3f0972c68a5161"
+   },
+   "outputs": {
+    "drawing.svg": "9dab5a7bd478ac93b3b1666adedbcdb5a897a345"
+   }
+  }
+ ]
+}
