@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (mine 0.994; all floor 0.993); marked not floor, in none of these shares: 40.9 m.u.² of reached floor: mine.ops[1] 8.5 (two wooden stands on posts, with no way up); mine.ops[2] 13.5 (roofs of the two plank sheds; the ground inside them is floor); mine.ops[3] 3.9 (beams, tub and roof of the two winches; their decks, at -1 to 0, stay floor); mine.ops[4] 10.6 (timber props and ledges of the rock wall in the west tunnel, over the heads of people); mine.ops[5] 4.4 (timber props and ledges of the rock wall in the south tunnel, over the heads of people); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b4dc893b56b30f62b79a86e1718da4f736d68d01",
+    "frame.json": "908dc5b57ba7f382c2e9356042470de68a1d8da8",
+    "walkable.geojson": "cd6b8004962c9633e85c44f40cc8649ba0b5e986"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "upper-pieces-no-floor",
+   "text": "The brief lists P1, P8 and P17 as level 1 floor, P1 as a bar that crosses the floor. None of them is floor: P1 and P8 are the roofs of two plank sheds, P17 is a beam of a winch. Draw no bridge or upper floor there. The other small level 1 pieces are timber props in the tunnels and the top of a wooden stand.",
+   "applies_to": {
+    "box": [
+     235,
+     235,
+     258,
+     259
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-passages-open",
+   "text": "A rock door (kn_dr_rock_h) stands in the mouth of each north tunnel, at map units (216, 224) to 93/15 and (264, 224) to 93/17. The trim removes both, since the brief lists the two as passages and the floor runs on under them. The game map draws round, closed ends there, and at the south-east end, (272, 312) to 93/7, too. The floor stops there where the data is cut: leave all three open.",
+   "applies_to": {
+    "box": [
+     214,
+     223,
+     273,
+     314
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "Five rock pillars reach from floor to ceiling in the hall, at map units (244.4, 236.4), (259.6, 244.4), (236.4, 251.6), (252.3, 251.6) and (251.6, 259.6). They are the white holes in the floor. The wall lines have none for them, and the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     230,
+     230,
+     267,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-objects",
+   "text": "What stands in the hall: two winches on low plank decks people can step on (243 to 253, 238 to 243 and 253 to 261, 254 to 259; the pictures show the decks only), a heap of spoil (255 to 261, 246 to 254), a plank shed with a barred door, closed on all sides (253 to 257, 235 to 237), and a lean-to open to the east (235 to 237, 240 to 244). The wall lines have the shed and the lean-to; the game map draws none of these.",
+   "applies_to": {
+    "box": [
+     230,
+     230,
+     267,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terraces-without-line",
+   "text": "Low rock terraces run along the inside of the hall wall, and in the two side chambers. They show in the picture but have no wall line; judge them by the height map.",
+   "applies_to": {
+    "box": [
+     229,
+     229,
+     267,
+     285
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-of-the-game-map-removed",
+   "text": "The game map draws only the outline of the hall, chambers and tunnels. Apart from the closed ends of the tunnels (see north-passages-open), the trim removes no shape it draws.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b4dc893b56b30f62b79a86e1718da4f736d68d01",
+    "frame.json": "908dc5b57ba7f382c2e9356042470de68a1d8da8",
+    "walkable.geojson": "cd6b8004962c9633e85c44f40cc8649ba0b5e986"
+   },
+   "outputs": {
+    "trim.json": "1368291c393ea7fdf3fa80e8f4dffd6e61916cb5"
+   }
+  }
+ ]
+}
