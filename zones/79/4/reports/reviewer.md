@@ -1,16 +1,15 @@
-# Review r1 of 79/4, Caedarva Mire
+# Review r0 of 79/4, Caedarva Mire
 
-F001 and F002 are fixed. F003 (low, compose) stays open: the east basin's floor ends in two hard straight edges. No new findings.
+Both remarks are followed. ledge-10 runs in one line from wall-6 to wall-5 without a gap, no floor or wall is left south of it, and both basins are floor with open ways in. No new findings. F003 (low, compose) stays open for the north end of the east basin only; its south edge is gone.
 
-## What I am unsure of, as in r0
+## What I am unsure of
 
-- **ledge-3 (H-8)** shuts the east side of the hollow, where the game map shows an open way. The measured rise is mostly 1.5 to 5 yalm and the 3D view shows a bank, so I left it. At its east end, near (1078, 971), the slope is gentler and people may get up. A walk in the game would settle it.
-- **The gap between ledge-10 and ledge-11 (I-8)**, near (1161, 1002), is drawn as a ramp but is steep. The measure tool finds no step at x 1160 and 1161, but it does from x 1163 on.
-- **North and east basins**: the data has floor, the game map has hills. Whether players get there is not known.
+- **ledge-3 (H-8)** shuts the east side of the hollow, where the game map shows an open way. The heights show a bank along all of it, and the 3D view shows a band of rock, so I left it. It is lowest at its east end: about 1.2 to 1.5 yalm at x 1078, and about 1.2 at x 1079, close to the climb of 1.0. A walk in the game client near (1078, 971) would settle it. If people get up there, the ledge needs a gap.
 - **West inlets of Azouph Isle**: the game map is very faint at the west edge, so the water there is a fair reading, not a certain one.
 
 ## What the tools flagged and I did not raise
 
-- Loose ends: the coast at the map's edge, ledges people walk round, and the open data edges of the east basin.
-- Doors: _27a has no wall near it. _275 lies on Azouph Isle and _274 in the sea; this map has no floor at either.
-- Drops with no line: 579 beside walked floor. I measured the ledges and looked at the tallest entries, not at every one.
+- Loose ends: the coast at the map's edge, ledges people walk round, and the open north end of the east basin.
+- Doors: _27a stands in the north basin with no wall near it. _275 lies on Azouph Isle and _274 in the sea; this map has no floor at either.
+- Labels: the exit's name lies on water. The land has no room for it, and it is clear of the coast.
+- Drops with no line: 581 beside walked floor. I read only the tallest in the list and measured ledge-3; I did not check every one.
