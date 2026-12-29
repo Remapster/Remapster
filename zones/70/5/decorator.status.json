@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "129dd404195c05ad75f46ffee1b5f456fbadfb4f",
+    "edges.geojson": "e622ebcbfdc6bd707b10a8cd05ec1a75ea45f248",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "354476912639ad7c80a9e1db9d02893c08708b03",
+    "trim.json": "56b27ca8675a42bce55625196bc52678178490d3",
+    "walkable.geojson": "2f61f314d77becccb672f5f0acfd1cb3d8bc52d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "port-jeuno-link",
+   "text": "The exit label Port Jeuno is added by hand from the game map, because the brief and exits.json list no exit. Its field link is left out: no file here gives the number of that zone. Whoever has the zone list should add it, or the map has no button to Port Jeuno.",
+   "applies_to": {
+    "box": [
+     930,
+     1066,
+     1122,
+     1276
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-exit-in-data",
+   "text": "svgq reach calls the floor an island because the data lists no exit. The way out is the south door to Port Jeuno, as on the game map.",
+   "applies_to": {
+    "box": [
+     912,
+     924,
+     1092,
+     1108
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "counter-width",
+   "text": "The counter in the main hall is drawn 4 px wide between its two lines, about 1 px more than in the data, so that its paper fill shows. The game map has a single line there. The strip behind it is floor in the drawing, closed off by the counter.",
+   "applies_to": {
+    "box": [
+     972,
+     1004,
+     1048,
+     1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platform-and-carpet-left-out",
+   "text": "The low eight-sided platform in the northeast alcove and the carpet before the counter are left out on purpose: the game map draws neither, and people walk over both.",
+   "applies_to": {
+    "box": [
+     1008,
+     972,
+     1084,
+     1034
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "129dd404195c05ad75f46ffee1b5f456fbadfb4f",
+    "edges.geojson": "e622ebcbfdc6bd707b10a8cd05ec1a75ea45f248",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "354476912639ad7c80a9e1db9d02893c08708b03",
+    "trim.json": "56b27ca8675a42bce55625196bc52678178490d3",
+    "walkable.geojson": "2f61f314d77becccb672f5f0acfd1cb3d8bc52d3"
+   },
+   "outputs": {
+    "decor.svg": "ab3c645b1da7c5a0264a7a29f4252cbebd93a050",
+    "labels.json": "43c3ec59e9ab41d8df4d4adf9ce94e56d07a6cfe"
+   }
+  }
+ ]
+}
