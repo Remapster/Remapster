@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bb2675209b291efa35584f7c04c9f1724cc086cb",
+    "edges.geojson": "43cb6bb8d95e8ab581b7c2e523185016cbefa0ac",
+    "features.geojson": "a511657fdb3b4a8da8871889778f74cac41eb8cc",
+    "frame.json": "d10082845c00deeeead3136aa54916d5dc26774b",
+    "trim.json": "d52734368a58e82fdc543ec93f5b8790a3e1024b",
+    "walkable.geojson": "70feed08a3f33d2c1fd67dda977f6e41eaf4cb09"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "decor-empty",
-   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's walls and crack lines, and prints no name but the title. The data has no water, no rooms and no exit to another zone. The six passages lead to other maps of the zone and get no label.",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's walls and some crack lines, and prints no name but the title. The crack lines and the standing rocks are left out of the floorplan on purpose (F001, F002), so I do not draw them as decor either. The data has no water, no rooms and no exit to another zone. The six passages lead to other maps of the zone and get no label.",
    "applies_to": {
     "box": [
      850,
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "94d466dfcf6c583f06740647f910c8a3962ec579",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bb2675209b291efa35584f7c04c9f1724cc086cb",
+    "edges.geojson": "43cb6bb8d95e8ab581b7c2e523185016cbefa0ac",
+    "features.geojson": "a511657fdb3b4a8da8871889778f74cac41eb8cc",
+    "frame.json": "d10082845c00deeeead3136aa54916d5dc26774b",
+    "trim.json": "d52734368a58e82fdc543ec93f5b8790a3e1024b",
+    "walkable.geojson": "70feed08a3f33d2c1fd67dda977f6e41eaf4cb09"
+   },
+   "outputs": {
+    "decor.svg": "d3037d2f9731ffd202fdb67aeef194c53703afee",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

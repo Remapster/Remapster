@@ -1,6 +1,10 @@
-# Decorator, map 129/4 (Ghoyu's Reverie), r0
+# Decorator, map 129/4 (Ghoyu's Reverie), r1
 
-No feedback and no findings this round.
+No feedback and no findings for me in r0 or r1.
+
+**r1:** the cartographer took out the crack lines and the standing rocks and made the pits longer (F001, F002). I looked at the new preview: nothing of mine is touched, and I do not draw the lines or rocks again as decor. I only took the empty group "rocks" out of `decor.svg`, as the floorplan no longer has it.
+
+**r0:**
 
 I compared the whole cave with the game map, the texture, the heights and some 3D views, and added nothing.
 
