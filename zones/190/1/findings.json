@@ -1,0 +1,122 @@
+{
+ "format": "remapster-findings/2",
+ "map": "190/1",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:13Z",
+   "reviewed": {
+    "decor.svg": "5f4a1892ef1ce1bf14e97cd0f7cc56018491bb6d",
+    "drawing.svg": "094159a4a11eaefb3d484147d0a60293bbe6e841",
+    "labels.json": "53d58c29a3b777de79eff28a242addda3b003b2c",
+    "map.svg": "0ac25343206a69322f4289f5ac199cf66afb4470"
+   },
+   "coverage": {
+    "I-4": "arrow starts at the faded end of the way and points north, head clear of the name; clean",
+    "K-4": "tunnel bends up to the exit, both walls whole; clean",
+    "L-4": "exit to Jugner Forest open, sides dashed under rock and fading, arrow east as on the game map; clean",
+    "F-5": "corner of the north-west court with the giant tree, at its true place; clean",
+    "G-5": "exit to East Ronfaure open and fading, court wall joins on both sides; clean",
+    "F-6": "west wall of the court, inner wall-6 joins it; clean",
+    "G-6": "inner walls match the height map, their free ends (wall-6, wall-7, wall-tf302c) are real; stair and dashed way read well; a pale strip at the court's south opening",
+    "I-5": "exit way open with dashed sides, bend and junction whole; clean",
+    "H-6": "the two stubs of the data are rightly left out: rock closes both in 3D, and the game map has neither; cave outline whole",
+    "I-6": "both junctions open, narrow neck at the cave as in the data; clean",
+    "J-5": "tunnel and north wall of the court clear of each other; clean",
+    "K-5": "tunnel whole, corner of the court closed; clean",
+    "J-6": "inner walls and free ends (wall-t0797f, wall-13, wall-14) match the height map; stair and dashed way read well; a pale strip at the court's west opening",
+    "K-6": "way from the court to the east yard open at its true width; tree at its trunk; clean",
+    "L-6": "only the outer line of the east yard's wall; clean",
+    "F-7": "loop tunnel follows the data; clean",
+    "E-8": "western bend whole, both walls smooth; clean",
+    "F-8": "junction and the wide cave to the south as in the data; clean",
+    "G-7": "loop tunnel whole and open into the cave; clean",
+    "H-7": "cave end and winding tunnel follow the data; clean",
+    "G-8": "west chamber with pillars at their places, doorway open at its true width; pavement at the corridor head as in the texture",
+    "H-8": "tomb chamber, tomb and pillars at their places, door _5a0 open; clean",
+    "I-7": "large cave and its way south whole; clean",
+    "J-7": "cave and branch open; the tunnel goes under the court wall and is dashed from there",
+    "I-8": "junction open, corridor head with pavement as in the texture; clean",
+    "J-8": "stair and tunnel under the court read right; smudges of tone on the flat court from the tunnel below, and a pale strip at the court's west opening",
+    "K-7": "east yard whole; both trees stand there in 3D; the tunnel bends round the court's corner as on the game map",
+    "L-7": "only the outer line of the yard's wall; clean",
+    "K-8": "way from the court to the yard open over the dashed tunnel; court corner closed; clean",
+    "L-8": "corner of the yard closed; clean",
+    "G-9": "stepped corridor open from the cave to the court, treads across the climb; clean",
+    "H-9": "north wall and the inner walls match the height map, wall-31 is a real buttress; clean",
+    "G-10": "west court: rings of wall with their real openings; the paved platform lies over the passage to 190/2, closed in the data",
+    "H-10": "openings in the inner rings at their true places, tree clear of the walls; clean",
+    "I-9": "stepped corridor open to the court, treads in place, inner ring openings real; clean",
+    "I-10": "gravestone stands there in 3D; ring openings (wall-29, wall-tfeb9b) as in the height map; clean"
+   },
+   "summary": "The map is complete and true to the data and the game map: all three exits are open, every court, cave and chamber can be reached, and the ways under the courts read as such. Two blemishes are left, both low: smudges of tone on the flat south-east court, and a thin pale strip at the opening of each northern court."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "J-8/d1",
+   "box": [
+    1250,
+    946,
+    1374,
+    1038
+   ],
+   "ids": [
+    "floor-17",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Smudges of darker tone on the flat south-east court",
+   "text": "The court's ground (floor-17, level 1) is flat at 0 yalm, but soft darker patches lie on it, about (1300,955), (1320,985) and (1290,1030). They follow the tunnel below (floor-3, dashed walls wall-t008c6, wall-t83cca, wall-tb5b50): it looks as if shading of the lower level is laid over the upper floor. At (1320,985) the ground is #dbb672; at the same place in the north-east court, which has no tunnel under it, it is #eac883. Right is an even tone inside the court, as in the north-east court, with only the darker edge along its walls. Also in: J-7, K-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "J-6/b1",
+   "box": [
+    1246,
+    729,
+    1251,
+    743
+   ],
+   "ids": [
+    "floor-9",
+    "floor-14",
+    "floor-19"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A pale strip of laid floor lies across the opening of each northern court",
+   "text": "The laid floor of each court's stair starts 3 px outside the court wall, and only those 3 px show, between the cave's ground and the court's ground: floor-14 at (1247-1250, 730-742), floor-19 at (1247-1250, 986-998) and floor-9 at (858-870, 798-801). The strip looks like a threshold or a closed door across the way. Right is natural ground up to the court wall: end these three floors at the wall line (x 1250, x 1250 and y 798) and let the cave's floor-3 and floor-1 reach it, without a gap. Also in: G-6, J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

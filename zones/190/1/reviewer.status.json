@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -9,7 +9,66 @@
    "at": "2026-12-27",
    "why": "after the decorator",
    "new_remarks": [],
-   "rounds": []
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "5f4a1892ef1ce1bf14e97cd0f7cc56018491bb6d",
+      "drawing.svg": "094159a4a11eaefb3d484147d0a60293bbe6e841",
+      "labels.json": "53d58c29a3b777de79eff28a242addda3b003b2c",
+      "map.svg": "0ac25343206a69322f4289f5ac199cf66afb4470"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "J-8/d1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Smudges of darker tone on the flat south-east court"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "J-6/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "A pale strip of laid floor lies across the opening of each northern court"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3bd519e20d634338daa50a1822224edd81e3dfad",
+      "frame.json": "bc05abcb12b81d37599c7f11e56bf37d6e6d2a15",
+      "walkable.geojson": "24caa4b841ca201f1e71ed90319f404de485672f"
+     },
+     "cartographer": {
+      "edges.geojson": "53ddbff5c34e556b9698ba63a1da3ac2614214c7",
+      "features.geojson": "3bd519e20d634338daa50a1822224edd81e3dfad",
+      "frame.json": "bc05abcb12b81d37599c7f11e56bf37d6e6d2a15",
+      "trim.json": "603451dfd47332f0b72a197e61bdfe3e48aafa00",
+      "walkable.geojson": "24caa4b841ca201f1e71ed90319f404de485672f"
+     },
+     "decorator": {
+      "drawing.svg": "094159a4a11eaefb3d484147d0a60293bbe6e841",
+      "edges.geojson": "53ddbff5c34e556b9698ba63a1da3ac2614214c7",
+      "features.geojson": "3bd519e20d634338daa50a1822224edd81e3dfad",
+      "frame.json": "bc05abcb12b81d37599c7f11e56bf37d6e6d2a15",
+      "trim.json": "603451dfd47332f0b72a197e61bdfe3e48aafa00",
+      "walkable.geojson": "24caa4b841ca201f1e71ed90319f404de485672f"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -17,6 +76,16 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
   }
  ]
 }
