@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (upper 0.997, lower 0.998; all floor 0.998); marked not floor, in none of these shares: 11.8 m.u.² of reached floor: upper.ops[3] 7.6 (ledges of the frozen waterfall); upper.ops[4] 0.8 (flank of an ice column); upper.ops[5] 0.9 (ice rim of a doorway); upper.ops[6] 1 (ice rim of a doorway); upper.ops[7] 0.5 (shoulder of a rock pillar); upper.ops[8] 0.5 (shoulder of a rock pillar); upper.ops[9] 0.5 (shoulder of a rock pillar); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f5abc3a1a9df5276a4e8ada3ca615d76a9419b38",
+    "frame.json": "4836dd98773a4fc06a2f191b6c98c799706cd55f",
+    "walkable.geojson": "29e53ea1876958ef44a02c39f10e9f5ed18a0b72"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-chambers",
+   "text": "Two chambers lie one above the other here: the upper floor at 22 to 27 yalms (level 1), the lower at -5 to -4 (level 0). The trim `upper` shows the upper one, `lower` the lower one; the rest of the map is the same in both. The tunnel from the north (232, 230 to 250) leads into the upper chamber only. In `lower` it ends at y 249.5 because the rest of it belongs to the upper chamber: that is no wall and no way into the lower one. The two tunnels on the east side, at (246, 249) and (247, 263), and the long hall to the west belong to the lower chamber.",
+   "applies_to": {
+    "box": [
+     232,
+     249,
+     247,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hole",
+   "text": "A hole in the floor of the upper chamber, about 5 map units wide: one sees the lower chamber through it. In `upper` the ground inside it is the lower floor, 27 yalms down. It is the only direct link between the two chambers.",
+   "applies_to": {
+    "box": [
+     235,
+     256,
+     240,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-taken-away",
+   "text": "Taken away in both trims, as they hide floor: two ice columns from floor to ceiling, at (212, 258) and (274, 260), and a frozen waterfall at (319, 320). The game map draws none of the three. The dark ground round the waterfall is floor, not water.",
+   "applies_to": {
+    "box": [
+     208,
+     254,
+     324,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-rims",
+   "text": "The doorways at (224, 296) and (288, 312) had a rim of ice, taken away in both trims: the way runs through. The rim at (287, 248) stays in the picture, since some of the floor there is part of it. The wall line across its east end, at x 289, is not a wall: the passage to map 69/2 goes on there.",
+   "applies_to": {
+    "box": [
+     221,
+     245,
+     292,
+     315
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-sheet",
+   "text": "The pale blue sheet in the east of the north chamber is ice at the height of the floor, and people walk on it. It is no water.",
+   "applies_to": {
+    "box": [
+     235,
+     218,
+     245,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "Three rock pillars from floor to ceiling leave a white gap in the picture, at (227, 254), (270, 284) and (307, 302). They are solid rock, not holes.",
+   "applies_to": {
+    "box": [
+     225,
+     252,
+     309,
+     304
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shapes-removed",
+   "text": "The trims remove no shape the game map draws: only ceilings, ice and, in `lower`, the upper chamber, which `upper` shows.",
+   "applies_to": {
+    "box": [
+     180,
+     195,
+     340,
+     330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f5abc3a1a9df5276a4e8ada3ca615d76a9419b38",
+    "frame.json": "4836dd98773a4fc06a2f191b6c98c799706cd55f",
+    "walkable.geojson": "29e53ea1876958ef44a02c39f10e9f5ed18a0b72"
+   },
+   "outputs": {
+    "trim.json": "b8b23be2fa08042c0664a3da2fbc5fcf74e6e984"
+   }
+  }
+ ]
+}

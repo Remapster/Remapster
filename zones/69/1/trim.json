@@ -1,0 +1,197 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "upper",
+   "why": "the whole map with the upper of the two chambers at H-8, 28 yalms over the lower one",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      232.1,
+      249.5,
+      246.5,
+      262.6
+     ],
+     "h": [
+      -10,
+      18
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock ceilings over the tunnels and chambers"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1324",
+      "0:545",
+      "0:1155"
+     ],
+     "why": "two ice columns and the frozen waterfall: they hide walkable floor round their feet, and the game map draws none of them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1618",
+      "0:1741"
+     ],
+     "why": "ice rims round two doorways: they lie over the floor of the doorway"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      316.7,
+      318.3,
+      322.5,
+      321.7
+     ],
+     "h": [
+      9.1,
+      17.2
+     ],
+     "why": "ledges of the frozen waterfall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      210.0,
+      256.7,
+      212.4,
+      259.1
+     ],
+     "h": [
+      -3.56,
+      -1.96
+     ],
+     "why": "flank of an ice column"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      287.1,
+      310.7,
+      290.6,
+      312.2
+     ],
+     "h": [
+      9.44,
+      11.54
+     ],
+     "why": "ice rim of a doorway"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      285.4,
+      247.1,
+      288.8,
+      249.2
+     ],
+     "h": [
+      -1.86,
+      -0.36
+     ],
+     "why": "ice rim of a doorway"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.9,
+      283.8,
+      271.1,
+      285.7
+     ],
+     "h": [
+      4.64,
+      6.54
+     ],
+     "why": "shoulder of a rock pillar"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      306.3,
+      300.9,
+      308.2,
+      303.1
+     ],
+     "h": [
+      12.64,
+      14.54
+     ],
+     "why": "shoulder of a rock pillar"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      226.3,
+      252.9,
+      228.2,
+      255.1
+     ],
+     "h": [
+      0.64,
+      2.54
+     ],
+     "why": "shoulder of a rock pillar"
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the whole map with the lower chamber at H-8, the upper one taken away",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      232.1,
+      249.5,
+      246.5,
+      262.6
+     ],
+     "h": [
+      18,
+      50
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock ceilings, and the upper chamber at H-8 with them: it is excluded from the target, so the cut lies over the lower floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1324",
+      "0:545",
+      "0:1155"
+     ],
+     "why": "two ice columns and the frozen waterfall: they hide walkable floor round their feet, and the game map draws none of them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1618",
+      "0:1741"
+     ],
+     "why": "ice rims round two doorways: they lie over the floor of the doorway"
+    }
+   ]
+  }
+ ]
+}
