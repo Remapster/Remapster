@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "eaf85fb0ee26b99a65212834d7869712901d4662",
+    "edges.geojson": "30181dbbf413a6443d3cfe22735b1ecc64bf12ab",
+    "features.geojson": "2b3816fb0489587ea1144c4591023cf76809a65f",
+    "frame.json": "ad5a52e37382e5c083de0f13a7b96b1614cc4d65",
+    "trim.json": "b4eb8c29a99651bcccf30b06cc2c6ed620743a6c",
+    "walkable.geojson": "85912cceee0bc06f84f4fbee1f847c42e25ae405"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-to-draw",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the outline of the halls and tunnels: no water, landmark, gold building or wood, and no name except the title, which mapgen adds. The brief lists no exit, so there is no exit label; passages to other maps get no name (E-04).",
+   "applies_to": {
+    "box": [
+     740,
+     640,
+     1310,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-left-out",
+   "text": "Real trees grow in the three halls: five big conifers, trunks at about (905, 1090), (1004, 895), (1091, 1014), (1169, 972) and (1152, 1038) px, and some thin young trees. The faint rings in the height map are the trunks. L-09 would allow stencils here, but the game map draws none, and the conifer has a fixed size of 32 by 56 px while the hall floors are about 65 px high. In a trial four of the five covered ledges, hall walls or the mouth of the north tunnel. So they are left out in all halls alike.",
+   "applies_to": {
+    "box": [
+     782,
+     843,
+     1204,
+     1146
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-one-way-arrows",
+   "text": "The terrace ledges have no red arrows. The drops run round every hall, and each hall has a ramp between its floor and terrace. The arrow, 73 px long even in its small size, does not fit the narrow terraces and the corner shelves of about 26 px. Whether the game lets people step off these edges cannot be told from the data here.",
+   "applies_to": {
+    "box": [
+     782,
+     843,
+     1204,
+     1146
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs: the texture shows no treads on the three hall ramps or in the sloping tunnels, which are plain earth slopes.",
+   "applies_to": {
+    "box": [
+     740,
+     640,
+     1310,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "eaf85fb0ee26b99a65212834d7869712901d4662",
+    "edges.geojson": "30181dbbf413a6443d3cfe22735b1ecc64bf12ab",
+    "features.geojson": "2b3816fb0489587ea1144c4591023cf76809a65f",
+    "frame.json": "ad5a52e37382e5c083de0f13a7b96b1614cc4d65",
+    "trim.json": "b4eb8c29a99651bcccf30b06cc2c6ed620743a6c",
+    "walkable.geojson": "85912cceee0bc06f84f4fbee1f847c42e25ae405"
+   },
+   "outputs": {
+    "decor.svg": "9e415527afcfab0affc35b2cb859461019e47d40",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
