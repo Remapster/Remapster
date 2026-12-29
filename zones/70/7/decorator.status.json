@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9165e8e278539a7663f9caedca64f9734741da4d",
+    "edges.geojson": "28f24f21a800abd8e943a305eea2f8cfb4886314",
+    "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+    "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+    "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819",
+    "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -89,13 +107,13 @@
   },
   {
    "id": "lake-west-open",
-   "text": "The lake has no shore in the west and north: the game map draws none there, and the cartographer left out the western land. The water stops short of that land and fades out.",
+   "text": "The lake has no shore in the west and north: the game map draws none there, and the cartographer left out the western land. The water fades out there. Its shape in decor.svg runs on south past the headland at 318,961, over land that is not drawn, only so that compose's fade starts beyond the headland and the water is still coloured at its shore.",
    "applies_to": {
     "box": [
      60,
      380,
      500,
-     1060
+     1110
     ]
    },
    "for": [
@@ -139,6 +157,23 @@
    },
    "outputs": {
     "decor.svg": "c8d219b3933efc6b90c6f61f433789efc296666d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9165e8e278539a7663f9caedca64f9734741da4d",
+    "edges.geojson": "28f24f21a800abd8e943a305eea2f8cfb4886314",
+    "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+    "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+    "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819",
+    "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+   },
+   "outputs": {
+    "decor.svg": "4127977ba773bced74fdb4d4a45d93b438b89755",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
