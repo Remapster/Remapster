@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "61f4c089c867064774efba25397155fcd398c217",
+      "drawing.svg": "dd11cfa9efc62a85cd75a2a550c2d0061152e472",
+      "labels.json": "d8b697e195c62b425304e9711c00e3aeea463891",
+      "map.svg": "151d8e285e9f1d140ad15336e2c384093a74f01b"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-7/c1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The paved half-round and corner platforms are drawn as natural ground"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-5/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Pale strip and missing court floor in front of the five tower doors"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-4/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "Four terrace corners nobody can reach have lines at full strength"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
