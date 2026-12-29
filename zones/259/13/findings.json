@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "259/13",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -104,6 +104,50 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "E-4",
+   "box": [
+    602,
+    518,
+    702,
+    618
+   ],
+   "ids": [
+    "gate-north-gate-1",
+    "gate-north-gate-2",
+    "gate-northeast-gate-1",
+    "gate-northeast-gate-2",
+    "gate-west-gate-1",
+    "gate-west-gate-2",
+    "gate-southwest-gate-1",
+    "gate-southwest-gate-2",
+    "gate-southeast-gate-1",
+    "gate-southeast-gate-2"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The gate bars are drawn in another way than on the other maps",
+   "text": "The gates to the other maps are solid dark bars, rm-f-ink, 6 px thick. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
+   "status": "open"
   }
  ]
 }
