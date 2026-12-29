@@ -370,6 +370,46 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The 15 floor shapes are out and the 16 walls named have data-unreached=\"1\"; the outlines stay where they were. One thing does not match: this drawing has no islet-west at C-8. The island the game map shows there, at about (450, 975), was left out in r0 because the zone's data has no land there. If you see it on the finished map, it comes from another role. If it is wanted from me, say so and I draw it from the game map as a pale outline.",
+     "changed": [
+      "floor-8",
+      "floor-9",
+      "floor-10",
+      "floor-11",
+      "floor-12",
+      "floor-13",
+      "floor-14",
+      "floor-15",
+      "floor-16",
+      "floor-17",
+      "floor-18",
+      "floor-19",
+      "floor-20",
+      "floor-21",
+      "floor-22",
+      "wall-33",
+      "wall-34",
+      "wall-35",
+      "wall-36",
+      "wall-37",
+      "wall-38",
+      "wall-39",
+      "wall-40",
+      "wall-41",
+      "wall-42",
+      "wall-43",
+      "wall-46",
+      "wall-47",
+      "wall-48",
+      "wall-49",
+      "wall-50"
+     ]
     }
    ],
    "role": "cartographer",
@@ -434,6 +474,16 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The rock is a second closed part of wall-2: a round shape 28 px across, centred at (1344, 1119), with no floor in it. In the data the rock fills nearly the whole shaft; at 28 px a brown ring stays visible round it.",
+     "changed": [
+      "wall-2"
      ]
     }
    ],

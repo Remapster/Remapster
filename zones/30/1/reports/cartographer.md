@@ -1,22 +1,20 @@
-# Riverne - Site #A01, map 30/1, round r1
+# Riverne - Site #A01, map 30/1, round r2
 
 ## This round
 
-- F001: fixed. floor-3 is split. The upper floor's cliff (wall-4) runs by (917, 823), (914, 829) and (913, 838) to (914, 841) on wall-5. The lower floor is the new floor-23 with its own cliff, wall-51, which meets wall-5 at (905, 857). Between the two points wall-5 itself runs straight on as the one cliff line, so there is no separate line for it. The handoff islands-apart names the new piece.
-- F002: fixed. The edge now runs from (850, 900) by (853, 907), (861, 910), (874, 907) and (880, 910), then south along x 881 to (882, 934). This part of the old floor-3 and wall-4 is now floor-23 and wall-51.
-- F003: fixed. The pit is a ring with four corners now: south-west at (1326, 1134) and (1333, 1140), south-east at (1363, 1133). The bay's corner goes back to about (1297, 1199). The same fault stood at 17 more corners of the coast, where loose rocks had been counted as floor: wherever floor lay more than 5 px over the drop, the line was moved back to the edge there too, on wall-1, wall-3 and wall-51. Overlaps of up to 7 px at the most are left at a few corners, the largest near (1459, 1022).
-- F004: fixed. Each end now runs to a point on the line beside it at the tunnel mouth: wall-17 on the outer side at (977, 945), wall-18 at (977, 1007), wall-19 on the ends of wall-51 and wall-3 at (970, 950) and (970, 1001). Both mouths stay open.
+- F006: fixed. The 15 floor shapes are out and the 16 walls named have data-unreached="1"; the outlines stay where they were. One thing does not match: this drawing has no islet-west at C-8. The island the game map shows there, at about (450, 975), was left out in r0 because the zone's data has no land there. If you see it on the finished map, it comes from another role. If it is wanted from me, say so and I draw it from the game map as a pale outline.
+- F007: fixed. The rock is a second closed part of wall-2: a round shape 28 px across, centred at (1344, 1119), with no floor in it. In the data the rock fills nearly the whole shaft; at 28 px a brown ring stays visible round it.
 
-No remarks came with this round. Of the inputs only the brief changed: it now repeats the handoff.
+No remarks came with this round. Of the inputs only the brief changed: it repeats the handoff and lists the settled findings.
 
 ## How it is drawn
 
 - The coast, the foot of the hills and their upper edge are measured from the height map, not copied from the traced lines, which are in short pieces here. All of them are natural walls.
 - The land is in separate pieces, as on the game map: the big island, the west valley, the north valley in two pieces, the north-east land and two small shelves.
 - The tunnel at (976, 975) joins the lower north valley and the west valley. It is a covered way; the game map does not show it.
-- The sunk ground at (1344, 1120) is a pit.
+- The sunk ground at (1344, 1120) is a pit with a rock standing free in it.
 - Three pieces of land far below the big island have a pale outline and no floor.
-- The small islands of the game map are drawn as floor. Five along the south edge are measured from views of the whole zone, because the cut of the zone took them or part of them.
+- The small islands of the game map are floor of map 30/2. Here they have a pale outline and no floor. Five along the south edge are measured from views of the whole zone, because the cut of the zone took them or part of them.
 
 ## Moved or left out on purpose
 
@@ -27,6 +25,5 @@ No remarks came with this round. Of the inputs only the brief changed: it now re
 
 ## Unsure of
 
-- Whether people can get to the small islands. The data has no floor there.
 - Whether the island at (450, 975) should be drawn from the game map after all.
 - The positions of the five southern islands: they rest on a measurement from pictures. One island with data fitted within 1 px in the same measurement; the one at (1616, 1390) was measured from views of its own and has no such check.
