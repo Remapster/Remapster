@@ -1,0 +1,262 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "machine",
+   "text": "The broken machine, which the game map does not draw: a ring about 6 yalms high round a shaft, reached from the north part of the hall by a ramp that ends over the shaft. The outer circle is the drop from the ring to the south floor. The low plinth round it is a step and has no line. The four posts on the ring and the hanging parts are left out.",
+   "applies_to": {
+    "box": [
+     1000,
+     1044,
+     1048,
+     1098
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "machine-pit",
+   "text": "wall-2 is a pit (W-12), not a hole: the bottom is at -6 with no way on, and no floor of another map lies below. The walkable data does cover the bottom, so this is a judgement. The ramp is floor-L1; its sides are the pit line. The ring wall under the ramp is left out: it would be one crumb of 8 px.",
+   "applies_to": {
+    "box": [
+     1008,
+     1058,
+     1040,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-drop",
+   "text": "The line across the hall is a drop of 4.5 to 5 yalms that the game map does not draw. No stairs down were found: people can only drop to the south part.",
+   "applies_to": {
+    "box": [
+     971,
+     1048,
+     1077,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-part",
+   "text": "The south part of the hall lies below the drop, so reach reports it as cut off. That is so in the data.",
+   "applies_to": {
+    "box": [
+     963,
+     1053,
+     1085,
+     1113
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-part",
+   "text": "The map has no exits in the data; people come and go by teleporter. All rooms north of the drop hang together through their doorways.",
+   "applies_to": {
+    "box": [
+     931,
+     835,
+     1117,
+     1052
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "niches",
+   "text": "The outer doorways of the side chambers, and the shallow niches of the other rooms, are left out: they are 2 to 4 px deep, lead nowhere, and the game map has none.",
+   "applies_to": {
+    "box": [
+     927,
+     832,
+     1121,
+     960
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-arcade",
+   "text": "One curve along the windows. The window piers and the terrace outside are left out.",
+   "applies_to": {
+    "box": [
+     962,
+     1086,
+     1086,
+     1116
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-stairs",
+   "text": "Stairs in the middle corridor: about x 1018 to 1030, y 917 to 939, climbing south from 0 to 4 yalms. Left as plain floor.",
+   "applies_to": {
+    "box": [
+     1012,
+     916,
+     1036,
+     940
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporters",
+   "text": "Round teleporter platforms, about 1 yalm high or less, without a line: centres about (1024,864), (960,928), (1088,928), (981,1034) and (1066,1034).",
+   "applies_to": {
+    "box": [
+     950,
+     853,
+     1099,
+     1046
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-necks",
+   "text": "Each doorway is a neck 5 px long and 8 px wide between two spaces that stand apart, as in the data and on the other maps of the zone (F002). _22i is a lid in the floor, not an opening.",
+   "applies_to": {
+    "box": [
+     948,
+     852,
+     1100,
+     967
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   },
+   "outputs": {
+    "drawing.svg": "9456ce75f969215a7a9193549762faf4cb3a3138"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   },
+   "outputs": {
+    "drawing.svg": "dec47d59faf59ccf3bcbf03d2c7a8f1ea8f7f82b"
+   }
+  }
+ ]
+}

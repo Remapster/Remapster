@@ -1,0 +1,198 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1398bc7ee08c52c277958f5ab794501072e46af9",
+    "features.geojson": "b4dc893b56b30f62b79a86e1718da4f736d68d01",
+    "frame.json": "908dc5b57ba7f382c2e9356042470de68a1d8da8",
+    "trim.json": "1368291c393ea7fdf3fa80e8f4dffd6e61916cb5",
+    "walkable.geojson": "cd6b8004962c9633e85c44f40cc8649ba0b5e986"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shelf-n",
+   "meant": true,
+   "text": "Rock shelf against the north wall, about 2.5 yalms above the terrace in front of it. The ledge meets the wall at both ends: by the height map nobody can walk up, only drop off. walkable.geojson joins it to the hall all the same. The game map does not draw it. The same shape lies on all four sides, turned by quarter turns.",
+   "applies_to": {
+    "box": [
+     966,
+     916,
+     1008,
+     934
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-e",
+   "meant": true,
+   "text": "As shelf-n, on the east wall.",
+   "applies_to": {
+    "box": [
+     1050,
+     966,
+     1068,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-s",
+   "meant": true,
+   "text": "As shelf-n, on the south wall.",
+   "applies_to": {
+    "box": [
+     976,
+     1050,
+     1018,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-w",
+   "meant": true,
+   "text": "As shelf-n, on the west wall.",
+   "applies_to": {
+    "box": [
+     916,
+     976,
+     934,
+     1018
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lower-terraces",
+   "text": "The lower terrace in front of each shelf has no line. Its sides are slopes people can walk up; only its nose, some 3 to 10 px long, is a steep drop of about 2 yalms: (981,935) to (990,936) in the north, and the same turned on the other sides. A line there would be a loose fleck beside the shelf's ledge. The terraces in the south chamber are slopes and steps of about 1 yalm.",
+   "applies_to": {
+    "box": [
+     916,
+     916,
+     1068,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "The five small closed outlines in the hall are rock pillars from floor to ceiling, not holes or pits. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     940,
+     940,
+     1044,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-objects-plain",
+   "text": "Left as plain floor: the two winches on their plank decks, (974,955) to (1012,970) and (1013,1017) to (1043,1033); the spoil heap, (1020,986) to (1042,1010); the closed plank shed, (1014,941) to (1027,948); the lean-to, (941,963) to (944,975). The traced lines of the last two, wall-t32fd8 and wall-t20b6c, are left out on purpose. The game map draws none of these. The winches would be the best landmarks, if any.",
+   "applies_to": {
+    "box": [
+     940,
+     940,
+     1044,
+     1034
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "three-open-ends",
+   "text": "The ends to 93/15 (864,896), 93/17 (1056,896) and 93/7 (1088,1248) are passages and stay open, though the game map draws them round and closed. The way past 93/15 bends north-west as the tunnel does. The way past 93/17 is a straight strip; the tunnel there opens into the next chamber after about 16 px.",
+   "applies_to": {
+    "box": [
+     844,
+     860,
+     1122,
+     1256
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1398bc7ee08c52c277958f5ab794501072e46af9",
+    "features.geojson": "b4dc893b56b30f62b79a86e1718da4f736d68d01",
+    "frame.json": "908dc5b57ba7f382c2e9356042470de68a1d8da8",
+    "trim.json": "1368291c393ea7fdf3fa80e8f4dffd6e61916cb5",
+    "walkable.geojson": "cd6b8004962c9633e85c44f40cc8649ba0b5e986"
+   },
+   "outputs": {
+    "drawing.svg": "3ec9054ae7c4a115854fc055dfdc0d7300f33be0"
+   }
+  }
+ ]
+}

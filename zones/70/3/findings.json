@@ -1,0 +1,237 @@
+{
+ "format": "remapster-findings/2",
+ "map": "70/3",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:44Z",
+   "reviewed": {
+    "decor.svg": "b886ebc62b8a0ba0a851381ee86351ae0c2cfe5a",
+    "drawing.svg": "e4a5af82e0d1120a738cd5166f08e7a1271efb7c",
+    "labels.json": "71ffc5a8988cbf0fd677d7583c6ca9d08f785cf9",
+    "map.svg": "f868f42e518b57a759f06fc770809bd408b17886"
+   },
+   "coverage": {
+    "G-8": "Exit arrow starts at the end of the way past the door, points north-west as on the game map and touches nothing; the name stands near its tip, where the game map prints it, clear of grid lines.",
+    "H-8": "North hall, both alcoves and the counter line match texture and game map. The wall is open at the double door, which 3D shows. The low octagonal platform is under 0.5 yalm and rightly has no line. The staff floor behind the counter is closed off on purpose; reach's island there is fine.",
+    "G-9": "Outer bend of the corridor and the west corner of the south hall: walls join, the way is clear.",
+    "H-9": "Corridor is open into both halls, walls join, the counter line ends on the hall's wall. The ticket windows are shuttered in 3D, so the straight south-west wall is right; no upper floor is drawn, rightly."
+   },
+   "summary": "A small, clean map: two halls joined by a bent corridor, with one exit to Bastok Mines. Walls, floor, counter line, label and arrow agree with the data and the game map, and every open floor can be reached from the exit. The one thing left is for the data: the exit is not in it, so its label has no link."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:14Z",
+   "reviewed": {
+    "decor.svg": "a34a757377cc6cea6ef93880935064bdeb5dfcdd",
+    "drawing.svg": "43ea2674ef22a94a5e9658b3eb20b88b747318d4",
+    "labels.json": "71ffc5a8988cbf0fd677d7583c6ca9d08f785cf9",
+    "map.svg": "c31ed24f3cda8fc15c27f170f0d37ac429f7fb49"
+   },
+   "coverage": {
+    "G-8": "The way out now ends in solid sides that fade before the arrow starts. Arrow and name are unchanged and clear.",
+    "H-8": "The counter is a paper band between two thin brown lines and lies on the dark band of the texture; its north-east end meets the hall's wall. drops lists its front and back, 1.0 yalm: a counter gets no ledge, so that is fine. Sides of the way out join the walls at the door.",
+    "G-9": "Unchanged: the corridor's bend and the west corner of the south hall are clean.",
+    "H-9": "The counter's south-west end meets the hall's wall with no gap and nothing past it; the floor behind it is plain. Corridor and south hall are unchanged and clean."
+   },
+   "summary": "The map is small and clean: two halls joined by a bent corridor, with one exit to Bastok Mines. The counter in the north hall now reads as a counter and no longer as a wall, and the way out has solid, fading sides. Only the exit's entry in the data is still missing."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-8/a3",
+   "box": [
+    951,
+    1010,
+    984,
+    1043
+   ],
+   "ids": [
+    "exit.bastok-mines"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The exit to Bastok Mines is not in the data",
+   "text": "exits.json and the brief list no exit on this map, but the game map writes 'Bastok Mines' with an arrow here, and 3D shows a double door at about (979, 1038). The decorator added the label exit.bastok-mines by hand, so it has no link to its zone. Right would be an entry for this exit in the data, with the zone it leads to, so that the label gets its link. The drawing itself needs no change.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "exits.json and the brief still list no exit, and the label exit.bastok-mines still has no link. It is for the editors; the drawing needs no change."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-1 is out and the floor is unchanged. The handoff no longer tells the decorator to leave the counter alone; it now gives the line of its front.",
+     "changed": [
+      "wall-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 is gone and the floor runs on plain under and behind the counter, so nothing looks like a walled-off room."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    981,
+    1059,
+    1040,
+    1113
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The counter is drawn as a wall",
+   "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here wall-1 is a built wall of 3 px instead, so the floor behind the counter looks like a walled-off room with no door. A counter gets no wall line (W-05). Take wall-1 out and leave the floor as it is; the decorator draws the counter in its place (own finding).",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The counter is drawn: a band of paper colour, about 4 px deep, with a front and a back line in rm-s-decoration. The front runs through the points you gave, but its two ends stop 1 px short in x and y, so that they meet the edge of the wall and do not lie on it. The band lies on its south-east side. 70/5 is not in the sandbox, so the match with it follows your description only.",
+     "changed": [
+      "counter-fill",
+      "counter-front",
+      "counter-back"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "counter-fill, counter-front and counter-back draw a paper band about 4 px deep with both lines in rm-s-decoration. It lies on the counter of the texture, and both ends meet the walls without crossing them."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    981,
+    1059,
+    1040,
+    1113
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The counter is missing from the decor",
+   "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here the decor has none, and the cartographer's wall-1 stands in its place (own finding: it goes). Draw the counter as on 70/5: paper fill, front and back line in rm-s-decoration, about 4 px deep. Its front runs where wall-1 is now: (1040,1068), (1031,1059), (1027,1059), (1000,1086), (1000,1094), (981,1113); the band lies on the south-east side of it, as the dark band in the texture.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-2 has data-covered=\"no\", so the sides of the way out are solid and fade out.",
+     "changed": [
+      "floor-2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sides of floor-2 are solid, join the walls at the door and fade out at the open end."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    951,
+    1010,
+    984,
+    1043
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The way out is dashed, on the other four stable maps it is solid",
+   "text": "The way to Bastok Mines has dashed sides. The same way out of the same building is solid on 70/2, 70/4, 70/5 and 70/6. Dashes say that rock, a building or a gate lies over the way (E-02). In 3D nothing lies past this door, just as at the one of 70/5. Put data-covered=\"no\" on floor-2, so that its sides are solid and fade out.",
+   "status": "fixed"
+  }
+ ]
+}

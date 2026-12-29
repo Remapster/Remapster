@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3bfd48ab2cb1fb1951a89715752b781535285b36",
+    "edges.geojson": "ff27f76d656db58967e74a5700a7d63d0af669ef",
+    "features.geojson": "466f4692d2df4b33a11881fc59e55e69786ab563",
+    "frame.json": "c25e86866a4ed01f4afabe9204659048738727f1",
+    "trim.json": "a06c02d6136b549f72fe292e36fb7347e4b3b9d8",
+    "walkable.geojson": "a61c0bc3b66cd318407b2270865308a8e6e628e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-bars-open",
+   "text": "The game map draws each of the three round gates as one thick bar right across the way. Here each is two paper-coloured blocks, one on each side, with the way left open between them (E-01). Their outer edge lies on the end wall of the canal, so decor-check lists them as fills on a wall: that is meant. At the west and southwest gates the game map's bar stands up to about 16 px farther east; the data's place was kept (M-03).",
+   "applies_to": {
+    "box": [
+     592,
+     944,
+     1056,
+     1432
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "canal-water-flag",
+   "text": "The water fills all canals, as the game map does, though water.webp flags only small pieces there: the data has the canal bottom at -5 yalm. It has the river colour (S-03), not the pond's.",
+   "applies_to": {
+    "box": [
+     624,
+     688,
+     1320,
+     1416
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the zone has no exits here, and no file gives a name for a hall or canal.",
+   "applies_to": {
+    "box": [
+     592,
+     688,
+     1320,
+     1432
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3bfd48ab2cb1fb1951a89715752b781535285b36",
+    "edges.geojson": "ff27f76d656db58967e74a5700a7d63d0af669ef",
+    "features.geojson": "466f4692d2df4b33a11881fc59e55e69786ab563",
+    "frame.json": "c25e86866a4ed01f4afabe9204659048738727f1",
+    "trim.json": "a06c02d6136b549f72fe292e36fb7347e4b3b9d8",
+    "walkable.geojson": "a61c0bc3b66cd318407b2270865308a8e6e628e7"
+   },
+   "outputs": {
+    "decor.svg": "aa39c547e3526952f41790beaaded5549fcb4257",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bcead16782dea786bc41882f660a4fe6edf408cb",
+    "edges.geojson": "4ee3a8ee99bde65d2593cb1fa1d4ba5cacb7ec7f",
+    "features.geojson": "63c6c292a0416ab61e14da06fbba69cc5c1ed869",
+    "frame.json": "b58584fa74c64205f018b702a82aa8db55afff48",
+    "trim.json": "d0aa1ba876c2d382b338ea91a03d8d6b307acb9a",
+    "walkable.geojson": "92380b5e9be1c77f138f6c85ef94a2552c9303f2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pools-not-drawn",
+   "text": "The three shallow pools at (942,983), (920,1300) and (1108,1047) are left out on purpose. The game map draws plain ground there (S-01), the data's water flag covers only a bed 0.5 to 1 yalm deep, and the tunnel goes on behind each. If an editor wants them, the floor needs a hole at each first, as floor hides the water under it; they would then be ponds with a thin edge.",
+   "applies_to": {
+    "box": [
+     896,
+     960,
+     1124,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-cliffs",
+   "text": "ledge-1 and ledge-2 each have a red one-way arrow pointing south (E-09). The height map shows a sheer drop of about 9 yalms, high side north. That nobody can walk up is certain; that players can jump down is likely from the shape, but not tested in the game.",
+   "applies_to": {
+    "box": [
+     1036,
+     990,
+     1208,
+     1104
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the zone lines list no exit. The six passages lead to other maps of the same zone and get no label (E-04).",
+   "applies_to": {
+    "box": [
+     840,
+     850,
+     1290,
+     1350
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bcead16782dea786bc41882f660a4fe6edf408cb",
+    "edges.geojson": "4ee3a8ee99bde65d2593cb1fa1d4ba5cacb7ec7f",
+    "features.geojson": "63c6c292a0416ab61e14da06fbba69cc5c1ed869",
+    "frame.json": "b58584fa74c64205f018b702a82aa8db55afff48",
+    "trim.json": "d0aa1ba876c2d382b338ea91a03d8d6b307acb9a",
+    "walkable.geojson": "92380b5e9be1c77f138f6c85ef94a2552c9303f2"
+   },
+   "outputs": {
+    "decor.svg": "05847ffea2424cbf08fc4a75f40f6b91f8dfaeb9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "the halls, chambers and corridors of the whole map: there is only one storey",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "ceilings and lintels over the halls, chambers and corridors"},
+    {"op": "notfloor", "box": [205, 190, 307, 296.2], "h": [8.5, 30], "why": "cornices along the walls, column bands and wall tops, 9 yalms up over floor at 0 to 5.8; nobody can get up there"},
+    {"op": "notfloor", "box": [250, 281, 262, 296.2], "h": [3, 8.5], "why": "the sloping cornice beside the south stairs, over steps at -4 to 0"},
+    {"op": "notfloor", "box": [205, 296.2, 307, 322], "h": [3, 30], "why": "cornices and column bands of the south hall and its corridor, 9 yalms over floor at -4"},
+    {"op": "notfloor", "box": [269, 221, 275, 227], "h": [3, 8.5], "why": "tops of the four poles round the teleporter, north-east chamber"},
+    {"op": "notfloor", "box": [237, 285, 243, 291], "h": [3, 8.5], "why": "tops of the four poles round the teleporter, south-west chamber"}
+   ]}]}

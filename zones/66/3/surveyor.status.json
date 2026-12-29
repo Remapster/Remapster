@@ -1,0 +1,217 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (grounds 0.993, under-bridges 1.000; all floor 1.000); marked not floor, in none of these shares: 415.4 m.u.² of reached floor: grounds.ops[0] 343.3 (north court: hilltops and ledges above the terraces, the top of the central rock and the hut's balcony, all out of reach; the terraces themselves lie at about 5 yalm); grounds.ops[1] 62 (south court: hilltops and ledges above the terraces, out of reach); grounds.ops[2] 4.1 (tops of the door frames across the tunnels); grounds.ops[3] 2.8 (a tank on legs and a shelf in the south-east cave); grounds.ops[4] 5 (the canopy of a small stall in the west court); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "grounds shows the whole map with its bridges. under-bridges is the same map without them: use it only for the ground and walls under the bridges and planks.",
+   "applies_to": {
+    "box": [
+     175,
+     170,
+     315,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plank-bridges",
+   "text": "Three plank bridges stand about 8 yalm over the north court, on posts: one here, the others at box 264 199 271 216 and 252 231 258 241 (map units). Two bend at a wide platform, the third ends at one. The game map draws none of them, but people walk on them: they are floor of the upper level.",
+   "applies_to": {
+    "box": [
+     232,
+     220,
+     249,
+     232
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corner-planks",
+   "text": "At the corners of both courts the terrace is broken by a hollow, with a small plank (about 8 by 3 yalm) over the gap on each side of it. There are 22 planks, all alike. The ground under them shows in under-bridges only.",
+   "applies_to": {
+    "box": [
+     196,
+     195,
+     285,
+     301
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terraces",
+   "text": "A terrace at about 5 yalm runs along the rock round both courts, whose ground lies at about -3. Its edge is a drop. The wall lines have it only in pieces; the texture and height pictures show it whole.",
+   "applies_to": {
+    "box": [
+     196,
+     195,
+     287,
+     302
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hut",
+   "text": "A tall hut with a closed double door stands on the terrace here, with an upper storey and a balcony at 13 yalm that nothing leads up to. Both trims remove it, so its paved base and the ground behind its front show as floor. The game map draws no hut: its wall bulges out round this spot. No door or room is listed for it in the data.",
+   "applies_to": {
+    "box": [
+     204,
+     205,
+     228,
+     217
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stall",
+   "text": "A small market stall, a canopy on posts, is removed. The game map does not draw it, and the court runs on under it.",
+   "applies_to": {
+    "box": [
+     220.5,
+     216.5,
+     224.5,
+     220.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "central-rock",
+   "text": "The hole in the north court is a high rock, not a pit. The game map draws it as a round shape. Its top is cut away; its foot is the edge of the hole.",
+   "applies_to": {
+    "box": [
+     249,
+     217,
+     263,
+     231
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-cave-pool",
+   "text": "The dark part of this cave is a hollow about 2 yalm deep that nobody can walk in. The data calls it water; the 3D view shows a dark floor in it and no clear surface. The game map draws it as a closed shape in the colour of the land outside.",
+   "applies_to": {
+    "box": [
+     293,
+     226,
+     302,
+     233
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cut-tunnel-ends",
+   "text": "Tunnel ends with a straight edge are passages, not walls: here and at 184 304, 280 256 and 288 184 (map units). The game map shows no way on at 280 256.",
+   "applies_to": {
+    "box": [
+     300,
+     181,
+     305,
+     187
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hilltops",
+   "text": "The hills round both courts, with their trees and ledges above 9 yalm, are marked as not floor. The data counts parts of them as reached, but steep rock lies between them and the terraces, and the game map ends at the foot.",
+   "applies_to": {
+    "box": [
+     190,
+     188,
+     292,
+     306
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   },
+   "outputs": {
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf"
+   }
+  }
+ ]
+}

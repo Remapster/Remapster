@@ -178,6 +178,8 @@ impl Core {
     pub fn crowd(&mut self, crowd: &Crowd) {
         crate::standin::note_crowd(crowd);
     }
+    pub fn games_windows(&mut self, _at: Option<&[Rect]>) {}
+
     pub fn moving(&mut self, now: &Moving) {
         crate::standin::note_moving(now);
     }

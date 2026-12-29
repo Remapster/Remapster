@@ -1,0 +1,836 @@
+alternate 98/0 of 120/0, layout 1
+drawing.svg   from 8c2af05fdab1d82a33a9f66e64d8768cc59716af gives a80912cd308a26e12867e68ee3d923a689f75246
+decor.svg     from 08719080d8884c8bb5410a833fb4bc2cf48c97a1 gives eab01efbbceae0152c9e3cca19d0f72f2d9251b4
+labels.json   from 1036147d610f35ffe899b56a876bf0bbd02802e9
+--- 120/0/drawing.svg
++++ 98/0/drawing.svg
+@@ -16,35 +16,7 @@ <style id="rm-tokens">
+ </defs>
+ <g id="field" data-name="Sauromugue Champaign">
+ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="evenodd" d="
+-M524,749
+-L528,761
+-L528,766
+-L530,768
+-L546,768
+-L549,767
+-L548,758
+-L554,752
+-L553,743
+-L558,732
+-L557,726
+-L570,712
+-L581,713
+-L585,711
+-L602,711
+-L607,717
+-L615,720
+-L618,726
+-L629,729
+-L632,739
+-L639,748
+-L644,750
+-L650,749
+-L658,755
+-L660,760
+-L664,763
+-L664,770
+-L667,774
+-L671,776
++M671,776
+ L678,775
+ L684,777
+ L697,774
+@@ -334,7 +306,8 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L1555,1290
+ L1560,1287
+ L1567,1289
+-L1576,1286
++L1574,1286
++L1576,1280
+ L1576,1276
+ L1570,1267
+ L1557,1269
+@@ -439,38 +412,12 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L1422,717
+ L1420,712
+ L1416,709
+-L1416,702
+-L1410,692
+-L1404,690
+-L1398,691
+-L1390,685
+-L1387,678
+-L1389,666
+-L1387,663
+-L1368,663
+-L1358,659
+-L1342,662
+-L1335,667
+-L1331,681
+-L1322,691
+-L1314,694
+-L1306,694
+-L1298,691
+-L1288,695
+-L1278,694
+-L1269,690
+-L1261,682
+-L1257,667
+-L1253,663
+-L1237,662
+-L1235,665
+-L1235,672
+-L1239,679
+-L1238,687
+-L1242,696
+-L1235,703
+-L1234,708
+-L1235,715
++L1409,709
++L1400,718
++L1390,718
++L1371,736
++L1289,736
++L1271,718
+ L1231,718
+ L1228,723
+ L1222,725
+@@ -571,40 +518,10 @@ <path id="floor-1" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="eve
+ L687,718
+ L685,723
+ L677,729
+-L666,729
+-L657,726
+-L650,732
+-L647,731
+-L642,723
+-L637,722
+-L632,723
+-L625,721
+-L622,719
+-L616,701
+-L609,691
+-L597,693
+-L594,697
+-L585,695
+-L571,696
+-L557,683
+-L558,676
+-L556,670
+-L548,664
+-L548,661
+-L552,658
+-L554,655
+-L550,641
+-L547,640
+-L529,640
+-L525,646
+-L524,656
+-L528,665
+-L528,680
+-L525,686
+-L527,693
+-L527,713
+-L524,720
+-L528,727
++L672,729
++L674,739
++L671,750
++L673,762
+ Z
+ M1482,901
+ L1485,909
+@@ -859,6 +776,7 @@ <path id="wall-7" data-layer="walls" class="rm-s-wall" d="
+ L525,686
+ L527,693
+ L527,700
++L527,708
+ "/>
+ <path id="wall-8" data-layer="walls" class="rm-s-wall" d="
+ M527,708
+@@ -872,31 +790,7 @@ <path id="wall-8" data-layer="walls" class="rm-s-wall" d="
+ L531,768
+ "/>
+ <path id="wall-9" data-layer="walls" class="rm-s-wall" d="
+-M548,767
+-L549,767
+-L548,758
+-L554,752
+-L553,743
+-L558,732
+-L557,726
+-L570,712
+-L581,713
+-L585,711
+-L602,711
+-L607,717
+-L615,720
+-L618,726
+-L629,729
+-L632,739
+-L639,748
+-L644,750
+-L650,749
+-L658,755
+-L660,760
+-L664,763
+-L664,770
+-L667,774
+-L671,776
++M671,776
+ L678,775
+ L684,777
+ L697,774
+@@ -918,7 +812,8 @@ <path id="wall-9" data-layer="walls" class="rm-s-wall" d="
+ L613,834
+ "/>
+ <path id="wall-10" data-layer="walls" class="rm-s-wall" d="
+-M1576,1280
++M1574,1286
++L1576,1280
+ L1576,1276
+ L1570,1267
+ L1557,1269
+@@ -1023,162 +918,6 @@ <path id="wall-10" data-layer="walls" class="rm-s-wall" d="
+ L1422,717
+ L1420,712
+ L1416,709
+-L1416,702
+-L1410,692
+-L1404,690
+-L1398,691
+-L1390,685
+-L1387,678
+-L1389,666
+-L1387,663
+-L1368,663
+-L1358,659
+-L1342,662
+-L1335,667
+-L1331,681
+-L1322,691
+-L1314,694
+-L1306,694
+-L1298,691
+-L1288,695
+-L1278,694
+-L1269,690
+-L1261,682
+-L1257,667
+-L1253,663
+-L1237,662
+-L1235,665
+-L1235,672
+-L1239,679
+-L1238,687
+-L1242,696
+-L1235,703
+-L1234,708
+-L1235,715
+-L1231,718
+-L1228,723
+-L1222,725
+-L1215,724
+-L1211,730
+-L1204,734
+-L1202,740
+-L1203,746
+-L1196,755
+-L1189,757
+-L1184,756
+-L1176,761
+-L1166,762
+-L1162,765
+-L1157,764
+-L1153,760
+-L1146,761
+-L1139,758
+-L1135,759
+-L1130,764
+-L1123,760
+-L1117,760
+-L1108,767
+-L1106,772
+-L1107,779
+-L1094,792
+-L1071,794
+-L1066,797
+-L1061,796
+-L1057,792
+-L1051,792
+-L1048,788
+-L1043,786
+-L1037,778
+-L1038,772
+-L1036,766
+-L1025,760
+-L1019,760
+-L1015,764
+-L1006,758
+-L998,761
+-L983,759
+-L975,762
+-L970,758
+-L957,754
+-L949,755
+-L936,741
+-L936,734
+-L930,724
+-L924,722
+-L917,723
+-L904,710
+-L904,701
+-L898,692
+-L893,690
+-L887,692
+-L883,691
+-L879,688
+-L877,682
+-L869,666
+-L865,664
+-L857,665
+-L851,664
+-L840,665
+-L829,664
+-L824,660
+-L822,655
+-L816,654
+-L809,649
+-L807,634
+-L810,625
+-L804,617
+-L808,610
+-L807,604
+-L802,600
+-L794,601
+-L785,598
+-L778,604
+-L767,600
+-L757,606
+-L754,611
+-L755,619
+-L749,626
+-L741,632
+-L733,632
+-L730,635
+-L728,639
+-L729,646
+-L726,654
+-L730,664
+-L723,671
+-L723,683
+-L710,696
+-L701,696
+-L692,702
+-L690,708
+-L691,715
+-L687,718
+-L685,723
+-L677,729
+-L666,729
+-L657,726
+-L650,732
+-L647,731
+-L642,723
+-L637,722
+-L632,723
+-L625,721
+-L622,719
+-L616,701
+-L609,691
+-L597,693
+-L594,697
+-L585,695
+-L571,696
+-L557,683
+-L558,676
+-L556,670
+-L548,664
+-L548,661
+-L552,658
+-L554,655
+-L550,641
+-L549,641
+ "/>
+ <path id="wall-11" data-layer="walls" class="rm-s-wall" d="
+ M593,832
+@@ -1465,6 +1204,136 @@ <path id="wall-16" data-layer="walls" class="rm-s-wall" d="
+ L1567,1289
+ L1574,1286
+ "/>
++<path id="wall-113" data-layer="walls" class="rm-s-wall" d="
++M1390,661
++L1387,663
++L1368,663
++L1358,659
++L1342,662
++L1335,667
++L1331,681
++L1322,691
++L1314,694
++L1306,694
++L1298,691
++L1288,695
++L1278,694
++L1269,690
++L1261,682
++L1257,667
++L1253,663
++L1237,662
++"/>
++<path id="wall-114" data-layer="walls" class="rm-s-wall" d="
++M1231,718
++L1228,723
++L1222,725
++L1215,724
++L1211,730
++L1204,734
++L1202,740
++L1203,746
++L1196,755
++L1189,757
++L1184,756
++L1176,761
++L1166,762
++L1162,765
++L1157,764
++L1153,760
++L1146,761
++L1139,758
++L1135,759
++L1130,764
++L1123,760
++L1117,760
++L1108,767
++L1106,772
++L1107,779
++L1094,792
++L1071,794
++L1066,797
++L1061,796
++L1057,792
++L1051,792
++L1048,788
++L1043,786
++L1037,778
++L1038,772
++L1036,766
++L1025,760
++L1019,760
++L1015,764
++L1006,758
++L998,761
++L983,759
++L975,762
++L970,758
++L957,754
++L949,755
++L936,741
++L936,734
++L930,724
++L924,722
++L917,723
++L904,710
++L904,701
++L898,692
++L893,690
++L887,692
++L883,691
++L879,688
++L877,682
++L869,666
++L865,664
++L857,665
++L851,664
++L840,665
++L829,664
++L824,660
++L822,655
++L816,654
++L809,649
++L807,634
++L810,625
++L804,617
++L808,610
++L807,604
++L802,600
++L794,601
++L785,598
++L778,604
++L767,600
++L757,606
++L754,611
++L755,619
++L749,626
++L741,632
++L733,632
++L730,635
++L728,639
++L729,646
++L726,654
++L730,664
++L723,671
++L723,683
++L710,696
++L701,696
++L692,702
++L690,708
++L691,715
++L687,718
++L685,723
++L677,729
++L672,729
++"/>
++<path id="wall-115" data-layer="walls" class="rm-s-wall" d="
++M672,729
++L674,739
++L671,750
++L673,762
++L671,776
++"/>
+ </g>
+ <g id="terraces" data-name="Terraces">
+ <path id="ledge-t02840" data-layer="walls" class="rm-s-wall" d="
+@@ -1730,15 +1599,6 @@ <path id="ledge-tfa472" data-layer="walls" class="rm-s-wall" d="
+ L1350,1199
+ L1335,1199
+ L1330,1188
+-"/>
+-</g>
+-<g id="to-port-jeuno" data-name="To port jeuno">
+-<path id="floor-2" data-layer="context" class="rm-f-floor_built" d="
+-M448,700
+-L448,708
+-L528,708
+-L528,700
+-Z
+ "/>
+ </g>
+ <g id="to-rolanberry-fields" data-name="To rolanberry fields">
+@@ -2273,16 +2133,15 @@ <path id="wall-45" data-layer="walls" class="rm-s-wall_built" d="
+ "/>
+ </g>
+ <g id="old-walls" data-name="Old walls">
+-<path id="wall-46" data-layer="walls" class="rm-s-wall_built" d="M1056,837 L1067,859"/>
+-<path id="wall-47" data-layer="walls" class="rm-s-wall_built" d="M865,787 L869,811"/>
+-<path id="wall-48" data-layer="walls" class="rm-s-wall_built" d="M997,820 L999,805"/>
+-<path id="wall-49" data-layer="walls" class="rm-s-wall_built" d="M1013,866 L1016,891"/>
+-<path id="wall-50" data-layer="walls" class="rm-s-wall_built" d="M783,802 L789,826"/>
+-<path id="wall-51" data-layer="walls" class="rm-s-wall_built" d="M774,763 L774,780"/>
+-<path id="wall-52" data-layer="walls" class="rm-s-wall_built" d="M765,721 L765,738"/>
+-<path id="wall-53" data-layer="walls" class="rm-s-wall_built" d="M1397,801 L1420,793"/>
+-<path id="wall-54" data-layer="walls" class="rm-s-wall_built" d="M1268,826 L1285,826"/>
+-<path id="wall-55" data-layer="walls" class="rm-s-wall_built" d="M1220,800 L1244,799"/>
++<path id="wall-47" data-layer="walls" class="rm-s-wall_built" d="M867,793 L867,814"/>
++<path id="wall-48" data-layer="walls" class="rm-s-wall_built" d="M999,803 L999,824"/>
++<path id="wall-49" data-layer="walls" class="rm-s-wall_built" d="M1018,871 L1018,890"/>
++<path id="wall-53" data-layer="walls" class="rm-s-wall_built" d="M1398,804 L1414,791"/>
++<path id="wall-54" data-layer="walls" class="rm-s-wall_built" d="M1259,825 L1280,825"/>
++<path id="wall-55" data-layer="walls" class="rm-s-wall_built" d="M1227,799 L1248,799"/>
++<path id="wall-117" data-layer="walls" class="rm-s-wall_built" d="M826,756 L826,773"/>
++<path id="wall-118" data-layer="walls" class="rm-s-wall_built" d="M1157,782 L1157,804"/>
++<path id="wall-119" data-layer="walls" class="rm-s-wall_built" d="M1361,855 L1383,855"/>
+ </g>
+ <g id="ramparts" data-name="Ramparts">
+ <path id="wall-56" data-layer="walls" class="rm-s-wall_built" d="
+@@ -2295,47 +2154,8 @@ <path id="wall-57" data-layer="walls" class="rm-s-wall_built" d="
+ L700,762
+ L684,776
+ "/>
+-<path id="wall-58" data-layer="walls" class="rm-s-wall_built" d="M710,826 L720,837"/>
+-<path id="wall-59" data-layer="walls" class="rm-s-wall_built" d="M731,855 L740,869"/>
+-</g>
+-<g id="side-cave" data-name="Side cave">
+-<path id="floor-106" data-layer="floor-L0" class="rm-f-paper" d="
+-M1586,1295
+-L1590,1300
+-L1594,1310
+-L1594,1318
+-L1592,1321
+-L1586,1324
+-L1586,1331
+-L1590,1333
+-L1597,1325
+-L1599,1310
+-L1595,1298
+-L1586,1288
+-L1577,1285
+-L1577,1281
+-L1574,1281
+-L1574,1286
+-L1575,1286
+-L1575,1287
+-Z
+-"/>
+-<path id="wall-107" data-layer="walls" class="rm-s-trail" d="
+-M1577,1288
+-L1586,1295
+-L1590,1300
+-L1594,1310
+-L1594,1318
+-L1592,1321
+-L1586,1324
+-L1586,1331
+-L1590,1333
+-L1597,1325
+-L1599,1310
+-L1595,1298
+-L1586,1288
+-L1577,1285
+-"/>
++<path id="wall-58" data-layer="walls" class="rm-s-wall_built" d="M710,825 L722,840"/>
++<path id="wall-59" data-layer="walls" class="rm-s-wall_built" d="M727,849 L739,872"/>
+ </g>
+ <g id="coast" data-name="Coast">
+ <path id="wall-108" data-layer="walls" class="rm-s-wall" d="
+@@ -2469,4 +2289,155 @@ <path id="wall-111" data-layer="walls" class="rm-s-wall" d="
+ L1346,1625
+ "/>
+ </g>
++<g id="north-wall" data-name="North wall">
++<path id="wall-116" data-layer="walls" class="rm-s-wall_built" d="
++M1416,709
++L1409,709
++L1400,718
++L1390,718
++L1371,736
++L1289,736
++L1271,718
++L1231,718
++"/>
++</g>
++<g id="west-rampart" data-name="West rampart">
++<path id="floor-120" data-layer="floor-L1" class="rm-f-floor_built" d="
++M809,623
++L790,642
++L790,667
++L795,674
++L795,685
++L799,690
++L799,710
++L764,710
++L763,711
++L763,716
++L772,726
++L772,752
++L772,762
++L772,775
++L777,782
++L777,797
++L796,815
++L796,841
++L789,839
++L789,817
++L770,799
++L769,796
++L761,796
++L761,783
++L769,782
++L765,777
++L765,762
++L765,752
++L765,742
++L757,742
++L757,731
++L765,728
++L756,718
++L756,709
++L762,703
++L792,703
++L792,692
++L788,687
++L788,676
++L783,669
++L783,639
++L804,617
++Z
++"/>
++<path id="wall-121" data-layer="walls" class="rm-s-wall_built" d="
++M809,623
++L790,642
++L790,667
++L795,674
++L795,685
++L799,690
++L799,710
++L764,710
++L763,711
++L763,716
++L772,726
++L772,752
++"/>
++<path id="wall-122" data-layer="walls" class="rm-s-wall_built" d="
++M772,762
++L772,775
++L777,782
++L777,797
++L796,815
++L796,841
++"/>
++<path id="wall-123" data-layer="walls" class="rm-s-wall_built" d="
++M804,617
++L783,639
++L783,669
++L788,676
++L788,687
++L792,692
++L792,703
++L762,703
++L756,709
++L756,718
++L765,728
++"/>
++<path id="wall-124" data-layer="walls" class="rm-s-wall_built" d="
++M757,731
++L757,742
++L765,742
++L765,752
++"/>
++<path id="wall-125" data-layer="walls" class="rm-s-wall_built" d="
++M765,762
++L765,777
++L769,782
++"/>
++<path id="wall-126" data-layer="walls" class="rm-s-wall_built" d="
++M761,783
++L761,796
++L769,796
++L770,799
++L789,817
++L789,839
++"/>
++</g>
++<g id="middle-wall" data-name="Middle wall">
++<path id="wall-127" data-layer="walls" class="rm-s-wall_built" d="
++M1057,792
++L1057,848
++L1071,862
++L1083,862
++L1088,867
++L1088,875
++"/>
++<path id="wall-128" data-layer="walls" class="rm-s-wall_built" d="
++M1088,885
++L1088,921
++L1092,926
++L1092,935
++"/>
++</g>
++<g id="south-west-wall" data-name="South west wall">
++<path id="wall-129" data-layer="walls" class="rm-s-wall_built" d="
++M978,1139
++L992,1126
++L991,1088
++L1013,1066
++"/>
++<path id="wall-130" data-layer="walls" class="rm-s-wall_built" d="M1021,1059 L1028,1050"/>
++</g>
++<g id="south-gate" data-name="South gate">
++<path id="wall-131" data-layer="walls" class="rm-s-wall_built" d="M1424,1370 L1434,1370"/>
++<path id="wall-132" data-layer="walls" class="rm-s-wall_built" d="M1444,1370 L1447,1370"/>
++</g>
++<g id="campaign-fort" data-name="Campaign fort">
++<path id="wall-133" data-layer="walls" class="rm-s-wall_built" d="
++M997,837
++L1019,837
++L1019,859
++L997,859
++Z
++"/>
++</g>
+ </svg>
+--- 120/0/decor.svg
++++ 98/0/decor.svg
+@@ -351,12 +351,10 @@ <path id="ridge-south" data-layer="landmarks" class="rm-f-paper rm-s-decoration"
+ C1116,1160 1111,1152 1109,1153
+ Z
+ "/>
+-<circle id="crater-1" data-layer="landmarks" class="rm-s-decoration" cx="1267" cy="724" r="8"/>
+-<circle id="crater-2" data-layer="landmarks" class="rm-s-decoration" cx="1292" cy="716" r="8"/>
+-<circle id="crater-3" data-layer="landmarks" class="rm-s-decoration" cx="1362" cy="716" r="8"/>
++<circle id="crater-1" data-layer="landmarks" class="rm-s-decoration" cx="1264" cy="731" r="8"/>
+ <circle id="crater-4" data-layer="landmarks" class="rm-s-decoration" cx="1260" cy="755" r="8"/>
+ <circle id="crater-5" data-layer="landmarks" class="rm-s-decoration" cx="1356" cy="813" r="8"/>
+-<circle id="crater-6" data-layer="landmarks" class="rm-s-decoration" cx="1388" cy="851" r="8"/>
++<circle id="crater-6" data-layer="landmarks" class="rm-s-decoration" cx="1397" cy="854" r="8"/>
+ <use id="hill-27" data-layer="decorations" height="36.7" href="#rm-hill" width="38.9" x="772.6" y="843.4"/>
+ <use id="hill-28" data-layer="decorations" height="32" href="#rm-hill" width="33.8" x="832.1" y="883.9"/>
+ <use id="hill-29" data-layer="decorations" height="35.7" href="#rm-hill" width="37.8" x="882.1" y="918.4" transform="translate(1802,0) scale(-1,1)"/>
+@@ -465,6 +463,48 @@ <path id="tower-6" data-layer="landmarks" class="rm-f-ink_deco" d="
+ "/>
+ </g>
+ <g id="forts" data-name="Forts">
++<path id="campaign-fort.yard" data-layer="landmarks" class="rm-f-paper" d="
++M999,839
++L1017,839
++L1017,857
++L999,857
++Z
++"/>
++<path id="campaign-fort.keep" data-layer="landmarks" class="rm-f-ink_deco" d="
++M1004,844
++L1012,844
++L1012,852
++L1004,852
++Z
++"/>
++<path id="campaign-fort.tower-1" data-layer="landmarks" class="rm-f-ink" d="
++M994,834
++L1000,834
++L1000,840
++L994,840
++Z
++"/>
++<path id="campaign-fort.tower-2" data-layer="landmarks" class="rm-f-ink" d="
++M1016,834
++L1022,834
++L1022,840
++L1016,840
++Z
++"/>
++<path id="campaign-fort.tower-3" data-layer="landmarks" class="rm-f-ink" d="
++M1016,856
++L1022,856
++L1022,862
++L1016,862
++Z
++"/>
++<path id="campaign-fort.tower-4" data-layer="landmarks" class="rm-f-ink" d="
++M994,856
++L1000,856
++L1000,862
++L994,862
++Z
++"/>
+ </g>
+ <g id="old-walls" data-name="Old walls">
+ </g>
+@@ -512,11 +552,22 @@ <path id="water.sea" data-layer="water" class="rm-f-water" d="
+ L1425,610
+ L1405,645
+ L1390,661
+-L1378,676
+-L1335,700
+-L1290,706
+-L1258,700
+-L1243,676
++L1387,663
++L1368,663
++L1358,659
++L1342,662
++L1335,667
++L1331,681
++L1322,691
++L1314,694
++L1306,694
++L1298,691
++L1288,695
++L1278,694
++L1269,690
++L1261,682
++L1257,667
++L1253,663
+ L1237,662
+ L1226,645
+ L1215,620

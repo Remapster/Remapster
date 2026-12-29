@@ -1,0 +1,172 @@
+{
+ "format": "remapster-findings/2",
+ "map": "73/2",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:16Z",
+   "reviewed": {
+    "decor.svg": "61db430f1316161cf7f282db3037b5c2d579154d",
+    "drawing.svg": "733f2ba71c999b84305ccb3fe033f2e78f2244b4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "553aa817e7c9b6969630aa3ae1cd17fc0ba86099"
+   },
+   "coverage": {
+    "F-6": "bare paper; the traced terrace behind the arcade is rightly left out",
+    "G-6": "arcade arc, sunken end and balcony ledge follow the data; shadow lies on the low side",
+    "G-7": "hall closed but for the corridor, corners meet at its mouth, platform centred",
+    "H-6": "bare paper; the slanted parapet traces are outside the halls and rightly not drawn",
+    "H-7": "corridor turns and joins the hall cleanly; both doorways open, stairs begin inside the corridor",
+    "I-6": "same arc, sunken end and balcony as in G-6, shadow on the low side",
+    "J-6": "bare paper; the terrace traces are rightly not drawn",
+    "I-7": "same hall as G-7, open only to the corridor in the south, corners clean",
+    "G-8": "corridor turns cleanly, both doorways open, stairs to the middle room on the climb",
+    "H-8": "middle room open on all four sides, platform centred, walls meet at the corners",
+    "G-9": "hall closed but for the corridor in the north, corners clean",
+    "H-9": "corridor turns cleanly, both doorways open, stairs faint and in place",
+    "I-8": "corridor turns cleanly, both doorways open, stairs in place",
+    "I-9": "hall closed but for the corridor in the west, platform centred, corners clean"
+   },
+   "summary": "Four halls, four bent corridors and the middle room stand where the data and the game map have them, and every wall joins. The sunken north ends have their ledge and shadow, and the stairs and platforms match the texture. Only the doorways are drawn slightly too narrow."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:29Z",
+   "reviewed": {
+    "decor.svg": "401d0d9167b2687fd04f8f7d49623aa26ea13f09",
+    "drawing.svg": "733f2ba71c999b84305ccb3fe033f2e78f2244b4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3f671f65e9b87f1abf67dde07fbdaa1aa4717baf"
+   },
+   "coverage": {
+    "F-6": "bare paper, nothing changed",
+    "G-6": "the arrow's head lies on the sunken floor, clear of the arc, the side wall and the balcony",
+    "G-7": "the arrow's tail starts on the hall floor and crosses the ledge once, clear of the platform",
+    "H-6": "bare paper, nothing changed",
+    "H-7": "walls as before; both doorways still have 5 px clear (F001)",
+    "I-6": "same arrow as in G-6, its head clear on the sunken floor",
+    "J-6": "bare paper, nothing changed",
+    "I-7": "the arrow's tail starts on the hall floor and crosses the ledge once, as in G-7",
+    "G-8": "corridor and stairs as before; the doorways are still a little narrow (F001)",
+    "H-8": "middle room as before, open on all four sides; the doorways are still a little narrow (F001)",
+    "I-8": "corridor and stairs as before; the doorways are still a little narrow (F001)"
+   },
+   "summary": "Both arched halls now have a red one-way arrow across the ledge of their sunken north end, and nothing else changed. The map matches the data and the game map. Only the doorways are still drawn slightly too narrow."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b2",
+   "box": [
+    988,
+    884,
+    996,
+    908
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14",
+    "wall-15",
+    "wall-16",
+    "wall-tbe64c",
+    "wall-t9263b",
+    "wall-t6a3b3",
+    "wall-tea7b8"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The twelve doorways look narrower than they are",
+   "text": "The gaps are 8 px between the end points, but the square line ends take 1.5 px on each side, so 5 px stay clear. The doorways are 4 yalms wide, which is 6.4 px, in the brief's door sizes and in the texture (R-06 on the dungeon page: true width). Right would be about 6 px clear or a little more: end the two pieces at each doorway about 9 to 10 px apart, centred on the same spot. Nothing else about these walls needs to change. Also in: G-8, H-8, I-8, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The walls have not changed: the doorways still have 5 px clear where 6.4 px is true. The cartographer has not run since; it stays a blemish."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "One red one-way arrow on each arched hall, crossing the ledge at (860, 836) and (1116, 836), tail on the hall floor, head on the lower floor to the north. It has the small size (65 %), because the full head would be wider than the 34 px between the wall and the balcony. I could not see 73/7 from here, so its size there may differ. Whether an unseen barrier stops the jump is still not proven; see my handoff sunken-ends-arrows.",
+     "changed": [
+      "one-way-hall-nw",
+      "one-way-hall-ne"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-hall-nw and one-way-hall-ne cross the two ledges at the places asked for. Each tail starts on the hall floor, and each head lies on the lower floor, clear of every wall. The 65 % size is right, as the full head would be wider than the way there (L-06)."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    843,
+    805,
+    949,
+    860
+   ],
+   "ids": [
+    "ledge-t4abaa",
+    "ledge-t7ff53"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The one-way drops of the two arched halls have no red arrow",
+   "text": "Both arched halls have a lower floor behind the ledge, 4.5 yalms down (0 to -4.5), with a sheer wall and no stairs or ramp back up. Map 73/7 has the same hall with the same 4.5 yalm drop, and a red one-way arrow (one-way-hall) across its ledge. Draw one arrow on each hall here in the same way (E-09): the tail on the hall floor in the south, the head on the lower floor in the north, across ledge-t4abaa at about (860, 836) and across ledge-t7ff53 at about (1116, 836). Also in: I-7.",
+   "status": "fixed"
+  }
+ ]
+}

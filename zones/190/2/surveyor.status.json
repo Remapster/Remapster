@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-27",
+   "what": "extract cover passed (tunnels 0.989, courtyard 1.000; all floor 0.991); marked not floor, in none of these shares: 160.7 m.u.² of reached floor: tunnels.ops[3] 160.7 (tops of the courtyard's walls, 8 yalms up, and tree tops: nobody gets there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+    "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+    "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "The courtyard (floor at 0) lies over the tunnels (floor about -9 to -4). The tunnels trim shows the tunnels without the courtyard, the courtyard trim shows the courtyard. The courtyard trim also shows tunnel roofs around it: take tunnel lines from the tunnels trim only.",
+   "applies_to": {
+    "box": [
+     250,
+     246,
+     278,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "courtyard-walls",
+   "text": "The courtyard's walls stand about 8 yalms high and about 0.6 map units thick. In the courtyard trim their tops are cut away, so they show as white strips between the grass: these are walls, not gaps. The data counts the tops (4.9 to 8.1) as reached floor. They are marked as not floor: at the wall points probed there is no floor between about 1 and 7, so no slope leads up.",
+   "applies_to": {
+    "box": [
+     251,
+     247,
+     277,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "stairs",
+   "text": "One flight leads from the north tunnel up into the courtyard, inside the paved square. Its lower part runs under the courtyard's north edge; it shows whole in the tunnels trim, and its upper steps in the courtyard trim.",
+   "applies_to": {
+    "box": [
+     260,
+     246,
+     268,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-in-courtyard",
+   "text": "The grey rock in the courtyard's south-east corner is the roof of the cave below, coming up through the grass. The game map draws its jagged edge. The level grass surface runs on under it in the data.",
+   "applies_to": {
+    "box": [
+     267,
+     275,
+     276,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "south-way",
+   "text": "The courtyard's way south ends open, with no wall and no geometry behind it, also in the whole zone. brief.md lists no exit or passage there, and the game map does not draw this way. It may be a way out of the zone that the data does not list: check before it is closed with a wall.",
+   "applies_to": {
+    "box": [
+     255,
+     279,
+     263,
+     304
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "rock-plugs",
+   "text": "Three short cave ends have a separate rock piece across their mouth (meshes ronf2_dun05p1 and ronf2_dun05p2): at 235,232, at 309,280 and at 152,245. The third is on the passage to 190/14 that brief.md lists; seen from inside, the way there looks closed by rock. The game map draws none of the three. The floor runs on behind each and stays in the trim. Not settled: whether the pieces open in the game.",
+   "applies_to": {
+    "box": [
+     147,
+     228,
+     320,
+     284
+    ]
+   },
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "hills-removed",
+   "text": "The hills outside the courtyard are dropped in both trims: scenery over the tunnels, no walkable floor on them. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     140,
+     160,
+     368,
+     345
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "boss-door",
+   "text": "The door _5a1 to the large east cave is an opening in a built wall. The preview has wall lines beside it; keep it open at its true width.",
+   "applies_to": {
+    "box": [
+     325,
+     274,
+     330,
+     286
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+    "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+    "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+   },
+   "outputs": {
+    "trim.json": "aaa4e1416c64d8d37c6226aac7016d9007f41b44"
+   }
+  }
+ ]
+}

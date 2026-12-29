@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.995; all floor 0.991); marked not floor, in none of these shares: 1210.8 m.u.² of reached floor: halls.ops[1] 904.9 (cliffs and small model towers outside the north windows: a backdrop nobody can reach, and the game map leaves it out); halls.ops[3] 305.9 (cornices, wall tops and capitals 9 to 18 yalms up in the halls, corridors and middle room: no way leads up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+    "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+    "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-drawn-removed",
+   "text": "The trim halls removes no shape the game map draws. Gone are the ceilings, the upper parts of pillars and walls, and the backdrop north of the halls (four cliffs and the small model towers, v 141 to 196), which the game map leaves out. The data counts the backdrop as reached floor, 35 to 43 yalms below or on the towers' tops; no way leads there.",
+   "applies_to": {
+    "box": [
+     195,
+     140,
+     317,
+     197
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cornices-not-floor",
+   "text": "The brief lists pieces P7, P8, P12, P17 and P18 as upper floor that crosses the halls. They are the cornices along the walls, 9 to 10 yalms up, with no way up. The same holds for its small pieces 9 to 18 yalms up in the corridors and middle room. All are marked as not floor: draw no floor-L1 bars and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     204,
+     192,
+     308,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sunken-north-end-west",
+   "text": "The north end of the hall lies 4.5 yalms below the hall (floor at -4.5, hall at 0). The edge is a parapet 0.4 yalm high along v 209, with a round balcony in the middle that reaches north to about v 202. It is a sheer drop all along: I found no stairs or ramp. The game map draws the end but not this edge. The data has narrow spans at 4.4 yalms along the parapet, which may be the top of an unseen barrier, so players perhaps cannot get down; not proven.",
+   "applies_to": {
+    "box": [
+     207,
+     193,
+     241,
+     211
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sunken-north-end-east",
+   "text": "The same sunken end, parapet and balcony as in the west hall (sunken-north-end-west). The two halls have the same shape.",
+   "applies_to": {
+    "box": [
+     271,
+     193,
+     305,
+     211
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-behind-arcade",
+   "text": "North of the arcade (the arc of pillars, top at about v 194) the pictures show a narrow terrace and a grey parapet up to v 187. The walkable floor and the game map both end at the arcade, so the hall's wall is the arcade's arc. The wall lines trace the terrace too: leave those out. The parapet looks cut off slantwise on one side of each hall (near u 243 and u 269); that comes from the cut, the real one is symmetrical.",
+   "applies_to": {
+    "box": [
+     200,
+     187,
+     312,
+     203
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-room-raised",
+   "text": "The middle room lies 4 yalms above the halls, with a platform at 5 in its centre. The climb is a flight of stairs in each of the four corridors next to it: north v 236 to 244, south v 268 to 276, west u 236 to 244, east u 268 to 276. The corridors narrow at each doorway, where the wall lines have short gaps.",
+   "applies_to": {
+    "box": [
+     232,
+     232,
+     280,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blue-discs",
+   "text": "The blue disc in the centre of each hall and of the middle room is the top of a low stepped platform, and the data counts it as walkable floor. It is not a pool in the floor data. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     208,
+     209,
+     304,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+    "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+    "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+   },
+   "outputs": {
+    "trim.json": "e9ec32a2bcdeb7cb63a8266f34f6ae79134896fa"
+   }
+  }
+ ]
+}

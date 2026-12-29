@@ -1,0 +1,63 @@
+valid True 276 [79, 8, 11]
+  66 added, 25 removed, 2 changed
+finish: NOT OK, 2 of 4 checks to look at
+  lint: NOT OK, 2 loose ends, 12 stubs
+  reach: OK: all 0 exits reachable, floor at all 7 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+  doors: OK: all 6 doors open
+  drops: NOT OK, 34 beside walked floor with no drawn line, the tallest 5.2 yalm (5 more with a line just off, 0 elsewhere)
+
+== lint ==
+loose end: wall-61: a free end at 1111,861, no other wall within 13 px and no exit, door or walkway join near it  at 1111,861
+loose end: wall-65: a free end at 924,1047, no other wall within 13 px and no exit, door or walkway join near it  at 924,1047
+stub: ledge-31.2: a wall 2.0 px long (under 3.2)  at 947.9,862
+stub: ledge-43.2: a wall 2.0 px long (under 3.2)  at 1100.1,862
+stub: ledge-32.2: a wall 2.0 px long (under 3.2)  at 927,887.8
+stub: ledge-44.2: a wall 2.0 px long (under 3.2)  at 1121,888.1
+stub: ledge-33.2: a wall 2.0 px long (under 3.2)  at 885.9,927
+== drops ==
+layers under-bridges, grounds, box 0 0 2048 2048: 39 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 39, 5 of them with a line just off, the tallest other 5.2 yalm
+beside walked floor, tallest first:
+    5.2 yalm down (5.5 to 0.2), 2.5 long  (1115, 1063) -> (1118, 1064)  under-bridges
+    3.1 yalm down (2.3 to -0.8), 4.2 long  (1107, 1060) -> (1113, 1057)  under-bridges
+    2.4 yalm down (4.7 to 2.0), 2.1 long  (1007, 972) -> (1009, 973)  under-bridges
+    2.1 yalm down (-0.5 to -2.6), 1.6 long  (894, 964) -> (896, 964)  under-bridges
+    1.7 yalm down (-0.7 to -2.4), 1.6 long  (963, 897) -> (962, 895)  under-bridges
+    1.7 yalm down (-1.0 to -2.8), 1.6 long  (955, 895) -> (955, 897)  under-bridges
+    1.7 yalm down (-0.9 to -2.6), 1.2 long  (958, 900) -> (959, 900)  under-bridges
+    1.5 yalm down (-1.1 to -2.6), 1.9 long  (958, 892) -> (961, 893)  under-bridges
+    1.4 yalm down (4.8 to 3.4), 2.1 long  (1109, 1057) -> (1111, 1059)  under-bridges
+    1.4 yalm down (-1.2 to -2.6), 1.6 long  (899, 959) -> (899, 961)  under-bridges
+    1.4 yalm down (-1.5 to -2.9), 1.3 long  (981, 1040) -> (981, 1041)  under-bridges
+    1.3 yalm down (-1.3 to -2.6), 1.3 long  (1084, 895) -> (1084, 896)  under-bridges
+    1.2 yalm down (-1.2 to -2.4), 10.6 long  (937, 942) -> (920, 943)  under-bridges  traced here, not drawn: wall-t4802c
+    1.2 yalm down (-3.4 to -4.7), 5.1 long  (1175, 1178) -> (1177, 1185)  under-bridges
+    1.2 yalm down (-0.3 to -1.5), 4.7 long  (1188, 932) -> (1193, 937)  under-bridges  traced here, not drawn: wall-t2da0e
+    1.2 yalm down (-1.2 to -2.6), 4.7 long  (909, 935) -> (916, 938)  under-bridges  traced here, not drawn: wall-t4802c
+    1.2 yalm down (-1.2 to -2.6), 4.7 long  (1068, 982) -> (1075, 985)  under-bridges  traced here, not drawn: wall-t7917d
+    1.2 yalm down (-1.2 to -2.6), 4.7 long  (938, 1004) -> (935, 1011)  under-bridges  traced here, not drawn: wall-t8ad45
+    1.2 yalm down (-0.3 to -1.5), 4.7 long  (1124, 1060) -> (1129, 1065)  under-bridges  traced here, not drawn: wall-td1d2e
+    1.2 yalm down (-0.3 to -1.5), 4.7 long  (937, 1175) -> (932, 1180)  under-bridges  traced here, not drawn: wall-t3ad84
+    1.2 yalm down (-0.3 to -1.5), 4.7 long  (1239, 1239) -> (1244, 1244)  under-bridges  traced here, not drawn: wall-t4044c
+    1.2 yalm down (8.8 to 7.6), 3.6 long  (855, 856) -> (859, 860)  under-bridges  traced here, not drawn: wall-tf4ad4
+    1.2 yalm down (8.8 to 7.6), 3.6 long  (1047, 1112) -> (1051, 1116)  under-bridges  traced here, not drawn: wall-td324b
+    1.0 yalm down (-1.0 to -2.2), 3.4 long  (1051, 975) -> (1047, 978)  under-bridges  traced here, not drawn: wall-t7917d
+    1.0 yalm down (-1.0 to -2.2), 3.4 long  (942, 983) -> (945, 987)  under-bridges  traced here, not drawn: wall-t8ad45
+    1.0 yalm down (-1.5 to -2.6), 2.8 long  (947, 919) -> (947, 923)  under-bridges
+    1.0 yalm down (-1.5 to -2.6), 2.8 long  (919, 973) -> (923, 973)  under-bridges
+    1.0 yalm down (-1.5 to -2.6), 2.8 long  (1037, 997) -> (1037, 1001)  under-bridges
+    1.0 yalm down (-1.4 to -2.6), 2.5 long  (947, 924) -> (947, 927)  under-bridges
+    1.0 yalm down (-1.4 to -2.6), 2.5 long  (924, 973) -> (927, 973)  under-bridges
+    1.0 yalm down (-1.4 to -2.6), 2.5 long  (1037, 993) -> (1037, 996)  under-bridges
+    1.0 yalm down (-1.2 to -2.2), 1.9 long  (918, 940) -> (919, 942)  under-bridges  traced here, not drawn: wall-t4802c
+    1.0 yalm down (-1.2 to -2.2), 1.9 long  (1065, 978) -> (1066, 980)  under-bridges  traced here, not drawn: wall-t7917d
+    1.0 yalm down (-1.2 to -2.2), 1.9 long  (942, 1001) -> (940, 1002)  under-bridges  traced here, not drawn: wall-t8ad45
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+    6.8 yalm down (7.0 to 0.2), 1.6 long  (1104, 1063) -> (1106, 1065)  grounds  a drawn line 2.4 yalm off
+    2.3 yalm down (4.7 to 2.0), 2.4 long  (1037, 946) -> (1036, 943)  under-bridges  a drawn line 2.5 yalm off
+    1.1 yalm down (-1.0 to -2.4), 1.9 long  (904, 931) -> (906, 932)  under-bridges  traced here, not drawn: wall-t4802c  a drawn line 2 yalm off
+    1.1 yalm down (-1.0 to -2.4), 1.9 long  (1078, 988) -> (1080, 989)  under-bridges  a drawn line 2.1 yalm off
+    1.1 yalm down (-1.0 to -2.4), 1.9 long  (932, 1014) -> (931, 1016)  under-bridges  traced here, not drawn: wall-t8ad45  a drawn line 2.2 yalm off
+  left out: 145 yalm of drops that an earlier trim shows too
+  116.9 yalm in all
+66/4: preview/map.png
+views/map-780-720-1330-1270-x3.png  1650 x 1650 px  map

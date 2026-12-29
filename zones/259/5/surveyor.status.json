@@ -1,0 +1,145 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (waterways 0.999; all floor 0.999); marked not floor, in none of these shares: 584.2 m.u.² of reached floor: waterways.ops[1] 523.8 (timber posts and roof beams 5 to 16 yalms over the walkways: no way up, nobody walks there); waterways.ops[3] 60.4 (stacks of planks leaning at the sides of the middle hall, no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9b3c94e3b7d84826b043350fce83e1d9f9f2bb66",
+    "frame.json": "2d361eaa0c7eb52a308bc8177c9cdc873c351870",
+    "walkable.geojson": "4c8e0f984695225e1b85f8add143a36ec253db5f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-room-missing",
+   "text": "The game map draws a room south of the middle hall, box 258 282 288 310, and a side way from it east to about 320 296. The zone's 3D data has both (mesh lal_c11 with the floor isi_asiba01 at 5.8 yalms, and the way lal_28), but the cut gives them to no map (maps 1 to 20 tried), so this map's pictures, floor and wall lines lack them. No trim can bring them in: the cut of the zone has to be mended first. From the game's 3D the way from the middle hall into this room is open, at 272 280. It is not a wall. Until the cut is mended, only the game map and mg view with --of zone show the room.",
+   "applies_to": {
+    "box": [
+     258,
+     278,
+     321,
+     311
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "beams-no-floor",
+   "text": "All large pieces of level 1 in the brief (P7, P8, P9, P24, P27, P29, P30) are roof beams, timber posts or leaning planks, not bridges. The trim removes them. Draw no floor-L1 and no walls-hidden for them: the floor of this map is one level. The game map does not draw them either.",
+   "applies_to": {
+    "box": [
+     175,
+     199,
+     339,
+     331
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wooden-walkways",
+   "text": "The floor is wooden walkways and platforms standing in larger stone halls. The ground beside them, at -5 yalms, is the bottom of the waterway, which nobody reaches; the game map draws it green, inside the halls' outer walls. The brief lists almost no water there. So there are two sets of lines: the edge of the walkway and the wall of the hall. The small squares at the corners of the three big halls are stone pillars.",
+   "applies_to": {
+    "box": [
+     144,
+     168,
+     340,
+     342
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-hall-openings",
+   "text": "The south-west hall has a crossing of two walkways with four openings between them, as on the game map. The thin diagonals over these openings in the walkable data are beams, not floor.",
+   "applies_to": {
+    "box": [
+     207,
+     295,
+     241,
+     329
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates-cut",
+   "text": "At the four passages the cut goes through a round gate. North, north-east and west: loose scraps of the gate stand beyond the end of the floor; they are no part of the way. East: the gate's mesh belongs to map 14, so the floor from 328 to 336 has no planks in the picture, but it is floor and the walkway runs on to 336.",
+   "applies_to": {
+    "box": [
+     136,
+     160,
+     344,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-scrap",
+   "text": "The ornamented piece at 324 320 to 350 328 is a scrap of the floor of a chamber east of this map (mesh lal_c25_parts01). The chamber itself is in no map's cut, this map has no walkable floor there and its game map does not draw it: draw nothing from it. The south-east room's way ends at 320 328, at a door with a carved slab.",
+   "applies_to": {
+    "box": [
+     319,
+     319,
+     351,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9b3c94e3b7d84826b043350fce83e1d9f9f2bb66",
+    "frame.json": "2d361eaa0c7eb52a308bc8177c9cdc873c351870",
+    "walkable.geojson": "4c8e0f984695225e1b85f8add143a36ec253db5f"
+   },
+   "outputs": {
+    "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600"
+   }
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "battlefield",
+   "why": "the only floor of the map",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings over the hall and its ways"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:2305"
+     ],
+     "why": "roof of a shut wooden hut, nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:2306"
+     ],
+     "why": "platform of a small wooden watchtower on posts, no ladder or way up"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1540",
+      "0:1541"
+     ],
+     "why": "tops of the wooden gate frames at the two mouths of the arena"
+    },
+    {
+     "op": "cut",
+     "h": 23.4,
+     "box": [
+      248.4,
+      260.4,
+      250.2,
+      264.4
+     ],
+     "why": "rock lintel and gate frame over the west mouth, floor at 20"
+    },
+    {
+     "op": "cut",
+     "h": 23.4,
+     "box": [
+      277.9,
+      260.4,
+      279.7,
+      264.4
+     ],
+     "why": "rock lintel and gate frame over the east mouth, floor at 20"
+    }
+   ]
+  }
+ ]
+}

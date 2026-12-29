@@ -1,0 +1,64 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "every hall and corridor of the map: one storey, under ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper walls over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      206,
+      198,
+      306,
+      314
+     ],
+     "h": [
+      7,
+      20
+     ],
+     "why": "mouldings, cornices and column capitals on the walls, 9 yalms over the hall floors; no stair or ramp leads up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248,
+      216,
+      264,
+      248
+     ],
+     "h": [
+      4.5,
+      7
+     ],
+     "why": "the same mouldings in the sunken north hall (floor at -4) and its stair corridor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      253,
+      253,
+      259,
+      259
+     ],
+     "h": [
+      3,
+      4.3
+     ],
+     "why": "tops of the four posts round the teleporter"
+    }
+   ]
+  }
+ ]
+}

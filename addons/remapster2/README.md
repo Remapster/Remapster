@@ -100,13 +100,18 @@ Each entry has the time, the version, the launcher, the seconds since the start,
 
 The game does not get a key that did something here, nor any key while you type the name of a pin. While you type in chat, all keys are the game's, and so they are while the map cannot show: in a cutscene, between zones, under an open menu and after `hide`. A fallen player has such a menu open until the raise, and can use the key all the same. `open` in the settings is the key that opens the map.
 
+**While a menu of the game is open**, a click, the wheel and the mouse itself belong to what the player sees on top. All windows of the game then lie over a pinned full map, the minimap, the settings and the edit mode, and the chat log and the list of the party are among them. What happens on one of them is the game's, and nothing of ours lights up there. What none of them covers works as always. Whoever got the press of a button keeps the mouse until the release, so a drag of the map goes on across a menu. Two things lie over the menus and take the clicks there: the minimap when it is set to `top`, and the window of a pin.
+
+- **Where the windows are** is in the game's memory. `game/src/windows.rs` reads it on the drawing thread in each frame with a menu open, and `covered` in `core/src/input.rs` has the rule. Nothing is written or called, and a read that fails cannot stop the game.
+- **When that is not known**, after an update of the game or when a value cannot be true, all of ours counts as covered. A pinned map and the minimap then take no clicks until the menu closes. Keys and commands still work. Chat says it once when the game is a version that the map does not know.
+
 On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the menu or the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key as `open` in the settings to keep it.
 
 | after `//rmap` or `/rmap` | |
 |---|---|
 | `full` | opens and closes the full map |
 | `close` | closes the full map |
-| `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map. Somebody who opens the map while a menu of the game stays open gets it pinned, as another one would not show |
+| `pin` | keeps the full map open, or lets it go again; menus lie over a pinned map and get the clicks on them. Somebody who opens the map while a menu of the game stays open gets it pinned, as another one would not show |
 | `center`, `back` | puts you in the middle of the full map, on your own map and at the same zoom, or shows the map that it showed before |
 | `in`, `out` | zooms the map that you see |
 | `rotate`, `rotate camera` | what is up on the minimap: `north`, `you` for where you face, or `camera` for where the camera looks. Alone it goes to the next one |
@@ -267,7 +272,7 @@ Each zone has a tone, such as that of the [S] zones or of Dynamis ([SPEC 47](../
 
 ## Pins
 
-Players put them on the maps: a symbol in one of four colours, a number from 1 to 9 and a name. "Add a pin" is in the menu of a right click on an empty spot of the full map, "Edit the pin" and "Delete the pin" in that of a pin. A new pin waits for its name at once, so that nothing of it lands in the game's chat. That also works while a menu of the game lies over the full map: the window of the pin lies over that menu, which gets no key until the name is written. A menu that the game opens later closes the window. The window of a pin has no "Cancel": the pin changes with every choice. While it is open, the pin can be dragged. The minimap shows pins and cannot change them.
+Players put them on the maps: a symbol in one of four colours, a number from 1 to 9 and a name. "Add a pin" is in the menu of a right click on an empty spot of the full map, "Edit the pin" and "Delete the pin" in that of a pin. A new pin waits for its name at once, so that nothing of it lands in the game's chat. That also works while a menu of the game lies over the full map: the window of the pin lies over that menu, which gets no key until the name is written and no click on that window. A menu that the game opens later closes the window. The window of a pin has no "Cancel": the pin changes with every choice. While it is open, the pin can be dragged. The minimap shows pins and cannot change them.
 
 | | |
 |---|---|
@@ -303,7 +308,7 @@ pins = [
 | a dot | watch this name, or stop watching it |
 | any of them, below a line | the layer switches, the three ways to turn the minimap, the minimap is locked |
 
-A choice closes the menu, and so do Escape and a click beside it, which does nothing else. While it is open, every left or right click is the map's. Everywhere but on the open full map a right click stays the game's, on the minimap too.
+A choice closes the menu, and so do Escape and a click beside it, which does nothing else. While it is open, every left or right click is the map's, but for those on a window of the game that lies over the map. Everywhere but on the open full map a right click stays the game's, on the minimap too.
 
 `[entries]` in the full map's theme has the entries and their order, `[menu]` in the theme the look, and `data/words.toml` the texts. `core/tests/menu.rs` holds the rules. The clipboard belongs to a short-lived thread of its own (`game/src/clipboard.rs`), and when another program holds it, nothing is copied.
 
@@ -387,6 +392,7 @@ core.name(impl Fn(u16) -> Option<Name>)                // what the game calls th
 core.order() -> Option<Order>                          // what a click wants to send to the server
 core.crowd(&Crowd)                                     // each new list of the characters that the game shows, before `frame`
 core.moving(&Moving)                                   // how the doors stand, before each `frame`
+core.games_windows(Option<&[Rect]>)                    // where the game's windows are, before each `frame` with a menu open
 core.device_lost()                                     // every texture is gone: ask for all of it again
 core.frame(seconds: f64, screen: [u32; 2], &Snapshot, &mut DrawList)
 core.wanted() -> Option<Wanted>                        // only when it changed

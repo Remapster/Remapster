@@ -1,0 +1,203 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (ground 1.000; all floor 1.000); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a4290fe6f45a8ff6876bad8d7228dc3e425ec5c9",
+    "frame.json": "108b0e895080bda1f14bdf0e4c1de86bc053f4c8",
+    "walkable.geojson": "e5b230b00c3f380dc3a9e5124c85ed29804896d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "fallen-trees",
+   "text": "Eight fallen trees lie high over the paths (6 to 13 yalms up, mesh ke_trunk09), one of them at the box given. The trim removes them: they hide the paths, and the game map draws none. The one piece of level 1 in the brief (P1, px 1050,972 to 1056,1002) is the top of such a tree, not a bridge: draw no bar on floor-L1 and nothing on walls-hidden for it.",
+   "applies_to": {
+    "box": [
+     262,
+     242,
+     265,
+     255
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-removed",
+   "text": "All trees, palms, bushes, ferns, vines and the 18 trunks for logging (mesh _felling) are removed, since they cover nearly the whole map. The game map draws woods in the west and middle and palms in the east: take their places from the game map.",
+   "applies_to": {
+    "box": [
+     155,
+     145,
+     405,
+     360
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "path-edges",
+   "text": "The dark earth paths and the four square clearings match the paths of the game map. On both sides stands a rock step, seen as a thin pale line in the texture, then a grass terrace, then a second step. The wall lines follow the step beside the path only in part, and in places only the second one. Take the step beside the path from the texture (view with --filter dark). Tried waist_yalm 0.4, 0.6 and 2: none brings the missing pieces.",
+   "applies_to": {
+    "box": [
+     155,
+     145,
+     405,
+     360
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tree-lines",
+   "text": "Some wall lines are V-shaped or run slantwise over a path, for instance at (226, 228), (234, 220), (226, 236) and (263, 243 to 252). Nothing in the texture lies there any more: they go round trunks and fallen trees that the trim removed. They are not walls.",
+   "applies_to": {
+    "box": [
+     155,
+     145,
+     405,
+     360
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hilltops",
+   "text": "The data counts the grass between the paths, up to about 13 yalms high, as floor people reach. From the pictures the rock steps seem to close it off, and none of the markers I probed lies high on it, but this is not proven, so it is not marked as no floor. The game map draws only the paths and clearings there.",
+   "applies_to": {
+    "box": [
+     155,
+     145,
+     405,
+     360
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "square-edges",
+   "text": "The ground is built from square tiles. The straight outer ends and the white squares between the paths are where the data has no ground; they are not walls or rooms.",
+   "applies_to": {
+    "box": [
+     155,
+     145,
+     405,
+     360
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-north",
+   "text": "The way to Moh Gates (exit z788) is a cave tunnel, cut open here. Its mouth, from about y 168 to 171, lies under the bank; a small piece of that bank is removed so the way shows, which leaves narrow white slits beside it. The slits are no gaps in the ground. The wall line across the way at y 168 is false: the way is open.",
+   "applies_to": {
+    "box": [
+     248.5,
+     158,
+     261,
+     171.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-west",
+   "text": "The way to Moh Gates (exit z786) is a cave tunnel, cut open here. Its mouth, from about x 174 to 177, lies under the bank; a small piece of that bank is removed so the way shows, which leaves narrow white slits beside it. The slits are no gaps in the ground.",
+   "applies_to": {
+    "box": [
+     159,
+     262,
+     177.5,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sea",
+   "text": "The large grey area in the east is where the game map draws the Senroh Sea, with three bays and a small island at (364, 252). The texture shows its bed, 5 to 11 yalms down, which the data marks as floor nobody reaches. The brief lists only three narrow strips of water at the bays and calls them plain ground; the game map draws sea here.",
+   "applies_to": {
+    "box": [
+     345,
+     199,
+     391,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a4290fe6f45a8ff6876bad8d7228dc3e425ec5c9",
+    "frame.json": "108b0e895080bda1f14bdf0e4c1de86bc053f4c8",
+    "walkable.geojson": "e5b230b00c3f380dc3a9e5124c85ed29804896d4"
+   },
+   "outputs": {
+    "trim.json": "1bd057b31011b676531975db4411d9165ca9f08c"
+   }
+  }
+ ]
+}

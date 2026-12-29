@@ -1,0 +1,36 @@
+usage: measure contour [-h] [--trim TRIM] [--json] [--into FILE] [--area AREA]
+                       [--id ID] [--class CLS] --level LEVEL [--below]
+                       [--smooth SMOOTH] [--tol TOL] [--min-area MIN_AREA]
+                       [--at U V] [--as {line,floor}]
+                       N N N N
+
+positional arguments:
+  N                    u0 v0 u1 v1 in px of the 2048 px map
+
+options:
+  -h, --help           show this help message and exit
+  --trim TRIM          the trim (default the one that shows the most floor, as
+                       in ximap)
+  --json               print JSON
+  --into FILE          write the result into this SVG (in out/ only)
+  --area AREA          --into: the area group it goes in
+  --id ID              --into: its id (default auto: the next free one)
+  --class CLS          --into: its class (default by kind)
+  --level LEVEL        the height in yalm
+  --below              the ground under it (default over it)
+  --smooth SMOOTH      round off what is narrower than this many yalm (2)
+  --tol TOL            simplify at this many yalm (0.5)
+  --min-area MIN_AREA  leave out pieces under this many yalm² (20)
+  --at U V             only the piece under this point
+  --as {line,floor}    --into: what to write (line)
+
+    python measure.py contour <u0> <v0> <u1> <v1> --level H [--below] [--trim L] [--smooth 2] [--tol 0.5]
+                      [--min-area 20] [--at U V] [--json] [--into out/drawing.svg --area A [--as line|floor] [--id auto]]
+
+contour  where the ground passes the height --level (yalm): the foot of a shore at the water's height, the edge of a
+         terrace, a hill's foot. Prints each piece of ground over that height in the box (--below: under it) of at
+         least --min-area yalm² (or the one under --at), with its area and box, its closed shape as d, and the
+         contour alone as line: the shape's edge without the parts that lie on the box, open there. --smooth rounds
+         off spits and notches narrower than this many yalm (0 keeps every one), --tol simplifies in yalm. Where the
+         trim shows nothing counts as low. --into writes the lines as walls (rm-s-wall), or with --as floor the
+         shapes as floor pieces.

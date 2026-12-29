@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c5370f19b45d48b38623b022968e2a3430aacc57",
+    "edges.geojson": "7cf1b05140426df22018a907c6d7413d5ce7d358",
+    "features.geojson": "42171f0a9c3c6c1ad6c58bd5767e0affb7a6f2a5",
+    "frame.json": "a1a3197d31b32a5c11c8d87aaf3a04b3ca0398a1",
+    "trim.json": "61198a7a8f7d0b7a1d80926a4b7b1735d31675e5",
+    "walkable.geojson": "bc25ffe481e2c4cb7b43fd052964bf73418ceddf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-drops",
+   "text": "Both wings end about 8 to 10 yalm above the hall, so each ledge has a red arrow from the wing down to the hall (E-09). The walkable data runs up to both lips with no step over 1 yalm in the middle, but nothing here proves that the game lets people walk off. The game map shows only the lines. If the drop is not possible, take out drop-west and drop-east.",
+   "applies_to": {
+    "box": [
+     944,
+     970,
+     1106,
+     1012
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-steps",
+   "text": "Three slopes have bands of rock across the climb in the texture, so they are drawn as stairs (F-08), five lines each, evened out. The heights rise smoothly there and the game map shows no stairs: rough rock steps, not a built flight.",
+   "applies_to": {
+    "box": [
+     970,
+     1096,
+     1138,
+     1208
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ponds",
+   "text": "The three green patches of the game map are drawn as ponds in the true shape of the chambers, so they are larger than and a little beside the patches. The cut-off rock pillars in two of them are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     896,
+     1088,
+     1088,
+     1252
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shallow-pools",
+   "text": "The four shallow pools on the ways, at (996, 876), (1044, 852), (944, 1048) and (1108, 1068), are left out on purpose: the game map shows plain ground there and the floor runs on.",
+   "applies_to": {
+    "box": [
+     930,
+     840,
+     1136,
+     1078
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: the game map prints only its title, and the brief lists no exit or named place.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c5370f19b45d48b38623b022968e2a3430aacc57",
+    "edges.geojson": "7cf1b05140426df22018a907c6d7413d5ce7d358",
+    "features.geojson": "42171f0a9c3c6c1ad6c58bd5767e0affb7a6f2a5",
+    "frame.json": "a1a3197d31b32a5c11c8d87aaf3a04b3ca0398a1",
+    "trim.json": "61198a7a8f7d0b7a1d80926a4b7b1735d31675e5",
+    "walkable.geojson": "bc25ffe481e2c4cb7b43fd052964bf73418ceddf"
+   },
+   "outputs": {
+    "decor.svg": "7782df95ef077f6dc3aa2004c29586dc451bd239",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="circuit" data-name="Circuit">
+<path id="track" data-layer="decorations" class="rm-f-road" d="M1249,887 L1244,886 Q1238,886 1230,887 Q1223,888 1215,886 Q1207,883 1185,886 Q1163,888 1154,888 Q1145,888 1140,886 Q1134,885 1112,886 Q1090,888 1068,886 Q1046,885 1040,886 Q1035,887 1024,888 Q1012,888 998,892 Q984,897 966,890 Q947,883 920,884 Q893,885 884,886 Q875,888 866,888 Q857,888 852,886 Q846,885 823,886 Q800,888 780,886 Q760,884 754,886 Q747,887 736,888 Q724,888 710,892 Q696,897 678,890 Q661,883 646,884 Q630,885 626,887 Q621,889 611,889 Q601,889 582,896 Q563,904 556,904 Q550,905 540,911 Q531,917 526,923 Q521,929 512,938 Q502,946 491,952 Q480,958 472,970 Q464,981 460,996 Q456,1012 450,1021 Q443,1030 438,1049 Q433,1068 434,1097 Q435,1126 439,1138 Q443,1149 450,1158 Q456,1168 460,1184 Q464,1199 468,1207 Q473,1215 477,1219 Q481,1223 492,1228 Q502,1234 518,1250 Q535,1266 543,1270 Q551,1275 558,1276 Q564,1276 582,1284 Q601,1291 612,1291 Q622,1291 628,1293 Q634,1295 668,1292 Q701,1290 711,1292 Q721,1295 731,1294 Q741,1292 751,1292 Q761,1292 774,1294 Q787,1297 803,1294 Q819,1292 830,1294 Q841,1297 860,1294 Q880,1292 890,1292 Q901,1292 908,1294 Q914,1295 921,1294 Q928,1293 952,1292 Q976,1292 982,1291 Q989,1290 999,1292 Q1009,1295 1028,1294 Q1048,1292 1064,1294 Q1081,1297 1089,1295 Q1097,1293 1128,1290 Q1159,1286 1170,1287 Q1181,1288 1194,1292 Q1208,1296 1242,1293 Q1277,1290 1287,1292 Q1297,1295 1307,1294 Q1317,1292 1327,1292 Q1337,1292 1349,1294 Q1361,1297 1378,1294 Q1395,1292 1404,1294 Q1413,1295 1419,1293 Q1425,1291 1435,1291 Q1445,1291 1464,1284 Q1483,1276 1492,1274 Q1500,1273 1508,1268 Q1516,1263 1531,1248 Q1546,1233 1557,1227 Q1568,1221 1576,1210 Q1583,1199 1587,1184 Q1591,1169 1598,1159 Q1604,1149 1608,1136 Q1613,1122 1614,1096 Q1614,1070 1612,1058 Q1610,1047 1606,1036 Q1602,1026 1596,1019 Q1591,1012 1586,994 Q1581,976 1569,970 L1557,964 L1543,976 L1546,980 Q1549,985 1553,990 Q1557,996 1558,1003 Q1560,1010 1565,1017 Q1570,1024 1574,1040 Q1577,1056 1580,1066 Q1584,1075 1584,1090 Q1584,1106 1580,1115 Q1577,1124 1574,1140 Q1570,1156 1565,1163 Q1560,1170 1555,1183 Q1550,1196 1542,1201 Q1534,1206 1528,1214 Q1521,1223 1493,1240 Q1465,1256 1459,1258 Q1453,1259 1443,1266 Q1433,1273 1424,1274 Q1416,1274 1407,1270 Q1398,1267 1386,1272 Q1373,1276 1368,1276 Q1364,1276 1348,1269 Q1331,1262 1312,1265 Q1292,1268 1268,1266 Q1245,1264 1234,1265 Q1223,1266 1212,1264 Q1202,1263 1192,1264 Q1181,1264 1174,1266 Q1167,1267 1156,1267 Q1146,1267 1140,1266 Q1134,1264 1122,1266 Q1109,1267 1094,1272 Q1078,1276 1064,1270 Q1051,1264 1044,1263 Q1038,1262 1021,1265 Q1004,1268 977,1266 Q950,1264 938,1266 Q926,1267 917,1270 Q908,1272 898,1272 Q888,1273 877,1272 Q866,1271 852,1267 Q839,1263 814,1270 Q790,1276 771,1269 Q752,1262 734,1265 Q716,1268 689,1266 Q662,1264 653,1266 Q644,1268 638,1271 Q632,1274 624,1274 Q616,1274 610,1271 Q604,1268 599,1264 Q594,1259 588,1258 Q582,1256 554,1240 Q527,1224 520,1215 Q513,1206 505,1201 Q497,1196 492,1182 Q487,1169 482,1162 Q478,1156 474,1140 Q470,1124 466,1115 Q463,1106 464,1088 Q464,1069 467,1062 Q470,1056 474,1040 Q477,1024 482,1017 Q487,1010 491,998 Q495,986 504,980 Q514,973 520,965 Q526,957 540,948 Q554,940 562,936 Q570,933 576,928 Q581,924 587,922 Q593,921 602,914 Q611,908 618,906 Q625,905 634,908 Q644,911 657,912 Q670,913 680,916 Q690,918 706,916 Q722,913 736,914 Q750,914 773,912 Q796,911 808,913 Q819,915 834,912 Q849,908 860,908 Q871,907 880,908 Q890,908 902,912 Q915,916 926,914 Q938,912 948,912 Q958,913 968,916 Q979,918 994,916 Q1010,913 1024,914 Q1038,914 1061,912 Q1084,911 1096,913 Q1107,915 1122,912 Q1137,908 1148,908 Q1159,907 1168,908 Q1178,908 1190,912 Q1203,916 1213,915 Q1223,914 1230,914 Q1238,915 1244,912 L1249,909 Z"/>
+<path id="track-edge-outer-west" data-layer="decorations" class="rm-s-detail" d="M1249,887 L1244,886 Q1238,886 1230,887 Q1223,888 1215,886 Q1207,883 1185,886 Q1163,888 1154,888 Q1145,888 1140,886 Q1134,885 1112,886 Q1090,888 1068,886 Q1046,885 1040,886 Q1035,887 1024,888 Q1012,888 998,892 Q984,897 966,890 Q947,883 920,884 Q893,885 884,886 Q875,888 866,888 Q857,888 852,886 Q846,885 823,886 Q800,888 780,886 Q760,884 754,886 Q747,887 736,888 Q724,888 710,892 Q696,897 678,890 Q661,883 646,884 Q630,885 626,887 Q621,889 611,889 Q601,889 582,896 Q563,904 556,904 Q550,905 540,911 Q531,917 526,923 Q521,929 512,938 Q502,946 491,952 Q480,958 472,970 Q464,981 460,996 Q456,1012 450,1021 Q443,1030 438,1049 Q433,1068 434,1097 Q435,1126 439,1138 Q443,1149 450,1158 Q456,1168 460,1184 Q464,1199 468,1207 Q473,1215 477,1219 Q481,1223 492,1228 Q502,1234 518,1250 Q535,1266 543,1270 Q551,1275 558,1276 Q564,1276 582,1284 Q601,1291 612,1291 Q622,1291 628,1293 Q634,1295 660,1293 L687,1291"/>
+<path id="track-edge-outer-east" data-layer="decorations" class="rm-s-detail" d="M708,1292 L714,1294 Q721,1295 731,1294 Q741,1292 751,1292 Q761,1292 774,1294 Q787,1297 803,1294 Q819,1292 830,1294 Q841,1297 860,1294 Q880,1292 890,1292 Q901,1292 908,1294 Q914,1295 921,1294 Q928,1293 952,1292 Q976,1292 982,1291 Q989,1290 999,1292 Q1009,1295 1028,1294 Q1048,1292 1064,1294 Q1081,1297 1089,1295 Q1097,1293 1128,1290 Q1159,1286 1170,1287 Q1181,1288 1194,1292 Q1208,1296 1242,1293 Q1277,1290 1287,1292 Q1297,1295 1307,1294 Q1317,1292 1327,1292 Q1337,1292 1349,1294 Q1361,1297 1378,1294 Q1395,1292 1404,1294 Q1413,1295 1419,1293 Q1425,1291 1435,1291 Q1445,1291 1464,1284 Q1483,1276 1492,1274 Q1500,1273 1508,1268 Q1516,1263 1531,1248 Q1546,1233 1557,1227 Q1568,1221 1576,1210 Q1583,1199 1587,1184 Q1591,1169 1598,1159 Q1604,1149 1608,1136 Q1613,1122 1614,1096 Q1614,1070 1612,1058 Q1610,1047 1606,1036 Q1602,1026 1596,1019 Q1591,1012 1586,994 Q1581,976 1569,970 L1557,964"/>
+<path id="track-edge-inner-west" data-layer="decorations" class="rm-s-detail" d="M1249,909 L1244,912 Q1238,915 1230,914 Q1223,914 1213,915 Q1203,916 1190,912 Q1178,908 1168,908 Q1159,907 1148,908 Q1137,908 1122,912 Q1107,915 1096,913 Q1084,911 1061,912 Q1038,914 1024,914 Q1010,913 994,916 Q979,918 968,916 Q958,913 948,912 Q938,912 926,914 Q915,916 902,912 Q890,908 880,908 Q871,907 860,908 Q849,908 834,912 Q819,915 808,913 Q796,911 773,912 Q750,914 736,914 Q722,913 706,916 Q690,918 680,916 Q670,913 657,912 Q644,911 634,908 Q625,905 618,906 Q611,908 602,914 Q593,921 587,922 Q581,924 576,928 Q570,933 562,936 Q554,940 540,948 Q526,957 520,965 Q514,973 504,980 Q495,986 491,998 Q487,1010 482,1017 Q477,1024 474,1040 Q470,1056 467,1062 Q464,1069 464,1088 Q463,1106 466,1115 Q470,1124 474,1140 Q478,1156 482,1162 Q487,1169 492,1182 Q497,1196 505,1201 Q513,1206 520,1215 Q527,1224 554,1240 Q582,1256 588,1258 Q594,1259 599,1264 Q604,1268 610,1271 Q616,1274 624,1274 Q632,1274 638,1271 Q644,1268 653,1266 Q662,1264 674,1265 L687,1266"/>
+<path id="track-edge-inner-east" data-layer="decorations" class="rm-s-detail" d="M708,1267 L712,1268 Q716,1268 734,1265 Q752,1262 771,1269 Q790,1276 814,1270 Q839,1263 852,1267 Q866,1271 877,1272 Q888,1273 898,1272 Q908,1272 917,1270 Q926,1267 938,1266 Q950,1264 977,1266 Q1004,1268 1021,1265 Q1038,1262 1044,1263 Q1051,1264 1064,1270 Q1078,1276 1094,1272 Q1109,1267 1122,1266 Q1134,1264 1140,1266 Q1146,1267 1156,1267 Q1167,1267 1174,1266 Q1181,1264 1192,1264 Q1202,1263 1212,1264 Q1223,1266 1234,1265 Q1245,1264 1268,1266 Q1292,1268 1312,1265 Q1331,1262 1348,1269 Q1364,1276 1368,1276 Q1373,1276 1386,1272 Q1398,1267 1407,1270 Q1416,1274 1424,1274 Q1433,1273 1443,1266 Q1453,1259 1459,1258 Q1465,1256 1493,1240 Q1521,1223 1528,1214 Q1534,1206 1542,1201 Q1550,1196 1555,1183 Q1560,1170 1565,1163 Q1570,1156 1574,1140 Q1577,1124 1580,1115 Q1584,1106 1584,1090 Q1584,1075 1580,1066 Q1577,1056 1574,1040 Q1570,1024 1565,1017 Q1560,1010 1558,1003 Q1557,996 1553,990 Q1549,985 1546,980 L1543,976"/>
+<path id="finish-line" data-layer="decorations" class="rm-s-detail" d="M880,1272 L880,1292"/>
+<path id="rock-n1" data-layer="decorations" class="rm-f-rock rm-s-decoration" d="M962,806 L970,802 L976,808 L975,818 L968,828 L963,840 L955,842 L950,834 L953,822 L960,816 Z"/>
+<path id="rock-n1-peak" data-layer="decorations" class="rm-s-detail" d="M955,831 L957,824 L961,829 L959,836 Z"/>
+<path id="rock-n2" data-layer="decorations" class="rm-f-rock rm-s-decoration" d="M995,834 L1003,832 L1006,842 L1005,854 L996,862 L984,864 L981,856 L990,850 L996,842 Z"/>
+<path id="rock-n3" data-layer="decorations" class="rm-f-rock rm-s-decoration" d="M1044,848 L1054,838 L1068,836 L1072,842 L1064,848 L1054,852 L1048,864 L1042,871 L1034,870 L1030,860 L1036,852 Z"/>
+<path id="rock-s1" data-layer="decorations" class="rm-f-rock rm-s-decoration" d="M812,930 L822,930 L824,938 L824,946 L814,954 L804,964 L788,965 L784,959 L788,951 L800,946 L805,938 Z"/>
+<path id="rock-s2" data-layer="decorations" class="rm-f-rock rm-s-decoration" d="M856,942 L868,936 L875,940 L874,947 L864,954 L858,969 L852,965 L852,950 Z"/>
+<path id="rock-s2-peak" data-layer="decorations" class="rm-s-detail" d="M856,950 L859,945 L864,948 L861,953 Z"/>
+<path id="rock-s3" data-layer="decorations" class="rm-f-rock rm-s-decoration" d="M896,960 L906,960 L906,982 L894,990 L887,999 L879,994 L884,980 L894,974 Z"/>
+<path id="rock-s3-peak" data-layer="decorations" class="rm-s-detail" d="M897,970 L899,964 L903,968 L901,974 Z"/>
+<path id="rock-w" data-layer="decorations" class="rm-f-rock rm-s-decoration" d="M542,1286 L549,1291 L558,1306 L556,1311 L566,1320 L575,1328 L570,1333 L554,1328 L545,1320 L543,1314 L531,1299 Z"/>
+<path id="rock-w-peak" data-layer="decorations" class="rm-s-detail" d="M540,1303 L543,1297 L548,1301 L545,1307 Z"/>
+<path id="rock-e1" data-layer="decorations" class="rm-f-rock rm-s-decoration" d="M1172,1216 L1190,1216 L1196,1228 L1207,1234 L1206,1250 L1188,1248 L1187,1243 L1192,1238 L1186,1230 L1170,1224 Z"/>
+<path id="rock-e1-peak" data-layer="decorations" class="rm-s-detail" d="M1176,1223 L1180,1219 L1186,1221 L1182,1225 Z"/>
+<path id="rock-e2" data-layer="decorations" class="rm-f-rock rm-s-decoration" d="M1322,1309 L1331,1309 L1339,1319 L1352,1332 L1360,1336 L1358,1342 L1340,1344 L1330,1333 L1320,1325 Z"/>
+<path id="rock-e2-peak" data-layer="decorations" class="rm-s-detail" d="M1341,1338 L1345,1334 L1351,1336 L1347,1340 Z"/>
+<use id="boulder-1" data-layer="decorations" href="#rm-rock" x="885" y="849" width="28" height="20"/>
+<use id="boulder-2" data-layer="decorations" href="#rm-rock" x="926.98" y="846.26" width="26.04" height="18.6" transform="translate(1880 0) scale(-1 1)"/>
+<use id="boulder-3" data-layer="decorations" href="#rm-rock" x="963" y="776" width="28" height="20" transform="translate(1954 0) scale(-1 1)"/>
+<use id="boulder-4" data-layer="decorations" href="#rm-rock" x="876.3" y="930.1" width="29.4" height="21"/>
+<use id="boulder-5" data-layer="decorations" href="#rm-rock" x="948.98" y="944.26" width="26.04" height="18.6"/>
+<use id="boulder-6" data-layer="decorations" href="#rm-rock" x="856" y="999" width="28" height="20" transform="translate(1740 0) scale(-1 1)"/>
+<path id="hall" data-layer="landmarks" class="rm-f-building rm-s-building" d="M748,1184 L1012,1184 L1012,1232 L748,1232 Z"/>
+<path id="hall-wing-west" data-layer="landmarks" class="rm-f-building rm-s-building" d="M821,1184 L843,1184 L843,1232 L821,1232 Z"/>
+<circle id="hall-tower-north-west" data-layer="landmarks" class="rm-f-building rm-s-building" cx="832" cy="1185" r="11"/>
+<path id="hall-tower-south-west" data-layer="landmarks" class="rm-f-building rm-s-building" d="M821,1232 L821,1235 L826,1242 L838,1242 L843,1235 L843,1232 A11,11 0 0 0 821,1232 Z"/>
+<path id="hall-wing-east" data-layer="landmarks" class="rm-f-building rm-s-building" d="M917,1184 L939,1184 L939,1232 L917,1232 Z"/>
+<circle id="hall-tower-north-east" data-layer="landmarks" class="rm-f-building rm-s-building" cx="928" cy="1185" r="11"/>
+<path id="hall-tower-south-east" data-layer="landmarks" class="rm-f-building rm-s-building" d="M917,1232 L917,1235 L922,1242 L934,1242 L939,1235 L939,1232 A11,11 0 0 0 917,1232 Z"/>
+<path id="hall-end-west" data-layer="landmarks" class="rm-f-building rm-s-building" d="M736,1184 L748,1184 L748,1242 L736,1242 Z"/>
+<path id="hall-end-east" data-layer="landmarks" class="rm-f-building rm-s-building" d="M1012,1184 L1024,1184 L1024,1242 L1012,1242 Z"/>
+<circle id="tower-north" data-layer="landmarks" class="rm-f-building rm-s-building" cx="719" cy="1020" r="12"/>
+<circle id="tower-south" data-layer="landmarks" class="rm-f-building rm-s-building" cx="690" cy="1164" r="12"/>
+<circle id="tower-west" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="583" cy="1143" r="12"/>
+<circle id="tower-east" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="1319" cy="1166" r="12"/>
+</g>
+<g id="tunnel" data-name="Tunnel">
+</g>
+<g id="bridge" data-name="Bridge">
+<path id="bridge-gold" data-layer="landmarks" class="rm-f-building rm-s-building" d="M687,1219 L708,1219 L708,1338 L687,1338 Z"/>
+<path id="bridge-rails" data-layer="landmarks" class="rm-s-detail" d="M693,1238 L693,1322 M702,1238 L702,1322"/>
+<path id="bridge-ends" data-layer="landmarks" class="rm-s-building" d="M687,1238 L708,1238 M687,1322 L708,1322"/>
+</g>
+<g id="grandstand" data-name="Grandstand">
+<path id="box-1-stairs" data-layer="stairs" class="rm-s-stair" d="M742,1353 L755,1353 M776,1353 L789,1353 M742,1357 L755,1357 M776,1357 L789,1357 M742,1361 L755,1361 M776,1361 L789,1361 M742,1372 L755,1372 M776,1372 L789,1372 M742,1376 L755,1376 M776,1376 L789,1376 M742,1380 L755,1380 M776,1380 L789,1380"/>
+<path id="box-2-stairs" data-layer="stairs" class="rm-s-stair" d="M800,1353 L813,1353 M834,1353 L847,1353 M800,1357 L813,1357 M834,1357 L847,1357 M800,1361 L813,1361 M834,1361 L847,1361 M800,1372 L813,1372 M834,1372 L847,1372 M800,1376 L813,1376 M834,1376 L847,1376 M800,1380 L813,1380 M834,1380 L847,1380"/>
+<path id="box-3-stairs" data-layer="stairs" class="rm-s-stair" d="M857,1353 L870,1353 M891,1353 L904,1353 M857,1357 L870,1357 M891,1357 L904,1357 M857,1361 L870,1361 M891,1361 L904,1361 M857,1372 L870,1372 M891,1372 L904,1372 M857,1376 L870,1376 M891,1376 L904,1376 M857,1380 L870,1380 M891,1380 L904,1380"/>
+<path id="box-4-stairs" data-layer="stairs" class="rm-s-stair" d="M915,1353 L928,1353 M949,1353 L962,1353 M915,1357 L928,1357 M949,1357 L962,1357 M915,1361 L928,1361 M949,1361 L962,1361 M915,1372 L928,1372 M949,1372 L962,1372 M915,1376 L928,1376 M949,1376 L962,1376 M915,1380 L928,1380 M949,1380 L962,1380"/>
+<path id="box-5-stairs" data-layer="stairs" class="rm-s-stair" d="M972,1353 L985,1353 M1006,1353 L1019,1353 M972,1357 L985,1357 M1006,1357 L1019,1357 M972,1361 L985,1361 M1006,1361 L1019,1361 M972,1372 L985,1372 M1006,1372 L1019,1372 M972,1376 L985,1376 M1006,1376 L1019,1376 M972,1380 L985,1380 M1006,1380 L1019,1380"/>
+</g>
+<g id="lake" data-name="Lake">
+<path id="lake-water" data-layer="water" class="rm-f-water" d="M482,595 L486,610 L508,625 L515,638 L535,645 L548,645 L563,628 L572,627 L587,634 L599,651 L602,662 L608,672 L600,760 L612,790 L602,826 L563,840 L528,844 L503,855 L480,874 L473,886 L443,907 L434,904 L436,879 L422,865 L400,859 L379,873 L366,870 L355,879 L346,880 L335,888 L316,914 L306,941 L315,951 L330,961 L330,1110 L250,1110 L200,1060 L206,1001 L202,975 L209,946 L201,925 L182,912 L180,871 L171,851 L153,836 L133,838 L121,856 L104,858 L87,846 L81,833 L85,791 L78,772 L67,752 L60,743 L0,743 L0,0 L455,0 L455,440 L470,560 Z"/>
+<path id="island-peak" data-layer="decorations" class="rm-s-detail" d="M408,628 C408,622 418,622 418,628 C418,634 408,634 408,628 Z"/>
+</g>
+</svg>

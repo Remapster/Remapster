@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "31ab4dc47a21ef95705f5d040e0042fd182f1ee1",
+    "features.geojson": "6f6186356b550f15e683bcb07b338c885959f862",
+    "frame.json": "3857b1fb17fa87990f708099603dd0812092b621",
+    "trim.json": "86633b7f4834a1d219f0c512466b8f690c7ac3f1",
+    "walkable.geojson": "ae3ec58ba2e7b2f6714a24c748c22c7865e27dc5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "deck-railing",
+   "text": "The plank deck is laid floor. Its straight west line is a railing over a deep drop into the big cavern: no wall of rock and no way through.",
+   "applies_to": {
+    "box": [
+     912,
+     994,
+     924,
+     1118
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cavern-lines",
+   "text": "The two free lines going west from the ends of the deck are the rock walls of the cavern, as the game map draws them. They end in the open on purpose. No floor is drawn between them: this map's data has none there.",
+   "applies_to": {
+    "box": [
+     884,
+     988,
+     920,
+     1122
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "deck-mouths",
+   "text": "The tunnels meet the deck through timber doorways about 6 yalms wide. The game map and the traced lines draw these mouths as slanting funnels; the drawing follows the true shape.",
+   "applies_to": {
+    "box": [
+     924,
+     992,
+     948,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-past",
+   "text": "All eight ways past the passages are marked data-covered=\"no\". They are tunnels like the rest of the mine; compose had dashed three of them only, because rooms or tunnels of other maps lie over or beside them.",
+   "applies_to": {
+    "box": [
+     856,
+     856,
+     1256,
+     1448
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-in-tunnel",
+   "text": "The rock door _2lk stands inside the tunnel. The way goes on past it, so no line is drawn.",
+   "applies_to": {
+    "box": [
+     950,
+     1174,
+     970,
+     1194
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "31ab4dc47a21ef95705f5d040e0042fd182f1ee1",
+    "features.geojson": "6f6186356b550f15e683bcb07b338c885959f862",
+    "frame.json": "3857b1fb17fa87990f708099603dd0812092b621",
+    "trim.json": "86633b7f4834a1d219f0c512466b8f690c7ac3f1",
+    "walkable.geojson": "ae3ec58ba2e7b2f6714a24c748c22c7865e27dc5"
+   },
+   "outputs": {
+    "drawing.svg": "80f840a20a499851453f662740f4e09b7d72eeb0"
+   }
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "the whole cave: its tunnels and chambers, all on one storey",
+   "target": [{"source": "main"}],
+   "ops": [
+    {"op": "cut", "above": 1.5, "why": "the rock ceiling, and the walls that lean in over the edges of the tunnels (3 leaves strips of floor hidden along most walls)"},
+    {"op": "notfloor", "box": [303.2, 255.9, 305.3, 257.7], "h": [3.55, 10.85], "why": "ledge and top of the rock column in the eastern chamber, 4 and 10 yalms up: nobody can reach them"},
+    {"op": "notfloor", "box": [313.5, 246.5, 316.0, 249.4], "h": [6.8, 8.3], "why": "top of the rock pillar that stands in the eastern chasm: nobody can reach it"},
+    {"op": "notfloor", "box": [225.5, 273.2, 226.7, 274.7], "h": [-8.4, -7.2], "why": "top of the rock pillar that stands in the western chasm: nobody can reach it"}
+   ]}]}

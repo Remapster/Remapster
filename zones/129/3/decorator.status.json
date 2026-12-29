@@ -1,0 +1,110 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "314be0d3e6ff8b46423359b9a9e950ab701f7460",
+    "edges.geojson": "b46d085e3673c5a5898fd3a16bfab6682609c651",
+    "features.geojson": "513159c339e2b81a596bd3717440d9d8e969a608",
+    "frame.json": "2a83f44bf1a04af7462c61e0f3de2a9a9f00ef68",
+    "trim.json": "e6574827acc814aa6f328d1570e3a23b1a71637c",
+    "walkable.geojson": "88b536e9f0422201b21cc15aceb991355f5bb669"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-named",
+   "text": "The game map prints no name, landmark or water on this map, and there are no exits to other zones, so labels.json has no labels. The four passages to other maps of the zone have no label (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-lips-arrows",
+   "text": "Two one-way arrows from the hall down into the tunnels to the east, at 65 % of their size (L-06), as the tunnels are only about 18 px wide. Seen in 3D from the tunnels, both lips are overhanging rock faces. The southern arrow is mirrored so that its bow follows the tunnel. The game map shows both places as open floor.",
+   "applies_to": {
+    "box": [
+     1100,
+     1040,
+     1180,
+     1132
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs-on-ramp",
+   "text": "The lines across the hall's ramp in the texture look like steps from above. In 3D they are a small steep rock face with plants before it, and the ramp runs up on both sides of it. No stairs are drawn there.",
+   "applies_to": {
+    "box": [
+     1074,
+     1080,
+     1088,
+     1097
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shells-left-out",
+   "text": "The big shells on the hall floor are left out: the game map does not draw them, and people do not need them to find their way.",
+   "applies_to": {
+    "box": [
+     908,
+     1048,
+     1072,
+     1176
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "314be0d3e6ff8b46423359b9a9e950ab701f7460",
+    "edges.geojson": "b46d085e3673c5a5898fd3a16bfab6682609c651",
+    "features.geojson": "513159c339e2b81a596bd3717440d9d8e969a608",
+    "frame.json": "2a83f44bf1a04af7462c61e0f3de2a9a9f00ef68",
+    "trim.json": "e6574827acc814aa6f328d1570e3a23b1a71637c",
+    "walkable.geojson": "88b536e9f0422201b21cc15aceb991355f5bb669"
+   },
+   "outputs": {
+    "decor.svg": "064e3bc092c8ecbee9c1a9c0e36078c463dd1dbb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

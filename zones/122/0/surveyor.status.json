@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (undercrofts 1.000, grounds 0.984, galleries 0.992, top 0.999; all floor 0.989); marked not floor, in none of these shares: 6644.5 m.u.² of reached floor: grounds.ops[3] 6644.5 (the top of the rock wall in the north-west, 6 yalms and more over the terraces with a sheer side all along; the game map draws only the line of its foot); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "walkable.geojson": "6e3d60040042acc42f038de957a5c8371e591593"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-storeys",
+   "text": "The four sunken halls (rooms 522 and 523) have storeys that lie over each other at the rim. undercrofts: the side chambers at about -4, level with the hall floor. galleries: the walk round the hall at about +4 and the alcoves behind it. top: the terraces at about +12 over the alcoves. grounds shows the hall floor and the open ground outside. Take each storey from its own trim. The west halls are at the box given; the east ones mirror them.",
+   "applies_to": {
+    "box": [
+     14,
+     125,
+     186,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-way-out",
+   "text": "The way from the two west halls to the ruins inside them, by the round junction and door _3e1, runs at +4 to +5 under the terraces. Read it from galleries: grounds hides its two ends at the halls.",
+   "applies_to": {
+    "box": [
+     74,
+     204,
+     118,
+     248
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-way-out",
+   "text": "The same way on the east side, with door _3e0: read it from galleries.",
+   "applies_to": {
+    "box": [
+     394,
+     204,
+     438,
+     248
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-masks",
+   "text": "Two flat meshes called mask, at door _3e0 and door _3e1, are dropped in grounds and galleries. They lay over the way's floor. The doors themselves are real.",
+   "applies_to": {
+    "box": [
+     100,
+     230,
+     118,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-top",
+   "text": "The top of the rock wall in the north-west is marked as not floor, though the data counts it as reached. It stands 6 yalms and more over the terraces and no way up was found. The game map draws only one uneven line there. In the top trim the wall lines follow the foot of the rock.",
+   "applies_to": {
+    "box": [
+     0,
+     110,
+     135,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees",
+   "text": "The trees north and south of the map are cut or dropped. The rings left in the pictures are cut trunks, not part of the map. The list of floor no picture shows names patches in the tree crowns south of the map: they are no floor.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rocks-and-spire",
+   "text": "The trims cut the upper part of the rock wall round the north and of the building at the way to the Hall of the Gods, which the game map draws with its spires. Both stand over the floor or hide its edge.",
+   "applies_to": {
+    "box": [
+     0,
+     57,
+     512,
+     262
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-frames",
+   "text": "Small patches of about 4 m.u.2 at 0.8 to 1.7 and 8.8 to 9.7 yalms by the chamber doors are the tops of door frames in the wall, not ways. Some stay hidden in galleries; they need no floor of their own.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "walkable.geojson": "6e3d60040042acc42f038de957a5c8371e591593"
+   },
+   "outputs": {
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961"
+   }
+  }
+ ]
+}

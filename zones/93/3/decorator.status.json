@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d4e3d4a52b620dc8cc4e006bb07d2153907d58c3",
+    "edges.geojson": "698bcdac13d5d48ced0dd6c3b1cdf6a1df543a48",
+    "features.geojson": "00c5ef72ea4c83cadcfbb83f7b23f947d540f72b",
+    "frame.json": "78623d3c235c7b2cb5491e6f46874268b15b3515",
+    "trim.json": "e13734ffa4c1701bfacb3c6f5f37e356e9b813a8",
+    "walkable.geojson": "44f8d12d82ecf442c77d94eafa43ee1e79dc706a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names-on-game-map",
+   "text": "The game map prints no name on this map but its title, and the brief has no exit to another zone, so labels.json is empty on purpose. The passages lead to other maps of the zone and get no label (E-04).",
+   "applies_to": {
+    "box": [
+     864,
+     912,
+     1148,
+     1256
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-west-lines",
+   "text": "The four flights between the top platform and the cavern floor have tread lines 4 px apart. The game map does not draw them; the texture and the height map show them. The tunnels climb too, but have no treads in the texture, so they are ramps and stay plain floor.",
+   "applies_to": {
+    "box": [
+     1010,
+     1038,
+     1041,
+     1067
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "damp-hollows",
+   "text": "At two tunnel junctions the texture has a darker patch in a shallow hollow. The game map draws nothing there and the brief lists no water, so nothing is drawn. The second one lies at about (1041, 1182).",
+   "applies_to": {
+    "box": [
+     921,
+     962,
+     945,
+     992
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d4e3d4a52b620dc8cc4e006bb07d2153907d58c3",
+    "edges.geojson": "698bcdac13d5d48ced0dd6c3b1cdf6a1df543a48",
+    "features.geojson": "00c5ef72ea4c83cadcfbb83f7b23f947d540f72b",
+    "frame.json": "78623d3c235c7b2cb5491e6f46874268b15b3515",
+    "trim.json": "e13734ffa4c1701bfacb3c6f5f37e356e9b813a8",
+    "walkable.geojson": "44f8d12d82ecf442c77d94eafa43ee1e79dc706a"
+   },
+   "outputs": {
+    "decor.svg": "29f2ac60628f0160573e1db83398a8e26522dfb1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

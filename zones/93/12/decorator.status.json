@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "55936691ae1c9e2c8d623b0a66fd38683a418ed0",
+    "edges.geojson": "4d420fbc2c194ee6dd4f7cc9c356bd311ce72b6e",
+    "features.geojson": "58146e35252ddc31773150de5236747804539a88",
+    "frame.json": "0ff905645cefdc6165799f0779223b3d9a702e74",
+    "trim.json": "6ec0654d0ae4367f18f5e5ffb061fabed8af3e63",
+    "walkable.geojson": "05b8ff75cb1fdddbe70593a1f04428e36aa90d6b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9690e2861f8213299fbaf0ca287337458e408960",
+    "edges.geojson": "4d420fbc2c194ee6dd4f7cc9c356bd311ce72b6e",
+    "features.geojson": "58146e35252ddc31773150de5236747804539a88",
+    "frame.json": "0ff905645cefdc6165799f0779223b3d9a702e74",
+    "trim.json": "6ec0654d0ae4367f18f5e5ffb061fabed8af3e63",
+    "walkable.geojson": "05b8ff75cb1fdddbe70593a1f04428e36aa90d6b"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-no-labels",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map draws only floor and walls here and prints no name but the zone's title; the brief lists no exits, no water and no rooms. Style guide T-06: nothing is invented round an arena. The four passages have no label (E-04).",
+   "applies_to": {
+    "box": [
+     760,
+     772,
+     1184,
+     1132
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-patch-no-water",
+   "text": "The dark patch at the junction of the south-west tunnels is a dark ground texture in a shallow hollow. The data has no water there and the game map draws none, so no pond is drawn.",
+   "applies_to": {
+    "box": [
+     847,
+     1057,
+     871,
+     1085
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-objects-left-out",
+   "text": "The two sheds, the wooden tower and the loose boulders in the hall are left out: the game map draws none of them. The climb in the north tunnel shows no treads in the texture, so it is a slope without stair lines.",
+   "applies_to": {
+    "box": [
+     932,
+     896,
+     1044,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-no-arrow",
+   "text": "The terrace in the south of the hall has no one-way arrow, on purpose: its ledge runs from wall to wall and people cannot get up there, so nobody comes down over it either.",
+   "applies_to": {
+    "box": [
+     980,
+     1048,
+     1016,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "55936691ae1c9e2c8d623b0a66fd38683a418ed0",
+    "edges.geojson": "4d420fbc2c194ee6dd4f7cc9c356bd311ce72b6e",
+    "features.geojson": "58146e35252ddc31773150de5236747804539a88",
+    "frame.json": "0ff905645cefdc6165799f0779223b3d9a702e74",
+    "trim.json": "6ec0654d0ae4367f18f5e5ffb061fabed8af3e63",
+    "walkable.geojson": "05b8ff75cb1fdddbe70593a1f04428e36aa90d6b"
+   },
+   "outputs": {
+    "decor.svg": "2a7f7c7376fc2f13506a5b2eb42cbf6fdbe3ccef",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

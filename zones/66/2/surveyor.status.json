@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (caves 0.990; all floor 0.990); marked not floor, in none of these shares: 102 m.u.² of reached floor: caves.ops[0] 56.9 (planted ledges and hilltops of the cavern's rim, some 7 yalms sheer above the walkway (-3.5): nobody can reach them); caves.ops[1] 27.9 (the same rim, its south-east part); caves.ops[2] 6.9 (tops of the wooden door frames and of the rings where two tunnel pieces meet, up under the ceiling); caves.ops[3] 10.3 (the three jar-shaped cages and the clay stove: objects standing on the floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ca5b897a5448bbd5ac468e6d7f5ad36ae1339081",
+    "frame.json": "8573c4ff9e0a0cd56a2777e4c5b90209577b9f70",
+    "walkable.geojson": "9325ac0cc6cce2618bf16016aafefa890723c6df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, caves, shows the whole map: nothing walkable lies over another walkway except the ten footbridges. All ground is natural (moss and earth); walls are rock.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cavern-heights",
+   "text": "The west cavern has steps of height: the low ground at about -12, corner terraces at about -7.5, and a raised walkway round the rim at about -3.5 that meets the tunnels in the north-east and south-east corners. The walkway comes down to the low ground by two slopes, at map units (187, 250) and (201, 262); they need no ledge line across. Elsewhere its edge is a drop of 4 to 9 yalms, and the wall preview has only pieces of that ledge. The game map draws none of it.",
+   "applies_to": {
+    "box": [
+     177,
+     227,
+     222,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "footbridges",
+   "text": "Ten short log footbridges carry the raised walkway over gaps beside the corner terraces. People walk over them (-3.1) and the ground below is about 4 yalms lower. The data puts them in level 0, so they are missing from the upper pieces in the brief. Each is some 3 by 8 yalms (5 by 13 px), a narrow bridge in the sense of F-07. Boxes in map units: [187,230.2,190.3,231.4], [194.4,229.7,197.8,230.9], [181.7,234.2,182.9,237.6], [200.6,235,201.8,238.3], [209.7,246.2,213,247.4], [217.1,250.2,218.3,253.6], [216.6,257.7,217.8,261], [181.7,258.4,182.9,261.8], [187,264.6,190.3,265.8], [210.4,265.1,213.8,266.3]. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     181,
+     229,
+     219,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rim-ledges",
+   "text": "The trim removes planted ledges and hilltops of the cavern's rim (h 3 to 14), some 7 yalms sheer above the walkway and marked not floor. The wall is at the foot of the ledges, up to about 2 map units inside the outline of walkable.geojson and of the game map, which run round the ledges. P21 and P22 in the brief are this rim: no floor to draw.",
+   "applies_to": {
+    "box": [
+     177,
+     227,
+     222,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-bridges-in-the-brief",
+   "text": "P33 in the brief is the top of a clay stove on the floor, and the small level 1 piece at map units (312, 230) is part of a cage. Neither is upper floor.",
+   "applies_to": {
+    "box": [
+     259,
+     264,
+     263,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cages",
+   "text": "Three clay cages shaped like jars, each about 4 yalms wide with a barred door (_jun, _jul, _jum), stand in cells at map units (311.7, 229.9), (297.5, 297.2) and (331.5, 296.9). They are objects marked not floor; the cell floor runs on round them. Their tops are cut open in the picture and look like dark holes. The game map does not draw them. At 6 to 7 px I would not make rooms of them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pit",
+   "text": "The dark area in the cell at map units (312, 262) is a hole about 3 yalms deep with dark earth at the bottom, not water: `extract water` finds none and the 3D view shows none. The brief lists it as water with the flag unsure. Nobody can reach its floor. The game map draws it as a filled shape. The wall preview has only part of its edge, and lacks the rock wall north and west of it.",
+   "applies_to": {
+    "box": [
+     306,
+     258,
+     316,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-joints",
+   "text": "Small dark spots on both sides of the tunnels, every 16 map units, are the ends of rings that hide the joint of two tunnel pieces, no pillars. Real wooden door frames stand only at the doors _ju0 to _ju7 and _1u5; use the widths in the brief.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "The wall preview has gaps where the rock wall does go on: north of the cavern at map units (193, 229.5), along some cell and tunnel edges, and near (272, 266) to (292, 266). Follow the edge of the floor there. The floor is open only at the three passages: (216, 224), (288.5, 232) and (335.5, 232).",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The game map draws no roof, bridge or landmark that the trim removes. Only its outline of the west cavern is a little wider, as it includes the ledges out of reach (rim-ledges).",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ca5b897a5448bbd5ac468e6d7f5ad36ae1339081",
+    "frame.json": "8573c4ff9e0a0cd56a2777e4c5b90209577b9f70",
+    "walkable.geojson": "9325ac0cc6cce2618bf16016aafefa890723c6df"
+   },
+   "outputs": {
+    "trim.json": "a69f4dac879a560397febbf831c1e74e27426667"
+   }
+  }
+ ]
+}

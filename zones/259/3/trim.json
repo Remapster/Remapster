@@ -1,0 +1,40 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "waterway",
+   "why": "the one floor of the map, its walkways and halls, with the roofs over them away",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults, arches and roofs over the walkways"
+    },
+    {
+     "op": "cut",
+     "h": 10.8,
+     "why": "vault and arch pieces over the canal beside the crossings and the hall, where no floor is near and the first cut sits too high; the highest floor is 7.5"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "kiarch01",
+      "kiarch03",
+      "kiarch04"
+     ],
+     "h": [
+      10.8,
+      17
+     ],
+     "why": "tops of the roof timbers over the halls, doorways and walkways, 5 to 10 yalm over the floor, with no way up: roof ornament"
+    }
+   ]
+  }
+ ]
+}

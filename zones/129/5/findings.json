@@ -1,0 +1,104 @@
+{
+ "format": "remapster-findings/2",
+ "map": "129/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:52Z",
+   "reviewed": {
+    "decor.svg": "ca54feb17de0b0d6c2e6598927a6c7f3b5b36489",
+    "drawing.svg": "c18f0f306c7d49b9c2cfd2d96d5626ceeac9ddcc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "eca83f126c56662595a4757f2d8c0d9d6b6bec1f"
+   },
+   "coverage": {
+    "H-6": "the way to 129/1 runs on past the cut, open and fading, as wide as the tunnel",
+    "G-7": "both tunnel walls follow the floor's edge, tone goes down shade by shade with the slope",
+    "H-7": "chamber, north-east branch and tunnel match the texture; pit wall-2 is a real shaft about 4 yalms deep in the 3D view, with walkable floor on its south side",
+    "G-8": "tunnel through door _3ln open at full width, the 1.7 yalm bumps there are the door's frame; walls on the floor's edge",
+    "H-8": "chasm is sheer in 3D and its rim fits the game map; north ramp open, a slope between two flanks, so the loose ends of ledge-2 and ledge-tea9f8 that lint lists are where the drop runs out; both sunken ledges are true drops, closed as meant",
+    "G-9": "tunnel to 129/9 on the floor's edge, runs on open and fading",
+    "H-9": "west ramp open between ledge-t675a9 and ledge-1, a slope without steps in 3D; the arrow runs from the raised middle to the lower floor; the undrawn drops listed here are standing rocks and wall feet",
+    "I-8": "hall's east end and the way to 129/6 on the floor's edge; the shaft's east end closes as in the texture",
+    "I-9": "way to 129/9 runs on open and fading; the tip of the shaft matches the texture"
+   },
+   "summary": "The cave reads at once and its walls keep to the floor's edge and to the game map's composition. All four passages are open, both ramps to the raised middle are free, and the chasm and the small pit are drawn as pits. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:14Z",
+   "reviewed": {
+    "decor.svg": "68b9b30f835278078833241f6dffa9bba571588f",
+    "drawing.svg": "c18f0f306c7d49b9c2cfd2d96d5626ceeac9ddcc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "426ad94f85c75ab108d5cf8a52904431fa6bd92f"
+   },
+   "coverage": {
+    "G-8": "as before: tunnel on the floor's edge, open through door _3ln",
+    "H-8": "as before: north ramp open, its two loose ledge ends are where the drop runs out; chasm and sunken ledges unchanged",
+    "G-9": "as before: tunnel to 129/9 open and fading",
+    "H-9": "the arrow and its halo are gone, the ledge line below it is whole, the west ramp is open",
+    "I-8": "as before: hall's east end, way to 129/6 open and fading, shaft closed",
+    "I-9": "as before: way to 129/9 open and fading, tip of the shaft"
+   },
+   "summary": "The red arrow on the raised middle is gone and left no trace; ledges, ramps and floor are as before. The map now matches the zone's other terraces as the finding asks, and no new fault was found."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow is out. Two ramps lead back up to the raised middle, so the ledge is no one-way route, and the map now matches maps 7, 10 and 15.",
+     "changed": [
+      "oneway.raised-middle"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "oneway.raised-middle is out of the map, with no halo left; the ledge and both ramps show that people walk up and down"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9",
+   "box": [
+    1005,
+    1090,
+    1035,
+    1160
+   ],
+   "ids": [
+    "oneway.raised-middle"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The raised middle has a red arrow; the same terraces on maps 7, 10 and 15 have none",
+   "text": "The terrace has a ramp at its north end (1011,1040) and one at its west end (970,1097), and the floor goes round it, so people walk up and down. Maps 7, 10 and 15 (three terraces) are built alike, with ledges of the same height and ramps, and have no arrow. All other arrows of the zone stand where a drop across a tunnel lets people through one way only. Right: take this arrow out, so that a red arrow means the same on every map (Z-01, E-09).",
+   "status": "fixed"
+  }
+ ]
+}

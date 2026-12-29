@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "waterways",
+   "why": "the one storey of tunnels, chambers and the two halls",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults, ceilings and arches over the tunnels and halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      150,
+      175,
+      340,
+      335
+     ],
+     "h": [
+      9.5,
+      30
+     ],
+     "why": "tops of the timber beams, struts and arches (kiarch), wall caps and barrel racks (sizai03), under the ceilings; the walked floor lies at 1 to 6 yalm"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      254.2,
+      305.3,
+      259,
+      311.7
+     ],
+     "h": [
+      3,
+      9.5
+     ],
+     "why": "top of the timber stacked against the east wall of the south hall (sizai01)"
+    }
+   ]
+  }
+ ]
+}

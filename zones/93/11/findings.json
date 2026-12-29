@@ -1,0 +1,101 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/11",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:45Z",
+   "reviewed": {
+    "decor.svg": "dfe2cc4e375ec4d9c93b1b02f8702f4867310999",
+    "drawing.svg": "33dad6678b83fb7ca4584e6edce2c1ef9e21743c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8822ea6ffa2dfb6401c0e2b6684cc5b9ae72c7ed"
+   },
+   "coverage": {
+    "H-7": "Pool in the pond tone with its tongue, as on the game map; shore lines join the cavern wall. The narrow strip of floor west of the pool is in the walkable data. The flagged drop at (1053, 930) is a rock shelf 5 to 6 yalms up, cut off from the floor and not on the game map: rightly left out, as is the cleft to the north.",
+    "G-8": "West tunnel follows the data and is open to 93/10. Its bend to the south-west past the rock door is right: the 3D view of the zone shows the floor turning there.",
+    "H-8": "Cavern outline follows the rock and the three tunnel mouths are open. The flagged drop at (1004, 975) is a boulder 1.4 yalms high, clutter with no line. The rubble heap is a smooth mound inside unbroken walkable floor and not on the game map, so no line is fine.",
+    "I-8": "East tunnel and chamber match texture and game map; the chamber is closed all round.",
+    "H-9": "South tunnel follows the data, both walls unbroken, open to 93/14; the way past the edge runs straight south as in the 3D view and fades out."
+   },
+   "summary": "The map shows the cavern, its pool, the three tunnels and the east chamber as the game map composes them, in the true shape of the data. Every way is open, the lines join, and both passages run on and fade out. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:51Z",
+   "reviewed": {
+    "decor.svg": "dfe2cc4e375ec4d9c93b1b02f8702f4867310999",
+    "drawing.svg": "b5210a86979cf1a3ec8bbafee1c423534728b4b6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f95cf30a6b046d727f5932d0cb90cff648f3b91d"
+   },
+   "coverage": {
+    "H-7": "Pool, tongue and shore as before; only the hand-drawn wobble of the wall lines differs. The flagged drop at (1053, 930) is a shelf cut off from the floor, rightly left out.",
+    "G-8": "The way past the passage to 93/10 now has solid sides that fade out, with no seam and no hook at the open end.",
+    "H-8": "Cavern as before, three tunnel mouths open. The flagged drop at (1004, 975) is a boulder 1.4 yalms high, clutter with no line.",
+    "I-8": "East tunnel and chamber unchanged, the chamber closed all round.",
+    "H-9": "South tunnel as before; the way past the passage to 93/14 now has solid sides that fade out, open at the end."
+   },
+   "summary": "The cavern, its pool, the tunnels and the east chamber are unchanged and right. Both passages now have solid sides that fade out, as F001 asked. No new fault."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F016",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both ways past the passages have data-covered=\"no\": their sides are solid and fade out, as on 93/10 and 93/14. One end point of floor-2 moved by 6 px so that its side line does not hook round the open end.",
+     "changed": [
+      "floor-2",
+      "floor-3"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sides of floor-2 and floor-3 are solid, go on from the tunnel walls without a break and fade out; both ends stay open."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    900,
+    1022,
+    1066,
+    1188
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Both passages are dashed, on the other side solid",
+   "text": "A passage that simply runs on through the cave has solid sides that fade out on most maps of this zone. Here both are dashed, while 93/10 and 93/14 draw the same tunnels solid from their side. Right: data-covered=\"no\" on both (E-03, Z-01).",
+   "status": "fixed"
+  }
+ ]
+}

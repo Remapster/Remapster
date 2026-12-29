@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b74ecd3d96095489a51ccec170cfa4743bec05a5",
+    "edges.geojson": "8f131e8e555e47ed04b28dd22ba7f13a257e3ccc",
+    "features.geojson": "98da4e48b8e09522f1cb209e94c2eb4bf9ea9472",
+    "frame.json": "617081ba51cf59517cb3d26aeb835211692473ff",
+    "trim.json": "4a2be106f22310fd06f74a99d95e72444bfba62e",
+    "walkable.geojson": "ae2e11d27e09b1c8736d190c98b6dfbce12b8c2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b74ecd3d96095489a51ccec170cfa4743bec05a5",
+    "edges.geojson": "8f131e8e555e47ed04b28dd22ba7f13a257e3ccc",
+    "features.geojson": "98da4e48b8e09522f1cb209e94c2eb4bf9ea9472",
+    "frame.json": "617081ba51cf59517cb3d26aeb835211692473ff",
+    "trim.json": "4a2be106f22310fd06f74a99d95e72444bfba62e",
+    "walkable.geojson": "ae2e11d27e09b1c8736d190c98b6dfbce12b8c2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the zone's title, and the brief lists no exit, passage or named area (N-01, N-02). Great Hall, North Hall, West Hall and East Hall are only the cartographer's group names.",
+   "applies_to": {
+    "box": [
+     860,
+     764,
+     1190,
+     1062
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platforms-and-pillars",
+   "text": "The game map draws none of these. From the texture, heights and 3D view: two raised platforms with a blue disc (squares with a ring, landmarks; the north one with its four thick corner posts as dots) and ten thick pillars that people walk round (circles, decorations). Added because they help people find their way in plain square halls. People can walk onto the platforms; their paper fill follows L-01.",
+   "applies_to": {
+    "box": [
+     889,
+     789,
+     1159,
+     1017
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose as too small or level with the floor: the dark floor grilles (no pits), the pillars along the walls, the slim corner posts of the platform at (1024, 928), about 1.6 px wide, the four low rings on the floor round the north platform, and its short ramp, which is 3 px long. The brief lists no water, and the blue discs are platform tops, not pools.",
+   "applies_to": {
+    "box": [
+     860,
+     764,
+     1190,
+     1062
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b74ecd3d96095489a51ccec170cfa4743bec05a5",
+    "edges.geojson": "8f131e8e555e47ed04b28dd22ba7f13a257e3ccc",
+    "features.geojson": "98da4e48b8e09522f1cb209e94c2eb4bf9ea9472",
+    "frame.json": "617081ba51cf59517cb3d26aeb835211692473ff",
+    "trim.json": "4a2be106f22310fd06f74a99d95e72444bfba62e",
+    "walkable.geojson": "ae2e11d27e09b1c8736d190c98b6dfbce12b8c2d"
+   },
+   "outputs": {
+    "decor.svg": "6b860688a000240254eebd9583779f72cc322ae1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b74ecd3d96095489a51ccec170cfa4743bec05a5",
+    "edges.geojson": "8f131e8e555e47ed04b28dd22ba7f13a257e3ccc",
+    "features.geojson": "98da4e48b8e09522f1cb209e94c2eb4bf9ea9472",
+    "frame.json": "617081ba51cf59517cb3d26aeb835211692473ff",
+    "trim.json": "4a2be106f22310fd06f74a99d95e72444bfba62e",
+    "walkable.geojson": "ae2e11d27e09b1c8736d190c98b6dfbce12b8c2d"
+   },
+   "outputs": {
+    "decor.svg": "f6635a92de1fbaffc75f860a6aa3eb7850b1ddf3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

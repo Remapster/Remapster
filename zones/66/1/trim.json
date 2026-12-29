@@ -1,0 +1,123 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ground",
+   "why": "everything people walk on, seen from above: the arenas, their ledges with the footbridges and the platform, and the tunnels",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -4,
+      12.3
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      231.9,
+      272.4,
+      239.3,
+      279.8
+     ],
+     "h": [
+      -4,
+      4
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4,
+     "why": "tunnel ceilings and tree crowns over the floor"
+    },
+    {
+     "op": "cut",
+     "h": 12.3,
+     "why": "cliff terraces, hilltops, their trees and the door frames: all higher than the highest walkway, a tunnel at 11.1"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      170,
+      205,
+      330,
+      312
+     ],
+     "h": [
+      12.3,
+      32
+     ],
+     "why": "cliff terraces and hilltops round the arenas, a steep cliff of about 6 yalms over the ledges: too steep to walk up, although the data counts them as reached"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_tank_base"
+     ],
+     "why": "the top of a water tank standing in the cave at 277 249"
+    }
+   ]
+  },
+  {
+   "name": "under-bridges",
+   "why": "the same ground with the wooden platform and the footbridges taken away: the low ground that runs on under them",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -4,
+      12.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4,
+     "why": "tunnel ceilings and tree crowns over the floor"
+    },
+    {
+     "op": "cut",
+     "h": 12.3,
+     "why": "cliff terraces, hilltops and door frames, higher than any walkway"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ts_hasi00_base",
+      "_ts_hasi00_ha",
+      "_hasi3_kazari"
+     ],
+     "why": "the wooden platform at 236 276, with its ramp and posts: people walk under it"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "hasi2_coi1a",
+      "hasi2_coi1b"
+     ],
+     "why": "the footbridges between ledge and corner of the arenas: low ground runs on under them"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      231.9,
+      272.4,
+      239.3,
+      279.8
+     ],
+     "h": [
+      4,
+      8
+     ]
+    }
+   ]
+  }
+ ]
+}

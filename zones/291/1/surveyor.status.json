@@ -1,0 +1,239 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (island 0.995; all floor 0.995); marked not floor, in none of these shares: 1182.5 m.u.² of reached floor: island.ops[3] 1182.5 (the tops of the three dark domes (tama), up to 60 yalms over the ground: nobody can get there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "dark-domes",
+   "text": "Three dark domes, 31 map units wide, which the game map draws as dark blots: centres (map units) (185.9, 241.9), (204.6, 324.4), (187.8, 405.5), radius 15.5. The trim cuts each down to a thin ring near the ground, so the real floor beside it shows. Where they stand on open air part of the ring is missing: complete the circle. Their tops, up to 60 yalms over the ground, are marked as not floor. They are landmarks. Square ends of land inside the rings, and the wall lines along them, belong to terrain under the domes: do not draw them.",
+   "applies_to": {
+    "box": [
+     170,
+     226,
+     221,
+     422
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "path-into-south-dome",
+   "text": "The path crosses the bridge at (196, 387) and runs on south into the southern dome, to about y 407. The walkable floor of the data ends at y 391, before the dome.",
+   "applies_to": {
+    "box": [
+     188,
+     383,
+     204,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "square-floor-edge",
+   "text": "The walkable floor ends in straight steps, and so does the land. That is the edge of the data's tiles, not a wall: nothing stands there, so the wall lines have none. The game map shows bamboo wood along it.",
+   "applies_to": {
+    "box": [
+     144,
+     150,
+     378,
+     416
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bamboo",
+   "text": "All bamboo leaves and canopy are removed: they hid most of the floor. The game map draws this wood, as an area of small trees. Bamboo stands in rows along both sides of the path; the data counts the ground behind the rows as walkable, so they are no walls here.",
+   "applies_to": {
+    "box": [
+     144,
+     150,
+     378,
+     416
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "outer-hills",
+   "text": "The hills far round the island and in the middle of its bend are removed (meshes en_ya): nobody walks there and the cut left only slivers. The game map draws them as mountains: they are to be stencils.",
+   "applies_to": {
+    "box": [
+     107,
+     99,
+     420,
+     455
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "eventball",
+   "text": "A black ball in empty space at (452, 283), not on the game map, is removed.",
+   "applies_to": {
+    "box": [
+     436,
+     267,
+     468,
+     299
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shrine-cave",
+   "text": "The path ends at a stone gate, (348, 265.6), and a narrow cleft in the rock that closes with a carved stone door at about (348, 277). The cleft is open floor in the trim. The marker 'zone' lies beside it, but the data lists no exit there. The rock tops at (353, 267) and (354, 271) count as upper level pieces P20 and P16: they are boulders, not upper floor.",
+   "applies_to": {
+    "box": [
+     341,
+     262,
+     358,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ruin",
+   "text": "Low stone walls of a ruin with grass inside. The pieces P12 and P14 of level 1 are the tops of its walls and terraces, level with the ground on one side. They are no bridges and nothing runs under them, though the brief says they cross the floor.",
+   "applies_to": {
+    "box": [
+     231,
+     213,
+     248,
+     227
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bridges",
+   "text": "Four small bridges carry the path over the river: (172, 307), (212, 267), (316, 179), (196, 387). The river bed under them is hidden in the trim.",
+   "applies_to": {
+    "box": [
+     170,
+     177,
+     320,
+     391
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "river-doors",
+   "text": "The three doors of the brief (_830, _831, _832) lie in the river and its pool, not at any building. There is no room on this map.",
+   "applies_to": {
+    "box": [
+     168,
+     232,
+     320,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-shrine",
+   "text": "A small shrine stands at (183, 166.5) by the river. The trim shows it from above; the floor hidden there is only what lies under it.",
+   "applies_to": {
+    "box": [
+     180,
+     164,
+     186,
+     169
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   },
+   "outputs": {
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52"
+   }
+  }
+ ]
+}

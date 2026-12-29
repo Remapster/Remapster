@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3afd2a93d641de434a251c0c52e08f0862fb29e6",
+    "features.geojson": "a6d2faef10d7cfc521826df6c719b02c5e2da482",
+    "frame.json": "4059a613177c2e04dcfc8dc381565251a1591afd",
+    "trim.json": "f3dd9876c043408a41dfa01a34c78e98f5a93ff3",
+    "walkable.geojson": "862743285bd8c925eda01b5bc0d529e5010a7791"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The map has no exits, so all of its floor is one island for svgq.py reach. That is no mistake: the south end is closed on the game map too.",
+   "applies_to": {
+    "box": [
+     736,
+     864,
+     1184,
+     1378
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs",
+   "text": "14 straight corridors hold a real flight of stairs, each climbing 4 yalms. The treads are about 18 px long along the corridor and 12 px wide, with a sloping strip on each side, centred at: (832, 896) up to the east; (832, 1024) up to the west; (1088, 896) up to the east; (832, 1280) up to the west; (1088, 1152) up to the east; (1088, 1280) up to the west; (768, 960) up to the north; (1024, 960) up to the north; (1152, 960) up to the south; (768, 1216) up to the north; (896, 1216) up to the south; (1152, 1216) up to the south; (960, 1216) up to the north; (960, 1280) up to the north. I left plain floor there. The corner corridors and the other straight ones are flat.",
+   "applies_to": {
+    "box": [
+     736,
+     864,
+     1184,
+     1378
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Each hall and corridor is joined by a doorway of true width, about 4 yalms (6 to 7 px), where the game map draws the corridor open at its full width (rule in dungeon.html). The south corridor has three such doorways, at y 1184, 1248 and 1312, which the game map leaves out. The wall there is about 5 px thick in the data and is drawn as one line on the hall's side, so svgq.py doors says 'no line' at the five doors: they stand in the middle of their openings, four of them 3 px off the line.",
+   "applies_to": {
+    "box": [
+     736,
+     864,
+     1184,
+     1378
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "assault-seal",
+   "text": "The marker assault_seal at (964, 1387) lies outside the floor, past the closed south end at y 1374. The data has no floor there and the game map closes the corridor, so I drew none.",
+   "applies_to": {
+    "box": [
+     944,
+     1360,
+     976,
+     1392
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "columns-left-out",
+   "text": "The drops that svgq.py drops lists are column bases, door frames and trim along the walls, not ledges. The four small traced diamonds in the halls are left out: the floor is flat there.",
+   "applies_to": {
+    "box": [
+     736,
+     864,
+     1184,
+     1378
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3afd2a93d641de434a251c0c52e08f0862fb29e6",
+    "features.geojson": "a6d2faef10d7cfc521826df6c719b02c5e2da482",
+    "frame.json": "4059a613177c2e04dcfc8dc381565251a1591afd",
+    "trim.json": "f3dd9876c043408a41dfa01a34c78e98f5a93ff3",
+    "walkable.geojson": "862743285bd8c925eda01b5bc0d529e5010a7791"
+   },
+   "outputs": {
+    "drawing.svg": "60ef26e209394f5793157f0be429f452f248dd36"
+   }
+  }
+ ]
+}

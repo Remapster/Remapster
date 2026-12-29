@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "nest", "why": "the tunnels and chambers of the nest, all one floor",
+   "target": [{"source": "main"}],
+   "ops": [
+    {"op": "cut", "above": 2, "why": "the cave roof, the overhanging tunnel walls and what hangs from them"},
+    {"op": "drop", "names": ["mk_p_iwa1", "mk_p_iwa2"], "why": "loose boulders on the floor of the chambers; the game map draws none"},
+    {"op": "drop", "names": ["mk_p_has1", "mk_p_has2"], "why": "round pods hanging from the cave roof on strands, low over the floor; the game map draws none"},
+    {"op": "notfloor", "names": ["mk_p_iwa1", "mk_p_iwa2"], "why": "tops of the boulders, 2 to 7 yalms up, no way onto them"}
+   ]}]}

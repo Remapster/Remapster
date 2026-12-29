@@ -78,6 +78,10 @@ pub struct Hits {
     pub opens: Option<Chord>,
     /// The key that opens and closes the full map would do something that can be seen now. Otherwise it is the game's.
     pub toggles: bool,
+    /// The windows of the game that are drawn over ours now. What is under them cannot be clicked.
+    pub games: Vec<Rect>,
+    /// What of ours is drawn over those again: the window of a pin, and the menu or list that is open with it.
+    pub over_games: [Option<Area>; 2],
 }
 
 /// By hand, as a derived `clone_from` would not keep the memory.
@@ -89,14 +93,16 @@ impl Clone for Hits {
     }
 
     fn clone_from(&mut self, from: &Self) {
-        let Self { buttons, holds, choices, .. } = from;
+        let Self { buttons, holds, choices, games, .. } = from;
         self.buttons.clone_from(buttons);
         self.holds.clone_from(holds);
         self.choices.clone_from(choices);
+        self.games.clone_from(games);
         let Self { menu, menu_number, scrolls, ours, panel, closes, typing, full, opens, toggles, .. } = *from;
         (self.menu, self.menu_number, self.scrolls) = (menu, menu_number, scrolls);
         (self.ours, self.panel, self.closes) = (ours, panel, closes);
         (self.typing, self.full, self.opens, self.toggles) = (typing, full, opens, toggles);
+        self.over_games = from.over_games;
     }
 }
 
@@ -109,11 +115,21 @@ impl Hits {
         (self.menu, self.menu_number, self.scrolls) = (None, 0, false);
         (self.ours, self.panel, self.closes) = (None, None, false);
         (self.typing, self.full, self.toggles) = (false, Full::Hidden, false);
+        self.games.clear();
+        self.over_games = [None; 2];
+    }
+
+    /// Whether the player sees a window of the game here and not ours.
+    pub fn covered(&self, at: [f32; 2]) -> bool {
+        self.games.iter().any(|r| r.has(at)) && !self.over_games.iter().flatten().any(|a| a.has(at))
     }
 
     /// While the menu is open there is nothing but its choices. Of several results of a scan that lie over each other it is the
     /// nearest, whose name shows as well.
     fn button(&self, at: [f32; 2]) -> Option<Action> {
+        if self.covered(at) {
+            return None;
+        }
         let all = if self.menu.is_some() { &self.choices } else { &self.buttons };
         let under = || all.iter().rev().filter(|b| b.area.has(at));
         let found = |b: &&Button| matches!(b.does, Action::Track(_) | Action::Ring(_));
@@ -124,15 +140,15 @@ impl Hits {
     }
 
     fn hold(&self, at: [f32; 2]) -> Option<Hold> {
-        self.holds.iter().rev().find(|(_, area)| area.has(at)).map(|(hold, _)| *hold)
+        self.holds.iter().rev().find(|(_, area)| area.has(at) && !self.covered(at)).map(|(hold, _)| *hold)
     }
 
     fn ours(&self, at: [f32; 2]) -> bool {
-        self.ours.is_some_and(|m| m.has(at)) || self.on_panel(at)
+        self.ours.is_some_and(|m| m.has(at)) && !self.covered(at) || self.on_panel(at)
     }
 
     fn on_panel(&self, at: [f32; 2]) -> bool {
-        self.panel.is_some_and(|p| p.has(at))
+        self.panel.is_some_and(|p| p.has(at)) && !self.covered(at)
     }
 
     /// Whether Escape and the gamepad's back button do something: close the menu, the panel, or the full map if it is not pinned.
@@ -221,7 +237,9 @@ impl Mouse {
         let button = hits.button(e.at);
         let mut action = None;
         self.closed = self.closed.filter(|_| hits.menu.is_some());
+        // A window of the game over our menu gets what happens there, and the menu stays.
         if hits.menu.is_some()
+            && !hits.covered(e.at)
             && let Some(answer) = self.at_menu(hits, e)
         {
             return answer;
@@ -636,6 +654,66 @@ mod tests {
             toggles: true,
             ..Default::default()
         }
+    }
+
+    /// The right half of the full map lies under a window of the game.
+    fn under_a_window() -> Hits {
+        Hits { games: vec![Rect { x: 100.0, y: 0.0, w: 100.0, h: 200.0 }], ..full() }
+    }
+
+    #[test]
+    fn a_window_of_the_game_gets_what_happens_on_it() {
+        let (h, back) = (under_a_window(), [103.0, 100.0]);
+        let all = [LeftDown, MOVE, LeftUp, LeftDown, LeftUp, RightDown, RightUp, Wheel(120), Wheel(-120)];
+        for at in [[150.0; 2], back] {
+            assert_eq!(play(&h, &all.map(|kind| (kind, at))), (all.to_vec(), vec![]), "{at:?}");
+        }
+        // A panel and the minimap are no different.
+        let panel = Hits { panel: Some(h.ours.unwrap()), ..h.clone() };
+        assert_eq!(play(&panel, &all.map(|kind| (kind, [150.0; 2]))), (all.to_vec(), vec![]));
+        let minimap = Hits { games: h.games.clone(), ..hits(false) };
+        for at in [ZOOM, [120.0, 100.0]] {
+            assert_eq!(play(&minimap, &all.map(|kind| (kind, at))), (all.to_vec(), vec![]), "{at:?}");
+        }
+    }
+
+    #[test]
+    fn beside_the_window_of_the_game_the_map_works() {
+        let (h, at) = (under_a_window(), [50.0; 2]);
+        let hold = [Action::Hold(Hold::Map, at), Action::Drop(at)];
+        assert_eq!(play(&h, &[(LeftDown, at), (LeftUp, at)]), (vec![], hold.to_vec()));
+        assert_eq!(play(&h, &[(Wheel(1), at)]), (vec![], vec![Action::ZoomAt { closer: true, at }]));
+        assert_eq!(play(&h, &[(RightDown, at), (RightUp, at)]), (vec![], vec![Action::OpenMenu(at)]));
+        assert_eq!(play(&h, &[(LeftDown, [97.0, 100.0]), (LeftUp, [97.0, 100.0])]), (vec![], vec![Action::Back]));
+    }
+
+    #[test]
+    fn a_press_stays_with_whoever_got_it_across_the_edge() {
+        let (h, map, game) = (under_a_window(), [50.0; 2], [150.0; 2]);
+        let drag = play(&h, &[(LeftDown, map), (MOVE, game), (LeftUp, game)]);
+        assert_eq!(drag, (vec![MOVE], vec![Action::Hold(Hold::Map, map), Action::Drop(game)]));
+        assert_eq!(play(&h, &[(RightDown, map), (RightUp, game)]), (vec![], vec![]));
+        for (down, up) in [(LeftDown, LeftUp), (RightDown, RightUp)] {
+            assert_eq!(play(&h, &[(down, game), (up, map)]), (vec![down, up], vec![]));
+        }
+        // The window opens over a button that is held.
+        let (mut mouse, at) = (Mouse::default(), [100.0; 2]);
+        assert!(mouse.event(&full(), MouseEvent { kind: LeftDown, at }).used);
+        let up = mouse.event(&h, MouseEvent { kind: LeftUp, at });
+        assert_eq!(up, Answer { used: true, action: None });
+    }
+
+    #[test]
+    fn our_menu_stays_while_somebody_clicks_on_a_window_of_the_game() {
+        let h = Hits { games: vec![Rect { x: 0.0, y: 0.0, w: 135.0, h: 200.0 }], ..with_menu() };
+        for at in [[50.0; 2], [125.0, 130.0]] {
+            let all = [LeftDown, LeftUp, RightDown, RightUp, Wheel(1)];
+            assert_eq!(play(&h, &all.map(|kind| (kind, at))), (all.to_vec(), vec![]), "{at:?}");
+        }
+        assert_eq!(play(&h, &[(LeftDown, [180.0, 50.0])]), (vec![], vec![Action::CloseMenu]));
+        // The one that lies over the game's window is ours again.
+        let over = Hits { over_games: [h.menu, None], ..h };
+        assert_eq!(play(&over, &[(LeftDown, [125.0, 130.0]), (LeftUp, [125.0, 130.0])]).0, []);
     }
 
     /// The menu on it, from 120 to 160 both ways, with a choice in its upper half and a dead one below.

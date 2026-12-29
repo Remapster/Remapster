@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (waterways 1.000; all floor 1.000); marked not floor, in none of these shares: 1010.4 m.u.² of reached floor: waterways.ops[2] 709.6 (roof beams on posts, 10 to 17 yalms up: nobody walks on them); waterways.ops[4] 300.8 (storage racks 3 yalms over the platforms they stand on, and crates, barrels, sacks and ropes: furniture); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "727cb6e4a2182589e53dabf5a96e367a7fe2fa80",
+    "frame.json": "f1e4308d2c2ce6cda9eb7c21802ae5c761c3a005",
+    "walkable.geojson": "bc4f7ace610c66afd1ad6f6bb21f1a4d79b2e86a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drawbridges-between-halls",
+   "text": "The two corridors that go south from the hall in G-6 show a gap of about 5 yalms at the doors _p7d and _p7e. The deck there is part of the door, a drawbridge, and is not in the map's geometry. The data has floor right across at 5.8 yalms and the game map draws the way without a break: draw floor and side walls straight on.",
+   "applies_to": {
+    "box": [
+     205,
+     236,
+     243,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-ends-east-north",
+   "text": "The last 10 yalms of the corridor, from x 328 to 336, show no deck. It belongs to the great gate at the passage to 259/11, whose geometry lies on that map. The floor data runs on to x 336 at 5.8 yalms, as on the game map: draw it to there and leave it open.",
+   "applies_to": {
+    "box": [
+     327,
+     189,
+     337,
+     195
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-ends-east-south",
+   "text": "As at the corridor in J-6: no deck shows from x 328 to 336, because the great gate belongs to 259/4. The floor data runs on to x 336 at 5.8 yalms.",
+   "applies_to": {
+    "box": [
+     327,
+     317,
+     337,
+     323
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-end-south",
+   "text": "The deck shows to y 344 or so, then a piece tilted down that is part of the great gate, then nothing. The floor data runs on level to y 352, the passage to 259/3. The curved bars at y 351 to 353 are the gate, which the game map draws as a bar across the way; the square piece at y 356 to 360 lies beyond the passage and is not floor of this map.",
+   "applies_to": {
+    "box": [
+     229,
+     343,
+     251,
+     361
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "beams-are-not-floor",
+   "text": "The stars and crosses on level 1 and 2 of the floor data, the thin bars across the corridors and the small corner pieces are roof beams on posts, 10 to 17 yalms up. The trim removes them. They are no bridges: draw nothing for them, also where the brief lists them as crossing the floor (P11, P12, P15, P36, P37). The thin diagonals in the floor of the two halls with four openings (I-6 and F-8) are the same beams' shadow in the data: each opening is a plain L shape, as the wall lines and the game map have it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "racks-are-not-floor",
+   "text": "P19, P21, P41 and P80 in the south-east hall are storage racks full of crates, about 3 yalms over the floor under them. The trim removes them and all crates, barrels and sacks of the map. The game map draws none of them. What stays under the racks along the north, east and south walls are low wooden platforms, 1.2 yalms over the hall's floor.",
+   "applies_to": {
+    "box": [
+     239,
+     255,
+     273,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-platforms",
+   "text": "Three low wooden platforms along the west and south walls, 1 yalm over the floor. They are floor; the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     296,
+     312,
+     312,
+     328
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "space-round-the-ways",
+   "text": "The dark ground beside the decks, inside the outer walls, is the bottom of the waterway at -5 yalms, about 6 to 13 yalms below the ways. Nobody walks there. The game map fills it green, with the outer wall round it and also in the four openings of the halls I-6 and F-8. The brief finds hardly any water there, so the flag in the data is no help: go by the game map.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "727cb6e4a2182589e53dabf5a96e367a7fe2fa80",
+    "frame.json": "f1e4308d2c2ce6cda9eb7c21802ae5c761c3a005",
+    "walkable.geojson": "bc4f7ace610c66afd1ad6f6bb21f1a4d79b2e86a"
+   },
+   "outputs": {
+    "trim.json": "283f9a54aff037b32210a5126824f92d57273884"
+   }
+  }
+ ]
+}

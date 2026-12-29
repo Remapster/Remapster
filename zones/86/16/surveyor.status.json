@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.991; all floor 0.991); marked not floor, in none of these shares: 14.5 m.u.² of reached floor: cave.ops[2] 3.3 (burrows high in the east wall of the hall, 4 to 14 yalm over its floor, nobody reaches them); cave.ops[3] 5.2 (burrows high in the west wall of the hall, nobody reaches them); cave.ops[4] 2.3 (burrow high in the south-west wall of the hall, nobody reaches it); cave.ops[5] 0.9 (ledge in the wall of the east chamber, about 4 yalm over the floor, nothing drawn on it); cave.ops[6] 0.9 (the same ledge in the wall of the crossing); cave.ops[7] 0.9 (the same ledge north of the way east); cave.ops[8] 0.9 (the same ledge in the wall of the west chamber); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+    "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+    "walkable.geojson": "a2121f434136ab650857a60970cdac0d03312d0f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "dips-are-floor",
+   "text": "Three dips with dark sand lie across the branches: px (925-950, 1035-1050), (1061-1078, 1053-1076) and (1120-1136, 996-1010). The data flags them as water, so the walkable floor has a hole there and the wall lines run across the way. The 3D shows sand with reeds and no water surface. The dark shade ends in a level line, as at the lakes, so there may be a shallow puddle, by the flagged heights well under 1 yalm deep. The game map draws no water and the way goes through. Draw plain floor from side to side, no water, and take out the lines across.",
+   "applies_to": {
+    "box": [
+     226,
+     246,
+     286,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "branches-not-rooms",
+   "text": "The brief calls the north-west branch floor behind door _keg, a separate piece. It is separate only because of the dip in it. People walk through it to map 86/11, so it is cave floor with walls, not a room. The north-east branch is the same, to 86/18.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lakes",
+   "text": "Two underground lakes open off the hall, where the game map has its green patches and leaves the wall open: a small one at map units (260-264, 296-300) and a large one at (257-272, 323-336). The 3D has no water surface, so the pictures show the dark bed, 22 to 31 yalm below zero. Water lilies float at -20.6, so the water stands at about -20.7; the shore is where the ground passes that height. No wall line is traced round either lake: take the rock edge from the texture and height pictures. Nobody walks there. The three six-sided rings in the large lake are rock pillars cut open, from bed to ceiling.",
+   "applies_to": {
+    "box": [
+     256,
+     295,
+     273,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "burrows",
+   "text": "The thin dark spikes on both sides of the hall are burrows high in the rock wall, over the heads of people. They are marked as no floor; the game map does not draw them. Run the wall straight past them.",
+   "applies_to": {
+    "box": [
+     245,
+     304,
+     268,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "side-holes",
+   "text": "At each of the three dips two short dark holes lead into the rock and end after a few yalm. The game map leaves them out. The data has some floor in them, partly cut off by the water flag; whether people can get in is not known. My advice: leave them out, as the game map does.",
+   "applies_to": {
+    "box": [
+     226,
+     247,
+     287,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The straight ends at map units (216, 240), (256, 232) and (288, 248) are where the data is cut, at the passages to 86/11, 86/17 and 86/18. The game map closes them with a line; the cave goes on there in the 3D of the whole zone.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only the rock ceiling, and the upper part of the three pillars in the large lake. No shape the game map draws is lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "l1-ledges",
+   "text": "The four small pieces of level 1 (about 11 square yalm each) are ledges in the wall about 4 yalm up, with nothing drawn on them. They are no floor. The map has one level.",
+   "applies_to": {
+    "box": [
+     219,
+     268,
+     277,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+    "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+    "walkable.geojson": "a2121f434136ab650857a60970cdac0d03312d0f"
+   },
+   "outputs": {
+    "trim.json": "6837437e9af8f8d0e75543814cedf9d8091217d8"
+   }
+  }
+ ]
+}

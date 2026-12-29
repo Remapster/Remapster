@@ -1,0 +1,148 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 1.000; all floor 0.999); marked not floor, in none of these shares: 88.4 m.u.² of reached floor: halls.ops[1] 88.4 (tops of cornices and pillars under the ceiling and the hanging rail over the counter: nobody gets up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8e279d1389a335be317d971a4513867b9f5c3e8e",
+    "walkable.geojson": "a7877e0c2ada178a8157e61b7c3f1627f463c45e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "doorways-closed",
+   "text": "The traced wall lines run shut across the two doorways of the corridor, though both are open to walk through: the large hall's south wall at x 257.5 to 259.3, y 277.5 and the small hall's east wall at x 251, y 283.9 to 285.7 (map units). The game map draws the corridor open at both ends.",
+   "applies_to": {
+    "box": [
+     250,
+     277,
+     261,
+     287
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-east-door",
+   "text": "The data lists no exit, and the wall line runs shut across the east side room. There is a double door there, at x 269.7, y 264.2 to 265.4 (map units), and the game map has an arrow beside it to Southern San d'Oria, although it draws the wall itself closed. I take the door to be the exit.",
+   "applies_to": {
+    "box": [
+     266,
+     261,
+     271,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "counter-line",
+   "text": "The counter of the large hall has no traced line, since it is only about 1 yalm high, but the game map draws it. Its front edge in map units: 253.6,259.2 - 256.8,259.2 - 257.6,260 - 257.6,269.6 - 256.8,270.4 - 256.4,270.4 - 256.4,277.6. It runs from wall to wall with no gap, so the strip behind it looks to be for staff only; that strip has floor and shows in the trim. The door at x 253.5, y 273.5 to 275.4 behind it opens onto no floor in the data.",
+   "applies_to": {
+    "box": [
+     253,
+     259,
+     258,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platform-west-room",
+   "text": "The eight-sided shape in the west side room is a low platform of two steps, 0.2 to 0.4 yalm high. It is floor and people can step on it; the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     245,
+     250,
+     252,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-shapes",
+   "text": "The red and chequered strip in the large hall is a carpet, flat on the floor. The three small stubs south of the small hall are fireplaces with their flues, and the shallow recess in the large hall's west wall at y 263 to 268 is a trophy shelf. None is a way out, and the game map draws none of them.",
+   "applies_to": {
+    "box": [
+     235,
+     259,
+     262,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes only what is above 2.6 yalms: ceilings, cornices, lamps, door lintels and the hanging rail over the counter. The game map draws none of these. The brief's level 1 pieces, P2 among them, which it calls a bar across the floor, are the tops of cornices and of that rail, so they are marked as no floor and need no bar on floor-L1.",
+   "applies_to": {
+    "box": [
+     234,
+     248,
+     271,
+     293
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8e279d1389a335be317d971a4513867b9f5c3e8e",
+    "walkable.geojson": "a7877e0c2ada178a8157e61b7c3f1627f463c45e"
+   },
+   "outputs": {
+    "trim.json": "c6ab1985afb6c134cde2952a0d9fe51ec489f3bb"
+   }
+  }
+ ]
+}

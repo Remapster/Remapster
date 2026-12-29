@@ -1,0 +1,390 @@
+{
+ "format": "remapster-findings/2",
+ "map": "66/10",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:04Z",
+   "reviewed": {
+    "decor.svg": "703733ae9b03b43ff5d524303e006fdeb91299a6",
+    "drawing.svg": "4464b16daf29484b27f24d6193e897458685cbf0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6272d37c81af1901ea6b2914cc8dacdbb9752112"
+   },
+   "coverage": {
+    "G-6": "north end of the northwest hall and the cave above it: walls join, both corner steps closed round, tunnel mouth open",
+    "H-6": "north end of the northeast hall, cave with ledge-54 and the short dead end east: shapes match the height map and the game map; ledge-54 ends free where its bank of about 2 yalms flattens into a slope",
+    "F-7": "passage _1uw is open and fades north; the cave and the two tunnels join cleanly; the 3 yalm drop listed at 791,922 is a thing about 3 px wide at the cave wall, next to the removed storage jar, not a bank",
+    "G-7": "ramp between ledge-tc3b25 and ledge-tf05d5 open to the low floor, tunnel east joins, corner steps closed; the free ends of the two ledges are the sides of that ramp",
+    "F-8": "passage _1uv is open and fades west; west end of the southwest hall, both corner steps closed",
+    "G-8": "southwest hall with its ramp between the two ends of ledge-t750b2; tunnel south open",
+    "H-7": "both straight tunnels join the low floor, terrace rim ledge-t50d37 tapers out, ledge walk closed round; the ledge walk stops on both sides of each tunnel mouth, seen in 3D",
+    "I-7": "east end of the northeast hall, both corner steps closed, tunnel and cave to the east follow the height map",
+    "H-8": "terrace rim ledge-t152bc tapers out, tunnel north joins the low floor, tunnel south joins the ledge walk",
+    "I-8": "terrace rim ledge-t9e94c tapers out, corner steps closed, tunnel from I-7 joins the ledge walk",
+    "G-9": "west half of the tunnel between the two south halls, walls clean",
+    "H-9": "tunnel between the south halls and the southwest corner of the southeast hall; the ledge walk is cut at the gap as the height map has it",
+    "H-10": "passage _1ui is open and fades west, the tunnel to it matches the height map",
+    "I-9": "southeast hall's south end, tunnel mouth and door _1uj open, small cave below the hall matches the height map",
+    "J-9": "ledge-t46d28 closes the cave from wall to wall as the heights do, the arrow's head is clear of the walls; door _juq is the removed jar's, so no opening is due",
+    "I-10": "tunnel with the short dead end south, walls clean",
+    "J-10": "cave corner and door _1uk open, walls clean"
+   },
+   "summary": "The map is clean and reads well: four sunken halls with their ledge walks, the tunnels between them and three open passages, all as in the height map and close to the game map. The loose ends and closed corner steps the checks list have a reason, and the tallest drops with no line are single bumps a few px wide or rough ground at a wall. No finding."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:24Z",
+   "reviewed": {
+    "decor.svg": "b3db386a2e9902c8868fe6ee28d5c50575fde39e",
+    "drawing.svg": "1592ff8fba658436621940680276966a78d45d42",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "41e67be8a217274013e6e8ce6ffa3eb117879aa9"
+   },
+   "coverage": {
+    "G-6": "north end of the northwest hall now has its log bridges over the corner gullies; the tunnel above is unchanged",
+    "H-6": "north end of the northeast hall with its log bridges; tree-2 stands on the low floor, its crown clear of the bank line; cave above unchanged; the narrow way reach names at 1061,812 is the log floor-116, open between its two line ends",
+    "F-7": "passage _1uw now has dashed sides and fades out; cave and tunnels as before",
+    "G-7": "log bridges at the southern corners, tree-1 on its trunk with room round it, ramp still open",
+    "F-8": "passage _1uv now has dashed sides; log bridges at both western corners of the southwest hall",
+    "G-8": "log bridges in place; tree-4 fits between the bank and the ramp, 3 px clear of the tip of ledge-t06520, the ramp still reads as open",
+    "H-7": "tree-2 and tree-3 clear of the terrace rim, log bridges at the corners, both tunnels open",
+    "I-7": "log bridges at the eastern corners, tunnel and cave as before",
+    "H-8": "tree-5 and tree-6 clear of the terrace rims, log bridges in place, tunnels open",
+    "I-8": "log bridges in place, tree-7 clear of the bank, tunnel from I-7 as before",
+    "G-9": "the map did not change here; tunnel between the south halls clean",
+    "H-9": "log bridge at the southeast hall's southwest corner; the one gap without a log is still cut, as the texture has it",
+    "H-10": "passage _1ui now has dashed sides and fades out",
+    "I-9": "log bridges at the southeast corner, foot of tree-7 clear, tunnel mouth and door _1uj open",
+    "J-9": "barred-jar stands in the cave's southern corner, clear of the wall; the arrow is as before; door _juq is the jar's own, so no opening is due",
+    "I-10": "tunnel and dead end south, clean",
+    "J-10": "cave corner and door _1uk open, clean"
+   },
+   "summary": "The four points of the zone review are done: 37 log bridges over the corner gullies, dashed sides on the three ways past the passages, the barred jar and seven conifers. The new shapes are clear of the lines, the ways are as open as before, and nothing else moved. No new finding."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right, the gullies are real and I had left them out. All 37 log bridges are drawn, at the places and sizes measured in the texture map, as rm-f-floor_built on floor-L1. The ledge line now opens at each gully, and the gully's two sides run under the log on walls-hidden and on to the wall. I cannot see 66/4 from here, so I followed your description: the logs have no edge lines of their own.",
+     "changed": [
+      "floor-47",
+      "floor-48",
+      "floor-49",
+      "floor-50",
+      "floor-51",
+      "floor-52",
+      "floor-53",
+      "floor-54",
+      "floor-113",
+      "floor-114",
+      "floor-115",
+      "floor-116",
+      "floor-117",
+      "floor-118",
+      "floor-119",
+      "floor-120",
+      "floor-121",
+      "floor-122",
+      "floor-169",
+      "floor-170",
+      "floor-171",
+      "floor-172",
+      "floor-173",
+      "floor-174",
+      "floor-175",
+      "floor-176",
+      "floor-244",
+      "floor-245",
+      "floor-246",
+      "floor-247",
+      "floor-248",
+      "floor-249",
+      "floor-250",
+      "floor-251",
+      "floor-252",
+      "floor-253",
+      "floor-254",
+      "wall-31",
+      "wall-32",
+      "wall-33",
+      "wall-34",
+      "wall-35",
+      "wall-36",
+      "wall-37",
+      "wall-38",
+      "wall-39",
+      "wall-40",
+      "wall-41",
+      "wall-42",
+      "wall-43",
+      "wall-44",
+      "wall-45",
+      "wall-46",
+      "wall-93",
+      "wall-94",
+      "wall-95",
+      "wall-96",
+      "wall-97",
+      "wall-98",
+      "wall-99",
+      "wall-100",
+      "wall-101",
+      "wall-102",
+      "wall-103",
+      "wall-104",
+      "wall-105",
+      "wall-106",
+      "wall-107",
+      "wall-108",
+      "wall-109",
+      "wall-110",
+      "wall-111",
+      "wall-112",
+      "wall-153",
+      "wall-154",
+      "wall-155",
+      "wall-156",
+      "wall-157",
+      "wall-158",
+      "wall-159",
+      "wall-160",
+      "wall-161",
+      "wall-162",
+      "wall-163",
+      "wall-164",
+      "wall-165",
+      "wall-166",
+      "wall-167",
+      "wall-168",
+      "wall-222",
+      "wall-223",
+      "wall-224",
+      "wall-225",
+      "wall-226",
+      "wall-227",
+      "wall-228",
+      "wall-229",
+      "wall-230",
+      "wall-231",
+      "wall-232",
+      "wall-233",
+      "wall-234",
+      "wall-235",
+      "wall-236",
+      "wall-237",
+      "wall-238",
+      "wall-239",
+      "wall-240",
+      "wall-241",
+      "wall-242",
+      "wall-243"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 37 log bridges are there, each within 2 px of its listed place and 13 by 5 px. Held against the texture map at the northwest and southeast halls they lie on the logs. The gully's sides show short and faint under them and go on to the wall."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6/b3",
+   "box": [
+    781,
+    781,
+    1203,
+    1139
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The small wooden bridges at the corners of the halls are missing",
+   "text": "From each raised corner of a hall a short wooden bridge, about 13 px long and 5 px wide, leads over a gully to the ledge along the wall. 66/4, 66/7 and 66/9 draw them; here the ledge runs on as plain ground, as if there were no gully. Seen in the texture map, 37 of them, at about (880, 794), (909, 795), (859, 819), (935, 815), (859, 909), (935, 912), (880, 935), (909, 933), (1011, 795), (1040, 793), (985, 815), (1061, 819), (1101, 859), (1127, 879), (985, 912), (1125, 909), (1011, 933), (1104, 935), (819, 987), (912, 985), (793, 1007), (933, 1010), (795, 1037), (935, 1040), (815, 1063), (909, 1061), (1007, 985), (1104, 985), (987, 1010), (1125, 1010), (985, 1040), (1011, 1061), (1165, 1051), (1191, 1071), (1049, 1104), (1189, 1101), (1168, 1127). Draw each as on 66/4: a small rm-f-floor_built floor across the ledge, and the gully's two sides under it on walls-hidden, which compose makes short and faint (F-07, Z-01).",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F019",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-covered is now \"yes\" on all three ways, and the preview shows their sides dashed. The ids are new, as the floors were numbered again.",
+     "changed": [
+      "floor-124",
+      "floor-263",
+      "floor-277"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ways past _1uv, _1uw and _1ui all have dashed sides now and fade out at the end."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-8/b4",
+   "box": [
+    726,
+    854,
+    1024,
+    1320
+   ],
+   "ids": [
+    "floor-25",
+    "floor-59",
+    "floor-73"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ways past the passages have solid sides, other maps have them dashed",
+   "text": "Solid here: all three ways out, to 66/6 and 66/9. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" in place of \"no\" on these floors.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F021",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The jar is drawn as barred-jar with the classes and radius you named, at (1313, 1195). That is about 4 px north-east of its true middle, as at (1310, 1197) its line ran into the cave wall.",
+     "changed": [
+      "barred-jar"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "barred-jar is drawn as a small circle with paper inside, clear of the cave wall. It is about 4 px off its true middle, which keeps it off the wall line."
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-9/c4",
+   "box": [
+    1300,
+    1184,
+    1322,
+    1206
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The barred jar in the east cave is not drawn",
+   "text": "In this cave stands a large clay jar with a barred door (_juq at 1311, 1193). 66/2 (cage-north, cage-south-west, cage-south-east), 66/7 (barred-jar) and 66/8 (jar-cell) draw the same jar as a small circle. Draw it here too, at about (1310, 1197), with rm-f-paper and rm-s-decoration, r 4, as on 66/2 and 66/7 (Z-01).",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F031",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All six trunks are conifers in the 3D view, and each is drawn with the conifer stencil. There is a seventh of the same kind, at (909, 894) in the northwest hall, which your list did not have; I drew it too (tree-1). tree-1 and tree-2 stand on their trunks in full size. The other five are 10 % smaller and moved to keep clear of the lines: tree-3 by 19 px, tree-4 by 27, tree-5 by 4, tree-6 by 5 and tree-7 by 10. The southwest hall is hardly taller than the stencil, so the foot of tree-4 stands well south of the trunk, and its crown covers the trunk's true place. I cannot see 66/9 from here, so I followed your description. The small leafy trees beside the big ones are not drawn.",
+     "changed": [
+      "tree-1",
+      "tree-2",
+      "tree-3",
+      "tree-4",
+      "tree-5",
+      "tree-6",
+      "tree-7"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six trunks have a conifer, and the seventh at 909,894 is a big trunk in 3D too. None touches a line. tree-3 and tree-4 stand 19 and 27 px off their trunks, as the lines leave no room nearer."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-8/a2",
+   "box": [
+    839,
+    839,
+    1174,
+    1115
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The big trees of the halls are drawn on 66/9 only",
+   "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (859, 1014), (1026, 859), (1048, 1032), (1086, 894), (1093, 1077), (1154, 1095). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
+   "status": "fixed"
+  }
+ ]
+}

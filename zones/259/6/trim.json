@@ -1,0 +1,76 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "waterways",
+   "why": "all floors of the waterways: halls, walkways and channels, seen without the ceilings",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and upper walls over the halls and walkways"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "kiarch01",
+      "kiarch02",
+      "kiarch04",
+      "kiarch07"
+     ],
+     "why": "roof beams on posts over the halls, platforms and walkways: nobody walks on them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "kiarch01",
+      "kiarch02",
+      "kiarch04",
+      "kiarch07"
+     ],
+     "why": "the same roof beams: they cross the floor below as if they were bridges"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      175,
+      350,
+      372
+     ],
+     "h": [
+      7.9,
+      60
+     ],
+     "why": "tops of shelves, crates, broken racks, walls and gate parts: the highest walkway lies at 7.5 yalm"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "takadai02"
+     ],
+     "why": "shelving on the raised stands along the walls of the south-east hall: it hides the stands' floor"
+    },
+    {
+     "op": "drop",
+     "box": [
+      277,
+      298,
+      310,
+      325
+     ],
+     "h": [
+      8.4,
+      14
+     ],
+     "why": "crates and barrels standing on the shelves of the south-east hall, over the stands' floor"
+    }
+   ]
+  }
+ ]
+}

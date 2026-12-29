@@ -1,0 +1,66 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/9",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:03Z",
+   "reviewed": {
+    "decor.svg": "382b1ac06688f3839812e944094fb247e5bb6eca",
+    "drawing.svg": "1a9cf61d407dfca24f64edde12399221c11b4adc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "cafbe987598cfcc0e54fb5266317816da019ff41"
+   },
+   "coverage": {
+    "H-6": "the passage to map 7 runs on past the edge and fades, open, no line across",
+    "G-7": "the passage to map 8 is open and fades out at its west end, both sides join the hall walls",
+    "H-7": "walls follow the rock edge in the texture and the shape on the game map; corners join, the ways are open",
+    "I-7": "bay and north way follow rock and game map; the small dark holes are rightly left out, the way runs open over the dry dip to the passage to map 10",
+    "G-8": "the west way is even and open over both dry dips and through door _2em; the rock holes are rightly left out",
+    "H-8": "hall and pillar outline match, the west flight lies on the treads in the texture, wall to wall; the mound in the low hall lacks a ledge on its steep side (new finding)",
+    "G-9": "way and the open passage to map 14 match the data, sides fade",
+    "H-9": "walls join, the south flight lies on the treads, both ways south are open",
+    "I-8": "north-east flight lies on the slope, wall to wall; the way to the passage to map 10 is open, rock holes rightly left out",
+    "I-9": "pond fills the hollow up to the rock wall with a thin edge to the hall, where the game map has its green patch; the south way runs on open",
+    "J-9": "passage to map 11 is open and fades out",
+    "H-10": "passage to map 14 runs on and fades out, open",
+    "I-10": "passage to map 15 bends east and fades out, open"
+   },
+   "summary": "The map has the game map's shape with true walls: all eight passages and door _2em are open, the three flights into the low hall lie where the treads are, and the pond fills its hollow. One low finding: the steep side of the mound in the low hall has no ledge."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/d3",
+   "box": [
+    1074,
+    1026,
+    1093,
+    1042
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The mound in the low hall has no ledge on its steep side",
+   "text": "The mound at (1085, 1034) can be walked up from the north, but ends in a rock face on its south and east side: at u 1086 the ground falls from -6.7 to -10.9 yalm between v 1037 and 1042, at v 1034 from -6.5 to -10.0 between u 1088 and 1090. On the west side it is about 1.7 yalm. The handoff low-drops gives up to 2 yalm for such drops and leaves this one out because the game map has none and people walk round it; the full face is about 4 yalm, and W-05 asks for a line at every drop people cannot walk up. Right would be one simple open ledge along the rock face, about (1090, 1029), (1090, 1036), (1088, 1039), (1084, 1039), (1078, 1036), (1076, 1032), open to the north. The other short drops on boulders and along the walls need no line.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

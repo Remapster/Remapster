@@ -1,0 +1,116 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (gardens 0.987, undercourts 0.992; all floor 0.990); marked not floor, in none of these shares: 21047.8 m.u.² of reached floor: gardens.ops[0] 14379.5 (invisible sheets at -3 yalm under the four side groups of islands: no texture, nothing is drawn there, the sky shows); gardens.ops[1] 3401 (invisible sheets at 53.6 yalm under the four outer islands, whose floor is at 68 to 70); gardens.ops[2] 272.6 (invisible sheet at 14.9 yalm under a teleport tower's landing); gardens.ops[3] 273.5 (invisible sheet at 14.9 yalm under a teleport tower's landing); gardens.ops[4] 273.5 (invisible sheet at 14.9 yalm under a teleport tower's landing); gardens.ops[5] 273.6 (invisible sheet at 14.9 yalm under a teleport tower's landing); gardens.ops[6] 273.6 (invisible sheet at 14.9 yalm under a teleport tower's landing); gardens.ops[7] 251.5 (invisible sheet at 44.5 to 45.8 yalm under the landing of the Hall of the Gods); gardens.ops[8] 1649 (invisible sheet at 28 yalm under the island before the shrine and its bridge: nothing is drawn there, the sky shows); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b3620ea34e20d75ed67b38b904c4f6c0427bd665",
+    "frame.json": "8705185040d871967a7e2379da754e37eb809d2e",
+    "walkable.geojson": "c703db8ec06ba0c5e014c3dd406ff6bee008eb16"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trims-unchanged",
+   "text": "Both trims are those of the original (130/0), not changed. The cover passes here with them: gardens 98.7 %, undercourts 99.2 %, all floor 99.0 %; every room is over 99 %.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rubble-g6",
+   "text": "Row 1 of the brief's table (brk_01, brk_02 gone, G-6) is rubble on and beside the broad stairs of the north-west middle island. The stairs and the court are whole in the pictures and the floor runs on there. Nothing to change in the drawing, unless the original drew that rubble.",
+   "applies_to": {
+    "box": [
+     206,
+     180,
+     211,
+     184
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "broken-walkway",
+   "text": "The outer walkway of the north-west islands is broken in the game's data: it ends in two ragged stumps at map units (197, 180) and (210, 171), with sky between them and the middle island. The trims did not cut it. The table does not list it as a difference, so the original should have it too. Draw no floor across the gaps.",
+   "applies_to": {
+    "box": [
+     195,
+     168,
+     212,
+     182
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gone-exits",
+   "text": "The brief lists no exit on this map; the original's 23 are gone. The trims remove no floor for that. Two need a look: at the shrine door (exit px 1024,1077) floor in the data still runs on inside to about px y 1040, and south of the Hall of the Gods' landing (exit px 1023,1505) the big structure still shows. The pictures do not tell whether those doors are shut. If they are, nothing is drawn behind them.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sheets-not-floor",
+   "text": "'Floor no picture shows' in the cover lists 16 places, about 21000 square map units. The ten it prints are the invisible sheets under the islands (at -3, 28 and 53.6 yalm); its six smaller ones are summed up only, and their area is that of the six sheets under the landings. All are marked as not floor: sky shows there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed though the game map hints at them: the top of the shrine's dome, its porch, and the gates and posts of the great bridge, all by the cut, since they stand over floor or beside it. The outline of the shrine, the ring, the spokes, the two pipes and the bridge's side walls stay in gardens. The small floating rocks and all plants are removed too; the game map draws no such rocks.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b3620ea34e20d75ed67b38b904c4f6c0427bd665",
+    "frame.json": "8705185040d871967a7e2379da754e37eb809d2e",
+    "walkable.geojson": "c703db8ec06ba0c5e014c3dd406ff6bee008eb16"
+   },
+   "outputs": {
+    "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667"
+   }
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "af176ed8940871b4b4c6b1ab6f16667683b328b1",
+      "drawing.svg": "89b76d964b7d930d322fb89a2832eaa46503deb0",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "3eea0557bbfcd0972ca480207f3cfdc805631231"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-12/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The south bridge is drawn whole but has collapsed"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "F-12/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The footpath runs across the gap of the broken south bridge"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "K-8/b4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The stone gate reads as a bar that shuts the way to the shrine"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "K-8/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The retaining wall leaves only half the width of the steps open"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "3ce4be29068f5e051923c0e493f33d56d81dcc5b",
+      "drawing.svg": "a7e0b780d4e9fcd1399ba95aedb2f73bbefcf112",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "ee0907c98b8addbc40bbbbf541d965f1d801b217"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+      "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+      "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+     },
+     "cartographer": {
+      "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+      "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+      "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+      "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+      "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+     },
+     "decorator": {
+      "drawing.svg": "a7e0b780d4e9fcd1399ba95aedb2f73bbefcf112",
+      "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+      "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+      "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+      "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+      "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 3 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

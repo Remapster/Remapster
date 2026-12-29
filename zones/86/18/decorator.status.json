@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "01674a5f879da38cf0150e30e91313de8d06c150",
+    "edges.geojson": "7378993429335e5363d2091bcb7fb6e8de480cd3",
+    "features.geojson": "c76d73ac4af33a200d04cb5df5c06509982ea2bd",
+    "frame.json": "04b3e252a77c7b649677ad5cf95f3d91dcad4c9e",
+    "trim.json": "17e5467988be6ec7b3219fdb6b6ce96d00655f03",
+    "walkable.geojson": "ea43de5792dbadeefb7ed451b19f5e4ff00cb8ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-not-drawn",
+   "text": "The shallow pool, about 0.3 yalm deep, is left out on purpose. The game map draws plain ground there, and S-01 draws water where the game map shows it. It lies across the only way between the west passage and the south hall. If the editors want it shown, the cartographer must first cut a hole in the floor; the decorator then adds a pond with a thin edge.",
+   "applies_to": {
+    "box": [
+     970,
+     1058,
+     998,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-decor-no-labels",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the outline of the cave: no landmark, no name, no water. There are no exits to other zones, and passages to other maps get no label (E-04). The low rocks and flowering plants on the floor are in the 3D scene only; the game map leaves them out, and L-09 keeps stencils of the open land out of a dungeon. The slopes have no lines across the climb, so there are no stairs.",
+   "applies_to": {
+    "box": [
+     925,
+     850,
+     1190,
+     1172
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "01674a5f879da38cf0150e30e91313de8d06c150",
+    "edges.geojson": "7378993429335e5363d2091bcb7fb6e8de480cd3",
+    "features.geojson": "c76d73ac4af33a200d04cb5df5c06509982ea2bd",
+    "frame.json": "04b3e252a77c7b649677ad5cf95f3d91dcad4c9e",
+    "trim.json": "17e5467988be6ec7b3219fdb6b6ce96d00655f03",
+    "walkable.geojson": "ea43de5792dbadeefb7ed451b19f5e4ff00cb8ca"
+   },
+   "outputs": {
+    "decor.svg": "1ead44584f17a5db02ad37d1e6a3151e73d3dc17",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

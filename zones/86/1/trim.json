@@ -1,0 +1,91 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole hollow: one winding cave floor, with nothing over it but rock",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's ceiling and overhanging rock over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256.7,
+      274.9,
+      259.3,
+      276.4
+     ],
+     "h": [
+      -4.23,
+      -3.13
+     ],
+     "why": "top of a rock bulge in the wall, 4 to 5 yalm over the sand; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      252.7,
+      235.6,
+      255.3,
+      237.1
+     ],
+     "h": [
+      -4.23,
+      -3.13
+     ],
+     "why": "top of a rock bulge in the wall, 4 to 5 yalm over the sand; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272.7,
+      267.6,
+      275.3,
+      269.1
+     ],
+     "h": [
+      5.77,
+      6.87
+     ],
+     "why": "top of the same rock bulge in the upper cave; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250,
+      249.8,
+      253,
+      252
+     ],
+     "h": [
+      -4.5,
+      -2.5
+     ],
+     "why": "top of a boulder at the wall, about 5 yalm over the sand"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250,
+      266,
+      253,
+      268.6
+     ],
+     "h": [
+      -4.5,
+      -2.5
+     ],
+     "why": "top of a boulder at the wall, about 5 yalm over the sand"
+    }
+   ]
+  }
+ ]
+}

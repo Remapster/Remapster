@@ -1,0 +1,11 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "the whole cave: its floor is one storey, only pillars and wall shelves lie over it",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "above": 2.5, "why": "cave roof and the upper, overhanging part of the rock walls; 3 left strips of wall over the tunnel edges and 97.4 % of all floor visible"},
+    {"op": "drop", "ids": ["0:883","0:884","0:885","0:886", "0:1393","0:1394","0:1395","0:1396","0:1397", "0:2391","0:2392","0:2393","0:2394","0:2395", "0:3935","0:3936","0:3938","0:3939", "0:3945","0:3946"], "why": "upper stones of the five balanced rock pillars; the foot stone of each stays"},
+    {"op": "drop", "ids": ["0:1903","0:1904","0:1905"], "why": "rock shelves on the west wall of the big chamber, 6 to 9 yalms up, over the floor at its foot"},
+    {"op": "notfloor", "ids": ["0:883","0:884","0:885","0:886", "0:1393","0:1394","0:1395","0:1396","0:1397", "0:2391","0:2392","0:2393","0:2394","0:2395", "0:3935","0:3936","0:3938","0:3939", "0:3945","0:3946"], "why": "tops of the pillar stones, nobody can reach them"},
+    {"op": "notfloor", "ids": ["0:1903","0:1904","0:1905"], "why": "tops of the wall shelves, a sheer wall under them, nobody can reach them"},
+    {"op": "notfloor", "ids": ["0:415","0:437","0:553"], "why": "stones wedged in the three clefts, cut off from the cave floor by the open cleft"}
+   ]}]}

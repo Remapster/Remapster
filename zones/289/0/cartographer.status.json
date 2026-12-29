@@ -1,0 +1,274 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cca27a5bd71bff82d5eff30278ddeb89b41bb3b8",
+    "features.geojson": "b3620ea34e20d75ed67b38b904c4f6c0427bd665",
+    "frame.json": "8705185040d871967a7e2379da754e37eb809d2e",
+    "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+    "walkable.geojson": "c703db8ec06ba0c5e014c3dd406ff6bee008eb16"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exits-closed",
+   "text": "All 23 exits of the original are gone here (rows 2 to 24 of the brief's table). Each way ends at a wall: no floor in context, no label, no arrow. In 3D a shut door or a blank face stands at the mouths looked at; behind it is only a dead chamber, so its walkable floor in the data is left out on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shrine-door",
+   "text": "The shrine door is shut in 3D. Floor in the data runs on inside to about y 1040, but nobody gets there: the wall stands at y 1081 on purpose.",
+   "applies_to": {
+    "box": [
+     1006,
+     1038,
+     1042,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "spokes-stay",
+   "text": "The four spokes, the ring, its inner spokes and the two pipes stay with paler lines, as in the original: the game map of this zone draws them too, and nobody reached them in the original either. A wall now stands between each spoke and the islands. What reach reports there is meant.",
+   "applies_to": {
+    "box": [
+     764,
+     790,
+     1284,
+     1108
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rubble-g6",
+   "text": "Row 1 (brk_01, brk_02 gone): the original drew none of that rubble and the floor runs on there, so nothing changed.",
+   "applies_to": {
+    "box": [
+     824,
+     720,
+     844,
+     736
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "islands-by-teleport",
+   "text": "With no exits left, reach lists every island as cut off. The groups of islands are apart in the original too; people go between them by the portals.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "alcove-e-8",
+   "text": "Under the terrace an open alcove about 7 px deep is left of the covered way to the gone exit. Three short faint lines show it, the last one at its shut end. No stairs or arrow belong here.",
+   "applies_to": {
+    "box": [
+     684,
+     996,
+     700,
+     1011
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "alcove-f-9",
+   "text": "Under the terrace an open alcove about 7 px deep is left of the covered way to the gone exit. Three short faint lines show it, the last one at its shut end. No stairs or arrow belong here.",
+   "applies_to": {
+    "box": [
+     739,
+     1170,
+     756,
+     1188
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "alcove-f-6",
+   "text": "Under the terrace an open alcove about 7 px deep is left of the covered way to the gone exit. Three short faint lines show it, the last one at its shut end. No stairs or arrow belong here.",
+   "applies_to": {
+    "box": [
+     753,
+     777,
+     770,
+     793
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "alcove-g-5",
+   "text": "Under the terrace an open alcove about 7 px deep is left of the covered way to the gone exit. Three short faint lines show it, the last one at its shut end. No stairs or arrow belong here.",
+   "applies_to": {
+    "box": [
+     902,
+     671,
+     917,
+     686
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "alcove-i-5",
+   "text": "Under the terrace an open alcove about 7 px deep is left of the covered way to the gone exit. Three short faint lines show it, the last one at its shut end. No stairs or arrow belong here.",
+   "applies_to": {
+    "box": [
+     1131,
+     671,
+     1146,
+     686
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "alcove-j-6",
+   "text": "Under the terrace an open alcove about 7 px deep is left of the covered way to the gone exit. Three short faint lines show it, the last one at its shut end. No stairs or arrow belong here.",
+   "applies_to": {
+    "box": [
+     1278,
+     777,
+     1295,
+     793
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "alcove-j-9",
+   "text": "Under the terrace an open alcove about 7 px deep is left of the covered way to the gone exit. Three short faint lines show it, the last one at its shut end. No stairs or arrow belong here.",
+   "applies_to": {
+    "box": [
+     1292,
+     1170,
+     1309,
+     1188
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "alcove-k-8",
+   "text": "Under the terrace an open alcove about 7 px deep is left of the covered way to the gone exit. Three short faint lines show it, the last one at its shut end. No stairs or arrow belong here.",
+   "applies_to": {
+    "box": [
+     1348,
+     996,
+     1364,
+     1011
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cca27a5bd71bff82d5eff30278ddeb89b41bb3b8",
+    "features.geojson": "b3620ea34e20d75ed67b38b904c4f6c0427bd665",
+    "frame.json": "8705185040d871967a7e2379da754e37eb809d2e",
+    "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+    "walkable.geojson": "c703db8ec06ba0c5e014c3dd406ff6bee008eb16"
+   },
+   "outputs": {
+    "drawing.svg": "2a20a1aa66f680aab465bed86a9e9b64d101d32f"
+   }
+  }
+ ]
+}

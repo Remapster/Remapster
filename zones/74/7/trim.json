@@ -1,0 +1,86 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "main",
+   "why": "the whole map: the walked floors nowhere lie over each other",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "ceilings, arches, columns and wall ledges over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      231,
+      207,
+      281,
+      240.5
+     ],
+     "h": [
+      6.5,
+      40
+     ],
+     "why": "tops of wall cornices, door frames and vaults in the north rooms and corridors; the floor there is at 0 to 4"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      231,
+      240.5,
+      281,
+      286
+     ],
+     "h": [
+      6.5,
+      40
+     ],
+     "why": "tops of wall cornices, arches, pole tops and the machine's hanging drum in the great hall; the highest floor there is at 6"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237,
+      229,
+      243,
+      235
+     ],
+     "h": [
+      2.8,
+      4.3
+     ],
+     "why": "tops of the four posts round the west teleporter"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      269,
+      229,
+      275,
+      235
+     ],
+     "h": [
+      2.8,
+      4.3
+     ],
+     "why": "tops of the four posts round the east teleporter"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:8",
+      "0:9",
+      "0:19"
+     ],
+     "why": "the terrace outside the window arcade: the data has no walkable floor on it and the game map does not draw it"
+    }
+   ]
+  }
+ ]
+}

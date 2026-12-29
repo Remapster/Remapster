@@ -1,0 +1,151 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (nest 0.984, loft 0.983; all floor 0.983); marked not floor, in none of these shares: 613.5 m.u.² of reached floor: nest.ops[1] 159.5 (west chamber: ledges and holes high in the chamber wall, and barrel racks, lofts and goods that only upright ladders lead to: nobody gets up there; the way itself lies at 32 to 34); nest.ops[2] 128.7 (north chamber: ledges and holes high in the chamber wall, and barrel racks, lofts and goods that only upright ladders lead to: nobody gets up there; the way itself lies at 32 to 34); nest.ops[3] 153 (south-east chamber: ledges and holes high in the chamber wall, and barrel racks, lofts and goods that only upright ladders lead to: nobody gets up there; the way itself lies at 32 to 34); nest.ops[4] 31.2 (middle chamber, south half: ledges high in the wall, goods on the deck, the wine press, and the south loft at 40, which only an upright ladder leads to; the way itself lies at 32 to 34); nest.ops[5] 4.2 (middle chamber, south-east part: ledges high in the wall; the ramp ends north of it); nest.ops[6] 1.3 (middle chamber, east of the ramp: ledges high in the wall); nest.ops[7] 7.5 (middle chamber, north-west part, under the loft: ledges in the wall, goods on the deck and the wine press); nest.ops[8] 2.3 (middle chamber, north-west part, over the loft: crates, jars and ledges in the wall; the loft itself lies at 40); nest.ops[9] 5.2 (middle chamber, over the way that comes in from the north-east and climbs to 41: the holes in the wall above it); nest.ops[10] 28.2 (small chamber with the comb-like wall: the holes in its wall, 6 to 20 yalms over the floor); nest.ops[11] 69.8 (north-west chamber: the holes in its wall, 4 to 20 yalms over the floor); nest.ops[12] 33 (north-west chamber: the foot of the barrel rack, furniture; the deck beside it is at 34.5); nest.ops[13] 6.1 (crossing: the shelf in the rock south-west of it, 4 to 10 yalms up, too steep to climb); nest.ops[14] 11.3 (crossing: ledges and holes in the rock over the ways, 7 to 20 yalms up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a576502346da9c37bf689e57faa3d95aafafbb9f",
+    "frame.json": "1b2d6f00514caa30a84461d039595620247f9747",
+    "walkable.geojson": "20cb7566a9e659f17ae81d1e6a6639efb320dd93"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "loft-way",
+   "text": "New against the original: the north-east tunnel climbs from 33 to about 39 yalm and comes out on a rock shelf at 41, over the floor of the middle chamber (32). A plank ramp (cr_ladder2, a slope of about 35 degrees) leads from the shelf down to the chamber floor at (310.5, 281.5). The shelf also leads onto the north loft at 40 and a plank to the wine press at 39.8. This is walkable floor on the upper level: take it from the trim loft. The chamber floor under it is in the trim nest.",
+   "applies_to": {
+    "box": [
+     300,
+     264,
+     315,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "loft-trim-local",
+   "text": "The trim loft is only about the middle chamber and the end of the north-east tunnel. Its other tunnels and chambers are cut at a height that does not fit them, with gaps: use nest there, and ignore the lines of loft outside this box.",
+   "applies_to": {
+    "box": [
+     300,
+     264,
+     315,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nest-hole",
+   "text": "In nest the small hole at (307, 276.8) is the rock under the shelf, a pillar on the chamber floor. The break in the north-east tunnel at (309.5, 275) is no wall: the way goes on over the shelf, in loft.",
+   "applies_to": {
+    "box": [
+     305,
+     272,
+     311,
+     278
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "decks-through-rock",
+   "text": "The game set square wooden decks and ramps into the caves; their corners run on into the rock. The data counts these corners as floor, and nest draws straight wall lines round them outside the cave wall. The floor people reach ends at the rock. Decks: (197,236), (308,237), (212,276), (332,317), (242,292), (251,286), (255,268), (263,268), (281,283), (344,250), (377,253). The strip of planks at (305, 289.5) is the back of the south loft behind the rock: no floor to draw.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "racks",
+   "text": "The barrel racks along the chamber walls (cr_wine_h), the south loft of the middle chamber and the shed fronts (dr_exit) are furniture or out of reach: only upright ladders lead up. They count as no floor (notfloor) though the brief lists them as pieces of level 1 to 3: P11, P169, P17, P26, P119, P4, P24, P126, P35, P14, P20, P21, P50, P63, P65, P93, P269, P484. P43 is real floor (see loft-way). P101 is the north chamber's deck at 34.3 with rock over its back.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulders-gone",
+   "text": "The boulders of the original's round chambers (mk_p_iwa) are gone here: nothing to walk round. Decks, racks and the wine press stand there now.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The game map draws only the tunnels and chambers. The trims remove none of these shapes, only the cave's ceiling, beams, lamps and the upper parts of racks.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "crossing-niche",
+   "text": "Row 7 of the brief's table: the rock of the crossing is another shape here (mi_tua_sco1). North of it lies a niche with a deck at 33.3, open to the way; a small pocket of rock floor shows at its east side, (348, 249). Follow the data here, not the original's drawing.",
+   "applies_to": {
+    "box": [
+     335,
+     246,
+     350,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a576502346da9c37bf689e57faa3d95aafafbb9f",
+    "frame.json": "1b2d6f00514caa30a84461d039595620247f9747",
+    "walkable.geojson": "20cb7566a9e659f17ae81d1e6a6639efb320dd93"
+   },
+   "outputs": {
+    "trim.json": "6b45f67b192db2bbe6f11ba138fff652c328f300"
+   }
+  }
+ ]
+}

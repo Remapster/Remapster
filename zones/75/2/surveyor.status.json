@@ -1,0 +1,141 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.998; all floor 0.998); marked not floor, in none of these shares: 1626.2 m.u.² of reached floor: halls.ops[1] 771.7 (tops of ceilings, roofs and wall caps: the highest real floor lies at 4.0); halls.ops[2] 33.3 (tops of the window arches and pillars and the roof rim of the west balcony; the floor there lies at -8 to -3.6); halls.ops[3] 33.3 (the same on the east balcony); halls.ops[4] 21 (tops of the four posts round each teleporter); halls.ops[5] 802.5 (rock spurs and towers outside the windows, a backdrop with no way to it; the game map does not draw them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "4d4fb596a412e27994cc15ae4e2848472c9f0ab2",
+    "frame.json": "304519760d00ad50f747a01165cc4c87bc462364",
+    "walkable.geojson": "b1ac6d3a68b498e9ce6bed6b40ed0a54573bed96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, halls, shows the whole map. No floor lies over other floor. The upper-level pieces in the brief, also those it says cross the floor, are tops of ceilings, roofs, wall caps, window arches and teleporter posts, marked as not floor. Nothing belongs on floor-L1 or floor-L2, and there are no bridges and no dashed walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "outside-scenery",
+   "text": "The four long rock spurs and the towers north of the two north halls, map units v 148 to 196, are a backdrop seen through the windows. The trim removes them, and the game map does not draw them. The data calls the spurs and one group of towers level 0 floor, but no floor joins them to the map.",
+   "applies_to": {
+    "box": [
+     190,
+     145,
+     320,
+     197
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-terrace",
+   "text": "The floor at the windows lies at -8.5, the hall and its round balcony at -4 to -3.6: a drop of about 4.5 yalm, with no stairs or ramp seen. The cover counts about 810 square map units of visible floor as unreached, which fits this terrace and its twin. The data also has thin floor strips at 0.4 along the edge where no object is drawn, perhaps an invisible barrier. That nobody gets down there is therefore likely, not proven. The game map draws hall and terrace as one floor, without the drop.",
+   "applies_to": {
+    "box": [
+     207,
+     192,
+     241,
+     210
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-terrace",
+   "text": "The same as west-terrace, on the east side.",
+   "applies_to": {
+    "box": [
+     271,
+     192,
+     305,
+     210
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "window-line",
+   "text": "The curved wall of windows stands at the inner arc, v 193 at its middle, where the game map has its rim. Its arches and pillars are removed, because their tops hid floor; only the pillar feet show. The outer arcs at v 187 to 190 and the pointed wings at both sides are an outside ledge: the data has no floor there. The wall lines trace the outer arcs too.",
+   "applies_to": {
+    "box": [
+     199,
+     186,
+     313,
+     203
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-marks",
+   "text": "The preview has small closed marks in the middle of the four large halls and of the chambers at (208, 272) and (304, 272). In the two chambers the data has a small slope up to 2.1 yalm over the floor with no object drawn there; the halls have spans up to 2 yalm over the floor as well. I do not know what they are. The game map draws nothing there.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporters",
+   "text": "The blue discs at (224, 256), (288, 256), (256, 320), (240, 352) and (272, 352) are teleporters on a low base, 0.5 to 1 yalm high, each with four posts. The stumps of the posts hide a few specks of floor; the floor goes on under them.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "4d4fb596a412e27994cc15ae4e2848472c9f0ab2",
+    "frame.json": "304519760d00ad50f747a01165cc4c87bc462364",
+    "walkable.geojson": "b1ac6d3a68b498e9ce6bed6b40ed0a54573bed96"
+   },
+   "outputs": {
+    "trim.json": "e8dd5328e1557e105cec48e982e0398c9ff58214"
+   }
+  }
+ ]
+}

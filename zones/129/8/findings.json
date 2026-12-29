@@ -1,0 +1,126 @@
+{
+ "format": "remapster-findings/2",
+ "map": "129/8",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:55Z",
+   "reviewed": {
+    "decor.svg": "0cc876c4a6368634211a894f30b2d9c157c69562",
+    "drawing.svg": "e6b4ba3322cbb65b8b7f16f29e42c9859cd4ee0e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7de8dd107a8e34644e184dd7785d4ac3b9df3586"
+   },
+   "coverage": {
+    "J-7": "cavern, west nook and north passage follow the data and the game map; passage open at door _3l7 and fading; the 3 yalm drop at (1328, 949) is a growth against the wall, no ledge",
+    "J-8": "tunnels and fork right; door _3lk stands inside the narrower tunnel, so the walls through its box are right and the way is open; its sill (about 2 yalm at its edges, thin) needs no line; tone edge at b2 raised",
+    "K-8": "only the passage running on east, open and fading",
+    "F-8": "round chamber at the west end and its bend match data and game map",
+    "G-8": "the bend of the west tunnel is right, both walls whole",
+    "F-9": "passage south through door _3le open and fading",
+    "G-9": "tunnel into the chamber right; west fissure drawn as a pit along the rim in the texture, wall joins it",
+    "H-8": "passage north by door _3lh open and fading, chamber's corner right",
+    "I-8": "tunnel, passage north and the bulge opposite match the data; open at _3lj",
+    "H-9": "chamber, its walls and the south pit right, but for the pit's east point over a shelf at -4 yalm and the hollow with no line beside it, both raised",
+    "I-9": "chamber's east side and the passage east (_3li) right, open and fading",
+    "G-10": "passage west through _3lg open and fading; the south tip of the pit follows the texture",
+    "H-10": "fork of the south-west and south ways right, both open (_3lg, _3lt)"
+   },
+   "summary": "The map is clean and easy to read: chamber, tunnels and all eight passages follow the data and the game map, and every way is open. Three low blemishes remain: a shelf drawn as part of the south pit, a hollow with no line beside it, and a slanted tone edge in the north-east tunnel."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-9/b4",
+   "box": [
+    1001,
+    1188,
+    1016,
+    1203
+   ],
+   "ids": [
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south pit covers a shallow shelf at its east point",
+   "text": "East of about x = 1002 wall-2 takes in a flat shelf at about -4 yalm, some 11 px (7 yalm) across. The pit itself starts at x = 1002, where the height falls from -4 to -19 and on to -24. The texture shows lit ground with plants on the shelf and black only west of it, walkable.geojson counts the shelf as floor, and the game map draws the rim at about x = 1003 with no point to the east. W-12 keeps the brown fill for ground nobody can walk on. Right: the east rim of wall-2 runs from about (1003, 1189) to (1001, 1203); the shelf is floor, with a ledge along its other sides, from the rim by (1004, 1190) round the point at (1014, 1196) and back to the rim by (1002, 1203), as the chamber stands about 4 yalm above it (W-05). wall-t8b579 must still meet the pit's edge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-9/b3",
+   "box": [
+    1004,
+    1173,
+    1016,
+    1188
+   ],
+   "ids": [
+    "wall-ta27d2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The hollow beside the south pit has no ledge",
+   "text": "Round the rock stub at (1007, 1183) the floor lies about 2 yalm lower. The handoff rock-stub-hollow says its sides slope, but the height map has them as steps within half a px: -0.4 to -2.1 at (1009, 1174), 0.1 to -2.1 at (1004, 1177), -2.1 to -0.4 at (1011, 1177) and -1.8 to 0.1 at (1009, 1186). W-05 asks for a line at a drop of more than about 1 yalm, also where the game map has none. Right: one simple natural line along the hollow's edge, from the traced wall-ta27d2, and none round the stub. If it cannot be told apart from the pit's rim at this size, say so in the reply.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "J-8/b2",
+   "box": [
+    1250,
+    1000,
+    1268,
+    1008
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tone step in the tunnel lies slanted to the way",
+   "text": "On the ramp down to the north-east the floor changes shade at a hard, dead level edge at y = 1004, from about x = 1252 to 1265. The tunnel runs from south-west to north-east there, so the edge cuts it at a slant and looks like a stray patch. H-02 has a ramp go from shade to shade along its length: the edge should lie square across the tunnel.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

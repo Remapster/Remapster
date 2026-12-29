@@ -1,0 +1,200 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f15f936dc8418e9d3af2229f68ec26c9e0b8699a",
+    "features.geojson": "011bb63c534e61e110fa80db48c553ed2491a6cd",
+    "frame.json": "5cb6a6a286bb0e7929796b037877fd7712f73301",
+    "trim.json": "bf4d5e7adc230a55ac7860de09adeb5d13b245a8",
+    "walkable.geojson": "09b55d8ef51d2a75a309ae37a211d029bf721db0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f15f936dc8418e9d3af2229f68ec26c9e0b8699a",
+    "features.geojson": "011bb63c534e61e110fa80db48c553ed2491a6cd",
+    "frame.json": "5cb6a6a286bb0e7929796b037877fd7712f73301",
+    "trim.json": "bf4d5e7adc230a55ac7860de09adeb5d13b245a8",
+    "walkable.geojson": "09b55d8ef51d2a75a309ae37a211d029bf721db0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rifts-short",
+   "text": "Three black chasms open in the east side of the chamber, bottoms at -54 and -46. They are pits (data-pit). In the data each runs on deeper into the rock, the east one to x 1139. The drawing cuts each short on purpose, the north and east ones at a neck near the chamber, the south-east one partway into its basin, about where the cracks on the game map end. walkable.geojson counts parts of their bottoms as floor, but no way down was seen.",
+   "applies_to": {
+    "box": [
+     978,
+     896,
+     1078,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-shelf",
+   "text": "A shelf 2 to 4 yalms under the chamber floor, between its ledge and the north rift. People can drop in and not walk back up at the ledge. The island is meant.",
+   "applies_to": {
+    "box": [
+     966,
+     908,
+     988,
+     941
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-shelf",
+   "text": "A shelf about 4 yalms under the chamber floor, between its ledge and the east rift. The island is meant.",
+   "applies_to": {
+    "box": [
+     1029,
+     971,
+     1054,
+     1013
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-spiral",
+   "text": "A rock mound, 2 to 4 yalms high, that is a spiral ramp: people walk up from the north-west, so its ledge is one open spiral that winds in to the raised middle, and both free ends are meant. No bridge, and nothing runs under it (P5 of the brief). The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     955,
+     967,
+     999,
+     1011
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-pit",
+   "text": "A dent with steep sides, about 4 yalms deep, in the north-east tunnel, drawn as a pit. No floor of another map is known under it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1045,
+     875,
+     1059,
+     891
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "Five tunnel ends are passages to other maps (129/4, 129/11, 129/12 twice, 129/18), open here though the game map closes them. The north-east tunnel is a real dead end.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-llj",
+   "text": "The door _llj crosses the tunnel, which is open at its full width of 18 px. The game's box for the door is wider than the tunnel, so svgq.py doors reports the side walls as across it; no wall crosses the way.",
+   "applies_to": {
+    "box": [
+     980,
+     1078,
+     1005,
+     1098
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f15f936dc8418e9d3af2229f68ec26c9e0b8699a",
+    "features.geojson": "011bb63c534e61e110fa80db48c553ed2491a6cd",
+    "frame.json": "5cb6a6a286bb0e7929796b037877fd7712f73301",
+    "trim.json": "bf4d5e7adc230a55ac7860de09adeb5d13b245a8",
+    "walkable.geojson": "09b55d8ef51d2a75a309ae37a211d029bf721db0"
+   },
+   "outputs": {
+    "drawing.svg": "a8a031fe4bcbe614877393fdf607bc2e353130a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f15f936dc8418e9d3af2229f68ec26c9e0b8699a",
+    "features.geojson": "011bb63c534e61e110fa80db48c553ed2491a6cd",
+    "frame.json": "5cb6a6a286bb0e7929796b037877fd7712f73301",
+    "trim.json": "bf4d5e7adc230a55ac7860de09adeb5d13b245a8",
+    "walkable.geojson": "09b55d8ef51d2a75a309ae37a211d029bf721db0"
+   },
+   "outputs": {
+    "drawing.svg": "33c3d4421dae65a4e89c67e66f526510118ad29b"
+   }
+  }
+ ]
+}

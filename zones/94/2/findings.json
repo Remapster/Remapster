@@ -109,6 +109,69 @@
     "K-10": "Shore unchanged, water even up to the line; clean."
    },
    "summary": "The decorator's four changes are right: the lake has the colour of the river, the gates have their towers, the vegetable beds meet the wall without a second line, and the Rhinostery's leader keeps clear of the bed. Nothing new is wrong. Two low findings for the cartographer stay open, as that role did not run: the narrow gate openings and the islet's line."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-29T00:06Z",
+   "reviewed": {
+    "decor.svg": "09d5ab3e5103c401a8fe840b108b41fa740942c2",
+    "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+    "labels.json": "828156937770dfdb8b84db0a2503ef1ac8b5e3c4",
+    "map.svg": "dde995aaf546843f83f3cdfa83c99441ab611955"
+   },
+   "coverage": {
+    "F-7": "West shore of the lake, one line, land outside is bare paper; clean.",
+    "G-7": "West and middle shop in gold with whole outlines, leader dot of Federal Magic Reserve in the middle of its shop; clean.",
+    "F-8": "Grove road up to the west gate, sides meet the towers; the tail of the red arrow starts on the road; clean.",
+    "G-8": "West gate: the red one-way arrow goes through the middle of the opening, head on the street with room round it; walls, towers and opening are as before, as the remark asks.",
+    "H-7": "East shop in gold, its leader dot in the middle; fork bridge west arm whole; the islet's line is still at full strength (F002).",
+    "I-7": "Broken east arm of the bridge keeps its gap and torn ends, as in the data; islet with its tree unchanged (F002).",
+    "H-8": "Head of the red one-way arrow lies on the street north of the south gate with room round it; lakeside bed meets the wall; clean.",
+    "I-8": "Lakeside bed, stone bridge to the Rhinostery open at both ends; clean.",
+    "H-9": "South gate: the red arrow rises from the road through the opening, its tail on the road; road sides clean.",
+    "I-9": "West shore below the stone bridge, one line, no gap; clean.",
+    "H-10": "South road bends west, both sides whole; clean.",
+    "I-10": "South-west shore of the lake; clean.",
+    "L-3": "Open north end of the Blacktea River, water and banks fade out; the two free ends lint lists are this open end; clean.",
+    "L-4": "River between its two banks, even water; clean.",
+    "L-5": "River bends south-east, both banks whole; clean.",
+    "M-5": "Short piece of the river's east bank; clean.",
+    "L-6": "River's south end closed at its true place; the end of the name Rhinostery stands clear of it; clean.",
+    "M-6": "South-east corner of the river's end; the ways to 94/1 that reach lists here are wooded bank and covered river, no floor on purpose; clean.",
+    "H-5": "Way to 94/1 fades out at its open north end; clean.",
+    "I-5": "Corner of the same open end; clean.",
+    "H-6": "North shore and the path to the bridge; the way to 94/1 reach lists at a1 is wooded bank without floor on purpose; clean.",
+    "I-6": "Path joins the fork bridge without a step, torn west end of the broken arm as in the data; clean.",
+    "D-6": "Grove yard fades out to the west and north where the data ends; clean.",
+    "E-6": "North part of the grove house in gold with its porch, yard wall whole; clean.",
+    "D-7": "South-west edge of the yard fades out; clean.",
+    "E-7": "South part of the grove house, porch lines as the game map draws them; clean.",
+    "F-6": "Name Baren-Moren - Hatter on free paper, north-west shore below it; clean.",
+    "G-6": "Leader leaves the name level, bends on free paper and crosses the shore once; clean.",
+    "J-6": "Rhinostery's leader bends on free paper and crosses the shore square; the way to 94/1 reach lists at a1 is wooded bank; clean.",
+    "K-6": "Name Rhinostery on free paper, north-east shore; clean.",
+    "J-7": "Vegetable bed meets the wall with no second line, leader keeps 16 px from it; clean.",
+    "K-7": "East shore and the tongue of land, one line all along; clean.",
+    "D-8": "Grove road fades out at its open west end, the name Gingerberry Grove stands clear beside it; clean.",
+    "E-8": "Grove road, both sides whole and even ground; clean.",
+    "L-7": "North-east shore of the east bay; clean.",
+    "K-8": "Pier with its eight-sided platform, open to the Rhinostery's ground; clean.",
+    "L-8": "East end of the platform and the east shore; clean.",
+    "J-8": "North house and footbridge of the Rhinostery as one gold shape, leader dot well inside; clean.",
+    "J-9": "South house with its stairs block, thin stairs down to the lower terrace, soft shadow at the foot of the ledge; the ledge's free end lint lists at x 1250 stands over the stairs on purpose; clean.",
+    "K-9": "East edge of the Rhinostery's ground and the south-east shore; clean.",
+    "L-9": "South-east corner of the east bay, one line, even water; clean.",
+    "J-10": "South shore of the lake, one line, even water; clean.",
+    "K-10": "South-east shore; clean.",
+    "G-10": "South road, both sides whole; clean.",
+    "G-11": "South road fades out at its open end where the data stops; clean."
+   },
+   "remarks": {
+    "decorator:west-gate-one-way": "followed",
+    "decorator:south-gate-one-way": "followed"
+   },
+   "summary": "Both stone gates now have their red one-way arrow, from the road through the opening to the street, as the two new remarks ask; gates, openings and road are as they were. Nothing new is wrong in the 45 cells. One low finding stays open, the islet's line; the one on the narrow gate openings is accepted, as the remarks want the openings kept as drawn."
   }
  ],
  "findings": [
@@ -130,7 +193,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The openings of the two stone gates are narrower than the gates",
@@ -149,6 +212,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The walls are unchanged, as the cartographer did not run: about 6 px are clear at the south gate and 8 px at the west gate, where the piers leave about 10. The new towers do not touch the openings, so wall-7, wall-8, wall-1 and wall-2 can still be drawn back at their free ends."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The remarks west-gate-one-way and south-gate-one-way, newer than this finding, say that each gate and its opening stay as they are drawn. The openings are still about 6 and 8 px wide, but the arrow through each shows that it is a way and which way it works."
     }
    ]
   },
@@ -186,6 +256,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "wall-t28aa7 is unchanged, as the cartographer did not run: the islet's line is still at full strength."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at again: wall-t28aa7 is unchanged, as the cartographer did not run; the islet's line is still at full strength."
     }
    ]
   },

@@ -1,0 +1,286 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "land",
+   "why": "the whole map in one: both plains, the tunnels between them, the chasm with its bridges and ledge ways, and Parradamo Tor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      0,
+      512,
+      202
+     ],
+     "why": "tunnel ceilings, the ridges over the tunnels, tall rocks and plants over the floor; in boxes, since the two rising exit tunnels have cuts of their own"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      202,
+      227.7,
+      214
+     ],
+     "why": "tunnel ceilings, the ridges over the tunnels, tall rocks and plants over the floor; in boxes, since the two rising exit tunnels have cuts of their own"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      214,
+      250,
+      232
+     ],
+     "why": "tunnel ceilings, the ridges over the tunnels, tall rocks and plants over the floor; in boxes, since the two rising exit tunnels have cuts of their own"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      262,
+      202,
+      512,
+      232
+     ],
+     "why": "tunnel ceilings, the ridges over the tunnels, tall rocks and plants over the floor; in boxes, since the two rising exit tunnels have cuts of their own"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      232,
+      512,
+      241
+     ],
+     "why": "tunnel ceilings, the ridges over the tunnels, tall rocks and plants over the floor; in boxes, since the two rising exit tunnels have cuts of their own"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      241,
+      265,
+      245.5
+     ],
+     "why": "tunnel ceilings, the ridges over the tunnels, tall rocks and plants over the floor; in boxes, since the two rising exit tunnels have cuts of their own"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      270.5,
+      241,
+      512,
+      245.5
+     ],
+     "why": "tunnel ceilings, the ridges over the tunnels, tall rocks and plants over the floor; in boxes, since the two rising exit tunnels have cuts of their own"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      245.5,
+      512,
+      512
+     ],
+     "why": "tunnel ceilings, the ridges over the tunnels, tall rocks and plants over the floor; in boxes, since the two rising exit tunnels have cuts of their own"
+    },
+    {
+     "op": "cut",
+     "h": 21.7,
+     "box": [
+      227.7,
+      202,
+      235,
+      208
+     ],
+     "why": "ceiling of the tunnel past exit z072, which rises east: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 25,
+     "box": [
+      227.7,
+      208,
+      229.2,
+      209.7
+     ],
+     "why": "ceiling of the tunnel past exit z072, which rises east: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 25.5,
+     "box": [
+      229.2,
+      208,
+      235,
+      209.7
+     ],
+     "why": "ceiling of the tunnel past exit z072, which rises east: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 27.5,
+     "box": [
+      227.7,
+      209.7,
+      229.6,
+      214
+     ],
+     "why": "ceiling of the tunnel past exit z072, which rises east: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 30.6,
+     "box": [
+      229.6,
+      209.7,
+      231.2,
+      214
+     ],
+     "why": "ceiling of the tunnel past exit z072, which rises east: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 34,
+     "box": [
+      231.2,
+      209.7,
+      250,
+      214
+     ],
+     "why": "ceiling of the tunnel past exit z072, which rises east: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 37.5,
+     "box": [
+      250,
+      202,
+      262,
+      217
+     ],
+     "why": "ceiling of the tunnel past exit z074, which rises north from 4 to 37 yalm: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 33.5,
+     "box": [
+      250,
+      217,
+      262,
+      221
+     ],
+     "why": "ceiling of the tunnel past exit z074, which rises north from 4 to 37 yalm: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 28.5,
+     "box": [
+      250,
+      221,
+      262,
+      223
+     ],
+     "why": "ceiling of the tunnel past exit z074, which rises north from 4 to 37 yalm: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 26.3,
+     "box": [
+      250,
+      223,
+      262,
+      225
+     ],
+     "why": "ceiling of the tunnel past exit z074, which rises north from 4 to 37 yalm: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 23.4,
+     "box": [
+      250,
+      225,
+      253,
+      232
+     ],
+     "why": "ceiling of the tunnel past exit z074, which rises north from 4 to 37 yalm: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 20.8,
+     "box": [
+      253,
+      225,
+      254.7,
+      232
+     ],
+     "why": "ceiling of the tunnel past exit z074, which rises north from 4 to 37 yalm: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 17.5,
+     "box": [
+      254.7,
+      225,
+      257,
+      232
+     ],
+     "why": "ceiling of the tunnel past exit z074, which rises north from 4 to 37 yalm: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 14,
+     "box": [
+      257,
+      225,
+      262,
+      229.5
+     ],
+     "why": "ceiling of the tunnel past exit z074, which rises north from 4 to 37 yalm: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 10,
+     "box": [
+      257,
+      229.5,
+      262,
+      232
+     ],
+     "why": "ceiling of the tunnel past exit z074, which rises north from 4 to 37 yalm: fixed heights between floor and ceiling, step by step"
+    },
+    {
+     "op": "cut",
+     "h": 8.5,
+     "box": [
+      265,
+      241,
+      270.5,
+      245.5
+     ],
+     "why": "ceiling over the shelf where the tunnel of exit z074 drops into the tunnel below"
+    }
+   ],
+   "tracing": {
+    "reach_yalm": 4,
+    "gap_yalm": 8,
+    "shortest_line_yalm": 14,
+    "city_shortest_line_yalm": 8
+   }
+  }
+ ]
+}

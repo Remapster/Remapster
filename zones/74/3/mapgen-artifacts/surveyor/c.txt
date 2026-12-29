@@ -1,0 +1,32 @@
+trim: out/trim.json
+Floor no picture shows: 2 places of 20 m.u.² or more, 53.9 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+2 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 966,1271 px (box [839, 1187, 1081, 1273]): 27.5 m.u.², height 13 to 13.8, under it other floor at 4.5; the data says players reach it; marked as not floor
+  at 966,905 px (box [839, 903, 1081, 989]): 26.4 m.u.², height 13 to 13.8, under it other floor at 4.5; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+halls | 4887.7 | 32.9 | 0.9992 | 0.0008 | 0.0000 | 0.0000 | 487.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 4855.5 m.u.² (bare 32.9 left out), visible in a layer 0.9990, in no trim's target 0.0001; by bake {'main': 0.999}; unreached floor visible in a trim 0.9758
+
+halls: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:2340 ar_ts_pole01_h 0.4 [241.7, 253.8, 242.2, 254.3] floor [4.8, 5.1] surface [7.3, 7.8]
+  0:2341 ar_ts_pole01_h 0.4 [241.7, 257.6, 242.2, 258.4] floor [4.0, 5.1] surface [7.3, 7.6]
+  0:2343 ar_ts_pole01_h 0.4 [237.7, 253.8, 238.3, 254.3] floor [4.1, 5.1] surface [7.3, 7.8]
+  0:2529 ar_ts_pole01_h 0.4 [241.7, 285.6, 242.2, 286.4] floor [4.0, 5.1] surface [7.3, 7.6]
+  0:2530 ar_ts_pole01_h 0.4 [241.7, 289.6, 242.2, 290.2] floor [4.8, 5.1] surface [7.3, 7.8]
+  0:2342 ar_ts_pole01_h 0.3 [237.7, 257.6, 238.3, 258.4] floor [4.1, 5.1] surface [7.3, 7.6]
+  0:2527 ar_ts_pole01_h 0.3 [237.7, 289.6, 238.3, 290.2] floor [4.1, 5.1] surface [7.3, 7.6]
+  0:2528 ar_ts_pole01_h 0.3 [237.7, 285.6, 238.3, 286.4] floor [4.1, 5.1] surface [7.3, 7.6]
+  0:286 ar_jo01 0.2 [231.2, 269.5, 231.4, 274.4] floor [0.5, 2.4] surface [6.5, 6.5]
+  0:342 ar_jo01 0.2 [248.8, 269.9, 248.8, 274.4] floor [0.5, 2.4] surface [6.5, 6.5]
+  0:286 ar_jo01 0.1 [231.2, 269.5, 231.2, 274.4] floor [0.5, 2.4] surface [6.5, 6.5]
+  0:342 ar_jo01 0.1 [248.2, 271.2, 248.5, 271.4] floor [0.1, 0.1] surface [4.0, 4.0]
+  0:1004 ar_rm_wall03 0.1 [232.2, 271.2, 232.5, 272.6] floor [0.1, 0.1] surface [4.0, 4.0]
+  0:2473 ar_dr_open 0.1 [247.8, 271.2, 248.2, 272.6] floor [-0.0, 0.1] surface [4.0, 4.0]
+  0:2474 ar_dr_open 0.1 [231.8, 271.2, 232.2, 272.6] floor [0.1, 0.1] surface [4.0, 4.0]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  halls.ops[1] | box [180, 220, 300, 324] h [7, 25] | 499.1 | cornices, wall tops, door heads and tops of pillars and pedestals: all real floor of this map lies between 0 and 6.2 yalm, and no stairs lead higher
+passed (each layer and all floor at least 0.98): True
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again

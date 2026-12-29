@@ -1,0 +1,183 @@
+{
+ "format": "remapster-findings/2",
+ "map": "137/0",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:42Z",
+   "reviewed": {
+    "decor.svg": "5936057d4985d8aa4e762abbcbd6b7465dc4eadd",
+    "drawing.svg": "90cff3706e9f4bff887f768dfea84acbc71d9ccc",
+    "labels.json": "dea209e36b5d298e3fb0db9ca085ffeaac555324",
+    "map.svg": "bfc53bdea76e7567c2ebf90b85253a5c4f94e51d"
+   },
+   "coverage": {
+    "H-5": "only the open bay of high cliff, as in the texture and the game map; clean",
+    "I-5": "north tunnel dashed to its blind end; pale cliff open where the tunnel passes, as the handoff says; clean but for the blunt end of wall-74",
+    "H-6": "round hill and outer cliff match the game map; north wall of the upper field follows the data",
+    "I-6": "north way open into the field, walls on the data; fort in the ledge, ledge joins it",
+    "J-5": "outer cliff wall-74 as in the texture; nothing else here",
+    "J-6": "northeast way on the data, its end dashed to the blind end; bay of cliff open where the tunnel passes, as the handoff says",
+    "D-7": "castle gate and way at z3t2 open, fading west, arrow and name right; the way passes between the two crevices; spur on the south crevice raised under D-8",
+    "E-6": "narrow notch north of the terrace is in the texture and walked; the cliffs on the tiles beside it are not on the game map and lie far from any way, so right to leave out",
+    "E-7": "crevices filled as pits, right up to their lines, all in the texture; ways run round their ends",
+    "F-6": "pale cliff wall-81 as on the game map; clean",
+    "F-7": "ledges and the sloping strip to the tunnel follow the heights, tunnel dashed and blind; camp wall on the upper field; ledge-tdf342 open at its north end",
+    "G-6": "north wall on the data, pale cliff from the game map; clean",
+    "G-7": "ramp between its two ledges open at the top, as on the game map; plateaus right",
+    "H-7": "ramp and ledges follow the heights and the game map; conifer stands on a real group of snowy conifers, tower right",
+    "I-7": "both plateaus and the crater as on the game map; tower and conifers stand at real ones",
+    "H-8": "plateau, camp wall and rock right; short line ledge-t03a73 is a real snow drift people walk round",
+    "I-8": "plateau right; the short line ledge-t589aa on the open field is raised, the rest is clean",
+    "J-7": "both ways on the data; tunnel at the east dashed and blind; cover at the northeast way where the game map breaks it off",
+    "K-7": "one pale cliff from the game map, open over the tunnel as the handoff says; clean",
+    "J-8": "blind end of the east tunnel and the pale cliff as on the game map; clean",
+    "D-8": "south side of the castle terrace on the data; crevice closed at the wall; clean",
+    "E-8": "crevices right, ways round their ends open; the crevice at d4 is left out, raised",
+    "E-9": "pale cliff as on the game map; notch of the terrace is in the texture",
+    "F-8": "ledge and the south wall on the data, plateau right; pale bay from the texture; clean",
+    "G-8": "camp walls stand on the real ones, paper inside, no way closed; rock right",
+    "F-9": "pale cliff only, as in the texture; clean",
+    "G-9": "both ways south open, walls on the data; camp wall right; clean",
+    "H-9": "south wall on the data, camp wall and rock right; clean",
+    "I-9": "open field and the mouth of the south way open; clean",
+    "H-10": "pale cliff as on the game map; clean",
+    "I-10": "south way dashed to its blind end; blunt end of wall-85 raised under I-5",
+    "J-9": "way east on the data; the gate posts leave the way open; clean",
+    "K-9": "exit z3t0 open and fading, arrow in line with it and the name nearest its tip; door _3t0 lies between the two posts, the way is open there as the handoff says",
+    "J-10": "pale cliffs as on the game map; clean",
+    "K-10": "end of a pale cliff only; clean",
+    "F-10": "side of a pale cliff only; clean",
+    "G-10": "crossing and all four ways right; tunnel mouths open, covered piece as the game map breaks it off; clean",
+    "G-11": "blind end of the southwest tunnel, dashed round; clean"
+   },
+   "summary": "The map reads well and keeps to the data: every way, tunnel, ledge and plateau of the field is there, both exits are open and named, and the walls join. Only blemishes are left: a ledge on the wrong snow drift, a spur and a missing crevice on the west terraces, and two blunt cliff ends."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-8/a4",
+   "box": [
+    1090,
+    1055,
+    1192,
+    1082
+   ],
+   "ids": [
+    "ledge-t589aa"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the ledge stands on the snow drift people walk over, not on the one that blocks",
+   "text": "The field has three long snow drifts here. The walkable floor runs on over the one at (1094, 1059) to (1109, 1068), so ledge-t589aa closes nothing, and it looks like a stray stroke. The drift at (1168, 1074) to (1190, 1078) is cut out of the walkable floor, as the one under ledge-t03a73 is, and has no line. Right: take ledge-t589aa out, and draw one like ledge-t03a73 along the drift from (1168, 1074) to (1190, 1078). How to see it: ./xi crop 137 0 1085,1050 1225,1100 --zoom 8 --maps height,walkable,map.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "D-7/d4",
+   "box": [
+    540,
+    944,
+    556,
+    956
+   ],
+   "ids": [
+    "wall-15",
+    "wall-51"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the south crevice has a spur that is a pillar",
+   "text": "wall-15 runs from the northwest corner of the crevice to (543, 952) and leaves a small black hook. In the texture that is a free-standing pillar at (545, 950), the twin of the one at (545, 937), which has no outline, with snow between it and the crevice. Right: no spur; the crevice wall-51 has a plain corner at about (550, 950).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "E-8/d4",
+   "box": [
+    686,
+    1040,
+    702,
+    1072
+   ],
+   "ids": [
+    "wall-23"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the crevice at the southeast corner of the terraces is not drawn",
+   "text": "In the texture and the height map a deep crevice runs from (693, 1043) south to about (694, 1070), some 8 px wide, between the terrace and the rock. It is the south twin of the crevice drawn as wall-60 at E-7/c1. Here wall-23 follows its west side and plain paper lies behind, so the edge looks like a rock wall and not like a crevice. The walked edge itself is right. Right: a pit (data-pit) from wall-23 east to about x 699, y 1043 to 1070, as wall-60 has it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "I-5/c4",
+   "box": [
+    1118,
+    672,
+    1150,
+    694
+   ],
+   "ids": [
+    "wall-74",
+    "wall-85"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "two pale cliffs end blunt beside a tunnel",
+   "text": "The west end of wall-74 at (1146, 689) and the east end of wall-85 at about (1124, 1261) are cut off with full width, while the other pale cliffs taper to a point (W-10). Both ends lie about 6 px from the dashed side of a tunnel, so compose takes them as meeting it. Right: end each line some 4 px earlier, so that it tapers like wall-73. Also in: I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

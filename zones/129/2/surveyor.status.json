@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.994; all floor 0.994); marked not floor, in none of these shares: 3.5 m.u.² of reached floor: cave.ops[1] 0.6 (ledges on a free-standing rock column, 4 to 10 yalm up: the top of an object, no way for people); cave.ops[2] 3 (the rim of the giant shell that sticks out behind the rock wall of the hall: outside the cave); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "981f2ab621c4115d74b6f58feb960681a1c95e4a",
+    "frame.json": "087f9944a3aa919f95b38c42b2f31ce0ec3f8a70",
+    "walkable.geojson": "d6b322b8d64c57ce217f16bc422eb464fe71cac7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wall-gaps",
+   "text": "The traced wall lines have three gaps where the rock wall in fact runs on: north side of the way at (250-254, 228-230), west side at (245-246, 236-241), north side of the east arm at (286-291, 277-278). Close them along the edge of the floor in the texturemap. The lines end openly only at the five passages.",
+   "applies_to": {
+    "box": [
+     244,
+     227,
+     292,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-shell",
+   "text": "Two giant sea shells lie in the hall. The one at (258-264, 269-274) lies flat and people walk over it. The one at (274-279.5, 267.5-274.5) goes through the east wall: its pale rim east of about 278.5 shows outside the cave and is no floor. The wall of the hall runs across the shell, not round its rim.",
+   "applies_to": {
+    "box": [
+     273,
+     267,
+     280,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-column",
+   "text": "A free-standing rock column, about 2 map units wide and at least 10 yalm high, stands in the southwest chamber. People walk round it. The trim shows its lower part, and the wall lines leave it out. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     230.4,
+     279.6,
+     232.5,
+     281.8
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "side-slab",
+   "text": "The ragged spur at the west side of the northwest chamber is a slab of rock that sticks into the wall. It is no way on. The game map has a plain wall there; so do the traced lines.",
+   "applies_to": {
+    "box": [
+     224.5,
+     250.5,
+     228.5,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "inner-doors",
+   "text": "The doors _3l2 at (264, 256) and _3la at (232, 272) stand inside this map, across a way that goes on. The thin rock rims seen there in the texturemap are the door frames, no walls across the way.",
+   "applies_to": {
+    "box": [
+     229,
+     255,
+     267,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "heights",
+   "text": "The hall and the south and east chambers lie at about 0 yalm, the northwest chamber at about -30, the north chamber at about -20; the ways between them are long slopes. The east arm climbs to about 11 yalm at its passage. No walkway runs over another.",
+   "applies_to": {
+    "box": [
+     213,
+     227,
+     299,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes the rock ceiling and the upper part of the leaning walls only. It removes no shape that the game map draws.",
+   "applies_to": {
+    "box": [
+     213,
+     227,
+     299,
+     289
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "981f2ab621c4115d74b6f58feb960681a1c95e4a",
+    "frame.json": "087f9944a3aa919f95b38c42b2f31ce0ec3f8a70",
+    "walkable.geojson": "d6b322b8d64c57ce217f16bc422eb464fe71cac7"
+   },
+   "outputs": {
+    "trim.json": "c89ff9fe242be3c79d2d22d77d0f98de5cc807de"
+   }
+  }
+ ]
+}

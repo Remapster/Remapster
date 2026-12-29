@@ -1,0 +1,202 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (mine 0.996; all floor 0.995); marked not floor, in none of these shares: 35.1 m.u.² of reached floor: mine.ops[1] 8 (upper side of the tunnel's rock ceiling (0:93) over the timber props, south-west bend; the tunnel floor is at -0.3 to 2); mine.ops[2] 2.5 (upper side of the tunnel's rock ceiling (0:86) over the timber props, west tunnel; the floor is at -0.4 to 2); mine.ops[3] 4.8 (upper side of the tunnel's rock ceiling (0:91) over the timber props, east tunnel; the floor is at -0.2 to 2); mine.ops[4] 7 (roof of the closed wooden shed (0:1209)); mine.ops[5] 6.5 (roof of the open wooden shelter (0:3312)); mine.ops[6] 4.7 (beams and top of the southern lift tower; its deck at 1 stays floor); mine.ops[7] 1.6 (beams and top of the northern lift tower; its deck at 1 stays floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+    "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+    "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-walls-traced-as-built",
+   "text": "The hall and all tunnels are natural rock with an earth floor. The traced wall lines carry the class of built walls; only the shed, the shelter and the two lift platforms are built.",
+   "applies_to": {
+    "box": [
+     208,
+     223,
+     298,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "Four rock pillars stand in the hall from floor to ceiling, at map units (260.5, 236), (275.7, 244.5), (260.5, 252.3) and (267.6, 259.6). They are the white holes in the picture, about 1.3 map units wide, with a wider rock foot. The wall lines do not show them, and the game map does not draw them. People walk round them.",
+   "applies_to": {
+    "box": [
+     259,
+     235,
+     277,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-terraces",
+   "text": "The hall's rim rises in low rock terraces, from about -1 yalm in the middle to 4.6 at the outer wall. Their edges show in the picture and the height map but have no wall lines. The outer wall is the line the game map draws.",
+   "applies_to": {
+    "box": [
+     246,
+     229,
+     283,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lift-platforms",
+   "text": "Two wooden platforms with a ramp at the west end, their decks at about 1 yalm, some 2 yalms over the hall floor. On each stands a tall timber lift tower on four posts. The beams and tops of the towers are cut away and are not floor; the decks are floor. The II-shaped lines on the southern one are its posts and rails, not walls. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     266,
+     237.5,
+     277.5,
+     256.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shed-and-shelter",
+   "text": "A closed wooden shed at (270.7, 235.2) and an open shelter at (258.4, 260.2). Their roofs are cut away and are not floor. These roofs are the upper-level pieces P1 and P4 of the brief, so they are no bridges: draw no bar on floor-L1 and nothing in walls-hidden for them. The game map draws neither building.",
+   "applies_to": {
+    "box": [
+     255.8,
+     234,
+     273,
+     261.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-upper-level",
+   "text": "None of the 9 pieces of level 1 is floor people walk on: two are the roofs of the shed and the shelter, two are beams of the southern lift tower, five are the upper side of the tunnel ceilings over the timber props.",
+   "applies_to": {
+    "box": [
+     240,
+     234,
+     275,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "timber-props",
+   "text": "Timber props stand along the sides of the tunnels at three places: the west tunnel by the hall, the south-west bend, and the east tunnel by the hall. Their cross beams are cut away. The thin dark strokes left beside the rock are the posts; the wall is the rock behind them.",
+   "applies_to": {
+    "box": [
+     240,
+     246,
+     288,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-boulders",
+   "text": "Each of the three passages is closed in the 3D data by a boulder that is its door. The northern one (0:409, door _kli) lay on this map's floor and is removed; the other two lie just past the data's edge. Leave all three passages open: north at (248, 224), west at (208, 280), south-east at (280, 288).",
+   "applies_to": {
+    "box": [
+     207,
+     222,
+     283,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-tunnel-dead-ends",
+   "text": "The two short arms of the west tunnel end in rock. No passage or door is there.",
+   "applies_to": {
+    "box": [
+     224,
+     246,
+     240,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+    "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+    "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+   },
+   "outputs": {
+    "trim.json": "6ba7e26e94604c118084e6fb90ef8666a1f8c5ed"
+   }
+  }
+ ]
+}

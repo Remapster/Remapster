@@ -1,0 +1,208 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3d5715b06c86a9d842024d8b6aa6e499a2f73d0f",
+    "edges.geojson": "83eb1429c7907705cb9d56cb9799e66b8d33216b",
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+    "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "19ca3f4cb144d07166151fef955703fdfc18d4d1",
+    "edges.geojson": "83eb1429c7907705cb9d56cb9799e66b8d33216b",
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+    "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lake-colour",
+   "text": "Lake Jaroia has the lake colour (rm-f-water) as S-03 says, though the game map paints it in the green of the two springs.",
+   "applies_to": {
+    "box": [
+     816,
+     1230,
+     946,
+     1362
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "spring-leaders",
+   "text": "Ludiwa Spring, Lake Jaroia and Memjar Spring keep the places given in water-names.json. They stand up to 200 px from their water, not in or beside it, so each has a leader, as on the game map.",
+   "applies_to": {
+    "box": [
+     319,
+     590,
+     948,
+     1720
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "coast-by-game-map",
+   "text": "The coast past (1110,676), from (1246,617) to (1518,576), and past (1408,945) is drawn after the game map where it shows one, and joined loosely between (1388,560) and (1518,576), where neither the game map nor the data has a shore. It has half opacity.",
+   "applies_to": {
+    "box": [
+     1060,
+     560,
+     1520,
+     960
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-drops",
+   "text": "One-way arrows stand on the ledges at (817,698), (579,1519) and (1140,1433): each runs from wall to wall and drops about 7 to 8 yalms. That nobody can climb back is judged from the heights, not tested in the game.",
+   "applies_to": {
+    "box": [
+     560,
+     660,
+     1180,
+     1550
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "extra-towers",
+   "text": "The game map marks only the tower at Nashron's Fist. The towers at (1368,752), (835,605) and (554,1411) and the lighthouse at (1574,655) are real buildings in the 3D view, added as landmarks. The one at (835,605) stands about 10 px south-east of its true foot and at 90 % size, to clear the wall and the ledge.",
+   "applies_to": {
+    "box": [
+     540,
+     570,
+     1600,
+     1430
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rolanberry-exit-name",
+   "text": "The game map does not print Rolanberry Fields; the name comes from exits.json.",
+   "applies_to": {
+    "box": [
+     1310,
+     1490,
+     1610,
+     1590
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "fewer-trees",
+   "text": "The map has fewer trees than the game map on purpose: a tree stands only where its whole shape is clear of walls, ledges, ramps and shores. The south bank (H-8) and the hollow at E-10 have none for that reason.",
+   "applies_to": {
+    "box": [
+     650,
+     970,
+     1130,
+     1360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3d5715b06c86a9d842024d8b6aa6e499a2f73d0f",
+    "edges.geojson": "83eb1429c7907705cb9d56cb9799e66b8d33216b",
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+    "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+   },
+   "outputs": {
+    "decor.svg": "ea7d0b62b7943e2bc87cfe784bf79b407a3c90c6",
+    "labels.json": "23873626a202d5beab10b6ff26e9eaa4d4f02e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "19ca3f4cb144d07166151fef955703fdfc18d4d1",
+    "edges.geojson": "83eb1429c7907705cb9d56cb9799e66b8d33216b",
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+    "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+   },
+   "outputs": {
+    "decor.svg": "ce8deddc3114860e1b263c142794d00d7d6ef14c",
+    "labels.json": "23873626a202d5beab10b6ff26e9eaa4d4f02e23"
+   }
+  }
+ ]
+}

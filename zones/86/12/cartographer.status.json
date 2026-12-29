@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4ee3a8ee99bde65d2593cb1fa1d4ba5cacb7ec7f",
+    "features.geojson": "63c6c292a0416ab61e14da06fbba69cc5c1ed869",
+    "frame.json": "b58584fa74c64205f018b702a82aa8db55afff48",
+    "trim.json": "d0aa1ba876c2d382b338ea91a03d8d6b307acb9a",
+    "walkable.geojson": "92380b5e9be1c77f138f6c85ef94a2552c9303f2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cliffs",
+   "text": "ledge-1 (west) and ledge-2 (east) run right across the tunnel on purpose: a sheer drop of about 9 yalms, high side north. The game map draws a line at both, unlike what the surveyor's cliff-west says. Nobody can walk up. That players can jump down is likely, not tested; if so each takes the one-way arrow (E-09), pointing south, at about (1058,1038) and (1186,1038).",
+   "applies_to": {
+    "box": [
+     1036,
+     1028,
+     1208,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-north",
+   "text": "A shallow pool fills the tunnel here. The floor runs on under it and the way is open, as on the game map; the walls pass straight over the mouths of its two side gullies, which lead nowhere. If the pool is drawn as water, it lies over drawn floor, so the floor would need a hole there: say so to the cartographer.",
+   "applies_to": {
+    "box": [
+     928,
+     968,
+     952,
+     998
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-middle",
+   "text": "As pool-north: a shallow pool on open floor, gullies left out.",
+   "applies_to": {
+    "box": [
+     1100,
+     1036,
+     1118,
+     1058
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-southwest",
+   "text": "As pool-north: a shallow pool on open floor, gullies left out.",
+   "applies_to": {
+    "box": [
+     908,
+     1290,
+     932,
+     1310
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-tunnel",
+   "text": "The brief warns of floor behind door _2ek to be drawn as a room. It is a tunnel people walk through and the game map draws it as one, so it is floor with walls (R-01).",
+   "applies_to": {
+    "box": [
+     916,
+     892,
+     948,
+     992
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-shelves",
+   "text": "Walls moved in by 2 to 5 px from the traced lines at four spots, (904,1071), (1168,1094), (945,1224) and (1232,1032), to leave out rock shelves about 5 yalms over the ground.",
+   "applies_to": {
+    "box": [
+     896,
+     1024,
+     1236,
+     1232
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4ee3a8ee99bde65d2593cb1fa1d4ba5cacb7ec7f",
+    "features.geojson": "63c6c292a0416ab61e14da06fbba69cc5c1ed869",
+    "frame.json": "b58584fa74c64205f018b702a82aa8db55afff48",
+    "trim.json": "d0aa1ba876c2d382b338ea91a03d8d6b307acb9a",
+    "walkable.geojson": "92380b5e9be1c77f138f6c85ef94a2552c9303f2"
+   },
+   "outputs": {
+    "drawing.svg": "bcead16782dea786bc41882f660a4fe6edf408cb"
+   }
+  }
+ ]
+}

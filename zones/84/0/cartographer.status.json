@@ -1,0 +1,273 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "72992067415f1b476f820f0e8f5189a4a0d6a126",
+    "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+    "frame.json": "91e9db3c5d4b58b76d2147d92dc69fb6d3f53d34",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "bbf2483d301c05d81eab291fd9083bcaa1fa92b6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "east-shore-left-out",
+   "text": "New fort wall from (1233,694) to (1355,888) has no gate, and the walkable floor ends at it. The strip of ground between it and the sea is left out (E-11); only the coast line stays. The old rock edge there is gone too. Nothing goes behind the wall: no trees, no names.",
+   "applies_to": {
+    "box": [
+     1233,
+     690,
+     1420,
+     890
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "jeuno-road-closed",
+   "text": "The exit to Upper Jeuno and the Artisan Bridge are gone. The floor runs on to x 1504, where the walkable floor ends, and a wall line closes it. The ground behind it shows in the texture but nobody can walk it. The coast is one line now where the bridge began. No bridge, name or arrow here, although the game map still shows Artisan Bridge.",
+   "applies_to": {
+    "box": [
+     1482,
+     1040,
+     1660,
+     1215
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "burrows-short",
+   "text": "The chambers under all fifteen mounds are gone in this zone. Each mound has only a covered way of about 14 px. Seven lead to The Eldieme Necropolis [S], with a door at the mouth, and are open at the inner end; the other eight are closed at the end. No extra piece past the exits: it showed as a pale bar on the mound. The mounds and their arches stay.",
+   "applies_to": {
+    "box": [
+     515,
+     650,
+     1275,
+     1300
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "j7-tower",
+   "text": "A closed walled square nobody can enter, with the campaign fort marker. Plain outline with floor inside. A landmark or label would help.",
+   "applies_to": {
+    "box": [
+     1256,
+     929,
+     1281,
+     953
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "k9-wall-walk",
+   "text": "The fort walls in K-8 and K-9 are wall walks, drawn as two lines about 6 px apart, wider than the true 4 px so that both show. This western piece has no ramp of its own; the way onto it runs over the gate, which is not drawn.",
+   "applies_to": {
+    "box": [
+     1329,
+     1095,
+     1348,
+     1114
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "k8-ramps",
+   "text": "The fort walls have three ramps up to the wall walk, at (1342,1076), (1399,1054) and (1398,1130). They have no steps in the pictures. Each is a pocket open at its foot. The towers beside the gates are not drawn.",
+   "applies_to": {
+    "box": [
+     1328,
+     1032,
+     1425,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-ramps",
+   "text": "Four new paved ramps cross the ledges of F-5 and F-6: at (820,642), (788,706), (766,756) and (706,788). They are open at both ends; the floor falls about 8 yalms along each. No steps show in the pictures.",
+   "applies_to": {
+    "box": [
+     698,
+     634,
+     830,
+     797
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "fort-gates",
+   "text": "The gaps in the long walls are gates with doors (_2c0 to _2ca), not mistakes.",
+   "applies_to": {
+    "box": [
+     660,
+     565,
+     1440,
+     1195
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "d6-gatehouse",
+   "text": "A closed stone gatehouse stands in the rock at the north-west corner of D-6. Its front is the short straight wall. It is no exit in the data.",
+   "applies_to": {
+    "box": [
+     496,
+     783,
+     518,
+     805
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rolanberry-bridge",
+   "text": "Row 7 lists gone ground along the Rolanberry bridge. The bridge still stands in this zone's pictures and in 3D, so it stays as in the original.",
+   "applies_to": {
+    "box": [
+     1440,
+     1290,
+     1490,
+     1550
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-ruins",
+   "text": "Small bits of curved brick wall stand on top of some mounds, at about (721,688), (918,848), (1077,720), (1140,848) and (1200,1265). Left out as too small to draw; they could be a small ruin landmark.",
+   "applies_to": {
+    "box": [
+     712,
+     680,
+     1208,
+     1273
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-things",
+   "text": "Rows 25 to 29 (small pillars gone) and the buttresses on the walls are too small to draw. The free walls of the original in G-6, H-7 and G-7 that this zone lacks are taken out; the others are moved to their places here.",
+   "applies_to": {
+    "box": [
+     738,
+     688,
+     1430,
+     1052
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "72992067415f1b476f820f0e8f5189a4a0d6a126",
+    "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+    "frame.json": "91e9db3c5d4b58b76d2147d92dc69fb6d3f53d34",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "bbf2483d301c05d81eab291fd9083bcaa1fa92b6"
+   },
+   "outputs": {
+    "drawing.svg": "3e6ebf1aa7ebae49876fbcba92f7927e57b7c292"
+   }
+  }
+ ]
+}

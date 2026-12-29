@@ -1,0 +1,224 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "grounds",
+   "why": "the whole training grounds: the cave ways, the two open yards, and the wooden bridges over the north yard",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      231.0,
+      232.0,
+      248.0,
+      239.2
+     ],
+     "h": [
+      -3.7,
+      3.5
+     ]
+    },
+    {
+     "box": [
+      264.0,
+      232.0,
+      280.0,
+      248.2
+     ],
+     "h": [
+      -3.7,
+      3.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      211,
+      209,
+      308,
+      270.5
+     ],
+     "h": [
+      11.5,
+      31
+     ],
+     "why": "shelves and hilltops of the cliffs round the north yard, and the top of its mound: 6 yalms and more over the terrace, sheer, nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      227,
+      286.5,
+      269,
+      316.5
+     ],
+     "h": [
+      16.5,
+      31
+     ],
+     "why": "the same shelves and hilltops round the south yard, whose terrace is at 11"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      255.5,
+      259.4,
+      259.5,
+      263.3
+     ],
+     "h": [
+      0.3,
+      4.2
+     ],
+     "why": "top and table of the small stall in the north yard: no floor, the ground runs on under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      253.5,
+      263.3,
+      276.2,
+      270.5
+     ],
+     "h": [
+      8.5,
+      11.5
+     ],
+     "why": "hangings and beams of the hut on stilts: no floor"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns over the yards and the rock over the cave ways"
+    },
+    {
+     "op": "drop",
+     "why": "black seam rings and door frames that stand across the cave ways",
+     "ids": [
+      "0:2971",
+      "0:2972",
+      "0:2973",
+      "0:2974",
+      "0:2975",
+      "0:3084",
+      "0:3085",
+      "0:3086",
+      "0:3087",
+      "0:3088",
+      "0:3089",
+      "0:3090",
+      "0:3091",
+      "0:3092",
+      "0:3093",
+      "0:3114",
+      "0:3115",
+      "0:3116",
+      "0:3136",
+      "0:3137",
+      "0:3138",
+      "0:1084",
+      "0:1085",
+      "0:1086",
+      "0:1087",
+      "0:1141",
+      "0:1145",
+      "0:1147",
+      "0:2769",
+      "0:2770",
+      "0:2771",
+      "0:2772",
+      "0:2800",
+      "0:2802",
+      "0:2803"
+     ]
+    },
+    {
+     "op": "drop",
+     "why": "the hut on stilts against the south cliff and the small stall before it: floor runs on under both, the game map draws neither",
+     "ids": [
+      "0:1050",
+      "0:1051",
+      "0:1052",
+      "0:1053",
+      "0:1054",
+      "0:1055",
+      "0:1056",
+      "0:1057",
+      "0:2847",
+      "0:2848",
+      "0:1799",
+      "0:1800"
+     ]
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:644"
+     ],
+     "why": "the mound in the north yard, whole, so the cut does not slice it open"
+    }
+   ]
+  },
+  {
+   "name": "under-bridges",
+   "why": "the ground of the north yard under its wooden bridges",
+   "target": [
+    {
+     "box": [
+      231.0,
+      232.0,
+      248.0,
+      239.2
+     ],
+     "h": [
+      -3.7,
+      3.5
+     ]
+    },
+    {
+     "box": [
+      264.0,
+      232.0,
+      280.0,
+      248.2
+     ],
+     "h": [
+      -3.7,
+      3.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns over the yard"
+    },
+    {
+     "op": "drop",
+     "why": "the two wooden bridges, with their platforms and posts",
+     "ids": [
+      "0:1000",
+      "0:1034",
+      "0:1035",
+      "0:1036",
+      "0:1037",
+      "0:1038",
+      "0:1039",
+      "0:1040",
+      "0:1930",
+      "0:1933",
+      "0:1937",
+      "0:1938"
+     ]
+    }
+   ]
+  }
+ ]
+}

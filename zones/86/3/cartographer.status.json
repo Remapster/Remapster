@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d0c1acbaf7abe54199eb108b33099f2c2c300174",
+    "features.geojson": "6b2180912356af8e5cdec71cb0f6a4204ab13d62",
+    "frame.json": "7b5b79ff15ce8f680c1fd8e5297bc0a06666ee12",
+    "trim.json": "7c0058579f38edcd407bb3613907451c2611f802",
+    "walkable.geojson": "f138bd9acb8875dd0910b8cea288761f7bdb2368"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "open-tunnel-ends",
+   "text": "The four tunnel ends are drawn open, as the brief lists them as passages (86/2, 86/4 twice, 86/7). The game map draws all four closed and rounded, and in the geometry a thin rock slab stands across each. I take the slabs for doors seen shut; the data does not prove that each one opens, so the editors may want to confirm it.",
+   "applies_to": {
+    "box": [
+     990,
+     910,
+     1190,
+     1220
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-bridge",
+   "text": "The level 1 piece P2 is the top of a boulder on the cave floor, seen in the 3D view. There is no bridge and no way under it, so there is no floor-L1 and no walls-hidden.",
+   "applies_to": {
+    "box": [
+     1046,
+     1038,
+     1064,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-burrows-closed",
+   "text": "Two small dead-end holes high in the west wall are closed on purpose. The upper one keeps a slight point, as on the game map.",
+   "applies_to": {
+    "box": [
+     996,
+     1042,
+     1012,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-spur-left-out",
+   "text": "The traced wall has a notch round a steep rock that leans on the west wall. The wall is drawn straight past it, as on the game map.",
+   "applies_to": {
+    "box": [
+     1036,
+     994,
+     1052,
+     1014
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-steps-left-out",
+   "text": "The low rock steps along both sides of the cave have no line: short pieces of at most 1.2 yalm, walked over elsewhere, and the game map draws none.",
+   "applies_to": {
+    "box": [
+     1024,
+     972,
+     1112,
+     1172
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d0c1acbaf7abe54199eb108b33099f2c2c300174",
+    "features.geojson": "6b2180912356af8e5cdec71cb0f6a4204ab13d62",
+    "frame.json": "7b5b79ff15ce8f680c1fd8e5297bc0a06666ee12",
+    "trim.json": "7c0058579f38edcd407bb3613907451c2611f802",
+    "walkable.geojson": "f138bd9acb8875dd0910b8cea288761f7bdb2368"
+   },
+   "outputs": {
+    "drawing.svg": "1971af9f1c3ec26cdca5fae99bb74fe4758901af"
+   }
+  }
+ ]
+}
