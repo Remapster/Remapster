@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "190",
- "next_id": 1,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -14,10 +14,122 @@
    "summary": "Maps 190/2 and 190/14 fit together. Their passage at px 608, 960 has the same place and width on both, is open on both, and shows natural ground without a visible seam. Walls, floor tones and level of detail look like one hand, and no floor belonging to one map is repeated beyond the faded way at the passage. No findings.",
    "taken": 1,
    "end": "no open medium+"
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T00:19Z",
+   "reviewed": {
+    "190/1": "0ac25343206a69322f4289f5ac199cf66afb4470",
+    "190/14": "17490e365a197e3da36ceb60383a006e5d3f46f3",
+    "190/2": "e12c7e717d86e8d107c9a5fc3d5c22ad23b8d147"
+   },
+   "summary": "190/2 and 190/14 fit together: their passage is open on both and at the same place. The passage between 190/1 and 190/2 shows on 190/2 only; 190/1 has a plain slab where the stairs come up. The tomb courtyards, the same in the game, have uneven walls on 190/1 and straight ones on 190/2.",
+   "taken": 1
   }
  ],
- "findings": [],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "190/1",
+   "role": "decorator",
+   "cell": "H-10/a1",
+   "box": [
+    945,
+    1233,
+    972,
+    1260
+   ],
+   "ids": [
+    "floor-26"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The stairs down to 190/2 are not drawn",
+   "text": "The only passage between 190/1 and 190/2 is on this slab, and 190/1 shows a plain light square there. A player on 190/1 cannot see that a way leads down. passages.json has it at (959, 1240). 190/2 draws the other side: a stairway going up north, stair-north-1 to stair-north-6, open at (895, 792). In 3D, from inside that stairway, the flight climbs to the underside of the slab. The texture shows the slab closed, so nothing is seen from above, but a flight that leads to another map of the zone is drawn (F-07 as the ferry has it). Right: stair lines across the climb, running west to east between x 952 and 965, from about y 1242 to y 1252, like stair-nw-1 to stair-nw-3 at the north-west tomb. The top step is at the north end, y 1240; the flight goes down to the south. The edge of the opening is the cartographer's, in a finding of its own.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "190/1",
+   "role": "cartographer",
+   "cell": "H-10/a1",
+   "box": [
+    945,
+    1233,
+    972,
+    1260
+   ],
+   "ids": [
+    "floor-26"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The slab has no opening for the passage to 190/2",
+   "text": "The passage to 190/2 at (959, 1240) has no opening on 190/1: floor-26 is a whole square with no line on it. A passage has to be open and line up on both maps (E-01), and 190/2 is open there at (895, 792), 13 px wide. The other three tombs of 190/1 and the one on 190/2 (wall-t2ec20) have an open stairwell with a line on three sides. The texture shows this slab closed, but the stairs of 190/2 come up right under it. Right: the same three-sided line, rm-s-wall_built, about M952,1240 L952,1254 L965,1254 L965,1240: open to the north, where the top step is, and closed to the south, where the flight goes down under the slab. The stair lines inside it are the decorator's, in a finding of its own.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "190/2",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1011,
+    995,
+    1101,
+    1214
+   ],
+   "ids": [
+    "wall-tcdd6d",
+    "wall-t4d4f3",
+    "wall-ta238b",
+    "wall-t717b2",
+    "wall-7",
+    "wall-8"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The courtyard walls are straight here and uneven on 190/1",
+   "text": "The tomb courtyard of 190/2 and those of 190/1 are the same thing in the game: old walls of rough stone on grass, with the same plan. 190/1 draws them with rm-s-wall, uneven, and 190/2 with rm-s-wall_built, ruler-straight with sharp corners. Side by side they look like two kinds of place (Z-01). The ground on both sides of these walls is grass, and beside grass a wall is natural (W-01), so 190/2 is the one to change. Right: rm-s-wall for the six walls named here, with their points as they are. The lines at the stairs, wall-t2ec20, wall-5 and wall-6, stand on laid stone and stay rm-s-wall_built, as on 190/1.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
  "maps": [
+  "190/1",
   "190/2",
   "190/14"
  ]

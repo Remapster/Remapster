@@ -1,11 +1,11 @@
 # Zone review r0, zone 190
 
-Looked at: 190/2 and 190/14, whole and at their passage. No findings.
+There are three findings. The passage from 190/1 to 190/2 is not shown on 190/1 (one finding for the decorator, one for the cartographer), and the courtyard walls of 190/2 are drawn in another style than those of 190/1.
 
-## Unsure
+## What I am unsure of
 
-- **Two short side tunnels on 190/2**, ending at px (960, 928) in G-7 and (1216, 1120) in J-9. The walkable floor has both; the map draws a wall across their mouths, as the game map does. In 3D a rock face closes each mouth, and behind the tunnel's far end the zone has no more floor. I took them as closed and raised nothing. But a rock face also closes the mouth of the passage to 190/14 in 3D, and that one is a real way. I cannot tell from the data whether the other two ever open.
-- **That rock face at the passage to 190/14**: the map shows an open way, as passages should be. The game map of 190/2 shows no way there; only that of 190/14 does. Nothing on 190/2 tells the player that the way may be shut.
-- **"Map #2" under the title**: 190/2 has this line, 190/14 has no such line. mapgen writes it, and how maps are numbered is under discussion, so it is no finding.
-- **The class of floor-8 on 190/2** (the way past the passage) is laid floor in `drawing.svg`, while the same corridor on 190/14 is natural. The finished map shows the natural tone there, without a seam, so there is nothing to see.
-- **The passage from 190/2 to 190/1**, px (895, 792) on 190/2, is open there. Its other side is not checked, as 190/1 is not finished.
+- **The slab at (959, 1240) on 190/1.** The game's data shows it closed, from above and from below. The stairs of 190/2 end right under it, and passages.json gives the passage there. I did not find out how it opens in the game. I ask for an opening because the map must show the way. Its size is taken from the other tombs, not measured.
+- **Courtyard walls.** They are built of stone but stand on grass. I followed W-01, which goes by the ground. If the editors want such walls straight, 190/1 is the map to change.
+- **Plants.** 190/2 has two tufts in its courtyard, 190/1 has trees and no tufts, though small plants grow in the courtyards of both. I raised nothing.
+- **Closed side tunnels.** Both 190/1 and 190/2 leave out short side tunnels that have walkable floor, on 190/2 at (960, 928) and (1216, 1120). The game maps leave them out too. I did not look at those of 190/1 in 3D.
+- **Map number.** 190/14 has no "Map #" line under its title; the other two have one. mapgen writes it, and the numbering is under discussion.
