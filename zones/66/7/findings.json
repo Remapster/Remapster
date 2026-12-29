@@ -1,0 +1,128 @@
+{
+ "format": "remapster-findings/2",
+ "map": "66/7",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:00Z",
+   "reviewed": {
+    "decor.svg": "0c4f655a73a6000837acc1268f291b291bff8d00",
+    "drawing.svg": "de7c39bbd54eb77091f6d710b51947587073ff16",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5441511229b49a36fe613628f9cd57145cf48c93"
+   },
+   "coverage": {
+    "G-6": "court corner with its two footbridges and ledges, all joined; outer wall fits the heights",
+    "H-6": "north ledge with the ramp open between ledge-4 and ledge-10, northeast corner clean",
+    "G-7": "ledge-66 and ledge-67 follow real steps of about 2 yalms, so their free ends are right; hut-west closes the bulge the game map draws",
+    "H-7": "mound, rock and walkways fit the heights; the terrace under wall-17 has no line, and ledge-68 stops at the walkway though its drop goes on",
+    "I-6": "only the end of the alcove, closed as in the data and on the game map",
+    "I-7": "corner, alcove and cave are right; the cave mouth and the passage south are open",
+    "H-8": "west ledge of the east court with its ramp open between ledge-49 and ledge-51, both alcoves closed as in the data",
+    "G-8": "both corners, the way between the courts and door _1ul are open and joined",
+    "G-9": "south ledge with the ramp open between ledge-88 and ledge-90, clean",
+    "H-9": "footbridges, ledges and the edge of the pit fit the heights",
+    "G-10": "southwest cave fits the heights; barred-jar stands where the jar with door _juo is, so the door needs no opening in wall-6",
+    "H-10": "pit, footbridges and the ramp open between ledge-130 and ledge-132 are right",
+    "I-8": "east ledge and the southeast corner fit the heights; the passage in the north fades out as it should",
+    "I-9": "door _1um is open, pit and east ledge fit the heights, the ramp is open between ledge-114 and ledge-116",
+    "I-10": "ledge-137 is a real drop of 1.9 to 3.2 yalms that runs out into a slope, so its free end is right; passage north open, alcove south closed as on the game map"
+   },
+   "summary": "The three courts, their caves and the ways between them are right and easy to follow, and the ledges and ramps fit the heights. Four low terraces lie at the inner corners of the north court: two have their line, the northeast one has half of it, and the southeast one has none."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/d4",
+   "box": [
+    1056,
+    916,
+    1078,
+    960
+   ],
+   "ids": [
+    "ledge-49"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The low terrace east of ledge-49 has no ledge",
+   "text": "East of ledge-49 lies a terrace at about 5.3 yalms, with the court at 3.2 to 3.5 below it. Its edge is a step of 1.5 to 2 yalms within about half a px, in the below-bridges heights: 5.2 to 3.5 at 1065,946, 4.9 to 3.2 at 1069,937, 5.0 to 3.5 at 1074,923. W-05 asks for a line there. The same terrace at the other corners of this court has one: ledge-66, ledge-67 and ledge-68. Right is one natural ledge from ledge-49 at about 1057,956 by 1064,946, 1068,938 and 1074,926 to about 1072,920, where it runs out in a point, since the ground slopes from there on. It passes under the walkway of wall-17, so the piece below the walkway belongs on walls-hidden. The traced line wall-te3ce0 follows this edge. mg view from 1088,950 at yaw 290 shows the step as a mossy bank higher than the eye.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-7/c2",
+   "box": [
+    1034,
+    856,
+    1050,
+    878
+   ],
+   "ids": [
+    "ledge-68"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-68 stops at the walkway, but its drop goes on",
+   "text": "ledge-68 ends on wall-18, so with ledge-16 and the walkway it makes a closed triangle, as if the terrace ended there. In the below-bridges heights the terrace (5.3 yalms) runs on under the walkway and past it to the south: the step is 5.0 to 3.5 at 1037,866 and 5.0 to 3.5 at 1040,873, and becomes a slope at about 1046,879. Right is the same ledge going on under the walkway (that piece on walls-hidden) and out south of wall-19 to about 1043,875, where it ends in a point. Then people see that the terrace is open to the south. The traced line wall-ted0d8 follows this edge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-7/d2",
+   "box": [
+    1052,
+    878,
+    1070,
+    886
+   ],
+   "ids": [
+    "ledge-17"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Short steps at the ends of the four terraces have no line",
+   "text": "Where the terraces of the north court reach farthest out, a second short edge drops about 1.5 yalms, from 5.0 to 3.5: here at 1054,882 to 1068,882, south of ledge-17. Each is about 10 to 20 px long, with slopes on both sides. A short ledge with two pointed ends would show it. Also in: H-7/c3 at 1046,910 to 1059,911, G-7/d1 at 947,854 to 947,863, G-7/c4 at 909,929 to 910,938.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
