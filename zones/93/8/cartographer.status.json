@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "eba6f2f7d951640660129234467c36bd64c2068d",
+    "features.geojson": "1dac6459b390c563c67186cb4421325213fb7be7",
+    "frame.json": "01125e2848417a14b6c760491cad7bdd7cc9e2dc",
+    "trim.json": "59b2bd1a3c1f26e190733693a5ec8c0e260564d8",
+    "walkable.geojson": "e9ed8da8de1c9e06f4a6b34a4a097a68c7b8fd5f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages",
+   "text": "The three passages, to 93/1 (864, 1088), 93/12 (1056, 1216) and 93/9 (1088, 928), are open and run on a little, by E-01 and E-03. The game map closes each with a rounded end. The two short ends in the south-west, at (964, 1185) and (992, 1213), are real dead ends and closed.",
+   "applies_to": {
+    "box": [
+     848,
+     912,
+     1130,
+     1256
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "way-93-9",
+   "text": "Compose dashed the way to 93/9 and not the other two. All three are the same rock tunnel, so I set data-covered=no there. A boulder stands in this passage in the 3D and nearly fills it; whether it opens in play is not in my data. I drew it open because the brief lists it as a passage.",
+   "applies_to": {
+    "box": [
+     1080,
+     914,
+     1126,
+     942
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond",
+   "text": "The empty shape at the east end of the cave is the pond, which the game map draws in green. I left the floor out there and drew its west shore (wall-2); the cave wall is its other side. It needs the water from the decorator. The flooded channel east of it is left out: nobody reaches it and the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1164,
+     1104,
+     1220,
+     1136
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-pillar",
+   "text": "The small closed line in the big hall is a rock pillar from floor to ceiling, about 20 square yalms at its foot. The game map does not draw it. It is no hole and no pit.",
+   "applies_to": {
+    "box": [
+     1032,
+     970,
+     1046,
+     986
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-ledges",
+   "text": "What the drops report still lists inside the halls has no line on purpose: rubble banks at the foot of the walls and small heaps, 1.4 yalms at most, which the game map does not draw. The 5.7 yalm drop at (938, 960) is the edge of a wooden shed.",
+   "applies_to": {
+    "box": [
+     912,
+     908,
+     1160,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "way-93-1",
+   "text": "Boulders also stand in the passage to 93/1 at about (864, 1088), seen in the 3D of the whole zone. Behind them the tunnel runs on to a hall of the next map. I drew it open, as the brief lists it as a passage.",
+   "applies_to": {
+    "box": [
+     854,
+     1076,
+     874,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "eba6f2f7d951640660129234467c36bd64c2068d",
+    "features.geojson": "1dac6459b390c563c67186cb4421325213fb7be7",
+    "frame.json": "01125e2848417a14b6c760491cad7bdd7cc9e2dc",
+    "trim.json": "59b2bd1a3c1f26e190733693a5ec8c0e260564d8",
+    "walkable.geojson": "e9ed8da8de1c9e06f4a6b34a4a097a68c7b8fd5f"
+   },
+   "outputs": {
+    "drawing.svg": "7240bcde51d91faf6f576d5c4fa2aacf4eab12da"
+   }
+  }
+ ]
+}
