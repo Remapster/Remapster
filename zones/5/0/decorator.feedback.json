@@ -1,0 +1,31 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "tunnel-drops",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Draw a small red one-way arrow (stencil rm-one-way) at each of the five drops inside the ice tunnels. Anchor and direction: K-5 at (1360,699), pointing down (south), rotate 90; L-8 at (1552,987), down (south), rotate 90; I-7 at (1104,955), down (south), rotate 90; K-11 at (1349,1360), left (west), rotate 180; H-9 at (1060,1104), left (west), rotate 180. The ways are only 8 px wide, so use 0.3 of the stencil's size, the smallest allowed: width 33.6, height 12, which gives an arrow about 15 px long. Draw no line across the ways, and leave the ledges as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: at each of these places the tunnel floor drops 1.8 to 1.9 yalms in one upright step, more than people can walk up (about 1 yalm). They get through in the direction of the arrow and not back (E-09, L-06). Without the arrows the map shows ways open to both sides."
+  },
+  {
+   "id": "z05c-arrow",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Draw an exit arrow for exit z05c, whose dashed way ends at about (1190,944), heading east. A label carries only one arrow, so draw this one by hand, in the layer decorations, as two paths: the shaft, class rm-s-leader, d=\"M1196,944 L1218,944\", and the head, a filled triangle, class rm-f-label, d=\"M1234,944 L1218,939 L1218,949 Z\". compose gives it the head of all exit arrows. It goes on in the direction of the way, in the free row between the two names Bearclaw Pinnacle. All names and the other arrows stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the game has an exit to Bearclaw Pinnacle here, at (1167,959). Without an arrow the way looks like a dead end (E-05).",
+   "applies_to": {
+    "box": [
+     296.5,
+     233.5,
+     310.0,
+     238.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
