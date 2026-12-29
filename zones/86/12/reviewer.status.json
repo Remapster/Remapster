@@ -1,0 +1,74 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "05847ffea2424cbf08fc4a75f40f6b91f8dfaeb9",
+      "drawing.svg": "bcead16782dea786bc41882f660a4fe6edf408cb",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "51476a163e3d15c220a17832399126bdcee806ab"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "63c6c292a0416ab61e14da06fbba69cc5c1ed869",
+      "frame.json": "b58584fa74c64205f018b702a82aa8db55afff48",
+      "walkable.geojson": "92380b5e9be1c77f138f6c85ef94a2552c9303f2"
+     },
+     "cartographer": {
+      "edges.geojson": "4ee3a8ee99bde65d2593cb1fa1d4ba5cacb7ec7f",
+      "features.geojson": "63c6c292a0416ab61e14da06fbba69cc5c1ed869",
+      "frame.json": "b58584fa74c64205f018b702a82aa8db55afff48",
+      "trim.json": "d0aa1ba876c2d382b338ea91a03d8d6b307acb9a",
+      "walkable.geojson": "92380b5e9be1c77f138f6c85ef94a2552c9303f2"
+     },
+     "decorator": {
+      "drawing.svg": "bcead16782dea786bc41882f660a4fe6edf408cb",
+      "edges.geojson": "4ee3a8ee99bde65d2593cb1fa1d4ba5cacb7ec7f",
+      "features.geojson": "63c6c292a0416ab61e14da06fbba69cc5c1ed869",
+      "frame.json": "b58584fa74c64205f018b702a82aa8db55afff48",
+      "trim.json": "d0aa1ba876c2d382b338ea91a03d8d6b307acb9a",
+      "walkable.geojson": "92380b5e9be1c77f138f6c85ef94a2552c9303f2"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
