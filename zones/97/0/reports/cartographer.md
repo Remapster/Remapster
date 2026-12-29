@@ -1,4 +1,11 @@
-# Meriphataud Mountains [S], round r0
+# Meriphataud Mountains [S], round r1
+
+## This round
+
+- **F001, fixed:** the lines of the eight ramps are natural walls now, with round turns and ends that run to a point. Nothing else in the drawing changed.
+- `brief.md` changed only by the list of handoffs, which asks nothing new of the drawing.
+
+## Round r0
 
 There were no remarks and no findings. The drawing is that of the original; only the places in the table of changes, and the exits, are different.
 
@@ -22,6 +29,7 @@ There were no remarks and no findings. The drawing is that of the original; only
 - All six exits can be reached, judged on the preview too.
 - `doors` reports "no line" at all five doors. In the preview the openings are there; the tool looks only right beside the doorway.
 - `drops` still lists many drops with no line. I read only the start of that list (mostly the sides of Drogaroga's Spine), not all of it.
+- `lint` lists the free ends at the foot of the ramps, and three ledge ends beside a ramp's opening (I-8, G-8, G-9). They are meant.
 
 ## Unsure
 

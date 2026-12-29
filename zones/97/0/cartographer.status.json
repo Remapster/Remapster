@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+    "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+    "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -381,6 +398,21 @@
    },
    "outputs": {
     "drawing.svg": "c02078656dd3a49692fd8b33f023fbadfbe4c537"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+    "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+    "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+   },
+   "outputs": {
+    "drawing.svg": "89bc40017d6d89b3bdf1478f9143134cd999cb5e"
    }
   }
  ]
