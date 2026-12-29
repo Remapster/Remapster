@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.984; all floor 0.984); marked not floor, in none of these shares: 48.5 m.u.² of reached floor: cave.ops[1] 35.7 (two rock shelves on the hall walls, 8 to 10 yalms over the floor, that nobody can reach); cave.ops[3] 12.8 (tops of rock spires, five in the clefts and one in the south hall, that nobody can reach); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "05a163501e78930a08ed1511798feafbc1ebe96f",
+    "frame.json": "f11f7ebd66122a223582da3bfa5572795ee197a0",
+    "walkable.geojson": "84d38d972fdb8bb77e6ca3c916737df86986c00c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drop-west-tunnel",
+   "text": "A drop crosses the north-west tunnel from wall to wall at x about 244.5 (px 978). The floor east of it lies at about -23.4 yalm and overhangs the floor west of it, at about -30 yalm: 6 to 7 yalm down. The preview has no line here: draw the ledge. By its shape it is one way, from east to west. The game map does not show it. The strip of lower floor under the overhang stays hidden, since removing the lip would remove the upper floor.",
+   "applies_to": {
+    "box": [
+     242,
+     243,
+     248,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drop-east-tunnel",
+   "text": "The same kind of drop crosses the tunnel between the two halls at y about 261 (px 1044). The floor south of it is at about -23.4 yalm, the floor north of it at about -30 yalm. The preview has no line here: draw the ledge. By its shape it is one way, from south to north. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     276,
+     258,
+     283,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "clefts",
+   "text": "The black shapes on the edge of the halls are five deep clefts in the rock, with bottoms at -41 to -54 yalm, far under the hall floor at about -30. They are no way on. The cover counts their bottoms as reached floor, but I found no way down. The hall floor ends at their rim. The game map draws them only as short cracks in the wall. The round spots in them are tops of rock spires, not floor.",
+   "applies_to": {
+    "box": [
+     226,
+     208,
+     310,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gap-west-tunnel",
+   "text": "The preview has a gap in the south wall of the north-west tunnel, from x about 245 to 254 at y about 246 to 249. The wall runs on there: close it.",
+   "applies_to": {
+    "box": [
+     244,
+     244,
+     255,
+     251
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-shelves",
+   "text": "Removed: two rock shelves on the walls of the north hall, 8 to 10 yalm over the floor, which nobody can reach. The brief lists the southern one as upper-level piece P11, a bar that crosses the floor: it is no bridge, do not draw it. The northern one is at box 260.8 231 269.8 234. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     285,
+     244,
+     294,
+     248
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shell",
+   "text": "The ribbed fan in the east of the north hall is a large shell lying on the ground. The floor goes on under it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     302,
+     235,
+     310,
+     242
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "The three tunnel ends with a straight edge are the passages to 129/2 (east), 129/5 (south-west) and 129/6 (south-east). The game map closes them with a line; the data ends there, and the walls stay open.",
+   "applies_to": {
+    "box": [
+     244,
+     252,
+     316,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "05a163501e78930a08ed1511798feafbc1ebe96f",
+    "frame.json": "f11f7ebd66122a223582da3bfa5572795ee197a0",
+    "walkable.geojson": "84d38d972fdb8bb77e6ca3c916737df86986c00c"
+   },
+   "outputs": {
+    "trim.json": "dd76ccddf0814909ae681039bb52afe5ab914005"
+   }
+  }
+ ]
+}

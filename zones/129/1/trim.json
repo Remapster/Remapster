@@ -1,0 +1,54 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: one winding tunnel on one level, with its chambers",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the cave floor"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1274",
+      "0:811"
+     ],
+     "why": "two rock shelves on the hall walls, 8 to 10 yalms over the floor, that nobody can reach"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1274",
+      "0:811"
+     ],
+     "why": "the same two rock shelves: they hide the foot of the hall walls and the floor there"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:439",
+      "0:441",
+      "0:482",
+      "0:557",
+      "0:559",
+      "0:579"
+     ],
+     "why": "tops of rock spires, five in the clefts and one in the south hall, that nobody can reach"
+    }
+   ]
+  }
+ ]
+}
