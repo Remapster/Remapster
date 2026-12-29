@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "b50f345dc7134cf72dcda0ed6729b103270823f7",
+      "drawing.svg": "cabc10711668cd8d2a0de60595ee3c9038690fff",
+      "labels.json": "7a81e4815dbaaed8c48f68608b86e87e776a58e6",
+      "map.svg": "ad2155097d41ce08e082fcea8fc084c82419952c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-10/c4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The gully runs on into J-11, where this zone has flat ground"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-9/d1",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "Hard tone seams on the flat top of Thousandfall Ridge"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}

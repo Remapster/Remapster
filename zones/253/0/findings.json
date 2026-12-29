@@ -1,0 +1,99 @@
+{
+ "format": "remapster-findings/2",
+ "map": "253/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:25Z",
+   "reviewed": {
+    "decor.svg": "b50f345dc7134cf72dcda0ed6729b103270823f7",
+    "drawing.svg": "cabc10711668cd8d2a0de60595ee3c9038690fff",
+    "labels.json": "7a81e4815dbaaed8c48f68608b86e87e776a58e6",
+    "map.svg": "ad2155097d41ce08e082fcea8fc084c82419952c"
+   },
+   "coverage": {
+    "S1": "The tunnels under the field and their holes are gone; heights and texture show even, closed snow there. wall-6 and wall-7 are closed and follow the cliff foot.",
+    "S2": "Open field without holes or dashes; the way east in J-5 stays open and leads on into the tunnel, as the data has it.",
+    "S3": "The tunnel J-5 to K-6 is still in the tunnel trim and is drawn; the loop is gone and the short arm at K-5/a4 is closed at its end, as in the texture.",
+    "S4": "No floor, dashes or exits left; the height map shows only high rock and no tunnel. Bearclaw Pinnacle stands on bare paper.",
+    "S5": "wall-12 closes the south side where the way began; the height map has high rock behind it and nothing is drawn there.",
+    "S6": "wall-13 closes the frozen waterfall; in 3D rock stands behind the gaps in the ice, and no trim has a tunnel there. The name stands about where the game map prints it, clear of walls.",
+    "S7": "Tunnels, three holes and the way out in K-7 are gone; the surface is one even slope in the height map. The field's walls are the original's.",
+    "S8": "wall-1 follows the cliff foot unbroken; behind it only bare land and mountain-east-3, as the data shows.",
+    "S9": "No dashes left; wall-2 stands on the cliff foot, slightly west of the traced line in K-7/d2 as on the original.",
+    "S10": "The side way behind the south-east corner is gone and wall-2 and wall-3 close the corner; height map has unbroken high land there. The way south stays open.",
+    "S11": "The tunnel to the old way out in G-9 is gone; what is left matches the three ridge trims, with closed ends where they end. The ridge top shows hard tone seams on flat floor, raised for compose.",
+    "S12": "The new range stands where the game map draws one, south of the name Bearclaw Pinnacle; the original has exit names in that place. Reason accepted, clear of walls and names.",
+    "S13": "Tunnels, holes and the way out in J-9 are gone; wall-4 is closed and on the cliff foot. mountain-middle-3 belongs to the range of the game map and keeps clear of the wall.",
+    "S14": "The tunnel is gone, but the gully that led to it still runs from J-10/c4 to J-11/d1 between the lines of ledge-ta6d48; the data has flat ground there. Raised.",
+    "S15": "The way south-west and its dashes, exit arrow and name are gone; wall-10 and wall-11 meet and close the field as the texture and the game map have it.",
+    "whole": "Compared with the original, the game map and the texture: no way, water or building is missing. There are no exits, so no arrows. Only the south end of ledge-ta6d48 has no counterpart in this zone. The narrow mouth at K-9/d2 (1465,1137) that reach flags, the leader of Thousandfall Ridge and the door notes are as on the approved original. The drops listed beside the fields lie at cliffs that wall lines already show."
+   },
+   "summary": "The tunnels, holes and exits that this zone lacks are gone and their ways are closed; the fields read well. One piece of the original is left that this zone does not have: the gully running on from J-10 into J-11. The height tone on Thousandfall Ridge has hard seams on flat floor, a matter for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-10/c4",
+   "box": [
+    1272,
+    1312,
+    1330,
+    1370
+   ],
+   "ids": [
+    "ledge-ta6d48"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gully runs on into J-11, where this zone has flat ground",
+   "text": "ledge-ta6d48 draws the gully south from about y=1321 through (1297,1345) to a closed end at (1328,1360). On the original it led to the tunnel at J-11, which is gone here. This map's surface height is an even -0.5 yalm inside that part, at (1297,1345), (1312,1358) and (1322,1360), and the same outside it, at (1280,1340) and (1310,1375); there is no drop. The texture, the traced lines and the game map all close the gully with a rounded end in J-10/c4, at about y=1321. As drawn, players see a walled way across a field they can cross freely. Right: end the gully there, the line running from its west side at about (1273,1319) round the foot at y=1321 and up its east side at about (1289,1314) to the rest of ledge-ta6d48, as wall-t81bd8 and wall-t7ff8c show it, and drop the part south of it. The floor there stays. Also in: J-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "F-9/d1",
+   "box": [
+    704,
+    1040,
+    876,
+    1236
+   ],
+   "ids": [
+    "floor-4"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Hard tone seams on the flat top of Thousandfall Ridge",
+   "text": "The ridge top has blocks of tone with straight edges that no height explains. The dark strip at (787,1070) to (813,1078) lies on floor that is an even 175.6 yalm from y=1060 to 1086. South of y=1172 the west part (x=805) is dark and the east part (x=860) light, though both fall alike, from 175.6 at y=1164 to about 113 at y=1200. The edge at about x=757 is a hard line too, where the ground rises steadily from 134 yalm at x=730 to 176 at x=755. The cartographer's handoff ridge-tone gives the cause: the data has the ridge top partly on level 0, together with the tunnels under it, and partly on level 1. Right: one tone from the surface height, even on the flat top and falling smoothly along both slopes. Also in: F-8, G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
