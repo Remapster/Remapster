@@ -14,7 +14,7 @@ use crate::{
 use std::sync::Arc;
 
 /// The largest side of a picture: with an empty pixel around it, what `rm_raster::art` allows. At the closest zoom a screen
-/// more than about 2700 high could have use for more.
+/// more than about 1350 high could have use for more.
 const SIDE: f32 = 2046.0;
 
 #[derive(Clone, Copy)]

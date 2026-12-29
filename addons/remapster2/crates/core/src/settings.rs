@@ -337,6 +337,9 @@ impl Settings {
                 let names = Layer::ALL.map(|l| (l.name(), Some(l))).into_iter().chain([(old::NO_PINS, None)]);
                 let (mut all, before) = (Vec::new(), s.mistakes());
                 s.many(key, &names.collect::<Vec<_>>(), &mut all);
+                if key == "minimap" {
+                    all.retain(|l| *l != Some(Layer::Route)); // it had one in version 0.2.0
+                }
                 if s.has(key) {
                     *to = Some(if s.mistakes() == before { old::layers(all) } else { to.unwrap_or_default() });
                 }
@@ -659,6 +662,14 @@ mod tests {
             assert!(mistakes.len() == 1 && mistakes[0].says.contains(says), "{text}: {mistakes:?}");
             assert!(s == Settings::default() || !s.buttons.is_empty(), "{text}: {s:?}");
         }
+    }
+
+    #[test]
+    fn the_route_is_no_layer_of_the_minimap() {
+        let (s, mistakes) = read("[layers]\nminimap = [\"npcs\", \"route\"]\nfull = [\"route\"]\n");
+        assert_eq!(mistakes, []);
+        let has = |n: usize| [Layer::Npcs, Layer::Route].map(|l| s.layers[n].unwrap().has(l));
+        assert_eq!([has(0), has(1)], [[true, false], [false, true]]);
     }
 
     #[test]

@@ -65,6 +65,8 @@ pub struct Tiles {
     map: Option<MapId>,
     look: u32,
     route: bool,
+    /// It is the minimap that shows them.
+    at_home: bool,
     /// The level the view is drawn from, and its cells that the view shows, nearest first.
     pub level: u8,
     pub cells: Vec<Cell>,
@@ -146,14 +148,21 @@ impl Tiles {
     /// `look` for the minimap.
     pub fn look_home(&mut self, look: Viewed, uploads: &mut Vec<Upload>) {
         self.home.clear();
-        self.look(look, uploads);
+        self.at_home = true;
+        self.show(look, uploads);
         let key = |level: u8, x: u8, y: u8| TileKey { map: look.map, level, x, y, look: look.look, route: look.route };
         self.home.push(key(0, 0, 0));
         self.home.extend(self.cells.iter().map(|c| key(self.level, c.x, c.y)));
     }
 
-    /// Finds out what the view needs, uploads what has come, and leaves in `wanted` what is still missing.
+    /// `look` for the full map.
     pub fn look(&mut self, look: Viewed, uploads: &mut Vec<Upload>) {
+        self.at_home = false;
+        self.show(look, uploads);
+    }
+
+    /// Finds out what the view needs, uploads what has come, and leaves in `wanted` what is still missing.
+    fn show(&mut self, look: Viewed, uploads: &mut Vec<Upload>) {
         self.frame += 1;
         (self.map, self.look, self.route) = (Some(look.map), look.look, look.route);
         let of_map = |t: &TileKey| (t.map, t.look, t.route) == (look.map, look.look, look.route);
@@ -214,9 +223,9 @@ impl Tiles {
 
     /// The place that shows a cell of the current level, and which part of it: the tile itself, or the sharpest coarser one.
     /// Until there is one, those with the hand-drawn way stand in for those without it and the other way round, so that its switch
-    /// never empties the view.
+    /// never empties the view. Not on the minimap, which never shows that way.
     fn find(&self, c: Cell) -> Option<(usize, Rect)> {
-        self.find_with(c, self.route).or_else(|| self.find_with(c, !self.route))
+        self.find_with(c, self.route).or_else(|| self.find_with(c, !self.route).filter(|_| !self.at_home))
     }
 
     fn find_with(&self, c: Cell, route: bool) -> Option<(usize, Rect)> {
@@ -517,6 +526,12 @@ mod tests {
         assert!(t.cells.iter().all(|c| (shows(&t, c).route, shows(&t, c).level) == (true, 0)));
         settle(&mut t, on);
         assert!(t.cells.iter().all(|c| (shows(&t, c).route, shows(&t, c).level) == (true, t.level)));
+        // The minimap has no use for them.
+        let mut t = Tiles::default();
+        t.resize(Reach::Round(200.0), Reach::Box(SCREEN.map(|s| s / 2.0)));
+        settle(&mut t, on);
+        t.look_home(without, &mut Vec::new());
+        assert!(t.wanted.iter().all(|w| !w.route) && t.cells.iter().all(|c| t.picture(*c).is_none()));
     }
 
     #[test]

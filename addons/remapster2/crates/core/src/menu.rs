@@ -167,9 +167,10 @@ impl Menu {
         Self { map: Some(map), over, thing, title, position, rows: all, own, details: false }
     }
 
-    /// Of the minimap, beside the button for it: its layers, and how it turns. `route`: as in `MenuState`.
-    pub fn of_minimap(layers: Layers, route: bool, turns: Turning, over: Rect) -> Self {
-        let mut rows: Vec<_> = Layer::on_map(route).map(|l| Row::of_layer(ViewKind::Minimap, l, layers)).collect();
+    /// Of the minimap, beside the button for it: its layers, and how it turns.
+    pub fn of_minimap(layers: Layers, turns: Turning, over: Rect) -> Self {
+        // Never the hand-drawn way: see `Layer::Route`.
+        let mut rows: Vec<_> = Layer::on_map(false).map(|l| Row::of_layer(ViewKind::Minimap, l, layers)).collect();
         let own = rows.len();
         rows.extend(turnings(turns));
         let [title, position] = Default::default();
