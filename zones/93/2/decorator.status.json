@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4426d3d031ac0919d75ff439dd71522457b5cb9f",
+    "edges.geojson": "bb7385aa8912c106c9e300dd2cb861ebbedf055a",
+    "features.geojson": "a2bf9beb8230762c2371dd6c1f3e0d3fbff40834",
+    "frame.json": "1a910057b5e5907e55803fbf6e7e4a5a184bde27",
+    "trim.json": "976c90b4fa8f5eee4cd8c4651f04e5799c374d04",
+    "walkable.geojson": "7a43a0fa24fcc213e5355cffa2287bd0f429debb"
+   }
   }
  ],
  "handoff": [
@@ -49,6 +62,24 @@
      764,
      902,
      1268,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelves-no-arrow",
+   "text": "The four rock shelves in the west hall are now closed by their ledges. They have no one-way arrow: the drawing has no way up to them, so nobody comes to drop from them.",
+   "applies_to": {
+    "box": [
+     788,
+     1108,
+     940,
      1260
     ]
    },
