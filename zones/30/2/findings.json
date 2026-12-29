@@ -1,0 +1,190 @@
+{
+ "format": "remapster-findings/2",
+ "map": "30/2",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:09Z",
+   "reviewed": {
+    "decor.svg": "a9e5c73cd412bf642d9a5f7ebdbb63160dd491a9",
+    "drawing.svg": "66752e6b58fba1acfc977109899ebd2180456922",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "1f286d8500dd5b409ab150af3e82f89d0b9dc47f"
+   },
+   "coverage": {
+    "G-6": "pale outline of the low land follows the coast and terrace, open at the north where the 3D ends",
+    "H-6": "only the tip of wall-13, as on the game map; the rest is paper",
+    "G-7": "floor-1 follows the grass; wall-19 and wall-17 rightly close the joins, a rise of 5 yalm meets the edge of the land there; the free north end of wall-7 at (926, 853) is fine, the game map draws no cliff top there",
+    "H-7": "wall-9 follows the foot of the high terrace, open ends at the edge of the 3D",
+    "C-7": "head of the island at C-8, wall-35 on its grass edge; the loose rocks are rightly left out",
+    "D-7": "corner of the same island, clean; the high rocks have no floor and are not on the game map",
+    "C-8": "west side of the island, wall-35 fits texture and game map",
+    "D-8": "east side and south tip of the island fit; highest floor, lightest tone",
+    "I-7": "only the tapered north end of wall-12 where the 3D stops; high floating rocks rightly left out",
+    "H-8": "finger of floor-3 and its two pale terrace lines fit the heights; the ground between it and floor-4 is 15 yalm high, so closed is right",
+    "I-8": "floor-4 fits the low ground, wall-7 the top of the cliff; wall-12 is the north coast, simpler than on the game map",
+    "K-7": "wall-10 follows the foot of the high terrace; closed ring, where the game map lets its north side fade out",
+    "L-7": "wall-14 and wall-23 fit the coast; the cliff lines west of them, which the game map draws, are missing: finding",
+    "K-8": "floor-5 and the terrace line wall-8 fit the heights; wall-12 has the edge of the 3D",
+    "L-8": "floor-5's head closes rightly where the rise meets the coast; wall-8 stops in the open at (1484, 961): finding",
+    "E-8": "wall-37 fits the island, clean",
+    "F-8": "west arm of floor-2 fits coast and game map, loose rocks rightly left out",
+    "E-9": "wall-33 and the east side of wall-26 fit their islands",
+    "F-9": "east end of island E-9, wall-38 and the tip of island F-10 fit, clean",
+    "G-8": "floor-2 with its valley and the pale terrace line fit the heights",
+    "G-9": "wall-18 rightly closes the join at the coast; knoll-g9 is right but thinner and lighter than wall-11 beside it: finding",
+    "H-9": "floor-3 follows grass and coast, wall-20 and wall-22 are the edge of the low land; clean",
+    "J-8": "east end of floor-4 and the terrace lines fit; wall-12 steps with the edge of the land",
+    "I-9": "the saddle between floor-4 and floor-5 is 15 yalm high, so closed is right; the cliff between wall-7 and wall-8 is missing: finding",
+    "J-9": "floor-5's west side and wall-8 fit the heights; pit-k9 filled up to its line",
+    "D-9": "wall-26 follows the outer grass edge of the island, as the game map does; clean",
+    "E-10": "west arm of island F-10 fits; loose rocks to the south rightly left out",
+    "G-10": "south tip of floor-3 and the east arm of island F-10 fit, clean",
+    "H-10": "wall-30 fits its island; low island, darker tone, right",
+    "K-9": "floor-5's east side fits the coast; pit-k9 has its fill up to the line, pillar left as paper",
+    "L-9": "island L-9 fits; high floor, light tone",
+    "K-10": "south tip of floor-5 and island K-10 fit; wall-15 and wall-16 overlap in a dark streak: finding",
+    "L-10": "islands K-10 and L-10 fit; loose rocks rightly left out",
+    "M-9": "east side of island L-9 fits, clean",
+    "M-10": "wall-36 fits its island, clean",
+    "F-10": "wall-25 follows the foot of the mound (5 yalm and more), wall-24 the island; right as on the game map",
+    "G-11": "wall-32 fits its island, clean",
+    "I-10": "floor-5's south-west side fits, wall-8's south end follows the terrace",
+    "J-10": "south tip of floor-5, island J-10 and the pale land wall-15 fit",
+    "I-11": "wall-29 fits the lowest island; its floor still keeps clear of a water tone",
+    "J-11": "wall-39 and wall-40 fit their islands; loose rocks rightly left out",
+    "K-11": "wall-27 fits its island, and wall-34 the south of island K-10; clean",
+    "L-11": "island K-10's south-east and the west side of wall-31 fit, clean",
+    "M-11": "wall-31 follows the outer grass edge of its island, clean"
+   },
+   "summary": "The islands and the floor of the central land fit the heights, the texture and the game map, and every closed join checked is right. What is wrong lies on the cliffs of the central land: at I-9 and at L-7 and L-8 the pale cliff lines break off in the open, where the game map and the heights carry them on. Two small blemishes besides."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-9/b1",
+   "box": [
+    1092,
+    1094,
+    1146,
+    1146
+   ],
+   "ids": [
+    "wall-7",
+    "wall-8"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The cliff between wall-7 and wall-8 is not drawn",
+   "text": "wall-7 ends in the open at (1113, 1099) and wall-8 at (1140, 1127). The cliff goes on between them: the height map falls from 15 yalm on the plateau to 0 on the low ground beside wall-21, for example 13.6 at (1144, 1118) and 0.1 at (1118, 1118). The game map draws both the top and the foot of the cliff here, as two lines side by side from north-west to south-east. Right would be: the top joins wall-7 and wall-8 in one pale line, by way of about (1118, 1103), (1132, 1109) and (1140, 1120), and a pale line at the foot runs from the corner of wall-4 at about (1096, 1100) by way of about (1106, 1108), (1116, 1112) and (1127, 1124) to wall-21 at about (1133, 1138). Take the exact course from the height map. The low ground between the foot and wall-21 stays without floor, as the game map leaves it unfilled.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "L-8/a1",
+   "box": [
+    1478,
+    872,
+    1536,
+    982
+   ],
+   "ids": [
+    "wall-8"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-8 breaks off, the cliff north of it has no lines",
+   "text": "wall-8 ends in the open at (1484, 961), but neither the 3D nor the game map stops there. In the height map the edge of the plateau (15 yalm) goes on by way of about (1487, 946), (1494, 937) and (1512, 932) and then north along x 1512 to about (1510, 890). The game map draws this line up to about (1520, 885), left of wall-14. The foot of the cliff is missing too: from the head of floor-5 at (1484, 979) the ground rises from 0 to 5 yalm along about (1496, 970), (1500, 957) and (1518, 951), and the game map has a line for it. Right would be: wall-8 goes on to the north and tapers out near (1510, 888), and a pale line stands at the foot between wall-5 and wall-23. Also in: L-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "G-9/d2",
+   "box": [
+    928,
+    1119,
+    961,
+    1152
+   ],
+   "ids": [
+    "knoll-g9",
+    "wall-11"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The knoll at G-9 is drawn otherwise than the round rock beside it",
+   "text": "knoll-g9 is a rock on the plateau (25 yalm on ground of 15) like the one inside wall-11, and the game map draws both alike. Here it is thinner and lighter, because it is in the decor. Right would be a closed pale wall (rm-s-wall, data-unreached) round its foot, as wall-11 is; the decorator then takes out knoll-g9, as its handoff knoll-g9 offers.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "K-10/a1",
+   "box": [
+    1356,
+    1236,
+    1366,
+    1258
+   ],
+   "ids": [
+    "wall-15",
+    "wall-16"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-15 and wall-16 lie on each other",
+   "text": "From y 1240 to 1256 the two pale lines overlap by about 1 to 2 px, so that a dark streak shows where they cover each other. In the texture the two pieces of land just touch there. Right would be one shared line along that stretch, or wall-16 about 4 px farther east there, so that both lines can be told apart.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
