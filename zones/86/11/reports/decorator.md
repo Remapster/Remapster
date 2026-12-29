@@ -1,6 +1,6 @@
-# Decorator, map 86/11, round r0
+# Decorator, map 86/11, round r1
 
-No remarks and no findings to answer.
+F001 (steps on the six slopes): fixed. Each slope has five stair lines along its rock bands. No remarks.
 
 ## Drawn
 - The two green pools of the game map, north-east and south-west, in the pond colour with a thin edge.
@@ -9,10 +9,8 @@ No remarks and no findings to answer.
 ## Left out on purpose
 - Labels: the game map names nothing here and there are no exits to other zones.
 - The four shallow pools across the ways: plain floor on the game map.
-- Stairs: the slopes out of the two halls are natural ramps with broken slabs of rock.
 - Plants and boulders: the game map draws none.
 
 ## Unsure
 - The six drops were read from the heights, not tried in the game.
-- Whether the rock slabs on the slopes should count as stairs (F-08).
 - The game map gives the pools no outline; the thin edge follows S-04.

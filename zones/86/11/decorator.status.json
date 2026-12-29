@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a31286e1392e00787d180133eb0620bbdd5eb488",
+    "edges.geojson": "9d9538cfcc958a3c2b7e87f756a2618304d9ff0b",
+    "features.geojson": "ca452f9f7f9287f2113f3c2f4a5f74e73d886bd8",
+    "frame.json": "7af247cf512eabe9e9e06e1c975c273c9c6f9dc2",
+    "trim.json": "94fef154107da4da44f01ab0d36329443b1fdf13",
+    "walkable.geojson": "d8374366d404a5b120532227307d5fafc7a89a6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -94,24 +112,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
-  },
-  {
-   "id": "ramps-no-stairs",
-   "text": "The sloping ways out of the two halls have no stair lines. In 3D they are sand slopes with a few broken slabs of rock at the sides, not a built flight, and the game map draws nothing there. If the reviewer reads the slabs as stairs (F-08), faint lines can be added.",
-   "applies_to": {
-    "box": [
-     1036,
-     690,
-     1300,
-     1300
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -129,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "3a69ed222421a419b27bf95a3e09fcb156291eca",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a31286e1392e00787d180133eb0620bbdd5eb488",
+    "edges.geojson": "9d9538cfcc958a3c2b7e87f756a2618304d9ff0b",
+    "features.geojson": "ca452f9f7f9287f2113f3c2f4a5f74e73d886bd8",
+    "frame.json": "7af247cf512eabe9e9e06e1c975c273c9c6f9dc2",
+    "trim.json": "94fef154107da4da44f01ab0d36329443b1fdf13",
+    "walkable.geojson": "d8374366d404a5b120532227307d5fafc7a89a6a"
+   },
+   "outputs": {
+    "decor.svg": "1efcbe39c44b999ceb9364e9953d6fb76cb605c7",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
