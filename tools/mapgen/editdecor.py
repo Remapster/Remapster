@@ -38,7 +38,7 @@ STENCILS = {'tree': 'Broadleaf tree', 'conifer': 'Conifer', 'palm': 'Palm', 'can
             'tree-jungle': 'Jungle tree of Elshimo', 'tree-adoulin': 'Tree of Ulbuka', 'tree-giant': 'Giant fir', 'bush-1': 'Bushes, large clump',
             'bush-2': 'Bushes, two heads', 'bush-3': 'Bush, small', 'high-hill-1': 'High hill, one back', 'high-hill-2': 'High hills, two backs',
             'high-hill-3': 'High hill with a dip', 'crystal-cluster': 'Crystals, dark blades', 'tower-aht-urhgan': 'Signal tower',
-            'tower-horutoto': 'Tower of the Horutoto Ruins', 'burrow': 'Hill with a way in', 'burrow-closed': 'Hill without a way in', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
+            'tower-horutoto': 'Tower of the Horutoto Ruins', 'burrow-hill': 'Hill of a burrow', 'burrow-door-left': 'Burrow entrance, to the left', 'burrow-door-right': 'Burrow entrance, to the right', 'burrow-door-up': 'Burrow entrance, facing away', 'burrow-door-down': 'Burrow entrance, to the front', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
             'ship-manaclipper': 'Manaclipper', 'banner-sandoria': "Banner of San d'Oria", 'banner-bastok': 'Banner of Bastok',
             'banner-windurst': 'Banner of Windurst'}
 # name, layer, class, closed, more attributes

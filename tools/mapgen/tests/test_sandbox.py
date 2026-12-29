@@ -382,7 +382,7 @@ class AgentInTests(Sandbox):
             self.assertNotIn(name, sizes)
             self.assertNotIn(f'rm-{name}', sprite)
             self.assertNotIn(f'>{name}<', sprite)
-        for name in ('burrow', 'banner-sandoria', 'ship-ferry'):               # specialized: not in the gallery, so to be found by searching
+        for name in ('burrow-door-left', 'banner-sandoria', 'ship-ferry'):               # specialized: not in the gallery, so to be found by searching
             self.assertIn(f'Use: {sizes[name]["use"]}', open(self.path('style', 'stencils', f'{name}.svg')).read())
             self.assertIn(f'rm-{name}', sprite)
         self.assertFalse([rel for rel in man if 'stencil-gallery' in rel])     # for the decorator and the reviewer
