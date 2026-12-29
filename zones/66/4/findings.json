@@ -34,6 +34,38 @@
     "J-10": "end chamber and the way past the passage to 66/2 are open and fade out"
    },
    "summary": "The camp, its terraces, bridges and tunnels stand where the data has them, and the tunnels agree with the game map. Every way is open, the passages fade out as they should, and the closed north-east tunnel is right. Only small ink blemishes at the bridges are left."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:22Z",
+   "reviewed": {
+    "decor.svg": "978098193a25116790b611476341baa22e7c004e",
+    "drawing.svg": "9fc280804ac8b2555171a5ea907a846e7518d1f7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b3241a3eb9f42d950165e14b39adfe2180e09e60"
+   },
+   "coverage": {
+    "G-6": "the way past the passage to 66/3 now has dashed sides, fades out and is open",
+    "H-6": "tunnel and its small chamber follow the data, nothing across the way",
+    "G-7": "the small bridges edge lines end on the ledges, decks open; tree-1 and tree-4 stand clear of every line",
+    "H-7": "ink loop at the north rock hill is gone and the bridge is open onto the terrace; tree-3 stands clear between the bridges",
+    "I-6": "the way past the passage to 66/6 now has dashed sides, fades out and is open",
+    "I-7": "wall-61 and wall-68 end on their ledges, both small bridges open; tree-2 stands clear of the ledges, the ramp gap stays free",
+    "F-8": "way past the west tunnel to 66/1 unchanged, dashed and open; the others now match it",
+    "G-8": "wall-tabdbb, wall-57, wall-58 and wall-65 end on their ledges, bridges open; tree-4 and tree-5 stand clear of the lines",
+    "J-7": "the way past the passage to 66/5 now has dashed sides, fades out and is open",
+    "J-8": "tunnel bend to 66/5 follows the data, nothing across the way",
+    "I-8": "wall-60 and wall-67 end on their ledges, bridges open; tunnel and hut cave as before, the drops listed in the cave are its tank and jars",
+    "G-9": "unchanged: tunnel and end chamber follow the data and the game map",
+    "H-8": "one faint line under the west bridge, the bridge open onto the terrace; wall-59 and wall-66 end on their ledges; tree-5 stands clear",
+    "H-9": "both south tunnels and the chamber are open and in place",
+    "H-10": "the way past the south passage to 66/2 now has dashed sides, fades out and is open",
+    "I-9": "tunnels, junction and low middle part as before, following the data",
+    "J-9": "tunnel to the south-east end is open and in place",
+    "J-10": "the way past the east passage to 66/2 now has dashed sides, fades out and is open"
+   },
+   "summary": "All five open findings are settled. The bridges join their ledges cleanly, all six ways past the passages have dashed sides, and the five conifers of the camp stand clear of the lines. Every way is still open, and nothing new was found."
   }
  ],
  "findings": [
@@ -55,7 +87,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Edge lines of four small bridges poke past the ledge",
@@ -90,6 +122,13 @@
       "wall-65",
       "wall-66"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All fourteen edge lines now end on the ledges they meet, nothing pokes out at the four named spots or the others, and the decks are open."
     }
    ]
   },
@@ -109,7 +148,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two faint lines lie on each other under the west plank bridge",
@@ -133,6 +172,13 @@
       "ledge-47.2",
       "wall-53"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "One faint line is left under the west plank bridge; ledge-47.2 ends on ledge-45.1 at its north edge, and the bridge is open onto the terrace."
     }
    ]
   },
@@ -153,7 +199,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Small ink loop where the plank bridge meets the north rock hill",
@@ -177,6 +223,13 @@
       "ledge-48.1",
       "ledge-48.2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sliver is gone: ledge-46.3 runs in one line to the end of wall-49, and the bridge opens onto the terrace."
     }
    ]
   },
@@ -210,6 +263,13 @@
       "floor-5",
       "floor-6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2 to floor-6 have dashed sides like floor-1, fade out and stay open."
     }
    ],
    "role": "cartographer",
@@ -231,7 +291,7 @@
    "category": "design",
    "title": "The ways past the passages have solid sides, other maps have them dashed",
    "text": "Solid here: five of the six ways out; only floor-1, to 66/1, is dashed. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" on these floors.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -263,6 +323,13 @@
       "tree-4",
       "tree-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Five conifers stand on the camp floor, clear of every ledge, bridge and hill. Each is 12 to 19 px from its trunk, as the true spot has no room for the stencil. Whether their size matches 66/9 cannot be seen from this map's data; that is for the zone review."
     }
    ],
    "role": "decorator",
@@ -277,7 +344,7 @@
    "category": "design",
    "title": "The big trees of the halls are drawn on 66/9 only",
    "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (978, 1040), (1006, 937), (1087, 895). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
