@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/8",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -41,6 +41,45 @@
     "J-10": "bare paper but for the faded end of the way to 66/3; clean"
    },
    "summary": "The map shows every hall, tunnel, ramp and passage of the data at its place, and a player can find the way through it. Walls, ledges and one-way drops match the heights. Only two small blemishes are left."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:25Z",
+   "reviewed": {
+    "decor.svg": "a12cb0b6ca774e794bfd4e5a100ed73cc9bfc031",
+    "drawing.svg": "014f06aaa72674d81f90022ac5657bc60228c216",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4bd3e66bac1bb7200051b483cdfc913d886dce68"
+   },
+   "coverage": {
+    "H-5": "only the faded, dashed end of the way to 66/9; clean",
+    "I-5": "only the faded, dashed end of the way to 66/9; clean",
+    "H-6": "junction and way north are open; the way past the passage is now dashed",
+    "I-6": "the way north is dashed past the passage; the barred jar has the lighter line and stays clear of the wall",
+    "F-6": "bare paper, nothing in the data either; clean",
+    "G-6": "small chamber, short bank and tunnel as before; clean",
+    "F-7": "the way to 66/7 is open and dashed past the passage; clean",
+    "G-7": "drop-west crosses ledge-30 with head and tail clear of the walls; the two log bridges lie where the texture shows them",
+    "H-7": "crossing and door _1up as before; the log bridges at the hall's north side sit on the texture's",
+    "I-7": "way to 66/9 is dashed past the passage; ledge-31 and its arrow as before",
+    "H-8": "mound and corner steps match the heights; the two trunks here stay without a tree, as a tree would cover the corner steps or the mound",
+    "I-8": "tree-2 stands free on the ground of the east hall; the ledges are open at the log bridges and the ramp is free",
+    "J-7": "corner of the east hall and the dashed end of the way to 66/9; clean",
+    "J-8": "outer wall of the east hall as before; the log bridges at its corners join the raised way",
+    "F-8": "outer wall of the west hall as before; log bridges at its corners join the raised way",
+    "G-8": "tree-1 stands on its trunk, free of every line; the ledges are open at the log bridges and the ramp is free",
+    "F-9": "way to 66/7 past door _1uo is open and dashed past the passage; clean",
+    "G-9": "log bridges of the west and south halls sit where the texture shows them; chamber and ledge-36 as before",
+    "H-9": "the tip of tree-3 stands in the tunnel mouth from the middle hall; log bridges and the ramp are right",
+    "G-10": "corner of the south hall only; clean",
+    "H-10": "south wall as before, log bridges join the raised way; clean",
+    "I-9": "log bridges and tunnels join as in the data; clean",
+    "I-10": "way to 66/3 is open and dashed past the passage; clean",
+    "J-9": "way to 66/9 is dashed past the passage; ledge-37 stops where its bank does and the clay oven is gone",
+    "J-10": "bare paper but for the faded end of the way to 66/3; clean"
+   },
+   "summary": "The map shows every hall, tunnel, ramp and passage of the data, now with the log bridges at the hall corners and dashed ways past the passages, as on the other maps of the zone. A player can find the way through it. One small blemish is left: a tree in front of a tunnel mouth."
   }
  ],
  "findings": [
@@ -59,7 +98,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "drop-west has no room round its head",
@@ -81,6 +120,13 @@
      "changed": [
       "drop-west"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Head and tail stand clear of the walls, and the arrow crosses ledge-30 from the high side to the low one."
     }
    ]
   },
@@ -99,7 +145,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-37 runs on past its bank and ends blunt",
@@ -121,6 +167,13 @@
      "changed": [
       "ledge-37"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-37 ends at (1277, 1155), where the step in the heights runs out. It narrows as far as so short a line can."
     }
    ]
   },
@@ -277,6 +330,13 @@
       "ledge-116",
       "ledge-117"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 32 bridges are there, eight in each hall, and lie on the planks of the texture map. The ledges are open at both ends of each, and the gully's sides run under them, short and faint."
     }
    ],
    "role": "cartographer",
@@ -291,7 +351,7 @@
    "category": "missing",
    "title": "The small wooden bridges at the corners of the halls are missing",
    "text": "From each raised corner of a hall a short wooden bridge, about 13 px long and 5 px wide, leads over a gully to the ledge along the wall. 66/4, 66/7 and 66/9 draw them; here the ledge runs on as plain ground, as if there were no gully. Seen in the texture map, 32 of them, at about (848, 953), (877, 955), (827, 979), (903, 975), (825, 1072), (903, 1072), (851, 1093), (877, 1093), (976, 953), (1069, 955), (955, 979), (1095, 975), (953, 1072), (1093, 1069), (979, 1093), (1072, 1095), (1171, 955), (1201, 953), (1145, 975), (1221, 979), (1145, 1072), (1223, 1072), (1171, 1093), (1197, 1093), (976, 1145), (1072, 1145), (955, 1171), (1093, 1171), (953, 1200), (1095, 1200), (979, 1221), (1069, 1221). Draw each as on 66/4: a small rm-f-floor_built floor across the ledge, and the gully's two sides under it on walls-hidden, which compose makes short and faint (F-07, Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -324,6 +384,13 @@
       "floor-6",
       "floor-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ways past all six passages have dashed sides that fade out."
     }
    ],
    "role": "cartographer",
@@ -346,7 +413,7 @@
    "category": "design",
    "title": "The ways past the passages have solid sides, other maps have them dashed",
    "text": "Solid here: all six ways out, to 66/3, 66/7 and 66/9. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" in place of \"no\" on these floors.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -374,6 +441,13 @@
      "changed": [
       "jar-cell"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "jar-cell has the lighter line and r 4, and does not touch the wall."
     }
    ],
    "role": "decorator",
@@ -391,7 +465,7 @@
    "category": "design",
    "title": "The barred jar has a heavier line than on the other maps",
    "text": "jar-cell is the same barred clay jar as cage-north on 66/2 and barred-jar on 66/7, but has rm-s-building where they have rm-s-decoration, so it looks like another thing. Give it rm-s-decoration, r 4 (Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -419,6 +493,13 @@
      "changed": [
       "clay-jar"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The circle is gone and the floor there is plain."
     }
    ],
    "role": "decorator",
@@ -436,7 +517,7 @@
    "category": "design",
    "title": "A clay oven that no other map draws, and it looks like a barred jar",
    "text": "clay-jar is a clay oven on legs. The same oven stands in caves of 66/1 at (1109, 996), 66/2 at (1042, 1062) and 66/3 at (1058, 1115), where it is not drawn, and the game map shows none. Here its circle looks like the barred jars, which are another thing. Take it out (Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -466,6 +547,13 @@
       "tree-2",
       "tree-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "Trees stand in the west, east and south halls. The decorator's reason for the other four trunks holds: at their true places a tree would cover the corner steps or the mound, and the nearest clear spots are 17 to 26 px off, against M-03. That tree-3 stands too near a tunnel mouth is a finding of its own."
     }
    ],
    "role": "decorator",
@@ -480,7 +568,37 @@
    "category": "design",
    "title": "The big trees of the halls are drawn on 66/9 only",
    "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (868, 1051), (978, 996), (1016, 1064), (1022, 1182), (1057, 990), (1166, 996), (1182, 1054). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
-   "status": "open"
+   "status": "accepted"
+  },
+  {
+   "id": "F008",
+   "role": "decorator",
+   "cell": "H-9/c2",
+   "box": [
+    1009,
+    1140,
+    1039,
+    1193
+   ],
+   "ids": [
+    "tree-3"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "tree-3 stands in the mouth of the tunnel from the middle hall",
+   "text": "The tip of the tree, at about (1024, 1143), lies between the two wall corners of the tunnel mouth at (1018, 1144) and (1030, 1144), and its crown stands right before it, so the way into the south hall looks blocked. The tree is already 8 px south of its trunk at (1022, 1182), and ledge-13 begins close below its foot, so it cannot go much farther south. Right: the mouth and the ground before it are free. If no clear spot is near the trunk, leave this tree out, as the four trunks where a tree would cover lines.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

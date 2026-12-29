@@ -1,17 +1,16 @@
-# Report, review r0 of map 66/8
+# Report, review r0 of map 66/8, after the zone review
 
-All 25 cells were looked at, with the heights, texture and game map beside them. Two low findings, nothing that sends the map back.
+All 25 cells were looked at again. F001 to F006 are fixed, F007 is accepted. One new low finding, on tree-3; nothing sends the map back.
 
 ## Looked at and right
 
-- The 12 loose ends lint lists are the two sides of the three ramps and the ends of the short banks. The heights show each; the ramp of the east hall was also seen in 3D.
-- The 23 islands reach lists are the terraces, corner steps and mound. The handoffs' reasons hold.
-- Door `_jup` belongs to the jar-shaped cell, not to a wall, so it needs no opening.
-- The drops without a line are at most 2 yalm high and under 2.5 yalm long. Those with a line just off are the nooks behind the log bridges and the high ledges in the bays.
-- Tunnels and stubs the game map leaves out are in the data and belong on the map.
+- lint's 4 gaps and the new loose ends are the ledges' ends at the log bridges. They are open on purpose: people walk across there. The other loose ends are the ramps' sides and the short banks, as before.
+- The 5.3 yalm drop at (1280, 1157) is a small object on the floor beside the clay oven, not a bank.
+- Door `_jup` belongs to the barred jar, not to a wall, so it needs no opening.
+- The islands reach lists are the terraces and mound of the middle hall, as the handoff says.
 
 ## Unsure
 
-- The middle hall's terraces have no way up in the data. I saw none in the height map either, but did not look at that hall in 3D.
-- Trees stand in the halls in the game. The game map shows none, so I raise nothing; the editors may want some.
-- The heights span only about 25 yalm, so the levels hardly differ in tone. That follows H-01; the ledges alone tell high from low in the halls.
+- The log bridges have no edge lines, though F-07 gives a bridge solid edges. The zone review asked for them as on 66/4. That map is not in my folder, so I could not compare.
+- Four big trunks have no tree. If likeness to 66/9 counts for more than the true place, the decorator's reply to F007 names the nearest clear spots.
+- I took the decorator's word that the trunks are conifers; I did not check them in 3D.
