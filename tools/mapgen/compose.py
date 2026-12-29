@@ -1229,7 +1229,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                     tracer = Tracer(m, grown, Y, size, at)
                     for b2, g in zip(below, each(lambda b2: tracer.trace(raw <= b2), below)):
                         shapes.setdefault(b2, []).append(g)
-                        if town and b2 == max((s for s in below if s <= 0), default=None):
+                        if town and b > 0 and b2 == max((s for s in below if s <= 0), default=None):       # from no light to some
                             steep = mask_polygons(cliff, size, (at[0] + win[0].start, at[1] + win[1].start)).buffer(0.5) if cliff.any() else Polygon()
                             slopes += soft_edge(g, grown, drawn.union(steep), soft)
             else:

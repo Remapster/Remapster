@@ -736,13 +736,17 @@ class ComposeTests(unittest.TestCase):
         self.assertTrue(low < stair < high, (low, stair, high))
         self.assertEqual(b.read_json('compose', 'compose.json')['tone']['level_regions'], 1)
 
-    def tones(self, fn, drawing=PLAIN):
-        """The steps of the height tone of a street with the heights fn(x, y), on the scale of the finished maps: {step: its shape}."""
+    def toned(self, fn, drawing=PLAIN):
+        """compose.tone() of a street with the heights fn(x, y)."""
         b = self.repo.bundle(drawing, {0: street(fn)})
         d, fr = compose.Drawing(os.path.join(b.zone, 'drawing.svg'), self.repo.root), b.frame()
         walls = compose.walls_index(d, fr['s'])
-        paths, _, _ = compose.tone(d, walls, compose.heights_of(b, d, walls, fr, TOKENS)[0], fr, TOKENS)
+        return compose.tone(d, walls, compose.heights_of(b, d, walls, fr, TOKENS)[0], fr, TOKENS)
+
+    def tones(self, fn, drawing=PLAIN):
+        """The steps of the height tone of a street with the heights fn(x, y), on the scale of the finished maps: {step: its shape}."""
         from lxml import etree
+        paths = self.toned(fn, drawing)[0]
         return {int(e.get('id').split('.b')[1]): SR.area_of(SR.element_rings(e), True) for e in map(etree.fromstring, paths)}
 
     def test_a_long_ramp_goes_from_shade_to_shade(self):
@@ -774,6 +778,13 @@ class ComposeTests(unittest.TestCase):
         beside = compose.soft_edge(box(0, 0, 50, 5), way, wall, 8)
         self.assertTrue(beside)
         self.assertFalse(any(g.contains(Point(x, 8)) for _, g in beside for x in range(44, 57)))
+
+    def test_a_way_down_from_the_main_floor_gets_no_light(self):
+        """26/1, 42/2: only where a way comes up into the first lighter step is there light to come up softly."""
+        greys = lambda fn: set(re.findall(r'fill="(#\w+)"', ''.join(self.toned(fn)[1])))
+        down, up = greys(lambda x, y: -np.clip((90 - x) * 0.8, 0, 50)), greys(lambda x, y: np.clip((x - 150) * 0.8, 0, 50))
+        self.assertEqual(down, {'#000000'})
+        self.assertGreater(len(up), compose.SOFT_STEPS)
 
     def test_the_edge_of_a_step_runs_straight_across_a_way(self):
         """160/4, 62/3, 274/1: heights that rise toward the walls and waver do not make it run along the way or ragged."""
