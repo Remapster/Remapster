@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "60ef26e209394f5793157f0be429f452f248dd36",
+    "edges.geojson": "3afd2a93d641de434a251c0c52e08f0862fb29e6",
+    "features.geojson": "a6d2faef10d7cfc521826df6c719b02c5e2da482",
+    "frame.json": "4059a613177c2e04dcfc8dc381565251a1591afd",
+    "trim.json": "f3dd9876c043408a41dfa01a34c78e98f5a93ff3",
+    "walkable.geojson": "862743285bd8c925eda01b5bc0d529e5010a7791"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -42,8 +60,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "teleporter-rings",
-   "text": "The four rings, teleporter-a to teleporter-d, are not on the game map. They are the round teal plates of the teleporters in the texture, and tell these four halls from the others. They have no fill, as people walk on them. They are optional: take them out if only what the game map draws should show.",
+   "id": "teleporter-platforms",
+   "text": "The four teleporter platforms, a square round a ring, are not on the game map. They are in the texture, and have the form that F001 gives as common to the zone's maps. They have no fill, as people walk on them.",
    "applies_to": {
     "box": [
      803,
@@ -76,24 +94,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
-  },
-  {
-   "id": "stairs-full-width",
-   "text": "The 14 flights are drawn nearly from wall to wall (20 px). The treads in the texture are 12 px wide, with a sloping strip on each side that climbs with them. The game map draws no stairs.",
-   "applies_to": {
-    "box": [
-     736,
-     864,
-     1184,
-     1312
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -111,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "99454b4ceda3f4fb7ce2f4715ff709625c9b8849",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "60ef26e209394f5793157f0be429f452f248dd36",
+    "edges.geojson": "3afd2a93d641de434a251c0c52e08f0862fb29e6",
+    "features.geojson": "a6d2faef10d7cfc521826df6c719b02c5e2da482",
+    "frame.json": "4059a613177c2e04dcfc8dc381565251a1591afd",
+    "trim.json": "f3dd9876c043408a41dfa01a34c78e98f5a93ff3",
+    "walkable.geojson": "862743285bd8c925eda01b5bc0d529e5010a7791"
+   },
+   "outputs": {
+    "decor.svg": "812cda33ca596a2422346952dd9f6c8cf9cf0b8d",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
