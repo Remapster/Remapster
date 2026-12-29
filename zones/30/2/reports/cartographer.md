@@ -18,3 +18,10 @@ There was no feedback and there were no findings.
 - Whether players reach all five pieces of the central land. The data cannot say.
 - Whether G-6 and L-7 should have floor. The game map leaves them unfilled.
 - The two zone markers at (636, 940) and (1764, 1105) lie on no drawn floor. The brief lists no exits.
+
+## Round r1
+- F001: the cliff at I-9 has its top (wall-7, which now takes in wall-8) and its foot (wall-41).
+- F002: the top of the cliff goes on north at L-8 and L-7; its foot is wall-42.
+- F003: the knoll at G-9 is a pale closed wall, wall-43. The decorator has to take out knoll-g9.
+- F004: the two land pieces at K-10 share one line where they touch.
+- brief.md only passes on my own handoff from r0; nothing to change for it.

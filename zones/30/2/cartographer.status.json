@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+    "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+    "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -532,6 +549,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "knoll-in-walls",
+   "text": "The knoll at G-9 is a wall of the drawing now, wall-43 (F003). Take knoll-g9 out of the decor, or it shows twice.",
+   "applies_to": {
+    "box": [
+     928,
+     1119,
+     961,
+     1152
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -548,6 +584,21 @@
    },
    "outputs": {
     "drawing.svg": "66752e6b58fba1acfc977109899ebd2180456922"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+    "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+    "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+   },
+   "outputs": {
+    "drawing.svg": "6887d47294623c20d289aa905c51d4acb906cb44"
    }
   }
  ]
