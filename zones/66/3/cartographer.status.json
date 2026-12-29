@@ -36,12 +36,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "corner-planks-drawn",
-   "text": "At the court corners a small plank (about 13 by 5 px) crosses the neck of each hollow, between the ledge and the rock: 22 planks. In the drawing the terrace runs on there as plain floor, and the ledge follows the plank's inner edge. The gap of about 4 px left between plank and rock is left out: with two walls round it, it would be a blot. The drops the tools report at these necks are these gaps. The planks can be drawn on top as thin boards.",
+   "text": "The 22 small wooden bridges at the court corners are drawn (F003): each a laid floor of about 13 by 5 px on floor-L1, with the two sides of the gully under it on walls-hidden. The ledge runs along the bridge's inner side and stands for its edge there. The rock side has no edge line, and the gap of 2 to 4 px left between bridge and rock is not drawn: a line there would run into the wall.",
    "applies_to": {
     "box": [
      784,
@@ -191,7 +208,7 @@
   },
   {
    "id": "passages",
-   "text": "All four passages run through rock tunnels to a door. They are open here, although the game map closes the tunnels at the ends to 66/1, 66/6 and 66/8 and leaves out the tunnel to 66/4, and are kept solid (data-covered no), as all tunnels of this map are drawn openly. The door frames leave about 6.5 px of a tunnel that is 9 px wide between its lines; a jamb would show by 1 px, so none is drawn. The same holds for the doors at 896,992 and 1056,1088.",
+   "text": "All four passages run through rock tunnels to a door. They are open here, although the game map closes the tunnels at the ends to 66/1, 66/6 and 66/8 and leaves out the tunnel to 66/4. Their sides past the edge are dashed (data-covered yes), as on the zone's other maps (F004). The door frames leave about 6.5 px of a tunnel that is 9 px wide between its lines; a jamb would show by 1 px, so none is drawn. The same holds for the doors at 896,992 and 1056,1088.",
    "applies_to": {
     "box": [
      1114,
@@ -484,6 +501,21 @@
    },
    "outputs": {
     "drawing.svg": "4cff26fa1efc05da958f34b4753772fed3f0c21b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   },
+   "outputs": {
+    "drawing.svg": "ea3b83d2dff72dad8897283f7cefdabe361e22ae"
    }
   }
  ]
