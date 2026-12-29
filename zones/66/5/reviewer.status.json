@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "cc4359ef45e5296f92a1b522666e59ff6069d8b3",
+      "drawing.svg": "f987356c73246fb165397ac3030f688d34e446a2",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b4a5b1aeb089dbf5264a4b9a4eaf678ce318508d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-6/d1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The footbridges read as stray pale patches"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-6/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two short ledges end blunt instead of in a point"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}

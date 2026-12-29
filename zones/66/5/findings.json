@@ -1,0 +1,127 @@
+{
+ "format": "remapster-findings/2",
+ "map": "66/5",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:59Z",
+   "reviewed": {
+    "decor.svg": "cc4359ef45e5296f92a1b522666e59ff6069d8b3",
+    "drawing.svg": "f987356c73246fb165397ac3030f688d34e446a2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b4a5b1aeb089dbf5264a4b9a4eaf678ce318508d"
+   },
+   "coverage": {
+    "F-6": "the way to map 66/6 runs on west and fades out, open, as wide as in the data",
+    "G-6": "tunnel and west side of the north pool follow the data; ledge-1 is a real step of over 1 yalm beside a slope; the pale footbridge pieces stand out, looked at closer",
+    "F-7": "the dead end north and the side tunnel match the data and the game map",
+    "G-7": "tunnel and its dead end east are right and closed as in the data; pale footbridge pieces at both pools",
+    "H-6": "north pool, its ramp down at (1002, 734) and the way south to the east pool are open; pale footbridge pieces along the wall",
+    "H-7": "tunnel between the north and south pools is open; two ledge lines cross to the wall at the south pool's north-east corner",
+    "F-8": "the way to map 66/4 runs on south and fades out, open and as wide as in the data",
+    "G-8": "dead end of the tunnel and west side of the south pool match the data; the ramp gap at (926, 1002) is clear; pale footbridge pieces again",
+    "I-7": "east pool with its ramps at (1130, 861) and (1186, 918) open; walls at the cliff foot as in the data; pale footbridge pieces",
+    "H-8": "south pool, the two gullies without a bridge are drawn as the data has them, ramp at (1002, 1058) open; pale footbridge pieces",
+    "I-8": "south side of the east pool and the tunnel south are open and match the data; three pale footbridge pieces",
+    "I-9": "ring of tunnels and the small cave match the data and the game map, all joints open",
+    "J-9": "dead end east, closed as in the data",
+    "H-9": "tunnel bend matches the data and the game map",
+    "H-10": "the way to map 66/2 is open and fades out west; the widening beside it is as in the data",
+    "I-10": "junction and south tunnel are open; ledge-2 is a step beside a slope, checked against the heights"
+   },
+   "summary": "The ways, walls, pools and passages match the data and the game map, and every part can be reached. The footbridges round the three pools read as stray pale patches instead of bridges; that is the one thing to put right before the editors see the map. Otherwise only a blemish at two short ledges."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-6/d1",
+   "box": [
+    919,
+    726,
+    1067,
+    874
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "floor-5",
+    "floor-6",
+    "floor-7",
+    "floor-8",
+    "floor-9",
+    "floor-10",
+    "floor-11",
+    "floor-12",
+    "floor-13",
+    "floor-14",
+    "floor-15",
+    "floor-16",
+    "floor-17",
+    "floor-18",
+    "floor-19",
+    "floor-20",
+    "floor-21",
+    "floor-22",
+    "floor-23",
+    "floor-24",
+    "floor-25",
+    "floor-26",
+    "floor-27",
+    "floor-28",
+    "floor-29"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The footbridges read as stray pale patches",
+   "text": "The 28 log footbridges round the three pools are small pale rectangles with a line on the pool side only. Their short ends and the side towards the wall just stop on the natural ground. At floor-9, floor-10 and floor-17 a strip of ground of another tone is left between the piece and the wall; at floor-2 and floor-21 the piece touches the wall at one end only. On the whole map they look like leftover patches of floor, not like something people walk over. F-07 asks for a bridge with solid edges. The place and the colour are right: the texture shows logs there, at about -9 yalms with ground at about -13 below. What right looks like: each piece reads as a bridge across the way. As the low nook behind it is left out, let the piece reach from the ledge right to the wall line, so that these two lines are its solid edges and no strip of ground is left beside it. Where the way is wide enough for a second line that does not run into the wall, draw that edge instead. Leave the ledges, walls and ramps as they are. Also in: H-6, G-7, H-7, I-7, G-8, H-8, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-6/b3",
+   "box": [
+    850,
+    785,
+    868,
+    794
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two short ledges end blunt instead of in a point",
+   "text": "ledge-1 and ledge-2 end free on the floor, beside a slope people walk. Both are about 14 px long, shorter than the 28 px over which a free end tapers, and at the free end they are still nearly full width and cut off, like a stub of wall. W-10 asks for a point. The ledges themselves are right: the heights step by about 1.5 yalms there. What right looks like: the taper is fitted to the length of a short line, so that it runs from the wall to a point. Also in: I-10, at (1113, 1250).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
