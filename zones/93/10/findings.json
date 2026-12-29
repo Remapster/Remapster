@@ -1,0 +1,68 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/10",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:45Z",
+   "reviewed": {
+    "decor.svg": "ed7838bb322e5ccf8cefbce1c582f635e7852f50",
+    "drawing.svg": "a7c3619ddf3ef3f42e5f5e173dcfb7c6dc3a069a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e12111b6412d76a8e7776f857ec2860691dbf8d4"
+   },
+   "coverage": {
+    "G-7": "Only the northwest way runs in here and fades out; its sides are clean. The game map closes this end: see the finding on the five rock piles.",
+    "H-7": "North rim follows the rock edge, the northwest mouth is open, the pillar wall-2 stands at its white hole in the texture. The drops at the north rim are short folds of a bank close to the wall, which the game map leaves out too: right without a line.",
+    "G-8": "West cave closed all round and joined to the cavern by its tunnel, as on the game map; the way at (928, 1088) runs on and fades.",
+    "H-8": "West rim, both mouths and the pillars wall-3 and wall-4 sit on the data; no line in a way. The tallest drops listed here are the frame of the hoist at (1052, 1024). The rubble heap at (1016, 988) is walked floor in the data and not on the game map: right without a line.",
+    "I-7": "Northeast corner of the rim follows the rock; nothing else is here.",
+    "I-8": "East rim and the one mouth the game map draws open, at (1152, 992); the way bends on and fades.",
+    "G-9": "Southwest branch with its two rock ends closed, as on the game map; the fork is open on all sides.",
+    "H-9": "Tunnel fork is open, the way at (1024, 1120) runs on past the data's edge and fades.",
+    "J-8": "Only the way past (1248, 1088) runs in, bends east and fades out.",
+    "I-9": "Southeast tunnel and its fork are open on all three sides; the south way at (1184, 1152) runs on straight and fades.",
+    "J-9": "The bend up to (1248, 1088) follows the data, both sides are whole and the mouth is open."
+   },
+   "summary": "The cavern, the west cave and the tunnels have the shape of the data and of the game map, the lines are simple and joined, and every way is open. One question for the editors: five tunnel ends are drawn open where the game map closes them and the 3D view shows a pile of rock in the way."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-7/a4",
+   "box": [
+    956,
+    921,
+    964,
+    935
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "floor-5",
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Five passages are drawn open where a pile of rock stands",
+   "text": "A question for the editors; the drawing follows the brief, E-01 and R-07 as they are. The brief lists passages at (960, 928), (928, 1088), (1024, 1120), (1184, 1152) and (1248, 1088), and all five are drawn open with a way running on. The game map closes all five and opens only (1152, 992). In the 3D view of the whole zone a pile of rock fills the tunnel at each of the five, also at (928, 1088) and (1248, 1088), which the cartographer had not seen clearly; at (1152, 992) the way is clear. The brief has a door at each of the five in its list of passages (_klb, _klc, _kle, _klf, _klg), so the piles are probably those doors. The folder does not say whether they ever open. If they do, the map is right as it is. If they stay shut, each way should end at a wall at its pile, and floor-2 to floor-6 go. Also in: G-8, H-9, I-9, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
