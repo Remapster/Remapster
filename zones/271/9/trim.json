@@ -1,0 +1,6 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "the cave floor under its rock ceiling; the map has one storey",
+   "target": [{"source": "main"}],
+   "ops": [{"op": "notfloor", "names": ["root_*"], "why": "roots that grow along the cave walls and across the tunnel mouths: their flat tops are no way"},
+           {"op": "notfloor", "box": [225, 203, 275, 306], "h": [-26, -15], "why": "shelves and bulges of the cave walls, 4 yalm and more over the floor at -30, that hang over the edge of the floor; no way leads up"},
+           {"op": "cut", "above": 3, "why": "the rock ceiling, the roots and the leaning walls over the edge of the floor"}]}]}

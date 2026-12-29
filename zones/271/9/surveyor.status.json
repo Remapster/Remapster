@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.992; all floor 0.992); marked not floor, in none of these shares: 297.2 m.u.² of reached floor: cave.ops[0] 216 (roots that grow along the cave walls and across the tunnel mouths: their flat tops are no way); cave.ops[1] 230.8 (shelves and bulges of the cave walls, 4 yalm and more over the floor at -30, that hang over the edge of the floor; no way leads up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f6ae5ebc4cc6e3965ae911860b7cf2274e5fe811",
+    "frame.json": "8968f390a189b744e82108997f4fb0bf9a5787a9",
+    "walkable.geojson": "b5c237f927dd6ad7cafde24323ffa125cfc810ad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The map has one storey. Every level 1 piece in brief.md is a strip along a cave wall: the top of a root or a shelf of the rock, up to about 11 yalm over the floor. They are marked notfloor. Draw no floor-L1, no bridge and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     225,
+     203,
+     275,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mouth-west",
+   "text": "The traced wall line runs across the passage to 271/8 at px (924, 956). It follows a thin piece of rock (sil_wall01) just past the edge of the data. The passage is open: cut the line there.",
+   "applies_to": {
+    "box": [
+     228,
+     236,
+     234,
+     241
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mouth-east",
+   "text": "The traced wall line runs across the passage to 271/4 at px (1084, 1180), at the same kind of rock piece (sil_wall01). The passage is open: cut the line there.",
+   "applies_to": {
+    "box": [
+     268,
+     291,
+     273,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "leaning-walls",
+   "text": "The cave walls lean over the edge of the floor, so the outline of walkable.floor-L0 also holds shelves of the wall and lies up to about 1 map unit outside the traced wall line in places. The wall line follows the foot of the wall better.",
+   "applies_to": {
+    "box": [
+     225,
+     203,
+     275,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-patches",
+   "text": "The dark patches on the floor of the middle cave and the west arm are grey ground in the texture, seen in 3D as shallow hollows. They are no holes and the data has no water there.",
+   "applies_to": {
+    "box": [
+     230,
+     242,
+     270,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes the rock ceiling, the roots high on the walls and the upper parts of the leaning walls. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     225,
+     203,
+     275,
+     306
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f6ae5ebc4cc6e3965ae911860b7cf2274e5fe811",
+    "frame.json": "8968f390a189b744e82108997f4fb0bf9a5787a9",
+    "walkable.geojson": "b5c237f927dd6ad7cafde24323ffa125cfc810ad"
+   },
+   "outputs": {
+    "trim.json": "4136cbaa640f85bdae212210475cff224f183927"
+   }
+  }
+ ]
+}
