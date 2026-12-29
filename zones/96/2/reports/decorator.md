@@ -1,4 +1,4 @@
-# Report, 96/2 Fort Karugo-Narugo [S], round r0
+# Report, 96/2 Fort Karugo-Narugo [S], rounds r0 and r1
 
 There were no remarks and no findings.
 
@@ -16,4 +16,8 @@ There were no remarks and no findings.
 - The leader of The Spiritwell crosses five lines, more than N-11 allows. It follows the game map; two of the lines are a tunnel the game map leaves out.
 - The foot of the Spiritwell is five-sided on the game map, but a ring in the data.
 - The round stone platforms in the courts are left out. They could be added if the editors want them.
-- A pale strip of tower floor shows in front of each tower door. It is the cartographer's, see the handoff.
+
+**Round r1**
+- The cartographer ended the laid floor at the tower doors, so the handoff tower-necks is settled and taken out.
+- About 4 px of that floor still showed past the gold. The inner circle of each of the five towers moved 4 px toward its court and now ends at the door line.
+- The paved platforms and the paler terrace corners needed nothing from the decor. The names are unchanged.
