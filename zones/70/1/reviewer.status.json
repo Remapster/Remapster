@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "2cf7e3749d9e5d1c75b95cba7f73621a2b61670b",
+      "drawing.svg": "7d116bcbc87e898e93ef0518915c9d70748644a2",
+      "labels.json": "99043b8c84e31cb93cdfce95e1f87c3bb7cd0868",
+      "map.svg": "9792448209f56298a58ea1e63d013c3a9e688e2d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-10/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "A darker blob lies on the earth at the south gateways"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "83b9d234d03c390f40d8391e19fe2a0b71be6820",
+      "frame.json": "dca86cb54dd6826193012871446cf490b0bff5fb",
+      "walkable.geojson": "714c76b7fe39ae36d18ebdfac8e6c8f60d2cc024"
+     },
+     "cartographer": {
+      "edges.geojson": "c259e9998aa6956d20600225161d5fb8db2107ed",
+      "features.geojson": "83b9d234d03c390f40d8391e19fe2a0b71be6820",
+      "frame.json": "dca86cb54dd6826193012871446cf490b0bff5fb",
+      "trim.json": "69d5299d9ad1f5366b2d1c24c87040d23d01327a",
+      "walkable.geojson": "714c76b7fe39ae36d18ebdfac8e6c8f60d2cc024"
+     },
+     "decorator": {
+      "drawing.svg": "7d116bcbc87e898e93ef0518915c9d70748644a2",
+      "edges.geojson": "c259e9998aa6956d20600225161d5fb8db2107ed",
+      "features.geojson": "83b9d234d03c390f40d8391e19fe2a0b71be6820",
+      "frame.json": "dca86cb54dd6826193012871446cf490b0bff5fb",
+      "trim.json": "69d5299d9ad1f5366b2d1c24c87040d23d01327a",
+      "walkable.geojson": "714c76b7fe39ae36d18ebdfac8e6c8f60d2cc024"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

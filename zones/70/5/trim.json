@@ -1,0 +1,6 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "the two halls, the corridor between them and the two alcoves: all the floor of this map, on one level",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+     {"op": "cut", "h": 3, "why": "ceilings, beams, cornices and hanging signs; the floor lies at 0 to 0.4 and the lowest ceiling, the corridor's, at 3.1"},
+     {"op": "notfloor", "box": [228, 231, 273, 269], "h": [3.5, 9], "why": "tops of the cornices and beams under the ceilings and of the sign frame over the counter: nobody can get up there"}]}]}

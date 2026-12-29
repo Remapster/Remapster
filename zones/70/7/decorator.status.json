@@ -1,0 +1,181 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "99915e56706d48d17f7635f164189cced9458287",
+    "edges.geojson": "28f24f21a800abd8e943a305eea2f8cfb4886314",
+    "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+    "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+    "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819",
+    "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9165e8e278539a7663f9caedca64f9734741da4d",
+    "edges.geojson": "28f24f21a800abd8e943a305eea2f8cfb4886314",
+    "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+    "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+    "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819",
+    "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no place names on this map, only the title, and the map has no exits. labels.json is empty on purpose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pits-not-green",
+   "text": "The game map paints both pits green. They have no green or water from the decorator: the data has no water there, only a floor about 13 yalm under the track, and compose fills a hole itself (W-11, W-12).",
+   "applies_to": {
+    "box": [
+     1430,
+     1110,
+     1710,
+     1392
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "track-edges",
+   "text": "The race track is drawn as a landmark of the game map: a road fill with two thin brown edges and a finish line. L-05 gives a road in the open no outline; L-01 (draw a landmark as the game map does) was put first here, since the track is what the map is about. Without the edges, take out track-edge-outer-west, track-edge-outer-east, track-edge-inner-west, track-edge-inner-east and finish-line.",
+   "applies_to": {
+    "box": [
+     430,
+     860,
+     1640,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "track-under-bridge",
+   "text": "decor-check reports the track's fill on wall-14. It is meant: the track runs on under the bridge, and the gold bridge hides it there.",
+   "applies_to": {
+    "box": [
+     687,
+     1255,
+     708,
+     1304
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lake-west-open",
+   "text": "The lake has no shore in the west and north: the game map draws none there, and the cartographer left out the western land. The water fades out there. Its shape in decor.svg runs on south past the headland at 318,961, over land that is not drawn, only so that compose's fade starts beyond the headland and the water is still coloured at its shore.",
+   "applies_to": {
+    "box": [
+     60,
+     380,
+     500,
+     1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "round-towers",
+   "text": "The four circles inside the circuit are free-standing round brick towers, as on the game map. Their places come from the 3D view, so they lie 5 to 10 px off the game map. The game map fills two with gold and two with paper; so does the drawing.",
+   "applies_to": {
+    "box": [
+     570,
+     1005,
+     1332,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "99915e56706d48d17f7635f164189cced9458287",
+    "edges.geojson": "28f24f21a800abd8e943a305eea2f8cfb4886314",
+    "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+    "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+    "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819",
+    "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+   },
+   "outputs": {
+    "decor.svg": "c8d219b3933efc6b90c6f61f433789efc296666d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9165e8e278539a7663f9caedca64f9734741da4d",
+    "edges.geojson": "28f24f21a800abd8e943a305eea2f8cfb4886314",
+    "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+    "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+    "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819",
+    "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+   },
+   "outputs": {
+    "decor.svg": "4127977ba773bced74fdb4d4a45d93b438b89755",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
