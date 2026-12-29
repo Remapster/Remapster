@@ -1,0 +1,1 @@
+i=2; for p in 880,992 944,1120 1184,1040; do for h in 4.5; do ./mg view 129 7 --at $p --yaw 0 --pitch -90 --height $h --fov 145 --size 900x900 --of zone --out views/top$i.png | tail -1 | cut -c60-200; done; i=$((i+1)); done

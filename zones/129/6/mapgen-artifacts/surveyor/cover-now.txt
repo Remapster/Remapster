@@ -1,0 +1,23 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+caves | 696.5 | 4.7 | 0.9969 | 0.0031 | 0.0000 | 0.0000 | 0.0
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 691.8 m.u.² (bare 4.7 left out), visible in a layer 0.9969, in no trim's target 0.0000; by bake {'main': 0.9969}; unreached floor visible in a trim 0.0000
+
+caves: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:194 ri_tua_cr1 0.5 [259.6, 256.2, 266.2, 270.2] floor [-0.1, 2.1] surface [3.6, 4.8]
+  0:177 ri_tua_cr1 0.4 [259.6, 272.1, 267.4, 286.2] floor [1.5, 2.3] surface [3.6, 4.9]
+  0:191 ri_tua_sco1 0.3 [240.1, 229.8, 245.8, 239.9] floor [-28.3, -18.3] surface [-25.6, -15.6]
+  0:192 ri_tua_sst1 0.3 [245.8, 240.1, 251.8, 255.9] floor [-18.3, -8.1] surface [-15.6, -5.6]
+  0:193 ri_tua_sco1 0.3 [245.8, 256.1, 255.9, 261.9] floor [-8.3, 1.7] surface [-5.6, 4.4]
+  0:183 ri_tua_ed2 0.2 [261.9, 288.1, 264.2, 293.2] floor [1.7, 1.9] surface [4.0, 4.4]
+  0:195 ri_tua_co3 0.1 [272.1, 256.1, 277.9, 261.9] floor [1.7, 1.7] surface [4.1, 4.4]
+  0:196 ri_tua_br1 0.1 [278.1, 245.4, 287.9, 252.4] floor [1.7, 2.5] surface [4.1, 4.8]
+  0:1140 kai_w05_m 0.1 [261.4, 246.3, 261.8, 246.6] floor [-0.8, -0.7] surface [2.2, 2.4]
+  0:4534 kai_w09_h 0.0 [265.6, 282.6, 265.6, 282.6] floor [0.5, 0.5] surface [2.7, 2.7]
+  0:4659 kai_w06c_h 0.0 [262.8, 265.6, 263.1, 265.6] floor [-0.1, -0.1] surface [3.8, 3.9]
+passed (each layer and all floor at least 0.98): True
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again
