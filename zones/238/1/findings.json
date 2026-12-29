@@ -589,6 +589,54 @@
     "decorator:labels-as-before": "followed: all 13 labels have the anchors, offsets, wraps, turns, arrows and leader points of labels-as-before, the ids are kept, every dot lies well inside its gold shape, and south.arrow is still there"
    },
    "summary": "The map is complete and reads well: every way is open, the shores are whole, all landmarks and names of the game map are there. All water is pond green and all 13 labels stand where labels-as-before puts them. Nothing new to raise; only F014, a low blemish for compose at the river's end, is still so."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2026-12-29T01:20Z",
+   "reviewed": {
+    "decor.svg": "5b49c14a66e8d0510de3e5103963f1f9babd065f",
+    "drawing.svg": "f8ec4b06ed3ce768fc2de17aa275f9b060cb7912",
+    "labels.json": "4cd03bedb6426dd14e1178e606d29be3d52088f2",
+    "map.svg": "24a0224a40d9185e5bb226a5141e653302b7d6f7"
+   },
+   "coverage": {
+    "D-7": "west shoulder of the pond as before, shore whole",
+    "E-7": "shore between the lobes as before, clean",
+    "D-8": "west guild hut now has a true round north end; the leader enters it as before, shore whole",
+    "E-8": "east guild hut round at its north end, straight sides; the link between the huts still meets both",
+    "F-7": "terrace and Optistery's west half as before; nothing moved here",
+    "G-7": "terrace, east half and east stairs as before",
+    "F-8": "Optistery and the court as before; the name over the circle at the place the feedback gives",
+    "G-8": "as before; the apostrophe still touches Optistery's edge, the editor's place, told in the report",
+    "H-7": "shore and the catalyst shop's leader as before",
+    "I-7": "both ponds' shores as before, whole",
+    "H-8": "catalyst shop now has round ends and straight long sides; the leader enters it as before",
+    "I-8": "shore of the pond and head of the river as before",
+    "D-9": "west guild hut's south end round, dot still well inside; the tavern's leader and the shore as before",
+    "E-9": "both links from the deck still meet the round ends without a gap; reach calls them narrow at (638, 1103) and (578, 1129), but they are the huts' own short links and lie open up to the gold",
+    "D-10": "shore as before, whole",
+    "E-10": "hostelry's west end is a true half circle, the deck's side still joins it, dot inside",
+    "F-9": "tavern's west end round, long side straight; the link from the court still meets it; ponds as before",
+    "G-9": "south-east pond, stairs and bridge as before",
+    "F-10": "round ends on tavern and hostelry, landings and rails unchanged; the deck's corners still join both huts, no floor shows past the gold",
+    "G-10": "piers as before, open",
+    "H-9": "catalyst shop round at both ends; its short link at (982, 1095) still meets it and lies open; pier east as before",
+    "I-9": "pier's landing, banks and river head as before",
+    "H-10": "round end of the plaza and the shore as before",
+    "I-10": "east lobe and the way's south bank as before",
+    "D-11": "south-west corner of the pond and the hostelry's leader as before",
+    "E-11": "leader crosses the shore once as before, shore whole",
+    "F-11": "hostelry's east end round, open water below it",
+    "E-12": "foot of the pond as before, shore closed",
+    "F-12": "south pier's landing and the way south as before",
+    "G-11": "south pier and its platform as before, open",
+    "H-11": "south-east shore as before, whole",
+    "G-12": "way south fades past the data as before",
+    "J-12": "river and its name as before; F014 is still so at the west bank from y 1568",
+    "K-12": "east bank as before, F014 still so there; gate tunnel unchanged"
+   },
+   "summary": "Only the five round huts changed since the last review: they now have true round ends, and every link, landing, label and leader dot still fits them. The rest of the map is as it was, complete and open. Only F014, a low blemish for compose at the river's end, is still so."
   }
  ],
  "findings": [
@@ -1364,6 +1412,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still so, seen at zoom 6: from y 1568 river.bank-west and river.bank-east are thin, light brown, unshifted and at full strength to their ends, while the water between them fades out."
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Still so, seen at zoom 8: from y 1568 river.bank-west and river.bank-east are thin, light brown, unshifted and at full strength to their ends, while the water between them fades out."
     }
    ]
   },
@@ -1435,6 +1490,13 @@
       "hostelry",
       "catalyst-shop"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 8: guild.west, guild.east, tavern, hostelry and catalyst-shop are two straight sides and two half circles with no corner left, at the same places, sizes and angles. The links and the deck still meet them without a gap, no floor shows past the gold, and landings, labels and leader dots have not moved. The match with the huts of 238/2 cannot be seen from this folder."
     }
    ],
    "role": "decorator",
@@ -1456,7 +1518,7 @@
    "category": "design",
    "title": "The round huts have corners here and are round on 238/2",
    "text": "The huts on the lake are one kind of building on both maps, with round ends in the texture and on the game map. On 238/2 hut.west, hut.middle and hut.east have smooth round ends; here these five are polygons with visible corners, so the maps do not look drawn by one hand. Right: the same places, sizes and angles, with round ends as on 238/2. The landings, the labels and the dots of the leaders stay where they are. Also in: F-9, F-10, H-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
