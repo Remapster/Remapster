@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "02a4c3e5f72f1eb8810305ee9e2f3aef2b63d9cc",
+    "edges.geojson": "ac73c1528f5746731e792a38f1fb359184743e7b",
+    "features.geojson": "a576502346da9c37bf689e57faa3d95aafafbb9f",
+    "frame.json": "1b2d6f00514caa30a84461d039595620247f9747",
+    "trim.json": "6b45f67b192db2bbe6f11ba138fff652c328f300",
+    "walkable.geojson": "20cb7566a9e659f17ae81d1e6a6639efb320dd93"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-removed",
+   "text": "Row 1. The original's red one-way arrow is taken out on purpose. On the original people could only drop from the north-east tunnel into the middle chamber; here a plank ramp joins the shelf at 41 and the chamber floor at 32, so the way goes in both directions (E-09). That it can be walked up is taken from the brief (loft-way) and the 3D view, not tried in the game.",
+   "applies_to": {
+    "box": [
+     1186,
+     1060,
+     1260,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-treads",
+   "text": "The cartographer calls the plank ramp plain, not stairs. The loft texture and the 3D view show treads across the climb, so it has three rm-s-stair lines (F-08). The floorplan needs no change.",
+   "applies_to": {
+    "box": [
+     1230,
+     1105,
+     1246,
+     1128
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wine-press",
+   "text": "The small ring marks the vat of the wine press, new in row 1. The game map does not draw it; it explains the bump in the ledge line. It has no fill, as the data counts the top as floor, and no name, as no source here prints one as a place name.",
+   "applies_to": {
+    "box": [
+     1216,
+     1106,
+     1228,
+     1119
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rows-without-decor",
+   "text": "Rows 2 to 13 get nothing from the decorator. In rows 2, 3 and 4 the cartographer's deck edges show the change; ramps there are too short for stairs. The rest is small decks, sheds, racks, crates and sacks along the walls, which the game map does not show either.",
+   "applies_to": {
+    "box": [
+     760,
+     890,
+     1515,
+     1295
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-arrow",
+   "text": "The exit's arrow starts at the end of the drawn way, x 1652; the game map prints it at x 1638. The name stands in the row where the game map prints it.",
+   "applies_to": {
+    "box": [
+     1550,
+     700,
+     1755,
+     965
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "niche-hook",
+   "text": "To check: the thin hook at the east side of the niche is about 3 px wide between its walls and reads as a stray line. In the height map it lies clearly higher than the deck beside it (33.3), so people may not get onto it. If so, the niche could close at the deck.",
+   "applies_to": {
+    "box": [
+     1380,
+     990,
+     1398,
+     1004
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "02a4c3e5f72f1eb8810305ee9e2f3aef2b63d9cc",
+    "edges.geojson": "ac73c1528f5746731e792a38f1fb359184743e7b",
+    "features.geojson": "a576502346da9c37bf689e57faa3d95aafafbb9f",
+    "frame.json": "1b2d6f00514caa30a84461d039595620247f9747",
+    "trim.json": "6b45f67b192db2bbe6f11ba138fff652c328f300",
+    "walkable.geojson": "20cb7566a9e659f17ae81d1e6a6639efb320dd93"
+   },
+   "outputs": {
+    "decor.svg": "cdb285391f9754211b7e45d4586f6cce79c07a54",
+    "labels.json": "e01e1075f3920103e07bde90d6973ea0243c04c4"
+   }
+  }
+ ]
+}

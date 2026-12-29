@@ -1,0 +1,196 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "nest",
+   "why": "the whole map: one connected floor of chambers and tunnels",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      258.3,
+      219.7,
+      260.3,
+      221.8
+     ],
+     "h": [
+      6.8,
+      9.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      226.3,
+      235.7,
+      228.3,
+      237.8
+     ],
+     "h": [
+      6.8,
+      9.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      274.2,
+      258.3,
+      276.3,
+      260.3
+     ],
+     "h": [
+      6.8,
+      9.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the cave's ceiling, and the upper parts of roots and columns, over chambers and tunnels"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "mk_p_iwa1",
+      "mk_p_iwa2",
+      "mk_p_has1",
+      "mk_p_has2"
+     ],
+     "why": "fifteen boulders and columns standing free in the chambers: the game map draws none, and the floor goes on round and under them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "mk_p_iwa1",
+      "mk_p_iwa2",
+      "mk_p_has1",
+      "mk_p_has2"
+     ],
+     "why": "tops and shoulders of the boulders and columns, 2 to 7 yalms over the chamber floor with steep sides: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      149,
+      237,
+      187,
+      268.5
+     ],
+     "h": [
+      2.4,
+      30
+     ],
+     "why": "west chamber: hollows and ledges high in the wall of this flat chamber, over 2.4 yalms above its floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      228,
+      187,
+      237
+     ],
+     "h": [
+      2.4,
+      30
+     ],
+     "why": "west chamber, north side (the hole at 144 to 153, 225 to 233 stays floor): hollows and ledges high in the wall of this flat chamber, over 2.4 yalms above its floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      182.5,
+      181,
+      217.6,
+      204
+     ],
+     "h": [
+      2.4,
+      30
+     ],
+     "why": "northwest chamber: hollows and ledges high in the wall of this flat chamber, over 2.4 yalms above its floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262.5,
+      181,
+      281.6,
+      201.2
+     ],
+     "h": [
+      2.4,
+      30
+     ],
+     "why": "northeast chamber: hollows and ledges high in the wall of this flat chamber, over 2.4 yalms above its floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214.8,
+      294.5,
+      233.7,
+      313.5
+     ],
+     "h": [
+      10.4,
+      40
+     ],
+     "why": "south chamber: hollows and ledges high in the wall of this flat chamber, over 2.4 yalms above its floor: nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214.5,
+      231.8,
+      233.8,
+      249.8
+     ],
+     "h": [
+      13,
+      30
+     ],
+     "why": "western round chamber: hollows high in the wall, near the ceiling, over 13 yalms above the chamber floor: nobody gets up there. The tunnel opening in the same wall lies lower and stays floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246.4,
+      214.8,
+      265.8,
+      233.8
+     ],
+     "h": [
+      13,
+      30
+     ],
+     "why": "northern round chamber: hollows high in the wall, near the ceiling, over 13 yalms above the chamber floor: nobody gets up there. The tunnel opening in the same wall lies lower and stays floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262.4,
+      246.4,
+      281.3,
+      265.8
+     ],
+     "h": [
+      13,
+      30
+     ],
+     "why": "southern round chamber: hollows high in the wall, near the ceiling, over 13 yalms above the chamber floor: nobody gets up there. The tunnel opening in the same wall lies lower and stays floor"
+    }
+   ]
+  }
+ ]
+}
