@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2d704c221fe7028b72d6e479f3861b8eda189408",
+    "edges.geojson": "b52fd145b4f0e53fbfbbe54660eaff820dc5e25c",
+    "features.geojson": "30fa0814305f66baeddca721596684019dafa925",
+    "frame.json": "4da1129b6183cdba259f1fc6ae514be251230c63",
+    "trim.json": "da31a2c02334874b4d2c027fd3a1d61c2bdde7d0",
+    "walkable.geojson": "d29dddbd172500dccd72685ab97432f83a79e62e"
+   }
   }
  ],
  "handoff": [
@@ -72,24 +85,6 @@
    },
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "wall-joint-centre",
-   "text": "In the preview the north wall of the centre hall looks slightly thicker at (1024, 1027), where wall-t03769 and wall-tae9c4 meet. One line across might be cleaner. Very small.",
-   "applies_to": {
-    "box": [
-     1016,
-     1022,
-     1032,
-     1032
-    ]
-   },
-   "for": [
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",

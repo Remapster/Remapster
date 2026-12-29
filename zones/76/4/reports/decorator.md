@@ -1,6 +1,10 @@
-# Decorator, map 76/4 (Silver Sea Remnants), r0
+# Decorator, map 76/4 (Silver Sea Remnants), r1
 
-There were no remarks and no findings to answer.
+There were no remarks and no findings to answer, in r0 or r1.
+
+## Changed in r1
+- The cartographer drew the doorways as short necks and joined the north wall of the centre hall. None of the decor touches a changed line, so `decor.svg` and `labels.json` are as in r0.
+- The handoff entry about that north wall is gone, as it is fixed.
 
 ## Drawn
 - Stairs: five flights, five lines each, 5 px apart, at the true width of the treads (12 px).
