@@ -43,6 +43,26 @@
     "I-9": "unchanged: southeast chasm is a closed pit, walls meet it on both sides"
    },
    "summary": "The map is ready from the reviewer's side. The hollow in the northeast way now has one closed thin outline on its rim and reads as a hollow; nothing else changed, and no new fault was found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:17Z",
+   "reviewed": {
+    "decor.svg": "1fab87834989b08966748e00b94d6e6b61bd1cf4",
+    "drawing.svg": "db1b85ec5bce7c00c287df129fb5f9b92258117e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "276e6a614b74e61911407fc55063aa6ce33c2721"
+   },
+   "coverage": {
+    "H-7": "unchanged: north way and its dead end follow the floor, east way open at door _llp",
+    "I-7": "unchanged: east way runs on past the door and fades out, clean",
+    "H-8": "unchanged: chasms are closed pits, shelf ledges stand on real drops",
+    "I-8": "ledge-5 is a filled pit up to its line, clear of the wall; the way past it is open",
+    "H-9": "unchanged: south wall, chasm pit and shelf ledge follow the data",
+    "I-9": "unchanged: southeast chasm is a closed pit, walls meet it on both sides"
+   },
+   "summary": "The small hollow in the northeast way is now a filled pit, as F002 asked. Nothing else changed, and no new fault was found."
   }
  ],
  "findings": [
@@ -122,6 +142,13 @@
       "ledge-5",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-5 carries data-pit, its shape is out of floor-1, and the finished map fills it brown right up to the line all round. It no longer reads as a rock, and the way past it stays open. This replaces what F001 said about leaving out the mark."
     }
    ],
    "role": "cartographer",
@@ -139,7 +166,7 @@
    "category": "wrong",
    "title": "The small hole in the dead-end tunnel is not filled",
    "text": "ledge-5 goes round a dark hole about 5 yalms deep, but is a plain outline with floor colour inside, so it reads as a rock. The same hole in the same kind of tunnel is a filled pit on map 3 (wall-taf101), map 5 (wall-2) and map 13 (wall-1). Right: the closed line with data-pit=\"1\" and its shape taken out of the floor (W-12).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
