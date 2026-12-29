@@ -14,6 +14,8 @@ There were no remarks and no findings. The decor is the approved original's; onl
 - The closed exits had no name or arrow left to take out.
 
 ## Unsure
-- The way behind the closed gate in K-5 is still drawn, in paler lines. The cartographer has left that to the reviewer.
 - The game map draws Lake Jaroia green like the springs. It keeps the lake colour of the original.
 - The leader of Lake Jaroia runs close by two trees, as in the approved original.
+
+## Round r1
+The cartographer ended the map at the closed gate in K-5 (F001). No decor or name lay behind it, so decor and labels are unchanged.

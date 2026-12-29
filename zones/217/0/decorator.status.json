@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bf25a80868c0774cdc57b01b8275aa5a568455a6",
+    "edges.geojson": "01c3921d19c2a6aadccae9609dfec4d36434c8f3",
+    "features.geojson": "1fbe3e99eb5e277e791fc770ccf992915568552d",
+    "frame.json": "1f52665e9f0e2b056b229af03d1641d7931636e6",
+    "trim.json": "4a9a8ae816a25d1b91107105818fec6b6b767665",
+    "walkable.geojson": "72bb8585a1392e81bf1231f7527826b26c631c66"
+   }
   }
  ],
  "handoff": [
@@ -79,7 +92,7 @@
   },
   {
    "id": "small-rows",
-   "text": "Rows 6, 7, 10 to 13, 15, 16 and 18 to 23 change no decor: the original's decor has nothing for them, and what is new there is small camp gear or ground of the same shape. Rows 2, 3, 14, 17 and 24 to 27 are the closed tunnels, which the cartographer ended at their lids; the decor had no name or arrow there.",
+   "text": "Rows 6, 7, 10 to 13, 15, 16 and 18 to 23 change no decor: the original's decor has nothing for them, and what is new there is small camp gear or ground of the same shape. Rows 2, 3, 14 and 24 to 27 are the closed tunnels, which the cartographer ended at their lids; row 17 lies behind the closed gate in K-5, where the map now ends; the decor had no name or arrow there.",
    "applies_to": {
     "box": [
      496,
