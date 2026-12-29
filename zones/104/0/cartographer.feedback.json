@@ -1,0 +1,125 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "spring-cave-covered",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "E-6, the way past the exit to Carpenters' Landing north-west of Maiden's Spring (floor-10, px x 607 to 626, y 712 to 742). It is the cave going on under the hillside: put data-covered=\"yes\" on floor-10, so that its two sides become dashes going on from the dashed sides of the cave (wall-24 and wall-25). Look at the finished picture: no line may cross the cave's mouth at 618 to 626,742.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the sides come out as two solid walls that meet at 625,741, right across the cave's mouth, so the exit looks shut. The way lies under rock, so its sides are dashed (E-02), as at the cave to King Ranperre's Tomb (floor-11).",
+   "applies_to": {
+    "box": [
+     151.0,
+     177.0,
+     160.5,
+     192.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "la-theine-road-open",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "D-11, the way past the exit to La Theine Plateau (floor-2, px x 536 to 576, y 1346 to 1391). It lies in the open: put data-covered=\"no\" on floor-2, so that its two sides become solid walls going on from the walls east of x 576, instead of dashes. Its shape and its open end at x 536 stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the road runs under open sky in a valley; only tree branches hang over it. Dashed sides are for a way under rock, a building or a gate (E-02), and here they read as a tunnel. The game map draws both sides solid.",
+   "applies_to": {
+    "box": [
+     132.5,
+     335.0,
+     145.5,
+     349.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "outpost-plateau-ledge",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "H-9, the plateau south-west of the Outpost: carry ledge-2 on at both ends until it meets the hill (wall-td312e), so that the edge has no gap. East part: from 1029,1168 by 1064,1170, 1098,1166, 1105,1146, 1129,1135, 1136,1123, 1134,1110, 1113,1102, 1101,1077, 1081,1070, 1070,1045 and 1052,1040 to 1043,1038. West part: from 987,1136 by 956,1135, 946,1130 and 944,1116 to 942,1107. Same class as ledge-2; the floor stays as it is.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the height map drops here from about 7 to 1 yalms, 3 of them in a rock face of about 65 degrees, all along these stretches. The data of the walkable floor runs on across it only because it counts the climb in small steps. A drop people cannot walk up has a line (W-05), and the game map draws this edge.",
+   "applies_to": {
+    "box": [
+     232.5,
+     257.5,
+     286.25,
+     295.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "west-shelf-ledge",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "F-9 to E-10, the raised ground west of the road: carry its ledge on at both ends until it meets the outer wall (wall-t3813d). North part: from the top of ledge-ta08ec at 784,1147 by 782,1129 and 784,1116 to the wall at 792,1108. South part: from the end of ledge-3 at 752,1221 by 750,1239, 752,1251, 745,1263, 732,1264, 721,1274, 718,1290, 722,1305, 715,1325, 706,1328, 691,1324, 685,1303 and 670,1296 to the wall at 661,1304. Same class as ledge-3. The gap between ledge-ta08ec and ledge-3 (784,1168 to 783,1176) is a real ramp: leave it open.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the height map drops here from about 8 to 1 yalms, 3 of them in a rock face of about 65 degrees, all along these stretches; only the ramp at 784,1172 is gentle, about 32 degrees. A drop people cannot walk up has a line (W-05), and the game map draws this edge.",
+   "applies_to": {
+    "box": [
+     163.75,
+     275.0,
+     199.5,
+     333.75
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "south-plateau-ledge",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "G-9 and G-10, the plateau south of the one by the Outpost: carry its ledge on to the hill (wall-t6e3e3) at both ends. West: from the end of ledge-t8a06a at 912,1189 by 913,1208 and 911,1221 to the wall at 904,1228. South-west: from the end of ledge-1 at 987,1297 by 968,1294 and 955,1297 to the wall at 948,1305. Same class as ledge-1. The three small gaps at 948,1168, at 1012,1200 and at 1040,1235 are real ramps: leave them open.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the height map drops here from about 8 to 1 yalms, 3 of them in a rock face of about 65 degrees; only the three ramps are gentle, about 32 degrees. A drop people cannot walk up has a line (W-05), and the game map draws this edge.",
+   "applies_to": {
+    "box": [
+     224.5,
+     295.0,
+     248.5,
+     328.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "west-terrace-ledge",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "F-8, the terrace west of the road: draw the ledge along its east and north edge, from the wall (wall-t3813d) at 756,1002 by 764,1007, 772,1008, 783,1014, 784,1021, 782,1034, 786,1047 and 784,1056 to the wall at 793,1068. Same class as ledge-3. The terrace stays floor.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the height map drops here from about 7 to 1 yalms, 3 of them in a rock face of about 65 degrees along the whole edge. A drop people cannot walk up has a line (W-05), and the game map draws this step.",
+   "applies_to": {
+    "box": [
+     187.5,
+     248.5,
+     199.5,
+     268.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "ridge-strip-unreached",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "L-7, the strip of ground south-east of the ridge ledge-6. Cut wall-tefd77 at 1485,906 and at 1545,849 and make the piece between them, round the strip by 1500,909, 1520,883 and 1545,866, a wall of its own with data-unreached=\"1\". Its course stays the same. ledge-6 and the rest of wall-tefd77 keep their full strength.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: nobody can get behind the ridge: the walkable data has the strip as unreached. The lines of such ground are paler (F-03), as on wall-1 north of Lake Mechieume; at full strength the strip looks like a place to go.",
+   "applies_to": {
+    "box": [
+     370.5,
+     210.5,
+     388.0,
+     228.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
