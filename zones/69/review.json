@@ -27,6 +27,25 @@
     "69/7": 2,
     "69/8": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:59Z",
+   "reviewed": {
+    "69/1": "acf3d920589f2aaf046b9786ca8d7ee1972abb0d",
+    "69/10": "a85342aa9f187c76692a87e0fa4ed6372c978bd8",
+    "69/2": "3cf776e8537663b3e46ce8033855afb70e2d91df",
+    "69/3": "9f0e88f96deb7dad90690253f6aeb13c7637ba06",
+    "69/4": "e60faa3435170f9073d93022b0693e5183cb4f5f",
+    "69/5": "71a46db16cc4a0f92e57fc33e9fd6f3486ab2e91",
+    "69/6": "e951f78667f5656322dd72e3fa95a4bb458e7c35",
+    "69/7": "9af99880697ba587813d694f218afce8e381151d",
+    "69/8": "bb1d4d5f5c7e9d3e97cf7f0052bb3b73217481dc",
+    "69/9": "a908da49b6fb5a9f41e9b9d08255ccfb56e4a324"
+   },
+   "summary": "All six findings are fixed on the maps. The drops, red arrows, ice pillars and passages are now drawn alike on all ten maps, and the 26 passages still fit from both sides. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -53,7 +72,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The four drops of map 1 have a gap in their line, as if people could walk through",
@@ -65,6 +84,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "ledge-1, ledge-3, ledge-5 and ledge-7 are each one closed line from wall to wall, as on the other maps."
     }
    ]
   },
@@ -81,7 +107,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The four drops of map 1 have no red arrow",
@@ -93,6 +119,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Each of the four drops has one red arrow from the high to the low side: west at x 871, north at y 1063, east at x 983, west at x 1193. The last one fits the passage from map 2."
     }
    ]
   },
@@ -109,7 +142,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The three ice pillars of map 7 are not drawn",
@@ -121,6 +154,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three ice pillars are drawn with paper inside and the outline of a landmark, in the size of those on maps 3, 9 and 10. The lobed shape in the south-east cave is close to frozen-waterfall on map 10. The arrow one-way-1 keeps clear of the hall pillar."
     }
    ]
   },
@@ -140,7 +180,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The drop at the south end of the east hall has no red arrow",
@@ -152,6 +192,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "A small arrow crosses ledge-t6baec from the hall to the south. Its point touches the rim of the upper room, but the strip has no more room, and the way down is clear."
     }
    ]
   },
@@ -172,7 +219,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two passages of map 8 have dashed sides, all others solid ones",
@@ -184,6 +231,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of both ways are solid and fade out, as on maps 5 and 9 on the other side."
     }
    ]
   },
@@ -204,7 +258,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two ice pillars of map 6 are thin small rings, not the landmark of the other maps",
@@ -216,6 +270,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both pillars are landmarks now, 21 and 22 px wide, and match those of maps 3, 9 and 10."
     }
    ]
   }
