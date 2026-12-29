@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a8a031fe4bcbe614877393fdf607bc2e353130a5",
+    "edges.geojson": "f15f936dc8418e9d3af2229f68ec26c9e0b8699a",
+    "features.geojson": "011bb63c534e61e110fa80db48c553ed2491a6cd",
+    "frame.json": "5cb6a6a286bb0e7929796b037877fd7712f73301",
+    "trim.json": "bf4d5e7adc230a55ac7860de09adeb5d13b245a8",
+    "walkable.geojson": "09b55d8ef51d2a75a309ae37a211d029bf721db0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-to-decorate",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's outline and the cracks at the three rifts, which the drawing shows as pits, and prints no name but the title. The brief lists no water, exits or rooms. The pale discs and low pale ridges in the north-west (about (882, 885) to (957, 912)) and the shrubs and grass by the walls are in the texture only; they are small ground dressing and are left out.",
+   "applies_to": {
+    "box": [
+     832,
+     832,
+     1088,
+     1193
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-shelf-no-arrow",
+   "text": "The ledge above the north shelf is a one-way drop (E-09), but has no red arrow. The shelf is about 15 px wide and the small arrow reaches 44 px past the edge: tried in the preview, its head lay across the rift and on the chamber floor beyond, so it seemed to say that people cross or jump into the pit, which gets no arrow.",
+   "applies_to": {
+    "box": [
+     966,
+     908,
+     988,
+     941
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-shelf-no-arrow",
+   "text": "The ledge above the east shelf is a one-way drop (E-09), but has no red arrow. The shelf is about 10 px wide and the small arrow reaches 44 px past the edge: tried in the preview, its head lay in the pit, which gets no arrow.",
+   "applies_to": {
+    "box": [
+     1029,
+     971,
+     1054,
+     1013
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a8a031fe4bcbe614877393fdf607bc2e353130a5",
+    "edges.geojson": "f15f936dc8418e9d3af2229f68ec26c9e0b8699a",
+    "features.geojson": "011bb63c534e61e110fa80db48c553ed2491a6cd",
+    "frame.json": "5cb6a6a286bb0e7929796b037877fd7712f73301",
+    "trim.json": "bf4d5e7adc230a55ac7860de09adeb5d13b245a8",
+    "walkable.geojson": "09b55d8ef51d2a75a309ae37a211d029bf721db0"
+   },
+   "outputs": {
+    "decor.svg": "43e95437b7e013c1f35513fe9e255c03bb0ce05a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
