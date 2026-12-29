@@ -1,22 +1,22 @@
-# Report, map 2/2, Carpenters' Landing, r1
+# Report, map 2/2, Carpenters' Landing, r0
 
-## Findings
-- F001, fixed: `wall-tbeb37`, `wall-tdd7a0` and `wall-t0e072` now have `data-unreached`, so the west and east banks have light lines, as on 2/1. The walkable data of this map agrees: the west bank joins neither the landing nor anything else here.
-- F002 is the decorator's, but it also asks for the east shore to go on past the passage. That shore is a wall, so `wall-4` now runs on to y 1220.
+## Remark river-course
+- **Course:** both shores were drawn again along the game map wherever nobody can walk: `wall-5`, `wall-t6fb37`, `wall-tbeb37` and `wall-tb2429`. The game map has bends of its own at the same places, so some turns remain, but softer.
+- **Landings:** the shores of the North Landing, its headland and its dock are unchanged, on the data.
+- **East bank:** the light strip is gone, floor and lines. One dark shore line is left (`wall-tb2429`), which now also takes the place of `wall-t0e072` and `wall-4`.
+- **Join to 2/1:** the west shore stopped at y 1216, before its turn to the east. It now follows the game map round that turn to (1264, 1240). The east shore ends at the same height, at (1329, 1240).
+- **North end:** the shores end where the game map ends them, at y 752 and y 762.
 
-## Drawn (from r0)
-- The San d'Oria valley, with the gatehouse and its passage as the exit.
-- The rock tunnel to the landing, as a covered way. The game map leaves it out.
-- The North Landing with its dock, and the shelf to the small headland.
-- The west and east banks, which nobody can reach. The game map leaves both blank.
-- Both shores of the river, one line each. The ledges on the northern arm have no floor.
+## Unchanged
+- The San d'Oria valley, the rock tunnel, the North Landing and the shelf.
+- The west bank stays, with light lines, as F001 left it. The remark names only the east bank.
 
-## Moved or left out on purpose
-- Broken traced lines were joined and simplified. Lines on cliff tops, at the straight ends of the terrain, and round trunks, rocks and bushes were left out.
-- The drops still listed by the check are, as far as looked at, trunks, plants, rocks, cliff slopes and the cut edge of the gate passage.
-- The dock and the shelf are 1 to 2 px wider than in the data, so that their floor shows.
-- The door _02u has no opening: it belongs to the ferry.
+## Checks
+- The four loose ends are the open ends of the river.
+- The door _02u belongs to the ferry and needs no opening.
+- The check lists 53 drops with no line. They were not looked at one by one this round. Nearly all lie in the valley and the landing, which did not change.
 
 ## Unsure
-- This map has no measured data past y 1184. The west bank's shore there follows the game map; its cliff side and the end of the east shore are by eye from a 3D view.
-- The last 16 px of the north-west shore follow the game map, as the data stops there.
+- The drawing of 2/1 is not in this folder, so the join was checked only against this game map and a 3D view of the zone, not against 2/1 as drawn now.
+- The game map draws no east shore south of about (1295, 1147). From there to y 1184 the line is a smoothed form of the data, and past y 1184 it is by eye from the 3D view.
+- The game map leaves the west bank blank too. If it is to go like the east bank, that needs a word from the editors.
