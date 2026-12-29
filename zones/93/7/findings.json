@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "93/7",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -136,6 +136,78 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    930,
+    936,
+    1054,
+    984
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The four earth mounds in the hall have no floor",
+   "text": "The three great halls (93/3, 93/5, 93/7) are the same. The four long mounds between the ways to the lower doors, about 5 yalms high, are walkable in walkable.geojson on all three; 93/3 and 93/5 give them floor inside their ledges, and here they are bare paper, so they read as solid rock. Right: floor on all four, their ledges as they are (F-02, Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    928,
+    896,
+    1056,
+    937
+   ],
+   "ids": [
+    "floor-10",
+    "floor-11",
+    "floor-12"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The three ways under the deck of 93/6 are solid",
+   "text": "The deck of 93/6 lies over these three passages to 93/17, as that of 93/4 over the ones of 93/3, and the deck of 93/5 over its own. Both others draw the sides dashed there (E-02); here they are solid, by data-covered=\"no\". Right: data-covered=\"yes\" on floor-10, floor-11 and floor-12.",
+   "status": "open"
   }
  ]
 }
