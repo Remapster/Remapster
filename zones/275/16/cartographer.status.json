@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c1459276b42925c0579c319c61c0546e225b5004",
+    "features.geojson": "c42bb5b6b03cad88554b12b915971c6fda58a91a",
+    "frame.json": "49457e28a2560d28659317f38f2179e2b38c9701",
+    "trim.json": "35092d1379a40249b057a3661b85e7c0bd6833d2",
+    "walkable.geojson": "c0fdc65fd79ebe113e84f9fe5e9abe6ec1b1ead4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-plain-square",
+   "text": "The square hall is drawn as a plain square, as on the game map. In the data a wall part leans in at the middle of each side; its pointed foot reaches about 13 px (8 yalms) into the hall. Left out on purpose; if wanted, it is one shallow point in each side's wall.",
+   "applies_to": {
+    "box": [
+     1001,
+     1101,
+     1103,
+     1203
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-faces",
+   "text": "Walls stand on the wall faces a player sees. The texture map and the walkable floor show up to 5 px more floor all round the chambers and beside the corridors: it lies behind those faces and nobody gets there. So the corridors are 12 px wide, narrower than on the game map.",
+   "applies_to": {
+    "box": [
+     928,
+     836,
+     1112,
+     1101
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "same-chambers",
+   "text": "The four chambers have one shape in the data and get the same octagon (T-07); they differ only in their openings.",
+   "applies_to": {
+    "box": [
+     928,
+     836,
+     1112,
+     1020
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The way west out of the north-west chamber (door _pma, to 275/14) and the way north out of the north-east chamber (door _7mp, to 275/0) are open and run on a short way, though the game map draws closed walls there: the brief lists both as passages.",
+   "applies_to": {
+    "box": [
+     892,
+     800,
+     1092,
+     872
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "No stairs on this map. The north and south corridors and the one down to the square hall are ramps: plain floor (F-08). West chambers -90, east chambers -80, hall -70 yalms, the hall being the highest.",
+   "applies_to": {
+    "box": [
+     928,
+     836,
+     1112,
+     1208
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c1459276b42925c0579c319c61c0546e225b5004",
+    "features.geojson": "c42bb5b6b03cad88554b12b915971c6fda58a91a",
+    "frame.json": "49457e28a2560d28659317f38f2179e2b38c9701",
+    "trim.json": "35092d1379a40249b057a3661b85e7c0bd6833d2",
+    "walkable.geojson": "c0fdc65fd79ebe113e84f9fe5e9abe6ec1b1ead4"
+   },
+   "outputs": {
+    "drawing.svg": "a11c0f1270606743376a1a2522e7b3428ca34986"
+   }
+  }
+ ]
+}
