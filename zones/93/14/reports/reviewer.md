@@ -1,11 +1,12 @@
-# Review r0, map 93/14 Ruhotz Silvermines
+# Review r0 after the zone review, map 93/14 Ruhotz Silvermines
 
-All 9 drawn cells were looked at. One finding, low: the open shelter in the hall is drawn as a closed, filled building.
+F001 and F002 are fixed: the shelter is open to the north, and both lifts are plain platforms with the label Elevator. No new finding.
 
 ## Unsure
 
-- **Scenery the game map does not draw.** The two lift platforms, the shed and the shelter are not on the game map. T-06 keeps a single arena to the scenery the game map draws. This hall has three passages, so I did not judge it as a single arena, and I left the scenery in: it is real and helps people find their way. The editors may see it otherwise.
-- **The lifts have no label.** E-10 gives a lift the label "Elevator". Nothing in the folder says whether these two towers carry people, so I raised nothing. Somebody who knows the zone should say.
-- **Tone step in the south-east tunnel**, near (1162, 1120). The tunnel climbs about 24 yalms and changes shade once, with a hard edge. H-02 has a long ramp go from shade to shade, so it is no finding, but it is the only such edge on the map and catches the eye.
-- **The three rock shelves.** The height map puts their faces at 50 degrees and more, and in 3D they look like rock faces. I agree with the ledges, but the data does not say outright whether people can climb them.
-- **Past the south-east passage** I could not look in 3D: the view showed only rock, most likely the door boulder. I take the cartographer's word for the width of the way there.
+- **The match with 93/2.** F002 asks for the lifts to be named as on 93/2. That map is not in this folder, so I judged by the style guide only; the zone review has to compare the two.
+- **The leaders** each cross two lines, the platform's own outline and the hall's wall. `svgq.py leaders` marks that, but N-11 allows the own building and one line more.
+- **Scenery the game map does not draw** (platforms, shed, shelter) stays, as this hall has passages and I do not take it for a single arena (T-06). The editors may see it otherwise.
+- **Tone step in the south-east tunnel**, near (1162, 1120): H-02 allows it on a long ramp, but the hard edge catches the eye.
+- **The three rock shelves** are shut because their faces are about 50 degrees or steeper. The data does not say outright that people cannot climb them.
+- **Past the south-east passage** I could not look in 3D, so the width of the way there is the cartographer's word.
