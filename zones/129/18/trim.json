@@ -1,0 +1,74 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the arena, its two side chambers and the tunnels between them, all one storey",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof over the arena and the tunnels"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "kai_w04_h",
+      "kai_w04b_h",
+      "kai_w04c_h"
+     ],
+     "why": "thin rock shelves on the arena's wall, 7 to 9 yalms over its floor; no way leads up"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "kai_w04_h",
+      "kai_w04b_h",
+      "kai_w04c_h"
+     ],
+     "why": "the same rock shelves: they hide the arena's floor along the wall"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "kai_w06b_h",
+      "kai_w06c_h",
+      "kai_w06e_h",
+      "kai_w06f_h",
+      "kai_w06g_h",
+      "kai_w09_h"
+     ],
+     "why": "tops of boulders and rock pillars standing on the floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "eli02_iwa04",
+      "eli02_iwa05"
+     ],
+     "why": "tips of the rocks standing in the pits east of the arena; nobody reaches them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      210,
+      302,
+      274
+     ],
+     "h": [
+      -45,
+      -25
+     ],
+     "why": "black bottoms of the four crevices in the arena rim, 16 to 24 yalms under its floor; the game map draws cracks there, no floor"
+    }
+   ]
+  }
+ ]
+}
