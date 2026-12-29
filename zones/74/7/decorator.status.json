@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -57,6 +57,20 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "00341bc02f722a17c53fd145e4647d80410f77ae",
+    "drawing.svg": "0df07619134ef873d5222e5adad0e5c93308a00a",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   }
   }
  ],
  "handoff": [
@@ -90,7 +104,7 @@
    },
    "id": "hall-drop-one-way",
    "meant": true,
-   "text": "The south part of the great hall lies 4.5 to 5 yalms below the north part, and nobody drops there: tried in the game client on 2026-12-29, 0 of 6 lines went down, and nobody gets up either (remark no-drop-arrows). So the ledge line is closed all the way and has no red arrow, on purpose. No stairs were found, and the data here shows no way into the south part; that it cannot be reached on foot from the north part is no mistake of the drawing.",
+   "text": "The south part of the great hall lies 4.5 to 5 yalms below the north part, and nobody gets down there or up again: tried in the game client on 2026-12-29 (remark no-drop-arrows). So the ledge line at y 1052 is closed but for the ramp to the machine's ring, and has no red arrow, on purpose. The south part is not reached: the cartographer gives it no floor and pale outlines, and the decor puts nothing on it. The ramp and the ring are reached and stay floor.",
    "for": [
     "reviewer"
    ],
@@ -133,6 +147,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "pale-line-ends",
+   "text": "Small dark spots show where the pale outlines of the south part meet another line: at (962, 1088) and (1086, 1088), where wall-1 meets wall-tc656e and wall-t0442f, and just below the ledge at (971, 1054) and (1077, 1054). It looks as if the see-through ends lie over each other. They show only at high zoom; I changed nothing, as the lines are not mine.",
+   "applies_to": {
+    "box": [
+     958,
+     1050,
+     1090,
+     1092
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
   }
  ],
  "pending": [

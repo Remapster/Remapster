@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "terraces-unreached",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Nobody gets to the two rounded terraces south of the southern halls, so they are not floor and their lines are pale (F-03, but without the floor, as on 30/2). Take out floor-4 and floor-6. Split wall-t01149 and wall-t50064 where hall and terrace meet, at px (949, 1212) and (843, 1212), and at (1205, 1212) and (1099, 1212): the part round each hall stays a dark wall, and the part round each terrace, with its arc, becomes a path of its own with data-unreached=\"1\". The outlines stay where they are. ledge-t01149 and ledge-t50064 stay dark walls, since people stand at them, and the two halls keep their floor with the round ends. Correct the handoffs terrace-west and terrace-east too. Change nothing else on the map in this correction of 2026-12-29.",
+   "why": "tried in the game client on 2026-12-29 by the tester of remy, at the request of Akaden, who said yes to this correction. The client's own collision stopped the tester. The raised kerb on the edge stops people: 0 of 12 lines went down to the terraces, and nobody gets up either.",
+   "applies_to": {
+    "box": [
+     208.0,
+     302.0,
+     304.0,
+     320.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
