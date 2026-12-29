@@ -30,6 +30,34 @@
     "J-10": "bare paper; the paving outside the arcade is rightly left out"
    },
    "summary": "The map shows the four halls, the crossing and the bent corridors at their true places and as the game map has them, with every doorway open. The two southern terraces have their ledge and a one-way arrow. No faults found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:22Z",
+   "reviewed": {
+    "decor.svg": "1abd5f8368efcf72d84eb84b449c7108ef810f9b",
+    "drawing.svg": "22a3656c58e04164554932ff5d1f750fe16d9b41",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3c74d12394f0dde7c22d3c5962c23d96c9dfa4bd"
+   },
+   "coverage": {
+    "G-7": "platform with disc and four columns stand in the middle of the hall, on their places in the texture; hall outline unchanged and closed but for its mouth",
+    "H-7": "both doorways, at (992, 896) and (1024, 928), are now short necks and open; stairs clear of the neck",
+    "G-8": "necks at (896, 1056) and (928, 1024) are open and join the corridor walls",
+    "H-8": "four open necks round the crossing; platform with four posts and disc in the middle, with room to walk round it",
+    "I-7": "platform with disc and four columns the same as in the northwest hall; outline closed but for its south mouth",
+    "I-8": "necks at (1152, 992) and (1120, 1024) are open and join the corridor walls",
+    "G-9": "platform, disc and columns on their places; both arrows start on the hall floor, clear of the columns",
+    "F-10": "bare paper, nothing changed; the paving outside the arcade is rightly left out",
+    "G-10": "an arrow on each side of the round end, both heads on the terrace and clear of its walls; ledge and shadow unchanged; the 1 yalm steps the drops check names are the pillar feet of the arcade",
+    "H-9": "necks at (1024, 1120) and (1056, 1152) are open and join the corridor walls",
+    "H-10": "bare paper between the terraces, nothing changed",
+    "I-9": "platform, disc and columns on their places; both arrows start on the hall floor, clear of the columns; west mouth open",
+    "I-10": "the same as G-10: two mirrored arrows with their heads on the terrace, ledge and shadow unchanged; the 1 yalm steps the drops check names are the pillar feet of the arcade",
+    "J-10": "bare paper, nothing changed"
+   },
+   "summary": "All four open findings are fixed: the platforms and columns stand on their places, the twelve doorways are short open necks, and each southern hall has an arrow on both sides. The rest of the map is as it was, and no new faults were found."
   }
  ],
  "findings": [
@@ -72,6 +100,13 @@
       "crossing.pillar-3",
       "crossing.pillar-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five platforms are drawn at the centres the texture shows, as 20 by 20 px squares with the disc; the one in the crossing has its four posts, those in the halls have none."
     }
    ],
    "role": "decorator",
@@ -86,7 +121,7 @@
    "category": "missing",
    "title": "The five platforms with the blue disc are not drawn",
    "text": "The texture and the 3D view show a raised platform with a blue disc in the middle of each hall, at (896, 896), (1152, 896), (896, 1152), (1152, 1152), and in the crossing at (1024, 1024). Here they are missing, while 74/1, 74/4, 74/5, 74/6 and 74/7 draw the same platforms. Z-01 wants one drawing for one landmark. Take the one of 74/5, which shows both kinds the game has: a low, stepped one with slim columns, and a high one with a thick round post at each corner. The low one, without posts (north-east-hall.platform and north-east-hall.disc there): a 20 by 20 px square, rm-f-paper rm-s-building, with a circle of r 5 in it, rm-f-paper rm-s-decoration. The high one, with posts: the same, and four dots of r 3, rm-f-ink, 8 px left and right of and above and below the middle, at the corners (as centre-hall.pillar-1 to -4 there). The four in the halls are without posts, the one in the crossing has posts. Also in: I-7, G-9, I-9, H-8.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -129,6 +164,13 @@
       "southeast-hall.column-3",
       "southeast-hall.column-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The sixteen wide columns are there, r 6, each on its ringed foot in the texture."
     }
    ],
    "role": "decorator",
@@ -143,7 +185,7 @@
    "category": "missing",
    "title": "The columns in the four halls are missing",
    "text": "74/5 and 74/6 draw the columns of the halls and chambers as small circles, rm-f-paper rm-s-decoration: r 6 for the wide column with a ring round its foot, and 74/5 r 4 for the plain one. Each hall here has four wide ones round its platform, as the halls of 74/5 have: (878, 878), (914, 878), (878, 914), (914, 914), (1134, 878), (1170, 878), (1134, 914), (1170, 914), (878, 1134), (914, 1134), (878, 1170), (914, 1170), (1134, 1134), (1170, 1134), (1134, 1170), (1170, 1170). Also in: I-7, G-9, I-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -198,6 +240,13 @@
       "wall-15",
       "wall-16"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All twelve doorways are necks 5 px long and 8 px wide between the wall lines, at the places listed; the floor narrows with them, wall-1 to wall-16 are gone, and reach and doors find every way open."
     }
    ],
    "role": "cartographer",
@@ -242,7 +291,7 @@
    "category": "design",
    "title": "Doorways are gaps in one line, not the short necks of the other maps",
    "text": "On 74/1, 74/4, 74/5 and 74/6 every doorway is a short neck about 5 px long and 8 px wide between two spaces that stand apart: at (1024, 864) of 74/4, wall-t62722 ends at y 861 and wall-tc7041 goes on at y 866. The floor of the data and the texture show the same neck here. On this map a doorway is a gap in one single line, so the same building looks drawn by another hand (Z-01; the true shape is that of the data, M-03). Draw the neck at each of the 12 doorways, 8 px wide, and end the floors on either side at it: (992, 896), (1024, 928), (1152, 992), (1120, 1024), (1056, 1152), (1024, 1120), (896, 1056), (928, 1024), (1024, 992), (1056, 1024), (1024, 1056), (992, 1024). Also in: I-8, H-9, G-8, H-8.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -271,6 +320,13 @@
       "one-way-southwest-east",
       "one-way-southeast-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both southern halls have the mirrored arrow on the east side, crossing the ledge at (932, 1212) and (1188, 1212), with the head clear on the terrace."
     }
    ],
    "role": "decorator",
@@ -289,7 +345,7 @@
    "category": "design",
    "title": "Only one side of each balcony has its red arrow",
    "text": "In both south halls the ledge drops to the lower floor on the west and on the east side of the round balcony, but only the west side has an arrow. 74/7 has the same ledge and an arrow on each side, drop-west and drop-east (Z-01, E-09). Add the mirrored arrows on the east side, crossing the ledge at about (932, 1212) and (1188, 1212). Also in: I-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

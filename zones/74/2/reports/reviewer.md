@@ -1,10 +1,10 @@
-# Review r0 of 74/2
+# Review of 74/2 after the zone review
 
-No findings. All 14 cells were looked at.
+F001 to F004 are fixed. No new findings. All 14 cells were looked at.
 
 Unsure of:
 
-- **The one-way arrows (G-10, I-10).** The heights and the 3D view show a drop of 5 yalms from the hall to the terrace, with a kerb 0.5 yalm high and no stairs or ramp back. The data does not say whether players can really drop there, or get back up some other way. If they cannot drop, both arrows should go. Somebody who knows the zone in the game can settle it.
-- **Tone.** The crossing (4 to 5 yalms up) and the terraces (4.5 down) have the same tone as the halls. One step of tone is 15 yalms, so this is as the program means it; stairs, ledge and shadow show the height.
-- **Doors.** The doors check flags all four, as it finds no line at the door and counts 9.6 px between line ends. With the width of the lines the gap is about 7 px, close to the data's 6.4 px door and its neck of 7 to 8 px.
-- The rocks and towers south of the arcades count as walkable in the data. They are a backdrop seen through the arches, and leaving them out is right.
+- **The one-way arrows (G-9, G-10, I-9, I-10).** There are now four. The data shows a drop of 5 yalms and no way back up, but not whether players can really drop there. If they cannot, or can get back up, all four should go, and 74/7, which has the same ledge, should be looked at too. Somebody who knows the zone in the game can settle it.
+- **Size of the hall platforms.** They are drawn 20 px wide, as F001 asks. In the texture the outermost step is about 28 px wide; the 20 px are about its raised middle. I left it, as the zone's maps are to share one drawing.
+- **The other maps.** I see only 74/2 here, so I judged "as on 74/5" and "as on 74/7" by the sizes and places in the findings, not by those maps.
+- **Drops.** The check still names five steps of 1 yalm with no line. They are at the pillar feet of the arcades and need no ledge.
