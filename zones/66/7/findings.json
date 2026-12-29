@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/7",
- "next_id": 4,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -204,6 +204,105 @@
      "text": "ledge-206 to ledge-209 stand on the four short steps with free ends, and do not crowd the court"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9/d4",
+   "box": [
+    996,
+    1124,
+    1116,
+    1244
+   ],
+   "ids": [
+    "wall-14"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "wall-14 marks a pool as a pit",
+   "text": "wall-14 has data-pit, so the pool in the south court is filled brown as an empty shaft. It is the same dark water as the three pools of 66/5 (north, east and south pool), with leaves floating on it, and has their shape; 66/5 and its game map show those green. In 3D the two look alike (66/7 from 1055,1184 to the east, 66/5 from 992,800 to the north-west). Take data-pit off, and leave the pool's outline to the decorator as an inner pond edge, as on 66/5 (W-12, Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/d4",
+   "box": [
+    996,
+    1124,
+    1116,
+    1244
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The pool in the south court has no water",
+   "text": "The game shows still water here, as in the pools of 66/5, but the map shows a brown pit. Draw it as on 66/5: one rm-f-pond shape on water with an rm-s-water_edge line round it, along the outline that wall-14 has now. The game map here shows only the outline, without green; the same goes for the ponds of 66/3 and 66/9, which are drawn as ponds. The cartographer takes the pit mark off in a finding of its own.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F029",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-9/c1",
+   "box": [
+    878,
+    808,
+    1122,
+    1119
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The big trees of the halls are drawn on 66/9 only",
+   "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (898, 1099), (952, 913), (964, 1087), (1026, 828), (1102, 1000). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
+   "status": "open"
   }
  ]
 }
