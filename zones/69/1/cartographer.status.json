@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4c8e972695a951ce2af6475eb4cc23e97ad3e79d",
+    "features.geojson": "f5abc3a1a9df5276a4e8ada3ca615d76a9419b38",
+    "frame.json": "4836dd98773a4fc06a2f191b6c98c799706cd55f",
+    "trim.json": "b8b23be2fa08042c0664a3da2fbc5fcf74e6e984",
+    "walkable.geojson": "29e53ea1876958ef44a02c39f10e9f5ed18a0b72"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -99,7 +116,7 @@
   },
   {
    "id": "rock-bank-west",
-   "text": "A bank of rock crosses the tunnel, about 3.7 yalms high, with the high side in the west. It is drawn as a ledge with a gap at y 1180 to 1188, where the rock is broken and less steep. The walkable floor goes through; that people climb it from the low side is likely, but not sure from the heights. The game map does not draw it.",
+   "text": "A step of rock, 3 to 4 yalms high, crosses the tunnel at (983, 1184) from wall to wall: one closed ledge, as on the other maps of the zone. The high side is in the west, the low side in the east: people can drop down to the east, and there is no sign that they can climb back. For the decorator: this is a one-way drop (E-09). The walkable floor in the data runs over it, so a tool may report the way as cut there. The game map does not draw it.",
    "applies_to": {
     "box": [
      976,
@@ -108,6 +125,7 @@
      1204
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -118,7 +136,7 @@
   },
   {
    "id": "rock-bank-east",
-   "text": "The same bank a second time, with the high side in the east, towards map 69/2. The gap is at y 1116 to 1123. The same doubt holds.",
+   "text": "A step of rock, 3 to 4 yalms high, crosses the tunnel at (1193, 1119), just before the passage to map 69/2 from wall to wall: one closed ledge, as on the other maps of the zone. The high side is in the east, the low side in the west: people can drop down to the west, and there is no sign that they can climb back. For the decorator: this is a one-way drop (E-09). The walkable floor in the data runs over it, so a tool may report the way as cut there. The game map does not draw it.",
    "applies_to": {
     "box": [
      1185,
@@ -127,6 +145,7 @@
      1138
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -156,7 +175,7 @@
   },
   {
    "id": "hall-bank-west",
-   "text": "A bank of rock, 3 to 4 yalms high, crosses the west hall, with the high side in the east. It is a ledge with a gap at y 1034 to 1042. The gap is at the gentlest stretch, still about 2.5 to 3 yalms up within 2 yalms of ground. The walkable floor goes through; whether people climb it from the low side is not sure from the heights. The game map does not draw it.",
+   "text": "A step of rock, 3 to 4 yalms high, crosses the west hall at x 871 from wall to wall: one closed ledge, as on the other maps of the zone. The high side is in the east, the low side in the west: people can drop down to the west, and there is no sign that they can climb back. For the decorator: this is a one-way drop (E-09). The walkable floor in the data runs over it, so a tool may report the way as cut there. The game map does not draw it.",
    "applies_to": {
     "box": [
      864,
@@ -165,6 +184,7 @@
      1052
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -175,7 +195,7 @@
   },
   {
    "id": "hall-bank-east",
-   "text": "The same kind of bank crosses the east hall, with the high side in the south. The gap is at x 1069 to 1077. The gap is at the gentlest stretch, still about 2.5 to 3 yalms up within 2 yalms of ground. The walkable floor goes through; whether people climb it from the low side is not sure from the heights. The game map does not draw it.",
+   "text": "A step of rock, 3 to 4 yalms high, crosses the east hall at y 1063 from wall to wall: one closed ledge, as on the other maps of the zone. The high side is in the south, the low side in the north: people can drop down to the north, and there is no sign that they can climb back. For the decorator: this is a one-way drop (E-09). The walkable floor in the data runs over it, so a tool may report the way as cut there. The game map does not draw it.",
    "applies_to": {
     "box": [
      1060,
@@ -184,6 +204,7 @@
      1067
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -222,6 +243,21 @@
    },
    "outputs": {
     "drawing.svg": "a205e22763491be13220132152be44d2ec7f9493"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4c8e972695a951ce2af6475eb4cc23e97ad3e79d",
+    "features.geojson": "f5abc3a1a9df5276a4e8ada3ca615d76a9419b38",
+    "frame.json": "4836dd98773a4fc06a2f191b6c98c799706cd55f",
+    "trim.json": "b8b23be2fa08042c0664a3da2fbc5fcf74e6e984",
+    "walkable.geojson": "29e53ea1876958ef44a02c39f10e9f5ed18a0b72"
+   },
+   "outputs": {
+    "drawing.svg": "c9bc5407167b61d1437d8db81fa8735d9f5bae95"
    }
   }
  ]
