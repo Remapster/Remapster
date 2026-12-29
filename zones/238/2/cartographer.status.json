@@ -1,0 +1,303 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gold-houses",
+   "text": "The five grove houses are gold on the game map: no outline and no door gap (R-06), only plain floor under them. The gold shape needs its own outline. The empty room groups are removed.",
+   "applies_to": {
+    "box": [
+     360,
+     600,
+     660,
+     1500
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gold-huts",
+   "text": "The three huts on the lake are plain floor without a line, for the gold shapes to cover. The jetties and the link between the west and the middle hut have their edges. The west hut has no room in the data, but the game map draws it gold.",
+   "applies_to": {
+    "box": [
+     840,
+     890,
+     1028,
+     994
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gold-rhinostery",
+   "text": "The Rhinostery is one gold shape: two ovals, the bridge between them at (1261-1274, 1029-1083), and its stairs on the south side (1243-1308, 1134-1150). Its walkable roof terrace is not drawn as an upper level (R-06). In the game people walk under the bridge.",
+   "applies_to": {
+    "box": [
+     1220,
+     970,
+     1342,
+     1152
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rhinostery-steps",
+   "text": "Stairs go down east at (1243-1268, 1152-1171), from 4 to 1.2 yalms. The ledge on y 1152 starts at their west side, where the gold stairs stand on the game map, so its west end is free.",
+   "applies_to": {
+    "box": [
+     1236,
+     1140,
+     1340,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "two-storey-deck",
+   "text": "Wooden deck, about 1.3 yalms above the yard, with a step at its south side, drawn at (635-648, 857-869) so that the way up shows beside the gold; in the data it is at (630-640), partly under the landing (F001). stairs.deck has to take the new width. Stairs climb south at (623-635, 814-838) to a landing (610-634, 819-857) at 10 yalms, which is not drawn: the game map fills it with gold. The deck runs to the bank on the east; the gap of 1 yalm there is left out.",
+   "applies_to": {
+    "box": [
+     610,
+     796,
+     656,
+     872
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-port-windurst",
+   "text": "The way leads south and west. The generated label and arrow point north over the lake. The game map has the arrow at about (1026, 1315-1390), pointing down, with the name under it. Turn the arrow and move the label there.",
+   "applies_to": {
+    "box": [
+     870,
+     1149,
+     1045,
+     1376
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "way-north",
+   "text": "Passage to map 238/1 at (1087, 735). The game map has an arrow pointing up above it, at about (1078, 550-635).",
+   "applies_to": {
+    "box": [
+     1055,
+     684,
+     1110,
+     767
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cloth-tunnels",
+   "text": "Cloth tunnels stand over the ways at (612-760, 1024-1068) and (916-1036, 1120-1276). The game map draws both ways open, so they are drawn open with solid sides, and the way past the exit has data-covered=\"no\".",
+   "applies_to": {
+    "box": [
+     612,
+     1020,
+     1040,
+     1276
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hills-left-out",
+   "text": "The data has walkable ground on the hills behind the banks. As on the game map it is bare paper. So the cuts to 238/1 at (969,736), (1221,735), (1548,736) and (1596,736) get no floor; the real way is at (1087,735).",
+   "applies_to": {
+    "box": [
+     940,
+     725,
+     1620,
+     747
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "islet",
+   "text": "Islet nobody reaches: floor with a paler shore line (F-03).",
+   "applies_to": {
+    "box": [
+     1070,
+     860,
+     1142,
+     946
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shore-line",
+   "text": "The shore, the quay, the walkways and the Rhinostery island bound the lake; the water goes inside. The Blacktea River has no data here and no line: take it from the game map if it is drawn.",
+   "applies_to": {
+    "box": [
+     770,
+     760,
+     1535,
+     1310
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shore-spit",
+   "text": "The game map has a small spit of land at about (1370-1410, 1165-1210). The traced shore has none, so the shore follows the data.",
+   "applies_to": {
+    "box": [
+     1360,
+     1155,
+     1460,
+     1225
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   },
+   "outputs": {
+    "drawing.svg": "ab348b1597e144ca90c2e4ec1db84a8cc72bacde"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   },
+   "outputs": {
+    "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b"
+   }
+  }
+ ]
+}
