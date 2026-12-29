@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9b3b402c9ae31cd8b67cb6d7e271f85ad0044b17",
+    "edges.geojson": "df74ef15895c55f5a8bec80df7a0d6c7ed4e5030",
+    "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+    "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+    "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614",
+    "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-footbridge-sides",
+   "text": "The runs of the two footbridges past the side walls look different in the preview: at (652, 696) their sides are dashed, at (652, 1464) they are solid. They are the same footbridge. Please give floor-5 and floor-6 (north) and floor-32 and floor-33 (south) the same data-covered.",
+   "applies_to": {
+    "box": [
+     560,
+     1452,
+     744,
+     1476
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "channel-colour",
+   "text": "The ground of the channels, the four openings of the south hall included, has the river colour (rm-f-water), because the game map tints all of it green. The data has only dry dark ground there at -5 yalms, no water surface. The colour of rivers was taken as the zone is one of waterways; the pond colour would be nearer to the game map's green. Whichever is chosen should be the same on the zone's other maps.",
+   "applies_to": {
+    "box": [
+     592,
+     564,
+     1352,
+     1596
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-bars",
+   "text": "The five great gates are drawn as the thick bar of the game map, but with the way left open (E-01). The bars lie on the end walls on purpose, so svgq.py decor-check names all ten halves. They stand where the data has the gates; the game map prints the west one about 12 px further east.",
+   "applies_to": {
+    "box": [
+     600,
+     560,
+     1090,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the brief has no exits, only passages, which get no label.",
+   "applies_to": {
+    "box": [
+     592,
+     564,
+     1352,
+     1596
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs",
+   "text": "The ways climb and fall by 2 to 6 yalms at the crossings, the stone platforms and the halls. Seen in 3D the two checked, at (652, 700) and at the north hall's west way, are smooth plank ramps, and the texture shows only planks elsewhere, so no stairs are drawn.",
+   "applies_to": {
+    "box": [
+     592,
+     564,
+     1352,
+     1596
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9b3b402c9ae31cd8b67cb6d7e271f85ad0044b17",
+    "edges.geojson": "df74ef15895c55f5a8bec80df7a0d6c7ed4e5030",
+    "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+    "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+    "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614",
+    "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+   },
+   "outputs": {
+    "decor.svg": "f97e37a56d429cc3bdda358968b0061f7877ee76",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
