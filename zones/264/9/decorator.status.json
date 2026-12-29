@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "53897e33aee6d6a3d330e7c3e5fe581faa03dfe4",
+    "edges.geojson": "a988b67e18dd7e0468caa967ea09ee6c00c5c47c",
+    "features.geojson": "9cdfa05d3cc5d5eb6f778c1f8c5d4f9260b53510",
+    "frame.json": "dc15af28257d9da0a872c0737bba1394b7e8fe2d",
+    "trim.json": "cde7619a5ceb0ac87b42faac262491abb058ba9b",
+    "walkable.geojson": "9b15f543ebac6835b4081c0899a4005aa2417b20"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-not-drawn",
+   "text": "The gate of twisted roots (door _7b1) is not drawn. The game map does not show it, the guide has no door symbols (R-03), and a line across would read as a wall. In 3D the roots close the path from bank to bank. Whether it opens one way only is not known, so there is no one-way arrow.",
+   "applies_to": {
+    "box": [
+     882,
+     1160,
+     934,
+     1176
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bare-hills",
+   "text": "The game map shows a tree on the island and trees on the narrow hills, but these stay bare or nearly so. They lie inside the outline wood.main; compose finds no room for its trees there. A wood outline of their own changed nothing, and a tree stencil at 90 % ran over the island's wall.",
+   "applies_to": {
+    "box": [
+     1036,
+     1035,
+     1082,
+     1087
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "great-tree-bulge",
+   "text": "The bulge of the wall where a giant trunk stands has no tree of its own: a stencil does not fit there without lying over the wall. If the bulge reads as a mistake, a smoother wall would serve better.",
+   "applies_to": {
+    "box": [
+     1040,
+     1252,
+     1062,
+     1282
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "woods-beyond-data",
+   "text": "The woods in the north-east and round the edge reach past this map's data on purpose: the game map draws them there. Their outlines are loose, as the game map is only 512 px and may be shifted.",
+   "applies_to": {
+    "box": [
+     1046,
+     868,
+     1272,
+     975
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "There are no labels on purpose: the game map prints no name but the title, and the zone has no exit from this map. The four ways lead to other maps of the zone, which get no label (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "53897e33aee6d6a3d330e7c3e5fe581faa03dfe4",
+    "edges.geojson": "a988b67e18dd7e0468caa967ea09ee6c00c5c47c",
+    "features.geojson": "9cdfa05d3cc5d5eb6f778c1f8c5d4f9260b53510",
+    "frame.json": "dc15af28257d9da0a872c0737bba1394b7e8fe2d",
+    "trim.json": "cde7619a5ceb0ac87b42faac262491abb058ba9b",
+    "walkable.geojson": "9b15f543ebac6835b4081c0899a4005aa2417b20"
+   },
+   "outputs": {
+    "decor.svg": "bd02da52209abce46414fa39c6b517f54d450e61",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

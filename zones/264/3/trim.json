@@ -1,0 +1,52 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "weald",
+   "why": "the forest paths and the grass on top of their banks, without the trees",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns, branches and leaves over the ground"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "yok_tree00",
+      "yok_tree02",
+      "yok_stb_tre5",
+      "yok_stb_tre6",
+      "yok_kirikabu01"
+     ],
+     "why": "trunks, branches and roots of the big trees, and the hollow stump near 235 266: one could stand on them in the data, but they are no ground"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yok_tree00",
+      "yok_tree02",
+      "yok_stb_tre5",
+      "yok_stb_tre6"
+     ],
+     "why": "the same trees: their branches and roots lie over the paths and the hilltops"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:7122",
+      "0:7123",
+      "0:7143",
+      "0:7144"
+     ],
+     "why": "the roots of the gates _7b3 and _7b0, which lie across the path and hide it"
+    }
+   ]
+  }
+ ]
+}

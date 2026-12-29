@@ -1,0 +1,69 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "woods",
+   "why": "the forest floor, under its trees and arches",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_yok_rof*",
+      "_yok_tr_leaf*"
+     ],
+     "why": "the leaf roof and the tree crowns over the forest"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yok_stb_tre*",
+      "yok_tree*",
+      "_yok_tree*",
+      "yok_kirikabu*",
+      "yok_touboku*",
+      "yok_ki_ana",
+      "yok_ne*"
+     ],
+     "why": "trees with their trunks and arching roots, hollow stumps and fallen logs: things that stand on the forest floor, no floor themselves"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_yok_poi*",
+      "_yok_thic*",
+      "_yok_sida*",
+      "_yok_tatiki*",
+      "_yok_leaf*"
+     ],
+     "why": "bushes, ferns and other plants on the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yok_wl_is02"
+     ],
+     "why": "the two high roots that arch over the hollows at (195,275) and (260,275)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180,
+      212,
+      330,
+      348
+     ],
+     "h": [
+      3,
+      40
+     ],
+     "why": "the green tops of the banks, 3 to 14 yalms over the sunken ways and behind steep rock and root sides, and the tops of stumps, logs and trees: hilltops and things nobody walks on. The ways lie between -5 and 2.7. The data did not test whether players get up (reach is off in frame.json)"
+    }
+   ]
+  }
+ ]
+}

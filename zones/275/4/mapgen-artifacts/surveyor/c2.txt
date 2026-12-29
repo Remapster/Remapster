@@ -1,0 +1,30 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+halls | 4752.0 | 49.4 | 0.9816 | 0.0182 | 0.0002 | 0.0000 | 197.7
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 4947.8 m.u.² (bare 49.4 left out), visible in a layer 0.9329, in no trim's target 0.0496; by bake {'main': 0.9329}; unreached floor visible in a trim 0.8227
+
+halls: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:3434 me1_pil01 7.4 [228.4, 253.3, 234.4, 259.9] floor [174.1, 178.7] surface [179.3, 183.2]
+  0:3433 me1_pil01 6.8 [228.4, 234.2, 234.4, 240.7] floor [174.1, 178.7] surface [179.3, 183.1]
+  0:1121 me1_ro_en11 4.2 [206.4, 237.2, 212.3, 256.6] floor [179.4, 181.0] surface [182.2, 185.9]
+  0:3443 me1_wal_obj08 4.1 [230.9, 228.3, 234.6, 231.1] floor [178.0, 184.9] surface [184.9, 188.0]
+  0:3442 me1_wal_obj08 3.8 [231.0, 262.9, 234.4, 265.6] floor [178.0, 184.9] surface [184.9, 188.0]
+  0:1124 me1_wl_st04 3.1 [233.2, 232.2, 238.9, 235.8] floor [171.1, 175.0] surface [173.2, 177.6]
+  0:1125 me1_wl_st04 3.0 [233.2, 258.4, 238.9, 261.9] floor [171.1, 175.0] surface [173.5, 177.6]
+  0:1125 me1_wl_st04 2.6 [232.9, 256.8, 238.9, 262.1] floor [172.5, 175.2] surface [176.0, 178.0]
+  0:1124 me1_wl_st04 2.5 [232.9, 231.9, 238.9, 237.2] floor [172.5, 175.2] surface [176.0, 178.0]
+  0:1124 me1_wl_st04 1.9 [231.0, 233.4, 235.0, 240.7] floor [173.7, 176.6] surface [176.1, 178.7]
+  0:1124 me1_wl_st04 1.8 [231.0, 233.4, 234.1, 239.2] floor [174.4, 176.6] surface [178.0, 178.7]
+  0:1125 me1_wl_st04 1.8 [231.0, 253.3, 235.0, 260.4] floor [173.7, 176.6] surface [176.1, 178.7]
+  0:2029 me1_wl_st03b 1.8 [233.6, 226.2, 246.1, 232.2] floor [170.0, 178.7] surface [172.3, 188.0]
+  0:1125 me1_wl_st04 1.7 [232.0, 259.1, 234.1, 260.4] floor [174.4, 175.9] surface [178.0, 178.0]
+  0:2030 me1_wl_st03b 1.5 [233.6, 261.8, 246.0, 267.6] floor [170.0, 178.4] surface [172.3, 188.0]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  halls.ops[1] | names ["me1_enter01", "me1_enter02"] | 231.0 | lintel tops 12 yalms and wall brackets 7.5 yalms over the floor, at the doorways and in the corners of the octagonal halls; nobody gets up there
+  halls.ops[2] | box [239.8, 228.4, 242.4, 233.6] h [136, 141.2] | 9.3 | the end of a door frame 34 yalms under the great hall, no way leads there from this map
+passed (each layer and all floor at least 0.98): False
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again

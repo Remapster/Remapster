@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (caverns 0.985; all floor 0.985); marked not floor, in none of these shares: 381.3 m.u.² of reached floor: caverns.ops[2] 381.3 (the flat upper faces of the same roots: decoration on the wall, no way leads onto them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ed661b1cc43a2ad21f96dcf50fa5a5df040367af",
+    "frame.json": "c9b8db4e8eeae73e6f75f1e416779a252647b3e1",
+    "walkable.geojson": "cf0f6e16c4966e2e3b934e1a597ead5da350d663"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "roots-not-floor",
+   "text": "Most pieces of level 1 and 2 in the brief lie on giant roots that hang along the cave walls, the others on ledges of the rock wall itself. No bridge or upper way was found among them. Suggestion: draw none of them in floor-L1 and give them no walls-hidden; the map is one storey.",
+   "applies_to": {
+    "box": [
+     195,
+     178,
+     315,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-walls-in-the-way",
+   "text": "The data has a movable rock wall (mesh sil_wall01) that fills the way at three spots: (264, 248), between the two chambers, door _pik; (240, 304), door _pi0; (200, 280), the passage to 271/16. The trim removes them, since the game map draws all three ways open. Draw no wall across.",
+   "applies_to": {
+    "box": [
+     195,
+     240,
+     270,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-ends",
+   "text": "The straight ends of the floor at (240, 240), (240, 304), (200, 280) and (296, 264) are passages where the data was cut. Keep them open; the game map draws each a little further.",
+   "applies_to": {
+    "box": [
+     195,
+     238,
+     300,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "natural-walls",
+   "text": "All walls here are cave rock. The previewed wall lines carry the class of built walls; take the natural one. The dark patches on the floor are its texture, not holes or water.",
+   "applies_to": {
+    "box": [
+     195,
+     178,
+     315,
+     310
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "loop-at-g9",
+   "text": "The game map draws the narrow bend near (222, 284) and the rock inside it otherwise than the data. Position and shape follow the data.",
+   "applies_to": {
+    "box": [
+     212,
+     272,
+     234,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ed661b1cc43a2ad21f96dcf50fa5a5df040367af",
+    "frame.json": "c9b8db4e8eeae73e6f75f1e416779a252647b3e1",
+    "walkable.geojson": "cf0f6e16c4966e2e3b934e1a597ead5da350d663"
+   },
+   "outputs": {
+    "trim.json": "49b8d6fed2a49a97691eadb71db54d9661ac7994"
+   }
+  }
+ ]
+}

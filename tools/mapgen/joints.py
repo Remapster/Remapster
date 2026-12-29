@@ -320,8 +320,8 @@ def _bands(ring):
     for far, i, j in out:
         a, b = pts[i], pts[j % n]
         half = math.dist(a, b) / 2
-        if half < 0.15:
-            continue                              # tapered
+        if half < 0.2:
+            continue                              # tapered, a short wall to half its width
         u = _unit(np.array([(b - a)[1], -(b - a)[0]]))
         ends.append(((a + b) / 2, u, half))
     return ends

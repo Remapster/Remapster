@@ -1,0 +1,94 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.999; all floor 0.997); marked not floor, in none of these shares: 581.7 m.u.² of reached floor: cave.ops[0] 443.1 (tree roots along the cave walls and under the roof; nobody walks on them); cave.ops[2] 410.5 (shelves of the cave wall, 3.5 yalms and more over the ground, which lies at -31 to -28.5 here); cave.ops[3] 51.1 (the same shelves in the east, south of where the northeast tunnel climbs); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f9138ec9dfd9643e7b98969720c92dac780a36ed",
+    "frame.json": "fc986fc5a2f397e479adb79a1b46850c1c1b35f1",
+    "walkable.geojson": "953a9919e9a7d5a65d369428d28739267a5d0576"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The whole cave is one floor, on level 0. The upper pieces in the brief (P156, P24, P28 and the rest, also P41, marked as crossing the floor) are tree roots and shelves of the cave wall, 3.5 yalms and more over the ground. They are no floor: draw no floor-L1, no bridge and no walls-hidden for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-passages-closed",
+   "text": "The wall lines run straight across the west ends of the two western tunnels. That is where the data was cut, not a wall: these are the passages to 271/3 (px 828, 796) and 271/8 (px 828, 860). Leave both open, also the passage to 271/9 (px 956, 1244).",
+   "applies_to": {
+    "box": [
+     205,
+     195,
+     211,
+     219
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "northeast-climb",
+   "text": "The northeast tunnel climbs from about -30 to -8 yalms and ends in the data at map units 309, 199. The game map shows a shorter end there, bending north near 295, 208. The data has the true shape. The dark strips along its sides are the feet of the walls, not ledges.",
+   "applies_to": {
+    "box": [
+     276,
+     196,
+     310,
+     224
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots-removed",
+   "text": "The trim removes the roof, all roots and the shelves of the walls. The game map draws none of them; no shape it draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f9138ec9dfd9643e7b98969720c92dac780a36ed",
+    "frame.json": "fc986fc5a2f397e479adb79a1b46850c1c1b35f1",
+    "walkable.geojson": "953a9919e9a7d5a65d369428d28739267a5d0576"
+   },
+   "outputs": {
+    "trim.json": "95aa075f3a3c7b49224be8470689ddc4c521bb06"
+   }
+  }
+ ]
+}

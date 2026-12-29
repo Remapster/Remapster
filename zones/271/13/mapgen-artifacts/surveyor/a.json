@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "the floor of the tunnels and chambers, without the cave's ceiling and the roots",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "notfloor", "box": [195,236,300,320], "h": [-28.0, 10], "why": "lower tunnels: outside of the rock ceiling and tops of roots; the floor lies at -31 to -29"},
+{"op": "cut", "above": 1.5, "why": "the rock ceiling and the roots that hang over the tunnels and chambers"}]}]}

@@ -1,0 +1,35 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "forest",
+   "why": "the forest floor under the canopy",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_yok_rof01",
+      "_yok_rof03",
+      "_yok_rof_coi01",
+      "_yok_rof_st01",
+      "_yok_rof_st00",
+      "_yok_rof_coo1",
+      "_yok_tr_leaf1"
+     ],
+     "why": "the canopy of leaves 31 to 60 yalms up, over the whole forest"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "trunks, limbs, giant flowers and leaning roots over the forest floor"
+    }
+   ]
+  }
+ ]
+}

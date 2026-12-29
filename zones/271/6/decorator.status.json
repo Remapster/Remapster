@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "26d10349dd3c9a7d3d37bafe8daf6c1c6631fa99",
+    "edges.geojson": "80df92e1f7a5a2a7c1b996b571d7d07be436d1ce",
+    "features.geojson": "80e7eb4629296c5b84799c3b315b46eb75295f7c",
+    "frame.json": "c53554027caa2a5e23f28cc9561932171907e7a6",
+    "trim.json": "b9fbe894466a708c8d013f49b91581e5735b2b83",
+    "walkable.geojson": "16445871fcf671bca55bd2b0201ad6db26ca5b26"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only tunnels: no water, no landmark, and no name but the zone's in its title. The map has no exits, only passages to other maps of the zone, which get no label (E-04).",
+   "applies_to": {
+    "box": [
+     790,
+     730,
+     1190,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cage-not-drawn",
+   "text": "The end chamber holds a tall cage of branches, open to the south. The game map does not draw it, so I left it out, as L-09 does with roots. If it should show as a landmark, that is for the editors to decide.",
+   "applies_to": {
+    "box": [
+     964,
+     1092,
+     1014,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The height map climbs about 10 yalms at three bends, near (996, 1044), (1104, 1236) and (1000, 1176). The texture has no lines across the climb there, so they are ramps and have no stairs (F-08).",
+   "applies_to": {
+    "box": [
+     976,
+     1020,
+     1126,
+     1258
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "26d10349dd3c9a7d3d37bafe8daf6c1c6631fa99",
+    "edges.geojson": "80df92e1f7a5a2a7c1b996b571d7d07be436d1ce",
+    "features.geojson": "80e7eb4629296c5b84799c3b315b46eb75295f7c",
+    "frame.json": "c53554027caa2a5e23f28cc9561932171907e7a6",
+    "trim.json": "b9fbe894466a708c8d013f49b91581e5735b2b83",
+    "walkable.geojson": "16445871fcf671bca55bd2b0201ad6db26ca5b26"
+   },
+   "outputs": {
+    "decor.svg": "ba2439699861acdb6510c17d16bf87fda6bf3258",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

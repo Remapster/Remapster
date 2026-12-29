@@ -149,6 +149,13 @@ def taper_length(tokens, length):
     return min(tokens['taper']['length_px'] / tokens['units']['px_per_map_unit'], length / 3)
 
 
+def short_wall(tokens, stroke, length):
+    """The taper of a short built wall (`taper.short`), a ruin's mostly, or None for any other line: with a point at both
+    ends it looked like a spindle."""
+    short = tokens['taper']['short']
+    return short if stroke == 'wall_built' and length * tokens['units']['px_per_map_unit'] < short['under_px'] else None
+
+
 def taper_share(tokens, length, s, ends):
     """The share of its width a line has at `s` along it, with its open `ends` (start, end) tapered."""
     far = max(taper_length(tokens, length), 1e-9)
@@ -180,11 +187,12 @@ def brush_d(line, tokens, stroke):
 
 def tapered(line, tokens, stroke, ends):
     """(path d of the stroked middle, [path d of each tip]) of a line of the class `stroke` whose open ends taper: the
-    tips are filled outlines that take over where the stroke stops."""
+    tips are filled outlines that take over where the stroke stops. A short wall's stop at a share of its width."""
     from shapely.ops import substring
     k = tokens['units']['px_per_map_unit']
     half, tip = tokens['strokes'][stroke]['width_px'] / 2 / k, tokens['taper']['tip_px'] / 2 / k
-    far, tips = taper_length(tokens, line.length), []
+    short, tips = short_wall(tokens, stroke, line.length), []
+    far = line.length * short['share'] if short else taper_length(tokens, line.length)
     for start in (True, False):
         if not ends[0 if start else 1]:
             continue
@@ -196,7 +204,7 @@ def tapered(line, tokens, stroke, ends):
             a, b = pts[max(i - 1, 0)], pts[min(i + 1, n)]
             dx, dy = b.x - a.x, b.y - a.y
             ln = math.hypot(dx, dy) or 1.0
-            w = max(half * (i / n) ** 0.8, tip)
+            w = half * (short['tip_share'] + (1 - short['tip_share']) * i / n) if short else max(half * (i / n) ** 0.8, tip)
             left.append((p.x - dy / ln * w, p.y + dx / ln * w))
             right.append((p.x + dy / ln * w, p.y - dx / ln * w))
         tips.append('M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in left + right[::-1]) + ' Z')

@@ -1,0 +1,110 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7e0c3912a133d52797ce3b91c70c22fca266bbe1",
+    "edges.geojson": "7926674dd1b9529a1e6a146ebd4c090505ba9246",
+    "features.geojson": "703f76082242b6509bd72c828a5cfad740e57d86",
+    "frame.json": "1ef4d36990064d3cdc69f2df3c5c9a979575c5f2",
+    "trim.json": "f4e84d0014f95d3c5e24bd1981cf972f75952040",
+    "walkable.geojson": "32d88d69e7804fe6849bc4072093a06d90017ee3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dff587cee9953f3e0cff1c8d3b37427f7f36da66",
+    "edges.geojson": "7926674dd1b9529a1e6a146ebd4c090505ba9246",
+    "features.geojson": "703f76082242b6509bd72c828a5cfad740e57d86",
+    "frame.json": "1ef4d36990064d3cdc69f2df3c5c9a979575c5f2",
+    "trim.json": "f4e84d0014f95d3c5e24bd1981cf972f75952040",
+    "walkable.geojson": "32d88d69e7804fe6849bc4072093a06d90017ee3"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7e0c3912a133d52797ce3b91c70c22fca266bbe1",
+    "edges.geojson": "7926674dd1b9529a1e6a146ebd4c090505ba9246",
+    "features.geojson": "703f76082242b6509bd72c828a5cfad740e57d86",
+    "frame.json": "1ef4d36990064d3cdc69f2df3c5c9a979575c5f2",
+    "trim.json": "f4e84d0014f95d3c5e24bd1981cf972f75952040",
+    "walkable.geojson": "32d88d69e7804fe6849bc4072093a06d90017ee3"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-to-decorate",
+   "text": "The decor and the labels are empty on purpose. The game map prints no name but the title and draws no landmark, water or symbol; the brief lists no exit and no water. The passages lead to other maps of the zone and get no label (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The corridors climb 5 to 10 yalm between the halls, but as smooth ramps: the heights change evenly, and neither the texture nor the 3D view shows a tread. So no stairs are drawn (F-08).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "red-cross-left-out",
+   "text": "The dark red cross in the floor of the hall at I-7 is not drawn. The game map leaves it out, people walk level over it, and an outline there could be read as a pit or an obstacle. If it is wanted as a landmark, it is a plain rm-s-decoration outline.",
+   "applies_to": {
+    "box": [
+     1092,
+     872,
+     1140,
+     920
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7e0c3912a133d52797ce3b91c70c22fca266bbe1",
+    "edges.geojson": "7926674dd1b9529a1e6a146ebd4c090505ba9246",
+    "features.geojson": "703f76082242b6509bd72c828a5cfad740e57d86",
+    "frame.json": "1ef4d36990064d3cdc69f2df3c5c9a979575c5f2",
+    "trim.json": "f4e84d0014f95d3c5e24bd1981cf972f75952040",
+    "walkable.geojson": "32d88d69e7804fe6849bc4072093a06d90017ee3"
+   },
+   "outputs": {
+    "decor.svg": "8cde6f530139d918713568226a6da53feeed8cf4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

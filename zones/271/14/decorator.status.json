@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1182a413118a5c083921134be84a94aad806668f",
+    "edges.geojson": "57de20c12b128eb79e5a39c40a314afd5565fa5d",
+    "features.geojson": "590b5fdf63629c915ea3aef617095edc83f57731",
+    "frame.json": "1ea38657bf23bb4347feebcc922945f3cf48e4fe",
+    "trim.json": "e27a769902c9a71c3d6741af52559af7b59c0be1",
+    "walkable.geojson": "27af128d831719dfc91b4f721861f70560084564"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the tunnels, the chambers and the rock in the south chamber: no name, water, landmark or gold building. The brief lists no exits. The rises in the floor are uneven rock, not stairs.",
+   "applies_to": {
+    "box": [
+     888,
+     800,
+     1200,
+     1240
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-growth-left-out",
+   "text": "Small mushrooms on the floor, roots on the walls and the dark and grey patches in the floor texture are not drawn: the game map leaves them out, and nobody finds their way by them.",
+   "applies_to": {
+    "box": [
+     888,
+     800,
+     1200,
+     1240
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1182a413118a5c083921134be84a94aad806668f",
+    "edges.geojson": "57de20c12b128eb79e5a39c40a314afd5565fa5d",
+    "features.geojson": "590b5fdf63629c915ea3aef617095edc83f57731",
+    "frame.json": "1ea38657bf23bb4347feebcc922945f3cf48e4fe",
+    "trim.json": "e27a769902c9a71c3d6741af52559af7b59c0be1",
+    "walkable.geojson": "27af128d831719dfc91b4f721861f70560084564"
+   },
+   "outputs": {
+    "decor.svg": "676f873b22460fb1d14553b7f1c6e5439eed47e0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

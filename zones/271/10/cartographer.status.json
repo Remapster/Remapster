@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "41b31d88fe6050e3624950206bdd2ca54263451d",
+    "features.geojson": "877812d4aff647a551021029aa1a7416281ac235",
+    "frame.json": "385899a7ffa82cde40e4db6206ab955a22d23c41",
+    "trim.json": "a1278b91356e66f98061d247b81d296d29109613",
+    "walkable.geojson": "d031da17336345a118b3bb791fec9969d5f91e86"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "middle-tunnel-open",
+   "text": "The middle tunnel is open at door _pia on purpose. The slab there is left out, as on the game map, and the floor runs on under it.",
+   "applies_to": {
+    "box": [
+     1010,
+     1014,
+     1040,
+     1034
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "natural-walls",
+   "text": "All walls are natural (rm-s-wall), though the traced lines carry the class for built walls: the ground is rock and earth everywhere. The lines were moved by a few px to follow the floor of the texture map, and the small square notches in the chambers' corners are left out.",
+   "applies_to": {
+    "box": [
+     864,
+     855,
+     1161,
+     1193
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-bend",
+   "text": "Past five of the six passages the way bends as the tunnel does on the next map, seen in a 3D view of the whole zone. The game map draws some of them straighter. Their shape is by eye.",
+   "applies_to": {
+    "box": [
+     810,
+     830,
+     1180,
+     1195
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "way-to-14",
+   "text": "The way to 271/14 goes on straight for a short piece, as on the game map. In truth it opens into a wide cave on that map almost at once; that cave is not drawn here.",
+   "applies_to": {
+    "box": [
+     992,
+     1170,
+     1030,
+     1198
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-offset",
+   "text": "The game map lies up to about 10 px off the data and draws the chambers less round. The drawing follows the data.",
+   "applies_to": {
+    "box": [
+     830,
+     830,
+     1190,
+     1220
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "41b31d88fe6050e3624950206bdd2ca54263451d",
+    "features.geojson": "877812d4aff647a551021029aa1a7416281ac235",
+    "frame.json": "385899a7ffa82cde40e4db6206ab955a22d23c41",
+    "trim.json": "a1278b91356e66f98061d247b81d296d29109613",
+    "walkable.geojson": "d031da17336345a118b3bb791fec9969d5f91e86"
+   },
+   "outputs": {
+    "drawing.svg": "9b15a5ba0c898d94d120bbe8047be02a386269f9"
+   }
+  }
+ ]
+}

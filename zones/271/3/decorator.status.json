@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4e77d9cb7056493d1f2291031b78ba5c959ceb50",
+    "edges.geojson": "2d19ac31c7d9751df606010d61b80d80757334df",
+    "features.geojson": "033ccbfdcffde070f271498fd92acc5803bb72ca",
+    "frame.json": "2d2fbad71a39c7a29b9f070afff837ebfe508f42",
+    "trim.json": "6c281c6d057087b5e3b8b834390c24b1fe94db07",
+    "walkable.geojson": "b16b131cb3f3b26d96b1a82eaa30b88e8a620152"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-to-draw",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave and its title. The brief lists no water, exits or rooms, and there are no stairs. Roots, mushrooms and dark patches of ground are in the 3D data only and are left out (L-09).",
+   "applies_to": {
+    "box": [
+     760,
+     860,
+     1280,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-no-label",
+   "text": "The ways to 271/2 (west) and 271/4 (east) are passages in the same zone, not exits. They have no name and no arrow (E-04).",
+   "applies_to": {
+    "box": [
+     760,
+     1070,
+     1280,
+     1106
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4e77d9cb7056493d1f2291031b78ba5c959ceb50",
+    "edges.geojson": "2d19ac31c7d9751df606010d61b80d80757334df",
+    "features.geojson": "033ccbfdcffde070f271498fd92acc5803bb72ca",
+    "frame.json": "2d2fbad71a39c7a29b9f070afff837ebfe508f42",
+    "trim.json": "6c281c6d057087b5e3b8b834390c24b1fe94db07",
+    "walkable.geojson": "b16b131cb3f3b26d96b1a82eaa30b88e8a620152"
+   },
+   "outputs": {
+    "decor.svg": "c4eb4bccda513b1158f02aa28abac2fc381344e5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

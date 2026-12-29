@@ -1,0 +1,38 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "weald",
+   "why": "the whole floor of the wood, under its trees and roots",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 9,
+     "why": "tree crowns, trunks and high roots; the banks beside the ways, about 8 yalm high, stay"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      170,
+      195,
+      345,
+      330
+     ],
+     "h": [
+      3.0,
+      60
+     ],
+     "why": "tops of the banks, roots, trunks and logs, about 8 yalm over the ways: hilltops nobody can reach. All ways and the 7 doors between them lie at about 0"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "67fce814004ee4839b386e46ae7491293177bfd1",
+    "features.geojson": "9eb93baed3e1938239649d8f271a963c2bb351b4",
+    "frame.json": "b11db228553368223ecd1840710fcb9af1787824",
+    "trim.json": "0c78a8f621a916b904aa388a2abd261520817cdf",
+    "walkable.geojson": "ad501e48a0f2a58e9e649ed00adcbd457a93c600"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The cave is one floor with four wall lines round it, open only at the four passages. The level 1 pieces in the brief are tops of wall bulges and roots about 5 yalms up (surveyor's one-cave): none is drawn, on purpose.",
+   "applies_to": {
+    "box": [
+     912,
+     680,
+     1220,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "foot-of-rock",
+   "text": "The walls follow the edge of the walkable floor. The drops that svgq finish still lists are the sloping foot of the rock just inside these walls, and thin slits in the data at doors _pi9, _7i5 and _7ib; none is a ledge in the floor.",
+   "applies_to": {
+    "box": [
+     912,
+     680,
+     1220,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gamemap-offset",
+   "text": "The game map draws the east and south sides of the cave up to about 10 px farther out than the data. The drawing keeps the data's place.",
+   "applies_to": {
+    "box": [
+     912,
+     680,
+     1220,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-pi9",
+   "text": "Door _pi9 stands in the middle of the tunnel and is as wide as the tunnel. People walk through it to get on, so the tunnel is simply open there: no room and no narrowing.",
+   "applies_to": {
+    "box": [
+     1070,
+     1040,
+     1098,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-way",
+   "text": "The way past the south passage is drawn straight for 32 px, as the game map draws it. In the zone's geometry it turns east soon after the cut; that bend belongs to map 271/0.",
+   "applies_to": {
+    "box": [
+     940,
+     1308,
+     972,
+     1342
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-spur-end",
+   "text": "The east tunnel is a dead end, closed by a round rock wall. It is no passage and needs no arrow.",
+   "applies_to": {
+    "box": [
+     1176,
+     1132,
+     1212,
+     1164
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "67fce814004ee4839b386e46ae7491293177bfd1",
+    "features.geojson": "9eb93baed3e1938239649d8f271a963c2bb351b4",
+    "frame.json": "b11db228553368223ecd1840710fcb9af1787824",
+    "trim.json": "0c78a8f621a916b904aa388a2abd261520817cdf",
+    "walkable.geojson": "ad501e48a0f2a58e9e649ed00adcbd457a93c600"
+   },
+   "outputs": {
+    "drawing.svg": "57db717299fd785f5b76d7f7fbb16c3bc16f3915"
+   }
+  }
+ ]
+}

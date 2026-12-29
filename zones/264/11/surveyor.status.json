@@ -1,0 +1,129 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (ways 0.993, banks 0.990; all floor 0.987); marked not floor, in none of these shares: 569.3 m.u.² of reached floor: ways.ops[1] 528.4 (upper sides of trunks, roots, stumps, fallen logs, crowns and giant plants: things standing on the ground, no way); ways.ops[2] 14.4 (upper side of the canopy shell, 7 to 36 yalms high at the rim); ways.ops[3] 37.2 (upper side of the root arch over the east hollow, 20 to 32 yalms high; the hollow's floor under it stays); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+    "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+    "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "Trim ways shows the sunken ways and clearings (floor up to 3 yalms); trim banks shows the same ground with the grassy bank tops, 3 to 11 yalms high. Start the walls from ways: its lines follow the foot of the banks. The lines only banks has are mostly the outer rim, straight where the data was cut, and strokes on rocks in the south-west.",
+   "applies_to": {
+    "box": [
+     205,
+     222,
+     318,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-tops-open-question",
+   "text": "To decide: do the bank tops count as reached floor? The data has them as walkable and joins them to the ways by a few grassy ramps: clearest at 240,277 to 244,282 (about 25 degrees), also near 267,303, 257,289, 282,275 and 297,290. Most of the bank is steep rock. I could not check for unseen barriers in the game. So they are not marked as not floor, and have their own trim. The game map draws hills and trees between the ways, not open ground.",
+   "applies_to": {
+    "box": [
+     205,
+     222,
+     318,
+     320
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-removed",
+   "text": "The game map draws trees and hills between the ways. Both trims remove the canopy, the trunks and roots, stumps and fallen logs, because they hide the ground; they are for stencils. Large ones: trees at 227,263 and 247,261; root-legged trees at 246,232, 278,264 and 246,296; stumps at 229,243 and 274,229; a fallen log at 241,248. The banks trim also removes a hollow stump at 291,246 beside the way and the giant ferns.",
+   "applies_to": {
+    "box": [
+     205,
+     222,
+     318,
+     320
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-hollow",
+   "text": "The east end is a hollow under a great root arch, open to the west; its floor climbs from 0 to about 7 yalms at the back. The arch is cut away. The white gaps beside it are its walls, not holes in the floor. The way ends there.",
+   "applies_to": {
+    "box": [
+     301,
+     256,
+     314,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "Two ways lead on to other maps: north at 309,222 (to 264/8) and south at 293,302 (to 264/0), each closed by shrubs at a door. The other passages in the brief, at about 8 yalms, are bank tops where the data was cut, not ways. The straight outer rim is that cut too, no wall.",
+   "applies_to": {
+    "box": [
+     285,
+     222,
+     318,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+    "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+    "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+   },
+   "outputs": {
+    "trim.json": "926e5b8da754263141d8e7e07dd581059637bde7"
+   }
+  }
+ ]
+}

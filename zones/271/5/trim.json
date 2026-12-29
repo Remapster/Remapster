@@ -1,0 +1,38 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: one floor, at -31 to -26, under a rock ceiling",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -26.0,
+     "why": "the ceiling, the bulges of the rock walls that lean over the tunnels at about -24, and the roots along the walls; the floor people walk on lies wholly below"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      228,
+      170,
+      305,
+      330
+     ],
+     "h": [
+      -26.0,
+      -15
+     ],
+     "why": "tops of the wall bulges and of the roots, about 5 yalms over the floor and mostly hanging over it; no way leads along them"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 2
+   }
+  }
+ ]
+}

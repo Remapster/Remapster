@@ -1,0 +1,364 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4fc5b22618e8445801913439049438f7617357ba",
+    "features.geojson": "d6f1eded329c25d7c1eac3e2801a7e8c031038ad",
+    "frame.json": "6a0df2895979f8d93b4fed1f9f3a9fcbb0c1d02e",
+    "trim.json": "40a018510a7bc480c86e2934a068ecf9270735f3",
+    "walkable.geojson": "35c546b7cd5a981f6c70e060ed87f821df3db881"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-ways-out",
+   "text": "Only two passages are open, both on the valley floor: west at (852,932) to 264/0 and southeast at (1108,1252) to 264/7. Bushes hang over both, but the valley floor goes on under open sky, so their floor has data-covered=\"no\".",
+   "applies_to": {
+    "box": [
+     818,
+     920,
+     866,
+     942
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-is-a-wood",
+   "text": "The game map shows only a patch of wood, no walls or ways. The shape of the valley comes from the height map and the traced lines.",
+   "applies_to": {
+    "box": [
+     800,
+     830,
+     1180,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "natural-necks",
+   "text": "Doors _peb, _pec and _ped stand in natural necks of the valley. The rock is narrower there than the game's door boxes, so svgq doors reports a wall through _peb and _pec; the necks are open from wall to wall.",
+   "applies_to": {
+    "box": [
+     974,
+     1022,
+     1085,
+     1197
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "central-tree",
+   "text": "The closed ring in the southeast arena is the mound of a giant tree that people walk round, no hole or pit. It needs the tree as a landmark to make sense. A root of it runs south to about (1048,1181) and has no line.",
+   "applies_to": {
+    "box": [
+     1030,
+     1142,
+     1058,
+     1182
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-ledges",
+   "text": "Two short lines with one free end are meant: grassy rock shelves about 2 yalms over the hollows beside them. Each runs down to the floor at its free end.",
+   "applies_to": {
+    "box": [
+     988,
+     1122,
+     1034,
+     1210
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rim-shelves",
+   "text": "The level 1 pieces P112 and P157 are scraps of the rock rim over the floor's edge, no bridges. They are not drawn.",
+   "applies_to": {
+    "box": [
+     988,
+     1100,
+     1011,
+     1211
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-passage-1",
+   "text": "A passage of the brief on the hilltops behind the rock rim, 3.6 to 11.4 yalms up. Taken as no way, after the surveyor's hills-not-floor.",
+   "applies_to": {
+    "box": [
+     846,
+     962,
+     858,
+     1020
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-passage-2",
+   "text": "A passage of the brief on the hilltops behind the rock rim, 3.6 to 11.4 yalms up. Taken as no way, after the surveyor's hills-not-floor.",
+   "applies_to": {
+    "box": [
+     846,
+     906,
+     858,
+     918
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-passage-3",
+   "text": "A passage of the brief on the hilltops behind the rock rim, 3.6 to 11.4 yalms up. Taken as no way, after the surveyor's hills-not-floor.",
+   "applies_to": {
+    "box": [
+     914,
+     1202,
+     950,
+     1226
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-passage-4",
+   "text": "A passage of the brief on the hilltops behind the rock rim, 3.6 to 11.4 yalms up. Taken as no way, after the surveyor's hills-not-floor.",
+   "applies_to": {
+    "box": [
+     1038,
+     1254,
+     1050,
+     1280
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-passage-5",
+   "text": "A passage of the brief on the hilltops behind the rock rim, 3.6 to 11.4 yalms up. Taken as no way, after the surveyor's hills-not-floor.",
+   "applies_to": {
+    "box": [
+     1060,
+     1262,
+     1080,
+     1290
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-passage-6",
+   "text": "A passage of the brief on the hilltops behind the rock rim, 3.6 to 11.4 yalms up. Taken as no way, after the surveyor's hills-not-floor.",
+   "applies_to": {
+    "box": [
+     1100,
+     1108,
+     1106,
+     1120
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-passage-7",
+   "text": "A passage of the brief on the hilltops behind the rock rim, 3.6 to 11.4 yalms up. Taken as no way, after the surveyor's hills-not-floor.",
+   "applies_to": {
+    "box": [
+     1166,
+     1040,
+     1178,
+     1084
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-passage-8",
+   "text": "A passage of the brief on the hilltops behind the rock rim, 3.6 to 11.4 yalms up. Taken as no way, after the surveyor's hills-not-floor.",
+   "applies_to": {
+    "box": [
+     1166,
+     1116,
+     1178,
+     1215
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-passage-9",
+   "text": "A passage of the brief on the hilltops behind the rock rim, 3.6 to 11.4 yalms up. Taken as no way, after the surveyor's hills-not-floor.",
+   "applies_to": {
+    "box": [
+     1102,
+     1264,
+     1114,
+     1275
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-passage-10",
+   "text": "A passage of the brief on the hilltops behind the rock rim, 3.6 to 11.4 yalms up. Taken as no way, after the surveyor's hills-not-floor.",
+   "applies_to": {
+    "box": [
+     1102,
+     1205,
+     1160,
+     1232
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-passage-11",
+   "text": "A passage of the brief on the hilltops behind the rock rim, 3.6 to 11.4 yalms up. Taken as no way, after the surveyor's hills-not-floor.",
+   "applies_to": {
+    "box": [
+     1011,
+     1214,
+     1023,
+     1226
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4fc5b22618e8445801913439049438f7617357ba",
+    "features.geojson": "d6f1eded329c25d7c1eac3e2801a7e8c031038ad",
+    "frame.json": "6a0df2895979f8d93b4fed1f9f3a9fcbb0c1d02e",
+    "trim.json": "40a018510a7bc480c86e2934a068ecf9270735f3",
+    "walkable.geojson": "35c546b7cd5a981f6c70e060ed87f821df3db881"
+   },
+   "outputs": {
+    "drawing.svg": "c401c8a5fd021e0150cfbda277a58a40125e465a"
+   }
+  }
+ ]
+}

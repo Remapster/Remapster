@@ -1,0 +1,166 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.988; all floor 0.981); marked not floor, in none of these shares: 784.6 m.u.² of reached floor: halls.ops[1] 323.2 (brackets, door frames and ornaments on the walls: their tops are 7 yalms and more over the floor, some feet lower); halls.ops[2] 306.7 (a flat collision sheet 26 yalms over the middle hall, with nothing drawn on it: no floor); halls.ops[3] 81.7 (sloped pillar tops and wall ledges in the south hall, 9 yalms and more over its ramp); halls.ops[4] 15.3 (tops of the slanted side walls of the ramp in the south hall, 6 yalms over the floor); halls.ops[5] 14.9 (tops of the slanted side walls of the ramp in the north-west hall, 6 yalms over the floor); halls.ops[6] 40.3 (wall ledges in the north-west hall, 9 yalms over its ramp); halls.ops[7] 9.6 (the upper end of the roots in the round chamber, over its ceiling); halls.ops[8] 21.2 (pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave); halls.ops[9] 9.4 (pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave); halls.ops[10] 23.8 (pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave); halls.ops[11] 7.6 (pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave); halls.ops[12] 6.7 (pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave); halls.ops[13] 7 (pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave); halls.ops[14] 6.6 (pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave); halls.ops[15] 5.4 (top of the pointed shrine in the south wall niche, over the niche floor at 180); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+    "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+    "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "invisible-sheet",
+   "text": "The data has a flat level 1 floor over the whole middle hall (P1, height 186). Nothing is drawn there even untrimmed, and the hall's floor is 26 yalms below it. The trim marks it as not floor: draw no upper level and no crossing bar here.",
+   "applies_to": {
+    "box": [
+     258,
+     218,
+     286,
+     247
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "high-tops",
+   "text": "Nearly all other level 1 and 2 pieces in the brief are tops of door frames, brackets, pillars and wall ledges, 6 yalms and more over the floor. They are no bridges, also where the brief says a piece crosses the floor. The trim marks them as not floor.",
+   "applies_to": {
+    "box": [
+     186,
+     168,
+     319,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots-in-floor",
+   "text": "In the north-west one of the four round chambers yellow roots break up through the floor: a hole about 4 map units wide with tilted slabs and rubble round it. The black spot in the picture is that hole. The game map does not draw it. The roots above the cut are removed.",
+   "applies_to": {
+    "box": [
+     213,
+     254,
+     219,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-hall-pillars",
+   "text": "Two large solid pillars stand on square plinths beside the ramp of the south hall, at about 286,304 and 306,304. The trim cuts them 3 yalms over the floor, so their foot shows as a square. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     282,
+     300,
+     310,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-side-walls",
+   "text": "The north-west hall and the south hall each have a wide ramp between two levels, with slanted side walls 6 yalms high. The trim cuts these walls low, so they show as thin dark bars. They are real walls beside the ramp.",
+   "applies_to": {
+    "box": [
+     214,
+     170,
+     317,
+     306
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "strips-behind-walls",
+   "text": "Thin strips of floor stick out past the corners of the three halls, for example at 188,171, 235,203, 292,220, 260,252, 276,332 and 316,332. They look like ends of floor pieces behind the hall walls. The game map draws none of them. I did not find a way to them, but the data counts them as floor, so the trim leaves them.",
+   "applies_to": {
+    "box": [
+     186,
+     168,
+     319,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-ends",
+   "text": "The traced wall lines close the west ends of the two short corridors, at 190,208 (to 275/4) and 206,304 (to 275/7). Both are passages in the brief: leave the wall open there. The doorways of the halls that lead to other maps also have a line across.",
+   "applies_to": {
+    "box": [
+     188,
+     166,
+     320,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+    "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+    "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+   },
+   "outputs": {
+    "trim.json": "9fd3e6e80b930f47aacf431d16f0dabc660a52d6"
+   }
+  }
+ ]
+}

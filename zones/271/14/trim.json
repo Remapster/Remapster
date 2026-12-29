@@ -1,0 +1,43 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the one storey of the cave: tunnels and chambers under its rock ceiling",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -27,
+     "why": "the cave's ceiling, overhanging walls and roots. The floor lies at -31 to -28 everywhere, so one fixed height clears it all; a cut above the floor surface fails, since the shelves on the walls lift that surface"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222,
+      202,
+      300,
+      310
+     ],
+     "h": [
+      -27,
+      -16
+     ],
+     "why": "tops of wall roots and rock shelves in the cave walls, 2 to 14 yalm over the floor beside them: no tunnel or chamber floor is this high"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4169",
+      "0:4181"
+     ],
+     "why": "rock doors (sil_wall01) that plug the tunnel at door _pib and the north-west passage: the game map draws the way open there"
+    }
+   ]
+  }
+ ]
+}

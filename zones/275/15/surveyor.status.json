@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.998; all floor 0.991); marked not floor, in none of these shares: 1051.2 m.u.² of reached floor: halls.ops[1] 339.7 (west hall, floor at -70: cornice at -44 and slivers of wall ornament over 4 yalms up; no way up); halls.ops[2] 340.2 (middle hall, floor at -70: cornice at -44 and slivers of wall ornament over 4 yalms up; no way up); halls.ops[3] 78.8 (west ring, south chambers, floor at -80: tops of the wall brackets and door lintels); halls.ops[4] 76.7 (west ring, north chambers, floor at -90: tops of the wall brackets and door lintels); halls.ops[5] 75.1 (east ring, south chambers, floor at -80: tops of the wall brackets and door lintels); halls.ops[6] 76 (east ring, north chambers, floor at -90: tops of the wall brackets and door lintels); halls.ops[7] 64.7 (long base slabs of the door jambs (floor at -69) that run on behind the wall at the hall corners, up to 8 map units outside; nobody gets there, and the hall floor lies under their inner end); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+    "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+    "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "level-1-is-ornament",
+   "text": "There is no upper storey. Everything listed as level 1 is wall ornament and is marked as not floor: the cornice at -44 round both halls (P1, P2, P3, about 26 yalms over the floor), and the tops of brackets and door lintels in the eight chambers. Draw no bar, no bridge and no walls-hidden for them, although the brief says that P1 to P3 cross the floor.",
+   "applies_to": {
+    "box": [
+     144,
+     230,
+     368,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-north-13",
+   "text": "The way to map 275/13 leaves the north-east chamber of the west ring through its north side, at px (924, 929). The wall line preview runs straight across it: open it, 11.5 yalms wide.",
+   "applies_to": {
+    "box": [
+     226,
+     228,
+     236,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-north-14",
+   "text": "The corridor at the north-east ends open at px (1372, 916), at the door to map 275/14.",
+   "applies_to": {
+    "box": [
+     338,
+     225,
+     348,
+     232
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blind-doorways",
+   "text": "Pairs of pilasters stand on closed wall where other chambers have a doorway, for instance at the north end of the west wall of the west hall. They are blind: the wall is closed there. Only sides with a corridor or a passage are open.",
+   "applies_to": {
+    "box": [
+     144,
+     248,
+     174,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-corner-slabs",
+   "text": "The walkable data shows narrow spurs beyond the corners of both halls (north-west and south-east), up to 8 map units long. They are base slabs of the door jambs behind the wall, and the trim removes them. Short stubs of the same kind remain at the other two corners (north-east and south-west, about 2 map units). Neither is a way: the halls have plain corners there.",
+   "applies_to": {
+    "box": [
+     144,
+     240,
+     302,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-wall-foot",
+   "text": "In both halls sloping wall feet and ornament stand a little inside the wall. The short strokes of the preview about 2 map units inside the walls come from them; the wall is the outer line. The light patterns in the middle of the halls are paving and platforms under 1 yalm high.",
+   "applies_to": {
+    "box": [
+     144,
+     248,
+     302,
+     278
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots",
+   "text": "In the north-west chamber of the west ring and the north-east chamber of the east ring a big root hangs from the ceiling, over some rubble on the floor. The trim removes the root and leaves the rubble. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     192,
+     232,
+     206,
+     246
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-of-the-game-map-removed",
+   "text": "The trim removes no shape that the game map draws: it shows only the outlines of the halls, chambers and corridors.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+    "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+    "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+   },
+   "outputs": {
+    "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902"
+   }
+  }
+ ]
+}

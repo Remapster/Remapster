@@ -1,0 +1,297 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c2c92b7b58663027a941ef46ffc3669c26ba0671",
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "applies_to": {
+    "box": [
+     930,
+     836,
+     1090,
+     1084
+    ]
+   },
+   "id": "hollow-shape",
+   "text": "The hollow follows the banks in the height map, not the game map's line: the two lie up to about 40 px apart in places. The shelf in the south-east (x 1031 to 1086, y 985 to 1054) is wider than on the game map because the data has floor there. Its outer wall stands on nearly flat ground: the game map draws a wall there and the data's floor ends there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     936,
+     900,
+     1190,
+     1056
+    ]
+   },
+   "id": "low-ledges",
+   "text": "The lines inside the floor are ledges of about 1.1 to 2.5 yalm that the game map does not draw. Their open ends are real gaps where people walk through: at (1053, 907), (983, 1025), (1020, 1033) and (1156, 971). The ledge at the south end of the east basin (y 998 to 1004) has no gap: see east-basin-south-end.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1064,
+     744,
+     1196,
+     1004
+    ]
+   },
+   "id": "extra-basins",
+   "text": "The basins in the north and the east are not on the game map, which draws hills there. Both are floor: people walk from the hollow into both and back, tried in the game client (remark both-basins-floor). A marker lies in the east one at (1164, 945). Hills of the game map must stay off this floor.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1138,
+     910,
+     1192,
+     940
+    ]
+   },
+   "id": "east-basin-open-end",
+   "text": "The floor of the east basin ends open at y 924, without a wall: the data's floor ends there while the ground goes on (E-01, F-04). It is no exit and gets no arrow.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     960,
+     1120,
+     1056,
+     1152
+    ]
+   },
+   "id": "south-piece-left-out",
+   "text": "The floor piece in the south (960 to 1056, 1120 to 1152) is left out on purpose: it is the top of the hillside over the tunnel, 22 to 32 yalm high, cut by the data's grid, and no floor joins it (F-05).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1028,
+     840,
+     1052,
+     862
+    ]
+   },
+   "id": "pond",
+   "text": "The floor has a gap for the pond at (1040, 850), against the north wall. Its water and its edge on the floor side are still to be drawn.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     60,
+     580,
+     1244,
+     1740
+    ]
+   },
+   "id": "coasts",
+   "text": "The coasts of Hediva Isle and Azouph Isle come from the game map alone, as the data has none. The small lines at the west edge (x 64 to 140, y 588 to 884) are inlets of Azouph Isle, faint on the game map; which side is water there is read from its colour.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     940,
+     1080,
+     1012,
+     1122
+    ]
+   },
+   "id": "tunnel",
+   "text": "The tunnel is a covered way (E-08) from its mouth at (1008, 1082). The exit lies in it at (993, 1104); the floor west of that is the way past. The exit's label and arrow start off across the coast and need another place.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     100,
+     678,
+     144,
+     710
+    ]
+   },
+   "id": "inlet-prong-shore",
+   "text": "wall-15 now runs round both sides of the inlet's narrow prong, with its tip at (140, 706). Water lies inside the prong, open to the west between (104, 691) and (108, 703): the sea must fill it as far as the tip.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-basin-south-end",
+   "applies_to": {
+    "box": [
+     1120,
+     994,
+     1192,
+     1028
+    ]
+   },
+   "text": "The east basin ends in the south at ledge-10, one line from wall-6 to wall-5 without a gap (remark east-basin-south-ledge: nobody gets over it in the game client). The data has floor south of it down to y 1024; it is left out on purpose. The land there is bare paper, with no arrow.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   },
+   "outputs": {
+    "drawing.svg": "9fc2b0e3528e21d864239407a71c573e802d14c9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   },
+   "outputs": {
+    "drawing.svg": "eb25f5fc2b2cbd25e63cacdad5b0b6682bf99385"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c2c92b7b58663027a941ef46ffc3669c26ba0671",
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   },
+   "outputs": {
+    "drawing.svg": "307d8a42461bcf064176396260adfd2afa1ec0c5"
+   }
+  }
+ ]
+}

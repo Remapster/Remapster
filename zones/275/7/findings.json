@@ -1,0 +1,139 @@
+{
+ "format": "remapster-findings/2",
+ "map": "275/7",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:27Z",
+   "reviewed": {
+    "decor.svg": "9ad011363d0a1090e311af64d983b6eb4b21daba",
+    "drawing.svg": "18ddf765bc53fa22ac4e008abcbb311ddcf6745a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0c4debbba4a7e316edb275c9c36c64628a06db00"
+   },
+   "coverage": {
+    "G-6": "north half of the north-west chamber: its walls lie on the traced foot of the wall, the corners join; the brackets are rightly left out",
+    "H-6": "north passage to 275/4 is open, 12 px wide as its door _7mi, and runs on 34 px and fades; the lower floor there is darker, as it should be",
+    "G-7": "chamber, ramp corridor and north door of the hall join cleanly, both doorways are open; no stairs, the climb from 180 to 189 is smooth; the bench ends behind the hall wall are rightly cut",
+    "H-7": "corridor corner closed, hall wall and the mouth of the diagonal door clean, the ledge starts on the hall wall",
+    "I-7": "north-east corridor is closed on both sides and turns cleanly; the change of tone at about x 1117 is on the ramp (180 to 170), not on flat floor",
+    "I-8": "east chamber evenly darker, as the lowest floor (170), its doors north, south and east are open; corners join",
+    "J-8": "east passage to 275/8 is open, 12 px wide, and fades out after 34 px; the game map closes it, the brief has it as a passage (E-01)",
+    "G-8": "west wall of the hall is one clean run with its two slants, as the game map has it; the 2 yalm drop flagged at (927,1021) is a wall ornament",
+    "H-8": "ledge-t6dd27 is a real drop: 183 to 180 upright at the foot of the slope, seen in profile too; line, shadow and one red arrow are right, and the arrow keeps clear of the walls. The drops flagged on the slope (2.8 yalm at eight wedges, 1 yalm at their backs) are ornament 4 px behind the ledge and need no line",
+    "G-9": "south-west chamber is a closed octagon with one door, its corridor and the south door of the hall are open; flat tone, corners join",
+    "H-9": "south wall of the hall is clean and follows the game map; the bench arm at (1070,1120) is behind the wall and rightly left out",
+    "I-9": "outer wall of the south-east corridor closes the corner; the slanted change of tone at (1185,1084) is on the ramp"
+   },
+   "summary": "The map is clean: the great hall, its corridors and the three octagon chambers follow the data and the game map, every way is open, and both passages run on and fade. The lower north-east quarter of the hall has its ledge, shadow and one red arrow, which the game map lacks. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:46Z",
+   "reviewed": {
+    "decor.svg": "9ad011363d0a1090e311af64d983b6eb4b21daba",
+    "drawing.svg": "3d4d5e9a075aa54326f4a38e394f7d9e3cccd414",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "764c3a49b4120643f24edac70215027440d7d11e"
+   },
+   "coverage": {
+    "G-6": "north-west chamber is now a full octagon 54 px across, its slants run to the corridor mouth, the stub at the east doorway is joined",
+    "H-6": "corridor 18 px wide, stubs leave the door its 12 px, the north passage is open and fades; its way past is door-wide",
+    "G-7": "ramp corridor 18 px wide, both doorways 12 px between joined stubs, no gap or loose end",
+    "H-7": "corridor corner closed, mouth of the diagonal door and start of the ledge clean",
+    "I-7": "north-east corridor 18 px wide and closed on both sides, its change of tone lies on the ramp",
+    "I-8": "east chamber a full octagon, evenly dark as the lowest floor, its three doorways 12 px between joined stubs",
+    "J-8": "passage to 275/8 open, door-wide with straight walls, fades out",
+    "G-8": "west wall of the hall unchanged and clean",
+    "H-8": "ledge, shadow and red arrow as before and right; the diagonal door keeps 12 px between its stubs, the corridor behind it is 18 px wide; the drops flagged on the slope are wedge ornaments and need no line",
+    "G-9": "south-west chamber a full octagon, corridor 18 px wide, both doorways 12 px, all joined",
+    "H-9": "south wall of the hall clean, the stub at the south-east door joins",
+    "I-9": "south-east corridor 18 px wide, its outer corner is closed"
+   },
+   "summary": "The corridors now have the width of the walkable floor and the three chambers are full octagons, with door-wide openings and clean joins. The great hall with its ledge, shadow and red arrow is as before. F001 is fixed, no new findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All corridors are 18 px wide, on the edge of the walkable floor, and the three chambers are full octagons 54 px across, their slanted sides running to the corridor mouths. The doorways keep 12 px, with short stubs at each mouth. The short ways past the two passage doors, to 275/4 and 275/8, are as wide as the door, 12 px: with 18 px at the east door compose slanted the walls from the door outwards. The great hall is unchanged but for the corridor mouths. I had drawn 12 px in r0 because in 3D the visible walls stand about 3 px inside the floor's edge; one width for the whole zone goes before that.",
+     "changed": [
+      "wall-t01051",
+      "wall-tf76cf",
+      "wall-tff581",
+      "wall-t51924",
+      "wall-ta1ee6",
+      "wall-te2849",
+      "wall-t8152f",
+      "wall-t87f8c",
+      "wall-td7589",
+      "wall-tbaef7",
+      "wall-tbf161",
+      "wall-t3330e",
+      "wall-tdfedd",
+      "wall-tcac4e",
+      "wall-td9498",
+      "wall-t45905",
+      "floor-1",
+      "floor-12"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All corridors are 18 px wide on the edge of the walkable floor, the three chambers are full octagons 54 px across with slants running to the corridor mouths, and the doorways keep 12 px between joined stubs. Checked against texture, heights and the game map in every cell."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    841,
+    795,
+    1207,
+    1175
+   ],
+   "ids": [
+    "wall-t01051",
+    "wall-tf76cf",
+    "wall-tff581",
+    "wall-t51924",
+    "wall-t8152f",
+    "wall-t87f8c",
+    "wall-tbaef7",
+    "wall-tbf161",
+    "wall-t3330e",
+    "wall-tdfedd"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The corridors are narrower than on the other maps",
+   "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. The round chambers are too small as well: they are drawn about 44 px across with short cut corners, and the floor is a true octagon about 54 px across, its slanted sides running right to the corridor's mouth (see 275/2, H-7 to I-8). Right: the corridor walls on the edge of the walkable floor, about 18 px apart, and the chambers as full octagons. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
+   "status": "fixed"
+  }
+ ]
+}
