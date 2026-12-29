@@ -1,0 +1,329 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "e24698ca4112ed1496601646a917faa8f6b4a740",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "broad-ways",
+   "text": "Drawn anew for cartographer:broad-ways. Floor is now only the ways, hollows and pockets; all other land is plain, with no ledge in it. The walls follow the banks, about 2 yalms high. Where the ground is level, the line stands at the dense hedge that closes the way in the 3D, close to where the game map has its edge, so a wall with no drop beside it is meant.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "walkable-land",
+   "text": "walkable.geojson still counts the wooded land beside the ways as walked floor, since the trims leave out bushes and trees. It is closed here on purpose. All 18 harvesting points of the brief lie on the drawn ways and none on the closed land.",
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "further-ways",
+   "text": "Four pieces are not on the game map or are joined differently: the sunken way from (715, 1455) by (800, 1540) to (710, 1640), the way from (850, 1510) up to the pond at (880, 1427), the way from (1490, 947) to the eastern watchtower, and the two pockets at tunnel mouths (tunnel-pocket, mamook-clearing).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "mamook-clearing",
+   "applies_to": {
+    "box": [
+     550,
+     1640,
+     730,
+     1762
+    ]
+   },
+   "meant": true,
+   "text": "The clearing at the Mamook exit z1fu is reached from its tunnel. ledge-1, 1.2 to 2 yalms high, parts it from the lower hollow to the north: too high to climb, but people can probably drop down it. A red arrow at about (706, 1656) pointing north would fit if the editors agree; nobody tried it in the game.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tunnel-pocket",
+   "applies_to": {
+    "box": [
+     786,
+     1172,
+     860,
+     1276
+    ]
+   },
+   "meant": true,
+   "text": "The hollow at the Aydeewa Subterrane exit z1fg has steep banks all round and is reached only through its tunnel. The game map does not draw it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "closed-clearing",
+   "applies_to": {
+    "box": [
+     805,
+     1090,
+     890,
+     1168
+    ]
+   },
+   "text": "Open ground without trees, but behind banks too steep to walk on every side, so it is left as plain land (H-03).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "islet",
+   "applies_to": {
+    "box": [
+     1115,
+     1530,
+     1380,
+     1865
+    ]
+   },
+   "meant": true,
+   "text": "Hazklah Islet has no way on foot. Only its hollow is floor, as on the game map. The doors _1f1 and _1f2 stand at rocks, so nothing is opened for them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "coast",
+   "text": "The coast is unchanged. It comes from the game map and swings round the ground of the data where that reaches past it. The far shores end where the sea of the game map fades out; those ends are free on purpose. The sea goes on their water side.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "sea-inlet",
+   "applies_to": {
+    "box": [
+     620,
+     700,
+     690,
+     850
+    ]
+   },
+   "text": "The bay on the northwest shore is real: the data has the sea there, further east than on the game map.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnels",
+   "text": "The 14 tunnels are covered ways up to their zone line and fade out a little way behind it, unchanged. They now run under plain land, and each mouth opens into a way or pocket.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "towers",
+   "text": "The three octagons are the watchtowers, for a landmark each: Giwahb (784, 591), Ghuluf (432, 1010) and the eastern one (1616, 944), the only one with a door, on its west side. The door _1f0 itself is in the inner wall; the opening is in the outer outline in front of it. The islands inside the two western ones are the towers.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "signal-tower",
+   "applies_to": {
+    "box": [
+     1396,
+     1190,
+     1420,
+     1216
+    ]
+   },
+   "text": "Judenah Signal Tower stands here, now on plain land outside the ways, as on the game map. It needs its landmark; the tunnel z1f0 runs beside it.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "ponds",
+   "text": "Four ponds are cut out of the floor and have no edge of their own, at (979, 1392), (880, 1427), (1263, 1011) and (1199, 908). The wall runs round their far side. They need their water and its edge.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "land-for-woods",
+   "text": "The plain land between the ways is dense wood in the 3D, and the game map has its hills and trees there. The room that the old ledges took is free now.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "arches",
+   "text": "The ruin arches are left out, as on the game map; the ground runs on under them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tone",
+   "text": "The heights of the tone are set anew: main floor 22, highest 52 yalms. With the 14 of the last run (F012) the northern ways came out paler than the bare land. The closed high ground F012 compared them with is no floor any more.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "drawing.svg": "aab3e70bf9ee06ee7d6c83db19a86f70fc5b9666"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "drawing.svg": "ccb2a7d5a050caf37eb1516ecdb4fe95bdb72dad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e24698ca4112ed1496601646a917faa8f6b4a740",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "drawing.svg": "6b6206d4188d3b842f1e4dcfa2f6637ad02bce33"
+   }
+  }
+ ]
+}

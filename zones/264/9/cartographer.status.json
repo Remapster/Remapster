@@ -1,0 +1,289 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "a988b67e18dd7e0468caa967ea09ee6c00c5c47c",
+    "features.geojson": "9cdfa05d3cc5d5eb6f778c1f8c5d4f9260b53510",
+    "frame.json": "dc15af28257d9da0a872c0737bba1394b7e8fe2d",
+    "trim.json": "cde7619a5ceb0ac87b42faac262491abb058ba9b",
+    "walkable.geojson": "9b15f543ebac6835b4081c0899a4005aa2417b20"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hilltops",
+   "text": "The green tops of the banks (3.5 yalms and up) are drawn as wooded hills, without floor, on the surveyor's judgement: rock faces line the paths and the game map draws masses of trees there. Not proven: near (960, 972) the slope alone would let people up. The land between the paths is for woods.",
+   "applies_to": {
+    "box": [
+     800,
+     872,
+     1328,
+     1332
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mouths",
+   "text": "Four ways go on to other maps: (1004, 976) and (1100, 1008) to 264/6, (908, 1264) and (1036, 1328) to 264/10. Bushes (the doors _7bd, _7bc, _7b9, _7ba) fill them in the game. They lie open under the trees, so their sides are set to solid lines (data-covered=\"no\").",
+   "applies_to": {
+    "box": [
+     890,
+     965,
+     1112,
+     1335
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-7b1",
+   "text": "A gate of twisted roots (door _7b1) lies across the path from bank to bank. The path is left open, with no line across. It may need a landmark. I do not know whether it works one way only.",
+   "applies_to": {
+    "box": [
+     882,
+     1160,
+     934,
+     1176
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-spurs",
+   "text": "The small rocky banks at (966, 921), (978, 1095), (983, 1175), (1031, 1177), (1045, 1046) and (1105, 1158) are drawn as spurs of the hills behind them. The ground between is 3.5 yalms high or more, about 4 over the path, so no way runs behind them. A big tree stands on the one at (966, 921).",
+   "applies_to": {
+    "box": [
+     940,
+     905,
+     1125,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "great-tree",
+   "text": "The wall bulges into the path here: the trunk of a giant tree stands against the bank (seen in 3D). It needs a tree to make sense. The walkable floor of the data runs through it.",
+   "applies_to": {
+    "box": [
+     1040,
+     1252,
+     1062,
+     1282
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "great-tree-trim",
+   "text": "The trim forest cuts this giant tree away and leaves only a ring of its foot, which reads as a cut stump at (1048, 1268). In 3D it is a whole tree.",
+   "applies_to": {
+    "box": [
+     1040,
+     1252,
+     1062,
+     1282
+    ]
+   },
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "level-1",
+   "text": "No floor-L1 is drawn: its six pieces are slivers of roots and bank edges, 13 square yalms at most, and none crosses a path.",
+   "applies_to": {
+    "box": [
+     905,
+     1010,
+     1155,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "top-south-east",
+   "text": "The brief lists a passage here at 7 to 16 yalms: only the edge where the data of the wooded hilltops was cut. No way leads out, so there is no floor here on purpose.",
+   "applies_to": {
+    "box": [
+     1050,
+     1277,
+     1070,
+     1332
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "top-south",
+   "text": "The brief lists a passage here at 7 to 16 yalms: only the edge where the data of the wooded hilltops was cut. No way leads out, so there is no floor here on purpose.",
+   "applies_to": {
+    "box": [
+     1010,
+     1324,
+     1022,
+     1332
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "top-south-west",
+   "text": "The brief lists a passage here at 7 to 16 yalms: only the edge where the data of the wooded hilltops was cut. No way leads out, so there is no floor here on purpose.",
+   "applies_to": {
+    "box": [
+     880,
+     1258,
+     894,
+     1268
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "top-south-west-2",
+   "text": "The brief lists a passage here at 7 to 16 yalms: only the edge where the data of the wooded hilltops was cut. No way leads out, so there is no floor here on purpose.",
+   "applies_to": {
+    "box": [
+     922,
+     1258,
+     934,
+     1268
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "top-north",
+   "text": "The brief lists a passage here at 7 to 16 yalms: only the edge where the data of the wooded hilltops was cut. No way leads out, so there is no floor here on purpose.",
+   "applies_to": {
+    "box": [
+     1146,
+     1002,
+     1158,
+     1014
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "top-north-east",
+   "text": "The brief lists a passage here at 7 to 16 yalms: only the edge where the data of the wooded hilltops was cut. No way leads out, so there is no floor here on purpose.",
+   "applies_to": {
+    "box": [
+     1215,
+     1031,
+     1227,
+     1041
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "a988b67e18dd7e0468caa967ea09ee6c00c5c47c",
+    "features.geojson": "9cdfa05d3cc5d5eb6f778c1f8c5d4f9260b53510",
+    "frame.json": "dc15af28257d9da0a872c0737bba1394b7e8fe2d",
+    "trim.json": "cde7619a5ceb0ac87b42faac262491abb058ba9b",
+    "walkable.geojson": "9b15f543ebac6835b4081c0899a4005aa2417b20"
+   },
+   "outputs": {
+    "drawing.svg": "53897e33aee6d6a3d330e7c3e5fe581faa03dfe4"
+   }
+  }
+ ]
+}

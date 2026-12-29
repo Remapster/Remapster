@@ -1,0 +1,51 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "forest",
+   "why": "the ways between the banks, on one level; trees, roots and hollow trunks over them taken off",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      214,
+      230,
+      297,
+      304
+     ],
+     "h": [
+      3,
+      40
+     ],
+     "why": "hilltops nobody can reach, about 8 yalms over the ways behind steep banks, and the tops of trunks, stumps and roots on them"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns, trunks, hollow trunks and arching roots over the ways"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "yok_ro_*",
+      "yok_wl_is01"
+     ],
+     "why": "the ground itself with its banks and hills, which the cut would slice off beside the ways"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2806",
+      "0:2807"
+     ],
+     "why": "a tree of the neighbouring map, standing alone past the edge of this map's ground"
+    }
+   ]
+  }
+ ]
+}

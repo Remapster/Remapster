@@ -1,0 +1,143 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (forest 0.996; all floor 0.996); marked not floor, in none of these shares: 2529.9 m.u.² of reached floor: forest.ops[0] 2529.9 (hilltops nobody can reach, about 8 yalms over the ways behind steep banks, and the tops of trunks, stumps and roots on them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ec006ff5f1e12c59aa2bc61caf63406ba0182e1f",
+    "frame.json": "faf78652a276be4a7f6f61080049c8097c6023a7",
+    "walkable.geojson": "8e5057b8b19a9a65cb4a9fb668b97ea0c4345ceb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hills-not-floor",
+   "text": "The floor of this map is the net of ways at about -4.5 to 3 yalms between the banks. The green hilltops, about 8 yalms up, are marked as not floor (notfloor, everything over 3 yalms), though walkable.geojson and the brief count them as floor. Reason: measured on the height picture, no slope under 45 degrees leads from the ways to a main hilltop; the data takes slopes up to 50 degrees. Not tested in the game. The hills stay in the pictures. The wall line is the foot of the bank.",
+   "applies_to": {
+    "box": [
+     214,
+     236,
+     296,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "real-passages",
+   "text": "Only three of the brief's passages lie on the ways: the west ends at px (924,1044) to 264/0 and px (988,980) to 264/1, and the east end at px (1180,980) to 264/8. Leave the wall open there. All the others lie on hilltops, banks or trees where the data was cut: no opening, and the straight edges of the ground there are no walls. A thicket the data has as a door stands in each of the three ends.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "thicket-door",
+   "text": "Door _pee is a thicket across the narrow way at px (1020,1076). The way goes on behind it on both sides, so the floor runs through and the side walls stay open to it.",
+   "applies_to": {
+    "box": [
+     253,
+     268,
+     257,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root-arches",
+   "text": "Two big roots arch over a way at px (944,1048) and px (1079,1160). People walk under them, the trim takes them off, and no wall crosses the way there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-trunk",
+   "text": "A hollow trunk stands over the way at px (1084,985). The way leads through it from west to east. The cut leaves its two sides, which give the wall lines north and south of the opening.",
+   "applies_to": {
+    "box": [
+     267,
+     243,
+     275,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trunks-cut",
+   "text": "Tree trunks at px (1032,1005), (970,1083), (1004,1156), (1094,1112) and (1161,1115) are cut 3 yalms over the ways, so inside their outline the picture shows ground. They are solid: nobody walks there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stray-lines",
+   "text": "Two wall lines on the hilltops follow the feet of trunks and are no walls: near px (1055,955) and px (1120,1068). The south wall has a gap from about px (1010,1188) to (1037,1196), and there is one more by the bank at px (1000,1160): the bank goes on in the texture and height pictures.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The game map is only a faint sketch of tree clumps and does not line up with the data, so no single shape of it can be matched to what the trim removes. Removed: the canopy, the trunks and roots over the ways, the big root in the west at px (900,1130), and one tree of the neighbouring map at px (984,935).",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ec006ff5f1e12c59aa2bc61caf63406ba0182e1f",
+    "frame.json": "faf78652a276be4a7f6f61080049c8097c6023a7",
+    "walkable.geojson": "8e5057b8b19a9a65cb4a9fb668b97ea0c4345ceb"
+   },
+   "outputs": {
+    "trim.json": "6a3b00eba821e6bd5a25bb579d62272de7557a1c"
+   }
+  }
+ ]
+}
