@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9b3b402c9ae31cd8b67cb6d7e271f85ad0044b17",
+    "edges.geojson": "df74ef15895c55f5a8bec80df7a0d6c7ed4e5030",
+    "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+    "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+    "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614",
+    "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "gate-bars",
-   "text": "The five great gates are drawn as the thick bar of the game map, but with the way left open (E-01). The bars lie on the end walls on purpose, so svgq.py decor-check names all ten halves. They stand where the data has the gates; the game map prints the west one about 12 px further east.",
+   "text": "The five great gates are drawn as on the zone's other maps (F002): a paper bar with an outline, 39 by 8 px, on each side of the way, which stays open (E-01). The bars lie on the end walls on purpose, so svgq.py decor-check may name them. They stand where the data has the gates; the game map prints the west one about 12 px further east.",
    "applies_to": {
     "box": [
      600,
@@ -129,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "f97e37a56d429cc3bdda358968b0061f7877ee76",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9b3b402c9ae31cd8b67cb6d7e271f85ad0044b17",
+    "edges.geojson": "df74ef15895c55f5a8bec80df7a0d6c7ed4e5030",
+    "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+    "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+    "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614",
+    "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+   },
+   "outputs": {
+    "decor.svg": "b65e2b1f2e2b36e6123d13dd7d47c808dab6bbe6",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
