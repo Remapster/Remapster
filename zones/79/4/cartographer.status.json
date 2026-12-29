@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -171,6 +188,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "inlet-prong-shore",
+   "text": "wall-15 now runs round both sides of the inlet's narrow prong, with its tip at (140, 706). Water lies inside the prong, open to the west between (104, 691) and (108, 703): the sea must fill it as far as the tip.",
+   "applies_to": {
+    "box": [
+     100,
+     678,
+     144,
+     710
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -187,6 +223,21 @@
    },
    "outputs": {
     "drawing.svg": "9fc2b0e3528e21d864239407a71c573e802d14c9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   },
+   "outputs": {
+    "drawing.svg": "eb25f5fc2b2cbd25e63cacdad5b0b6682bf99385"
    }
   }
  ]

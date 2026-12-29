@@ -22,3 +22,9 @@ There were no remarks and no findings.
 - `reach` is clean. `lint` lists open line ends: the ledges' gaps, the coast at the map's frame, and faint inlets.
 - `doors`: _27a is a small box standing free in the north basin, with no wall to open. _274 and _275 lie in the floor, outside this map's floor.
 - `drops`: not each looked at. The tallest are trees and the pond's bank.
+
+# Round r1
+
+- F001: fixed. The shore (wall-15) runs round both sides of the inlet's prong.
+- F002: fixed. The islet (wall-17) is marked as unreached, so its line is paler.
+- Only these two lines changed.
