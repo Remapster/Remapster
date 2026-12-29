@@ -1,6 +1,11 @@
-# Report, map 79/2, round r0
+# Report, map 79/2, round r1
 
-No remarks and no findings were open.
+## This round
+- F001, F007: the small islets are pale. wall-12 stays full, as F007 asks; F001 wanted it pale.
+- F002: the islet in D-7 is added, and two islets west of Dvucca Isle have the size of the game map.
+- The brief changed only by my own notes to the decorator. Nothing else in the drawing changed.
+
+The rest is from round r0.
 
 ## Done
 - Coasts of all islands, from the game map, as natural walls.
@@ -15,9 +20,10 @@ No remarks and no findings were open.
 
 ## Left out
 - The ground south of the bank in G-10, the hilltops, and the hilltop in H-8.
-- Narrow shelves at 943,1045 and 945,1220, and the smallest specks of land in the sea.
+- Narrow shelves at 943,1045 and 945,1220.
 
 ## Unsure
+- Whether wall-12 is to be full or pale: F001 and F007 differ.
 - Whether people can climb any of the three ledges.
 - The coast under the two lines of lettering.
 - Wall lines where the ground rises gently and the data ends in straight squares (handoff `open-hill-edges`).

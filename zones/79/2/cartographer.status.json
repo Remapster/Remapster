@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+    "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+    "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+    "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+    "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -188,6 +205,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "pale-islets",
+   "text": "Small islets that only the game map has are pale on purpose (F001, F007). wall-12 in N-2 to N-3 is full although its neighbours are pale: F001 asks for pale, F007 for full as on map 79/1, and I followed F007.",
+   "applies_to": {
+    "box": [
+     556,
+     76,
+     1850,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -204,6 +240,21 @@
    },
    "outputs": {
     "drawing.svg": "ebb391b8aa49bcdc799c583c5d31ac24edf53d1c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+    "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+    "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+    "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+    "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+   },
+   "outputs": {
+    "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef"
    }
   }
  ]
