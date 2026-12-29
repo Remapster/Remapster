@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5197dd2494ff48b1c0a6588734323f5f8cf76883",
+    "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+    "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+    "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75",
+    "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -98,7 +115,7 @@
   },
   {
    "id": "footbridges",
-   "text": "The pale pieces of laid floor on floor-L1 are the log footbridges, in their true place. Each fills the way from the ledge to the wall, and these two lines are its solid edges (F001). The logs themselves are only 5 to 6 px wide: the low nook behind each, 3 to 8 px wide and a dead end, is left out, as its lines ran into one dark blot.",
+   "text": "The pale pieces of laid floor on floor-L1 are the log footbridges, in their true place. Each fills the way from the ledge to the wall, and these two lines are its solid edges (F001). The two short faint lines across each are the sides of the gully that runs on under it (F003), no steps. The logs themselves are only 5 to 6 px wide: the low nook behind each, 3 to 8 px wide and a dead end, is left out, as its lines ran into one dark blot.",
    "applies_to": {
     "box": [
      912,
@@ -182,6 +199,21 @@
    },
    "outputs": {
     "drawing.svg": "02327f3f509f9a6603270f5336ac349466555f4a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5197dd2494ff48b1c0a6588734323f5f8cf76883",
+    "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+    "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+    "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75",
+    "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+   },
+   "outputs": {
+    "drawing.svg": "643292509324592622354a00c51600817aef7538"
    }
   }
  ]

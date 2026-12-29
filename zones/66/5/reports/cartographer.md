@@ -1,9 +1,10 @@
-# Report, 66/5 Mamool Ja Training Grounds, r1
+# Report, 66/5 Mamool Ja Training Grounds, r2
 
 ## This round
 
-- F001, fixed: the 28 footbridges now reach from the ledge to the wall, so that both lines are their edges. Nothing else in the drawing changed.
-- The brief changed only by the notes handed on from r0. They ask for nothing new.
+- F003, fixed: the two sides of the gully run on under each of the 28 footbridges, as short faint lines on `walls-hidden`.
+- F004, fixed: the ways past the three passages are marked as covered, so that their sides are dashed.
+- Nothing else in the drawing changed. F001 (r1) stays as it was settled: the footbridges reach from the ledge to the wall.
 
 There are no remarks. The map was new in r0: three pool chambers and the tunnels between them.
 
@@ -25,7 +26,7 @@ There are no remarks. The map was new in r0: three pool chambers and the tunnels
 
 - `reach` and `doors` are OK.
 - `lint` names two loose ends: the free ends of the two short ledges, which are meant.
-- `drops` still lists 84 without a line and 26 with a line just off. Those looked at are the pool shores, the back of the shelves, the outer side of the footbridges and the bank in the small cave.
+- `drops` still lists 84 without a line and 3 with a line just off. Those looked at are the pool shores, the back of the shelves, the outer side of the footbridges and the bank in the small cave.
 
 ## Unsure of
 
