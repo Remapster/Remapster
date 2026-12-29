@@ -14,3 +14,7 @@ What I checked:
 Unsure of:
 
 - The red crosses are the most striking thing in the diamond halls. If an editor wants them as a landmark, they can be drawn as a plain outline at (892, 1180) and (1148, 924).
+
+## r1
+
+The cartographer made the ways past the passages to 275/12, 275/13 and 275/15 solid instead of dashed (F001). No shape moved, so I changed no decor and no labels. I looked at the new preview, and the label, decor and reach checks report nothing. The handoff still holds.
