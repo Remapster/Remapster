@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -103,7 +120,7 @@
   },
   {
    "id": "two-storey-deck",
-   "text": "Wooden deck, about 1.3 yalms above the yard, with a step at its south side (630-640, 857-869). Stairs climb south at (623-635, 814-838) to a landing (610-634, 819-857) at 10 yalms, which is not drawn: the game map fills it with gold. The deck runs to the bank on the east; the gap of 1 yalm there is left out.",
+   "text": "Wooden deck, about 1.3 yalms above the yard, with a step at its south side, drawn at (635-648, 857-869) so that the way up shows beside the gold; in the data it is at (630-640), partly under the landing (F001). stairs.deck has to take the new width. Stairs climb south at (623-635, 814-838) to a landing (610-634, 819-857) at 10 yalms, which is not drawn: the game map fills it with gold. The deck runs to the bank on the east; the gap of 1 yalm there is left out.",
    "applies_to": {
     "box": [
      610,
@@ -265,6 +282,21 @@
    },
    "outputs": {
     "drawing.svg": "ab348b1597e144ca90c2e4ec1db84a8cc72bacde"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   },
+   "outputs": {
+    "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b"
    }
   }
  ]

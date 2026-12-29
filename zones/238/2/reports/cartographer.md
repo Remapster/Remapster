@@ -1,6 +1,9 @@
-# Windurst Waters, map 238/2: cartographer, r0
+# Windurst Waters, map 238/2: cartographer
 
-There were no remarks and no findings.
+There were no remarks. r0 had no findings; r1 has one, F001.
+
+## Round r1
+- F001: the step up to the deck of the two-storey house is drawn 5 to 8 px farther east, at x 635 to 648, as on the game map. wall-3 starts at x 648, so the opening shows beside the gold landing. This is a little off the data on purpose.
 
 ## Drawn
 - The sunk ways and house yards of Gingerberry Grove, from the traced bank lines, joined into closed lines.
