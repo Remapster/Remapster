@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/11",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -37,6 +37,37 @@
     "I-11": "passage to 86/16 open, both sides fade out"
    },
    "summary": "The map follows the data and the game map: all ten passages and all thirteen doors are open, every wall joins, and the six cliffs across the ways have their ledge and a one-way arrow to the low side. The two green pools lie where the game map has them. Nothing found that the style guide calls a fault."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:26Z",
+   "reviewed": {
+    "decor.svg": "1efcbe39c44b999ceb9364e9953d6fb76cb605c7",
+    "drawing.svg": "a31286e1392e00787d180133eb0620bbdd5eb488",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d52c822f38863209ba03ba827156524c7ef4c0cd"
+   },
+   "coverage": {
+    "H-5": "unchanged: faded end of the passage to 86/4, open",
+    "I-5": "unchanged: passages to 86/4 and 86/5 open",
+    "I-6": "stairs.nw-1 to nw-5 run from wall to wall across the slope, thin and faint, and leave the way open",
+    "J-6": "stairs.ne-1 to ne-5 lie along the rock bands across the slope; their south ends stop short of the wall",
+    "I-7": "stairs.w and stairs.e lie along the rock bands of both slopes; some ends stop short of the wall",
+    "J-7": "unchanged: faded north end of the passage to 86/12",
+    "H-7": "unchanged: ledge-1 with its arrow, doors open",
+    "H-8": "unchanged: ledge-3 and ledge-4 with their arrows, blocks closed",
+    "I-8": "unchanged: doors _ke3 and _ke4 open, walls closed round the blocks",
+    "J-8": "unchanged: way north to 86/12 open",
+    "H-9": "unchanged: door _ke1 open, walls run on through the shallow pool",
+    "I-9": "unchanged: ledge-6 with its arrow, doors _kef and _kee open",
+    "J-9": "unchanged: passage to 86/12 open",
+    "J-10": "stairs.se-1 to se-5 run across the slope along the rock bands; some east ends stop just short of the wall",
+    "H-10": "unchanged: passage to 86/15 and door _ked open",
+    "I-10": "stairs.sw-1 to sw-5 run across the slope along the rock bands; some ends stop just short of the wall; the green pool is unchanged",
+    "I-11": "unchanged: passage to 86/16 open"
+   },
+   "summary": "All six slopes out of the two halls now have their steps: five thin, faint lines each, along the rock bands. Nothing else changed; ways, doors, ledges and pools are as in the last review. What is left is a blemish: some stair lines end one or two px short of the wall."
   }
  ],
  "findings": [
@@ -95,6 +126,13 @@
       "stairs.se-4",
       "stairs.se-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each of the six slopes has five rm-s-stair lines across the climb, about 5 px apart, and they follow the rock bands of the texture, checked slope by slope at zoom 11. They are faint beside the walls and close no way."
     }
    ],
    "role": "decorator",
@@ -109,7 +147,54 @@
    "category": "missing",
    "title": "The six stepped slopes have no steps",
    "text": "Each is the same slope as on 86/5, 86/9, 86/10, 86/14 and 86/15: about 10 yalm down in bands of rock that run across the way in the texture. Those five maps draw the bands as steps (five or six rm-s-stair lines, F-08); here the slope is bare, so one kind of thing has two looks (Z-01). Right: the same thin lines across the climb, along the rock bands. They are at about (1122,732), (1255,740), (1105,860) and (1185,880) round the north hall, and at (1108,1245) and (1244,1236) at the south hall. The box is round the first four. Also in: I-10, J-10.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "I-7/c2",
+   "box": [
+    1098,
+    840,
+    1200,
+    888
+   ],
+   "ids": [
+    "stairs.nw-2",
+    "stairs.ne-1",
+    "stairs.ne-2",
+    "stairs.ne-3",
+    "stairs.ne-4",
+    "stairs.w-1",
+    "stairs.w-2",
+    "stairs.w-3",
+    "stairs.w-4",
+    "stairs.w-5",
+    "stairs.e-2",
+    "stairs.e-4",
+    "stairs.e-5",
+    "stairs.sw-2",
+    "stairs.sw-3",
+    "stairs.sw-4",
+    "stairs.sw-5",
+    "stairs.se-3"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Some stair lines stop just short of the wall",
+   "text": "These lines end 0.8 to 1.9 px before the ink of the wall at one end or both, so a thin strip of bare floor shows beside the wall when zoomed in; the other ends lie under it. The widest gaps: stairs.e-5 at (1163,866) 1.9 px, stairs.nw-2 at (1135,719) 1.6 px, stairs.ne-3 at (1259,754) and stairs.ne-4 at (1254,755) 1.4 px. Right: lead each short end on by 2 or 3 px along its own direction, so that it ends inside the wall line (W-04); the wall lies on top. The rest of each line stays as it is. The box is round the two slopes in I-7. Also in: I-6, J-6, I-10, J-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

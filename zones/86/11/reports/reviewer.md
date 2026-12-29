@@ -1,11 +1,13 @@
-# Review r0 of 86/11 (Everbloom Hollow)
+# Review r0 of 86/11 (Everbloom Hollow), after the zone review
 
-No findings. All 21 cells were looked at; reach, doors, labels, leaders and decor-check are clean. Lint names four loose ends (wall-6 to wall-9): these are the wall ends at the two green pools, and they meet the pool edges.
+F001 is fixed: the six slopes out of the two halls have their steps. One new finding, low: some stair lines end 1 to 2 px short of the wall. The 17 cells of this review were looked at; reach and doors are clean.
+
+Lint names the same four loose ends as before, wall-6 to wall-9: they meet the edges of the two green pools.
 
 ## What I am unsure of
 
-- **One-way arrows.** The six arrows rest on the heights alone: about 9 yalms from the upper to the lower floor. The game map draws the ledges but no arrows. Nobody has tried in the game whether people can drop there, or get back up.
-- **Height tone.** The three floors, at about -20, -10 and -1 yalm, have nearly the same tone. `mg tone` gives one step for 15 yalms and at least 120 yalms from lowest to highest, so this comes from the program's own limits. I took it as "a map with little height hardly changes colour" (H-01). An editor may want it stronger.
-- **South green pool.** Its south edge lies about 5 px past the hollow in the data, to meet wall-8 and wall-9. Nobody gets there. At both pools the thick wall ends bluntly where the thin pool edge goes on; I found no rule against it.
-- **Slopes out of the two halls.** They have broken slabs of rock across them, with rough steps of about 1.3 yalms. I looked at the north-west one in 3D: it is rock in sand, not a built flight, so I agree with plain floor. I judged the others from the texture and height maps only.
-- **Shallow pools.** The four on the ways are not drawn, as on the game map. In the texture they look like darker, damp sand.
+- **Steps or slope.** In my last review I accepted these slopes as plain floor, because the bands are broken rock in sand and no built flight. F001 says that five other maps of the zone draw the same slope with steps; I cannot see those maps here and take that from the finding.
+- **Number of steps.** Five even lines stand for bands that are broken and uneven in the texture. They follow the bands closely, not exactly.
+- **One-way arrows.** They rest on the heights alone, about 9 yalms. Nobody has tried in the game whether people can drop there, or get back up.
+- **Height tone.** The three floors, at about -20, -10 and -1 yalm, have nearly the same tone. That comes from the program's own limits, and I took it as "a map with little height hardly changes colour" (H-01).
+- **South green pool.** Its south edge lies about 5 px past the hollow in the data, where nobody gets.
