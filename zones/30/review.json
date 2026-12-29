@@ -17,6 +17,17 @@
     "30/1": 2,
     "30/2": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:30Z",
+   "reviewed": {
+    "30/1": "dd50dd67cd06c62b37dd66c9a1d9e8416620817f",
+    "30/2": "428b0fe04f389558ae5348c7ca930fca0bcceaca"
+   },
+   "summary": "30/1 now shows its own land with floor and the islands as pale outlines, and the pit at J-9 looks the same on both maps. The central land of 30/2 stays as it is: it is land of 30/2 and not of 30/1, as I had said. Still open is the title, Map #1 on both maps, which is for data.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -66,7 +77,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The 15 islands of 30/2 are drawn as floor people walk on",
@@ -78,6 +89,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "On 30/1 the 15 islands have no floor any more and their outlines stand at half opacity, in the same places as before and like islet-west at C-8."
     }
    ]
   },
@@ -109,7 +127,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The central land of 30/1 is drawn as floor people walk on",
@@ -121,6 +139,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong that this floor is on 30/1. Seen from above at (1100, 1100), the land under floor-1 to floor-5 is there with --of 2, and with --of 1 there is nothing. So no floor is on two maps and Z-02 does not apply. There is level ground at (1110, 1183), where the brief puts home point 1, which speaks for people walking there. That walkable.geojson has no floor here is a question for data, raised on the map. If it turns out that nobody gets there, open this again."
     }
    ]
   },
@@ -140,7 +165,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock in the pit is missing",
@@ -152,6 +177,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The pit at J-9 on 30/1 has the rock as a second ring, with brown all round it, as on 30/2 and the game map."
     }
    ]
   },
@@ -183,6 +215,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Both maps still say Map #1 under the title, and remapster_map is 1 in both frame.json files."
     }
    ]
   }
