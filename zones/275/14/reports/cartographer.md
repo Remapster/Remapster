@@ -11,3 +11,8 @@ Unsure of:
 
 - The two ends to 275/0. brief.md measures floor there, but in 3D a closed door panel stands across each, with nothing drawn right behind it.
 - The door frames narrow the way by about 1 yalm on each side. That is not drawn.
+
+## r1
+
+- F001: fixed. The sides of the ways past the passages to 275/12, 275/13 and 275/15 are solid now, as on those maps. Nothing else changed.
+- The doubt about the two ends to 275/0 still stands.
