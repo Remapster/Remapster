@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/6",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -36,5 +36,70 @@
    "summary": "The map reads at once: three halls with their terraces, the tunnels between them and six open passages, all as the data has them and with the composition of the game map. Every tunnel and ramp is open and the walls join. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7/d1",
+   "box": [
+    781,
+    845,
+    1201,
+    1139
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The small wooden bridges at the corners of the halls are missing",
+   "text": "From each raised corner of a hall a short wooden bridge, about 13 px long and 5 px wide, leads over a gully to the ledge along the wall. 66/4, 66/7 and 66/9 draw them; here the ledge runs on as plain ground, as if there were no gully. Seen in the texture map, 26 of them, at about (947, 859), (1041, 857), (921, 879), (1061, 882), (923, 909), (1063, 912), (943, 935), (1037, 933), (1139, 923), (1168, 921), (1113, 943), (1189, 946), (1074, 987), (1049, 1007), (1051, 1037), (1189, 1037), (1071, 1063), (1168, 1063), (819, 1051), (909, 1051), (793, 1071), (935, 1071), (795, 1101), (933, 1101), (815, 1127), (912, 1127). Draw each as on 66/4: a small rm-f-floor_built floor across the ledge, and the gully's two sides under it on walls-hidden, which compose makes short and faint (F-07, Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F028",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-9/c1",
+   "box": [
+    885,
+    875,
+    1190,
+    1110
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The big trees of the halls are drawn on 66/9 only",
+   "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (905, 1090), (1004, 895), (1152, 1038), (1170, 972). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
+   "status": "open"
+  }
+ ]
 }
