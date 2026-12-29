@@ -1,6 +1,8 @@
-# Review r0 of 259/13, Rala Waterways [U]
+# Review of 259/13, Rala Waterways [U], after the zone review
 
-All 55 cells looked at. The map can be used as it is. One finding, low: the ends of the south footbridge are solid, those of the north one dashed.
+The 30 cells asked for looked at. F002 is fixed: the gate bars have the drawing the zone review set. F001 (low) is still open, as the cartographer has not run: the ends of the south footbridge are solid, those of the north one dashed. No new finding.
+
+I see only this map, so I checked the bars against the text of F002, not against the neighbouring maps.
 
 ## Unsure of
 

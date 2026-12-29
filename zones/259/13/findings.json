@@ -71,6 +71,50 @@
     "C-14": "the game map's shapes here are its compass rose; mapgen puts its own compass in the southeast, so nothing is missing"
    },
    "summary": "The map is true to the data and to the game map: every way is open, walls join, and all five gates, both halls, both footbridges and the green channels are there. One blemish: the ends of the south footbridge are drawn solid, those of its northern twin dashed."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:33Z",
+   "reviewed": {
+    "decor.svg": "b65e2b1f2e2b36e6123d13dd7d47c808dab6bbe6",
+    "drawing.svg": "9b3b402c9ae31cd8b67cb6d7e271f85ad0044b17",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3801e9d9d66326a2cb106e0fe56feac42e685c1e"
+   },
+   "coverage": {
+    "E-4": "north gate now a paper bar with an outline on each side, 39 by 8 px, way open between and fading out; clean",
+    "D-5": "west end of the north footbridge, unchanged; clean",
+    "E-5": "gate channel meets the new bars without a gap, the rest unchanged; clean",
+    "F-5": "east end of the north footbridge, dashed and fading, unchanged; clean",
+    "H-5": "northeast gate redrawn as paper bars with an outline, way open between; clean",
+    "G-6": "corner of the north bend, unchanged; clean",
+    "H-6": "gate channel joins the new bars, chamber unchanged; clean",
+    "I-6": "northwest corner of the north hall, unchanged; clean",
+    "E-7": "foot of the northwest bend, unchanged; clean",
+    "F-7": "way south from the northwest platform, unchanged; clean",
+    "E-8": "upper bar of the west gate redrawn in paper with an outline, on the data's place; way open; clean",
+    "F-8": "west chamber platform and foot of the bend, unchanged; clean",
+    "E-9": "lower bar of the west gate redrawn like the upper one; clean",
+    "F-9": "west chamber's south side and the southwest bend, unchanged; clean",
+    "E-10": "corner of the southwest bend, unchanged; clean",
+    "F-10": "way to the southwest platform, unchanged; clean",
+    "G-10": "south chamber and the way into the bend, unchanged; clean",
+    "H-10": "southeast platform, unchanged; clean",
+    "G-11": "foot of the south bend, unchanged; clean",
+    "H-11": "southeast gate redrawn as paper bars with an outline, way open between; door _77q without a line is this open gate; clean",
+    "I-10": "west side of the south hall, unchanged; clean",
+    "I-11": "way from the south hall's southwest corner, unchanged; clean",
+    "D-11": "west end of the south footbridge still has solid sides (F001)",
+    "E-11": "neck, chamber and way unchanged and clean, but the footbridge's end is still solid (F001)",
+    "D-12": "lower side of the south footbridge's west end still solid (F001)",
+    "E-12": "south gate redrawn as paper bars with an outline, way open between; the footbridge's lower side still solid at its end (F001)",
+    "F-11": "southwest platform clean; east end of the south footbridge still solid (F001)",
+    "F-12": "side wall of the south crossing chamber, clean; footbridge's lower side still solid (F001)",
+    "H-12": "way past the southeast gate, dashed and fading below the new bars; clean",
+    "E-13": "way past the south gate, dashed and fading below the new bars; clean"
+   },
+   "summary": "The ten bars of the five gates are now paper with an outline, as the zone review asked, and every way between them is open. Nothing else on the map changed. One low finding stays open: the ends of the south footbridge are solid, those of its northern twin dashed."
   }
  ],
  "findings": [
@@ -102,6 +146,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer has not run since: floor-32 and floor-33 still have solid sides past the side walls, floor-5 and floor-6 dashed ones. It is a blemish and misleads nobody."
     }
    ]
   },
@@ -140,6 +191,13 @@
       "gate-southeast-gate-1",
       "gate-southeast-gate-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All ten bars named are rm-f-paper rm-s-building on landmarks, 39 by 8 px, one on each side of the way and centred on the end wall. The five ways are open, and the channel walls meet the bars without a gap."
     }
    ],
    "role": "decorator",
@@ -166,7 +224,7 @@
    "category": "design",
    "title": "The gate bars are drawn in another way than on the other maps",
    "text": "The gates to the other maps are solid dark bars, rm-f-ink, 6 px thick. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

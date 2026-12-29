@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,30 @@
    "at": "2026-12-28",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "b65e2b1f2e2b36e6123d13dd7d47c808dab6bbe6",
+      "drawing.svg": "9b3b402c9ae31cd8b67cb6d7e271f85ad0044b17",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "3801e9d9d66326a2cb106e0fe56feac42e685c1e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "E-11/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The south footbridge's ends are solid, the north one's dashed"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -81,7 +104,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+      "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+      "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+     },
+     "cartographer": {
+      "edges.geojson": "df74ef15895c55f5a8bec80df7a0d6c7ed4e5030",
+      "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+      "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+      "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614",
+      "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+     },
+     "decorator": {
+      "drawing.svg": "9b3b402c9ae31cd8b67cb6d7e271f85ad0044b17",
+      "edges.geojson": "df74ef15895c55f5a8bec80df7a0d6c7ed4e5030",
+      "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+      "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+      "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614",
+      "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -104,6 +155,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-28",
    "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
