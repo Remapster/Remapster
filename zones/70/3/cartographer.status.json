@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "20af4a1f3f8d8681b2a210bf96d89eec92c0c7d3",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "650e8e8979ae11a0782f0451907b586d0574baca",
+    "trim.json": "48e16665bd88dd926f8382d2f1c4d90100499bba",
+    "walkable.geojson": "db8a29b096298c2a478c0b91e053150bce74c956"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "bastok-mines-exit",
-   "text": "The north-west alcove is open at its double door, with a short way past it. The brief lists no exit here, but the game map writes 'Bastok Mines' with an arrow on this side, and this is the only door that fits. The data has no floor beyond the door. exits.json is empty, so the label and its arrow have to be added by hand. They should stay clear of the short way.",
+   "text": "The north-west alcove is open at its double door, with a short way past it. The brief lists no exit here, but the game map writes 'Bastok Mines' with an arrow on this side, and this is the only door that fits. The data has no floor beyond the door. exits.json is empty, so the label and its arrow have to be added by hand. They should stay clear of the short way. Its sides are solid, as on the other stable maps (F004).",
    "applies_to": {
     "box": [
      948,
@@ -63,8 +80,7 @@
   },
   {
    "id": "counter-line",
-   "meant": true,
-   "text": "The line through the north hall is the front of the counter, 1.0 yalm high. The game map draws it, so it is drawn here as a wall line. The floor behind it belongs to the staff and is closed off on purpose. Do not draw the counter a second time.",
+   "text": "The counter in the north hall has no wall line any more (F002): the floor is plain there, and the counter is the decorator's to draw (F003). Its front runs (1040,1068), (1031,1059), (1027,1059), (1000,1086), (1000,1094), (981,1113), and it lies on the south-east side of that line. Both ends meet the hall's walls. It is 1.0 yalm high, so svgq drops may list it; that is no missing ledge.",
    "applies_to": {
     "box": [
      978,
@@ -133,6 +149,21 @@
    },
    "outputs": {
     "drawing.svg": "e4a5af82e0d1120a738cd5166f08e7a1271efb7c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "20af4a1f3f8d8681b2a210bf96d89eec92c0c7d3",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "650e8e8979ae11a0782f0451907b586d0574baca",
+    "trim.json": "48e16665bd88dd926f8382d2f1c4d90100499bba",
+    "walkable.geojson": "db8a29b096298c2a478c0b91e053150bce74c956"
+   },
+   "outputs": {
+    "drawing.svg": "43ea2674ef22a94a5e9658b3eb20b88b747318d4"
    }
   }
  ]
