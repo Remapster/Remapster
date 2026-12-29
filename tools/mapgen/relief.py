@@ -33,6 +33,7 @@ SMALL = 120.0                                # square yalm: raised floor closed 
                                              # on the floor or a stall, no drop (235's stalls: 100)
 LOW = 2.5                                    # yalm: in a dungeon only if it is lower than this too (142's stones). What is higher
                                              # there is a balcony, a platform or the head of a stair (161/15, 164/3, 174/1)
+LINE_WIDE = 0.75                             # map units: a wall's line is about this wide
 AHEAD = 40.0                                 # degrees: how far off a line's own direction the other side of an opening may lie
 
 
@@ -310,9 +311,11 @@ def reach(free, whose, far):
 
 def open_ends(walls, others, floor, frame, tokens, beside=(), wild=Polygon()):
     """{(id of a wall's element, number of its line): (its start, its end)}: whether each end of a wall is in the open and
-    tapers (`taper` in the tokens). `walls`: [(element, [LineString])]; `others`: every other drawn line that a wall can
+    tapers (`taper` in the tokens): False, True, or, for a piece that goes on as another at its far end, how long both are
+    together (102's ledges end in pieces of 9 px, which a third of was no point). `walls`: [(element, [LineString])]; `others`: every other drawn line that a wall can
     meet or that can be the other side of an opening; `beside`: lines it can only meet, such as a kerb;
-    `wild`: the natural ground that shows. A built wall on it is a ruin or a ledge, on laid floor part of a building."""
+    `wild`: the natural ground that shows. A built wall on it is a ruin or a ledge, on laid floor part of a building; but a
+    line named a ledge is none there either: a wall that runs on along its side or stands far ahead is no opening's other side."""
     t = tokens['taper']
     k = tokens['units']['px_per_map_unit']
     join, gap = t['join_px'] / k, max(t['opening_yalm'] * frame['s'], 4 * t['join_px'] / k)
@@ -330,7 +333,7 @@ def open_ends(walls, others, floor, frame, tokens, beside=(), wild=Polygon()):
             pts = np.asarray(ln.coords)[::-1] if side else np.asarray(ln.coords)
             own, end = LineString(pts), Point(pts[0])
             rest = substring(own, 2 * join, own.length) if own.length > 3 * join else None
-            if any(j != n for j in meets.query(end, 'dwithin', join)) or (rest is not None and rest.distance(end) <= join):
+            if any(j != n and not (met[j].distance(end) > join / 2 and alongside(own, 0, met[j], near)) for j in meets.query(end, 'dwithin', join)) or (rest is not None and rest.distance(end) <= join):
                 continue
             free[n, side] = end
             if 'rm-m-wall' not in CO.cls_of(el):
@@ -341,7 +344,9 @@ def open_ends(walls, others, floor, frame, tokens, beside=(), wild=Polygon()):
     kept = set()
     for (n, side), end in built.items():
         view = ahead(mine[n][2], side, gap)
-        if end.distance(rim) <= join or any(j != n for j in tree.query(ahead(mine[n][2], side, line(end)), 'intersects')):
+        ledge = (mine[n][0].get('id') or '').startswith('ledge')
+        sees = tree.query(ahead(mine[n][2], side, near if ledge else line(end)), 'intersects')
+        if end.distance(rim) <= join or any(j != n and not (ledge and alongside(mine[n][2], side, every[j], near)) for j in sees):
             kept.add((n, side))
         for key, other in built.items():          # the other side of the opening keeps its width too
             way = end.distance(other)
@@ -349,9 +354,32 @@ def open_ends(walls, others, floor, frame, tokens, beside=(), wild=Polygon()):
                 kept |= {(n, side), key}
     out = {}
     for n, side in free.keys() - kept:
-        el, i, _ = mine[n]
-        out.setdefault((id(el), i), [False, False])[side] = True
+        el, i, ln = mine[n]
+        far = Point(ln.coords[0 if side else -1])
+        on = [j for j in meets.query(far, 'dwithin', join) if j != n]
+        small = max(3 * t['length_px'], t['short']['under_px']) / k          # a longer one has its whole taper anyway
+        goes_on = ln.length < small and len(on) == 1 and on[0] < len(mine) and mine[on[0]][0].get('class') == el.get('class') and not mine[on[0]][2].is_closed \
+            and min(far.distance(Point(mine[on[0]][2].coords[e])) for e in (0, -1)) <= join
+        out.setdefault((id(el), i), [False, False])[side] = ln.length + mine[on[0]][2].length if goes_on else True
     return {key: tuple(ends) for key, ends in out.items()}
+
+
+def alongside(ln, side, other, gap):
+    """Whether `other` only runs past an end of a line at its side, within `gap`: most of it there lies along the line's
+    direction, and none of it straight ahead, where the line may go on after an opening."""
+    end, back = (ln.interpolate(ln.length - d if side else d) for d in (0, min(1.5, ln.length / 2)))
+    part = other.intersection(end.buffer(gap))
+    u = np.array([end.x - back.x, end.y - back.y])
+    u /= max(np.hypot(*u), 1e-9)
+    if LineString([(end.x, end.y), (end.x + gap * u[0], end.y + gap * u[1])]).distance(other) < LINE_WIDE:
+        return False
+    long = along = 0.0
+    for p in shapely.get_parts(part):
+        d = np.diff(np.asarray(p.coords), axis=0) if p.geom_type == 'LineString' else np.zeros((0, 2))
+        far = np.hypot(*d.T)
+        long += far.sum()
+        along += far[np.abs(d @ u) > math.cos(math.radians(20)) * far].sum()
+    return along > 0.6 * long
 
 
 def ahead(ln, side, gap):

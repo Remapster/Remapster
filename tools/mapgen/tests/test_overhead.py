@@ -33,6 +33,31 @@ class OverheadTests(unittest.TestCase):
         self.assertEqual(share(floor, plate(0, 0, 20, 4, -6)), 0)                # what lies under a bridge
         self.assertLess(share(floor, plate(0, 0, 5, 4, 5)), O.SHARE)             # a gate at its start, open beyond
 
+    def test_where_a_roof_begins(self):
+        """249: a street of 12 yalm before the tunnel. A short stretch, or a beam over the open part, does not count."""
+        way = box(0, 0, 40, 4)
+        pts = O.grid(way)
+        def begins(*roofs):
+            tris = [t for p in (plate(0, 0, 40, 4, 0), *roofs) for t in p]
+            tri, h = (np.array([[p[n] for p in t] for t in tris], float) for n in (0, 1))
+            return O.begins(O.covered_points(pts, O.heights_at(tri, h, pts), pts[:, 0], 0.0), pts[:, 0])
+        self.assertAlmostEqual(begins(plate(12, 0, 40, 4, 5)), 12, delta=1.5)
+        self.assertAlmostEqual(begins(plate(12, 0, 40, 4, 5), plate(4, 0, 6, 4, 5)), 12, delta=1.5)
+        self.assertEqual(begins(plate(2, 0, 40, 4, 5)), 0)
+        self.assertEqual(begins(plate(0, 0, 40, 4, 5)), 0)
+
+    def test_leaves_are_no_roof(self):
+        """241, 104: a road under trees is open. Leaves and branches are the alpha-tested meshes."""
+        xnh = np.array([[(0, 0, 5), (20, 0, 5), (20, -4, 5)]], float).reshape(-1, 3)
+        placed = [mock.Mock(xnh=xnh, tri=np.array([[0, 1, 2]]), alpha_test=leaf) for leaf in (True, False)]
+        frame = {'s': 1.0, 'record': {'off_x': 0.0, 'off_y': 0.0}}
+        seen = []
+        for one in placed:
+            with mock.patch('tools.mapgen.extract.scene', return_value=mock.Mock(placed=[one])):
+                got = O.triangles(mock.Mock(frame=lambda: frame), [box(0, 0, 20, 4)])
+                seen.append(len(got[0][0]))
+        self.assertEqual(seen, [0, 1])
+
     def test_without_models_none_are_asked_for(self):
         with mock.patch.object(O, 'MODELS', False), mock.patch('tools.mapgen.extract.scene', side_effect=AssertionError):
             self.assertIsNone(O.triangles(None, []))

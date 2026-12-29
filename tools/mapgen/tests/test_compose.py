@@ -324,8 +324,9 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(b.read_json('compose', 'compose.json')['unreached'], 3)
         halves = [e for e in root.iter() if e.get('data-unreached') and e.get('id') in ('yard', 'rock')]
         self.assertEqual(len(halves), 2)
-        for e in halves:                                       # a tapered wall is a group: its shapes carry it
-            self.assertEqual({s.get('opacity') for s in e.iter() if s.tag.endswith('path')}, {'0.5'})
+        self.assertIs(halves[0].getparent(), halves[1].getparent())        # one group carries it, so that ends that meet add up to no
+        self.assertEqual(halves[0].getparent().get('opacity'), '0.5')       # dark knot (257)
+        self.assertEqual({s.get('opacity') for e in halves for s in e.iter()}, {None})
         self.assertEqual(by_id(root, 'isle.hut').get('style'), 'stroke-opacity:0.5')
         self.assertIsNone(by_id(root, 'isle.hut').get('opacity'))
         self.assertEqual(by_id(root, 'isle.line').get('opacity'), '0.5')
@@ -1082,7 +1083,7 @@ class ComposeTests(unittest.TestCase):
     def exit_of(self, under='', walls='', ground='built', share=(None,), theme='town'):
         """The map with a way past the exit of PLAIN's street, whose models say `share`; `walls` more walls."""
         draw = PLAIN.replace('<g id="walls">', self.WAY.format(ground, under) + '<g id="walls">').replace('</g>\n</svg>', walls + '</g>\n</svg>')
-        with mock.patch('tools.mapgen.overhead.shares', side_effect=lambda b, w, *a: list(share)[:len(w)]):
+        with mock.patch('tools.mapgen.overhead.shares', side_effect=lambda b, w, *a: [v if v is None or isinstance(v, list) else [v, 0.0] for v in share[:len(w)]]):
             return self.fade_of(draw, theme=theme)[0]
 
     def test_a_wall_that_goes_on_past_a_way_does_not_fade_with_it(self):
@@ -1150,12 +1151,40 @@ class ComposeTests(unittest.TestCase):
                     fh.write(f'<svg xmlns="http://www.w3.org/2000/svg"><path id="way" data-covered="{had}"/></svg>')
                 for el in found[0][1]:
                     el.attrib.pop('data-covered', None)
-                self.assertEqual(compose.covered_exits(b, found, drawing, b.frame(), svg), [had == 'yes'])
+                self.assertEqual(compose.covered_exits(b, found, drawing, b.frame(), svg), [0.0 if had == 'yes' else None])
+            with open(svg, 'w') as fh:
+                fh.write('<svg xmlns="http://www.w3.org/2000/svg"><path id="way" data-covered="yes" data-covered-from="30"/></svg>')
+            for el in found[0][1]:
+                el.attrib.pop('data-covered', None)
+            self.assertEqual(compose.covered_exits(b, found, drawing, b.frame(), svg), [30.0])
         for el in found[0][1]:                    # a bridge over drawn water: its own deck is no roof
             el.attrib.pop('data-covered', None)
-        with mock.patch('tools.mapgen.overhead.shares', side_effect=lambda b, w, *a: [1.0] * len(w)):
-            self.assertEqual(compose.covered_exits(b, found, drawing, b.frame(), None, shapely.box(0, 0, 512, 512)), [False])
-            self.assertEqual(compose.covered_exits(b, found, drawing, b.frame(), None, shapely.box(0, 0, 1, 1)), [True])
+        with mock.patch('tools.mapgen.overhead.shares', side_effect=lambda b, w, *a: [[1.0, 0.0]] * len(w)):
+            self.assertEqual(compose.covered_exits(b, found, drawing, b.frame(), None, shapely.box(0, 0, 512, 512)), [None])
+            self.assertEqual(compose.covered_exits(b, found, drawing, b.frame(), None, shapely.box(0, 0, 1, 1)), [0.0])
+
+    def test_a_way_whose_tunnel_begins_later(self):
+        """E-04 (249): the sides are drawn on as walls up to where the roof begins, and dashed from there; the floor of the way
+        keeps where that is, and says it again without the models."""
+        side = '<path id="side" class="rm-m-wall_built" d="M150,60 L300,60"/>'
+        spans = lambda root, i: [f([c[0] for e in by_id(root, i).iter() if e.get('d') for ring, _ in SR.element_rings(e) for c in ring]) for f in (min, max)]
+        root = self.exit_of('', side, share=[[0.8, 30.0]])
+        way = by_id(root, 'way')
+        self.assertEqual((way.get('data-covered'), way.get('data-covered-from')), ('yes', '30'))
+        self.assertAlmostEqual(spans(root, 'side')[1], 250, delta=2)
+        covered = [e.get('id') for e in vectors.without(root).iter() if re.fullmatch(r'context\.covered\.\d+', e.get('id') or '')]
+        self.assertEqual(len(covered), 2)
+        for i in covered:
+            self.assertAlmostEqual(spans(root, i)[0], 250, delta=2)
+
+    def test_treads_on_a_way_past_an_exit_fade_with_it(self):
+        """245: they were left standing on the paper. Without any there the stairs of the map get no mask."""
+        for x, faded in ((290, True), (120, False)):
+            b = self.repo.bundle(PLAIN.replace('<g id="walls">', self.WAY.format('built', '') + '<g id="walls">'), {0: street(lambda x, y: 0 * x)},
+                                 decor=HEAD + f'<g id="stairs"><path id="tread" class="rm-m-stair" d="M{x},62 L{x},78"/></g></svg>')
+            with mock.patch('tools.mapgen.overhead.shares', return_value=[None]):
+                root = parse(compose.build(b, self.repo.root))
+            self.assertEqual(by_id(root, 'steps.gen.stairs').get('mask'), 'url(#rm-way-fade)' if faded else None)
 
     def test_the_dashed_sides_of_a_way_nobody_can_reach_are_paler(self):
         """F-03 on a way past an exit: the mark on its floor counts for the sides compose draws, that on a wall for the
@@ -1165,7 +1194,7 @@ class ComposeTests(unittest.TestCase):
             root = self.exit_of(under, wall % mark, share=[0.9])
             covered = [e for e in vectors.without(root).iter() if re.fullmatch(r'context\.covered\.\d+', e.get('id') or '')]
             self.assertEqual(len(covered), 2)
-            half = lambda e: e.get('opacity') == '0.5' or {x.get('opacity') for x in vectors.without(e).iter() if x.tag.endswith('path')} == {'0.5'}
+            half = lambda e: any(x.get('opacity') == '0.5' for x in (e, *e.iterancestors())) or {x.get('opacity') for x in vectors.without(e).iter() if x.tag.endswith('path')} == {'0.5'}
             return sum(map(half, covered)), half(by_id(root, 'side'))
         no = ' data-unreached="1"'
         self.assertEqual(faded('', ''), (0, False))
@@ -1399,6 +1428,18 @@ class ComposeTests(unittest.TestCase):
             self.assertAlmostEqual(got.get('rm-m-room_below', 0), dashed, delta=0.6)
             self.assertAlmostEqual(sum(got.values()), 184, delta=0.1)            # nothing is lost
         self.assertEqual(list(got), ['rm-m-room'])
+
+    def test_a_lower_room_is_dashed_under_a_street_above(self):
+        """R-04 (246): under the floor of a level above the lowest it is dashed like under a room."""
+        low = '<path id="low" class="rm-m-room_below" d="M130,70 L130,45 L70,45 L70,80 L130,80 L130,76"/>'
+        draw = PLAIN.replace('<g id="walls">', '<g id="floor-L1"><path class="rm-f-floor_built" d="M60,40 L90,40 L90,90 L60,90 Z"/></g>'
+                             f'<g id="interiors">{low}</g><g id="walls">')
+        over = np.where((grid_xy()[0] >= 60) & (grid_xy()[0] <= 90) & (grid_xy()[1] >= 40) & (grid_xy()[1] <= 90), 10.0, np.nan).astype(np.float32)
+        b = self.repo.bundle(draw, {0: street(lambda x, y: 0 * x), 1: over})
+        root = parse(compose.build(b, self.repo.root))
+        dashed = [ln for e in root.iter() if e.get('class') == 'rm-m-room_below' for ln in SR.lines_of(SR.element_rings(e))]
+        self.assertAlmostEqual(sum(ln.length for ln in dashed), 75, delta=2)
+        self.assertLess(max(ln.bounds[2] for ln in dashed), 91)
 
     def test_a_gold_building_hides_its_room_and_stairs(self):
         """R-06: the room more than half under gold is left out, one beside it or under a paper shape or a fill with no outline
