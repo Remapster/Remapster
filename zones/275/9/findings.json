@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/9",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -338,6 +338,42 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F032",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-9",
+   "box": [
+    892,
+    1125,
+    964,
+    1163
+   ],
+   "ids": [
+    "stair-long-hall-1",
+    "stair-long-hall-2"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "title": "Stair lines on the ramp of the long hall",
+   "text": "Two V-shaped stair lines cross the long hall. In 3D from 928,1190 looking north there are no steps there, only a V-shaped band in the paving at the top of the ramp. The same hall on 275/3 (F-10), 275/5 (H-7) and 275/8 (G-6) has the same band and is drawn as plain floor. A ramp without steps is plain floor (F-08), and one kind of hall has one drawing (Z-01). Right: both lines gone.",
+   "status": "open"
   }
  ]
 }
