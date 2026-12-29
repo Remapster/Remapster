@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "9dfadd6fe98b9e650027fb1ce2c4cb2441762b54",
+      "drawing.svg": "69fd785d8e1d3862635bab1f6a6faad27d1f95ab",
+      "labels.json": "8a44ff251c880efb8589235ddbc1b9729353e55e",
+      "map.svg": "ddb2b24adcce7363ac021e1f50d33aaca1fef7ec"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "E-8/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Most of the tall standing rocks in both plains are not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "J-9/d3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Two cliff faces of Parradamo Tor have no line and read as ways up"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "K-10/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The mounds in K-10 have no arches"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "I-9/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "ledge-66 marks a mound where there is only a long slope"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 3 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}

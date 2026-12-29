@@ -1,0 +1,173 @@
+{
+ "format": "remapster-findings/2",
+ "map": "7/0",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:55Z",
+   "reviewed": {
+    "decor.svg": "9dfadd6fe98b9e650027fb1ce2c4cb2441762b54",
+    "drawing.svg": "69fd785d8e1d3862635bab1f6a6faad27d1f95ab",
+    "labels.json": "8a44ff251c880efb8589235ddbc1b9729353e55e",
+    "map.svg": "ddb2b24adcce7363ac021e1f50d33aaca1fef7ec"
+   },
+   "coverage": {
+    "E-6": "only the north edge of the west plain in the corner; its line follows the data, clean",
+    "F-6": "north tip of the west plain, its tunnel mouth open and dashed as a covered way; the chasm's north end is closed as on the game map; clean",
+    "G-6": "chasm, first bridge and the start of the exit tunnel of z072; mountains stand clear of the ways; both arrows of Boneyard Gully start past the ends of their ways and point at the one name",
+    "D-7": "west edge of the west plain, follows the data, clean",
+    "E-7": "outline follows the floor; arches stand north of the mounds; of the standing rocks only the largest is drawn, the smaller ones are being measured",
+    "D-8": "west edge of the west plain, clean",
+    "E-8": "outline and mound arches fit the heights; the rock at (672,972) is drawn, smaller ones are not",
+    "F-7": "east edge of the west plain and the covered way to the second bridge agree with texture and heights; both mouths open",
+    "G-7": "two bridges, ledge ways and covered ways in their places and levels; exit z072 fades out at its real end; mountains keep clear of the ways",
+    "F-8": "the rock spur into the plain and the higher south-east ground follow the data; mountains stand on the land outside",
+    "G-8": "chasm bend joined as on the game map, plain's north edge right; clean",
+    "H-7": "exit tunnel of z074 drawn to its real end, arrow starts there; mountains clear of the dashed sides",
+    "I-7": "only mountains and the corner of the east plain, as the game map has them",
+    "H-8": "third bridge, chasm bend and the tunnel crossing agree with the data; the drop at ledge-4 has its small red arrow pointing down, head on the lower crossing",
+    "I-8": "north-west shore of the east plain and its tunnel mouth open and in place; no line across",
+    "J-7": "north end of the east plain, outline and mound arches fit; clean",
+    "K-7": "north-east edge follows the data, clean",
+    "J-8": "north side of Parradamo Tor and its cracks; line on the hill's edge, shadow on the low side; its gaps are looked at closer",
+    "K-8": "two large rocks drawn, mounds right; the Tor's leader crosses only the plain's edge and its dot lies on clear floor on the slope",
+    "L-8": "east edge of the east plain, the Tor's leader crosses it once and lies clear; label between two grid lines; clean",
+    "E-9": "south-west edge of the west plain and the leader of Kabhukka's Claws clear; dot on open floor among the mounds",
+    "F-9": "mound arches right; the short ledge at (810,1160) is a real step; no small rocks drawn",
+    "F-10": "south edge of the west plain follows the data; the exit name stands clear below it",
+    "G-9": "east edge of the plain and the tunnels below agree with the heights; wall-13 parts two tunnels about 19 yalm apart, right as drawn; the dead end west of the crossing shows",
+    "H-9": "bridges at (1012,1136) and (1012,1200), ledge ways and mouths agree with the data; the lines across the ledge ways stand at drops of about 20 yalm",
+    "G-10": "way to exit z070 fades out at its real end and the arrow starts there; crossing with its dead end in the west drawn",
+    "H-10": "chasm's south end closed as on the game map; tunnel loop and its mouth into the east plain open; clean",
+    "I-9": "west shore of the east plain and long slope, evenly toned; two rocks and the mounds in d2-d4 looked at for the finding on standing rocks",
+    "J-9": "south half of Parradamo Tor; the cliff line leaves out a rock face in the south, see the finding",
+    "I-10": "south-west edge of the east plain follows the data; clean",
+    "J-10": "south edge right; short ledges at (1231,1220) and (1222,1259) stand at real rocks",
+    "K-9": "east side of the Tor, mounds with arches down to about y 1200; the ledge at (1426,1158) is a rock face; clean but for the undrawn rocks",
+    "L-9": "east edge follows the data, clean",
+    "K-10": "outline right, but no mound has its arch here though ridges of 8 to 10 yalm run through it",
+    "L-10": "south-east corner of the plain, clean"
+   },
+   "summary": "The ways are right: both plains, the chasm with its five bridges and ledge ways, the covered ways and all three exits agree with the data, and names, leaders and arrows are clear. What is missing lies inside the plains: most of the tall standing rocks, two faces in the cliff line of Parradamo Tor, and the mound arches in K-10."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "E-8/c2",
+   "box": [
+    644,
+    1002,
+    652,
+    1010
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Most of the tall standing rocks in both plains are not drawn",
+   "text": "Only the four largest rocks have an outline (wall-tb0ff1, wall-t1fe95, wall-tc746c, wall-t0fa01). The texture and height maps show many more white holes in the floor: the same tall rocks, cut off 3 yalm over the ground. In 3D the one at (648,1006), seen from (655,1006) facing west, is a boulder well over a player's height that people walk round. They are over the 9 square yalms of W-08, so they are walls, and W-01 has the thinner closed outline for a small rock. About 30 square yalms each, roughly 6 by 7 px, centres in the west plain: (622,936), (680,942), (626,968), (648,1006), (596,933), (716,1019), (692,1029), (731,1045), (722,1096), (690,1112), (744,1134). In the east plain: (1224,1006), (1208,1106), (1192,1134), (1224,1138), (1189,1164), (1286,1029), (1381,1036), (1422,1016), (1452,997), (1467,1077), (1384,1134), (1416,1138), (1448,1134), (1390,1192), (1464,1202), (1352,1230), (1416,1234), (1448,1230), (1368,1266). Right looks like this: each has one small closed natural outline at its place, with the floor left out inside and no pit or hole mark. The holes of about 4 by 4 px (17 to 20 square yalms) are the same kind of rock; draw those that stay readable at that size. Also in: E-7, F-7, F-8, E-9, F-9, I-8, I-9, J-8, J-9, K-8, K-9, K-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "J-9/d3",
+   "box": [
+    1304,
+    1164,
+    1332,
+    1180
+   ],
+   "ids": [
+    "ledge-te2216",
+    "ledge-t04201"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two cliff faces of Parradamo Tor have no line and read as ways up",
+   "text": "The gaps in the hill's line are to be the slopes people can climb, but two of them are partly cliff. South: between the end of ledge-t981a5 at (1307,1161) and the start of ledge-te2216 at (1330,1167) the ground falls from about 0 to -16 yalm between y 1172 and 1177, from x 1307 to 1320, and the walkable floor is broken there. North-east: at (1337,1034) to (1348,1039), west of the start of ledge-t04201, stands a rock face from about -5 to 4 yalm; the texture has a white hole there. In 3D, from (1316,1200) facing north and from (1342,1015) facing south, both are steep rock. Right looks like this: ledge-te2216 goes on west along the drop to about (1307,1172), and ledge-t04201 goes on along the face to about (1337,1038). Leave open only what the walkable floor shows as open: the strip at x 1338 to 1341, y 1040 to 1046, and what is left beside the south face. Also in: J-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "K-10/b2",
+   "box": [
+    1344,
+    1200,
+    1472,
+    1292
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The mounds in K-10 have no arches",
+   "text": "Everywhere else in the two plains the mounds have their thin arch on the north side (H-03), but K-10 is empty floor. The heights show the same mounds there, 8 to 10 yalm over the ground at -20: a ridge from west to east at x 1394 to 1418, y 1258 to 1271, with its top at about -10, and ridges from north to south near x 1358, 1424 and 1456, which dip and rise again between y 1205 and 1290. The game map prints its arcs all over this part too. Right looks like this: an arch north of the west-east ridge, at about y 1257, and one at each place where a north-south ridge rises again, in the way of ledge-69 and ledge-71 beside it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "I-9/d4",
+   "box": [
+    1174,
+    1202,
+    1196,
+    1214
+   ],
+   "ids": [
+    "ledge-66"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-66 marks a mound where there is only a long slope",
+   "text": "At (1184,1206) the ground falls evenly from about -4 yalm at x 1150 to -20 at x 1215, with no hillock in it. H-03 has no arch on long slopes. Right looks like this: ledge-66 is gone and the slope stays plain.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
