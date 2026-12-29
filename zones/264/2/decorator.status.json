@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "14f1202bf537e0ced66ff39ab6b5bfa633cad017",
+    "edges.geojson": "605eba3e7a21740787ae9b4a3a85e5333c39f501",
+    "features.geojson": "f2b946dee44a6c32fe0b768ee76ee6c35c7c9c1e",
+    "frame.json": "2991f131c53e4fbfcc46963e82979ace38493e60",
+    "trim.json": "47c1be453c89711c77ddb7823f74584e62978338",
+    "walkable.geojson": "c3a8d4d0172f1fe5cd3052e0525ce2950ec95fbd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "great-trees-from-above",
-   "text": "The two great trees and the hollow tree are drawn as their trunks seen from above, not as tree stencils. The stencil is 44 px wide and the path beside each tree about 14 to 20 px, so its crown hid the way; this was tried in the preview.",
+   "text": "The two great trees are drawn from above, as a rounded brown outline with a dot (F001), and the hollow tree as its trunk from above, not as tree stencils. The stencil is 44 px wide and the path beside each tree about 14 to 20 px, so its crown hid the way; this was tried in the preview.",
    "applies_to": {
     "box": [
      820,
@@ -39,7 +57,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
    "id": "wood-from-game-map",
@@ -78,12 +96,12 @@
    "at": "2026-12-28"
   },
   {
-   "id": "trunks-share-the-wall",
-   "text": "decor-check lists the three trunks as lying on a wall. Their edges use the wall's own points on purpose: there the foot of the tree is the wall, so the two lines are one.",
+   "id": "hollow-tree-shares-the-wall",
+   "text": "decor-check lists the hollow tree as lying on a wall. Its inner edge uses the wall's own points on purpose: there the trunk is the wall, so the two lines are one.",
    "applies_to": {
     "box": [
-     820,
-     980,
+     945,
+     1155,
      996,
      1200
     ]
@@ -93,7 +111,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   }
  ],
  "pending": [
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "0652a158a1a9e72ec77fffda4a8d353a1f3286ff",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "14f1202bf537e0ced66ff39ab6b5bfa633cad017",
+    "edges.geojson": "605eba3e7a21740787ae9b4a3a85e5333c39f501",
+    "features.geojson": "f2b946dee44a6c32fe0b768ee76ee6c35c7c9c1e",
+    "frame.json": "2991f131c53e4fbfcc46963e82979ace38493e60",
+    "trim.json": "47c1be453c89711c77ddb7823f74584e62978338",
+    "walkable.geojson": "c3a8d4d0172f1fe5cd3052e0525ce2950ec95fbd"
+   },
+   "outputs": {
+    "decor.svg": "64eff815098e269f08dafa93e22948de8d510e9d",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
