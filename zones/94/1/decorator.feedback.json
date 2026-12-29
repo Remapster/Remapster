@@ -1,0 +1,48 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "pond-green-water",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "All water on this map gets the greener colour of ponds: class rm-f-pond in place of rm-f-water on water.west-lake, water.north-east-lake and water.blacktea-river. Shapes and edges stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Spalose, 2026-12-25: \"Windurst zones: other than the Port, use the greener pond color for water\". Akaden, 2026-12-29: this also holds for Windurst Waters [S]. That word goes before S-03. Today all three are rm-f-water, which is close to the colour of the land."
+  },
+  {
+   "id": "river-name-on-water",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "J-10 to J-11, Blacktea River (water.blacktea-river): move the name from px (1403, 1768) onto the river, on one line and turned along it. Anchor px (1281, 1355), offset [0, 0], align center, valign middle, rotate 94, no line break. There it lies in the middle of the water, about 16 px from each bank, and reads downwards. Its type and wording stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: a name of water lies on that water (N-06), and now it stands on bare paper about 150 px south of the river's end (finding F008). The place given in the list of water names is only a suggestion, made for a river that runs on farther south. On 238/1 Spalose asked for the same name to lie on the river itself, turned along it.",
+   "applies_to": {
+    "box": [
+     310.0,
+     316.25,
+     375.0,
+     455.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "culinarians-joined-to-deck",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "E-9, the Culinarians' Guild: join both gold houses to the deck south-east of them with a short walkway each, about 14 px wide, as the game map does. One goes from the foot of the east house at about px (643, 1104) to the deck's edge at about (652, 1118); the other from the foot of the west house at about (580, 1128) to the deck's corner at about (594, 1149). Draw both like the walkway between the two houses (culinarians-link): paper colour, line rm-s-building, open where they meet the house and the deck. Houses and deck stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29: that the two houses stand alone in the water is a problem. The game map has both walkways; the data has no floor on them, so they are drawn, but not as a way for players.",
+   "applies_to": {
+    "box": [
+     133.75,
+     258.75,
+     167.5,
+     291.25
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
