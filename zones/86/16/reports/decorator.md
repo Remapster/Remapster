@@ -1,17 +1,18 @@
-# Everbloom Hollow, map 86/16: decorator, round r1
+# Everbloom Hollow, map 86/16: decorator, round r2
 
 No remarks.
 
-- F002, fixed: the pillar in the south lake has an uneven rock outline and the paper colour inside, at the same place and size.
-- The floorplan now has two short side caves at the dips. They need no water and touch nothing of the decor.
+- F003, fixed: six step lines across the slope down to the south hall, along the rock bands in the texture.
+- F006, fixed: the pillar in the south lake is taken out. This goes before F002, which was about its shape.
+- The floorplan changed at the dips and round the south lake. The water still fits its walls and needed no change.
 
 The whole decor:
 
 - Water: the two underground lakes, in the pond colour, from the shore line to the rock wall.
-- Decoration: the large rock pillar in the south lake.
+- Stairs: the six lines on the slope to the hall.
 - Labels: none. The game map prints only the title, and there are no exits.
-- Stairs and other landmarks: none. The game map shows no landmarks, and the way down to the hall is a slope.
-- Left out: water at the three sandy dips, the two small pillars, and the plants on the cave floor, which the game map does not show.
+- Left out: water at the three sandy dips, the three pillars in the south lake, and the plants on the cave floor.
 
 Unsure:
-- Pond green or lake colour for the two lakes. The game map is green there; the brief calls them lakes.
+- Whether the steps look like those of the zone's other maps, which cannot be seen from this folder.
+- Pond green or lake colour for the two lakes. The game map is green there; the brief calls them lakes. All maps of the zone should have the same.
