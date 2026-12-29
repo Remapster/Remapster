@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "271",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -33,6 +33,33 @@
     "271/7": 2,
     "271/9": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T05:29Z",
+   "reviewed": {
+    "271/1": "7ae32f7764617a8aabd3fecc99a56c1fc4c6d4c6",
+    "271/10": "8cbcf7b6b14d1ef084e50af589c93e9010a98b69",
+    "271/11": "6273bf1451d09e111fe1e98e15f6d9406ccbd873",
+    "271/12": "f9d3b67bbcb85614ccb9cae4dca5553d31caf135",
+    "271/13": "471d704361c6eb4e170081fac20fc973c729a3c4",
+    "271/14": "3ed1f65edbb89630f4f38372d4b66b7f8ac85678",
+    "271/15": "43b5f5d2f50b48a364db25db10f7046f9d609aa8",
+    "271/16": "00bfa427c30ae8b3ec66904ee70d9e998145f6df",
+    "271/17": "7bc12441369da867ead898068842f7d8f1b65d5a",
+    "271/18": "d7a6e89bedceaea8be7fe3c1b3876d5e4fed0158",
+    "271/2": "75b96dbd70d6100fa265345cdb92c7ebcf1cdb51",
+    "271/3": "129e73d407dcdbe3b22f96f361db8201af0e8311",
+    "271/4": "b930e8022eb89f1e2e7f118e1bd8a306b576ce0e",
+    "271/5": "246f194ab8b55143fe923e981af01c000fdda9d0",
+    "271/6": "04cc0fb6329d3e512553a807ec5dd34037a576db",
+    "271/7": "88aa87cd087d15ab37062f070b6e29c2174e0287",
+    "271/8": "0567b48d4b0b31322ff70734fa4d7e2d36146e50",
+    "271/9": "f44e50d22552cecee02eb6d45187b6ccf85cbc76"
+   },
+   "summary": "Both changes on maps 7 and 9 are right, and their passages to the other maps are as they were. The 18 maps fit together. One blemish is left: the red arrows on map 12 are smaller than the one on map 7, at the same kind of drop.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -52,7 +79,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The drop at ledge-1 has no red arrow, the same drops on map 12 have one",
@@ -64,6 +91,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "drop.ledge-1 crosses ledge-1 from the upper floor in the east to the lower floor in the west, clear of both walls. The line now reads as a drop, as on map 12. The full size follows L-06; my text pointed to the small size of map 12, which was wrong, and map 12 has its own finding now."
     }
    ]
   },
@@ -83,7 +117,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A low lip has a line here, the same lip on maps 13 and 17 has none",
@@ -92,6 +126,45 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The free line is gone, the cave wall west of it is as it was, and the lip looks as on maps 13 and 17."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "271/12",
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    840,
+    1005,
+    980,
+    1130
+   ],
+   "ids": [
+    "drop.west-pocket",
+    "drop.south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The two red arrows are the small size, the one on map 7 has the full size",
+   "text": "drop.west-pocket and drop.south are 72.8 x 26 px, drop.ledge-1 on map 7 is 112 x 40 px, at the same 10 yalm drop in a way of about the same width. The small arrow is only for a way narrower than its head (L-06). The full head is about 21 px wide and both ways here are over 30 px, so the full size is right, as on map 7 (Z-01). Keep the anchors at 892,1024 and 957,1087 and the turns. If the head of a full one comes too close to the end of the west pocket or to the bend in the south, keep that one small and say so. Also in: G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
