@@ -1,0 +1,74 @@
+{
+ "format": "remapster-findings/2",
+ "map": "74/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:11Z",
+   "reviewed": {
+    "decor.svg": "88531f60960d6cbb59c7c35001d29692f52967ce",
+    "drawing.svg": "ddfd6132d7dbe6912bceeb2817bde81407a361d0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c2fb27115db159b9732f173ac33e7fde07962e1f"
+   },
+   "coverage": {
+    "G-6": "west half of the north corridor: its end is a closed wall as on the game map, corner joined",
+    "H-6": "east half of the same corridor end, closed and joined; low floor a shade darker",
+    "F-7": "north-west hall, two doorways at true width, stairs to the east and south; walls join",
+    "G-7": "hall, stairs, L-shaped way to the teleporter hall and three door frames of the north corridor, all open; the drops listed at the corridor columns are their round feet, no line needed",
+    "F-8": "hall with its centre column, stairs to the east; dummy door of the teleporter hall is closed wall as handed on",
+    "G-8": "hall at (896, 1024) open on all four true doorways, dummy door shut, walls join",
+    "H-7": "hall with centre column (one of four drawn, see the finding), door frames of the north corridor open, walls join; the 1.4 yalm drops listed here are the round feet of corridor columns, which need no line",
+    "I-7": "north-east hall with two true doorways, stairs west and south, closed elsewhere",
+    "H-8": "hall at (1024, 1024) open north and south only, as on the game map; corridor corner joined",
+    "I-8": "L-shaped way joins teleporter hall and east hall, both doorways open",
+    "F-9": "south-west hall, L-shaped way to the teleporter hall and stairs south, all doorways open",
+    "G-9": "hall at (896, 1152) open on three sides as on the game map, west side closed, walls join",
+    "F-10": "corner hall with stairs north and east, walls join",
+    "G-10": "hall with centre column, doorways north and west open, walls join",
+    "H-9": "hall at (1024, 1152) open north, west and east, south closed as on the game map; walls join",
+    "I-9": "east hall with centre column, stairs west and south, dummy door drawn as wall",
+    "H-10": "L-shaped way to the teleporter hall open at both ends, stairs east, walls join",
+    "I-10": "corner hall with stairs north and west, walls join, nothing in the way"
+   },
+   "summary": "The map has the layout of the game map: every hall, corridor and turn is there, all five doors are open, and the walls join. Stairs and teleporters add what the game map leaves out. Only a small inconsistency in the hall columns is left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/c2",
+   "box": [
+    1019,
+    891,
+    1029,
+    901
+   ],
+   "ids": [
+    "wall-ta46e2",
+    "wall-td0bf3",
+    "wall-t404e4",
+    "wall-t2ac73"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Centre columns are drawn in four halls and left out in eight like them",
+   "text": "The small rings wall-ta46e2 (1024, 896), wall-td0bf3 (768, 1024), wall-t404e4 (1152, 1152) and wall-t2ac73 (896, 1280) are columns. In 3D the halls at (896, 896), (1024, 1024) and (1024, 1152) have a column up to the ceiling in the same place, on a wider round base with more posts round it, and they have no ring; the decorator's handoff column-bases names eight such halls. So a player reads the four rings as something special, or as a small hole. The game map draws no column in any hall. Right: take out these four outlines and leave plain floor there, so that all twelve halls look alike. They are only just over the 9 square yalms of W-08, and nobody loses a way by it. Also in: F-8, I-9, G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
