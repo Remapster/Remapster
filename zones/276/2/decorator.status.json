@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "eae0b16c8b84299637748f9054536382207e279c",
+    "edges.geojson": "7b852fc05a42284e1eed6e54242d8b2f58e222bc",
+    "features.geojson": "6f95982262d3fa44d7654479f9e703f48b3706e2",
+    "frame.json": "b3303a675753c1781963dd56b371a458ce578f3e",
+    "trim.json": "87871f235c008108b135c8b8574c42cf25355c08",
+    "walkable.geojson": "0f7fe5f0a99af718e4f7cee9c39fd6f52e848c26"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shaft-outline",
+   "text": "The thin square is the great central shaft, as the game map draws it. It is only an outline, no floor. Its east side is open where the corridor to map 276/0 runs through.",
+   "applies_to": {
+    "box": [
+     1010,
+     988,
+     1162,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The sloping corridors are ramps: the height changes evenly and the texture has tiles and diamonds, no treads. So the map has no stair lines, though the brief calls the passage at (1156, 1056) stairs; that point is on the sill beside the corridor.",
+   "applies_to": {
+    "box": [
+     420,
+     456,
+     1692,
+     1672
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "The game map prints no name but the title, and the brief lists no exits, so labels.json is empty on purpose.",
+   "applies_to": {
+    "box": [
+     420,
+     456,
+     1692,
+     1672
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "red-plates-plain",
+   "text": "The dark red diamonds in the six small end chambers are level plates of unknown use, and the game map does not draw them. They are left as plain floor.",
+   "applies_to": {
+    "box": [
+     480,
+     584,
+     1688,
+     1544
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "eae0b16c8b84299637748f9054536382207e279c",
+    "edges.geojson": "7b852fc05a42284e1eed6e54242d8b2f58e222bc",
+    "features.geojson": "6f95982262d3fa44d7654479f9e703f48b3706e2",
+    "frame.json": "b3303a675753c1781963dd56b371a458ce578f3e",
+    "trim.json": "87871f235c008108b135c8b8574c42cf25355c08",
+    "walkable.geojson": "0f7fe5f0a99af718e4f7cee9c39fd6f52e848c26"
+   },
+   "outputs": {
+    "decor.svg": "cdd7f7cd8c434e76850b3ab04b55909e276c6f82",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
