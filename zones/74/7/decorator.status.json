@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dec47d59faf59ccf3bcbf03d2c7a8f1ea8f7f82b",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -81,7 +99,7 @@
   },
   {
    "id": "teleporter-platforms",
-   "text": "The five double circles are the round teleporter platforms of the texture map. The game map does not draw them. They are drawn without a fill, as people walk on them.",
+   "text": "The five squares with a circle are the teleporter platforms of the texture map, drawn as on 74/5 (F001): three have four posts, two have none. The game map does not draw them.",
    "applies_to": {
     "box": [
      950,
@@ -113,6 +131,23 @@
    },
    "outputs": {
     "decor.svg": "8825230830ac15ecc1d3227e4b3e6592faf4a0f8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dec47d59faf59ccf3bcbf03d2c7a8f1ea8f7f82b",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   },
+   "outputs": {
+    "decor.svg": "ef001f2bfaedfdd61eb740a0bfb2209a026fa6c5",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
