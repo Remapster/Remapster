@@ -1,0 +1,808 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "gardens",
+   "why": "the gardens as people see them: the upper terraces, walkways and bridges, and the courts in the open between them",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      150,
+      140,
+      360,
+      360
+     ],
+     "h": [
+      -4,
+      0
+     ],
+     "why": "invisible sheets at -3 yalm under the four side groups of islands: no texture, nothing is drawn there, the sky shows"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      136,
+      130,
+      381,
+      326
+     ],
+     "h": [
+      53,
+      54.2
+     ],
+     "why": "invisible sheets at 53.6 yalm under the four outer islands, whose floor is at 68 to 70"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      249,
+      132,
+      263,
+      161
+     ],
+     "h": [
+      14,
+      15.5
+     ],
+     "why": "invisible sheet at 14.9 yalm under a teleport tower's landing"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      145,
+      207,
+      174,
+      226
+     ],
+     "h": [
+      14,
+      15.5
+     ],
+     "why": "invisible sheet at 14.9 yalm under a teleport tower's landing"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      338,
+      207,
+      367,
+      226
+     ],
+     "h": [
+      14,
+      15.5
+     ],
+     "why": "invisible sheet at 14.9 yalm under a teleport tower's landing"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185,
+      316,
+      208,
+      344
+     ],
+     "h": [
+      14,
+      15.5
+     ],
+     "why": "invisible sheet at 14.9 yalm under a teleport tower's landing"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      304,
+      316,
+      327,
+      344
+     ],
+     "h": [
+      14,
+      15.5
+     ],
+     "why": "invisible sheet at 14.9 yalm under a teleport tower's landing"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246,
+      359,
+      265,
+      378
+     ],
+     "h": [
+      44,
+      46.2
+     ],
+     "why": "invisible sheet at 44.5 to 45.8 yalm under the landing of the Hall of the Gods"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215,
+      267,
+      297,
+      303
+     ],
+     "h": [
+      27,
+      29.5
+     ],
+     "why": "invisible sheet at 28 yalm under the island before the shrine and its bridge: nothing is drawn there, the sky shows"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_*"
+     ],
+     "why": "trees, bushes, ivy and grass (all meshes named _tu_, _dd_, _da_, _tw_ and so on): they hide the lawns and courts"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "lnd_a",
+      "lnd_b"
+     ],
+     "why": "small islands of rock floating in the sky: no floor, and the game map draws none"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "gates, posts, the shrine's porch and the towers over their landings"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "isid_unt*",
+      "twr_sid_*",
+      "osid_cen_pb_m",
+      "pip_*",
+      "m_bri_wl_00",
+      "m_bri_wl_01",
+      "bri_wl_00_h",
+      "bri_wl_01_m"
+     ],
+     "why": "the ring round the shrine, its spokes, the two pipes and the side walls of the great bridge: the game map draws them, and no floor lies under them"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      205.3,
+      179.3,
+      215.7,
+      189.6
+     ],
+     "h": [
+      7.5,
+      9.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      296.2,
+      179.3,
+      306.7,
+      189.7
+     ],
+     "h": [
+      7.5,
+      9.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      179.6,
+      266.2,
+      185.4,
+      277.6
+     ],
+     "h": [
+      7.5,
+      9.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      304.6,
+      171.0,
+      314.1,
+      179.2
+     ],
+     "h": [
+      1.4,
+      9.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      326.6,
+      266.2,
+      332.4,
+      277.6
+     ],
+     "h": [
+      7.5,
+      9.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      167.4,
+      270.6,
+      173.2,
+      281.9
+     ],
+     "h": [
+      3.1,
+      9.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      339.1,
+      271.1,
+      344.5,
+      280.9
+     ],
+     "h": [
+      2.8,
+      9.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      319.7,
+      192.9,
+      326.4,
+      199.1
+     ],
+     "h": [
+      20.5,
+      32.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      224.9,
+      164.3,
+      230.1,
+      171.4
+     ],
+     "h": [
+      20.5,
+      32.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      281.9,
+      164.3,
+      287.1,
+      171.4
+     ],
+     "h": [
+      20.5,
+      34.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      167.3,
+      248.4,
+      174.2,
+      253.2
+     ],
+     "h": [
+      23.3,
+      34.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      323.1,
+      292.3,
+      329.9,
+      298.3
+     ],
+     "h": [
+      23.3,
+      34.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      337.7,
+      248.3,
+      344.7,
+      253.2
+     ],
+     "h": [
+      23.3,
+      34.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      182.1,
+      292.3,
+      188.9,
+      298.3
+     ],
+     "h": [
+      23.4,
+      34.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      186.8,
+      193.8,
+      192.3,
+      199.1
+     ],
+     "h": [
+      23.3,
+      32.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      233.0,
+      275.0,
+      238.7,
+      282.0
+     ],
+     "h": [
+      31.5,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      228.2,
+      284.5,
+      233.3,
+      288.9
+     ],
+     "h": [
+      31.5,
+      33.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      278.7,
+      284.6,
+      283.8,
+      288.9
+     ],
+     "h": [
+      31.5,
+      33.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      316.1,
+      291.7,
+      320.5,
+      297.7
+     ],
+     "h": [
+      23.3,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      194.9,
+      194.2,
+      199.1,
+      200.3
+     ],
+     "h": [
+      23.5,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      223.4,
+      173.7,
+      228.6,
+      178.7
+     ],
+     "h": [
+      23.3,
+      29.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      312.9,
+      194.2,
+      317.1,
+      200.3
+     ],
+     "h": [
+      23.5,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      191.5,
+      291.7,
+      195.9,
+      297.7
+     ],
+     "h": [
+      23.3,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      283.4,
+      173.7,
+      288.6,
+      178.7
+     ],
+     "h": [
+      23.3,
+      34.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      175.4,
+      245.1,
+      181.2,
+      248.7
+     ],
+     "h": [
+      23.4,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      330.8,
+      245.1,
+      336.6,
+      248.7
+     ],
+     "h": [
+      23.4,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      274.0,
+      276.3,
+      279.0,
+      282.0
+     ],
+     "h": [
+      31.5,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      189.1,
+      201.5,
+      193.6,
+      205.4
+     ],
+     "h": [
+      23.3,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      321.1,
+      286.3,
+      325.6,
+      290.0
+     ],
+     "h": [
+      23.3,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      232.1,
+      170.5,
+      235.1,
+      175.1
+     ],
+     "h": [
+      23.3,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      186.4,
+      286.3,
+      190.8,
+      290.0
+     ],
+     "h": [
+      23.3,
+      34.3
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      318.4,
+      201.7,
+      322.9,
+      205.4
+     ],
+     "h": [
+      23.3,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      331.8,
+      254.1,
+      336.3,
+      256.4
+     ],
+     "h": [
+      23.3,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      175.7,
+      254.1,
+      180.2,
+      256.4
+     ],
+     "h": [
+      23.3,
+      34.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      276.9,
+      170.5,
+      279.7,
+      175.1
+     ],
+     "h": [
+      23.3,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      225.4,
+      333.0,
+      228.6,
+      336.0
+     ],
+     "h": [
+      23.4,
+      26.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      229.6,
+      317.1,
+      235.0,
+      321.2
+     ],
+     "h": [
+      23.3,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      283.4,
+      333.0,
+      286.6,
+      336.0
+     ],
+     "h": [
+      23.3,
+      26.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      229.5,
+      334.4,
+      232.6,
+      337.1
+     ],
+     "h": [
+      23.5,
+      26.4
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      277.0,
+      317.1,
+      282.4,
+      321.2
+     ],
+     "h": [
+      23.3,
+      35.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      287.4,
+      331.6,
+      290.5,
+      334.5
+     ],
+     "h": [
+      23.5,
+      27.0
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      221.5,
+      331.6,
+      224.6,
+      334.5
+     ],
+     "h": [
+      23.5,
+      27.0
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      236.7,
+      331.9,
+      239.0,
+      335.4
+     ],
+     "h": [
+      23.5,
+      30.2
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      273.0,
+      331.9,
+      275.3,
+      335.4
+     ],
+     "h": [
+      23.5,
+      24.8
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      279.4,
+      334.4,
+      282.5,
+      337.1
+     ],
+     "h": [
+      23.5,
+      26.4
+     ]
+    }
+   ]
+  },
+  {
+   "name": "undercourts",
+   "why": "the lower courts of the islands, where the terraces, footbridges and walkways of the gardens trim lie over them",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      1.5,
+      9.5
+     ]
+    },
+    {
+     "source": "main",
+     "h": [
+      20.5,
+      35.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_*"
+     ],
+     "why": "trees, bushes, ivy and grass (all meshes named _tu_, _dd_, _da_, _tw_ and so on): they hide the lawns and courts"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "lnd_a",
+      "lnd_b"
+     ],
+     "why": "small islands of rock floating in the sky: no floor, and the game map draws none"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the terraces, footbridges and walkways over the lower courts"
+    }
+   ]
+  }
+ ]
+}

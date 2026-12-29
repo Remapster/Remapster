@@ -1,0 +1,72 @@
+{
+ "format": "remapster-findings/2",
+ "map": "289/0",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:25Z",
+   "reviewed": {
+    "decor.svg": "5feccd507340fe35f028f38fdbddcac0337fbfa2",
+    "drawing.svg": "2a20a1aa66f680aab465bed86a9e9b64d101d32f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "795a02502c613a376180e5dae81e913b6c27f4c5"
+   },
+   "coverage": {
+    "S1": "the walkway to the north tower now ends at a solid wall against the tower's foot; floor-308 is gone, the landing's floor and the tower's shape are whole",
+    "S2": "the stub to the spoke is shut by wall-206; the pale spoke behind it is as in the original and on this zone's game map; the two alcoves under the terraces are shut by wall-667 and wall-691; brk_01/02 was rubble by the broad stairs, never drawn, and the floor under it runs on in height and texture",
+    "S3": "mirror of S2: wall-139 shuts the stub to the spoke, wall-595 and wall-619 shut the alcoves, walls and stairs otherwise as in the original",
+    "S4": "wall-319 shuts the landing at the foot of the north-west tower, floor-320 is gone, nothing left behind it",
+    "S5": "wall-766 shuts the alcove under the terrace; the terrace floor and its walls run on whole",
+    "S6": "the shrine door is shut by wall-344 at y 1081 and the two covered ways by the forecourt stairs end at wall-350 and wall-364; nothing pale or dashed is left behind them, and the dome is whole",
+    "S7": "wall-523 shuts the alcove under the east terrace; terrace, plinth and walls whole",
+    "S8": "wall-310 shuts the landing at the foot of the north-east tower, floor-311 is gone, nothing behind it",
+    "S9": "wall-286 closes the stub to the spoke along its whole width (seen at zoom 8), the pale spoke behind it stays as in the original; wall-742 shuts the alcove",
+    "S10": "mirror of S9: wall-68 closes the stub at zoom 8, wall-547 shuts the alcove",
+    "S11": "wall-316 shuts the landing at the foot of the south-west tower, floor-317 is gone, nothing behind it",
+    "S12": "the two covered ways under the south terraces are closed: wall-421 and wall-397 run on unbroken where the openings were, nothing dashed left behind",
+    "S13": "wall-322 shuts the short way from the landing to the Hall of the Gods at y 1500; the hall keeps its shape and has no name",
+    "S14": "wall-313 shuts the landing at the foot of the south-east tower, floor-314 is gone, nothing behind it",
+    "whole": "same ways, walls and landmarks as the original and as this zone's game map; no exits, so no arrows or names; the height tone is nearly gone, see the finding. Lint's loose ends and the drops without a line are at walls that changes.md lists as unchanged from the approved original; the islands in reach are joined by portals only, and the spokes and ring stand on the game map"
+   },
+   "summary": "All 23 ways of the original whose exits are gone here end at a wall, with no floor, arrow or name left behind them, and nothing else in the drawing differs from the original. The one fault is in the shading: the floor's tone hardly shows its height any more, so low courts look like the terraces above them and the four high outer islands look sunken."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "F-5/a3",
+   "box": [
+    662,
+    597,
+    758,
+    731
+   ],
+   "ids": [
+    "floor-300",
+    "floor-303",
+    "floor-297",
+    "floor-294",
+    "tone.light"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The floor's tone no longer shows its height",
+   "text": "H-01 asks for lighter high floor and darker low floor. Here nearly all laid floor has one colour: the lower courts at about 24 yalm (915,698; 778,798; 1286,1170) and the middle court at about 2 yalm (1382,1105) are #dbd5c6, exactly like the terraces at 40 yalm (752,775). In the original those courts are clearly darker than the terraces. The outer islands, the highest floor at 68 to 70 yalm, have the bare natural floor colour #c3b8a3 with no lightening, darker than the land round them (#ccc3af), so they read as sunken. In the original the north-west and west ones are lightened to about #f0d9a9. The three heights are not the cause: `mg tone` gives nearly the same for both maps (main floor 41.09 here, 39.37 there, a step of 5.45 yalm), which puts these islands five steps above the main floor and the courts three or more below it. But in map.svg the mask rm-tone-light is 0 on the north-west, west and east islands. Right looks like this: the courts visibly darker than the terraces, and all four outer islands lighter than the main floor, in this zone's own colours. Also in: E-9, I-5, J-5, L-8, G-5, F-6, J-9, K-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
