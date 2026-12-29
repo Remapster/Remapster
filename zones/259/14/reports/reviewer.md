@@ -11,3 +11,10 @@ Unsure:
 - The channel is drawn as water because the game map tints it green. The data has no water there; the decorator says the 3D view shows a bare bed about 11 yalm below the decks. I did not open the 3D view myself. I agree with the water colour, as the game map decides what is shown (M-03), but S-01 asks for water in the data too. An editor may prefer a pit (W-12).
 - The south hall lies 4.8 yalm below the decks and has the same tone. One step of tone is 15 yalm here, so this is how compose works. The four ramps therefore do not show as ramps.
 - The gate bars are open in the middle, where the game map draws them right across. That follows E-01.
+
+# Review after the zone review, 259/14
+
+F001 is fixed: the six gate bars are drawn as it asks, at all three gates. No new findings; 9 cells looked at.
+decor-check still lists the bars, as each shares its long edge with the channel's end wall. That is meant.
+
+Unsure: this folder holds only map 14, so the bars were held against the description in F001, not against the drawings of the other maps. The points under "Unsure" above still stand.
