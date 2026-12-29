@@ -1,0 +1,201 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (marsh 0.997; all floor 0.997); marked not floor, in none of these shares: 241.2 m.u.² of reached floor: marsh.ops[1] 241.2 (the same hill, up to 12.5 yalms: a hilltop outside the bank round Hexmarsh, a piece of its own in the floor data, its foot about 3 yalms under the bank. The data's reach flag counts it as reached, as it does the bank tops); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "df8c975e41f45e5de1fd4d0253f62bcb78ecc9d9",
+    "frame.json": "535f471f1ff80f44a3d28f58aeb8ec0468383b41",
+    "walkable.geojson": "25c59ec31de44bf790d4d360baed4f542ab54535"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trim-ids-changed",
+   "text": "The trim came from the original (109/0), where the backdrop hill southeast of Hexmarsh is 0:471 and 0:472. In this zone those ids are two ground tiles with walkable floor, at H-5 and I-11 (box 264,152 to 272,160 and 272,336 to 280,344). The hill here is 0:512 and 0:513. The trim now names those, so the two tiles show again.",
+   "applies_to": {
+    "box": [
+     304,
+     350,
+     341,
+     372
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-left-out",
+   "text": "The backdrop hill southeast of Hexmarsh is dropped and is no floor: the game map does not draw it. walkable.geojson and the floor picture still hold it as a slanted strip of its own. Draw no floor and no wall for it.",
+   "applies_to": {
+    "box": [
+     308,
+     350,
+     341,
+     372
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "p2-is-no-bridge",
+   "text": "Piece P2 of the brief, the only floor of level 1, is not a bridge. It is the corner of a bank tile (0:8091) lying over the foot of the dropped hill. It needs no bar on floor-L1 and no line on walls-hidden.",
+   "applies_to": {
+    "box": [
+     308,
+     363,
+     312,
+     368
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-dropped",
+   "text": "Three kinds of broad-crowned tree and bush (_or_w42_h, _or_w43_h, _or_w48_h) are dropped on the whole map, because their crowns hid 3 % of the floor. The game map draws no trees. Other plants still show as dark dots, most on the banks and some past the terrain edge: they are no walls. The pictures therefore do not show where all trees stand.",
+   "applies_to": {
+    "box": [
+     120,
+     115,
+     395,
+     395
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates-stay",
+   "text": "Four gates stay in the picture, each a wall across the way with an opening at its door: a stone one at K-4 (356,137), and three of brown spiked timber or hide at F-11 (212,351), I-11 (268,358) and L-11 (364,335). Each passage shows as floor through or beside the gate; only strips under the gate structure are hidden. The game map draws none of the four.",
+   "applies_to": {
+    "box": [
+     205,
+     133,
+     370,
+     362
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "towers",
+   "text": "The round brown shapes about 2 map units wide, most on the bank tops, are towers (_home_h). The thin posts near them are tall chimney-like towers (_home_entotu_h). The larger round shape at K-6 (345,186) is a broad tower with a roof (tr_kud), standing on open floor with short spiked fences round it. No way inside shows from outside.",
+   "applies_to": {
+    "box": [
+     342,
+     180,
+     354,
+     190
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-not-on-game-map",
+   "text": "The game map does not draw three parts that the data has as reached floor: the area in the north round H-4 with its way in from G-5, the way south from F-11 to the exit z2i0, and the way south from I-11 to the exit z2i2. All three show in the trim.",
+   "applies_to": {
+    "box": [
+     200,
+     118,
+     298,
+     386
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-exit-e12",
+   "text": "The exit at the southwest end, E-12, is gone, but the way itself is still there: ground runs on to the terrain edge at 148,392. Spiked fences (saku) stand in it near 156,375. From above and in 3D they look like short pieces with gaps, not a closed barrier, and the floor data goes on past them. So the way is walked to its end and closed there.",
+   "applies_to": {
+    "box": [
+     144,
+     368,
+     160,
+     393
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tile-step-hexmarsh",
+   "text": "The straight wall line at x 280, y 352 to 368, west of Hexmarsh, and its short bend at the top follow a seam between two terrain tiles set at different heights (about 2 yalms at 280,360). It lies on the bank top and is no natural edge.",
+   "applies_to": {
+    "box": [
+     278,
+     350,
+     286,
+     369
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "df8c975e41f45e5de1fd4d0253f62bcb78ecc9d9",
+    "frame.json": "535f471f1ff80f44a3d28f58aeb8ec0468383b41",
+    "walkable.geojson": "25c59ec31de44bf790d4d360baed4f542ab54535"
+   },
+   "outputs": {
+    "trim.json": "d2a722cc63bbd6ca3edf4b890fab05e14d0fdecf"
+   }
+  }
+ ]
+}
