@@ -1,0 +1,125 @@
+labels: NOT OK, 1 of 12: place.huntsmans-court crosses the wall wall-101, crosses the wall wall-6
+exit.zone_line:z2m0  "West / Sarutabaruta [S]"  box 888.4 347.8 1179.6 436  OK
+    exit, class exit (42 px), anchor 831.4 515.8
+    clearance 93 px (to walls wall-tc7eab)
+exit.residential:zms6  "Residential / Area"  box 1505.8 1605.1 1705.6 1693.3  OK
+    exit, class exit (42 px), anchor 1471.76 1517.08
+    clearance 68.5 px (to label water.blacktea-river)
+place.odins-gate  "Odin's / Gate"  box 636.5 595.8 731.5 671.4  OK
+    place, class area (36 px), anchor 824 606
+    clearance 26 px (to walls wall-t48faf)
+place.huntsmans-court  "Huntsman's / Court"  box 702.3 1094.6 855.7 1161.8  NOT OK
+    crosses the wall wall-101
+    crosses the wall wall-6
+    region, class region (32 px), anchor 790 1080
+    clearance 0 px (to walls wall-6)
+building.ensasas-catalyst-shop  "Ensasa's / Catalyst Shop"  box 918 613.7 1115.8 685.1  OK
+    its leader crosses the wall wall-t79c13
+    building, class building (34 px), anchor 1020 1094
+    leader 1020,1094 1058,1056 1058,690 1058,691.9
+    clearance 18 px (to walls wall-t02139)
+building.optistery  "Optistery"  box 472.8 786.7 610 822.4  OK
+    its leader crosses the wall wall-t28e69
+    its leader crosses the wall wall-t4f8cb
+    building, class building (34 px), anchor 779 965
+    leader 779,965 768,954 768,880 691,803 614.8,803
+    clearance 40 px (to walls wall-t28e69)
+building.culinarians-guild  "Culinarians' Guild"  box 207.9 994.7 470 1030.4  OK
+    its leader crosses the wall wall-t28e69
+    building, class building (34 px), anchor 626 1074
+    leader 626,1074 562,1010 474.8,1010
+    clearance 50 px (to walls wall-t28e69)
+building.timbre-timbers-tavern  "Timbre / Timbers Tavern"  box 220.3 1127.7 448 1199.1  OK
+    its leader crosses the wall wall-t28e69
+    its leader crosses the wall wall-t49aae
+    its leader crosses the wall wall-t9b77e
+    building, class building (34 px), anchor 757 1230
+    leader 757,1230 687,1160 452.8,1160
+    clearance 72 px (to walls wall-t28e69)
+building.rarab-tail-hostelry  "Rarab / Tail Hostelry"  box 240.7 1363.7 426 1435.1  OK
+    its leader crosses the wall wall-t28e69
+    building, class building (34 px), anchor 720 1318
+    leader 720,1318 642,1396 430.8,1396
+    clearance 100.4 px (to walls wall-t28e69)
+building.aurastery  "Aurastery"  box 1690 664.7 1832.1 700.4  OK
+    its leader crosses the wall wall-106
+    its leader crosses the wall wall-20
+    its leader crosses the wall wall-24
+    building, class building (34 px), anchor 1488 792
+    leader 1488,792 1560,792 1672,680 1685.2,680
+    clearance 55.3 px (to walls wall-24)
+building.acolyte-hostel  "Acolyte Hostel"  box 1590 524.7 1796.5 560.4  OK
+    its leader crosses the wall ledge-t44e66
+    its leader crosses the wall wall-ted302
+    building, class building (34 px), anchor 1485 556
+    leader 1485,556 1501,540 1585.2,540
+    clearance 39 px (to walls wall-ted302)
+water.blacktea-river  "Blacktea / River"  box 1354.8 1741.4 1451.2 1800.2  OK
+    water_name, class water (28 px), anchor 1403 1768
+    clearance 68.5 px (to label exit.residential:zms6)
+11 of 12 labels clear of grid lines, walls, room outlines, decoration (by 3 px), the frame's edge and water
+leaders: NOT OK, 4 of 7: building.ensasas-catalyst-shop ends on no drawn floor; building.culinarians-guild ends on no drawn floor; building.timbre-timbers-tavern ends on no drawn floor; building.rarab-tail-hostelry ends on no drawn floor
+building.ensasas-catalyst-shop  "Ensasa's / Catalyst Shop"  elbow, 421.6 px, 2 bends, from 1020,1094
+    end: no drawn floor; door door._2m3 109.3 px away
+    ends on no drawn floor
+    also crosses its own building's lines, which is fine: ensasas-shop
+    also crosses the water's edge, which is fine: wall-t79c13
+    crossing walls wall-t79c13 at 1058,873.3
+    crossing landmarks ensasas-shop at 1030.7,1083.3
+building.optistery  "Optistery"  elbow, 274.7 px, 3 bends, from 779,965
+    end: floor floor-3; door door._2m3 312 px away
+    also crosses its own building's lines, which is fine: optistery, wall-t4f8cb
+    also crosses the water's edge, which is fine: wall-t28e69
+    crossing walls wall-t4f8cb at 768,902
+    crossing landmarks optistery at 768,938.3
+    crossing walls wall-t28e69 at 648,803
+building.culinarians-guild  "Culinarians' Guild"  elbow, 177.7 px, 1 bends, from 626,1074
+    end: no drawn floor; door door._2m3 381.1 px away
+    ends on no drawn floor
+    also crosses its own building's lines, which is fine: culinarians-east
+    also crosses the water's edge, which is fine: wall-t28e69
+    crossing landmarks culinarians-east at 613.9,1061.9
+    crossing walls wall-t28e69 at 518.1,1010
+building.timbre-timbers-tavern  "Timbre / Timbers Tavern"  elbow, 333.2 px, 1 bends, from 757,1230
+    end: no drawn floor; door door._2m4 229.2 px away
+    ends on no drawn floor
+    also crosses its own building's lines, which is fine: timbre-timbers
+    also crosses the water's edge, which is fine: wall-t28e69, wall-t49aae, wall-t9b77e
+    crossing walls wall-t28e69 at 518.9,1160
+    crossing walls wall-t9b77e at 670.2,1160
+    crossing walls wall-t49aae at 592,1160
+    crossing landmarks timbre-timbers at 740.7,1213.7
+building.rarab-tail-hostelry  "Rarab / Tail Hostelry"  elbow, 321.5 px, 1 bends, from 720,1318
+    end: no drawn floor; door door._2m4 276.9 px away
+    ends on no drawn floor
+    also crosses its own building's lines, which is fine: rarab-tail
+    also crosses the water's edge, which is fine: wall-t28e69
+    crossing walls wall-t28e69 at 644,1394
+    crossing landmarks rarab-tail at 711.5,1326.5
+building.aurastery  "Aurastery"  elbow, 243.6 px, 2 bends, from 1488,792
+    end: floor floor-17; door door._2m7 192.2 px away
+    also crosses its own building's lines, which is fine: aurastery-east
+    also crosses the water's edge, which is fine: wall-106, wall-20, wall-24
+    crossing walls wall-106 at 1536,792 1523,792
+    crossing walls wall-20 at 1542,792
+    crossing landmarks aurastery-east at 1501.5,792
+    crossing walls wall-24 at 1636.1,715.9
+building.acolyte-hostel  "Acolyte Hostel"  elbow, 106.8 px, 1 bends, from 1485,556
+    end: floor floor-17; door door._2m5 34.8 px away
+    crosses 1 line: wall-ted302
+    also crosses its own building's lines, which is fine: hostel-east, hostel-east-inner, ledge-t44e66
+    crossing walls wall-ted302 at 1552.7,540
+    crossing landmarks hostel-east-inner at 1504,540
+    crossing walls ledge-t44e66 at 1523,540
+    crossing landmarks hostel-east at 1500.8,540.2
+7 leaders. Rules: ends on its room's data floor; crosses at most one line (its own outline, or the street edge); never along a line (<4 px for >16 px) nor beside another leader (<12 px)
+decor-check: NOT OK, 8 to look at: gate-tower-1 on the wall wall-102; gate-tower-0-fill on the wall wall-102; gate-tower-2 on the wall wall-102; gate-tower-3 on the wall wall-103; gate-tower-4 on the wall wall-103; gate-tower-5 on the wall wall-103; mound-west on the wall wall-19; mound-east on the wall wall-16
+gate-tower-1: its fill lies on the wall wall-102 for 20 px  at 1412,1355
+gate-tower-0-fill: its fill lies on the wall wall-102 for 15.1 px  at 1382.5,1355
+gate-tower-2: its fill lies on the wall wall-102 for 20 px  at 1443,1355
+gate-tower-3: its fill lies on the wall wall-103 for 20 px  at 1501,1355
+gate-tower-4: its fill lies on the wall wall-103 for 20 px  at 1532,1355
+gate-tower-5: its fill lies on the wall wall-103 for 20 px  at 1564,1355
+mound-west: its fill lies on the wall wall-19 for 29.8 px  at 1422,1440
+mound-east: its fill lies on the wall wall-16 for 29.8 px  at 1523,1440
+8 to look at

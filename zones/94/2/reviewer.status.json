@@ -37,6 +37,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 3 started: regeneration ticket #4; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ],
  "state": "completed",
@@ -194,6 +209,87 @@
       "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
      },
      "decorator": {
+      "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+      "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     }
+    }
+   }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "regeneration ticket #4",
+   "new_remarks": [
+    "decorator:west-gate-one-way",
+    "decorator:south-gate-one-way"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "09d5ab3e5103c401a8fe840b108b41fa740942c2",
+      "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+      "labels.json": "828156937770dfdb8b84db0a2503ef1ac8b5e3c4",
+      "map.svg": "dde995aaf546843f83f3cdfa83c99441ab611955"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-7/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The islet nobody reaches has a line at full strength"
+      }
+     ],
+     "remarks": {
+      "decorator:south-gate-one-way": "822f68f4faaf",
+      "decorator:west-gate-one-way": "79dd1b1294ae"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:west-gate-one-way",
+     "decorator:south-gate-one-way"
+    ],
+    "remarks": {
+     "decorator:west-gate-one-way": "79dd1b1294ae",
+     "decorator:south-gate-one-way": "822f68f4faaf"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     },
+     "cartographer": {
+      "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     },
+     "decorator": {
+      "decorator.feedback.json": "09d4d2f65ebb93057c27f13e71d34c70197b0152",
       "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
       "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
       "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",

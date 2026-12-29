@@ -1,9 +1,10 @@
-# Windurst Waters [S], map 94/1: the cartographer, r2
+# Windurst Waters [S], map 94/1: the cartographer, r0 of the regeneration run
 
 ## This round
 
-- F005, fixed: the roads of earth and grass are natural ground, as on 94/2: the road from Odin's Gate, the road south, the path between the lakes, the crossroads, the road east and the glade before the Residential Area. The hall of the gate and the front terrace are split off and stay laid, as do the town, the decks and the plank bridges.
-- The brief changed only by taking up the last handoff and the settled findings.
+- east-gate-closed-from-west, done: wall-107, a built wall line at x 1408 from y 1117 to 1127, closes the opening of the gate over the road east (K-9). The walls beside the road and the road's floor east of the gate are unchanged. The two gate walls it joins are the decorator's (east-gate-posts), so the preview shows the line alone in the road.
+- east-gate-from-east-open-question: nothing changed for it. No arrow is asked for, and the handoff says so.
+- Nothing else in the drawing changed. The handoff entry east-road is rewritten to match.
 
 ## What is drawn
 
@@ -22,9 +23,10 @@
 
 - Whether the land behind the shores should stay out. The data calls it reached; I did not find where people would get up there.
 - The Blacktea River south of y 1387: the banks follow the data, not the game map, and stop at y 1568.
-- The road east: the brief names no exit or passage at its end.
+- The road east: the brief names no exit or passage at its end. With the gate closed from the west, no drawn way leads to it. It keeps its full lines, not the paler ones for floor nobody reaches (F-03), as the remark wants the road left as drawn.
+- Whether wall-107 meets the two gate walls without a step: they end at x 1409, the line stands at x 1408 as asked, and I cannot see them here.
 - The low fences left out in the glade close off its two side parts; a reviewer may want them drawn.
 
 ## Checks
 
-`svgq.py finish` still reports: free ends of ledges at the tops of stairs and of the river banks at the edge of the data; the four passages without floor explained in the handoff; the three doors inside the gold hostel; and drops at gold buildings, tents, towers and land that is not drawn.
+`svgq.py finish` still reports: free ends of ledges at the tops of stairs and of the river banks at the edge of the data; the four passages without floor explained in the handoff; the three doors inside the gold hostel; the door _2m1, called narrow, because wall-107 closes it on purpose; and drops at gold buildings, tents, towers and land that is not drawn.
