@@ -1,0 +1,12 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "waterways", "why": "the walkways and halls of the waterways: one storey, no floor over other floor",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "the ceilings, upper walls and door lintels over the walkways"},
+    {"op": "notfloor", "names": ["kiarch01", "kiarch02", "kiarch04", "kiarch07"], "why": "timber roof beams and posts of the halls and corridors, 4 yalms and more overhead: nobody walks on them"},
+    {"op": "drop", "names": ["kiarch01", "kiarch02", "kiarch04", "kiarch07"], "why": "the same roof beams: their lower parts lie over the floor edges and across the holes of the north-east hall"},
+    {"op": "notfloor", "box": [190, 246, 210, 266], "h": [8.5, 32], "why": "sloping faces of the stone arches over the round platform at F-8; its floor is at 7.5"},
+    {"op": "notfloor", "box": [254, 310, 274, 330], "h": [8.5, 32], "why": "sloping faces of the stone arches over the round platform at H-10; its floor is at 7.5"},
+    {"op": "notfloor", "names": ["takadai02", "sizai03", "box07", "box09"], "why": "storage racks, stacked barrels and crates"},
+    {"op": "drop", "names": ["takadai02", "sizai03", "box07", "box09"], "why": "the racks at the west and east walls of the H-8 hall, their crates, and the barrels at F-10: they hide the floor below"}
+   ]}]}

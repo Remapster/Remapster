@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (waterways 1.000; all floor 1.000); marked not floor, in none of these shares: 1100.1 m.u.² of reached floor: waterways.ops[2] 759.5 (roof timbers: posts and beams under the ceilings of the halls and of the east corridor, nobody walks on them); waterways.ops[4] 188.2 (the tops of the workbenches and of the crates on them, southwest hall); waterways.ops[5] 53.6 (the tops of the stacked planks, west side of the northwest hall); waterways.ops[6] 24.6 (the tops of the stacked planks, east side of the northwest hall); waterways.ops[7] 74.3 (the tops of the barrel racks and barrels, northeast hall); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3538c8d08ee3832d5a5483b62b6b244993f3c45a",
+    "frame.json": "9fe570560844a45d2b5721c60f4cd8b1f30bfb0c",
+    "walkable.geojson": "1f35ae4988df3b15334004fe9c9a557e8fbb43d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passage-ends",
+   "text": "Passage to 259/3: the walkway has floor in the data up to the map's edge (y 160), 5.8 yalm high, but its planks are missing in the picture from y 168 on, where only the dark pit shows. The floor is real and the game map draws it to the end. Draw the walkway through to the edge and leave it open there; the wall line across the end of the pit is where the data was cut.",
+   "applies_to": {
+    "box": [
+     237,
+     160,
+     243,
+     176
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-ends-2",
+   "text": "Passage to 259/4: as passage-ends, planks missing in the picture from x 328 to 336, the floor goes on and stays open at the edge.",
+   "applies_to": {
+    "box": [
+     320,
+     189,
+     336,
+     195
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-ends-3",
+   "text": "Passage to 259/5: as passage-ends, planks missing in the picture from x 328 to 336, the floor goes on and stays open at the edge.",
+   "applies_to": {
+    "box": [
+     320,
+     317,
+     336,
+     323
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-gap-p7f",
+   "text": "Door _p7f: a gap in the picture between two walkways, with floor in the data right across it (5.8 yalm). The other openings of this kind have a small drawbridge here, this one has none in the map's fixed geometry. The game map draws the way through: draw the floor on without a break.",
+   "applies_to": {
+    "box": [
+     237,
+     205,
+     243,
+     211
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-gap-p7g",
+   "text": "Door _p7g: as door-gap-p7f, a gap in the picture only. Draw the floor on without a break.",
+   "applies_to": {
+    "box": [
+     285,
+     253,
+     291,
+     259
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-upper-floor",
+   "text": "The map has one floor. All pieces of level 1 and 2 in the brief (P18, P6, P7, P9, P10, P11, P31, P42, P40, P14, P370, marked there as crossing the floor) are roof timbers, workbenches, stacked planks and barrel racks. They are removed. Draw no floor-L1 and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     175,
+     183,
+     313,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pits",
+   "text": "Halls and walkways are wooden decks on posts over a deep floor at -5 yalm, which nobody reaches. The game map fills these areas green and draws both lines: the edge of the deck and the outer wall of each chamber. The data has no water surface there, only bare ground, so whether the green stands for water is for the decorator and the reviewer to settle from the game map.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pit-openings",
+   "text": "The four L-shaped openings in the deck of the southeast hall are real, one looks down through them to the pit. The game map draws them.",
+   "applies_to": {
+    "box": [
+     276,
+     291,
+     300,
+     317
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corner-pillars",
+   "text": "The small squares in the wall lines at the corners of the four large halls are thick stone pillars that stand in the pit, cut off by the trim. The game map does not draw the pillars themselves; where a walkway bends round one, it shows a small green square. The little boxes along the walls of the small chambers and the narrow corridors are wall piers, also not on the game map.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "deck-edge-gaps",
+   "text": "The edge of the deck has gaps in the wall lines beside crates and the low platforms (1 yalm), in the northwest, middle, southwest and south halls. The deck's edge is straight and closed there. Openings are only where the walkways join.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3538c8d08ee3832d5a5483b62b6b244993f3c45a",
+    "frame.json": "9fe570560844a45d2b5721c60f4cd8b1f30bfb0c",
+    "walkable.geojson": "1f35ae4988df3b15334004fe9c9a557e8fbb43d6"
+   },
+   "outputs": {
+    "trim.json": "1f0e7df62a3b48a2da62517706334440d633e555"
+   }
+  }
+ ]
+}

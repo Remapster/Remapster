@@ -1,0 +1,64 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "waterways",
+   "why": "the chambers, corridors and basins, with ceilings and vaults cut away",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, vault ribs and door arches over the walkways",
+     "box": [
+      142,
+      150,
+      354,
+      364
+     ]
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      174,
+      176,
+      324,
+      332
+     ],
+     "h": [
+      11,
+      22.2
+     ],
+     "why": "tops of ceiling beams, corridor arches, wall ledges and leaning planks, and the top of the west gate: 5 yalm or more over the walkways (which end at 8.3), nobody gets up there; the box leaves out the west stairway"
+    },
+    {
+     "op": "cut",
+     "h": 12.7,
+     "box": [
+      130,
+      186,
+      142,
+      198
+     ],
+     "why": "ceiling of the west stairway: a fixed height keeps the steps the game map draws, which climb to 12.6"
+    },
+    {
+     "op": "cut",
+     "h": 20,
+     "box": [
+      166,
+      238,
+      330,
+      274
+     ],
+     "why": "ceiling left standing in the southwest corner of the three stone-block chambers (it lies at 25 to 27.5)"
+    }
+   ]
+  }
+ ]
+}
