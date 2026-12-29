@@ -1,0 +1,144 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the mine's tunnels and halls, without the rock over them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceilings of the tunnels and halls"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ti_tua_br2",
+      "ti_tua_cr2",
+      "koya_a",
+      "koya_b",
+      "koya02",
+      "yagura1"
+     ],
+     "h": [
+      25.5,
+      34
+     ],
+     "why": "tops of the pit props, sheds and wooden towers: nobody walks there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      226,
+      253,
+      250
+     ],
+     "h": [
+      27.8,
+      31
+     ],
+     "why": "rock ledges high in the tunnel wall, behind and over the pit props"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230,
+      251,
+      234,
+      257
+     ],
+     "h": [
+      27.8,
+      31
+     ],
+     "why": "rock ledges high in the tunnel wall, over the pit props"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246,
+      272,
+      250,
+      279
+     ],
+     "h": [
+      27,
+      31
+     ],
+     "why": "rock ledges high in the tunnel wall, over the pit props"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262,
+      278,
+      289,
+      294.5
+     ],
+     "h": [
+      27.8,
+      31
+     ],
+     "why": "rock ledges high in the tunnel wall, over the pit props"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      278,
+      198,
+      282
+     ],
+     "h": [
+      27.8,
+      31
+     ],
+     "why": "rock ledges high in the tunnel wall, over the pit props"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ti_tua_br2",
+      "ti_tua_cr2"
+     ],
+     "why": "pit props and planks over the tunnel floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "koya_a",
+      "koya_b",
+      "koya02",
+      "yagura1"
+     ],
+     "why": "sheds and wooden towers standing on the floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "kon_lift_in"
+     ],
+     "h": [
+      26,
+      40
+     ],
+     "why": "the roof and frame of the lift cage: nobody stands there; the cage floor at 23.5 stays"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "kn_dr_rock_h"
+     ],
+     "why": "rockfall doors that close the tunnels until they open: a door is an opening, and the tunnel floor runs on under them"
+    }
+   ]
+  }
+ ]
+}
