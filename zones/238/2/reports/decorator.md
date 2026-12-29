@@ -23,3 +23,8 @@
 - F003: the west side of the south-west house is one straight line at x 371.
 - `stairs.deck` took the new width of the deck's step, x 635 to 648 (the cartographer's change for F001).
 - Unsure: beside the bank the south-west house's west line looks slightly thicker, as the bank line bows out 1 px behind it.
+
+# Round r2
+- F004: the passage north has its arrow, without a name. This replaces the r0 note that it was not drawn.
+- F005: both halls of the Rhinostery have cut corners.
+- Unsure: the size of the cut, 18 px, is from this map's game map; 238/1 was not at hand to compare.

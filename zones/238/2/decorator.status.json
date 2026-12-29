@@ -40,6 +40,25 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "638b9bb9b9246c3298421fbc63c03c71fa4f19f3",
+    "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -52,24 +71,6 @@
      1360,
      1050,
      1540
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "north-arrow",
-   "text": "The game map has a nameless arrow up at (1078, 550-635) over the passage to map 238/1. It is not drawn: the label format gives an arrow only to an exit with a name, and a passage gets no name (E-04).",
-   "applies_to": {
-    "box": [
-     1050,
-     540,
-     1110,
-     770
     ]
    },
    "for": [
@@ -168,6 +169,24 @@
    },
    "outputs": {
     "decor.svg": "c2115a54a6b73540a391c85ca7fd930b4856e248",
+    "labels.json": "ae9f01180d216f9389f351caad29c4e699fc12bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "638b9bb9b9246c3298421fbc63c03c71fa4f19f3",
+    "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   },
+   "outputs": {
+    "decor.svg": "782be6d442adf3bc1f744f5fb291e665f7b5e12d",
     "labels.json": "ae9f01180d216f9389f351caad29c4e699fc12bb"
    }
   }
