@@ -864,8 +864,8 @@ fn the_minimap_has_a_menu_of_its_own() {
     d.press(Action::OpenLayers);
     let choices: Vec<_> = d.hits.choices.iter().map(|b| b.does).collect();
     let turns = [Turning::North, Turning::You, Turning::Camera].map(|to| Action::Turn(Some(to)));
-    let layers = Layer::ALL.map(|l| Action::ToggleLayer(ViewKind::Minimap, l));
-    assert_eq!(choices, layers.into_iter().chain(turns).collect::<Vec<_>>());
+    let layers = Layer::on_map(false).map(|l| Action::ToggleLayer(ViewKind::Minimap, l));
+    assert_eq!(choices, layers.chain(turns).collect::<Vec<_>>());
     d.press(choices[1]);
     assert!(d.own().layers[0].is_some_and(|l| l.has(Layer::Shops)) && d.hits.menu.is_none());
     d.press(Action::OpenLayers);

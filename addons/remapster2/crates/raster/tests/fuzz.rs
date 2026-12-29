@@ -316,8 +316,14 @@ impl Run {
         let looks = Widget::MAPS.map(|w| files.worn[w].looks[Tone::Dynamis as usize].clone());
         let number = self.wanted.looks.last().map_or(0, |(number, _)| *number);
         self.wanted.looks = Arc::new((number + 1..).zip(looks).collect());
-        let key =
-            |(look, _): &(u32, MapLook)| TileKey { map: MapId { zone: 1, map: 0 }, level: 0, x: 0, y: 0, look: *look };
+        let key = |(look, _): &(u32, MapLook)| TileKey {
+            map: MapId { zone: 1, map: 0 },
+            level: 0,
+            x: 0,
+            y: 0,
+            look: *look,
+            route: false,
+        };
         self.wanted.tiles = self.wanted.looks.iter().map(key).collect();
         self.drawn = 0;
         self.go();

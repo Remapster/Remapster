@@ -33,6 +33,8 @@ pub struct TileKey {
     pub y: u8,
     /// The number of one of `Wanted::looks`.
     pub look: u32,
+    /// With the hand-drawn way of the map over it.
+    pub route: bool,
 }
 
 /// A small picture for the sheet.
