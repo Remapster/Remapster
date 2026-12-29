@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/16",
- "next_id": 3,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -154,6 +154,145 @@
      "text": "the pillar has an uneven outline and the paper colour inside, at the same place and size"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/b3",
+   "box": [
+    984,
+    1160,
+    1010,
+    1186
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The stepped slope to the south hall has no steps",
+   "text": "Each is the same slope as on 86/5, 86/9, 86/10, 86/14 and 86/15: about 10 yalm down in bands of rock that run across the way in the texture. Those five maps draw the bands as steps (five or six rm-s-stair lines, F-08); here the slope is bare, so one kind of thing has two looks (Z-01). Right: the same thin lines across the climb, along the rock bands. It is at about (995,1173), between the crossing and the south hall.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8/c3",
+   "box": [
+    908,
+    1048,
+    934,
+    1062
+   ],
+   "ids": [
+    "wall-t87797",
+    "wall-t56eee",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "title": "Two drain mouths are drawn as dead ends",
+   "text": "The side of the wall runs out into a small hook with floor in it. It is the mouth of a drain beside the pool in the way: black in the texture, outside the walkable floor, and not on the game map. The same mouths are on 86/2, 86/5, 86/9, 86/11, 86/12, 86/14, 86/15, 86/17 and 86/18, and there the wall goes straight past them. Right (W-07, Z-01): the wall and floor-1 pass the mouth as on the game map. Here there are two, at about (918,1056) and (1057,1046). Also in: H-8.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-10/d4",
+   "box": [
+    1024,
+    1296,
+    1088,
+    1344
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The flooded cave has full wall lines, not pale ones",
+   "text": "People cannot walk into the flooded cave behind the pool, so its lines step back to half opacity (F-03). 86/14 does this with data-unreached=\"1\" on the cave's wall; 86/10 and 86/11 have a pale edge there too. Here the line round the cave of water.lake-south has its full strength. Right: mark the part of wall-1 round the cave as unreached. The nook of water.lake-north keeps its full wall.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-10/d4",
+   "box": [
+    1046,
+    1303,
+    1067,
+    1322
+   ],
+   "ids": [
+    "lake-pillar"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "title": "A pillar in the flooded cave that the other maps leave out",
+   "text": "lake-pillar is one of three rock pillars in this cave in the texture. The same pillars stand in the flooded caves of 86/5, 86/10, 86/11, 86/14 and 86/15, which draw plain water, and the game map shows only green. Right (Z-01): plain water without lake-pillar.",
+   "status": "open"
   }
  ]
 }
