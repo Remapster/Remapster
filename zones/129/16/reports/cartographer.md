@@ -1,12 +1,14 @@
-# Report: 129/16, round r1
+# Report: 129/16, round r2
 
-- F001, fixed: the ledge at the hollow in the northeast way is one closed outline now. The wall north of it moved 1 px north to keep the lines apart.
+- F002, fixed: the hollow in the northeast way is a filled pit now, as on maps 3, 5 and 13. F001 had asked for no pit mark; F002 is the later word and makes the zone alike.
+- F001, fixed in r1: the ledge at the hollow in the northeast way is one closed outline now. The wall north of it moved 1 px north to keep the lines apart.
 - No remarks to answer. Nothing else changed since r0.
 
 ## Drawn
 - The cave as natural floor with natural walls, from the texture and height maps. The traced lines were straightened and joined; missing walls in the north way, the west way and the east stub were added.
 - The four chasms as pits, each closed where it narrows in the rock.
-- Ledges round the shelves beside the chasms, 2 to 4 yalm down, and round the hollow in the northeast way.
+- Ledges round the shelves beside the chasms, 2 to 4 yalm down.
+- The hollow in the northeast way as a small pit.
 - A short way past each of the two passages.
 
 ## Left out on purpose
