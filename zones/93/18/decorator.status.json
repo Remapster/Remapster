@@ -20,29 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3ec9054ae7c4a115854fc055dfdc0d7300f33be0",
+    "edges.geojson": "1398bc7ee08c52c277958f5ab794501072e46af9",
+    "features.geojson": "b4dc893b56b30f62b79a86e1718da4f736d68d01",
+    "frame.json": "908dc5b57ba7f382c2e9356042470de68a1d8da8",
+    "trim.json": "1368291c393ea7fdf3fa80e8f4dffd6e61916cb5",
+    "walkable.geojson": "cd6b8004962c9633e85c44f40cc8649ba0b5e986"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty-on-purpose",
-   "applies_to": {
-    "box": [
-     844,
-     857,
-     1120,
-     1254
-    ]
-   },
-   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map draws only the outline of the cave: no water, no landmark, no name but the title, which mapgen adds. The brief lists no exits. By T-06 and M-03 nothing is added. The three passages have no label (E-04).",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hall-objects-left-out",
+   "id": "lift-only",
    "applies_to": {
     "box": [
      940,
@@ -51,7 +51,38 @@
      1034
     ]
    },
-   "text": "The two winches (974,955 to 1012,970 and 1013,1017 to 1043,1033), the spoil heap, the shed and the lean-to are in the data but not on the game map, so they are not drawn (T-06). If the editors want landmarks here, the two winches are the ones to add. Maps of the same shape in this zone should then get them too (T-07); this sandbox shows this map only.",
+   "text": "The lift in the north of the hall is the only shape in decor.svg, with the only label (F002). The game map draws no water, landmark or name here. In r0 I called both platforms winches: the north one is a roofed lift tower, the one at 1012-1044, 1017-1033 an open crane. The crane, the spoil heap, the shed and the lean-to stay out (T-06). There are no exits, and passages have no label (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lift-same-drawing",
+   "applies_to": {
+    "feature": "elevator"
+   },
+   "text": "The lift is one plain rectangle over its deck, 978-1008 by 956-970, without the low ramps at its two ends and without the shaft inside. Its top edge is 1 px south of the true one, to keep clear of the pillar. This sandbox does not show 93/1 or 93/2, so please compare shape and label type with them (Z-01).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lift-label-box",
+   "applies_to": {
+    "box": [
+     941,
+     973,
+     1029,
+     1001
+    ]
+   },
+   "text": "svgq.py labels reports the Elevator label as under 3 px from pillars wall-3 and wall-4. That is its text box, which has room for letters that reach below the line; this word has none. In the preview the letters keep about 5 px from the pillars. The clear places are all outside the hall and need a leader through its wall.",
    "for": [
     "reviewer"
    ],
@@ -113,6 +144,23 @@
    "outputs": {
     "decor.svg": "5056696ea35d9689a450a7a9d4ff00d830c789f3",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3ec9054ae7c4a115854fc055dfdc0d7300f33be0",
+    "edges.geojson": "1398bc7ee08c52c277958f5ab794501072e46af9",
+    "features.geojson": "b4dc893b56b30f62b79a86e1718da4f736d68d01",
+    "frame.json": "908dc5b57ba7f382c2e9356042470de68a1d8da8",
+    "trim.json": "1368291c393ea7fdf3fa80e8f4dffd6e61916cb5",
+    "walkable.geojson": "cd6b8004962c9633e85c44f40cc8649ba0b5e986"
+   },
+   "outputs": {
+    "decor.svg": "1710672bb978b342557d82eae56931d98ea9c36c",
+    "labels.json": "cf88d2a494912552cfb6378dd96725088ae91290"
    }
   }
  ]
