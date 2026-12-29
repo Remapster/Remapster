@@ -1,0 +1,49 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "forest",
+   "why": "the one floor of the wood: its clearings and the ways between them",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns and overhanging branches over the ground"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180,
+      200,
+      345,
+      325
+     ],
+     "h": [
+      3.0,
+      45
+     ],
+     "why": "the grass tops of the banks, about 8 yalm up behind rock faces, with the roots, trunks and branches above them: hilltops nobody can reach. The ground of the ways is at most 2.8 yalm high (humps at 255,252 239,268 271,267 285,268)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      289.5,
+      244,
+      330,
+      293
+     ],
+     "h": [
+      1.4,
+      45
+     ],
+     "why": "the stepped rock banks round the big eastern clearing: its ground is at most about 0.5 yalm high, the narrow grass ledges above are behind rock faces"
+    }
+   ]
+  }
+ ]
+}
