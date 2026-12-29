@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (waterways 0.999; all floor 0.999); marked not floor, in none of these shares: 932.4 m.u.² of reached floor: waterways.ops[1] 932.4 (tops of roof beams, timber frames, door arches, barricades and stacked crates; the real floors lie at 1.0 to 7.5 yalm); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "26ee0dd7b025c8b457d847f26745cea301cbfeb3",
+    "frame.json": "4802462fa25259923f37ae6aa4773539611b23a0",
+    "walkable.geojson": "99489ea0109f86ed0d9564621ff5a01b590ac89f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "upper-pieces",
+   "text": "The upper-level pieces in brief.md (level 1, P6 to P26) are roof beams, timber frames, door arches and barricades of planks, not bridges or floor. The trim removes them and marks everything from 8 yalm up as not floor. Draw no floor-L1 and no dashed walls for them. The game map shows none of them.",
+   "applies_to": {
+    "box": [
+     160,
+     185,
+     345,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "basin",
+   "text": "The walkways and platforms stand over a basin whose bottom is at about -5 yalm. The game map fills the basin green, up to its outer wall. The data has no water surface there, so the wall lines give the outer wall of the basin and the edges of the walkways, and the colour has to come from the game map.",
+   "applies_to": {
+    "box": [
+     160,
+     185,
+     345,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-ends",
+   "text": "At the three passages (north to 259/3, west to 259/2 and 259/1) the planks end about 4 map units before the round stone gate; the data has floor across that gap, up to the gate. The wall preview closes the walkway with a short line where the planks end: that line is not a wall. The way is open to the edge of the floor.",
+   "applies_to": {
+    "box": [
+     168,
+     192,
+     266,
+     355
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "decks",
+   "text": "Low wooden decks with barrels and crates on them, about 1.1 yalm over the platform, along its south and east sides. They count as walkable floor and show in the trim. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     192,
+     344,
+     208,
+     360
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "clutter",
+   "text": "Crates, barrels, a rack and plank barricades stand along the edges of this hall and of the platform at 328, 288. They leave broken or doubled wall lines there; the edge of the floor is straight, as in walkable.geojson.",
+   "applies_to": {
+    "box": [
+     294,
+     222,
+     330,
+     258
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "The small squares in the wall lines, such as at 296, 224 and 264, 292, are pillars or buttresses that rise from the basin, cut off by the trim. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     160,
+     185,
+     345,
+     370
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "26ee0dd7b025c8b457d847f26745cea301cbfeb3",
+    "frame.json": "4802462fa25259923f37ae6aa4773539611b23a0",
+    "walkable.geojson": "99489ea0109f86ed0d9564621ff5a01b590ac89f"
+   },
+   "outputs": {
+    "trim.json": "d3cbfdad8971dc5e37a7140cc428aa2869b885eb"
+   }
+  }
+ ]
+}

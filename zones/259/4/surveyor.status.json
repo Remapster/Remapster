@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (waterways 1.000; all floor 1.000); marked not floor, in none of these shares: 682.7 m.u.² of reached floor: waterways.ops[1] 682.7 (tops of posts, roof beams, door frames and the gate; the highest walkway is at 9.7 yalm); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2d46d8f2c9efdc8abb3e75be1c9b4c8e2a0b87b0",
+    "frame.json": "464243f16c267eef998de41e3120456f8a8f66b6",
+    "walkable.geojson": "e185917efbeac4e355cc785e4d89f6de5d7c5c37"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ne-crossing-shell",
+   "applies_to": {
+    "box": [
+     318,
+     142,
+     354,
+     178
+    ]
+   },
+   "text": "The north-east crossing lacks its canal and outer walls: the cut gives them to another map of the zone. The game map draws them. In the whole zone they are there: a square from about (322, 146) to (350, 174), with 8 wide openings in the middle of each side, the same as at the south-east crossing (centre (336, 352)), only 192 further north. Draw both alike.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "crossings-two-levels",
+   "applies_to": {
+    "box": [
+     318,
+     142,
+     354,
+     372
+    ]
+   },
+   "text": "At both east crossings, centres (336, 160) and (336, 352), the way from west to east is a bridge that rises to 9.7 yalm. Under it, through a stone arch, runs a way from north to south that belongs to another map of the zone; the game map draws the two as one plain cross. They do not meet: no floor of the lower way is in this map's data. The pale stone blocks beside the bridge are what is left of the arch after the cut, not floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-ends-bare",
+   "applies_to": {
+    "box": [
+     144,
+     152,
+     369,
+     361
+    ]
+   },
+   "text": "At five passages the last 8 map units of the walkway have no planks in this map's picture and no wall lines, but they are floor in the data and on the game map: (240, 160-168), (240, 344-352), (328-336, 256), (360-368, 160) and (360-368, 352). The planks are a raising bridge that the cut gives to the map beyond. Draw the walkway on, as wide as before, to the passage. The three west passages show their planks; the little square west of each, near x 138, is a scrap of the next map.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-gaps",
+   "applies_to": {
+    "box": [
+     234,
+     236,
+     260,
+     262
+    ]
+   },
+   "text": "At the doors _p7j (240, 240) and _p7k (256, 256) about 4 map units of the walkway have no planks in the picture, and the wall lines close across it on both sides. The data has floor there and the game map draws the way through: draw it open and unbroken.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stone-gate",
+   "applies_to": {
+    "box": [
+     262,
+     214,
+     290,
+     234
+    ]
+   },
+   "text": "On the stone platform the trim removes a stone gate house, about (273, 220) to (280, 228): a short tunnel from the platform east to a double wooden door near x 280. The game map does not draw the house, only the platform and the way east to x 288. The two short beams at x 274 on the platform and the comb of wall lines there are its remains.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-high-parts",
+   "text": "Removed, with no floor on them: the vaults, the crossed roof beams over the four square wooden platforms, the roof frame of the big hall, and the door frames. The data counts their tops at 11 to 22 yalm as upper floor (the bridge pieces P9, P12, P14 to P17 of the brief are all of this kind). The map has no upper floor to draw over other floor.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-line-clutter",
+   "text": "The small squares along the canal walls are stone brackets, and the four squares by the corners of the big hall, near (208, 256), (240, 256), (208, 288) and (240, 288), are pillars standing in the canal. The game map draws the pillars at (240, 256) and (208, 288) as small shapes and leaves out the brackets. The barrels and crates in the hall stand on floor.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "canals-dry",
+   "text": "The game map fills every space between walkway and outer wall green, as canals. The data has no water surface there, only a stone bed at -5 yalm, about 11 under the walkways. The bed is not walked on: do not draw it as floor. Whether it is filled as water should follow the game map.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2d46d8f2c9efdc8abb3e75be1c9b4c8e2a0b87b0",
+    "frame.json": "464243f16c267eef998de41e3120456f8a8f66b6",
+    "walkable.geojson": "e185917efbeac4e355cc785e4d89f6de5d7c5c37"
+   },
+   "outputs": {
+    "trim.json": "3dccd9b98499aaa9a07b44f56680efd4d4b5bea2"
+   }
+  }
+ ]
+}

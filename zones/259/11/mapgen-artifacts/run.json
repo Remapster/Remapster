@@ -1,0 +1,52 @@
+{
+ "format": "remapster-run-record/1",
+ "map": "259/11",
+ "run": "2026-12-28T21:49:10",
+ "ended": "2026-12-28T22:24:26",
+ "outcome": "ended",
+ "end": "r0: no open medium+",
+ "mapgen": "63518521",
+ "launcher": "claude-p",
+ "sessions": [
+  {"role": "surveyor", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-28T21:56:03", "s": 192.6, "api_s": 83.1, "turns": 37, "tokens": {"input": 24, "cache_write": 94570, "cache_read": 482328, "output": 9742, "thinking": 2339}, "cost_usd": 1.048, "refused": false, "crashed": []},
+  {"role": "cartographer", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-28T22:08:23", "s": 174.3, "api_s": 132.2, "turns": 43, "tokens": {"input": 32, "cache_write": 114728, "cache_read": 1118562, "output": 15878, "thinking": 4643}, "cost_usd": 1.4592, "refused": false, "crashed": []},
+  {"role": "decorator", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-28T22:15:40", "s": 125.3, "api_s": 77.5, "turns": 40, "tokens": {"input": 28, "cache_write": 104072, "cache_read": 743879, "output": 8974, "thinking": 1848}, "cost_usd": 1.1609, "refused": false, "crashed": []},
+  {"role": "reviewer", "round": 0, "part": 1, "why": "review", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-28T22:22:06", "s": 128.6, "api_s": 93.2, "turns": 51, "tokens": {"input": 42, "cache_write": 111174, "cache_read": 1454032, "output": 10132, "thinking": 1209}, "cost_usd": 1.383, "refused": false, "crashed": []}
+ ],
+ "steps": [
+  {"step": "lock wait", "start": "2026-12-28T21:53:03", "s": 10.7},
+  {"step": "setup", "start": "2026-12-28T21:53:14", "s": 18.0, "ok": true, "parts": {"brief": 0.2, "floor": 3.5, "geometry": 3.0, "texture": 10.8}},
+  {"step": "commit", "start": "2026-12-28T21:53:32", "s": 0.2},
+  {"step": "agent-in", "role": "surveyor", "start": "2026-12-28T21:53:33", "s": 0.6},
+  {"step": "agent wait", "role": "surveyor", "start": "2026-12-28T21:53:34", "s": 149.3},
+  {"step": "lock wait", "role": "surveyor", "start": "2026-12-28T21:59:17", "s": 62.3},
+  {"step": "agent-out", "role": "surveyor", "start": "2026-12-28T22:00:19", "s": 17.7},
+  {"step": "commit", "start": "2026-12-28T22:00:37", "s": 0.3},
+  {"step": "agent-in", "role": "cartographer", "start": "2026-12-28T22:00:37", "s": 2.0},
+  {"step": "agent wait", "role": "cartographer", "start": "2026-12-28T22:00:40", "s": 463.1},
+  {"step": "agent-out", "role": "cartographer", "start": "2026-12-28T22:11:18", "s": 0.1},
+  {"step": "commit", "start": "2026-12-28T22:11:18", "s": 0.1},
+  {"step": "agent-in", "role": "decorator", "start": "2026-12-28T22:11:18", "s": 0.8},
+  {"step": "agent wait", "role": "decorator", "start": "2026-12-28T22:11:19", "s": 260.5},
+  {"step": "agent-out", "role": "decorator", "start": "2026-12-28T22:17:46", "s": 0.2},
+  {"step": "commit", "start": "2026-12-28T22:17:46", "s": 0.3},
+  {"step": "compose", "start": "2026-12-28T22:17:47", "s": 4.8, "ok": true},
+  {"step": "commit", "start": "2026-12-28T22:17:52", "s": 0.2},
+  {"step": "agent-in", "role": "reviewer", "start": "2026-12-28T22:17:52", "s": 1.1},
+  {"step": "cells", "role": "reviewer", "start": "2026-12-28T22:17:54", "s": 11.0},
+  {"step": "agent wait", "role": "reviewer", "start": "2026-12-28T22:18:06", "s": 240.5},
+  {"step": "agent-out", "role": "reviewer", "start": "2026-12-28T22:24:16", "s": 0.1},
+  {"step": "commit", "start": "2026-12-28T22:24:16", "s": 0.2},
+  {"step": "picture", "start": "2026-12-28T22:24:16", "s": 10.3, "ok": true},
+  {"step": "debrief", "start": "2026-12-28T22:41:34", "s": 27.0, "ok": true, "cost_usd": 0.200106, "sessions": 4, "from_reports": 0, "part": 1}
+ ],
+ "rounds": [
+  {"loop": 1, "round": 0, "open": {"critical": 0, "high": 0, "low": 0, "medium": 0}, "sent_back_to": null, "sends": 1, "cells_needed": 34, "cells_opened": 34}
+ ],
+ "files": {
+  "cartographer": {"run": "2026-12-28T21:49:10", "files": {"dump.py": 268, "patch.py": 1144, "patch2.py": 1163, "build.py": 7082}, "left_out": {}, "left_out_n": 0},
+  "decorator": {"run": "2026-12-28T21:49:10", "files": {"build.py": 1518}, "left_out": {}, "left_out_n": 0},
+  "reviewer": {"run": "2026-12-28T21:49:10", "files": {"w.py": 292, "g.py": 697, "f.py": 2034}, "left_out": {}, "left_out_n": 0},
+  "surveyor": {"run": "2026-12-28T21:49:10", "files": {}, "left_out": {}, "left_out_n": 0}
+ }
+}
