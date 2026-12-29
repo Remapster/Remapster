@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "70/7",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -162,6 +162,45 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-11",
+   "box": [
+    760,
+    1421,
+    1000,
+    1467
+   ],
+   "ids": [
+    "floor-6",
+    "floor-7",
+    "floor-8",
+    "floor-9",
+    "floor-10"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The five passages to the stables are dashed here and solid on 70/1",
+   "text": "The five passages south of the stands are the other ends of the five stairways of 70/1. There their sides are solid (data-covered=\"no\"), here they are dashed, so one passage looks open on one map and covered on the other. In 3D each is a corridor of the same kind as on 70/1, with only its own ceiling over it: no rock and no other building (E-02). Put data-covered=\"no\" on floor-6, floor-7, floor-8, floor-9 and floor-10. Also in: G-11, H-11.",
+   "status": "open"
   }
  ]
 }
