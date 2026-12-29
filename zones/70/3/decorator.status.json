@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e4a5af82e0d1120a738cd5166f08e7a1271efb7c",
+    "edges.geojson": "20af4a1f3f8d8681b2a210bf96d89eec92c0c7d3",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "650e8e8979ae11a0782f0451907b586d0574baca",
+    "trim.json": "48e16665bd88dd926f8382d2f1c4d90100499bba",
+    "walkable.geojson": "db8a29b096298c2a478c0b91e053150bce74c956"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bastok-mines-label",
+   "text": "The exit label 'Bastok Mines' and its arrow were added by hand from the game map: exits.json is empty. The label has no link, because no file here gives the zone's number. It needs one if the finished map is to have a button there.",
+   "applies_to": {
+    "box": [
+     740,
+     850,
+     990,
+     1048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-decor",
+   "text": "decor.svg has no shapes on purpose. The game map draws no water, landmark or decoration here. The carpet, the low octagonal platform and the ticket windows of the data are left out, as on the game map. The counter is the cartographer's line.",
+   "applies_to": {
+    "box": [
+     945,
+     1008,
+     1085,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e4a5af82e0d1120a738cd5166f08e7a1271efb7c",
+    "edges.geojson": "20af4a1f3f8d8681b2a210bf96d89eec92c0c7d3",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "650e8e8979ae11a0782f0451907b586d0574baca",
+    "trim.json": "48e16665bd88dd926f8382d2f1c4d90100499bba",
+    "walkable.geojson": "db8a29b096298c2a478c0b91e053150bce74c956"
+   },
+   "outputs": {
+    "decor.svg": "b886ebc62b8a0ba0a851381ee86351ae0c2cfe5a",
+    "labels.json": "71ffc5a8988cbf0fd677d7583c6ca9d08f785cf9"
+   }
+  }
+ ]
+}
