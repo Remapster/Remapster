@@ -1,0 +1,238 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ae904408d24e51b5dd9a868ba907c19dc226d538",
+    "features.geojson": "579f4bb6312d86f5cc3e5bda125ff626e1d0d8f0",
+    "frame.json": "e865d37e88e7c24b9696f594b63dcc166f3af63e",
+    "trim.json": "487c966d6977bcd2efd7031dd3f5e90d3118948b",
+    "walkable.geojson": "8ca360c045dfc37bec7a39e07c2db426defb393b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasm-pits",
+   "text": "The four chasms are pits (data-pit), 16 to 24 yalm deep, not water. The game map leaves them open into the rock; each is closed here where the chasm narrows in the rock, because a pit needs a closed outline. The chasm goes on behind that line. walkable.geojson counts the first part of the bottoms as floor; no way down or back up was found, so they are not drawn as floor or as holes.",
+   "applies_to": {
+    "box": [
+     976,
+     1026,
+     1116,
+     1134
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The ways to 129/15 and 129/17 are drawn open, with a short way past each. The game map closes both, and in the 3D view of the zone a rock face stands across each. The brief lists both as doors, and a door that opens is an opening. If they never open, take out the two context floors and close the walls at x 896 and x 1088.",
+   "applies_to": {
+    "box": [
+     860,
+     915,
+     1124,
+     1004
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-west-1",
+   "text": "Shelf about 2 yalm below the cave floor, beside the west chasm. People can only drop onto it.",
+   "applies_to": {
+    "box": [
+     1001,
+     1044,
+     1015,
+     1062
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-west-2",
+   "text": "Shelf about 4 yalm below the cave floor, beside the west chasm. People can only drop onto it.",
+   "applies_to": {
+    "box": [
+     1000,
+     1062,
+     1015,
+     1075
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-east-1",
+   "text": "Shelf about 4 yalm below the cave floor, beside the east chasm. People can only drop onto it.",
+   "applies_to": {
+    "box": [
+     1033,
+     1036,
+     1049,
+     1052
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-east-2",
+   "text": "Shelf about 2 yalm below the cave floor, beside the east chasm. People can only drop onto it.",
+   "applies_to": {
+    "box": [
+     1032,
+     1051,
+     1048,
+     1067
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-east-3",
+   "text": "Shelf about 3.5 yalm below the cave floor, between the east chasm and the rock.",
+   "applies_to": {
+    "box": [
+     1059,
+     1040,
+     1073,
+     1055
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-south",
+   "text": "Shelf about 4 yalm below the cave floor, along the south chasm. A crack 1 to 2 px wide in it is left out.",
+   "applies_to": {
+    "box": [
+     1036,
+     1093,
+     1074,
+     1117
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-left-out",
+   "text": "A shelf 3 to 5 px wide between the west chasm and the rock is left out: two lines there ran into one blot.",
+   "applies_to": {
+    "box": [
+     976,
+     1058,
+     988,
+     1073
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-northeast",
+   "text": "The dark patch is a hollow about 4 yalm deep that people can walk into from the northwest. It has a ledge on its steep sides only, so the ledge ends open at 1111,1010. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1108,
+     1003,
+     1123,
+     1020
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ae904408d24e51b5dd9a868ba907c19dc226d538",
+    "features.geojson": "579f4bb6312d86f5cc3e5bda125ff626e1d0d8f0",
+    "frame.json": "e865d37e88e7c24b9696f594b63dcc166f3af63e",
+    "trim.json": "487c966d6977bcd2efd7031dd3f5e90d3118948b",
+    "walkable.geojson": "8ca360c045dfc37bec7a39e07c2db426defb393b"
+   },
+   "outputs": {
+    "drawing.svg": "3e41446561ee93f01aa81bd45b6052ee71dafb36"
+   }
+  }
+ ]
+}
