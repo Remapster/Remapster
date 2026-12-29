@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls, corridors and ramps of the floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ar_rm_wall01",
+      "ar_rm_wall01_1",
+      "ar_rm_wall02",
+      "ar_rm_wall02_1"
+     ],
+     "why": "ledges and tops of the hall walls, 9 yalms and more over the hall floor; no way up"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ar_co_ten01",
+      "ar_st_ten01",
+      "ar_slst_ten01",
+      "ar_rm_ten01",
+      "ar_rm_ten01_1"
+     ],
+     "why": "ceilings of the corridors and halls: cornices and the upper side, no way up"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ar_ts_pole01_h"
+     ],
+     "why": "rings and tops of the four columns in each teleporter hall"
+    }
+   ]
+  }
+ ]
+}

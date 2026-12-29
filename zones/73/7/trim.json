@@ -1,0 +1,57 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "main",
+   "why": "the one floor of the map: the north hall with its raised ring, the stairway south, and the rooms at the south end",
+   "target": [
+    {
+     "source": "main",
+     "h": [
+      -6.5,
+      6.9
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, arches and upper parts of the walls over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      225,
+      195,
+      288,
+      278
+     ],
+     "h": [
+      7.0,
+      23.0
+     ],
+     "why": "cornices, door heads, column rings, arch tops and roof ornaments, 7 yalms and more up: no stair or ramp leads there (the highest way is the ring in the north hall, at 6)"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:3536",
+      "0:3537",
+      "0:3538"
+     ],
+     "why": "the closed leaves of door _21h with their lock, standing in the way from the north hall to the stairway"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:541",
+      "0:542",
+      "0:552"
+     ],
+     "why": "the outer gallery behind the arcade of the north hall: the data has no floor there and the game map ends at the arcade"
+    }
+   ]
+  }
+ ]
+}

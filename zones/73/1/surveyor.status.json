@@ -1,0 +1,187 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.996; all floor 0.985); marked not floor, in none of these shares: 602.2 m.u.² of reached floor: halls.ops[1] 539.4 (ledges and tops of the hall walls, 9 yalms and more over the hall floor; no way up); halls.ops[2] 41.3 (ceilings of the corridors and halls: cornices and the upper side, no way up); halls.ops[3] 21.6 (rings and tops of the four columns in each teleporter hall); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a6d2faef10d7cfc521826df6c719b02c5e2da482",
+    "frame.json": "4059a613177c2e04dcfc8dc381565251a1591afd",
+    "walkable.geojson": "862743285bd8c925eda01b5bc0d529e5010a7791"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cover-only-ceilings-removed",
+   "text": "One trim, halls, shows the whole map. It removes only ceilings and the upper parts of walls, columns and door frames. The game map draws none of these, so no shape it draws is missing.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "level-1-is-no-floor",
+   "text": "No floor lies over other floor on this map. The level 1 pieces, also those the brief lists as crossing the floor (P11, P15 and so on), are ledges and tops of the hall walls, corridor ceilings and column rings, 9 yalms and more over the floor for the large ones. Draw no floor-L1 and no dashed walls for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doorways",
+   "text": "Halls and corridors are joined by narrow doorways (about 4 yalms), where the game map draws the corridor at full width up to the hall. The wall lines are open there, and the short sides of the doorways have no line of their own: the picture shows them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stray-diamonds",
+   "text": "Small closed lines in the middle of four halls, at (256, 224), (192, 256), (288, 288) and (224, 320), have nothing in the picture: the floor is flat there, and only the walkable data has a small bump. Leave them out.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-discs",
+   "text": "Eight halls have a low round base in the middle, about 8 yalms wide and half a yalm high. It is floor.",
+   "applies_to": {
+    "box": [
+     184,
+     216,
+     296,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "false-door-1",
+   "text": "The west side of this teleporter hall has a door frame with a dummy door in it, and nothing behind. The game map draws a closed wall: no opening here.",
+   "applies_to": {
+    "box": [
+     263,
+     238,
+     265,
+     242
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "false-door-2",
+   "text": "The south side of this teleporter hall has a door frame with a dummy door in it, and nothing behind. The game map draws a closed wall: no opening here.",
+   "applies_to": {
+    "box": [
+     207,
+     247,
+     209,
+     249
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "false-door-3",
+   "text": "The east side of this teleporter hall has a door frame with a dummy door in it, and nothing behind. The game map draws a closed wall: no opening here.",
+   "applies_to": {
+    "box": [
+     215,
+     303,
+     217,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "false-door-4",
+   "text": "The north side of this teleporter hall has a door frame with a dummy door in it, and nothing behind. The game map draws a closed wall: no opening here.",
+   "applies_to": {
+    "box": [
+     271,
+     295,
+     273,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-end",
+   "text": "The long corridor ends at a door frame at (240, 344). The data lists no exit and has no floor past it, and the game map closes the end. The marker assault_seal lies just past it, outside the floor.",
+   "applies_to": {
+    "box": [
+     236,
+     328,
+     244,
+     348
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a6d2faef10d7cfc521826df6c719b02c5e2da482",
+    "frame.json": "4059a613177c2e04dcfc8dc381565251a1591afd",
+    "walkable.geojson": "862743285bd8c925eda01b5bc0d529e5010a7791"
+   },
+   "outputs": {
+    "trim.json": "f3dd9876c043408a41dfa01a34c78e98f5a93ff3"
+   }
+  }
+ ]
+}
