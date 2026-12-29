@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "73/2",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -81,6 +81,42 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    843,
+    805,
+    949,
+    860
+   ],
+   "ids": [
+    "ledge-t4abaa",
+    "ledge-t7ff53"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The one-way drops of the two arched halls have no red arrow",
+   "text": "Both arched halls have a lower floor behind the ledge, 4.5 yalms down (0 to -4.5), with a sheer wall and no stairs or ramp back up. Map 73/7 has the same hall with the same 4.5 yalm drop, and a red one-way arrow (one-way-hall) across its ledge. Draw one arrow on each hall here in the same way (E-09): the tail on the hall floor in the south, the head on the lower floor in the north, across ledge-t4abaa at about (860, 836) and across ledge-t7ff53 at about (1116, 836). Also in: I-7.",
+   "status": "open"
   }
  ]
 }
