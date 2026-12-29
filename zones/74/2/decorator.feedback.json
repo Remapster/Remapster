@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "no-drop-arrows",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The edge from the two southern halls to their terraces (y 1212): nobody drops there. Take out all four red one-way arrows, one-way-southwest, one-way-southwest-east, one-way-southeast and one-way-southeast-east, at px (860, 1212), (932, 1212), (1116, 1212) and (1188, 1212). The ledge lines stay closed, as they are. Correct the handoff one-way-terraces too. Change nothing else on the map in this correction of 2026-12-29.",
+   "why": "tried in the game client on 2026-12-29 by the tester of remy, at the request of Akaden, who said yes to this correction. The client's own collision stopped the tester. The raised kerb on the edge stops people: 0 of 3 lines went down at each arrow, 0 of 12 in all. Nobody gets up either.",
+   "applies_to": {
+    "box": [
+     207.0,
+     296.0,
+     305.0,
+     310.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
