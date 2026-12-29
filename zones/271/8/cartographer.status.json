@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7bab0311c85101e139dd0d5016fc032aa7f356b6",
+    "features.geojson": "6144a43851e39ed790c0ad583a793585b5db44f0",
+    "frame.json": "d7262f55a6dbdf8f2b2508495d5fe4c817fde8f7",
+    "trim.json": "7efeb31b7adf67281c7a817741a7cb8fef64bf6d",
+    "walkable.geojson": "3b0c635a89a9925caa66bc8f6d196b49c67a83a2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-doors",
+   "text": "In the game a rock face stands across each of the six passages, and across the inner door _pif at (1020, 1024). The same model stands at all seven, so it is taken for a door that opens (R-07, T-05). The ways are drawn open, as on the game map.",
+   "applies_to": {
+    "box": [
+     824,
+     832,
+     1216,
+     1316
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gamemap-shift",
+   "text": "The game map lies up to about 10 px east and south of the data, more in some places than in others. The drawing follows the data; the difference is no mistake.",
+   "applies_to": {
+    "box": [
+     824,
+     832,
+     1216,
+     1316
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-level",
+   "text": "One floor only. The brief's level 1 piece P33 and the smaller level 1 slivers are ceiling and roots along the walls, as the surveyor says, so there is no floor-L1 and no hidden wall.",
+   "applies_to": {
+    "box": [
+     1033,
+     1110,
+     1049,
+     1119
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mushrooms",
+   "text": "The drops of 1 to 2 yalm that the drops check lists were compared with the texture: they are mostly clusters of small mushrooms and the uneven foot of the cave wall. None has a ledge. The clusters are at about (900, 867), (893, 995), (985, 979), (1007, 960), (992, 1068), (1053, 1067), (1030, 1112), (1100, 1202), (1070, 1215), (1078, 1230), (1157, 1190) and (1142, 1252).",
+   "applies_to": {
+    "box": [
+     868,
+     832,
+     1180,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7bab0311c85101e139dd0d5016fc032aa7f356b6",
+    "features.geojson": "6144a43851e39ed790c0ad583a793585b5db44f0",
+    "frame.json": "d7262f55a6dbdf8f2b2508495d5fe4c817fde8f7",
+    "trim.json": "7efeb31b7adf67281c7a817741a7cb8fef64bf6d",
+    "walkable.geojson": "3b0c635a89a9925caa66bc8f6d196b49c67a83a2"
+   },
+   "outputs": {
+    "drawing.svg": "cd88105ecc87aa018b720b2028e8ad4060628154"
+   }
+  }
+ ]
+}

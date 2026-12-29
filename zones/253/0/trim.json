@@ -1,0 +1,1618 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "surface",
+   "why": "the open snow fields, as the game map draws them",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      326,
+      158,
+      345,
+      191
+     ],
+     "h": [
+      60,
+      111
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      345,
+      158,
+      352,
+      191
+     ],
+     "h": [
+      60,
+      101
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      362,
+      268,
+      376,
+      280
+     ],
+     "h": [
+      0,
+      50
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      362,
+      280,
+      376,
+      288
+     ],
+     "h": [
+      0,
+      36
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      253,
+      337,
+      268,
+      350
+     ],
+     "h": [
+      0,
+      55
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      268,
+      337,
+      279,
+      350
+     ],
+     "h": [
+      -5,
+      35
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      279,
+      337,
+      285,
+      350
+     ],
+     "h": [
+      -5,
+      15
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      218,
+      176,
+      229,
+      183
+     ],
+     "h": [
+      140,
+      180
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      229,
+      176,
+      239,
+      191
+     ],
+     "h": [
+      130,
+      185
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      239,
+      176,
+      246,
+      191
+     ],
+     "h": [
+      130,
+      155
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      172,
+      256,
+      232,
+      309
+     ],
+     "h": [
+      -10,
+      30
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      184,
+      288,
+      191,
+      309
+     ],
+     "h": [
+      30,
+      45
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      202,
+      297,
+      207.5,
+      309
+     ],
+     "h": [
+      30,
+      40
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      172,
+      262,
+      191.9,
+      288
+     ],
+     "h": [
+      30,
+      57
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      191.9,
+      262,
+      232,
+      304
+     ],
+     "h": [
+      30,
+      57
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      207.5,
+      304,
+      217,
+      309
+     ],
+     "h": [
+      30,
+      57
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      178,
+      256,
+      184,
+      262
+     ],
+     "h": [
+      30,
+      57
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      184,
+      256,
+      232,
+      295
+     ],
+     "h": [
+      57,
+      104
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_gar_w13_h"
+     ],
+     "why": "the conifers of the lowest field: their crowns hide the floor under them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "enkei_coi01_m",
+      "enkei_coo01_m",
+      "enkei_st01_m",
+      "enkei_st02_m"
+     ],
+     "why": "the mountains around the fields: hilltops nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      102,
+      214,
+      172,
+      306
+     ],
+     "h": [
+      52,
+      300
+     ],
+     "why": "the west field goes up to 50.5 yalms, the land behind its cliffs starts at 59: land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      310,
+      264,
+      394
+     ],
+     "h": [
+      45,
+      300
+     ],
+     "why": "the south-west field goes up to 42 yalms, the land behind its cliffs starts at 59: land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      232,
+      208,
+      284,
+      284
+     ],
+     "h": [
+      185,
+      300
+     ],
+     "why": "the field at H-8 goes up to 181 yalms, the land behind its cliffs starts at 189: land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      260,
+      188,
+      324,
+      298
+     ],
+     "h": [
+      12,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      228,
+      268,
+      312,
+      316
+     ],
+     "h": [
+      15.8,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      324,
+      254,
+      364,
+      276
+     ],
+     "h": [
+      27.9,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      350,
+      320,
+      372
+     ],
+     "h": [
+      16.3,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      380,
+      222,
+      410,
+      272
+     ],
+     "h": [
+      32,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230,
+      190,
+      258,
+      244
+     ],
+     "h": [
+      156,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270,
+      134,
+      314,
+      148
+     ],
+     "h": [
+      117,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      348,
+      302,
+      362,
+      324
+     ],
+     "h": [
+      4.6,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      156,
+      176,
+      180,
+      256
+     ],
+     "h": [
+      56,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      366,
+      206,
+      380,
+      228
+     ],
+     "h": [
+      68,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      310,
+      188,
+      338,
+      212
+     ],
+     "h": [
+      82.6,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      302,
+      148,
+      322,
+      156
+     ],
+     "h": [
+      116,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      348,
+      260,
+      368,
+      280
+     ],
+     "h": [
+      52,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      308,
+      174,
+      316,
+      306
+     ],
+     "h": [
+      12,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      286,
+      340,
+      306,
+      350
+     ],
+     "h": [
+      16,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      150,
+      198,
+      188,
+      252
+     ],
+     "h": [
+      56,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      172,
+      214,
+      196,
+      250
+     ],
+     "h": [
+      56,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280,
+      341,
+      286,
+      350
+     ],
+     "h": [
+      15.1,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      172,
+      294,
+      176,
+      304
+     ],
+     "h": [
+      57.1,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      311,
+      168,
+      320,
+      176
+     ],
+     "h": [
+      117,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      320,
+      275,
+      352,
+      281
+     ],
+     "h": [
+      25,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      356.5,
+      293,
+      362,
+      302
+     ],
+     "h": [
+      24,
+      300
+     ],
+     "why": "land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map"
+    }
+   ],
+   "tracing": {
+    "city_shortest_line_yalm": 8
+   }
+  },
+  {
+   "name": "tunnels",
+   "why": "the ice tunnels: under the fields, and through the rock from one field to the next; the game map draws only their mouths",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      326,
+      158,
+      345,
+      191
+     ],
+     "h": [
+      60,
+      111
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      345,
+      158,
+      352,
+      191
+     ],
+     "h": [
+      60,
+      101
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      362,
+      268,
+      376,
+      280
+     ],
+     "h": [
+      0,
+      50
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      362,
+      280,
+      376,
+      288
+     ],
+     "h": [
+      0,
+      36
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      253,
+      337,
+      268,
+      350
+     ],
+     "h": [
+      0,
+      55
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      268,
+      337,
+      279,
+      350
+     ],
+     "h": [
+      -5,
+      35
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      279,
+      337,
+      285,
+      350
+     ],
+     "h": [
+      -5,
+      15
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      172,
+      256,
+      232,
+      309
+     ],
+     "h": [
+      -10,
+      30
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      184,
+      288,
+      191,
+      309
+     ],
+     "h": [
+      30,
+      45
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      202,
+      297,
+      207.5,
+      309
+     ],
+     "h": [
+      30,
+      40
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      218,
+      176,
+      229,
+      183
+     ],
+     "h": [
+      140,
+      180
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      229,
+      176,
+      239,
+      191
+     ],
+     "h": [
+      130,
+      185
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      239,
+      176,
+      246,
+      191
+     ],
+     "h": [
+      130,
+      155
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.3,
+     "why": "the snow fields, rock and tunnel ceilings over the tunnels"
+    },
+    {
+     "op": "cut",
+     "box": [
+      174,
+      257,
+      232,
+      284
+     ],
+     "h": 30,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here: the lowest storey of the tunnels behind Thousandfall Ridge"
+    },
+    {
+     "op": "cut",
+     "box": [
+      208,
+      284,
+      232,
+      303
+     ],
+     "h": 30,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here: the lowest storey of the tunnels behind Thousandfall Ridge"
+    },
+    {
+     "op": "cut",
+     "box": [
+      186,
+      257,
+      201,
+      262.5
+     ],
+     "h": 4,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here: the lowest storey of the tunnels behind Thousandfall Ridge"
+    },
+    {
+     "op": "cut",
+     "box": [
+      186,
+      262.5,
+      191,
+      269.5
+     ],
+     "h": 12,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here: the lowest storey of the tunnels behind Thousandfall Ridge"
+    },
+    {
+     "op": "cut",
+     "box": [
+      185.5,
+      269.5,
+      191,
+      278
+     ],
+     "h": 20,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here: the lowest storey of the tunnels behind Thousandfall Ridge"
+    },
+    {
+     "op": "cut",
+     "box": [
+      182,
+      274,
+      185.5,
+      278
+     ],
+     "h": 26,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here: the lowest storey of the tunnels behind Thousandfall Ridge"
+    },
+    {
+     "op": "cut",
+     "box": [
+      202,
+      294.5,
+      206,
+      297
+     ],
+     "h": 26,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here: the lowest storey of the tunnels behind Thousandfall Ridge"
+    },
+    {
+     "op": "cut",
+     "box": [
+      210,
+      274,
+      214.5,
+      286
+     ],
+     "h": 4,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here: the lowest storey of the tunnels behind Thousandfall Ridge"
+    },
+    {
+     "op": "cut",
+     "box": [
+      214.5,
+      274,
+      222.5,
+      278.5
+     ],
+     "h": 12,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here: the lowest storey of the tunnels behind Thousandfall Ridge"
+    },
+    {
+     "op": "cut",
+     "box": [
+      217,
+      270,
+      222.5,
+      274
+     ],
+     "h": 20,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here: the lowest storey of the tunnels behind Thousandfall Ridge"
+    },
+    {
+     "op": "cut",
+     "box": [
+      210,
+      286,
+      214.5,
+      294.5
+     ],
+     "h": 12,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here: the lowest storey of the tunnels behind Thousandfall Ridge"
+    },
+    {
+     "op": "cut",
+     "box": [
+      202,
+      290,
+      210,
+      294.5
+     ],
+     "h": 20,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here: the lowest storey of the tunnels behind Thousandfall Ridge"
+    }
+   ]
+  },
+  {
+   "name": "ridge-middle",
+   "why": "the middle storey of the tunnels inside Thousandfall Ridge",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      200,
+      310,
+      216,
+      316
+     ],
+     "h": [
+      10,
+      40
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      172,
+      262,
+      191.9,
+      288
+     ],
+     "h": [
+      30,
+      57
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      207.5,
+      304,
+      217,
+      309
+     ],
+     "h": [
+      30,
+      57
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      178,
+      256,
+      184,
+      262
+     ],
+     "h": [
+      30,
+      57
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      191.9,
+      262,
+      232,
+      297
+     ],
+     "h": [
+      30,
+      57
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      207.5,
+      297,
+      232,
+      304
+     ],
+     "h": [
+      30,
+      57
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      194,
+      256,
+      199,
+      261.5
+     ],
+     "h": [
+      57.1,
+      74
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "box": [
+      168,
+      256,
+      194,
+      318
+     ],
+     "h": 57,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      199,
+      256,
+      232,
+      318
+     ],
+     "h": 57,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      194,
+      266.5,
+      199,
+      318
+     ],
+     "h": 57,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      194,
+      256,
+      199,
+      266.5
+     ],
+     "h": 66,
+     "why": "the tunnel climbs here to a closed end under the upper storey: cut between that end's floor and ceiling"
+    },
+    {
+     "op": "cut",
+     "box": [
+      182,
+      270,
+      191,
+      287
+     ],
+     "h": 44,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      186,
+      266,
+      194,
+      270
+     ],
+     "h": 48,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      199,
+      266,
+      206,
+      270
+     ],
+     "h": 44,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      202,
+      270,
+      206,
+      278
+     ],
+     "h": 52,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      195.2,
+      282.2,
+      198,
+      285
+     ],
+     "h": 52,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      194,
+      266.5,
+      199,
+      269.2
+     ],
+     "h": 44,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      198,
+      282,
+      202,
+      286
+     ],
+     "h": 52,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      202,
+      282,
+      206,
+      290
+     ],
+     "h": 44,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      194,
+      290,
+      210.5,
+      294.5
+     ],
+     "h": 42,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      210.5,
+      290,
+      222.5,
+      309
+     ],
+     "h": 35,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      168,
+      257,
+      182,
+      280
+     ],
+     "h": 35,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      208.5,
+      304,
+      210.5,
+      309
+     ],
+     "h": 35,
+     "why": "the foot of the falls over the mouth of the tunnel here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      182,
+      282.5,
+      191,
+      287
+     ],
+     "h": 38,
+     "why": "the low ceiling over the closed end of the tunnel here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      0,
+      0,
+      512,
+      256
+     ],
+     "h": -90,
+     "why": "the map outside the ridge, which other trims show: this one is for the closed tunnels only"
+    },
+    {
+     "op": "cut",
+     "box": [
+      0,
+      256,
+      168,
+      512
+     ],
+     "h": -90,
+     "why": "the map outside the ridge, which other trims show: this one is for the closed tunnels only"
+    },
+    {
+     "op": "cut",
+     "box": [
+      232,
+      256,
+      512,
+      512
+     ],
+     "h": -90,
+     "why": "the map outside the ridge, which other trims show: this one is for the closed tunnels only"
+    },
+    {
+     "op": "cut",
+     "box": [
+      168,
+      318,
+      232,
+      512
+     ],
+     "h": -90,
+     "why": "the map outside the ridge, which other trims show: this one is for the closed tunnels only"
+    },
+    {
+     "op": "drop",
+     "box": [
+      184,
+      256,
+      232,
+      290
+     ],
+     "h": [
+      -20,
+      29
+     ],
+     "why": "roofs of the tunnels of the storeys below, which other trims show open"
+    },
+    {
+     "op": "drop",
+     "box": [
+      168,
+      286.3,
+      192,
+      310
+     ],
+     "h": [
+      0,
+      60
+     ],
+     "why": "roofs of the tunnels of the storeys below, which other trims show open"
+    },
+    {
+     "op": "drop",
+     "box": [
+      202,
+      294.5,
+      208,
+      307
+     ],
+     "h": [
+      0,
+      44
+     ],
+     "why": "roofs of the tunnels of the storeys below, which other trims show open"
+    }
+   ]
+  },
+  {
+   "name": "ridge-upper",
+   "why": "the upper storey of the tunnels inside Thousandfall Ridge",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      200,
+      310,
+      216,
+      316
+     ],
+     "h": [
+      10,
+      40
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      184,
+      256,
+      232,
+      295
+     ],
+     "h": [
+      57,
+      104
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "box": [
+      168,
+      256,
+      232,
+      318
+     ],
+     "h": 104,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      186,
+      257,
+      191.5,
+      264.5
+     ],
+     "h": 98,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      191.5,
+      257,
+      196,
+      261
+     ],
+     "h": 92,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      196,
+      257,
+      200,
+      261
+     ],
+     "h": 88,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      194,
+      261,
+      198.5,
+      270
+     ],
+     "h": 72,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      200,
+      257,
+      206,
+      261
+     ],
+     "h": 82,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      198.5,
+      261,
+      210,
+      270
+     ],
+     "h": 78,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      210,
+      261,
+      214,
+      274
+     ],
+     "h": 84,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      203,
+      275.5,
+      205.5,
+      278
+     ],
+     "h": 80,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      210,
+      266.5,
+      211.5,
+      269.5
+     ],
+     "h": 80,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      202,
+      274,
+      218,
+      278
+     ],
+     "h": 84,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      202,
+      278,
+      206,
+      287
+     ],
+     "h": 76,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      218,
+      274,
+      222.5,
+      290.5
+     ],
+     "h": 91,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      214,
+      282,
+      218,
+      286
+     ],
+     "h": 94,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      210,
+      282,
+      214,
+      288
+     ],
+     "h": 98,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      222.5,
+      290,
+      230,
+      294
+     ],
+     "h": 84,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      218,
+      290.5,
+      222.5,
+      294
+     ],
+     "h": 88,
+     "why": "the ridge, the falls and the tunnel's own ceiling, cut between its floor and its ceiling here"
+    },
+    {
+     "op": "cut",
+     "box": [
+      0,
+      0,
+      512,
+      256
+     ],
+     "h": -90,
+     "why": "the map outside the ridge, which other trims show: this one is for the closed tunnels only"
+    },
+    {
+     "op": "cut",
+     "box": [
+      0,
+      256,
+      168,
+      512
+     ],
+     "h": -90,
+     "why": "the map outside the ridge, which other trims show: this one is for the closed tunnels only"
+    },
+    {
+     "op": "cut",
+     "box": [
+      232,
+      256,
+      512,
+      512
+     ],
+     "h": -90,
+     "why": "the map outside the ridge, which other trims show: this one is for the closed tunnels only"
+    },
+    {
+     "op": "cut",
+     "box": [
+      168,
+      318,
+      232,
+      512
+     ],
+     "h": -90,
+     "why": "the map outside the ridge, which other trims show: this one is for the closed tunnels only"
+    },
+    {
+     "op": "drop",
+     "box": [
+      172,
+      256,
+      232,
+      301
+     ],
+     "h": [
+      -20,
+      57
+     ],
+     "why": "roofs of the tunnels of the storeys below, which other trims show open"
+    },
+    {
+     "op": "drop",
+     "box": [
+      190,
+      270,
+      201.8,
+      287
+     ],
+     "h": [
+      40,
+      72
+     ],
+     "why": "roofs of the tunnels of the storeys below, which other trims show open"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      194,
+      256,
+      199,
+      261.5
+     ],
+     "h": [
+      57.1,
+      74
+     ]
+    }
+   ]
+  }
+ ]
+}

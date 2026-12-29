@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d114048443b3d06e96e37e027e818f7834c6522a",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "7d9e7f87690a325f905e34f029e60d74055c45ab",
+    "trim.json": "27da9be10c13259300301e1c041a99540be497e4",
+    "walkable.geojson": "8a623b6454a6caaa7ad5aeebb55e06f4522420e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-cave",
+   "meant": true,
+   "text": "The brief lists no exit and no passage, and the game map shows none. The outer wall is closed all the way round on purpose, so reach reports the whole cave as one island.",
+   "applies_to": {
+    "box": [
+     780,
+     725,
+     1270,
+     1245
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-no-ledge",
+   "text": "The floor dips about 1 to 2 yalm here. Its sides slope and people walk through it; only about 1 yalm of its south side is steeper than the climb. It has no ledge, pit mark or water on purpose. The game map draws nothing here.",
+   "applies_to": {
+    "box": [
+     1070,
+     940,
+     1106,
+     970
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gamemap-offset",
+   "text": "The game map's lines lie up to about 12 px east and south of the drawing, most in the south and east. The drawing follows the data. Its shapes and ways are the same as on the game map.",
+   "applies_to": {
+    "box": [
+     780,
+     725,
+     1270,
+     1245
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-foot-rim",
+   "text": "The walls stand on the traced lines, at the inner side of the steep rim along the wall foot. In the texture map up to about 5 px of rock shows outside them. It is wall, not floor left out.",
+   "applies_to": {
+    "box": [
+     780,
+     725,
+     1270,
+     1245
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d114048443b3d06e96e37e027e818f7834c6522a",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "7d9e7f87690a325f905e34f029e60d74055c45ab",
+    "trim.json": "27da9be10c13259300301e1c041a99540be497e4",
+    "walkable.geojson": "8a623b6454a6caaa7ad5aeebb55e06f4522420e1"
+   },
+   "outputs": {
+    "drawing.svg": "33b24a32fab01e1add7c0e622fd0edc9927372fd"
+   }
+  }
+ ]
+}

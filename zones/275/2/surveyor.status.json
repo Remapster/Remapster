@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.990; all floor 0.982); marked not floor, in none of these shares: 841.5 m.u.² of reached floor: halls.ops[2] 135.2 (tops of the same plinths, a yalm over the floor, partly behind the wall); halls.ops[3] 179.2 (tops of the door frames, of the brackets beside them and of the wall lamps, 7 yalms and more over the floor; and the standing lamps); halls.ops[4] 126.5 (north hall, upper floor at 178 to 181: ledges on the two great pillars, the wall columns, the shrine front and the wall tops); halls.ops[5] 46.2 (north hall, lower floor at 170: tops of the slanting side walls and ledges of the south wall, 5 yalms and more over it); halls.ops[6] 338.5 (square hall, floor at 160: top of its walls, 26 yalms up, and ledges on its beams); halls.ops[7] 84.4 (the two northern round chambers, floor at 160: wall tops, brackets and the edge of the hole in the ceiling where the root comes through); halls.ops[8] 71.2 (the two southern round chambers, floor at 150: wall tops and brackets); halls.ops[9] 36.4 (the southwestern round chamber, floor at 150: wall tops and brackets); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "377f4e065338d8771db1808094531c3563df77c1",
+    "frame.json": "71f6adb9e7b201900c408cb21d6b9fb88ce63759",
+    "walkable.geojson": "9abd709b5dac121a350074b3f15b3ee38b18e786"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-trim",
+   "text": "One trim, halls, shows the whole map: no way lies over another. The pieces of level 1 and 2 in the brief are no bridges and no upper floor: they are tops of door frames, brackets, pillars and walls. P1, the ring round the square hall at 186, is the top of its walls, 26 yalms over the floor, with nothing drawn on it. Draw nothing for it on floor-L1 and no dashed walls under it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-hall-heights",
+   "text": "North hall: the northern part lies at 178 to 180. From about y 204 to y 215 the middle slopes down evenly to the southern part at 170. It is one slope without steps, open to both sides of the hall floor.",
+   "applies_to": {
+    "box": [
+     203,
+     178,
+     245,
+     231
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-hall-side-walls",
+   "text": "On both sides of the slope a low wall runs slanting from the great pillar out to the hall's side wall, up to 8 yalms high: upper floor behind it to the north, lower floor in front of it. Its southern end cuts off a small triangle in the corner (x 203 to 209 and x 239 to 245, y 215 to 221). The picture shows floor at 170 there, but it lies behind the wall and nobody stands on it. The game map draws the hall as a plain rectangle.",
+   "applies_to": {
+    "box": [
+     203,
+     203,
+     245,
+     222
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "great-pillars",
+   "text": "Two great pillars from floor to ceiling stand at (214, 206) and (234, 206), about 6 map units across. The cut removes all but their feet; the wall lines show them as diamonds with a stray bar across. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     211,
+     203,
+     237,
+     210
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root",
+   "text": "In the middle of this round chamber a great root comes down through the ceiling into a hole in the broken floor, 4 map units across. The cut leaves its stump, which shows as a black patch. People walk round it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     269,
+     221,
+     275,
+     227
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plinths",
+   "text": "Nine low plinths along the hall walls, a yalm high, are removed, because they run on through the wall into the void and looked like narrow side ways. No way leads there. The floor data still has these strips: north hall at x 203 to 206 and 242 to 245, y 178 to 181 and y 200 to 204, and at (245, 227); square hall at (230, 267), (260, 262), (230, 291) and (262, 291). Leave them out.",
+   "applies_to": {
+    "box": [
+     203,
+     177,
+     263,
+     292
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "Doorways to other maps of the zone that the game map draws as closed wall, from the brief and seen in the 3D view or the data: north hall west (202, 191) to 275/1, north hall south (224, 229) to 275/5, northeastern round chamber north (304, 216) to 275/3, square hall south (256, 293) to 275/3. The corridor end at (208, 293) leads to 275/5. The wall lines partly run across them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-corridor-end",
+   "text": "The south corridor goes down to 140 and ends at the door _pmg at (224, 333). The brief lists no exit and no passage there; the game map draws its end closed. Check what is meant before opening or closing it.",
+   "applies_to": {
+    "box": [
+     221,
+     326,
+     227,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-shapes",
+   "text": "The trim removes no shape the game map draws. The game map shows only the outlines of halls, chambers and corridors, and all of them are there.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "377f4e065338d8771db1808094531c3563df77c1",
+    "frame.json": "71f6adb9e7b201900c408cb21d6b9fb88ce63759",
+    "walkable.geojson": "9abd709b5dac121a350074b3f15b3ee38b18e786"
+   },
+   "outputs": {
+    "trim.json": "721dde382fc463e8943454b08c016ada8c0f2aa2"
+   }
+  }
+ ]
+}

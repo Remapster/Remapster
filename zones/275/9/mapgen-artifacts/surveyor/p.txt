@@ -1,0 +1,18 @@
+trim: out/trim.json
+point | floors within 1 m.u.: h and status | top surface | cut here
+221 270.5 | untargeted 166.0, visible 160.0 to 160.2 | h 160.25, 0:4240 me1_fl_is01 | 163.2 (ops[0])
+243 270.5 | untargeted 166.0 to 172.2, visible 160.0 to 160.2 | h 160.25, 0:4241 me1_fl_is01 | 163.2 (ops[0])
+241 279 | untargeted 174.8 to 178.0, visible 168.0 to 178.0, hidden 168.0 to 174.8 | h 178.00, 0:3932 me1_wal_obj08 | 178.6 (ops[0])
+222.5 279 | visible 168.0 to 178.0, untargeted 174.8 to 178.0, hidden 168.0 to 174.8 | h 178.00, 0:3933 me1_wal_obj08 | 180.0 (ops[0])
+256 205.5 | untargeted 162.7 to 168.0, not floor 162.7 to 167.2, visible 150.0 | h 150.00, 0:944 me1_sfloor01 | 153.0 (ops[0])
+250.4 196 | visible 150.0 to 166.0, empty 150.0 to 166.0, not floor 157.5 to 157.8, hidden 150.0 to 152.4 | h 157.87, 0:2838 me1_enter02 | 165.0 (ops[0])
+219.2 299.4 | visible 170.0 to 188.0, not floor 177.5 to 178.0, hidden 170.0 to 171.0, empty 170.2 | h 177.87, 0:3940 me1_enter02 | 179.7 (ops[0])
+240 259.5 | not floor 172.7 to 177.2, untargeted 172.7 to 177.2, visible 160.0 | h 160.00, 0:4241 me1_fl_is01 | 163.0 (ops[0])
+255.5 206.2 | untargeted 162.7 to 168.0, not floor 162.7 to 167.2, visible 150.0 | h 150.00, 0:944 me1_sfloor01 | 153.0 (ops[0])
+208 242 | untargeted 162.7 to 168.0, not floor 162.7 to 167.2, visible 150.0 | h 150.00, 0:559 me1_sfloor01 | 153.0 (ops[0])
+283 212 | not floor 186.0, visible 160.0 to 176.0, hidden 160.0 to 160.2 | h 160.19, 0:1131 me1_wl_st02_new | 165.1 (ops[0])
+268 222 | not floor 186.0, visible 160.7 to 174.0, empty 161.0, hidden 161.0 | h 163.00, 0:1134 me1_wl_st02_new | 164.3 (ops[0])
+254 299 | visible 163.2 to 173.5, untargeted 167.1 to 173.4, bare 165.5 to 166.0, hidden 163.2 to 165.0 | h 163.93, 0:220 me4_ro_st02_dl | 167.9 (ops[0])
+220 285 | visible 171.0 | h 171.02, 0:4811 me1_enter03a | 174.0 (ops[0])
+244 285 | visible 171.0, bare 171.0 | h 171.02, 0:4906 me1_enter03b | 174.0 (ops[0])
+every surface over each point: scratch/probe.txt

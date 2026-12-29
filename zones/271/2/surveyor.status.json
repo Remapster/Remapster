@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (caves 0.998; all floor 0.998); marked not floor, in none of these shares: 566.6 m.u.² of reached floor: caves.ops[1] 566.6 (narrow terraces on the rock walls and the tops of roots, along the edge of the caves and over about -26, where the caves' floor is at about -30; the game map draws none of them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3f40cb6ca7360588a23d9e04692a3560d6b97aaf",
+    "frame.json": "04f8a3999609c2f901988a264ee30fcb7723ad0e",
+    "walkable.geojson": "da4a36c37fcb0ba30a01093fd38f43d1a456e815"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-is-natural",
+   "text": "The traced wall lines all carry the class for built walls, but every wall here is cave rock: seen in 3D there is no laid stone. Draw them as natural walls.",
+   "applies_to": {
+    "box": [
+     210,
+     175,
+     332,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-line-gaps",
+   "text": "The traced lines have gaps that are no openings, mostly in the tunnels and in the east loop. The floor in the texture and height pictures is whole there: close the walls along it. The only openings to other maps are the five passages in brief.md.",
+   "applies_to": {
+    "box": [
+     210,
+     175,
+     332,
+     306
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "line-across-south-passage",
+   "text": "A traced line runs across the passage to 271/6 at the south-west (px 956,1216), where the data ends. It is no wall: leave the passage open.",
+   "applies_to": {
+    "box": [
+     235,
+     300,
+     243,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-pocket",
+   "text": "The game map draws the walls of the small end cave and of the tunnel east of it so close that they touch at about (311, 264). In the data they are apart, with rock between: the end cave is reached only by the loop to the north.",
+   "applies_to": {
+    "box": [
+     296,
+     255,
+     318,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terraces-not-floor",
+   "text": "The data counts narrow terraces on the rock walls and tops of roots, above -26, as walkable, and brief.md lists them as pieces of L1 and L2. The trim cuts them off and does not count them as floor. They are no bridges: draw nothing for them. Whether a player could climb one from the floor was not tested.",
+   "applies_to": {
+    "box": [
+     210,
+     175,
+     332,
+     306
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3f40cb6ca7360588a23d9e04692a3560d6b97aaf",
+    "frame.json": "04f8a3999609c2f901988a264ee30fcb7723ad0e",
+    "walkable.geojson": "da4a36c37fcb0ba30a01093fd38f43d1a456e815"
+   },
+   "outputs": {
+    "trim.json": "37133d9dccaaa33f2bb1a4500c57ffebeab6d07b"
+   }
+  }
+ ]
+}

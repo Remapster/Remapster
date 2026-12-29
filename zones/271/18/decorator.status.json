@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "33b24a32fab01e1add7c0e622fd0edc9927372fd",
+    "edges.geojson": "d114048443b3d06e96e37e027e818f7834c6522a",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "7d9e7f87690a325f905e34f029e60d74055c45ab",
+    "trim.json": "27da9be10c13259300301e1c041a99540be497e4",
+    "walkable.geojson": "8a623b6454a6caaa7ad5aeebb55e06f4522420e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the outline of the cave and prints no name but the title, which mapgen adds. The brief lists no water, exit, passage or room, and no stairs show in the texture.",
+   "applies_to": {
+    "box": [
+     780,
+     725,
+     1270,
+     1245
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "crystal-north",
+   "text": "A small crystal, about 2 yalm across, stands in the north end chamber near (992, 764). The game map does not draw it, so it is left out (M-03). If it should be shown, the stencil rm-crystal fits here.",
+   "applies_to": {
+    "box": [
+     975,
+     742,
+     1012,
+     785
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "crystal-south",
+   "text": "A crystal like the one in the north end chamber stands in the south-west end chamber near (926, 1211). It is left out for the same reason; draw both or neither.",
+   "applies_to": {
+    "box": [
+     906,
+     1192,
+     947,
+     1229
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-patches-decor",
+   "text": "The dark patches on the floor are stains in the ground's texture, not water or holes. The game map draws nothing there, so nothing is drawn.",
+   "applies_to": {
+    "box": [
+     976,
+     940,
+     1260,
+     1160
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "33b24a32fab01e1add7c0e622fd0edc9927372fd",
+    "edges.geojson": "d114048443b3d06e96e37e027e818f7834c6522a",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "7d9e7f87690a325f905e34f029e60d74055c45ab",
+    "trim.json": "27da9be10c13259300301e1c041a99540be497e4",
+    "walkable.geojson": "8a623b6454a6caaa7ad5aeebb55e06f4522420e1"
+   },
+   "outputs": {
+    "decor.svg": "b1376054611e8468172a189553b9d64c2b3ac3d6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

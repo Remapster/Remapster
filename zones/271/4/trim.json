@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "the one cave floor, with its roof, the roots and the shelves of its walls removed",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "notfloor", "names": ["root_*"], "why": "tree roots along the cave walls and under the roof; nobody walks on them"},
+    {"op": "drop", "names": ["root_*"], "why": "the same roots: they hang over the edge of the floor"},
+    {"op": "notfloor", "box": [206, 183, 277, 317], "h": [-26.5, -15], "why": "shelves of the cave wall, 3.5 yalms and more over the ground, which lies at -31 to -28.5 here"},
+    {"op": "notfloor", "box": [277, 224, 287, 317], "h": [-26.5, -15], "why": "the same shelves in the east, south of where the northeast tunnel climbs"},
+    {"op": "cut", "above": 2, "why": "the cave's roof and the walls leaning in over the floor"}]}]}

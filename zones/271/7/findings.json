@@ -1,0 +1,111 @@
+{
+ "format": "remapster-findings/2",
+ "map": "271/7",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:43Z",
+   "reviewed": {
+    "decor.svg": "815bc4f2ce908f26a0d23f4b915a4c16ba407f16",
+    "drawing.svg": "f080bd56ead2eb1f43a7303e810e13bd2f1b02f0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c92ce3d061c4b9bdd70e143ad4ffa8088db7b304"
+   },
+   "coverage": {
+    "G-7": "The tunnel to 271/2 is open and fades out past the cut; walls join and follow the floor.",
+    "H-7": "Only the north wall of the way to the north-east caves, clean.",
+    "G-8": "West side of the hall and the tunnel through door _pi7: open, walls follow the floor. The drop at (941, 993) is a mound with mushrooms on it, seen in 3D; it needs no line.",
+    "H-8": "Hall and south tunnel are clean; the cliff ledge-1 meets the north wall. No red arrow is right: ivy hangs down the whole face, so one-way is not proven. The listed drops here are up to 1.8 yalm, at mushroom mounds and wall banks, no ledge across the floor.",
+    "I-7": "North-east caves: walls follow the floor, the rock at (1172, 887) bends the wall in as the data has it; both arms open.",
+    "J-7": "The passage to 271/8 is open and fades out; clean.",
+    "I-8": "The dead-end cave in the south is closed and its narrow way is open; clean.",
+    "H-9": "South wall of the tunnel joins ledge-1 with no gap; the cliff's shadow lies on its low west side, as it should.",
+    "I-9": "The passage to 271/12 is open and fades out; clean.",
+    "G-9": "West caves: walls follow the floor, the rock at (856, 1163) bends the wall in as the data has it; the east arm is closed at its tip.",
+    "G-10": "The passage to 271/11 is open and fades out; clean."
+   },
+   "summary": "The cave is complete and matches the measured floor and the shape of the game map. All four passages are open, the 10 yalm cliff ledge-1 has its line and shadow, and nothing on the game map is missing. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:15Z",
+   "reviewed": {
+    "decor.svg": "c39722eb4794818c159ef2fc73aa0cd2aff158b3",
+    "drawing.svg": "f080bd56ead2eb1f43a7303e810e13bd2f1b02f0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "88aa87cd087d15ab37062f070b6e29c2174e0287"
+   },
+   "coverage": {
+    "G-7": "Unchanged: the tunnel to 271/2 is open and fades out past the cut.",
+    "H-7": "Unchanged: only the north wall of the way to the north-east caves, clean.",
+    "I-7": "Unchanged: north-east caves, both arms open, walls follow the floor.",
+    "J-7": "Unchanged: the passage to 271/8 is open and fades out.",
+    "G-8": "Unchanged: west side of the hall and the tunnel through door _pi7, open and clean.",
+    "H-8": "The arrow's head lies on the low floor with floor all round it and touches no wall; hall and south tunnel are unchanged.",
+    "I-8": "The arrow's tail just reaches in at the south edge, on the high floor, clear of the north wall; the dead-end cave is unchanged.",
+    "H-9": "The arrow crosses ledge-1 near its middle, and the ledge still reads on both sides of it and meets both walls.",
+    "I-9": "The arrow's tail ends before the bend; the passage to 271/12 is open and fades out.",
+    "G-9": "Unchanged: west caves, walls follow the floor, the east arm is closed at its tip.",
+    "G-10": "Unchanged: the passage to 271/11 is open and fades out."
+   },
+   "summary": "The red arrow drop.ledge-1 now crosses the cliff ledge-1, from the high floor in the east to the low floor in the west, clear of the walls. Nothing else changed. The map is complete, with no new findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The red arrow rm-one-way now crosses ledge-1 at (1056, 1088), tail on the upper floor in the east, head on the lower floor in the west, clear of the walls. It has the full size, 112 x 40 px: the way is about 34 px wide and the head about 21 px, and L-06 allows the small arrow only where the head is wider than the way. My folder does not show map 12, so I could not compare the size with drop.west-pocket and drop.south. If those are the small one, x=1027.4 y=1074.35 width=72.8 height=26 with the same turn fits here too. That the drop works one way only is taken from the finding: my data does not say whether the ivy can be climbed.",
+     "changed": [
+      "drop.ledge-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop.ledge-1 crosses ledge-1 at (1056, 1088), its tail on the floor at -10 in the east and its head on the floor at -20 in the west, clear of both walls. The full size is right by L-06, as the head (about 21 px) is narrower than the way (about 34 px). Map 12 is not in this folder, so its size there is not compared."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9",
+   "box": [
+    1015,
+    1066,
+    1097,
+    1110
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The drop at ledge-1 has no red arrow, the same drops on map 12 have one",
+   "text": "ledge-1 crosses the whole way that leads to the passage to map 12. East of it the floor is at about -10 yalm, west of it at about -20: people can drop down to the west, not walk up to the east. Without an arrow the line reads as a wall that closes the way between map 7 and map 12. Map 12 has the same 10 yalm drop twice, with the same rope hanging from the edge, and shows a red arrow at both (drop.west-pocket and drop.south). Right is the same here (E-09, Z-01): the stencil rm-one-way across ledge-1 at about 1056,1088, in the size map 12 uses, tail on the east side, head pointing west, clear of the walls.",
+   "status": "fixed"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caverns",
+   "why": "the one cave floor, under its ceiling and roots",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceiling, the hanging roots and the overhanging tops of the walls over the walked floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224,
+      195,
+      273,
+      247
+     ],
+     "h": [
+      -17.5,
+      -5
+     ],
+     "why": "upper hall and its tunnels: ceiling shells, root tops and wall shoulders; people walk at -19.4 to -20.8"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      247,
+      254,
+      276
+     ],
+     "h": [
+      -17.5,
+      -5
+     ],
+     "why": "middle tunnel: ceiling and wall shoulders; people walk at -19.4 to -21"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      267,
+      241,
+      276
+     ],
+     "h": [
+      -18.5,
+      -5
+     ],
+     "why": "west ramp, upper half: tunnel ceiling at -16 over the ramp at -21"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      228,
+      267,
+      236,
+      278
+     ],
+     "h": [
+      -22.5,
+      -5
+     ],
+     "why": "west ramp, lower half: tunnel ceiling at -20 over the ramp at -26"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      260,
+      247,
+      266,
+      258
+     ],
+     "h": [
+      -18.5,
+      -5
+     ],
+     "why": "east ramp, upper half: tunnel ceiling at -16 over the ramp at -21"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      266,
+      247,
+      271,
+      258
+     ],
+     "h": [
+      -22.5,
+      -5
+     ],
+     "why": "east ramp, lower half: tunnel ceiling at -20 over the ramp at -26"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271,
+      248,
+      288,
+      278
+     ],
+     "h": [
+      -27,
+      -5
+     ],
+     "why": "east tunnel: ceiling and wall shoulders; people walk at -29 to -31"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222,
+      278,
+      288,
+      324
+     ],
+     "h": [
+      -27,
+      -5
+     ],
+     "why": "lower halls, tunnels and the west end: ceiling shells, root tops and wall shoulders; people walk at -28.4 to -31"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (caves 0.995; all floor 0.987); marked not floor, in none of these shares: 482.7 m.u.² of reached floor: caves.ops[1] 394.8 (roots along the cave walls and ceiling: nobody walks on them); caves.ops[2] 203.4 (back of the cave ceiling, 5 to 6 yalms over the floor of -17 to -20, round the two chambers and in the south); caves.ops[3] 4.1 (back of the ceiling over the west tunnel, going down to map 2); caves.ops[4] 4.2 (back of the ceiling over the north-east tunnel); caves.ops[5] 4.1 (back of the ceiling over the east tunnel, going down to map 9); caves.ops[6] 4.7 (back of the ceiling over the north-west tunnel); caves.ops[7] 27.4 (back of the cave ceiling over the north-east cavern, whose floor is at -30 to -26); caves.ops[8] 19.2 (back of the cave ceiling over the north-west cavern, whose floor is at -10 to -7, and a hanging plant); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6144a43851e39ed790c0ad583a793585b5db44f0",
+    "frame.json": "d7262f55a6dbdf8f2b2508495d5fe4c817fde8f7",
+    "walkable.geojson": "3b0c635a89a9925caa66bc8f6d196b49c67a83a2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The map is one cave on one floor, without a bridge or an upper way. The level 1 and level 2 pieces in the brief, also those marked 'crosses the floor' (P3, P4, P6 to P10), are the back of the cave ceiling and the tops of roots along the walls. The trim marks nearly all of them as no floor. Draw no floor-L1 and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     214,
+     208,
+     296,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "slopes",
+   "text": "The two chambers in the middle lie at -20 yalm, the north-west cavern at -10 to -6, the north-east cavern at -30 to -26. The tunnels between them are plain slopes.",
+   "applies_to": {
+    "box": [
+     214,
+     208,
+     296,
+     321
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "false-ends",
+   "text": "The traced wall lines close two passages that are open: to 271/2 at px (860, 928) and to 271/9 at px (1147, 896). The lines and the thin slivers of rock there come from the edge of the data. Leave both open.",
+   "applies_to": {
+    "box": [
+     213,
+     209,
+     291,
+     236
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "The traced walls have gaps where the cave wall goes on without an opening, about px: (922-949, 855-890) both sides of the north-west tunnel, (875-883, 939-961) west tunnel, (965, 949-970) west wall of the small chamber, (1128-1140, 841) north-east cavern, (1075-1086, 1077-1121) east wall of the large chamber and the tunnel below it. Close them along the edge of the floor in the texture.",
+   "applies_to": {
+    "box": [
+     214,
+     208,
+     296,
+     321
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes the cave ceiling, the overhanging walls and roots more than 2 yalms over the floor. The game map draws none of them, and no shape it draws is removed.",
+   "applies_to": {
+    "box": [
+     214,
+     208,
+     296,
+     321
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6144a43851e39ed790c0ad583a793585b5db44f0",
+    "frame.json": "d7262f55a6dbdf8f2b2508495d5fe4c817fde8f7",
+    "walkable.geojson": "3b0c635a89a9925caa66bc8f6d196b49c67a83a2"
+   },
+   "outputs": {
+    "trim.json": "7efeb31b7adf67281c7a817741a7cb8fef64bf6d"
+   }
+  }
+ ]
+}
