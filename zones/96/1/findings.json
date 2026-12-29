@@ -130,6 +130,17 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-unreached is off both walls, so the western valley has full-strength lines like the other canyons. I found nothing in the data that stops people in the tunnel: this map's walkable floor lacks the valley, but floor of both maps meets at (736, 1168). With this, F001 (paler towers) no longer applies.",
+     "changed": [
+      "wall-64",
+      "wall-65"
+     ]
     }
    ],
    "role": "cartographer",
@@ -165,6 +176,19 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The tunnel up to x = 736 is now paper floor on floor-L0 with two trail sides, as the other six. floor-29 on context is only the way past, from 736 to 768. The mouth on the field stays open.",
+     "changed": [
+      "floor-29",
+      "floor-30",
+      "wall-70",
+      "wall-71"
      ]
     }
    ],

@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+    "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+    "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+    "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+    "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -183,7 +200,7 @@
   },
   {
    "id": "west-valley",
-   "text": "No path of the data reaches this valley, so its walls carry data-unreached. The game map draws it like the rest. A tunnel leads from it to door _2op of map 96/2: if that door opens for players, the mark should go.",
+   "text": "People reach this valley through the tunnel from map 96/2 (door _2op there), so its lines are at full strength (F002). The walkable data of this map alone has no floor here, which is why reach may report it as an island. The first bend of the tunnel, near (700,1163), is hidden by rock in the pictures and drawn by estimate.",
    "applies_to": {
     "box": [
      580,
@@ -203,7 +220,7 @@
   },
   {
    "id": "west-valley-towers",
-   "text": "Three round towers joined by wall walks stand across the valley, at about (628,1080), (619,1104) and (631,1127).",
+   "text": "Three round towers joined by wall walks stand across the valley, at about (628,1080), (619,1104) and (631,1127). The valley counts as reachable now, so the towers need no paler lines (F001 rests on the old state).",
    "applies_to": {
     "box": [
      610,
@@ -213,7 +230,8 @@
     ]
    },
    "for": [
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -310,6 +328,21 @@
    },
    "outputs": {
     "drawing.svg": "f408333cff3f7ffcbb5d672cad0debd2411523cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+    "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+    "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+    "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+    "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+   },
+   "outputs": {
+    "drawing.svg": "d116b95821ad7321a57dbe949cfcda1f92b7ca1e"
    }
   }
  ]
