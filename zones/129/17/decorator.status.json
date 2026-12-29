@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ffd13400cf3f1d936fcfd2fc1d4ce56b613f7153",
+    "edges.geojson": "9eb6b751543518895efd05926eff673df0c1ed4d",
+    "features.geojson": "af444d1c2e19f0d59e7eeb1694ebef5d9b9715c1",
+    "frame.json": "c20f419797ff72e69bde0e72ada7c5d18c19c7d5",
+    "trim.json": "c045a709cbbf291ce897fbbe167b9ea7eed3c0d3",
+    "walkable.geojson": "e271d019ba02e53e4a975f57209f12854d7ea632"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name but its title, and the brief lists no exits, so labels.json is empty on purpose. The five ways out are passages to other maps of the zone and get no label (E-04).",
+   "applies_to": {
+    "box": [
+     734,
+     784,
+     1250,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-arrows",
+   "text": "The two red arrows stand at drops of about 6 yalms that the game map does not show: west tunnel from north to south, east tunnel from south to north. They have the small size (65 %) because the tunnels are about 17 px wide, and are turned 6 degrees off the vertical to follow them.",
+   "applies_to": {
+    "box": [
+     976,
+     976,
+     1072,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "slope-notches",
+   "text": "The texture has a few lines across the climb at (960, 952) and (1088, 1095). In 3D they are layers in the rock at the head of a natural notch in the slope, with shrubs in it, and no steps. So no stairs are drawn there.",
+   "applies_to": {
+    "box": [
+     950,
+     940,
+     1096,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shells-left-out",
+   "text": "Three large shell shapes on the cave floor, at about (940, 1118), (959, 1155) and (1053, 1133), show in the texture but not on the game map. They are left out, after T-06.",
+   "applies_to": {
+    "box": [
+     926,
+     1104,
+     1070,
+     1170
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ffd13400cf3f1d936fcfd2fc1d4ce56b613f7153",
+    "edges.geojson": "9eb6b751543518895efd05926eff673df0c1ed4d",
+    "features.geojson": "af444d1c2e19f0d59e7eeb1694ebef5d9b9715c1",
+    "frame.json": "c20f419797ff72e69bde0e72ada7c5d18c19c7d5",
+    "trim.json": "c045a709cbbf291ce897fbbe167b9ea7eed3c0d3",
+    "walkable.geojson": "e271d019ba02e53e4a975f57209f12854d7ea632"
+   },
+   "outputs": {
+    "decor.svg": "ae04979c6d629ed60fca3cfcea6a551c4bdfa6d4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
