@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b52fd145b4f0e53fbfbbe54660eaff820dc5e25c",
+    "features.geojson": "30fa0814305f66baeddca721596684019dafa925",
+    "frame.json": "4da1129b6183cdba259f1fc6ae514be251230c63",
+    "trim.json": "da31a2c02334874b4d2c027fd3a1d61c2bdde7d0",
+    "walkable.geojson": "d29dddbd172500dccd72685ab97432f83a79e62e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,8 +60,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "joined-doorways",
-   "text": "Between a corridor and the next hall the data has a passage about 5 px long. Two walls that close would run together, so each corridor is drawn up to the hall's wall, with one wall line and one opening 8 px wide. Between two corridors (y 1024, y 1152, x 864, x 1184) the one line stands in the middle of the passage. The doors _24t and _24u are such openings: the wall line stands at x 995 and 1053, 3 px from the door, so svgq doors says 'no line'; both are open.",
+   "id": "doorway-necks",
+   "text": "Every doorway is a neck 6 px long and 8 px wide, as in the data and as F002 asks. The walls on its two sides leave a narrow strip of land between a corridor and the next hall; that is meant.",
    "for": [
     "reviewer"
    ],
@@ -203,7 +220,7 @@
   },
   {
    "id": "platform-centre",
-   "text": "A low platform with a blue round surface in the middle of the hall, about 1 yalm, with a sloping way up at its south side over the floor. It is walkable floor without a ledge, and the game map draws nothing there.",
+   "text": "A low platform with a blue round surface in the middle of the hall, about 1 yalm over the floor, with a sloping way up at its south side. It is walkable floor without a ledge, and the game map draws nothing there.",
    "applies_to": {
     "box": [
      1014,
@@ -235,6 +252,21 @@
    },
    "outputs": {
     "drawing.svg": "cc5a38fab1e6d7e88d8dc43de0ec3cbf12ddef23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b52fd145b4f0e53fbfbbe54660eaff820dc5e25c",
+    "features.geojson": "30fa0814305f66baeddca721596684019dafa925",
+    "frame.json": "4da1129b6183cdba259f1fc6ae514be251230c63",
+    "trim.json": "da31a2c02334874b4d2c027fd3a1d61c2bdde7d0",
+    "walkable.geojson": "d29dddbd172500dccd72685ab97432f83a79e62e"
+   },
+   "outputs": {
+    "drawing.svg": "2d704c221fe7028b72d6e479f3861b8eda189408"
    }
   }
  ]
