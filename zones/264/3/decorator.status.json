@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "822fdd74620a0ffb3644a00e1599a83f2fd66338",
+    "edges.geojson": "25730e741388951475e5e72e57b371390fe05f7b",
+    "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+    "frame.json": "3eaa3c7957029537b983510d8b61bb11364c49bf",
+    "trim.json": "b84542a8a332ac1992f50f9650dd6c3db0f01dbb",
+    "walkable.geojson": "fb265b89e54e76c25cf7ba4b5b35942a90647656"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wood-position",
+   "text": "The wood's outline is traced by eye from the game map, at the place where the game map shows it. The game map does not line up with the data by any known shift, so the wood may sit off by an unknown amount. All paths lie inside it.",
+   "applies_to": {
+    "box": [
+     634,
+     676,
+     1428,
+     1350
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only the title, and the brief has no exits and names no place. The four passages lead to other maps of this zone and get no name.",
+   "applies_to": {
+    "box": [
+     820,
+     840,
+     1340,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates-not-drawn",
+   "text": "The root gates at 1204,924 and 884,1180 and the thicket at 1076,1020 are not drawn: the cartographer's handoff says they open during the event, and the game map does not show them.",
+   "applies_to": {
+    "box": [
+     856,
+     892,
+     1212,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs",
+   "text": "The pale bands near 1195,925, 890,1165 and 1007,1115 have no lines across the climb in the texture, and the height map shows no flight of steps there. They are low banks that people walk over, so they stay plain floor.",
+   "applies_to": {
+    "box": [
+     856,
+     892,
+     1212,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "822fdd74620a0ffb3644a00e1599a83f2fd66338",
+    "edges.geojson": "25730e741388951475e5e72e57b371390fe05f7b",
+    "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+    "frame.json": "3eaa3c7957029537b983510d8b61bb11364c49bf",
+    "trim.json": "b84542a8a332ac1992f50f9650dd6c3db0f01dbb",
+    "walkable.geojson": "fb265b89e54e76c25cf7ba4b5b35942a90647656"
+   },
+   "outputs": {
+    "decor.svg": "330b77d2bf9b75c503d427c0c67483bcd1ac415b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
