@@ -52,6 +52,30 @@
     "I-9": "unchanged: chamber and tunnel are right"
    },
    "summary": "The four mounds at the north gates now show bare paper, and the three ways to the gates read clearly. The rest of the map is as it was and agrees with the data. Only a small strip of steep rock beside the west deck is still drawn as floor, a blemish."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:49Z",
+   "reviewed": {
+    "decor.svg": "200d739c8374e2721a2579867508077cca082ae4",
+    "drawing.svg": "76600ce3e1651c700d6274066aab35cd11e12fb0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6e085299dd8179746c9a84cdf9b216b814c3747a"
+   },
+   "coverage": {
+    "G-7": "the outer mound is floor again up to its lines, the way behind gate _kl4 is open and dashed",
+    "H-7": "the mounds are floor again, the ways behind gates _kl5 and _kl6 are open, dashed and fade out",
+    "F-8": "unchanged: the way on to 93/0 is open and fades out",
+    "G-8": "the strip beside the west deck is bare paper, its lines have not moved; mound as in G-7",
+    "H-8": "mounds are floor up to their ledges; bridge, flights and decks unchanged and right",
+    "I-8": "unchanged: tunnel and junction are open and join well",
+    "F-9": "unchanged: chamber, junction and the ways to 93/0 and 93/18 are right",
+    "G-9": "unchanged: chamber and tunnels are right",
+    "H-9": "unchanged: chamber and tunnels are right",
+    "I-9": "unchanged: chamber and tunnel are right"
+   },
+   "summary": "The three open findings are fixed: the four mounds are floor again as on the other two great halls, the ways behind the gates have dashed sides, and the steep rock beside the west deck is bare paper. The map is complete, all doors are open, and nothing new was found."
   }
  ],
  "findings": [
@@ -74,7 +98,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "fixed",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The tops of the four mounds are drawn as floor",
@@ -103,6 +127,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "the floor inside the four outlines is gone, the bare paper shows right up to the lines, and the outlines and the three ways to the gates are unchanged and open"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "F003 of the zone review asks for the opposite, so that the three great halls look the same; it holds, and the floor on the mounds stays"
     }
    ]
   },
@@ -122,7 +153,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The steep rock west of the west deck is drawn as floor",
@@ -144,6 +175,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the strip between wall-t72d90 and the west deck shows bare paper right up to its lines, which have not moved"
     }
    ]
   },
@@ -173,6 +211,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all four mounds have floor up to their ledges and the walls behind, a shade lighter than the hall; the ledges are unchanged"
     }
    ],
    "role": "cartographer",
@@ -190,7 +235,7 @@
    "category": "missing",
    "title": "The four earth mounds in the hall have no floor",
    "text": "The three great halls (93/3, 93/5, 93/7) are the same. The four long mounds between the ways to the lower doors, about 5 yalms high, are walkable in walkable.geojson on all three; 93/3 and 93/5 give them floor inside their ledges, and here they are bare paper, so they read as solid rock. Right: floor on all four, their ledges as they are (F-02, Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -220,6 +265,13 @@
       "floor-11",
       "floor-12"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the sides of all three ways behind the gates are dashed and fade out, their mouths are open; the 3D view shows 93/6 over them"
     }
    ],
    "role": "cartographer",
@@ -239,7 +291,7 @@
    "category": "design",
    "title": "The three ways under the deck of 93/6 are solid",
    "text": "The deck of 93/6 lies over these three passages to 93/17, as that of 93/4 over the ones of 93/3, and the deck of 93/5 over its own. Both others draw the sides dashed there (E-02); here they are solid, by data-covered=\"no\". Right: data-covered=\"yes\" on floor-10, floor-11 and floor-12.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
