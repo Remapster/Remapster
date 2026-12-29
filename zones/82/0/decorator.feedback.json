@@ -1,0 +1,47 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "palisade-one-way-arrows",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Five barriers have a ramp and a platform that lead over them one way only. Draw the red one-way arrow (rm-one-way) across each, small enough to stay clear of the walls beside it: G-6, wall-66, at 916,830 pointing north-east; I-7, wall-65, at 1152,959 pointing north; J-8, wall-61, at 1264,976 pointing east; I-9, wall-63, at 1092,1180 pointing east; J-11, the ledge west of the river, at 1250,1424 pointing north. tree-20 stands on the ramp at I-7: move it off, or leave it out. The palisades wall-62 (I-6) and wall-64 (I-9) get no arrow: their platforms stand apart from them.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: on the height map each of the five has a ramp up to a platform on the side the arrow comes from, and a drop of 5 to 7 yalms from the platform on the other side, so people can get down there and not come back. Such a drop has the red arrow (E-09). The way over wall-61 is the only one from the forest to Batallia Downs [S] and the northern Vunkerl Inlet [S]."
+  },
+  {
+   "id": "gone-logs",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Take out four logs over the river: log-8 (I-9, 1169,1114), log-9 (I-9, 1178,1199), log-11 (J-11, 1242,1359) and log-12 (J-11, 1268,1389). Let the water run through at these places: join water.river-11, water.river-13 and water.river-10, and join water.river-9, water.river-8 and water.river-7, up to the shore lines. The other logs stay.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: these four logs lie in Jugner Forest (104) and not in this zone: the height map shows the river bed without a break there, and the data of the walkable floor has no way across."
+  },
+  {
+   "id": "stone-crossings-one-way",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Three river crossings of stones work one way only. Draw a small red one-way arrow (rm-one-way) across the river at each: I-8 at 1203,1006 pointing east, in place of log-10, since stones and no log lie there; J-10 at 1222,1263 pointing north-east; J-11 at 1267,1452 pointing east.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: on the height map the stones rise gently from the bank where the arrow starts and end in a drop of about 2 to 3 yalms at the other bank, so people can jump down but not climb back (E-09)."
+  },
+  {
+   "id": "batallia-line-break",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "M-4, the exit name Batallia Downs [S] (exit.zone_line:z2a2): break it after Batallia, so that the second line reads Downs [S]. Its place and arrow stay.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: now only [S] stands on the second line and looks like a leftover. The game map breaks the name after Batallia too.",
+   "applies_to": {
+    "box": [
+     415.0,
+     120.0,
+     492.5,
+     145.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
