@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -85,6 +85,24 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "regeneration ticket #6",
+   "new_remarks": [
+    "cartographer:tube-west-closed",
+    "decorator:tube-west-like-east"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -102,6 +120,11 @@
    "by": "reviewer",
    "at": "2026-12-26",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 2 started: regeneration ticket #6; first the cartographer"
   }
  ]
 }
