@@ -54,6 +54,27 @@
     "I-11": "the roots are one slim band from wall to wall, lighter than the walls; door _7b2 has no wall across, svgq only sees a door box longer than the hall is wide"
    },
    "summary": "The ways, halls and rocks match the heights and the texture, and all four ways out are open. The barrier in the south hall now reads as a band of roots, and the big trunks fill their bulges. Nothing is left open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T06:02Z",
+   "reviewed": {
+    "decor.svg": "8024035f9c3fb52ca782c9e0c1c237f7af3bddd6",
+    "drawing.svg": "5d7e98eeb8467850904fcb09b9f33763db7257d1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "1e35211be4ef5468ea62231c1ae22134eba3f9bf"
+   },
+   "coverage": {
+    "H-9": "unchanged: the hall, its rock and both trunks as before, walls join",
+    "I-9": "unchanged: the ways round the long rock are open, trunks clear of the walls",
+    "H-10": "unchanged: door _pef and the ways between the rocks are open",
+    "I-10": "the roots are gone, the hall is even floor up to its north wall; the bend to 264/10 is unchanged",
+    "J-10": "unchanged: the way out to 264/10 is open and fades at its end",
+    "H-11": "unchanged: the way out to 264/11 is open and fades at its end",
+    "I-11": "the roots are gone and left no trace in the floor; door _7b2 has no wall across, svgq only sees a door box longer than the hall is wide"
+   },
+   "summary": "The ways, halls and rocks match the heights and the texture, and all four ways out are open. The roots at door _7b2 are taken out, so the south hall is open from end to end. Nothing is left open."
   }
  ],
  "findings": [
@@ -208,6 +229,13 @@
       "root-barrier-c",
       "root-barrier-d"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five root shapes are out of the map. The hall at door _7b2 is open, even floor from wall to wall, as R-03 has it for a door."
     }
    ],
    "role": "decorator",
@@ -229,7 +257,7 @@
    "category": "wrong",
    "title": "A door of roots is drawn across the way here, and on no other map",
    "text": "The roots across the way at (1120, 1344) are the door _7b2 in doors.md. The same roots, seen in 3D, stand on 264/3 at (1204, 924) and (884, 1180), doors _7b0 and _7b3, and on 264/9 at (908, 1168), door _7b1. Those maps leave the way open there. So a player reads this one way as blocked and the three others as free. The map draws no door symbols, and the way at a door is open (R-03). Right: the way open and empty here too, as on 264/3 and 264/9: take out the five shapes named.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
