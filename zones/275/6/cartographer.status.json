@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -80,7 +97,7 @@
   },
   {
    "id": "great-hall-bank",
-   "text": "The north-west corner of the great hall lies 10 yalms lower than the rest, with an L-shaped bank of about 45 degrees between. No ledge is drawn: the data counts the bank as walkable and 3D shows one even slope without a vertical face, though the height map reads a jump of 2.7 yalms at its foot. It is a slope without steps, so no stairs. The main floor height is set to 171 so that the tone shows the lower corner.",
+   "text": "Corrected in r1 (F001): the north-west corner of the great hall lies 10 yalms lower (180) than the rest (190), and people cannot walk up between them there. The foot of the L-shaped bank stands upright for about 2.7 yalms and has a ledge now (ledge-t651b4); above that the bank slopes at about 48 degrees to the higher floor, plain and without a line. No stairs. On this map the corridors by the middle hall join the two floors. Not measured: whether people can drop down over the ledge from the higher floor, which decides about a one-way arrow (E-09). The main floor height stays at 171, so that the tone shows the lower corner.",
    "applies_to": {
     "box": [
      1080,
@@ -168,6 +185,21 @@
    },
    "outputs": {
     "drawing.svg": "409cf32f7c9700256c62fd460220229d0ad73fbb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   },
+   "outputs": {
+    "drawing.svg": "4149e83d1f5a5bcbbae943eef4c866ad422b48be"
    }
   }
  ]
