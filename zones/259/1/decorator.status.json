@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "aada144a0be539dc05e2f8bffc50c9fed9ed4683",
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints only the title, and the brief gives no exit and no place name. The two passages lead to other maps of the zone and get no label.",
+   "text": "labels.json is empty on purpose: the game map prints only the title, and the brief gives no exit and no place name. The three passages lead to other maps of the zone and get no label.",
    "applies_to": {
     "box": [
      1080,
@@ -76,6 +94,43 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "gate-sides-not-dashed",
+   "text": "F002: the gate bars now stand at the ways to 259/2 and 259/8, but compose still draws the sides of the way past them as plain lines. A gate lies over both ways, so they should be dashed (E-02). That is set on the floor in the drawing, which is the cartographer's: data-covered=\"yes\" on floor-2 (north) and floor-3 (east). The way to 259/15 is dashed already.",
+   "applies_to": {
+    "box": [
+     1384,
+     670,
+     1416,
+     716
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-bars-on-wall",
+   "text": "decor-check reports the four gate bars (gate-north.w, gate-north.e, gate-east.n, gate-east.s) as fills on wall-1, wall-2, wall-10 and wall-11. This is meant: each bar stands on the end wall of the channel, as on the game map (F002). The way to 259/15 has no bar, as the game map draws only a thin line there.",
+   "applies_to": {
+    "box": [
+     1348,
+     704,
+     1452,
+     720
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -93,6 +148,23 @@
    },
    "outputs": {
     "decor.svg": "6b74a3a1ad70c27f894a7ea1727ec5922d78e285",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "aada144a0be539dc05e2f8bffc50c9fed9ed4683",
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   },
+   "outputs": {
+    "decor.svg": "10d8e8192bb955f564a2ac687c92efebd3c90d0d",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
