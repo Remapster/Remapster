@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "6f27d21f86af7157a809e483aa609670c0ddf0b6",
+    "edges.geojson": "432a24bd04416f70847185e65a24b74e95f8801c",
+    "features.geojson": "ddd84108b9ce7c3cff131baa4f9f73429ea20e67",
+    "frame.json": "89b2cb42c8811bc89410adc825b6abb8bb2fbb43",
+    "trim.json": "f569419e6783c5bc3e716dddda9de0344b6c2321",
+    "walkable.geojson": "6b880fae8c4ef590fa3d96a772a3521fcbe97d96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -31,24 +49,6 @@
      768,
      704,
      1280,
-     1312
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "teleporters-not-drawn",
-   "text": "The six teleporter platforms, at (896,896), (1152,896), (832,1152), (1216,1152), (960,1280) and (1088,1280), are not drawn: the game map shows none, and the markers map_to_b to map_to_e, teleporter_f and teleporter_g stand on them. The blue discs are not water. If a plinth is wanted under the markers, it is a small paper-coloured shape of about 20 px in each of the six chambers.",
-   "applies_to": {
-    "box": [
-     800,
-     864,
-     1248,
      1312
     ]
    },
@@ -76,6 +76,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "plinths-traced-here",
+   "text": "The plinths and columns of the four halls are traced from this map's own texture and height maps, as the drawing of 75/1 is not in the decorator's sandbox. Outline class (rm-s-decoration) and column radius (3 px) may differ from 75/1. The game map draws neither these nor the teleporter platforms; findings F002 and F003 ask for them.",
+   "applies_to": {
+    "box": [
+     768,
+     704,
+     1280,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -93,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "10550062cc4bc89a222c38e116af8bfd6c90cd58",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6f27d21f86af7157a809e483aa609670c0ddf0b6",
+    "edges.geojson": "432a24bd04416f70847185e65a24b74e95f8801c",
+    "features.geojson": "ddd84108b9ce7c3cff131baa4f9f73429ea20e67",
+    "frame.json": "89b2cb42c8811bc89410adc825b6abb8bb2fbb43",
+    "trim.json": "f569419e6783c5bc3e716dddda9de0344b6c2321",
+    "walkable.geojson": "6b880fae8c4ef590fa3d96a772a3521fcbe97d96"
+   },
+   "outputs": {
+    "decor.svg": "4abd9a4d0067ae7547845aca441d3d669dddffd8",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

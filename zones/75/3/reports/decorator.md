@@ -1,8 +1,8 @@
-# Report, map 75/3, round r0
+# Report, map 75/3, round r1
 
-- **Stairs**: drew the two flights between the north and south halls and the middle chamber, five lines each, 5 px apart, from wall to wall.
-- **Water, landmarks, decorations**: none. The game map shows none, and the data has no water.
-- **Labels**: none. The game map prints no names besides the title, and the map has no exits.
-- **Remarks and findings**: there were none.
+- **F002**: fixed. The six teleporter platforms are drawn, each a square of 20 px with a disc of radius 6.
+- **F003**: fixed. Each of the four halls has its four rounded plinths and the column in the middle.
+- **Floorplan**: the new cross of walls in the middle chamber touches nothing of the decor.
+- **From r0, unchanged**: the two flights of stairs beside the middle chamber. No water and no labels: the game map has none, and there are no exits.
 
-Unsure: whether the six teleporter platforms should be drawn. The game map leaves them out and markers stand on them, so the floor there is plain. The columns and low raised beds in the halls are left out for the same reason: the game map does not draw them.
+Unsure: whether the plinths and columns match 75/1 exactly. Its drawing is not in this sandbox, so they are traced from this map's own texture and height maps, and their class is my choice.
