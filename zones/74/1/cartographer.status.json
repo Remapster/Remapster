@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "af2f75a5341bbff180241359618a6738a42a63e7",
+    "features.geojson": "26ee55adb65dd9c0599bb0e7ecaaa626e6349872",
+    "frame.json": "6177a846571df3996b310e29d7e616dae4d671d1",
+    "trim.json": "1be89680c292d72fe7a3dbb2f4e898e2140faf12",
+    "walkable.geojson": "651b5f47b285438d98cb19625032b3d8b895c5ab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -44,7 +61,7 @@
   },
   {
    "id": "doorways",
-   "text": "Between halls and corridors the floor narrows to the true doorway: 9 px from line to line, 6 px clear, for a door of 6.4 px. The game map draws these as wide as the corridor (R-06 of the dungeon page asks for the true width). The short crosswise walls at (960, 864), (960, 928) and (960, 992) are door frames too; the game map leaves them out.",
+   "text": "Between halls and corridors, and at the three door frames in the north corridor at (960, 864), (960, 928) and (960, 992), the floor narrows to the true doorway: a neck about 5 px long, 9 px from line to line, 6 px clear, for a door of 6.4 px. The game map draws these as wide as the corridor (R-06 of the dungeon page asks for the true width).",
    "applies_to": {
     "box": [
      736,
@@ -82,7 +99,7 @@
   },
   {
    "id": "centre-columns",
-   "text": "The small closed outlines at (768, 1024), (1024, 896), (1152, 1152) and (896, 1280) are thick columns up to the ceiling, about 12 square yalms, over the 9 of W-08. They are no holes or pits and have no mark. The game map does not draw them. The thinner columns in the halls and corridors are under that size and left out.",
+   "text": "The columns in the middle of the halls are not in the drawing: plain floor runs on under all of them. The four plain ones, drawn as walls in r0, stand at (768, 1024), (1024, 896), (1152, 1152) and (896, 1280); they are left to the decorator.",
    "applies_to": {
     "box": [
      736,
@@ -151,6 +168,21 @@
    },
    "outputs": {
     "drawing.svg": "ddfd6132d7dbe6912bceeb2817bde81407a361d0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "af2f75a5341bbff180241359618a6738a42a63e7",
+    "features.geojson": "26ee55adb65dd9c0599bb0e7ecaaa626e6349872",
+    "frame.json": "6177a846571df3996b310e29d7e616dae4d671d1",
+    "trim.json": "1be89680c292d72fe7a3dbb2f4e898e2140faf12",
+    "walkable.geojson": "651b5f47b285438d98cb19625032b3d8b895c5ab"
+   },
+   "outputs": {
+    "drawing.svg": "10faefbc0e498f6b09972deed0d33cb26ba061ab"
    }
   }
  ]
