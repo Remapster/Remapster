@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "efdd148ca21f25d720418a8db1745a55f0d39135",
+    "features.geojson": "132e1e2b2aad97fa2f8c77ab9f2aa26242adf347",
+    "frame.json": "707fa41cd682981573838a1e404dc5c8d16cc599",
+    "trim.json": "c64d2a17bea6a4a68af316a5d0ff1d76638230cd",
+    "walkable.geojson": "6d7d95143bb0427e966e637e66a4aae82219bf0b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,7 +79,7 @@
   },
   {
    "id": "narrow-doorways",
-   "text": "Fourteen doorways are 8 px wide (the walkable width, 5 yalms) and 5 to 6 px deep, where the game map draws them as wide as the corridor (R-06). Doors _21b and _21c are two of them.",
+   "text": "Fourteen doorways are 8 px wide (the walkable width, 5 yalms), where the game map draws them as wide as the corridor (R-06). In the data each has a neck 5 to 6 px deep; since F003 each is one line with a gap, as on the other maps of the zone. The line is the chamber's wall, and the corridor runs on to it; between hall and stairs it is the middle of the neck. Doors _21b and _21c are two of them. Their gaps are in the chamber walls at (960,1123) and (1088,925), 3 px from the doors' own places in the middle of the neck, so svgq doors says 'no line' there; both are open.",
    "applies_to": {
     "box": [
      920,
@@ -179,6 +196,21 @@
    },
    "outputs": {
     "drawing.svg": "9c7164403087912c4b3f740f73104ff4a3658ab3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "efdd148ca21f25d720418a8db1745a55f0d39135",
+    "features.geojson": "132e1e2b2aad97fa2f8c77ab9f2aa26242adf347",
+    "frame.json": "707fa41cd682981573838a1e404dc5c8d16cc599",
+    "trim.json": "c64d2a17bea6a4a68af316a5d0ff1d76638230cd",
+    "walkable.geojson": "6d7d95143bb0427e966e637e66a4aae82219bf0b"
+   },
+   "outputs": {
+    "drawing.svg": "c0ac0d12adbf52310d52426e72c0caa5c79b4e4c"
    }
   }
  ]
