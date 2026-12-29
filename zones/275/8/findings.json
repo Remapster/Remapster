@@ -88,6 +88,38 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Every corridor now has its walls on the edge of the walkable floor, 18 px apart. Only the doorways at the corridor ends are 12 px wide, over a depth of 5 px. The walls of the five round chambers moved out to the edge of the walkable floor too, so that they fit the corridors.",
+     "changed": [
+      "wall-tbb5b5",
+      "wall-t1907f",
+      "wall-tc33f9",
+      "wall-t739b6",
+      "wall-t30b34",
+      "wall-t8232e",
+      "wall-t14b33",
+      "floor-4",
+      "floor-6",
+      "floor-7",
+      "floor-8",
+      "floor-9",
+      "floor-10",
+      "floor-11",
+      "floor-12",
+      "floor-13",
+      "floor-14",
+      "floor-15",
+      "floor-16",
+      "floor-17",
+      "floor-18",
+      "floor-20",
+      "floor-21"
+     ]
     }
    ],
    "role": "cartographer",
@@ -164,6 +196,22 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-covered=\"no\" is on the five floors named, and on floor-5 and floor-19, the two west passages, so that all seven stay in one style.",
+     "changed": [
+      "floor-2",
+      "floor-3",
+      "floor-5",
+      "floor-19",
+      "floor-23",
+      "floor-25",
+      "floor-26"
      ]
     }
    ],

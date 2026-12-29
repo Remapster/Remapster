@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f3cab54aed11e51f7a72df4968e93cca3d6fcc3a",
+    "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+    "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+    "trim.json": "9fd3e6e80b930f47aacf431d16f0dabc660a52d6",
+    "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "corridor-width",
-   "text": "The corridors are 12 px (7.5 yalm) between their walls, and the door boxes are as wide. The floor in the data runs on 3 px under each wall, and the game map draws the corridors about 20 px wide. The walls stand where the 3D view has them. The same goes for the closed sides of the five round chambers.",
+   "text": "The corridors are 18 px wide, on the edge of the walkable floor, as on the other maps of the zone. Each narrows to the door's 12 px at its ends, for 5 px where it meets a hall or a round chamber. These small steps in the walls are the doorways and are meant.",
    "applies_to": {
     "box": [
      763,
@@ -167,6 +184,21 @@
    },
    "outputs": {
     "drawing.svg": "a993df177d7aea10ab53a59380fa31626321b6e3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f3cab54aed11e51f7a72df4968e93cca3d6fcc3a",
+    "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+    "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+    "trim.json": "9fd3e6e80b930f47aacf431d16f0dabc660a52d6",
+    "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+   },
+   "outputs": {
+    "drawing.svg": "8a6fc0e6f00f5d59172df020344f789cca3f42d9"
    }
   }
  ]

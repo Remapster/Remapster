@@ -1,6 +1,9 @@
-# Report: map 275/8, Outer Ra'Kaznar [U1], round r0
+# Report: map 275/8, Outer Ra'Kaznar [U1], rounds r0 and r1
 
-First drawing. There were no remarks and no findings.
+## Round r1
+- F002: corridors widened from 12 to 18 px, on the edge of the walkable floor; doorways stay at 12 px. The five round chambers grew by 5 px on each side for the same reason.
+- F004: the ways past all seven passages now have solid sides.
+- No remarks.
 
 ## Drawn
 - Three halls, five round chambers of one shape, the corridors between them, and seven passages to maps 4, 5, 6, 7 and 9, all open.
@@ -9,7 +12,7 @@ First drawing. There were no remarks and no findings.
 - Tone: mapgen's own heights. Its smallest scale cannot shade both the chambers at 150 yalm and the south hall at 180 without patches inside a hall, so only the low chambers are darker.
 
 ## Moved or left out on purpose
-- Corridors are 12 px wide, as between their walls in 3D. The game map draws about 20 px, and the traced floor 18 px.
+- Corridors are 18 px wide since round r1, with doorways of 12 px at their ends. The game map draws no narrower doorways.
 - The halls have their true shape, with slanted corners, narrower middles and wall bulges, where the game map has rectangles.
 - Left out: strips of floor behind the hall walls, low benches and plinths along the walls, brackets and door frames.
 - The narrow clefts beside the north-west ramp are simplified to a small corner on each side.
