@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/1",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -25,5 +25,41 @@
    "summary": "The cave has its true shape: walls, two rock pillars, the ledge and both passages agree with the heights, the texture and the game map. Every part can be reached, the walls join, and nothing the game map draws is missing. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8/d3",
+   "box": [
+    1062,
+    1037,
+    1078,
+    1072
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The drop at ledge-1 has no red arrow",
+   "text": "ledge-1 lies right across the way. The height map falls there from about 0 yalm in the east to about -10 in the west, so people can jump down to the west and not climb back. On 86/10, 86/11, 86/12 and 86/14 every such drop has the red one-way arrow (E-09); here there is none, and the line reads as a wall that closes the way. Right: one rm-one-way across ledge-1 near (1073,1056), the tail on the floor to the east, the head on the floor to the west, clear of the walls.",
+   "status": "open"
+  }
+ ]
 }
