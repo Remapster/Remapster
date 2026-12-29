@@ -1,0 +1,85 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "18ddf765bc53fa22ac4e008abcbb311ddcf6745a",
+    "edges.geojson": "54895ef60ba7df4356e3dc62ecf0d4908402f15b",
+    "features.geojson": "c3ffc36307805e2b50718d8fc836f540e638efe7",
+    "frame.json": "85bcb85335a0eec64903807156b4ce909d3de5f0",
+    "trim.json": "fa5244399c1b98c2ab6debbe6d94768518fe7d4b",
+    "walkable.geojson": "97bafb520d1c13ac97b7185ab6607351acfa799f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-hall",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     955,
+     950,
+     1066,
+     1032
+    ]
+   },
+   "text": "The ledge ledge-t6dd27 in the great hall is a drop of 3 yalm (183 to 180), measured across it at (989, 990) and (1020, 1026) and seen in 3D from the lower floor. People get down but not back up there; the way back is through the east corridors and the east chamber. One red one-way arrow (E-09) stands in the middle of its west side, for the whole ledge. It has the small size of L-06: at full size its head would touch the hall's east wall at about (1057, 990). The game map shows neither ledge nor arrow. Nobody has tested the drop in the game.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The corridors climb 5 to 10 yalm each, and the slope above the ledge about 7. All are smooth, without a step in the height map and without treads in the texture, so they are ramps and stay plain floor (F-08).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the brief has no exits to other zones. The two passages, north and east, get no label (E-04). The game map draws no landmark or water either.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "18ddf765bc53fa22ac4e008abcbb311ddcf6745a",
+    "edges.geojson": "54895ef60ba7df4356e3dc62ecf0d4908402f15b",
+    "features.geojson": "c3ffc36307805e2b50718d8fc836f540e638efe7",
+    "frame.json": "85bcb85335a0eec64903807156b4ce909d3de5f0",
+    "trim.json": "fa5244399c1b98c2ab6debbe6d94768518fe7d4b",
+    "walkable.geojson": "97bafb520d1c13ac97b7185ab6607351acfa799f"
+   },
+   "outputs": {
+    "decor.svg": "9ad011363d0a1090e311af64d983b6eb4b21daba",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
