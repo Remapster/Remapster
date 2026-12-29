@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b82fe2fdf721f774f76126561575e9d76add8391",
+    "features.geojson": "3538c8d08ee3832d5a5483b62b6b244993f3c45a",
+    "frame.json": "9fe570560844a45d2b5721c60f4cd8b1f30bfb0c",
+    "trim.json": "1f0e7df62a3b48a2da62517706334440d633e555",
+    "walkable.geojson": "1f35ae4988df3b15334004fe9c9a557e8fbb43d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "under-decks",
-   "text": "The space between the deck's edge and the outer chamber walls, and the four L-shaped openings in the southeast hall, hold no floor on purpose: the deck stands on posts over ground at -5 yalm that nobody walks. The game map fills all of it green. The data has no water surface there. I left it without a fill and without a pit mark, so that it can be drawn as water as on the game map. If you decide against water, it should not stay paper: send it back and I mark it data-pit (W-12). All of its outlines are closed.",
+   "text": "The space between the deck's edge and the outer chamber walls, and the four L-shaped openings in the southeast hall, hold no floor on purpose: the deck stands on posts over ground at -5 yalm that nobody walks. It is drawn as water, as the green of the game map, so it has no pit mark.",
    "for": [
     "decorator",
     "reviewer"
@@ -46,7 +63,7 @@
   },
   {
    "id": "passage-gates",
-   "text": "At the three passages a round stone gate closes the chamber (seen in 3D with the whole zone); the game map draws it as a thick bar. The walls at y 640 (x 928-951 and 969-992) and x 1344 (y 736-759, 777-800, 1248-1271, 1289-1312) stand for it, open only as wide as the deck. This differs on purpose from the surveyor's passage-ends notes, which take the line for the edge of the data. The deck itself goes on through.",
+   "text": "At the three passages a round stone gate closes the chamber (seen in 3D with the whole zone); the game map draws it as a thick bar. The walls at y 640 (x 928-951 and 969-992) and x 1344 (y 736-759, 777-800, 1248-1271, 1289-1312) stand for it, open only as wide as the deck. This differs on purpose from the surveyor's passage-ends notes, which take the line for the edge of the data. The deck itself goes on through. The sides of the way past each gate are dashed, as the gate lies over it (F002, F003).",
    "for": [
     "decorator",
     "reviewer"
@@ -91,6 +108,21 @@
    },
    "outputs": {
     "drawing.svg": "f4e4dfec26a78aba4223318cc4c92f1db88f76ff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b82fe2fdf721f774f76126561575e9d76add8391",
+    "features.geojson": "3538c8d08ee3832d5a5483b62b6b244993f3c45a",
+    "frame.json": "9fe570560844a45d2b5721c60f4cd8b1f30bfb0c",
+    "trim.json": "1f0e7df62a3b48a2da62517706334440d633e555",
+    "walkable.geojson": "1f35ae4988df3b15334004fe9c9a557e8fbb43d6"
+   },
+   "outputs": {
+    "drawing.svg": "eba898095f3700a4320a7ad216396303509c2c29"
    }
   }
  ]
