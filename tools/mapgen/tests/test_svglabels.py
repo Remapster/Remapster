@@ -144,6 +144,33 @@ class LeaderTests(Labels):
         self.assertTrue(any('5 px off room 455' in n for n in r['notes']))
 
 
+    def notes(self, at, bend=(), offset=(-300, 100), **more):
+        """What `leaders` says of one label at `at`."""
+        with open(self.path('labels.json'), 'w') as fh:
+            json.dump({'units': 'px', 'labels': [
+                {'id': 'x', 'type': 'building', 'anchor': {'map': at}, 'label': {'text': 'Arms', 'offset': offset, 'align': 'right'},
+                 'leader': {'points': list(bend), 'start': 'dot'}, **more}]}, fh)
+        return self.json_q('leaders')[0]['notes']
+
+    def test_the_dot_has_room(self):
+        """Close to a wall, with open ground beside it; against it; and in a place too small for more room."""
+        self.assertIn('has its dot 5 px from wall-1: 48', ' '.join(self.notes([495, 300])))
+        self.assertFalse([n for n in self.notes([480, 300]) if 'its dot' in n])
+        self.assertFalse([n for n in self.notes([495, 300], type='exit') if 'its dot' in n])
+        self.assertFalse([n for n in self.notes([495, 300], id='lift.elevator') if 'its dot' in n])
+        with open(self.path('drawing.svg'), 'w') as fh:
+            fh.write(DRAWING.replace('id="wall-3" class="rm-s-wall_built" points="300,502 480,502"', 'id="wall-3" class="rm-s-wall_built" points="490,100 490,520"'))
+        self.assertFalse([n for n in self.notes([495, 300]) if 'its dot' in n])
+        self.assertIn('has its dot 3 px from wall-1', self.notes([497, 300]))
+
+    def test_the_dot_misses_its_building(self):
+        self.assertIn('ends 6 px outside statue', self.notes([266, 230], id='building.statue'))
+        self.assertFalse([n for n in self.notes([266, 230]) + self.notes([230, 230], id='statue') + self.notes([290, 230], id='statue') if 'outside' in n])
+
+    def test_a_leader_that_hooks_into_its_own_label(self):
+        self.assertIn('touches its own label, or hooks round into it', self.notes([400, 700], bend=[[-20, 100]], offset=(0, 100)))
+        self.assertNotIn('touches its own label', ' '.join(self.notes([400, 700])))
+
     def test_own_building_and_the_waters_edge_are_free(self):
         """2026-12-21: a leader may leave its own building and cross the edges of water (239's manors over the moat)."""
         rects = lambda *r: ''.join(f'<path id="{i}" data-layer="{lay}" class="{c}" d="M{x},{y} h{w} v{h} h{-w} Z"/>'
