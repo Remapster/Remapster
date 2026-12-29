@@ -238,6 +238,18 @@ class Ends(unittest.TestCase):
             g = shapely.Polygon(SR.element_rings(compose.fragment(f'<path d="{tip}"/>')[0])[0][0]).buffer(0)
             self.assertAlmostEqual(g.bounds[2] - g.bounds[0], far, delta=0.1)
 
+    def test_a_short_wall_is_no_spindle(self):
+        """W-10 (Spalose, 2026-12-28), 18/0, 101/0: a short ruin narrows over a quarter of its length, to half its width."""
+        half = TOKENS['strokes']['wall_built']['width_px'] / 2 / PX
+        shape = lambda tip: shapely.Polygon(SR.element_rings(compose.fragment(f'<path d="{tip}"/>')[0])[0][0]).bounds
+        wide = lambda tip, x: [abs(float(q)) for p, q in re.findall(r'([-\d.]+),([-\d.]+)', tip) if abs(float(p) - x) < 0.01]
+        for stroke, length, far, end in (('wall_built', 12, 3, half / 2), ('wall_built', 40, 7, 0.1), ('wall', 12, 4, 0.1)):
+            middle, tips = draw.tapered(LineString([(0, 0), (length, 0)]), TOKENS, stroke, (True, False))
+            x0, _, x1, _ = shape(tips[0])
+            self.assertAlmostEqual(x1 - x0, far, delta=0.01)
+            self.assertAlmostEqual(max(wide(tips[0], 0)), end, delta=0.01, msg=(stroke, length))
+            self.assertAlmostEqual(max(wide(tips[0], far)), half, delta=0.01)
+
     def test_no_step_where_the_taper_begins(self):
         """18/0, 101/0: the cap of the line's middle stood out over the narrowing tip on both sides."""
         from tools.mapgen import joints
