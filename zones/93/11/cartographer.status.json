@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0ec2f08700bc2f68d46fa74c0d54fea4776cbc56",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "230b8758d711cfad2d7d7ead3bba1fb524325684",
+    "trim.json": "8b3162614422541793cb7eddbe0c8d019dd0a8e5",
+    "walkable.geojson": "9d4e1717c8139d17cdc6e8a53032716c4ae2e591"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -81,7 +98,7 @@
   },
   {
    "id": "passages-open",
-   "text": "Both tunnels are open at their ends, (928, 1024) to 93/10 and (1056, 1152) to 93/14, though the game map closes them: the 3D view of the zone shows them going on behind boulder doors. The sides past the doors are dashed because the door lies over the way; on the south one this is set by hand, as its door is not in this map's data. The shape of the floor past the west door, a bend to the south-west, is read by eye from the 3D view.",
+   "text": "Both tunnels are open at their ends, (928, 1024) to 93/10 and (1056, 1152) to 93/14, though the game map closes them: the 3D view of the zone shows them going on behind boulder doors. The sides past the doors are solid and fade out, as on 93/10 and 93/14 (F001); data-covered=\"no\" is set by hand on both. The shape of the floor past the west door, a bend to the south-west, is read by eye from the 3D view.",
    "for": [
     "decorator",
     "reviewer"
@@ -116,6 +133,21 @@
    },
    "outputs": {
     "drawing.svg": "33dad6678b83fb7ca4584e6edce2c1ef9e21743c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0ec2f08700bc2f68d46fa74c0d54fea4776cbc56",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "230b8758d711cfad2d7d7ead3bba1fb524325684",
+    "trim.json": "8b3162614422541793cb7eddbe0c8d019dd0a8e5",
+    "walkable.geojson": "9d4e1717c8139d17cdc6e8a53032716c4ae2e591"
+   },
+   "outputs": {
+    "drawing.svg": "b5210a86979cf1a3ec8bbafee1c423534728b4b6"
    }
   }
  ]
