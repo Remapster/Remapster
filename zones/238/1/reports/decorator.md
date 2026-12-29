@@ -1,6 +1,6 @@
 # Decorator, map 238/1, round r0
 
-A run for a regeneration ticket. No open findings; two remarks, both done. Nothing else in the decor was changed.
+A run for a regeneration ticket. No open findings; two remarks, both already done in the files of the last run. Checked again: every label against the numbers in the remark by script, then the whole map in a new preview beside the game map. Nothing in decor.svg or labels.json was changed.
 
 - pond-green-water: done. The Blacktea River (water.blacktea) is now rm-f-pond, like the two ponds; rm-f-water is used nowhere. Shapes and edges are as they were.
 - labels-as-before: done. All 13 labels, their leaders and the exit arrows have the positions, types and wraps of the remark, with today's ids. The second arrow to the south (south.arrow) stays. Every leader's dot stands inside its gold building, clear of its lines. water-names.json was not used, as the remark goes before it.
