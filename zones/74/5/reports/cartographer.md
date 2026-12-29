@@ -1,10 +1,14 @@
-# Report, map 74/5, round r0
+# Report, map 74/5, round r1
 
-There were no remarks and no findings.
+**This round**
+- F002, doorways narrower than on the other maps: fixed. The two sides of all 18 necks moved 1 px outward each, from 6 to 8 px. Nothing else moved.
+- brief.md changed only by my own handoff notes from r0.
+
+There are no remarks.
 
 **Drawn**
 - 11 halls and 8 corridors as laid floor on level 0, with straight built walls. The traced lines are straightened on whole px and keep their ids.
-- 18 doorways at their true width, 6 px (4 yalm). The game map draws them as wide as the corridor.
+- 18 doorways 8 px wide (5 yalm), close to the 8.3 to 9.3 px of the floor in the data. The game map draws them as wide as the corridor.
 
 **Left out on purpose**
 - The four stubs behind closed doors, and the shallow niches in the hall walls: a plain wall runs there, as on the game map.
@@ -17,5 +21,4 @@ There were no remarks and no findings.
 - drops: 70 without a line, none over 1.5 yalm. They are about 1.6 yalm long, at the feet of the columns along the walls, and get no line.
 
 **Unsure**
-- With walls of 3 px, only about 3 px of each doorway stay open to the eye. If that reads as closed at normal size, 8 px doorways would read better but be wider than true.
 - The middle halls lie 4 yalm above and below the rest, and the tone hardly shows it. The heights of `mg tone` are left as mapgen works them out.
