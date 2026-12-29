@@ -15,3 +15,7 @@ There was no feedback and there were no findings.
 ## r1
 
 The cartographer's line between the second and the third flight now runs on to y 999, as my handoff asked, so I took that entry out. The treads beside it still fit and nothing in the decor changed. There were no findings and no new feedback.
+
+## r2
+
+The cartographer drew the sides of the covered way under the upper terrace anew (F002). None of the decor touches them, so nothing in it changed. There were no findings for the decorator and no new feedback.
