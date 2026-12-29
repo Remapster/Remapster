@@ -322,6 +322,41 @@
     "reviewer:tor-fine-lines": "followed: I looked at the whole Tor at zoom 9 and at the four named spots at zoom 14 to 16, beside the heights."
    },
    "summary": "The ways, bridges, exits, names and gas marks are right, and the arrow drop-z074 changed on master is kept. The Tor is redrawn with thin smooth lines, its ledges stand apart, and both open findings are fixed. One rock at its north-west corner is missing: the map shows ground and a stray curl of line there."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-29T23:36Z",
+   "reviewed": {
+    "decor.svg": "f93b29a91ba086dff754738302a81c2005abdfc1",
+    "drawing.svg": "152249408b7beb043dd86e789084a523c77c7dbc",
+    "labels.json": "6fdc2247a05b90c9227583f1822887541675fb7b",
+    "map.svg": "98208de0ca0ef9feefc422b386f701c3b9c04bda"
+   },
+   "coverage": {
+    "E-6": "the plain's edge along the south rim is whole, as before",
+    "F-6": "the covered way opens into the plain, rocks and edge are clean",
+    "E-7": "hills closed, ways between them clear, the gas mark at (695,888) has way on both sides",
+    "F-7": "hills closed; the plain's east edge runs whole to the open mouth of the covered way",
+    "G-6": "the pit's bend, the bridge at (852,816) and the five mountains are as before and right",
+    "G-7": "both bridges join their covered ways, ledge-1 marks its drop, mountains clear of the dashes",
+    "I-7": "mountains and the plain's north-west corner are as before and right",
+    "J-7": "the plain's north edge is whole, rocks and hill tops closed",
+    "I-8": "the covered way opens into the east plain with no line across, the edge is whole",
+    "J-8": "the tall rock at (1263,1027) is now part of the Tor's foot with one smooth cliff line (F010), ground runs open west and north of it; gas marks and hills as before",
+    "K-7": "the plain's north-east edge is whole, the leader crosses it once",
+    "K-8": "hills, both gas marks and the Tor's north-east cliffs are as before; the leader ends on the top",
+    "E-8": "the free rock at (638,1025), hills and gas gaps are as before and right",
+    "F-8": "the hill now meets the plain's edge in one clean point on each side at (767,969) and (757,973), the stub is gone (F011); the ways beside it stay open",
+    "E-9": "the south-west bay and its rocks are whole, the leader ends in its hill",
+    "F-9": "the maze and its three gas marks read clearly, no way shut",
+    "G-8": "the pit's edges and the mountains are as before and right",
+    "G-9": "the plain's east edge is whole, the covered way's mouth open, the dashed ways clear",
+    "I-9": "the plain's west edge is whole, rocks and the hill are closed",
+    "J-9": "the Tor's west and south cliffs and ledges are as before, hills closed, no way shut",
+    "K-9": "the Tor's east side, the lowest ledge's two ways up and the south-east rock are as before; hills and the gas mark at (1429,1160) are right"
+   },
+   "summary": "Both findings are fixed: the tall rock at the Tor's north-west corner is drawn whole, and the loose stub at the west plain's edge is gone. Nothing else changed for the worse, the ways, exits, names and gas marks are as right as before, and the arrow drop-z074 changed on master is kept."
   }
  ],
  "findings": [
@@ -861,7 +896,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The tall rock at the Tor's north-west corner is drawn as ground, with a stray curl",
@@ -883,6 +918,13 @@
      "changed": [
       "floor-200"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hole of floor-200 takes in the whole rock along the rim the height map shows, x 1260 to 1266, y 1024 to 1031, joined to the Tor's foot. The curl is gone, the cliff line, rock tone and dark ground follow the new edge, and the ground west and north stays open."
     }
    ]
   },
@@ -902,7 +944,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "A loose stub of wall where the hill meets the plain's edge at (765,971)",
@@ -927,6 +969,13 @@
       "wall-t97330",
       "floor-100"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hill's east side meets the plain's edge in one point at (767,969) and nothing pokes out. The like stub on its west side is gone too. The hill stays joined to the land, and the gas mark's way is as open as before."
     }
    ]
   }
