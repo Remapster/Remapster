@@ -1,0 +1,150 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "225c1a3848d2520a9fbf14c28aa4304c8922dc68",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1cd7148bc2bf90869b768ff6989adba084113a5e",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drop-holes",
+   "text": "Correction to my entry of r0. It said that all three shafts come out on the south side of the cliff and that the opening of the second had been seen; it had not. Now checked in the 3D view: the shaft at (1061, 939) is open from above, and its mouth is in the cliff face to the east, seen from (1090, 940). The first, (907, 1157), and the third, (977, 1230), come out to the south. So F006 holds for all three. That people can fall through is still likely, not proved. The cartographer draws them as holes, so there is no arrow and nothing of mine there.",
+   "applies_to": {
+    "box": [
+     900,
+     930,
+     1070,
+     1236
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "towers-from-above",
+   "text": "The game map draws the six stone towers as small white towers seen from the side. Here people go inside, so the round room stays visible and the tower's five feet are drawn round it as seen from above, with the entrance side open. The foot over the stairs hides the first px of the dashed way under the snow.",
+   "applies_to": {
+    "box": [
+     735,
+     880,
+     1249,
+     1328
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "black-structures",
+   "text": "Nine black beastmen structures (four round spired ones, five squat ones; the ninth is at (938, 1027)), the two gates and the front of the black fort are not on the game map. They come from the texture and stand on the floor as landmarks. The gate posts lie on the walls on purpose and leave the way open.",
+   "applies_to": {
+    "box": [
+     807,
+     824,
+     1339,
+     1348
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sea-name-grid",
+   "text": "The name of the sea has the place and line breaks of water-names.json, so the grid lines y 960 and y 1088 touch its text box. In the picture they pass between and beside the words.",
+   "applies_to": {
+    "box": [
+     1381,
+     925,
+     1943,
+     1092
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-trees",
+   "text": "The data has many conifers; the game map draws none, so none are drawn (L-07). The ramps have no steps in the texture, so there are no stairs.",
+   "applies_to": {
+    "box": [
+     700,
+     770,
+     1420,
+     1424
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "225c1a3848d2520a9fbf14c28aa4304c8922dc68",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+   },
+   "outputs": {
+    "decor.svg": "f369c0c960926d0879fc7f3170945685079c9ed6",
+    "labels.json": "731f9f9af15018bc9bc379a1b259a9dbf4db4b37"
+   }
+  }
+ ]
+}
