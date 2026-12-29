@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "74",
- "next_id": 20,
+ "next_id": 21,
  "rounds": [
   {
    "loop": 1,
@@ -27,6 +27,22 @@
     "74/6": 2,
     "74/7": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:23Z",
+   "reviewed": {
+    "74/1": "12f9a5af06fe8a255b3a699b1a07a878c17a8b20",
+    "74/2": "3c74d12394f0dde7c22d3c5962c23d96c9dfa4bd",
+    "74/3": "fe3585eda0ac37ccce24bb472334b6b81601a6b8",
+    "74/4": "0f8eaaf3fb623848024b2c3f2a6a91978c547fe6",
+    "74/5": "e16e032eac459d3b9f48583f0b846e959cd5bbf6",
+    "74/6": "72adf3ba115b377a1fda69cd1d5bcd1fae61160e",
+    "74/7": "87c1ae83cb9fc9d091d73b933ded0546b3f78523"
+   },
+   "summary": "The seven maps now look drawn by one hand: platforms, columns, doorways, stairs and arrows agree, and all 19 findings are fixed. One small thing is new: the platforms of 74/5 lost their dark outline and paper, while the other six maps took them over. No passage on foot was found between the maps.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -53,7 +69,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Platforms with the blue disc are drawn otherwise than on the other maps",
@@ -65,6 +81,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The four platforms at (832, 960), (1088, 960), (832, 1216) and (1088, 1216) are the dark square with paper, the circle and four posts, as on 74/2, 74/3, 74/4, 74/6 and 74/7."
     }
    ]
   },
@@ -81,7 +104,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The five platforms with the blue disc are not drawn",
@@ -93,6 +116,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five platforms are there; the one in the crossing has its four posts, those in the halls have none."
     }
    ]
   },
@@ -109,7 +139,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The three platforms with the blue disc are not drawn",
@@ -121,6 +151,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The three platforms are there; the north and the south one have posts, the middle one has none."
     }
    ]
   },
@@ -155,7 +192,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Platforms have a thin brown outline and no paper inside",
@@ -167,6 +204,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The squares have the dark outline and paper inside, and look like those of the other maps, apart from 74/5."
     }
    ]
   },
@@ -188,7 +232,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "North platform lacks its posts, and both discs have the dark line",
@@ -200,6 +244,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The north platform has its four posts, and both discs are light circles of r 5. The slim columns of platform-great stay out, as on every other low platform."
     }
    ]
   },
@@ -228,7 +279,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Platforms with the blue disc are drawn as two rings",
@@ -240,6 +291,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five are squares with a circle; those at (960, 928), (1088, 928) and (1066, 1034) have posts. The squares keep clear of the walls and of the turned arrows."
     }
    ]
   },
@@ -256,7 +314,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Columns in the middle of the chambers are missing",
@@ -268,6 +326,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Eight wide and four plain columns stand at the places named, as light circles."
     }
    ]
   },
@@ -290,7 +355,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four columns are drawn as small dark octagon walls",
@@ -302,6 +367,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The octagon walls are gone and the floor is closed; the light circles stand there."
     }
    ]
   },
@@ -318,7 +390,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The columns in the four halls are missing",
@@ -330,6 +402,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sixteen columns stand round the four platforms, as in the halls of 74/5."
     }
    ]
   },
@@ -346,7 +425,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The columns in the halls and chambers are missing",
@@ -358,6 +437,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All twelve columns are there, ten wide and two plain."
     }
    ]
   },
@@ -374,7 +460,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The columns in the halls and chambers are missing",
@@ -386,6 +472,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All ten wide columns are there."
     }
    ]
   },
@@ -432,7 +525,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Doorways are gaps in one line, not the short necks of the other maps",
@@ -444,6 +537,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All twelve doorways are short necks and open, like those of the other maps."
     }
    ]
   },
@@ -512,7 +612,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Doorways are gaps in one line, not the short necks of the other maps",
@@ -524,6 +624,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All 22 doorways are short necks and open, and the chambers and corridors stand apart."
     }
    ]
   },
@@ -557,7 +664,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Doorways are gaps in one line, not the short necks of the other maps",
@@ -569,6 +676,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All six doorways are short necks and open."
     }
    ]
   },
@@ -593,7 +707,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three doorways of the north corridor are gaps in one line",
@@ -605,6 +719,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The three doorways of the north corridor are necks like the rest of the map, and open."
     }
    ]
   },
@@ -659,7 +780,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Doorways are narrower than on the other maps",
@@ -671,6 +792,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The necks are 8 px wide now, as on the other maps, and the walls still join."
     }
    ]
   },
@@ -699,7 +827,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Stairs are wider than on the other maps",
@@ -711,6 +839,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lines are 14 px long and clear of the corridor walls."
     }
    ]
   },
@@ -741,7 +876,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Stairs are wider than on the other maps",
@@ -753,6 +888,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lines are 14 px long and clear of the corridor walls."
     }
    ]
   },
@@ -773,7 +915,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Only one side of each balcony has its red arrow",
@@ -782,6 +924,46 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both balconies have an arrow on each side, the east one mirrored, as on 74/7."
+    }
+   ]
+  },
+  {
+   "id": "F020",
+   "map": "74/5",
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    950,
+    886,
+    1098,
+    1162
+   ],
+   "ids": [
+    "north-east-hall.platform",
+    "centre-hall.platform",
+    "south-west-hall.platform"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Platforms are now a thin brown outline without paper, unlike on the other six maps",
+   "text": "In the last review these three squares were rm-f-paper rm-s-building, and the other maps were asked to follow them. They do now, but here the squares have become rm-s-decoration with no fill, so 74/5 is the only map that draws the platforms otherwise (Z-01, L-01). Give all three rm-f-paper rm-s-building again. centre-hall.platform is also 18 px wide, so its four posts poke out at the corners; make it 20 by 20 px, from (1014, 1014) to (1034, 1034), as crossing.platform on 74/2. The circles and posts are right and stay. If there is a reason for the change, say it in the reply, as it would hold for all seven maps. Also in: H-8, G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
