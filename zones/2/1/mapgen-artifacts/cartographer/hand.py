@@ -1,46 +1,40 @@
 import json
-H=[]
-def h(i,f,t,box,meant=False):
-    e={"id":i,"text":t,"applies_to":{"box":box}}
-    if f:e["for"]=f
-    if meant:e["meant"]=True
-    H.append(e)
-D,R=["decorator","reviewer"],["reviewer"]
-un="Taken as out of reach on foot, so its lines are paler (F-03, data-unreached). The game map leaves it as bare paper. The surveyor could not tell from the data."
-for i,b in {"island-big":[1005,1005,1172,1140],"island-north":[1132,940,1236,1044],"island-small":[1196,1068,1268,1108],"islet-north":[966,1062,988,1081],"islet-south":[936,1094,955,1115],"bank-north-east":[1161,717,1235,856],"bank-east":[1261,973,1427,1112],"bank-south-east":[1449,1133,1522,1363],"island-south":[1325,1133,1490,1459],"cove-north":[1033,845,1079,883],"cove-south":[1037,1225,1076,1273],"bank-north":[943,563,1171,915]}.items():
-    h(i,D,un,b,True)
-h("two-landings",R,"The South Landing with its tunnels and exit z020 joins the western landings only by barge, so no floor links the two exits.",[1037,1164,1300,1525],True)
-h("river",D,"The bare area between the banks is the river: fill it with water from bank to bank. It goes on past y 608 to map 2/2 and past the data's cut edges at (1009..1056, 1440), (1056, 1424..1440), (1440..1472, 1312..1376) and (1393..1424, 1536). The banks end open there on purpose, with no line across.",[910,608,1490,1536])
-h("piers",D,"Two wooden piers, laid floor with straight sides. The barges beside them are in the data only and are not drawn. Doors _02s and _02t belong to the barges; no wall opens for them.",[962,808,1278,1296])
-h("knolls",D,"Small closed outlines on the landings at (880,944), (976,1232) and (1168,1328) are rock knolls about 25 yalms high, no holes. The game map marks them, and the two islets in Newtpool, with small arcs: a rock or hill landmark fits.",[870,935,1177,1338])
-h("terrace-ledge",R,"The ledge on the southern Newtpool landing is not on the game map. Its east side drops 4 to 5 yalms; at the west end the slope can be walked, so the line stops there.",[944,1260,980,1298])
-h("tunnel-ends",R,"The dark tunnel ends at (784,1044), (724,1140) and (1166,1360) are drawn closed: no exit is in the data there. The last one stops just short of the landing's wall and does not open onto it. The game map leaves the first two open.",[716,1032,1176,1366])
-h("tunnels-covered",R,"The tunnels and their caves lie under rock and are pale on the game map, so they are covered ways: paper colour, dashed sides.",[716,790,1216,1528])
-h("hillsides-left-out",R,"The brief's ways to 2/2 at (930..946,608) and (1149,608), 13 to 43 yalms high, are cliff slopes, so no floor is drawn there. The island's square gap in the data is drawn as floor, as on the game map.",[928,560,1155,612])
+H=json.load(open('handoff_old.json') if False else open('out/handoff.json'))
+drop={'island-big','island-north','island-small','islet-north','islet-south','bank-north-east','bank-east','bank-south-east','island-south','cove-north','cove-south','bank-north','river','hillsides-left-out','island-south-tip','river-from-game-map','islands-bare','bank-north-ways'}
+H=[e for e in H if e['id'] not in drop]
+D=["decorator","reviewer"]
+H+=[
+{"id":"river-from-game-map","for":D,"text":"For river-course the river, its islands and its outer banks are traced from the game map, not from the data, so they lie off the texture and height maps on purpose. Only the shores of the landings follow the data; the two join at the landings' corners.","applies_to":{"box":[876,476,1580,1592]}},
+{"id":"river","for":D,"text":"The river is the bare area between the shore lines: fill it from bank to bank, both arms round the south island and on to L-12. It has three open ends, with no line across, where the water fades out as on the game map: north-west between (883,497) and (966,484), south between (1037,1353) and (1065,1357), south-east between (1572,1537) and (1570,1585). A river shape kept from the last run no longer fits these shores and has to be drawn again.","applies_to":{"box":[876,476,1580,1592]}},
+{"id":"islands-bare","for":D,"text":"The islands and far banks have no floor: they are bare paper, as on the game map, and nobody is known to walk there. Keep the water out of the closed outlines wall-32 to wall-36 and of the two islets wall-t35a7c and wall-t92dc1, as nothing covers it there. Their lines are full, as coast (S-04).","applies_to":{"box":[936,600,1470,1482]}},
+{"id":"bank-north-ways","for":["reviewer"],"meant":True,"text":"No floor is drawn at the brief's ways to 2/2 along y 608. Those at 13 to 43 yalms are cliff slopes, (979,608) is a bank left bare for river-course, and (1072,608) is the river itself.","applies_to":{"box":[920,600,1160,616]}},
+]
+for e in H:
+    if e['id']=='knolls': e['text']=e['text'].replace('and the two islets in Newtpool','and the two islets in Newtpool (936..988, 1062..1115)')
 json.dump(H,open('out/handoff.json','w'),indent=1)
-open('out/report.md','w').write('''# Carpenters' Landing, map 2/1: cartographer, r0
+open('out/report.md','w').write('''# Carpenters' Landing, map 2/1: cartographer
 
-First drawing. There were no remarks and no findings.
+## Round r0, second run
+- river-course: done. The river's course, both arms and the islands are traced from the game map. The arms meet at K-11 and the river leads on to L-12. In the north-west it now runs up to H-4, and the south arm ends at H-11, as on the game map. The floors and shores of the landings keep the data; the new banks start at their corners.
+- east-bank-strips: done. The strips of land along the east bank are gone; one shore line runs from the north to L-12.
 
-## What I drew
-- The land, shores and river cliffs follow the walkable floor and the height map, simplified. River cliffs with no bank at their foot have a wall line.
-- The western landings, the coves beside them and the South Landing have full lines. The islands and the northern and eastern banks have paler lines, as parts nobody reaches (F-03).
-- The tunnels west and south are covered ways, open at their five mouths. Past the zone lines of z020 and z022 the way fades out.
-- The two wooden piers are laid floor. The three knolls are closed outlines.
-- I added a ledge on the southern Newtpool landing, where the ground drops 4 to 5 yalms.
+## What follows from it
+- The islands and the north bank have lost their floor too and are bare paper, as on the game map. The remarks do not ask for this in words. Their floor in the data does not fit the game map's shapes, and nobody is known to walk there.
+- Their lines are no longer paler: they are coast (S-04).
+- The two small coves in the river at H-7 and H-10 are gone; the game map has other shapes there.
+- A small island at H-5 and the winding channel between the islands at I-7 and I-8 are new, from the game map.
+- Where a label's leader crosses a shore on the game map, the line is carried on by eye: at (1285,925), (1220,985), (1345,1200) and (1428,1123).
 
-## Left out or moved on purpose
-- The barges, the floating logs, and the log piles on the landings.
-- Slopes over 15 yalms that the data counts as floor, with the "stairs" to 2/2 on them.
-- The square gap in the big island is filled, as on the game map.
+## Unchanged
+- The landings with their piers, knolls and the ledge on the southern Newtpool landing, the coves beside them, the tunnels and the two exits.
+- Left out as before: the barges, floating logs, log piles, and slopes over 15 yalms.
 
-## Differences from the game map
-- The game map's river, islands and banks lie off the data in places, above all the big island and the south-east arm. I kept to the data.
-- The data stops inside the river at the south and south-east. The banks end open there.
+## The checks
+- `svgq.py finish` still lists points. The loose ends are the river's three open ends and the ledge's end. The two doors belong to the barges. I looked at the list of drops only as far as its 40 tallest; the landings are as they were in the last run.
 
 ## Unsure
-- Whether the islands and far banks are out of reach; the data does not tell. If they can be reached, remove `data-unreached`.
+- Whether the islands and far banks are really out of reach; the data does not tell. If people can walk there, they need floor again.
+- North of y 608 the river follows this game map alone. It should be compared with map 2/2 once that is drawn.
 - The closed tunnel ends at (784,1044) and (724,1140). The game map seems to leave them open, but the data has no exit there.
-- The bank past y 608 is placed from a 3D view of map 2/2, so it is approximate. It should line up with map 2/2 once that is drawn.
-- The coves at (975,930), (960,990) and (1025,1185) join the landings in the walkable data, but are bare on the game map.
+- The coves at (975,930), (960,990) and (1025,1185) join the landings in the walkable data and stay floor, but are bare on the game map.
 ''')
