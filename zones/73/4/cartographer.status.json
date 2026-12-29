@@ -1,0 +1,185 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "efdd148ca21f25d720418a8db1745a55f0d39135",
+    "features.geojson": "132e1e2b2aad97fa2f8c77ab9f2aa26242adf347",
+    "frame.json": "707fa41cd682981573838a1e404dc5c8d16cc599",
+    "trim.json": "c64d2a17bea6a4a68af316a5d0ff1d76638230cd",
+    "walkable.geojson": "6d7d95143bb0427e966e637e66a4aae82219bf0b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-halves",
+   "meant": true,
+   "text": "The map is two separate halves, north and south, with no way between them and no exit, as on the game map. The empty square in the middle is not floor. The south half is the north one turned by 180 degrees about (1024,1024), and is drawn so.",
+   "applies_to": {
+    "box": [
+     820,
+     760,
+     1228,
+     1288
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-half-is-floor",
+   "text": "The brief warns that the south half is floor behind door _21b. It is halls and corridors like the north half and the game map draws it so: floor with walls (R-02), nothing in interiors.",
+   "applies_to": {
+    "box": [
+     830,
+     960,
+     1220,
+     1282
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Fourteen doorways are 8 px wide (the walkable width, 5 yalms) and 5 to 6 px deep, where the game map draws them as wide as the corridor (R-06). Doors _21b and _21c are two of them.",
+   "applies_to": {
+    "box": [
+     920,
+     856,
+     1128,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blank-doors",
+   "text": "Recesses of doorways that lead nowhere on this map are left out and the wall runs straight past them: north half (1024,992), (992,1024), (960,1052), (1088,868), (1060,896), (1120,896); south half (1024,1056), (1060,1024), (1088,996), (928,1152), (992,1152), (960,1180).",
+   "applies_to": {
+    "box": [
+     924,
+     864,
+     1124,
+     1184
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-north",
+   "text": "A straight flight as wide as the corridor's middle, about y 885 to 907, climbs north from 0 to 4 yalms. Plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     1012,
+     866,
+     1036,
+     926
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-south",
+   "text": "A straight flight, about y 1141 to 1163, goes down south from 0 to -4 yalms. Plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     1012,
+     1122,
+     1036,
+     1182
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporters",
+   "text": "Round platforms about 1 yalm high with a ramp and four poles, the teleporters, at (1088,896) and (960,1152). They have no ledge in the drawing: people walk up. They need a landmark.",
+   "applies_to": {
+    "box": [
+     950,
+     886,
+     1098,
+     1162
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "round-bases",
+   "text": "Blue round platforms at (1024,960) and (1024,1088); round bases with columns at (960,1024) and (1088,1024), and two in each hall: (992,800), (1056,800), (992,1248), (1056,1248), (864,992), (864,1056), (1184,992), (1184,1056). The floor runs on under all. Not water. The feet of the columns along the walls are left out too (W-07, W-08); the short drops of 1.4 to 1.6 yalms the drops report lists in the halls are these feet.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "efdd148ca21f25d720418a8db1745a55f0d39135",
+    "features.geojson": "132e1e2b2aad97fa2f8c77ab9f2aa26242adf347",
+    "frame.json": "707fa41cd682981573838a1e404dc5c8d16cc599",
+    "trim.json": "c64d2a17bea6a4a68af316a5d0ff1d76638230cd",
+    "walkable.geojson": "6d7d95143bb0427e966e637e66a4aae82219bf0b"
+   },
+   "outputs": {
+    "drawing.svg": "9c7164403087912c4b3f740f73104ff4a3658ab3"
+   }
+  }
+ ]
+}
