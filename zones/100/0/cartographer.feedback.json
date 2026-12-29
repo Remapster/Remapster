@@ -94,6 +94,57 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "saddles-rocks-g-6",
+   "by": "Remy",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "G-6, the row of rocks from the east end of the big hill at (908, 768) over the small rocks at (928, 767), (958, 800) and (992, 768). The map leaves three gaps between them. Close all three, so that the row is one closed outline with no floor inside: hill to rock along (905, 755) to (924, 760) in the north and (904, 780) to (927, 776) in the south; from the end of wall-10 at (947, 781) to the end of wall-3 at (949, 788); from the end of wall-tb0847 at (978, 787) to the end of wall-2 at (981, 780). The ground north and south of the row stays open.",
+   "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: nobody gets over the three saddles. The client's own collision stopped all 35 walks across them, from both sides, at their foot. The saddles are as steep as the hill. Akaden's rule of 2026-12-28 closes hills nobody can walk onto (H-03).",
+   "applies_to": {
+    "box": [
+     222.0,
+     184.0,
+     254.0,
+     204.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "hillocks-closed",
+   "by": "Remy",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "H-9, I-9 and H-10, the three saddles with an arch between a hill and a small round rock. Take out the arches ledge-4, ledge-3 and ledge-5, and make each hill, its saddle and its rock one closed outline with no floor inside. H-9: join wall-t89090 and wall-tc003b in the north along (967, 1102) (980, 1107) (992, 1112) (1004, 1114) (1020, 1113), in the south along (969, 1134) (986, 1129) (1004, 1126) (1020, 1126). I-9: join wall-te37dc and the hill east of it in the north along (1092, 1145) (1104, 1143) (1116, 1146) (1128, 1141) (1140, 1138), in the south along (1092, 1159) (1104, 1161) (1116, 1158) (1128, 1163) (1141, 1163). H-10: join wall-t4cf82 and wall-t4c712 in the north along (1000, 1298) (1010, 1298) (1022, 1304) (1040, 1306) (1052, 1306), in the south along (1000, 1324) (1016, 1323) (1022, 1320) (1040, 1318) (1052, 1319).",
+   "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: nobody can walk onto them. The client's own collision stopped all walks over the three saddles, 18, 18 and 22, from both sides, right at the foot. An arch is only for a hillock people can walk onto; otherwise it is a closed outline with no floor inside (H-03, Akaden, 2026-12-28).",
+   "applies_to": {
+    "box": [
+     240.0,
+     274.0,
+     286.0,
+     335.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "saddles-closed-other",
+   "by": "Remy",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "G-8, G-10, H-8 and H-9, seven more saddles in the same rows of hills and rocks. The map leaves them open. Close each one, so that the pieces on both sides become one closed outline with no floor inside. G-10: join wall-t3dabb and wall-t4cf82, in the north along (928, 1272) (940, 1267) (948, 1267), in the south along (928, 1287) (936, 1291) (950, 1293). G-8, south end: join wall-tf7b7f and wall-t89090, in the north along (895, 1080) (903, 1078) (916, 1074), in the south along (895, 1096) (907, 1101) (918, 1102). G-8, north end: join the end of wall-6 at (883, 973) and the end of wall-9 at (885, 980); and join wall-t9a1e4 and wall-t760d2, in the north along (897, 985) (912, 983) (928, 985), in the south along (897, 1000) (912, 1001) (928, 999). H-8: join the end of wall-1 at (1011, 1005) and the end of wall-t11f21 at (1013, 1012); and join wall-te07e3 and wall-tc0f60, in the north along (1024, 1017) (1038, 1018) (1052, 1016), in the south along (1024, 1032) (1038, 1030) (1052, 1032). H-9: join the end of wall-5 at (1077, 1164) and the end of wall-13 at (1074, 1171).",
+   "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: nobody gets over any of the seven. The client's own collision stopped all 41 walks across them, from both sides. H-03: a hill nobody can walk onto is a closed outline with no floor inside (Akaden, 2026-12-28).",
+   "applies_to": {
+    "box": [
+     214.0,
+     238.0,
+     274.0,
+     325.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }
