@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "190/2",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -152,6 +152,46 @@
      "text": "nothing changed here: the ends at 1026,1010 and 1086,1010 are still cut square at full width. It is for compose and low, so it need not hold the map up."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F003",
+   "loop": 2,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      2,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1011,
+    995,
+    1101,
+    1214
+   ],
+   "ids": [
+    "wall-tcdd6d",
+    "wall-t4d4f3",
+    "wall-ta238b",
+    "wall-t717b2",
+    "wall-7",
+    "wall-8"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The courtyard walls are straight here and uneven on 190/1",
+   "text": "The tomb courtyard of 190/2 and those of 190/1 are the same thing in the game: old walls of rough stone on grass, with the same plan. 190/1 draws them with rm-s-wall, uneven, and 190/2 with rm-s-wall_built, ruler-straight with sharp corners. Side by side they look like two kinds of place (Z-01). The ground on both sides of these walls is grass, and beside grass a wall is natural (W-01), so 190/2 is the one to change. Right: rm-s-wall for the six walls named here, with their points as they are. The lines at the stairs, wall-t2ec20, wall-5 and wall-6, stand on laid stone and stay rm-s-wall_built, as on 190/1.",
+   "status": "open"
   }
  ]
 }
