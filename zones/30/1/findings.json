@@ -89,6 +89,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-3 is split. The upper floor's cliff (wall-4) runs by (917, 823), (914, 829) and (913, 838) to (914, 841) on wall-5. The lower floor is the new floor-23 with its own cliff, wall-51, which meets wall-5 at (905, 857). Between the two points wall-5 itself runs straight on as the one cliff line, so there is no separate line for it. The handoff islands-apart names the new piece.",
+     "changed": [
+      "floor-3",
+      "floor-23",
+      "wall-4",
+      "wall-5",
+      "wall-51"
+     ]
     }
    ]
   },
@@ -120,6 +134,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The edge now runs from (850, 900) by (853, 907), (861, 910), (874, 907) and (880, 910), then south along x 881 to (882, 934). This part of the old floor-3 and wall-4 is now floor-23 and wall-51.",
+     "changed": [
+      "floor-23",
+      "wall-51"
+     ]
     }
    ]
   },
@@ -151,6 +176,22 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The pit is a ring with four corners now: south-west at (1326, 1134) and (1333, 1140), south-east at (1363, 1133). The bay's corner goes back to about (1297, 1199). The same fault stood at 17 more corners of the coast, where loose rocks had been counted as floor: wherever floor lay more than 5 px over the drop, the line was moved back to the edge there too, on wall-1, wall-3 and wall-51. Overlaps of up to 7 px at the most are left at a few corners, the largest near (1459, 1022).",
+     "changed": [
+      "wall-2",
+      "floor-1",
+      "wall-1",
+      "wall-3",
+      "floor-2",
+      "wall-51",
+      "floor-23"
+     ]
     }
    ]
   },
@@ -183,6 +224,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each end now runs to a point on the line beside it at the tunnel mouth: wall-17 on the outer side at (977, 945), wall-18 at (977, 1007), wall-19 on the ends of wall-51 and wall-3 at (970, 950) and (970, 1001). Both mouths stay open.",
+     "changed": [
+      "wall-17",
+      "wall-18",
+      "wall-19"
+     ]
     }
    ]
   },

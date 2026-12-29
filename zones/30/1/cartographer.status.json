@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "islands-apart",
-   "text": "The pieces of floor lie apart on purpose. The land floats in the air and breaks into islands and valleys with no walk between them, in the data and on the game map alike. Only the tunnel joins the north valley and the west valley.",
+   "text": "The pieces of floor lie apart on purpose. The land floats in the air and breaks into islands and valleys with no walk between them, in the data and on the game map alike. The north valley is in two pieces as well: the upper floor (floor-3) ends at (914, 841), the lower one (floor-23) starts at (905, 857), and a cliff lies between them. Only the tunnel joins two pieces, the lower north valley and the west valley.",
    "applies_to": {
     "box": [
      480,
@@ -144,10 +161,10 @@
    "text": "The ground at (1344, 1120) has sunk deep below the floor round it, and no walkable floor lies at its bottom, so it is a pit. The game map draws a ring with a rock in it.",
    "applies_to": {
     "box": [
-     1322,
-     1098,
-     1366,
-     1142
+     1320,
+     1096,
+     1368,
+     1144
     ]
    },
    "for": [
@@ -211,6 +228,21 @@
    },
    "outputs": {
     "drawing.svg": "fd615fae10d3f31503d2a1eaeefa1e4d3eb80eaf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   },
+   "outputs": {
+    "drawing.svg": "4f687f0eaf73110989dbc912ac3f9e692dddf9f6"
    }
   }
  ]
