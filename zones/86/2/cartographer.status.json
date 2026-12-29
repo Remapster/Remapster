@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2ed9d09e553d17f9a6d10222106f736e17774dcc",
+    "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+    "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+    "trim.json": "288bb67849f9921140d9163d8d90b0abdd0d9941",
+    "walkable.geojson": "274ea86d054d3a7ef56ab74f1d4eb5bdb1c95def"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hollow-is-floor",
+   "text": "The dark hollow in the north-east is drawn as plain floor, as on the game map. The data flags it as water, but the pictures show dry sand about 1 yalm lower, and it is the only way to the passage to 86/3. Draw no water here.",
+   "applies_to": {
+    "box": [
+     1096,
+     976,
+     1124,
+     1016
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "side-holes-closed",
+   "text": "The wall runs past two small dark holes in the rock at the north end of the west chamber, about (922, 1000) and (937, 1000). They are not on the game map and are no passages in the brief.",
+   "applies_to": {
+    "box": [
+     914,
+     994,
+     942,
+     1012
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "side-holes-closed-east",
+   "text": "The wall runs past two dark holes beside the hollow, about (1120, 984) and (1104, 1020). They are not on the game map and are no passages in the brief.",
+   "applies_to": {
+    "box": [
+     1099,
+     972,
+     1126,
+     1026
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The ways to 86/1 (west), 86/7 (south) and 86/3 (east) are open, with a short straight way past each. The game map draws a closed rim there; the brief lists a door at each, and in 3D a rock slab fills it. The short ways do not follow the exact shape of the neighbour maps.",
+   "applies_to": {
+    "box": [
+     860,
+     1024,
+     1129,
+     1188
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-rock-steps",
+   "text": "The low rock steps and boulders inside the cave have no line. They are short pieces, mostly 1 to 1.5 yalm high, the game map shows none, and the walkable floor runs on round or over them. The drops report lists them.",
+   "applies_to": {
+    "box": [
+     909,
+     974,
+     1118,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillar",
+   "text": "The closed line in the middle of the west chamber is a solid rock pillar, also on the game map. It is no hole and no pit.",
+   "applies_to": {
+    "feature": "wall-t92658"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2ed9d09e553d17f9a6d10222106f736e17774dcc",
+    "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+    "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+    "trim.json": "288bb67849f9921140d9163d8d90b0abdd0d9941",
+    "walkable.geojson": "274ea86d054d3a7ef56ab74f1d4eb5bdb1c95def"
+   },
+   "outputs": {
+    "drawing.svg": "ed4204409c4d31099d0fbc7fbe016923e2c7671b"
+   }
+  }
+ ]
+}
