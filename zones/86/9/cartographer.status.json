@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "538b6cd36d604ad7cb416710d543d21e48222c30",
+    "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+    "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+    "trim.json": "bd87ac091c98f703b7bd8733e723c895a83656e8",
+    "walkable.geojson": "6bef8719ba2fadc734057ab9ed8a398873010da2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pond-hollow",
+   "text": "The hollow in the south-east corner of the low hall is a pond: lily pads float at about -10.6 yalm over ground that falls to -19, and the game map has its green patch there. The floor is cut out along the pond on purpose, so bare paper shows until the decorator lays water in it, up to the rock wall wall-2. The edge toward the hall is the decorator's thin pond edge: polygon 1115,1099 1107,1096 1100,1098 1096,1104 1096,1110 1098,1114, then along wall-2 by 1108,1118 1117,1118 1119,1112 1118,1104. If no water is wanted there, the floor has to be closed again.",
+   "applies_to": {
+    "box": [
+     1092,
+     1092,
+     1124,
+     1122
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dips-dry",
+   "text": "The dips at (1172, 918), (916, 1044) and (876, 1064) are flagged as water in the data, but the game map draws the way unbroken over them. They are plain floor here and the ways run on.",
+   "applies_to": {
+    "box": [
+     1160,
+     900,
+     1190,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "burrows-closed",
+   "text": "The small dark holes in the rock (two in the north bay, two at each dip, five on the low hall) are left out on purpose: the walls run past their mouths, as on the game map.",
+   "applies_to": {
+    "box": [
+     852,
+     832,
+     1192,
+     1088
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-open",
+   "text": "All eight passages are open. The game map closes most of them with a round end; the ways beyond follow the neighbour maps' rock seen from above, about 35 px far. Door _2em at (928, 1024) is an opening inside this map.",
+   "applies_to": {
+    "box": [
+     896,
+     790,
+     1256,
+     1254
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-drops",
+   "text": "The drops that measure.py still lists are short pieces, up to 2 yalm, on boulders and on scree along the walls and slopes. People walk round them and the game map has none, so they have no ledge. The mound at (1085, 1030) is the largest of these.",
+   "applies_to": {
+    "box": [
+     1074,
+     1016,
+     1096,
+     1042
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "538b6cd36d604ad7cb416710d543d21e48222c30",
+    "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+    "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+    "trim.json": "bd87ac091c98f703b7bd8733e723c895a83656e8",
+    "walkable.geojson": "6bef8719ba2fadc734057ab9ed8a398873010da2"
+   },
+   "outputs": {
+    "drawing.svg": "1a9cf61d407dfca24f64edde12399221c11b4adc"
+   }
+  }
+ ]
+}
