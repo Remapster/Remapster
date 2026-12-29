@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/6",
- "next_id": 3,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -157,6 +157,137 @@
      "text": "The tone now changes along the new ledge in a straight line. The scallops are gone, and no strip of the lower tone lies on the upper side."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    664,
+    745,
+    1303,
+    1303
+   ],
+   "ids": [
+    "wall-tc0206",
+    "wall-t582ad",
+    "wall-tbf1d3",
+    "wall-t39002",
+    "wall-t611d7",
+    "wall-ta64c9",
+    "wall-t63429",
+    "wall-taaa05",
+    "wall-t0088f",
+    "wall-tfeec4",
+    "wall-t625cd",
+    "wall-t4d02b",
+    "wall-t16635",
+    "wall-t51dec",
+    "wall-te7ffa",
+    "wall-tbe901",
+    "wall-te9c62",
+    "wall-t4b8d8",
+    "wall-t17d7a",
+    "wall-t5f074",
+    "wall-t0dd77",
+    "wall-t5e4a7",
+    "wall-tc1bf3",
+    "wall-t62723",
+    "wall-tcfbc1",
+    "wall-t0c91a",
+    "wall-t26bbd",
+    "wall-t678d3",
+    "wall-t21376",
+    "wall-t30994"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The corridors are narrower than on the other maps",
+   "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. The round chambers are too small as well: they are drawn about 44 px across with short cut corners, and the floor is a true octagon about 54 px across, its slanted sides running right to the corridor's mouth (see 275/2, H-7 to I-8). Right: the corridor walls on the edge of the walkable floor, about 18 px apart, and the chambers as full octagons. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F016",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-9",
+   "box": [
+    1082,
+    1082,
+    1155,
+    1155
+   ],
+   "ids": [
+    "ledge-t651b4"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The drop in the great hall has no one-way arrow",
+   "text": "The lower corner of the great hall lies about 10 yalms below the rest, and the ledge round it has no red arrow. 275/1 (857, 990) and 275/7 (989, 990) have the same hall with the same drop and an arrow across the ledge. One thing, one drawing (Z-01, E-09). Right: one rm-one-way across ledge-t651b4, at its east side (1155, 1118), pointing west, from the high floor to the low one.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F023",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    886,
+    1020,
+    906,
+    1040
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The roots in two chambers are missing",
+   "text": "A great root breaks through the floor of this chamber (dark spot in the texturemap; plain to see in mg view). The map shows nothing there. The same root is drawn on 275/2 (1089, 897) and 275/8 (865, 1029), so a player takes this chamber for an empty one (Z-01). Right: the root at 896, 1030, drawn as on 275/8 (path roots: paper fill, rm-s-decoration). Also in: H-6, a second one at 960, 770.",
+   "status": "open"
   }
  ]
 }
