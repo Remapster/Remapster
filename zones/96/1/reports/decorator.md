@@ -1,6 +1,7 @@
-# Decorator, map 96/1, round r0
+# Decorator, map 96/1, round r1
 
-No remarks and no findings were open.
+- **F001**, towers in full ink: refused. The new drawing has the valley as reachable, with its walls at full strength, so the towers keep theirs. Nothing in the decor or the labels changed in this round.
+- No remarks are open.
 
 ## Drawn
 - **Water**: the Bastore Sea, one shape along the drawn coast and out to the edge of the map, with the four bays.
@@ -11,6 +12,6 @@ No remarks and no findings were open.
 
 ## Unsure
 - Whether the three eastern exits should share one label, as on the game map. They are 163 and 168 px apart; the limit is 160.
-- Whether the towers in the west valley belong on the map, as nobody reaches the valley.
+- The towers in the west valley follow the ruling on F002: if the valley counts as unreached again, their lines should be paler too.
 - How far north the sea should reach past the end of the coast line at (702, 470).
 - The label of exit z2o2 stands above its arrow, as it does not fit beside it inside the frame.

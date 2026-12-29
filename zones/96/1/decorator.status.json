@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,13 +20,26 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d116b95821ad7321a57dbe949cfcda1f92b7ca1e",
+    "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+    "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+    "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+    "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+    "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+   }
   }
  ],
  "handoff": [
   {
    "id": "west-valley-towers-drawn",
    "meant": true,
-   "text": "Three round towers and their two wall walks are drawn as landmarks from the pictures and the 3D view. The game map does not show them. The outer two stand on the valley's walls, so decor-check lists them as fills on a wall.",
+   "text": "Three round towers and their two wall walks are drawn as landmarks from the pictures and the 3D view. The game map does not show them. The outer two stand on the valley's walls, so decor-check lists them as fills on a wall. Their lines have full strength like the walls of the valley, which counts as reachable since F002; see the reply to F001.",
    "applies_to": {
     "box": [
      610,
