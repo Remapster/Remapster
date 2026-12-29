@@ -7,7 +7,7 @@ Bev compared 100 zones and collected these. None is decided: an editor confirms,
 | criterion | sentence | seen on |
 |---|---|---|
 | W-05 | A ledge has a gap only where the height map at full size has a walkable slope right through it. The walkable data does not show this: it closes narrow steep strips. | 102, 104, 110, 118, 119, 120, 91, 83, 79 |
-| W-08 | Thin walls that only the collision data has, such as along rows of plants, count too, and the ground behind them is no floor. | 291 |
+| W-08 | Thin walls that only the collision data has, such as along rows of plants, count too, and the ground behind them is no floor. | 291, 51 |
 | E-11 | A crossing, log or bridge of the original stays only if this map's own height map has it. | 82 |
 
 ## 2. Suggested, not in the guide
