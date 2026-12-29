@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "259/3",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -215,6 +215,42 @@
    "title": "Water and stairs of the north chamber",
    "text": "Goes with the cartographer's finding on the north chamber. The game map draws water round that chamber as round every other, and stairs at the east end of its corridor, about x 928 to 960. Right: fill the water between the chamber floor and its outer wall, and draw the stairs like stair.south-room-1 to -6 on map 5. The water beside the walk now ends open at y 951; it should end at its wall.",
    "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F017",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7",
+   "box": [
+    924,
+    882,
+    964,
+    910
+   ],
+   "ids": [
+    "wall-55",
+    "floor-19"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The stairs of the north chamber end at a wall",
+   "text": "wall-55 closes the new corridor at x 960, right behind the stairs. Maps 2, 5 and 15 have the same corridor with the same stairs, and all three leave the end open and fading out. In mg view the stairs climb on past the edge here too. My earlier finding gave x 960 as the end of the corridor and did not say that it is open; the game map draws all four closed. Right: open the end between y 887 and 905 and let a short piece of floor run on in context, as map 5 now does (E-01, Z-01).",
+   "status": "open"
   }
  ]
 }
