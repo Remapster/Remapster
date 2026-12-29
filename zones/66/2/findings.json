@@ -30,6 +30,27 @@
     "J-9": "both cells and doors _ju6, _ju7 are right; the south-east cage stands 3 px west of its true place to keep off the wall, which is fine; door _jum is the cage's own"
    },
    "summary": "The map fits the data and the game map: every way, passage and cell door is open, the pit is right, and nothing is missing. One fault counts: at the west slope of the cavern the ledge stops short on both sides, so the slope seems to run the wrong way."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:06Z",
+   "reviewed": {
+    "decor.svg": "d2ebee4193a63363d081db234eaa4d7bf5552ddd",
+    "drawing.svg": "1d2ce093410b91dc2851cefe7fb714a373c921d8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "2f46ebd067c0bac3a91bb84b03cfea5f131a89e1"
+   },
+   "coverage": {
+    "F-7": "unchanged to the eye: rim, terraces, four footbridges and the way round are right",
+    "G-7": "chamber and passage north are open and fade, as before",
+    "F-8": "both slopes now lie between their two banks, with tapering ends that overlap; each is open and shows the way it climbs",
+    "G-8": "terraces, three footbridges and the tunnel are right, as before",
+    "H-8": "the loop is open and as before; ledge-13 stands on its real step",
+    "G-9": "door _ju0 and the dead end west are open and as before",
+    "H-9": "the south side of the loop is open and as before"
+   },
+   "summary": "The map fits the data and the game map: every way, passage and cell door is open, the pit is right, and nothing is missing. The two slopes of the cavern now lie between their banks as in the data. Nothing is open."
   }
  ],
  "findings": [
@@ -49,7 +70,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledge stops short on both sides of the west slope",
@@ -72,6 +93,13 @@
       "ledge-1",
       "ledge-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 now follows the west bank to (739,1000) and ledge-2 the east bank to (752,994), as the heights and the texture have them. The slope stays open between them, with its mouth to the north. The added end of ledge-1 at (801,1040) also stands on a real drop of about 2 yalm."
     }
    ]
   }
