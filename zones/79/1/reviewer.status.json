@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "d48281481ccb9c9c90b29a43bc50ba491266c3a6",
+      "drawing.svg": "32d56cfac225c336beebea2fe411b93f03cbd82c",
+      "labels.json": "75dd06ce4f3a7b36de009862213863b8891b1a8f",
+      "map.svg": "b235138786b84863d46b3fecec3dfdf4b55566a4"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "D-9/b4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The Talacca Cove arrow ends at the way to Hazhalm Testing Grounds"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-6/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The Arrapago Reef arrow starts above the bend, not at the way's end"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "K-7/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "A mountain and a hill touch the coast line"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "D-1/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Seven small islets have full ink beside pale ones"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "E-10/a1",
+       "severity": "low",
+       "category": "missing",
+       "title": "Ruin walls as long as the drawn ones are left out"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "E-10/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Open ends of the ruin's walls are partly pointed, partly square"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
+  }
+ ]
+}
