@@ -33,6 +33,31 @@
     "K-10": "passage to 69/3 open and fading; clean"
    },
    "summary": "The map follows the data and the game map well: every way, passage and door is open, the two stacked chambers read clearly, and nothing is invented. One fault: the rock banks across the two big halls, 3 to 4 yalms high, have no line, while the same kind of bank in the two tunnels has one."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:44Z",
+   "reviewed": {
+    "decor.svg": "b127902d6b7cfcde11ed9acabe2ed71b223334c0",
+    "drawing.svg": "a205e22763491be13220132152be44d2ec7f9493",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e747801041b59c7697d80c726a023ba61c759a21"
+   },
+   "coverage": {
+    "F-7": "unchanged; stairs and walls right, clean",
+    "G-7": "unchanged; north chamber with its four ways open, clean",
+    "F-8": "unchanged; tunnel loop and hall mouth open, clean",
+    "G-8": "ledge-5 and ledge-6 stand on the top edge of the bank, join both hall walls and leave a gap of 8 px; pillar, hole and chamber edge as before; clean",
+    "H-7": "unchanged; passage to 69/5 open and fading, clean",
+    "H-8": "ledge-7 and the west part of ledge-8 on the top edge of the bank, joined to the wall, gap of 8 px; tunnels and chamber edge as before; clean",
+    "I-8": "ledge-8 meets the east wall of the hall; passage to 69/2 open, door _1x3 flagged only for its wide box; clean",
+    "G-9": "unchanged; junction and door _1xx open, clean",
+    "H-9": "unchanged; ledge-1, ledge-2, stairs and pillar right, clean",
+    "I-9": "unchanged; ledge-3, ledge-4 and the ways open, clean",
+    "J-9": "unchanged; passage to 69/2 and the pillar right, clean"
+   },
+   "summary": "The rock banks across the two big halls now have their ledges, each with a gap where the climb is gentlest, like those in the tunnels. Nothing else changed, all ways are open, and no finding is left."
   }
  ],
  "findings": [
@@ -54,7 +79,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock banks across the west and the east hall have no ledge",
@@ -79,6 +104,13 @@
       "ledge-7",
       "ledge-8"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-5 and ledge-6 in the west hall, ledge-7 and ledge-8 in the east hall stand on the top edge of the banks, meet the side walls and leave a gap of 8 px each, at a gentler stretch; reach finds no way closed."
     }
    ]
   }
