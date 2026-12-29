@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "238/1",
- "next_id": 16,
+ "next_id": 17,
  "rounds": [
   {
    "loop": 1,
@@ -1404,6 +1404,45 @@
      "text": "Seen at zoom 12 at both mouths: the darker edge follows the banks past (830, 1566) and past x 1472 and fades with the way; no cut, seam or dark spot is left."
     }
    ]
+  },
+  {
+   "id": "F016",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "E-8",
+   "box": [
+    536,
+    1036,
+    1062,
+    1360
+   ],
+   "ids": [
+    "guild.west",
+    "guild.east",
+    "tavern",
+    "hostelry",
+    "catalyst-shop"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The round huts have corners here and are round on 238/2",
+   "text": "The huts on the lake are one kind of building on both maps, with round ends in the texture and on the game map. On 238/2 hut.west, hut.middle and hut.east have smooth round ends; here these five are polygons with visible corners, so the maps do not look drawn by one hand. Right: the same places, sizes and angles, with round ends as on 238/2. The landings, the labels and the dots of the leaders stay where they are. Also in: F-9, F-10, H-9.",
+   "status": "open"
   }
  ]
 }
