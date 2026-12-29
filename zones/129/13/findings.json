@@ -26,6 +26,27 @@
     "I-9": "the east tunnel is open at the cut and fades out; clean"
    },
    "summary": "The cave reads at once: one chamber with a spiral mound, three rifts on its east side, a small junction in the south-west and five open passages. Walls, ledges and pits agree with the texture, the heights and the game map, and every way is open. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:18Z",
+   "reviewed": {
+    "decor.svg": "43e95437b7e013c1f35513fe9e255c03bb0ce05a",
+    "drawing.svg": "33c3d4421dae65a4e89c67e66f526510118ad29b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f9fdcec2669e5a8700db9be80d62a3f988bc1501"
+   },
+   "coverage": {
+    "G-7": "unchanged beside H-8: the bay and its two tunnels are open, the walls join; clean",
+    "H-7": "unchanged beside H-8: north rift, its shelf and the tunnel with its pit are as before; clean",
+    "G-8": "unchanged: the west wall of the chamber is clear of the mound's ledge, which just reaches into this cell; clean",
+    "H-8": "ledge-t031c2 now winds in round the raised middle and reads as a spiral ramp; the way up between its turns stays open; the rifts and the east shelf are as before; clean",
+    "G-9": "unchanged: the junction of three tunnels is open every way; clean",
+    "H-9": "unchanged: the tunnel is open at its full width at door _llj, which svgq.py doors reports only because the game's box is wider than the tunnel; clean",
+    "I-9": "unchanged: the east tunnel is open at the cut and fades out; clean"
+   },
+   "summary": "The mound in the chamber now reads as a spiral ramp, and nothing else on the map changed. The cave is clear at once, every way is open, and no finding is left."
   }
  ],
  "findings": [
@@ -55,6 +76,13 @@
      "changed": [
       "ledge-t031c2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t031c2 goes on from (975,982) for a little over half a turn, round the east and south of the raised middle to (972,993). The line lies on the step in the height map, and the ramp from the north stays open to the top. It reads as a spiral now. I judged it by this map's data, as map 3 is not in my folder."
     }
    ],
    "role": "cartographer",
@@ -72,7 +100,7 @@
    "category": "correctness",
    "title": "The spiral is an open ring here, not a spiral as on map 3",
    "text": "ledge-t031c2 goes once round and stops, so it reads as an unfinished circle. Texture and heights show the same spiral as on map 3, turned: the edge winds on inwards to the raised middle at (977,989). Right: let the line wind in from its inner end for about half a turn more, as ledge-1 of map 3 does.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
