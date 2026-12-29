@@ -13,3 +13,8 @@ Unsure of:
 - The rocks stand for the game map's small round shapes there; those could also be trees.
 - The game map does not draw the two root landmarks; they come from the 3D view and the cartographer's handoff.
 - The bank tops are drawn as not walked on, as in the floorplan. Whether people can walk up is still open.
+
+## r1
+
+- F001, fixed: the two legs of the great root tree are smooth, rounded brown shapes with a grain line each. Their fill reaches the wall, and the line ends stop on it. The way between them is as wide as before (8.3 px between the lines). Nothing else changed.
+- decor-check lists the two leg fills on wall-2 and wall-3. This is on purpose: they reach just under the wall's near edge, so that no floor shows between.

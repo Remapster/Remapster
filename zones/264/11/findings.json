@@ -63,6 +63,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both legs are redrawn as smooth, rounded root shapes in the same places. Their outline is now rm-s-decoration, brown and thinner than the wall, so that they no longer read as wall. The paper colour reaches the wall on both sides, all four line ends stop on the wall, and root-tree.east no longer pokes out past wall-2. Each leg has a grain line, a short one in the west leg. The gap between the legs is 8.3 px between the middles of their lines, the same as before; the lines are thinner now, so slightly more of the way shows. decor-check still lists the two fills on wall-2 and wall-3 for about 17 px each: they reach just under the near edge of the drawn wall on purpose, so that no strip of floor shows.",
+     "changed": [
+      "root-tree.west",
+      "root-tree.west-fill",
+      "root-tree.east",
+      "root-tree.east-fill",
+      "root-tree.grain"
+     ]
     }
    ]
   },
