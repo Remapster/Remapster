@@ -1,10 +1,14 @@
-# Decorator, map 291/1 (Reisenjima), round r0
+# Decorator, map 291/1 (Reisenjima), round r1
 
-No remarks and no findings to answer.
+## Findings
+- **F002**, fixed: the footpath stops on both stubs of the collapsed south bridge, with water between.
+- **F003**, fixed: the stone gate is two pillars, and the way between them is open.
+
+Nothing else was changed. There are no remarks.
 
 ## Drawn
 - **Water**: the four rivers, from bank to bank, as wide as the game map has them. The water of the data is only the narrow middle of each channel.
-- **Footpath**: the light road band, 8 px wide, along the cartographer's centre line, from the south dome to the shrine steps.
+- **Footpath**: the light road band, 8 px wide, along the cartographer's centre line, from the south dome to the shrine steps, broken at the collapsed south bridge.
 - **Domes**: the three of the data, and the fourth, small blot of the game map.
 - **Shrine**: steps, the ten torii over the path, the stone gate, four boulders, and the game map's torii symbol.
 - **Small shrine** at (732, 666), and the ruin's remaining low walls.

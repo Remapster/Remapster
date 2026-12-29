@@ -134,6 +134,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The path now stops on the north stub and starts again on the south stub, and the river's water runs through between them. The shapes end at y 1541 and y 1554, not at the breaks themselves, because compose softens the road's edge by a few px and it would otherwise tint the water. In the preview the light band ends on the stubs.",
+     "changed": [
+      "footpath",
+      "footpath-south"
+     ]
     }
    ]
   },
@@ -164,6 +175,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The closed box is gone. The gate is now its two pillars, 3 px squares at x 1386 to 1389 and x 1396 to 1399, y 1061 to 1064, with nothing but the last tread of the steps between them. The way to the cleft stays open.",
+     "changed": [
+      "stone-gate",
+      "stone-gate-west",
+      "stone-gate-east"
+     ]
     }
    ]
   },
