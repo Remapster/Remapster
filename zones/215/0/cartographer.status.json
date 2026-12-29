@@ -1,0 +1,93 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-exits",
+   "text": "The three exits of the original are gone here. The tunnels at G-6 (end near 880,822), H-7 (end near 1008,854) and G-10 (end near 945,1257) end where the walkable floor ends, closed with a line of the covered way's own class. Nothing is drawn behind them: no exit name, no arrow.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-tunnel-kept",
+   "meant": true,
+   "text": "The tunnel north of ledge-4 looks cut off: the ledge is about 6 yalm high across the whole tunnel, so people can only drop out south, and its north exit is gone. It stays, because Veridical Conflux 8 stands in it at (1056, 968), so people should get there by warp; that is inferred from the marker, not proved by the data. The one-way arrow at ledge-4, if the original has one, still holds.",
+   "applies_to": {
+    "box": [
+     996,
+     850,
+     1080,
+     986
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "markers-off-floor",
+   "text": "Two hand-placed markers lie just off the data's floor: verdical_conflux_1 at (942, 1262), 5 px south of the closed end of the G-10 tunnel, and maw_abyssea_left at (961, 1229), about 5 px east of the chamber's wall. The data has rock there, so the floor was not stretched to them. Suggested spots inside the floor: about (944, 1249) and (947, 1231).",
+   "applies_to": {
+    "box": [
+     915,
+     1220,
+     970,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "drawing.svg": "fb556b9565e8130277addf8556a014cec91ff77b"
+   }
+  }
+ ]
+}
