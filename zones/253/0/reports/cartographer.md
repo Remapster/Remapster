@@ -23,3 +23,7 @@ I checked each closing against the height map, and those at H-8, K-7 and F-12 in
 - Whether the doors of Thousandfall Ridge (_711 to _717) open here. If not, the high fields may have no way up. I kept them, as the game map draws them, and kept the ridge tunnels pale as on the original.
 - Door _718 is in the data at the frozen waterfall, but the rock behind the ice looks closed. I drew no opening.
 - The height tone has hard edges on top of the ridge. They come from how the data splits it into levels. I tried another level for the two floor pieces, which was worse, and put it back.
+
+## Round r1
+
+- **F001, fixed:** the gully of the south-east field now ends in J-10 with a rounded foot, as on the game map. The part that ran on into J-11 stood on flat ground and is gone. I had missed it in r0, so I checked all other ledges against the heights: each stands on a drop.
