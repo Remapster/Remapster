@@ -1,0 +1,105 @@
+===== dungeon.html
+
+Dungeon
+Style guide
+Dungeon
+Closed areas: caves, towers, ruins; also beastmen forts in the open.
+Built or natural is decided place by place, by the ground: laid stone in a castle, tower or temple, rock in a cave. Many dungeons have both. (Akaden, 2026-12-22)
+A beastmen fort in the open is mostly uneven, and straight at its huts and walls. (Spalose, 2026-12-23)
+Chambers and halls are floor with walls, and only a place behind a door that the game keeps apart is a room. (Spalose, 2026-12-23)
+A doorway has its true width, also where the game map draws it as wide as the corridor. (Spalose, 2026-12-23)
+A door that opens by a lever, a key or a password is an opening like any other, and a trap floor is plain floor. Either has a label only where the game map or a remark names it. (Spalose, 2026-12-23)
+At a passage the way runs on a little past the edge of the map, faint, and fades out to nothing, as past an exit ( E-02 ). (Spalose, 2026-12-23) The cartographer draws only its floor, in context ; compose adds its walls and fades them.
+A dungeon has no trees or other stencils of the open land, except where trees grow in the dungeon itself. (Spalose, 2026-12-23)
+A walled garden with real trees has them.
+
+===== floor.html
+
+Floor and height
+Style guide
+Floor and height
+Floor
+The floor colour follows the ground: one for laid floor, one for natural ground. One map can have both. (Spalose, 2026-12-23)
+Laid: rm-f-floor_built: #f1daa4 . Natural: rm-f-floor_field: #eac883 .
+Natural ground is darker than the bare paper: darkest along its inner edge, #e3bd73 at the wall, fading softly over about 90 px. The land outside stays bare paper. The darker edge follows every bend of the wall line, and the land on the other side does too: no straight shape shows beside or under an uneven line. It is to look like a shallow bowl in the paper, as on the hand-drawn map of Rolanberry Fields. In caves the edge is the same, but narrower. (Spalose, 2026-12-23)
+Use the class as it is and add no edge by hand: compose darkens the ground along natural walls. In a narrow way, a cave's tunnel for instance, the edge takes at most a quarter of the width. There is none across open mouths and exits, on laid floor or on covered ways.
+Small floor nobody walks on is floor, as under a fountain or behind a counter. (Akaden, 2026-12-15) So is the floor under a planter. A fountain is drawn on top of it, as a landmark ( L-01 ). Every floor people can walk on shows.
+A whole part of a map that players cannot reach is drawn too, but steps back: its lines have half their opacity, its floor stays as it is. (Spalose, 2026-12-23) A remark can leave it out. On an alternate this does not hold for what people can no longer reach behind a closing: it is left out ( E-11 ).
+Draw it with the usual classes and put data-unreached="1" on each of its walls and rooms. compose lightens the lines.
+Where the game's data has no floor, none is drawn, except the short way past an exit or passage. Where floor begins that the game gives no map, the map ends, and that is no gap. (Spalose, 2026-12-23)
+Not floor: carts, crates, canopy tops, roof ornaments, hilltops nobody can reach, and the decks and cabins of ships and airships that lie at a quay. Such a ship is a landmark with the paper colour inside ( L-10 ), also one that comes and goes ( L-01 ). Where the ship itself is the map, its deck is floor. (Spalose, 2026-12-23; ships at a quay: Akaden, 2026-12-16 and 2026-12-20)
+What the game map draws stays, such as fountains, towers, bridges and stairways that leave the zone, as long as it hides no floor people walk on. That holds for a bridge nobody reaches as well.
+A bridge is plain floor on the upper level, with solid edges. What lies below runs on under it, its walls dashed there and solid beside it. A whole level above another is drawn the same way. (Spalose, 2026-12-23)
+Under a narrow bridge, such as a footbridge of one or two planks, there is no room for two dashes. There the wall of a walkway is one short, faint line, and the bank of a river or canal is left out. (Spalose, 2026-12-25)
+Draw the covered line on walls-hidden as always. Under 13 px, compose makes it 2 px, 50 % , or leaves it out where water lies along it.
+Stairs are drawn: thin lines across the climb, at a quarter of the opacity of the walls, so that they read as stairs and not as walls. The height tone runs on under them. (Spalose, 2026-12-23) No flight is drawn that lies wholly inside a room or building; one that leads in or out is. (Spalose, 2026-12-23) A flight that leads to another map of the zone is drawn too, even when it lies wholly inside a room: on the ferry (220), the wide stairs in the cabin that go down to the Lower Deck. (Akaden, 2026-12-27) A ramp, a slope without steps, is plain floor.
+The decorator draws them, the cartographer leaves plain floor.
+Where a zone has its own colours ( N-13 ), mapgen keeps the floor as clear as on other maps. Look again at the floor and the gold buildings on the first maps of Escha, Abyssea and Dynamis. (Akaden, 2026-12-24)
+Height
+compose shades; the cartographer may set its three heights: the lowest, the main floor and the highest.
+The floor's tone shows its height: the main floor is plain, higher floor lighter, lower floor darker. The main floor is the height with half of the walkable area above it and half below; mapgen works it out. A map with little height hardly changes colour. (Akaden, 2026-12-16 and 2026-12-21) Ground in the open, however low, never gets as dark as water. (Spalose, 2026-12-23) So low ground there keeps the plain colour. (proposed, 2026-12-23) On flat floor the tone is even.
+If a map looks off in review, its feedback can set another main floor, such as the height with the most walkable area. (Spalose, 2026-12-23)
+In a city or dungeon, a beastmen fort in the open too, each area between walls has one flat tone, one of five shades from dark (low) to light (high). A long ramp goes from shade to shade along its length. Slopes are not lit from one side. (Spalose, 2026-12-23)
+No light and shadow on slopes, on any map. Slopes steep enough to matter are drawn as lines; for gradual ones see World . The height tone stays. (Spalose, 2026-12-23)
+A raise under about 1 yalm has no tone of its own. (Akaden, 2026-12-17) Nor has a patch under 40 square yalms. (Spalose, 2026-12-23)
+Floor is never darker than water.
+Every drop has a soft shadow on the lower ground, along its foot. Its strength follows the height: half up to about a player's height, about 70 % at a storey, full at a high cliff, which makes the ground about 15 % darker. It fades out softly and is gone about 32 px from the line, so that narrow ways stay light. Furniture, clutter and buildings have none. It is the same in cities, dungeons and caves as in the open. (Spalose, 2026-12-23)
+Duller than the inner edge of natural ground ( F-01 ); it multiplies, and comes in addition to the height tone. compose draws it wherever a wall line stands on a drop, so a drop without its line has none ( W-05 ). Add none by hand.
+
+===== walls.html
+
+Walls
+Style guide
+Walls
+Lines follow the ground. Beside brick, tile or planks a wall is built and straight. Beside rock, sand, grass or snow it is natural and uneven. This goes by the ground at each place, whatever the map's type. (Akaden, 2026-12-17 and 2026-12-22)
+Built: rm-s-wall_built: #432206, 3 px . Natural: rm-s-wall: #432206, 3 px , drawn as a plain line; compose shifts it a little to and fro, rounds its corners and makes it 2.25 to 3 px wide. (Spalose, 2026-12-23) The floor's edge runs exactly along the wall line, so that no corner of it shows on the other side. A closed natural outline of up to 16 px, round a tree trunk or a small rock, is about 1.75 px wide, so that the hole stays open. (Spalose, 2026-12-23)
+Walls reach their corners and join. A line that meets another ends inside it: nothing pokes out on the far side, and no gap stays. (Spalose, 2026-12-23) Where a thinner or lighter line meets a wall, the wall lies on top. (Spalose, 2026-12-23) No wall crosses a way people walk.
+End the line on the other one. compose closes what is up to 6 px short, cuts what is up to 4 px too long, and leaves openings. It also puts the lighter lines under the walls.
+Outside rooms, every cliff edge and every drop people cannot walk up, about 1 yalm, has a line, the ledge. Lower steps, kerbs, counters and posts have none. (Akaden, 2026-12-17) A low step that the game map draws may have one. (Spalose, 2026-12-23)
+Outlines are as simple as on the game map. Built walls run long and straight, a natural edge keeps its shape, and small nooks and jogs are left out. A nook or bump under 1.5 yalms deep or 2 yalms wide can go. (Spalose, 2026-12-23)
+A hole in the floor under 9 square yalms, such as round a post or planter, is no wall. A hole people can fall through is not meant, however small: it is drawn and filled ( W-11 ). Free-standing fences, stone walls and other thin things are left out when they are small. They are drawn when they are big, or when there are many and they change how a player walks through the zone. A sunken channel, such as a canal below street level, has one line along each long side, from end to end. (Spalose, 2026-12-23)
+A wall line that ends in the open tapers to a point, like a pen stroke. It is never cut off square. Where it meets another line, and on both sides of a door or another opening in a built wall, it keeps its full width to the end. (Spalose, 2026-12-23)
+Draw a plain line and no point by hand: compose tapers its last 28 px. An end within 6 px of another line counts as meeting it, so end a line on the one it joins.
+A hole that people can drop through is filled darker than the shadow below a ledge, (Spalose, 2026-12-26) right up to its line all the way round. (Spalose, 2026-12-25) A hole is a place inside the floor, or against its wall, where the ground drops away and floor people walk lies below, on this map or another of the zone, such as the small square holes in the rooms of Pso'Xja. It gets no red arrow ( E-09 ). With no such floor below it is a pit ( W-12 ); with water in it, it is water.
+Can a player drop in here and walk on below?
+Zoomed in on the hole: is there no strip of floor between the fill and the line?
+Draw its outline as one closed rm-s-wall or rm-s-wall_built with data-hole="1" , and take its floor out. compose fills it, and says so when the outline is open or the mark is on something else; nobody adds a fill, a tone or an edge by hand. An outline round rock, a pillar or a post is no hole and does not get the mark. The fill: shading.hole in the tokens.
+An open shaft or pit that nobody can walk on is filled brown, darker than a hole, so that it reads as a drop with no way on. (Spalose, 2026-12-26) Examples: the two pits at the east end of Korroloka Tunnel's main hall, and the open shaft round the lift in Pso'Xja. The lift's platform and the bridge to it are floor and stay light.
+Is there no floor people walk at the bottom, on any map of the zone?
+Draw it as a hole ( W-11 ), with data-pit="1" in place of data-hole : one closed wall line round the open part, along the bridge where there is one. A platform that stands free in it is a second closed part of the same path. compose lays on rm-f-pit: #926332, 80 % ; nobody draws that fill by hand.
+The shore has a line where ground meets water. (Spalose, 2026-12-23) The cartographer draws it. Coast is every line between land and sea, also where nobody can walk: the outline of the whole land. It looks like a natural wall. (Spalose, 2026-12-23) Beside the floor it is a wall, rm-s-wall . The edges of ponds and basins inside the floor are the decorator's.
+
+===== water.html
+
+Water and landmarks
+Style guide
+Water and landmarks
+Water
+Water lies under the floor and stops at it. (Akaden, 2026-12-16) It is drawn where the game map shows it, inside the water of the data, up to or under its shore line.
+Islets that only the game map has are drawn, though the data shows open water there. (Akaden, 2026-12-21) Their lines have half their opacity, as those of every part nobody can reach. (Spalose, 2026-12-23)
+data-unreached="1" on an islet's line does it.
+Sea, lakes and rivers have one colour, in a city too. Ponds and springs have a greener one. There is no third. (Spalose, 2026-12-23) A plain wash, an even see-through colour, with no ripples.
+Sea, lakes, rivers: rm-f-water: #8f8c62, 50 % . Ponds, springs: rm-f-pond: #879a52, 50 % .
+Ponds and basins inside the floor have a thin edge, the decorator's. (Spalose, 2026-12-23) The cartographer draws the shore. The outline of the land away from the floor is yours too, coast or cliff: rm-s-decoration , which compose makes a wall, quays straight; none where the sea just ends.
+Edge: rm-s-water_edge: #432206, 60 %, 2 px
+The whole sea is coloured, out to the square edge of the map. (Spalose, 2026-12-23) It has its full colour along the coast and fades out away from it, until only paper is left in the open sea. (Spalose, 2026-12-25) How far out it goes differs from place to place, so its outer edge does not follow the coast like a glow. (Spalose, 2026-12-26) Coast is every shore, also one nobody walks on, and islets have it too. A name on the open sea has water of its own: it reaches under the name and past it, in one soft shape with the water of the coast. A bay with coast nearly all round keeps its full colour, such as the harbour of Port Windurst. (Spalose, 2026-12-26) Off Buburimu Peninsula the water goes out under GUGRU BLUE, and a little farther on there is only paper. Near the edge of the map it fades softly as well. Lakes, rivers and a narrow strait keep their colour, a river also where it reaches the edge of the map, and a lake that a river joins to that edge.
+Is the water strongest right at the land, and is there no hard edge where it ends? Does every name on the sea stand on coloured water?
+Draw it out to the edge of the map; compose adds the fades, the uneven edge and the water round the names: full up to 40 px from the coast, gone at about 380 px; round a name full for 30 px, gone at about 260 px. Water that is nowhere 300 px from land is a river to it, and stays full, and so does a bay from which nowhere more than a third of the horizon is open. No paper-coloured shape lies over it.
+Landmarks, decorations and roads
+A landmark is a thing people find their way by, such as a fountain. A decoration explains or enlivens a place, such as a tree. A stencil is a ready-made symbol.
+Every landmark of the game map is there, drawn as the game map draws it: outline and inner shapes, and gold only where it fills. (Akaden, 2026-12-20) Where it is not gold, or that is unclear, it has the paper colour inside, so that it does not read as floor. (Spalose, 2026-12-23) A ship or airship that comes and goes is drawn at its dock, in its true size, with the stencil of its sort and the mark data-live="ship" : the addon leaves it out of its map and shows it live. (Akaden, 2026-12-27) Only a gold building hides floor ( R-06 ).
+Outline: rm-s-building: #432206, 2.5 px . Gold: rm-f-building: #e8c058 . Paper: rm-f-paper: #edd08e .
+Stairs are thin lines across the climb, at a quarter of the opacity of the walls. The decorator finds them in the texture and the height map and draws them. A slope without lines across it in the texture is a ramp, and stays plain floor. No stairs are drawn wholly inside a room or building. (Spalose, 2026-12-23)
+One rm-s-stair: #432206, 25 %, 1.5 px per line, on stairs , 4 to 6 px apart, so a long flight has fewer than steps.
+A landmark's shape stays whole. If a label does not fit, the label moves. (Akaden, 2026-12-20) On an older hand-drawn map a label can lie over a landmark on purpose; there the version that reads better goes. (Spalose, 2026-12-23)
+Decorations explain the place: trees, planters, plinths, why floor is not walked on.
+Landmarks and decorations are plain solid lines and flat fills. No shading. (Akaden, 2026-12-17) No hatching, which is shading with many fine lines side by side. (Spalose, 2026-12-23)
+Dashes mean one thing: something else covers the line: a bridge or upper floor ( F-07 ), an upper room ( R-04 ), or land ( E-08 ). (Spalose, 2026-12-23) Nothing else is dashed. (Akaden, 2026-12-17) A covered edge with no class of its own is rm-s-trail . compose fits the dashes, so that a short line shows two. (Spalose, 2026-12-23) One too short for two is not dashed ( F-07 ).
+A road in the open is a soft, solid, light band, the lightest shade of the map, without outline or dashes. Its edges are a little soft, about 5 px. It gets lighter with the ground and is as wide as in the game. (Spalose, 2026-12-23)
+Road: a filled shape on decorations , rm-f-road: #f5e1b1 ; compose makes its edge soft and lightens it with the ground. Roads that the community asks for come later; a map without them is complete.
+A stencil stands upright, in its own size. It may be mirrored left to right, and in a group be 5 to 10 % larger or smaller ( L-07 ). The red one-way arrow ( E-09 ) is 65 % of its size where its head would be wider than the way it stands in. (Akaden, 2026-12-28) Spalose is to replace the stencils with their own drawings, some in variants. (Spalose, 2026-12-23)
+Round every symbol the paper shows through, softly: a halo takes away up to half of natural ground, farmland, water and every other fill, but no line. (Spalose, 2026-12-23)
+compose does it; add nothing by hand.
+The small red arrow, where X, Y is the spot on the edge: x = X - 28.6, y = Y - 13.65, width="72.8" height="26" .
+transform="translate(400 0) scale(-1 1)" mirrors a stencil that stands at X = 200: the first number is twice X.
+
