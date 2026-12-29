@@ -1,11 +1,8 @@
-# Zone review r1 of 259, Rala Waterways [U]
+# Zone review r2 of 259, Rala Waterways [U]
 
-The ten changed maps were looked at whole, and their gates, passages and changed places close up. All 16 findings are fixed. The passages line up, and no wall line crosses one.
+Maps 1, 3 and 10 changed. Their last three findings are fixed, and there is no new one. No wall line crosses a passage on any map.
 
-New: 1 medium, 2 low.
-
-- Map 3: the new corridor is closed behind its stairs. Maps 2, 5 and 15 leave the same end open. My finding of r0 gave the corridor's end without saying so.
-- Maps 1 and 10: the sides of the way past the gates are plain, on all other maps dashed. Their own reviewers noted it too, so it may stand twice.
+F017 is no duplicate of F003: F003 was the chamber missing from map 3, F017 the wall behind its stairs. Both are fixed, so F003 stays closed.
 
 ## Unsure
 

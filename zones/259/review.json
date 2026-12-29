@@ -67,6 +67,30 @@
     "259/3": 3,
     "259/10": 3
    }
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-29T04:41Z",
+   "reviewed": {
+    "259/1": "8988cc9deaf7ca85300ae6b151c4359f3707190b",
+    "259/10": "af4810126656d9ebcd69e84c97fc57b6bf18b077",
+    "259/11": "c7f5da2a068c47f1d878bfa809d666d8014190bc",
+    "259/12": "6a9b38d6371180a6ef3e287765a743230cd368f2",
+    "259/13": "3801e9d9d66326a2cb106e0fe56feac42e685c1e",
+    "259/14": "e222be6dacce2ea0b0079bdd176b7e41eb34629b",
+    "259/15": "e85c4dbccae4c70bf6faa19846c383dc624b3aa6",
+    "259/2": "f28309f6832453c52947183fbeafc255ff840232",
+    "259/3": "a0c4e1feed211a3e7d2c5832bb6c8abce3f73070",
+    "259/4": "94be47f1e8705272aa22375a4e29f9fc4419ba44",
+    "259/5": "e2a7675f9b83dd0fca216537835cf0dd52a55eac",
+    "259/6": "dc7171bf6e0f5959a7a5df851149f05fad3343e6",
+    "259/7": "31c776ad2120e0e860a0121ba1b64f56684581ff",
+    "259/8": "a526b4defb2f3a342492b3584357be6d4da16fd7",
+    "259/9": "93cf0272f393d7233ae62f3a52c3d276f44037c9"
+   },
+   "summary": "The 15 maps fit together. All passages line up and are open on both sides, and gates, water, stairs and halls look the same on every map. Nothing is open.",
+   "taken": 3
   }
  ],
  "findings": [
@@ -705,7 +729,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The stairs of the north chamber end at a wall",
@@ -717,6 +741,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "the end past the stairs is open between y 887 and 905, and the floor runs on and fades as on maps 2, 5 and 15. Not a duplicate of F003: that one was the missing chamber, this one the wall behind its stairs"
     }
    ]
   },
@@ -737,7 +768,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The sides of the way past the gates are not dashed",
@@ -749,6 +780,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "past both gates the sides are dashed now, as on the other maps"
     }
    ]
   },
@@ -770,7 +808,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The sides of the way past the gates are not dashed",
@@ -782,6 +820,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "past all three gates the sides are dashed now, as on the other maps"
     }
    ]
   }
