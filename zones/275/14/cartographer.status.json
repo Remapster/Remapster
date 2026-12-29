@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f508f6aa93e9d39169e194a0e1888b1436fb1b3d",
+    "features.geojson": "57304ab93431a5f939163b208c708d6cca85e03b",
+    "frame.json": "191bbe3967b6f6f9f07bbad7b31d107f9308aada",
+    "trim.json": "2d60e9255f966f29f6fb2668ff558cdc55cbb3b7",
+    "walkable.geojson": "b71ee219b13c8ea405ca4c17f1f1895d85084576"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "dark-crosses",
+   "text": "The dark red cross in the middle of each diamond hall is a pattern sunk under floor that people walk over at -110 (surveyor's note dark-cross, and walkable.geojson). It is plain floor on purpose: no wall, hole or pit there, though svgq drops lists its edges.",
+   "applies_to": {
+    "box": [
+     868,
+     1156,
+     916,
+     1204
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-cross-north",
+   "text": "The same cross in the north diamond hall: plain floor on purpose, see dark-crosses.",
+   "applies_to": {
+    "box": [
+     1124,
+     900,
+     1172,
+     948
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-hall-wall",
+   "text": "A wall crosses the middle hall from side to side, with one doorway (door _7m1) in it. The game map leaves it out. It is drawn as thick as it is, 8 px, so paper shows between its two lines.",
+   "applies_to": {
+    "box": [
+     1074,
+     1172,
+     1158,
+     1188
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-hall-sides",
+   "text": "The game map draws the middle hall as a plain rectangle. In the data its long sides step in by 4 and then another 4 yalms towards the middle, and the drawing follows the data.",
+   "applies_to": {
+    "box": [
+     1060,
+     1144,
+     1172,
+     1216
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ends-to-map-0",
+   "text": "The north end at (892, 999) and the west end at (967, 924) are open passages to 275/0, because brief.md measures floor of that map there. In 3D a closed door panel stands across each and nothing is drawn right behind it. If map 275/0 has no way in here, they should be closed.",
+   "applies_to": {
+    "box": [
+     876,
+     904,
+     984,
+     1016
+    ]
+   },
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-necks",
+   "text": "Beside the doors _7mq, _7mu and _pm9, and where corridors enter the halls, the frame narrows the way by at most about 1 yalm on each side. That is left out as a small jog (W-07): the corridors keep one width.",
+   "applies_to": {
+    "box": [
+     1070,
+     1086,
+     1098,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "benches",
+   "text": "The low stone benches along the walls of the middle hall, and their ends behind the walls, have no line. They are scenery.",
+   "applies_to": {
+    "box": [
+     1062,
+     1094,
+     1170,
+     1266
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f508f6aa93e9d39169e194a0e1888b1436fb1b3d",
+    "features.geojson": "57304ab93431a5f939163b208c708d6cca85e03b",
+    "frame.json": "191bbe3967b6f6f9f07bbad7b31d107f9308aada",
+    "trim.json": "2d60e9255f966f29f6fb2668ff558cdc55cbb3b7",
+    "walkable.geojson": "b71ee219b13c8ea405ca4c17f1f1895d85084576"
+   },
+   "outputs": {
+    "drawing.svg": "eae074ebe1e5a6a38dd4db54df468386d4be7b99"
+   }
+  }
+ ]
+}
