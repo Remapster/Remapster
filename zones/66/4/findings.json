@@ -1,0 +1,137 @@
+{
+ "format": "remapster-findings/2",
+ "map": "66/4",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:02Z",
+   "reviewed": {
+    "decor.svg": "a148698ddeaf847fcc08382fdb45f0b799fdd2d6",
+    "drawing.svg": "648695bbb45b46907b28a5dc5ec0c2d3c40b89f0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "051e56d17a72e0fb3539ba59e19463bc586c0b21"
+   },
+   "coverage": {
+    "G-6": "only the way past the passage to 66/3, open and fading out",
+    "H-6": "tunnel and its small chamber follow the data and the game map, no line across the way",
+    "G-7": "west chamber, terraces and ledges follow the heights, small bridges open; the low bank below the terrace point rightly has no line",
+    "H-7": "tunnel mouth open, ramp gap in the ledge agrees with the heights, high bridge in place; small ink loop where it meets the north rock hill",
+    "I-6": "tunnel bend and the way past the passage to 66/6 are open and fade out",
+    "I-7": "north-east tunnel closed as in the data, east tunnel open; wall-68 pokes past its ledge; the loose end lint names at wall-61 is trimmed in the finished map",
+    "F-8": "way past the west tunnel to 66/1, dashed because the game map leaves it out; it is open",
+    "G-8": "west and south-west terraces and the west tunnel agree with the heights; wall-tabdbb pokes past its ledge; the loose end lint names at wall-65 is trimmed in the finished map",
+    "J-7": "only the way past the passage to 66/5, open and fading out",
+    "J-8": "tunnel bend to 66/5 follows the data and the game map",
+    "I-8": "south-east terrace, long tunnel and hut cave follow the data; wall-60 and wall-67 poke past their ledges; the drops listed in the cave are its tank and jars, rightly left out",
+    "G-9": "south-west tunnel and its end chamber follow the data and the game map",
+    "H-8": "south rock hill, bridges and terraces agree with the heights, bridges open; doubled faint line at the west bridge's join",
+    "H-9": "both south tunnels and the chamber are open and in place",
+    "H-10": "only the way past the passage to 66/2, open and fading out",
+    "I-9": "tunnels, junction and low middle part follow the data; long slopes rightly have no line",
+    "J-9": "tunnel to the south-east end is open and in place",
+    "J-10": "end chamber and the way past the passage to 66/2 are open and fade out"
+   },
+   "summary": "The camp, its terraces, bridges and tunnels stand where the data has them, and the tunnels agree with the game map. Every way is open, the passages fade out as they should, and the closed north-east tunnel is right. Only small ink blemishes at the bridges are left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-8/b1",
+   "box": [
+    1096,
+    962,
+    1126,
+    999
+   ],
+   "ids": [
+    "wall-67",
+    "wall-60",
+    "wall-68",
+    "wall-tabdbb"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Edge lines of four small bridges poke past the ledge",
+   "text": "The open-side line of these small bridges runs 2 to 4 px past the ledge it joins and shows as a square or round stub: wall-67 at its north end (1122, 965), wall-60 at its west end (1099, 996), wall-68 at its south end (1122, 890), wall-tabdbb at its north end (862, 968). W-04: a line that meets another ends inside it. Right: end each of the four on the ledge line it meets there, with a shared end point, and leave the decks as they are. Also in: I-7, G-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-8/a2",
+   "box": [
+    966,
+    987,
+    976,
+    1000
+   ],
+   "ids": [
+    "ledge-45.4",
+    "ledge-47.1"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two faint lines lie on each other under the west plank bridge",
+   "text": "At (971, 992) ledge-45.4 and ledge-47.1 both cross under the deck, less than 2 px apart, and overlap to a dark blot. F-07 asks for one short, faint line under a narrow bridge. In the heights the two ledges have run together here. Right: keep ledge-45.4 across the deck and let ledge-47.2 end on ledge-45.1 at the north edge of the bridge, so that ledge-47.1 is not needed.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-7/d3",
+   "box": [
+    1042,
+    901,
+    1054,
+    911
+   ],
+   "ids": [
+    "ledge-46.3",
+    "ledge-48.1",
+    "wall-49"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Small ink loop where the plank bridge meets the north rock hill",
+   "text": "North-east of the bridge's end ledge-46.3, ledge-48.1 and wall-49 close round a sliver of floor about 1 px wide at (1048, 906), which reads as a blot. The lower step there is only 4 to 5 px wide in the heights, a nook that can go (W-07). Right: one line from (1052, 907) to the end of wall-49 at (1046, 907), without the second one beside it. The bridge stays open onto the terrace.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
