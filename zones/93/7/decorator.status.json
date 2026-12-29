@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,21 +20,35 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ebeab0c68e3654e3050e66ae2e13060f23fe1f1f",
+    "edges.geojson": "e5af7b3481fe1fa2324e5916fef78b3a24ebc6e4",
+    "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+    "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+    "trim.json": "8ec1119a38fa6b0beebd9ac66062ed2c5d6f02cd",
+    "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "mounds-not-filled",
+   "id": "slope-beside-west-deck",
    "applies_to": {
     "box": [
-     933,
-     937,
-     1053,
-     983
+     936,
+     1033,
+     947,
+     1056
     ]
    },
-   "text": "The four outlines between the gates are mounds of earth about 5 yalm high. The game map leaves them out. They have no fill or symbol from the decorator: the walkable data covers their tops, so a paper fill would say more than is known. svgq reach lists them as islands.",
+   "text": "The strip between the west deck and the hall's west wall is drawn as floor, closed off by ledge-3 and the deck's edge. In the height map it is a steep rock slope falling from the deck to the hall. svgq reach lists it as an island that people cannot get back from. Is it floor, or bare paper like the mounds of F001? The walkable data covers most of it, so this is a question and not a certain mistake.",
    "for": [
+    "cartographer",
     "reviewer"
    ],
    "units": "px",
