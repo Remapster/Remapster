@@ -36,6 +36,41 @@
     "H-10": "only the corner of the southwest corridor at the top left, closed and square; clean"
    },
    "summary": "The map shows the two halls, the five round chambers and the corridors where the data has them, and with the outlines of the game map. All five ways to other maps of the zone are open, no wall crosses a way, and the drops in the north hall have their line and shadow. Nothing to fix."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:50Z",
+   "reviewed": {
+    "decor.svg": "13d42d6ef762d9e711758609cc32dbcae6214aa4",
+    "drawing.svg": "46719fd6c689772fd4492cc6c4355efefa693c0c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fa782fc3d241a6a8d56190187fc04e56262b117b"
+   },
+   "coverage": {
+    "F-6": "the doorway to 275/1 now runs on with solid sides and fades out; the rest is as before, clean",
+    "G-6": "shrine alcove and both pillars as before; the tails of the arrows start on the raised floor, clear of the pillars",
+    "F-7": "side wall, slanting ledge and lower corner join; the west arrow's tail keeps off the wall",
+    "G-7": "a red arrow crosses each ledge from the raised side to the slope, heads on open floor; the doorway to 275/5 has solid sides; clean",
+    "H-6": "corridor mouth, hall corner and the shade step of the ramp as before; clean",
+    "I-6": "corridor corner as before; clean",
+    "H-7": "the ring round the root is gone, whole floor with the root's brown outline on it; the hall's east side joins; clean",
+    "I-7": "the root is one brown circle filled with paper, 16 px across, with room to walk round it; chamber and corridor join; clean",
+    "J-7": "the way north to 275/3 runs on with solid sides and fades out; clean",
+    "I-8": "ring corridors and chamber as before, all joined; clean",
+    "J-8": "southeast chamber closed as in the data; clean",
+    "G-8": "middle corridor open into the square hall, as before; clean",
+    "H-8": "hall wall, jog and chamber as before; the buttress foot at y 1068 that drops lists is small and needs no line",
+    "G-9": "the way to 275/5 has solid sides now; hall wall and corridors join, the buttress foot at x 944 needs no line; clean",
+    "H-9": "the way south to 275/3 has solid sides now and fades out; the buttress foot at x 1040 needs no line; clean",
+    "F-9": "corridor end at _pm4 is open, now with solid sides that fade out; doors lists it only because the opening is as wide as the corridor",
+    "F-10": "corridor corner as before; clean",
+    "G-10": "the wall across the corridor's end is gone, both sides run on past the door _pmg and the floor goes on without a seam",
+    "I-9": "only the outer corner of the east corridor, as before; clean",
+    "H-10": "only a corridor corner at the top left, as before; clean",
+    "G-11": "the short way past the door _pmg fades out here, floor and both sides together; clean"
+   },
+   "summary": "The five findings of the zone review are answered on the map: the south corridor is open at its door, both ledges of the north hall have their one-way arrow, the root is one brown outline on whole floor, and all ways past the passages have solid sides. Nothing new to fix."
   }
  ],
  "findings": [
@@ -67,6 +102,13 @@
       "wall-t3c5b2",
       "floor-23"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the wall across the end at y 1330 is gone; the corridor is open at the width of the door, and its floor and both sides run on 32 px in floor-23 and fade out"
     }
    ],
    "role": "cartographer",
@@ -84,7 +126,7 @@
    "category": "wrong",
    "title": "The south corridor is closed at its door",
    "text": "The corridor to the middle of the zone ends at a wall here. In mg view a door stands at its end (_pmg in doors.md, at 896, 1331), the same door as at the end of the same corridors on 275/5 (1072, 1180), 275/9 (832, 876) and 275/14 (892, 1000), and those three maps are open there and fade out. A door is an opening (R-07, E-01). Right: the wall open at the end, as wide as the door, and a short way past it in context, as on 275/14. The game map draws the same closed end on all of these maps, so it does not tell them apart.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -113,6 +155,13 @@
       "one-way-west",
       "one-way-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one arrow crosses each ledge, tail on the raised floor and head on the slope, clear of the pillars and the side walls"
     }
    ],
    "role": "decorator",
@@ -131,7 +180,7 @@
    "category": "missing",
    "title": "The ledges of the north hall have no one-way arrows",
    "text": "The raised sides of the north hall end in ledges that people can drop down and not climb. 275/4 has the same kind of ledge in its great hall, with a red arrow across each (948, 942 and 948, 1034). Here there is none (Z-01, E-09). Right: one rm-one-way across each ledge, from the raised side to the ramp, small if the full one does not fit.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -159,6 +208,13 @@
      "changed": [
       "great-root"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the dot is gone; the root is a brown outline filled with paper, 16 px across at (1088, 897), as the finding asks. The shape on 275/8 itself is not in this folder to compare"
     }
    ],
    "role": "decorator",
@@ -176,7 +232,7 @@
    "category": "design",
    "title": "The root is drawn in another way than on 275/8",
    "text": "The root in the north-west chamber is a dark dot in a dark ring here. On 275/8 (865, 1029) the same root is a brown outline filled with paper. One landmark has one drawing (Z-01). Right: draw it as on 275/8, about 16 px across, in place of the dot. The ring round it is the cartographer's and has its own finding.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -205,6 +261,13 @@
       "wall-1",
       "floor-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 is gone and floor-5 is whole under the root"
     }
    ],
    "role": "cartographer",
@@ -223,7 +286,7 @@
    "category": "design",
    "title": "A wall ring stands round the root",
    "text": "wall-1 and the hole in floor-5 go round the root in the north-west chamber. 275/8 has whole floor there, and the root is the decorator's alone. Right: whole floor and no wall-1, so that the root looks the same on both maps (Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -256,6 +319,13 @@
       "floor-20",
       "floor-23"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the sides are solid and fade out at floor-2, floor-3, floor-7, floor-17 and floor-20, and at the new floor-23 too"
     }
    ],
    "role": "cartographer",
@@ -277,7 +347,7 @@
    "category": "design",
    "title": "Ways past the passages are dashed, on the maps they lead to solid",
    "text": "These ways past a passage have dashed sides. Seen from the other side, on 275/1 and 275/3, the same passages have solid ones, and so do most maps of the zone. All are the same door with a corridor or hall behind it, so they need one style (Z-01, E-02). Right: data-covered=\"no\" on these context floors, as 275/1, 275/6 and 275/12 have it.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
