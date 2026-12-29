@@ -1,0 +1,61 @@
+{
+ "format": "remapster-findings/2",
+ "map": "271/9",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:45Z",
+   "reviewed": {
+    "decor.svg": "656627a92112305d0dbab45bda601642094c2da6",
+    "drawing.svg": "a6cacf1a6a7d7a87b3b5192fff1ae3e523181d69",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "dd7998f9057cc40794a8b478a65f9185bec1820e"
+   },
+   "coverage": {
+    "G-6": "north mouth to 271/8 open; the way beyond bends north-west as on the game map and fades out",
+    "G-7": "north cave: walls follow the foot of the rock, both tunnels to 271/8 open, no gap at the joins",
+    "H-7": "east side of the north cave and the tunnel south: true width, lines clean",
+    "G-8": "west mouth to 271/8 open and fading as on the game map; the west arm ends closed, as in the data",
+    "H-8": "outline follows the data. ledge-1 is a real drop on its east side, its west end is not (finding). Its free ends are meant, as the shelf runs out into slopes. The other steps the drops check lists here, 1.0 to 1.2 yalm at (1024, 975), (1026, 1000), (1047, 981) and (1065, 1013), are short and close to a wall: fine without a line",
+    "H-9": "south cave and its three ways: outline and widths follow the data, no line across a way",
+    "I-9": "east mouth to 271/4 open at door _7iv, straight on as on the game map, fading out",
+    "H-10": "south mouth to 271/13 open, the way bends south-east and fades out"
+   },
+   "summary": "The cave system reads clearly: outline, widths and all four passages follow the data and the game map, and nothing of the game map is missing. One blemish: the west end of ledge-1 in the middle cave runs over a slope people can walk up."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/c2",
+   "box": [
+    1028,
+    996,
+    1040,
+    1003
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The west end of ledge-1 lies on a walkable slope",
+   "text": "ledge-1 starts at (1030, 1000) and runs east to (1037, 998). There is no drop there: at x 1030, 1034, 1037 and 1038 the ground rises from about -30.3 to -29.0 yalm between y 994 and 1003 with no step over the 1 yalm people can climb (measure.py line). The drop begins at x 1039, where it is 1.3 yalm in one step at y 997.5, and goes on down the east side. Right: ledge-1 starts at about (1039, 998) and keeps its points from (1042, 1002) on; the part west of that goes.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
