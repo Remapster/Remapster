@@ -1,16 +1,15 @@
-# Review r0, map 76/1 (Silver Sea Remnants)
+# Review r0 of the second loop, map 76/1 (Silver Sea Remnants)
 
-All 23 cells looked at. No findings.
+All 23 cells looked at. F001, F002, F003 and F004 are fixed. No new findings.
 
 ## What the checks flag, and why it is fine
 
-- lint, 16 loose ends: 4 are the jambs of the doorways at (803, 896) and (1245, 896), 12 the free ends of the three screen crosses.
-- doors, 10 with "no line": the wall with the gap stands about 3 px beside each door's position. All ten are open.
+- lint, 12 loose ends: the free ends of the three screen crosses. People walk round them.
 - drops: the tallest is 1.6 yalm, 1.6 yalm long. They are spots at the feet of columns along the halls' walls, not ledges.
 - reach: one island, as the map has no exit. No way is cut off.
+- doors: all 11 are open.
 
 ## Unsure
 
-- **Height tone.** The floor climbs from -16 to 0 yalm in five levels, yet all of it has the same tone. mapgen's own limits count 16 yalms as little height, and H-01 says such a map hardly changes colour, so this is no finding. The flights show that the floor climbs, but not which way. If the editors want the levels to show, `mg tone` can set the heights.
-- **Platform at (1024, 960).** It is drawn as a landmark with the paper colour inside. The data counts its top, about 1 yalm up, as walkable, with a step on the south side that is not drawn. The texture shows a blue plate; the height map shows a flat top, so I agree that it is no water. The game map does not draw it.
-- **Screens and plinths.** The game map shows neither. The screens are about 8 yalms high and people walk round them, so I agree with drawing them. The plinths are only 0.5 yalm high; they are a choice of the decorator that explains the hall.
+- **The other maps of the zone.** F001 to F004 compare this map with 76/2 to 76/5. This folder holds 76/1 only, so I checked against what the findings ask for and the data, not against those maps.
+- **Height tone.** The floor climbs from -16 to 0 yalm in five levels, yet all of it has the same tone. mapgen's own limits count 16 yalms as little height, and H-01 says such a map hardly changes colour, so this is no finding. The flights do not show which way they climb. If the editors want the levels to show, `mg tone` can set the heights, best for all five maps alike.

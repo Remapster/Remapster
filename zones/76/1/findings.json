@@ -39,6 +39,43 @@
     "J-10": "corridor corner under the south-east chamber closed, doorway at (1216,1245) open"
    },
    "summary": "The map is complete and clean: every chamber, corridor and doorway of the data is there, joined as on the game map, and all floor can be reached. Walls meet their corners, the twelve flights lie where the height map climbs, and the three screen crosses, the platform and the four plinths are at their true places. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:53Z",
+   "reviewed": {
+    "decor.svg": "0292088d4946ea47b7c2e263da3d449356ce344c",
+    "drawing.svg": "e1109e36e7c385950751d8e8b0cca830f55ffc65",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "70fb1ad86f4ef738290805bf881a36703b3555d1"
+   },
+   "coverage": {
+    "G-6": "corner of the north-west corridor, wall-99, closed",
+    "H-6": "doorway _240 is now a neck of 6 px between y 797 and 803, the two flanking ones too; stair-1 is 12 px long in the middle, as in the texture",
+    "I-6": "corner of the north-east corridor, wall-117, closed",
+    "F-7": "necks at (800,896) and (768,928) as in the data; their jambs join the walls on both sides, floor goes with them; stair-2 short and centred",
+    "G-7": "necks at (960,864), (960,928), (864,960) and (928,960) all the same; sealed door (864,896) still closed",
+    "F-8": "necks at (768,992) and (832,992), the one at (800,1024) as before; no gap at a corner",
+    "G-8": "necks south of both chambers at y 1056, stair-4, stair-6 and stair-7 short and centred; chamber joined at (864,1024)",
+    "H-7": "necks at both sides of the north chamber (_241, _242) and above and below the side chambers; platform now a light outline with the floor showing",
+    "I-7": "necks at (1088,864), (1088,928), (1120,960) and (1184,960), mirror of G-7; sealed door (1184,896) closed",
+    "H-8": "neck at _24a; central hall is plain floor, the plinths are gone; corridor opens into the hall at full width, as in the data",
+    "I-8": "mirror of G-8, necks at (1152,1056) and (1216,992) joined, stair-5 and stair-8 short and centred",
+    "J-7": "necks at (1248,896) and (1280,928), mirror of F-7, stair-3 short and centred",
+    "J-8": "necks at (1280,992), (1216,992) and (1216,1056), chamber joined at (1248,1024)",
+    "F-9": "necks at (832,1120) and (832,1184), stair-10 short and centred, west half of the chamber closed",
+    "G-9": "neck at (896,1120) into the dead-end chamber, south niche closed; screen cross wall-88 and wall-89 unchanged and right",
+    "F-10": "neck at (832,1248), corridor corner wall-214 closed",
+    "G-10": "neck at (864,1280); long hall keeps its full-width mouths to the corridors, as in the texture",
+    "H-9": "southern half of the hall plain floor, no trace of the plinths; neck at _249, stair-12 short and centred",
+    "I-9": "mirror of G-9, neck at (1152,1120), dead-end chamber closed to the south",
+    "H-10": "three necks, north, west and east, at _245, _246 and (1024,1248); screen cross free on all sides",
+    "I-10": "mirror of G-10, neck at (1184,1280), hall closed all round",
+    "J-9": "necks at (1216,1120) and (1216,1184), stair-11 short and centred, chamber closed on the east",
+    "J-10": "neck at (1216,1248), corridor corner wall-237 closed"
+   },
+   "summary": "All four findings are fixed: every doorway is a neck as on the other maps of the zone, the stairs keep to the middle of their corridors, the plinths are gone and the platform is a light outline. All walls still join, all doors are open and all floor can be reached. No new findings."
   }
  ],
  "findings": [
@@ -69,6 +106,13 @@
       "platform",
       "platform-disc"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "platform and platform-disc are rm-s-decoration without a fill, 20 by 20 px with a disc of radius 6 at (1024, 960); the floor shows inside."
     }
    ],
    "role": "decorator",
@@ -87,7 +131,7 @@
    "category": "design",
    "title": "The round platform is heavier than on 76/4",
    "text": "Shape and place are right, but it is in rm-s-building with a paper fill, on 76/4 in rm-s-decoration without one. People step on it, so the floor shows. Right for all five maps, as 76/4 has it (platform-centre and platform-centre-disc): a square of 20 by 20 px with a disc of radius 6 at its centre, both rm-s-decoration, no fill.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -118,6 +162,13 @@
       "plinth-sw",
       "plinth-se"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The four plinths are gone; the hall is plain floor, with no trace in tone or line."
     }
    ],
    "role": "decorator",
@@ -138,7 +189,7 @@
    "category": "design",
    "title": "Four plinths in the hall that the same halls on 76/2 and 76/3 do not have",
    "text": "This hall is the same as the four large halls of 76/2 and the four of 76/3: each has these four low plinths with pillars in the texture, and only this one draws them. One kind of thing has one drawing (Z-01). The plinth is a low step within the walkable floor, the game map does not draw it, and the paper fill makes it look like a gap in the floor. Right: take out these four shapes, so that the hall is plain floor as on the other two maps.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -225,6 +276,13 @@
       "stair-12.4",
       "stair-12.5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 60 lines of the twelve flights are 12 px long and centred, over the steps in the texture."
     }
    ],
    "role": "decorator",
@@ -301,7 +359,7 @@
    "category": "correctness",
    "title": "Stairs run from wall to wall, on 76/2, 76/4 and 76/5 only over the flight",
    "text": "The flights are the same on all maps. The texture shows steps only in the middle 12 px of the corridor, with smooth borders on both sides. 76/2, 76/4 and 76/5 draw them so, here the lines are 24 px long and touch both walls. Right: the same lines at the same places, 12 px long, centred in the corridor: x 1018 to 1030 for this flight.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -465,6 +523,13 @@
       "wall-250",
       "wall-99"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Every doorway between corridors and chambers is a neck 6 px long with both sides drawn, at the place the data has it; the jambs join, the floor goes with them, and all 11 doors are open."
     }
    ],
    "role": "cartographer",
@@ -490,7 +555,7 @@
    "category": "correctness",
    "title": "Doorways are a gap in one line, on 76/2, 76/3 and 76/5 a short neck",
    "text": "On 76/2, 76/3 and 76/5 the same doorway is a short neck: the wall of the room, a gap in the land of about 6 px, then the wall of the corridor, with the two sides of the opening drawn between them. That is the shape of the data, texture and walkable floor: at (1024,800) the corridor ends at y 797, the room begins at y 803, and only x 1020 to 1028 is floor between them. Here the corridor's walls run on to the room and one line with a gap stands for the doorway, so the same place looks different from map to map (Z-01, R-06 of the dungeon page). Between two rooms side by side this map has the neck already (wall-19 and wall-20). Right: every doorway as those, and as wall-27 of 76/2 or wall-te0d6d of 76/3. It holds for each doorway between a corridor and a room and between two corridors; the ids are examples, of (1024,800), (832,1120), (864,960) and (928,960). The floor goes with the walls. Also in: F-8, G-7, G-8, G-9, G-10, H-8, H-9, H-10, I-7, I-8, I-9, J-7, J-8, J-9, J-10.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
