@@ -1,6 +1,7 @@
-# Decorator, map 259/10, round r1
+# Decorator, map 259/10, round r2
 
-- **F001**, partly done: the three gates to the other maps have their bars, one on each side of the way. The sides of the way past them are still plain lines, not dashed. That is set on the cartographer's floor, so I handed it on.
+- **This round**: no findings for me, and nothing of mine changed. The cartographer marked the ways past the three gates as covered.
+- **F001**, settled: the three gates to the other maps have their bars, one on each side of the way.
 
 - **Water**: one shape in each of the 13 areas, from outer wall to outer wall, under the floor. It fills what the game map fills green, the four openings in the southeast hall too. The strips of rock between the chambers stay paper.
 - **Stairs**: none. The climbs are ramps of planks.
