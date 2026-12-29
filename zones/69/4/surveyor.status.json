@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (tunnels 0.993; all floor 0.993); marked not floor, in none of these shares: 7.1 m.u.² of reached floor: tunnels.ops[1] 7.1 (tops of rock ledges and of one ice frame, 5 to 9 yalms up the tunnel sides; the highest floor people reach is 11.75); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9928d6c1b573c084c4bcc0dc78551131790a6529",
+    "frame.json": "556137f0fb186661b7cb061cf131b5b96d55ad55",
+    "walkable.geojson": "149baf5bd58fe905d867d17281d3046aedf735ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ice-frames",
+   "text": "The nine white shapes across the tunnels are round ice door frames that people walk through. Their sill is the floor there: it climbs from the tunnel floor by about 1.8 yalms and down again, so it is kept. Four stand inside the map, at (256, 216), (280, 225), (296, 256) and (248, 352): the way goes on through each, no wall across. The pale points beside the frames are the ice reaching into the rock, not floor and not wall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-ends",
+   "text": "Eight ways go on to other maps of the zone, and the data stops there. Map units: (192, 360), (272, 312), (264, 272), (231, 239), (239, 200), (224, 184), (255, 136), (274, 136). The traced wall lines close most of these ends: that line is the cut of the data, not a wall, and is to be opened. The game map draws them closed. The other three ends, (232, 216), (313, 343) and (216, 392), are real dead ends in the rock.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-upper-pieces",
+   "text": "No level 1 piece on this map is a bridge or an upper way, P72 of the brief included. They are shoulders of the ice frames, icicle tops, the side of a rock pillar and rock ledges high on the tunnel sides. Draw nothing on floor-L1 for them. Those over 12.3 yalms are marked as no floor in the trim.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillar",
+   "text": "The small hole in the floor of the large chamber is a rock pillar, cut open by the trim. People walk round it. The wall preview gives it no line.",
+   "applies_to": {
+    "box": [
+     283,
+     240,
+     287,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes only the ceilings, the upper tunnel sides and the upper half of the ice frames. No shape the game map draws is gone.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9928d6c1b573c084c4bcc0dc78551131790a6529",
+    "frame.json": "556137f0fb186661b7cb061cf131b5b96d55ad55",
+    "walkable.geojson": "149baf5bd58fe905d867d17281d3046aedf735ee"
+   },
+   "outputs": {
+    "trim.json": "d0693c10aa54afd8516b99a55a13652433a1768e"
+   }
+  }
+ ]
+}
