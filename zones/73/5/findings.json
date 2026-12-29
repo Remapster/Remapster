@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "73/5",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -33,5 +33,76 @@
    "summary": "The map shows every hall, corridor, doorway and both flights of stairs of the game map in their true place, with simple straight walls that join. No fault found. It has no exits, names or water, as the data and the game map have none."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1012,
+    1012,
+    1036,
+    1036
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The three teleporter platforms are not drawn",
+   "text": "The texture has three platforms with a blue disc, at (1088, 896), (1024, 1024) and (960, 1152), and the map shows plain floor there. On all six other maps of the zone each such platform is drawn, and a player looks for them, as no way on foot leads from one map to the next. The common form is that of maps 73/2, 73/3 and 73/6: a square outline round a ring, both rm-s-decoration and with no fill (20 by 20 px, ring r=6). Draw that at the three places. The two big halls, at (896, 1024) and (1152, 1024), have only a flat ornament without a blue disc: nothing belongs there. Also in: I-7, H-9.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1012,
+    883,
+    1036,
+    909
+   ],
+   "ids": [
+    "stair-north-1",
+    "stair-north-2",
+    "stair-south-1",
+    "stair-south-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
+   "text": "The flight is 12 px wide in the texture, between two raised borders, and maps 73/2 and 73/3 draw it so. Here its lines are 20 px long, nearly from wall to wall. Shorten each line to the 12 px of the flight, centred in the corridor, so that the same stairs look the same on all maps. Both flights, stair-north and stair-south, all their lines. Also in: H-9.",
+   "status": "open"
+  }
+ ]
 }
