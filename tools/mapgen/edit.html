@@ -1977,7 +1977,7 @@ const pen2d = document.createElement('canvas').getContext('2d');
 const pathOf = f => f.path ||= new Path2D(f.d);
 let order = { of: null, all: [] };
 const STANDING = new Set(['tree', 'conifer', 'palm', 'canopy', 'tuft', 'rock', 'mountain', 'hill', 'tower', 'hut', 'crystal',
-  'tree-bare-1', 'tree-bare-2', 'tree-bare-3', 'tree-jungle', 'tree-adoulin', 'tree-giant', 'bush-1', 'bush-2', 'bush-3', 'high-hill-1', 'high-hill-2', 'high-hill-3', 'crystal-cluster', 'tower-aht-urhgan', 'tower-horutoto', 'burrow'].map(n => '#rm-' + n));       // tokens.json, woods.standing
+  'tree-bare-1', 'tree-bare-2', 'tree-bare-3', 'tree-jungle', 'tree-adoulin', 'tree-giant', 'bush-1', 'bush-2', 'bush-3', 'high-hill-1', 'high-hill-2', 'high-hill-3', 'crystal-cluster', 'tower-aht-urhgan', 'tower-horutoto', 'burrow', 'burrow-closed'].map(n => '#rm-' + n));       // tokens.json, woods.standing
 const stands = i => i.tag === 'use' && (STANDING.has(i.attrs.href) || !!i.attrs['data-live']);       // a ship at its dock: compose.place_live
 const STANDS = 'Trees, towers and the like lie over all other shapes, and what stands lower on the map is in front. Ships lie over them.';
 function topFirst(t) {                                   // the items as compose lays them (woods.stand), the uppermost first
