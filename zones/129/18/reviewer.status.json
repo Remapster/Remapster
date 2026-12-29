@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "48096a7570c0ff14c4924e30c9e48e8896799c22",
+      "drawing.svg": "fe4c3d6b62f9a3f45d027ad5a75645049cfc3b29",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "3d8fdb172e385ec7f39ac5fc716dce9bb64bbf2c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-7/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The rock shelf at the north and east crevice is left out"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "586dac4feec2d8055d2a478a255d95ee80e64a41",
+      "frame.json": "62f4ab7093c7edf084fe659e5e467de1ef2d229b",
+      "walkable.geojson": "7df453d1d56550cd5482d105b847e9d129a772cf"
+     },
+     "cartographer": {
+      "edges.geojson": "529fa4f8373ea86eb8159f870d31935a17c483c9",
+      "features.geojson": "586dac4feec2d8055d2a478a255d95ee80e64a41",
+      "frame.json": "62f4ab7093c7edf084fe659e5e467de1ef2d229b",
+      "trim.json": "595df8952f8e5b75dbd24298baffed0c045ed571",
+      "walkable.geojson": "7df453d1d56550cd5482d105b847e9d129a772cf"
+     },
+     "decorator": {
+      "drawing.svg": "fe4c3d6b62f9a3f45d027ad5a75645049cfc3b29",
+      "edges.geojson": "529fa4f8373ea86eb8159f870d31935a17c483c9",
+      "features.geojson": "586dac4feec2d8055d2a478a255d95ee80e64a41",
+      "frame.json": "62f4ab7093c7edf084fe659e5e467de1ef2d229b",
+      "trim.json": "595df8952f8e5b75dbd24298baffed0c045ed571",
+      "walkable.geojson": "7df453d1d56550cd5482d105b847e9d129a772cf"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

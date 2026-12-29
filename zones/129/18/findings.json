@@ -1,0 +1,65 @@
+{
+ "format": "remapster-findings/2",
+ "map": "129/18",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:56Z",
+   "reviewed": {
+    "decor.svg": "48096a7570c0ff14c4924e30c9e48e8896799c22",
+    "drawing.svg": "fe4c3d6b62f9a3f45d027ad5a75645049cfc3b29",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3d8fdb172e385ec7f39ac5fc716dce9bb64bbf2c"
+   },
+   "coverage": {
+    "F-7": "the west passage runs on and fades out as it should, its two walls line up with the way",
+    "G-6": "only the faint end of the north passage; open and fading, clean",
+    "G-7": "walls follow the rock at the junction and the west tunnel; the lighter step near 870,925 is the climb from -10 to 0 yalms; clean",
+    "H-6": "chamber, dead end in the north and the open passage west match the texture and the game map; clean",
+    "H-7": "tunnel and the arena's north rim are clean; the two lines at the north crevice are the game map's cracks, their free ends are meant; the walkable shelf inside the rim there is left out, see the new finding",
+    "I-7": "rim and the four crack lines at the north-east crevice sit as on the game map; clean",
+    "H-8": "arena and its two ways are open and right; door _lll at 960,992 is open at the tunnel's true width, its box only reaches into the rock; boulders rightly left out",
+    "I-8": "east rim and cracks match the game map in kind, free ends meant; the walkable shelf at the east crevice is left out, see the new finding",
+    "G-8": "the bend of the tunnel into the arena follows the rock; clean",
+    "G-9": "only the faint end of the south passage; open and fading, clean",
+    "H-9": "south chamber, tunnel and the passage west match the texture and the game map; clean"
+   },
+   "summary": "The map shows the arena, its two side chambers and the tunnels at their true shape, close to the game map, and it looks drawn by hand. Every way is open, no wall crosses one, and the three passages run on and fade out. One blemish: a low rock shelf at two of the crevices is left out."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/d4",
+   "box": [
+    1037,
+    931,
+    1076,
+    955
+   ],
+   "ids": [
+    "wall-tb9004",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock shelf at the north and east crevice is left out",
+   "text": "At the north crevice wall-tb9004 follows the upper edge of the drop (y about 946 to 954). Below it lies a rock shelf about 4 yalms lower, at -24.5 to -23.6, up to 10 px wide, and only past that the black bottom, from y about 936 at x 1045 to 942 at x 1058. walkable.geojson counts the shelf as floor, and the game map draws the arena's rim along its outer edge. The style guide wants every floor people can walk on to show. Right would be: floor-1 and the rim go out to the shelf's outer edge, the crack lines wall-te0912 and wall-td99ab still start on the rim, and the present line stays inside as the ledge of the 4 yalm drop. If the two lines, 5 to 10 px apart, read badly, say so and leave it as it is. Also in: I-8/a1 and I-8/a2, the east crevice, where the shelf runs from x about 1093 to 1104 at y 992 and to 1112 at y 980, box 1093,973 to 1116,1012, with wall-t70f12 and wall-t57c76.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
