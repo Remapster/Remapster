@@ -22,6 +22,26 @@
     "I-9": "only the tip of wall-6: the loose end lint names is meant, as for wall-5"
    },
    "summary": "The map is right and easy to read: two caves in natural ground, the ramps, and the plank arena between them. Its shapes follow the data, and it shows what the game map shows. Both passages are open and nothing is cut off. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:48Z",
+   "reviewed": {
+    "decor.svg": "f2205b6b4cecc4eb92b93b19432a81d76c95f7cc",
+    "drawing.svg": "401861e0712afffe8c2aac9d14f4fbe7586f9c61",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4f88955d9d105d8590b79dbbf084c86bf27457ef"
+   },
+   "coverage": {
+    "H-8": "wall-2 is natural and follows the rock's foot with its two ribs; the deck's floor ends on it, the corners at the mouth join, ledge-1 is still straight",
+    "I-8": "the east end of wall-2 joins the mouth's corner at 1114,1044; the way in stays open; the cave is as before",
+    "G-8": "west cave and the way to 93/4 are as before; hut and watchtower rightly left out",
+    "H-9": "only the end of wall-5, as before: the loose end lint names is meant, the game map draws it",
+    "I-9": "only the tip of wall-6, as before: meant, as for wall-5",
+    "I-7": "the way to 93/5 is as before, open and fading"
+   },
+   "summary": "The map is right and easy to read. The rock wall behind the arena is now uneven, as the rock is in the data, and still joins both mouths. Nothing else in the drawing changed, and there are no new findings."
   }
  ],
  "findings": [
@@ -52,6 +72,13 @@
       "wall-2",
       "floor-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-2 is now an uneven rm-s-wall along the rock's foot in the heights and the texture, floor-3 follows it with no gap, and ledge-1 stays straight"
     }
    ],
    "role": "cartographer",
@@ -69,7 +96,7 @@
    "category": "design",
    "title": "The rock wall behind the deck is straight",
    "text": "The decks of 93/4, 93/5 and 93/6 are the same. Behind each stands bare rock, uneven in the texture and on the game map. 93/4 (wall-2) and 93/5 draw it uneven, here it is a straight built wall. Right: an uneven rm-s-wall, as on 93/4 (M-03, Z-01). The straight edge of the deck, ledge-1, is right.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
