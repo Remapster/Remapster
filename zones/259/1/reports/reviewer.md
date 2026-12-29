@@ -1,10 +1,15 @@
-# Review r0, map 259/1 (Rala Waterways [U])
+# Review r0 after the zone review, map 259/1 (Rala Waterways [U])
 
-No findings. All 37 cells were looked at.
+F001 and F002 are fixed. One new finding, low, for the cartographer: the sides of the ways to 259/2 and 259/8 should be dashed past their gates.
+
+## Correction
+
+My first review accepted the closed door _77s. I had looked for the walkway behind it only in maps 2 to 10; it is in map 15. The way is open now, and `mg view --of 15` confirms it.
 
 ## Unsure
 
-- **Door _77s (M-11/d1)** is closed with a line, as on the game map, and `svgq.py doors` reports it shut. In 3D a walkway goes on east of it. The geometry of maps 2 to 10 shows nothing straight behind the door, and the brief names no passage, so the map ends there (F-04). If the editors know a map for that walkway, the door must open.
-- **Height tone**: the decks of the three large chambers lie about 5 yalms below the walkways (1 against 5.8), but the floor has nearly one colour. That comes from mapgen's own range (at least 120 yalms from lowest to highest), and H-01 says a map with little height hardly changes colour. `mg tone` could show the levels more, if the editors want it.
-- **West chamber, J-9/b1**: the map has a square of water at the bend of the walkway that the game map leaves out. The height map and the walkable floor both have it, so it is right.
-- **Swellings on the walls in the necks** at low zoom, where two wall pieces meet: gone at zoom 12 in the one neck checked (K-6), so taken as an effect of the picture, not of the drawing.
+- **Severity of the plain sides**: I rate it low, as the ways read right without the dashes. A low finding alone does not send the map back, so the editors may want to have the two floors marked `data-covered="yes"` anyway, to match the other maps.
+- **That the other maps have dashed sides** is taken from F002; I see only this map's drawing.
+- **The brief's passage table** still leaves out the way to 259/15, so `reach` counts two ways to other maps, not three.
+- **No bar at the way to 259/15**: the game map draws only a thin line there, so none is asked for.
+- **Height tone**: the three large decks lie about 5 yalms below the walkways in nearly the same colour. This comes from mapgen's own range and fits H-01.
