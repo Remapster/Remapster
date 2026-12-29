@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,28 +20,22 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "090683197b779c55b64d8594971ae6c99c96d0e8",
+    "edges.geojson": "2741ba30cf5511309dad9b4912077dab7b01e8cc",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "fa0ca738dc2e595168228f8d0499427f2a818c79",
+    "trim.json": "3c87b1f8354aaf79537664f62eecfd30f766fd46",
+    "walkable.geojson": "458cc75dc66298526eb163f0ad9d2b1f4d2be0f7"
+   }
   }
  ],
  "handoff": [
-  {
-   "id": "east-tunnel-closed",
-   "text": "The floorplan leaves the wall open at J-8 and runs floor east to (1280, 1056) and past it (floor-2, walls wall-tbe9d8 and wall-t9e8ea). That was the passage to 197/14 on the original. Here the 3D view shows a solid rock wall across its mouth at about x 1254, y 1048 to 1063, seen from both sides; the height map shows its top there. The game map draws the ring's wall closed at this spot, and the brief lists no passage there. By E-01 and E-11 the wall should close at the mouth, with floor-2 and the tunnel stub taken out. The table of differences in the brief lacks this. The walkable floor does run through under the wall, so the data alone does not show the closing. Nothing of the decor lies there.",
-   "applies_to": {
-    "box": [
-     1246,
-     1040,
-     1316,
-     1070
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
   {
    "id": "new-boulder-not-drawn",
    "text": "Row 1 of the table, mk_p_iwa2: a boulder about 16 by 20 px in the middle of the small chamber at G-9, with room to walk round it on both sides. Left undrawn: the game map does not show it, and the brief lists boulders as large in the ring that the approved original leaves undrawn too.",
