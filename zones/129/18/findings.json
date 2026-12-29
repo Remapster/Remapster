@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "129/18",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -60,6 +60,49 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    1030,
+    900,
+    1145,
+    1072
+   ],
+   "ids": [
+    "wall-tb9004",
+    "wall-te0912",
+    "wall-td99ab",
+    "wall-tdd88e",
+    "wall-td470e",
+    "wall-t70f12",
+    "wall-t57c76",
+    "wall-t00b00",
+    "wall-tfcbef"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The four chasms round the arena are not drawn as pits, as they are on the other maps",
+   "text": "At (1055,925), (1105,943), (1112,993) and (1106,1040) the cave wall is split by a chasm whose bottom lies at about -32.5 yalms, 12 below the floor (-20); the texture is black there. Here each is a gap between two loose lines with bare paper inside, so it reads as a way out that fades away. Maps 1, 3, 4, 5, 8, 9, 10, 13, 14, 15, 16 and 17 draw the same chasms as closed outlines with data-pit=\"1\", filled brown (W-12, Z-01). Right: one closed rm-s-wall with data-pit=\"1\" for each chasm, its inner edge where the floor ends, in the manner of map 9 or 17, in place of the loose line pairs; the arena wall joins each outline on both sides. Also in: I-7, I-8, H-8.",
+   "status": "open"
   }
  ]
 }
