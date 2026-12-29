@@ -10,7 +10,7 @@ You look at the finished map as a player would, find what is wrong, and say so c
 ## You make, in `out/`
 
 - `review-delta.json`: what this review adds and changes.
-- `report.md`: your report, for people to read: what you are unsure of.
+- `report.md`: your report, for people to read: the routes you walked ("The walk") and what you are unsure of.
 
 ## You get
 
@@ -51,6 +51,7 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
      - Read the pages of the style guide in full, but only the sheets you need to judge a change.
 4. Write each fault down as you see it, and a few words on every cell.
 5. Run reach, doors, labels, leaders and drops (`svgq.py finish` runs lint, drops, reach and doors at once). Raise each door, leader or label they flag, or say in that cell's words why it is fine. "A door in the open" is no such reason: it may be a moving obstacle, such as gas or a gate that opens and shuts. Its way stays open (E-01), and the cartographer's handoff names it for a marker; if it does not, raise that. A problem reach lists as meant has a handoff that says why: judge the reason.
+6. Walk the map ("The walk"), then finish the findings.
 
 | to | command |
 |---|---|
@@ -69,6 +70,31 @@ Use `mg view` when the pictures disagree: is it a cart, a roof or a kerb, and ho
 In a zone with several maps your data and pictures show your map only. `--of zone` on `mg view` shows the whole zone, `--of 3` map 3.
 
 `--filter dark` on `xi crop` (texture and game map) and `mg view` shows what is in dark water, banks and ground; `--filter detail` brings out ledges, terraces and paving of one colour. Single values such as `--gamma 2.5` work too (`./xi crop -h`). Use them where they help; the colours are then not the real ones.
+
+## The walk
+
+The cells show whether a line is right; the walk shows whether the map can be read. Look at the finished picture as somebody who has only this map and has never been there. The data comes in only where the picture leaves a doubt.
+
+1. Open the whole map at zoom 1, and then its drawn part at zoom 2 in three to five pictures, `--maps map` alone.
+2. Start at an exit or passage and follow the drawn ways to the others and to every named place, until each was a start or an end; on a map with neither, start on its largest floor. Take them from the table of exits and drops in `brief.md`; while there is none, from its lists of exits (not the rows "inside this zone") and passages, and from the ways that `svgq.py reach` says only a drop joins. On the way ask:
+   - at each opening: would a player think they can go through here? At each line across: would they think they cannot?
+   - at each end of a way: would they know why it ends? A way that leads to a gate, door or tower without a name may be an exit.
+   - at each mark, short stroke and leader: would they know what it is?
+3. Lay the game map beside the whole map once: is each landmark, wood and hill of the same kind there? Where its print is faint, crop one mark of each kind.
+4. Where you doubt, and only there, look whether a remark or handoff settles it; if not, crop the spot at zoom 4 with `--maps map,height,walkable,texture`. In a tunnel or gorge name the trim that shows it on each of the three (`height:tunnels,walkable:tunnels,texture:tunnels`). The walkable floor can run over a steep rock face: there the heights and the texture count, and a gap as steep as the drawn cliff beside it is cliff. Raise it when the data says otherwise than the picture, or when the picture alone misleads, with the px, the cell and what the data says. A doubt the data clears up is none.
+
+What to look for:
+
+- an opening that is none: a gap in a cliff that goes on, or specks and short strokes on open floor that are the rest of a longer cliff. The two short sides of a ramp are right.
+- a closed line where people can walk, such as a cliff drawn on across a tunnel's mouth. A line of the ground above that crosses a tunnel behind its open mouth is right.
+- a way or dead end without a reason; a part nobody can reach whose lines are not paler (F-03)
+- an exit without a name, or without an arrow or leader of its own; exits to one zone close together share one name (E-05), and an Assault way has no arrow (N-01)
+- a ledge or cliff people can only drop down without its red arrow (E-09); a hole or pit has none
+- a tunnel that looks like an open way, unless the game map shows it openly (E-08), or an open way that looks like a tunnel
+- a landmark nobody can recognise, or of another kind than on the game map, such as a bush drawn as a mountain
+- a leader that reads as a wall, runs along a tunnel or misses its thing
+
+These are findings like all others, with the same severities. In `report.md`, under "Routes", write one line for each route: from where to where, by which cells, and what you raised or cleared up. A later review walks only the routes near what changed and keeps the other lines; so does the first review of an alternate, near its spots.
 
 ## What to look for
 
