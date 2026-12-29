@@ -27,6 +27,31 @@
     "H-11": "only the south tip of the south lake's rock edge touches the cell; clean"
    },
    "summary": "The cave reads at a glance: the crossing, the five ways off it, the hall and the two lakes are at their place, and the three passages are open. Two short side caves that people can very likely walk into are missing at the dips. The rock in the south lake is drawn too square."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:08Z",
+   "reviewed": {
+    "decor.svg": "73a890f03ea5e4d98762fc432d5a977443ea44c3",
+    "drawing.svg": "4ff9b025c0566bdb5b8076b7e42c2b9d7908548b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "99e58139e14c8f5ab5c2735b85bf8cfad9907d4d"
+   },
+   "coverage": {
+    "G-8": "the west side cave is drawn, open to the dip and closed at its end, on the edge of the height map; the rest is as it was",
+    "H-8": "the side cave north-west of the dip is drawn on the edge of the height map and closed at its end; the rest is as it was",
+    "G-9": "west chamber and corridor unchanged; clean",
+    "H-9": "crossing, slope and small lake unchanged; clean",
+    "H-10": "lake-pillar is an uneven rock with the paper colour inside, at the same place; hall, shore and rock edge unchanged; clean",
+    "I-10": "only the east tip of the south lake's rock edge; unchanged, clean",
+    "H-11": "only the south tip of the south lake's rock edge; unchanged, clean",
+    "G-7": "the way on to 86/11 is open and fades out; unchanged, clean",
+    "H-7": "north branch and the way on to 86/17 are as before, open and fading; clean",
+    "I-8": "north-east branch, its dip and the way on to 86/18 unchanged; clean",
+    "I-9": "east chamber unchanged; clean"
+   },
+   "summary": "The map is in order: the crossing, its five ways, the hall, the two lakes and the three open passages are at their place. The two side caves at the dips are now drawn, and the rock in the south lake reads as a rock. Nothing is left open."
   }
  ],
  "findings": [
@@ -48,7 +73,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two walk-in side caves at the dips are not drawn",
@@ -73,6 +98,13 @@
       "wall-t56eee",
       "wall-t50a96"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both side caves are drawn on the edge of the height map, open to the dip and closed at the end; the other four holes stay out"
     }
    ]
   },
@@ -91,7 +123,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "lake-pillar looks like a built thing, not a rock",
@@ -113,6 +145,13 @@
      "changed": [
       "lake-pillar"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the pillar has an uneven outline and the paper colour inside, at the same place and size"
     }
    ]
   }
