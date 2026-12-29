@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "d61bcf979bf110a64bbe10fc9b372a04945a5900",
+      "drawing.svg": "687df7ae88754d62ca31ef4046f8057180af5231",
+      "labels.json": "17e95b1f0bf820013dbf221bef31567e6c2c4c76",
+      "map.svg": "6a8aef8a2b0365e592912413163056e79c2dd021"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-4/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The river to 2/2 stops about 95 px short of the game map"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "K-10/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "The north arm of island-south is cut off flat"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-8/a4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The two islets in Newtpool have no mark"
+      },
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "D-7",
+       "severity": "low",
+       "category": "readability",
+       "title": "Two water names stand far from their water"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
