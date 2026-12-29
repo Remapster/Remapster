@@ -1,0 +1,35 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the one connected floor of the arena, its arms and passages",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the cave ceiling and the overhanging upper walls; at 3 the overhang still hid 2.5% of the floor along the walls"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:613",
+      "0:616",
+      "0:618",
+      "0:674",
+      "0:676"
+     ],
+     "why": "the five rock plugs (eli_t_ed2) that close the passages at the edge of the data: floor runs on under them"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.6
+   }
+  }
+ ]
+}
