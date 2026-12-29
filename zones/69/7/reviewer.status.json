@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "a04be31f88e966cc2212b46f02316c897783fb60",
+      "drawing.svg": "7ee568c42376eaa2927971246de4220be16c70f1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5b2d9c9b4b6a80e081cc0ddddf5938ed57b60918"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-7/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The upper chamber is named a ledge"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "16930b074977ce7645be15db7f63b0124258fa27",
+      "frame.json": "da7bca41a6dc08a9c5cfc7cbec9df652d2217519",
+      "walkable.geojson": "902cedd4c5518f078f3ecccff4d823ffc3865fa4"
+     },
+     "cartographer": {
+      "edges.geojson": "99047a8b05f973e77ae1f2ed4ff8a408b9a6bbb3",
+      "features.geojson": "16930b074977ce7645be15db7f63b0124258fa27",
+      "frame.json": "da7bca41a6dc08a9c5cfc7cbec9df652d2217519",
+      "trim.json": "8d5d1658011ad21de64f44f5441b34e17a856c58",
+      "walkable.geojson": "902cedd4c5518f078f3ecccff4d823ffc3865fa4"
+     },
+     "decorator": {
+      "drawing.svg": "7ee568c42376eaa2927971246de4220be16c70f1",
+      "edges.geojson": "99047a8b05f973e77ae1f2ed4ff8a408b9a6bbb3",
+      "features.geojson": "16930b074977ce7645be15db7f63b0124258fa27",
+      "frame.json": "da7bca41a6dc08a9c5cfc7cbec9df652d2217519",
+      "trim.json": "8d5d1658011ad21de64f44f5441b34e17a856c58",
+      "walkable.geojson": "902cedd4c5518f078f3ecccff4d823ffc3865fa4"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

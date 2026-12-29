@@ -1,0 +1,74 @@
+{
+ "format": "remapster-findings/2",
+ "map": "69/7",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:44Z",
+   "reviewed": {
+    "decor.svg": "a04be31f88e966cc2212b46f02316c897783fb60",
+    "drawing.svg": "7ee568c42376eaa2927971246de4220be16c70f1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5b2d9c9b4b6a80e081cc0ddddf5938ed57b60918"
+   },
+   "coverage": {
+    "F-6": "the way to 69/10 runs on past the cut and fades, open, as it should",
+    "G-6": "north chamber and its three tunnels follow the data; ice column and ice sheet rightly left out, the game map has neither",
+    "F-7": "west way to 69/4 open and fading; the lines across the two tunnel mouths are the chamber above, as on the game map",
+    "G-7": "upper chamber, hole, north tunnel mouth and dead end sit right; ledge-1 stands on the step in the height map",
+    "H-6": "tunnel and its bends right, stairs 3 on the rock terraces of the texture",
+    "I-6": "bend right, stairs 1 and 2 on the terraces, plain slope between them",
+    "H-7": "hall end, tunnel to the south and stairs 4 and 5 agree with texture and heights",
+    "I-7": "ledge-3 stands on the step, west side low, arrow points down it; stairs 6 on the terraces",
+    "F-8": "tunnel and west half of the small chamber follow the floor",
+    "G-8": "small chamber right; ledge-2 on its step, arrow down it with its head just inside the tunnel; door _1xn is only the box over the side walls, the tunnel is open there",
+    "H-8": "three-way junction open on all sides, walls join",
+    "I-8": "chamber and both tunnel mouths as in the data and on the game map",
+    "G-9": "dead-end tunnel closed round as on the game map; west end of the loop chamber right",
+    "H-9": "chamber, bend with stairs 7 and ledge-4 on its step; walls join",
+    "I-9": "big chamber and its three mouths right; the dark hollow is walkable floor with a soft rim, no line needed",
+    "J-9": "east bulge follows the data; the ice column there is not on the game map",
+    "I-10": "south wall and the dead-end tunnel to the south right",
+    "J-10": "south-east corner of the chamber joins, small nook kept"
+   },
+   "summary": "The map is complete and close to the game map: all tunnels, chambers and both passages are there, walls join, and nothing closes a way that is open on its own level. The four drops with red arrows are real rock faces. One blemish is left, the name of the upper level over the west end of the hall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-7/a2",
+   "box": [
+    804,
+    866,
+    868,
+    924
+   ],
+   "ids": [
+    "ledge",
+    "ledge-5",
+    "ledge-t2a9c6",
+    "ledge-6"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The upper chamber is named a ledge",
+   "text": "The group ledge is named \"Ledge over the hall\", and ledge-5, ledge-t2a9c6 and ledge-6 have the ids of drops. mg view at level L1 from (835,893), looking east, shows a closed rock wall there, and from height 36 at (885,895), looking west, the outside is solid rock: it is a chamber of its own over the hall, and nobody can step off it. The only way down is the hole wall-2. The lines are in the right place, as on the game map, and stay as they are. Right would be a level name such as \"Chamber over the hall\" and wall ids for these three lines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
