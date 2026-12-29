@@ -1,0 +1,21 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "land",
+   "why": "the whole open land: both plateaus, the ravine ways between them and the mountain",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tunnel ceilings, the ridges over the tunnels, plants and rock arches over the floor"
+    }
+   ]
+  }
+ ]
+}
