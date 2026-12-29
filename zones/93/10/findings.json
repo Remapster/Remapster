@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "93/10",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -27,6 +27,31 @@
     "J-9": "The bend up to (1248, 1088) follows the data, both sides are whole and the mouth is open."
    },
    "summary": "The cavern, the west cave and the tunnels have the shape of the data and of the game map, the lines are simple and joined, and every way is open. One question for the editors: five tunnel ends are drawn open where the game map closes them and the 3D view shows a pile of rock in the way."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:51Z",
+   "reviewed": {
+    "decor.svg": "cb474539dda2964625132b3e9feb6e4ad02c08d6",
+    "drawing.svg": "8723ac50c42a9230e418a28835307bac03cbda43",
+    "labels.json": "103ded1e9031899bd9623496c49269f5f82dd922",
+    "map.svg": "6fd7480272392ed496dcb2a68248e5b76b17e5d7"
+   },
+   "coverage": {
+    "G-7": "Unchanged: the northwest way runs in and fades out. A pile of rock stands at its start, see F001.",
+    "H-7": "ledge-1 meets the wall at both ends and follows the top edge of the north terrace. The lift stands on its deck in the texture, whole and clear of wall-2, but filled with paper: see the new finding.",
+    "G-8": "Unchanged: west cave closed, its tunnel open, the way at (928, 1088) fades.",
+    "H-8": "ledge-2 meets the wall at both ends, on the drop of the south terrace. \"Elevator\" is clear of walls, pillars and the lift. The tallest drops still listed are the frame of the crane at (1052, 1024).",
+    "I-7": "East end of the lift with its ramp, clear of the wall; the rim is as before.",
+    "I-8": "The end of \"Elevator\" keeps clear of the east wall; the way at (1152, 992) is open as before.",
+    "G-9": "Unchanged: the fork is open, the two rock ends in the southwest are closed.",
+    "H-9": "Unchanged: the fork is open, the way at (1024, 1120) runs on and fades.",
+    "J-8": "Unchanged: the way past (1248, 1088) bends east and fades.",
+    "I-9": "Unchanged: the fork is open on all three sides, the south way fades.",
+    "J-9": "Unchanged: the bend up to (1248, 1088) is whole and open."
+   },
+   "summary": "The hall now has its lift with a name and a ledge at both terraces, all at the right place and clear of each other. The rest of the map is as it was, and every way is open. Left are the lift's fill, which is a blemish, and the question to the editors about the five tunnel ends."
   }
  ],
  "findings": [
@@ -61,6 +86,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed at the five ends and no editor has answered: they are still drawn open, with a pile of rock in each. The question stays with the editors."
     }
    ]
   },
@@ -91,6 +123,13 @@
       "lift",
       "elevator"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lift lies on the plank platform of the texture, both ramps included, and \"Elevator\" stands just below it, clear of every line. The 3D view shows the roofed tower on this platform and an open crane on the other, which rightly stays out. The fill is a finding of its own. The match with 93/2 could not be checked from this folder."
     }
    ],
    "role": "decorator",
@@ -105,7 +144,7 @@
    "category": "missing",
    "title": "The lift in the north-east of the hall is not drawn",
    "text": "It is the same covered lift tower on a plank platform that 93/1 and 93/2 draw and name (seen with mg view). It stands here with its ramps at about 1062-1101, 945-961 in the texture, and the map shows bare floor. Right: a plain platform with the label \"Elevator\" as on 93/2 (E-10, Z-01). The other platform, at 1035-1066, 1016-1033, carries an open crane and is no lift: it stays out, as on 93/1.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -137,6 +176,13 @@
       "wall-t13eaa",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 and ledge-2 run from wall to wall along the top edge of the two terraces, where the height map falls from about 3.6 to 2.4 yalm and on down the slope, and they join the wall at both ends. The lower shelf in front has a short second drop of about 1.6 yalm near (1050, 938) and (1062, 1046); one ledge is what the finding asks for, so leaving it out is fine. The match with 93/18 could not be checked from this folder."
     }
    ],
    "role": "cartographer",
@@ -151,7 +197,37 @@
    "category": "missing",
    "title": "The terraces along the hall have no ledge",
    "text": "The halls of this zone are built from the same pieces: at the middle of a side, a rock terrace lies in the bulge of the wall, and its edge falls about 2.5 yalms to the ground in front, all along and at both ends (height map). 93/14 and 93/18 draw it as one ledge from wall to wall. Here there is none, so the bulge reads as level floor. It is at the north (about 1034-1066, 918-930) and the south (about 1044-1078, 1054-1066). Right: a ledge at each drop (W-05), drawn as on 93/18 (Z-01).",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "H-7/d4",
+   "box": [
+    1059,
+    946,
+    1100,
+    961
+   ],
+   "ids": [
+    "lift"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The lift's deck has the paper colour and reads as a hole in the floor",
+   "text": "The deck and both ramps are floor people walk on (walkable.geojson, about -0.5 yalm), but lift is filled with rm-f-paper. That is the colour of the rock outside and inside the pillars wall-2, wall-3 and wall-4, so the lift looks like one more block to walk round. The sheet of E-10 shows the platform in the colour of the floor, and by L-01 paper is there so that a thing does not read as floor. Right: the same shape and outline with a floor colour; the deck is planks, so rm-f-floor_built (F-01). If the finished 93/2 has its lift in paper, the two should be alike (Z-01): then this is a question for both maps. Its drawing cannot be seen from this folder. Also in: I-7, H-8, I-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
