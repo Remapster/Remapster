@@ -10,3 +10,7 @@ There were no remarks and no findings.
 ## Unsure
 
 - Whether the hollow holds water. The game map and the water flag say so; the 3D view shows bare dark rock. If it is dry, it is a pit.
+
+## Round r1
+
+No finding or remark was for the decorator. The cartographer changed only the sides of the four passages, from dashed to solid (F002). The pond touches none of it, so the decor and the labels stay as they were.
