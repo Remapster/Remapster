@@ -1,0 +1,24 @@
+trim: out/trim.json
+Floor no picture shows: 1 places of 20 m.u.² or more, 20.6 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+1 that nobody reaches, 20.6 m.u.², which no share counts. Most are roofs, hilltops and ledges, but a cave, a terrace or a room is still part of the map. Look at each beside the game map; what it draws needs a trim that shows it:
+  at 1065,1348 px (box [1042, 1333, 1080, 1364]): 20.6 m.u.², height 6.1 to 12, under it nothing; something is drawn over it (a cave, a room, or trees)
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+ground | 21888.5 | 5.4 | 0.9995 | 0.0003 | 0.0001 | 0.0000 | 4612.6
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 21883.1 m.u.² (bare 5.4 left out), visible in a layer 0.9995, in no trim's target 0.0000; by bake {'main': 0.9995}; unreached floor visible in a trim 0.9792
+
+ground: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:838 ke_cave_en01_m 2.7 [249.2, 168.0, 251.0, 170.9] floor [-8.3, -5.1] surface [3.5, 12.1]
+  0:573 ke_cave_en01_m 2.5 [174.3, 275.0, 176.7, 276.8] floor [-8.3, -5.2] surface [3.6, 12.1]
+  0:573 ke_cave_en01_m 0.6 [174.9, 275.3, 177.0, 276.7] floor [-8.3, -5.4] surface [-2.3, 12.0]
+  0:838 ke_cave_en01_m 0.6 [249.3, 168.9, 250.7, 170.5] floor [-8.3, -6.1] surface [4.2, 12.0]
+  0:462 ke_cave_en02_m 0.2 [174.0, 275.0, 176.1, 276.0] floor [-8.3, -6.1] surface [-0.9, 0.0]
+  0:468 ke_cave03_m 0.2 [249.3, 167.6, 250.2, 168.0] floor [-8.3, -8.0] surface [-0.6, -0.1]
+  0:462 ke_cave_en02_m 0.1 [174.0, 275.0, 174.2, 276.7] floor [-8.3, -5.6] surface [-1.9, -0.1]
+  0:507 ke_cave_en02_m 0.1 [250.1, 168.0, 251.0, 168.2] floor [-8.3, -6.1] surface [-0.9, -0.2]
+  0:507 ke_cave_en02_m 0.0 [251.0, 168.0, 251.0, 168.2] floor [-5.6, -5.6] surface [-1.9, -1.9]
+  0:765 ke_ro_co_m 0.0 [236.4, 235.9, 236.4, 236.0] floor [2.2, 2.3] surface [6.3, 6.3]
+passed (each layer and all floor at least 0.98): True
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again
