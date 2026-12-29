@@ -52,6 +52,29 @@
     "I-9": "Unchanged: tunnel bend clean and open."
    },
    "summary": "The line between the second and third flight of log steps now runs as far as the drop does, and the way over the landing at 8 stays open. Nothing else changed. The map agrees with the data and the game map; nothing is left open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:50Z",
+   "reviewed": {
+    "decor.svg": "cde3dea017c8acb556af54719c272cf28fee908b",
+    "drawing.svg": "86c5343ddf0cef0d6a3e1148038bc84b85e315d2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "27ef3de22ba330f9f18d00aa07e0b21d8df74155"
+   },
+   "coverage": {
+    "H-8": "wall-20 and wall-21 are now dashed walls under the upper terrace, two clear dashes each, and touch no other line. The terrace's floor over them is even. Stairs, ledge-1 and the bridge are as before.",
+    "G-7": "Unchanged: tunnel loop and deck clean; _kl7 is under the deck, so its solid edge is right.",
+    "H-7": "Unchanged: passage open, bridge head and north terrace clean.",
+    "I-7": "Unchanged: horseshoe cave clean, way open.",
+    "G-8": "Unchanged: deck edge solid over _kl8 and _kl9, their ways dashed below; mounds have their lines.",
+    "I-8": "Unchanged: long cave and the ways round it clean and open.",
+    "G-9": "Unchanged: large cave and its pillar clean.",
+    "H-9": "Unchanged: junctions and dead-end cave clean.",
+    "I-9": "Unchanged: tunnel bend clean and open."
+   },
+   "summary": "The sides of the short way under the upper east terrace are now drawn as covered walls, as the zone review asked. Nothing else changed. The map agrees with the data and the game map; nothing is left open."
   }
  ],
  "findings": [
@@ -130,6 +153,13 @@
       "wall-21",
       "floor-13"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-20 and wall-21 are rm-s-wall on walls-hidden, and the finished map shows them as dark dashed walls under the terrace's solid edges (F-07). floor-13 is natural ground and does not show through the terrace."
     }
    ],
    "role": "cartographer",
@@ -149,7 +179,7 @@
    "category": "design",
    "title": "The way under the upper deck is in another style than on 93/3 and 93/7",
    "text": "The two lower decks are joined by a short way under the upper one. 93/3 (wall-8, wall-9) and 93/7 (wall-6, wall-7) draw its sides as rm-s-wall on walls-hidden; here they are thin rm-s-trail lines on walls. Right: as on the other two (F-07, Z-01).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
