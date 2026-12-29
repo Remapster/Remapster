@@ -41,8 +41,8 @@
    "by": "Bev",
    "at": "2026-12-29",
    "kind": "draw",
-   "text": "Whole map: the small clusters that the game map draws on the land between the ways, and on Hazklah Islet, are clumps of leafy bushes, not hills. Take out the hill stencils (rm-hill) and draw a wood in place of each cluster: a closed outline rm-s-wood with data-tree=\"tree\", in the place and about the size of the cluster on the game map, for example at px (740, 670), (1440, 775) and (460, 1290). The mountains of Zfech Rise stay.",
-   "why": "Bev's check of 2026-12-29; an editor's word counts more: the clusters on the game map have round, leafy tops, and the 3D shows dense wood on this land. Hills tell a player that the land rises where there are trees (L-07, L-08)."
+   "text": "Whole map: the small clusters that the game map draws on the land between the ways, and on Hazklah Islet, are clumps of leafy bushes, not hills. Take out all hill stencils (rm-hill) and set the stencil bush in their place: clumps of two to six bushes that overlap, in the place and about the size of each cluster on the game map, for example at px (740, 670), (1440, 775) and (460, 1290). The mountains of Zfech Rise stay.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29: this map needs bushes in place of the mountain signs. The game map draws round, leafy clumps at these places. Hill stencils are for real ranges only (L-08)."
   },
   {
    "id": "leader-hook",
@@ -91,6 +91,23 @@
      309.0,
      302.5,
      356.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "judenah-signal-tower",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "K-9, Judenah Signal Tower: draw it with the stencil tower-aht-urhgan in place of the small tower (tower.judenah and its lines), about 48 px wide and 118 px high, with the middle of its foot at about px (1476, 1296), where the game map has the tower. There it stands on free land and no longer covers the tunnel. The leader of its name ends with its dot in the tower's foot, at about (1476, 1280).",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29: the signal tower is to be drawn after Spalose's own tower. At its true place, about 70 px farther west, a tower of this size would cover the tunnel, so it stands where the game map has it.",
+   "applies_to": {
+    "box": [
+     347.5,
+     292.5,
+     380.0,
+     327.5
     ]
    },
    "units": "map"
