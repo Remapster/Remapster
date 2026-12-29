@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4464b16daf29484b27f24d6193e897458685cbf0",
+    "edges.geojson": "5365c5bf57ad8c8abd4dcd61b24d391e49703647",
+    "features.geojson": "53ac06e9ee37ea22e9ce06151ff8985da3f8b469",
+    "frame.json": "373fe899cfe90a9def37b05b484ae639d6f209cb",
+    "trim.json": "6963bae844efa6a5f474ad46a903b3de0008bd4a",
+    "walkable.geojson": "f7f266da13ed0919b09095b56f746c7ab0d165e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-cave",
+   "text": "The red arrow says that people drop from the south and east side of the cave (-14) to the north and west side (-18) and cannot climb back. This is read from the heights: the bank rises about 3 yalms within 2 yalms of ground, at about 60 degrees, and closes the cave from wall to wall. The data does not say outright that people can drop there. If it is doubted, take out one-way-cave in decor.svg. The arrow is set a little south of its usual place on the edge, so that its head stays clear of the walls; its shaft crosses the edge.",
+   "applies_to": {
+    "box": [
+     1230,
+     1155,
+     1265,
+     1225
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-banks-no-arrows",
+   "text": "The banks in the four halls have no red arrows. They run all round each hall, so arrows would crowd it, and whether people can drop there is not known. The bank in the cave at (982, 739) has none either: people walk round its north end on a slope.",
+   "applies_to": {
+    "box": [
+     780,
+     717,
+     1204,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints only its title, the map has no exits to other zones, and a passage gets no name (E-04).",
+   "applies_to": {
+    "box": [
+     727,
+     717,
+     1334,
+     1319
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "props-left-out",
+   "text": "Not drawn, as the game map draws none of them: the log bridges at the hall corners, the prison jar at (1310, 1196) and the storage jar at (796, 926). The slopes in the halls are ramps with no lines across them, so there are no stairs. The map has no water.",
+   "applies_to": {
+    "box": [
+     780,
+     780,
+     1334,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4464b16daf29484b27f24d6193e897458685cbf0",
+    "edges.geojson": "5365c5bf57ad8c8abd4dcd61b24d391e49703647",
+    "features.geojson": "53ac06e9ee37ea22e9ce06151ff8985da3f8b469",
+    "frame.json": "373fe899cfe90a9def37b05b484ae639d6f209cb",
+    "trim.json": "6963bae844efa6a5f474ad46a903b3de0008bd4a",
+    "walkable.geojson": "f7f266da13ed0919b09095b56f746c7ab0d165e1"
+   },
+   "outputs": {
+    "decor.svg": "703733ae9b03b43ff5d524303e006fdeb91299a6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
