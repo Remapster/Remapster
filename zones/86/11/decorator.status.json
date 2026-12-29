@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a31286e1392e00787d180133eb0620bbdd5eb488",
+    "edges.geojson": "9d9538cfcc958a3c2b7e87f756a2618304d9ff0b",
+    "features.geojson": "ca452f9f7f9287f2113f3c2f4a5f74e73d886bd8",
+    "frame.json": "7af247cf512eabe9e9e06e1c975c273c9c6f9dc2",
+    "trim.json": "94fef154107da4da44f01ab0d36329443b1fdf13",
+    "walkable.geojson": "d8374366d404a5b120532227307d5fafc7a89a6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief lists no exits to other zones, and nothing on a map says which map a passage leads to (E-04).",
+   "applies_to": {
+    "box": [
+     732,
+     663,
+     1321,
+     1380
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-arrows",
+   "text": "Six red one-way arrows, one at each ledge across a way: drop-n, drop-w-n, drop-mid-n, drop-mid-s, drop-w-s, drop-e. The game map has the ledges but no arrows. That people can drop there and not climb back is read from the heights (about 9 yalms) and has not been tried in the game.",
+   "applies_to": {
+    "box": [
+     815,
+     880,
+     1204,
+     1185
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "green-pools",
+   "text": "The two green pools have the pond colour and a thin edge (S-03, S-04). The game map shows soft green patches without an outline. Their shape follows the hollow in the data. The south one is closed 5 to 10 px past the data, to meet the two wall ends of the floorplan.",
+   "applies_to": {
+    "box": [
+     1114,
+     766,
+     1280,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shallow-pools",
+   "text": "The four shallow pools of the brief (pool-w, pool-n, pool-mid, pool-e) are not drawn: the game map shows plain floor there, the textures show damp sand, and the way runs on through them.",
+   "applies_to": {
+    "box": [
+     796,
+     904,
+     1250,
+     1123
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The sloping ways out of the two halls have no stair lines. In 3D they are sand slopes with a few broken slabs of rock at the sides, not a built flight, and the game map draws nothing there. If the reviewer reads the slabs as stairs (F-08), faint lines can be added.",
+   "applies_to": {
+    "box": [
+     1036,
+     690,
+     1300,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a31286e1392e00787d180133eb0620bbdd5eb488",
+    "edges.geojson": "9d9538cfcc958a3c2b7e87f756a2618304d9ff0b",
+    "features.geojson": "ca452f9f7f9287f2113f3c2f4a5f74e73d886bd8",
+    "frame.json": "7af247cf512eabe9e9e06e1c975c273c9c6f9dc2",
+    "trim.json": "94fef154107da4da44f01ab0d36329443b1fdf13",
+    "walkable.geojson": "d8374366d404a5b120532227307d5fafc7a89a6a"
+   },
+   "outputs": {
+    "decor.svg": "3a69ed222421a419b27bf95a3e09fcb156291eca",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
