@@ -1,0 +1,250 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e5af7b3481fe1fa2324e5916fef78b3a24ebc6e4",
+    "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+    "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+    "trim.json": "8ec1119a38fa6b0beebd9ac66062ed2c5d6f02cd",
+    "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gates-to-map-17",
+   "text": "Behind the three gates lie three separate tunnels of map 93/17. The game map draws one wide hall there, which the data does not have, so the drawing shows three short ways on instead.",
+   "applies_to": {
+    "box": [
+     928,
+     896,
+     1056,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mounds",
+   "text": "The four shapes between the gates are mounds of earth about 5 yalm high with steep sides. People walk round them. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     934,
+     937,
+     1052,
+     983
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-1",
+   "meant": true,
+   "text": "The top of a mound of earth, which nobody can climb.",
+   "applies_to": {
+    "box": [
+     932,
+     936,
+     949,
+     977
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-2",
+   "meant": true,
+   "text": "The top of a mound of earth, which nobody can climb.",
+   "applies_to": {
+    "box": [
+     958,
+     939,
+     987,
+     983
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-3",
+   "meant": true,
+   "text": "The top of a mound of earth, which nobody can climb.",
+   "applies_to": {
+    "box": [
+     998,
+     939,
+     1026,
+     983
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-4",
+   "meant": true,
+   "text": "The top of a mound of earth, which nobody can climb.",
+   "applies_to": {
+    "box": [
+     1036,
+     936,
+     1053,
+     978
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-bank",
+   "meant": true,
+   "text": "A steep earth bank between the cave wall and the west deck. The deck's edge, with its railing, is drawn along it as on the game map, though the step down is only about 1 yalm.",
+   "applies_to": {
+    "box": [
+     934,
+     1030,
+     948,
+     1057
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "deck-north-edge",
+   "text": "North of the west deck a shelf of earth up to 5 yalm wide lies about 1.4 yalm lower, then the cliff falls to the hall floor. One line stands for both edges, as on the game map.",
+   "applies_to": {
+    "box": [
+     947,
+     1020,
+     970,
+     1034
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs",
+   "text": "Four flights, plain floor in the drawing. Up from the hall floor: (977,1008)-(989,1015) climbs east from 0 to 5 yalm; (977,1015)-(992,1022) climbs west to 8; (985,1022)-(1001,1029) climbs east to 16; (989,1029)-(998,1036) climbs west to the top deck at 20.",
+   "applies_to": {
+    "box": [
+     966,
+     1003,
+     1012,
+     1037
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "walkway-under-top-deck",
+   "text": "The two dashed lines are a walkway at 14 yalm under the top deck (20 yalm). It joins the west and the east deck; both mouths are open.",
+   "applies_to": {
+    "box": [
+     980,
+     1038,
+     1003,
+     1053
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bridge",
+   "text": "The bridge at 12.4 yalm crosses over the hall floor. It joins the west and east tunnel only and has no way down to the hall.",
+   "applies_to": {
+    "box": [
+     930,
+     982,
+     1054,
+     1009
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e5af7b3481fe1fa2324e5916fef78b3a24ebc6e4",
+    "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+    "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+    "trim.json": "8ec1119a38fa6b0beebd9ac66062ed2c5d6f02cd",
+    "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+   },
+   "outputs": {
+    "drawing.svg": "8c89dc88d55037cac60dcff68d943d341ea3cb77"
+   }
+  }
+ ]
+}
