@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -49,8 +49,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "9e76d1d11ec99cc28164d9bdbed274bf21376b99",
+      "drawing.svg": "89bc40017d6d89b3bdf1478f9143134cd999cb5e",
+      "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc",
+      "map.svg": "75a40e70af881c6a8a9653fd369e6bee51db7b6f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Two dashes of the way under the Spine lie in the open"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+      "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+      "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+     },
+     "cartographer": {
+      "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+      "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+      "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+      "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+      "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+     },
+     "decorator": {
+      "drawing.svg": "89bc40017d6d89b3bdf1478f9143134cd999cb5e",
+      "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+      "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+      "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+      "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+      "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -63,6 +113,16 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

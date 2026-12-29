@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "97/0",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -40,6 +40,52 @@
     "whole": "no way, road, water or building of this zone is missing beside the original. The loose strip of rock at I-4 to J-7 in the texture has no walkable floor, so it stays out. Each exit arrow points along its way, and the nearest name is its own; the ways at C-7 and C-8 share one name between their arrows."
    },
    "summary": "The changes of this zone are nearly all there and in the right place: three gated ways and a cave to Fort Karugo-Narugo [S], a second cave, two closed ways, the Yagudo tower, platforms and watchtowers, and eight ramps in the Galesmouth. The lines of the ramps are drawn as built walls with ends cut off square, and at I-8 Drogaroga's Spine hides the way to the ramp."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T04:04Z",
+   "reviewed": {
+    "decor.svg": "9e76d1d11ec99cc28164d9bdbed274bf21376b99",
+    "drawing.svg": "89bc40017d6d89b3bdf1478f9143134cd999cb5e",
+    "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc",
+    "map.svg": "75a40e70af881c6a8a9653fd369e6bee51db7b6f"
+   },
+   "coverage": {
+    "G-8": "wall-116 and wall-117 now bend with the ramp and run to a point; the way between them is open from ledge to foot.",
+    "H-8": "wall-120 and wall-121 bend round the ramp and taper; its opening in the ledge is free, and Galesmouth keeps clear.",
+    "G-9": "both ramps have natural lines with tapered ends; the ways stay open.",
+    "H-9": "the ends of the ramps of G-9 and H-8 reach in here and join their ledges cleanly; yagudo.tower.5 is as before.",
+    "I-8": "wall-110 and wall-111 are natural and tapered; dashed sides over the bone now show the way under it. The two dashes north of the bone lie in the open: a low finding.",
+    "J-8": "unchanged: the ledges, the road's end and the bone are as before.",
+    "I-9": "only the tapered end of wall-122 reaches in; the hill and the platform are as before.",
+    "J-9": "wall-122 and wall-123 bend with the ramp and taper; the opening in the ledge is free.",
+    "E-10": "unchanged: road, ledges and hills are clean.",
+    "F-10": "wall-124 and wall-125 bend with the ramp and taper; the way from the ledge to the foot is open. yagudo.tower.1 is as before.",
+    "E-11": "unchanged: wall and hill are clean.",
+    "F-11": "unchanged: the road ends softly, and wall-99 closes the way at the palisade.",
+    "I-10": "wall-112 and wall-113 bend with the ramp and taper; the opening in the ledge is free. yagudo.hut.10 is as before.",
+    "J-10": "unchanged: ledge-18 and the outer wall are clean.",
+    "I-11": "unchanged: hill, wall and yagudo.tower.8 are clean.",
+    "J-11": "unchanged: only the outer wall, clean.",
+    "E-8": "unchanged: road, ledges and hill are clean.",
+    "F-8": "unchanged: the road passes under the bone; hill and yagudo.hut.6 are clean.",
+    "E-9": "unchanged: the hill's outline, ledge-t89144 and yagudo.hut.5 are clean.",
+    "F-9": "only the foot of wall-124 is new here, and it tapers clear of everything; yagudo.tower.2 is as before.",
+    "G-10": "unchanged: hill, outer wall and yagudo.hut.7 are clean.",
+    "H-10": "unchanged: the hill's outline is closed and clean.",
+    "G-11": "unchanged: only the outer wall, clean.",
+    "H-11": "unchanged: outer wall and yagudo.tower.6 are clean.",
+    "F-7": "unchanged: outer wall, bone and road are clean.",
+    "G-7": "unchanged: the road's fork, the ledges and yagudo.tower.4 are clean.",
+    "H-7": "unchanged: hill, road, yagudo.hut.8 and yagudo.hut.9 are clean.",
+    "I-7": "unchanged: outer wall, road and its ledges are clean.",
+    "J-7": "unchanged: hill, road and yagudo.hut.12 are clean.",
+    "K-8": "unchanged: the end of the bone, the outer wall, the platforms and the watchtowers are clean.",
+    "K-9": "unchanged: outer wall and hill are clean.",
+    "K-10": "unchanged: outer walls and hill are clean."
+   },
+   "summary": "The eight ramps in the Galesmouth now have natural lines that bend with them and taper at the foot, and every one is open from the ledge down. The way under Drogaroga's Spine at I-8 can be seen. Only one small blemish is left there."
   }
  ],
  "findings": [
@@ -73,7 +119,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lines of the eight ramps are built walls with ends cut off square",
@@ -110,6 +156,13 @@
       "wall-124",
       "wall-125"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-110 to wall-125 are rm-s-wall with round turns, and all 16 free ends run to a point; they still meet their ledges, and svgq.py reach finds every ramp open."
     }
    ]
   },
@@ -128,7 +181,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Drogaroga's Spine hides the way to the ramp at I-8",
@@ -151,6 +204,44 @@
       "spine.way.west",
       "spine.way.east"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "spine.way.west and spine.way.east show the two sides of the way over the bone, in line with the opening in the ledge and the east side of the ramp; the bone keeps its shape. What reach still prints there are the bone's own lines, which run more than 20 yalm above the way: the handoff spine-way is right."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "I-8/b2",
+   "box": [
+    1137,
+    997,
+    1146,
+    1004
+   ],
+   "ids": [
+    "spine.way.west",
+    "spine.way.east"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Two dashes of the way under the Spine lie in the open",
+   "text": "The northern dash of spine.way.west and of spine.way.east lies at y 998 to 1003, on open ground north of spine.bone, where nothing covers the way. Dashes mean that something covers the line (L-05), so there they look like two loose ticks. Right: begin the dashed sides at the bone's north line (about y 1005) and leave the ground north of it plain; the dashes inside the bone stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
