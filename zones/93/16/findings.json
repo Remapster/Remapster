@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "93/16",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -23,6 +23,26 @@
     "I-9": "only the arena's south-east corner, follows the data; the hoist deck is left as floor, as the game map shows none"
    },
    "summary": "The cave follows the data: one arena, the round chamber and its tunnels, with all four passages and the three door openings open. The upper terrace edges are drawn as ledges, but the equally steep fronts of the terraces below them have no line. Everything else is clean, and the game map has no name or landmark that is missing here."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T00:54Z",
+   "reviewed": {
+    "decor.svg": "27637c5afd23d546ae85db356932ff8a8a2d9098",
+    "drawing.svg": "4aa3c081c2742f8d68d11661d1dc34c8ebba899a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b70968d65c8089de918cfc115fc39cff9b4a38f2"
+   },
+   "coverage": {
+    "G-8": "unchanged: west tunnel and round chamber follow the data, the way is open",
+    "G-9": "unchanged: the south-west tunnel is open at its end, dashed past the cut",
+    "H-8": "ledge-3 now runs along the steep front of the lower north terrace, clear of ledge-1 and the pillar wall-2; its free ends are meant, as the flanks are gentler. The other drops listed are hoist parts, boulders and rock feet",
+    "H-9": "unchanged: the south wall is closed along the rock and the south passage open",
+    "I-8": "ledge-4 now runs along the steep front of the lower east terrace, clear of ledge-2 and the pillar wall-3; its north end is blunt where it should taper (low finding). The north-east passage is open",
+    "I-9": "unchanged: the arena's south-east corner follows the data"
+   },
+   "summary": "The cave follows the data, with all four passages and the three door openings open. The steep fronts of the two lower terraces now have their ledges, so every rock edge in the arena that needs a line has one, but for the spots left out for good reason. What is left is one blemish: the blunt north end of ledge-4."
   }
  ],
  "findings": [
@@ -42,7 +62,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The steep fronts of the two lower terraces have no ledge",
@@ -65,6 +85,43 @@
       "ledge-3",
       "ledge-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-3 and ledge-4 run along the steep fronts of the two lower terraces where the heights drop, keep clear of the other lines, and end where the flanks get gentler"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "I-8/a3",
+   "box": [
+    1108,
+    1041,
+    1115,
+    1048
+   ],
+   "ids": [
+    "ledge-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The north end of ledge-4 is blunt",
+   "text": "W-10 asks that a line ending in the open tapers to a point. The south end of ledge-4 does, its north end at (1112,1044) stays at full width with a round end. It lies about 6 px from the corner of the pillar wall-3 at (1107,1041), and an end that near counts as meeting the other line, though a clear strip of floor lies between them. Right would be a tapered end there too. The course of ledge-4 is right and should not move for this.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
