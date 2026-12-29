@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "c4310ff6b50bdce3c2389bac72d00698bad39576",
+      "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "bd616d0b553791f3fa1b516c6092deb3df6873c5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-8/c3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "the open shelter is drawn as a closed building"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+      "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+      "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+     },
+     "cartographer": {
+      "edges.geojson": "d042355cae3d4cd6fbb71ca4da65d9dc099046e6",
+      "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+      "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+      "trim.json": "6ba7e26e94604c118084e6fb90ef8666a1f8c5ed",
+      "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+     },
+     "decorator": {
+      "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce",
+      "edges.geojson": "d042355cae3d4cd6fbb71ca4da65d9dc099046e6",
+      "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+      "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+      "trim.json": "6ba7e26e94604c118084e6fb90ef8666a1f8c5ed",
+      "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
