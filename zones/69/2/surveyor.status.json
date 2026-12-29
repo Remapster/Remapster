@@ -1,0 +1,106 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.992; all floor 0.987); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "aeebd43b3f3a0c47aea77767ac6664ec271040a6",
+    "frame.json": "d92383c1bd86e170bd430f5c70e42cea0ae8ec9f",
+    "walkable.geojson": "9d27094bb5cf352a73c0f32e7022ede7a82c80a9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-open",
+   "text": "Six ends of the cave are passages to other maps, where the data was cut, not walls. The traced lines run straight across five of them; leave all six open. In map units: (184,192) to 69/5, (192,264) to 69/1, (207,296) to 69/1, (280,256) to 69/3, (280,175) to 69/6, (336,168) to 69/4. The game map draws rounded, closed ends there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-ends",
+   "text": "Four tunnels really end in rock and stay closed, as on the game map: near (248,183), (264,183), (183,231) and (215,263) in map units.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-doors",
+   "text": "The halls trim removes ten ice door frames and the ice columns in them. The cave floor and its walls run on through each, so the way is one floor with an opening there. At the ends (280,175), (280,256) and (207,296) the frame reaches 1 to 2 map units past the cave of this map; the picture is blank in that strip, and the way goes on into the next map. The game map draws no doors.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "level-1-pieces",
+   "text": "The 14 small pieces of level 1 (P54 and P46 in the brief among them) are ledges on the ice frames, on rock walls, pillars and the roof. None is a bridge or an upper floor: draw nothing for them. The map has one storey.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "Two rock pillars reach from floor to roof in the south cave, at about (243.5,286) and (252.5,290) in map units, each about 2 wide. They show as blank holes in the picture. The wall lines have only the second, as a scrap. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     234,
+     281,
+     263,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-side-gaps",
+   "text": "The wall lines have a gap on the east side of the two long halls, near (220,281 to 289) and (316,169 to 177) in map units, where the floor rises into the rock. The wall goes on there: close it along the edge of the picture, as the game map does.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "aeebd43b3f3a0c47aea77767ac6664ec271040a6",
+    "frame.json": "d92383c1bd86e170bd430f5c70e42cea0ae8ec9f",
+    "walkable.geojson": "9d27094bb5cf352a73c0f32e7022ede7a82c80a9"
+   },
+   "outputs": {
+    "trim.json": "46f7aa856158a0054064b2ed97b53c68934989ed"
+   }
+  }
+ ]
+}
