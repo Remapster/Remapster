@@ -8,6 +8,7 @@ git's own merge works by line and was wrong without a word 16 times in 660 tests
 """
 import bisect
 import collections
+import itertools
 import re
 
 import numpy as np
@@ -196,6 +197,19 @@ def svg(a, c, b):
     if again := P.twice(text):
         raise Unclear(f'the id {", ".join(again)} would be there twice: each side has it in another place')
     return text, list(dict.fromkeys(told))
+
+
+def renamed(text, old, taken):
+    """(the SVG `text` with a free id for its piece `old`, that id). None where another piece names the old one, as a clip does."""
+    row = f' id="{old}"'
+    if text.count(row) != 1 or re.search(rf'[("\']#{re.escape(old)}[)"\']', text):
+        return None
+    new = free_id(old, taken)
+    return text.replace(row, f' id="{new}"'), new
+
+
+def free_id(old, taken):
+    return next(x for n in itertools.count(2) if (x := f'{old}-{n}') not in taken)
 
 
 def labels(a, c, b):

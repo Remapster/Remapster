@@ -14,7 +14,7 @@ import os
 import re
 import time
 
-from . import differs, imgio, zonefile
+from . import barriers, differs, imgio, ways, zonefile
 from .imgio import atomic_write
 from .layout import PX, px_entry, px_text
 
@@ -601,6 +601,7 @@ def text(bundle, repo='.'):
              'by this to get px.',
              f'- Climb: steps up to {p["climb"]} yalm are walked over; larger rises are edges.']
     lines += differs.brief_lines(bundle)
+    lines += not_carried_over(bundle)
     sides = {}
     for k in sorted({f['properties']['level'] for f in feats if f['properties']['kind'] == 'walkable'}):
         side = imgio.sidecar(bundle.zone, f'heightmap.L{k}')
@@ -629,19 +630,23 @@ def text(bundle, repo='.'):
         lines += [f'| P{pc["piece"]} | {pc["level"]} | {yalm2(pc["area_u2"])} | {pc["h"]} | {_bbox(pc["bbox"])} | '
                   f'{"yes" if cross.get(pc["piece"]) else ""} |' for pc in sorted(big, key=lambda pc: -pc['area_u2'])]
 
-    exits = sorted((f for f in ff if f['properties']['kind'] == 'zone_line'), key=lambda f: f['id'])
-    lines += ['', '## Exits', '', 'Zone lines. Leave the wall open across each exit that leads out. Their labels '
+    lines += barriers.lines(bundle)
+    exits = ways.exits(bundle, ff, repo)
+    lines += ['', '## Exits', '', 'Every exit the data has here. Leave the wall open across each one that leads out. Their labels '
               'are in `exits.json`; the decorator places them (they start in its `labels.json` as labels of type '
-              '`exit`, with the exit\'s id).'
+              '`exit`, with the exit\'s id). An exit without an id is no zone line, so it has no label there. `one way` holds only what the data marks; an empty field says nothing.'
               + (' A residential exit leads to the Mog House, not a road: draw nothing in `context` past it, except a very shallow way where the pictures show one (E-07).'
-                 if any(f['properties'].get('role') == 'residential' for f in exits) else ''), '',
-              '| id | leads to | direction (map °, 0 east, clockwise) | at (px) |', '|---|---|---|---|']
-    for f in exits:
-        pr = f['properties']
-        dest = f'{zname(pr["dest_zone"])} ({pr["dest_zone"]})' if pr.get('dest_zone') else 'inside this zone'
-        if pr.get('role') == 'residential':
+                 if any(x.get('role') == 'residential' for x in exits) else ''), '',
+              '| id | leads to | direction (map °, 0 east, clockwise) | at (px) | cell | one way | note |', '|---|---|---|---|---|---|---|']
+    for x in exits:
+        to = x['to'] or {}
+        dest = f'{zname(to["zone"])} ({to["zone"]}{"/" + str(to["map"]) if to.get("map") is not None and to["zone"] == frame["zone"] else ""})' if to.get('zone') else 'inside this zone'
+        if x.get('role') == 'residential':
             dest = 'the Mog House (residential)'
-        lines.append(f'| {pr["rid"]} | {dest} | {pr.get("angle", "-")} | {_at(f["geometry"])} |')
+        at = x['at']
+        lines.append(f'| {x["rid"]} | {dest} | {x.get("angle") if x.get("angle") is not None else "-"} | {f"({at[0]}, {at[1]})" if at else "-"} | '
+                     f'{ways.cell(at) if at else "-"} | {x["way"]} | {x["note"]} |')
+    lines += ways.drop_lines(bundle, repo)
     lines += other_maps(bundle, repo)
     lines += doors_section(ff)
     has_rooms = any(f['properties']['kind'] == 'interior' for f in feats)
@@ -783,6 +788,14 @@ def text(bundle, repo='.'):
                      'so there is nothing to compare with. Take shapes and positions from the texture and height maps, and leave `gamemap` out of the commands.')
     lines.append('')
     return '\n'.join(lines)
+
+
+def not_carried_over(bundle):
+    """What the last `mg patch --update` of an alternate left out of its original's change (SPEC 46)."""
+    from . import late
+    day, rows = late.last_dropped(bundle) or ('', [])
+    return ['', '## Not carried over from the original', '', f'The original changed, and this map took the change over on {day}, but not these. Look at each place '
+            'in your part of the map, and bring over what belongs here too. Some may be done already.', '', *rows] if rows else []
 
 
 def path(bundle):

@@ -265,11 +265,12 @@ def refresh(bundle, trim):
     the digest says so, so a run cut short is done again."""
     if not out_of_date(bundle, trim):
         return False
-    from . import heights, walkable
+    from . import barriers, heights, walkable
     walkable.build(bundle)
     done = bundle.frame()
     bundle.write_json({**done, 'notfloor': 'heights to do'}, 'frame.json')
     heights.build(bundle)
+    barriers.advice('barriers', bundle)
     bundle.write_json(done, 'frame.json')
     return True
 

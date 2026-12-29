@@ -9,6 +9,9 @@ the alternate. merge.py makes them into one. What the original changed is one of
 - look:  it goes in too, but lies within NEAR px of a change of the alternate, so somebody has to see it, as with a change that has
          no place. A wall that the alternate took out and the original drew again under a new id comes back this way;
 - both:  the alternate changed the same piece. Its own stays, and somebody decides.
+A piece that both drew new under one id, in two places, is no such case: the original's goes in under a free id (`_ids_apart`).
+What of the original's change is not in the merged files afterwards is listed as `dropped`, each with its place and why, also in the
+brief of the next run (Akaden, 2026-12-29: "We should warn for all drops so the agent can verify"). Nothing is refused for it.
 All of it needs only git, no data of the game and no network.
 """
 import argparse
@@ -38,6 +41,8 @@ from .layout import PX
 NEAR = 16                    # px between a change of the original and one of the alternate
 COLOURS = {'in': '#1c7c3c', 'look': '#d96c00', 'both': '#c01030'}
 SAID = {'in': 'goes in', 'look': 'goes in, look at it', 'both': 'both changed it'}
+DROPPED = '  Not carried over from the original'
+SIDE = {'new': 'New in the original', 'gone': 'Gone in the original', 'changed': 'Changed in the original', 'moved': 'Moved in the original\'s order'}
 TOKENS = re.compile(r'<style id="rm-tokens">.*?</style>', re.S)      # compose's colours, in every file: no change of the map
 
 
@@ -92,6 +97,61 @@ def _changes(was, now):
     return out
 
 
+def _ids_apart(n, b, was, mine, now):
+    """(the original's version `b` with a free id for each new piece that the alternate has another new one by, {the new id: the old}).
+    Only where the two lie apart: near each other they are likely one wall, drawn twice, and somebody has to decide."""
+    out, taken = {}, {*was[1], *mine[1], *now[1], *was[0], *mine[0], *now[0]}
+    if isinstance(b, str):
+        taken |= {i for x in (was, mine, now) for t in x[1].values() for i in re.findall(r' id="([^"]*)"', t[0][0])}
+    else:
+        b = [dict(x) for x in b]
+    for i, y in now[1].items():
+        x = mine[1].get(i)
+        if i in was[1] or not x or x[0] == y[0]:
+            continue
+        p, q = (shapely.union_all(v[2]) if v[2] else shapely.Point() for v in (x, y))
+        if p.is_empty or q.is_empty or p.distance(q) <= NEAR:
+            continue
+        if isinstance(b, str):
+            if not (got := merge.renamed(b, i, taken)):
+                continue
+            b, new = got
+        else:
+            if (x[0].get('label') or {}).get('text') == (y[0].get('label') or {}).get('text'):
+                continue                              # one name at two places
+            new = merge.free_id(i, taken)
+            next(z for z in b if z['id'] == i)['id'] = new
+        taken.add(new)
+        out[new] = i
+    return b, out
+
+
+def _exits(old, labels, new):
+    """What the original changed in its exits' names, as `dropped` lists it: each map has its own, so none of it goes in."""
+    was, mine, now = ({x['id']: x for x in some if x.get('type') == 'exit'} for some in (old, labels, new))
+    out = []
+    for i in dict.fromkeys([*now, *was]):
+        x, y = was.get(i), now.get(i)
+        if x != y and mine.get(i) != y:
+            at = ((y or x).get('anchor') or {}).get('map')
+            out.append(_dropped('labels.json', i, 'new' if not x else 'gone' if not y else 'changed', shapely.Point(at) if at else shapely.Point(),
+                                'the names of the exits are each map\'s own'))
+    return out
+
+
+def _only_exits(bundle, patch, labels):
+    """`_exits` of an original that changed nothing else, so that there is no plan."""
+    now = N.on_main(Bundle(patch[0], bundle.repo)).get('labels.json')
+    old = patch[1].get('labels.json', [now])[0]
+    return [] if now == old else _exits(*(json.loads(AL.blob(bundle, sha, 'labels.json', patch[0]))['labels'] if sha else labels for sha in (old, None, now)))
+
+
+def _dropped(n, i, what, where, why):
+    from .criteria import grid_ref
+    at = None if where.is_empty else where.representative_point()
+    return {'file': n, 'id': i, 'what': what, 'cell': at and grid_ref(at.x / PX, at.y / PX), 'at': at and [round(at.x), round(at.y)], 'why': why}
+
+
 # ---- the three versions ----------------------------------------------------------------------------------------------------
 
 def plan(bundle, patch, files, labels):
@@ -108,7 +168,7 @@ def plan(bundle, patch, files, labels):
         raise SystemExit(f'{bundle.map}: its original {key} has no {" and no ".join(lacks)} of its own on {N.MAIN} any more')
     if all(have[n] == head[n][0] for n in head):
         return None
-    merged, decide, theirs, own, same = {}, [], {}, {}, set()
+    merged, decide, theirs, own, same, ids, dropped = {}, [], {}, {}, set(), {}, []
     for n in head:
         old, new = (AL.blob(bundle, sha, n, key) for sha in (head[n][0], have[n]))
         if n in AL.FILES:
@@ -116,14 +176,29 @@ def plan(bundle, patch, files, labels):
             was, mine, now = ((TOKENS.findall(x) or [''])[0] for x in (a, c, b))
             colours = now if mine in (was, '') else mine             # one for all three, so that they are nothing to decide
             a, c, b = (P.layout(TOKENS.sub(lambda _: colours, x)) for x in (a, c, b))
+            drawn = [_drawn(n, x) for x in (a, c, b)]
+            b, new_ids = _ids_apart(n, b, *drawn)
             merged[n], told = merge.svg(a, c, b)
-            a, c, b = (_drawn(n, x) for x in (a, c, b))
+            a, c, b = *drawn[:2], _drawn(n, b) if new_ids else drawn[2]
+            heads, got = merge.pieces(merged[n])
+            has = {**{i: x for g in got for i, x in g[2].items()}, **{g[0]: g[1] for g in got if g[1]}, 'svg': heads}
+            wanted = {**{i: x[0][0] for i, x in b[1].items()}, **b[0]}
         else:
             a, b = (byhand.unmarked(json.loads(x)['labels']) for x in (old, new))       # the alternate has them without
+            dropped += _exits(a, labels, b)
+            b, new_ids = _ids_apart(n, b, _named(a), _named(labels), _named(b))
             merged[n], told = merge.labels(a, labels, b)
             a, c, b = _named(a), _named(labels), _named(b)
+            has, wanted = {x['id']: x for x in merged[n]}, {i: x[0] for i, x in b[1].items()}
         decide += [{'file': n, 'id': i, 'why': why} for why, i in told]
-        theirs.update({(n, i): x for i, x in _changes(a, b).items()})
+        ids.update({(n, i): x for i, x in new_ids.items()})
+        change, why = _changes(a, b), {}
+        for w, i in told:
+            why.setdefault(i, w)
+        for i, (what, _, where) in change.items():
+            if i in why or what != 'moved' and (TOKENS.sub('', x) if isinstance(x := has.get(i), str) else x) != wanted.get(i):
+                dropped.append(_dropped(n, i, what, where, why.get(i, 'the alternate has another one')))
+        theirs.update({(n, i): x for i, x in change.items()})
         own.update({(n, i): x for i, x in _changes(a, c).items()})
         same |= {(n, i) for i in {**a[1], **b[1]} if b[1].get(i, [None])[0] == c[1].get(i, [None])[0]}
     if not theirs:
@@ -135,9 +210,10 @@ def plan(bundle, patch, files, labels):
         at = None if where.is_empty else where.representative_point()
         pieces.append({'file': n, 'id': i, 'what': what, 'kind': kind, 'cell': at and grid_ref(at.x / PX, at.y / PX),
                        'box': None if where.is_empty else [round(v) for v in where.bounds],
-                       'goes': 'both' if (n, i) in both else 'look' if beside or where.is_empty else 'in', **({'beside': beside} if beside else {})})
+                       'goes': 'both' if (n, i) in both else 'look' if beside or where.is_empty else 'in', **({'beside': beside} if beside else {}),
+                       **({'was': ids[n, i]} if (n, i) in ids else {})})
     return ({'map': bundle.map, 'original': key, 'from': {n: head[n][0] for n in head}, 'to': {n: have[n] for n in head},
-             'changed_by': _changed_by(of, head), 'pieces': pieces, 'decide': decide}, merged, merged.pop('labels.json', labels))
+             'changed_by': _changed_by(of, head), 'pieces': pieces, 'decide': decide, 'dropped': dropped}, merged, merged.pop('labels.json', labels))
 
 
 def _changed_by(of, head):
@@ -167,10 +243,32 @@ def text(doc):
            f'{n("look")}. To decide: {len(doc["decide"])}']
     for k, p in enumerate(doc['pieces'], 1):
         out.append(f'  {k}. {p["what"]} `{p["id"]}` ({p["kind"] or p["file"]}){", " + p["cell"] if p["cell"] else ""}: {SAID[p["goes"]]}'
+                   + (f' under this new id, since the alternate has another `{p["was"]}`' if p.get('was') else '')
                    + (f', beside `{p["beside"]}`' if p['goes'] == 'look' and p.get('beside') not in (None, p['id']) else ''))
-    if doc['decide']:
-        out.append('  The alternate\'s own stays for these, until you change it:')
-    return out + [f'  - `{d["id"]}` ({d["file"]}): {d["why"]}' for d in doc['decide']]
+    said = {(d['file'], d['id']) for d in doc['dropped']}
+    rest = [f'  - `{d["id"]}` ({d["file"]}): {d["why"]}' for d in doc['decide'] if (d['file'], d['id']) not in said]
+    return out + dropped_lines(doc['dropped']) + (['  To look at, by its group or order:', *rest] if rest else [])
+
+
+def dropped_lines(dropped):
+    """What the original changed and the alternate did not get, a line each."""
+    return [f'{DROPPED} ({len(dropped)}). The alternate\'s own stays, until you change it:'] * bool(dropped) + [
+        f'  - `{d["id"]}` ({d["file"]}): {d["why"]}. {SIDE[d["what"]]}' + (f', {d["cell"]}, px {d["at"][0]},{d["at"][1]}' if d['at'] else '')
+        for d in dropped]
+
+
+def last_dropped(bundle):
+    """(when the last update was, its lines of what was not carried over), for the brief; None when it dropped nothing."""
+    kept = sorted(f for f in os.listdir(bundle.root) if re.match(r'update-.*\.md$', f)) if os.path.isdir(bundle.root) else []
+    if not kept:
+        return None
+    with open(os.path.join(bundle.root, kept[-1]), encoding='utf-8') as fh:
+        rows = fh.read().split('\n')
+    first = next((k for k, x in enumerate(rows) if x.startswith(DROPPED)), None)
+    if first is None:
+        return None
+    last = next((k for k in range(first + 1, len(rows)) if not rows[k].startswith('  - `')), len(rows))
+    return re.sub(r'update-(\d{4})(\d\d)(\d\d).*', r'\1-\2-\3', kept[-1]), [x.strip() for x in rows[first + 1:last]]
 
 
 def pictures(bundle, doc, files, merged):
@@ -227,7 +325,8 @@ def update(bundle):
         except merge.Unclear as e:
             raise SystemExit(f'{bundle.map}: the change of {patch[0]} cannot be merged: {e}. Nothing was changed') from None
         if not got:
-            return out + [f'{bundle.map}: nothing in {patch[0]} has changed since'
+            names = _only_exits(bundle, patch, labels['labels'])
+            return out + dropped_lines(names) + [f'{bundle.map}: nothing {"else " if names else ""}in {patch[0]} has changed since'
                           + (f'. The list of the last update is in {os.path.join(bundle.root, kept[-1])}' if kept else '')]
         doc, merged, new = got
         new, back = byhand.keep(labels, {**labels, 'labels': new})

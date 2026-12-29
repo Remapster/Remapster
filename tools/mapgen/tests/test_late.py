@@ -8,7 +8,7 @@ import shutil
 import unittest
 from unittest import mock
 
-from tools.mapgen import alternate as AL, late as L, merge as M, notes as N, svgpatch as P
+from tools.mapgen import alternate as AL, brief as B, late as L, merge as M, notes as N, svgpatch as P
 from tools.mapgen.imgio import json_text
 from tools.mapgen.tests import test_alternate as TA
 from tools.mapgen.tests.test_alternate import ALTERNATE, DECOR, DRAWING, FAR, LABELS, ORIGINAL
@@ -176,6 +176,43 @@ class Late(Changed):
             os.remove(os.path.join(self.b.zone, n))
         AL.ready(self.b)
         self.assertEqual(self.read('drawing.svg'), now)
+
+    def test_two_new_pieces_with_one_id(self):
+        """Each side has a new wall-5. Far apart they are two walls, and the original's gets a free id; close together somebody decides."""
+        line = lambda x, y: f'<path id="wall-5" class="rm-s-wall_built" d="M{x},{y} L{x + 60},{y}"/></g>'
+        self.write(self.b, 'drawing.svg', self.read('drawing.svg').replace('</g>', line(300, 1500), 1))
+        AL.ready(self.b)
+        self.commit('a wall of its own')
+        self.git('update-ref', N.MAIN, 'HEAD')
+        self.change(drawing=DRAWING.replace('</g>', line(1500, 1500), 1))
+        doc = L.late(self.b, False)
+        self.assertEqual((self.goes(), doc['dropped']), ({'wall-5-2': ('new', 'in')}, []))
+        self.assertIn('under this new id, since the alternate has another `wall-5`', '\n'.join(L.text(doc)))
+        self.change(drawing=DRAWING.replace('</g>', line(300, 1504), 1))
+        doc = L.late(self.b, False)
+        self.assertEqual([(d['id'], d['what'], d['cell']) for d in doc['dropped']], [('wall-5', 'new', 'C-12')])
+        L.update(self.b)
+        self.assertNotIn('1504', self.read('drawing.svg'))
+        day, rows = L.last_dropped(self.b)
+        self.assertRegex(rows[0], r'^- `wall-5` \(drawing.svg\): both changed it. New in the original, C-12, px \d+,150\d$')
+        self.assertIn(rows[0], B.not_carried_over(self.b))
+        self.change(drawing=DRAWING.replace('</g>', line(300, 1504), 1).replace(FAR, 'M1200,1200 L1450,1200'))
+        L.update(self.b)
+        self.assertEqual((L.last_dropped(self.b), B.not_carried_over(self.b)), (None, []))
+
+    def test_an_id_that_another_piece_names(self):
+        a = sheet(a='p')
+        self.assertEqual(M.renamed(a, 'p', {'p', 'p-2'}), (a.replace('id="p"', 'id="p-3"'), 'p-3'))
+        self.assertIsNone(M.renamed(a.replace('cx=', 'clip-path="url(#p)" cx='), 'p', {'p'}))
+
+    def test_an_exit_s_name_is_told(self):
+        """It is each map's own, so it does not go in, also when nothing else changed."""
+        labels = json.loads(json_text(LABELS))
+        labels['labels'].append({'id': 'way-out', 'type': 'exit', 'anchor': {'map': [200, 300]}, 'label': {'text': 'Way Out'}})
+        self.change(labels=json_text(labels))
+        self.assertIsNone(L.late(self.b, False))
+        self.assertIn("`way-out` (labels.json): the names of the exits are each map's own. New in the original, B-2, px 200,300",
+                      '\n'.join(L.update(self.b)))
 
     def test_a_wall_drawn_again_under_a_new_id(self):
         """The alternate took wall-2 out; the original has it anew as wall-7, which would come back without a word."""

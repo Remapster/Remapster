@@ -449,7 +449,7 @@ class Sandbox(Place):
                      'map.svg': [here('preview', 'map.svg'), here('map.svg')], 'roles.svg': [here('roles.svg')],
                      'original.svg': [here('original.svg')],
                      'walls.svg': [here('walls.svg')], 'findings.json': [here('findings.json')],
-                     'walkable.geojson': [here('walkable.geojson')]}
+                     'walkable.geojson': [here('walkable.geojson')], 'barriers.geojson': [here('barriers.geojson')]}
         self.css, self.stencils = here('style', 'tokens.css'), here('style', 'stencils', 'stencils.svg')
         self.out = here('views')
 
@@ -560,6 +560,7 @@ class Repository(Place):
         self.svgs['findings.json'] = [at(b.zone, 'findings.json')]
         self.svgs['original.svg'] = [at(b.root, 'review-in', 'original.svg')]
         self.svgs['walkable.geojson'] = [at(b.zone, 'walkable.geojson')]
+        self.svgs['barriers.geojson'] = [b.path('geometry', 'barriers.geojson')]
         if source == 'run':                       # the run's newest work, then what agent-in placed, then zones/
             for name, box in (('drawing.svg', 'agent-in'), ('decor.svg', 'decor-in'), ('labels.json', 'decor-in')):
                 self.svgs[name] = [at(b.root, box, 'out', name), at(b.root, box, name), at(b.zone, name)]
@@ -1655,12 +1656,26 @@ def draw_walkable(v, layer):
                      for poly in polys for ring in poly)
         parts.append(f'<path d="{d}" fill="{colour}" fill-opacity="0.22" fill-rule="evenodd" stroke="{colour}" '
                      f'stroke-width="{v.width:g}" stroke-linejoin="round"/>')
-    text = f'<svg xmlns="{SVG}" viewBox="0 0 {SIZE} {SIZE}">{"".join(parts)}</svg>'
+    red = barrier_marks(v)
+    text = f'<svg xmlns="{SVG}" viewBox="0 0 {SIZE} {SIZE}">{"".join(parts)}{red}</svg>'
     top = rsvg(viewport(text, v.box, v.size), v.size)
     img = v.texture(layer).copy()
     img.paste(top, mask=top.getchannel('A'))
     key = ', '.join(f'{("green", "orange", "purple", "red", "teal")[lv % 5]} level {lv}' for lv in sorted(levels))
-    return Picture(img, f'the walkable floor: {key}; blue the rooms')
+    return Picture(img, f'the walkable floor: {key}; blue the rooms' + ('; bright red rock faces and walls it runs across' if red else ''))
+
+
+def barrier_marks(v):
+    """barriers.geojson as red squares, '' where setup left none."""
+    path = next((p for p in v.place.svgs['barriers.geojson'] if os.path.exists(p)), None)
+    if not path:
+        return ''
+    v.used['barriers.geojson'] = v.use(v.place.inside(path))
+    with open(path, encoding='utf-8') as fh:
+        doc = json.load(fh)
+    k = 1.0 if 'px' in str(doc.get('units', '')) else SIZE / 512
+    d = ''.join(f'M{x * k - 2:.1f},{y * k - 2:.1f}h4v4h-4Z' for f in doc['features'] for x, y in f['geometry']['coordinates'])
+    return f'<path d="{d}" fill="#ff1010"/>' if d else ''
 
 
 def draw_texture_decor(v, layer):
