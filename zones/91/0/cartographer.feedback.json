@@ -35,6 +35,23 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "crystal-chain-walls",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Nobody can walk through these crystal ridges, and the ground lies on both sides, so each needs one thin natural wall (class rm-s-wall) exactly on its middle line, with no outline round it. The decorator lays a chain of crystals over it that hides it. Ids of their own, chain-wall-1 and so on. The lines, in px: (1350,791) (1357,810) (1358,835) (1377,881); (1418,945) (1436,979); (1480,1072) (1472,1090) (1471,1107); (1388,1289) (1365,1317) (1344,1354). They take the place of the outlines drawn as ledge-25, 26 and 27; ledge-31 and 32; ledge-33; and ledge-28, 29 and 30. Take these out. Let an end that lies within a few px of a rock wall meet that wall. The ridge at (1434,1178) to (1421,1202) lies in the rock and gets none.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the long white crystal ridges are walls in the data, and as one line under the links they still show that nobody gets through (W-08).",
+   "applies_to": {
+    "box": [
+     332.0,
+     193.8,
+     374.0,
+     342.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }
