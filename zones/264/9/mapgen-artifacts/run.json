@@ -1,0 +1,48 @@
+{
+ "format": "remapster-run-record/1",
+ "map": "264/9",
+ "run": "2026-12-28T22:30:54",
+ "ended": "2026-12-28T23:49:10",
+ "outcome": "ended",
+ "end": "r0: no open medium+",
+ "mapgen": "bcfb6a42",
+ "launcher": "claude-p",
+ "sessions": [
+  {"role": "surveyor", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-28T23:24:06", "s": 887.4, "api_s": 180.7, "turns": 55, "tokens": {"input": 46, "cache_write": 130104, "cache_read": 1673575, "output": 18851, "thinking": 4902}, "cost_usd": 1.7528, "refused": false, "crashed": []},
+  {"role": "cartographer", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-28T23:39:49", "s": 287.3, "api_s": 190.8, "turns": 50, "tokens": {"input": 30, "cache_write": 146789, "cache_read": 1142721, "output": 21563, "thinking": 8608}, "cost_usd": 1.8342, "refused": false, "crashed": []},
+  {"role": "decorator", "round": 0, "part": 1, "why": "build", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-28T23:44:39", "s": 150.7, "api_s": 96.3, "turns": 41, "tokens": {"input": 34, "cache_write": 103632, "cache_read": 1088486, "output": 10161, "thinking": 2696}, "cost_usd": 1.2501, "refused": false, "crashed": []},
+  {"role": "reviewer", "round": 0, "part": 1, "why": "review", "new_session": true, "model": "claude-opus-5-6", "start": "2026-12-28T23:47:28", "s": 93.3, "api_s": 74.9, "turns": 44, "tokens": {"input": 28, "cache_write": 105180, "cache_read": 823626, "output": 7953, "thinking": 1467}, "cost_usd": 1.1653, "refused": false, "crashed": []}
+ ],
+ "steps": [
+  {"step": "lock wait", "start": "2026-12-28T23:19:04", "s": 167.9},
+  {"step": "setup", "start": "2026-12-28T23:21:52", "s": 115.7, "ok": true, "parts": {"brief": 0.8, "floor": 21.2, "geometry": 14.5, "texture": 78.0}},
+  {"step": "commit", "start": "2026-12-28T23:23:49", "s": 0.5},
+  {"step": "agent-in", "role": "surveyor", "start": "2026-12-28T23:23:49", "s": 2.1},
+  {"step": "agent wait", "role": "surveyor", "start": "2026-12-28T23:23:52", "s": 13.1},
+  {"step": "agent-out", "role": "surveyor", "start": "2026-12-28T23:38:54", "s": 52.3},
+  {"step": "commit", "start": "2026-12-28T23:39:46", "s": 0.2},
+  {"step": "agent-in", "role": "cartographer", "start": "2026-12-28T23:39:47", "s": 1.5},
+  {"step": "agent-out", "role": "cartographer", "start": "2026-12-28T23:44:36", "s": 0.4},
+  {"step": "commit", "start": "2026-12-28T23:44:36", "s": 0.2},
+  {"step": "agent-in", "role": "decorator", "start": "2026-12-28T23:44:36", "s": 1.5},
+  {"step": "agent-out", "role": "decorator", "start": "2026-12-28T23:47:09", "s": 0.4},
+  {"step": "commit", "start": "2026-12-28T23:47:09", "s": 0.2},
+  {"step": "compose", "start": "2026-12-28T23:47:09", "s": 10.0, "ok": true},
+  {"step": "commit", "start": "2026-12-28T23:47:19", "s": 0.1},
+  {"step": "agent-in", "role": "reviewer", "start": "2026-12-28T23:47:20", "s": 0.8},
+  {"step": "cells", "role": "reviewer", "start": "2026-12-28T23:47:21", "s": 6.5},
+  {"step": "agent-out", "role": "reviewer", "start": "2026-12-28T23:49:01", "s": 0.3},
+  {"step": "commit", "start": "2026-12-28T23:49:01", "s": 0.2},
+  {"step": "picture", "start": "2026-12-28T23:49:01", "s": 9.1, "ok": true},
+  {"step": "debrief", "start": "2026-12-29T00:05:12", "s": 12.2, "ok": true, "cost_usd": 0.228378, "sessions": 4, "from_reports": 0, "part": 1}
+ ],
+ "rounds": [
+  {"loop": 1, "round": 0, "open": {"critical": 0, "high": 0, "low": 0, "medium": 0}, "sent_back_to": null, "sends": 1, "cells_needed": 15, "cells_opened": 15}
+ ],
+ "files": {
+  "cartographer": {"run": "2026-12-28T22:30:54", "files": {"sheet.py": 283, "new.py": 884, "new2.py": 4407, "draw.py": 5432}, "left_out": {}, "left_out_n": 0},
+  "decorator": {"run": "2026-12-28T22:30:54", "files": {}, "left_out": {}, "left_out_n": 0},
+  "reviewer": {"run": "2026-12-28T22:30:54", "files": {"cov.py": 143}, "left_out": {}, "left_out_n": 0},
+  "surveyor": {"run": "2026-12-28T22:30:54", "files": {"climb.py": 428, "ov.py": 635, "climb2.py": 1634, "trim-a.json": 1096, "trim-no-hilltops.json": 1841, "trim-b.json": 2099}, "left_out": {"grid.txt": 140325}, "left_out_n": 1}
+ }
+}
