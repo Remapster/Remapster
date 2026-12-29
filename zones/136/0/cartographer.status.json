@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -137,66 +154,6 @@
      804,
      1372,
      985
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "ledge-west",
-   "text": "Ledge at 100 yalms that nobody reaches. The brief lists it from y 865; the drawing starts it at y 904, where it is narrow. North of that it is one with the high ground, which stays out. Its floor ends there without a line.",
-   "applies_to": {
-    "box": [
-     861,
-     904,
-     892,
-     938
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "ledge-tower-2",
-   "text": "Ledge at 40 yalms that nobody reaches, ended at its narrow place in the east without a line. The brief also lists the piece north of it, about (1112, 822) to (1133, 850); that is left out.",
-   "applies_to": {
-    "box": [
-     1092,
-     851,
-     1143,
-     890
-    ]
-   },
-   "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "ledge-south-west",
-   "text": "Ledge at 40 yalms that nobody reaches. The brief lists it to y 1376; the drawing ends it at y 1318, where it is narrow, without a line.",
-   "applies_to": {
-    "box": [
-     880,
-     1284,
-     910,
-     1319
     ]
    },
    "meant": true,
@@ -480,7 +437,7 @@
   },
   {
    "id": "data-ends",
-   "text": "The game map draws more cliffs north and west of the data. They are left out; far cliff lines end where the data ends.",
+   "text": "The game map draws more cliffs north and west of the data. They are left out; far cliff lines end where the data ends. One short piece near (662, 1376) is left out too, as nothing beside it is in the data (F005).",
    "for": [
     "decorator",
     "reviewer"
@@ -491,7 +448,48 @@
   },
   {
    "id": "small-drops",
-   "text": "Left out: curved snow drifts about 4 yalms high and 10 long in the east, boulders, and the shafts at (908, 1158), (1062, 940) and (979, 1233), where the cliff line runs on.",
+   "text": "Left out: curved snow drifts about 4 yalms high and 10 long in the east, and boulders.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "holes",
+   "text": "Three shafts in the snow at (907, 1157), (1061, 939) and (979, 1231) are drawn as holes people can drop through; each comes out in the cliff face below (F006). They are 2 px wide in the data and drawn about 6 px wide, so that the fill shows. The third is moved 1 to 2 px south-east, just clear of the cliff line. No arrow.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "high-ground",
+   "text": "Three ledges in the brief's table of floor nobody walks have no floor here: (864, 865) to (890, 937), (1082, 825) to (1133, 886) and (881, 1289) to (923, 1376). Each opens flat into high ground that stays out (F004). Their cliff lines stay.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tower-2-end",
+   "text": "The last bit of the covered flight lies under the cliff edge, so the cliff line crosses it.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1100,
+     880,
+     1108,
+     891
+    ]
+   },
    "for": [
     "reviewer"
    ],
@@ -514,6 +512,21 @@
    },
    "outputs": {
     "drawing.svg": "225c1a3848d2520a9fbf14c28aa4304c8922dc68"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+   },
+   "outputs": {
+    "drawing.svg": "1cd7148bc2bf90869b768ff6989adba084113a5e"
    }
   }
  ]
