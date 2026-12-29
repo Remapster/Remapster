@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledges-measured",
+   "text": "Most ledges are not traced lines. They were measured on the height map at full resolution: the hollows and sunken ways have a step of about 2 yalms along their edge, which the traced lines have only in pieces. They match the hollows of the game map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "high-ground",
+   "text": "The game map leaves out the high ground between the ways. The data has it as walked floor, so it is drawn as floor. The gaps in the ledges are where the height map lets people up. Whether players really get up there in the game is not checked.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-line-at-data-end",
+   "text": "Where the ground only stops because the data ends, there is no wall: the floor fades to paper, as in the middle of the map, on Zfech Rise and in the southwest. The land between that edge and the coast is paper on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "coast",
+   "text": "The coast comes from the game map. Where the data's ground reaches past it, it was moved out to the edge of that ground. The far shores in the west, northwest, northeast and southwest are drawn by hand from the game map and end where its sea fades out. The sea goes on their water side.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sea-inlet",
+   "text": "The bay on the northwest shore is real: the data has the sea there, further east than on the game map.",
+   "applies_to": {
+    "box": [
+     620,
+     700,
+     690,
+     850
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "islet",
+   "text": "Hazklah Islet is an island in the sea with no way on foot. It is open land, not a room; the doors _1f1 and _1f2 stand at rocks, so nothing is opened for them.",
+   "applies_to": {
+    "box": [
+     1115,
+     1530,
+     1380,
+     1865
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnels",
+   "text": "The 14 tunnels are covered ways up to their zone line, and fade out a little way behind it. Ledges that cross them lie on the ground above. The game map shows only their mouths.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "towers",
+   "text": "The three octagons are the watchtowers, for a landmark each: Giwahb (784, 591), Ghuluf (432, 1010) and the eastern one (1616, 944), the only one with a door, on its west side. The door _1f0 itself is in the inner wall; the opening is in the outer outline in front of it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "signal-tower",
+   "text": "Judenah Signal Tower stands here. The floor is left plain; it needs its landmark.",
+   "applies_to": {
+    "box": [
+     1396,
+     1190,
+     1420,
+     1216
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ponds",
+   "text": "Four ponds are cut out of the floor and have no line, at (979, 1392), (880, 1427), (1263, 1011) and (1199, 908). They need their water and its edge.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arches",
+   "text": "The ruin arches are left out, as on the game map; the ground runs on under them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "drawing.svg": "aab3e70bf9ee06ee7d6c83db19a86f70fc5b9666"
+   }
+  }
+ ]
+}
