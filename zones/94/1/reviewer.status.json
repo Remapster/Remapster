@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -200,7 +200,41 @@
     "cartographer:east-gate-closed-from-west",
     "cartographer:east-gate-from-east-open-question"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "5e002e6d9751421edbab46ae8818fe94c4e93f35",
+      "drawing.svg": "f7f9f687f99e0ae02a3bc3e7b5ee0d1a8c92ff35",
+      "labels.json": "c570234078c18ec4f3353af7d4b4ab4e84e31c98",
+      "map.svg": "de06d5ae6e1fe931674467abd96e59d827ce5356"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "data",
+       "cell": "K-14",
+       "severity": "low",
+       "category": "design",
+       "title": "The name Blacktea River stands far from the river"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "K-9/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The closed gate has a jog of 1 px in its line"
+      }
+     ],
+     "remarks": {
+      "cartographer:east-gate-closed-from-west": "d2842f481798",
+      "cartographer:east-gate-from-east-open-question": "7a0c0610b44a"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -211,7 +245,42 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:east-gate-closed-from-west",
+     "cartographer:east-gate-from-east-open-question"
+    ],
+    "remarks": {
+     "cartographer:east-gate-closed-from-west": "d2842f481798",
+     "cartographer:east-gate-from-east-open-question": "7a0c0610b44a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+      "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+      "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "2bb63500f5f6e2cd19bafb3fe8d0cdb351d0a7b8",
+      "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+      "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+      "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+      "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+      "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+     },
+     "decorator": {
+      "drawing.svg": "f7f9f687f99e0ae02a3bc3e7b5ee0d1a8c92ff35",
+      "edges.geojson": "d937fd3f3cb7d0612084f83525116389d82abc06",
+      "features.geojson": "700e6e33d904980f8fafc914223a0b5dd3a2c6a9",
+      "frame.json": "8b674721b92a6a9138a5e21f4166e75fcac36e48",
+      "trim.json": "67187581fc2419b11581b0c369b454d8063f9706",
+      "walkable.geojson": "d93e01165961c8e071322cc818aeb73b184a5e23"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -254,6 +323,16 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "loop 3 started: regeneration ticket #3; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
