@@ -1,6 +1,10 @@
-# Report, map 76/3, round r0
+# Report, map 76/3, round r1
 
-No remarks and no findings were open.
+## This round
+
+- F003, fixed: the cross-shaped wall in the Centre Chamber is drawn, two lines of 24 px (wall-1, wall-2). I had left it out in r0 as thin screens; the 3D view shows solid panels that players walk round. The game map does not draw it.
+- F002 is the decorator's, but my handoff caused it: it said the stairs run from wall to wall. It now says x 1018 to 1030.
+- Nothing else in the drawing is changed. There are no remarks.
 
 ## What I drew
 
@@ -11,15 +15,16 @@ No remarks and no findings were open.
 ## Different from the game map on purpose
 
 - The doorways are narrow. The game map draws them as wide as the corridor (R-06, dungeon).
+- The cross in the Centre Chamber is drawn (F003).
 
 ## Left out on purpose
 
-- Free-standing columns, the low bases in the halls, the thin screens in the Centre Chamber, half columns, and the blank door niches.
+- Free-standing columns, the low bases in the halls, half columns, and the blank door niches.
 - Stairs and teleporter platforms are plain floor; the handoff tells the decorator where they are.
 
 ## Checks
 
-- Lint, reach and doors are clear. The one island that reach lists is the whole map, as there is no exit.
+- Reach and doors are clear. Lint lists four loose ends: the free ends of the cross, which are meant. The one island that reach lists is the whole map, as there is no exit.
 - The drops check still lists 128 drops, up to 1.5 yalm. All are under 2 yalm long and 4 to 7 px from a wall: feet of the columns along the walls. I drew none.
 
 ## Unsure
