@@ -36,18 +36,35 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bfc5fa6ad41039bbd2b709baeee84955285afbb4",
+    "features.geojson": "51b73ba9fa38a2cead8a83edd069e258e7e18057",
+    "frame.json": "f66b0d419f907ddde8d89bf27cf8f003e829164b",
+    "trim.json": "f50768b916055d7c9186b6886b58e694103f96de",
+    "walkable.geojson": "70da274c6eebe5c0508424d2995914489aeef0c3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "coast-from-gamemap",
-   "text": "All coasts (walls wall-101 and up) follow the game map: Sharug Isle, Dvucca Isle, the east shore and every islet. The 3D data has no shore, only square blocks of terrain. They are wall lines with bare paper on the land side; the sea and the inlets on their other side are the decorator's to fill. Where the game map lets a coast fade out near the frame, the line ends open there: O-6 to O-15, I-15, J-15, M-15, N-15. The water has to be closed off by the frame. All but wall-101, the coast of Sharug Isle, have the data-unreached mark, as nobody can reach that land (F001).",
+   "text": "All coasts (walls wall-101 and up) follow the game map: Sharug Isle, Dvucca Isle, the east shore and every islet. The 3D data has no shore, only square blocks of terrain. They are wall lines with bare paper on the land side; the sea and the inlets on their other side are the decorator's to fill. Where the game map lets a coast fade out near the frame, our line goes on to the frame (F005). The large isles have the full line, only the small islets keep the data-unreached mark (F006).",
    "applies_to": {
     "box": [
      840,
      470,
-     1975,
-     1980
+     1984,
+     1984
     ]
    },
    "for": [
@@ -191,14 +208,14 @@
    "at": "2026-12-28"
   },
   {
-   "id": "coast-141-end",
-   "text": "wall-141 now rounds the small headland by the frame and ends open at 1974,1757, no longer at 1955,1768 (F003). coast-141-1 and the edge of water.sea have to start from the new end.",
+   "id": "coast-to-frame",
+   "text": "wall-117, 118, 123, 129, 138, 139, 140 and 141 now run to the frame themselves (F005). The decorator's 16 lines coast-117-1 to coast-141-2 have to go, or they lie double; coast-islet stays. The edge of water.sea has to follow the walls to their ends: right frame, x 1984, at y 764, 861, 892, 922, 1092, 1240, 1432, 1606, 1762, 1874, 1894, 1957; lower frame, y 1982, at x 1192, 1218, 1690, 1726. compose thins the last 28 px of each line.",
    "applies_to": {
     "box": [
-     1938,
-     1746,
+     1174,
+     764,
      1984,
-     1778
+     1984
     ]
    },
    "for": [
@@ -239,6 +256,21 @@
    },
    "outputs": {
     "drawing.svg": "fb3e80bf7062e829930604cb1efb4415301afa4b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bfc5fa6ad41039bbd2b709baeee84955285afbb4",
+    "features.geojson": "51b73ba9fa38a2cead8a83edd069e258e7e18057",
+    "frame.json": "f66b0d419f907ddde8d89bf27cf8f003e829164b",
+    "trim.json": "f50768b916055d7c9186b6886b58e694103f96de",
+    "walkable.geojson": "70da274c6eebe5c0508424d2995914489aeef0c3"
+   },
+   "outputs": {
+    "drawing.svg": "8ad4fe97b21f52ebf01918f02a063d01080f6c71"
    }
   }
  ]

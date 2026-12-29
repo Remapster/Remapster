@@ -1,11 +1,16 @@
-# Caedarva Mire, map 79/3: cartographer, r1
+# Caedarva Mire, map 79/3: cartographer, r2
+
+## Round r2
+- F006, fixed: the coasts of the 19 large isles have the full line again, as on the other maps of the zone. This takes back F001 for them; the 21 small islets stay pale.
+- F005, fixed: eight coasts now run on to the frame as one line each. The decorator has to take out the 16 lines that did this before.
+- Unsure: compose thins these lines to a point at the frame. If they should meet it at full width, that is compose's to change.
 
 ## Round r1
-- F001, fixed: the 40 coasts nobody can reach (wall-102 to wall-141) are marked as unreached and drawn at half strength. Sharug Isle keeps its full strength.
+- F001, fixed: the 40 coasts nobody can reach (wall-102 to wall-141) were marked as unreached and drawn at half strength (changed again in r2). Sharug Isle keeps its full strength.
 - F003, fixed: the coast in O-14 had followed a crack in the game map's paper. It now rounds the small headland and ends at 1974,1757.
 - Nothing else was changed.
 
-There were no remarks. The rest of this report is on r0 and still holds.
+There were no remarks in r0. The rest of this report is on r0 and still holds.
 
 ## Drawn
 - **Sharug Isle's floor**: two squares and the way between them, as natural ground, with the pond cut out at the west edge.
