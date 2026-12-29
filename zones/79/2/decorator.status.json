@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ebb391b8aa49bcdc799c583c5d31ac24edf53d1c",
+    "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+    "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+    "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+    "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+    "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-drops",
+   "text": "The three one-way arrows (E-09) go from north to south over the ledges in F-6, F-7 and G-9 as the cartographer's handoff judged from the heights. No source says that nobody can walk back up.",
+   "applies_to": {
+    "box": [
+     790,
+     770,
+     960,
+     1240
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shared-exit-name",
+   "text": "z27c and z27e share one name, as in exits.json. A label holds one arrow only: that of the label stands at z27e, the one at the end of z27c's tunnel is drawn in decor.svg (exit-arrow-z27c, exit-arrow-z27c-head).",
+   "applies_to": {
+    "box": [
+     830,
+     900,
+     1140,
+     1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-names-place",
+   "text": "The two names Alzadaal Undersea Ruins stand on the open sea with long arrows: the land round both tunnels has no room. The arrow of z27a starts beside the last bend of its tunnel, as there is no room west of the tunnel's end.",
+   "applies_to": {
+    "box": [
+     790,
+     960,
+     1370,
+     1580
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arrapago-islands-name",
+   "text": "The game map prints THE ARRAPAGO ISLANDS in wide capitals across coasts. It is a group of islands and no sea, so it is a place name here, on open water near the west part of the printed name; there it crosses no coast.",
+   "applies_to": {
+    "box": [
+     960,
+     340,
+     1330,
+     430
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-islets",
+   "text": "Four small islets of the game map were not in the floorplan. They are in decor.svg as islet-1 to islet-4. If the cartographer draws them, mine can go.",
+   "applies_to": {
+    "box": [
+     1650,
+     330,
+     1770,
+     1110
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-and-tents-i9",
+   "text": "The wooden gate (door _271) and the two small tents in I-9 are not drawn: the game map shows neither, a line across the way would read as closed, and the tents are only about 6 px wide.",
+   "applies_to": {
+    "box": [
+     1155,
+     1110,
+     1215,
+     1160
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ebb391b8aa49bcdc799c583c5d31ac24edf53d1c",
+    "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+    "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+    "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+    "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+    "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+   },
+   "outputs": {
+    "decor.svg": "87c0e4772e2aa5e7706a68ee0b2e524d2f3687fc",
+    "labels.json": "a7599fd6afbcd277be6766abe228b946d7778771"
+   }
+  }
+ ]
+}
