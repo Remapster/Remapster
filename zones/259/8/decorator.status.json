@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3ca647d16f7b5d5357e2838ae3c0d0165fd6f724",
+    "edges.geojson": "142e9228c99a666e4f7a34b5cc0a9016e2dd8af1",
+    "features.geojson": "26ee0dd7b025c8b457d847f26745cea301cbfeb3",
+    "frame.json": "4802462fa25259923f37ae6aa4773539611b23a0",
+    "trim.json": "d3cbfdad8971dc5e37a7140cc428aa2869b885eb",
+    "walkable.geojson": "99489ea0109f86ed0d9564621ff5a01b590ac89f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,13 +61,13 @@
   },
   {
    "id": "gate-bars",
-   "text": "The game map marks the round stone gate at each of the three passages with one thick brown bar across the way. Each is drawn as that bar in two halves, left open where the way goes through, because passages stay open (E-01). Shapes: gate-west, gate-southwest, gate-north.",
+   "text": "The game map marks the round stone gate at each of the three passages with one thick brown bar across the way. Each is drawn as two outlined bars filled with paper, one on each side of the way, as on the other maps of the zone (F001). The way between them is open, because passages stay open (E-01). Shapes: gate-west, gate-southwest, gate-north.",
    "applies_to": {
     "box": [
-     660,
-     756,
-     1102,
-     1454
+     659,
+     755,
+     1109,
+     1461
     ]
    },
    "for": [
@@ -85,6 +103,23 @@
    },
    "outputs": {
     "decor.svg": "796399c7c2bfe9b52baa4fe7585e52d8497f51e9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3ca647d16f7b5d5357e2838ae3c0d0165fd6f724",
+    "edges.geojson": "142e9228c99a666e4f7a34b5cc0a9016e2dd8af1",
+    "features.geojson": "26ee0dd7b025c8b457d847f26745cea301cbfeb3",
+    "frame.json": "4802462fa25259923f37ae6aa4773539611b23a0",
+    "trim.json": "d3cbfdad8971dc5e37a7140cc428aa2869b885eb",
+    "walkable.geojson": "99489ea0109f86ed0d9564621ff5a01b590ac89f"
+   },
+   "outputs": {
+    "decor.svg": "29f482633b2c02e064e7ba7fec8fd613c1520572",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
