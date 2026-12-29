@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "the whole map: two indoor halls, the two alcoves and the bent corridor between them, one level of floor",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "h": 3, "why": "ceilings, cornices, beams and hanging lamps; the floor lies at 0 yalms throughout, so one fixed height takes them all"},
+           {"op": "notfloor", "box": [236, 252, 272, 304], "h": [2.5, 8.5], "why": "tops of cornices, beams and ceiling panels along the walls, up to 7 yalms up with no way to them"}]}]}

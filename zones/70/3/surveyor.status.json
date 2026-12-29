@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.999; all floor 0.999); marked not floor, in none of these shares: 111.7 m.u.² of reached floor: halls.ops[1] 111.7 (tops of cornices, beams and ceiling panels along the walls, up to 7 yalms up with no way to them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "650e8e8979ae11a0782f0451907b586d0574baca",
+    "walkable.geojson": "db8a29b096298c2a478c0b91e053150bce74c956"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "doorways-open",
+   "text": "The corridor is open to both halls: a doorway of about 1.6 map units at each end, with a flat sill and no door leaf. The preview wall lines run straight across both. Open them there, as the game map does.",
+   "applies_to": {
+    "box": [
+     242,
+     275,
+     245,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bastok-mines-door",
+   "text": "The north-west alcove ends in a closed double door at about (244.7, 259.5). The game map writes 'Bastok Mines' with an arrow on that side, but the brief lists no exit. The door is most likely that exit: check before the wall is closed there and the label is left out.",
+   "applies_to": {
+    "box": [
+     243,
+     258,
+     247,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "counter",
+   "text": "A long counter divides the north hall, with floor behind it that belongs to the staff. The game map draws its line; the preview wall lines do not have it. The floor under and behind it shows in the trim.",
+   "applies_to": {
+    "box": [
+     245,
+     264,
+     261,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "round-platform",
+   "text": "The octagon in the south-east alcove is a low stepped platform, about 0.3 to 0.4 yalms high, that people can walk over. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     264,
+     263,
+     271,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ticket-windows",
+   "text": "The three small dark squares outside the south-west wall of the south hall are the backs of shuttered ticket windows, not floor or ways out. The game map draws a straight wall there.",
+   "applies_to": {
+    "box": [
+     239,
+     292,
+     250,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-upper-floor",
+   "text": "The level 1 piece P3 of the brief, said to cross the floor, is the cornice and the ceiling edge along the north-east wall of the south hall, 5.6 to 6.6 yalms up with no way to it. It is marked as not floor. Draw no bar, no upper level and no dashed walls for it. The data counts it as reached; the pictures from inside show no stairs or ladder.",
+   "applies_to": {
+    "box": [
+     244,
+     283,
+     258,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes ceilings, cornices, beams, lamps and hanging signs, all above 3 yalms. The game map draws none of them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "650e8e8979ae11a0782f0451907b586d0574baca",
+    "walkable.geojson": "db8a29b096298c2a478c0b91e053150bce74c956"
+   },
+   "outputs": {
+    "trim.json": "48e16665bd88dd926f8382d2f1c4d90100499bba"
+   }
+  }
+ ]
+}
