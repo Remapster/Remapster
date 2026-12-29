@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8837a00430ce6bc06fb009591ae68cca27ba1538",
+    "edges.geojson": "490bbcdded62c153474e4d6ef05ec4a56d894819",
+    "features.geojson": "d776a9ccc6b771e5d9da69b8e19aaaed4b844e45",
+    "frame.json": "344e4934117f1579a204a5fda9f34932820c0dfa",
+    "trim.json": "958a925d8044dbae86fc1c73df2b01fab8c874e4",
+    "walkable.geojson": "b5b18f1d7ab01912e63b031c490971e4b545c0b4"
+   }
   }
  ],
  "handoff": [
@@ -43,7 +56,7 @@
   },
   {
    "id": "dark-patch-maybe-a-pool",
-   "text": "The earlier roles call the dark patch dry sand. In the 3D view it could as well be a shallow, clear pool: its edge follows the low ground, and the data flags it as water at about -1.7 yalm. It is not drawn, because the game map shows plain ground there and water is drawn where the game map shows it. If the reviewer wants it, it is one small rm-f-pond shape; the floor over it would then have to be cut by the cartographer.",
+   "text": "The earlier roles call the dark patch dry sand. In the 3D view it could as well be a shallow, clear pool: its edge follows the low ground, and the data flags it as water at about -1.7 yalm. It is not drawn, because the game map shows plain ground there and water is drawn where the game map shows it. If the reviewer wants it, it is one small rm-f-pond shape; the floor over it would then have to be cut by the cartographer. Since r1 the bay northeast of it is floor too, and the data's second water patch, (988, 989) to (1008, 1000), lies in it: what is decided for the one goes for the other.",
    "applies_to": {
     "box": [
      972,

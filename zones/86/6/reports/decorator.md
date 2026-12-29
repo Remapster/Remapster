@@ -11,3 +11,7 @@ There were no remarks and no findings.
 
 - The dark patch at (972, 997) to (995, 1013) was handed on as dry sand. In the 3D view it could be a shallow, clear pool, and the data flags it as water. The game map shows plain ground, so it is not drawn.
 - Plants grow in the cave. They are left out because the game map draws none.
+
+## Round r1
+
+The cartographer opened the small bay in the northeast rock, at (986, 986) to (1010, 1002). It is a dead end that the game map does not draw, so it gets no decor and no label. I looked at the new preview; `decor.svg` and `labels.json` stay empty. The question of the dark patch still stands: its water flag runs on into the bay.
