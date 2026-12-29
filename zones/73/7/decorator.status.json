@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "da679157c5e9dd58a0517ddf7c874bc6cdac6c8e",
+    "edges.geojson": "2862dac0b47f6991325d71d49050ba94e76fc7bd",
+    "features.geojson": "3b2633491e3ef495a960c1b892ea0c11c60430fa",
+    "frame.json": "b68895c17ede93c5cd626cf7a90ba584b4619518",
+    "trim.json": "55fd16ff296ad7ad1ffaa21af4d515fab9888f49",
+    "walkable.geojson": "b1ef432f24b07847c434e789afc2fe0518ffb835"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "drop-arrow",
-   "text": "The north hall drops about 4.5 yalms at y 868. The 3D view shows only a low edge there, no railing, so the drop has one red one-way arrow (E-09), in the small size. Not known: whether the game stops players at that edge. If it does, take the arrow out.",
+   "text": "The north hall drops about 4.5 yalms at y 868. The 3D view shows only a low edge there, no railing, so the drop has one red one-way arrow (E-09), in the small size. Not known: whether the game stops players at that edge. If it does, take the arrow out. It leans a little to the west to keep clear of the platform and the round machine.",
    "applies_to": {
     "feature": "one-way-hall"
    },
@@ -55,8 +73,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "platform-circles",
-   "text": "The five thin circles are the low platforms with blue-green tops. The game map does not draw them. They are here because the data has a teleporter beside those in the west and east rooms; all five look alike, so all have the same circle. People can step onto them, so they have no fill. They are not water.",
+   "id": "platforms",
+   "text": "The five squares with a ring are the low platforms with blue-green tops, in the common form of the zone (F001). The game map does not draw them. People can step onto them, so they have no fill. They are not water.",
    "applies_to": {
     "box": [
      929,
@@ -88,6 +106,23 @@
    },
    "outputs": {
     "decor.svg": "bbd2555d80c3f6472bd807efc6d403a9a49523a7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "da679157c5e9dd58a0517ddf7c874bc6cdac6c8e",
+    "edges.geojson": "2862dac0b47f6991325d71d49050ba94e76fc7bd",
+    "features.geojson": "3b2633491e3ef495a960c1b892ea0c11c60430fa",
+    "frame.json": "b68895c17ede93c5cd626cf7a90ba584b4619518",
+    "trim.json": "55fd16ff296ad7ad1ffaa21af4d515fab9888f49",
+    "walkable.geojson": "b1ef432f24b07847c434e789afc2fe0518ffb835"
+   },
+   "outputs": {
+    "decor.svg": "789076b832051839717dcaf67fb15dfd9d73443e",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

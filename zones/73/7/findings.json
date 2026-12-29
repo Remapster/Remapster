@@ -44,6 +44,21 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each of the five rings (r=6) now has a 20 by 20 px square round it, rm-s-decoration, no fill. The square at (981, 885) would have touched the arrow, so one-way-hall moved 5 px east along the ledge, to (997, 868), and is turned 10 degrees more to the west: it now keeps clear of the square and of the round machine.",
+     "changed": [
+      "platform-nw-base",
+      "platform-ne-base",
+      "platform-west-base",
+      "platform-east-base",
+      "platform-south-base",
+      "one-way-hall"
+     ]
     }
    ],
    "role": "decorator",
@@ -82,6 +97,20 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All five lines of the flight are now 12 px long, x 1018 to 1030, centred in the corridor.",
+     "changed": [
+      "stair-1",
+      "stair-2",
+      "stair-3",
+      "stair-4",
+      "stair-5"
      ]
     }
    ],
