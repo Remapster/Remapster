@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "75/2",
- "next_id": 1,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -43,5 +43,115 @@
    "summary": "The map shows every hall, chamber and corridor of the game map in its true shape. Walls join, all ways and doors are open, the stairs lie on the measured flights, and the drops to the two window terraces have their ledge. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-10/c3",
+   "box": [
+    1014,
+    1270,
+    1034,
+    1290
+   ],
+   "ids": [
+    "teleporter-northwest",
+    "teleporter-northeast",
+    "teleporter-centre",
+    "teleporter-southwest",
+    "teleporter-southeast"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The teleporters are drawn otherwise than on 75/1 and 75/4",
+   "text": "Each teleporter here is one bare circle of radius 8. 75/1 and 75/4 draw the same thing as a square platform with a disc in it, and the texture shows that square here too. One landmark has one drawing on all maps (Z-01). Right: at each of the five positions a 20 by 20 px square (rm-f-paper rm-s-building) with a circle of radius 6 in its middle, as teleporter.base and teleporter.disc on 75/1, round the middle the circle has now. Also in: G-8, I-8, H-11, I-11.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7/c3",
+   "box": [
+    866,
+    866,
+    926,
+    926
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The plinths in the four great halls are missing",
+   "text": "The great hall of 75/1 shows its four rounded plinths and the column in the middle (plinth.nw, plinth.ne, plinth.sw, plinth.se, hall-column). The four halls here, round (896, 896), (1152, 896), (896, 1280) and (1152, 1280), have the very same plinths and column in the texture and are empty. Right: the five shapes of 75/1 in each hall, at the same distance from its middle, which is (1024, 1088) on 75/1 (Z-01, T-07). Also in: I-7, G-10, I-10.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6/c3",
+   "box": [
+    833,
+    773,
+    959,
+    836
+   ],
+   "ids": [
+    "wall-1",
+    "wall-56",
+    "ledge-t88b69",
+    "ledge-t27a45"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The round ends of the two north halls have corners, that of 75/5 is a smooth arc",
+   "text": "The outer wall and the ledge inside it are made of short straight pieces whose corners show. 75/5 has the same outer wall and draws it as one arc of radius 85 (wall-3), and its ledge is round too. Right: in wall-1 one arc of radius 85 from (833, 801) to (959, 801), with its top at y 773; in ledge-t88b69 a round end from (877, 826) to (915, 826) with its top at y 806; the same in wall-56 and ledge-t27a45, and in the edge of floor-1 (Z-01). Also in: I-6.",
+   "status": "open"
+  }
+ ]
 }
