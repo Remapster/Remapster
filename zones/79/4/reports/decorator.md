@@ -13,6 +13,9 @@ No remarks and no findings were open.
 
 **Unsure**
 - Whether the two small inlets at the west edge are water: the game map is faint there. The short coast line at (64, 599) to (86, 606) is a guess.
-- The northern inlet's prong needs a changed wall (handoff to the cartographer). Until then a short line stands alone on land at (116, 682) to (140, 706).
 - The water of the bay and the middle inlet runs on through the frame to the map's edge (S-05), and compose leaves it at full colour there, where the open sea fades.
 - The inner ledges (1.1 to 2.5 yalm) have no one-way arrows: no data here says that people drop down them.
+
+## Round r1
+
+The cartographer drew the shore round the northern inlet's prong, and the sea now fills it as far as the tip at (140, 706). Nothing else changed.

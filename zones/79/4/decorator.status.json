@@ -20,27 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "eb25f5fc2b2cbd25e63cacdad5b0b6682bf99385",
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "inlet-prong",
-   "text": "At the inlet in the north-west of Azouph Isle the game map draws a narrow prong of water: its upper side runs from (116, 682) to (140, 706), its lower side from about (140, 706) by (128, 702) to (108, 703). wall-15 has only the upper side, and its piece from (108, 703) to (104, 691) shuts the prong off, so the upper side stands alone on land. Suggested: 104,691 116,682 126,694 140,706 128,702 108,703 90,722 64,748. The water stops at the line as drawn now, and can fill the prong once the line is changed.",
-   "applies_to": {
-    "box": [
-     60,
-     674,
-     146,
-     752
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
   {
    "id": "west-inlets-water",
    "text": "The two small inlets at the west edge (y 599 to 748 and y 833 to 884) are drawn as water. The game map is faint there: the middle one and the tip of the northern one are a little bluer than the land, the rest of the northern one is not clear. A short coast line at (64, 599) to (86, 606) closes the northern one at the top, where the game map's line fades.",
@@ -111,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "0c1d21a4c8d30d515f59f9ea02de28199248c584",
+    "labels.json": "0add94331558db7c80e15c77bd37ada149f7bf69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "eb25f5fc2b2cbd25e63cacdad5b0b6682bf99385",
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   },
+   "outputs": {
+    "decor.svg": "6936efc7f5fe56d6e3e7d3ad94220be92ae78683",
     "labels.json": "0add94331558db7c80e15c77bd37ada149f7bf69"
    }
   }
