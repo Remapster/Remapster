@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8c89dc88d55037cac60dcff68d943d341ea3cb77",
+    "edges.geojson": "e5af7b3481fe1fa2324e5916fef78b3a24ebc6e4",
+    "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+    "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+    "trim.json": "8ec1119a38fa6b0beebd9ac66062ed2c5d6f02cd",
+    "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "mounds-not-filled",
+   "applies_to": {
+    "box": [
+     933,
+     937,
+     1053,
+     983
+    ]
+   },
+   "text": "The four outlines between the gates are mounds of earth about 5 yalm high. The game map leaves them out. They have no fill or symbol from the decorator: the walkable data covers their tops, so a paper fill would say more than is known. svgq reach lists them as islands.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints no name but the title, the brief lists no exit to another zone, and passages to other maps of the zone get no label (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-one-way-arrows",
+   "applies_to": {
+    "box": [
+     928,
+     982,
+     1056,
+     1056
+    ]
+   },
+   "text": "No one-way arrows stand on the edges of the bridge and the decks. The 3D view shows wooden railings along at least part of the deck edges, and nothing in the brief or the game map says that people can drop there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8c89dc88d55037cac60dcff68d943d341ea3cb77",
+    "edges.geojson": "e5af7b3481fe1fa2324e5916fef78b3a24ebc6e4",
+    "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+    "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+    "trim.json": "8ec1119a38fa6b0beebd9ac66062ed2c5d6f02cd",
+    "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+   },
+   "outputs": {
+    "decor.svg": "200d739c8374e2721a2579867508077cca082ae4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
