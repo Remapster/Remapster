@@ -15,3 +15,9 @@ I looked at the preview of the whole map. The label and decor checks report noth
 
 - The roped posts are not in the brief. I left them out because the floor runs on round them. If an editor wants them, they would be one thin line on `decorations`.
 - My preview shows no title and no compass. I take it that mapgen adds them later, and did not check it.
+
+# Round r1
+
+No change to `decor.svg`, `labels.json` or `handoff.json`; no remarks or findings for me.
+
+The cartographer redrew the arena's north wall (`wall-2`, with `floor-3`) as uneven rock, for F001. I looked at it in the new preview: it reads well, and nothing of mine depends on it. The points under "Unsure" above still stand.
