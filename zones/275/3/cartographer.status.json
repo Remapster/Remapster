@@ -1,0 +1,197 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c0ec7c15a0dceb9841f70088b586e6b24fce6e6f",
+    "features.geojson": "9870fc183eee65c5523d9f4402f7b5f6c74a26c5",
+    "frame.json": "85c92299067903f53b2067f63c714386fff260d7",
+    "trim.json": "3a01cf8fd06011695c1495e1316d91cd0e78f370",
+    "walkable.geojson": "6a77fee840638e991e8194a6733e187a6b0c5b07"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wall-foot",
+   "text": "Corridors are drawn 12 px (7.5 yalm) wide and the round rooms 44 px across, as their walls stand in the 3D view. The floor data and the game map show them about 3 px wider on each side: that floor lies buried behind the walls. Not a mistake.",
+   "applies_to": {
+    "box": [
+     640,
+     640,
+     1280,
+     1340
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-strips",
+   "text": "The strips of floor past the corners of both halls, and the floor steps at the hall walls, lie behind slanted walls. The hall walls run straight across them on purpose.",
+   "applies_to": {
+    "box": [
+     1024,
+     660,
+     1240,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sunken-part",
+   "text": "The south-west part of the north-east hall lies 10 yalm lower. The ledge is drawn along the top of its steep bank; the foot, where the last 3 yalm drop straight, lies 7 px further in. The game map does not show it. The four pointed shapes on the bank are left out as detail. The lower part is reached by the south-west corridor. Whether people can drop in from above was not tested, so no one-way arrow is asked for.",
+   "applies_to": {
+    "box": [
+     1040,
+     780,
+     1136,
+     876
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-north",
+   "meant": true,
+   "text": "Low terrace of the west hall, 166 yalm, under a ledge at 168 beside the ramp, 6 yalm over the hall floor. No way up on foot from the hall: the closed spot is meant.",
+   "applies_to": {
+    "box": [
+     800,
+     1226,
+     870,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-south",
+   "meant": true,
+   "text": "The same terrace on the south side: the closed spot is meant.",
+   "applies_to": {
+    "box": [
+     800,
+     1300,
+     870,
+     1334
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-ledges",
+   "text": "The two ledges beside the ramp of the west hall end in the open near x 866, where the ramp has climbed to their height. The ramp is a plain slope from 160 to about 168 yalm, not stairs.",
+   "applies_to": {
+    "box": [
+     828,
+     1250,
+     872,
+     1310
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-hall-passages",
+   "text": "The west hall has two more ways out than the game map shows: west at (777,1312) to 275/9 and south at (924,1331) to 275/0. Both are doors in the data. Their way past is marked as not covered, so that all five passages look the same.",
+   "applies_to": {
+    "box": [
+     738,
+     1300,
+     940,
+     1370
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs",
+   "text": "No stairs seen on this map: the corridors climb as ramps.",
+   "applies_to": {
+    "box": [
+     640,
+     640,
+     1280,
+     1340
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c0ec7c15a0dceb9841f70088b586e6b24fce6e6f",
+    "features.geojson": "9870fc183eee65c5523d9f4402f7b5f6c74a26c5",
+    "frame.json": "85c92299067903f53b2067f63c714386fff260d7",
+    "trim.json": "3a01cf8fd06011695c1495e1316d91cd0e78f370",
+    "walkable.geojson": "6a77fee840638e991e8194a6733e187a6b0c5b07"
+   },
+   "outputs": {
+    "drawing.svg": "dd04098ec83b974d674426dee87dcb24d0c13274"
+   }
+  }
+ ]
+}
