@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7d3ed80b04a51cc557976a88db5ec57f9f08af1e",
+    "edges.geojson": "ddfdebb62b16aa5b904a7619708731c34b46e240",
+    "features.geojson": "dfa9ada49320996d1a1fe06aabb67818278f5b04",
+    "frame.json": "6c39b3adae5709934d101068747197dd565986ba",
+    "trim.json": "be31f135671888f3ebb43785a8280c7fccfade28",
+    "walkable.geojson": "ccb6030914dcddf2c6127a40a471f0e6b00e9c01"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map draws only the tunnels, the hall and the west chamber: no name but the zone's title, no landmark, no water. brief.md lists no exits to other zones, and passages get no label.",
+   "applies_to": {
+    "box": [
+     896,
+     784,
+     1184,
+     1264
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-objects-left-out",
+   "text": "The hall holds six loose boulders, about 6 to 8 px wide, and crates, carts, tools, a hut and a lookout. The game map draws none of them, so they are left out.",
+   "applies_to": {
+    "box": [
+     1000,
+     860,
+     1120,
+     916
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-ground-no-water",
+   "text": "The dark patches at the two forks are plain floor here. In the texture and in 3D they are darker ground in a shallow dip; the data has no water surface.",
+   "applies_to": {
+    "box": [
+     972,
+     1152,
+     1080,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-no-arrow",
+   "text": "The ledge in the north of the hall has no one-way arrow: at its east end the shelf runs down as a slope that counts as walked floor, so it is not a way that works in one direction only.",
+   "applies_to": {
+    "box": [
+     1034,
+     855,
+     1060,
+     870
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7d3ed80b04a51cc557976a88db5ec57f9f08af1e",
+    "edges.geojson": "ddfdebb62b16aa5b904a7619708731c34b46e240",
+    "features.geojson": "dfa9ada49320996d1a1fe06aabb67818278f5b04",
+    "frame.json": "6c39b3adae5709934d101068747197dd565986ba",
+    "trim.json": "be31f135671888f3ebb43785a8280c7fccfade28",
+    "walkable.geojson": "ccb6030914dcddf2c6127a40a471f0e6b00e9c01"
+   },
+   "outputs": {
+    "decor.svg": "5e972800cae4273d190b9df05e689565e440e857",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
