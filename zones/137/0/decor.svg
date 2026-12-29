@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<defs><style id="rm-tokens">
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-stair{fill:none;stroke:#432206;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.25}
+.rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-s-water_edge{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.6}
+.rm-s-decoration{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
+.rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
+.rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-leader{fill:none;stroke:#6e4523;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
+.rm-s-trail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.6;stroke-dasharray:5 3}
+.rm-s-ripple{fill:none;stroke:#5f6a4c;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-highlight{fill:none;stroke:#edd08e;stroke-width:1;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.7}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-f-road{fill:#f5e1b1}
+.rm-f-ink{fill:#432206}
+.rm-f-ink_deco{fill:#7e522e}
+.rm-f-water{fill:#8f8c62;fill-opacity:0.5}
+.rm-f-water_line{fill:#5f6a4c}
+.rm-f-pond{fill:#879a52;fill-opacity:0.5}
+.rm-f-vegetation{fill:#8dae7a;fill-opacity:0.5}
+.rm-f-tree{fill:#805c2e;fill-opacity:0.85}
+.rm-f-palm{fill:#4e2208}
+.rm-f-canopy{fill:#d1ac64}
+.rm-f-rock{fill:#c9ad7c}
+.rm-f-building{fill:#e8c058}
+.rm-f-snow{fill:#f6ecd4}
+.rm-f-sand{fill:#e6c27c}
+.rm-f-lava{fill:#b5482a;fill-opacity:0.7}
+.rm-f-crystal{fill:#a9bcc4}
+.rm-f-grid{fill:#ae8259}
+.rm-f-grid_shade{fill:#d9d0bb}
+.rm-f-margin{fill:#541f07}
+.rm-f-ruler{fill:#b4a38f}
+.rm-f-ruler_line{fill:#b0888a}
+.rm-f-compass{fill:#895d2c}
+.rm-f-compass_light{fill:#c9a46a}
+.rm-f-label{fill:#6e4523}
+.rm-f-label_light{fill:#977a54}
+.rm-f-label_exit_field{fill:#9c4c36}
+.rm-f-label_residential{fill:#5d5477}
+.rm-f-one_way{fill:#9c2f2a}
+.rm-f-one_way_light{fill:#fff3cf}
+.rm-c-paper{stroke:#edd08e}
+.rm-c-floor_built{stroke:#f1daa4}
+.rm-c-floor_field{stroke:#eac883}
+.rm-c-road{stroke:#f5e1b1}
+.rm-c-ink{stroke:#432206}
+.rm-c-ink_deco{stroke:#7e522e}
+.rm-c-water{stroke:#8f8c62}
+.rm-c-water_line{stroke:#5f6a4c}
+.rm-c-pond{stroke:#879a52}
+.rm-c-vegetation{stroke:#8dae7a}
+.rm-c-tree{stroke:#805c2e}
+.rm-c-palm{stroke:#4e2208}
+.rm-c-canopy{stroke:#d1ac64}
+.rm-c-rock{stroke:#c9ad7c}
+.rm-c-building{stroke:#e8c058}
+.rm-c-snow{stroke:#f6ecd4}
+.rm-c-sand{stroke:#e6c27c}
+.rm-c-lava{stroke:#b5482a}
+.rm-c-crystal{stroke:#a9bcc4}
+.rm-c-grid{stroke:#ae8259}
+.rm-c-grid_shade{stroke:#d9d0bb}
+.rm-c-margin{stroke:#541f07}
+.rm-c-ruler{stroke:#b4a38f}
+.rm-c-ruler_line{stroke:#b0888a}
+.rm-c-compass{stroke:#895d2c}
+.rm-c-compass_light{stroke:#c9a46a}
+.rm-c-label{stroke:#6e4523}
+.rm-c-label_light{stroke:#977a54}
+.rm-c-label_exit_field{stroke:#9c4c36}
+.rm-c-label_residential{stroke:#5d5477}
+.rm-c-one_way{stroke:#9c2f2a}
+.rm-c-one_way_light{stroke:#fff3cf}
+</style></defs>
+<g id="snowfield" data-name="Snowfield">
+<path id="tower.i7" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1176,953 L1176,965 L1188,965 L1188,953 Z"/>
+<path id="tower.i7.top" data-layer="landmarks" class="rm-s-decoration" d="M1176,953 L1188,965 M1188,953 L1176,965"/>
+<use id="conifer.i7" data-layer="decorations" href="#rm-conifer" x="1181.0" y="865.0" width="32.0" height="56.0"/>
+<use id="conifer.j7" data-layer="decorations" href="#rm-conifer" x="1195.3" y="916.3" width="29.4" height="51.5"/>
+</g>
+<g id="upper-fields" data-name="Upper Fields">
+<path id="tower.h6" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1058,826 L1052,836 L1062,842 L1068,832 Z"/>
+<path id="tower.h6.top" data-layer="landmarks" class="rm-s-decoration" d="M1058,826 L1062,842 M1052,836 L1068,832"/>
+<path id="fort.i6" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1112,822 L1130,822 L1130,834 L1125,837 L1117,837 L1112,834 Z"/>
+<use id="conifer.h7" data-layer="decorations" href="#rm-conifer" x="987.0" y="844.0" width="32.0" height="56.0"/>
+</g>
+<g id="west-terraces" data-name="West Terraces">
+</g>
+<g id="castle-gate" data-name="Castle Gate">
+<path id="castle-gate.north" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M519,917 L530,926 L534,938 L514,938 L514,917 Z"/>
+<path id="castle-gate.south" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M534,949 L533,958 L528,963 L519,971 L514,971 L514,949 Z"/>
+</g>
+<g id="south-ways" data-name="South Ways">
+</g>
+<g id="east-ways" data-name="East and North Ways">
+<path id="gate.k9.north" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1340,1156 L1348,1156 L1348,1164 L1340,1164 Z"/>
+<path id="gate.k9.south" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1340,1171 L1348,1171 L1348,1179 L1340,1179 Z"/>
+</g>
+<g id="camp" data-name="Camp">
+<path id="camp-wall.g8-west" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M870,1026 L858,1021 L846,1050 L858,1055 Z"/>
+<path id="camp-wall.g8-west.ends" data-layer="landmarks" class="rm-s-decoration" d="M855,1028 L867,1033 M849,1043 L861,1048"/>
+<path id="camp-wall.g8-east" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M902,1052 L887,1052 L887,1086 L902,1086 Z"/>
+<path id="camp-wall.g8-east.ends" data-layer="landmarks" class="rm-s-decoration" d="M887,1060 L902,1060 M887,1078 L902,1078"/>
+<path id="camp-wall.g8-h8" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M965,1038 L952,1038 L953,1074 L966,1074 Z"/>
+<path id="camp-wall.g8-h8.ends" data-layer="landmarks" class="rm-s-decoration" d="M952,1047 L965,1047 M953,1065 L966,1065"/>
+<path id="camp-wall.h8" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M980,981 L971,992 L996,1011 L1005,1000 Z"/>
+<path id="camp-wall.h8.ends" data-layer="landmarks" class="rm-s-decoration" d="M977,997 L986,986 M990,1006 L999,995"/>
+<path id="camp-wall.g9" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M905,1102 L895,1114 L919,1136 L929,1124 Z"/>
+<path id="camp-wall.g9.ends" data-layer="landmarks" class="rm-s-decoration" d="M901,1120 L911,1108 M913,1130 L923,1118"/>
+<path id="camp-wall.h9" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M1063,1080 L1051,1074 L1037,1102 L1049,1108 Z"/>
+<path id="camp-wall.h9.ends" data-layer="landmarks" class="rm-s-decoration" d="M1048,1081 L1060,1087 M1040,1095 L1052,1101"/>
+<path id="camp-wall.f7" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M786,924 L777,918 L762,938 L771,944 Z"/>
+<path id="camp-wall.f7.ends" data-layer="landmarks" class="rm-s-decoration" d="M773,923 L782,929 M766,933 L775,939"/>
+<use id="rock.g8" data-layer="decorations" href="#rm-rock" x="881.0" y="1014.0" width="28.0" height="20.0"/>
+<use id="rock.h8" data-layer="decorations" href="#rm-rock" x="1042.7" y="1048.9" width="26.6" height="19.0"/>
+<use id="rock.h9" data-layer="decorations" href="#rm-rock" x="1015.1" y="1109.4" width="25.8" height="18.4"/>
+</g>
+<g id="tunnels" data-name="Covered Ways">
+</g>
+<g id="outer-cliffs" data-name="Outer Cliffs">
+</g>
+</svg>
