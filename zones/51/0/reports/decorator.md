@@ -1,17 +1,21 @@
-# Wajaom Woodlands (51/0), decorator, round r1
+# Wajaom Woodlands (51/0), decorator, round r0
 
-All eight findings are answered in `replies.json`, each as fixed.
+There were no findings and no remarks for the decorator. The decor and the names are fitted to the new floorplan with its broad ways.
 
 ## Changed
-- **Coast**: the water follows the cartographer's new coast.
-- **Bhaflau Thickets** (F001): the arrow stands in line with the road.
-- **Tunnels** (F004, F005, F009, F010): every leader I moved ends inside the dashed way of its tunnel. The shared Aydeewa Subterrane name now has a leader to each of its five tunnels.
-- **Watchtowers** (F011): upright, as on the game map. The two western ones have a pole.
-- **Ghuluf Watchtower** (F002): its leader comes from the left, clear of the ledge.
-- **Ponds** (F008): drawn out to the edge of the floor.
-- **To make room**: the names of Judenah Signal Tower, Hazklah Islet and two more Aydeewa Subterrane exits moved, and so did the mountains of Zfech Rise and some hills. 103 hills are left of 108.
+- **Hills**: placed anew after the clusters of the game map, 162 of them, all on the plain land. The old ones stood partly on walls and in the ways.
+- **Zfech Rise**: three mountains, with the name beside them.
+- **Aydeewa Subterrane**: the name at (848, 866) has the full exit size again. The name shared by five tunnels is larger, 34 px in place of 26 px, on one line, with a leader to each tunnel.
+- **Mamook**: the name of the exit at (672, 1552) stands nearer, with a short straight leader. The arrow of the exit at (465, 1576) now starts where its tunnel ends.
+
+## Kept
+- The water, the four ponds, the watchtowers, Judenah Signal Tower and the other names. The coast and the holes of the ponds have not changed.
+
+## Looked for
+- Stairs: the height steps over the whole map show banks and no flights in the ways, so none are drawn. This was a look at the whole map at once, not at each cell in close-up.
 
 ## Unsure of
-- Two Aydeewa Subterrane names are small and pale (26 px, the type of a door). Nothing larger fits between the ledges.
-- The towers cover the cartographer's octagons, and with them the opening of the eastern one.
-- As before: Judenah Signal Tower stands about 70 px west of the game map's figure, some hills stand on floor, and no stairs or one-way arrows are drawn, as I did not search the whole height map for them.
+- **Drop at the Mamook clearing**, about (706, 1656): people can perhaps drop north there. No red arrow is drawn, as nobody tried it in the game. The editors decide.
+- **Zfech Rise** stands a little south-east of the game map's figure, to leave room for the tunnel and its name.
+- **Judenah Signal Tower** stands at its place in the data, about 70 px west of the game map's figure, and is drawn much smaller than there. It covers part of the dashed tunnel beside it.
+- Five exit names stand wholly or partly on the sea, as the land beside them has no room.
