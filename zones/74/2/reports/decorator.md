@@ -15,4 +15,4 @@
 - reach names the whole map as one island. The brief lists no exits, so there is none to start from; it is no fault of the drawing.
 
 **Unsure**
-- 74/7 was noted earlier as having the same ledge. The test was on 74/2 only, so its arrows, if it has any, need their own check.
+- 74/7 was noted earlier as having the same ledge. It was tried in the game client on 2026-12-29 too, and its arrows are gone by its own remark.
