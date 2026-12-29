@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+    "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+    "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,8 +79,7 @@
   },
   {
    "id": "counter-line",
-   "text": "The reception counter is about 1 yalm high. It has a wall line because the game map draws it as strongly as the walls, and people walk round it. Only its front is drawn. The strip behind it is staff floor that nobody can reach from the hall; it stays plain floor as on the game map.",
-   "meant": true,
+   "text": "The reception counter has no wall line any more (F002). The floor runs on under it and behind it, and the walls round it are unchanged. The decorator draws the counter: its front runs (1014,1030), (1014,1018), (1018,1014), (1056,1014), (1060,1018), (1088,1018), and the band lies on the inner, south side. Until it is drawn, the hall looks open there; in the game people walk round the counter and cannot reach the staff side.",
    "applies_to": {
     "box": [
      1012,
@@ -151,6 +167,21 @@
    },
    "outputs": {
     "drawing.svg": "a92b419193217190b5aae8c73c023140321a846f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+    "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+    "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+   },
+   "outputs": {
+    "drawing.svg": "0acd0e1c3db0de3afd8e777325b53787c6ebc0bf"
    }
   }
  ]
