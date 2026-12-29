@@ -1,12 +1,18 @@
 # Decorator's report, map 74/2 (Arrapago Remnants), round r0 of 2026-12-29
 
-**Remark no-drop-arrows: done**
-- The four red one-way arrows at the terraces of the two southern halls are taken out: one-way-southwest, one-way-southwest-east, one-way-southeast and one-way-southeast-east.
-- The ledge lines are the cartographer's and stay closed, as they were.
-- The handoff one-way-terraces now says that nobody drops there or gets up, and that F004, which had asked for the second arrows, no longer holds.
+**Remark no-drop-arrows: done, nothing left to draw**
+- The four red one-way arrows were already out of decor.svg from the last run. I checked that none is left in it, and saw none on the composed map.
+- The ledge lines of both southern halls are closed, as the remark asks.
+- The handoff one-way-terraces is brought up to date: it no longer says that the cartographer's notes are wrong, as they are corrected now, and it says that F004 is withdrawn.
 
-**Nothing else is changed**: stairs, platforms, columns and the empty labels are as in the last run.
+**The new floorplan**
+- The two terraces now have no floor and pale lines (terraces-unreached). None of the decor lies there, so nothing had to move. This settles the question about their lines in my last report.
+
+**Nothing on the map is changed**: decor.svg and labels.json are those of the last run. I looked at the whole map beside the game map, and at both terraces over the texture.
+
+**Reports**
+- decor-check and labels find nothing.
+- reach names the whole map as one island. The brief lists no exits, so there is none to start from; it is no fault of the drawing.
 
 **Unsure**
 - 74/7 was noted earlier as having the same ledge. The test was on 74/2 only, so its arrows, if it has any, need their own check.
-- Nobody can reach the two terraces now, as far as the test shows. E-11 says that a part nobody can reach has paler lines (F-03); here their lines have full strength. I left them, as no-drop-arrows asks for no other change.
