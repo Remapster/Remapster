@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1971af9f1c3ec26cdca5fae99bb74fe4758901af",
+    "edges.geojson": "d0c1acbaf7abe54199eb108b33099f2c2c300174",
+    "features.geojson": "6b2180912356af8e5cdec71cb0f6a4204ab13d62",
+    "frame.json": "7b5b79ff15ce8f680c1fd8e5297bc0a06666ee12",
+    "trim.json": "7c0058579f38edcd407bb3613907451c2611f802",
+    "walkable.geojson": "f138bd9acb8875dd0910b8cea288761f7bdb2368"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty-on-purpose",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the outline of the cave: no water, no landmark, no name inside it. The brief lists no water, no rooms and no exits. The four ways out are passages to other maps of the zone, which get no label (E-04). The boulders, low rock steps and flowers seen in the texture are not on the game map and are left out (T-06, L-09).",
+   "applies_to": {
+    "box": [
+     990,
+     910,
+     1190,
+     1220
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "northeast-ramp",
+   "text": "The northeast tunnel goes down about 10 yalms to the passage at (1152, 928). The texture shows sand and rock with no lines across the climb, so it is a ramp and has no stair lines (F-08).",
+   "applies_to": {
+    "box": [
+     1108,
+     916,
+     1156,
+     976
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1971af9f1c3ec26cdca5fae99bb74fe4758901af",
+    "edges.geojson": "d0c1acbaf7abe54199eb108b33099f2c2c300174",
+    "features.geojson": "6b2180912356af8e5cdec71cb0f6a4204ab13d62",
+    "frame.json": "7b5b79ff15ce8f680c1fd8e5297bc0a06666ee12",
+    "trim.json": "7c0058579f38edcd407bb3613907451c2611f802",
+    "walkable.geojson": "f138bd9acb8875dd0910b8cea288761f7bdb2368"
+   },
+   "outputs": {
+    "decor.svg": "183a24c8464f2cb57efe1bbd5cda7b1f9f76453c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
