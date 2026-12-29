@@ -1,11 +1,11 @@
 # Review r0 of 76/2, Silver Sea Remnants
 
-All 22 cells looked at; no findings.
+Second look, after the decorator's change: the 20 cells asked for are looked at, F001 is fixed, and there are no new findings.
 
 What I am unsure of:
 
 - **The round south ends (G-11, I-11).** They lie about 4.5 yalms under the halls and their balconies. The data shows no stairs, and nothing shows whether people can jump down. So the ledge is right, but if people do jump, a red one-way arrow (E-09) is missing on both. Somebody who knows the place in the game could settle it.
-- **The rings in the five lift rooms.** The game map does not draw them. They stand at the true place of the round platforms, so I left them. If the other maps of the zone have none, they should go, so that the maps look alike (Z-01). I see only this map.
+- **The platforms in the five lift rooms.** They are now a square with a disc, as F001 asks. I see only this map, so I checked them against the finding's measures, not against the drawings of the other maps.
 - **The columns left out at the hall centres.** The data has them, the game map does not. I followed the surveyor's and cartographer's reasons and did not check each one in 3D.
 
 What the tools list and why it is no finding:

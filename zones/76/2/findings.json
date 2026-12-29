@@ -38,6 +38,40 @@
     "I-11": "mirror of G-11: ledge, shadow and outer wall as in the west"
    },
    "summary": "The map shows the halls, rooms and corridors of the game map with their true, narrow doorways, and both halves match. All 10 doors are open, the walls join, and the five flights of stairs lie where the data has them. I found nothing that needs a change."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:53Z",
+   "reviewed": {
+    "decor.svg": "dd6d6ca30f013a2baa0ec3e571ad5e9a73dc8eee",
+    "drawing.svg": "827f683289f8d7aeec7ee85578fba92341b282d6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fbcfbbdf9e9e0a1a919e274611cca8d6a0ef469a"
+   },
+   "coverage": {
+    "G-6": "west half of the platform is a square with a disc now; corridor and doorway as before",
+    "H-6": "the north-west platform fits the raised square in the height map, clear of the walls",
+    "G-7": "hall unchanged and clean",
+    "H-7": "centre platform drawn like the others, stairs corridor unchanged",
+    "I-6": "north-east platform mirrors the north-west one, doorway free",
+    "I-7": "hall unchanged and clean",
+    "F-8": "bend and room unchanged, doorways open",
+    "G-8": "room and stairs corridor unchanged",
+    "F-9": "west room unchanged, stairs in place",
+    "G-9": "south-west platform centred in its room as a square with a disc, clear of the walls",
+    "H-8": "centre room unchanged, all ways open",
+    "I-8": "room and stairs corridor unchanged",
+    "H-9": "south room of the ring unchanged",
+    "I-9": "south-east platform centred in its room as a square with a disc, clear of the walls",
+    "J-8": "east bend and room unchanged",
+    "J-9": "east room and stairs corridor unchanged",
+    "F-10": "stairs, bend and corridor into the hall unchanged",
+    "G-10": "south-west hall unchanged",
+    "I-10": "south-east hall unchanged",
+    "J-10": "stairs, bend and corridor unchanged"
+   },
+   "summary": "The five raised platforms are now drawn as a square with a disc, as F001 asks for all maps of the zone. Nothing else on the map changed. I found nothing new."
   }
  ],
  "findings": [
@@ -76,6 +110,13 @@
       "platform-centre-lift",
       "platform-centre-lift-disc"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five platforms are a square of 20 by 20 px with a disc of radius 6, at the centres the finding gives, without fill. The square fits the raised platform in the height map and keeps clear of the walls and doorways."
     }
    ],
    "role": "decorator",
@@ -97,7 +138,7 @@
    "category": "design",
    "title": "The round platforms are drawn otherwise than on 76/1 and 76/4",
    "text": "The same raised square platform with a blue disc stands in rooms of all five maps (texture and 3D). Here it is a bare circle, on 76/3 two circles, on 76/1 and 76/4 a square with a disc. One landmark has one drawing (Z-01). Right for all five maps, as 76/4 has it (platform-centre and platform-centre-disc): a square of 20 by 20 px with a disc of radius 6 at its centre, both rm-s-decoration, no fill. The centres here are right: (960,768), (1088,768), (896,1152), (1152,1152), (1024,896).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
