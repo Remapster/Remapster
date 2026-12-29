@@ -1,6 +1,11 @@
-# Caedarva Mire, map 79/3: cartographer, r0
+# Caedarva Mire, map 79/3: cartographer, r1
 
-No remarks and no findings were open.
+## Round r1
+- F001, fixed: the 40 coasts nobody can reach (wall-102 to wall-141) are marked as unreached and drawn at half strength. Sharug Isle keeps its full strength.
+- F003, fixed: the coast in O-14 had followed a crack in the game map's paper. It now rounds the small headland and ends at 1974,1757.
+- Nothing else was changed.
+
+There were no remarks. The rest of this report is on r0 and still holds.
 
 ## Drawn
 - **Sharug Isle's floor**: two squares and the way between them, as natural ground, with the pond cut out at the west edge.
