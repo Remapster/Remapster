@@ -1,0 +1,214 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-strips",
+   "meant": true,
+   "text": "Two drops lie side by side here: from the terrace beside the pillar (178 yalms) down to a narrow ledge (176) and from there to the low floor (170). The strip between the two lines is that ledge. People can only drop onto it, so nothing walks into it.",
+   "applies_to": {
+    "box": [
+     930,
+     916,
+     974,
+     952
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-strips-south",
+   "meant": true,
+   "text": "The same narrow ledge on the south side of the hall, mirrored.",
+   "applies_to": {
+    "box": [
+     930,
+     1024,
+     974,
+     1060
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-outline",
+   "text": "The game map draws the great hall as a plain box. The data has slanted corners, a north and a south wall set 13 px in between u 899 and u 972, and two solid pillars. The drawing follows the data. The floor the pictures show behind the slanted walls is hidden and is left out.",
+   "applies_to": {
+    "box": [
+     824,
+     903,
+     1020,
+     1073
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-width",
+   "text": "Corridor walls stand at their inner face, 12 px apart, as wide as the doors. The floor in the pictures runs on about 3 px under each wall, and the game map draws the corridors about 20 px wide.",
+   "applies_to": {
+    "box": [
+     704,
+     620,
+     1200,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-door",
+   "text": "Open on purpose: door _7mi leads south to 275/7. The game map shows a closed wall.",
+   "applies_to": {
+    "box": [
+     918,
+     1327,
+     938,
+     1368
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-door",
+   "text": "Open on purpose: door _pm6 leads east to 275/8. The game map shows a closed wall.",
+   "applies_to": {
+    "box": [
+     1075,
+     1170,
+     1116,
+     1190
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root",
+   "text": "A big root comes up through broken floor in the middle of this hall, with a gap of a few px round it. The game map shows nothing, and neither does the drawing: plain floor. A small landmark is possible.",
+   "applies_to": {
+    "box": [
+     1046,
+     1174,
+     1068,
+     1194
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-platform",
+   "text": "A stepped, diamond-shaped platform about 1.5 yalms high stands in the middle of the west hall, with steps on its east side. No ledge is drawn. It may be worth a landmark.",
+   "applies_to": {
+    "box": [
+     722,
+     974,
+     752,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-steps",
+   "text": "The west part of the great hall goes down in low steps of about half a yalm, from 181 to 178 yalms, at about u 872 and u 886 on the middle line. East of u 912 the floor is a ramp down to 170. The sloping corridors are ramps too, without steps, as seen in the west one and in the north ring.",
+   "applies_to": {
+    "box": [
+     826,
+     905,
+     960,
+     1071
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   },
+   "outputs": {
+    "drawing.svg": "38302c417202cb85423a84fa9f592bdd16c270e6"
+   }
+  }
+ ]
+}
