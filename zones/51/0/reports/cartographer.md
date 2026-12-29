@@ -39,4 +39,4 @@ Coast, tunnels, watchtowers and pond outlines are as before.
 ## Unsure
 
 - Whether the hedges really stop people. They look closed, but the data has no wall for them and nobody tried it in the game. The least certain edges, on level ground: west of (1150, 960), south of Giwahb Watchtower, west of (530, 1450) and at (1030, 1580).
-- Whether people can drop from the Mamook clearing over ledge-1 into the hollow north of it. A red arrow is left to the decorator and the editors.
+- Whether people can drop from the Mamook clearing over ledge-1 into the hollow north of it. A red arrow is left to the decorator and the editors. *Added 2026-12-29: settled by tries in the game client, at the request of Akaden. People drop there and cannot get back up, and the decorator's red arrow shows it.*
