@@ -10,7 +10,7 @@ You look at the finished map as a player would, find what is wrong, and say so c
 ## You make, in `out/`
 
 - `review-delta.json`: what this review adds and changes.
-- `report.md`: your report, for people to read: what you are unsure of.
+- `report.md`: your report, for people to read: the routes you walked ("The walk") and what you are unsure of.
 
 ## You get
 
@@ -20,12 +20,12 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `findings.json`: every finding with what was said on it: the roles' replies and the editors' words. One marked `earlier_run` is about an older drawing of this map: look whether it is still so, and open it again if it is.
 - `<role>.feedback.json`, where there is any: what the editors want on this map. It goes before the style guide. A remark with `drawings` was made on the map: what its `text` calls the circle, the arrow or the line is there, with its place and shape in px of the 2048 px map, and `pin` is the spot it is about.
 - `style-guide/`: how the maps look. Its pages (`*.html`) hold the rules, and the picture of the same name in `sheets/` shows them under their ids, right and wrong. This is what you judge by. Read all pages in two commands, half of them each, as a longer output is cut, and look at every sheet before the first review, and again before you call something a fault that may be a rule. `style/stencil-gallery-1.png` and `-2.png` show the common stencils, each with its id and when to use it; the specialized ones are in `style/stencils/`.
-- `brief.md`: exits, the passages to the other maps of the zone, levels, water, the doors and rooms. Where the map is an alternate of another one, also the places where the game differs from that original.
+- `brief.md`: exits, drops that may be one-way (check each: the data cannot tell), the passages to the other maps of the zone, levels, water, the doors and rooms. Where the map is an alternate of another one, also the places where the game differs from that original.
 - `changes.md`, on an alternate only: what the map has otherwise than its original, by those places. The original is finished and approved, so what the two have alike is no finding, unless this zone differs there. Raise a change that is at no listed place and has no reason, and a listed place where the map should have changed and did not. A way whose exit is gone and that people can walk must be closed at its end (E-01); behind a closed way or another closing (gate, wall, palisade) nothing is drawn (E-11), and a building nobody can enter here has no name (N-15).
 - `original.svg`, on an alternate only: the finished map of its original. `--maps map,original` shows both at the same place.
 - `map.svg`: the finished map. `drawing.svg`, `decor.svg` and `labels.json` are what it is made of.
 - `walls.svg`, `texturemap.<trim>.webp`, `heightmap.<trim>.webp`, `rooms.geojson`: the data. A wall that several trims have is in `walls.svg` once: `data-also` names the other trims, and `--trim` finds it in each.
-- `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
+- `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop. Red in both: rock faces and walls that this floor runs across, in `barriers.geojson` too. The brief lists the largest. Nobody crosses them, so most need a line.
 - `gamemap.webp`: the game map. `xi` shows it lined up, as `gamemap`.
 - `gone.md`, with `gone.webp` and `gone-close.webp`, where `origin/master` has an earlier generated map of this one: what that map had and this one has nothing near, the largest first.
   For your information only: it needs no answer for each. The old map may be wrong, so check a spot against the game map before you raise it.
@@ -51,6 +51,7 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
      - Read the pages of the style guide in full, but only the sheets you need to judge a change.
 4. Write each fault down as you see it, and a few words on every cell.
 5. Run reach, doors, labels, leaders and drops (`svgq.py finish` runs lint, drops, reach and doors at once). Raise each door, leader or label they flag, or say in that cell's words why it is fine. "A door in the open" is no such reason: it may be a moving obstacle, such as gas or a gate that opens and shuts. Its way stays open (E-01), and the cartographer's handoff names it for a marker; if it does not, raise that. A problem reach lists as meant has a handoff that says why: judge the reason.
+6. Walk the map ("The walk"), then finish the findings.
 
 | to | command |
 |---|---|
@@ -69,6 +70,31 @@ Use `mg view` when the pictures disagree: is it a cart, a roof or a kerb, and ho
 In a zone with several maps your data and pictures show your map only. `--of zone` on `mg view` shows the whole zone, `--of 3` map 3.
 
 `--filter dark` on `xi crop` (texture and game map) and `mg view` shows what is in dark water, banks and ground; `--filter detail` brings out ledges, terraces and paving of one colour. Single values such as `--gamma 2.5` work too (`./xi crop -h`). Use them where they help; the colours are then not the real ones.
+
+## The walk
+
+The cells show whether a line is right; the walk shows whether the map can be read. Look at the finished picture as somebody who has only this map and has never been there. The data comes in only where the picture leaves a doubt.
+
+1. Open the whole map at zoom 1, and then its drawn part at zoom 2 in three to five pictures, `--maps map` alone.
+2. Start at an exit or passage and follow the drawn ways to the others and to every named place, until each was a start or an end; on a map with neither, start on its largest floor. Take them from the table of exits and drops in `brief.md`; while there is none, from its lists of exits (not the rows "inside this zone") and passages, and from the ways that `svgq.py reach` says only a drop joins. On the way ask:
+   - at each opening: would a player think they can go through here? At each line across: would they think they cannot?
+   - at each end of a way: would they know why it ends? A way that leads to a gate, door or tower without a name may be an exit.
+   - at each mark, short stroke and leader: would they know what it is?
+3. Lay the game map beside the whole map once: is each landmark, wood and hill of the same kind there? Where its print is faint, crop one mark of each kind.
+4. Where you doubt, and only there, look whether a remark or handoff settles it; if not, crop the spot at zoom 4 with `--maps map,height,walkable,texture`. In a tunnel or gorge name the trim that shows it on each of the three (`height:tunnels,walkable:tunnels,texture:tunnels`). The walkable floor can run over a steep rock face: there the heights and the texture count, and a gap as steep as the drawn cliff beside it is cliff. Raise it when the data says otherwise than the picture, or when the picture alone misleads, with the px, the cell and what the data says. A doubt the data clears up is none.
+
+What to look for:
+
+- an opening that is none: a gap in a cliff that goes on, or specks and short strokes on open floor that are the rest of a longer cliff. The two short sides of a ramp are right.
+- a closed line where people can walk, such as a cliff drawn on across a tunnel's mouth. A line of the ground above that crosses a tunnel behind its open mouth is right.
+- a way or dead end without a reason; a part nobody can reach whose lines are not paler (F-03)
+- an exit without a name, or without an arrow or leader of its own; exits to one zone close together share one name (E-05), and an Assault way has no arrow (N-01)
+- a ledge or cliff people can only drop down without its red arrow (E-09); a hole or pit has none
+- a tunnel that looks like an open way, unless the game map shows it openly (E-08), or an open way that looks like a tunnel
+- a landmark nobody can recognise, or of another kind than on the game map, such as a bush drawn as a mountain
+- a leader that reads as a wall, runs along a tunnel or misses its thing
+
+These are findings like all others, with the same severities. In `report.md`, under "Routes", write one line for each route: from where to where, by which cells, and what you raised or cleared up. A later review walks only the routes near what changed and keeps the other lines; so does the first review of an alternate, near its spots.
 
 ## What to look for
 

@@ -98,6 +98,7 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **place** | a named place on the map, with coordinates | - |
 | **drop** | a height difference people cannot walk up | cliff, climb |
 | **ledge** | the line drawn at a drop | edge |
+| **barrier** | a rock face or thin wall that the floor data runs across, as setup lists it in `barriers.geojson`. Data, not a drawn line | obstacle |
 | **landmark** | a thing people find their way by, such as a fountain; the decorator draws it | ornament, for a thing |
 | **ornament** | only the decoration of the finished map, such as the title banner, the nation's banner and the compass | - |
 | **paper sheet** | Spalose's old paper, laid over every finished map. In `map.svg` it is the drawing layer `texture`. Roles see flat paper instead | parchment |

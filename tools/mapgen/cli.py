@@ -58,9 +58,9 @@ log = logging.getLogger('mapgen')
 
 REGRESS = ['151/1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
-STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'refs',
-          'brief', 'compose', 'check']
-SETUP_PARTS = {'geometry': ('frame', 'collision', 'bake', 'reach', 'features'), 'floor': ('walkable', 'heights'),
+STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'barriers', 'drops', 'render', 'texture',
+          'refs', 'brief', 'compose', 'check']
+SETUP_PARTS = {'geometry': ('frame', 'collision', 'bake', 'reach', 'features'), 'floor': ('walkable', 'heights', 'barriers', 'drops'),
                'texture': ('render', 'texture', 'refs'), 'brief': ('brief',)}       # `setup`: before any agent
 
 
@@ -92,6 +92,9 @@ def run_stage(stage, bundle, client):
         return texture.build(bundle, client)
     if stage == 'walkable':
         return walkable.build(bundle)
+    if stage in ('barriers', 'drops'):
+        from . import barriers
+        return barriers.advice(stage, bundle, client)
     if stage == 'refs':
         return refs.build(bundle, client)
     if stage == 'brief':

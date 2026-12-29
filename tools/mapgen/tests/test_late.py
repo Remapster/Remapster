@@ -8,7 +8,7 @@ import shutil
 import unittest
 from unittest import mock
 
-from tools.mapgen import alternate as AL, late as L, merge as M, notes as N, svgpatch as P
+from tools.mapgen import alternate as AL, brief as B, late as L, merge as M, notes as N, svgpatch as P
 from tools.mapgen.imgio import json_text
 from tools.mapgen.tests import test_alternate as TA
 from tools.mapgen.tests.test_alternate import ALTERNATE, DECOR, DRAWING, FAR, LABELS, ORIGINAL
@@ -176,6 +176,116 @@ class Late(Changed):
             os.remove(os.path.join(self.b.zone, n))
         AL.ready(self.b)
         self.assertEqual(self.read('drawing.svg'), now)
+
+    def test_two_new_pieces_with_one_id(self):
+        """Each side has a new wall-5. Far apart they are two walls, and the original's gets a free id; close together somebody decides."""
+        line = lambda x, y: f'<path id="wall-5" class="rm-s-wall_built" d="M{x},{y} L{x + 60},{y}"/></g>'
+        self.write(self.b, 'drawing.svg', self.read('drawing.svg').replace('</g>', line(300, 1500), 1))
+        AL.ready(self.b)
+        self.commit('a wall of its own')
+        self.git('update-ref', N.MAIN, 'HEAD')
+        self.change(drawing=DRAWING.replace('</g>', line(1500, 1500), 1))
+        doc = L.late(self.b, False)
+        self.assertEqual((self.goes(), doc['dropped']), ({'wall-6': ('new', 'in')}, []))
+        self.assertIn('under this new id, since the alternate has another `wall-5`', '\n'.join(L.text(doc)))
+        self.assertEqual([M.free_id(i, {'wall-5', 'wall-12.3', 'floor-40', 'wall-ta1', 'oak'}) for i in ('wall-5', 'wall-ta1', 'ledge-ta1', 'oak')],
+                         ['wall-13', 'wall-13', 'ledge-1', 'oak-2'])
+        self.change(drawing=DRAWING.replace('</g>', line(300, 1504), 1))
+        doc = L.late(self.b, False)
+        self.assertEqual([(d['id'], d['what'], d['cell']) for d in doc['dropped']], [('wall-5', 'new', 'C-12')])
+        L.update(self.b)
+        self.assertNotIn('1504', self.read('drawing.svg'))
+        _, rows, kept = L.last_dropped(self.b)
+        self.assertRegex(rows[0], r'^- `wall-5` \(drawing.svg\): both changed it. New in the original, C-12, px \d+,150\d$')
+        self.assertIn(rows[0], B.not_carried_over(self.b))
+        with open(self.b.path('brief.md'), 'w'):
+            os.utime(kept, (1, 1))                                          # the roles have read it
+        self.change(drawing=DRAWING.replace('</g>', line(300, 1504), 1).replace(FAR, 'M1200,1200 L1450,1200'))
+        L.update(self.b)
+        self.assertEqual((L.last_dropped(self.b), B.not_carried_over(self.b)), (None, []))
+
+    def test_an_id_that_another_piece_names(self):
+        a = sheet(a='p')
+        self.assertEqual(M.renamed(a, 'p', 'p-3'), a.replace('id="p"', 'id="p-3"'))
+        self.assertIsNone(M.renamed(a.replace('cx=', 'clip-path="url(#p)" cx='), 'p', 'p-3'))
+
+    def label(self, i, at, text):
+        return {'id': i, 'type': 'place', 'anchor': {'map': at}, 'label': {'text': text}}
+
+    def write_labels(self, b, *more):
+        labels = json.loads(json_text(LABELS))
+        labels['labels'] += more
+        self.write(b, 'labels.json', json_text(labels))
+
+    def test_an_update_stopped_after_the_labels(self):
+        """The same command goes on, and brings no name twice."""
+        self.write_labels(self.b, self.label('new', [300, 1500], 'Mine'))
+        self.commit('a name of its own')
+        self.git('update-ref', N.MAIN, 'HEAD')
+        labels = json.loads(json_text(LABELS))
+        labels['labels'].append(self.label('new', [1500, 1500], 'Theirs'))
+        self.change(labels=json_text(labels), drawing=DRAWING.replace(FAR, 'M1200,1200 L1450,1200'))
+        put = AL._put
+        with mock.patch.object(AL, '_put', side_effect=lambda p, *a: put(p, *a) if p.endswith('labels.json') else (_ for _ in ()).throw(KeyError())), \
+                self.assertRaises(KeyError):
+            L.update(self.b)
+        L.update(self.b)
+        self.assertEqual([x['id'] for x in json.loads(self.read('labels.json'))['labels'] if x['id'].startswith('new')], ['new', 'new-2'])
+
+    def test_a_label_an_editor_removed(self):
+        """The original has it anew: it stays out, and is among what was not carried over, with its place."""
+        labels = json.loads(self.read('labels.json'))
+        self.write(self.b, 'labels.json', json_text({**labels, 'removed': [self.label('x', [300, 1500], 'Old Mill')]}))
+        self.commit('without the mill')
+        self.git('update-ref', N.MAIN, 'HEAD')
+        theirs = json.loads(json_text(LABELS))
+        theirs['labels'].append(self.label('mill', [310, 1500], 'Old Mill'))
+        self.change(labels=json_text(theirs))
+        L.update(self.b)
+        self.assertEqual(L.last_dropped(self.b)[1], ['- `mill` (labels.json): an editor removed this label here. New in the original, B-12, px 310,1500'])
+
+    def test_two_updates_before_a_role_reads(self):
+        """The second list has the first one's places too; not once a brief was made in between."""
+        self.change(drawing=DRAWING.replace('L880,272', 'L880,300'))
+        with mock.patch('time.strftime', return_value='20261229-100000'):
+            L.update(self.b)
+        first = L.last_dropped(self.b)
+        self.assertIn('`wall-1`', first[1][0])
+        self.change(drawing=DRAWING.replace('L880,272', 'L880,300').replace(FAR, 'M1200,1200 L1450,1200'))
+        with mock.patch('time.strftime', return_value='20261229-110000'):
+            L.update(self.b)
+        self.assertEqual(L.last_dropped(self.b)[1], first[1])
+        with open(self.b.path('brief.md'), 'w'):
+            os.utime(L.last_dropped(self.b)[2], (1, 1))
+        self.change(drawing=DRAWING.replace('L880,272', 'L880,300').replace(FAR, 'M1200,1200 L1460,1200'))
+        with mock.patch('time.strftime', return_value='20261229-120000'):
+            L.update(self.b)
+        self.assertIsNone(L.last_dropped(self.b))
+
+    def test_the_original_changes_a_piece_that_came_under_a_free_id(self):
+        line = lambda i, x, y: f'<path id="{i}" class="rm-s-wall_built" d="M{x},{y} L{x + 60},{y}"/></g>'
+        self.write(self.b, 'drawing.svg', self.read('drawing.svg').replace('</g>', line('wall-5', 300, 1500), 1))
+        AL.ready(self.b)
+        self.commit('a wall of its own')
+        self.git('update-ref', N.MAIN, 'HEAD')
+        self.change(drawing=DRAWING.replace('</g>', line('wall-5', 1500, 1500), 1))
+        L.update(self.b)
+        self.change(drawing=DRAWING.replace('</g>', line('wall-5', 1500, 1540), 1))
+        L.update(self.b)
+        self.assertIn("(the original's old one is `wall-6` here)", L.last_dropped(self.b)[1][0])
+
+    def test_an_exit_s_name_is_told(self):
+        """It is each map's own, so it does not go in, also when nothing else changed."""
+        labels = json.loads(json_text(LABELS))
+        labels['labels'].append({'id': 'way-out', 'type': 'exit', 'anchor': {'map': [200, 300]}, 'label': {'text': 'Way Out'}})
+        self.change(labels=json_text(labels))
+        self.assertIsNone(L.late(self.b, False))
+        self.assertIn("`way-out` (labels.json): the names of the exits are each map's own. New in the original, B-2, px 200,300",
+                      '\n'.join(L.update(self.b)))
+        self.assertIn('way-out', L.last_dropped(self.b)[1][0])
+        kept = os.listdir(self.b.root)
+        L.update(self.b)
+        self.assertEqual(os.listdir(self.b.root), kept)                      # the list is there already
 
     def test_a_wall_drawn_again_under_a_new_id(self):
         """The alternate took wall-2 out; the original has it anew as wall-7, which would come back without a word."""
