@@ -39,6 +39,33 @@
     "86/16": 2,
     "86/17": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:38Z",
+   "reviewed": {
+    "86/1": "7671fdf97930abf555afa775c1e7e1ed7b793b2f",
+    "86/10": "0fb37739aa637f0010eff8d3094f7b1499688c42",
+    "86/11": "d52c822f38863209ba03ba827156524c7ef4c0cd",
+    "86/12": "51476a163e3d15c220a17832399126bdcee806ab",
+    "86/13": "04b5ac61c026965a305a21fe182d892022c2b345",
+    "86/14": "e466262447ab731b0abf6fa4f6f41f998dac9342",
+    "86/15": "f0db592b113d851f7f48f857542c5f737a302b84",
+    "86/16": "220d548dbd051a8c7c412cb9bd193aeb0be676f3",
+    "86/17": "5232182f704fd096794e2fd7e77e77cdc47bd3b6",
+    "86/18": "61778d9848dc6ca01ee2d427b74ff38be344ee92",
+    "86/2": "753c2d0f6679f9582d436ae8a30873daddb07745",
+    "86/3": "d34beaf73741c4c9d0b784bf4bfd3a9377e9f475",
+    "86/4": "daf1aa3c0baba8a8e5ed059253aef046f820915c",
+    "86/5": "5e164a24bbdbeba861a7f33bef329036bdec5471",
+    "86/6": "b87d7b47d83e907867478ac418419eb1d051103a",
+    "86/7": "02d85053ede74b05cf22b3c0499ab6406e11bb54",
+    "86/8": "d623bd82de2cc769c131e8727eeeb17978739254",
+    "86/9": "cafbe987598cfcc0e54fb5266317816da019ff41"
+   },
+   "summary": "All thirteen findings are fixed, and the eight changed maps still meet their neighbours: every passage on them is open and in its place. Drops, stepped slopes, ponds and drains now look the same on all eighteen maps. Nothing new was found.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -58,7 +85,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The drop at ledge-1 has no red arrow",
@@ -70,6 +97,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One red arrow crosses ledge-1 to the west, the tail on the higher floor and the head on the lower one, clear of the walls. The small size is fine, as the rock in the east leaves no room for a whole tail."
     }
    ]
   },
@@ -90,7 +124,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A pond lies in the way to 86/4 that no other map has",
@@ -102,6 +136,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The pond and its edge are gone; the way to 86/4 is plain floor from wall to wall, as in the same ways on the other maps. The other two ponds are there."
     }
    ]
   },
@@ -118,7 +159,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The six stepped slopes have no steps",
@@ -130,6 +171,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All six slopes have five thin lines from wall to wall, and look like those on 86/5, 86/9 and 86/15."
     }
    ]
   },
@@ -146,7 +194,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stepped slope to the south hall has no steps",
@@ -158,6 +206,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Six thin lines cross the slope from wall to wall, and look like those on 86/5 and 86/14."
     }
    ]
   },
@@ -174,7 +229,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two stepped slopes have no steps",
@@ -186,6 +241,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both slopes have five thin lines from wall to wall, and look like those on the other maps."
     }
    ]
   },
@@ -207,7 +269,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A drain's mouth is drawn as a dead end",
@@ -219,6 +281,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The wall passes the drain's mouth, as on the game map and the zone's other maps."
     }
    ]
   },
@@ -240,7 +309,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two drain mouths are drawn as dead ends",
@@ -252,6 +321,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The wall passes both mouths, as on the game map and the zone's other maps. Whether people can walk into such a mouth is a question for the whole zone and stands in the report."
     }
    ]
   },
@@ -271,7 +347,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The flooded cave has full wall lines, not pale ones",
@@ -283,6 +359,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The line round the flooded cave is pale as on 86/14, and the walls beside the floor and the nook in the east keep their full strength."
     }
    ]
   },
@@ -303,7 +386,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two flooded caves have full wall lines, not pale ones",
@@ -315,6 +398,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lines round both flooded caves are pale as on 86/14, and the nook in the north-west keeps its full wall."
     }
    ]
   },
@@ -334,7 +424,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The flooded cave has full wall lines, not pale ones",
@@ -346,6 +436,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The line round the flooded cave is pale as on 86/14, and the walls beside the hall keep their full strength."
     }
    ]
   },
@@ -365,7 +462,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A pillar in the flooded cave that the other maps leave out",
@@ -377,6 +474,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The pillar is gone; the cave is plain water as on the other maps."
     }
    ]
   },
@@ -397,7 +501,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The flooded cave has a hole in its water and a fainter edge than the others",
@@ -409,6 +513,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The water has no oval any more, and both shores are as strong as on 86/10 and 86/11."
     }
    ]
   },
@@ -428,7 +539,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The red arrow is smaller than on 86/11 and 86/12",
@@ -440,6 +551,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The arrow is whole, as on 86/11 and 86/12, crosses the ledge at the same spot and keeps clear of the walls."
     }
    ]
   }
