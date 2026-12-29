@@ -12,5 +12,12 @@ Left out: the small waterfall near 752,1232 and the gate of the camp. The game m
 
 Unsure:
 - One name serves the three ways to Nashmau, and one the two ways to Arrapago Reef, though some ends lie over 160 px apart.
-- Talacca Cove and Hazhalm Testing Grounds stand on the sea with long arrows that start and end near each other.
-- Azouph Isle stands about 120 px from where the game map prints it.
+- Talacca Cove and Hazhalm Testing Grounds stand on the sea with long arrows. That of Talacca Cove is over 230 px long.
+- Azouph Isle stands about 170 px from where the game map prints it.
+
+## Round r1
+
+- F001: the arrow to Talacca Cove runs west to its own name, away from the way to Hazhalm Testing Grounds.
+- F002: the western arrow to Arrapago Reef starts at the open end of its way.
+- F003: the mountain and the hill stand clear of the coast. The mountain went up more than west, as wall-12 is close on its other side. A few more hills near the coast or a wall moved by some px.
+- The new ruin walls and the pale islet lines of the floorplan touch nothing of the decor.
