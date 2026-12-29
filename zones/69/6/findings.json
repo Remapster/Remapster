@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "69/6",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -36,5 +36,42 @@
    "summary": "The map follows the data and the game map, all seven passages are open, and every way can be reached. The two rock faces are real drops, each with its ledge and a red arrow on the right side. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-7",
+   "box": [
+    755,
+    880,
+    1175,
+    1050
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The two ice pillars of map 6 are thin small rings, not the landmark of the other maps",
+   "text": "wall-1 at (767, 893) and wall-2 at (1162, 1036) (I-8) are the same ice pillars that maps 3, 9 and 10 draw as a landmark, paper inside and an outline as rm-s-building, 20 to 26 px wide. Here they are wall outlines of 15 px that come out thinner, though the texture shows the same white ring of about 24 px. Right: the landmark drawing of the other maps at both places, over the wall outlines.",
+   "status": "open"
+  }
+ ]
 }
