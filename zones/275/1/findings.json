@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/1",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -34,5 +34,92 @@
    "summary": "The map is clean: every chamber, corridor and passage of the data is there, open where people walk and closed elsewhere, in the shape the game map gives. The ledge in the big hall and its one-way arrow add what the game map leaves out. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    710,
+    806,
+    1348,
+    1170
+   ],
+   "ids": [
+    "wall-t89a41",
+    "wall-t8c09f",
+    "wall-t8a2e5",
+    "wall-t40652",
+    "wall-tdbd4e",
+    "wall-t65ff5",
+    "wall-t99091",
+    "wall-tbd8e0",
+    "wall-td21ae",
+    "wall-tcbfd7",
+    "wall-t09197",
+    "wall-t62897",
+    "wall-te2e56",
+    "wall-t2b10b",
+    "wall-t755ef",
+    "wall-t58220",
+    "wall-t0871c",
+    "wall-tabdd7",
+    "wall-t83411",
+    "wall-ta7180"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The corridors are narrower than on the other maps",
+   "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. The round chambers are too small as well: they are drawn about 44 px across with short cut corners, and the floor is a true octagon about 54 px across, its slanted sides running right to the corridor's mouth (see 275/2, H-7 to I-8). Right: the corridor walls on the edge of the walkable floor, about 18 px apart, and the chambers as full octagons. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F021",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-9",
+   "box": [
+    1234,
+    1078,
+    1254,
+    1098
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The root in the south-east chamber of the ring is missing",
+   "text": "A great root breaks through the floor of this chamber (dark spot in the texturemap; plain to see in mg view). The map shows nothing there. The same root is drawn on 275/2 (1089, 897) and 275/8 (865, 1029), so a player takes this chamber for an empty one (Z-01). Right: the root at 1244, 1088, drawn as on 275/8 (path roots: paper fill, rm-s-decoration).",
+   "status": "open"
+  }
+ ]
 }
