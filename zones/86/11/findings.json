@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/11",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -39,5 +39,38 @@
    "summary": "The map follows the data and the game map: all ten passages and all thirteen doors are open, every wall joins, and the six cliffs across the ways have their ledge and a one-way arrow to the low side. The two green pools lie where the game map has them. Nothing found that the style guide calls a fault."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-6/d4",
+   "box": [
+    1106,
+    718,
+    1270,
+    890
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The six stepped slopes have no steps",
+   "text": "Each is the same slope as on 86/5, 86/9, 86/10, 86/14 and 86/15: about 10 yalm down in bands of rock that run across the way in the texture. Those five maps draw the bands as steps (five or six rm-s-stair lines, F-08); here the slope is bare, so one kind of thing has two looks (Z-01). Right: the same thin lines across the climb, along the rock bands. They are at about (1122,732), (1255,740), (1105,860) and (1185,880) round the north hall, and at (1108,1245) and (1244,1236) at the south hall. The box is round the first four. Also in: I-10, J-10.",
+   "status": "open"
+  }
+ ]
 }
