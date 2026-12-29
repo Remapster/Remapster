@@ -1,6 +1,10 @@
-# Report: 86/15 Everbloom Hollow, round r1
+# Report: 86/15 Everbloom Hollow, round r2
 
-**F001, fixed.** The three side caves are ponds, not pits. The pit marks and the lines across the mouths are gone, the outer rock walls stay, and the floor ends at the shores. Nothing else in the drawing changed. Until the decorator adds the water, the three show bare paper.
+**F003, fixed.** The shores of the three ponds are soft bends now, at most 1.6 px off the old line, with the same ends. The decorator's ponds and their edges have to follow the new points, which are in the handoff.
+
+**F004, fixed.** The rock walls round the two large ponds (`wall-1`, `wall-2`) are marked as unreached and show pale. The small pond keeps its full wall.
+
+Nothing else in the drawing changed. F001, from the round before, stays as it was settled: the three side caves are ponds.
 
 **Drawn.** One cave of natural ground, with one floor and natural walls from the traced lines, straightened and joined. All four passages are open, and their floor runs on 34 px in `context`.
 
