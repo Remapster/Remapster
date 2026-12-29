@@ -277,6 +277,7 @@ class Composed(Checkouts):
         code, text = self.run_it()
         self.assertEqual((code, self.done), (0, ['900/0', '900/1']), text)
         [(n, pr)] = self.gh.opened.items()
+        self.assertTrue(Q.COMPOSED_BY.fullmatch(pr['head']))                       # else the workflow opens tickets again
         self.assertEqual((pr['head'], pr['base'], self.gh.issues[n]['labels']), ('mapgen/compose-1', 'master', ['mapgen-pr']))
         self.assertTrue(pr['body'].endswith(f'Closes #{a}.'), pr['body'])
         self.assertNotIn(f'#{b}', pr['body'])

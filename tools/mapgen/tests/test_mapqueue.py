@@ -109,11 +109,22 @@ class Pushes(Queue):
         both = {'zones/900/0/map.svg': MAP + ' ', f'zones/900/0/{RD.PICTURE}': 'new', 'zones/900/1/map.svg': MAP + ' '}
         c = self.commit('a run', both)
         self.gh.pr(12, c, ['mapgen-pr'])
-        self.assertEqual(self.push(self.at, c), {})                                        # a new map.svg counts, with no new picture
+        self.assertEqual(self.push(self.at, c), {'900/1': 'opened'})                      # labelled, but no new picture
         self.assertIn('900/0: left out, #12 generated it again', self.said)
         d = self.commit('no label', {'zones/900/0/map.svg': MAP, f'zones/900/0/{RD.PICTURE}': 'newer'})
         self.gh.pr(13, d)
         self.assertEqual(self.push(c, d), {'900/0': 'opened'})                               # a new picture, but no label
+
+    def test_a_new_map_svg_alone_counts_only_from_q_compose(self):
+        """A map changed by hand in map.svg, or composed without its picture, keeps its ticket: else the next compose draws over it."""
+        for n, (what, branch, got) in enumerate((('by hand', 'work', 'opened'), ('no picture', 'mapgen/900-1-1', 'opened'),
+                                                 ('not the command', 'mapgen/compose-by-hand', 'opened'), ('q compose', 'mapgen/compose-1', None))):
+            with self.subTest(what):
+                self.gh.issues.clear()
+                a = self.git('rev-parse', 'HEAD')
+                c = self.commit(what, {'zones/900/1/map.svg': MAP + ' ' * (n + 1)})
+                self.gh.pr(20 + n, c, ['mapgen-pr'], branch=branch)
+                self.assertEqual(self.push(a, c).get('900/1'), got)
 
     def test_the_label_covers_only_its_own_pull_request(self):
         a = self.commit('a run', {'zones/900/0/map.svg': MAP + ' ', f'zones/900/0/{RD.PICTURE}': 'new'})

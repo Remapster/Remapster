@@ -5,7 +5,7 @@ On a push to master .github/workflows/mapgen-queue.yml runs
     python3 -m tools.mapgen.mapqueue --before SHA --after SHA [--dry-run]
 
 It opens a ticket for each map whose files changed (rendered.py), or comments on the map's open one. It leaves out a map whose
-change came in through a pull request with the label `mapgen-pr` that also remade the map's picture or map.svg, but for a remark that no run has
+change came in through a pull request with the label `mapgen-pr` that also remade the map's picture, but for a remark that no run has
 answered. For the coordinator:
 
     mapgen q [--count N]                  the open tickets, lowest number first: map, age, who has claimed it
@@ -69,6 +69,7 @@ CHANGES = re.compile(r'<!-- mapgen-changes (\[.*?\]) -->')
 ASKED = re.compile(r'<!-- mapgen-asked (\{.*?\}) -->')
 RELEASE = re.compile(r'<!-- mapgen-release claim=(\d+) -->')
 MERGE = re.compile(r'Merge pull request #(\d+) ')
+COMPOSED_BY = re.compile(r'mapgen/compose-\d+')   # the branch of a pull request of `q compose` (composenext.py)
 MASTER = 'master'
 MEMBERS = {'OWNER', 'MEMBER', 'COLLABORATOR'}       # what GitHub calls the author of an issue or comment (`author_association`)
 WORKFLOW = 'github-actions[bot]'            # it calls the workflow's own account NONE. No person's name can have brackets
@@ -271,6 +272,10 @@ def plan(repo, gh, before, after, labelled=()):
         at[key] = c, bool(pr) and (key in labelled or any(x['name'] == PR for x in pr['labels']))
         reasons, remade = groups.setdefault(key, ({}, set()))
         remade |= pictures
+        # `q compose` may change what no picture shows (the addon's shapes). Anywhere else a new map.svg alone may be a hand's work.
+        # GitHub keeps the branch's name in a merged pull request, also once the branch is deleted
+        if pr and COMPOSED_BY.fullmatch((pr.get('head') or {}).get('ref') or ''):
+            remade |= RD.remade(repo, parent, c, 'map.svg')
         for m, why in found.items():
             reasons.setdefault(m, set()).update(why)
     out, left = {}, []
