@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "01c5618fc56e59f50a95216f1c0ea4c6d86b8004",
+    "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,31 +61,13 @@
   },
   {
    "id": "platform",
-   "text": "The stepped platform in the west hall is drawn as a small landmark, from the texture and height maps: its low base and its top, 1.5 yalms up. The game map does not draw it.",
+   "text": "Only the raised middle of the stepped platform in the west hall is marked, with a thin unfilled line. People walk over all of it, so the floor shows through. The game map does not draw it.",
    "applies_to": {
     "box": [
-     719,
-     971,
-     753,
-     1005
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hall-low-steps",
-   "text": "Three single faint lines, 14 to 24 px apart on the middle line: each is one low step of about 0.6 yalm with broad floor between, as measured in the height map. They are not a flight, so they are not 4 to 6 px apart. The game map does not draw them.",
-   "applies_to": {
-    "box": [
-     847,
-     918,
-     925,
-     1058
+     727,
+     979,
+     745,
+     997
     ]
    },
    "for": [
@@ -130,6 +130,23 @@
    },
    "outputs": {
     "decor.svg": "2ba830482df19aacf8277b5fa5f206bd951ce4d9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "01c5618fc56e59f50a95216f1c0ea4c6d86b8004",
+    "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   },
+   "outputs": {
+    "decor.svg": "dcc98a68693156bcb796d58b4d9d4effeca6841f",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
