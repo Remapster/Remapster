@@ -36,7 +36,7 @@ q=lambda *p:'M'+' L'.join(f'{x+u},{b+v}' for u,v in p)
 add('judenah',f'<path id="tower.judenah" class="rm-f-paper rm-s-building" data-layer="landmarks" d="{q((-11,-13),(-5,-13),(-3,-29),(-3,-32),(0,-39),(3,-32),(3,-29),(5,-13),(11,-13),(10,-4),(5,0),(-5,0),(-10,-4))} Z"/>')
 add('judenah',f'<path id="tower.judenah.lines" class="rm-s-decoration" data-layer="landmarks" d="{q((-7,-29),(7,-29))} {q((-11,-13),(0,-8),(11,-13))} {q((0,-8),(0,0))}"/>')
 import json,os
-for k,p in {'z1fg':[(742,1282),(764,1262.5),(797,1262.5)],'z1fe':[(706,1283),(706,1197)],'z1fi':[(672,1299),(611,1294.5)],'z1f6':[(742,1350),(798,1423.5)]}.items():
+for k,p in {'z1fg':[(797,1276),(797,1262.5)],'z1fe':[(706,1276),(706,1197)],'z1fi':[(656,1295),(611,1294.5)],'z1f6':[(798,1322),(798,1423.5)]}.items():
     q=p[-1]
     add('central-woods',f'<path id="leader.{k}" class="rm-s-leader" data-layer="decorations" d="M{" L".join(f"{u},{v}" for u,v in p)}"/>')
     add('central-woods',f'<circle id="leader.{k}.dot" class="rm-f-label" data-layer="decorations" cx="{q[0]}" cy="{q[1]}" r="3"/>')

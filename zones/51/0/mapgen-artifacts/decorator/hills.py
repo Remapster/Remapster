@@ -1,10 +1,12 @@
+import sys;sys.path.insert(0,'scratch')
 import json,re,subprocess,random
 from shapely.geometry import box,LineString,Point,Polygon
 from shapely.ops import unary_union
 from free import LN,T
 random.seed(5)
-tx=subprocess.run(['./mgpy','svgq.py','labels'],capture_output=True,text=True).stdout
+tx=subprocess.run(['./mgpy','svgq.py','labels','--full'],capture_output=True,text=True).stdout
 B=[box(*map(float,m)).buffer(8) for m in re.findall(r'box ([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+)',tx)]
+B+=[LineString([tuple(map(float,q.split(','))) for q in m.split()]).buffer(6) for m in re.findall(r'^ +leader ([\d., ]+)$',tx,re.M)]
 D=json.load(open('out/labels.json'))['labels']
 import math
 for l in D:
@@ -23,10 +25,15 @@ sea=[poly('water.sicklemoon'),poly('water.niuhe')]
 isl=Polygon([tuple(map(float,q.split(','))) for q in re.findall(r'[\d.]+,[\d.]+',re.search(r'id="wall-8"[^>]* d="([^"]*)"',open('drawing.svg').read()).group(1))]).buffer(0)
 sea[1]=sea[1].difference(isl)
 B+=[box(x-19,y-34,x+19,y+18) for x,y in((784,591),(432,1010),(1616,944),(1198,910),(1262,1010),(978,1394),(882,1425))]
-B+=[box(690,1190,730,1245).union(LineString([(673,1299),(611,1294)]).buffer(8)).union(LineString([(740,1347),(798,1423)]).buffer(8)).union(LineString([(740,1284),(764,1262),(797,1262)]).buffer(8))]
+B+=[box(690,1185,730,1210)]+[LineString([tuple(map(float,q.split(','))) for q in re.findall(r'[\d.]+,[\d.]+',m)]).buffer(8) for m in re.findall(r'id="leader[^>]* d="([^"]*)"',dec)]
+for m in re.finditer(r'<path id="floor[^>]* d="([^"]*)"',open('drawing.svg').read()):
+    g=Polygon()
+    for s in m.group(1).split('M')[1:]:
+        g=g.symmetric_difference(Polygon([tuple(map(float,q.split(','))) for q in re.findall(r'[\d.]+,[\d.]+',s)]).buffer(0))
+    B.append(g.buffer(3))
 B+=[box(1386,1172,1430,1220),box(1360,1192,1408,1206)]
-MT=[(975,960,0,.95),(1040,963,1,1.0)]
-B+=[box(x-55,y-65,x+55,y) for x,y,_,_ in MT]
+MT=[(975,1040,0,1.0),(1105,1038,1,.93),(1042,1046,1,1.07)]
+B+=[box(x-50,y-65,x+50,y) for x,y,_,_ in MT]
 OLD=json.load(open('scratch/hills_r0.json'))
 C=' '.join(f'{x},{y}' for x,y in OLD)
 gr='giwahb-watchtower,northern-way,bhaflau-way,al-zahbi-road,eastern-watchtower,northeast-woods,judenah,zfech-rise,ghuluf-watchtower,western-woods,central-woods,eastern-woods,southern-woods,mamook-woods,southwest-ridge,southeast-hollow,hazklah-islet'.split(',')
@@ -49,9 +56,9 @@ for c in C.split():
         for dy in range(-32,33,2):
             d=dx*dx+dy*dy
             if d>1050 or(best and d>=best[0]):continue
-            x,y=x0+dx,y0+dy; b=box(x-16,y-30,x+16,y+1)
-            if any(LN[i].intersects(b.buffer(2)) for i in T.query(b.buffer(2))) or any(b.intersects(q) for q in B) or any(b.intersects(s) for s in sea): continue
-            if any(math.hypot(x-p,y-q)<29 for p,q in done):continue
+            x,y=x0+dx,y0+dy; b=box(x-18,y-32,x+18,y+2)
+            if any(LN[i].intersects(b.buffer(3)) for i in T.query(b.buffer(3))) or any(b.intersects(q) for q in B) or any(b.intersects(s) for s in sea): continue
+            if any(math.hypot(x-p,y-q)<26 for p,q in done):continue
             best=(d,x,y)
     if not best: lost.append(c);continue
     _,x,y=best;done.append((x,y))
