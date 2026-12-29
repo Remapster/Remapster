@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/13",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -107,6 +107,42 @@
      "text": "floor-3 is gone and a straight wall closes the corridor at x 1297, meeting both side walls without a gap or an overshoot"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-7",
+   "box": [
+    1197,
+    887,
+    1299,
+    905
+   ],
+   "ids": [
+    "wall-tbf6e9",
+    "wall-t24bc3"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The east corridor of the north hall is closed at its door",
+   "text": "The corridor to the middle of the zone ends at a wall here. In mg view a door stands at its end (passages.json has the way on at 1296, 896), the same door as at the end of the same corridors on 275/5 (1072, 1180), 275/9 (832, 876) and 275/14 (892, 1000), and those three maps are open there and fade out. A door is an opening (R-07, E-01). Right: the wall open at the end, as wide as the door, and a short way past it in context, as on 275/14. The game map draws the same closed end on all of these maps, so it does not tell them apart.",
+   "status": "open"
   }
  ]
 }
