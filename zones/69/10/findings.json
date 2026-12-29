@@ -33,6 +33,25 @@
     "H-10": "passage to 69/6 is open and fades out"
    },
    "summary": "The tunnels, junctions, dead ends and five passages match the data and can be followed at a glance; both one-way drops and the nine stepped bends are really there. One fault: the frozen waterfall in F-7 is drawn without its north-east half, so open floor shows where ice stands against the wall."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:45Z",
+   "reviewed": {
+    "decor.svg": "5273e8d338906e78160103993c6dd480cce16ca2",
+    "drawing.svg": "267b73ffa1615f0f4dc0ac147c712d0439a4ea78",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a85342aa9f187c76692a87e0fa4ed6372c978bd8"
+   },
+   "coverage": {
+    "F-7": "frozen-waterfall covers the whole foot of the ice and meets the cave wall; no strip of floor between them, wall-teafcc shows whole",
+    "G-7": "unchanged, tunnel and crossing clean",
+    "F-8": "unchanged, cavern's south part and the way south clean",
+    "G-8": "unchanged, stairs-w and the head of drop-south clean",
+    "E-8": "unchanged, passage to 69/9 open and fading; door _1xr's 'wall through' is only the side walls"
+   },
+   "summary": "The map is clean: tunnels, junctions, dead ends, the five passages and both one-way drops match the data. The frozen waterfall now has its whole foot and stands against the cave wall, as in the game."
   }
  ],
  "findings": [
@@ -51,7 +70,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "frozen-waterfall is drawn without its north-east half",
@@ -73,6 +92,13 @@
      "changed": [
       "frozen-waterfall"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the outline follows the whole foot in the texture, x 785 to 813 and y 883 to 909, and shares the line of wall-teafcc on its north-east side; the fill on that wall which decor-check reports is meant, and the wall is not hidden"
     }
    ]
   }

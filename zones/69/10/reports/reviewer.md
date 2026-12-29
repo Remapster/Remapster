@@ -1,6 +1,6 @@
-# Review r0 of map 69/10, Leujaoam Sanctum
+# Review r1 of map 69/10, Leujaoam Sanctum
 
-One finding, medium, for the decorator: frozen-waterfall (F-7) lacks its north-east half.
+No open findings. F001 is fixed: frozen-waterfall (F-7) now covers the whole foot of the ice and meets the cave wall. decor-check still reports its fill on wall-teafcc; that is meant, as the ice stands against the wall there.
 
 Looked at and left as they are:
 
