@@ -33,21 +33,21 @@
   {
    "anchor": {
     "map": [
-     1361.04,
-     767.36
+     1328,
+     704
     ]
    },
    "arrow": {
-    "angle": 270.0,
-    "gap": 96,
+    "angle": 270,
+    "gap": 40,
     "length": 84
    },
    "id": "exit.zone_line:z1fm",
    "label": {
     "align": "left",
     "offset": [
-     43,
-     -127
+     38,
+     -78
     ],
     "text": "Bhaflau Thickets",
     "valign": "middle",
@@ -123,16 +123,16 @@
   {
    "anchor": {
     "map": [
-     640,
-     1551
+     680,
+     1550
     ]
    },
    "id": "exit.zone_line:z1fq",
    "label": {
     "align": "center",
     "offset": [
-     -150,
-     111
+     -174,
+     104
     ],
     "text": "Mamook",
     "valign": "middle",
@@ -145,7 +145,16 @@
    "style": "label.exit",
    "type": "exit",
    "leader": {
-    "points": [],
+    "points": [
+     [
+      -32,
+      36
+     ],
+     [
+      -120,
+      36
+     ]
+    ],
     "shape": "straight",
     "start": "dot",
     "attach": "top"
@@ -193,7 +202,7 @@
     "align": "center",
     "offset": [
      -30,
-     -133
+     -142
     ],
     "text": "Aydeewa Subterrane",
     "valign": "middle",
@@ -215,18 +224,18 @@
   {
    "anchor": {
     "map": [
-     872,
-     832
+     848,
+     866
     ]
    },
    "id": "exit.zone_line:z1fa",
    "label": {
     "align": "center",
     "offset": [
-     149,
-     -299
+     14,
+     55
     ],
-    "text": "Aydeewa Subterrane",
+    "text": "Aydeewa\nSubterrane",
     "valign": "middle",
     "wrap": 500
    },
@@ -234,13 +243,12 @@
     "zone": 68
    },
    "note": "exits.json: the exit label compose generates (rid:z1fa>z1wb); moved out with a leader: walls stand on all sides of the tunnel, so the name fits nowhere at its end",
-   "style": "label.exit",
-   "type": "exit",
+   "type": "door",
    "leader": {
     "points": [],
     "shape": "straight",
     "start": "dot",
-    "attach": "bottom"
+    "attach": "top"
    }
   },
   {
@@ -276,16 +284,16 @@
   {
    "anchor": {
     "map": [
-     1376,
-     1199
+     1421,
+     1187
     ]
    },
    "id": "exit.zone_line:z1f0",
    "label": {
     "align": "center",
     "offset": [
-     0,
-     199
+     279,
+     -41
     ],
     "text": "Aydeewa Subterrane",
     "valign": "middle",
@@ -301,7 +309,7 @@
     "points": [],
     "shape": "straight",
     "start": "dot",
-    "attach": "top"
+    "attach": "left"
    }
   },
   {
@@ -315,8 +323,8 @@
    "label": {
     "align": "center",
     "offset": [
-     145,
-     255
+     183,
+     198
     ],
     "text": "Aydeewa Subterrane",
     "valign": "middle",
@@ -338,27 +346,32 @@
   {
    "anchor": {
     "map": [
-     880,
-     1323
+     926,
+     1327.5
     ]
    },
    "id": "exit.zone_line:z1f4",
    "label": {
     "align": "center",
     "offset": [
-     -133,
-     6
+     -192,
+     -14.0
     ],
-    "text": "Aydeewa Subterrane",
+    "text": "Aydeewa\nSubterrane",
     "valign": "middle",
     "wrap": 320
    },
    "link": {
     "zone": 68
    },
-   "note": "exits.json: the exit label compose generates (rid:z1f4>z1w5, z1f6>z1w7, z1fe>z1wf, z1fg>z1wh, z1fi>z1wj)",
-   "style": "label.exit",
-   "type": "exit"
+   "note": "exits.json: the exit label compose generates (rid:z1f4>z1w5, z1f6>z1w7, z1fe>z1wf, z1fg>z1wh, z1fi>z1wj); moved out with a leader: small type and wrapped, as nothing larger fits between the ledges; the leaders to the other four tunnels are leader.* in decor.svg",
+   "type": "door",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
+   }
   },
   {
    "anchor": {
@@ -406,14 +419,14 @@
    "anchor": {
     "map": [
      784,
-     591
+     580
     ]
    },
    "label": {
     "text": "Giwahb\nWatchtower",
     "offset": [
      -364,
-     27
+     38
     ],
     "align": "center",
     "valign": "middle"
@@ -432,14 +445,14 @@
    "anchor": {
     "map": [
      432,
-     1010
+     999
     ]
    },
    "label": {
     "text": "Ghuluf\nWatchtower",
     "offset": [
-     38,
-     -237
+     -192,
+     -226
     ],
     "align": "center",
     "valign": "middle"
@@ -458,19 +471,19 @@
    "anchor": {
     "map": [
      1402,
-     1198
+     1210
     ]
    },
    "label": {
     "text": "Judenah\nSignal Tower",
     "offset": [
      290,
-     -30
+     72
     ],
     "align": "center",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (1760, 1345); moved up, as Niuhe Bay has its given place there",
+   "note": "gamemap: printed at (1760, 1345); moved up a little, as Niuhe Bay has its given place there",
    "leader": {
     "points": [],
     "shape": "straight",
@@ -510,8 +523,8 @@
    "label": {
     "text": "Hazklah Islet",
     "offset": [
-     142,
-     -72
+     60,
+     -142
     ],
     "align": "center",
     "valign": "middle"

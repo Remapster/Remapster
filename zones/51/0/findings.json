@@ -164,6 +164,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow stands at x 1328, in line with the road, and points north. It starts at y 664, just beyond the end of the drawn floor, clear of the tip of wall-226. The name moved with it and stays on its right.",
+     "changed": [
+      "exit.zone_line:z1fm"
+     ]
     }
    ]
   },
@@ -194,6 +204,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The name moved west, so the leader comes at a slant from the left and no longer touches wall-14. It crosses the coast and wall-264.",
+     "changed": [
+      "tower.ghuluf-name"
+     ]
     }
    ]
   },
@@ -265,6 +285,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The leader ends inside the dashed way at (1421, 1187) and comes from the sea in the east. The name now stands there, with Judenah Signal Tower's name below it, so the two leaders do not cross. It crosses the way's own dashed side and the coast.",
+     "changed": [
+      "exit.zone_line:z1f0",
+      "tower.judenah-name"
+     ]
     }
    ]
   },
@@ -295,6 +326,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The name is wrapped and in the type of a door, 26 px, the largest that fits: in the next larger type no spot clear of the ledges and the grid was found. It stands on the bare ground between the ledges and above the grid line y 1344. Each of the five tunnels has a leader with a dot in its dashed mouth. The one to (720, 1184) crosses the ledge wall-86, the others cross none. A label can have one leader only, so the other four are shapes in decor.svg. The entry is now of type door, as an exit has only one size; id and link are kept.",
+     "changed": [
+      "exit.zone_line:z1f4",
+      "leader.z1fg",
+      "leader.z1fg.dot",
+      "leader.z1fe",
+      "leader.z1fe.dot",
+      "leader.z1fi",
+      "leader.z1fi.dot",
+      "leader.z1f6",
+      "leader.z1f6.dot"
+     ]
     }
    ]
   },
@@ -436,6 +485,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each pond now has the outline of its hole in floor-1, so its edge lies on the border.",
+     "changed": [
+      "pond.north",
+      "pond.east",
+      "pond.south",
+      "pond.southwest"
+     ]
     }
    ]
   },
@@ -466,6 +528,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The leader ends inside the dashed way at (680, 1550), crosses its dashed side and wall-40 once, and runs flat over the free ground to the name.",
+     "changed": [
+      "exit.zone_line:z1fq"
+     ]
     }
    ]
   },
@@ -496,6 +568,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The name stands on the bare high ground of Zfech Rise south of the tunnel, wrapped and in the type of a door, so that it leaves room for the mountains. Its short leader ends in the dashed way at (848, 866) and crosses wall-100 only. The mountains moved east for it, by about 50 px and 10 px. The type is now door; id and link are kept.",
+     "changed": [
+      "exit.zone_line:z1fa"
+     ]
     }
    ]
   },
@@ -534,6 +616,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three watchtowers stand upright, seen from the front: a round top, a wide foot and an arch, with paper inside. The body is the same on all three. The pole with the crosspiece is on the two western ones only, as on the game map. They cover the cartographer's octagons, which is in the handoff.",
+     "changed": [
+      "tower.giwahb",
+      "tower.giwahb.lines",
+      "tower.ghuluf",
+      "tower.ghuluf.lines",
+      "tower.eastern",
+      "tower.eastern.lines",
+      "tower.giwahb.pole",
+      "tower.ghuluf.pole"
+     ]
     }
    ]
   },
