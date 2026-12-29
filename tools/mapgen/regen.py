@@ -222,7 +222,7 @@ def main(argv, gh=None, repo='.'):
                                 'The maps named, and those that --all, --type and --event choose, together. No run starts.')
     p.add_argument('maps', nargs='*', metavar='map or zone', help='9/3, or 9 for all maps of the zone; also maps that were never drawn')
     p.add_argument('--kind', choices=Q.KINDS, help='the work the maps need. compose-only: no role works and `q next` leaves the '
-                   'ticket out. review-loop: compose, then the review; a role works only when a finding sends the map back. full: all roles. '
+                   'ticket out. review-loop: compose, then the review; a role works only when a finding sends the map back. full-regeneration: all roles. '
                    'Without it: full-regeneration with --why or --fresh or for a new map, else as any run of a finished map (the roles whose inputs changed)')
     p.add_argument('--why', metavar='TEXT', help='the reason, for the ticket and for the roles of the run')
     p.add_argument('--fresh', action='store_true', help='draw them from nothing (`mapgen fresh`: the feedback and the places of the labels stay); else the run goes on from the drawing')
