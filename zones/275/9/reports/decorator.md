@@ -1,17 +1,20 @@
-# Decorator's report, map 275/9, round r0
+# Decorator's report, map 275/9, round r1
 
-There were no remarks and no findings.
+There were two findings and no remarks.
 
-**Drawn: nothing. Labels: none.** The game map shows only walls and floor on this map. It has no landmark, water or name, and the map has no exit to another zone.
+## Changed
 
-## Looked at
+- **F001, fixed.** The low steps south of the ramp in the long hall are drawn as two thin stair lines, from side wall to side wall. In r0 this band was missed.
+- **F004, fixed.** Each ledge beside the ramp has a small one-way arrow, from the raised side down to the ramp.
+- The cartographer widened the corridors and narrowed the doorways. Nothing of the decor touched them. The handoff about the corner post at (907, 791) is gone, as the floor now reaches it.
 
-- The whole game map, and the preview beside it: every hall, chamber and corridor is there.
-- Stairs: the height map climbs in most corridors and in the long hall. The texture map shows no treads, and 3D views in the long hall and two corridors show smooth ramps. They stay plain floor. The other corridors were judged from the texture and height maps only.
-- The pale patterns on the floors of both halls are flat inlays. The game map leaves them out, and so does this map.
+## As before
+
+- No labels, landmarks or water: the game map shows none, and the map has no exit to another zone.
+- The corridors and the ramp are smooth slopes and stay plain floor.
 - Two pedestals in the square hall, about 4 px across, are left out as too small to help.
 
 ## Unsure
 
-- Whether people can step off the side strips onto the ramp in the long hall. No one-way arrow is drawn there.
-- `svgq.py reach` reports one way without floor, at (907, 791). It is the top of a corner post; it is marked as meant in the handoff.
+- Whether people can step off the two ledges. The arrows follow F004; the data here shows only the drop.
+- The arrows stand steeply and their tails lie over the ends of the low steps, as the side strips are only 15 px wide. Their heads end about 7 px apart in the middle of the hall.

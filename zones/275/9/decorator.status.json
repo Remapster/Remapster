@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e8534b324936c9ad303a5838810bdbf6da5d8a0f",
+    "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+    "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+    "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+    "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+    "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-decor-no-labels",
-   "text": "decor.svg and labels.json are empty on purpose. The game map draws only walls and floor here: no landmark, no water and no name. The brief lists no exit to another zone, so there is no exit label either, and passages get no name (E-04).",
+   "id": "no-landmarks-no-labels",
+   "text": "labels.json is empty on purpose, and decor.svg holds only the low steps and two one-way arrows of the long hall. The game map draws only walls and floor here: no landmark, no water and no name. The brief lists no exit to another zone, so there is no exit label either, and passages get no name (E-04).",
    "for": [
     "reviewer"
    ],
@@ -35,7 +53,7 @@
   },
   {
    "id": "climbs-are-ramps",
-   "text": "The corridors and the middle of the long hall climb by up to 10 yalm, but no stairs are drawn. The texture map shows the same floor tiles running on over the slopes with no lines of treads, and 3D views of the long hall, the corridor to the west passage and the corridor to the east passage show smooth ramps (F-08).",
+   "text": "The corridors and the ramp in the middle of the long hall climb by up to 10 yalm and stay plain floor: the texture map shows the floor tiles running on over the slopes with no lines of treads (F-08). The low steps south of the ramp are the only stairs on this map.",
    "for": [
     "reviewer"
    ],
@@ -44,14 +62,32 @@
    "at": "2026-12-28"
   },
   {
-   "id": "side-strip-drops",
-   "text": "No one-way arrow stands at the two drops beside the ramp in the long hall. The strips are open to the top of the ramp, so the drop is no way of its own, and the data here does not say whether people can step off it. Each strip is only about 15 px wide, too narrow for the arrow. If an editor knows that people drop there and wants it shown, it can be added.",
+   "id": "low-steps-long-hall",
+   "text": "The low steps have two lines, not three: the band is about 6 px deep where it slants, and lines stand at least 4 px apart. They run on to the middle of the hall, where the band still rises about 0.9 yalm. The small zigzag north of that point and the second band to the south rise about 0.5 yalm and are left out.",
    "applies_to": {
     "box": [
-     886,
-     1084,
-     970,
-     1130
+     890,
+     1123,
+     966,
+     1165
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "side-strip-arrows",
+   "text": "The two one-way arrows in the long hall are the small size and stand steeply, pointing down the ramp. Each strip is only 15 px wide, so the tail of an arrow square to the edge would run through the side wall. For the same reason the tails lie over the ends of the low steps. The east arrow is the west one mirrored.",
+   "applies_to": {
+    "box": [
+     890,
+     1076,
+     966,
+     1136
     ]
    },
    "for": [
@@ -78,25 +114,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
-  },
-  {
-   "id": "wall-top-at-west-passage",
-   "text": "svgq.py reach finds no drawn floor at the way to 275/0 at (907, 791). That is the top of a corner post, 1.6 yalm wide and 7.5 yalm over the corridor floor. The real way, at (908, 800), is drawn and open.",
-   "applies_to": {
-    "box": [
-     903,
-     787,
-     911,
-     793
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -114,6 +131,23 @@
    },
    "outputs": {
     "decor.svg": "2bff2575d74fc195cd363119f2aea3a096ceb105",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e8534b324936c9ad303a5838810bdbf6da5d8a0f",
+    "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+    "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+    "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+    "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+    "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+   },
+   "outputs": {
+    "decor.svg": "a8ae47bb0181c128a23da2a8c0fe3e68b053ce43",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

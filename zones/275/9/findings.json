@@ -63,6 +63,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "You are right: a 3D view shows treads there, and the floor rises from 168.0 to 169.4 yalm. Two thin stair lines now follow the band from side wall to side wall. They run on to the middle at x 928, where the band still rises about 0.9 yalm. There are two lines, not three, because the slanting band is only about 6 px deep. The small zigzag in the middle and the second band stay out, at about 0.5 yalm each.",
+     "changed": [
+      "stair-long-hall-1",
+      "stair-long-hall-2"
+     ]
     }
    ]
   },
@@ -203,6 +214,17 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each ledge now has one small one-way arrow across it, from the raised side to the ramp. They stand steeply and point down the ramp, because the strips are only 15 px wide and the tail of an arrow square to the edge would run through the side wall. That people can drop there is taken from the finding: the data in this folder shows the drop (3.6 yalm at y 1112), not whether people can step off it.",
+     "changed": [
+      "drop-long-hall-west",
+      "drop-long-hall-east"
      ]
     }
    ],
