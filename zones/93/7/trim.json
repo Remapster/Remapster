@@ -1,0 +1,158 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "bridge",
+   "why": "the hall with the bridge and the decks over its floor, and all tunnels",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      233,
+      245.5,
+      263,
+      251.5
+     ],
+     "h": [
+      -0.6,
+      11
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      244.5,
+      258,
+      251.5,
+      264.2
+     ],
+     "h": [
+      13,
+      18.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the hall and the tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207,
+      255,
+      318,
+      298
+     ],
+     "h": [
+      28.3,
+      30.4
+     ],
+     "why": "the outer top of the tunnel roofs, 4 to 6 yalm over the tunnel floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214,
+      246,
+      225,
+      254
+     ],
+     "h": [
+      20.4,
+      22.2
+     ],
+     "why": "the outer top of the west tunnel's roof, 5 yalm over its floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      233,
+      259.5,
+      235.3
+     ],
+     "h": [
+      4,
+      11.6
+     ],
+     "why": "the beams and tops of the three gates in the north wall"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "yagura1"
+     ],
+     "why": "the tops of two small watchtowers on legs, with no way up"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yagura1"
+     ],
+     "why": "the two watchtowers: people walk on the floor between their legs, and the game map does not draw them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "kn_dr_rock_h"
+     ],
+     "why": "the rockfalls that are the doors _2ly, _2lz and _kl0: a door is an opening"
+    }
+   ]
+  },
+  {
+   "name": "under",
+   "why": "the floor of the hall under the bridge, and the walkway under the middle deck with the two side decks it joins",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      232,
+      233,
+      264,
+      258.5
+     ],
+     "h": [
+      -0.6,
+      11
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      232,
+      255,
+      264,
+      264.2
+     ],
+     "h": [
+      -0.6,
+      18.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceiling, the bridge and the middle deck, all more than 3 yalm over this floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yagura1"
+     ],
+     "why": "the watchtower on the west deck, as in the bridge trim"
+    }
+   ]
+  }
+ ]
+}

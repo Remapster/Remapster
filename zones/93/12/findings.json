@@ -1,0 +1,106 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/12",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:47Z",
+   "reviewed": {
+    "decor.svg": "2a7f7c7376fc2f13506a5b2eb42cbf6fdbe3ccef",
+    "drawing.svg": "55936691ae1c9e2c8d623b0a66fd38683a418ed0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "554c6a5e33daa83a33899c5650dfa4399c9df188"
+   },
+   "coverage": {
+    "F-6": "only the way past the passage to 93/8: open, about 32 px long, its walls fade out; clean",
+    "G-6": "north chamber closed all round, its neck open to the south; outline fits the texture and the game map",
+    "F-7": "tunnel from the passage at (800,832) east to the chamber, open at the door, as wide as in the texture; clean",
+    "G-7": "chamber with its three ways open, the tunnel goes on south-east without a break; fits the texture and the game map",
+    "F-8": "tunnel to the passage at (792,1080): open, runs on about 32 px and fades; walls join, bends as in the texture",
+    "G-8": "west side of the hall, the north-west tunnel's mouth and the junction are open and join cleanly; the dark patch at the junction is ground, the game map has no water there",
+    "F-9": "tunnel to the passage at (792,1120): open, a little narrower at the gate as in the data, fades out; clean",
+    "G-9": "door _klj at (864,1088) is a plain opening as wide as the tunnel; the bend fits the texture",
+    "H-7": "north tunnel with its two dead ends, both closed; shape fits the texture and the game map; it climbs to about 2.5 yalms as a slope, so no stairs and no other tone",
+    "H-8": "hall: rim whole along the south side, three tunnel mouths open. wall-2 is a rock pillar from floor to ceiling. ledge-tfc332 is a real step of 1.1 to 1.4 yalms; its free west end (lint) is right, the ground there climbs without a step. The three drops listed are the south shed, a step of 1.9 yalms length and a boulder: rightly without a line",
+    "I-8": "east tunnel to the passage at (1152,1056), door _klk open as wide as the tunnel, runs on about 32 px and fades; clean"
+   },
+   "summary": "The map shows the hall, its tunnels and chambers as the game map does, with the true shapes of the data. All four passages and both doors are open, every wall joins, and nothing the game map draws is missing. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:48Z",
+   "reviewed": {
+    "decor.svg": "2a7f7c7376fc2f13506a5b2eb42cbf6fdbe3ccef",
+    "drawing.svg": "9690e2861f8213299fbaf0ca287337458e408960",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "83fca868db31f533c35cb0b7ac3fb703ebe91a83"
+   },
+   "coverage": {
+    "G-7": "unchanged: chamber and tunnel, all ways open, walls whole",
+    "H-7": "unchanged: north tunnel with its two dead ends; clean",
+    "G-8": "unchanged: west side of the hall and the junction, all ways open; clean",
+    "H-8": "ledge-tfc332 now follows the edge of the terrace from (983,1062) to (1010,1063) and joins the wall at both ends. The terrace it cuts off is meant (bay-ledge): I agree, the rock face is steep all along. The three drops listed are the south shed, a step 1.9 yalms long and a boulder: rightly without a line",
+    "I-8": "unchanged: east tunnel and the passage to 93/13, open; clean",
+    "G-9": "unchanged: door _klj open, the bend is clean"
+   },
+   "summary": "The hall, tunnels and chambers are as the game map has them, with the true shapes of the data, and all passages and doors are open. The one change since the last review, the ledge of the south terrace, now runs from wall to wall as the rock does. No new findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right: the height map and a 3D view show the drop at the west end too, from about 3 to 0.3 yalms. My note that the ground climbs there without a step was wrong, and the handoff is corrected. ledge-tfc332 now runs on to the wall in the west, at (983,1062).",
+     "changed": [
+      "ledge-tfc332"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-tfc332 now meets the wall in the west at (983,1062), without a gap or an end poking out. The heights bear it out: at the west end the ground rises from 0.3 to about 2.7 yalms within some 2 yalms, a rock face and no way up. The reviewer's words in r0, that the ground climbs there without a step, were wrong."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    992,
+    1050,
+    1016,
+    1068
+   ],
+   "ids": [
+    "ledge-tfc332"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The ledge of the terrace stops short of the wall",
+   "text": "The halls of this zone are built from the same pieces: at the middle of a side, a rock terrace lies in the bulge of the wall, and its edge falls about 2.5 yalms to the ground in front, all along and at both ends (height map). 93/14 and 93/18 draw it as one ledge from wall to wall. Here ledge-tfc332 meets the wall at its east end and ends in the open in the west, where the ground falls from about 3 to 0.5 yalms as well. Right: it runs on to the wall in the west, about 984-990, 1062, as on 93/18 (Z-01).",
+   "status": "fixed"
+  }
+ ]
+}

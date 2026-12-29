@@ -1,0 +1,126 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b194af30cc177a82529cb8a8ae63bf8455333ef6",
+    "edges.geojson": "17be69f20e1b36c8b2118d5297d23fcd47f33ecf",
+    "features.geojson": "cd201f87780d4ad85741ab6cc8e587aa880b7059",
+    "frame.json": "15cbc3a2e8b33c5d67906a78762144ce341a66f7",
+    "trim.json": "af0dc2218a83433b21d0dcdc0476b266c55f5a5b",
+    "walkable.geojson": "ba985ea803dc0d3dda194ff0949b66df33ea14aa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4aa3c081c2742f8d68d11661d1dc34c8ebba899a",
+    "edges.geojson": "17be69f20e1b36c8b2118d5297d23fcd47f33ecf",
+    "features.geojson": "cd201f87780d4ad85741ab6cc8e587aa880b7059",
+    "frame.json": "15cbc3a2e8b33c5d67906a78762144ce341a66f7",
+    "trim.json": "af0dc2218a83433b21d0dcdc0476b266c55f5a5b",
+    "walkable.geojson": "ba985ea803dc0d3dda194ff0949b66df33ea14aa"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "02da317853553e4b291921177fccc606a1388453",
+    "edges.geojson": "17be69f20e1b36c8b2118d5297d23fcd47f33ecf",
+    "features.geojson": "cd201f87780d4ad85741ab6cc8e587aa880b7059",
+    "frame.json": "15cbc3a2e8b33c5d67906a78762144ce341a66f7",
+    "trim.json": "af0dc2218a83433b21d0dcdc0476b266c55f5a5b",
+    "walkable.geojson": "ba985ea803dc0d3dda194ff0949b66df33ea14aa"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-no-labels",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map draws only the outline of the floor and prints no name but the title. The data has no water, no rooms and no exits to other zones, and passages to other maps of the zone get no name (E-04). T-06: an arena shows the little scenery the game map draws, and nothing is invented round it.",
+   "applies_to": {
+    "box": [
+     822,
+     980,
+     1192,
+     1188
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hoists-and-rubble-left-out",
+   "text": "The two hoist decks with their ramps, at about (1022, 1026) and (1092, 1091), and the rubble heap at about (1038, 1096) are real and large, but the game map draws none of them, so they are left out. The heap blocks a little floor that the map shows as plain floor. If they are wanted as landmarks, they can be added as plain outlines on the landmarks layer.",
+   "applies_to": {
+    "box": [
+     1012,
+     1010,
+     1108,
+     1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terraces-no-arrow",
+   "text": "ledge-1 and ledge-2 now close off the two upper terraces, and reach calls each a place people can only drop out of. I put no red one-way arrow (E-09) there: as drawn, no way leads up, so nobody comes to the drop, and in the data the ends of the edges count as walkable both ways (the cartographer's reply to F003). My data does not show whether the zone's other maps have an arrow at these terraces; if they do, this map should have the same (Z-01).",
+   "applies_to": {
+    "box": [
+     1030,
+     982,
+     1131,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b194af30cc177a82529cb8a8ae63bf8455333ef6",
+    "edges.geojson": "17be69f20e1b36c8b2118d5297d23fcd47f33ecf",
+    "features.geojson": "cd201f87780d4ad85741ab6cc8e587aa880b7059",
+    "frame.json": "15cbc3a2e8b33c5d67906a78762144ce341a66f7",
+    "trim.json": "af0dc2218a83433b21d0dcdc0476b266c55f5a5b",
+    "walkable.geojson": "ba985ea803dc0d3dda194ff0949b66df33ea14aa"
+   },
+   "outputs": {
+    "decor.svg": "27637c5afd23d546ae85db356932ff8a8a2d9098",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

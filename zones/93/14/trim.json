@@ -1,0 +1,127 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the mine hall and its tunnels, rock ceilings cut away",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock ceilings over the hall and the tunnels, and the tops of the two lift towers"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239.5,
+      271.5,
+      250,
+      282
+     ],
+     "h": [
+      3.9,
+      8
+     ],
+     "why": "upper side of the tunnel's rock ceiling (0:93) over the timber props, south-west bend; the tunnel floor is at -0.3 to 2"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241,
+      245.5,
+      246,
+      250.5
+     ],
+     "h": [
+      3.9,
+      8
+     ],
+     "why": "upper side of the tunnel's rock ceiling (0:86) over the timber props, west tunnel; the floor is at -0.4 to 2"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      281.5,
+      261.5,
+      288.5,
+      266.5
+     ],
+     "h": [
+      3.3,
+      8
+     ],
+     "why": "upper side of the tunnel's rock ceiling (0:91) over the timber props, east tunnel; the floor is at -0.2 to 2"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.5,
+      234,
+      273,
+      236.6
+     ],
+     "h": [
+      2.5,
+      5
+     ],
+     "why": "roof of the closed wooden shed (0:1209)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      255.8,
+      259,
+      260.9,
+      261.2
+     ],
+     "h": [
+      2,
+      4
+     ],
+     "why": "roof of the open wooden shelter (0:3312)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271.5,
+      252,
+      275.5,
+      256.6
+     ],
+     "h": [
+      3.5,
+      20
+     ],
+     "why": "beams and top of the southern lift tower; its deck at 1 stays floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      269.3,
+      237.5,
+      273.3,
+      241.8
+     ],
+     "h": [
+      3.5,
+      20
+     ],
+     "why": "beams and top of the northern lift tower; its deck at 1 stays floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:409"
+     ],
+     "why": "the boulder that is the door _kli to map 93/11; it lies on the floor of the passage, and a door is an opening"
+    }
+   ]
+  }
+ ]
+}

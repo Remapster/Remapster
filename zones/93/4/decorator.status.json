@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "80f840a20a499851453f662740f4e09b7d72eeb0",
+    "edges.geojson": "31ab4dc47a21ef95705f5d040e0042fd182f1ee1",
+    "features.geojson": "6f6186356b550f15e683bcb07b338c885959f862",
+    "frame.json": "3857b1fb17fa87990f708099603dd0812092b621",
+    "trim.json": "86633b7f4834a1d219f0c512466b8f690c7ac3f1",
+    "walkable.geojson": "ae3ec58ba2e7b2f6714a24c748c22c7865e27dc5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty-on-purpose",
+   "text": "decor.svg has no shapes and labels.json has no labels, on purpose. The game map draws only the outline of the tunnels, chambers and deck and prints no name but the title; the brief lists no exit to another zone and no water (T-06, N-01, N-02).",
+   "applies_to": {
+    "box": [
+     860,
+     840,
+     1256,
+     1446
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-at-deck",
+   "text": "The tunnel floor drops from about 24 to 20 yalms towards the north end of the deck. The texture is plain gravel with no lines across the climb, so it is a ramp and gets no stairs (F-08).",
+   "applies_to": {
+    "box": [
+     920,
+     966,
+     942,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-south-of-deck",
+   "text": "The same ramp at the south end of the deck: plain gravel, no stairs (F-08).",
+   "applies_to": {
+    "box": [
+     920,
+     1112,
+     942,
+     1142
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hut-not-drawn",
+   "text": "A closed plank hut stands against the east wall here, and the drawing shows open floor in its place. The game map does not draw it, so neither do I. If a sign that people walk round it is wanted, it would be a small block filled with the paper colour.",
+   "applies_to": {
+    "box": [
+     1058,
+     1270,
+     1070,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "80f840a20a499851453f662740f4e09b7d72eeb0",
+    "edges.geojson": "31ab4dc47a21ef95705f5d040e0042fd182f1ee1",
+    "features.geojson": "6f6186356b550f15e683bcb07b338c885959f862",
+    "frame.json": "3857b1fb17fa87990f708099603dd0812092b621",
+    "trim.json": "86633b7f4834a1d219f0c512466b8f690c7ac3f1",
+    "walkable.geojson": "ae3ec58ba2e7b2f6714a24c748c22c7865e27dc5"
+   },
+   "outputs": {
+    "decor.svg": "04d32a20ed829452540bb5ab126746fc0a4b621b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

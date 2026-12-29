@@ -1,0 +1,89 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the cave hall, its side chambers and tunnels, without the rock overhead",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling of the hall and tunnels, and the tops of the winches, towers and sheds"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "yagura1"
+     ],
+     "why": "two wooden stands on posts, with no way up"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "koya_a",
+      "koya_b"
+     ],
+     "h": [
+      1.5,
+      5
+     ],
+     "why": "roofs of the two plank sheds; the ground inside them is floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "kon_lift",
+      "kon_lift2"
+     ],
+     "h": [
+      2,
+      14
+     ],
+     "why": "beams, tub and roof of the two winches; their decks, at -1 to 0, stay floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214,
+      226,
+      238,
+      240
+     ],
+     "h": [
+      3.8,
+      8
+     ],
+     "why": "timber props and ledges of the rock wall in the west tunnel, over the heads of people"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230,
+      264,
+      234,
+      272.5
+     ],
+     "h": [
+      3.8,
+      8
+     ],
+     "why": "timber props and ledges of the rock wall in the south tunnel, over the heads of people"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:416",
+      "0:418"
+     ],
+     "why": "rock doors in the mouths of the two north tunnels, passages to 93/17 and 93/15: the floor runs on under them"
+    }
+   ]
+  }
+ ]
+}

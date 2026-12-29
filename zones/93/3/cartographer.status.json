@@ -1,0 +1,170 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "698bcdac13d5d48ced0dd6c3b1cdf6a1df543a48",
+    "features.geojson": "00c5ef72ea4c83cadcfbb83f7b23f947d540f72b",
+    "frame.json": "78623d3c235c7b2cb5491e6f46874268b15b3515",
+    "trim.json": "e13734ffa4c1701bfacb3c6f5f37e356e9b813a8",
+    "walkable.geojson": "44f8d12d82ecf442c77d94eafa43ee1e79dc706a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-west",
+   "text": "Four wooden flights lead from the top platform (20 yalm) to the cavern floor, left as plain floor for the decorator. Flight 1: x 1013-1019, y 1052 (top) to 1062. Flight 2: x 1021-1026, y 1065 (top) to 1048. Flight 3: x 1028-1033, y 1040 (top) to 1056. Flight 4: x 1034-1039, y 1052 (top) to 1041 on the cavern floor. The upright lines between them are the drops from flight to flight; the open ends are where a flight meets its landing. The game map draws only some of these lines.",
+   "applies_to": {
+    "box": [
+     1010,
+     1028,
+     1047,
+     1078
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "covered-way-west",
+   "text": "The two dashed lines across the top platform are the sides of the way under it (14 yalm), which joins the north-west and the south-west deck. The game map draws only the platform. The decks are not joined to the stairs.",
+   "applies_to": {
+    "box": [
+     992,
+     1044,
+     1012,
+     1066
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "banks-east",
+   "text": "Four banks of rock and earth, 5 yalm high, stand between and beside the three gates. The game map leaves them out. Their sides are mostly steeper than 50 degrees, so they have ledges; a few short spots are gentler and people may get up there. They are higher ground, not rooms and not pits.",
+   "applies_to": {
+    "box": [
+     1064,
+     996,
+     1112,
+     1117
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-north-west",
+   "text": "Steep rock beside the north-west deck: a bank north of it and a shelf at 12 yalm east of it. No way leads there; the ledge is its edge above the cavern floor. The game map shows the northern part as open cavern floor.",
+   "applies_to": {
+    "box": [
+     992,
+     997,
+     1026,
+     1031
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "footbridge",
+   "text": "The footbridge (12.4 yalm) runs from landing to landing, and the cavern floor goes on under it. The faint line at each end is the cavern's rock face passing under the bridge; it closes nothing. The landings are on the level of the tunnels behind them.",
+   "applies_to": {
+    "box": [
+     1040,
+     994,
+     1066,
+     1118
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates-east",
+   "text": "The wall is open at the three gates, the passages to 93/12 and 93/16, where the game map draws it unbroken. The strip the game map shows further east (x 1114-1148) is a gallery at 20 yalm on map 93/4. This map has no floor there, so it is left out.",
+   "applies_to": {
+    "box": [
+     1106,
+     996,
+     1148,
+     1117
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The four tunnel ends, which the game map draws closed, are open: they are passages to 93/15 (three) and 93/4 (south-east), each behind a boulder that serves as a door. The south-east one is marked as not covered so that it looks like the other three.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "698bcdac13d5d48ced0dd6c3b1cdf6a1df543a48",
+    "features.geojson": "00c5ef72ea4c83cadcfbb83f7b23f947d540f72b",
+    "frame.json": "78623d3c235c7b2cb5491e6f46874268b15b3515",
+    "trim.json": "e13734ffa4c1701bfacb3c6f5f37e356e9b813a8",
+    "walkable.geojson": "44f8d12d82ecf442c77d94eafa43ee1e79dc706a"
+   },
+   "outputs": {
+    "drawing.svg": "d4e3d4a52b620dc8cc4e006bb07d2153907d58c3"
+   }
+  }
+ ]
+}

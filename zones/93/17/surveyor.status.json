@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (tunnels 1.000; all floor 1.000); marked not floor, in none of these shares: 140.5 m.u.² of reached floor: tunnels.ops[2] 140.5 (flat spots on rock ledges and timber frames just under the ceiling, 3 to 6 yalms over the tunnel floor; nobody walks there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b6e6761f57386e434b8ad475029388f842223879",
+    "frame.json": "b147fc9ffbd5014acf601f6e23f76c085b470a89",
+    "walkable.geojson": "32a60102a92e2aa0cf471c65b830f30061f7e9e8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-level",
+   "text": "The map is one level of mine tunnels, -0.7 to 2.2 yalms high. The level 1 pieces in the brief (P79, P80, P109, P122 and the other slivers) are ledges in the rock and on the timber frames, 3 to 6 yalms up, where nobody walks. They are marked as not floor: draw no floor-L1 and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     196,
+     222,
+     316,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-closed-in-preview",
+   "text": "The preview wall lines run across the ends of the ways at the passages to 93/7 (254.3, 298), (264, 298), (273.5, 298) and to 93/5 (314, 225.5). The way goes on there through a wooden gate, which belongs to the other map: leave the wall open. The ends at the passages to 93/16 and 93/18 are open already.",
+   "applies_to": {
+    "box": [
+     250,
+     222,
+     316,
+     300
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-fall-klp",
+   "text": "A rock fall lies across the way here. It is the door _klp, at the passage to 93/16. The trim removes it, as a door is an opening; the floor runs under it. The game map draws no rock.",
+   "applies_to": {
+    "box": [
+     246,
+     239,
+     250,
+     241
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-fall-klq",
+   "text": "A rock fall lies across the way here. It is the door _klq, inside this map. The trim removes it, as a door is an opening; the floor runs under it, and the game map draws the way through without a break.",
+   "applies_to": {
+    "box": [
+     278,
+     239,
+     282,
+     241
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "timber-posts",
+   "text": "Small dark marks along the walls are the feet of the timber frames and boards that hold up the tunnel. They are no walls.",
+   "applies_to": {
+    "box": [
+     196,
+     222,
+     316,
+     300
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape that the game map draws: only the ceiling, the timber frames over 2.5 yalms and the two rock falls.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b6e6761f57386e434b8ad475029388f842223879",
+    "frame.json": "b147fc9ffbd5014acf601f6e23f76c085b470a89",
+    "walkable.geojson": "32a60102a92e2aa0cf471c65b830f30061f7e9e8"
+   },
+   "outputs": {
+    "trim.json": "9aa26976da2d235c08e6725264dd4fa91f9f3316"
+   }
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the tunnels and chambers of the mine, one storey",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      220,
+      210,
+      308,
+      356
+     ],
+     "h": [
+      27.0,
+      33.0
+     ],
+     "why": "tops of the rock vault, the timber frames, the scaffolds and the hut, and the last steep strip where the rock walls rise: nobody walks there. The tunnels and chambers lie at 20 to 26 yalms"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over tunnels and chambers"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:435",
+      "0:436",
+      "0:438",
+      "0:1281"
+     ],
+     "why": "the rock doors across four tunnels (kn_dr_rock_h): a door is an opening, the floor runs on under it"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:3949",
+      "0:4006"
+     ],
+     "why": "two small plank shelters (koya02) standing free in the east chamber: the floor runs on under them, the game map draws none"
+    }
+   ]
+  }
+ ]
+}

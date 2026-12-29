@@ -1,0 +1,157 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/14",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:51Z",
+   "reviewed": {
+    "decor.svg": "c4310ff6b50bdce3c2389bac72d00698bad39576",
+    "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bd616d0b553791f3fa1b516c6092deb3df6873c5"
+   },
+   "coverage": {
+    "H-7": "north tunnel and its way past are open, bend as in 3D and fade; ledge-1 stands on a rock face too steep to walk; the shed is a closed building, rightly filled; the 1.3 yalm drop at (1049, 938) is only the short tip of a low terrace",
+    "I-7": "the hall's north-east corner follows the rock and the game map; clean",
+    "G-8": "the west tunnel's two short arms end in rock as in the texture and on the game map; clean",
+    "F-9": "west passage open, way past 34 px long, fades out; the game map's closed end is a door boulder, rightly open",
+    "G-9": "the wide part of the south-west tunnel follows the rock on both sides; clean",
+    "H-8": "rim, tunnel mouths and pillars right; ledge-2 stands on a steep rock face; the shelter is filled though its floor is open (finding); other small drops here are boulders and the tip of a terrace",
+    "I-8": "rim and tunnel mouth right; ledge-3 stands on a steep rock face; south lift is on its deck; the small drops at (1086, 976) and (1110, 985) are a boulder and the tip of a low terrace",
+    "H-9": "the south-west bend follows the rock, the timber props are rightly left out; clean",
+    "I-9": "the way to the south-east passage is open and fades; the tone step at x 1162 is the shade change of a 24 yalm ramp (H-02), not a patch on flat floor"
+   },
+   "summary": "The map is sound: hall and tunnels follow the rock and the game map, all three passages are open and fade out, and the three rock shelves are rightly shut by their ledges. One blemish: the open shelter is drawn as a closed, filled building."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:41Z",
+   "reviewed": {
+    "decor.svg": "20bbc937c1782246aed0ae11f684fec73954ec23",
+    "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce",
+    "labels.json": "92dc1c7887291630dd27ff8a6af6ce01549291a7",
+    "map.svg": "284d82c1703c1b79128d20598a21e00d9725f933"
+   },
+   "coverage": {
+    "H-7": "lift-north is a plain platform, its leader's dot clear inside it; north tunnel and shed unchanged and right",
+    "I-7": "the north Elevator label stands clear of the hall; its leader crosses only its platform and the hall's wall, as N-11 allows",
+    "H-8": "shelter is open to the north with the hall's floor inside; lift-south is plain; pillars, rim and ledge-2 unchanged and right",
+    "I-8": "the south Elevator label stands clear between the hall and the tunnel; its leader crosses only its platform and the hall's wall",
+    "G-8": "the west tunnel's two dead ends, unchanged and right",
+    "G-9": "the wide part of the south-west tunnel, unchanged and right",
+    "H-9": "the south-west bend, unchanged and right",
+    "I-9": "the ramp to the south-east passage, open and fading, unchanged; its tone step is the shade change of a long ramp (H-02)"
+   },
+   "summary": "The hall, its tunnels and the three open passages are sound. Both lifts are now plain platforms named Elevator, and the shelter reads as open. Nothing is left to fix."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-8/c3",
+   "box": [
+    1024,
+    1035,
+    1040,
+    1046
+   ],
+   "ids": [
+    "shelter"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "the open shelter is drawn as a closed building",
+   "text": "shelter is a closed outline with the paper fill, the same as shed, so it reads as a building nobody can enter. In 3D (mg view at 1032,1030, yaw 180) it is a roof on posts, open to the north, with a back wall and benches along the south side. The ground runs in under the roof at the level of the hall, -1.1 yalm at (1032, 1038). Only a gold building hides floor (L-01), and floor people can walk on shows (F-02). Right would be: no paper fill on shelter, and its outline open along the north side, y 1037; the back and the short sides stay. The shed is closed on all sides and is right as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Checked in 3D: a roof on posts, open to the north. The paper fill is gone and the outline is open along y 1037; the back and the short sides stay.",
+     "changed": [
+      "shelter"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the paper fill is gone, the floor runs in, and the outline is open along the north side; back and short sides stay"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The two cross lines are gone from lift-north and lift-south. Both have the label Elevator, type building, east of the hall with a leader to the middle of the platform, as the hall is narrower than the word at that size. Each leader crosses its own platform's outline and the hall's wall, which N-11 allows. 93/2 is not in my folder, so I matched the finding's words, not its drawing.",
+     "changed": [
+      "lift-north",
+      "lift-south",
+      "lift.north",
+      "lift.south"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the cross lines are gone from both platforms, and each has the label Elevator, type building, with a leader whose dot stands clear inside its platform"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1062,
+    949,
+    1111,
+    1027
+   ],
+   "ids": [
+    "lift-north",
+    "lift-south"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The two lifts have no \"Elevator\" label",
+   "text": "It is the same covered lift tower on a plank platform that 93/1 and 93/2 draw and name (seen with mg view). Here both are drawn, but without a name, and with cross lines inside, so they read as carts or crates. E-10 asks for a plain platform with the label \"Elevator\", and Z-01 for one style on all maps. Right: both named as on 93/2 (type building), and the two cross lines inside each of lift-north and lift-south left out.",
+   "status": "fixed"
+  }
+ ]
+}

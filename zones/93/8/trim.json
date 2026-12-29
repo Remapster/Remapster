@@ -1,0 +1,14 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "mine", "why": "the whole mine: one storey of floor under rock ceilings and timber frames",
+   "target": [{"source": "main"}],
+   "ops": [
+    {"op": "cut", "above": 3.5, "why": "the rock ceilings and the lintels of the timber frames over the tunnels"},
+    {"op": "notfloor", "box": [262, 265.3, 266, 276], "h": [4.3, 6.6], "why": "tops of the pit props in the tunnel south of the big hall, over its floor at 0"},
+    {"op": "notfloor", "box": [268, 278, 272.6, 282], "h": [4.3, 6.6], "why": "tops of the pit props in the tunnel to the pond, over its floor at 0"},
+    {"op": "notfloor", "box": [262, 284, 266, 292], "h": [4.3, 6.6], "why": "tops of the pit props in the tunnel to 93/12, over its floor at 0"},
+    {"op": "notfloor", "box": [256, 294, 260, 298], "h": [4.3, 6.6], "why": "tops of the pit props in the south-west tunnel, over its floor at 0"},
+    {"op": "notfloor", "box": [241.5, 246, 245.6, 250], "h": [4.3, 6.6], "why": "tops of the pit props in the tunnel west of the big hall, over its floor at 0"},
+    {"op": "notfloor", "ids": ["0:2365", "0:3754", "0:3774", "0:3955"], "why": "roofs and platforms of two small watchtowers and two sheds, with no way up"},
+    {"op": "drop", "ids": ["0:2365", "0:3754", "0:3774", "0:3955"], "why": "the two watchtowers and two sheds: loose wooden props on the hall floor, not on the game map"},
+    {"op": "drop", "ids": ["0:401"], "why": "the boulder in the passage to 93/9: it covers the floor there"}
+   ]}]}

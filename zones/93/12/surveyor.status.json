@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (mine 0.994; all floor 0.994); marked not floor, in none of these shares: 118.9 m.u.² of reached floor: mine.ops[1] 45.4 (tops of the timber frames and ledges high in the rock of the north-west tunnels and two chambers; the floor there lies lower); mine.ops[2] 26.7 (the same in the south-west tunnels); mine.ops[3] 20.4 (the same in the east tunnel); mine.ops[4] 2.6 (tops of the timber frame at the mouth of the north tunnel; the climbing floor behind it stays); mine.ops[5] 23.8 (roofs of the two sheds, the wooden tower and the tops of two pointed rocks in the hall); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "58146e35252ddc31773150de5236747804539a88",
+    "frame.json": "0ff905645cefdc6165799f0779223b3d9a702e74",
+    "walkable.geojson": "05b8ff75cb1fdddbe70593a1f04428e36aa90d6b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-wall-gaps",
+   "text": "The wall lines have gaps along the south side of the hall, and no tracing setting tried closed them. The rock wall runs on without a break there: follow the edge of the floor, round the raised bay at about (250,265), as the game map does. There is no exit on this side.",
+   "applies_to": {
+    "box": [
+     225,
+     258,
+     266,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-ends-open",
+   "text": "The wall lines close the two western tunnels at their ends, at (198,270) and (198,280). Both are passages to map 93/3: leave them open. The passages at (200,208) to 93/8 and (288,264) to 93/13 are open too.",
+   "applies_to": {
+    "box": [
+     196,
+     266,
+     202,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-doors",
+   "text": "Removed: the rocks that stand across the way at (216,272), door _klj, and at (200,208), door _kld. The game map draws neither rock and shows both ways as floor. They are doors, so plain openings.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sheds-and-tower",
+   "text": "Objects in the hall, not walls of the mine: sheds at (253,251) and (242,261), whose sides give two small U-shaped wall lines, and a wooden tower at (235,256). The game map draws none of them. Their roofs are cut away.",
+   "applies_to": {
+    "box": [
+     233,
+     249,
+     256,
+     262
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillar",
+   "text": "The white hole at (251.5,259.5) is a rock pillar from floor to ceiling, about 2 map units wide, cut through. No wall line stands round it and the game map does not draw it. It is solid: people walk round it. The rocks at (246,263), (260,257), (256,259) and (247,260) are loose boulders.",
+   "applies_to": {
+    "box": [
+     250,
+     257.5,
+     253.5,
+     261.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "timber-frames",
+   "text": "The thin lines just inside the tunnel walls and round the north chamber are timber props and boards. The wall is the rock behind them.",
+   "applies_to": {
+    "box": [
+     196,
+     193,
+     288,
+     283
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "raised-floor",
+   "text": "Real floor above the rest: the north tunnel climbs to about 2.5 yalms at its two dead ends, and the bay in the south of the hall lies at about 3 to 4 yalms, behind a rock step. The pieces of level 1 in the brief are tops of timber frames, shed roofs and ledges in the rock, no bridges: P1 and P8, given as upper-level pieces, are the shed roofs. The trim shows none of them as floor.",
+   "applies_to": {
+    "box": [
+     240,
+     224,
+     254,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "58146e35252ddc31773150de5236747804539a88",
+    "frame.json": "0ff905645cefdc6165799f0779223b3d9a702e74",
+    "walkable.geojson": "05b8ff75cb1fdddbe70593a1f04428e36aa90d6b"
+   },
+   "outputs": {
+    "trim.json": "6ec0654d0ae4367f18f5e5ffb061fabed8af3e63"
+   }
+  }
+ ]
+}

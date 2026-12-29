@@ -1,0 +1,120 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the one storey of the mine: its halls and tunnels, without the rock over them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceilings of the hall, the chambers and the north-east tunnel; the hall's rock shelf at 3.5 to 4.7 along the rim stays, as the game map draws its bulge in the north"
+    },
+    {
+     "op": "cut",
+     "h": 2.5,
+     "box": [
+      224,
+      196,
+      252,
+      214
+     ],
+     "why": "north-west tunnel: the low ceiling and the timber frames under it; the ground lies between -0.7 and 2"
+    },
+    {
+     "op": "cut",
+     "h": 2.5,
+     "box": [
+      224,
+      226,
+      246,
+      238
+     ],
+     "why": "west tunnel and its chamber: the low ceiling and the timber frames under it; the ground lies between -0.7 and 2"
+    },
+    {
+     "op": "cut",
+     "h": 2.5,
+     "box": [
+      224,
+      234.5,
+      290,
+      316
+     ],
+     "why": "everything south of the hall: the low ceiling and the timber frames under it; the ground lies between -0.7 and 2"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "kn_dr_rock_h"
+     ],
+     "why": "the rock doors that stand across five ways: the floor goes on under them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "koya_b",
+      "yagura1"
+     ],
+     "why": "the hut and the lookout in the hall: their roofs hide the floor, and the game map draws neither"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "koya_b",
+      "yagura1"
+     ],
+     "why": "the roofs of the hut and the lookout"
+    },
+    {
+     "op": "notfloor",
+     "h": [
+      2.5,
+      7
+     ],
+     "box": [
+      224,
+      196,
+      252,
+      214
+     ],
+     "why": "north-west tunnel: tops of the timber frames and planks, and bulges of the rock beside them, over head height"
+    },
+    {
+     "op": "notfloor",
+     "h": [
+      2.5,
+      7
+     ],
+     "box": [
+      224,
+      226,
+      246,
+      238
+     ],
+     "why": "west tunnel and its chamber: tops of the timber frames and planks, and bulges of the rock beside them, over head height"
+    },
+    {
+     "op": "notfloor",
+     "h": [
+      2.5,
+      7
+     ],
+     "box": [
+      224,
+      234.5,
+      290,
+      316
+     ],
+     "why": "everything south of the hall: tops of the timber frames and planks, and bulges of the rock beside them, over head height"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,185 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/5",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:49Z",
+   "reviewed": {
+    "decor.svg": "cde3dea017c8acb556af54719c272cf28fee908b",
+    "drawing.svg": "916c79b83e2cc540fc7e3e4d3ff13428ef6eacfd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5129b29e530f865ae0bd7e7f6ec9d5653ea1cf5a"
+   },
+   "coverage": {
+    "G-7": "Tunnel loop and north end of the west deck follow the data. _kl7 is flagged shut: its way runs under the deck (height 20), so the solid deck edge with dashed sides below is right (F-07). The mound's bank has its line.",
+    "H-7": "Passage at _2lh open and fading. Bridge head and north terrace edge are right; the faint line under the bridge is the covered bank.",
+    "I-7": "The horseshoe cave has the shape of the game map and the data; walls join, nothing crosses the way.",
+    "J-7": "Passage at _2ln open and fading; the round cave and the way south past _2lm are open.",
+    "G-8": "_kl8 and _kl9 are flagged shut for the same good reason as _kl7: solid deck edge above, dashed ways below. In 3D the tunnel behind _kl8 runs west as drawn. The mounds are flagged as islands; their banks are about 5 yalm high, so the lines are right.",
+    "H-8": "ledge-1 stops too early between the second and third flight of steps: see the finding. Bridge, landings, terraces, covered way and the south-east bank are right; the islands there are explained by the levels.",
+    "I-8": "The long cave and the ways round it agree with the data; _2ls is open.",
+    "J-8": "One tunnel with a bend, true width, clean.",
+    "F-9": "Passage to the west open and fading; cave edge follows the data. The listed drops of 1.4 yalm are short pieces of sloping bank that the walkable floor runs over: no line needed.",
+    "G-9": "Large cave clean. wall-11 is a real rock pillar, a gap of 72 square px in the walkable floor. The bank of 1.4 yalm at the north wall is short and the walkable floor runs over it: no line needed.",
+    "H-9": "Junctions, _2lq and the dead-end cave in the south agree with the data and the game map.",
+    "I-9": "One tunnel bend past _2lr, open, clean.",
+    "G-10": "Passage at _2lv open and fading out."
+   },
+   "summary": "The tunnels, caves, bridge and terraces agree with the game map and the data, and every passage is open. The hall reads well for its size. One line between two flights of log steps stops too early, so the flights look joined."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T00:53Z",
+   "reviewed": {
+    "decor.svg": "cde3dea017c8acb556af54719c272cf28fee908b",
+    "drawing.svg": "64607d514a58e1853e305af9228f3ec5f0976c11",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "90bf69c4a6879f95b20aac8585640b85e02795db"
+   },
+   "coverage": {
+    "H-8": "ledge-1 now ends at y 999: the two flights are apart, and the landing at 8 is open between them south of it. The rest is as before and clean.",
+    "G-7": "Unchanged: tunnel loop and deck clean; _kl7 is under the deck, so its solid edge is right.",
+    "H-7": "Unchanged: passage open, bridge head and north terrace clean.",
+    "I-7": "Unchanged: horseshoe cave clean, way open.",
+    "G-8": "Unchanged: deck edge solid over _kl8 and _kl9, their ways dashed below; mounds have their lines.",
+    "I-8": "Unchanged: long cave and the ways round it clean and open.",
+    "G-9": "Unchanged: large cave and its pillar clean.",
+    "H-9": "Unchanged: junctions and dead-end cave clean.",
+    "I-9": "Unchanged: tunnel bend clean and open."
+   },
+   "summary": "The line between the second and third flight of log steps now runs as far as the drop does, and the way over the landing at 8 stays open. Nothing else changed. The map agrees with the data and the game map; nothing is left open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:50Z",
+   "reviewed": {
+    "decor.svg": "cde3dea017c8acb556af54719c272cf28fee908b",
+    "drawing.svg": "86c5343ddf0cef0d6a3e1148038bc84b85e315d2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "27ef3de22ba330f9f18d00aa07e0b21d8df74155"
+   },
+   "coverage": {
+    "H-8": "wall-20 and wall-21 are now dashed walls under the upper terrace, two clear dashes each, and touch no other line. The terrace's floor over them is even. Stairs, ledge-1 and the bridge are as before.",
+    "G-7": "Unchanged: tunnel loop and deck clean; _kl7 is under the deck, so its solid edge is right.",
+    "H-7": "Unchanged: passage open, bridge head and north terrace clean.",
+    "I-7": "Unchanged: horseshoe cave clean, way open.",
+    "G-8": "Unchanged: deck edge solid over _kl8 and _kl9, their ways dashed below; mounds have their lines.",
+    "I-8": "Unchanged: long cave and the ways round it clean and open.",
+    "G-9": "Unchanged: large cave and its pillar clean.",
+    "H-9": "Unchanged: junctions and dead-end cave clean.",
+    "I-9": "Unchanged: tunnel bend clean and open."
+   },
+   "summary": "The sides of the short way under the upper east terrace are now drawn as covered walls, as the zone review asked. Nothing else changed. The map agrees with the data and the game map; nothing is left open."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/b2",
+   "box": [
+    1018,
+    992,
+    1025,
+    1002
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-1 stops too early between two flights of steps",
+   "text": "The west side of ledge-1 (x 1021) ends at y 994. Beside it the third flight still lies well above the second: in the height map of mine, from x 1021 to x 1023, about 3.9 yalm at y 994, 2.5 at y 996 and 1.6 at y 998; at y 1000 it is 0.9. So a drop people cannot walk up has no line for about 4 px (W-05), and the two flights look joined there, as if one could step across and skip the landing at 8. Right: the same line runs on straight south to about y 999 and ends there. South of it the landing at 8 stays open, as people walk there from the second flight to the third. The decorator's handoff ledge-between-flights says the same.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The west side of ledge-1 now runs straight on to 1021,999, as far as the third flight lies over 1 yalm above the second. South of it the landing at 8 stays open.",
+     "changed": [
+      "ledge-1"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The west side of ledge-1 runs on to 1021,999, where the third flight is only about 1 yalm over the second. The flights no longer look joined, and the landing at 8 is still open."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F018",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-20 and wall-21 are now rm-s-wall on walls-hidden, as on 93/3 and 93/7. Their floor, floor-13, is natural ground now and no longer the paper of a covered way; it lies under the upper terrace and does not show.",
+     "changed": [
+      "wall-20",
+      "wall-21",
+      "floor-13"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-20 and wall-21 are rm-s-wall on walls-hidden, and the finished map shows them as dark dashed walls under the terrace's solid edges (F-07). floor-13 is natural ground and does not show through the terrace."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1039,
+    982,
+    1052,
+    1005
+   ],
+   "ids": [
+    "wall-20",
+    "wall-21",
+    "floor-13"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The way under the upper deck is in another style than on 93/3 and 93/7",
+   "text": "The two lower decks are joined by a short way under the upper one. 93/3 (wall-8, wall-9) and 93/7 (wall-6, wall-7) draw its sides as rm-s-wall on walls-hidden; here they are thin rm-s-trail lines on walls. Right: as on the other two (F-07, Z-01).",
+   "status": "fixed"
+  }
+ ]
+}

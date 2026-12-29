@@ -1,0 +1,116 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole mine: the cavern, its pool, the tunnels and the east chamber; one floor, nothing walkable lies over it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.0,
+     "why": "the rock ceiling of the cavern, the tunnels and the east chamber"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ti_tua_br2",
+      "ti_tua_cr2",
+      "ramp02"
+     ],
+     "why": "the timber props with crossbeams, and their lamps, that stand across the tunnels people walk through"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yagura1"
+     ],
+     "why": "the wooden scaffold in the cavern: floor goes on under its platform; the game map does not draw it"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "kn_dr_rock_h"
+     ],
+     "why": "the rock door at the west passage (to 93/10): the way is an opening, its floor runs on"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "raku_00",
+      "kn_roc_trp01"
+     ],
+     "why": "the rubble heap and a boulder in the cavern: solid, nobody walks under them; the cut would slice off their tops"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "yagura1"
+     ],
+     "why": "platform of the wooden scaffold, no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230,
+      246,
+      245.4,
+      256.5
+     ],
+     "h": [
+      3.9,
+      6.6
+     ],
+     "why": "tops of the timber props and folds of the tunnel ceiling, 4 to 6 yalms over the tunnel floor; nobody gets there (west tunnel)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      266.7,
+      246,
+      276.4,
+      250
+     ],
+     "h": [
+      3.9,
+      6.6
+     ],
+     "why": "tops of the timber props and folds of the tunnel ceiling, 4 to 6 yalms over the tunnel floor; nobody gets there (east tunnel)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      276.4,
+      243.5,
+      286,
+      253
+     ],
+     "h": [
+      3.9,
+      6.6
+     ],
+     "why": "tops of the plank fence and folds of the ceiling along the wall of the east chamber, 4 to 5 yalms up; nobody gets there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      246,
+      266,
+      266,
+      288.2
+     ],
+     "h": [
+      3.9,
+      6.6
+     ],
+     "why": "tops of the timber props and folds of the tunnel ceiling, 4 to 6 yalms over the tunnel floor; nobody gets there (south tunnel)"
+    }
+   ]
+  }
+ ]
+}
