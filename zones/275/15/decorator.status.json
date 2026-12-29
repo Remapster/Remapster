@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c29cb5b0ca47352e97f36086643004cfaa4ad6ad",
+    "edges.geojson": "c1b8da8f653d5900f321bc0a2d490d49edaafda3",
+    "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+    "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+    "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902",
+    "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+   }
   }
  ],
  "handoff": [
@@ -68,6 +81,24 @@
      1001,
      1199,
      1103
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-differ",
+   "text": "Past door _pmc the way to 275/13 is 18 px wide again, past door _pmb the way to 275/14 stays 12 px. In 3D a corridor goes on behind _pmc, but behind _pmb a hall of 275/14 begins at once. The 12 px piece there is only the way through the door, running out; I see no mistake in it.",
+   "applies_to": {
+    "box": [
+     1360,
+     880,
+     1384,
+     920
     ]
    },
    "for": [

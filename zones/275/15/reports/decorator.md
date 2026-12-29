@@ -1,4 +1,10 @@
-# Decorator, map 275/15, round r0
+# Decorator, map 275/15, round r1
+
+## Round r1
+
+The cartographer widened the corridors to 18 px and made the chambers full octagons (F001). Nothing of mine is touched, as the map still has no decor and no labels. I looked at the new preview beside the game map and the texture map: the corridors and chambers now fit both better. Both passages are open, narrower at their doors. The way to 275/14 stays 12 px wide past its door, that to 275/13 widens again; in 3D a hall begins right behind the first door and a corridor goes on behind the second.
+
+## Round r0
 
 There were no remarks and no findings.
 
