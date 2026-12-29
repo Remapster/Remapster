@@ -1,0 +1,294 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5365c5bf57ad8c8abd4dcd61b24d391e49703647",
+    "features.geojson": "53ac06e9ee37ea22e9ce06151ff8985da3f8b469",
+    "frame.json": "373fe899cfe90a9def37b05b484ae639d6f209cb",
+    "trim.json": "6963bae844efa6a5f474ad46a903b3de0008bd4a",
+    "walkable.geojson": "f7f266da13ed0919b09095b56f746c7ab0d165e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "banks-northwest",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     835,
+     780,
+     946,
+     946
+    ]
+   },
+   "text": "The northwest hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms, so the corner steps are closed all round on purpose. The game map draws none of these lines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "banks-northeast",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     974,
+     780,
+     1140,
+     946
+    ]
+   },
+   "text": "The northeast hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms, so the corner steps are closed all round on purpose. The game map draws none of these lines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "banks-southwest",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     780,
+     973,
+     948,
+     1082
+    ]
+   },
+   "text": "The southwest hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms, so the corner steps are closed all round on purpose. The game map draws none of these lines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "banks-southeast",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     974,
+     973,
+     1204,
+     1140
+    ]
+   },
+   "text": "The southeast hall has a low floor and a ledge walk about 8 yalms higher, with a step halfway at the corners. Every bank between them is a drop of 2 to 8 yalms, so the corner steps are closed all round on purpose. The game map draws none of these lines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-northwest",
+   "text": "Way between ledge walk and low floor: the bank is open here on purpose, a ramp runs down to the southeast between the two line ends. It is a slope, not stairs.",
+   "applies_to": {
+    "box": [
+     862,
+     844,
+     886,
+     872
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-southwest",
+   "text": "Way between ledge walk and low floor: the bank is open here on purpose, a ramp runs down to the northeast between the two line ends. It is a slope, not stairs.",
+   "applies_to": {
+    "box": [
+     838,
+     1034,
+     872,
+     1058
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "log-bridges",
+   "text": "At the hall corners the ledge walk crosses side gaps on short logs, about 5 by 2.5 yalms. The walk is drawn as running through, and the small pockets behind the logs are left out as too small.",
+   "applies_to": {
+    "box": [
+     780,
+     780,
+     1204,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gap-without-log",
+   "text": "The only corner gap with no log: the ledge walk is cut here, and the step reaches the wall. Seen in the height map and in 3D.",
+   "applies_to": {
+    "box": [
+     1064,
+     1104,
+     1084,
+     1134
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-walk-cut-off",
+   "text": "The ledge walk in the southwest corner of the northeast hall lies between two tunnel mouths and joins no tunnel. I found no way up to it; the lines keep full strength, as its outer wall is the hall's wall.",
+   "applies_to": {
+    "box": [
+     977,
+     874,
+     1048,
+     938
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-rims",
+   "text": "Curved lines with a free end: the rims of low terraces, 1 to 2 yalms high, at the inner corners of the two east halls. Where a line ends, the rim flattens into a slope.",
+   "applies_to": {
+    "box": [
+     1036,
+     834,
+     1136,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-bank",
+   "text": "A bank of about 4 yalms across the cave. The north and west side is the low one (-18), the south and east side the high one (-14).",
+   "applies_to": {
+    "box": [
+     1232,
+     1170,
+     1262,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnels-not-on-game-map",
+   "text": "Two short tunnels join the halls and are walkable in the data; the game map leaves them out.",
+   "applies_to": {
+    "box": [
+     930,
+     850,
+     1070,
+     990
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "Three doors lead to maps 66/6 (two) and 66/9 (one). The game map draws no way past them. The short ways past them are marked as not covered so that all three look alike.",
+   "applies_to": {
+    "box": [
+     726,
+     854,
+     1062,
+     1320
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5365c5bf57ad8c8abd4dcd61b24d391e49703647",
+    "features.geojson": "53ac06e9ee37ea22e9ce06151ff8985da3f8b469",
+    "frame.json": "373fe899cfe90a9def37b05b484ae639d6f209cb",
+    "trim.json": "6963bae844efa6a5f474ad46a903b3de0008bd4a",
+    "walkable.geojson": "f7f266da13ed0919b09095b56f746c7ab0d165e1"
+   },
+   "outputs": {
+    "drawing.svg": "4464b16daf29484b27f24d6193e897458685cbf0"
+   }
+  }
+ ]
+}
