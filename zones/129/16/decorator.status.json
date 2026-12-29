@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b9127acefbb569ec8ea7f70ddc597f8517edbc42",
+    "edges.geojson": "ae904408d24e51b5dd9a868ba907c19dc226d538",
+    "features.geojson": "579f4bb6312d86f5cc3e5bda125ff626e1d0d8f0",
+    "frame.json": "e865d37e88e7c24b9696f594b63dcc166f3af63e",
+    "trim.json": "487c966d6977bcd2efd7031dd3f5e90d3118948b",
+    "walkable.geojson": "8ca360c045dfc37bec7a39e07c2db426defb393b"
+   }
   }
  ],
  "handoff": [
@@ -43,12 +56,12 @@
   },
   {
    "id": "no-drop-arrows",
-   "text": "The shelves beside the chasms have ledges people can only drop over, but no red one-way arrow. The shelves are about 10 to 35 px wide and lead nowhere; even the small arrow is 73 by 26 px, so its head would have no room on the lower level and it would cover shelf, ledge and chasm (E-09).",
+   "text": "The shelves beside the chasms have ledges people can only drop over, but no red one-way arrow. The shelves are about 10 to 35 px wide and lead nowhere; even the small arrow is 73 by 26 px, so its head would have no room on the lower level and it would cover shelf, ledge and chasm (E-09). The same holds for the hollow in the northeast way (ledge-5), about 10 by 12 px.",
    "applies_to": {
     "box": [
      998,
-     1034,
-     1076,
+     1002,
+     1124,
      1118
     ]
    },
@@ -69,20 +82,6 @@
      1124,
      1004
     ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hollow-ledge-reads-badly",
-   "text": "ledge-5, round the small hollow in the northeast way, reads on the finished map as a stray hook against the wall, not as a hollow. The game map does not draw it. Consider a simpler ledge or none.",
-   "applies_to": {
-    "feature": "ledge-5"
    },
    "for": [
     "cartographer",
