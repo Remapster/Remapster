@@ -1,0 +1,235 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (court 0.991; all floor 0.991); marked not floor, in none of these shares: 717.1 m.u.² of reached floor: court.ops[1] 238.5 (tops of the pillars in the corners of the halls, 8 yalms and more over their floor); court.ops[2] 31.7 (tops of the small carved stones at the walls of the chambers, about 4 yalms over their floor); court.ops[3] 44.3 (lintel and frame over door _7oc, whose floor is at -89.5); court.ops[4] 44.1 (lintel and frame over door _7o1, whose floor is at -100); court.ops[5] 51.9 (lintel and frame over door _7o0, whose floor is at -100); court.ops[6] 45.3 (lintel and frame over door _7o2, whose floor is at -90); court.ops[7] 45.2 (lintel and frame over door _7o3, whose floor is at -90); court.ops[17] 17.9 (closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber); court.ops[18] 17.9 (closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber); court.ops[19] 17.9 (closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber); court.ops[20] 17.9 (closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber); court.ops[21] 17.9 (closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber); court.ops[22] 17.9 (closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber); court.ops[23] 17.9 (closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber); court.ops[24] 17.9 (closed hollow inside the stone sill, 3.4 yalms under the floor of the chamber); court.ops[25] 18.2 (closed hollow inside the stone sill, 3.4 yalms under the floor of the double chamber); court.ops[26] 18.3 (closed hollow inside the stone sill, 3.4 yalms under the floor of the double chamber); court.ops[27] 18.1 (closed hollow inside the stone sill, 3.4 yalms under the floor of the double chamber); court.ops[28] 18.3 (closed hollow inside the stone sill, 3.4 yalms under the floor of the double chamber); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6f95982262d3fa44d7654479f9e703f48b3706e2",
+    "frame.json": "b3303a675753c1781963dd56b371a458ce578f3e",
+    "walkable.geojson": "0f7fe5f0a99af718e4f7cee9c39fd6f52e848c26"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "door-bar-7oc",
+   "text": "The thin bar across the map at door _7oc is the door's wall and the slots its leaves slide into, not a way: people cross it only at the doorway in its middle. The game map draws no bar. Leave the doorway open and draw neither floor nor walls along the rest of the bar, though the floor data and the wall lines have pieces there. The lintel over it is trimmed away.",
+   "applies_to": {
+    "box": [
+     340,
+     236,
+     343,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-bar-7o1",
+   "text": "The thin bar across the map at door _7o1 is the door's wall and the slots its leaves slide into, not a way: people cross it only at the doorway in its middle. The game map draws no bar. Leave the doorway open and draw neither floor nor walls along the rest of the bar, though the floor data and the wall lines have pieces there. The lintel over it is trimmed away.",
+   "applies_to": {
+    "box": [
+     179,
+     184,
+     219,
+     188
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-bar-7o0",
+   "text": "The thin bar across the map at door _7o0 is the door's wall and the slots its leaves slide into, not a way: people cross it only at the doorway in its middle. The game map draws no bar. Leave the doorway open and draw neither floor nor walls along the rest of the bar, though the floor data and the wall lines have pieces there. The lintel over it is trimmed away.",
+   "applies_to": {
+    "box": [
+     349,
+     173,
+     353,
+     213
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-bar-7o2",
+   "text": "The thin bar across the map at door _7o2 is the door's wall and the slots its leaves slide into, not a way: people cross it only at the doorway in its middle. The game map draws no bar. Leave the doorway open and draw neither floor nor walls along the rest of the bar, though the floor data and the wall lines have pieces there. The lintel over it is trimmed away.",
+   "applies_to": {
+    "box": [
+     189,
+     318,
+     193,
+     358
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-bar-7o3",
+   "text": "The thin bar across the map at door _7o3 is the door's wall and the slots its leaves slide into, not a way: people cross it only at the doorway in its middle. The game map draws no bar. Leave the doorway open and draw neither floor nor walls along the rest of the bar, though the floor data and the wall lines have pieces there. The lintel over it is trimmed away.",
+   "applies_to": {
+    "box": [
+     323,
+     344,
+     363,
+     348
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillar-feet",
+   "text": "Four small squares of floor round the crossing are the feet of free-standing pillars, outside the way. The game map does not draw them. They are no floor to walk on.",
+   "applies_to": {
+    "box": [
+     281,
+     132,
+     293,
+     144
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "central-square",
+   "text": "The game map draws a large thin square here, about (253, 249) to (290, 285). The data of this map has no floor inside it: it is where the passage to map 276/0 goes on. The corridor ends at its east side at x 289. No trim can show it.",
+   "applies_to": {
+    "box": [
+     252,
+     248,
+     291,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shaft-wall",
+   "text": "The striped dark shape round the west end of the corridor is the wall of the great central shaft, scenery beside and below the way. Only the corridor is floor.",
+   "applies_to": {
+    "box": [
+     288,
+     256,
+     305,
+     276
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "loose-scenery",
+   "text": "Bits of scenery with no floor near them: a square at (410, 255), corner pieces at (282, 181) and specks at (279, 394). Draw nothing there.",
+   "applies_to": {
+    "box": [
+     276,
+     176,
+     416,
+     398
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-red-diamonds",
+   "text": "The dark red diamonds in the small end chambers at (127, 154), (351, 154), (415, 170), (367, 298), (191, 378) and (399, 378) are plain level plates in the floor, not pits. I did not find what they are for in the data.",
+   "applies_to": {
+    "box": [
+     120,
+     146,
+     420,
+     386
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "Removed: roofs and vaults, the lintels and leaves of the five doors (and one loose pair of leaves at (143, 306), where the hall has no door), and the giant blocks and shaft walls around the halls. The game map draws none of them. Marked as no floor: pillar tops, tops of carved stones, door lintels, and closed hollows inside the stone sills 3.4 yalms under the chamber floors. The cover lists the lintel at door _7oc as floor no picture shows: it is 13 yalms and more over the corridor, and no way leads up to it.",
+   "applies_to": {
+    "box": [
+     105,
+     113,
+     423,
+     418
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6f95982262d3fa44d7654479f9e703f48b3706e2",
+    "frame.json": "b3303a675753c1781963dd56b371a458ce578f3e",
+    "walkable.geojson": "0f7fe5f0a99af718e4f7cee9c39fd6f52e848c26"
+   },
+   "outputs": {
+    "trim.json": "87871f235c008108b135c8b8574c42cf25355c08"
+   }
+  }
+ ]
+}
