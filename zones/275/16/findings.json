@@ -1,0 +1,64 @@
+{
+ "format": "remapster-findings/2",
+ "map": "275/16",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:33Z",
+   "reviewed": {
+    "decor.svg": "ef4961cb53bfd30a6dec4dc3e2bdff8494cb5371",
+    "drawing.svg": "a11c0f1270606743376a1a2522e7b3428ca34986",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "be50372db379498d908c05c12f3747c564c0ee57"
+   },
+   "coverage": {
+    "H-6": "only the passage north to 275/0: open, dashed sides, fades out; clean",
+    "I-6": "only the east side of the same passage; clean",
+    "H-7": "north corridor, north-east chamber and the corridor mouths are open and joined; clean",
+    "I-7": "east side of the north-east chamber, closed as in the data; clean",
+    "G-7": "north-west chamber, west passage to 275/14 open and fading; the rubble rightly left out",
+    "H-8": "south corridor and both south chambers join, mouths open; the corridor to the hall starts open; clean",
+    "G-8": "west half of the south-west chamber, closed as in the data; clean",
+    "I-8": "east side of the south-east chamber and the corridor to the hall: closed walls, joined; clean",
+    "H-9": "square hall, its mouth to the corridor open; the solid wall feet at the middle of the north, south and west sides are missing (new finding); the two hanging blocks are small and rightly left out",
+    "I-9": "east side of the hall; the wall foot at its middle is missing too (same finding), else clean"
+   },
+   "summary": "Four chambers, five corridors and the square hall are all there, joined and in the right place, and both passages are open. One blemish: the hall's walls leave out four solid feet that reach about 8 yalms into its floor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-9/b3",
+   "box": [
+    1001,
+    1101,
+    1103,
+    1203
+   ],
+   "ids": [
+    "wall-t5929c",
+    "floor-29"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The square hall leaves out the four wall feet that reach into it",
+   "text": "At the middle of each side of the hall a solid wall part stands on the floor and comes to a point about 13 px (8 yalms) inside the drawn wall; each is about 32 px wide at the wall. The map shows plain floor there. How I can tell: in 3D from (1025, 1152) looking west it is a wedge that stands on the floor, and the height map rises about 3 yalms at once along its sides. The drops check lists eight such edges with no line, the two sides of each foot. The handoff hall-plain-square left them out because the game map draws a plain square, but a bump may go only under 1.5 yalms deep or 2 yalms wide (W-07), and shape comes from the data (M-03). Right: one shallow point in each side of wall-t5929c, with floor-29 following it. The tips are near (1014, 1152) west, (1089, 1152) east, (1052, 1114) north and (1052, 1189) south; the feet start at the wall about 16 px to each side of the tip. Keep the mouth of the corridor, x 1078 to 1090, open as it is. Also in: I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
