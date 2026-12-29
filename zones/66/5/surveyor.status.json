@@ -1,0 +1,139 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (grounds 0.983; all floor 0.982); marked not floor, in none of these shares: 6.8 m.u.² of reached floor: grounds.ops[2] 2.1 (top of the standing tank (there twice, 0:1212 and 0:2723): furniture, no floor); grounds.ops[4] 4.3 (tops of the ceiling seams over eight tunnel gates, 9 yalms over the way, which the data counts as floor: the cut left them as black bars across the tunnels); grounds.ops[5] 0.5 (top of the tunnel ceiling over the gate to map 66/6, where the data ends: the same seam as at the other gates); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+    "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+    "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pools-dry-version",
+   "text": "The three pools are whole L shapes, as on the game map. The data holds the terraces and banks round them twice: a dry version with grass over the pools, and one with the water. The trim shows the one with the water, which is also where the walkable floor lies. Where the brief says 'unsure: water on 40%' the water is real. mg view still shows both versions at once, so grass there seems to lie in the pools.",
+   "applies_to": {
+    "box": [
+     224,
+     176,
+     304,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "footbridges",
+   "text": "Round the pools short log footbridges (hasi2_coi1a and hasi2_coi1b), about 1.2 by 3.3 map units, join the higher terraces and corners at about -9 yalms. The low ground at about -13 runs on under them. Both count as level 0, so floor-L1 does not show the bridges: see them in the picture. The game map does not draw them. The low ground under them is the largest part of the floor the cover still calls hidden.",
+   "applies_to": {
+    "box": [
+     224,
+     176,
+     304,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-closed-in-lines",
+   "text": "The preview's wall lines run across the passages at (256, 312) to map 66/2 and (208, 200) to map 66/6, because the data ends there. Leave both open. The passage at (200, 240) to map 66/4 is open in the lines.",
+   "applies_to": {
+    "box": [
+     198,
+     198,
+     258,
+     314
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates-in-tunnels",
+   "text": "Gates stand across the tunnels at (224, 184), (264, 208), (248, 224), (280, 256), (272, 264) and (280, 272), in map units. The way runs on under them: plain floor with an opening, no line across. Small dark spots at the tunnel sides there and at other joints are the ends of the joints between tunnel pieces, no doors.",
+   "applies_to": {
+    "box": [
+     222,
+     182,
+     282,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tank-removed",
+   "text": "A tank on legs with three jars stood at (264, 314.7). It is furniture: removed, and the top of it (piece P33 in the brief, the only level 1) is marked as no floor. No upper level needs drawing there. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     263,
+     313.5,
+     265,
+     315.7
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-of-game-map-removed",
+   "text": "The trim removes no shape that the game map draws. Tunnel ceilings, tree crowns, the dry version of the pool tiles and the tank are what is gone.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+    "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+    "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+   },
+   "outputs": {
+    "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75"
+   }
+  }
+ ]
+}
