@@ -980,7 +980,18 @@ class ComposeTests(unittest.TestCase):
                                                'water_city': {'value': '#000000'}}}, -k, bands, fills))
                 self.assertGreaterEqual(lum[-1], water + sh['over_water'] - 0.5, (fills, bands))
                 self.assertLess(lum[-1], water + sh['over_water'] + 1.5)          # and goes no lighter than it must
-        self.assertEqual((compose.light_grey(-2, 5), compose.light_grey(4, 5)), ('#000000', '#ffffff'))
+        self.assertEqual((compose.light_grey(-2, 5, 0.5), compose.light_grey(0, 5, 0.5), compose.light_grey(4, 5, 0.5)), ('#000000', '#000000', '#ffffff'))
+
+    def test_the_first_step_up_stands_out_from_the_paper(self):
+        """H-02 (Spalose, 2026-12-28): 68/1's high cave had the paper's colour. Each step is still lighter than the one below."""
+        sh, pal = TOKENS['shading']['height'], TOKENS['palette']
+        for fill in ('floor_field', 'floor_built'):
+            lum = []
+            for step in range(sh['bands_town']):
+                share = int(compose.light_grey(step, sh['bands_town'], sh['light_first'])[1:3], 16) / 255 * sh['light_opacity']
+                lum.append(compose.luminance(compose.hex_rgb(pal[fill]['value']) * (1 - share) + 255 * share))
+            self.assertGreater(lum[1], compose.luminance(compose.hex_rgb(pal['paper']['value'])) + 8, fill)
+            self.assertTrue(all(b > a + 3 for a, b in zip(lum, lum[1:])), lum)
 
     def test_walkway_above_the_main_floor_is_lighter(self):
         """SPEC 23: the street keeps the plain floor colour and the walkway over it is lit, not the street darkened."""

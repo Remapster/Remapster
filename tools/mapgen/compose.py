@@ -793,9 +793,10 @@ def tone_colour(tokens, band, bands, fills=FILLS[True], darker=1.0):
     return f'#{r:02x}{g:02x}{b:02x}'
 
 
-def light_grey(band, bands):
-    """The light mask's grey for a step: black on the main floor and below, white at bands-1."""
-    v = int(round(255 * max(band, 0) / (bands - 1))) if bands > 1 else 0
+def light_grey(band, bands, first):
+    """The light mask's grey for a step: black on the main floor and below, white at bands-1. The step above the main floor
+    has the share `first` of that (`light_first` in the tokens), and the others lie evenly between."""
+    v = int(round(255 * (first + (1 - first) * (band - 1) / (bands - 2) if bands > 2 else 1))) if band > 0 else 0
     return f'#{v:02x}{v:02x}{v:02x}'
 
 
@@ -1127,7 +1128,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
     it. In the open `light` is one picture with no steps (`lighten`)."""
     Y = frame['s']
     town = frame['params']['theme_kind'] in ('town', 'dungeon')
-    bands, size = heights.bands, heights.size
+    bands, size, first = heights.bands, heights.size, tokens['shading']['height']['light_first']
     climb = frame['params'].get('climb', 1.0)
     level_flat = min(LEVEL_FLAT, heights.step() / 3)
     every = [ln for k in drawing.levels for ln in walls_by_level.get(k, [])]      # a ledge may be filed one floor up
@@ -1224,7 +1225,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                     if not shape.is_empty:
                         fill = tone_colour(tokens, b, bands, FILLS[wild], darker)
                         paths.append(f'<path id="tone.L{k}.b{b}{end}" fill="{fill}" d="{D.poly_d(shape)}"/>')
-                light.append(f'<path fill="{light_grey(b, bands)}" d="{d}"/>')
+                light.append(f'<path fill="{light_grey(b, bands, first)}" d="{d}"/>')
     info['shapes'] = len(paths)
     if not town and np.nanmax(np.where(np.isfinite(smooth), smooth, 0)) > 0:
         on = np.isfinite(smooth)
