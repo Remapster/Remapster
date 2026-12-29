@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ff2b99a67484df6554f406a8e90fd2c8c46ef74e",
+    "edges.geojson": "24d013493135a3aa3d43fe203c1e77ac3b974e83",
+    "features.geojson": "100acbb02a4f720252c7058bbdc306677c2173d4",
+    "frame.json": "67c986af95cdde6b9c80d1bd143138a831057350",
+    "trim.json": "51d5fca6fb14084afd2616612d67f87d38085906",
+    "walkable.geojson": "470009f2bccf3acfda786333f23ac530ceddba75"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "channel-as-water",
+   "text": "The channel round the decks has the water colour because the game map tints it green all round. The data has no water there: the 3D view shows a bare stone bed about 11 yalms below the decks, so this goes past water.webp on purpose (S-01 asks for both). If it is to be a pit instead, take out water-channel-1 to water-channel-4.",
+   "applies_to": {
+    "box": [
+     640,
+     720,
+     1352,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-bars-open",
+   "text": "The thick bar the game map draws across each of the three passages is the round sluice gate. It is drawn on both sides of the deck and left open in the middle, as a passage is open (E-01). It stands at the gate's place in the data; at the northwest gate the game map prints it about 20 px farther east, at the north gate about 8 px farther south.",
+   "applies_to": {
+    "box": [
+     604,
+     716,
+     1080,
+     1196
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the zone has no exits on this map.",
+   "applies_to": {
+    "box": [
+     604,
+     716,
+     1352,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ff2b99a67484df6554f406a8e90fd2c8c46ef74e",
+    "edges.geojson": "24d013493135a3aa3d43fe203c1e77ac3b974e83",
+    "features.geojson": "100acbb02a4f720252c7058bbdc306677c2173d4",
+    "frame.json": "67c986af95cdde6b9c80d1bd143138a831057350",
+    "trim.json": "51d5fca6fb14084afd2616612d67f87d38085906",
+    "walkable.geojson": "470009f2bccf3acfda786333f23ac530ceddba75"
+   },
+   "outputs": {
+    "decor.svg": "75c826c049bf24d0eff2797a7c178bfc74d54610",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
