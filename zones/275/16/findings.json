@@ -26,6 +26,30 @@
     "I-9": "east side of the hall; the wall foot at its middle is missing too (same finding), else clean"
    },
    "summary": "Four chambers, five corridors and the square hall are all there, joined and in the right place, and both passages are open. One blemish: the hall's walls leave out four solid feet that reach about 8 yalms into its floor."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:49Z",
+   "reviewed": {
+    "decor.svg": "ef4961cb53bfd30a6dec4dc3e2bdff8494cb5371",
+    "drawing.svg": "cd5b62a4fd3106d4b5cbc36a5ba95957cdd8ea1d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7a0b1108d9594db8fc3fe081894304b227db6f3c"
+   },
+   "coverage": {
+    "H-6": "passage north to 275/0: solid sides that fade out, 18 px wide, open; clean",
+    "I-6": "east side of the same passage, solid and fading; clean",
+    "H-7": "north corridor now 18 px wide, both chambers full octagons, door jambs leave each mouth open; clean",
+    "I-7": "east side of the north-east chamber, full octagon, closed as in the data; clean",
+    "G-7": "north-west chamber a full octagon; west passage to 275/14 open, solid sides that fade out; west corridor joined; clean",
+    "G-8": "west half of the south-west chamber, full octagon, closed as in the data; clean",
+    "H-8": "south corridor 18 px wide, both south chambers full octagons, all mouths open between the jambs; clean",
+    "I-8": "east side of the south-east chamber, full octagon, and the corridor to the hall; joined; clean",
+    "H-9": "hall with its points at north, west and south, floor follows them, corridor mouth open; the two small ornaments are rightly left out (W-08)",
+    "I-9": "east side of the hall with its point, corner and corridor mouth joined; clean"
+   },
+   "summary": "The three open findings are fixed: the hall has its four wall feet, the corridors are 18 px wide with full octagons for chambers, and the ways past both passages have solid sides that fade out. All walls join, every way is open, and nothing new is wrong."
   }
  ],
  "findings": [
@@ -45,7 +69,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The square hall leaves out the four wall feet that reach into it",
@@ -68,6 +92,13 @@
       "wall-t5929c",
       "floor-29"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "each side of the hall has one point, 13 px deep and 32 px wide, and the floor follows it; the tips lie on the feet in the height map, and the corridor's mouth is open. The four short edges the drops check still names lie 2.1 yalms from the drawn line of the same feet, so they need none of their own."
     }
    ]
   },
@@ -126,6 +157,13 @@
       "floor-27",
       "floor-28"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all five corridors are 18 px wide on the edge of the walkable floor, the four chambers are full octagons 54 px across with slanted sides that run to the corridor mouths, and short jambs keep the doorways narrower, 14 px from line to line."
     }
    ],
    "role": "cartographer",
@@ -152,7 +190,7 @@
    "category": "correctness",
    "title": "The corridors are narrower than on the other maps",
    "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. The round chambers are too small as well: they are drawn about 44 px across with short cut corners, and the floor is a true octagon about 54 px across, its slanted sides running right to the corridor's mouth (see 275/2, H-7 to I-8). Right: the corridor walls on the edge of the walkable floor, about 18 px apart, and the chambers as full octagons. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -187,6 +225,13 @@
       "wall-15",
       "wall-16"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the ways past both passages, west and north, have solid sides that fade out, and go on from the corridor width without a seam."
     }
    ],
    "role": "cartographer",
@@ -205,7 +250,7 @@
    "category": "design",
    "title": "Ways past the passages are dashed, on the maps they lead to solid",
    "text": "These ways past a passage have dashed sides. Seen from the other side, on 275/14, the same passages have solid ones, and so do most maps of the zone. All are the same door with a corridor or hall behind it, so they need one style (Z-01, E-02). Right: data-covered=\"no\" on these context floors, as 275/1, 275/6 and 275/12 have it.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
