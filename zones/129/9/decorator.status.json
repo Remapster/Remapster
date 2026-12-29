@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,18 +20,31 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cb6c8c91c0e235d7aa5e4bebf46661470dd4bfe4",
+    "edges.geojson": "6d0ce826934eccfb42c74937b6a6baba356200f0",
+    "features.geojson": "8d72c9fede5ad02b3b8f7fa8e5ce74f12f0942ef",
+    "frame.json": "8f0cf25f94e51b2c907b9ab31d4a71d7855e84c6",
+    "trim.json": "0fe9a5c6d40133f182b885d15473d9ef9a62d1f8",
+    "walkable.geojson": "0c4d9611b9e1b34b8d9e73679b15c7d4480e246e"
+   }
   }
  ],
  "handoff": [
   {
    "id": "decor-empty",
-   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's outline and the crack lines, which are in the floorplan, and prints no name but the title, which mapgen adds. The brief lists no water and no exit to another zone. The grass, small plants, flat stones and loose rocks on the floor are not on the game map and are left out (T-06, L-09).",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's outline and the crack lines at the chasms; the floorplan has the outline, and since r1 the chasms as filled pits. It prints no name but the title, which mapgen adds. The brief lists no water and no exit to another zone. The grass, small plants, flat stones and loose rocks on the floor, and the rock pillars standing in the chasms, are not on the game map and are left out (T-06, L-09).",
    "applies_to": {
     "box": [
-     840,
+     778,
      836,
      1184,
-     1080
+     1142
     ]
    },
    "for": [
@@ -43,7 +56,7 @@
   },
   {
    "id": "shelves-no-arrow",
-   "text": "The three shelves at the chasms have no red one-way arrow. They are small dead ends about 2 to 4 yalm below the hall, not a way on, the game map leaves them out, and even the small arrow (73 px) is far longer than a shelf is wide. E-09 could be read the other way, as people may be able to drop onto them.",
+   "text": "The three shelves at the chasms have no red one-way arrow. They are small dead ends about 2 to 4 yalm below the hall, not a way on, the game map leaves them out, and even the small arrow (73 px) is far longer than a shelf is wide. E-09 could be read the other way, as people may be able to drop onto them. The pits beside them get no arrow in any case (W-11).",
    "applies_to": {
     "box": [
      865,
