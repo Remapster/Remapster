@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "07f11172b829ebd3751febfb71220a5a7a268fcd",
+    "edges.geojson": "dc535cc4556faeeaf9f724dabf9e164f67d713ef",
+    "features.geojson": "9b3c94e3b7d84826b043350fce83e1d9f9f2bb66",
+    "frame.json": "2d361eaa0c7eb52a308bc8177c9cdc873c351870",
+    "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600",
+    "walkable.geojson": "4c8e0f984695225e1b85f8add143a36ec253db5f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "gate-bars",
-   "text": "The thick bars at the four passages (north 960 672, north-east 1344 800, west 576 1056, east 1344 1056) are the round gates, which the game map draws as thick bars wider than the hall. They stand at the gate's place in the data, up to 9 px from the game map's bar, and are open where the walkway goes through (E-01). They lie on the hall's end wall on purpose: decor-check reports the eight halves for that.",
+   "text": "The bars at the four passages (north 960 672, north-east 1344 800, west 576 1056, east 1344 1056) are the round gates, which the game map draws as thick bars wider than the hall. Since F003 they are paper with a building outline, 39 by 8 px on each side of the way, as on the other maps of the zone. They stand at the gate's place in the data, up to 9 px from the game map's bar, and lie on the hall's end wall on purpose: decor-check reports the eight halves for that.",
    "for": [
     "reviewer"
    ],
@@ -63,7 +81,7 @@
   },
   {
    "id": "south-room-stairs-drawn",
-   "text": "The stairs at the end of the south room's way are seen in mg view --of zone only; the map's own height map lacks them. The game map marks them with one cross line at about x 1250, where the flight starts here.",
+   "text": "The stairs at the end of the south room's way are seen in mg view --of zone only; the map's own height map lacks them. The game map marks them with one cross line at about x 1250, where the flight starts here. Since F002 the way is open past x 1280; the flight still ends there, where this map's floor ends.",
    "applies_to": {
     "box": [
      1248,
@@ -105,6 +123,23 @@
    },
    "outputs": {
     "decor.svg": "f1a6735caf7f8b7be59efed90fb68d05f2859106",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "07f11172b829ebd3751febfb71220a5a7a268fcd",
+    "edges.geojson": "dc535cc4556faeeaf9f724dabf9e164f67d713ef",
+    "features.geojson": "9b3c94e3b7d84826b043350fce83e1d9f9f2bb66",
+    "frame.json": "2d361eaa0c7eb52a308bc8177c9cdc873c351870",
+    "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600",
+    "walkable.geojson": "4c8e0f984695225e1b85f8add143a36ec253db5f"
+   },
+   "outputs": {
+    "decor.svg": "2936c556cc73612c2adf45c44807388e28648773",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
