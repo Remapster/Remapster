@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (battlefield 0.995; all floor 0.995); marked not floor, in none of these shares: 8.4 m.u.² of reached floor: battlefield.ops[1] 2.7 (roof of a shut wooden hut, nobody gets up there); battlefield.ops[2] 4.6 (platform of a small wooden watchtower on posts, no ladder or way up); battlefield.ops[3] 1.2 (tops of the wooden gate frames at the two mouths of the arena); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "d6006161aefd96d9476a702f2f26e84913677dca",
+    "walkable.geojson": "6c82f77aa54a5b8d95fa33461b873fff06cb9246"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-passage-open",
+   "text": "Passage to 93/4. The traced wall runs to a point at about px (881,994), past the data. That is wrong: the way is open and ends straight at x 896 px, from about y 985 to 998 px. Its walls go on as two sides. A boulder stands in the way there in the 3D data; the brief lists it as a door (_2lu), so it is an opening.",
+   "applies_to": {
+    "box": [
+     219,
+     244,
+     228,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-passage-open",
+   "text": "Passage to 93/5. The way is open at y 960 px, from about x 1178 to 1191 px. The game map closes it to a tip. A boulder stands there too, listed as a door (_2lv).",
+   "applies_to": {
+    "box": [
+     293,
+     238,
+     300,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arena-deck",
+   "text": "The arena is a laid plank deck at about 20 yalm; its north wall is rock. Its south edge is no rock wall: a fence of posts and rails stands there and the deck drops to the floor of the same cavern, which is on another map. The ways and chambers on both sides are natural cave ground, though the tracer gives all lines the built class.",
+   "applies_to": {
+    "box": [
+     249,
+     257,
+     279,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arena-mouths",
+   "text": "The two mouths of the arena, about y 1044 to 1056 px, have a timber gate frame and a rock lintel; both are cut away to show the floor, which runs through. The traced line cuts slantwise across the two south corners of the deck beside them (px 990,1058 to 999,1067, and 1101,1064 to 1113,1067): the picture shows the true corners.",
+   "applies_to": {
+    "box": [
+     246,
+     259,
+     282,
+     268
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hut",
+   "text": "A shut wooden hut stands against the east rock wall, px 933 to 941 by 1017 to 1031. Its roof is what the brief calls level 1 (P6): it is no floor and needs no floor-L1. The roof is cut away; the thin rectangle in the wall lines is the hut's side walls and front. The dark shape inside is the rock wall behind it. The game map does not draw the hut.",
+   "applies_to": {
+    "box": [
+     233,
+     254,
+     236,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "watchtower",
+   "text": "A small wooden watchtower on four posts, with no ladder or way up. Its platform is cut away and is no floor; the sticks in the picture are its posts and braces, and the ground runs on under it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     229,
+     264,
+     232,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape that the game map draws: only the cave ceilings, the hut roof, the watchtower platform and the tops of the two arena mouths.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "d6006161aefd96d9476a702f2f26e84913677dca",
+    "walkable.geojson": "6c82f77aa54a5b8d95fa33461b873fff06cb9246"
+   },
+   "outputs": {
+    "trim.json": "05de10bc0762f39f134ef990f9a7065401b43199"
+   }
+  }
+ ]
+}
