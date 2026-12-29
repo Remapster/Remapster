@@ -1,19 +1,22 @@
-# Review r0 of map 79/2, Caedarva Mire
+# Review r0 (second loop) of map 79/2, Caedarva Mire
 
-All 108 cells were looked at. Five findings, all low: nothing on the map leads a player wrong.
+All 102 cells asked for were looked at. Seven findings are done with (F001, F002, F004, F006, F007, F008, F009 fixed), F003 is withdrawn and goes on as a new finding for the cartographer, F005 stays open. Two new findings, both low.
+
+## What is left
+
+- **z27a** (H-8): the decorator moved the arrow for a way that runs straight north, but floor-12 still turns west. Until the cartographer changes it, the arrow hangs free 18 px above the bend. All findings left are low, so the loop may end before that happens: then this half-done change stays on the map. An editor may want to send it once more.
+- **z27c** (G-8): its free arrow now ends about 95 px from the shared name, as the name moved up.
+- **F005** (O-1, O-13): two coasts fade away with the sea. That is compose's.
 
 ## What I am unsure of
 
-- **The three one-way drops** (F-6, F-7, G-9). The heights fit: the ground falls 2 to 5 yalms within a few px. No source says that nobody can walk back up. If people can, the red arrows are wrong, and the exits z27e and z27g are reachable from everywhere. Somebody should try it in the game.
-- **The ground south of the basin in G-10.** The data has walkable floor there down to y 1344, below a bank of about 3 yalms. It is left out. I agree, as it ends in a straight data edge, has no exit and is not on the game map. If people can drop down there, it is missing floor.
-- **The tunnel behind door _273** (I-9) fades out without a name. The data lists no exit there. It is probably the way into an assault area.
-- **Coasts under the lettering of the game map** (L-3, M-3, J-7, K-7) are partly a guess, and I cannot check them.
-- **Islet lines.** S-02 asks for half opacity on islets only the game map has; S-04 has every coast look like a wall. I asked for half opacity on the small islets only. Where an islet ends and an island begins is for the editors to say.
+- **Tent and mountains beside map 79/1**: I see this map only, so I could not compare their size there.
+- **The three one-way drops** (F-6, F-7, G-9): judged from the heights, no source says that nobody can walk back up. The exits z27e and z27g count as not reachable only because of them.
+- **The ground south of the basin in G-10**: the data has walkable floor there, without an exit; it is left out, and I agree. If people can drop down there, it is missing floor.
+- **The tunnel behind door _273** (I-9) fades out without a name, as the data lists no exit there.
+- **Coasts under the lettering of the game map** (L-3, M-3, J-7, K-7) are partly a guess.
 
 ## What the checks print, and why it is no finding
 
-- reach: z27e and z27g not reachable: follows from the one-way drops.
-- doors: _273, _278 and _279 "wall through" are the dashed sides of the covered ways, the mouths are open. _271 is a gate in an open way. _274 and _275 lie in the ground.
-- lint: the loose ends at x 1984 are coasts that run out at the frame; those looked at inside the basins are ledges that end in the open.
-- labels: the names "over water" have no room on the land, or name the islands as a whole.
-- drops: I measured the ledges and looked at the basins in the height map, but did not go through all 839 lines the tool prints. Most of the tallest are at tunnel sides and banks that have a line close by.
+- labels: the box of mountain-1 touches the box of z27a's name, but the drawn strokes keep clear of the letters. The names over water have no room on the land, or name the islands as a whole.
+- reach, doors, lint and drops: the counts are the same as in the last review, and so are the reasons: one-way drops, dashed sides of covered ways, coasts that run out at the frame, ledges that end in the open.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -100,7 +100,46 @@
    "at": "2026-12-28",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "2f046b7504309b539fb5befac9d18224373530bf",
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "labels.json": "bfa766591074308742857b5ea2bd17c9ecf40777",
+      "map.svg": "d1dcbea34cdb4f2969af98b93c5063f5e88c47d4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "O-1/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast wall-2 fades away with the water"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "G-8/b3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The arrow of z27c ends far from its name"
+      },
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "H-8/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The way of z27a turns west, away from its arrow"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -115,7 +154,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+     },
+     "cartographer": {
+      "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+      "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+     },
+     "decorator": {
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+      "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -138,6 +205,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-28",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
