@@ -1,0 +1,142 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "756ef8b37e8e29452b72366af22ae375ab4a1d30",
+    "features.geojson": "9928d6c1b573c084c4bcc0dc78551131790a6529",
+    "frame.json": "556137f0fb186661b7cb061cf131b5b96d55ad55",
+    "trim.json": "d0693c10aa54afd8516b99a55a13652433a1768e",
+    "walkable.geojson": "149baf5bd58fe905d867d17281d3046aedf735ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-ledges",
+   "text": "Two rock ledges cross the whole way, about 4 yalms high. ledge-1 at (918, 737): people drop from the west (3.3 yalms) to the east (-0.6) and cannot climb back. A one-way arrow (E-09) belongs across it, pointing east. The game map does not show the ledge and the traced lines do not have it.",
+   "applies_to": {
+    "box": [
+     896,
+     718,
+     946,
+     756
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-ledge-south",
+   "text": "ledge-2 at (1057, 1065), as ledge-1: people drop from the south (7.2 yalms) to the north (3.4) and cannot climb back. A one-way arrow (E-09) belongs across it, pointing north.",
+   "applies_to": {
+    "box": [
+     1038,
+     1036,
+     1076,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-ends",
+   "text": "Eight ways are open and run on a short piece: they lead to other maps of the zone. The game map closes them. The dead ends at (928, 864), (1251, 1375) and (865, 1571) are real and stay closed. data-covered is set to no on all eight, so that the same kind of tunnel looks the same everywhere.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-sides",
+   "text": "svgq.py doors says 'wall through' at _1xm, _1xv, _1x8, _1xc, _1xb and _1x7. Those are the side walls of the tunnel inside the long box of the door; no wall crosses the way.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillar",
+   "text": "The small ring at (1138, 967) is a rock pillar people walk round, about 15 square yalms. It is neither a hole nor a pit. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     1130,
+     958,
+     1147,
+     977
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-frames",
+   "text": "Four round ice frames stand over the way inside the map, at (1024, 864), (1120, 900), (1184, 1022) and (992, 1406). People walk through them; the floor there is plain and open on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "The rippled rock at (1048, 600), (1054, 790), (930, 936), (932, 1448) and (985, 1498) is uneven sloping rock, not laid stairs as far as the pictures show. I left plain floor.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "756ef8b37e8e29452b72366af22ae375ab4a1d30",
+    "features.geojson": "9928d6c1b573c084c4bcc0dc78551131790a6529",
+    "frame.json": "556137f0fb186661b7cb061cf131b5b96d55ad55",
+    "trim.json": "d0693c10aa54afd8516b99a55a13652433a1768e",
+    "walkable.geojson": "149baf5bd58fe905d867d17281d3046aedf735ee"
+   },
+   "outputs": {
+    "drawing.svg": "6ed0390f3771072b70964cc3fb11abb3761808a1"
+   }
+  }
+ ]
+}
