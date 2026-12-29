@@ -1,0 +1,122 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the caves and tunnels, also where they run under the courtyard, and the stairs up from them",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      250,
+      246,
+      278,
+      305
+     ],
+     "h": [
+      -0.9,
+      3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "yama_1_m",
+      "yama_2_m",
+      "yama_3_m",
+      "yama_4_m",
+      "yama_5_m",
+      "yama_6_m",
+      "ronf2_m_p03"
+     ],
+     "why": "the hills outside the courtyard: scenery over the tunnels, with no walkable floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ronf1_p01",
+      "ronf1_p02",
+      "ronf1_p03",
+      "ronf1_p04",
+      "ronf1_p05"
+     ],
+     "why": "the courtyard over the tunnels: the courtyard trim shows it"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_ron_k01",
+      "_ron_k02",
+      "_ron_k03"
+     ],
+     "why": "the courtyard's plants, left in the air without its floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      140,
+      190,
+      368,
+      318
+     ],
+     "h": [
+      3,
+      16
+     ],
+     "why": "tops of the courtyard's walls, 8 yalms up, and tree tops: nobody gets there"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs of the caves and tunnels"
+    }
+   ]
+  },
+  {
+   "name": "courtyard",
+   "why": "the open courtyard over the tunnels, with its way south",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      250,
+      246,
+      278,
+      305
+     ],
+     "h": [
+      -0.9,
+      3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "yama_1_m",
+      "yama_2_m",
+      "yama_3_m",
+      "yama_4_m",
+      "yama_5_m",
+      "yama_6_m",
+      "ronf2_m_p03"
+     ],
+     "why": "the hills outside the courtyard: scenery over the tunnels, with no walkable floor"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree tops and wall tops over the courtyard"
+    }
+   ]
+  }
+ ]
+}

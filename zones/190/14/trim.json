@@ -1,0 +1,46 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tomb",
+   "why": "the round chamber, its antechamber and the corridor, as one",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": -5.2,
+     "why": "the vaults, the leaning upper walls and the upper part of the monument; 2.3 yalm over the floor, so its foot and the foot of every wall stay"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      144,
+      208,
+      160,
+      223.5
+     ],
+     "h": [
+      -5.1,
+      -1.5
+     ],
+     "why": "the sills of the wall niches, about 4 yalm over the chamber floor with no way up: part of the wall"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:165"
+     ],
+     "why": "the faces of the stone monument in the middle: a thing standing on the floor"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.5,
+    "shortest_line_yalm": 4
+   }
+  }
+ ]
+}
