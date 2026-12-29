@@ -1,0 +1,193 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6c841e45658f0eefe206acc0ef613faebb1df948",
+    "features.geojson": "25e98ecba3ecd3adbffe52315905b28445bd66bc",
+    "frame.json": "e7d151e22c75a9cee4afc42d29f063b57e5dbb52",
+    "trim.json": "de27e902ce710cd8a3e6f18c16c195d49a2e3b83",
+    "walkable.geojson": "5d99a3ef0d79a4605320d6a4df0bc2869c9f298b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "plank-bridges",
+   "text": "The game map leaves out the high plank bridges and the two rock hills; the data has them. Decks at 5 to 6 yalms over camp floor at -3, drawn on floor-L1. The closed inner outlines on the terraces are rock (13 to 19 yalms), not pits.",
+   "applies_to": {
+    "box": [
+     930,
+     884,
+     1078,
+     1014
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-bridges",
+   "text": "14 short plank bridges cross the notches at the seven corners of the camp. Only about 3 px lie between each deck and the cliff, so the deck is drawn up to the cliff and has a line only on its open side. They are the only way along the terraces: keep them open.",
+   "applies_to": {
+    "box": [
+     848,
+     846,
+     1132,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-ramp",
+   "text": "The gap between the two tapering ledges is meant: the ground rises there as a ramp from the camp floor to the north-east terrace. It is a slope without steps.",
+   "applies_to": {
+    "box": [
+     1044,
+     862,
+     1086,
+     882
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-banks",
+   "text": "Three low banks below the terrace points, 1.0 to 1.2 yalms high (traced wall-t4802c, wall-t7917d, wall-t8ad45 and near them), have no line on purpose: with one they read as clutter against the ledge and the bridges. The game map has nothing there. Your call under W-05.",
+   "applies_to": {
+    "box": [
+     904,
+     910,
+     1086,
+     1020
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tree-rings",
+   "text": "Small rings in the height map of the camp, about 6 to 8 px wide, seem to be the feet of large trees in the 3D view. They have no line.",
+   "applies_to": {
+    "box": [
+     890,
+     890,
+     1092,
+     1046
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hut-furniture",
+   "text": "The upper-level piece P54 is a tank on legs and hanging shelves. It is left out; the cave floor runs on under it.",
+   "applies_to": {
+    "box": [
+     1098,
+     1034,
+     1136,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "Seven rows of the brief, six ways: the stairs and door _1u3 to 66/1 are one tunnel at (832, 992), which the game map does not draw. The brief gives stairs there; I saw no steps on this map.",
+   "applies_to": {
+    "box": [
+     796,
+     980,
+     860,
+     1004
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-banks",
+   "text": "Short steps of 1 to 1.4 yalms in the caves are banks at the foot of the rock wall and have no line, as on the game map.",
+   "applies_to": {
+    "box": [
+     848,
+     784,
+     1262,
+     1270
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6c841e45658f0eefe206acc0ef613faebb1df948",
+    "features.geojson": "25e98ecba3ecd3adbffe52315905b28445bd66bc",
+    "frame.json": "e7d151e22c75a9cee4afc42d29f063b57e5dbb52",
+    "trim.json": "de27e902ce710cd8a3e6f18c16c195d49a2e3b83",
+    "walkable.geojson": "5d99a3ef0d79a4605320d6a4df0bc2869c9f298b"
+   },
+   "outputs": {
+    "drawing.svg": "648695bbb45b46907b28a5dc5ec0c2d3c40b89f0"
+   }
+  }
+ ]
+}
