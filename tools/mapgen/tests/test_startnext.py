@@ -71,7 +71,7 @@ class Next(Queue):
         add = lambda key, note: self.gh.issue(f'<!-- mapgen-queue map={key} -->{note}', labels=['mapgen-compose-only'])
         add('900/0', compose)
         raised, lowered = add('900/1', compose), add('901/0', review)
-        self.gh.comment(raised, 'kind: review-loop')
+        self.gh.comment(raised, 'review-loop')
         self.gh.comment(lowered, compose)
         self.ticket('902/0')
         code, text = self.go(5)

@@ -335,7 +335,7 @@ class Claims(Queue):
         self.push(self.at, c)
         d = self.commit('two', {'zones/900/1/labels.json': '{"labels": []}'})
         self.push(c, d)
-        self.gh.comment(max(self.gh.issues), 'kind: review-loop')                                    # compose-only has no run
+        self.gh.comment(max(self.gh.issues), 'review-loop')                                    # compose-only has no run
         code, said = self.main('claim', '900/1')
         self.assertEqual(code, 0)
         self.assertIn('./mg run 900/1', said)

@@ -277,17 +277,17 @@ class Regen(Queue):
             with self.subTest((asked, by_hand)):
                 self.gh.issues.clear()
                 self.go('900/0', '--kind', asked)
-                self.gh.comment(self.only()['number'], f'Please look.\r\nKind: {by_hand}\r\n')
+                self.gh.comment(self.only()['number'], f'Please look.\r\n{by_hand.title()}\r\n')
                 self.assertEqual(self.kind(), 'review-loop')
         self.gh.issues.clear()
         n = self.ticket('900/0')                                                # by hand first, then the command
-        self.gh.comment(n, 'kind: full-regeneration')
+        self.gh.comment(n, 'full-regeneration')
         self.go('900/0', '--kind', 'compose-only')
         self.assertEqual((self.kind(), self.only()['labels']), ('full-regeneration', ['mapgen-queue', 'mapgen-full-regeneration']))
 
     def test_the_bare_name_on_a_line_of_its_own(self):
         for text, kind in (('review-loop', 'review-loop'), ('Please.\r\n\r\n  Full-Regeneration  \r\n', 'full-regeneration'),
-                           ('> a quote\n\ncompose-only', 'compose-only'), ('kind: review-loop', 'review-loop')):
+                           ('> a quote\n\ncompose-only', 'compose-only')):
             with self.subTest(text):
                 self.assertEqual(Q.by_hand(text), [kind])
         self.go('900/0', '--kind', 'compose-only')
@@ -297,13 +297,13 @@ class Regen(Queue):
         self.assertEqual(self.kind(), 'review-loop')
 
     def test_what_is_no_line_by_hand(self):
-        for text in ('this could be kind: full-regeneration', 'this is no review-loop', 'full', '> kind: full-regeneration', '> review-loop',
+        for text in ('kind: review-loop', 'this is no review-loop', 'full', '> kind: full-regeneration', '> review-loop',
                      '> they wrote\nreview-loop', '    review-loop', '`review-loop`', '- review-loop', '```\nreview-loop\n```',
                      'review-loop, maybe', 'kind: huge'):
             with self.subTest(text):
                 self.assertEqual(Q.by_hand(text), [])
         self.go('900/0', '--kind', 'compose-only')
-        self.gh.comment(self.only()['number'], 'kind: full-regeneration', by=STRANGER)
+        self.gh.comment(self.only()['number'], 'full-regeneration', by=STRANGER)
         self.assertEqual(self.kind(), 'compose-only')
 
     def test_compose_only_has_no_claim_until_it_is_raised(self):
@@ -312,7 +312,7 @@ class Regen(Queue):
         held, lines = Q.claim(self.hub, '900/0', repo=self.root)
         self.assertEqual((held, T.load('900/0', self.root)), (False, None))
         self.assertIn('compose-only', lines[0])
-        self.gh.comment(n, 'kind: review-loop')
+        self.gh.comment(n, 'review-loop')
         held, lines = Q.claim(self.hub, '900/0', repo=self.root)
         self.assertTrue(held, lines)
         self.assertEqual([x.get('kind') for x in T.load('900/0', self.root)['asked']], ['compose-only', 'review-loop'])
@@ -340,7 +340,7 @@ class Regen(Queue):
     def test_the_list_says_the_kind(self):
         self.go('900/0', '--kind', 'compose-only')
         self.go('900/1', '--kind', 'compose-only')
-        self.gh.comment(max(self.gh.issues), 'kind: full-regeneration')
+        self.gh.comment(max(self.gh.issues), 'full-regeneration')
         self.assertRegex('\n'.join(Q.listed(self.hub, repo=self.root)), r'900/0 .*  compose-only  open for .*\n.*900/1 .*  full-regeneration  open for ')
 
     def test_what_a_kind_does_not_go_with(self):
@@ -352,22 +352,12 @@ class Regen(Queue):
         self.ticket('900/0')
         self.assertEqual((self.go('--all', '--kind', 'compose-only', '--dry-run')[0], self.gh.writes()), (0, []))
 
-    def test_tag_closes_the_compose_only_tickets_of_the_maps_it_has_made(self):
-        self.go('900/0', '900/1', '901/0', '--kind', 'compose-only')
-        self.go('902/0', '--kind', 'full-regeneration')
-        a, b, c, d = sorted(self.gh.issues)
-        picture = lambda key, status='modified': {'filename': f'zones/{key}/{RD.PICTURE}', 'status': status}
-        self.gh.files[77] = [picture('900/0'), picture('900/1'), picture('902/0'), {'filename': 'zones/901/0/map.svg', 'status': 'modified'}]
-        self.gh.bodies[77] = f'Composed again.\n\nCloses #{a}.'
-        lines = Q.tag(self.hub, 77)
-        self.assertEqual(self.gh.bodies[77], f'Composed again.\n\nCloses #{a}.\n\nCloses #{b}.')
-        self.assertIn(f'#{a}, #{b}', lines[1])
-        self.gh.files[77].append(picture('901/0'))
+    def test_tag_closes_nothing(self):
+        """The branch may not have the change that the ticket is for."""
+        self.go('900/0', '--kind', 'compose-only')
+        n = len(self.gh.writes())
         Q.tag(self.hub, 77)
-        self.assertTrue(self.gh.bodies[77].endswith(f'Closes #{b}.\n\nCloses #{c}.'))
-        was = self.gh.bodies[77]
-        Q.tag(self.hub, 77)
-        self.assertEqual(self.gh.bodies[77], was)
+        self.assertEqual(self.gh.writes()[n:], [('POST', 'labels'), ('POST', 'issues/77/labels')])
 
 
 if __name__ == '__main__':

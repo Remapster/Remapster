@@ -55,7 +55,7 @@ Pick with `--type` or `--event` only when the change is about that type or theme
 When only compose's part changes, no role has to work. Compose the maps again (`./mg compose <map>`, `./mg picture <map>`), many in one pull request, and put the label on it before it is merged: `./mg q tag <pull request>`.
 
 - In the same pull request as your change: no map needs a ticket.
-- Later, or by somebody else: open a compose-only ticket for each map that comes out different, `./mg q regen <maps> --kind compose-only --why "..."`. The pull request that composes them closes these tickets: `./mg q tag` writes that into its text, for each map whose picture it changes. Give it again after adding maps. A map that turns out to look the same is in no pull request: close its ticket by hand, with a comment that says so.
+- Later, or by somebody else: open a compose-only ticket for each map that comes out different, `./mg q regen <maps> --kind compose-only --why "..."`. The pull request that composes them says `Closes #N` for each in its text. Write that only for a map that the branch composed with your change.
 
 ## The tickets
 
@@ -65,7 +65,7 @@ When only compose's part changes, no role has to work. Compose the maps again (`
 4. If you will not be there for the merge, tell your coordinator or the editor that the tickets are still to be opened, with the command.
 
 - `--why` reaches the roles of the run, so say what they should do differently, not only which file changed. **Without `--kind`, a reason means full-regeneration.**
-- A ticket keeps the largest kind that anybody asked for. To raise one by hand, comment with its name on a line of its own, such as `review-loop` (`kind: review-loop` works too).
+- A ticket keeps the largest kind that anybody asked for. To raise one by hand, comment with its name on a line of its own, such as `review-loop`.
 - Choose with map names, zones, `--type dungeon,city`, `--event abyssea,dynamis` or `--all`, and take out with `--except 222,9/3`. Alternates of a named map come along only with `--alternates`: an original's own new drawing reaches them later by itself.
 - `--fresh` throws the drawing away. Only when the old one cannot be mended, and an editor agrees.
 - If the command breaks off, give it again: nothing is opened twice. `./mg q regen -h` has the rest, SPEC 48 how it works.
