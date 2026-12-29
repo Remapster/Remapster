@@ -1,0 +1,108 @@
+{
+ "format": "remapster-findings/2",
+ "map": "66/8",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:03Z",
+   "reviewed": {
+    "decor.svg": "475d9728d9fe3b7c4a1e886661f7ada8de76e93f",
+    "drawing.svg": "a82c4ee825955366e75592dc52dd0df7359c2f14",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "970a99a1da658f39bb0670c71aad7fef936381eb"
+   },
+   "coverage": {
+    "H-5": "only the faded end of the way to 66/9, the rest is bare paper; clean",
+    "I-5": "only the faded end of the way to 66/9; clean",
+    "H-6": "tunnel junction and the way north are open and follow the data; clean",
+    "I-6": "bend of the north way and the small chamber with the jar-shaped cell follow the data; door _jup belongs to that cell, so it needs no opening in a wall",
+    "F-6": "bare paper, nothing in the data either; clean",
+    "G-6": "small chamber and tunnel follow the data; ledge-34 is a short bank that runs out into the slope, as the heights show",
+    "F-7": "the way to 66/7 fades out open; corner of the west hall is clean",
+    "G-7": "ledge-30 lies on the bank right across the crossing, high side south and west; the arrow points down it, but its west wing touches the wall",
+    "H-7": "crossing, its dead end and door _1up are open and right; ledge-32 and ledge-33 are short banks that run out into the slope",
+    "I-7": "ledge-31 lies on the bank right across the crossing, high side south and east, and the arrow points down it; the way to 66/9 is open",
+    "H-8": "mound with its step and top, and the corner steps, match the heights; tunnel mouths are free",
+    "I-8": "tunnel to the east hall is open at both ends; ledge-7 and ledge-8 lie on the steps in the heights, and the ramp between their open ends is free",
+    "J-7": "corner of the east hall and the end of the way to 66/9; clean",
+    "J-8": "outer wall of the east hall runs along the foot of the high ledges, as the handoff says; clean",
+    "F-8": "outer wall of the west hall runs along the foot of the high ledges; clean",
+    "G-8": "ledge-1 and ledge-2 lie on the steps in the heights with the ramp free between their ends; the tunnel to the middle hall is open",
+    "F-9": "way to 66/7 past door _1uo is open and fades out; clean",
+    "G-9": "the raised way is narrow at the hall's south side but open; ledge-36 is a short bank that runs out into the slope; chamber and tunnels follow the data",
+    "H-9": "tunnel from the middle hall is open; ledge-13 and ledge-14 lie on the steps in the heights with the ramp free between their ends",
+    "G-10": "corner of the south hall only; clean",
+    "H-10": "south wall and its bay follow the foot of the high ledges; clean",
+    "I-9": "raised way of the south hall, its tunnel east and the tunnel south join as in the data; clean",
+    "I-10": "bulge in the tunnel and the way to 66/3 are open; the 1 yalm step at the bulge's west side is too low for a line",
+    "J-9": "way to 66/9 is open; ledge-37 runs 5 px past the end of its bank and stops blunt beside the clay jar",
+    "J-10": "bare paper but for the faded end of the way to 66/3; clean"
+   },
+   "summary": "The map shows every hall, tunnel, ramp and passage of the data at its place, and a player can find the way through it. Walls, ledges and one-way drops match the heights. Only two small blemishes are left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "G-7/c2",
+   "box": [
+    886,
+    866,
+    906,
+    934
+   ],
+   "ids": [
+    "drop-west"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "drop-west has no room round its head",
+   "text": "The west wing of the arrow's head, at about (888, 883), touches the corner where wall-22 and ledge-30 meet, and its tail end at about (899, 930) touches wall-24. E-09 asks for room round the head. Right: head and tail stand clear of the walls and the arrow still crosses ledge-30 from the south to the north. About 3 px farther south and turned about 3 degrees clockwise should do it, as the chamber is wider to the east; the size (65 %) is right. drop-east has a little more room and can stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "J-9/c3",
+   "box": [
+    1268,
+    1150,
+    1286,
+    1166
+   ],
+   "ids": [
+    "ledge-37"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "ledge-37 runs on past its bank and ends blunt",
+   "text": "In the heights the bank steps by more than 1 yalm only up to about (1277, 1156); beyond it the ground is a slope people walk (measured from (1278, 1148) to (1284, 1158): one floor, no step). ledge-37 goes on to (1281, 1152), where it stops with a round, full-width end beside the clay jar, though it ends in the open (W-10). Right: it ends at about (1276, 1156), away from the jar, and runs out to a point.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
