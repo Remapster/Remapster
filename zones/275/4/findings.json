@@ -36,6 +36,35 @@
     "G-11": "passage south to 275/7 is dashed, but only its own ceiling lies over it"
    },
    "summary": "The halls, corridors, terraces and passages stand where the data has them, every way is open and every wall joins. Three things are off: the low platform in the west hall reads as a solid block, two passages are dashed though nothing lies over them, and three low steps in the great hall have lines the style guide leaves out."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T05:33Z",
+   "reviewed": {
+    "decor.svg": "dcc98a68693156bcb796d58b4d9d4effeca6841f",
+    "drawing.svg": "01c5618fc56e59f50a95216f1c0ea4c6d86b8004",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "09316f28d77a35d5659bea0c755f162f1194defb"
+   },
+   "coverage": {
+    "F-7": "west edge of the great hall, unchanged and clean",
+    "G-7": "step lines gone, plain floor up to the pillar; ledge pair and arrow as before",
+    "F-8": "floor runs through the hall, only a thin unfilled diamond marks the raised middle, clear way round and over it",
+    "G-8": "step lines gone, plain floor from the west mouth to the pillars, clean",
+    "G-10": "south door open, the walls of the way past it go on solid from the hall without a gap",
+    "H-10": "unchanged, hall and corridors join, clean",
+    "G-11": "passage south to 275/7 now has solid sides that fade out, clean",
+    "H-8": "unchanged, east side and corridor join, arrow heads on the low floor; the raised foot of the east wall rightly has no line",
+    "I-8": "unchanged, passage south to 275/8 open and fading",
+    "H-9": "east door open, the walls of the way past it go on solid from the hall; root left out as the style guide has it (L-09)",
+    "I-9": "passage east to 275/8 now has solid sides that fade out, clean",
+    "G-6": "unchanged, corridor corner joins, clean",
+    "H-6": "unchanged, hall and corridors join, clean",
+    "H-7": "unchanged, terrace edge meets the slanted wall, passage corridor east open",
+    "G-9": "unchanged, corridor and hall join, clean"
+   },
+   "summary": "All three findings are fixed and nothing else moved. Every way is open, the walls join, and the map reads clearly."
   }
  ],
  "findings": [
@@ -55,7 +84,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The low platform reads as a solid block that fills the west hall",
@@ -78,6 +107,13 @@
       "platform",
       "platform-top"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the dark outline and the paper fill are gone, the floor runs through the hall, and only a thin unfilled diamond marks the raised middle"
     }
    ]
   },
@@ -97,7 +133,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two passages are dashed though nothing lies over them",
@@ -120,6 +156,13 @@
       "floor-4",
       "floor-5"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the sides of both ways, south and east, are solid from the hall on and fade out like the other four"
     }
    ]
   },
@@ -140,7 +183,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three low steps in the great hall have lines",
@@ -164,6 +207,13 @@
       "step-2",
       "step-3"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the three lines are gone, the floor is plain from the west mouth to the pillars"
     }
    ]
   }
