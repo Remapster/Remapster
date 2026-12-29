@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a75893a91e1db46005d08934e35899cb1869e7c9",
+    "edges.geojson": "013a8e5f0d4f277f6d201ebb47d0c2d35351a111",
+    "features.geojson": "d427e14da6f4276129124b64d86222f5c810231b",
+    "frame.json": "b9ed20dcbabbccb4870043299c7bb06c45947b83",
+    "trim.json": "81f1d36d706d52447a2760d4825ec2209b847f0a",
+    "walkable.geojson": "a72d83e03d6c2c6a756b16e7fc5adff0d7ebc46d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "empty-decor",
-   "text": "decor.svg has no shapes and labels.json has no labels on purpose. The game map prints no name and draws no landmark or water here, the brief lists no exit to another zone, and there is no feedback. The paving patterns in the halls are flat floor and were left out.",
+   "id": "little-decor",
+   "text": "decor.svg has only the two one-way arrows of F004, and labels.json has no labels, on purpose. The game map prints no name and draws no landmark or water here, the brief lists no exit to another zone, and there is no feedback. The paving patterns in the halls are flat floor and were left out.",
    "applies_to": {
     "box": [
      768,
@@ -60,37 +78,18 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-one-way",
-   "text": "No red arrows at the two ledges beside the ramp. Nothing in the data here says whether people can drop from the terraces; both levels are joined on foot at the ramp's top, and the terraces are only 16 px wide, too narrow for the small arrow. If an editor knows that people drop there, E-09 would ask for one.",
+   "id": "one-way-slanted",
+   "text": "The two one-way arrows (F004) cross the slanted part of the ledges at a steep angle, and the west one is mirrored, so that their tails stay on the 16 px wide raised sides and their heads keep apart. That people can drop there comes from the finding, not from the data here.",
    "applies_to": {
     "box": [
      1014,
      850,
      1090,
-     890
+     915
     ]
    },
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "ways-past-differ",
-   "text": "In the preview the ways past (956,757) and (1073,1180) have solid sides, the other five dashed ones. The brief lists a door, _pm3, at the first and a gate at the second. Please check whether data-covered on their context floors (floor-5, floor-20) should say so (E-02).",
-   "applies_to": {
-    "box": [
-     945,
-     715,
-     1115,
-     1190
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -112,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "d1c63609387759665f0ff6a44e213b936d4e5a90",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a75893a91e1db46005d08934e35899cb1869e7c9",
+    "edges.geojson": "013a8e5f0d4f277f6d201ebb47d0c2d35351a111",
+    "features.geojson": "d427e14da6f4276129124b64d86222f5c810231b",
+    "frame.json": "b9ed20dcbabbccb4870043299c7bb06c45947b83",
+    "trim.json": "81f1d36d706d52447a2760d4825ec2209b847f0a",
+    "walkable.geojson": "a72d83e03d6c2c6a756b16e7fc5adff0d7ebc46d"
+   },
+   "outputs": {
+    "decor.svg": "d8cee3a05f4bd0672bfac1b979d3c20f4f5941e3",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
