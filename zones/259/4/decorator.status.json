@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "37777f7e8e4ab13a81828e0c8685ad26b548b508",
+    "edges.geojson": "d16f4d0468d09eb2a4300591571b7a02951588b3",
+    "features.geojson": "2d46d8f2c9efdc8abb3e75be1c9b4c8e2a0b87b0",
+    "frame.json": "464243f16c267eef998de41e3120456f8a8f66b6",
+    "trim.json": "3dccd9b98499aaa9a07b44f56680efd4d4b5bea2",
+    "walkable.geojson": "e185917efbeac4e355cc785e4d89f6de5d7c5c37"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "canal-water",
+   "text": "The canals are drawn as water because the game map fills them green. The data has only a dry bed there, so they are missing from the brief's water table. They have the river colour (S-03), not the greener one of ponds.",
+   "applies_to": {
+    "sub_area": "canals"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "climbs-are-ramps",
+   "text": "The ways up to the round stone platforms and to the bridges at both east crossings are smooth ramps of planks. The lines across them are the joints between planks, not treads, so there are no stairs (F-08).",
+   "applies_to": {
+    "sub_area": "walkways"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-bars",
+   "text": "The game map draws a thick bar across the way at the gates to the other maps. They are left out: the maps have no door symbols (R-03), and a passage is open (E-01).",
+   "applies_to": {
+    "sub_area": "passages"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "The game map prints no name but the title, and the map has no exits to other zones, so labels.json is empty.",
+   "applies_to": {
+    "box": [
+     540,
+     548,
+     1508,
+     1500
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-house-strips",
+   "text": "The strips north and south of the way east of the stone platform are masonry and have no water. The game map draws green up to a wider way there.",
+   "applies_to": {
+    "box": [
+     1120,
+     876,
+     1156,
+     916
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "37777f7e8e4ab13a81828e0c8685ad26b548b508",
+    "edges.geojson": "d16f4d0468d09eb2a4300591571b7a02951588b3",
+    "features.geojson": "2d46d8f2c9efdc8abb3e75be1c9b4c8e2a0b87b0",
+    "frame.json": "464243f16c267eef998de41e3120456f8a8f66b6",
+    "trim.json": "3dccd9b98499aaa9a07b44f56680efd4d4b5bea2",
+    "walkable.geojson": "e185917efbeac4e355cc785e4d89f6de5d7c5c37"
+   },
+   "outputs": {
+    "decor.svg": "7df6652cf5a201588c7dac3498d96eb961300f81",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
