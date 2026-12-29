@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "76/5",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -23,5 +23,38 @@
    "summary": "A small closed arena map that follows the game map's composition with the data's true shapes. The three halls, the corridors, the stairs and the platform are one connected floor through narrow doorways; the drop to the south floor, the ring and the pit read clearly. No faults found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    950,
+    1046,
+    970,
+    1066
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The five round platforms are missing, all other maps draw them",
+   "text": "The texture and the 3D view show the square platform with a blue disc five times: at (1024,992), (960,1056), (1088,1056), (982,1162) and (1066,1162). It is the one drawn on 76/1, 76/2, 76/3 and 76/4, and here nothing is drawn for it, so these rooms look empty. Right for all five maps, as 76/4 has it (platform-centre and platform-centre-disc): a square of 20 by 20 px with a disc of radius 6 at its centre, both rm-s-decoration, no fill. The four pillars round some of them need no drawing.",
+   "status": "open"
+  }
+ ]
 }
