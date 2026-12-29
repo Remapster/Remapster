@@ -1,0 +1,15 @@
+# Yorcia Weald [U], 264/11, decorator, r0
+
+No remarks and no findings this round. Water: the brief lists none. Stairs: none in the texture. Names and exits: none, as the game map prints only the title and exits.json is empty.
+
+Drawn:
+- The wood the game map shows round and between the ways, as one outline (canopy).
+- The root hollow at the east end: a thick root round the dead end.
+- The great root tree at about 1166,985: its two legs, with the way open between them.
+- A rock on each of three small banks where the wood's trees do not fit.
+
+Unsure of:
+- The game map is faint and has no clear fit to the data, so the outer edge of the wood is approximate.
+- The rocks stand for the game map's small round shapes there; those could also be trees.
+- The game map does not draw the two root landmarks; they come from the 3D view and the cartographer's handoff.
+- The bank tops are drawn as not walked on, as in the floorplan. Whether people can walk up is still open.

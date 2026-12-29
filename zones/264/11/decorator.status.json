@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+    "edges.geojson": "46c5b809926d2537ed4254ea003a241a1a148762",
+    "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+    "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+    "trim.json": "926e5b8da754263141d8e7e07dd581059637bde7",
+    "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and exits.json has no exit. The two passages lead to other maps of the same zone and get no name (E-04).",
+   "applies_to": {
+    "box": [
+     820,
+     850,
+     1272,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root-tree-legs",
+   "text": "The great tree at about 1166,985 is cut off at the top and stands on two root legs. They are drawn as two shapes with a gap between them, as in the 3D view: people walk through between the legs, so the way is not closed here.",
+   "applies_to": {
+    "box": [
+     1150,
+     968,
+     1184,
+     1000
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root-hollow-arch",
+   "text": "The root arch over the hollow at the east end is drawn as a thick root round the hollow. The root also lies over the floor, but that part is left out, so that the floor under it shows. The game map does not draw this root; the 3D view and the brief are the source.",
+   "applies_to": {
+    "box": [
+     1204,
+     1020,
+     1264,
+     1078
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wood-over-banks",
+   "text": "One wood outline covers all the land the game map fills with trees; compose keeps it off the ways. Three banks too small for its trees have a rock instead, for the steep rock in the data. The game map cannot be lined up closely with the data, so the outer edge of the wood is approximate.",
+   "applies_to": {
+    "box": [
+     776,
+     834,
+     1314,
+     1306
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+    "edges.geojson": "46c5b809926d2537ed4254ea003a241a1a148762",
+    "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+    "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+    "trim.json": "926e5b8da754263141d8e7e07dd581059637bde7",
+    "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+   },
+   "outputs": {
+    "decor.svg": "bb2b936e0a2f9a9b901845150c1c364b9ca981aa",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
