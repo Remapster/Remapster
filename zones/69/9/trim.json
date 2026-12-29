@@ -1,0 +1,28 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the tunnels and chambers of the sanctum, the only storey of this map",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock ceilings, arches and door frames over the tunnels"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:577"
+     ],
+     "why": "the flank of the ice pillar in the east chamber: a cone of ice up to the ceiling, no bridge (piece P2)"
+    }
+   ]
+  }
+ ]
+}
