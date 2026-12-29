@@ -1,0 +1,261 @@
+{
+ "format": "remapster-findings/2",
+ "map": "136/0",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:24Z",
+   "reviewed": {
+    "decor.svg": "f369c0c960926d0879fc7f3170945685079c9ed6",
+    "drawing.svg": "225c1a3848d2520a9fbf14c28aa4304c8922dc68",
+    "labels.json": "731f9f9af15018bc9bc379a1b259a9dbf4db4b37",
+    "map.svg": "48d163f94bbda3ea6694d13ea1be0142b5224aa6"
+   },
+   "coverage": {
+    "K-4": "the coast follows the game map; a small dark knot where coast-north joins wall-58 at (1465, 565)",
+    "K-5": "coast and the two far cliff lines wall-52 and wall-54 are clean; they taper where the data ends",
+    "I-5": "only the tips of wall-42 and wall-48 reach in from I-6; they are blunt stubs",
+    "H-6": "far cliff lines wall-33 and wall-40 follow the game map, clean",
+    "I-6": "far cliffs as on the game map; wall-42 and wall-48 are 4 px stubs with a knot at their foot",
+    "E-6": "the exit arrow to Xarcabard [S] points west, on no line; it starts just past the faded road end and its name stands at the tip",
+    "F-6": "the way to Xarcabard [S] runs open and fades at its end, far cliffs right",
+    "G-6": "the way narrows to the gate at _3s1; the gate posts stand on its walls and leave the middle open",
+    "F-7": "tower-1 on its plateau, entrance south open, stairs dashed under the cliff; the plateau's line is right",
+    "G-7": "the terrace, ramp-1 and tower-side walls are right; the unreached ledge floor-2 is cut off straight at y 904 (finding)",
+    "J-6": "far cliffs as on the game map; the bank at (1267, 850) closes the way north-east",
+    "K-6": "coast and far cliffs right; dark knots where wall-52, wall-53 and wall-54 meet (finding)",
+    "J-7": "pit wall-1 closed and filled, the unreached north plateau shown as floor with its cliffs",
+    "K-7": "coast right; dark knot where wall-55, wall-56 and wall-57 meet (finding)",
+    "H-7": "ramp-1 open at both ends, black-hold-1 at its place, cliffs join; the hole at (1061, 939) is missing (finding)",
+    "I-7": "tower-2 right; the unreached ledge floor-3 ends in the east on a straight slanted edge (finding)",
+    "H-8": "cliffs and tower-3 right, the way south stays open between them",
+    "I-8": "ramp-2 open at both ends, black-spire-2 at its place, cliffs join",
+    "E-8": "nothing drawn but the tip of wall-31; the data ends here, the game map's cliffs farther west have no ground in it",
+    "E-9": "far cliffs wall-28 and wall-32 follow the game map and taper where the data ends",
+    "F-8": "the way from tower-1 runs open to the 100-yalm terrace; far cliff wall-31 joins the wall line",
+    "G-8": "terrace, black-spire-1 and black-hold-2 right; ramp-3 open at its top",
+    "F-9": "the west end of the 80-yalm terrace is closed, the way south stays open; small knot at the foot of wall-35, as in the finding at K-6",
+    "G-9": "ramp-3 open at its foot, black-hold-3 and tower-5 right, cliffs meet; the hole at (907, 1157) is missing (finding)",
+    "J-8": "tower-4 with its entrance east and black-hold-4 right; the short snow drifts are left out, which is fine at their size",
+    "K-8": "coast follows the data; the sea's name starts well clear of it",
+    "J-9": "cliffs and black-hold-5 right, the ground round them open",
+    "K-9": "coast right, wall-21 meets it cleanly",
+    "H-9": "ramp-4 open at both ends, pit wall-3 closed and filled, cliffs join",
+    "I-9": "ramp-5 open at both ends, black-spire-3 right, the way on to the east is open",
+    "H-10": "tower-6 with its entrance north, stairs dashed under the cliff, the low way round it open; the hole at (977, 1230) is missing (finding)",
+    "I-10": "the narrow way between wall-16 and wall-21 is open down to the south gate; far cliffs right",
+    "E-10": "only the bend of far cliff wall-32, clean",
+    "E-11": "wall-29 right; wall-27 stands alone as a stray squiggle (finding)",
+    "F-10": "black-spire-4 and its hollow right; wall-10 closes the way south at (814, 1331), where the data has a steep bank",
+    "G-10": "pit wall-2 closed and filled; the unreached ledge floor-4 is cut off straight at y 1318 (finding), floor-5 ends cleanly",
+    "F-11": "far cliffs wall-34, wall-36 and wall-29 follow the game map",
+    "G-11": "far cliffs wall-37 and wall-39 follow the game map",
+    "J-10": "the black fort's front stands against the southern cliff as in the texture; far cliffs right",
+    "K-10": "coast right, the bay's end joins it cleanly",
+    "J-11": "only the tapered end of far cliff wall-46",
+    "K-11": "coast fades out softly together with the sea where the game map ends it",
+    "H-11": "the way south is open to the tunnel mouth at y 1424; its dashed sides pass the gap in the cliff line",
+    "I-11": "gate posts stand on the walls beside _3s0 and leave the way open; far cliff wall-41 right",
+    "H-12": "covered way dashed to its end, open there, arrow and name below in line with it"
+   },
+   "summary": "The map follows the game map closely: every terrace, ramp, tower and exit is at its place, all ways are open and each cliff has its line. Two things need work: three small holes people can drop through are missing, and three unreached ledges end in a straight cut across open snow. The rest is small blemishes in the far cliff lines."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "K-4/d4",
+   "box": [
+    1455,
+    555,
+    1475,
+    585
+   ],
+   "ids": [
+    "wall-58",
+    "coast-north"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Dark knot where the two coast lines meet",
+   "text": "wall-58 and coast-north share the end point (1465, 565), but both are faded and see-through there as if each ended in the open, so their round ends overlap in a dark dot and the coast grows pale on both sides of it. Right is one coast line at full strength through this point, fading only at the far end of coast-north (1505, 522).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "I-6/a1",
+   "box": [
+    1105,
+    700,
+    1180,
+    714
+   ],
+   "ids": [
+    "wall-42",
+    "wall-48"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-42 and wall-48 are 4 px stubs",
+   "text": "wall-42 (1111, 704) to (1112, 708) and wall-48 (1175, 704) to (1175, 708) are too short to taper, so each is a blunt knob on top of a bend. The game map has the cliffs running on north there, but the data ends. Right is no stub: let wall-40 and wall-43 join in one line at (1112, 708), and wall-47 and wall-49 at (1175, 708). Also in: I-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "K-6/a3",
+   "box": [
+    1346,
+    790,
+    1360,
+    810
+   ],
+   "ids": [
+    "wall-52",
+    "wall-53",
+    "wall-54",
+    "wall-50",
+    "wall-55",
+    "wall-56",
+    "wall-57",
+    "wall-43",
+    "wall-44",
+    "wall-47"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Dark knots where half-opacity cliff lines meet",
+   "text": "Where three far cliff lines share an end point, their see-through round ends add up to a dark dot: at (1352, 796) and (1352, 804), at (1372, 855) and at (1143, 764). Right is one even tone through the junction, for instance with the lightness laid on the group instead of on each line. Also in: K-7, I-6.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "G-10/c3",
+   "box": [
+    886,
+    1310,
+    908,
+    1322
+   ],
+   "ids": [
+    "floor-4",
+    "floor-2",
+    "floor-3"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three unreached ledges end in a straight cut across open snow",
+   "text": "floor-4 stops on a level line at y 1318 from wall to wall, floor-2 on a level line at (861..884, 904), floor-3 on a straight slant from (1134, 851) to (1143, 868). There is no line and no drop there: in the height map each ledge goes on flat (40, 100 and 40 yalms). As the floor is toned and the paper beside it is not, each end shows as a hard straight edge, which reads as a mistake; at floor-4 and floor-2 it shows even on the whole map. The handoffs ledge-south-west, ledge-west and ledge-tower-2 say the cut is meant, but not why it should look like this. Right is either the ledge drawn on to where it ends or pinches out against its cliffs (the brief lists floor-4 to y 1376 and floor-2 from y 865), or, where it opens into high ground that stays out, no floor on that ledge at all. The lines beside it stay as they are. Also in: G-7/b3, I-7/b1.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "E-11/c1",
+   "box": [
+    655,
+    1340,
+    668,
+    1412
+   ],
+   "ids": [
+    "wall-27"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-27 is a lone squiggle on bare paper",
+   "text": "wall-27 runs 64 px from (662, 1344) to (662, 1408) with nothing on either side. On the game map it is the west side of one closed cliff bend that joins the lines wall-32 and wall-29 belong to; here the rest falls outside the data, so the piece no longer reads as a cliff. Right is no wall-27, as the cliffs farther west are left out for the same reason, or its joins to wall-29 and to the cliff north of it as the game map has them.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "G-9/c3",
+   "box": [
+    902,
+    1152,
+    912,
+    1162
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three holes people can drop through are not drawn",
+   "text": "In the middle of walked snow there are three open, eight-sided shafts about 2.5 yalms wide: at (907, 1157) on the 80-yalm terrace, at (1061, 939) on the 60-yalm one and at (977, 1230) on the 40-yalm one. mg view from straight above shows each one open. From the terrace below, the first and the third come out as a round mouth in the cliff face; for the second I saw only the shaft, its mouth is reported by the decorator's handoff drop-holes. The floor below each cliff is walked. That is a hole by W-11, which is drawn and filled however small it is; the handoff small-drops leaves them out as if they were cliff shapes, but they lie several px inside the terrace, not on its edge. Right is one small closed outline at each place with data-hole=\"1\" and the floor taken out there, just big enough that the fill shows inside the line. The cliff lines stay as they are, and by E-09 there is no arrow. Also in: H-7/d4, H-10/a1.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

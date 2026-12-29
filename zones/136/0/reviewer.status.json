@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "f369c0c960926d0879fc7f3170945685079c9ed6",
+      "drawing.svg": "225c1a3848d2520a9fbf14c28aa4304c8922dc68",
+      "labels.json": "731f9f9af15018bc9bc379a1b259a9dbf4db4b37",
+      "map.svg": "48d163f94bbda3ea6694d13ea1be0142b5224aa6"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-4/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark knot where the two coast lines meet"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "I-6/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-42 and wall-48 are 4 px stubs"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "K-6/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark knots where half-opacity cliff lines meet"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-10/c3",
+       "severity": "medium",
+       "category": "design",
+       "title": "Three unreached ledges end in a straight cut across open snow"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "E-11/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-27 is a lone squiggle on bare paper"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "G-9/c3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Three holes people can drop through are not drawn"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
