@@ -1,0 +1,97 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b82fe2fdf721f774f76126561575e9d76add8391",
+    "features.geojson": "3538c8d08ee3832d5a5483b62b6b244993f3c45a",
+    "frame.json": "9fe570560844a45d2b5721c60f4cd8b1f30bfb0c",
+    "trim.json": "1f0e7df62a3b48a2da62517706334440d633e555",
+    "walkable.geojson": "1f35ae4988df3b15334004fe9c9a557e8fbb43d6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "under-decks",
+   "text": "The space between the deck's edge and the outer chamber walls, and the four L-shaped openings in the southeast hall, hold no floor on purpose: the deck stands on posts over ground at -5 yalm that nobody walks. The game map fills all of it green. The data has no water surface there. I left it without a fill and without a pit mark, so that it can be drawn as water as on the game map. If you decide against water, it should not stay paper: send it back and I mark it data-pit (W-12). All of its outlines are closed.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-between",
+   "text": "The narrow strips between two chambers, 16 px wide, are solid rock and stay paper: no fill there. Example: x 888 to 904, y 784 to 1008. The game map leaves them plain too.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-gates",
+   "text": "At the three passages a round stone gate closes the chamber (seen in 3D with the whole zone); the game map draws it as a thick bar. The walls at y 640 (x 928-951 and 969-992) and x 1344 (y 736-759, 777-800, 1248-1271, 1289-1312) stand for it, open only as wide as the deck. This differs on purpose from the surveyor's passage-ends notes, which take the line for the edge of the data. The deck itself goes on through.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "crates-left-out",
+   "text": "measure.py drops still lists 15 spots inside the halls, at most 1.9 yalm. They are crates, benches and low stacks on the deck, not drops of the floor. No line on purpose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "The bent walkways into the northwest hall (from the north and the south) and the southeast hall (from all three sides) climb from about 1 to 6 yalm. I saw no steps in the pictures from above; they are plain floor as ramps. The two round platforms of grey stone (960,768 and 1216,1024) are the highest floor, about 7.5 yalm.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b82fe2fdf721f774f76126561575e9d76add8391",
+    "features.geojson": "3538c8d08ee3832d5a5483b62b6b244993f3c45a",
+    "frame.json": "9fe570560844a45d2b5721c60f4cd8b1f30bfb0c",
+    "trim.json": "1f0e7df62a3b48a2da62517706334440d633e555",
+    "walkable.geojson": "1f35ae4988df3b15334004fe9c9a557e8fbb43d6"
+   },
+   "outputs": {
+    "drawing.svg": "f4e4dfec26a78aba4223318cc4c92f1db88f76ff"
+   }
+  }
+ ]
+}
