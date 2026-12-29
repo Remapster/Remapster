@@ -32,6 +32,28 @@
     "J-9": "The tall rock west of the spur is missing at c2/d2 (new finding). Rock pillar and ice pillar are right with outlines and no fill; the frozen pool is rightly plain floor, and the low rock at (1303,1166) is too small for a line."
    },
    "summary": "The tunnels and chambers follow the data and the game map, all six ways to other maps are open, and no wall closes a way. One tall rock in the east chamber is left out, so the map shows floor where people meet rock. No labels are needed: the game map prints only the title."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:45Z",
+   "reviewed": {
+    "decor.svg": "b4c72983fccc70658416f9b55f01f589fcab2817",
+    "drawing.svg": "ac0258b1c24778097f8284930e9e91762f4338b9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a908da49b6fb5a9f41e9b9d08255ccfb56e4a324"
+   },
+   "coverage": {
+    "I-8": "Unchanged: both ways north are open and fade.",
+    "J-8": "Unchanged: the way north to map 10 is open and fades.",
+    "I-9": "Unchanged: tunnel into the chamber open; _1xs is no shut way, wall-t4fe1d is its side wall.",
+    "J-9": "wall-t74f35 now runs round the tall rock, along its foot in the heights and texture. The ways north and south of it stay open, and the floor meets the line.",
+    "F-9": "Unchanged: the way west to map 5 is open; its outer side still fades before the inner one (F002). _1xp is no shut way.",
+    "F-10": "Only the last faded px of the way past from F-9, else empty.",
+    "K-9": "The way east to map 10 is open and fades; only the ink of the south wall shifted a little.",
+    "J-10": "Unchanged: the way south to map 6 is open and fades; _1xk is no shut way."
+   },
+   "summary": "The tall rock in the east chamber now has its wall, and the ways round it stay open. The map follows the data and the game map, with all six ways to other maps open. Only a low blemish for compose is left: one way past fades unevenly."
   }
  ],
  "findings": [
@@ -51,7 +73,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The tall rock joined to the east spur is drawn as floor",
@@ -74,6 +96,13 @@
       "wall-t74f35",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t74f35 runs round the rock along its foot in the heights and texture, floor-1 is cut along the same points, and the ways on both sides are open. The southern rock stays out, as agreed."
     }
    ]
   },
@@ -104,6 +133,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked again: the outer side is still pale at the corner (768,1184) and gone before the inner one. It is for compose, low, and holds nothing up."
     }
    ]
   }
