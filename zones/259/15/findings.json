@@ -97,6 +97,18 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three shapes are now water: rm-f-water on the water layer, up to the middle of the wall lines and under them. They have new ids, as ground no longer fits: ground.west is now water.west, ground.garden water.garden, ground.platform water.platform. The four beds are unchanged.",
+     "changed": [
+      "water.west",
+      "water.garden",
+      "water.platform"
+     ]
     }
    ],
    "role": "decorator",

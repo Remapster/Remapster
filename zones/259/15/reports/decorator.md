@@ -1,19 +1,16 @@
-# Decorator, map 259/15 (Rala Waterways [U]), r0
+# Decorator, map 259/15 (Rala Waterways [U]), r1
 
-There were no remarks and no findings.
+## Findings
+- **F002, fixed.** The low ground beside the walkways is water now, in the colour the finding names, on the water layer. In r0 I had given it a rock tone, because this map's data has no water surface there. The shapes are the same, with new ids: `water.west`, `water.garden`, `water.platform`. They run under the wall lines, so their corners are on whole px again.
 
-## Drawn
-- **Planting beds**: the four L shapes have the farm green, as on the game map. The crops and timber frames are left out; the game map draws neither.
-- **Low ground** round the walkways, in the three chambers: a flat rock tone. The game map fills it too, but in green.
-- **East stairs**: five treads across the climb, up to where the floor fades out.
-- **Water**: none. **Labels**: none, as the game map prints no name and the data lists no exit or place.
+## The changed floorplan
+The west walkway is now open to map 1. The water stops at the wall on both sides of the way, so nothing else had to change.
 
-The fills stop at the inner face of the wall lines, so their corners are on half px. On whole px they would thin the walls or leave a pale gap.
+## Unchanged
+The four planting beds in farm green, the five treads of the east stairs, and no labels: the game map prints no name and the data lists no exit or place.
 
 ## Unsure of
-- **The colour of the low ground.** The game map gives it the same green as the beds. The texture and 3D views show dry stone there, so I drew no water. The style guide names no fill for such ground.
-- **Eight single pixels in the water data**, in a ring at the north-east stone pillar (1036, 960). They may be the rest of a water surface that was not extracted. If so, the low ground should be water.
-- I have not seen the other maps of the zone as drawings. The low ground should look the same on all of them.
+Nothing that needs a decision. This map's own data still shows no water surface; the water rests on the finding and the game map.
 
 ## Checked
-`decor-check` reports nothing. I looked at the preview beside the game map over the whole drawn area.
+`decor-check` reports nothing. I looked at the preview of the whole drawn area, and close up at the west passage and the south openings.
