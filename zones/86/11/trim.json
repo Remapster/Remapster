@@ -1,0 +1,42 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole hollow: its ways climb but never lie over each other",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof over all ways"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:475"
+     ],
+     "why": "the big boulder in the north hall, up to 10 yalms high: it hides the sand under it, and the game map draws plain floor there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      284.8,
+      190.5,
+      298.6,
+      203.3
+     ],
+     "h": [
+      -19.6,
+      -9
+     ],
+     "why": "the top and flanks of the same boulder are no floor; the ground round it at -20.5 stays"
+    }
+   ]
+  }
+ ]
+}
