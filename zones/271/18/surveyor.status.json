@@ -1,0 +1,89 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 1.000; all floor 0.999); marked not floor, in none of these shares: 939.2 m.u.² of reached floor: cave.ops[2] 727 (tree roots on the walls and under the ceiling: decoration, no way leads over them); cave.ops[3] 723.3 (folds of the walls and the outer back of the rock shell, over the cave's ceiling line: nobody gets there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "7d9e7f87690a325f905e34f029e60d74055c45ab",
+    "walkable.geojson": "8a623b6454a6caaa7ad5aeebb55e06f4522420e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The cave is one floor, level 0, in one trim. The level 1 and 2 pieces in the brief are tree roots, wall folds and the outer back of the rock shell. None is a bridge or a second storey, also not P86, which the brief marks as crossing the floor. Draw no upper floor and no hidden walls for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots-removed",
+   "text": "The trim removes the tree roots (meshes root_*) along the walls and under the ceiling: they hung over the edge of the floor. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-foot",
+   "text": "A steep rim, about 1 map unit wide at most, runs along the foot of the walls. The cover counts it as unreached floor. The traced wall lines run beside it, so some rock shows outside them in the picture. It is wall, not a separate part of the map: no paler lines.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-line-gaps",
+   "text": "In the preview the wall line has short gaps in the round chamber walls, near (300, 265), (238, 210), (203, 295) and (279, 298) in map units. The wall is closed there: no exit and no passage.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-patches",
+   "text": "Dark patches on the floor, near (265, 237), (274, 238), (280, 239), (248, 265), (244, 272), (312, 281) and (308, 288) in map units, look like flat stains in the ground's texture. The one seen in 3D, near (248, 265), was flat. The data names no water here.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "7d9e7f87690a325f905e34f029e60d74055c45ab",
+    "walkable.geojson": "8a623b6454a6caaa7ad5aeebb55e06f4522420e1"
+   },
+   "outputs": {
+    "trim.json": "27da9be10c13259300301e1c041a99540be497e4"
+   }
+  }
+ ]
+}

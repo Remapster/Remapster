@@ -1,0 +1,149 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d5f147dfbf1bcc5ccbd5bd1c769de03c6606ed05",
+    "features.geojson": "ef5dcf84ef6f68ee5871b96e991e1336b8c594b8",
+    "frame.json": "bb16b061af1856f65414edd59740ab38843a4174",
+    "trim.json": "9d71c979c13c29cda6ececedbdb497758d5f5487",
+    "walkable.geojson": "ed788e6b0bc65eef6836cfb459be5f4ade626a0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cliff",
+   "text": "ledge-1 is a cliff of about 10 yalms across the whole tunnel: west of it the floor lies at -20, east of it at -10. The game map does not draw it. The floor is in two pieces there on purpose. A strand of climbing ivy hangs down the middle of its face at (1056, 1088) from the top edge to the foot. Whether people climb it up, down or both ways is not in the data, so do not take it for a one-way drop without other proof.",
+   "applies_to": {
+    "box": [
+     1032,
+     1064,
+     1080,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-west-tunnel",
+   "text": "The tunnel to 271/2 slopes from -20 down to -30. Both its walls stand up to 4 px inside the traced lines, nearer the foot of the rock: the steep rock banks along its sides are 3 to 5 yalms high and no floor.",
+   "applies_to": {
+    "box": [
+     850,
+     924,
+     896,
+     966
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-ledges",
+   "text": "The wall bends in at (856, 1163) and (1172, 887), where rock juts out of it. The game map draws a smooth wall at both.",
+   "applies_to": {
+    "box": [
+     844,
+     872,
+     1184,
+     1176
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-door",
+   "text": "Door _pi7 stands across the tunnel at (928, 1056). The floor goes on through it, so the tunnel is drawn open and there is no room.",
+   "applies_to": {
+    "feature": "door._pi7"
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-offset",
+   "text": "Many walls of the game map lie about 8 px east or south of the drawing, others fit. The drawing follows the measured floor, so its tunnels are a little narrower than on the game map.",
+   "applies_to": {
+    "box": [
+     828,
+     856,
+     1260,
+     1256
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "drops-without-line",
+   "text": "svgq.py finish still lists drops of up to 1.9 yalms with no line. As far as the pictures show they are clumps of mushrooms, the frame of door _pi7 and low banks at the foot of the walls, not ledges across the floor.",
+   "applies_to": {
+    "box": [
+     844,
+     872,
+     1216,
+     1230
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d5f147dfbf1bcc5ccbd5bd1c769de03c6606ed05",
+    "features.geojson": "ef5dcf84ef6f68ee5871b96e991e1336b8c594b8",
+    "frame.json": "bb16b061af1856f65414edd59740ab38843a4174",
+    "trim.json": "9d71c979c13c29cda6ececedbdb497758d5f5487",
+    "walkable.geojson": "ed788e6b0bc65eef6836cfb459be5f4ade626a0c"
+   },
+   "outputs": {
+    "drawing.svg": "f080bd56ead2eb1f43a7303e810e13bd2f1b02f0"
+   }
+  }
+ ]
+}

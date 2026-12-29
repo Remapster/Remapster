@@ -1,0 +1,42 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caverns",
+   "why": "the one storey of cave floor, all ways and chambers of the map",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the rock ceiling and the parts of the cave walls that lean over the foot of the wall"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "root_*"
+     ],
+     "why": "giant roots hanging along the cave walls, 2 to 10 yalm over the floor; they cover the floor's edge"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "root_*"
+     ],
+     "why": "the flat upper faces of the same roots: decoration on the wall, no way leads onto them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "sil_wall01"
+     ],
+     "why": "three movable rock walls that fill the way from side to side, at (264, 248), (240, 304) and (200, 280); the first two stand at doors of the data, and the game map draws all three ways open"
+    }
+   ]
+  }
+ ]
+}

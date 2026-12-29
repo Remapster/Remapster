@@ -1,0 +1,8 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "the one floor of the cave: chambers and tunnels",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "h": -26, "why": "the rock ceiling and upper walls; the floor lies at about -31 to -27.4, also in the two raised bends"},
+    {"op": "drop", "names": ["root_*"], "why": "tree roots along the walls that hang over the edge of the floor"},
+    {"op": "notfloor", "names": ["root_*"], "why": "tree roots on the walls and under the ceiling: decoration, no way leads over them"},
+    {"op": "notfloor", "box": [190, 180, 320, 312], "h": [-26, -15], "why": "folds of the walls and the outer back of the rock shell, over the cave's ceiling line: nobody gets there"}]}]}

@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "939e95eba5f2b9b849e5b03a94de02d49b74acaa",
+    "features.geojson": "81394ebf6345de64ef87407c4d3b909f68601f04",
+    "frame.json": "8008c2324df421a58ba80f3fe0d8889976188c9e",
+    "trim.json": "df75cfbd47a14da99710f5069326800bd8d99912",
+    "walkable.geojson": "c46880c031d7d3bc531b9689762e76426ee5cf81"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-upper-floor",
+   "text": "The level 1 pieces in the brief are the rock ceiling and tops of roots, as the surveyor found. They have no floor, bar or hidden walls here.",
+   "applies_to": {
+    "box": [
+     800,
+     760,
+     1176,
+     1264
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "Four passages, left open: north to 271/9, west to 271/12, south-west to 271/16, south-east to 271/17. The short traced lines across them are left out. The ways past are straight pieces of 34 px with solid sides on purpose (data-covered no), as the game map draws them.",
+   "applies_to": {
+    "box": [
+     826,
+     734,
+     1094,
+     1255
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-inside-tunnel",
+   "text": "Door _pij stands across the tunnel here. The way is open, with nothing drawn at it.",
+   "applies_to": {
+    "box": [
+     1104,
+     980,
+     1128,
+     1004
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-offset",
+   "text": "The game map lies about 8 to 10 px east and south of the data. The drawing follows the data.",
+   "applies_to": {
+    "box": [
+     800,
+     734,
+     1176,
+     1264
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-drops",
+   "text": "The drops svgq finish still lists are mushrooms, roots and the sloping foot of the rock along the walls. They have no ledge on purpose. So has the low bank at the corner near (840, 1036), about 1.4 yalms: the walked floor runs on over it and the game map draws nothing there.",
+   "applies_to": {
+    "box": [
+     800,
+     760,
+     1176,
+     1264
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "Three ramps without steps: north-west and south-east down to -30, north-east up to -10. No stairs.",
+   "applies_to": {
+    "box": [
+     944,
+     764,
+     1168,
+     944
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "power-stone",
+   "text": "A tall green stone stands near (1140, 872) in the north-east end chamber. The game map does not draw it; it is not in the drawing.",
+   "applies_to": {
+    "box": [
+     1128,
+     844,
+     1168,
+     888
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "939e95eba5f2b9b849e5b03a94de02d49b74acaa",
+    "features.geojson": "81394ebf6345de64ef87407c4d3b909f68601f04",
+    "frame.json": "8008c2324df421a58ba80f3fe0d8889976188c9e",
+    "trim.json": "df75cfbd47a14da99710f5069326800bd8d99912",
+    "walkable.geojson": "c46880c031d7d3bc531b9689762e76426ee5cf81"
+   },
+   "outputs": {
+    "drawing.svg": "2a6150aad7bd9577762d93f11bc1a67a10976426"
+   }
+  }
+ ]
+}

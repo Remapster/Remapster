@@ -1,0 +1,168 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "990ac36eaa862ec2ae57440f9d85e776cf262dd4",
+    "features.geojson": "f6ae5ebc4cc6e3965ae911860b7cf2274e5fe811",
+    "frame.json": "8968f390a189b744e82108997f4fb0bf9a5787a9",
+    "trim.json": "4136cbaa640f85bdae212210475cff224f183927",
+    "walkable.geojson": "b5c237f927dd6ad7cafde24323ffa125cfc810ad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "990ac36eaa862ec2ae57440f9d85e776cf262dd4",
+    "features.geojson": "f6ae5ebc4cc6e3965ae911860b7cf2274e5fe811",
+    "frame.json": "8968f390a189b744e82108997f4fb0bf9a5787a9",
+    "trim.json": "4136cbaa640f85bdae212210475cff224f183927",
+    "walkable.geojson": "b5c237f927dd6ad7cafde24323ffa125cfc810ad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "mouths-open",
+   "text": "All four mouths (271/8 north and west, 271/13 south, 271/4 east) are open on purpose. The traced lines ran across the west and east mouths along a thin rock piece past the edge of the data; they are cut there. The ways beyond are drawn a little over 32 px long after the real tunnels of the neighbour maps. The east way is kept straight, as on the game map, where the real tunnel opens into the next cave.",
+   "applies_to": {
+    "box": [
+     890,
+     788,
+     1124,
+     1254
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-ledge",
+   "text": "A shelf of rock along the inner corner of the middle cave, 1.2 to 1.3 yalm over the floor, has no line on purpose (F002): the same shelf on maps 13 and 17 has none, nor does the game map, and it runs out into the floor at both ends. The drops check names it; that is known.",
+   "applies_to": {
+    "box": [
+     1026,
+     994,
+     1046,
+     1031
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "left-out-steps",
+   "text": "Also without a line on purpose: a rock step of 1.2 yalm only 2 to 4 px in front of the east wall near (1065, 1013), one near (1024, 975) as close to the north wall, and the red earth mound at (1049, 976), whose sides slope at about 45 degrees and which the data counts as walked floor.",
+   "applies_to": {
+    "box": [
+     1020,
+     968,
+     1070,
+     1020
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gamemap-offset",
+   "text": "The game map lies about 8 px east and 10 px south of the data here. The drawing follows the data.",
+   "applies_to": {
+    "box": [
+     890,
+     788,
+     1124,
+     1254
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-patches",
+   "text": "The dark patches in the middle cave and the west arm are grey ground in shallow hollows: no water, no holes. No stairs on this map.",
+   "applies_to": {
+    "box": [
+     920,
+     968,
+     1080,
+     1072
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "990ac36eaa862ec2ae57440f9d85e776cf262dd4",
+    "features.geojson": "f6ae5ebc4cc6e3965ae911860b7cf2274e5fe811",
+    "frame.json": "8968f390a189b744e82108997f4fb0bf9a5787a9",
+    "trim.json": "4136cbaa640f85bdae212210475cff224f183927",
+    "walkable.geojson": "b5c237f927dd6ad7cafde24323ffa125cfc810ad"
+   },
+   "outputs": {
+    "drawing.svg": "a6cacf1a6a7d7a87b3b5192fff1ae3e523181d69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "990ac36eaa862ec2ae57440f9d85e776cf262dd4",
+    "features.geojson": "f6ae5ebc4cc6e3965ae911860b7cf2274e5fe811",
+    "frame.json": "8968f390a189b744e82108997f4fb0bf9a5787a9",
+    "trim.json": "4136cbaa640f85bdae212210475cff224f183927",
+    "walkable.geojson": "b5c237f927dd6ad7cafde24323ffa125cfc810ad"
+   },
+   "outputs": {
+    "drawing.svg": "db61fdfd5dade575996f1f341a5fba29386f159c"
+   }
+  }
+ ]
+}

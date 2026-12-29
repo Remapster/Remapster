@@ -1,0 +1,50 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the cave floor, one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's rock ceiling over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185,
+      210,
+      325,
+      295
+     ],
+     "h": [
+      -26.8,
+      -15
+     ],
+     "why": "roots and rock bulges on the cave walls, 3 yalm and more over the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "root_*"
+     ],
+     "why": "the yellow roots on the cave walls, which hang over the floor at their foot"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "root_*"
+     ],
+     "why": "tops of the same roots, 2 to 3 yalm up the wall: nobody walks there"
+    }
+   ]
+  }
+ ]
+}

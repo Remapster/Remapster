@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c96a4039058250001b26920c521298ce23e72c65",
+    "features.geojson": "1dbaa00105a255383793bb1ff8fd728401a4a2c9",
+    "frame.json": "04d0d39e86ef4113568121bca565c155c9703c67",
+    "trim.json": "68fa7309cab4346e821a4136bb55df5dcdb024ad",
+    "walkable.geojson": "d56a345762247d3e92a2c1cc894cba0c9bd04f17"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-bulges",
+   "text": "The drops still reported beside the walls are tops of rock bulges and roots that hang over the floor's edge (brief: one-floor). They have no line on purpose; there is no level 1 and no bridge on this map.",
+   "applies_to": {
+    "box": [
+     860,
+     864,
+     1180,
+     1176
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-door-open",
+   "text": "The passage to 271/15 is open. A panel of rock stands in the doorway in the data, but the brief has a passage there and the game map draws the way open.",
+   "applies_to": {
+    "box": [
+     824,
+     884,
+     872,
+     916
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-bends",
+   "text": "The ways past the four passages follow the floor of the next maps: to 271/12 it bends west, to 271/17 it widens to the south-east. These bends are meant. The faded ends are eased, so they do not match the next map's walls exactly.",
+   "applies_to": {
+    "box": [
+     1050,
+     824,
+     1232,
+     1050
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-ramp",
+   "text": "From the west passage the floor falls about 9 yalm as a ramp without steps: no stairs. The dark round patches on the floor are flat ground, no water and no pits.",
+   "applies_to": {
+    "box": [
+     860,
+     884,
+     904,
+     928
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gamemap-offset",
+   "text": "The game map lies some 8 to 10 px south-east of the data. The drawing follows the data.",
+   "applies_to": {
+    "box": [
+     824,
+     824,
+     1232,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c96a4039058250001b26920c521298ce23e72c65",
+    "features.geojson": "1dbaa00105a255383793bb1ff8fd728401a4a2c9",
+    "frame.json": "04d0d39e86ef4113568121bca565c155c9703c67",
+    "trim.json": "68fa7309cab4346e821a4136bb55df5dcdb024ad",
+    "walkable.geojson": "d56a345762247d3e92a2c1cc894cba0c9bd04f17"
+   },
+   "outputs": {
+    "drawing.svg": "079e2ec33aa4ba547ccb89145073e8aebdba40b1"
+   }
+  }
+ ]
+}

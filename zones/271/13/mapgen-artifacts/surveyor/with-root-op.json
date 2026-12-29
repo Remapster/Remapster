@@ -1,0 +1,211 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the floor of the tunnels and chambers, without the cave's ceiling and the roots",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      195,
+      236,
+      300,
+      320
+     ],
+     "h": [
+      -26.4,
+      10
+     ],
+     "why": "outside of the cave's rock ceiling and tops of the roots, over the lower tunnels, whose floor lies at -31 to -29"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      195,
+      185,
+      279,
+      236
+     ],
+     "h": [
+      -16.4,
+      10
+     ],
+     "why": "outside of the cave's rock ceiling and tops of the roots, over the upper chambers and tunnels, whose floor lies at -20"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279,
+      222.5,
+      300,
+      236
+     ],
+     "h": [
+      -26.4,
+      10
+     ],
+     "why": "outside of the cave's rock ceiling and tops of the roots, over the bend east of the ramp, whose floor lies at -30"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279,
+      207,
+      300,
+      222.5
+     ],
+     "h": [
+      -5.9,
+      10
+     ],
+     "why": "outside of the cave's rock ceiling and tops of the roots, over the end chamber, whose floor lies at -10"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      191,
+      241.5,
+      203
+     ],
+     "h": [
+      -22.5,
+      10
+     ],
+     "why": "outside of the rock ceiling over the north-west ramp (-30 to -20), which climbs with it; this step's ramp floor lies below -25"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241.5,
+      191,
+      243.5,
+      203
+     ],
+     "h": [
+      -20.5,
+      10
+     ],
+     "why": "outside of the rock ceiling over the north-west ramp (-30 to -20), which climbs with it; this step's ramp floor lies below -22"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      243.5,
+      191,
+      248,
+      203
+     ],
+     "h": [
+      -18.5,
+      10
+     ],
+     "why": "outside of the rock ceiling over the north-west ramp (-30 to -20), which climbs with it; this step's ramp floor lies below -19.8"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268,
+      223,
+      279,
+      227
+     ],
+     "h": [
+      -18.5,
+      10
+     ],
+     "why": "outside of the rock ceiling over the south-east ramp (-20 to -30), which climbs with it; this step's ramp floor lies below -19.8"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268,
+      227,
+      279,
+      229
+     ],
+     "h": [
+      -20.5,
+      10
+     ],
+     "why": "outside of the rock ceiling over the south-east ramp (-20 to -30), which climbs with it; this step's ramp floor lies below -22"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268,
+      229,
+      279,
+      236
+     ],
+     "h": [
+      -22.5,
+      10
+     ],
+     "why": "outside of the rock ceiling over the south-east ramp (-20 to -30), which climbs with it; this step's ramp floor lies below -24"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279,
+      196,
+      291,
+      203.5
+     ],
+     "h": [
+      -12.5,
+      10
+     ],
+     "why": "outside of the rock ceiling over the north-east ramp (-20 to -10), which climbs with it; this step's ramp floor lies below -14"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279,
+      203.5,
+      291,
+      205.5
+     ],
+     "h": [
+      -9.5,
+      10
+     ],
+     "why": "outside of the rock ceiling over the north-east ramp (-20 to -10), which climbs with it; this step's ramp floor lies below -11"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279,
+      205.5,
+      291,
+      207
+     ],
+     "h": [
+      -7.5,
+      10
+     ],
+     "why": "outside of the rock ceiling over the north-east ramp (-20 to -10), which climbs with it; this step's ramp floor lies below -9.8"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "root_*"
+     ],
+     "why": "tops of the roots that run along the walls and across the tunnels"
+    },
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the rock ceiling, its low sides and the roots, which hang over the tunnels and chambers"
+    }
+   ]
+  }
+ ]
+}

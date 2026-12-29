@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "079e2ec33aa4ba547ccb89145073e8aebdba40b1",
+    "edges.geojson": "c96a4039058250001b26920c521298ce23e72c65",
+    "features.geojson": "1dbaa00105a255383793bb1ff8fd728401a4a2c9",
+    "frame.json": "04d0d39e86ef4113568121bca565c155c9703c67",
+    "trim.json": "68fa7309cab4346e821a4136bb55df5dcdb024ad",
+    "walkable.geojson": "d56a345762247d3e92a2c1cc894cba0c9bd04f17"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "empty-on-purpose",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's walls and floor and prints no name but the title; the brief has no exits to other zones, no water and no rooms. The four openings are passages to maps of the same zone, which get no label (E-04).",
+   "applies_to": {
+    "box": [
+     824,
+     824,
+     1232,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-ramp-no-stairs",
+   "text": "The floor falls about 9 yalm from the west passage, but the texture has no lines across the climb: a ramp, so no stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     860,
+     884,
+     904,
+     928
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "079e2ec33aa4ba547ccb89145073e8aebdba40b1",
+    "edges.geojson": "c96a4039058250001b26920c521298ce23e72c65",
+    "features.geojson": "1dbaa00105a255383793bb1ff8fd728401a4a2c9",
+    "frame.json": "04d0d39e86ef4113568121bca565c155c9703c67",
+    "trim.json": "68fa7309cab4346e821a4136bb55df5dcdb024ad",
+    "walkable.geojson": "d56a345762247d3e92a2c1cc894cba0c9bd04f17"
+   },
+   "outputs": {
+    "decor.svg": "ba2439699861acdb6510c17d16bf87fda6bf3258",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

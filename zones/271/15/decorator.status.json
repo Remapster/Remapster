@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c258140c69bbe26285396338cd4416c8df9848c5",
+    "edges.geojson": "f0421a95a312a04338cdaee35d9f743b0f2958f8",
+    "features.geojson": "0217fbd9f228f53077686724c655c8299102669e",
+    "frame.json": "df506c1bf49a1cb87777bc3cec11e465e1a8d63b",
+    "trim.json": "dc9948ab5ecae7c0c71e17a63e4e90ce1e15c497",
+    "walkable.geojson": "982862f5acfad70d5f3e79692c00140fe0852f96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's outline here: no water, no landmark and no name but the title. The brief has no water, no rooms and no exits to other zones; the four open ways are passages, which get no label (E-04).",
+   "applies_to": {
+    "box": [
+     860,
+     760,
+     1140,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-plain",
+   "text": "The west ramp (about 935,1095) and the east ramp (about 1065,1010) have no stair lines: in 3D and in the texture both are bare earth slopes with roots over them (F-08).",
+   "applies_to": {
+    "box": [
+     916,
+     988,
+     1100,
+     1125
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mushrooms-left-out",
+   "text": "The small bright rings in the texture, near (945,850), (938,908), (1020,905) and (1003,1058), are mushrooms at the foot of the wall. The dark patches seen in 3D, such as those in the east tunnel, are flat ground texture, not pits or water. The game map draws none of them, so they are left out.",
+   "applies_to": {
+    "box": [
+     928,
+     840,
+     1140,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c258140c69bbe26285396338cd4416c8df9848c5",
+    "edges.geojson": "f0421a95a312a04338cdaee35d9f743b0f2958f8",
+    "features.geojson": "0217fbd9f228f53077686724c655c8299102669e",
+    "frame.json": "df506c1bf49a1cb87777bc3cec11e465e1a8d63b",
+    "trim.json": "dc9948ab5ecae7c0c71e17a63e4e90ce1e15c497",
+    "walkable.geojson": "982862f5acfad70d5f3e79692c00140fe0852f96"
+   },
+   "outputs": {
+    "decor.svg": "656627a92112305d0dbab45bda601642094c2da6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
