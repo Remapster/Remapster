@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "69/7",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -69,6 +69,38 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    917,
+    762,
+    1229,
+    1230
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The three ice pillars of map 7 are not drawn",
+   "text": "Three large ice formations stand on the floor of map 7 and are not drawn: at about (929, 774) in the north cave (G-6), (942, 899) in the hall east of the ledge (G-7), and (1214, 1215) in the south-east cave (I-9). The texture shows each as a white ring of about 24 px, and in 3D they reach from the floor to the ceiling. The same ones are drawn on map 3 (ice-column.north, ice-column.east), on map 9 (ice-pillar) and on map 10 (ice-pillar, and frozen-waterfall for the kind at (1214, 1215)). Right: the same drawing here, an outline as rm-s-building filled with rm-f-paper, about 24 px wide. The arrow one-way-1 has its head near the pillar at (942, 899): keep the two apart.",
+   "status": "open"
   }
  ]
 }
