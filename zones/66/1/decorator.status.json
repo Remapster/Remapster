@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1ab943b24b38db02cc0d7f18b1be4412f9cacc17",
+    "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+    "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+    "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+    "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+    "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "applies_to": {
+    "box": [
+     700,
+     840,
+     1320,
+     1215
+    ]
+   },
+   "text": "decor.svg and labels.json are empty on purpose. Inside its frame the game map draws only the outline: no water, landmark, building or name. The brief lists no water and no exit, and the two passages get no label (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-left-out",
+   "applies_to": {
+    "box": [
+     735,
+     920,
+     1245,
+     1165
+    ]
+   },
+   "text": "Big trees stand on the arena floors; the trunks show as rings in the height map at about 771,961; 759,1024; 902,1091; 1013,1154; 1089,1143; 1223,1018 and 1201,1061. I tried the tree stencil on all seven (L-09 allows it): at 44 by 52 px most of them cover the ledges or the breaks in them where people walk down. The game map draws none, so they are left out.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "water-tank-left-out",
+   "applies_to": {
+    "box": [
+     1106,
+     994,
+     1113,
+     1001
+    ]
+   },
+   "text": "The water tank in the north-east cave is not drawn. It is about 7 px wide, the game map does not show it, and a bare circle that size would not explain itself (L-03).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-one-way-arrows",
+   "applies_to": {
+    "box": [
+     712,
+     911,
+     1273,
+     1208
+    ]
+   },
+   "text": "No one-way arrows at the drops into and out of the 14 corner hollows. Even the small arrow is 73 px long, and a hollow is about 28 px across: the arrows would cover the arenas. From the arena floor people walk back up to the ledge where the ledge line breaks.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs",
+   "applies_to": {
+    "box": [
+     926,
+     850,
+     1290,
+     1121
+    ]
+   },
+   "text": "No stairs are drawn. The brief calls the passage at 1280,868 stairs, but there is nearly level ground up to a wooden gate there. The way up to the wooden platform is a plank ramp without treads.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1ab943b24b38db02cc0d7f18b1be4412f9cacc17",
+    "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+    "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+    "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+    "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+    "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+   },
+   "outputs": {
+    "decor.svg": "ad15fc805d211cc3ca78b919df802aa32eb12462",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
