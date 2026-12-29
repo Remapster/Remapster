@@ -1,6 +1,9 @@
-# Mamool Ja Training Grounds, map 66/8: cartographer, round r0
+# Mamool Ja Training Grounds, map 66/8: cartographer, round r1
 
-There was no feedback and there were no findings.
+## This round
+- F003: the 32 log bridges at the hall corners are drawn, with the gully running on faintly under each. The ledges are cut there.
+- F002: ledge-37 ends at (1277, 1155), away from the clay jar.
+- F004: the ways past all six passages have dashed sides.
 
 ## Drawn
 - Four stepped halls and the tunnels round them, all natural ground with natural walls, on one floor.
@@ -11,7 +14,6 @@ There was no feedback and there were no findings.
 
 ## Left out or moved on purpose
 - High ledges in the bays of the hall walls, about 7.5 yalm over the terrace, which nobody reaches: the wall runs along their foot.
-- The nooks of low ground behind the log bridges, about 5 px each.
 - The narrow ledges over the tunnel mouths, and the jar and the jar-shaped cell, which are objects.
 - The narrow shelves at the foot of some chamber walls, about 3 to 5 px wide, such as at (1140, 1228): too small for a line of their own.
 - The traced lines were redrawn with fewer points and ids of their own; most of their length still has a line within 3 px.
@@ -20,4 +22,4 @@ There was no feedback and there were no findings.
 - Whether the high ledges in the bays should show. They count as walkable in the data, but no way up was found.
 - Whether people can get up on the terraces of the middle hall. The heights show no ramp there.
 - Whether the banks across the two side crossings are one-way in play. The heights show no way up beside them.
-- The ways past the passages at (832, 1122) and (1280, 1122): compose judged them covered. They are set to open sides, to match the other four tunnels.
+- Whether the bridges match 66/4 in every detail: that map is not in this folder. They follow the words of F003.

@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "abf298fe21c2522645926f0770a04a4f3b6aa1b6",
+    "features.geojson": "4b8bf69390d691cb64d5931de9831c7b1664112f",
+    "frame.json": "58aaa2c87002bd157a7e74862bc1c8a057e21ef9",
+    "trim.json": "b071214d8b1f2f03e0dabab8cf84042b7b771b87",
+    "walkable.geojson": "127091d04dd2a27cabf5836613b6295beff8f740"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "west-steps",
-   "text": "The corner steps lie about 4.2 yalm over the ground and 4 yalm under the raised way round the hall. People drop into them and out of them, but do not climb back, so both edges have a ledge.",
+   "text": "The corner steps lie about 4.2 yalm over the ground and 4 yalm under the raised way round the hall, and run on as a narrow gully under the log bridges to the wall. People drop into them and out of them, but do not climb back, so both edges have a ledge.",
    "applies_to": {
     "box": [
      804,
@@ -44,7 +61,7 @@
   },
   {
    "id": "east-steps",
-   "text": "The corner steps lie about 4.2 yalm over the ground and 4 yalm under the raised way round the hall. People drop into them and out of them, but do not climb back, so both edges have a ledge.",
+   "text": "The corner steps lie about 4.2 yalm over the ground and 4 yalm under the raised way round the hall, and run on as a narrow gully under the log bridges to the wall. People drop into them and out of them, but do not climb back, so both edges have a ledge.",
    "applies_to": {
     "box": [
      1132,
@@ -64,7 +81,7 @@
   },
   {
    "id": "south-steps",
-   "text": "The corner steps lie about 4.2 yalm over the ground and 4 yalm under the raised way round the hall. People drop into them and out of them, but do not climb back, so both edges have a ledge.",
+   "text": "The corner steps lie about 4.2 yalm over the ground and 4 yalm under the raised way round the hall, and run on as a narrow gully under the log bridges to the wall. People drop into them and out of them, but do not climb back, so both edges have a ledge.",
    "applies_to": {
     "box": [
      940,
@@ -142,7 +159,7 @@
   },
   {
    "id": "log-bridges",
-   "text": "At each hall corner two log bridges join the raised corner to the terraces, about 3 by 8 px each. They are plain floor here: the ledge runs along their inner side, and the nook of low ground behind each, about 5 px, is left out. Draw logs across only if they stay readable at that size.",
+   "text": "Each hall has eight log bridges, two at each corner, from the raised corner to the terrace along the wall. Each is a small laid floor of about 13 by 5 px with no edge lines of its own; the two sides of the gully run under it, faint. The ledge is open there on purpose: people walk across.",
    "applies_to": {
     "box": [
      804,
@@ -180,7 +197,7 @@
   },
   {
    "id": "same-halls",
-   "text": "West, east and south hall share one drawing, mirrored and turned, as their shapes agree in the data; the south hall is closed at the corner where the west hall has its south-west way.",
+   "text": "West, east and south hall share one drawing, mirrored and turned, as their shapes agree in the data; the south hall is closed at the corner where the west hall has its south-west way. The bridges and ledges of its south-west corner mirror its south-east one, as in the data.",
    "applies_to": {
     "box": [
      804,
@@ -252,6 +269,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "passages-covered",
+   "text": "The ways past all six passages have dashed sides, as on the other maps of the zone (F004). Each is a tunnel through rock.",
+   "applies_to": {
+    "box": [
+     824,
+     700,
+     1288,
+     1288
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -268,6 +304,21 @@
    },
    "outputs": {
     "drawing.svg": "a82c4ee825955366e75592dc52dd0df7359c2f14"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "abf298fe21c2522645926f0770a04a4f3b6aa1b6",
+    "features.geojson": "4b8bf69390d691cb64d5931de9831c7b1664112f",
+    "frame.json": "58aaa2c87002bd157a7e74862bc1c8a057e21ef9",
+    "trim.json": "b071214d8b1f2f03e0dabab8cf84042b7b771b87",
+    "walkable.geojson": "127091d04dd2a27cabf5836613b6295beff8f740"
+   },
+   "outputs": {
+    "drawing.svg": "014f06aaa72674d81f90022ac5657bc60228c216"
    }
   }
  ]
