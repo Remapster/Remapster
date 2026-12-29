@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a774b0befe3d86d1407d04411c640b8048e85926",
+    "edges.geojson": "960d9974b98731e415414c9ae5d8422aa7819dd9",
+    "features.geojson": "b9ab0a5a3cea26ca0348c58b1eabeae9af0b370a",
+    "frame.json": "992302cc3dda84cb93e70c9cc36cb757a09d4e19",
+    "trim.json": "7453172524948ed4d7f0fbaed47de3b34d07136c",
+    "walkable.geojson": "c7adbd0df614117a17a8e92a589324ac044cc193"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-differs",
+   "text": "The brief lists no difference from the original 197/16, so decor.svg is the original's, unchanged. Only the exit label was changed.",
+   "applies_to": {
+    "feature": "zone_line.z4r2"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-label-one-line",
+   "text": "The game map prints 'Rolanberry Fields' in two lines at (1312, 744). Here the name is one line: in two, centred on the arrow, it would lie on the grid line y=704. The [S] comes from exits.json; the game map leaves it out.",
+   "applies_to": {
+    "box": [
+     1200,
+     700,
+     1690,
+     770
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arrow-heads-in-the-legs",
+   "text": "The three red one-way arrows are the original's, in full size, and were left alone. Their heads lie at the mouths of narrow side tunnels and touch or cross the walls there. L-06 (2026-12-28) allows 65 % of the size where the head is wider than the way. If that is wanted, it should be done on 197/16 too.",
+   "applies_to": {
+    "box": [
+     870,
+     855,
+     1130,
+     1070
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a774b0befe3d86d1407d04411c640b8048e85926",
+    "edges.geojson": "960d9974b98731e415414c9ae5d8422aa7819dd9",
+    "features.geojson": "b9ab0a5a3cea26ca0348c58b1eabeae9af0b370a",
+    "frame.json": "992302cc3dda84cb93e70c9cc36cb757a09d4e19",
+    "trim.json": "7453172524948ed4d7f0fbaed47de3b34d07136c",
+    "walkable.geojson": "c7adbd0df614117a17a8e92a589324ac044cc193"
+   },
+   "outputs": {
+    "decor.svg": "4fc2c600decb0fdcf05adda67bcc5d9a9142063c",
+    "labels.json": "443bf9faabe8cf349eae9d60bc813229d4079b76"
+   }
+  }
+ ]
+}
