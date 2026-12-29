@@ -1,0 +1,202 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (street 0.987, terrace 0.985; all floor 0.988); marked not floor, in none of these shares: 1669.3 m.u.² of reached floor: street.ops[1] 1117.8 (roofs and eaves of the five grove houses, 3 yalms over the ground, no stairs lead up); street.ops[2] 397.1 (canopy roofs of the three huts on the lake, no stairs lead up); street.ops[3] 143.4 (roof of the two-storey house, over its upper room, no stairs lead up); street.ops[4] 11 (tops of the hanging banners of the Rhinostery); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "forest-ground",
+   "text": "The data has walkable ground all over the grove, up to the straight edges where it was cut. The game map draws only the sunk ways, the house yards and the banks beside the lake. The bank lines in the preview follow the ways well; the ground behind them is hills under trees.",
+   "applies_to": {
+    "box": [
+     80,
+     120,
+     407,
+     408
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "covered-ways",
+   "text": "Two cloth tunnels stand over the ways: one at (153, 256) to (190, 267), one on the way to Port Windurst at (229, 280) to (259, 319). People walk through them. Both are cut away in both trims, as they hide the way; the game map draws the ways openly there. No floor on top of them.",
+   "applies_to": {
+    "box": [
+     153,
+     255,
+     260,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rhinostery-terrace",
+   "text": "The roof terrace of the Rhinostery is floor people reach: up the stairs on its south side at (315, 285), over the south part and a narrow bridge at (317, 262) to the north part. It lies over rooms 396 and 397. The terrace trim shows it, the street trim shows the rooms and the way under the bridge, and cuts the upper steps of the stairs. The game map fills this building with gold. The red tent on the north part is solid: nobody walks there, nor on the planted beds.",
+   "applies_to": {
+    "box": [
+     305,
+     242,
+     335,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "two-storey-house",
+   "text": "Room 388 is an upper room, at height 10. Its stairs and landing on the east side, over a wooden deck, are whole only in the terrace trim; the street trim shows the room itself and cuts the upper steps. The ground floor of this house has no room and no way in in the data.",
+   "applies_to": {
+    "box": [
+     144,
+     196,
+     162,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-hut",
+   "text": "The westernmost of the three huts on the lake has no room in the data. The trims show an empty dark floor there. The game map draws it in gold like the other two.",
+   "applies_to": {
+    "box": [
+     211,
+     224,
+     224,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roofs-removed",
+   "text": "The street trim removes the roofs of all the houses the game map fills with gold, to show the rooms. The roofs of the five grove houses, the two-storey house and the three huts are marked as not floor: the data calls most of them reachable, but the 3D views show no stairs up to them, and the eaves are about 3 to 4 yalms over the ground. The bushes of the grove are removed too, as they hide its ground.",
+   "applies_to": {
+    "box": [
+     93,
+     153,
+     256,
+     373
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ground-under-houses",
+   "text": "The largest hidden floor left is the ground under the five grove houses, about 1 yalm below their room floors. It shows in no trim: the room floor and furniture lie over it, and people walk on the room floor. Draw the room only.",
+   "applies_to": {
+    "box": [
+     93,
+     153,
+     158,
+     373
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blacktea-river",
+   "text": "The game map draws the Blacktea River at about (368, 110) to (398, 222). The data of this map has no water there: the trims show wooded hills, and a small low floor at height -2.4, at (392, 184) to (406, 189), lies under the hill at the cut to map 238/1. Take the river from the game map if it is to be drawn.",
+   "applies_to": {
+    "box": [
+     366,
+     108,
+     407,
+     224
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-water",
+   "text": "The lake looks almost black in the pictures. That is its water, not a hole. The white square at (176, 279) to (208, 311) is where the data has no ground.",
+   "applies_to": {
+    "box": [
+     176,
+     190,
+     385,
+     326
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   },
+   "outputs": {
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925"
+   }
+  }
+ ]
+}
