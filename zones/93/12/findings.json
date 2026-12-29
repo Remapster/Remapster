@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "93/12",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -29,5 +29,41 @@
    "summary": "The map shows the hall, its tunnels and chambers as the game map does, with the true shapes of the data. All four passages and both doors are open, every wall joins, and nothing the game map draws is missing. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    992,
+    1050,
+    1016,
+    1068
+   ],
+   "ids": [
+    "ledge-tfc332"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The ledge of the terrace stops short of the wall",
+   "text": "The halls of this zone are built from the same pieces: at the middle of a side, a rock terrace lies in the bulge of the wall, and its edge falls about 2.5 yalms to the ground in front, all along and at both ends (height map). 93/14 and 93/18 draw it as one ledge from wall to wall. Here ledge-tfc332 meets the wall at its east end and ends in the open in the west, where the ground falls from about 3 to 0.5 yalms as well. Right: it runs on to the wall in the west, about 984-990, 1062, as on 93/18 (Z-01).",
+   "status": "open"
+  }
+ ]
 }
