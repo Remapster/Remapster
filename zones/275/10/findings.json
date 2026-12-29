@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/10",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -147,6 +147,41 @@
      "text": "compose draws the same lobed edges as before at 1403,992, 1147,992 and 1276,1120; F-7 and F-9 did not change either."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    1267,
+    1073,
+    1285,
+    1176
+   ],
+   "ids": [
+    "wall-te0efd"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The south corridor of the east hall is closed at its door",
+   "text": "The corridor to the middle of the zone ends at a wall here. In mg view a door stands at its end (_pmh in doors.md, at 1276, 1175), the same door as at the end of the same corridors on 275/5 (1072, 1180), 275/9 (832, 876) and 275/14 (892, 1000), and those three maps are open there and fade out. A door is an opening (R-07, E-01). Right: the wall open at the end, as wide as the door, and a short way past it in context, as on 275/14. The game map draws the same closed end on all of these maps, so it does not tell them apart. The piece to open is the one of wall-te0efd from 1267,1173 to 1285,1173.",
+   "status": "open"
   }
  ]
 }
