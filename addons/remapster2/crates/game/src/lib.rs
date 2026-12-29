@@ -17,6 +17,7 @@ mod clipboard;
 mod command;
 #[allow(unsafe_code)]
 mod crowd;
+mod cursor;
 #[allow(unsafe_code)]
 mod d3d8;
 mod error_text;

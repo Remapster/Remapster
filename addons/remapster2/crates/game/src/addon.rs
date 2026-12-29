@@ -9,6 +9,7 @@ use crate::{
     client, clipboard,
     command::{self, Command},
     crowd::Table,
+    cursor::Quad,
     d3d8::Device,
     guard,
     hide_compass::{Game, Hider, WRITES},
@@ -659,8 +660,27 @@ pub enum Place {
 
 /// The game is at this place of its frame. Draws the map if this is where it belongs, at most once per frame.
 pub fn draw(d: Device, place: Place) {
+    if let Some(s) = own(&DRAWING).as_deref_mut().and_then(Option::as_mut) {
+        draw_map(s, d, place);
+        if place == Place::EndOfScene && !s.lost {
+            let start = Instant::now();
+            let result = s.renderer.as_mut().map_or(Ok(()), |renderer| renderer.draw_cursor(d));
+            s.went(d, live(), result);
+            s.time += start.elapsed();
+        }
+    }
+}
+
+/// The game is about to draw its mouse cursor. True: the game must not, as something of ours comes at the end of the scene, and the
+/// cursor after that. All else that the game draws stays where it is.
+pub fn keep_cursor(d: Device, cursor: &Quad) -> bool {
     let mut drawing = own(&DRAWING);
-    let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return };
+    let Some(s) = drawing.as_deref_mut().and_then(Option::as_mut) else { return false };
+    let more = s.session.as_ref().is_some_and(|x| is_live(x.number)) && (!s.drawn || s.rest) && !s.lost;
+    more && s.renderer.as_mut().is_some_and(|renderer| renderer.keep_cursor(d, cursor))
+}
+
+fn draw_map(s: &mut Drawing, d: Device, place: Place) {
     s.hide_compass();
     let Some(session) = s.session.as_deref_mut().filter(|x| is_live(x.number)) else { return };
     if s.drawn {

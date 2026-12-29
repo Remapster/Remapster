@@ -1,6 +1,7 @@
 //! Draws a core `DrawList` on the game's device. Nothing in a list can make it read out of range: every index is checked
 //! first, and a part of a list with a mistake draws nothing at all.
 use crate::{
+    cursor::{Quad, stretched},
     d3d8::{Block, Device, Hr, MAX_TRIANGLES, Res, Staging, Texture, Vertex},
     hooks,
 };
@@ -58,6 +59,10 @@ pub struct Renderer {
     ours: Block,
     /// The game's values of the same states while we draw.
     games: Block,
+    /// The states of the game's cursor while that waits.
+    cursors: Block,
+    /// The game's cursor, for the screen, until all of ours is drawn.
+    waiting: Option<Quad>,
     vertices: Vec<Vertex>,
 }
 
@@ -132,8 +137,15 @@ impl Renderer {
         let staging = d.staging(TILE, TILE)?;
         hooks::watch_behind(&staging).map_err(Fail::Hooks)?;
         let ours = d.record(|| states(d, screen))?;
-        let games = match d.record(|| states(d, screen)) {
-            Ok(block) => block,
+        let blocks = d.record(|| states(d, screen)).and_then(|games| match d.record(|| states(d, screen)) {
+            Ok(cursors) => Ok((games, cursors)),
+            Err(e) => {
+                d.delete(games);
+                Err(e)
+            }
+        });
+        let (games, cursors) = match blocks {
+            Ok(blocks) => blocks,
             Err(e) => {
                 d.delete(ours);
                 return Err(e.into());
@@ -154,6 +166,8 @@ impl Renderer {
             other: None,
             ours,
             games,
+            cursors,
+            waiting: None,
             vertices: Vec::new(),
         })
     }
@@ -162,6 +176,7 @@ impl Renderer {
     pub fn release(self, d: Device) {
         d.delete(self.ours);
         d.delete(self.games);
+        d.delete(self.cursors);
     }
 
     fn place(&mut self, tex: Tex) -> &mut Option<Texture> {
@@ -260,6 +275,26 @@ impl Renderer {
             d.triangles(vertices)?;
         }
         Ok(())
+    }
+
+    /// Keeps the game's cursor for `draw_cursor`. The game may be drawing to a picture of its interface that has another size than the
+    /// screen. False when that cannot be: then the game draws the cursor as always.
+    pub fn keep_cursor(&mut self, d: Device, quad: &Quad) -> bool {
+        self.waiting = None;
+        if let (Ok(size), Ok(())) = (d.target_size(), d.capture(&self.cursors)) {
+            self.waiting = Some(stretched(quad, size, self.screen));
+        }
+        self.waiting.is_some()
+    }
+
+    /// Draws the cursor that waits, if there is one: the game's own picture with the game's own states, over all of ours.
+    pub fn draw_cursor(&mut self, d: Device) -> Result<(), Fail> {
+        let Some(quad) = self.waiting.take() else { return Ok(()) };
+        d.capture(&self.games)?;
+        let _restore = Restore(d, &self.games);
+        d.apply(&self.cursors)?;
+        d.full_viewport(self.screen)?;
+        Ok(d.games_quad(&quad)?)
     }
 
     /// Checks a batch and adds its vertices to ours. Positions must be on the screen, which also keeps out what is not a

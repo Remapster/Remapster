@@ -2,6 +2,8 @@
 #![allow(dead_code, reason = "the DLL uses the rest")]
 #[path = "../src/command.rs"]
 mod command;
+#[path = "../src/cursor.rs"]
+mod cursor;
 #[path = "../src/error_text.rs"]
 mod error_text;
 #[path = "../src/hide_compass.rs"]
