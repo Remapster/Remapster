@@ -1,0 +1,117 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0051365cae6fa830c75ad87b96ef451434f008a6",
+    "edges.geojson": "9f6380403bc85d8582a7cf2b2c0cc9ff3f2a6e4e",
+    "features.geojson": "790f92b7d929df8004c22ceb4d1f19345e258f31",
+    "frame.json": "8577c6a8b81aa7ca79c7ebe7e75bd22debc26e39",
+    "trim.json": "1ee48f1ddc05144f783d123b354bf55cfdda98ad",
+    "walkable.geojson": "fc8cd88ae09c827e1ee2995af1e70694f1b0beb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "05736881ca457eacfe2141523ba4d15c98be82ac",
+    "edges.geojson": "9f6380403bc85d8582a7cf2b2c0cc9ff3f2a6e4e",
+    "features.geojson": "790f92b7d929df8004c22ceb4d1f19345e258f31",
+    "frame.json": "8577c6a8b81aa7ca79c7ebe7e75bd22debc26e39",
+    "trim.json": "1ee48f1ddc05144f783d123b354bf55cfdda98ad",
+    "walkable.geojson": "fc8cd88ae09c827e1ee2995af1e70694f1b0beb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "teleporters-drawn",
+   "text": "The three teleporters are drawn as landmarks although the game map shows none: without them these halls look like dead ends. Each is a square platform with its round disc, all three the same drawing (Z-01). They have the paper colour inside (L-01), but people do step onto them.",
+   "applies_to": {
+    "box": [
+     820,
+     1044,
+     1228,
+     1196
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: the game map prints no name but the title, and brief.md lists no exits and no place names (N-01, N-02).",
+   "applies_to": {
+    "box": [
+     800,
+     832,
+     1248,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0051365cae6fa830c75ad87b96ef451434f008a6",
+    "edges.geojson": "9f6380403bc85d8582a7cf2b2c0cc9ff3f2a6e4e",
+    "features.geojson": "790f92b7d929df8004c22ceb4d1f19345e258f31",
+    "frame.json": "8577c6a8b81aa7ca79c7ebe7e75bd22debc26e39",
+    "trim.json": "1ee48f1ddc05144f783d123b354bf55cfdda98ad",
+    "walkable.geojson": "fc8cd88ae09c827e1ee2995af1e70694f1b0beb8"
+   },
+   "outputs": {
+    "decor.svg": "07aba56576a79653b20fe014d49b36a5796b4181",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "05736881ca457eacfe2141523ba4d15c98be82ac",
+    "edges.geojson": "9f6380403bc85d8582a7cf2b2c0cc9ff3f2a6e4e",
+    "features.geojson": "790f92b7d929df8004c22ceb4d1f19345e258f31",
+    "frame.json": "8577c6a8b81aa7ca79c7ebe7e75bd22debc26e39",
+    "trim.json": "1ee48f1ddc05144f783d123b354bf55cfdda98ad",
+    "walkable.geojson": "fc8cd88ae09c827e1ee2995af1e70694f1b0beb8"
+   },
+   "outputs": {
+    "decor.svg": "6a47d9e555f9bb7062288bf446899a1acc0b65cf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

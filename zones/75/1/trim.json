@@ -1,0 +1,148 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the chambers, corridors and ramps, without their ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the chambers and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240.4,
+      232,
+      271.8,
+      312.3
+     ],
+     "h": [
+      3,
+      20
+     ],
+     "why": "great hall, its corridors and the teleporter chamber (floor -4 to 2): cornices, capitals and post tops; nobody can get up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      204,
+      208,
+      308,
+      231.5
+     ],
+     "h": [
+      -0.5,
+      20
+     ],
+     "why": "north row (floor -4): cornices, corridor ceilings and lintels; nobody can get up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      199,
+      231.5,
+      216,
+      264
+     ],
+     "h": [
+      -0.5,
+      20
+     ],
+     "why": "north-west chamber and ramp (floor -8 to -4): cornices and ramp ceiling; nobody can get up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      296,
+      231.5,
+      313,
+      264
+     ],
+     "h": [
+      -0.5,
+      20
+     ],
+     "why": "north-east chamber and ramp (floor -8 to -4): cornices and ramp ceiling; nobody can get up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      216,
+      247,
+      233,
+      263.5
+     ],
+     "h": [
+      -12.5,
+      20
+     ],
+     "why": "west dead-end chamber (floor -16): cornices and lintels; nobody can get up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280,
+      247,
+      296,
+      263.5
+     ],
+     "h": [
+      -12.5,
+      20
+     ],
+     "why": "east dead-end chamber (floor -16): cornices and lintels; nobody can get up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      184,
+      264,
+      240.4,
+      312.4
+     ],
+     "h": [
+      -7.5,
+      20
+     ],
+     "why": "west row of chambers, its ramps and corridors (floor -16 to -8): cornices and ceilings; nobody can get up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271.8,
+      264,
+      328.5,
+      312.4
+     ],
+     "h": [
+      -7.5,
+      20
+     ],
+     "why": "east row of chambers, its ramps and corridors (floor -16 to -8): cornices and ceilings; nobody can get up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      184,
+      312.4,
+      328.5,
+      361
+     ],
+     "h": [
+      -12.5,
+      20
+     ],
+     "why": "south chambers and entry ramp (floor -20 to -16): cornices, ceilings and lintels; nobody can get up there"
+    }
+   ]
+  }
+ ]
+}
