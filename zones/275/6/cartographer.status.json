@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-open",
+   "text": "Three halls are open to another map where the game map draws a closed wall: west hall side at 937,768 and north side at 768,1001 (both to 275/9), east side at 1111,768 (to 275/0). In 3D each is an open arch with a corridor behind it. Whether the event keeps these doors shut is not in the data. Their floor has data-covered=no, because the way beyond is a hall corridor like the others.",
+   "applies_to": {
+    "box": [
+     736,
+     736,
+     1150,
+     1052
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-passage",
+   "text": "The west corridor runs on past 664 as the passage to 275/8 (door _pm1). The game map draws a closing line there.",
+   "applies_to": {
+    "box": [
+     624,
+     1200,
+     688,
+     1232
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-width",
+   "text": "Corridors are 12 px wide, narrower than on the game map (about 18). The walkable floor and the texture map are 18 px wide too, but their outer 3 px on each side lie behind the wall: in 3D the walls stand on the inner traced lines, and the doors are 12 px wide as well. The halls are drawn the same way, at the inner wall face. All eleven round halls have one shape.",
+   "applies_to": {
+    "box": [
+     620,
+     736,
+     1312,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "great-hall-bank",
+   "text": "The north-west corner of the great hall lies 10 yalms lower than the rest, with an L-shaped bank of about 45 degrees between. No ledge is drawn: the data counts the bank as walkable and 3D shows one even slope without a vertical face, though the height map reads a jump of 2.7 yalms at its foot. It is a slope without steps, so no stairs. The main floor height is set to 171 so that the tone shows the lower corner.",
+   "applies_to": {
+    "box": [
+     1080,
+     1076,
+     1176,
+     1176
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "great-hall-corners",
+   "text": "The slanted walls of the great hall follow the wall faces in the height map, as on the game map, not the stepped traced lines behind them. The plinth ends that stick out of the hall are left out.",
+   "applies_to": {
+    "box": [
+     1060,
+     1060,
+     1245,
+     1245
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots",
+   "text": "Roots rise from the broken floor to the ceiling in the middle of this hall, in a small pit about 4 yalms deep that they mostly fill. The floor is left plain, without a pit mark, as on the game map. If anything marks the spot it is a landmark.",
+   "applies_to": {
+    "box": [
+     884,
+     1016,
+     908,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots-north",
+   "text": "The same roots and small pit as in item roots.",
+   "applies_to": {
+    "box": [
+     948,
+     760,
+     972,
+     784
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   },
+   "outputs": {
+    "drawing.svg": "409cf32f7c9700256c62fd460220229d0ad73fbb"
+   }
+  }
+ ]
+}
