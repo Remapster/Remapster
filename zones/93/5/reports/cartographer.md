@@ -18,3 +18,6 @@ First drawing. There were no remarks and no findings.
 - Whether the three gates read clearly enough. `svgq.py doors` calls them shut, because the deck's edge runs above them.
 - The steps in the east hall are only 6 to 8 px wide, so the lines beside them stand close together.
 - That nobody can climb the mounds is judged from the height map (5 yalm up within about 3 yalm), not from the game.
+
+## r1
+- F001, fixed: the line between the second and the third flight of steps (`ledge-1`) runs on to y 999. Nothing else is changed. The brief's only change is this role's own handoff, now listed in it.
