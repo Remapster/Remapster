@@ -1,0 +1,143 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d16f4d0468d09eb2a4300591571b7a02951588b3",
+    "features.geojson": "2d46d8f2c9efdc8abb3e75be1c9b4c8e2a0b87b0",
+    "frame.json": "464243f16c267eef998de41e3120456f8a8f66b6",
+    "trim.json": "3dccd9b98499aaa9a07b44f56680efd4d4b5bea2",
+    "walkable.geojson": "e185917efbeac4e355cc785e4d89f6de5d7c5c37"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crossings-two-levels",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1284,
+     544,
+     1404,
+     736
+    ]
+   },
+   "text": "The way from west to east is a bridge at 9.7 yalm. Under it runs a walkway from north to south that belongs to another map of the zone and is not joined to it. The game map draws a plain cross, so the lower way is drawn too, with paler walls (F-03), dashed under the bridge. The walls round this crossing are drawn from the south-east one, 768 px further south: this map's data lacks them. No stairs or link join the two ways here.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "crossings-two-levels-south",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1284,
+     1312,
+     1404,
+     1504
+    ]
+   },
+   "text": "The same crossing as in the north-east: a bridge from west to east, and under it a walkway of another map, not joined to it, with paler walls.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "canals",
+   "text": "All space between the walkways and the outer walls is canal, green on the game map. The data has only a dry bed there, 11 yalm down. The drawing leaves it empty for the decorator's water. The narrow strips at the gates between two canals are canal too.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-pillars",
+   "applies_to": {
+    "box": [
+     820,
+     1012,
+     972,
+     1164
+    ]
+   },
+   "text": "The four small squares at the corners of the big hall are pillars that stand in the canal: keep water out of them. The game map shows only two; the data has four alike.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stone-gate",
+   "applies_to": {
+    "box": [
+     1050,
+     856,
+     1156,
+     936
+    ]
+   },
+   "text": "The way east of the stone platform ends at a closed wooden door at x 1152, so the wall is closed there. It is 16 px wide as in the data, not as wide as on the game map. The strips of 8 px on both sides of it, y 880 to 888 and 904 to 912, are the masonry of the gate house, not canal: no water there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-ends",
+   "text": "All nine passages lie behind a gate (doors _77c to _77u), so the way beyond is dashed at each. The game map draws a thick bar across each gate; the drawing leaves the way open.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d16f4d0468d09eb2a4300591571b7a02951588b3",
+    "features.geojson": "2d46d8f2c9efdc8abb3e75be1c9b4c8e2a0b87b0",
+    "frame.json": "464243f16c267eef998de41e3120456f8a8f66b6",
+    "trim.json": "3dccd9b98499aaa9a07b44f56680efd4d4b5bea2",
+    "walkable.geojson": "e185917efbeac4e355cc785e4d89f6de5d7c5c37"
+   },
+   "outputs": {
+    "drawing.svg": "37777f7e8e4ab13a81828e0c8685ad26b548b508"
+   }
+  }
+ ]
+}
