@@ -1,5 +1,5 @@
 alternate 217/0 of 83/0, layout 1
-drawing.svg   from 19ca3f4cb144d07166151fef955703fdfc18d4d1 gives 8ea5edd7765134a67945fc3598c4b7ed7e65874e
+drawing.svg   from 19ca3f4cb144d07166151fef955703fdfc18d4d1 gives bf25a80868c0774cdc57b01b8275aa5a568455a6
 decor.svg     from ce8deddc3114860e1b263c142794d00d7d6ef14c gives 7baf5f27fd40cdc047448996ae628d0e35e952fb
 labels.json   from 23873626a202d5beab10b6ff26e9eaa4d4f02e23
 --- 83/0/drawing.svg
@@ -308,10 +308,12 @@ labels.json   from 23873626a202d5beab10b6ff26e9eaa4d4f02e23
  "/>
  </g>
  <g id="east-vale" data-name="East Vale">
-@@ -2638,13 +2545,8 @@ <g id="east-fort" data-name="East Fort">
+@@ -2636,18 +2543,6 @@ <path id="wall-teb94e" data-layer="walls" class="rm-s-wall_built" d="M1215,820 L
+ <path id="wall-teb94e" data-layer="walls" class="rm-s-wall_built" d="M1215,820 L1221,820"/>
+ </g>
  <g id="east-fort" data-name="East Fort">
- <path id="floor-100" data-layer="floor-L0" class="rm-f-paper" d="
- M1364,653
+-<path id="floor-100" data-layer="floor-L0" class="rm-f-paper" d="
+-M1364,653
 -L1375,651
 -L1384,649
 -L1386,640
@@ -319,15 +321,81 @@ labels.json   from 23873626a202d5beab10b6ff26e9eaa4d4f02e23
 -L1394,656
 -L1384,660
 -L1375,660
-+L1376,651
-+L1376,660
- L1366,662
- Z
+-L1366,662
+-Z
+-"/>
+ <path id="floor-22" data-layer="floor-L0" class="rm-f-paper" fill-rule="evenodd" d="
+ M1238,760
+ L1247,756
+@@ -2709,15 +2604,12 @@ <path id="floor-23" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="ev
+ L1411,697
+ L1404,696
+ L1394,699
+-L1369,693
+-L1364,673
+-L1366,662
+-L1364,653
+-L1361,660
+-L1357,668
+-L1353,690
+-L1348,695
+-L1344,696
++L1378,694
++L1378,700
++L1370,708
++L1350,708
++L1342,700
++L1342,694
+ L1338,692
+ L1328,691
+ L1319,696
+@@ -2751,20 +2643,6 @@ <path id="wall-tba774" data-layer="walls" class="rm-s-trail" d="
+ L1270,728
+ L1279,724
  "/>
-@@ -2839,19 +2741,9 @@ <path id="wall-ta0cec" data-layer="walls" class="rm-s-wall_built" d="
+-<path id="wall-74" data-layer="walls" class="rm-s-wall" data-unreached="1" d="
+-M1346,696
+-L1348,695
+-L1353,690
+-L1357,668
+-L1361,660
+-L1364,653
+-"/>
+-<path id="wall-151" data-layer="walls" class="rm-s-wall" data-unreached="1" d="
+-M1366,662
+-L1364,673
+-L1369,693
+-L1378,695
+-"/>
+ <path id="wall-t3d59c" data-layer="walls" class="rm-s-wall" d="
+ M1280,716
+ L1295,715
+@@ -2774,11 +2652,10 @@ <path id="wall-t3d59c" data-layer="walls" class="rm-s-wall" d="
+ L1319,696
+ L1328,691
+ L1338,692
+-L1344,696
+-L1346,696
++L1342,694
+ "/>
+ <path id="wall-t2844d" data-layer="walls" class="rm-s-wall" d="
+-M1378,695
++M1378,694
+ L1394,699
+ L1404,696
+ L1411,697
+@@ -2832,25 +2709,12 @@ <path id="ledge-t37478" data-layer="walls" class="rm-s-wall" d="
+ L1301,757
+ "/>
+ <path id="wall-ta0cec" data-layer="walls" class="rm-s-wall_built" d="
+-M1342,692
++M1342,694
+ L1342,700
+ L1350,708
+ L1370,708
  L1378,700
  L1378,694
- "/>
+-"/>
 -<path id="wall-136" data-layer="walls" class="rm-s-trail" data-unreached="1" d="
 -M1364,653
 -L1375,651
@@ -340,13 +408,9 @@ labels.json   from 23873626a202d5beab10b6ff26e9eaa4d4f02e23
 -L1384,660
 -L1375,660
 -L1366,662
--"/>
-+<path id="wall-136" data-layer="walls" class="rm-s-trail" data-unreached="1" d="M1364,653 L1376,651"/>
-+<path id="wall-137" data-layer="walls" class="rm-s-trail" data-unreached="1" d="M1366,662 L1376,660"/>
-+<path id="wall-205" data-layer="walls" class="rm-s-trail" data-unreached="1" d="M1376,651 L1376,660"/>
+ "/>
  </g>
  <g id="north-glade" data-name="North Glade">
- <path id="floor-24" data-layer="floor-L0" class="rm-f-floor_field" fill-rule="evenodd" d="
 --- 83/0/decor.svg
 +++ 217/0/decor.svg
 @@ -121,7 +121,6 @@ <path id="edge-ludiwa" data-layer="water" class="rm-s-water_edge" d="

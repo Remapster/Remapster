@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "01c3921d19c2a6aadccae9609dfec4d36434c8f3",
+    "features.geojson": "1fbe3e99eb5e277e791fc770ccf992915568552d",
+    "frame.json": "1f52665e9f0e2b056b229af03d1641d7931636e6",
+    "trim.json": "4a9a8ae816a25d1b91107105818fec6b6b767665",
+    "walkable.geojson": "72bb8585a1392e81bf1231f7527826b26c631c66"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -100,8 +117,7 @@
   },
   {
    "id": "fort-tunnel-k5",
-   "meant": true,
-   "text": "Row 17: the way behind the closed gate in K-5 cannot be reached in the approved original either, so it stays with its paler lines. Its tunnel now ends at the lid, x 1376, where the original goes on to (1390, 640). If the reviewer reads E-11 as leaving out the whole way behind the gate, that is floor-100, wall-74, wall-151, wall-136, wall-137, wall-205 and the part of floor-23 behind the gate.",
+   "text": "Row 17: the map ends at the closed gate in K-5, wall-ta0cec. The way and the tunnel that the original draws behind it are left out on purpose (E-11, finding F001). Nothing goes north of the gate: no floor, no decoration, no name.",
    "applies_to": {
     "box": [
      1342,
@@ -139,7 +155,7 @@
   },
   {
    "id": "places-unchanged",
-   "text": "Rows 1, 4 to 8, 10 to 13, 15 and 18 to 23 of the brief's table change no wall or floor in the drawing. Judged from the pictures and some 3D views, what differs there is small: camp gear and the ground under it, or parts of the gates. The drawn cliffs still fit and the floor runs on. The four doors stay open. Rows 2, 3, 14, 16 and 17 are the closed tunnels.",
+   "text": "Rows 1, 4 to 8, 10 to 13, 15 and 18 to 23 of the brief's table change no wall or floor in the drawing. Judged from the pictures and some 3D views, what differs there is small: camp gear and the ground under it, or parts of the gates. The drawn cliffs still fit and the floor runs on. The four doors stay open. Rows 2, 3, 14 and 16 are the closed tunnels, row 17 lies behind the closed gate in K-5 and is not drawn.",
    "applies_to": {
     "box": [
      490,
@@ -188,6 +204,21 @@
    },
    "outputs": {
     "drawing.svg": "8ea5edd7765134a67945fc3598c4b7ed7e65874e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "01c3921d19c2a6aadccae9609dfec4d36434c8f3",
+    "features.geojson": "1fbe3e99eb5e277e791fc770ccf992915568552d",
+    "frame.json": "1f52665e9f0e2b056b229af03d1641d7931636e6",
+    "trim.json": "4a9a8ae816a25d1b91107105818fec6b6b767665",
+    "walkable.geojson": "72bb8585a1392e81bf1231f7527826b26c631c66"
+   },
+   "outputs": {
+    "drawing.svg": "bf25a80868c0774cdc57b01b8275aa5a568455a6"
    }
   }
  ]
