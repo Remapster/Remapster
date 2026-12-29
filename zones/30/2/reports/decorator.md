@@ -1,13 +1,18 @@
-# Decorator, map 30/2 (Riverne - Site #A01), round r0
+# Decorator, map 30/2 (Riverne - Site #A01)
 
-There were no remarks and no findings.
+There were no remarks and no findings for this role in r0 or r1.
 
-- **Game map**: gone over from D-6 to M-12 at three times its size, and the whole map once more at normal size. It has no names, water, landmarks, stairs or trees, only the edges of the land.
-- **Drawn**: one line, the small knoll at G-9 (`knoll-g9`). The game map has it, the height map confirms it (about 25 yalm on ground of 15), and the floorplan has no line there.
-- **Labels**: none. The game map prints none, and the brief has no exits.
+## Round r1
+
+- The cartographer draws the knoll at G-9 as a pale wall now (wall-43). The decor's own line for it, `knoll-g9`, is taken out, so that it does not show twice.
+- The other changed walls (wall-7, wall-16, wall-41, wall-42) touch nothing of the decor.
+
+## The map as it stands
+
+- **Decor**: none. The game map has no water, landmarks, stairs or trees, only the edges of the land.
+- **Labels**: none. The game map prints no names, and the brief has no exits.
 - **Left out**: the trees of the 3D, the loose floating rocks and the two rocks that hang over the plateau near (975, 1040) and (1232, 1150). The game map draws none of them.
 
 ## Unsure
 
 - The two zone markers (to the zones 31 and 25) have no exit in the brief and stand off the drawn floor. They have no label.
-- The knoll comes out a little thinner and lighter than the pale walls beside it. As a pale wall of the cartographer's it would match them.
