@@ -1,8 +1,8 @@
 # Decorator, map 79/4, round r0
 
-No remarks and no findings were open. The decor of the last run was the start; the whole map was compared with the game map again.
+One remark, hills-stay, and no open findings. The decor of the last run was the start.
 
-**Changed:** the floor south of the east basin's ledge is gone (remark east-basin-south-ledge), so the two hills of the game map there have room again. hill-13 moved from (1212, 1022) to (1174, 1042) and hill-14 from (1186, 1060) to (1194, 1063), one behind the other as on the game map. Nothing else changed.
+**hills-stay: done.** hill-13 and hill-14 are back where they were before the correction of the ledge, with the values the remark gives: hill-13 with its foot at (1212, 1022), hill-14 with its foot at (1186, 1060), mirrored. Nothing else in the decor or the labels changed.
 
 **On the map:** the sea round Hediva Isle and Azouph Isle with the bay and two small inlets in the west; the pond in the hollow with its edge; 23 hills. The game map shows no trees, stairs or buildings, so there are none. Labels: Hediva Isle, Azouph Isle, and the exit Alzadaal Undersea Ruins.
 

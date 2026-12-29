@@ -56,6 +56,25 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "60b6f6a0d9646c5107835fde0e3f906e404ba965",
+    "drawing.svg": "307d8a42461bcf064176396260adfd2afa1ec0c5",
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -87,7 +106,7 @@
     ]
    },
    "id": "hills-moved",
-   "text": "Some hills of the game map stand up to about 60 px from their printed place, or are drawn as one where two overlap, because the floor of the north and the east basin, which the game map lacks, or the hollow's true shape lies there. The two hills at (1174, 1042) and (1194, 1063) stand a little below their printed place, clear of the ledge at the south end of the east basin.",
+   "text": "Some hills of the game map stand up to about 60 px from their printed place, or are drawn as one where two overlap, because the floor of the north and the east basin, which the game map lacks, or the hollow's true shape lies there. The two hills south and east of the east basin, hill-13 at (1212, 1022) and hill-14 at (1186, 1060), stand where the remark hills-stay puts them; the bare land south of ledge-10 is meant.",
    "for": [
     "reviewer"
    ],
@@ -163,6 +182,24 @@
    },
    "outputs": {
     "decor.svg": "4d6eab4d0238f3699f0f356e47ceb46a9d42b740",
+    "labels.json": "984074d4da67c89407015a32c608f63d257056c4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "60b6f6a0d9646c5107835fde0e3f906e404ba965",
+    "drawing.svg": "307d8a42461bcf064176396260adfd2afa1ec0c5",
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   },
+   "outputs": {
+    "decor.svg": "6936efc7f5fe56d6e3e7d3ad94220be92ae78683",
     "labels.json": "984074d4da67c89407015a32c608f63d257056c4"
    }
   }
