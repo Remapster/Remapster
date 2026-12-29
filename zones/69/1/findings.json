@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "69/1",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -113,6 +113,80 @@
      "text": "ledge-5 and ledge-6 in the west hall, ledge-7 and ledge-8 in the east hall stand on the top edge of the banks, meet the side walls and leave a gap of 8 px each, at a gentler stretch; reach finds no way closed."
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9",
+   "box": [
+    860,
+    997,
+    1202,
+    1202
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5",
+    "ledge-6",
+    "ledge-7",
+    "ledge-8"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "title": "The four drops of map 1 have a gap in their line, as if people could walk through",
+   "text": "Four ledges are drawn with an opening in the middle: ledge-5/ledge-6 at x 870, y 1000-1050 (G-8); ledge-7/ledge-8 at y 1062, x 1062-1111 (H-8); ledge-1/ledge-2 at x 983, y 1169-1202 (H-9); ledge-3/ledge-4 at x 1193, y 1104-1136 (I-9), just before the passage to map 2. The height map has the full step in the openings too: -8.3 to -4.9, -4.2 to -0.8, 2.9 to -0.5 and -0.5 to 2.9 yalms, each within about 5 px. Seen in 3D from its foot, the one at x 1193 is a sheer rock step from wall to wall, and it is the same piece of the game as the drop on map 10 at (1015, 928). Maps 3, 4, 6, 7, 8 and 10 draw this step as one closed line from wall to wall. As it is, a player on map 1 believes the way to map 2 is open in both directions. Right: one ledge line from wall to wall at each of the four places. If you have proof that people can walk up in an opening, say so in your reply: the other maps would then be the wrong ones.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-9",
+   "box": [
+    860,
+    997,
+    1202,
+    1202
+   ],
+   "severity": "high",
+   "category": "missing",
+   "title": "The four drops of map 1 have no red arrow",
+   "text": "The same step has a red one-way arrow (E-09) on maps 3, 4, 6, 7, 8 and 10; map 1 has none. Heights, high to low: at (870, 1024) from the east (-4.9) to the west (-8.3); at (1088, 1062) from the south (-0.5) to the north (-4.5); at (983, 1184) from the west (3.2) to the east (-0.5); at (1193, 1119) from the east (3.5) to the west (-0.5), so from the passage to map 2 into the hall. Right: one arrow across each, in the small size where the way is narrow, as on map 10 at (1015, 928). It goes with the finding for the cartographer on the lines of these ledges.",
+   "status": "open"
   }
  ]
 }
