@@ -30,6 +30,31 @@
     "I-9": "hall closed but for the corridor in the west, platform centred, corners clean"
    },
    "summary": "Four halls, four bent corridors and the middle room stand where the data and the game map have them, and every wall joins. The sunken north ends have their ledge and shadow, and the stairs and platforms match the texture. Only the doorways are drawn slightly too narrow."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:29Z",
+   "reviewed": {
+    "decor.svg": "401d0d9167b2687fd04f8f7d49623aa26ea13f09",
+    "drawing.svg": "733f2ba71c999b84305ccb3fe033f2e78f2244b4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3f671f65e9b87f1abf67dde07fbdaa1aa4717baf"
+   },
+   "coverage": {
+    "F-6": "bare paper, nothing changed",
+    "G-6": "the arrow's head lies on the sunken floor, clear of the arc, the side wall and the balcony",
+    "G-7": "the arrow's tail starts on the hall floor and crosses the ledge once, clear of the platform",
+    "H-6": "bare paper, nothing changed",
+    "H-7": "walls as before; both doorways still have 5 px clear (F001)",
+    "I-6": "same arrow as in G-6, its head clear on the sunken floor",
+    "J-6": "bare paper, nothing changed",
+    "I-7": "the arrow's tail starts on the hall floor and crosses the ledge once, as in G-7",
+    "G-8": "corridor and stairs as before; the doorways are still a little narrow (F001)",
+    "H-8": "middle room as before, open on all four sides; the doorways are still a little narrow (F001)",
+    "I-8": "corridor and stairs as before; the doorways are still a little narrow (F001)"
+   },
+   "summary": "Both arched halls now have a red one-way arrow across the ledge of their sunken north end, and nothing else changed. The map matches the data and the game map. Only the doorways are still drawn slightly too narrow."
   }
  ],
  "findings": [
@@ -79,6 +104,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The walls have not changed: the doorways still have 5 px clear where 6.4 px is true. The cartographer has not run since; it stays a blemish."
     }
    ]
   },
@@ -109,6 +141,13 @@
       "one-way-hall-nw",
       "one-way-hall-ne"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-hall-nw and one-way-hall-ne cross the two ledges at the places asked for. Each tail starts on the hall floor, and each head lies on the lower floor, clear of every wall. The 65 % size is right, as the full head would be wider than the way there (L-06)."
     }
    ],
    "role": "decorator",
@@ -127,7 +166,7 @@
    "category": "missing",
    "title": "The one-way drops of the two arched halls have no red arrow",
    "text": "Both arched halls have a lower floor behind the ledge, 4.5 yalms down (0 to -4.5), with a sheer wall and no stairs or ramp back up. Map 73/7 has the same hall with the same 4.5 yalm drop, and a red one-way arrow (one-way-hall) across its ledge. Draw one arrow on each hall here in the same way (E-09): the tail on the hall floor in the south, the head on the lower floor in the north, across ledge-t4abaa at about (860, 836) and across ledge-t7ff53 at about (1116, 836). Also in: I-7.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
