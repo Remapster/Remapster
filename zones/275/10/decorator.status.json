@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3d37658aeeac5ade6cd3932e9c04be1385c851b8",
+    "edges.geojson": "0083d68f74b279ed91d95d7d88cd88c2f95b6ca3",
+    "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+    "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+    "trim.json": "21e55a6f45397b19bd0f7442f462c9943bf47951",
+    "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+   }
   }
  ],
  "handoff": [
@@ -71,25 +84,6 @@
     ]
    },
    "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "south-door-end",
-   "text": "In the preview the east hall's south corridor stops at door _pmh in a hard edge: no wall across it, and no fade as at the passages. No exit or passage is listed there, and the game map closes the end with a line. A wall across it may read better; I drew nothing there.",
-   "applies_to": {
-    "box": [
-     1260,
-     1150,
-     1292,
-     1185
-    ]
-   },
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
