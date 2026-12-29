@@ -1,25 +1,23 @@
 import json
 p='out/review-delta.json';d=json.load(open(p))
-d['summary']="Both coast faults on Azouph Isle are put right, and nothing else on the map changed. Only a low finding for compose stays open: the hard floor edges of the east basin."
-d['changes']=[
-{"id":"F001","status":"fixed","why":"wall-15 runs in one line round the prong, as on the game map, and the water fills it to its tip; no loose line is left on the land"},
-{"id":"F002","status":"fixed","why":"the line of the islet wall-17 is at half strength now, its shape and place are the same"},
-{"id":"F003","status":"open","why":"the floor still stops in hard straight lines at y 924 and y 1024; compose has not changed it"}]
+d['summary']="Both remarks are followed: the east basin ends in the south at one ledge without a gap, and both basins are floor with open ways in. The coasts, hollow, tunnel, exit and names read well, and there is no new finding. Only the low finding F003 for compose stays, now for the north end of the east basin alone."
+d['remarks']={"cartographer:east-basin-south-ledge":"followed","cartographer:both-basins-floor":"followed"}
+d['coverage']['J-7']="Hediva Isle's east coast just touches the cell, open sea beyond, clean"
+d['changes']=[{"id":"F003","status":"open","why":"the south edge at y 1024 is gone, as the floor now ends at ledge-10; the north end at y 924 (x 1159 to 1190) still stops in a hard straight line"}]
 json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
-open('out/report.md','w').write('''# Review r1 of 79/4, Caedarva Mire
+open('out/report.md','w').write('''# Review r0 of 79/4, Caedarva Mire
 
-F001 and F002 are fixed. F003 (low, compose) stays open: the east basin's floor ends in two hard straight edges. No new findings.
+Both remarks are followed. ledge-10 runs in one line from wall-6 to wall-5 without a gap, no floor or wall is left south of it, and both basins are floor with open ways in. No new findings. F003 (low, compose) stays open for the north end of the east basin only; its south edge is gone.
 
-## What I am unsure of, as in r0
+## What I am unsure of
 
-- **ledge-3 (H-8)** shuts the east side of the hollow, where the game map shows an open way. The measured rise is mostly 1.5 to 5 yalm and the 3D view shows a bank, so I left it. At its east end, near (1078, 971), the slope is gentler and people may get up. A walk in the game would settle it.
-- **The gap between ledge-10 and ledge-11 (I-8)**, near (1161, 1002), is drawn as a ramp but is steep. The measure tool finds no step at x 1160 and 1161, but it does from x 1163 on.
-- **North and east basins**: the data has floor, the game map has hills. Whether players get there is not known.
+- **ledge-3 (H-8)** shuts the east side of the hollow, where the game map shows an open way. The heights show a bank along all of it, and the 3D view shows a band of rock, so I left it. It is lowest at its east end: about 1.2 to 1.5 yalm at x 1078, and about 1.2 at x 1079, close to the climb of 1.0. A walk in the game client near (1078, 971) would settle it. If people get up there, the ledge needs a gap.
 - **West inlets of Azouph Isle**: the game map is very faint at the west edge, so the water there is a fair reading, not a certain one.
 
 ## What the tools flagged and I did not raise
 
-- Loose ends: the coast at the map's edge, ledges people walk round, and the open data edges of the east basin.
-- Doors: _27a has no wall near it. _275 lies on Azouph Isle and _274 in the sea; this map has no floor at either.
-- Drops with no line: 579 beside walked floor. I measured the ledges and looked at the tallest entries, not at every one.
+- Loose ends: the coast at the map's edge, ledges people walk round, and the open north end of the east basin.
+- Doors: _27a stands in the north basin with no wall near it. _275 lies on Azouph Isle and _274 in the sea; this map has no floor at either.
+- Labels: the exit's name lies on water. The land has no room for it, and it is clear of the coast.
+- Drops with no line: 581 beside walked floor. I read only the tallest in the list and measured ledge-3; I did not check every one.
 ''')
