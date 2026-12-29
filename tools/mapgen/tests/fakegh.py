@@ -80,7 +80,7 @@ class FakeGh:
                               if x['state'] == q['state'] and q['labels'] in x['labels']])
         if (method, at.path) == ('POST', 'issues'):
             return 201, self.issues[self.issue(body['body'], body['title'], labels=body['labels'], by=self.me)]
-        if m := re.fullmatch(r'issues/(\d+)', at.path):
+        if method == 'GET' and (m := re.fullmatch(r'issues/(\d+)', at.path)):
             return (200, self.issues[int(m[1])]) if int(m[1]) in self.issues else (404, 'Not Found')
         if m := re.fullmatch(r'issues/(\d+)/comments', at.path):
             if method == 'POST' and self.issues[int(m[1])]['locked'] and self.me != OWNER:
@@ -94,7 +94,19 @@ class FakeGh:
                 xs[:] = [x for x in xs if x['id'] != int(m[1])]
             return 204, None
         if m := re.fullmatch(r'issues/(\d+)/labels', at.path):
+            if int(m[1]) in self.issues:
+                have = self.issues[int(m[1])]['labels']
+                have += [x for x in body['labels'] if x not in have]
             return 200, [{'name': x} for x in body['labels']]
+        if m := re.fullmatch(r'issues/(\d+)/labels/(.+)', at.path):
+            have = self.issues[int(m[1])]['labels']
+            if m[2] not in have:
+                return 404, 'Label does not exist'
+            have.remove(m[2])
+            return 200, []
+        if method == 'PATCH' and (m := re.fullmatch(r'issues/(\d+)', at.path)):
+            self.issues[int(m[1])].update(body)
+            return 200, self.issues[int(m[1])]
         if m := re.fullmatch(r'labels/(.+)', at.path):
             return (200, {'name': m[1]}) if m[1] in self.labels else (404, 'Not Found')
         if (method, at.path) == ('POST', 'labels'):

@@ -7,11 +7,21 @@ description: What to do about the finished maps when mapgen itself changes. Use 
 
 A change to mapgen reaches only the maps that are generated after it. **If you make a systematic change, you are responsible for opening a regeneration ticket for each map that needs it.** Nobody else does: no workflow looks at the code or the assets.
 
-Tickets you never open by hand: a map's drawing, labels, title or other files, its feedback, names and levels in `zone.json`, themes in `zones/world.json`, an original's change for its alternates. A workflow opens those when the change reaches `master`. The list is in `tools/mapgen/rendered.py`.
+Tickets you never open by hand: a map's drawing, labels, title or other files, its feedback, names and levels in `zone.json`, themes in `zones/world.json`, an original's change for its alternates. A workflow opens those when the change reaches `master`, each with its kind. The list is in `tools/mapgen/rendered.py`. The workflow looks at no code and no asset.
+
+## Who opens which kind by hand
+
+| what you changed | kind | for which finished maps |
+|---|---|---|
+| a rule: the style guide or a role's skill | `--kind review-loop` | those that break the new rule |
+| a script that makes a role's work or its data: setup, the tracers, the tools a role uses | `--kind full-regeneration` | only those you are sure need an update |
+| compose's code or the assets | `--kind compose-only` | those that measurably come out different, unless your pull request composes them again |
+
+Example: the rule that a hill nobody can climb is drawn closed (#84) concerned two maps, West Ronfaure and Marjami Ravine, not every map with hills. Its tickets are `./mg q regen 100/0 266/0 --kind review-loop --why "..."`: the reviewer gets the reason and sends the map back where the rule is broken.
 
 ## Which maps
 
-Keep the tickets few. Each one is a run: up to an hour or more of sessions, and a pull request that an editor has to look at. A map that would come out the same gets none. How to find out depends on what you changed.
+Keep the tickets few. All but a compose-only one are a run: up to an hour or more of sessions, and a pull request that an editor has to look at. A map that would come out the same gets none. How to find out depends on what you changed.
 
 **What compose draws** (`compose.py` and what it uses, the tokens): measure it. Compose the finished maps with and without your change, and compare. Two checkouts that are only for this, since compose writes into `zones/`:
 
@@ -42,16 +52,20 @@ Pick with `--type` or `--event` only when the change is about that type or theme
 
 ## Compose is enough
 
-When only compose's part changes, no role has to work. Compose the maps again in the same pull request (`./mg compose <map>`, `./mg picture <map>`), and put the label on it before it is merged: `./mg q tag <pull request>`. No map needs a ticket then. Many maps in one pull request are fine for this.
+When only compose's part changes, no role has to work. Compose the maps again (`./mg compose <map>`, `./mg picture <map>`), many in one pull request, and put the label on it before it is merged: `./mg q tag <pull request>`.
+
+- In the same pull request as your change: no map needs a ticket.
+- Later, or by somebody else: open a compose-only ticket for each map that comes out different, `./mg q regen <maps> --kind compose-only --why "..."`. The pull request that composes them says `Closes #N` for each in its text. Write that only for a map that the branch composed with your change.
 
 ## The tickets
 
 1. In the pull request of your change, list the maps you plan to open tickets for, with how you chose them, or say why there are none. An editor sees it there before the merge.
 2. After the merge, not before: a run starts from `master`.
-3. Look first: `./mg q regen <maps> --why "<what changed, and what it means for the map> (#<pull request>)" --dry-run`. Then the same without `--dry-run`, in the background for many maps, since it takes some seconds for each.
+3. Look first: `./mg q regen <maps> --kind <kind> --why "<what changed, and what it means for the map> (#<pull request>)" --dry-run`. Then the same without `--dry-run`, in the background for many maps, since it takes some seconds for each.
 4. If you will not be there for the merge, tell your coordinator or the editor that the tickets are still to be opened, with the command.
 
-- `--why` reaches every role of the run, so say what they should do differently, not only which file changed. With a reason all roles work, from the surveyor on.
+- `--why` reaches the roles of the run, so say what they should do differently, not only which file changed. **Without `--kind`, a reason means full-regeneration.**
+- A ticket keeps the largest kind that anybody asked for. To raise one by hand, comment with its name on a line of its own, such as `review-loop`.
 - Choose with map names, zones, `--type dungeon,city`, `--event abyssea,dynamis` or `--all`, and take out with `--except 222,9/3`. Alternates of a named map come along only with `--alternates`: an original's own new drawing reaches them later by itself.
 - `--fresh` throws the drawing away. Only when the old one cannot be mended, and an editor agrees.
 - If the command breaks off, give it again: nothing is opened twice. `./mg q regen -h` has the rest, SPEC 48 how it works.

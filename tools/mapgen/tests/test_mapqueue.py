@@ -46,12 +46,12 @@ class Pushes(Queue):
         self.gh.pr(12, c)
         self.assertEqual(self.push(self.at, c), {'900/1': 'opened'})
         [x] = self.gh.issues.values()
-        self.assertEqual((x['title'], x['labels']), ('Regeneration ticket: Test Zone (900/1)', ['mapgen-queue']))
+        self.assertEqual((x['title'], x['labels']), ('Regeneration ticket: Test Zone (900/1)', ['mapgen-compose-only']))
         for part in ('Zone: 900, Test Zone', 'Map: 900/1, Floor 1', f'In #12, commit {c}:', '`zones/900/1/decor.svg`', '`zones/900/1/labels.json`'):
             self.assertIn(part, x['body'])
         self.assertNotIn('readme', x['body'])
         self.assertEqual(Q.told_changes(x['body']), [[12, c, [['zones/900/1/decor.svg', None], ['zones/900/1/labels.json', None]]]])
-        self.assertEqual(sorted(self.gh.labels), ['mapgen-pr', 'mapgen-queue'])
+        self.assertEqual(sorted(self.gh.labels), ['mapgen-compose-only', 'mapgen-pr', 'mapgen-queue'])
 
     def test_one_ticket_a_map_and_nothing_twice(self):
         a = self.commit('one', {'zones/900/1/decor.svg': '1'})
@@ -248,6 +248,35 @@ class Pushes(Queue):
         self.assertEqual(self.push(self.at, c, hub=hub, labelled=[12]), {})
         self.assertEqual((self.gh.writes(), len(hub.wrote)), ([], 1))
 
+    def test_each_change_gives_its_kind(self):
+        of = {'zones/900/0/decor.svg': 'compose-only', 'zones/900/0/labels.json': 'compose-only', 'zones/900/0/title.json': 'compose-only',
+              'zones/900/0/heightmap.L0.json': 'compose-only', 'zones/900/zone.json': 'compose-only', RD.WORLD: 'compose-only',
+              'zones/900/0/reviewer.feedback.json': 'review-loop', 'zones/900/0/map.svg': 'review-loop'}
+        for path, kind in of.items():
+            with self.subTest(path):
+                self.assertEqual(Q.kind_of_change(path), kind)
+        self.assertEqual(Q.kind_of_change('zones/901/0/drawing.svg', '901/0'), 'review-loop')           # the alternate's ticket
+
+    def test_a_push_shows_the_kind(self):
+        said = json.dumps({'remarks': [{'id': 'a', 'text': 'b'}]})
+        c = self.commit('one', {'zones/900/1/decor.svg': '1', 'zones/900/0/decorator.feedback.json': said})
+        self.push(self.at, c)
+        got = {Q.OF_MAP.search(x['body'])[1]: (x['labels'], re.search(r'Kind of work: (.*)', x['body'])[1]) for x in self.gh.issues.values()}
+        self.assertEqual(got, {'900/1': (['mapgen-compose-only'], 'compose-only'),
+                               '900/0': (['mapgen-queue', 'mapgen-review-loop'], 'review-loop')})
+        d = self.commit('remark', {'zones/900/1/decorator.feedback.json': said, 'zones/900/1/labels.json': '{"labels": []}'})
+        self.push(c, d)                                                                                    # the larger of the two
+        [x] = [x for x in self.gh.issues.values() if '900/1' in x['title']]
+        self.assertEqual(sorted(x['labels']), ['mapgen-queue', 'mapgen-review-loop'])
+        self.assertIn('Kind of work: review-loop', x['body'])
+
+    def test_a_claimed_ticket_from_before_keeps_its_label(self):
+        n = self.ticket('900/1')
+        Q.claim(self.hub, '900/1', repo=self.root)
+        c = self.commit('one', {'zones/900/1/decor.svg': '1'})
+        self.push(self.at, c)
+        self.assertEqual(self.gh.issues[n]['labels'], ['mapgen-queue'])
+
     def test_github_says_it_is_too_much(self):
         slept = []
         self.gh.fail = [(403, 'You have exceeded a secondary rate limit')]
@@ -306,6 +335,7 @@ class Claims(Queue):
         self.push(self.at, c)
         d = self.commit('two', {'zones/900/1/labels.json': '{"labels": []}'})
         self.push(c, d)
+        self.gh.comment(max(self.gh.issues), 'review-loop')                                    # compose-only has no run
         code, said = self.main('claim', '900/1')
         self.assertEqual(code, 0)
         self.assertIn('./mg run 900/1', said)

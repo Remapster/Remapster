@@ -15,6 +15,13 @@ answered. For the coordinator:
     mapgen q regen <maps or zones> ...    open tickets by hand (regen.py)
     mapgen q tag <pull request's number>  put the label `mapgen-pr` on a pull request that has generated maps again
 
+**The kind of work** (KINDS): compose-only (no role works), review-loop (compose, the review, a role when a finding sends the map
+back) or full-regeneration (all roles). The workflow gives it by what changed (`kind_of_change`), `regen --kind` names it, and a member
+may ask for one with its name on a line of its own in a comment, such as `review-loop` (BY_HAND).
+It is worked out from the ticket and all its comments that count, when it is asked (`kind_of`): the largest wins, whatever the order.
+The label and a line of the text show it. A compose-only ticket has the label `mapgen-compose-only` *instead of* `mapgen-queue`, so
+that an older checkout never sees it.
+
 **A ticket belongs to a map** by its label and a hidden marker in its text, so its title may be edited. A second marker has what
 changed, for the run (ticket.py), a third what somebody asked for by hand. A claim is a comment with a marker: everybody here uses one GitHub account, so an assignee would
 say nothing. Of two claims the one with the lower comment id holds, until a release names it. A claim made while another held is void,
@@ -42,9 +49,18 @@ import time
 
 from . import rendered as RD
 
-QUEUE, PR = 'mapgen-queue', 'mapgen-pr'
+KINDS = ('compose-only', 'review-loop', 'full-regeneration')     # the smallest first
+KIND_LABELS = {k: f'mapgen-{k}' for k in KINDS}
+QUEUE, PR, COMPOSE = 'mapgen-queue', 'mapgen-pr', KIND_LABELS['compose-only']
+KIND_LINE = re.compile(r'^Kind of work: .*$', re.M)
+BY_HAND = re.compile(rf'^ {{0,3}}({"|".join(KINDS)})[ \t\r]*$', re.M | re.I)   # a line of its own: a mention in a sentence is none
+QUOTE = re.compile(r'^ {0,3}>.*(\n(?![ \t\r]*$).*)*', re.M)                                # with the lines that Markdown draws into it
+FENCE = re.compile(r'^ {0,3}(```|~~~).*?(^ {0,3}\1|\Z)', re.M | re.S)                  # quoted as code, it is none either
 LABELS = {QUEUE: ('d4a72c', 'Regeneration ticket: a map that needs to be generated again'),
-          PR: ('1f6feb', 'A pull request that has generated maps with mapgen')}
+          PR: ('1f6feb', 'A pull request that has generated maps with mapgen'),
+          COMPOSE: ('c2e0c6', 'Regeneration ticket, compose-only: no role works'),
+          'mapgen-review-loop': ('fbca04', 'Regeneration ticket, review-loop: compose, then the review'),
+          'mapgen-full-regeneration': ('d93f0b', 'Regeneration ticket, full-regeneration: all roles work')}
 OF_MAP = re.compile(r'<!-- mapgen-queue map=(\d+/\d+) -->')
 CLAIM = re.compile(r'<!-- mapgen-claim (\{.*?\}) -->')
 CHANGES = re.compile(r'<!-- mapgen-changes (\[.*?\]) -->')
@@ -123,7 +139,8 @@ class GitHub:
     def tickets(self):
         """{map: its open ticket}, the lowest number first; of two for one map the older one. A stranger's issue is none, whatever its label."""
         out = {}
-        for x in sorted(self.all(f'issues?state=open&labels={QUEUE}'), key=lambda x: x['number']):
+        found = {x['number']: x for label in (QUEUE, COMPOSE) for x in self.all(f'issues?state=open&labels={label}')}
+        for x in sorted(found.values(), key=lambda x: x['number']):
             m = OF_MAP.search(x.get('body') or '')
             if m and 'pull_request' not in x and ours(x):
                 self.nodes[x['number']] = x.get('node_id')
@@ -152,9 +169,9 @@ class GitHub:
         self.touched.append(number)
         return got
 
-    def open(self, title, body):
+    def open(self, title, body, labels=(QUEUE,)):
         """Open a ticket, and lock it."""
-        got = self.api('POST', 'issues', {'title': title, 'body': body, 'labels': [QUEUE]})
+        got = self.api('POST', 'issues', {'title': title, 'body': body, 'labels': list(labels)})
         self.nodes[got['number']] = got.get('node_id')
         self.touched.append(got['number'])
         if not self.dry:
@@ -191,6 +208,25 @@ class GitHub:
             except GhError as e:
                 if e.status != 422:               # somebody made it meanwhile
                     raise
+
+    def show(self, issue, kind):
+        """Make a ticket's labels and its line of text say this kind of work. It writes only what is not so yet."""
+        have = labels_on(issue)
+        n, want = issue['number'], labels_of(kind)
+        for name in want:                         # first the new ones: a ticket is never left without its label
+            if name not in have:
+                self.label(name)
+                self.api('POST', f'issues/{n}/labels', {'labels': [name]})
+        for name in sorted(have & {QUEUE, *KIND_LABELS.values()} - set(want)):
+            try:
+                self.api('DELETE', f'issues/{n}/labels/{name}')
+            except GhError as e:
+                if e.status != 404:
+                    raise
+        body, line = issue.get('body') or '', f'Kind of work: {kind}'
+        new = KIND_LINE.sub(line, body, 1) if KIND_LINE.search(body) else body.replace('<!-- mapgen-queue map=', f'{line}\n\n<!-- mapgen-queue map=', 1)
+        if new != body:
+            self.api('PATCH', f'issues/{n}', {'body': new})
 
     def merged(self, sha, message=''):
         """The merged pull request that brought a commit to master, or None."""
@@ -321,22 +357,82 @@ def changes_note(changes):
     return _note('changes', [[n, c, [[r.path, r.original] for r in why]] for n, c, why in changes])
 
 
-def asked_note(why, fresh):
-    """What somebody asked for with `mapgen q regen`, for the run: the reason or None, and whether the drawing starts from nothing."""
-    return _note('asked', {'why': why, 'fresh': bool(fresh)})
+def asked(why, fresh, kind=None):
+    """What somebody asked for, as the marker holds it. Without `kind` it is as older code wrote it. With less than full the reason is
+    a `note`: older code takes a `why` to mean that all roles work."""
+    out = {'why': why, 'fresh': bool(fresh)}
+    if kind:
+        out['kind'] = kind
+        if why and kind != 'full-regeneration':
+            out.update(why=None, note=why)
+    return out
+
+
+def asked_note(why, fresh, kind=None):
+    """What somebody asked for with `mapgen q regen`, for the run: the reason or None, whether the drawing starts from nothing, and the
+    kind of work when one was named."""
+    return _note('asked', asked(why, fresh, kind))
 
 
 def told_asked(text):
-    """[{why, fresh}] of a ticket's or comment's markers. Any member may edit the text, so it is taken as `asked_note` would have had it."""
+    """[{why, fresh, and kind and note where there are any}] of a ticket's or comment's markers. Any member may edit the text, so it is taken as `asked_note` would have had it."""
     out = []
     for m in ASKED.finditer(text or ''):
         try:
             got = json.loads(m[1])
         except ValueError:
             continue
-        why = got.get('why')
-        out.append({'why': (one_line(why)[:WHY_MOST] or None) if isinstance(why, str) else None, 'fresh': got.get('fresh') is True})
+        said = lambda k: (one_line(got[k])[:WHY_MOST] or None) if isinstance(got.get(k), str) else None
+        out.append({'why': said('why'), 'fresh': got.get('fresh') is True,
+                    **({'kind': got['kind']} if got.get('kind') in KINDS else {}), **({'note': said('note')} if said('note') else {})})
     return out
+
+
+def kind_asked(a):
+    """The kind of work of one request: the one it names, else what mapgen does with it."""
+    return a.get('kind') or ('full-regeneration' if a['why'] or a['fresh'] else 'review-loop')
+
+
+def by_hand(text):
+    """The kinds of work that somebody wrote as a line of their own, `review-loop` say."""
+    return [k.lower() for k in BY_HAND.findall(QUOTE.sub('', FENCE.sub('', text or '')))]
+
+
+def asked_of(text):
+    """All that one text asks for: its markers, and its lines by hand as requests with a kind alone."""
+    return told_asked(text) + [{'why': None, 'fresh': False, 'kind': k} for k in by_hand(text)]
+
+
+def kind_of_change(path, original=None):
+    """The kind of work that a file that changed on master needs. What compose reads needs compose alone. An editor's remark needs a
+    review loop. So does map.svg, since compose would draw over what was changed by hand in it, and a file of an alternate's original:
+    the alternate's patch keeps the version it was made from, so composing alone would bring nothing in."""
+    return 'review-loop' if original or path.endswith(('.feedback.json', '/map.svg')) else 'compose-only'
+
+
+def kind_of(texts):
+    """The kind of work a ticket needs, by its text and comments (`ours` alone): the largest of what was asked for and of what changed
+    on master, in any order. None: it says neither."""
+    found = []
+    for x in texts:
+        text = x.get('body') or ''
+        found += [kind_asked(a) for a in asked_of(text)]
+        found += [kind_of_change(p, of) for _, _, files in told_changes(text) for p, of in files]
+    return max(found, key=KINDS.index, default=None)
+
+
+def labels_on(issue):
+    return {x if isinstance(x, str) else x['name'] for x in issue.get('labels', ())}
+
+
+def has_kind(issue):
+    """Whether a ticket shows a kind of work."""
+    return bool(labels_on(issue) & set(KIND_LABELS.values()))
+
+
+def labels_of(kind):
+    """The labels of a ticket of this kind. A compose-only one lacks `mapgen-queue`, by which older code finds tickets."""
+    return [COMPOSE] if kind == 'compose-only' else [QUEUE, *([KIND_LABELS[kind]] if kind else [])]
 
 
 def told_changes(text):
@@ -367,15 +463,23 @@ def head(repo, at, key):
         f'- Zone: {key.split("/")[0]}, {plain(zone)}', f'- Map: {key}' + (f', {plain(own)}' if own else '')]
 
 
+def how_taken(kind):
+    """The line of a ticket that says how one of this kind is taken."""
+    taken = 'Compose-only tickets need no role and no run: they are finished many at a time, in one pull request.' if kind == 'compose-only' else \
+        '`./mg q next` claims the oldest free tickets and starts their runs.'
+    return taken + ' To ask for a larger kind of work, a member comments with its name, such as `review-loop`, on a line of its own.'
+
+
 def issue_text(repo, before, after, key, changes, parent=''):
     """(title, body) of a map's ticket. `parent`: original_md."""
     title, which = head(repo, after, key)
+    kind = kind_of([{'body': changes_note(changes)}])
     new = before and not repo.has(before, key)
     return title, '\n'.join([
         ('This map is new on master, and its files did not come from a run of mapgen.' if new else
          'Something that this map is made from changed on master, so it needs to be generated again.'), '',
-        *which, '', 'What changed:', '',
-        changes_md(changes) + parent, '', '`./mg q next` claims the oldest free tickets and starts their runs.', '',
+        *which, '', f'Kind of work: {kind}', '', 'What changed:', '',
+        changes_md(changes) + parent, '', how_taken(kind), '',
         f'<!-- mapgen-queue map={key} -->', changes_note(changes), seen(after)])
 
 
@@ -392,23 +496,43 @@ def push(repo, gh, before, after, labelled=(), say=print):
     if not gh.dry:
         gh.label(QUEUE)
         gh.label(PR)
-    have, originals = gh.tickets(), repo.originals(after)
+    have, originals, made = gh.tickets(), repo.originals(after), set()
+
+    def show_kind(issue, said):
+        """The ticket's kind of work, on a ticket that shows one or that nobody has claimed (a run's ticket from before stays as it is)."""
+        if has_kind(issue) or not holder(said):
+            try:                                   # the markers say it all the same: a label must not stop the other maps
+                gh.show(issue, kind_of([issue, *said]))
+            except GhError as e:
+                print(f'warning: ticket #{issue["number"]} does not show its kind of work: {one_line(str(e))[:300]}', file=sys.stderr)
     for key, changes in sorted(todo, key=lambda x: x[0] in originals):     # an original's ticket has the lower number
         of = originals.get(key) if any(r.original for _, _, why in changes for r in why) else None
         parent = original_md(of, have.get(of))
         there, issue = repo.drawn_here(after, key), have.get(key)
-        if issue and any(seen(after) in (x.get('body') or '') for x in [issue, *(gh.comments(issue['number']) if issue.get('comments') else [])]):
+        said = gh.comments(issue['number']) if issue and issue.get('comments') else []
+        if issue and any(seen(after) in (x.get('body') or '') for x in [issue, *said]):
             did[key] = 'said before'
+            show_kind(issue, said)                 # a run that broke off between the comment and the label
         elif issue:
             text = 'The files of this map changed on master again:' if there else \
                 'This map is gone from master, or zone.json says that it is not drawn. The ticket can be closed if that is meant so.'
-            gh.comment(issue['number'], f'{text}\n\n{changes_md(changes)}{parent}\n\n{changes_note(changes)}\n{seen(after)}')
+            was, now = kind_of([issue, *said]), kind_of([{'body': changes_note(changes)}])
+            if there and was and KINDS.index(now) > KINDS.index(was):
+                parent += f'\n\nThe kind of work was {was} and is now {now}, which this change needs.'
+            new = gh.comment(issue['number'], f'{text}\n\n{changes_md(changes)}{parent}\n\n{changes_note(changes)}\n{seen(after)}')
             did[key] = 'commented'
+            if there:
+                show_kind(issue, [*said, new if new.get('body') else {'body': changes_note(changes)}])
         elif not there:
             did[key] = 'gone'
         else:
             title, body = issue_text(repo, before, after, key, changes, parent)
-            issue = have[key] = gh.open(title, body)
+            labels = labels_of(kind_of([{'body': body}]))
+            for name in labels:
+                if name != QUEUE and name not in made and not gh.dry:
+                    gh.label(name)
+                    made.add(name)
+            issue = have[key] = gh.open(title, body, labels)
             did[key] = 'opened'
         say(f'{key}: {did[key]}{f" #{issue["number"]}" if issue and issue["number"] else ""}, '
             + ', '.join(sorted({f"#{n}" if n else c[:10] for n, c, _ in changes})))
@@ -466,8 +590,10 @@ def listed(gh, count=None, repo='.'):
         doc = zonefile.load(zone, repo) or {}
         own = next((m.get('name') for m in doc.get('maps', []) if str(m['id']) == mid), None)
         name = doc.get('name') or f'Zone {zone}'
-        held = holder(gh.comments(x['number'])) if x.get('comments') else None
-        out.append(f'#{x["number"]}  {key}  {name}' + (f', {own}' if own and own != name else '') + f'  open for {age(x["created_at"])}  '
+        said = gh.comments(x['number']) if x.get('comments') else []
+        held, kind = holder(said), kind_of([x, *said])
+        out.append(f'#{x["number"]}  {key}  {name}' + (f', {own}' if own and own != name else '') + (f'  {kind}' if kind else '')
+                   + f'  open for {age(x["created_at"])}  '
                    + (f'claimed by {who(held["claim"])}, {age(held["created_at"])} ago' if held else 'free'))
     if len(tickets) > len(out):
         out.append(f'{len(out)} of {len(tickets)} open')
@@ -493,6 +619,9 @@ def claim(gh, key, by=None, repo='.', ticket=None):
         return False, [f'{key}: ticket #{n} is claimed by {who(held["claim"])}, {age(held["created_at"])} ago'
                        + (', on this computer' if here else '')]
     said = gh.comments(n)
+    if kind_of([ticket, *said]) == 'compose-only':
+        return False, [f'{key}: ticket #{n} is compose-only: no role works and there is no run. Compose the map in a pull request, then '
+                       '`./mg q tag <pull request>` (skill map-generation-changes, "Compose is enough")']
     held = holder(said)
     if held:
         return taken(held)
@@ -503,12 +632,19 @@ def claim(gh, key, by=None, repo='.', ticket=None):
         with contextlib.suppress(GhError):        # void anyway; without it the ticket reads better
             gh.api('DELETE', f'issues/comments/{mine}')
         return taken(held) if held else (False, [f'{key}: GitHub does not show the claim of ticket #{n} yet; try again'])
-    asked = [a for x in [ticket, *said] for a in told_asked(x.get('body'))]
-    lines = [f'{key}: ticket #{n} is claimed by {who(me)}']
+    asked = [a for x in [ticket, *said] for a in asked_of(x.get('body'))]
+    kind = kind_of([ticket, *said])
+    lines = [f'{key}: ticket #{n} is claimed by {who(me)}' + (f', {kind}' if kind else '')]
+    if has_kind(ticket) or any(by_hand(x.get('body')) for x in [ticket, *said]):
+        try:                                      # a line by hand changes no label by itself
+            gh.show(ticket, kind)
+        except GhError as e:
+            print(f'warning: ticket #{n} does not show its kind of work: {one_line(str(e))[:300]}', file=sys.stderr)
     for a in asked:                               # somebody may have edited the ticket
-        if a['why'] and N.leaks(a['why']):
-            lines.append(f'{key}: warning: a reason in ticket #{n} names the hand-drawn maps, so no role gets it')
-            a['why'] = None
+        for k in ('why', 'note'):
+            if a.get(k) and N.leaks(a[k]):
+                lines.append(f'{key}: warning: a reason in ticket #{n} names the hand-drawn maps, so no role gets it')
+                a[k] = None
     T.save(key, {'map': key, 'issue': n, 'claim': mine, **me, 'changes': [c for x in [ticket, *said] for c in told_changes(x.get('body'))],
                  'asked': asked}, repo)
     return True, lines

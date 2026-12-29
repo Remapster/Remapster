@@ -7,6 +7,7 @@ import unittest
 from unittest import mock
 
 from tools.mapgen import mapqueue as Q, regen as G, rendered as RD, startnext as S, ticket as T
+from tools.mapgen.tests.fakegh import STRANGER
 from tools.mapgen.tests.test_mapqueue import Queue
 from tools.mapgen.tests.test_rendered import MAP, zone_doc
 
@@ -100,7 +101,7 @@ class Regen(Queue):
     def test_the_text(self):
         self.go('900/1', '900/2', '--why', 'the walls are thinner')
         a, b = (self.gh.issues[i] for i in sorted(self.gh.issues))
-        self.assertEqual((a['title'], a['labels']), ('Regeneration ticket: Test Zone (900/1)', ['mapgen-queue']))
+        self.assertEqual((a['title'], a['labels']), ('Regeneration ticket: Test Zone (900/1)', ['mapgen-queue', 'mapgen-full-regeneration']))
         for part in ('goes on from the drawing it has', '- Map: 900/1, Floor 1', 'Reason: the walls are thinner', 'Asked for by Bev for Akaden.'):
             self.assertIn(part, a['body'])
         self.assertIn('This is a new map', b['body'])
@@ -216,6 +217,147 @@ class Regen(Queue):
     def test_without_the_network_nothing_is_opened(self):
         with mock.patch.object(S, '_git', side_effect=S.Cannot('no network')):
             self.assertIn('no network', self.refused('900/0'))
+
+    # ---- the kind of work ----
+
+    def only(self):
+        [x] = self.gh.issues.values()
+        return x
+
+    def kind(self):
+        x = self.only()
+        return Q.kind_of([x, *self.hub.comments(x['number'])])
+
+    def test_each_kind_shows_on_a_new_ticket(self):
+        for kind, labels, says in (('compose-only', ['mapgen-compose-only'], 'No role works'),
+                                   ('review-loop', ['mapgen-queue', 'mapgen-review-loop'], 'only when a finding sends the map back'),
+                                   ('full-regeneration', ['mapgen-queue', 'mapgen-full-regeneration'], 'generated again')):
+            with self.subTest(kind):
+                self.gh.issues.clear()
+                text = self.go('900/0', '--kind', kind, '--why', 'thinner walls')[1]
+                x = self.only()
+                self.assertEqual((x['labels'], self.kind()), (labels, kind))
+                for part in (f'Kind of work: {kind}', says, 'Reason: thinner walls'):
+                    self.assertIn(part, x['body'])
+                self.assertIn(f'kinds of work: {kind} 1', text)
+                self.assertTrue(set(labels) - {'mapgen-queue'} <= set(self.gh.labels))
+
+    def test_below_full_older_code_reads_no_reason(self):
+        """It takes a `why` to mean that all roles work."""
+        self.go('900/0', '--kind', 'compose-only', '--why', 'repairs')
+        [a] = Q.told_asked(self.only()['body'])
+        self.assertEqual((a['why'], a['note'], a['kind']), (None, 'repairs', 'compose-only'))
+
+    def test_without_a_kind_it_is_as_before(self):
+        for argv, kind in (((), 'review-loop'), (('--why', 'a'), 'full-regeneration'), (('--fresh',), 'full-regeneration')):
+            with self.subTest(argv):
+                self.gh.issues.clear()
+                self.go('900/0', *argv)
+                self.assertEqual((self.kind(), 'kind' in Q.told_asked(self.only()['body'])[0]), (kind, False))
+        self.gh.issues.clear()
+        self.go('900/2')                                                        # never drawn
+        self.assertEqual(self.kind(), 'full-regeneration')
+
+    def test_the_larger_kind_wins_in_either_order(self):
+        for first, second in (('compose-only', 'review-loop'), ('review-loop', 'compose-only'), ('compose-only', 'full-regeneration'), ('full-regeneration', 'review-loop')):
+            with self.subTest((first, second)):
+                self.gh.issues.clear()
+                self.go('900/0', '--kind', first)
+                text = self.go('900/0', '--kind', second)[1]
+                larger = max(first, second, key=Q.KINDS.index)
+                x = self.only()
+                self.assertEqual((self.kind(), sorted(x['labels'])), (larger, sorted(Q.labels_of(larger))))
+                self.assertIn(f'Kind of work: {larger}', x['body'])
+                self.assertIn(f'the larger one counts: {larger}', self.gh.said[x['number']][-1]['body'])
+                self.assertIn('the larger kind', text)
+                self.assertIn('said before', self.go('900/0', '--kind', second)[1])
+
+    def test_a_line_by_hand_in_either_order(self):
+        for asked, by_hand in (('compose-only', 'review-loop'), ('review-loop', 'compose-only')):
+            with self.subTest((asked, by_hand)):
+                self.gh.issues.clear()
+                self.go('900/0', '--kind', asked)
+                self.gh.comment(self.only()['number'], f'Please look.\r\n{by_hand.title()}\r\n')
+                self.assertEqual(self.kind(), 'review-loop')
+        self.gh.issues.clear()
+        n = self.ticket('900/0')                                                # by hand first, then the command
+        self.gh.comment(n, 'full-regeneration')
+        self.go('900/0', '--kind', 'compose-only')
+        self.assertEqual((self.kind(), self.only()['labels']), ('full-regeneration', ['mapgen-queue', 'mapgen-full-regeneration']))
+
+    def test_the_bare_name_on_a_line_of_its_own(self):
+        for text, kind in (('review-loop', 'review-loop'), ('Please.\r\n\r\n  Full-Regeneration  \r\n', 'full-regeneration'),
+                           ('> a quote\n\ncompose-only', 'compose-only')):
+            with self.subTest(text):
+                self.assertEqual(Q.by_hand(text), [kind])
+        self.go('900/0', '--kind', 'compose-only')
+        self.assertIn('on a line of its own', self.only()['body'])
+        self.assertEqual(Q.by_hand(self.only()['body']), [])                    # the ticket's own words ask for nothing
+        self.gh.comment(self.only()['number'], 'review-loop')
+        self.assertEqual(self.kind(), 'review-loop')
+
+    def test_what_is_no_line_by_hand(self):
+        for text in ('kind: review-loop', 'this is no review-loop', 'full', '> kind: full-regeneration', '> review-loop',
+                     '> they wrote\nreview-loop', '    review-loop', '`review-loop`', '- review-loop', '```\nreview-loop\n```',
+                     'review-loop, maybe', 'kind: huge'):
+            with self.subTest(text):
+                self.assertEqual(Q.by_hand(text), [])
+        self.go('900/0', '--kind', 'compose-only')
+        self.gh.comment(self.only()['number'], 'full-regeneration', by=STRANGER)
+        self.assertEqual(self.kind(), 'compose-only')
+
+    def test_compose_only_has_no_claim_until_it_is_raised(self):
+        self.go('900/0', '--kind', 'compose-only')
+        n = self.only()['number']
+        held, lines = Q.claim(self.hub, '900/0', repo=self.root)
+        self.assertEqual((held, T.load('900/0', self.root)), (False, None))
+        self.assertIn('compose-only', lines[0])
+        self.gh.comment(n, 'review-loop')
+        held, lines = Q.claim(self.hub, '900/0', repo=self.root)
+        self.assertTrue(held, lines)
+        self.assertEqual([x.get('kind') for x in T.load('900/0', self.root)['asked']], ['compose-only', 'review-loop'])
+        self.assertEqual(sorted(self.only()['labels']), ['mapgen-queue', 'mapgen-review-loop'])     # the claim brings the label up
+        self.assertIn('Kind of work: review-loop', self.only()['body'])
+
+    def test_a_change_on_master_raises_compose_only(self):
+        for path, text, kind in (('zones/900/0/decor.svg', 'moved', 'compose-only'), ('zones/900/0/map.svg', MAP + ' ', 'review-loop'),
+                                 ('zones/900/0/decorator.feedback.json', json.dumps({'remarks': [{'id': 'a', 'text': 'b'}]}), 'review-loop')):
+            with self.subTest(path):
+                self.gh.issues.clear()
+                self.go('900/0', '--kind', 'compose-only')
+                a = self.git('rev-parse', 'HEAD')
+                c = self.commit('by hand', {path: text})
+                self.assertEqual(self.push(a, c), {'900/0': 'commented'})
+                x = self.only()
+                self.assertEqual((self.kind(), sorted(x['labels'])), (kind, sorted(Q.labels_of(kind))))
+                self.assertIn(f'Kind of work: {kind}', x['body'])
+                said = self.gh.said[x['number']][-1]['body']
+                self.assertEqual(f'was compose-only and is now {kind}' in said, kind != 'compose-only')
+                n = len(self.gh.writes())
+                self.assertEqual(self.push(a, c), {'900/0': 'said before'})
+                self.assertEqual(len(self.gh.writes()), n)
+
+    def test_the_list_says_the_kind(self):
+        self.go('900/0', '--kind', 'compose-only')
+        self.go('900/1', '--kind', 'compose-only')
+        self.gh.comment(max(self.gh.issues), 'full-regeneration')
+        self.assertRegex('\n'.join(Q.listed(self.hub, repo=self.root)), r'900/0 .*  compose-only  open for .*\n.*900/1 .*  full-regeneration  open for ')
+
+    def test_what_a_kind_does_not_go_with(self):
+        self.assertIn('--fresh', self.refused('900/0', '--kind', 'compose-only', '--fresh'))
+        self.assertIn('never drawn', self.refused('900/0', '900/2', '--kind', 'review-loop'))
+        self.assertEqual(self.go('900/2', '--kind', 'full-regeneration')[0], 0)
+
+    def test_a_dry_run_of_a_kind_writes_nothing(self):
+        self.ticket('900/0')
+        self.assertEqual((self.go('--all', '--kind', 'compose-only', '--dry-run')[0], self.gh.writes()), (0, []))
+
+    def test_tag_closes_nothing(self):
+        """The branch may not have the change that the ticket is for."""
+        self.go('900/0', '--kind', 'compose-only')
+        n = len(self.gh.writes())
+        Q.tag(self.hub, 77)
+        self.assertEqual(self.gh.writes()[n:], [('POST', 'labels'), ('POST', 'issues/77/labels')])
 
 
 if __name__ == '__main__':
