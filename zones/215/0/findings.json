@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "215/0",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -19,7 +19,140 @@
     "whole": "Same ways, walls, chasm, bridges, hills and two place names as the original; only the three exits differ, and the title is Abyssea - Attohwa. Game map and texture show no other way, road, water or building. No exits are left, so no exit arrows to check. Reach, doors, labels, leaders and decor-check are OK; loose ends and doors with no line are the original's too. The drops listed without a line that I compared, on Parradamo Tor and in the chasm, are drawn as on the original."
    },
    "summary": "The map is its approved original with the three gone exits closed, each at the end of the walkable floor, and nothing drawn behind them. Names, arrows and floor of those exits are gone, and no other way, wall or landmark differs. No faults found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T14:58Z",
+   "reviewed": {
+    "decor.svg": "463cd1a0abd32b47882df14afe2d101cc5f0cab7",
+    "drawing.svg": "cbf03dfec04781b65886c6f250d8d09f029795c7",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b",
+    "map.svg": "751bfafc869799b66b2490c4008f5b796c93a6cf"
+   },
+   "coverage": {
+    "S1": "the darker ways fill the ground up to the wall lines and lie over no hill; gas-2, gas-13 and gas-15 at their places; the west maze is the original's and agrees with the heights",
+    "S2": "the darker ways fill the ground up to the wall lines and lie over no hill; gas-3 at its place; the short jagged pieces wall-682 and wall-684 are the original's boulders in the outer cliff",
+    "S3": "the darker ways fill the ground up to the wall lines and lie over no hill; the way past gas-15 is shown and marked as blocked; the boulders at (841,1085) are closed",
+    "S4": "both tunnels end closed where the walkable floor ends, nothing drawn behind them, no name or arrow; the hills are the original's",
+    "S5": "drop-z074 is larger than on the original and its head covers the tunnel, raised; the way out to the east plain is open; the tunnel north of ledge-4 is meant (north-tunnel-kept)",
+    "S6": "the darker ways fill the ground up to the wall lines and lie over no hill; gas-11 at its place; the darker ground of ways-east follows the changed hills",
+    "S7": "the Tor's ledges and lines agree with the heights: no step over 1.35 yalm between ledges without a line but for gaps under 1 px2; the ways up at (1374,1098) and (1371,1103) and the bay ledge are open; the neck of wall-571 at (1237,1163) is filled with boulders in 3D, so it is right to be closed; the four changed bulges and wall-712 fit",
+    "S8": "the darker ways fill the ground up to the wall lines and lie over no hill; gas-1, gas-9, gas-14 and gas-16 at their places; the leader of Parradamo Tor is the original's",
+    "S9": "the darker ways fill the ground up to the wall lines and lie over no hill; the hills agree with the heights",
+    "S10": "the darker ways fill the ground up to the wall lines and lie over no hill; gas-4, gas-5 and gas-6 at their places; the way out to the tunnel is open",
+    "S11": "the tunnel ends closed at (944,1256), the floor, the exit name and the arrow behind it are gone",
+    "S12": "the darker ways fill the ground up to the wall lines and lie over no hill; gas-8 and gas-12 lie across their paths; both mouths of the tunnel are open",
+    "S13": "the darker ways fill the ground up to the wall lines and lie over no hill; gas-7 at its place; the hill that joins the outer wall near (1302,1278) is closed by a large rock in 3D",
+    "S14": "gas-10 at its place, the boulders at (1470,1124) are closed; the way at (1420,1196) that reach calls shut is narrow but shows as open; the rock at (1438,1223) is drawn as part of wall-515, raised",
+    "S15": "the corner of the outer wall is closed and the darker ground reaches it",
+    "whole": "beside the original only the three exits with their names and arrows are gone, and nothing else is missing; names, chasm, bridges and hills are alike, and the game map and texture show no other road, water or building; the doors are the miasmas, open as asked"
+   },
+   "remarks": {
+    "cartographer:hill-maze": "followed, but for one free-standing rock drawn as part of its hill, see the new finding on wall-515",
+    "cartographer:tor-ledges": "followed",
+    "cartographer:tor-cliff-lines": "followed",
+    "cartographer:tor-no-route": "followed",
+    "cartographer:miasmas": "followed",
+    "cartographer:gas-blocked": "followed",
+    "cartographer:tor-lowest-ledge": "followed: both ways up and the ledge round the bay are open, as the heights of 215/0 have them; not walked in this zone",
+    "cartographer:tor-small-steps": "followed",
+    "cartographer:boulders": "followed",
+    "cartographer:ways-darker": "followed",
+    "cartographer:whole-zone": "followed: the Tor and both mazes were compared with the heights of 215/0; one bulge of wall-515 is left, see the new finding",
+    "cartographer:pages-not-to-open": "followed",
+    "decorator:tor-cliff-lines": "followed",
+    "decorator:tor-no-route": "followed",
+    "decorator:tor-no-arrows": "followed",
+    "decorator:miasmas": "followed",
+    "decorator:gas-blocked": "followed",
+    "decorator:tor-lowest-ledge": "followed: both ways up and the ledge round the bay are open, as the heights of 215/0 have them; not walked in this zone",
+    "decorator:ways-darker": "followed",
+    "decorator:tor-ledges-apart": "followed",
+    "decorator:tor-cliff-tone": "followed",
+    "decorator:whole-zone": "followed: ways-west, ways-east, cliff-1, cliff-faces and the 16 gas marks fit the floor of this map",
+    "decorator:pages-not-to-open": "followed",
+    "reviewer:hill-maze": "followed, but for one free-standing rock drawn as part of its hill, see the new finding on wall-515",
+    "reviewer:tor-ledges": "followed",
+    "reviewer:tor-cliff-lines": "followed",
+    "reviewer:tor-no-route": "followed",
+    "reviewer:tor-no-arrows": "followed",
+    "reviewer:miasmas": "followed",
+    "reviewer:gas-blocked": "followed",
+    "reviewer:tor-lowest-ledge": "followed: both ways up and the ledge round the bay are open, as the heights of 215/0 have them; not walked in this zone",
+    "reviewer:tor-small-steps": "followed",
+    "reviewer:boulders": "followed",
+    "reviewer:ways-darker": "followed",
+    "reviewer:tor-ledges-apart": "followed",
+    "reviewer:tor-cliff-tone": "followed",
+    "reviewer:whole-zone": "followed: the Tor and both mazes were compared with the heights of 215/0; one bulge of wall-515 is left, see the new finding",
+    "reviewer:pages-not-to-open": "followed"
+   },
+   "summary": "The map is its original with the three gone exits closed, and Parradamo Tor and the east maze now follow the heights of this zone. The cliff lines of the Tor stand at the steps of the data, the ways up are open, and all 16 gas marks lie across their paths. Two faults: the red arrow at ledge-4 is too large for its tunnel, and one rock in the east maze is joined to its hill."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-8/d1",
+   "box": [
+    1065,
+    974,
+    1078,
+    1001
+   ],
+   "ids": [
+    "drop-z074"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The red arrow at ledge-4 is too large for its tunnel",
+   "text": "drop-z074 is 56 by 20 px here (K 0.5), and 33.6 by 12 px (K 0.3) at the same spot on the original. The tunnel is about 10 px wide at the ledge, so the head reaches the dashed sides on both sides and hides the way. E-09 asks for a smaller arrow in a narrow corridor, with floor free on both sides, and the tunnel is the same in both zones. Right: the original's size, width 33.6, height 12, x 1058.75, y 976.9, with the same turn of 90 degrees about (1071.95, 983.2).",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "K-10/c1",
+   "box": [
+    1429,
+    1217,
+    1445,
+    1231
+   ],
+   "ids": [
+    "wall-515",
+    "floor-200",
+    "ways-east"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "A free-standing rock is drawn as a bulge of the hill wall-515",
+   "text": "wall-515 runs out east to (1443,1224). The heights of 215/0 have the foot of the hill at about x 1429 to 1432 there, with flat ground at about -20 east of it. The texture and the 3D view show a separate rock of about 9 by 7 px, from (1434,1219) to (1443,1226), with a gap of about 4 px between it and the hill, in which two plants stand. It is the same kind of bulge as those taken back in the handoff maze-changes. Right: the line of wall-515 along the hill's foot, the rock as a small closed outline of its own, and floor between them. The decorator then cuts ways-east to fit. Whether the plants leave room to walk through the gap is not known from the data.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }

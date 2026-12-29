@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -98,7 +98,83 @@
     "reviewer:whole-zone",
     "reviewer:pages-not-to-open"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-29",
+     "reviewed": {
+      "decor.svg": "463cd1a0abd32b47882df14afe2d101cc5f0cab7",
+      "drawing.svg": "cbf03dfec04781b65886c6f250d8d09f029795c7",
+      "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b",
+      "map.svg": "751bfafc869799b66b2490c4008f5b796c93a6cf"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-8/d1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The red arrow at ledge-4 is too large for its tunnel"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "K-10/c1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A free-standing rock is drawn as a bulge of the hill wall-515"
+      }
+     ],
+     "remarks": {
+      "cartographer:boulders": "f518df120528",
+      "cartographer:gas-blocked": "0e6624378a4d",
+      "cartographer:hill-maze": "cbf116de9d63",
+      "cartographer:miasmas": "83ac8b0e4793",
+      "cartographer:pages-not-to-open": "8906525f9ceb",
+      "cartographer:tor-cliff-lines": "1d6a185739ab",
+      "cartographer:tor-ledges": "af372e5a54a8",
+      "cartographer:tor-lowest-ledge": "f11a33f4f46d",
+      "cartographer:tor-no-route": "39c5e32b1100",
+      "cartographer:tor-small-steps": "eac4801e09e8",
+      "cartographer:ways-darker": "715e1b055c3e",
+      "cartographer:whole-zone": "cc6359ac1be2",
+      "decorator:gas-blocked": "7d447fca0636",
+      "decorator:miasmas": "83ac8b0e4793",
+      "decorator:pages-not-to-open": "8906525f9ceb",
+      "decorator:tor-cliff-lines": "1064007f6572",
+      "decorator:tor-cliff-tone": "bc5a651f65fd",
+      "decorator:tor-ledges-apart": "aef4b221ef7f",
+      "decorator:tor-lowest-ledge": "16bb7912e5da",
+      "decorator:tor-no-arrows": "ffb05f81029f",
+      "decorator:tor-no-route": "39c5e32b1100",
+      "decorator:ways-darker": "90ee2d73c4d3",
+      "decorator:whole-zone": "fdd1a629de10",
+      "reviewer:boulders": "5eb1ae38c85c",
+      "reviewer:gas-blocked": "28aa12c4522b",
+      "reviewer:hill-maze": "a19ea600493f",
+      "reviewer:miasmas": "4992b610e2ec",
+      "reviewer:pages-not-to-open": "8906525f9ceb",
+      "reviewer:tor-cliff-lines": "05ac27e40cf4",
+      "reviewer:tor-cliff-tone": "8440e709e9d5",
+      "reviewer:tor-ledges": "f155a4afdd40",
+      "reviewer:tor-ledges-apart": "7d0efdb0e614",
+      "reviewer:tor-lowest-ledge": "b103907c0c0d",
+      "reviewer:tor-no-arrows": "04481c208e01",
+      "reviewer:tor-no-route": "39c5e32b1100",
+      "reviewer:tor-small-steps": "0c108f939f5c",
+      "reviewer:ways-darker": "9cd75b2a8b80",
+      "reviewer:whole-zone": "302e19a4275c"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "redo": [
     "cartographer",
     "decorator",
@@ -131,6 +207,11 @@
    "by": "Bev",
    "at": "2026-12-29",
    "what": "loop 2 started: new feedback carried over from 7/0, and the drawing now comes from the new 7/0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
