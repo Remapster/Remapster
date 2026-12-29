@@ -82,6 +82,81 @@
     "J-12": "tunnel to Rolanberry fades out, its arrow follows on and points at the name"
    },
    "summary": "The map is true to the game map and to the heights: every way, bridge, gate and exit is open, and the ledges, their ramps and the three one-way drops hold up against the height map. What sends it back is three trees that stand in the only ramp through their ledges and make them look closed. The rest is small: trees and a tower over lines, a few missing trees, and a line across an unreachable tunnel mouth."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T01:40Z",
+   "reviewed": {
+    "decor.svg": "ce8deddc3114860e1b263c142794d00d7d6ef14c",
+    "drawing.svg": "19ca3f4cb144d07166151fef955703fdfc18d4d1",
+    "labels.json": "23873626a202d5beab10b6ff26e9eaa4d4f02e23",
+    "map.svg": "e606367304a0025033113c905a9799b27bf109bf"
+   },
+   "coverage": {
+    "E-4": "tree-1 and tree-2 clear of the wall now, arrow and tunnel as before",
+    "F-4": "gate and ramp open, tree-3 clear of the ledge",
+    "E-5": "spring, edge and leader unchanged and clean",
+    "F-5": "trees clear of the rock island; tower stands inside its walls",
+    "G-4": "dead end unchanged, clean",
+    "H-4": "covered way unchanged, clean",
+    "G-5": "tower and tree-5 clear of walls and ledges, the ramp shows",
+    "H-5": "tree-7 moved south, the gap between ledge-104 and ledge-105 is plain to see",
+    "I-5": "coast unchanged, clean",
+    "J-5": "coast and the fort's north-west corner unchanged, clean",
+    "L-4": "islet unchanged, clean",
+    "K-5": "wall-74 and wall-151 leave the tunnel's mouth open, palisade still closed",
+    "L-5": "lighthouse, islet and causeway unchanged",
+    "D-6": "paper only, unchanged",
+    "E-6": "stream and west arm unchanged, clean",
+    "D-7": "tunnel and arrow unchanged",
+    "E-7": "tree-8 clear of the west wall and of ledge-106, gate open",
+    "F-6": "ways and covered way unchanged, clean",
+    "G-6": "north shore unchanged, clean",
+    "F-7": "bridge and banks unchanged; tree-8 clear of the east wall",
+    "G-7": "open water, unchanged",
+    "H-6": "north bridge and shores unchanged, clean",
+    "I-6": "shore and gate _2b1 unchanged, clean",
+    "H-7": "west spit unchanged, clean",
+    "I-7": "basin and south bridge unchanged, clean",
+    "J-6": "covered way and the fort's ramp unchanged, clean",
+    "K-6": "tower and east wall unchanged, clean",
+    "J-7": "shores and basin end unchanged, clean",
+    "L-6": "islet unchanged, clean",
+    "E-8": "way and basin unchanged, clean",
+    "D-9": "exit arrow unchanged",
+    "E-9": "south-west arm and label unchanged, clean",
+    "F-8": "bridge and shores unchanged, clean",
+    "G-8": "tree-10 clear, both ledges and the ramp between them read well",
+    "F-9": "way unchanged, clean",
+    "G-9": "tree-17 and tree-18 clear of the walls",
+    "H-8": "south bank without trees now, ledge-111 reads whole; the game map has trees here, the floor is too narrow for one",
+    "I-8": "ramp between ledge-111 and ledge-112 is open to see",
+    "H-9": "tree-15 clear of the walls",
+    "I-9": "tree-14 clear of the walls, dead end unchanged",
+    "J-8": "foot of the cove unchanged, clean",
+    "D-10": "tunnel, arrow and name unchanged",
+    "E-10": "hollow without trees now, its ramp plain to see",
+    "D-11": "gate and tower unchanged, clean",
+    "E-11": "ramp between ledge-118 and ledge-taeeb4 open to see; tree-22 and tree-23 clear",
+    "F-10": "tree-16 and tree-30 stand clear of walls, shore and the leader, which passes between them; the tool only counts their boxes",
+    "G-10": "lake, tower and bridge unchanged, clean",
+    "F-11": "covered way unchanged, clean",
+    "G-11": "south shore unchanged, clean",
+    "H-10": "ramp, way and leader unchanged; no room for a tree beside the ramp",
+    "H-11": "tree-28 clear of the walls",
+    "I-11": "drop and one-way arrow unchanged",
+    "D-12": "dead end unchanged, clean",
+    "E-12": "drop, one-way arrow and covered way unchanged, clean",
+    "F-12": "tree-24 stands north-west of the spring as on the game map, close to the west wall but clear",
+    "G-12": "tree-25 and tree-26 clear, ramp between ledge-124 and ledge-t5c3b1 open",
+    "F-13": "leader and covered way unchanged, clean",
+    "G-13": "south wall clean, tree-25's foot clear of it",
+    "H-12": "corner of the way unchanged, clean",
+    "I-12": "low basin and tunnel mouth unchanged, clean",
+    "H-13": "covered way unchanged, clean"
+   },
+   "summary": "All five findings are settled. The ramps through the ledges are open to see, the tunnel's mouth is open, and the trees and the tower stand clear of the lines. Nothing new was found; every way, gate and exit is open."
   }
  ],
  "findings": [
@@ -102,7 +177,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "tree-7, tree-13 and tree-21 stand in the only ramp through their ledges",
@@ -126,6 +201,13 @@
       "tree-13",
       "tree-21"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tree-7 stands south of its ledges, tree-13 and tree-21 are gone; all three gaps and the tapered ledge ends show."
     }
    ]
   },
@@ -144,7 +226,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "tower-ludiwa cuts through the wall behind it",
@@ -166,6 +248,13 @@
      "changed": [
       "tower-ludiwa"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The tower stands lower and a little smaller, clear of the wall behind it and of ledge-t97ed4; the wall runs on unbroken."
     }
    ]
   },
@@ -186,7 +275,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-74 closes the mouth of the tunnel behind the palisade",
@@ -210,6 +299,13 @@
       "wall-151",
       "floor-23"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-74 ends on wall-136 and wall-151 starts on wall-137; no line crosses the tunnel's mouth, and the palisade is still closed."
     }
    ]
   },
@@ -239,7 +335,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Trees lie over walls, ledges and a shore",
@@ -286,6 +382,13 @@
       "tree-28",
       "tree-29"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Every tree that is left is clear of walls, ledges and shores. Those taken out had no room, as the finding allowed."
     }
    ]
   },
@@ -301,7 +404,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "Some tree marks of the game map have no tree",
@@ -324,6 +427,13 @@
       "tree-30",
       "tree-24"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "tree-30 and tree-24 now stand for the marks west of Lake Jaroia and north-west of Memjar Spring. At the other spots a tree would lie on a ledge or its ramp, so none is right there."
     }
    ]
   }
