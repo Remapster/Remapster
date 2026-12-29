@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0083d68f74b279ed91d95d7d88cd88c2f95b6ca3",
+    "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+    "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+    "trim.json": "21e55a6f45397b19bd0f7442f462c9943bf47951",
+    "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -97,13 +114,13 @@
   },
   {
    "id": "south-door-end",
-   "text": "The east hall's south corridor is closed by a wall at door _pmh on purpose, as on the game map (F001). No floor lies behind the door on any map of the zone, and the brief lists no exit or passage there. svgq.py doors still reports no line there, though the wall is drawn at y 1173.",
+   "text": "The east hall's south corridor is open at door _pmh and runs on 32 px (F003, which takes the place of F001), to match the same doors on 275/5, 275/9 and 275/14. No floor lies behind the door on any map of the zone and the brief lists no exit or passage there, so it has no destination to name. The game map closes the end with a line.",
    "applies_to": {
     "box": [
      1260,
      1150,
      1292,
-     1185
+     1205
     ]
    },
    "for": [
@@ -181,6 +198,21 @@
    },
    "outputs": {
     "drawing.svg": "3d37658aeeac5ade6cd3932e9c04be1385c851b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0083d68f74b279ed91d95d7d88cd88c2f95b6ca3",
+    "features.geojson": "d0632785f5672b40c0aff714302f5815e14f6f07",
+    "frame.json": "4c3d9bcf1b7414ee38f7fd5fbcfafdf034a547c4",
+    "trim.json": "21e55a6f45397b19bd0f7442f462c9943bf47951",
+    "walkable.geojson": "2f4020e588f634f8b3fa88ef87d665d4d636be02"
+   },
+   "outputs": {
+    "drawing.svg": "5b9aa32ac953f10f19b19fef388662b8966072a8"
    }
   }
  ]

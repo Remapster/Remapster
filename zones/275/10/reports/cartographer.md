@@ -12,7 +12,7 @@ There were no remarks and no findings.
 - The five ways to other maps are open and run on 32 px. The way west (275/0) is drawn as a straight corridor, though the chamber of the next map begins right behind the door.
 - Level 1 has no floor drawn: its pieces are tops of walls, frames and pillars.
 
-**Checks.** `lint` and `reach` are OK. `doors` names _7mw because the corridor is open there over its whole width, and _pmh as "no line", though the wall that closes it (F001) is drawn at y 1173 and shows in the preview. `drops` still lists 82 drops without a line. I read the whole list: by place, size and symmetry they are frames, pillars, wall and floor ornaments and the red cross, each at most 12 yalm long. I gave none a line. I judged them from the list and a few 3D views, not one by one in 3D.
+**Checks.** `lint` and `reach` are OK. `doors` names _7mw because the corridor is open there over its whole width, and _pmh for the same reason. `drops` still lists 82 drops without a line. I read the whole list: by place, size and symmetry they are frames, pillars, wall and floor ornaments and the red cross, each at most 12 yalm long. I gave none a line. I judged them from the list and a few 3D views, not one by one in 3D.
 
 **Unsure**
 - The red cross in the east hall: plain floor on the word of the walkable data and the surveyor, though it looks like a hollow.
@@ -23,3 +23,9 @@ There were no remarks and no findings.
 
 - F001, fixed: a wall closes the east hall's south corridor at door _pmh, joined to both side walls. Nothing else in the drawing changed.
 - The brief changed only by my own handoffs; nothing to redraw.
+
+## Round r2
+
+- F003, fixed: the east hall's south corridor is open at door _pmh again and runs on 32 px in `context` (floor-11). This undoes F001 of round r1. F003 says the same door is open on 275/5, 275/9 and 275/14; I cannot see those maps from here.
+- Unsure: no floor lies behind that door on any map of the zone, so the way past it stands for the door, not for floor in the data.
+- compose had dashed the sides of floor-11 as covered. I set data-covered to no, as on the other ways of this map; how 275/14 has it I cannot see.
