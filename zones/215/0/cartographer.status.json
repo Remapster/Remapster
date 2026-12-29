@@ -24,9 +24,136 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "92b47fa7f1e4029f84eace4efe9f15878c819331",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
+  {
+   "id": "tor-floors",
+   "applies_to": {
+    "box": [
+     1250,
+     1026,
+     1378,
+     1182
+    ]
+   },
+   "meant": true,
+   "text": "Parradamo Tor now follows the heights of 215/0. Added: ledge strips and wider parts of ledges that this zone's data has and the drawing of 7/0 lacked (29 floors changed, six small new ones, floor-440 to floor-445). Taken out: a few strips where the data has cliff. The cracks in the top stay open, also at their bottoms. One floor piece can hold ledges of different heights, and two pieces can meet at the same height: draw a cliff line where the heights of 215/0 step by more than 1 yalm, not at every edge of a piece. The cliff lines of 7/0 do not fit everywhere now. The ledges are separate from the ground, so reach reports islands here; that is meant.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tor-lowest-ledge-compared",
+   "applies_to": {
+    "box": [
+     1350,
+     1074,
+     1376,
+     1146
+    ]
+   },
+   "text": "The places of the remark tor-lowest-ledge, compared with the heights of 215/0: none is otherwise here. Both ways up, at (1374,1098) to (1369,1089) and at (1371,1103) to (1365,1109), and the way north to (1366,1078) rise with no step over 1 yalm. The ledge lies at about -16 to -17 from (1369,1114) to (1357,1129) and round the bay to (1355,1142). In the bay the height map shows it broken by up to 6 of its pixels (about 2 yalm), where a higher ledge lies over it; the height is the same on both sides, so it was taken as one ledge with no cliff across. That is read from the data, not walked.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tor-corner-boulders",
+   "applies_to": {
+    "box": [
+     1367,
+     1158,
+     1383,
+     1171
+    ]
+   },
+   "text": "Boulders lie against the south-east corner of the Tor. Floor in the data there is ground under them or their tops, so nothing was added. The small floors floor-409, floor-432 and floor-340 there are from 7/0 and were left; nobody has checked whether people can stand on them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "maze-changes",
+   "text": "Changed in the east maze: four bulges of hills were taken back to the hill's foot, as the data has flat ground with only plants there: wall-571 near (1247,1109) and (1252,1212), wall-518 near (1404,1180), wall-568 near (1208,1145). wall-712 near (1228,1222) now takes in the rock at the north tip of its hill. Floor was taken out inside the rocks wall-570 (1262,976) and wall-524 (1402,1019). Fills that follow the ways, such as the darker colour, have to follow these edges. The west maze is unchanged.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "listed-places",
+   "text": "The places listed in the remark whole-zone. At the Tor ledges were added in eight of the nine boxes. The ninth, (1298,1092)-(1326,1116), was left: it is the bottom of the shaft in the middle of the top, about 14 yalm down, and it stays open as a crack. (1361,1145)-(1378,1171) changed only as far as the ledges go, the rest is boulders; (1261,1027)-(1319,1041) without the boulder tops near (1261,1031). The rock formation near (1340,1030) is the north-east shoulder of the Tor: steep sides with ledges at about -17, -8 and -1; the ledges are drawn, the cliffs are not floor. Left in the west: (696,904)-(717,920) and (664,968)-(678,984) are hilltops nobody can climb; (594,1148)-(616,1165) and (721,1235)-(730,1251) are ledges in the outer cliff, behind the wall. Left in the east: (1169,1267)-(1178,1288) is outer cliff; (1218,1251)-(1227,1267), (1424,1155)-(1437,1165) and (1298,1275)-(1306,1287) are tops of rocks or of an arch, and the ways beside them are drawn. (1225,1213)-(1236,1227) is the top of a rock: its outline was made larger, see maze-changes.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "gas-and-boulders",
+   "text": "All 16 places of the remark gas-blocked have floor through the gap, the hills apart and no wall across; the mark is the decorator's. The two chains of boulders at (1470,1124) and (841,1085) are closed. The 22 doors of the brief are the miasmas: nothing is drawn, and the way is open.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "narrow-ways",
+   "applies_to": {
+    "box": [
+     1350,
+     1190,
+     1428,
+     1210
+    ]
+   },
+   "text": "svgq reach says that the lines close a narrow way of 4 to 5 px here: near (1420,1196) now, near (1360,1202) on the drawing before this round. The lines at both spots were not changed. The way is open in the floor at both.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
   {
    "id": "closed-exits",
    "text": "The three exits of the original are gone here. The tunnels at G-6 (end near 880,822), H-7 (end near 1008,854) and G-10 (end near 945,1257) end where the walkable floor ends, closed with a line of the covered way's own class. Nothing is drawn behind them: no exit name, no arrow.",
@@ -39,9 +166,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "north-tunnel-kept",
-   "meant": true,
-   "text": "The tunnel north of ledge-4 looks cut off: the ledge is about 6 yalm high across the whole tunnel, so people can only drop out south, and its north exit is gone. It stays, because Veridical Conflux 8 stands in it at (1056, 968), so people should get there by warp; that is inferred from the marker, not proved by the data. The one-way arrow at ledge-4, if the original has one, still holds.",
    "applies_to": {
     "box": [
      996,
@@ -50,6 +174,9 @@
      986
     ]
    },
+   "id": "north-tunnel-kept",
+   "meant": true,
+   "text": "The tunnel north of ledge-4 looks cut off: the ledge is about 6 yalm high across the whole tunnel, so people can only drop out south, and its north exit is gone. It stays, because Veridical Conflux 8 stands in it at (1056, 968), so people should get there by warp; that is inferred from the marker, not proved by the data. The one-way arrow at ledge-4, if the original has one, still holds.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +186,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "markers-off-floor",
-   "text": "Two hand-placed markers lie just off the data's floor: verdical_conflux_1 at (942, 1262), 5 px south of the closed end of the G-10 tunnel, and maw_abyssea_left at (961, 1229), about 5 px east of the chamber's wall. The data has rock there, so the floor was not stretched to them. Suggested spots inside the floor: about (944, 1249) and (947, 1231).",
    "applies_to": {
     "box": [
      915,
@@ -69,6 +194,8 @@
      1270
     ]
    },
+   "id": "markers-off-floor",
+   "text": "Two hand-placed markers lie just off the data's floor: verdical_conflux_1 at (942, 1262), 5 px south of the closed end of the G-10 tunnel, and maw_abyssea_left at (961, 1229), about 5 px east of the chamber's wall. The data has rock there, so the floor was not stretched to them. Suggested spots inside the floor: about (944, 1249) and (947, 1231).",
    "for": [
     "decorator",
     "reviewer"
@@ -108,6 +235,22 @@
    },
    "outputs": {
     "drawing.svg": "cb684bbbdaf8f7f5374e174bb8b42db3a92e2ce9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "92b47fa7f1e4029f84eace4efe9f15878c819331",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "drawing.svg": "cbf03dfec04781b65886c6f250d8d09f029795c7"
    }
   }
  ]
