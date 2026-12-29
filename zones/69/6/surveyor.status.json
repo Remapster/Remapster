@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (tunnels 0.993; all floor 0.990); marked not floor, in none of these shares: 7.6 m.u.² of reached floor: tunnels.ops[1] 1.2 (tops of the ice ring and icicles in the frozen door _1xh, over the way through it); tunnels.ops[2] 3.8 (tops of the ice ring and icicles in the frozen door _1xj, over the way through it); tunnels.ops[3] 0.7 (flank of the ice column in the north-west cave, 4 to 5 yalms over the floor); tunnels.ops[4] 1 (fold in the rock ceiling over the south ramp, about 9 yalms up); tunnels.ops[5] 1 (fold in the rock ceiling over the north ramp, about 9 yalms up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+    "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+    "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drop-big-cave",
+   "text": "A sheer rock face of about 4 yalms runs north to south across the big cave: the west part lies at about 7.4 yalms, the east part at 3.0. It is a real ledge, and the wall lines have it (px x 1113 to 1118, y 999 to 1057). The game map does not draw it. People can walk round between the two parts by the ramps in the west; straight across, the way is down only, by the heights in the data.",
+   "applies_to": {
+    "box": [
+     276,
+     247,
+     281,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "Two ramps climb from the west tunnel (about 3.6 yalms) to the higher north and south tunnels (about 7.5). They are uneven rock shelves, like broad natural steps, not built stairs. Boxes: this one and the same bend in the south, [230, 256, 240, 266].",
+   "applies_to": {
+    "box": [
+     230,
+     230,
+     240,
+     240
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "frozen-doors",
+   "text": "The white patches across the tunnels are rings of ice with icicles, the doors of this map: _1xh (224, 248) and _1xj (272, 280) inside the map, _1xf (176, 232), _1xg (208, 264) and _1xl (304, 280) at its edge, in map units. The floor runs on through each. They are openings, not walls: the points of the ring that stand out past the tunnel are no floor.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-mouths",
+   "text": "The wall lines run across some ways that go on into other maps. Leave them open: px (697, 928), (824, 1057), (1225, 1119), (1248, 900) and (1342, 928). The mouths at px (1115, 896) and (1055, 1216) are passages too. The straight ends there are where the data was cut.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-columns",
+   "text": "Two large columns of ice stand from floor to ceiling, at (192, 223) and (290.5, 259) in map units. The trim cuts them 3 yalms up, so they look like white rings with floor inside; they are solid. The wall lines have no line for them, and the game map does not draw them. The small pale points elsewhere are stalagmites.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "frozen-pool",
+   "text": "The grey-blue patch in the west of the big cave is flat ice at about the height of the rock beside it. It is walkable floor, not water and not a hole.",
+   "applies_to": {
+    "box": [
+     251,
+     250,
+     261,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes only the rock ceiling, stalactites and the upper ends of the ice columns. No shape the game map draws is removed. Five small spots of level 1 (P203 in the brief is one) are marked notfloor: ice in two doors, the side of an ice column, two folds of the ceiling. There is no upper level to draw.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9be192cab293c4b97b6176505d86d7e541edd830",
+    "frame.json": "d9e7dcf7e8b90548d0dc2158e69764fc7c200687",
+    "walkable.geojson": "1df586d3347bb5a6f57c609eb3bf247391a48a80"
+   },
+   "outputs": {
+    "trim.json": "62b72861717fe573a7a998cce69e0bac9b5cbe30"
+   }
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the caves and their tunnels, all on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the caves and tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      222.3,
+      246.7,
+      224.1,
+      249.1
+     ],
+     "h": [
+      5.65,
+      7.85
+     ],
+     "why": "tops of the ice ring and icicles in the frozen door _1xh, over the way through it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270.3,
+      278.9,
+      273.3,
+      281.1
+     ],
+     "h": [
+      5.15,
+      7.15
+     ],
+     "why": "tops of the ice ring and icicles in the frozen door _1xj, over the way through it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      190.3,
+      222.8,
+      191.9,
+      225.7
+     ],
+     "h": [
+      7.85,
+      9.45
+     ],
+     "why": "flank of the ice column in the north-west cave, 4 to 5 yalms over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      234.9,
+      263.9,
+      237.1,
+      265.0
+     ],
+     "h": [
+      16.35,
+      17.55
+     ],
+     "why": "fold in the rock ceiling over the south ramp, about 9 yalms up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      234.9,
+      231.0,
+      237.1,
+      232.1
+     ],
+     "h": [
+      16.35,
+      17.55
+     ],
+     "why": "fold in the rock ceiling over the north ramp, about 9 yalms up"
+    }
+   ]
+  }
+ ]
+}
