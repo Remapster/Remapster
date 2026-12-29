@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,6 +33,24 @@
     "trim.json": "39ab4b4b5c3f315a5dd455a8ad26e670d8a98020",
     "walkable.geojson": "aae043657cb584b60dcf29cc9d5742bcab16ce35"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8f46cba44e31b24a203b1211eccda6ecbd2a995f",
+    "edges.geojson": "4fd44e27b9ea2dcb28d79ae858d6a1b5ddc3c90b",
+    "features.geojson": "58f907b00cdf2ba95b5c01203a5e5db900b04680",
+    "frame.json": "81056885446e7c4b48992f86a6bf6e0aa36bc72f",
+    "trim.json": "39ab4b4b5c3f315a5dd455a8ad26e670d8a98020",
+    "walkable.geojson": "aae043657cb584b60dcf29cc9d5742bcab16ce35"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -91,14 +109,33 @@
    "at": "2026-12-28"
   },
   {
-   "id": "trees-left-out",
-   "text": "Seven tall trees do stand in the north and southwest courts, with trunks at 952,913, 895,962, 1026,829, 1051,898, 1102,1000, 897,1099 and 964,1087. The game map draws none, and at its fixed size the conifer stencil would lie over ledges, walls or a walkway at five of the seven, so none is drawn. The cart, the crates and the big jar on legs are left out as small objects.",
+   "id": "south-court-pool",
+   "text": "The dark shape in the south court is drawn as a pond, along the hole in the floor (F005). My earlier note that it is a dry pit was wrong: the data marks it as water, and in 3D it is a flat dark surface with leaves on it. Its corners are angular because it follows the hole in floor-1 exactly: a rounded edge vanishes under the floor in places. If it should be softer, the hole has to be rounded first.",
    "applies_to": {
     "box": [
-     860,
-     800,
-     1120,
-     1110
+     996,
+     1124,
+     1116,
+     1244
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees",
+   "text": "Five of the seven big conifers are drawn (F006). tree-1, tree-2 and tree-3 stand on their trunks. tree-4 stands 6 px south of its trunk and tree-5 18 px south, to keep clear of the ledges. The two at 1026,828 and 1051,898 are left out: at 90 % of its size the stencil would have to move 27 and 25 px to clear the ledges and the walkway. The cart, the crates and the big jar on legs are left out as small objects.",
+   "applies_to": {
+    "box": [
+     878,
+     808,
+     1122,
+     1119
     ]
    },
    "for": [
@@ -109,14 +146,14 @@
    "at": "2026-12-28"
   },
   {
-   "id": "pit-not-water",
-   "text": "The dark shape in the south court is a dry pit, which the brief lists as water. It has no water from me; compose fills it. The ways up to the ledges are grass slopes without steps, so there are no stairs.",
+   "id": "no-stairs",
+   "text": "The ways up to the ledges are grass slopes without steps, so there are no stairs.",
    "applies_to": {
     "box": [
-     996,
-     1124,
-     1116,
-     1244
+     846,
+     784,
+     1138,
+     1264
     ]
    },
    "for": [
@@ -142,6 +179,23 @@
    },
    "outputs": {
     "decor.svg": "0c4f655a73a6000837acc1268f291b291bff8d00",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8f46cba44e31b24a203b1211eccda6ecbd2a995f",
+    "edges.geojson": "4fd44e27b9ea2dcb28d79ae858d6a1b5ddc3c90b",
+    "features.geojson": "58f907b00cdf2ba95b5c01203a5e5db900b04680",
+    "frame.json": "81056885446e7c4b48992f86a6bf6e0aa36bc72f",
+    "trim.json": "39ab4b4b5c3f315a5dd455a8ad26e670d8a98020",
+    "walkable.geojson": "aae043657cb584b60dcf29cc9d5742bcab16ce35"
+   },
+   "outputs": {
+    "decor.svg": "8160a653c4540b048e51fd89bcb750a70fd4aea3",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -1,17 +1,19 @@
-# Decorator, 66/7 Mamool Ja Training Grounds, r0
+# Decorator, 66/7 Mamool Ja Training Grounds
 
-There were no remarks and no findings.
+## r2
 
-- **Landmarks**: the foot of the beastmen hut at the west wall of the north court, and the large jar with a barred door in the southwest cave. Both have the paper colour, as the game map fills nothing with gold.
-- **Water**: none. The area the brief lists is a dry pit; compose fills it.
-- **Stairs**: none. The ways up to the ledges are grass slopes with no steps in the texture.
+- **F005, fixed**: the south court has its pool, a pond with a thin edge. My r0 reading of it as a dry pit was wrong.
+- **F006, partly**: five conifers are drawn. Three stand on their trunks; the two in the southwest court are moved 6 and 18 px south to clear the ledges. The trees at 1026,828 and 1051,898 are left out, as the stencil has no clear spot within 25 px.
+
+## As before
+
+- **Landmarks**: the foot of the beastmen hut in the north court and the jar with a barred door in the southwest cave.
+- **Stairs**: none. The ways up to the ledges, and the ledges added in r1, are grass without steps.
 - **Labels**: none. The game map prints only the title, and there are no exits.
 
 ## Unsure of
 
-- The hut and the jar are not on the game map. The hut follows the cartographer's handoff; the jar is there because it is a door of the data.
-- Seven tall trees stand in the courts. They are left out: the game map has none, and the conifer stencil would cover ledges, walls or a walkway at five of the seven.
-
-## r1
-
-No findings or remarks for me. The floorplan has nine new ledge lines and one changed one, all in the north court. None touches the hut or the jar, and they are grass steps with no stairs on them. The decor, the empty labels and the handoff stay as they were.
+- The pool has angular corners, because it follows the hole in the floor. A rounded edge vanished under the floor in places, so the hole would have to be rounded first.
+- Whether tree-5, 18 px from its trunk, is still close enough.
+- Whether the pool and the trees match 66/5 and 66/9, which cannot be seen from this folder.
+- The hut and the jar are not on the game map.
