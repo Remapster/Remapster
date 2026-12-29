@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b4d3d18d640fd09bd67355cf970945020508719f",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "d6006161aefd96d9476a702f2f26e84913677dca",
+    "trim.json": "05de10bc0762f39f134ef990f9a7065401b43199",
+    "walkable.geojson": "6c82f77aa54a5b8d95fa33461b873fff06cb9246"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "arena-north-wall",
-   "text": "The arena's north wall is rock, but stands on a plank deck, so it is drawn built and straight, by the ground beside it. Two rock ribs at about x 1048 and 1064, 2 to 3 px deep, and the shallow niches between are left out on purpose. The game map draws this edge ragged.",
+   "text": "The arena's north wall (wall-2) is bare rock, drawn natural and uneven although it stands beside planks, as on 93/4 and 93/5 (F001). Its two ribs at about x 1048 and 1064 are the rock's own shape. The deck stays laid floor, and its south edge stays straight.",
    "applies_to": {
     "box": [
      996,
@@ -125,6 +142,21 @@
    },
    "outputs": {
     "drawing.svg": "470ce73fd11cbce7a57219c63a3afc5d33b8aaaf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b4d3d18d640fd09bd67355cf970945020508719f",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "d6006161aefd96d9476a702f2f26e84913677dca",
+    "trim.json": "05de10bc0762f39f134ef990f9a7065401b43199",
+    "walkable.geojson": "6c82f77aa54a5b8d95fa33461b873fff06cb9246"
+   },
+   "outputs": {
+    "drawing.svg": "401861e0712afffe8c2aac9d14f4fbe7586f9c61"
    }
   }
  ]
