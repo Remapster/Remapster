@@ -1,0 +1,66 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/14",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:07Z",
+   "reviewed": {
+    "decor.svg": "7782df95ef077f6dc3aa2004c29586dc451bd239",
+    "drawing.svg": "c5370f19b45d48b38623b022968e2a3430aacc57",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e466262447ab731b0abf6fa4f6f41f998dac9342"
+   },
+   "coverage": {
+    "H-6": "only the way past the passage to 86/9, open and fading, clean",
+    "G-7": "passage to 86/13 open, bend and chamber walls follow the data and the game map, clean",
+    "H-7": "passage to 86/9 open, horns at the pools left out as on the game map; small jag in wall-t4032c.1 at b2 (low finding)",
+    "G-8": "way winds south round the rock nose as in the data and on the game map; pool at d3 left as floor, clean",
+    "H-8": "both ledges stand where the heights fall about 10 yalm and join the walls; red arrows point down into the hall; doors _kea and _keb open",
+    "I-7": "passage to 86/9 open, east chamber as in the data and on the game map, holes at its east end left out, clean",
+    "I-8": "east wing bends into the hall over ledge-2, way south to the pool chamber open, clean",
+    "G-9": "west pond has the shape of its chamber, shore where the ground turns to water, walls meet it; clean",
+    "H-9": "cave ring round the rock as on the game map, north pond in place; stairs on the west slope stand on rock steps that show in the texture",
+    "H-10": "south pond against its wall, green as on the game map, wall-3 joins both sides; clean",
+    "I-9": "way south follows the data; stairs on both slopes stand on rock steps that show in the texture and, on the northern one, in 3D",
+    "I-10": "passage to 86/15 open; the way past it bends south-east as the cave does in the whole zone's geometry",
+    "G-10": "bare paper, as on the game map; only the foot of the west pond wall touches its top edge"
+   },
+   "summary": "The cave reads at once: two wings that end in ledges over the main hall, two ways down to a ring of caves with three ponds. Walls, doors, passages and ponds agree with the data and the game map. One small jag in a wall is the only blemish."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b2",
+   "box": [
+    1007,
+    870,
+    1021,
+    890
+   ],
+   "ids": [
+    "wall-t4032c.1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Small jag in wall-t4032c.1 beside the pool",
+   "text": "At (1013, 874) the wall turns back on itself to (1015, 879) before it goes on south to (1009, 887). It is the edge of a rock hole that is rightly closed here, about 2 px deep, and it reads as a kink in the line. The game map has a smooth bend. W-07 lets nooks this small go: let the wall run in one soft bend from (1025, 873) to (1009, 887), without the point at (1015, 879).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
