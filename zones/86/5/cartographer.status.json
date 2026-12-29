@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1bc40c3e57fe71aa56cf8efdec292d19cfad2b31",
+    "features.geojson": "e760a411773d9b8a29495f3561dfe888777779ba",
+    "frame.json": "c296fee2f15c875fde4aa1619d7a83847ab9409a",
+    "trim.json": "0e0f2206e980157873917e6c35781a36890d852c",
+    "walkable.geojson": "8607e3092ffd53c50564e0b6a4385dfe959e7949"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "west-pool-rim",
-   "text": "The wall runs round the whole west pool, also the part under the low rock roof. The space between that wall and the floor's edge is water, left without floor on purpose: fill it as a pool. The three hexagons in the texture are rock pillars; they are not drawn. The game map leaves the wall open here and shows a loose green patch.",
+   "text": "The wall runs round the whole west pool, also the part under the low rock roof. The space between that wall and the floor's edge is water, left without floor on purpose: fill it as a pool. The three hexagons in the texture are rock pillars; they are not drawn. The game map leaves the wall open here and shows a loose green patch. The wall round the flooded cave, wall-1, is marked as unreached, so its line is pale (F002).",
    "applies_to": {
     "box": [
      896,
@@ -63,8 +80,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "nw-stream-gap",
-   "text": "The gap in the floor is a strip of shallow water, under 1 yalm deep, that people wade through to the passage to 86/4. The decorator fills it. No wall crosses it. The floor kept along the north wall is only about 4 px wide. The game map draws plain floor here.",
+   "id": "nw-stream-plain-floor",
+   "text": "The shallow strip of water here is plain floor now, as on the game map and the other maps of the zone (F001). The floor runs through at full width, with no gap left to fill: pond-north-west and its edge are to go.",
    "applies_to": {
     "box": [
      868,
@@ -73,7 +90,6 @@
      882
     ]
    },
-   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -153,6 +169,21 @@
    },
    "outputs": {
     "drawing.svg": "02de9dd5553bc537674b6b4d58100fb029863667"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1bc40c3e57fe71aa56cf8efdec292d19cfad2b31",
+    "features.geojson": "e760a411773d9b8a29495f3561dfe888777779ba",
+    "frame.json": "c296fee2f15c875fde4aa1619d7a83847ab9409a",
+    "trim.json": "0e0f2206e980157873917e6c35781a36890d852c",
+    "walkable.geojson": "8607e3092ffd53c50564e0b6a4385dfe959e7949"
+   },
+   "outputs": {
+    "drawing.svg": "484bfa8e77d1351ba4772680e48812fc9db5c7a6"
    }
   }
  ]
