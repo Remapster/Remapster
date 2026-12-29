@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "dba82d57db5380ee1659fe98eeefe398807b5840",
+      "drawing.svg": "aab3e70bf9ee06ee7d6c83db19a86f70fc5b9666",
+      "labels.json": "160e13d6ddc9485cfd85bd41ac48e0c03080e6a3",
+      "map.svg": "e43877c1ad2da414a8caf57494ceb04578412fc5"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "K-5/a4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The arrow to Bhaflau Thickets starts behind a closed ledge, not at the road's end"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "C-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader of Ghuluf Watchtower runs along a ledge"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "C-8/a3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two tunnels run out over the sea as pale strips"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "K-9/a4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The leader of an Aydeewa Subterrane exit ends on bare ground, not at its tunnel"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "F-10/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The shared Aydeewa Subterrane name lies across ledges and a grid line and points to none of its five tunnels"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "F-10/b3",
+       "severity": "medium",
+       "category": "design",
+       "title": "The floor ends in the middle of the land with straight, square edges"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "J-12/b3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The coast follows the square end of the data"
+      },
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "H-11/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The ponds leave a pale ring to the floor"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "E-12/b3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The leader of an exit to Mamook ends on bare ground beside the tunnel"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "G-7/a1",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The leader of a northern Aydeewa Subterrane exit crosses two ledges and stops short of its tunnel"
+      },
+      {
+       "id": "F011",
+       "role": "decorator",
+       "cell": "F-5/c1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The three watchtowers do not look as the game map draws them"
+      },
+      {
+       "id": "F012",
+       "role": "cartographer",
+       "cell": "I-8/c3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The sunken ways hardly differ in tone from the high ground"
+      },
+      {
+       "id": "F013",
+       "role": "cartographer",
+       "cell": "A-1/a1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Three leftover lines on the edge of the picture"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 10 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
