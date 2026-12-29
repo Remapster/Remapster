@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/10",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -26,5 +26,41 @@
    "summary": "The map shows the hollow as the game map does, with true shapes: all four passages are open, the cliff has its line and arrow, and both ponds are there. Every walked part can be reached. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    1008,
+    1104,
+    1083,
+    1131
+   ],
+   "ids": [
+    "drop-ledge-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The red arrow is smaller than on 86/11 and 86/12",
+   "text": "The arrow has 65 % of its size, while those on 86/11 and 86/12 are whole. L-06 allows the small one only where the head is wider than the way. The way here is over 30 px wide and the whole head about 21, and 86/11 has whole arrows in ways as narrow. Right (Z-01): the whole rm-one-way, 112 by 40, at the same spot on the edge.",
+   "status": "open"
+  }
+ ]
 }
