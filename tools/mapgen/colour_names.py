@@ -31,7 +31,8 @@ PALETTE = {'paper': 'paper', 'floor_built': 'floor', 'floor_field': 'ground', 'f
 LINES = {'wall': 'wall', 'wall_built': 'wall', 'building': 'wall', 'room': 'wall', 'room_below': 'wall', 'step': 'wall', 'stair': 'stairs',
          'slope': 'stairs', 'water_edge': 'water_edge', 'decoration': 'drawing', 'detail': 'drawing', 'trail': 'trail', 'ripple': 'water_line',
          'highlight': 'paper', 'leader': 'way_out', 'grid': 'grid'}
-SYMBOLS = {'tree': 'tree', 'conifer': 'tree', 'palm': 'tree', 'canopy': 'tree', 'wood': 'tree', 'rock': 'rock', 'mountain': 'mountain', 'hill': 'mountain'}
+SYMBOLS = {'tree': 'tree', 'conifer': 'tree', 'palm': 'tree', 'canopy': 'tree', 'wood': 'tree', 'rock': 'rock', 'mountain': 'mountain', 'hill': 'mountain',
+           'bush': 'tree', 'high': 'mountain'}          # by the first word of the stencil's name
 SHAPES = {'tree': 'tree', 'palm': 'tree', 'canopy': 'tree', 'rock': 'rock'}
 SHADES = 'shading', 'terrain.gen.tone'
 HALO, HALO_REACH = 'halo.vec', 3          # map units: how far the paper round a symbol can be from it
@@ -148,9 +149,9 @@ def name(root, tokens, theme):
         found = 'light' if SHADES[1] in layers else None
         if way := next((n for n in layers if n.startswith('context.shade.')), None):
             found = colours.mixed(value, *beside(way))
-        elif (wood := next((n for n in layers if n.startswith('rm-wood-')), None)) and (tint := re.match(r'rm-wood-\w+?-(\d)', wood)):
-            to = 'drawing' if key == 'stroke' else 'canopy' if 'rm-f-canopy' in classes else 'tree'
-            found = f'paper-{to}-{round(colours.tints[int(tint[1])][key == "stroke"] * 100)}'
+        elif (wood := next((n for n in layers if n.startswith('rm-wood-')), None)) and (tint := re.match(r'rm-wood-.+-(\d)m?$', wood)):
+            to = 'drawing' if key == 'stroke' else next((PALETTE[n] for n in ('canopy', 'sand', 'ink_deco') if f'rm-f-{n}' in classes), 'tree')
+            found = f'paper-{to}-{round(colours.tints[int(tint[1])][to == "drawing"] * 100)}'
         found = found or colours.named(value)
         if found is None:
             without.add((layers[-1] if layers else '', value))

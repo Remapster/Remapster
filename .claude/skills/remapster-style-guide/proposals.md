@@ -2,6 +2,8 @@
 
 Bev compared 100 zones and collected these. None is decided: an editor confirms, changes or drops each one. Part 1 stands in the pages of this guide as "proposed". Part 2 does not: a rule from here goes in when an editor confirms it. No role gets this file.
 
+New since the evening of 2026-12-29: L-06, the white crystal chain, last in the second table of part 2.
+
 ## 1. In the guide as proposed
 
 | criterion | sentence | picture | seen on |
@@ -48,6 +50,7 @@ These need a change of compose or a new stencil first:
 | R-06, W-10 | A gold block that the game map lets fade out fades out on ours too, and its outline thins to nothing with it. | ![](proposals/gold-fades.svg) | compose: a gold fill that fades | 234 (J-6 to K-8) |
 | L-07, F-01 | In a jungle or wood where the game map covers the land between the ways with tree crowns, that land is filled from wall to wall with the plain colour of the crowns, and the drawn trees stay on top. This is decided once for the whole map: with pale land round groups of trees, or single trees, there is no fill. | ![](proposals/wood-fill.svg) | compose: the fill | 263 (G-6 to J-11) |
 | L-07 | Where the game map draws bamboo, with its jointed stems, ours has the bamboo stencil, not palms, trees or tufts, clear of paths and walls. | ![](proposals/bamboo.svg) | a bamboo stencil (291) | 291 |
+| L-06 | A long white crystal chain, a row of smooth white humps joined by low necks, such as on Qufim Island at G-6, is drawn with the `crystal-chain` stencil: one line along its middle, and a new one after a gap people can walk through. It is never one smooth outline, single crystals or a bare wall. The data tells it for sure: its meshes are called `cry_line`. Blades that stand upright are `crystal` or `crystal-cluster`; a straight block without humps beside a Crag is a fallen piece of the Crag. A chain that begins at a Crag, as in Tahrongi Canyon at I-5, is drawn whole, and the Crag ends where it begins. A band that the game map draws wide and in one piece, as on Batallia Downs at I-10, stays a band. With floor on both sides, the cartographer draws one thin wall (W-08) exactly on the middle line, with no outline, and the links hide it; a ledge or land's edge that already runs there is that wall. In the sea and in rock there are only the links, and also where people walk under the chain, as under Drogaroga's Spine on Meriphataud Mountains from px 671 to 1226. | ![](proposals/crystal-chain.svg) | the stencil `crystal-chain` and compose laying its links along the line (second pull request for new stencils) | 126, 120, 119, 110, 91, 102, 104, 108, 117; alternates 41, 98, 97; bands on 105, 84, 127 |
 
 ## 3. Questions for the editors (52)
 
