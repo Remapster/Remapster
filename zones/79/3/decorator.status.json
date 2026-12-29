@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b67dbc8541d26bf55aad4fff3957651c940e11de",
+    "edges.geojson": "bfc5fa6ad41039bbd2b709baeee84955285afbb4",
+    "features.geojson": "51b73ba9fa38a2cead8a83edd069e258e7e18057",
+    "frame.json": "f66b0d419f907ddde8d89bf27cf8f003e829164b",
+    "trim.json": "f50768b916055d7c9186b6886b58e694103f96de",
+    "walkable.geojson": "70da274c6eebe5c0508424d2995914489aeef0c3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "islets-full-strength",
+   "text": "The coasts nobody can reach (wall-102 to wall-141: islets, Dvucca Isle, east shore) have no data-unreached mark, so the preview draws them at full strength. S-02 asks for half opacity on islets and on every part nobody can reach. My own islet coast-islet has the mark and so looks paler than its neighbours. If the others get it, my coast ends at the frame (coast-*) need it too.",
+   "applies_to": {
+    "box": [
+     840,
+     470,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "coast-ends",
+   "text": "The coasts that the cartographer left open near the frame go on to it as my lines coast-*. The game map lets them fade out there, so the last 10 to 40 px follow their direction and are not traced.",
+   "applies_to": {
+    "box": [
+     1950,
+     750,
+     1984,
+     1984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-islet-o11",
+   "text": "The game map prints a faint C-shaped line here, open to the east. I drew it as a small closed islet. A tiny fleck at 1964,1322 is left out: too faint to be a shape.",
+   "applies_to": {
+    "box": [
+     1955,
+     1350,
+     1978,
+     1379
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sharug-name-on-sea",
+   "text": "The game map prints Sharug Isle across the west coast. The isle has no room for the name, so it stands on the open sea just west of the coast, clear of the line (N-06), about 20 px north and east of the printed middle.",
+   "applies_to": {
+    "box": [
+     796,
+     910,
+     938,
+     945
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hills-moved",
+   "text": "The hills stand where the game map draws them, moved a few px where the floor here is larger than on the game map. The smallest peak, at 1056,892, is left out: the floor's edge lies there.",
+   "applies_to": {
+    "box": [
+     891,
+     851,
+     1134,
+     1154
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b67dbc8541d26bf55aad4fff3957651c940e11de",
+    "edges.geojson": "bfc5fa6ad41039bbd2b709baeee84955285afbb4",
+    "features.geojson": "51b73ba9fa38a2cead8a83edd069e258e7e18057",
+    "frame.json": "f66b0d419f907ddde8d89bf27cf8f003e829164b",
+    "trim.json": "f50768b916055d7c9186b6886b58e694103f96de",
+    "walkable.geojson": "70da274c6eebe5c0508424d2995914489aeef0c3"
+   },
+   "outputs": {
+    "decor.svg": "e5db72683a84fd05551708cc372bb889c257aaad",
+    "labels.json": "0f4bc9b930f67802acf86166e0d50931a48907a4"
+   }
+  }
+ ]
+}
