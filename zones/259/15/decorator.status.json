@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9662c0b5dd5e50a84ecf7cbb146d294ea27d9df1",
+    "edges.geojson": "2383e8c2f8c4c2f7deed80caa95aab8ca8a0f4ed",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1c2e60722bbb0c0b548d2a36eaf09f8e89b9b616",
+    "trim.json": "7eeb60bab80a5f1a2fc5f41007644c1d11ce6f32",
+    "walkable.geojson": "43572c2296388a415d84dc8115882022c136021e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "low-ground-fill",
+   "text": "The ground beside the walkways has the rock tone, not the green of the game map. The game map uses one green for this ground and for the planting beds, but the ground is bare stone at -5 yalm: the texture and 3D views show no water, and no water polygon over 1 square yalm is found. A water wash would go against S-01, farm green would say that crops grow there. The rock tone as a ground fill is my choice; no rule names one. It should be the same on the other maps of the zone.",
+   "applies_to": {
+    "box": [
+     724,
+     904,
+     1092,
+     1272
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "water-specks",
+   "text": "water.webp is not quite empty: eight single pixels in a ring of about 8 px radius round (1036, 960), at -4.2 to -3.3 yalm, about 1 yalm over the low ground, at the north-east stone pillar. They are too small to draw. What they are is not known; if they are the rest of a water surface that the extraction loses, the low ground should be water.",
+   "applies_to": {
+    "box": [
+     1026,
+     950,
+     1046,
+     970
+    ]
+   },
+   "for": [
+    "surveyor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose: the game map prints no name, and the data lists no exit or named place.",
+   "applies_to": {
+    "box": [
+     724,
+     904,
+     1228,
+     1272
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-stairs",
+   "text": "The flight has five treads, x 1198 to 1218. The stairs go on to 1228, but the floor fades out there, and a tread past the fade would stand alone on the paper. The game map closes the flight with a line; here it fades, as the cartographer drew it.",
+   "applies_to": {
+    "box": [
+     1196,
+     1208,
+     1228,
+     1224
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9662c0b5dd5e50a84ecf7cbb146d294ea27d9df1",
+    "edges.geojson": "2383e8c2f8c4c2f7deed80caa95aab8ca8a0f4ed",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "1c2e60722bbb0c0b548d2a36eaf09f8e89b9b616",
+    "trim.json": "7eeb60bab80a5f1a2fc5f41007644c1d11ce6f32",
+    "walkable.geojson": "43572c2296388a415d84dc8115882022c136021e"
+   },
+   "outputs": {
+    "decor.svg": "15cc23ecf531a4b4e3f951b3b0207eb616efff80",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
