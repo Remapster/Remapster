@@ -1,19 +1,26 @@
 # Decorator, map 7/0 Attohwa Chasm, r0
 
-No feedback and no findings were open.
+No findings were open. Four remarks were new.
 
-- **Water, stairs, gold buildings, woods:** none on the game map or in the brief, none drawn.
-- **Mountains:** 55 hill stencils between the two plains, at the peaks of the game map, moved up to 44 px to clear the dashed ways, walls and chasm. Ten of the 65 peaks I listed found no room.
-- **One-way drop:** the small red arrow at (1071, 982), from the tunnel of exit z074 down to the south. It rests on the notes of the surveyor and the cartographer; my own 3D view there did not show the shelf.
-- **Names:** Parradamo Tor and Kabhukka's Claws, both with a leader as on the game map. Kabhukka's Claws stands 44 px higher than printed, because a grid line would run through it.
-- **Exits:** Maze of Shakhrami on one line beside the end of its way. Boneyard Gully stands once, with an arrow from each of its two ways.
+## The remarks
+
+- **tor-cliff-lines:** done. The cliffs and the cracks of Parradamo Tor have lines 0.5 px wide; a wall has 3 px. They follow the floor's edges without smoothing and lie wholly in the gaps between the ledges, so no ledge gets narrower. They are thin filled shapes, because every line class would cover most of the ledges.
+- **tor-no-arrows:** there is no arrow on the Tor. The one red arrow on the map is at the tunnel of exit z074, away from the Tor.
+- **tor-no-route:** no route is drawn.
+- **miasmas:** nothing is drawn at the 22 places.
+
+## Also changed
+
+- **Cliff faces:** one flat, pale rock tone fills them (`cliff-faces`). Nobody asked for it. With lines alone, cliffs and ledges looked alike at high zoom.
+- **Parradamo Tor's leader** now leaves the top to the north-east, as on the game map, and its dot is clear of the new lines.
+- **Kabhukka's Claws:** the dot moved 4 px, to the middle of its hill. Both names stand where they stood.
+- The 55 hills, the exit labels and the arrow of z074 are unchanged.
 
 ## Unsure
 
-- The arrow of z074 is a label with an empty text. It draws well in the preview; I do not know whether anything after compose objects to it.
-- Whether players drop down at the three short lines on the chasm's ledge ways. I drew no arrows there.
-- What exactly Kabhukka's Claws names. The dot stands where the game map's leader ends, in the west plain.
-
-# r1
-
-The new floorplan has about 50 more standing rocks, changed mound arches and longer cliff lines at Parradamo Tor. None of it touches the decor or the labels, and both leaders run clear of the new rocks, so `decor.svg` and `labels.json` are unchanged. No findings were open for me. The points under "Unsure" still hold.
+- Whether the editors want the tone on the cliff faces. It can be removed alone.
+- Whether the way up can be followed from the map alone. I checked the ledges against the floorplan, but did not trace a whole way up.
+- The foot of the Tor is open where its slope runs into the plain. At a few points there the heights show steps of 1.5 to 4 yalm without a line.
+- Whether players drop down at the three short lines on the chasm's ledge ways. They have no arrows.
+- What exactly Kabhukka's Claws names.
+- The second arrow of Boneyard Gully is a label with an empty text. It draws well in the preview.
