@@ -114,6 +114,25 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9898dd4971de661a60be69ddb4a19a95d29ca428",
+    "drawing.svg": "152249408b7beb043dd86e789084a523c77c7dbc",
+    "edges.geojson": "ca3fa162ba407508f33e71662ce2b1509d9f50c1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f5edb36adf4c5ddc9669b78066161f2137858cb5",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "26d30bd3616dd3d2b77dee58309ca3569ebcfa92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -281,7 +300,7 @@
   },
   {
    "id": "ways-darker-fill",
-   "text": "Remark ways-darker: ways-west and ways-east lay rm-f-canopy over the ground of floor-100 and floor-200, up to the wall lines as compose draws them, under half a px into their edge. decor-check lists them on many walls for that. In this run they were made again only round the Tor and round the rock at (638,1025), where the floorplan changed. If the plains' walls or floors change again, they must follow (scratch/wash2.py, after a compose). The height tone of the plains does not show through them.",
+   "text": "Remark ways-darker: ways-west and ways-east lay rm-f-canopy over the ground of floor-100 and floor-200, up to the wall lines as compose draws them, under half a px into their edge. decor-check lists them on many walls for that. In this run they were made again only where the floorplan changed: round the Tor, round the rock at (638,1025) and at the plain's edge near (765,971). If the plains' walls or floors change again, they must follow (scratch/wash2.py, after a compose). The height tone of the plains does not show through them.",
    "applies_to": {
     "box": [
      560,
@@ -306,25 +325,6 @@
      1050,
      1380,
      1184
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-29"
-  },
-  {
-   "id": "tor-hook",
-   "text": "At (1262,1025) the hole of floor-200 has a small hook, about 5 px long, off the Tor's north-west corner. It got its cliff line like every other edge and reads as a stray curl from zoom 4 on. If it is no rock, the floor should run on there, and the line goes with it.",
-   "applies_to": {
-    "box": [
-     1258,
-     1022,
-     1268,
-     1030
     ]
    },
    "for": [
@@ -441,6 +441,24 @@
    },
    "outputs": {
     "decor.svg": "f5154ddbe16946d086da605c72e5a17028c51cc0",
+    "labels.json": "6fdc2247a05b90c9227583f1822887541675fb7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9898dd4971de661a60be69ddb4a19a95d29ca428",
+    "drawing.svg": "152249408b7beb043dd86e789084a523c77c7dbc",
+    "edges.geojson": "ca3fa162ba407508f33e71662ce2b1509d9f50c1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f5edb36adf4c5ddc9669b78066161f2137858cb5",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "26d30bd3616dd3d2b77dee58309ca3569ebcfa92"
+   },
+   "outputs": {
+    "decor.svg": "f93b29a91ba086dff754738302a81c2005abdfc1",
     "labels.json": "6fdc2247a05b90c9227583f1822887541675fb7b"
    }
   }
