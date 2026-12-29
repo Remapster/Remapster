@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "30aa9f550a36c3d88c720d5f3d38a231ae5ce812",
+    "features.geojson": "a35b5e59f6b3ec144117a772d5db9deec0a57349",
+    "frame.json": "9093fa59bd9d772d751bb3c4250dda0b6fbee1a4",
+    "trim.json": "57930a24e7544b7367689003ceed5da5dc4c9c38",
+    "walkable.geojson": "c64c3401bf9a29a8b1b5375699221534fc1c386b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cliff",
+   "text": "ledge-1 is a cliff of about 9 yalm across the way, from the upper hollow in the west (about -1) to the lower hollow in the east (about -10). It cannot be climbed. From its shape people can drop down it going east, which would want a one-way arrow (E-09); that is not tested.",
+   "applies_to": {
+    "box": [
+     1028,
+     1100,
+     1056,
+     1144
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-pools",
+   "text": "The floor stops at two pools, about (1226-1246, 995-1016) and (1221-1243, 1029-1051), and the wall is left open there on purpose, as on the game map, which paints soft green at both. The line ends at (1236,991), (1249,1003), (1252,1043) and (1231,1058) are meant. Until the water is drawn the spots show bare paper; water should fill them up to the floor's edge and may fade out eastward. The dark cave past the south pool is left out: nobody reaches it and the game map does not outline it.",
+   "applies_to": {
+    "box": [
+     1216,
+     986,
+     1260,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-pool",
+   "text": "The data has a shallow pool here, about (989-1012, 1035-1051), and cuts it out of the floor. The game map draws one open way with no pool, and the bed is level with the banks to about 1 yalm, so floor runs across it. Water under this floor would not show. The two dark side holes beside it are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     972,
+     1028,
+     1026,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "The game map closes the four passages with a wall; here they are open and run on a short way (E-01, E-02): to 86/4 at (1152,928), to 86/11 at (1152,1120), to 86/9 at (896,1184) and (928,1024). Their sides follow the ceiling seen from above in the zone's 3D view.",
+   "applies_to": {
+    "box": [
+     860,
+     910,
+     1190,
+     1194
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nw-chamber",
+   "text": "The brief lists the north-west chamber as floor behind door _2eo. It is drawn as floor with walls and not as a room, because people walk through it to get on and the game map draws it as a way.",
+   "applies_to": {
+    "box": [
+     919,
+     974,
+     1050,
+     1053
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "30aa9f550a36c3d88c720d5f3d38a231ae5ce812",
+    "features.geojson": "a35b5e59f6b3ec144117a772d5db9deec0a57349",
+    "frame.json": "9093fa59bd9d772d751bb3c4250dda0b6fbee1a4",
+    "trim.json": "57930a24e7544b7367689003ceed5da5dc4c9c38",
+    "walkable.geojson": "c64c3401bf9a29a8b1b5375699221534fc1c386b"
+   },
+   "outputs": {
+    "drawing.svg": "940368e60171120424f518765fbf887a03dfe66c"
+   }
+  }
+ ]
+}
