@@ -14,3 +14,8 @@ There were no remarks and no findings.
 - The game map does not show the lift either. If the map should keep strictly to the game map, take out `lift-platform` and the label `lift.elevator`.
 - I could not tell whether the lift runs in play. The brief puts door _2l8 24 px away from its cage.
 - The hoist is about as large as the lift. If editors want it as a landmark, it would be a second plain outline.
+
+# r1
+
+- F001, fixed: the lift's outline is now `rm-s-building` and its label is of type building, one style with 93/2. The label moved down 6 px to clear the grid line. I followed the finding's text for 93/2, as that map is not in this folder.
+- The floorplan has three new ledges at the terraces of the big chamber. They touch nothing of mine.
