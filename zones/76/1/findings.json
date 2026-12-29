@@ -1,0 +1,45 @@
+{
+ "format": "remapster-findings/2",
+ "map": "76/1",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:47Z",
+   "reviewed": {
+    "decor.svg": "21d5c07627b184ff4d9a3be50076aba046f71369",
+    "drawing.svg": "1c1dfd71ba60db8377d2b6d4e111dd68a5acc45b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "22c51a468549894aec068cbe5bf8b68608526aab"
+   },
+   "coverage": {
+    "G-6": "only the corner of the north-west corridor, wall-2 closed and as on the game map",
+    "H-6": "north corridor with its flight, gap at door _240 is there (the wall stands 3 px south of it, so the tool sees no line); wall-7 closes the north end as on the game map",
+    "I-6": "only the corner of the north-east corridor, wall-9 closed and as on the game map",
+    "F-7": "west chamber and its corridor with doorways at (803,896) and (768,928) as in the data; the two free ends of wall-21 are the jambs of that doorway, no fault; corridor wide open on the game map, true width here (R-06)",
+    "G-7": "chamber's east side closed at the sealed door (864,896), right; corridor to the north-west chamber joins, flight stair-4 where the height map climbs",
+    "F-8": "west-most chamber and the block between it and the next, open at (800,1024) as on the game map; column at (768,1024) rightly left out; flight stair-2 in place",
+    "G-8": "both chambers joined at (864,1024), corridor corners closed, doorways south open, also door _243 (wall 3 px north of it); flights in place",
+    "H-7": "north chamber with side doorways _241 and _242 open; both side chambers closed towards the middle as on the game map; north hall closed at the sealed door (1024,928)",
+    "I-7": "east chamber closed on its west side at the sealed door (1184,896), right; corridor and flight stair-5 follow the height map",
+    "H-8": "doorway _24a open, short corridor opens into the central hall at full width as in the data; platform and northern plinths checked against texture and heights",
+    "I-8": "mirror of G-8: chamber joined at (1184,1024), doorways south open, column left out as on the game map",
+    "J-7": "mirror of F-7: doorway at (1245,896) between the two ends of wall-64 is the real one, so its loose ends are jambs; corridor with doorway at (1280,928) and flight stair-3 right",
+    "J-8": "east-most chamber joined at (1248,1024) as on the game map, door _248 open (wall 3 px north of it), column rightly left out",
+    "F-9": "corridor with doorway at (832,1120) and flight stair-10; west half of the south-west chamber, door _244 open (wall 3 px south of it)",
+    "G-9": "dead-end chamber wall-38 open only to the north, south niche rightly closed; screen cross wall-88 and wall-89 checked in 3D: about 8 yalms high, people walk round it, its free ends are right",
+    "F-10": "corridor corner under the south-west chamber closed, doorway at (832,1245) open",
+    "G-10": "long hall with corridors joined at full width as in the data, doorway at (864,1280) open; columns left out as on the game map",
+    "H-9": "central hall and its southern plinths match texture and heights (0.5 yalm, three columns each); doorway _249 open, flight stair-12 starts where the floor falls",
+    "I-9": "dead-end chamber wall-47 open only to the north, as on the game map; corridor and flight stair-11 beside it right",
+    "H-10": "south chamber open on three sides at _245, _246 and to the north; screen cross wall-90 and wall-91 stands in the height map, free ends are right",
+    "I-10": "mirror of G-10: long hall and corridors joined, doorway at (1184,1280) open, columns left out as on the game map",
+    "J-9": "east half of the corridor and south-east chamber; door _247 open (wall 3 px south of it), screen cross wall-92 and wall-93 as in the height map",
+    "J-10": "corridor corner under the south-east chamber closed, doorway at (1216,1245) open"
+   },
+   "summary": "The map is complete and clean: every chamber, corridor and doorway of the data is there, joined as on the game map, and all floor can be reached. Walls meet their corners, the twelve flights lie where the height map climbs, and the three screen crosses, the platform and the four plinths are at their true places. No findings."
+  }
+ ],
+ "findings": []
+}
