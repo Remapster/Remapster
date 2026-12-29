@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "79/3",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -517,6 +517,109 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-12",
+   "box": [
+    846,
+    484,
+    1984,
+    1984
+   ],
+   "ids": [
+    "wall-102",
+    "wall-104",
+    "wall-105",
+    "wall-110",
+    "wall-112",
+    "wall-117",
+    "wall-118",
+    "wall-119",
+    "wall-120",
+    "wall-121",
+    "wall-122",
+    "wall-123",
+    "wall-124",
+    "wall-128",
+    "wall-129",
+    "wall-138",
+    "wall-139",
+    "wall-140",
+    "wall-141"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The coasts of the large isles are pale here and full on maps 1, 2 and 4",
+   "text": "Dvucca Isle and the other large isles have lines of half opacity (data-unreached) on this map. The same isles have full coast lines on 79/2, and so do the isles nobody walks on in 79/1 and 79/4 (Azouph Isle on 79/4, Hediva Isle on 79/1). Coast looks like a natural wall also where nobody can walk (S-04), and the maps of a zone are to look drawn by one hand (Z-01). Right: the lines named here, those of the large isles, have the full line, without data-unreached. The small islets (such as wall-106, wall-108, wall-114, wall-130 to wall-137) keep the pale line, as on 79/1 (S-02).",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "O-9",
+   "box": [
+    1087,
+    768,
+    1984,
+    1984
+   ],
+   "ids": [
+    "coast-117-1",
+    "coast-117-2",
+    "coast-118-1",
+    "coast-118-2",
+    "coast-123-1",
+    "coast-123-2",
+    "coast-129-1",
+    "coast-129-2",
+    "coast-138-1",
+    "coast-138-2",
+    "coast-139-1",
+    "coast-139-2",
+    "coast-140-1",
+    "coast-140-2",
+    "coast-141-1",
+    "coast-141-2"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The last pieces of the large isles' coasts are pale too",
+   "text": "These short pieces carry the coast lines of the large isles on to the edge of the map, at half opacity (data-unreached). They belong to the same coasts as the cartographer's lines wall-117, wall-118, wall-123, wall-129 and wall-138 to wall-141, which are to be full as on 79/2 (S-04, Z-01). Right: these pieces are full as well, so that no coast changes its strength on its way to the edge; the small dark dots where two pale lines overlap then go too. coast-islet is a small islet and stays pale.",
+   "status": "open"
   }
  ]
 }
