@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "76/4",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -67,6 +67,51 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    1012,
+    1085,
+    1036,
+    1091
+   ],
+   "ids": [
+    "wall-8",
+    "wall-9",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-12",
+    "wall-13",
+    "wall-14",
+    "wall-15",
+    "wall-16"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "Doorways are a gap in one line, on 76/2, 76/3 and 76/5 a short neck",
+   "text": "On 76/2, 76/3 and 76/5 the same doorway is a short neck: the wall of the room, a gap in the land of about 6 px, then the wall of the corridor, with the two sides of the opening drawn between them. That is the shape of the data, texture and walkable floor: at (1024,1088) the room ends at y 1085, the corridor begins at y 1091, and only x 1020 to 1028 is floor between them. Here the corridor's walls run on to the room and one line with a gap stands for the doorway, so the same place looks different from map to map (Z-01, R-06 of the dungeon page). Between two rooms side by side this map has the neck already (wall-1 and wall-2). Right: every doorway as those, and as wall-27 of 76/2 or wall-te0d6d of 76/3. It holds for each doorway between a corridor and a room and between two corridors; the ids are examples, wall-4, wall-5 and wall-6 at the ones between two corridors. The floor goes with the walls. Also in: G-7, G-8, G-9, G-10, H-7, H-8, H-9, H-10, I-7, I-8, I-9, I-10, J-9, J-10.",
+   "status": "open"
   }
  ]
 }
