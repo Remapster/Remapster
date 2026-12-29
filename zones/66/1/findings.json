@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/1",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -61,6 +61,106 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-7/b3",
+   "box": [
+    717,
+    909,
+    1267,
+    1201
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The small wooden bridges at the corners of the halls are missing",
+   "text": "From each raised corner of a hall a short wooden bridge, about 13 px long and 5 px wide, leads over a gully to the ledge along the wall. 66/4, 66/7 and 66/9 draw them; here the ledge runs on as plain ground, as if there were no gully. Seen in the texture map, 28 of them, at about (755, 923), (784, 921), (729, 943), (805, 947), (729, 1040), (805, 1037), (755, 1061), (784, 1063), (879, 1049), (973, 1051), (859, 1075), (999, 1071), (857, 1104), (883, 1125), (1105, 1113), (1125, 1139), (921, 1168), (1127, 1168), (947, 1189), (1101, 1189), (1199, 985), (1229, 987), (1179, 1010), (1255, 1007), (1179, 1101), (1255, 1104), (1199, 1127), (1229, 1125). Draw each as on 66/4: a small rm-f-floor_built floor across the ledge, and the gully's two sides under it on walls-hidden, which compose makes short and faint (F-07, Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7/d2",
+   "box": [
+    918,
+    858,
+    1318,
+    898
+   ],
+   "ids": [
+    "floor-3",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ways past the passages have solid sides, other maps have them dashed",
+   "text": "Solid here: both ways out, to 66/3 and 66/4. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" on these floors.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F024",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-8/c1",
+   "box": [
+    752,
+    940,
+    1242,
+    1174
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The big trees of the halls are drawn on 66/9 only",
+   "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (772, 960), (902, 1091), (1013, 1154), (1089, 1143), (1201, 1061), (1222, 1018). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
+   "status": "open"
   }
  ]
 }
