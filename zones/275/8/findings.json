@@ -1,0 +1,76 @@
+{
+ "format": "remapster-findings/2",
+ "map": "275/8",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:29Z",
+   "reviewed": {
+    "decor.svg": "5c9d76382a236460c7473ef94d2d4cf93e25be45",
+    "drawing.svg": "a993df177d7aea10ab53a59380fa31626321b6e3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "945f6f2c0cd71743d1e609a363788ace11c695c0"
+   },
+   "coverage": {
+    "F-5": "north end of the hall, open at the door to 275/4 with a dashed way past it; clean",
+    "G-5": "north side of the hall and ramp; the ledge meets the wall corner at 896,698; clean",
+    "F-6": "west part of the hall and the corridor to 275/4, open where the data ends; clean",
+    "G-6": "ramp from 168 to 160 between two ledges, as measured; their free west ends are cut off square, see new",
+    "H-5": "only the dashed way past the door to 275/5, fading out; clean",
+    "H-6": "corridor and round chamber joined and open both ways; the darker tone follows the falling corridor",
+    "F-7": "south wall of the corridor to 275/4, fading out past the passage; clean",
+    "G-8": "round chamber with both corridors open; the roots stand on the floor in 3D, so drawing them is right (L-03), and the drops the tool lists here are the hole they fill",
+    "H-7": "middle hall with its bulging walls, north and west corridors open; the 2.5 yalm drops at 1069,926 are a small post, no line needed (W-08)",
+    "I-7": "east half of the hall, door to 275/9 open with a dashed way; the small post at 1107,926 needs no line; clean",
+    "H-8": "round chamber open to all its corridors, the corridor bend joins; clean",
+    "I-8": "south wall of the hall and the long corridor, open at both ends; clean",
+    "F-9": "way to 275/7 open at the west end, its walls fade out; clean",
+    "G-9": "round chamber open on its three sides that have corridors, all walls join; clean",
+    "F-10": "south wall of the way to 275/7, fading out; clean",
+    "G-10": "corner of the corridor to 275/7, closed and joined; clean",
+    "H-9": "round chamber open to its three corridors; clean",
+    "I-9": "ramp from 170 to 178 between slanted walls that end at the pillar, door to 275/9 open; the 6.5 yalm drops at 1153,1170 and 1217,1170 are thin posts and the benches at the north door stand against the wall, no line needed",
+    "H-10": "corridor corner and the way into the south hall, joined and open; clean",
+    "I-10": "pillar closed, as solid in 3D; the drops at the niche are low plinths flush with the wall, no line needed; no way leads on from the niche",
+    "J-9": "east side of the ramp, the mirror of the west side, all lines join; clean",
+    "J-10": "door to 275/6 open with a dashed way, south-east wall joins; clean"
+   },
+   "summary": "The map reads clearly and follows both the game map and the data: three halls, five round chambers and their corridors, every way to another map open. The two ramps and the pillars, which the game map leaves out, stand as measured. One low blemish: two free ledge ends are cut off square."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-6/b1",
+   "box": [
+    854,
+    710,
+    884,
+    762
+   ],
+   "ids": [
+    "ledge-tbb82f",
+    "ledge-t2e697"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the free ends of the two ramp ledges are cut off square",
+   "text": "ledge-tbb82f at 858,714 and ledge-t2e697 at 858,758 end in the open: the ledges start there, where the ramp begins to fall, and no other line is within 13 px. In map.svg both keep their full width to the end and stop square. By W-10 a line that ends in the open tapers to a point. Right: both lines run to a point at their west end. The ends themselves are in the right place.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
