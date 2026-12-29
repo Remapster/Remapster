@@ -18,6 +18,82 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "whitegate-exit",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "M-7: the eastern watchtower at px (1616, 944) is a way into Aht Urhgan Whitegate (zone 50). Add its name: an exit label \"Aht Urhgan / Whitegate\" on two lines, type exit, with a link to zone 50. Good free room is the sea to the east, between the grid lines y 960 and y 1088, centred at about px (1810, 1024). A leader runs from the name's left side to the tower and ends inside the figure, crossing only the wall of the hollow and the coast. No exit arrow, since the way leads through the tower's door.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the list of exits has a way to zone 50 here, and the data has the door _1f0 in this tower. Without a name nobody can tell that the tower leads into the city (E-04).",
+   "applies_to": {
+    "box": [
+     397.5,
+     225.0,
+     485.0,
+     272.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "woods-not-hills",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Whole map: the small clusters that the game map draws on the land between the ways, and on Hazklah Islet, are clumps of leafy bushes, not hills. Take out the hill stencils (rm-hill) and draw a wood in place of each cluster: a closed outline rm-s-wood with data-tree=\"tree\", in the place and about the size of the cluster on the game map, for example at px (740, 670), (1440, 775) and (460, 1290). The mountains of Zfech Rise stay.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the clusters on the game map have round, leafy tops, and the 3D shows dense wood on this land. Hills tell a player that the land rises where there are trees (L-07, L-08)."
+  },
+  {
+   "id": "leader-hook",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "G-10: the leader from the tunnel at px (926, 1327) to Aydeewa Subterrane runs close by the last letter, bends at (966, 1295) and ends in a hook that points away from the name. Draw it straight from the dot to just below the last letters, without a bend and at least 3 px clear of them. This settles finding F016.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: a leader ends at its name and touches no letter (N-06, N-11).",
+   "applies_to": {
+    "box": [
+     225.0,
+     321.0,
+     245.0,
+     335.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "leader-in-tunnel",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "E-10: the leader leader.z1fi lies lengthwise between the dashed sides of the tunnel at px (616, 1297), so tunnel and leader look like one thick bar. Let it come in at a slant and cross only one dashed side, once. The dot stays inside the tunnel. This settles finding F015.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the two dashed sides must be told from the leader (E-08, N-11).",
+   "applies_to": {
+    "box": [
+     150.0,
+     320.0,
+     166.0,
+     328.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "leader-beside-wall",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "I-10: the leader from the tunnel at px (1135, 1246) runs straight down, about 7 px beside the west wall of the hollow, and looks like a second wall. Let it leave the dot at a slant to the top of its name, for instance to about (1200, 1417), so that it crosses only the hollow's south wall and the coast. This settles finding F017.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: a leader keeps clear of a wall that runs alongside (N-11).",
+   "applies_to": {
+    "box": [
+     279.0,
+     309.0,
+     302.5,
+     356.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }
