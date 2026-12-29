@@ -1,17 +1,19 @@
-# Carpenters' Landing, map 2/2: decorator, r1
+# Carpenters' Landing, map 2/2: decorator, r0
 
-There were no remarks. One finding, F002, is answered: the river now runs 36 px past y 1184 over its whole width, along the longer east shore. compose still fades it over the last 65 px or so.
+## Remarks
 
-## Drawn
+- **river-course-water**: done on this map. The river is drawn anew along the cartographer's new shores, with the same points, so no gap or overlap shows. In the south it now runs to y 1240, as both shores do (it was 1220). In the north it ends where the game map ends it. The fit with 2/1 is not checked: see below.
 
-- **River**: one shape along the cartographer's shores, in the river colour. It fades out at both ends, as on the game map.
-- **Northern San d'Oria**: on two lines, broken as on the game map. The arrow starts where the drawn road ends.
-- **North Landing**: where the game map prints it, with its leader. The dot is on the landing's floor, clear of the dock and the shore.
+There were no open findings.
 
-The game map shows no other landmark, tree, hill or name here, so nothing else was added. The river has no name on it. I saw no flight of stairs on the floor.
+## Kept from the last run
+
+- **Northern San d'Oria** and its arrow, and **North Landing** with its leader. Both are still clear of all lines.
+- The game map shows no other landmark, tree, hill or name here, so nothing else was added.
 
 ## Unsure
 
+- **Fit with 2/1**: the drawing of 2/1 is not in my folder. I followed the cartographer's shores past y 1184 and could not compare the two maps.
+- **East shore**: between about (1138, 1003) and (1262, 1114) it still bends in a few soft steps. The game map has the same bends, so I took them as meant. The line is the cartographer's.
 - **Ferry**: the data has a ferry's decks at the dock, but no feedback names a ship, so none is drawn.
 - **Logs beside the dock**: left out. They are too small to read, and the game map does not show them.
-- **South end of the river**: past y 1184 the water is not measured on this map. It follows the drawn shores to y 1220, and is about half as strong at y 1184. I have not seen the drawing of map 2/1 beside it.
