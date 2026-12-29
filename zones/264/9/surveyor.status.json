@@ -1,0 +1,162 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (forest 0.993; all floor 0.992); marked not floor, in none of these shares: 4322.7 m.u.² of reached floor: forest.ops[2] 155.7 (trunks, branches and roots of trees: nobody walks on them); forest.ops[3] 124 (great roots lying over the banks: nobody walks on them); forest.ops[4] 5.7 (the gate of roots across the path, door _7b1: its top is no floor); forest.ops[6] 4239.7 (tops of the banks between the paths, over 3.5 yalms (the paths lie at -5 to 3): taken as wooded hilltops, as the game map draws them. Not proven: near (240, 243) the slope alone would let people up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9cdfa05d3cc5d5eb6f778c1f8c5d4f9260b53510",
+    "frame.json": "dc15af28257d9da0a872c0737bba1394b7e8fe2d",
+    "walkable.geojson": "9b15f543ebac6835b4081c0899a4005aa2417b20"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hilltops-judgement",
+   "text": "The green tops of the banks (3.5 to 14 yalms) are marked as no floor by judgement, not by proof. They are 4240 of about 7300 square map units of the data's floor. For it: rock faces line the paths in 3D, and the game map draws masses of trees with paths between them. Against it: the data's floor runs up there in one piece, and near (240, 243) a way up by a grass ledge is nowhere steeper than about 29 degrees. The data did not test what players reach (reach is off). The tops still show in the picture. If they are floor, take out ops[6] of the trim forest: the cover passes without it too (98.5% of the trim, 98.04% of all floor), but the walls are then traced with many more gaps.",
+   "applies_to": {
+    "box": [
+     200,
+     218,
+     332,
+     333
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-7b1",
+   "text": "The gate of twisted roots across the path, door _7b1, is removed: the path runs on under it. Leave an opening there. Its side toward which it opens is not known from the data I have.",
+   "applies_to": {
+    "box": [
+     220,
+     290,
+     234,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mouths",
+   "text": "Four ways leave the map at path height: (251, 244) and (275, 252) to 264/6, (227, 316) and (259, 332) to 264/10. Leave all four open. Bushes fill them in 3D: they are the game's doors _7bd, _7bc, _7b9 and _7ba. The other passages in the brief, at 7 to 16 yalms, are only where the data cuts the hilltops: no way leads out there.",
+   "applies_to": {
+    "box": [
+     200,
+     218,
+     332,
+     333
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "data-edge",
+   "text": "The straight outer edges of the green ground are where the data was cut, not walls.",
+   "applies_to": {
+    "box": [
+     200,
+     218,
+     332,
+     333
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tree-in-path",
+   "text": "The trunk of a big tree stands in the path here, and people walk round it. Its foot is kept, its branches are cut.",
+   "applies_to": {
+    "box": [
+     238,
+     226,
+     246,
+     235
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stump-rings",
+   "text": "Rings and stars on the banks are cut trunks of trees, not walls: about (208, 280), (226, 269), (236, 299), (251, 300), (319, 254), and on the path side (262, 317).",
+   "applies_to": {
+    "box": [
+     200,
+     250,
+     325,
+     321
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed: the leaf canopy over the whole map, the branches, and the parts of the great roots round the east clearing that stand over 3 yalms above the floor. The game map draws tree tops as a texture over the whole wood; I could not match any one of them to a single tree, as the game map does not line up with the data.",
+   "applies_to": {
+    "box": [
+     200,
+     218,
+     332,
+     333
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9cdfa05d3cc5d5eb6f778c1f8c5d4f9260b53510",
+    "frame.json": "dc15af28257d9da0a872c0737bba1394b7e8fe2d",
+    "walkable.geojson": "9b15f543ebac6835b4081c0899a4005aa2417b20"
+   },
+   "outputs": {
+    "trim.json": "cde7619a5ceb0ac87b42faac262491abb058ba9b"
+   }
+  }
+ ]
+}
