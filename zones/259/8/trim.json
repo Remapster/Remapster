@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "waterways",
+   "why": "all chambers and passages of the waterways, which lie side by side",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, arches and upper wall ledges over the chambers and passages"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      185,
+      345,
+      370
+     ],
+     "h": [
+      8.0,
+      30
+     ],
+     "why": "tops of roof beams, timber frames, door arches, barricades and stacked crates; the real floors lie at 1.0 to 7.5 yalm"
+    }
+   ]
+  }
+ ]
+}
