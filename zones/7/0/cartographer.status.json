@@ -90,11 +90,46 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "e19fb75578d85f26a9dfa48509ca108928a781f6",
+    "edges.geojson": "ca3fa162ba407508f33e71662ce2b1509d9f50c1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f5edb36adf4c5ddc9669b78066161f2137858cb5",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "26d30bd3616dd3d2b77dee58309ca3569ebcfa92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "e19fb75578d85f26a9dfa48509ca108928a781f6",
+    "edges.geojson": "ca3fa162ba407508f33e71662ce2b1509d9f50c1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f5edb36adf4c5ddc9669b78066161f2137858cb5",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "26d30bd3616dd3d2b77dee58309ca3569ebcfa92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "chasm-pit",
    "applies_to": {
     "box": [
      796,
@@ -103,13 +138,13 @@
      1250
     ]
    },
+   "id": "chasm-pit",
    "text": "The chasm is a pit (W-12). Its bottom at -40 yalm in the data is an invisible surface. The data has it in three pieces with straight ends; I joined them round (900,955) and (1050,1062) into one line as the game map draws it, so nothing in the data stands behind those two joins.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
   },
   {
-   "id": "chasm-ways-wide",
    "applies_to": {
     "box": [
      836,
@@ -118,13 +153,13 @@
      1208
     ]
    },
+   "id": "chasm-ways-wide",
    "text": "The ledge ways along the chasm and its five bridges are only 3 to 4 px wide in the data. They are drawn about 8 px wide, so that floor shows between their two lines; the pit is narrower there.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
   },
   {
-   "id": "chasm-ledge-ends",
    "applies_to": {
     "box": [
      854,
@@ -133,6 +168,7 @@
      1164
     ]
    },
+   "id": "chasm-ledge-ends",
    "text": "Short lines across the ledge ways at (861,871), (1002,1160) and (1020,1159): drops of about 20 yalm between a higher way in the north and a lower one in the south. I did not see whether players use them as a way down.",
    "for": [
     "decorator",
@@ -143,7 +179,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "covered-ways",
    "applies_to": {
     "box": [
      768,
@@ -152,14 +187,13 @@
      1312
     ]
    },
+   "id": "covered-ways",
    "text": "All tunnels between the plains, the chasm and the exits are covered ways (E-08), as the game map shows only mountains there. Mountains must leave the dashed lines clear.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
   },
   {
-   "id": "exit-z074-drop",
-   "meant": true,
    "applies_to": {
     "box": [
      996,
@@ -168,6 +202,8 @@
      990
     ]
    },
+   "id": "exit-z074-drop",
+   "meant": true,
    "text": "The tunnel from exit z074 ends at (1072,982) at a shelf 5 to 7 yalm over the next tunnel: a drop from north to south with no way back, so reach calls the exit cut off. It needs a red arrow pointing down (E-09).",
    "for": [
     "decorator",
@@ -178,7 +214,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "tunnel-wall-919",
    "applies_to": {
     "box": [
      908,
@@ -187,6 +222,7 @@
      1178
     ]
    },
+   "id": "tunnel-wall-919",
    "text": "The dashed line at (919,1167) parts two tunnels that lie side by side, about 0 and -19 yalm high. They join only by the loop in the south.",
    "for": [
     "reviewer"
@@ -196,7 +232,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hill-maze",
    "applies_to": {
     "box": [
      560,
@@ -205,13 +240,13 @@
      1325
     ]
    },
+   "id": "hill-maze",
    "text": "Remark hill-maze: every hill of the two plains is a closed outline with no floor inside, at about 1.7 yalm above the ground round it. No thin arches stand on them. Small closed outlines are standing rocks. Gaps between two hills are mostly at least 5 px between the lines, a little wider than in the data where the data has less, so that they read as open.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-29"
   },
   {
-   "id": "rock-arches",
    "applies_to": {
     "box": [
      560,
@@ -220,13 +255,13 @@
      1325
     ]
    },
+   "id": "rock-arches",
    "text": "At 34 places a natural rock arch spans the way between two hills, and people walk under it. The height and texture pictures show only its top, so there the hills look joined. Each was looked at in 3D. The drawing leaves the way open and does not show the arch. Wide arches: (723,938), (598,947), (1363,1002), (714,1005), (1450,1011), (694,1043), (717,1046), (662,1075), (1453,1078), (1398,1107), (723,1162), (1203,1162), (1235,1258). Arches with a pillar in the way, drawn as a small rock: (684,912), (684,975), (652,976), (1268,977), (1391,1004), (1423,1100), (812,1136), (785,1172), (1424,1172), (780,1200), (1292,1232). Holes through the end of a hill: (722,871), (1305,942), (754,953), (729,1134), (750,1191), (1266,1209), (1337,1266), (1465,1266), (1390,1273), (850,1094).",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
   },
   {
-   "id": "gas-gaps",
    "applies_to": {
     "box": [
      560,
@@ -235,6 +270,7 @@
      1325
     ]
    },
+   "id": "gas-gaps",
    "text": "Remark gas-blocked: at the 16 places the floor now runs on through the gap, open at both ends, with the two hills apart and no wall across. This replaces the earlier note that closed 14 of them. The gas stands there for good, so each needs its mark (decorator) and can become a marker (editor). The way runs, seen from each place: north-west to south-east at (1386,998), (695,888), (699,1050), (808,1129), (808,1159), (776,1194), (1323,1224), (1225,1255); south-west to north-east at (1400,1000), (1429,1160); west to east at (1220,1042), (1234,1219); north to south at (696,983), (1315,974), (754,956), (1303,967). The mark lies across that. Most gaps are 5 to 6 px between the lines. (1400,1000) and (1220,1042) lie near a hill's line: the middle of the way is at about (1399,999) and (1222,1042).",
    "for": [
     "decorator",
@@ -246,7 +282,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "gas-rocks",
    "applies_to": {
     "box": [
      690,
@@ -255,6 +290,7 @@
      1165
     ]
    },
+   "id": "gas-rocks",
    "text": "Two standing rocks beside the gas, wall-713 at (701,989) and wall-714 at (1437,1156), were part of a hill's outline before. They stand free in the data. Both are drawn 1 to 3 px off their place, so that the way past them stays open.",
    "for": [
     "reviewer"
@@ -264,7 +300,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "miasmas-open",
    "applies_to": {
     "box": [
      590,
@@ -273,14 +308,13 @@
      1265
     ]
    },
+   "id": "miasmas-open",
    "text": "Remark miasmas: nothing is drawn at the 22 doors, and floor is open at each, so the doors report does not apply. _07h to _07m stand on ledges of Parradamo Tor.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
   },
   {
-   "id": "nooks",
-   "meant": true,
    "applies_to": {
     "box": [
      1260,
@@ -289,6 +323,8 @@
      981
     ]
    },
+   "id": "nooks",
+   "meant": true,
    "text": "A nook of about 14 square yalm in the bend of the rock wall-570, too narrow at its mouth for reach. Unchanged from the last run.",
    "for": [
     "reviewer"
@@ -298,8 +334,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "nooks-2",
-   "meant": true,
    "applies_to": {
     "box": [
      1400,
@@ -308,6 +342,8 @@
      1022
     ]
    },
+   "id": "nooks-2",
+   "meant": true,
    "text": "The same in the bend of the rock wall-524. Unchanged from the last run.",
    "for": [
     "reviewer"
@@ -317,7 +353,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "boulders-closed",
    "applies_to": {
     "box": [
      836,
@@ -326,6 +361,7 @@
      1130
     ]
    },
+   "id": "boulders-closed",
    "text": "Remark boulders: the chains of boulders at (1470,1124) and (841,1085) are still closed, as tested in the game.",
    "for": [
     "decorator",
@@ -336,8 +372,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "tor-floor",
-   "meant": true,
    "applies_to": {
     "box": [
      1238,
@@ -346,13 +380,14 @@
      1192
     ]
    },
-   "text": "Remarks tor-ledges, tor-lowest-ledge, tor-small-steps: the floor of the Tor is what the heights have under 50 degrees, and in addition the narrow ledges between two steeper faces, which that cut had lost, and every strip where the floor on both sides lies 1 yalm apart or less. Nothing is widened: the thinnest ledges are under 1 px. The bare gaps are its cliffs. lint calls narrow ledges slivers, and reach, which counts openings under 0.8 px as shut, calls ledges islands: both are meant.",
+   "id": "tor-floor",
+   "meant": true,
+   "text": "Remark tor-fine-lines: the floor of the Tor's ledges and top, and the edge of the plain round its foot, are traced anew on quarter px, with a point only where the line turns. The heights come in steps of a third of a yalm; they were first made smooth inside those steps. Floor is what lies under 50 degrees, up to 62 on a narrow ledge between two clearly steeper faces, and strips of 1 yalm or less between two floors. Nothing is widened: the thinnest ledges are about 0.7 px. The bare gaps are its cliffs. lint calls narrow ledges slivers, and reach calls ledges islands: both are meant.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-29"
   },
   {
-   "id": "tor-lowest-ledge",
    "applies_to": {
     "box": [
      1350,
@@ -361,7 +396,8 @@
      1146
     ]
    },
-   "text": "Remark tor-lowest-ledge: the lowest ledge now runs on without a break from (1366,1078) past (1369,1089), and from (1366,1108) round the bay by (1354,1131), (1352,1136) and (1355,1142) on to the south. It is one ledge from (1369,1114) to (1357,1129). It joins the ground at the two tested ways up, (1374,1098) to (1369,1089) and (1371,1103) to (1365,1109): no cliff line across these. In the bay the ledge above hangs over it, so the height picture hides it from about (1354,1131) to (1352,1134); its line there comes from the remark.",
+   "id": "tor-lowest-ledge",
+   "text": "Remark tor-lowest-ledge: the lowest ledge runs from (1366,1078) past (1369,1086) to the ground at (1371,1097), and from the ground at (1367,1107) round the bay by (1354,1131), (1352,1135) and (1353,1141) on to the south. No cliff line across the two ways up from the ground. In the bay the ledge above hangs right over it. Its place there is measured now, at -16 yalm. Both have the same outer edge, so the lowest ledge is drawn along that edge and the upper one is narrower there than it is.",
    "for": [
     "decorator",
     "reviewer"
@@ -371,7 +407,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "tor-cliffs-to-draw",
    "applies_to": {
     "box": [
      1246,
@@ -380,7 +415,8 @@
      1184
     ]
    },
-   "text": "Remark tor-cliff-lines: no cliff line is drawn on the Tor. Yours: thin lines along the edges of the floors of the group parradamo-tor, where a gap parts two floors. The floors have changed, so take the lines anew from them, and put no line where floor runs on or where a ledge touches the ground of the plain. The cracks in the top are such gaps too, about 11 to 13 yalm deep. Where two edges lie under 1 px apart, one line is enough, or the ledge beside it closes up.",
+   "id": "tor-cliffs-to-draw",
+   "text": "Remarks tor-cliff-lines and tor-fine-lines: no cliff line is drawn on the Tor. Yours: thin lines along the edges of the floors of the group parradamo-tor and along the hole of floor-200 round its foot. All these edges are new, so take the lines and the rock tone anew from them, on quarter px, and put no line where floor runs on or where a ledge touches the ground: (1371,1097), (1367,1107), (1257,1139), (1325,1175), (1335,1179). The cracks in the top are such gaps too. Two edges can lie only 0.2 to 0.4 px apart: one line is enough there.",
    "for": [
     "decorator"
    ],
@@ -389,7 +425,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "floors-apart",
    "applies_to": {
     "box": [
      560,
@@ -398,6 +433,7 @@
      1325
     ]
    },
+   "id": "floors-apart",
    "text": "Remark ways-darker: the ground of the plains is floor-100 (west) and floor-200 (east); the ledges and the top of the Tor are the floors of the group parradamo-tor and hold no ground of the plain any more. The ground round the Tor's foot belongs to floor-200. So one colour on floor-100 and floor-200 darkens all ways of both mazes and leaves the hills and the Tor as they are.",
    "for": [
     "decorator"
@@ -407,7 +443,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "tor-way-up",
    "applies_to": {
     "box": [
      1246,
@@ -416,11 +451,69 @@
      1184
     ]
    },
-   "text": "Remark tor-no-route: no route is drawn. The drawn ledges now join from the ground to the top, for whoever makes the overlay: ground (1371,1103), lowest ledge (1365,1109) at -17 yalm, a narrow ramp from (1368,1104) to (1369,1099) up to -10, back along the ledge at -8 by (1364,1109) and (1366,1120) to (1360,1126), up round the bay by (1352,1133) and (1351,1141) to 0, then (1357,1147) at 5 and (1359,1152) at 7, and onto the top near (1357,1155). The ramp shows clearly in 3D. Only the first ledge and its two ways up are tested in the game; the rest comes from the heights.",
+   "id": "tor-way-up",
+   "text": "Remark tor-no-route: no route is drawn. The drawn floor joins from the ground to the top, for whoever makes the overlay: ground (1371,1103), lowest ledge (1365,1109) at -17 yalm, the narrow ramp from (1366,1107) by (1368,1104) to (1369,1100) up to -10, back along the ledge at -8 by (1362,1109) and (1366,1120) to (1360,1127), up round the bay by (1353,1130) and (1351,1140) to 0, then (1356,1144) at 4 and (1359,1150) at 7, and onto the top near (1357,1156). Only the first ledge and its two ways up are named as tested in the remarks; the rest comes from the heights.",
    "for": [
     "decorator",
     "reviewer",
     "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tor-hidden-ledges",
+   "applies_to": {
+    "box": [
+     1262,
+     1038,
+     1338,
+     1172
+    ]
+   },
+   "text": "In three more bays of the Tor a lower ledge runs under a higher one, measured in the 3D data. North bay, (1322,1043) by (1328,1047) to (1335,1040): the lowest ledge at -16 is drawn along the shared edge. West bay, (1271,1104) to (1265,1111): the same. South bay, (1302,1163) to (1291,1161): the ledge at -9 is drawn as far as it shows; it goes on hidden under the one above to about (1286,1169), which the map does not show.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tor-corner-rock",
+   "applies_to": {
+    "box": [
+     1366,
+     1158,
+     1386,
+     1172
+    ]
+   },
+   "text": "Finding F009: the hole of floor-200 follows the rock now and takes in the rock wall-532, so no ground parts them. wall-532 stays a closed thin outline, so that the way past it at the miasma _07c stays as wide as it was.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tor-nw-rock",
+   "applies_to": {
+    "box": [
+     1257,
+     1021,
+     1270,
+     1036
+    ]
+   },
+   "text": "Finding F010: the hole of floor-200 takes in the whole tall rock at the Tor's north-west corner now, from (1259.5,1026) to (1266,1028), joined to the Tor's foot. Take the cliff line, the rock tone and the dark ground anew from this edge; the curl is gone. In the height picture the rock's middle looks like ground only because the rock is cut off there.",
+   "for": [
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -504,6 +597,38 @@
    },
    "outputs": {
     "drawing.svg": "7f88d963e624667c15e29edb4814fc081535d32b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e19fb75578d85f26a9dfa48509ca108928a781f6",
+    "edges.geojson": "ca3fa162ba407508f33e71662ce2b1509d9f50c1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f5edb36adf4c5ddc9669b78066161f2137858cb5",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "26d30bd3616dd3d2b77dee58309ca3569ebcfa92"
+   },
+   "outputs": {
+    "drawing.svg": "7e286f12aa629b920afcb2500884be0129f35be1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e19fb75578d85f26a9dfa48509ca108928a781f6",
+    "edges.geojson": "ca3fa162ba407508f33e71662ce2b1509d9f50c1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f5edb36adf4c5ddc9669b78066161f2137858cb5",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "26d30bd3616dd3d2b77dee58309ca3569ebcfa92"
+   },
+   "outputs": {
+    "drawing.svg": "152249408b7beb043dd86e789084a523c77c7dbc"
    }
   }
  ]
