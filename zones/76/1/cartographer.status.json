@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ae0082611a618682f4ef06d3a5f68bbb71b3963c",
+    "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+    "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+    "trim.json": "dfd6979825754c8be660f7afe65f0c7a564cf5ea",
+    "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "doorway-walls",
-   "text": "The wall at a doorway is 2.5 to 3 yalms thick in the data. Where a corridor meets a chamber or another corridor it is drawn as one line with a gap: two lines 4 to 5 px apart would run together. The corridor floor therefore reaches up to 5 px further than in the data. Between chambers that stand side by side, at x 800, 864, 1184 and 1248 on the row y 1024, both walls are drawn, as the game map shows a block there.",
+   "text": "Every doorway is a short neck: the walls on both sides of it stand 6 px apart, with the two sides of the opening drawn between them. In the data they are 4 to 6 px apart; one gap of 6 px everywhere keeps the two lines from running together. Corridors therefore end up to 1 px short of the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -113,16 +130,6 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
-  },
-  {
-   "id": "door-lines",
-   "text": "svgq doors says 'no line' at ten doors. The wall with the gap stands 2 to 3 px beside the door's own position, on the chamber's side; the opening is there at each.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -139,6 +146,21 @@
    },
    "outputs": {
     "drawing.svg": "1c1dfd71ba60db8377d2b6d4e111dd68a5acc45b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ae0082611a618682f4ef06d3a5f68bbb71b3963c",
+    "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+    "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+    "trim.json": "dfd6979825754c8be660f7afe65f0c7a564cf5ea",
+    "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+   },
+   "outputs": {
+    "drawing.svg": "e1109e36e7c385950751d8e8b0cca830f55ffc65"
    }
   }
  ]
