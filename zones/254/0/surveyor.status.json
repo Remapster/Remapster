@@ -16,6 +16,158 @@
     ],
     "outputs": "35872eff9e091828"
    }
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (field 0.991, under-rocks 0.983; all floor 0.987); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6e06da83d1f63bad23738f537e1be31bb7b5b5f6",
+    "frame.json": "105d0cfebdc4f7ba5ba2cac41624ce26227e9884",
+    "walkable.geojson": "3585a018a327108082adaddbcbfe12688c73fcb9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "state": "pending",
+ "handoff": [
+  {
+   "id": "under-rocks-trim",
+   "text": "The trim under-rocks is there for the cover: it takes away the cliff rocks (kabuse_*) at the edges and shows the ground beneath, which the data counts as floor. Draw from field. Do not draw floor or walls from under-rocks: its lines are mostly seams and scraps, and in the game the rocks stand there. Without this trim the cover is 97.1 % for field and 96.8 % for the whole floor, and fails. In field this ground is left out of the target (exclude) and the rocks stay. On this map the data has no reach test (frame.json: reach off), so 'the data says players reach it' says nothing.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-end",
+   "text": "West of the neck of Skyrend the data has more ground, which the game map does not draw. Rocks stand on it, and it ends at the straight edge of the data. Not proven whether players get there. Compare with the original's drawing before you change it.",
+   "applies_to": {
+    "box": [
+     56,
+     244,
+     92,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-valley",
+   "text": "East of J-9 a way goes down into a small valley, where the game map draws water. The texture shows grass and rock there and the brief lists no water. Not proven whether players get there. Cliff rocks hide parts of its floor.",
+   "applies_to": {
+    "box": [
+     312,
+     256,
+     368,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "p25-no-bridge",
+   "text": "Piece P25 of the brief is no bridge. Two pieces of ground overlap here; the upper one is the slope of the way, and it shows. The lower one is buried under it. Draw one way, no dashed walls.",
+   "applies_to": {
+    "box": [
+     307.5,
+     265,
+     320,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "buried-scraps",
+   "text": "Straight-edged scraps of ground under or behind the cliffs, apart from the main floor in the data: draw no floor for them. Also at boxes [144,272,152,288], [160,280,168,285], [192,323,200,328], [340,168,344,176] and [344,192,360,197].",
+   "applies_to": {
+    "box": [
+     168,
+     296,
+     184,
+     304
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "skyrend-stones",
+   "text": "The round shapes on Skyrend are standing stones, and at (119, 242) a stone platform with stones round it (piece P64). They stay in the picture; the floor hidden there is only what they stand on.",
+   "applies_to": {
+    "box": [
+     114,
+     236,
+     133,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates-gone",
+   "text": "The three gates of the original (rows 17 to 19 of the brief's table) are gone, with the ground of their passages. I removed the three cuts made for them. The exits are to be closed.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim field removes trees, tree clumps on the terraces of G-13 and G-14 and at the west and east ends, nests in the crowns, two rocks in the neck west of Skyrend, and the rock over eight small caves. It removes no shape the game map draws, as far as I see.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6e06da83d1f63bad23738f537e1be31bb7b5b5f6",
+    "frame.json": "105d0cfebdc4f7ba5ba2cac41624ce26227e9884",
+    "walkable.geojson": "3585a018a327108082adaddbcbfe12688c73fcb9"
+   },
+   "outputs": {
+    "trim.json": "e767a094f2804bca6662ad04a65f0e3ba1a9b119"
+   }
   }
  ]
 }
