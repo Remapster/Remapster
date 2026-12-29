@@ -1,0 +1,201 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (mine 0.996, hall-floor 0.990; all floor 0.997); marked not floor, in none of these shares: 124.2 m.u.² of reached floor: mine.ops[3] 38.9 (outer side of the tunnel ceilings and the hut and watch-stand roofs in the east (floor there 23.8 to 26)); mine.ops[4] 14.9 (outer side of the tunnel's ceiling, about 6 yalm over its floor: rock, nobody stands there; also the roof of the watch-stand at 229,288); mine.ops[5] 5.1 (outer side of the tunnel's ceiling, about 6 yalm over the low tunnels (floor 15.5 to 16): rock, nobody stands there); mine.ops[6] 14.5 (outer side of the tunnel's ceiling, about 6 yalm over the low tunnels (floor 15.5 to 16): rock, nobody stands there); mine.ops[7] 34.9 (roofs of the huts and watch-stands); mine.ops[8] 25.2 (tops of the gates, rock doors and timber door frames); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f0c80ec6ac183cf365d3564b7dab86d032ddd562",
+    "frame.json": "0bf68e68ffa8a2792a7424e0253affc38bef3476",
+    "walkable.geojson": "d49f00eb3224f7a3f9bd2a95e00fc336c79f8741"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "mine is the whole map. hall-floor shows only what lies under the bridge and under the upper east terrace; its outer edge on the west is where the higher deck begins, not the edge of the map. Its short stubs at the three gates and its cut edges at the bridge ends and east tunnels are made by the trim, not walls.",
+   "applies_to": {
+    "box": [
+     233,
+     232,
+     265,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bridge",
+   "text": "A bridge (height 12.4) crosses the hall north to south from abutment to abutment. The hall floor (height 0) runs on under it, open on both sides. Only posts stand under it: they are no walls.",
+   "applies_to": {
+    "box": [
+     247.2,
+     236,
+     250.4,
+     260.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-tunnel",
+   "text": "A short tunnel (floor 13.8 to 14.2) joins the two lower east terraces, under the upper terrace (height 20.1). It shows only in hall-floor. The game map does not draw it. It is a covered way: people walk through it.",
+   "applies_to": {
+    "box": [
+     259.4,
+     245.6,
+     264.2,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-east",
+   "text": "Flights of log steps climb from the hall floor by landings at about 5, 7.5 and 14 to the upper terrace at 20.1.",
+   "applies_to": {
+    "box": [
+     252,
+     245,
+     259.3,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-gates",
+   "text": "Three gates in the foot of the west wall of the hall (height 0) lead to maps 93/13 and 93/17: _kl7, _kl8, _kl9 in the brief. The west deck (height 20) lies above the ways behind them. The gates are removed from both trims so that the openings show; see them in hall-floor.",
+   "applies_to": {
+    "box": [
+     233.5,
+     237,
+     235.5,
+     259
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mounds",
+   "text": "The rounded shapes running east from the west wall of the hall are earth mounds with flat tops at about 5.5 yalm over the hall floor, with steep banks. The south one of the two middle mounds has its line only in hall-floor.",
+   "applies_to": {
+    "box": [
+     234.5,
+     233,
+     246,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-pillar",
+   "text": "The white hole at 212.4,284.3 in the south-west cave is the inside of a rock pillar that reaches from floor to ceiling: a pillar, not a pit.",
+   "applies_to": {
+    "box": [
+     211,
+     283,
+     214,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-things",
+   "text": "Removed besides the ceilings: huts, watch-stands, gates, rock doors in the tunnels and timber door frames. The game map draws none of them. Nothing the game map draws is removed from mine.",
+   "applies_to": {
+    "box": [
+     190,
+     210,
+     318,
+     305
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cliff-slivers",
+   "text": "Thin white slivers along the edge of the lower east terraces, in both trims, are the steep cliff face where the cut opened it, not holes: one ledge line there, high side east.",
+   "applies_to": {
+    "box": [
+     255,
+     235.5,
+     259,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f0c80ec6ac183cf365d3564b7dab86d032ddd562",
+    "frame.json": "0bf68e68ffa8a2792a7424e0253affc38bef3476",
+    "walkable.geojson": "d49f00eb3224f7a3f9bd2a95e00fc336c79f8741"
+   },
+   "outputs": {
+    "trim.json": "6d276d66764c8df58e89c3cec64be686ba4f3baf"
+   }
+  }
+ ]
+}

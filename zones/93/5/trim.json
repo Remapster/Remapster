@@ -1,0 +1,227 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the whole mine without its ceilings: caves, tunnels, the hall with its west deck, the bridge and the east terraces",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      233.5,
+      232,
+      250.6,
+      264
+     ],
+     "h": [
+      -0.6,
+      11.7
+     ]
+    },
+    {
+     "box": [
+      259.4,
+      245.8,
+      264.2,
+      250.8
+     ],
+     "h": [
+      13,
+      18.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "cave ceilings over the halls and tunnels"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "koya_a",
+      "koya_b",
+      "yagura1"
+     ],
+     "why": "huts and watch-stands: their roofs hide the cave floor, the game map does not draw them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "kn_gate",
+      "kn_gate_dr",
+      "kn_gate_bar",
+      "kn_dr_rock_h",
+      "kn_wd_gate"
+     ],
+     "why": "gates, doors and door frames: the openings are drawn, not the doors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      270,
+      222,
+      318,
+      274
+     ],
+     "h": [
+      27.4,
+      33
+     ],
+     "why": "outer side of the tunnel ceilings and the hut and watch-stand roofs in the east (floor there 23.8 to 26)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      228.5,
+      271,
+      241,
+      298
+     ],
+     "h": [
+      27.4,
+      33
+     ],
+     "why": "outer side of the tunnel's ceiling, about 6 yalm over its floor: rock, nobody stands there; also the roof of the watch-stand at 229,288"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239,
+      213,
+      251.5,
+      225.5
+     ],
+     "h": [
+      20.4,
+      22.5
+     ],
+     "why": "outer side of the tunnel's ceiling, about 6 yalm over the low tunnels (floor 15.5 to 16): rock, nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250.5,
+      277,
+      268.5,
+      302
+     ],
+     "h": [
+      19.4,
+      22.5
+     ],
+     "why": "outer side of the tunnel's ceiling, about 6 yalm over the low tunnels (floor 15.5 to 16): rock, nobody stands there"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "koya_a",
+      "koya_b",
+      "yagura1"
+     ],
+     "why": "roofs of the huts and watch-stands"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "kn_gate",
+      "kn_dr_rock_h",
+      "kn_wd_gate"
+     ],
+     "why": "tops of the gates, rock doors and timber door frames"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:99",
+      "0:100"
+     ],
+     "why": "the cliff between the hall floor and the east terraces: the cut opened white gaps in its steep face"
+    }
+   ]
+  },
+  {
+   "name": "hall-floor",
+   "why": "what lies under the bridge and under the upper east terrace: the floor of the hall and the short tunnel between the two lower terraces",
+   "target": [
+    {
+     "box": [
+      233.5,
+      232,
+      259,
+      264
+     ],
+     "h": [
+      -0.6,
+      11.7
+     ]
+    },
+    {
+     "box": [
+      250.6,
+      235,
+      264.5,
+      262
+     ],
+     "h": [
+      7,
+      18.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "the bridge, the upper east terrace with its stairs, and the ceilings"
+    },
+    {
+     "op": "cut",
+     "h": 11.7,
+     "box": [
+      246,
+      228,
+      252.5,
+      236.3
+     ],
+     "why": "the bridge's north abutment and the tunnel mouth behind it, as at the south end: they are in the mine trim"
+    },
+    {
+     "op": "cut",
+     "h": 11.7,
+     "box": [
+      264.1,
+      234,
+      270,
+      262
+     ],
+     "why": "stubs of the east tunnels: they are in the mine trim"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "kn_gate",
+      "kn_gate_dr",
+      "kn_gate_bar",
+      "kn_dr_rock_h",
+      "kn_wd_gate"
+     ],
+     "why": "gates, doors and door frames: the openings are drawn, not the doors"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:99",
+      "0:100"
+     ],
+     "why": "the cliff between the hall floor and the east terraces: the cut opened white gaps in its steep face"
+    }
+   ]
+  }
+ ]
+}
