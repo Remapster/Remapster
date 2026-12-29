@@ -25,6 +25,28 @@
     "I-9": "east arm climbs to 129/8 on the floor of the data, the gap at (1144-1164, 1108-1112) is closed; the hall wall runs across the shell, its rim outside is rightly left out; one hard corner at (1160, 1110), see the finding"
    },
    "summary": "The cave is drawn as the game map has it, on the true floor of the data: every way is open, all five passages run on and fade, and no wall is missing or in the way. Leaving decor.svg and labels.json empty is right, as the game map draws only walls and the title. One small blemish is left, a hard corner in the east arm."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:18Z",
+   "reviewed": {
+    "decor.svg": "7584c90fc55a730a345c98cdcf7d6bdef4c0486f",
+    "drawing.svg": "140abce31178148e55dee5e88e540dc25aebe4f2",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bc58b9748d7283a82c4ef3627de9f34f034da5ec"
+   },
+   "coverage": {
+    "H-7": "north chamber and the way east as before, clean; the tone step in c3/c4 is the slope (H-02)",
+    "I-7": "the bend down to the east chamber as before, clean",
+    "I-8": "east chamber and passage _3l3 as before; the way past to 129/8 in d4 still has both walls and fades, now that its west wall is part of wall-t86d56",
+    "G-8": "as before, clean: northwest chamber, _3l1 and the west way; the slab stays behind the wall, which is the 2.9 yalm drop listed there",
+    "G-9": "southwest chamber is plain floor now, even in tone, no trace of the outline; the drop newly listed there is the foot of the rock, which has no ledge on purpose (F002); _3la and _3lb open",
+    "H-8": "as before, clean; _3l2 is open at its true width, the doors tool flags it only because the box of the door is wider than the way",
+    "H-9": "as before, clean: hall and the crooked way to 129/7; the shells stay left out, as on the game map",
+    "I-9": "the north wall of the east arm is one line with a round bend (F001) and runs on into the way past to 129/8"
+   },
+   "summary": "The two changes are right: the north wall of the east arm is one smooth line, and the southwest chamber is plain floor without the rock's outline, as on the other maps of the zone. Every way is open, all five passages run on and fade, and nothing new is wrong."
   }
  ],
  "findings": [
@@ -44,7 +66,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Hard corner where wall-t86d56 and wall-te777c meet",
@@ -67,6 +89,13 @@
       "wall-t86d56",
       "wall-te777c"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t86d56 now runs on to (1175, 1088) as one line, and the bend at (1160, 1110) is rounded like the others; the way past goes on from it without a gap"
     }
    ]
   },
@@ -97,6 +126,13 @@
       "wall-1",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the outline of the rock is gone, and the floor and its tone run on under it with no hole or patch left"
     }
    ],
    "role": "cartographer",
@@ -114,7 +150,7 @@
    "category": "design",
    "title": "Small rocks are outlined here and left out on the other maps",
    "text": "The outlines at (924,1123) go round small standing rocks. The same rocks stand on nearly every map, for example at (986,863) on map 5, (1000,1057) on map 7, (906,1046) on map 10 and (1018,1022) on map 18, and only maps 2, 4 and 15 outline a few of them. Level of detail is to be the same on all maps (Z-01), and small free-standing things are left out (style guide, Walls). Right: take these outlines out and leave plain floor.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
