@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -504,7 +504,79 @@
     "decorator:tor-fine-lines",
     "reviewer:tor-fine-lines"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-29",
+     "reviewed": {
+      "decor.svg": "f5154ddbe16946d086da605c72e5a17028c51cc0",
+      "drawing.svg": "7e286f12aa629b920afcb2500884be0129f35be1",
+      "labels.json": "6fdc2247a05b90c9227583f1822887541675fb7b",
+      "map.svg": "1806b2813f1338f422c0b87d3a893faa943cf2d1"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "J-8/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The tall rock at the Tor's north-west corner is drawn as ground, with a stray curl"
+      },
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "F-8/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A loose stub of wall where the hill meets the plain's edge at (765,971)"
+      }
+     ],
+     "remarks": {
+      "cartographer:boulders": "22f907ec67c6",
+      "cartographer:gas-blocked": "17db5be073f7",
+      "cartographer:hill-maze": "24766bf0de7e",
+      "cartographer:miasmas": "e0ed68245f61",
+      "cartographer:tor-cliff-lines": "d533962f2c5b",
+      "cartographer:tor-fine-lines": "d1702f15c815",
+      "cartographer:tor-ledges": "9207769d6a08",
+      "cartographer:tor-lowest-ledge": "87b5c2da7080",
+      "cartographer:tor-no-route": "4019a3f56178",
+      "cartographer:tor-small-steps": "aa8e12712577",
+      "cartographer:ways-darker": "80df6670dd2a",
+      "decorator:gas-blocked": "1d4202266f94",
+      "decorator:miasmas": "e0ed68245f61",
+      "decorator:tor-cliff-lines": "d6a56c852170",
+      "decorator:tor-cliff-tone": "78dd7f14c6b2",
+      "decorator:tor-fine-lines": "27cd189fed32",
+      "decorator:tor-ledges-apart": "2803c1f6d226",
+      "decorator:tor-lowest-ledge": "d30681563265",
+      "decorator:tor-no-arrows": "5f46ad661d5d",
+      "decorator:tor-no-route": "f9f40a5f0bc2",
+      "decorator:ways-darker": "fe7bb3898280",
+      "reviewer:boulders": "a8592e7e31da",
+      "reviewer:gas-blocked": "f353043024ac",
+      "reviewer:hill-maze": "addd26023535",
+      "reviewer:miasmas": "ada4ca29c0b0",
+      "reviewer:tor-cliff-lines": "1082ed6ec815",
+      "reviewer:tor-cliff-tone": "cc008d45960f",
+      "reviewer:tor-fine-lines": "2c392720bf02",
+      "reviewer:tor-ledges": "ed5dcac561dc",
+      "reviewer:tor-ledges-apart": "7a2f19436af4",
+      "reviewer:tor-lowest-ledge": "9cff65644906",
+      "reviewer:tor-no-arrows": "e7b3e35070af",
+      "reviewer:tor-no-route": "4019a3f56178",
+      "reviewer:ways-darker": "ef260ef92447"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -578,6 +650,11 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "loop 4 started: regeneration ticket #98; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 4 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
