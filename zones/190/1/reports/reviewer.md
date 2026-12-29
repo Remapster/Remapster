@@ -1,12 +1,12 @@
 # Review r0 of map 190/1
 
-The map is ready but for two low blemishes: smudges of tone on the south-east court (compose) and a pale strip at the opening of each northern court (cartographer).
+The way down to 190/2 is drawn now, and the pale strips at the northern courts are gone: F002, F003 and F004 are fixed. One low blemish is left: smudges of tone on the south-east court (F001, compose). There are no new findings.
 
 I am unsure of these; none is a finding:
 
-- **Passage to 190/2** (959,1240): the paved platform gives no sign that a way leads down there. The data shows a closed slab, the game map prints nothing, and E-04 says no label. A player cannot tell from this map.
-- **Court walls**: they are stone, and the game map draws them straight. Here they are uneven, because grass lies beside them (W-01). That follows the rule; an editor may see it otherwise.
-- **Doorways of the two chambers**: the data has both about 6 px wide. The west one is drawn 6 px, the one of the tomb chamber 8 px, the size the brief gives for door _5a0.
+- **Stairwell to 190/2** (959,1240): in this map's data the platform is a closed slab, and the game map prints nothing there. The opening is drawn on purpose, from the stair of 190/2. I checked in 3D that this stair climbs north to the slab. I had no drawing of 190/2, so I did not compare the two maps' openings.
+- **No label at that stairwell**: E-04 allows none, so a player sees stairs but not where they lead.
+- **Court walls**: they are stone, and the game map draws them straight. Here they are uneven, because grass lies beside them (W-01). An editor may see it otherwise.
 - **Cause of the smudges**: that they come from the tunnel's shading is a guess from their place.
 
-The checks: `lint` lists 22 loose ends. All are free ends of the courts' inner walls, and they match the height map. `drops` lists many places with no line. I did not go through them one by one; in the cells they are pillars, buttresses and rough cave edges. The arrow to Jugner Forest rightly points east.
+The checks: `reach`, `doors`, `labels`, `leaders` and `decor-check` are clean. `lint` lists 24 loose ends: the free ends of the courts' inner walls, and the two open ends of the new stairwell line. `drops` lists 257 places with no line beside walked floor. I did not go through them one by one.
