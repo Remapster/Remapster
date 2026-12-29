@@ -118,7 +118,7 @@ fn sides(a: Area) -> [f32; 4] {
 fn each_thing_has_its_own_entries_and_the_switches_are_always_there() {
     let mut p = player();
     let always: Vec<_> =
-        Layer::ALL.into_iter().map(layer).chain(TURNS).chain([Action::ToggleLock, Action::Settings]).collect();
+        Layer::on_map(false).map(layer).chain(TURNS).chain([Action::ToggleLock, Action::Settings]).collect();
     let (own, rest) = p.click(EMPTY);
     assert_eq!(rest, always);
     let [Action::AddPin(_), Action::CentreOn(at), Action::Copy(cell)] = own[..] else { panic!("{own:?}") };

@@ -912,7 +912,7 @@ fn nothing_opens_while_everything_hides() {
 #[test]
 fn what_can_be_clicked_in_each_state() {
     let mut p = Player::new(SCREEN, 0.0, 0.0);
-    let switches = Layer::ALL.map(|l| Action::ToggleLayer(ViewKind::Full, l));
+    let switches: Vec<_> = Layer::on_map(false).map(|l| Action::ToggleLayer(ViewKind::Full, l)).collect();
     let always = [Action::TogglePin, Action::CloseFull, Action::Settings, Action::List(Choose::Region)];
     // The last is the button for a widescan, which this game does not allow.
     let always = [&always[..], &switches, &[Action::Nothing]].concat();
@@ -948,6 +948,45 @@ fn what_can_be_clicked_in_each_state() {
     check(&p, &[&here[..], &[Action::Back]].concat());
     p.drag(Hold::Map, p.middle(), [50.0, 0.0]);
     check(&p, &[&here[..], &[Action::Back, Action::Centre]].concat());
+}
+
+/// Only where the pack has one is there a switch for the hand-drawn way, on both maps, and each has its own.
+#[test]
+fn a_hand_drawn_way_has_a_switch_only_on_its_map() {
+    let mut p = Player::new(SCREEN, 0.0, 0.0);
+    let Done::Index(mut index) = index() else { panic!() };
+    let zone = std::sync::Arc::make_mut(&mut index).zones.get_mut(&9).unwrap();
+    zone.maps.get_mut(&0).unwrap().route = true;
+    p.g.core.done(Done::Index(index));
+    p.settle();
+    let switch = Action::ToggleLayer(ViewKind::Full, Layer::Route);
+    let has = |p: &Player| p.hits.buttons.iter().any(|b| b.does == switch);
+    let in_menu = |p: &mut Player| {
+        let [x, y] = p.middle();
+        p.after(Action::OpenMenu([x + 40.0, y + 90.0]));
+        let has = p.hits.choices.iter().any(|b| b.does == switch);
+        p.after(Action::CloseMenu);
+        has
+    };
+    assert!(has(&p) && in_menu(&mut p));
+    let asks = |p: &mut Player| {
+        p.g.core.device_lost();
+        p.g.frame(&p.now);
+        p.g.frame(&p.now);
+        let routes: Vec<_> = p.g.wanted.tiles.iter().map(|t| t.route).collect();
+        p.settle();
+        assert!(!routes.is_empty() && routes.iter().all(|r| *r == routes[0]), "{routes:?}");
+        routes[0]
+    };
+    assert!(!asks(&mut p), "off at the start");
+    p.after(switch);
+    assert!(asks(&mut p));
+    p.after(Action::Go(UPSTAIRS));
+    assert!(!has(&p) && !in_menu(&mut p) && !asks(&mut p), "it is on, but this map has none");
+    p.after(Action::Back);
+    assert!(has(&p) && asks(&mut p));
+    p.after(Action::CloseFull);
+    assert!(!asks(&mut p), "the minimap has a switch of its own");
 }
 
 #[test]

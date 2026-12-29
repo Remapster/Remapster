@@ -63,6 +63,7 @@ pub enum Icon {
     Players,
     Party,
     Pins,
+    Route,
     /// Who is there.
     Npc,
     Monster,
@@ -110,6 +111,7 @@ pub enum Icon {
     RowPlayers,
     RowParty,
     RowPins,
+    RowRoute,
     RowRotate,
     /// In a menu: which way is up on the minimap.
     RowNorth,
@@ -209,7 +211,7 @@ impl Icon {
     }
 
     /// The file, the size and who needs it.
-    const ALL: [(Self, &str, Size, &[Widget]); 121] = [
+    const ALL: [(Self, &str, Size, &[Widget]); 123] = [
         (Self::ZoomIn, "zoom-in", |s| s.sizes.buttons, M),
         (Self::ZoomOut, "zoom-out", |s| s.sizes.buttons, M),
         (Self::Lock, "lock", |s| s.sizes.buttons, M),
@@ -242,6 +244,7 @@ impl Icon {
         (Self::Players, "layer-players", |s| s.window.icons, F),
         (Self::Party, "layer-party", |s| s.window.icons, F),
         (Self::Pins, "layer-pins", |s| s.window.icons, F),
+        (Self::Route, "layer-route", |s| s.window.icons, F),
         (Self::Npc, "dot-npc", |s| s.sizes.dots, MAPS),
         (Self::Monster, "dot-monster", |s| s.sizes.dots, MAPS),
         (Self::Player, "dot-player", |s| s.sizes.dots, MAPS),
@@ -275,6 +278,7 @@ impl Icon {
         (Self::RowPlayers, "layer-players", |s| s.menu.icons, MAPS),
         (Self::RowParty, "layer-party", |s| s.menu.icons, MAPS),
         (Self::RowPins, "layer-pins", |s| s.menu.icons, MAPS),
+        (Self::RowRoute, "layer-route", |s| s.menu.icons, MAPS),
         (Self::RowRotate, "rotate", |s| s.menu.icons, F),
         (Self::RowNorth, "turn-north", |s| s.menu.icons, MAPS),
         (Self::RowTurnYou, "turn-you", |s| s.menu.icons, MAPS),
@@ -407,6 +411,7 @@ impl Icon {
             Layer::Players => [Self::Players, Self::RowPlayers],
             Layer::Party => [Self::Party, Self::RowParty],
             Layer::Pins => [Self::Pins, Self::RowPins],
+            Layer::Route => [Self::Route, Self::RowRoute],
         }
     }
 }
@@ -418,7 +423,7 @@ pub fn weather_name(weather: Weather) -> Word {
 /// Whether a widget says this in a note, and in a menu or a window.
 fn says(widget: Widget, word: Word) -> [bool; 2] {
     let is = |from: Word, to: Word| (from as usize..=to as usize).contains(&(word as usize));
-    let layer = is(Word::Travel, Word::Pins);
+    let layer = is(Word::Travel, Word::Route);
     let turning = is(Word::RotateNorth, Word::RotateCamera);
     // Of the clock's day and the weather, which only the minimap has.
     let sky = is(Word::Clear, Word::Gloom) || is(Word::Firesday, Word::Darksday);

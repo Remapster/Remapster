@@ -185,10 +185,11 @@ impl Core {
             // The same button closes it.
             Action::OpenLayers => {
                 let (layers, turns) = (self.behaviour.layers.minimap, self.behaviour.turns);
+                let route = self.home().is_some_and(|id| self.index.has_route(id));
                 let button = self.layout.as_ref().and_then(|l| l.items.iter().find(|i| i.part == Part::Layers));
                 self.menu = button
                     .filter(|_| menu.is_none() && self.behaviour.minimap)
-                    .map(|b| Menu::of_minimap(layers, turns, b.area().rect()));
+                    .map(|b| Menu::of_minimap(layers, route, turns, b.area().rect()));
                 self.opened += 1;
             }
             // Nothing opens for later while everything hides.

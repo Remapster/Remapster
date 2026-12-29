@@ -430,7 +430,7 @@ fn every_tile_that_arrives_is_counted_also_one_that_is_dropped() {
     g.settle(&now);
     let before = g.wanted.received;
     assert!(before > 0 && g.core.wanted().is_none());
-    let key = TileKey { map: MapId { zone: 77, map: 0 }, level: 0, x: 0, y: 0, look: 0 };
+    let key = TileKey { map: MapId { zone: 77, map: 0 }, level: 0, x: 0, y: 0, look: 0, route: false };
     g.core.done(Done::Tile { key, pixels: Pixels::default() });
     assert_eq!(g.core.wanted().unwrap().received, before + 1);
     assert!(g.core.wanted().is_none());

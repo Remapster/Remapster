@@ -127,8 +127,8 @@ class Package(unittest.TestCase):
         }
         self.known = {of_repository(path): leaks.git_hash(b) for path, b in self.data.items()} | {'README.md': '0'}
         self.maps = {'1-2.svg.zst': packed(SVG), '1-2.json.zst': packed(b'{"a":1}'), 'index.json.zst': packed(b'{}'), 'SHA256SUMS': b'0  x\n'}
-        self.sheets = {'paper-default.jpg': b'\xff\xd8\xffpaper'}
-        self.maps['paper-default.jpg.zst'] = packed(self.sheets['paper-default.jpg'])
+        self.sheets = {'paper-default.jpg': b'\xff\xd8\xffpaper', 'route-1-2.png': b'\x89PNG\r\n\x1a\nway'}
+        self.maps |= {f'{name}.zst': packed(b) for name, b in self.sheets.items()}
         self.legal = {'LICENCES.txt': b'MIT\r\n', 'rust-standard-library.html': b'<p>MIT</p>'} | {name: b'ours\r\n' for name in package.OURS}
         self.install = {f'install/{name}.txt': b'Version VERSION\n' for name in ('windower', 'ashita')}
 
@@ -191,6 +191,8 @@ class Package(unittest.TestCase):
         self.refused('is a picture', self.files() | {base + 'maps/1-2.svg.zst': packed(b'\x89PNG\r\n\x1a\n')})
         for name, picture in [('default', b'\xff\xd8\xffmap'), ('other', self.sheets['paper-default.jpg'])]:
             self.refused('is not the paper', self.files() | {base + f'maps/paper-{name}.jpg.zst': packed(picture)})
+        for name, picture in [('1-2', b'\x89PNG\r\n\x1a\nmap'), ('1-3', self.sheets['route-1-2.png'])]:
+            self.refused('is not the route', self.files() | {base + f'maps/route-{name}.png.zst': packed(picture)})
         self.refused('is not themes/GUIDE.md of the commit', self.files() | {base + 'data/themes/GUIDE.md': b'other'})
         for name in ['data/themes/paper/paper/icons/gear.svg', 'remapster2.lua', 'maps/1-2.svg.zst', *(f'licences/{n}' for n in package.OURS)]:
             files = self.files()

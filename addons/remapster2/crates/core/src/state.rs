@@ -218,6 +218,8 @@ pub enum Layer {
     Party,
     /// What the players put there themselves.
     Pins,
+    /// A hand-drawn way that is hard to find, on the few maps that have one: `pack::Map::route`.
+    Route,
 }
 
 /// The layers that one view shows.
@@ -367,12 +369,17 @@ impl Name {
 }
 
 impl Layer {
-    pub const ALL: [Layer; 7] =
-        [Self::Travel, Self::Shops, Self::Npcs, Self::Monsters, Self::Players, Self::Party, Self::Pins];
+    pub const ALL: [Layer; 8] =
+        [Self::Travel, Self::Shops, Self::Npcs, Self::Monsters, Self::Players, Self::Party, Self::Pins, Self::Route];
 
     /// As in files and in commands.
     pub fn name(self) -> &'static str {
-        ["travel", "shops", "npcs", "monsters", "players", "party", "pins"][self as usize]
+        ["travel", "shops", "npcs", "monsters", "players", "party", "pins", "route"][self as usize]
+    }
+
+    /// Those that a map has. `route`: whether it has a hand-drawn way.
+    pub fn on_map(route: bool) -> impl Iterator<Item = Layer> {
+        Self::ALL.into_iter().filter(move |layer| *layer != Self::Route || route)
     }
 
     pub fn from_name(name: &str) -> Option<Layer> {
