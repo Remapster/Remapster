@@ -1,6 +1,6 @@
 alternate 97/0 of 119/0, layout 1
 drawing.svg   from 88c0ea3f713cc734b6d10ae23096514247684e98 gives c02078656dd3a49692fd8b33f023fbadfbe4c537
-decor.svg     from 75cdf488d003870b8f92349e140416e6bb1f24b2 gives 900fd74be9fda4e1610f9a40ee5446a5296d2f1c
+decor.svg     from 75cdf488d003870b8f92349e140416e6bb1f24b2 gives 880edd790aaf8a6539a1ac340aa1dc80dd32b9d5
 labels.json   from 87eba91a3ce0191f90ca0493e21d96fb07f93ecc
 --- 119/0/drawing.svg
 +++ 97/0/drawing.svg
@@ -788,5 +788,64 @@ labels.json   from 87eba91a3ce0191f90ca0493e21d96fb07f93ecc
 +L799,1233
 +L799,1239
 +"/>
++</g>
+ </svg>
+--- 119/0/decor.svg
++++ 97/0/decor.svg
+@@ -575,13 +575,16 @@ <path id="spine.joints" data-layer="landmarks" class="rm-s-detail" d="
+ "/>
+ </g>
+ <g id="outpost" data-name="Outpost">
+-<path id="outpost.house" data-layer="landmarks" class="rm-f-paper rm-s-building" data-name="Outpost" d="
+-M666,675
+-L675,683
+-L667,691
+-L658,682
++<path id="outpost.tower" data-layer="landmarks" class="rm-f-paper" data-name="Yagudo tower" d="
++M658,674
++L662,672
++L672,679
++L672,682
++L662,688
++L658,686
+ Z
+ "/>
++<circle id="outpost.tower.top" data-layer="landmarks" class="rm-s-detail" cx="664" cy="680" r="3"/>
+ </g>
+ <g id="road-banks" data-name="Road banks">
+ </g>
+@@ -593,4 +596,34 @@ <g id="zitah" data-name="The Sanctuary of Zi'Tah">
+ </g>
+ <g id="castle-oztroja" data-name="Castle Oztroja">
+ </g>
++<g id="yagudo-posts" data-name="Yagudo platforms and watchtowers">
++<circle id="yagudo.hut.1" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="640" cy="640" r="5"/>
++<circle id="yagudo.hut.2" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="606" cy="670" r="5"/>
++<circle id="yagudo.hut.3" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="638" cy="704" r="5"/>
++<circle id="yagudo.hut.4" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="673" cy="702" r="5"/>
++<circle id="yagudo.hut.5" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="630" cy="1202" r="5"/>
++<circle id="yagudo.hut.6" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="814" cy="1028" r="5"/>
++<circle id="yagudo.hut.7" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="918" cy="1294" r="5"/>
++<circle id="yagudo.hut.8" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1024" cy="960" r="5"/>
++<circle id="yagudo.hut.9" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1045" cy="901" r="5"/>
++<circle id="yagudo.hut.10" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1136" cy="1224" r="5"/>
++<circle id="yagudo.hut.11" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1150" cy="1090" r="5"/>
++<circle id="yagudo.hut.12" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1315" cy="930" r="5"/>
++<circle id="yagudo.hut.13" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1398" cy="945" r="5"/>
++<circle id="yagudo.hut.14" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1434" cy="1074" r="5"/>
++<circle id="yagudo.hut.15" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1464" cy="1006" r="5"/>
++<circle id="yagudo.tower.1" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="709" cy="1308" r="3"/>
++<circle id="yagudo.tower.2" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="757" cy="1125" r="3"/>
++<circle id="yagudo.tower.3" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="870" cy="1065" r="3"/>
++<circle id="yagudo.tower.4" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="923" cy="901" r="3"/>
++<circle id="yagudo.tower.5" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1038" cy="1207" r="3"/>
++<circle id="yagudo.tower.6" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1043" cy="1396" r="3"/>
++<circle id="yagudo.tower.7" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1088" cy="1088" r="3"/>
++<circle id="yagudo.tower.8" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1173" cy="1361" r="3"/>
++<circle id="yagudo.tower.9" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1206" cy="973" r="3"/>
++<circle id="yagudo.tower.10" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1396" cy="1048" r="3"/>
++<circle id="yagudo.tower.11" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1534" cy="511" r="3"/>
++<circle id="yagudo.tower.12" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1469" cy="1036" r="3"/>
++<circle id="yagudo.tower.13" data-layer="landmarks" class="rm-f-paper rm-s-detail" cx="1468" cy="1076" r="3"/>
 +</g>
  </svg>

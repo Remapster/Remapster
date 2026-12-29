@@ -11,13 +11,13 @@
       "label": {
         "align": "center",
         "offset": [
-          -98,
-          -4.4
+          87,
+          -10
         ],
         "text": "Galesmouth",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1014, 1072); the game map spaces its letters over the canyon; moved 98 px west so that it crosses no ledge",
+      "note": "gamemap: printed at (1014, 1072); the game map spaces its letters over the canyon; 87 px east of the middle, still within the printed name, clear of the ledges and the new cliff ramps",
       "type": "region"
     },
     {
@@ -43,32 +43,182 @@
     {
       "anchor": {
         "map": [
-          667,
-          683
+          366,
+          1392
         ]
       },
-      "id": "place.outpost",
+      "arrow": {
+        "angle": 135,
+        "gap": 0,
+        "length": 76
+      },
+      "id": "exit.zone_line:z2p2",
+      "label": {
+        "align": "center",
+        "offset": [
+          -70,
+          144
+        ],
+        "text": "Fort Karugo-\nNarugo [S]",
+        "valign": "middle",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 96
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2p2>z2o5); the arrow starts where the drawn way ends; broken at its hyphen to fit one grid row",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1296,
+          1548
+        ]
+      },
+      "arrow": {
+        "angle": 90,
+        "gap": 0,
+        "length": 44
+      },
+      "id": "exit.zone_line:z2p0",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          116
+        ],
+        "text": "Fort Karugo-\nNarugo [S]",
+        "valign": "middle",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 96
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2p0>z2o3); the arrow starts where the covered way ends; broken at its hyphen to fit one grid row",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          328,
+          1006
+        ]
+      },
+      "arrow": {
+        "angle": 180,
+        "gap": 0,
+        "length": 76
+      },
+      "id": "exit.zone_line:z2p4",
       "label": {
         "align": "right",
         "offset": [
-          -219,
-          -81
+          4,
+          -110
         ],
-        "text": "Outpost",
-        "valign": "middle"
+        "text": "Fort Karugo-\nNarugo [S]",
+        "valign": "middle",
+        "wrap": 400
       },
-      "leader": {
-        "points": [
-          [
-            -81,
-            -81
-          ]
+      "link": {
+        "zone": 96
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2p4>z2o7, z2p6>z2o9); one name for the ways at C-7 and C-8, between their arrows; this arrow is that of C-8",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          512,
+          436
+        ]
+      },
+      "arrow": {
+        "angle": 270,
+        "gap": 0,
+        "length": 76
+      },
+      "id": "exit.zone_line:z2p8",
+      "label": {
+        "align": "right",
+        "offset": [
+          -105,
+          -52
         ],
-        "shape": "straight",
-        "start": "dot"
+        "text": "Sauromugue\nChampaign [S]",
+        "valign": "middle",
+        "wrap": 400
       },
-      "note": "gamemap: printed at (378, 625), with this leader; 23 px north, so that the leader passes the ledge",
-      "type": "building"
+      "link": {
+        "zone": 98
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2p8>z2q1); gamemap: printed at (290, 446), left of its arrow; the arrow starts where the drawn road ends",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1546,
+          1056
+        ]
+      },
+      "arrow": {
+        "angle": 0,
+        "gap": 0,
+        "length": 60
+      },
+      "id": "exit.zone_line:z2pa",
+      "label": {
+        "align": "left",
+        "offset": [
+          80,
+          0
+        ],
+        "text": "Castle Oztroja [S]",
+        "valign": "middle",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 99
+      },
+      "note": "exits.json: the exit label compose generates (rid:z2pa>z2r1); on one line, in one grid row; the arrow starts where the covered way ends",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          332,
+          819
+        ]
+      },
+      "arrow": {
+        "angle": 180,
+        "gap": 0,
+        "length": 76
+      },
+      "id": "exit.zone_line:z2p6",
+      "label": {
+        "align": "right",
+        "offset": [
+          0,
+          -30
+        ],
+        "text": "",
+        "valign": "middle",
+        "wrap": 400
+      },
+      "link": {
+        "zone": 96
+      },
+      "note": "exits.json: the arrow of the way at C-7 (z2p6); its name is that of exit.zone_line:z2p4",
+      "style": "label.exit",
+      "type": "exit"
     }
   ],
   "units": "px"

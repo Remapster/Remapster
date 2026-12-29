@@ -1,0 +1,115 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c02078656dd3a49692fd8b33f023fbadfbe4c537",
+    "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+    "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+    "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "outpost-name",
+   "text": "The label Outpost and its leader are taken out: the guard house of the original is gone here, a Yagudo tower nobody can enter stands in its place, and the game map of this zone does not print the name.",
+   "applies_to": {
+    "box": [
+     655,
+     668,
+     676,
+     692
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "yagudo-posts",
+   "text": "The small brown rings are the low Yagudo platforms (15, larger rings) and the round watchtowers (13, smaller rings) that are new here. The game map does not draw them; places and rough sizes are from the texture. The watchtower at F-9 is drawn 3 px north of its true place, to keep it off the ledge.",
+   "applies_to": {
+    "sub_area": "yagudo-posts"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-changes",
+   "text": "Left as they were: the small patches of new ground in the table beside the road and on the open land (too small to show), the camp of posts at J-4, the gate house of Castle Oztroja beyond its wall line, and the round towers over the cliff ramps, which would hide the ramps. The ramps are smooth earth in the texture, so they have no stair lines.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-exits",
+   "text": "The ways at C-7 and C-8 share one name (E-05), but a label holds only one arrow. The entry exit.zone_line:z2p6 has an empty text and carries the arrow of C-7. It is meant.",
+   "applies_to": {
+    "box": [
+     230,
+     800,
+     410,
+     1020
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "fort-name-break",
+   "text": "Fort Karugo-Narugo [S] is broken at its hyphen on all three labels: broken only at spaces it takes three lines and a grid line runs through it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c02078656dd3a49692fd8b33f023fbadfbe4c537",
+    "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+    "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+    "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+   },
+   "outputs": {
+    "decor.svg": "880edd790aaf8a6539a1ac340aa1dc80dd32b9d5",
+    "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc"
+   }
+  }
+ ]
+}
