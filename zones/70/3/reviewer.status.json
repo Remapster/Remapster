@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,30 @@
    "at": "2026-12-28",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "a34a757377cc6cea6ef93880935064bdeb5dfcdd",
+      "drawing.svg": "43ea2674ef22a94a5e9658b3eb20b88b747318d4",
+      "labels.json": "71ffc5a8988cbf0fd677d7583c6ca9d08f785cf9",
+      "map.svg": "c31ed24f3cda8fc15c27f170f0d37ac429f7fb49"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-8/a3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The exit to Bastok Mines is not in the data"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -83,7 +106,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "650e8e8979ae11a0782f0451907b586d0574baca",
+      "walkable.geojson": "db8a29b096298c2a478c0b91e053150bce74c956"
+     },
+     "cartographer": {
+      "edges.geojson": "20af4a1f3f8d8681b2a210bf96d89eec92c0c7d3",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "650e8e8979ae11a0782f0451907b586d0574baca",
+      "trim.json": "48e16665bd88dd926f8382d2f1c4d90100499bba",
+      "walkable.geojson": "db8a29b096298c2a478c0b91e053150bce74c956"
+     },
+     "decorator": {
+      "drawing.svg": "43ea2674ef22a94a5e9658b3eb20b88b747318d4",
+      "edges.geojson": "20af4a1f3f8d8681b2a210bf96d89eec92c0c7d3",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "650e8e8979ae11a0782f0451907b586d0574baca",
+      "trim.json": "48e16665bd88dd926f8382d2f1c4d90100499bba",
+      "walkable.geojson": "db8a29b096298c2a478c0b91e053150bce74c956"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -106,6 +157,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-28",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
