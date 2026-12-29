@@ -62,6 +62,36 @@
     "H-10": "Unchanged: the southern dead end is closed all round."
    },
    "summary": "The three side caves are now green ponds, open to the cavern as on the game map, and the rest of the cave is as it was: complete, with open passages and joined walls. Only a blemish is left: the shores of the ponds have hard corners."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:33Z",
+   "reviewed": {
+    "decor.svg": "759e682000731576726173557c14947646e882cf",
+    "drawing.svg": "1ad564da1f629b72a7b1a9b49d525d2c5cc76f39",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f0db592b113d851f7f48f857542c5f737a302b84"
+   },
+   "coverage": {
+    "H-6": "Unchanged: the passage to 86/9 is open and fades out.",
+    "G-7": "The shore of the small pond is a soft bend now; its rock wall keeps full strength, as F004 asks.",
+    "H-7": "Unchanged: tunnel walls and stair lines are fine.",
+    "I-6": "Unchanged: the passage to 86/11 is open and fades out.",
+    "J-6": "Only the pale top of the wall of the pond in J-7; nothing is missing.",
+    "I-7": "Unchanged: walls and stair lines are fine.",
+    "J-7": "The shore is a soft bend and wall-1 is pale round the flooded cave; the walls beside walked floor keep full strength and meet it without a gap.",
+    "G-8": "Unchanged: the west wall runs clean.",
+    "H-8": "Unchanged: walls join, and the free ends of the boulder ledges are meant.",
+    "G-9": "Unchanged: the passage to 86/14 is open and fades out.",
+    "H-9": "The shore is a soft bend and wall-2 is pale round the flooded cave; the walls beside walked floor keep full strength up to the mouth.",
+    "I-8": "Unchanged: hall walls and stair lines are fine.",
+    "J-8": "Unchanged: the dead end is closed and the east tunnel runs on.",
+    "I-9": "Nothing drawn and nothing missing; the pond of H-9 ends just west of it.",
+    "K-8": "Unchanged: the passage to 86/11 is open and fades out.",
+    "H-10": "Unchanged: the southern dead end is closed all round."
+   },
+   "summary": "The map is complete and nothing is left to change. The ponds have soft shores, the walls round the two flooded caves step back, and all four passages are open."
   }
  ],
  "findings": [
@@ -187,7 +217,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The shores of the three ponds have hard corners",
@@ -209,6 +239,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three shores are soft bends between the same ends on the walls, and the ponds and their edges follow them with no gap or overlap. It is no duplicate of F001: that one was about pit marks and walls across the mouths, which stay fixed; this one was only about the shape of the shore."
     }
    ]
   },
@@ -239,6 +276,13 @@
       "wall-1",
       "wall-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 and wall-2 are pale round the two flooded caves; the walls beside walked floor keep full strength up to the mouths, and so does wall-3 round the small pond."
     }
    ],
    "role": "cartographer",
@@ -257,7 +301,7 @@
    "category": "design",
    "title": "The two flooded caves have full wall lines, not pale ones",
    "text": "People cannot walk into the flooded cave behind the pool, so its lines step back to half opacity (F-03). 86/14 does this with data-unreached=\"1\" on the cave's wall; 86/10 and 86/11 have a pale edge there too. Here the lines round pond-northeast (wall-1) and pond-south (wall-2, at about (1056,1125)) have their full strength. Right: mark the parts round the two caves as unreached. The small nook of pond-northwest keeps its full wall. Also in: H-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
