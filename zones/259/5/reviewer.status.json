@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "f1a6735caf7f8b7be59efed90fb68d05f2859106",
+      "drawing.svg": "a778f104b5d7854f1e8e164f6b140c448d0903ac",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5ac675de6a3b1f524108d74bd75de6910f92939f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "I-9/a4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The south room is in no map's data"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9b3c94e3b7d84826b043350fce83e1d9f9f2bb66",
+      "frame.json": "2d361eaa0c7eb52a308bc8177c9cdc873c351870",
+      "walkable.geojson": "4c8e0f984695225e1b85f8add143a36ec253db5f"
+     },
+     "cartographer": {
+      "edges.geojson": "dc535cc4556faeeaf9f724dabf9e164f67d713ef",
+      "features.geojson": "9b3c94e3b7d84826b043350fce83e1d9f9f2bb66",
+      "frame.json": "2d361eaa0c7eb52a308bc8177c9cdc873c351870",
+      "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600",
+      "walkable.geojson": "4c8e0f984695225e1b85f8add143a36ec253db5f"
+     },
+     "decorator": {
+      "drawing.svg": "a778f104b5d7854f1e8e164f6b140c448d0903ac",
+      "edges.geojson": "dc535cc4556faeeaf9f724dabf9e164f67d713ef",
+      "features.geojson": "9b3c94e3b7d84826b043350fce83e1d9f9f2bb66",
+      "frame.json": "2d361eaa0c7eb52a308bc8177c9cdc873c351870",
+      "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600",
+      "walkable.geojson": "4c8e0f984695225e1b85f8add143a36ec253db5f"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "format": "remapster-findings/2",
+ "map": "259/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:22Z",
+   "reviewed": {
+    "decor.svg": "f1a6735caf7f8b7be59efed90fb68d05f2859106",
+    "drawing.svg": "a778f104b5d7854f1e8e164f6b140c448d0903ac",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5ac675de6a3b1f524108d74bd75de6910f92939f"
+   },
+   "coverage": {
+    "G-5": "north passage: gate bar west half, walkway open, side fades out dashed; clean",
+    "H-5": "north passage: gate bar east half, walkway open, side fades out dashed; clean",
+    "E-6": "north-west hall's outer corner joins, bed filled; clean",
+    "F-6": "hall wall and platform edge straight and joined; low stage left out rightly",
+    "E-7": "west wall of the hall and platform edge; clean",
+    "F-7": "platform of the north-west hall open to its south-east way; crates left out rightly; clean",
+    "G-6": "north chamber's west way joined to the north-west hall; line at the seam x 896 runs unbroken at zoom 16; clean",
+    "H-6": "north chamber stepped as on the game map, passage way open; clean",
+    "G-7": "way open at door _p7l; planks missing in 3D at the gate, but the walkable floor and the game map run across; fine as drawn",
+    "H-7": "middle hall's north wall and platform edge join; clean",
+    "J-6": "north-east passage: gate bar west half, walkway open and fading; clean",
+    "I-7": "middle hall's east way joined to the north-east chamber; clean",
+    "J-7": "north-east chamber and its way round the corner north; walls join; clean",
+    "K-6": "north-east passage _77l has no wall across it; gate bar east half; clean",
+    "K-7": "outer wall and walkway edge of the north-east walk join; clean",
+    "D-8": "west passage _77f has no wall across it and fades out as asked; clean",
+    "E-8": "gate bar, short hall and west chamber join, walkway unbroken; clean",
+    "D-9": "only the lower end of the west gate's bar; clean",
+    "E-9": "south wall of the west chamber joins; clean",
+    "F-8": "west chamber's east way meets the west walk at an open junction; clean",
+    "G-8": "west walk open at door _p7m; planks missing in 3D at the gate, but walkable floor and game map run across; fine as drawn",
+    "F-9": "walkway into the south-west hall open, corner step clean",
+    "G-9": "two walkways enter the south-west hall, both open; north edge of the crossing clean",
+    "H-8": "middle hall's platform with its two south ways open; low stage left out rightly; clean",
+    "I-8": "east way from the middle hall to the east chamber open; clean",
+    "H-9": "south room's way drawn on past the end of this map's data (y 1112), as the game map does; see the data finding; walls join",
+    "I-9": "south room and its way east match the game map and the 3D shape; no floor data for them, see the data finding",
+    "J-8": "east chamber, short hall and east gate join; walkway open; clean",
+    "K-8": "east passage _77m has no wall across it and fades out as asked; clean",
+    "J-9": "stairs climb east and end at x 1280 as on the game map; steps seen in 3D, nothing but dark beyond the top; closed end is fine",
+    "K-9": "only the lower end of the east gate's bar; clean",
+    "F-10": "west side of the south-west hall; clean",
+    "G-10": "crossing with four closed openings, ways between them clear, south edge joined; clean",
+    "F-11": "outer corner of the south-west hall joins; clean",
+    "G-11": "south wall of the south-west hall; clean",
+    "H-10": "way east out of the south-west hall into the south walk open; clean",
+    "I-10": "south walk joins the south-east chamber; clean",
+    "H-11": "outer corner of the south-west hall joins; clean",
+    "I-11": "south wall of the south-east chamber joins; clean",
+    "J-10": "south-east chamber; its way ends closed at a carved slab, confirmed in 3D; the stray traced lines to the east are rightly left out",
+    "J-11": "south-east corner of the chamber joins; clean"
+   },
+   "summary": "The map follows the game map closely: every hall, chamber and way is there, walls join, all four passages are open and the beds are filled. No fault for a role was found. One finding goes to the editors: the south room belongs to no map in the data, so its drawing is not measured."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "I-9/a4",
+   "box": [
+    1032,
+    1112,
+    1284,
+    1244
+   ],
+   "ids": [
+    "floor-12",
+    "ledge-18",
+    "wall-19",
+    "wall-20"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south room is in no map's data",
+   "text": "The cut of the zone gives the south room and its way east to no map: this map's texture, heights and walkable floor all stop at y 1112. The game map and mg view with --of zone show both, and the drawing fits them, so nothing in it has to change now. In that view the planks are also missing between the middle hall and the room, about y 1112 to 1128. The same gap shows at doors _p7l and _p7m, where the walkable floor runs across, so it is probably a moving part of the gate; here no floor data can confirm it. Right would be a cut that gives the room to map 5, then a check of its outline, stairs and the gate. Also in: H-9, J-9, H-10, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
