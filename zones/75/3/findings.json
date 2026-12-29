@@ -41,6 +41,45 @@
     "J-10": "south-east chamber closed east and south, opening north 8 px, clean"
    },
    "summary": "The map shows every hall, chamber and corridor of the game map, at the place the data gives, with the true door widths and the two flights of stairs. Every spot can be reached, and the walls join. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:25Z",
+   "reviewed": {
+    "decor.svg": "4abd9a4d0067ae7547845aca441d3d669dddffd8",
+    "drawing.svg": "6f27d21f86af7157a809e483aa609670c0ddf0b6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d3315cb9c00e5e8c36fc56f2528f05f5d0acb98d"
+   },
+   "coverage": {
+    "F-6": "corridor corner and chamber join, unchanged and clean",
+    "G-6": "chamber open west and east at 8 px; _23n lies 3 px beside its open way, so fine",
+    "F-7": "chamber's south opening and the corridor bend join, unchanged",
+    "G-7": "teleporter platform now drawn in the middle of the chamber, square with disc, floor free all round it",
+    "H-6": "four plinths and the column drawn in the north hall, on the shapes of the texture and height maps; ways round them stay open",
+    "I-6": "unchanged, joins and openings right; _23o lies 3 px beside its open way, so fine",
+    "H-7": "upper arm of the wall cross stands in the middle chamber, the north opening and _23s stay clear, stairs right",
+    "I-7": "teleporter platform drawn in the middle of the chamber, its opening east stays clear",
+    "J-6": "unchanged, corridor corner and chamber closed, north opening 8 px",
+    "J-7": "unchanged, south opening and corridor join",
+    "I-8": "west plinths of the east hall drawn, corridor and side chamber unchanged, ways clear",
+    "J-8": "east plinths and the column of the east hall drawn, evenly round its middle",
+    "F-8": "west plinths and the column of the west hall drawn, hall walls unchanged",
+    "G-8": "east plinths of the west hall drawn, the corridor east stays clear",
+    "F-9": "west half of the teleporter platform drawn, centred in the chamber",
+    "G-9": "east half of the platform drawn; _23l open, _23m lies 3 px beside its open way, so fine",
+    "H-8": "the wall cross stands on the five columns of the data; lint's four loose ends are its arms ending at those columns, so fine; ways round it stay open",
+    "H-9": "four plinths and the column of the south hall drawn, three ways out clear",
+    "I-9": "_23q open, corridor bend joins; west edge of the teleporter platform stands clear of the wall",
+    "F-10": "unchanged, chamber closed west and south, opening north 8 px",
+    "G-10": "straight corridor open at both ends; the teleporter platform east of it leaves its opening clear",
+    "H-10": "both teleporter platforms drawn, centred in their chambers, which stay closed towards each other",
+    "J-9": "teleporter platform drawn, centred; _23p lies 3 px beside its open way, so fine",
+    "I-10": "straight corridor open at both ends; the platform west of it leaves its opening clear",
+    "J-10": "unchanged, chamber closed east and south, opening north 8 px"
+   },
+   "summary": "The map now shows the wall cross in the middle chamber, the six teleporter platforms and the plinths and columns of the four halls, all where the data has them. The walls join and every spot can be reached. No new fault found."
   }
  ],
  "findings": [
@@ -71,6 +110,13 @@
       "wall-1",
       "wall-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 and wall-2 cross at (1024, 960) and end at the four outer columns of the height map; the 3D view shows the high panels. The ways round the cross stay open."
     }
    ],
    "role": "cartographer",
@@ -85,7 +131,7 @@
    "category": "missing",
    "title": "The cross of walls in the middle chamber is missing",
    "text": "The chamber round (1024, 960) has a column in its middle and four high panel walls from it to four more columns, a cross about 26 px wide. A player has to walk round it. ./mg view 75 3 --at 1010,979 --yaw 35 --pitch -15 shows it. 75/1 has the same cross in three chambers and draws it, as in its North Chamber (wall-84 and wall-85); here the chamber is empty. Right: two built walls that cross, from (1011, 960) to (1037, 960) and from (1024, 947) to (1024, 973). No other chamber of this map has one.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -124,6 +170,13 @@
       "teleporter-se.base",
       "teleporter-se.disc"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six platforms are drawn at the positions named, each a 20 px square with a disc of radius 6. The square fits the raised platform in the height map, checked closely at (896, 896)."
     }
    ],
    "role": "decorator",
@@ -138,7 +191,7 @@
    "category": "missing",
    "title": "The six teleporter platforms are missing",
    "text": "Six chambers have the raised square platform with the round blue disc in the texture, at (896, 896), (1152, 896), (832, 1152), (1216, 1152), (960, 1280) and (1088, 1280). 75/1, 75/2 and 75/4 draw theirs; here the chambers look like any other, though these platforms are what a player looks for at the end of each way. Right: at each of the six positions a 20 by 20 px square (rm-f-paper rm-s-building) with a circle of radius 6 in its middle, as teleporter.base and teleporter.disc on 75/1 (Z-01). Also in: I-7, G-9, J-9, H-10, I-10.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -185,6 +238,13 @@
       "south-hall.plinth.se",
       "south-hall.column"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four halls have the four plinths and the column. In the north hall they lie on the shapes of the texture and height maps, and the other three halls have the same shapes round their middles. The files of 75/1 are not in this sandbox, so the likeness to its drawing is not checked."
     }
    ],
    "role": "decorator",
@@ -199,7 +259,7 @@
    "category": "missing",
    "title": "The plinths in the four great halls are missing",
    "text": "The great hall of 75/1 shows its four rounded plinths and the column in the middle (plinth.nw, plinth.ne, plinth.sw, plinth.se, hall-column). The four halls here, round (1024, 768), (832, 1024), (1216, 1024) and (1024, 1152), have the very same plinths and column (./mg view 75 3 --at 1024,798 --yaw 0 --pitch -20 --height 4) and are empty. Right: the five shapes of 75/1 in each hall, at the same distance from its middle, which is (1024, 1088) on 75/1 (Z-01, T-07). Also in: G-8, J-8, H-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
