@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "28f24f21a800abd8e943a305eea2f8cfb4886314",
+    "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+    "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+    "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819",
+    "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -100,7 +117,7 @@
   },
   {
    "id": "grandstand",
-   "text": "Terrace at 4.5 yalm, and five boxes at 11.5 to 14.5 that hang over its back. The way from box to box is at v 1397 to 1405 between boxes 1 and 2 and boxes 3 and 4, and at v 1385 to 1393 between 2 and 3 and between 4 and 5. Each box has stairs along both sides, at v 1353 to 1362 and 1372 to 1381, with a ramp in the middle. The five short ways south are in the data but not on the game map. The back wall of the terrace under the boxes (at most 12 px in) is left out.",
+   "text": "Terrace at 4.5 yalm, and five boxes at 11.5 to 14.5 that hang over its back. The way from box to box is at v 1397 to 1405 between boxes 1 and 2 and boxes 3 and 4, and at v 1385 to 1393 between 2 and 3 and between 4 and 5. Each box has stairs along both sides, at v 1353 to 1362 and 1372 to 1381, with a ramp in the middle. The five short ways south are in the data but not on the game map; they are the other ends of the five stairways of 70/1 and have solid sides, as there. The back wall of the terrace under the boxes (at most 12 px in) is left out.",
    "applies_to": {
     "box": [
      728,
@@ -157,7 +174,7 @@
   },
   {
    "id": "lake",
-   "text": "The lake is shown on the game map, though the brief says it is not: pale blue, from about u 320 to 600 and v 570 to 990, fading out to the west and north. The land west of it (u 47 to 290) is not on the game map and is left out, so the shore line ends in the open at 287,1021 and 482,595. Let the water fade out there. A second small island at 458,537 is also left out, as on the game map.",
+   "text": "The lake is shown on the game map, though the brief says it is not: pale blue, from about u 320 to 600 and v 570 to 990, fading out to the west and north. The land west of it (u 47 to 290) is not on the game map and is left out, so the shore line ends in the open at 482,595, and in the south-west at the headland, 318,961. Let the water fade out there. A second small island at 458,537 is also left out, as on the game map.",
    "applies_to": {
     "box": [
      270,
@@ -245,6 +262,21 @@
    },
    "outputs": {
     "drawing.svg": "99915e56706d48d17f7635f164189cced9458287"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "28f24f21a800abd8e943a305eea2f8cfb4886314",
+    "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+    "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+    "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819",
+    "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+   },
+   "outputs": {
+    "drawing.svg": "9165e8e278539a7663f9caedca64f9734741da4d"
    }
   }
  ]

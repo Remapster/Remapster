@@ -1,6 +1,13 @@
-# Chocobo Circuit, map 70/7, round r0
+# Chocobo Circuit, map 70/7, round r1
 
-There were no remarks and no findings.
+## This round
+
+There were no remarks. All four findings are fixed.
+
+- F001: the solid wall ends at the west tunnel mouth, at 1249,885, where the dashed side starts.
+- F002: the small step beside the gold building is gone.
+- F003: the shore line south of the headland is taken out.
+- F004: the five short ways south of the boxes have solid sides, as on 70/1.
 
 ## What is drawn
 
@@ -26,5 +33,5 @@ There were no remarks and no findings.
 ## Unsure
 
 - Pits: hole or pit mark, and whether they should be green as on the game map.
-- The five short ways south of the boxes: they are walkable in the data, but the game map does not show them.
+- The five short ways south of the boxes: they lead to the stairways of 70/1, but the game map does not show them.
 - The gold building: its wall follows the front as seen from above, so about 4 yalm of porch under the eaves is not shown as floor.
