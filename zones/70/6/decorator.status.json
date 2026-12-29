@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8ef4635569842f6beb9f8ad171d70e2526463491",
+    "edges.geojson": "441bac17a0f175c59c6375e418a3b8c7785d5f79",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "0b077d0cde0353e071671aae9af3a0012540248e",
+    "trim.json": "1429cc647a929a86b1bfa2d66424dfe9aa3a93f1",
+    "walkable.geojson": "a8c47ba92e3a884a7161ac6684a58498d42439ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-exit-added-by-hand",
+   "text": "exits.json is empty. The exit label and arrow to Aht Urhgan Whitegate come from the game map, which prints both below the south door. The label has no link: no file here gives the zone id of Aht Urhgan Whitegate. If the finished map needs the link, the id has to come from the data.",
+   "applies_to": {
+    "box": [
+     950,
+     1065,
+     1162,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "counter-drawn",
+   "text": "The counter in the hall is drawn at its true thickness, 3 px, with its paper fill between two lines. The game map draws one line there. Its ends stop at the wall lines. The strip behind it is floor in the data.",
+   "applies_to": {
+    "box": [
+     1032,
+     1004,
+     1108,
+     1024
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dais-left-out",
+   "text": "The low stepped dais in the north-west bay is left out on purpose: the game map does not draw it and people can step on it. The carpet in front of the counter is left out too.",
+   "applies_to": {
+    "box": [
+     996,
+     972,
+     1072,
+     1034
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8ef4635569842f6beb9f8ad171d70e2526463491",
+    "edges.geojson": "441bac17a0f175c59c6375e418a3b8c7785d5f79",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "0b077d0cde0353e071671aae9af3a0012540248e",
+    "trim.json": "1429cc647a929a86b1bfa2d66424dfe9aa3a93f1",
+    "walkable.geojson": "a8c47ba92e3a884a7161ac6684a58498d42439ce"
+   },
+   "outputs": {
+    "decor.svg": "6760900e169a3d20be3297c2df0f945bb6473ccb",
+    "labels.json": "05bad79096287a82b16f15af3376abf3e9853849"
+   }
+  }
+ ]
+}
