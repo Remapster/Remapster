@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4d43d6d577fea2970d308d7746be9c780d2b4e41",
+    "edges.geojson": "41497e80373d09c9b277a2e2e350314f3596a7a7",
+    "features.geojson": "f9ddb24790a5b9c34406bb2248779539e88cc040",
+    "frame.json": "95eaf19b301b9bb2c771f6b5974f27adfad06cb3",
+    "trim.json": "b031dbb77b9fcfb723c464cf33afc11931bdbe65",
+    "walkable.geojson": "b4f7ffd4b7c6206b14647ed5576b6dbcc41ee76e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no place names here, the data names none, and there is no exit: labels.json is empty on purpose. mapgen adds the title.",
+   "applies_to": {
+    "box": [
+     826,
+     762,
+     1222,
+     1286
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter-platforms",
+   "text": "The four platforms are not on the game map. They are drawn small and without a fill, since people can walk on them and they carry the four markers of this map. Those in H-9 and I-7 are the teleporters, with four posts each. Their blue tops are no water.",
+   "applies_to": {
+    "box": [
+     928,
+     864,
+     1120,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stair-width",
+   "text": "The treads of the two flights are 12 px wide and do not reach the walls: smooth sloping borders, 6 px each, run along both sides in the data.",
+   "applies_to": {
+    "box": [
+     1012,
+     866,
+     1036,
+     1182
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "two-halves",
+   "text": "North half and south half are separate: no way joins them on foot, and the game map draws them apart. There is no exit in the data.",
+   "applies_to": {
+    "box": [
+     826,
+     762,
+     1222,
+     1286
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corner-nubs",
+   "text": "Low: at (1117, 867) and (931, 1181) two walls end on the same corner, and their square ends stick out 1 to 2 px past it. One line running round the corner would be clean.",
+   "applies_to": {
+    "box": [
+     1112,
+     862,
+     1122,
+     872
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4d43d6d577fea2970d308d7746be9c780d2b4e41",
+    "edges.geojson": "41497e80373d09c9b277a2e2e350314f3596a7a7",
+    "features.geojson": "f9ddb24790a5b9c34406bb2248779539e88cc040",
+    "frame.json": "95eaf19b301b9bb2c771f6b5974f27adfad06cb3",
+    "trim.json": "b031dbb77b9fcfb723c464cf33afc11931bdbe65",
+    "walkable.geojson": "b4f7ffd4b7c6206b14647ed5576b6dbcc41ee76e"
+   },
+   "outputs": {
+    "decor.svg": "f5ca38d2644e36cd8fc0bb00f96d6e3583df6521",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
