@@ -203,6 +203,19 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The wall and floor-1 pass both mouths again, as in r0 and on the zone's other maps. Please note that this undoes F001, which the brief lists as settled, so please decide between the two for the whole zone. One point of the finding does not match the data: the walkable floor lacks these two holes under the dip's water flag, so that does not prove they are out of reach. The height map has level floor there at -12.4, beside -11.6 in the dip, with no step over 1 yalm, and the 3D shows a mouth higher than a person. If people do walk in, F-02 would ask for them on all the maps named here. I have not tested it in the game.",
+     "changed": [
+      "floor-1",
+      "wall-t87797",
+      "wall-t56eee",
+      "wall-t50a96"
+     ]
     }
    ],
    "role": "cartographer",
@@ -239,6 +252,18 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-1 is now only the wall round the flooded cave, marked data-unreached. The two short pieces between the hall and the cave's mouth are wall-6 and wall-7, at full strength. The small lake's nook, wall-2, is as it was.",
+     "changed": [
+      "wall-1",
+      "wall-6",
+      "wall-7"
      ]
     }
    ],

@@ -36,12 +36,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "83a33a75694ccf4ea10cf689e3b83367301c8bcc",
+    "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+    "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+    "trim.json": "6837437e9af8f8d0e75543814cedf9d8091217d8",
+    "walkable.geojson": "a2121f434136ab650857a60970cdac0d03312d0f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "lake-water",
-   "text": "Two underground lakes, left without floor so that water shows. Water fills from the thin shore line (wall-4, wall-5) to the rock wall (wall-1, wall-2). The game map has soft green patches here and leaves the wall open; the rock closes behind both lakes in the data, so the wall is drawn all round. Nobody walks there.",
+   "text": "Two underground lakes, left without floor so that water shows. Water fills from the thin shore line (wall-4, wall-5) to the rock wall (wall-6, wall-1 and wall-7; wall-2 at the small lake). The game map has soft green patches here and leaves the wall open; the rock closes behind both lakes in the data, so the wall is drawn all round. Nobody walks there. The wall round the flooded cave, wall-1, is pale on purpose (F-03); beside the hall, wall-6 and wall-7 keep their strength.",
    "applies_to": {
     "box": [
      1024,
@@ -60,7 +77,7 @@
   },
   {
    "id": "lake-pillars",
-   "text": "Three rock pillars stand in the large lake, from bed to ceiling, about 16 px wide at (1056, 1311) and 7 px at (1049, 1328) and (1065, 1328). The drawing leaves them out, as the game map does. They can be seen from the shore, so the decorator may show the large one as a rock in the water.",
+   "text": "Three rock pillars stand in the large lake, from bed to ceiling. The drawing leaves them out, as the game map does.",
    "applies_to": {
     "box": [
      1044,
@@ -79,7 +96,7 @@
   },
   {
    "id": "dips-plain-floor",
-   "text": "The data flags three dips as water: near (936, 1043), (1069, 1064) and (1128, 1003). They are sand people walk through, and the game map has no water there. Plain floor from side to side on purpose: draw no water. The traced lines across the way are cut (wall-taccb1 is left out whole). The same goes for the two side caves there: floor, no water.",
+   "text": "The data flags three dips as water: near (936, 1043), (1069, 1064) and (1128, 1003). They are sand people walk through, and the game map has no water there. Plain floor from side to side on purpose: draw no water. The traced lines across the way are cut (wall-taccb1 is left out whole).",
    "applies_to": {
     "box": [
      904,
@@ -98,7 +115,7 @@
   },
   {
    "id": "holes-left-out",
-   "text": "Of the six dark holes in the rock at the three dips, two are drawn as short side caves, closed at their end: west of the dip at (936, 1043) and north-west of the dip at (1069, 1064). People can walk in there; the game map does not show them. The other four start 3 to 5 yalm up the rock and are left out on purpose, as are the burrows high in the hall's walls and the four small ledges about 4 yalm up.",
+   "text": "All six dark holes in the rock at the three dips are left out on purpose, and the wall runs straight past them, as on the game map and on the zone's other maps (F004). Two of them, near (918, 1056) and (1057, 1046), were drawn in r1 for F001: the height map shows level floor in them with no step over 1 yalm at the mouth, so people can perhaps walk in. The burrows high in the hall's walls and the four small ledges about 4 yalm up are left out too.",
    "for": [
     "decorator",
     "reviewer"
@@ -120,7 +137,7 @@
   },
   {
    "id": "hall-slope",
-   "text": "The way from the crossing down to the hall is a slope of about 9 yalm, no stairs. Rock steps of 1 to 1.7 yalm at its sides are short and people walk round them, so they have no line; the game map has none either.",
+   "text": "The way from the crossing down to the hall is a slope of about 9 yalm, with bands of rock across it. The drawing leaves it as plain floor; F003 asks the decorator for steps there. Rock steps of 1 to 1.7 yalm at its sides are short and people walk round them, so they have no wall line; the game map has none either.",
    "applies_to": {
     "box": [
      974,
@@ -167,6 +184,21 @@
    },
    "outputs": {
     "drawing.svg": "4ff9b025c0566bdb5b8076b7e42c2b9d7908548b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "83a33a75694ccf4ea10cf689e3b83367301c8bcc",
+    "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+    "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+    "trim.json": "6837437e9af8f8d0e75543814cedf9d8091217d8",
+    "walkable.geojson": "a2121f434136ab650857a60970cdac0d03312d0f"
+   },
+   "outputs": {
+    "drawing.svg": "86218b00b11ca72fdbbaaa3e725e9cc15fd62562"
    }
   }
  ]
