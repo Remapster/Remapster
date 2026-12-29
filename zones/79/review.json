@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "79",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -19,6 +19,19 @@
     "79/2": 2,
     "79/3": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:22Z",
+   "reviewed": {
+    "79/1": "6fd509011e07a7419ce9817bbf79d9b77605e2c0",
+    "79/2": "d1dcbea34cdb4f2969af98b93c5063f5e88c47d4",
+    "79/3": "7fe0256a8c386e7c9eaf39b0e2db75229dc04e73",
+    "79/4": "bcec73421c2fa95ea82331c387157d223881ec68"
+   },
+   "summary": "All six findings are fixed, and the four maps now look drawn by one hand: large isles have full coasts, small islets pale ones, and both camps have their tent. Only two islets on 79/3 are still full where the other maps have them pale, which my own list in F001 caused.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -56,7 +69,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The coasts of the large isles are pale here and full on maps 1, 2 and 4",
@@ -68,6 +81,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The 19 lines have the full strength on the map, as on 79/1 and 79/2. For two of them, wall-112 and wall-121, my list was wrong: see the new finding."
     }
    ]
   },
@@ -102,7 +122,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The last pieces of the large isles' coasts are pale too",
@@ -114,6 +134,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The walls now run to the frame at full strength; no change of strength and no dots are left at the east and south edge, and coast-islet is pale."
     }
    ]
   },
@@ -130,7 +157,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The camp with tents is not shown, while its twin on map 1 is",
@@ -142,6 +169,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "One tent stands in the hollow, clear of the walls, in the size of the one on 79/1 (32 px)."
     }
    ]
   },
@@ -197,7 +231,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Small islets have full lines here and pale ones on maps 1, 3 and 4",
@@ -209,6 +243,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All islets named are pale and match 79/1 wherever both maps show them; the isles of middle size kept their full coast."
     }
    ]
   },
@@ -228,7 +269,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "\"The Arrapago Islands\" has another type than on map 1",
@@ -240,6 +281,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The name is a region label now and looks as on 79/1."
     }
    ]
   },
@@ -264,7 +312,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Large mountains of the game map are small hills here",
@@ -273,6 +321,45 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Two large mountains stand in place of the six hills. mountain-1 has the size of the largest on 79/1 (120 px), mountain-2 with 110 px lies within the sizes used there (108 to 120 px)."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "79/3",
+   "role": "cartographer",
+   "cell": "O-8",
+   "box": [
+    1865,
+    635,
+    1967,
+    1006
+   ],
+   "ids": [
+    "wall-112",
+    "wall-121"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Two islets are full here and pale on map 2",
+   "text": "wall-112 is the islet that 79/2 draws pale as wall-36, and wall-121 the one that is pale as wall-32 on 79/2 and as wall-66 on 79/1. F001 named both among the large isles by mistake: they are islets (S-02, Z-01). Right: data-unreached=\"1\" on these two lines. All other islets and isles have the same strength on both maps now and stay as they are. Also in: O-5.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
