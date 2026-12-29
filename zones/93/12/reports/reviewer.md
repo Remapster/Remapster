@@ -1,14 +1,16 @@
-# Review r0 of map 93/12 (Ruhotz Silvermines)
+# Review r0 of map 93/12 (Ruhotz Silvermines), after the zone review
 
-No findings. All 11 cells were looked at, against the heights, the texture, the walkable floor and the game map.
+F001 is fixed. No new findings. The six cells of this review were looked at.
+
+**Correction:** my last review called the free west end of ledge-tfc332 right, because the ground climbed there without a step. That was wrong. The ground rises from 0.3 to about 2.7 yalms within some 2 yalms: a rock face, though the tool lists no single step there.
 
 What I am unsure of:
 
-- **ledge-tfc332** (H-8/b4): the short line in the south bay of the hall. The step is real, 1.1 to 1.4 yalms by the height map, so W-05 asks for a line. The game map does not draw it, and at normal size it looks like a small hook on the wall. An editor may prefer the map without it.
-- **The rock pillar, wall-2** (H-8/b3): drawn because it is solid from floor to ceiling. The game map does not draw it.
-- **The sheds and the wooden tower in the hall**: left out, as on the game map. In the game the south shed stands out, so an editor may want it as a landmark.
+- **The terrace behind ledge-tfc332** (H-8/b4) is now cut off from the hall. The heights and the 3D view show a steep face all round, but walkable.geojson counts the terrace as one floor with the hall. I went by the heights. I have only this map's data, so I did not check the likeness to 93/14 and 93/18.
+- **The rock pillar, wall-2** (H-8/b3), and the ledge are drawn though the game map has neither.
+- **The sheds and the wooden tower in the hall** are left out, as on the game map. The south shed stands out in the game, so an editor may want it as a landmark.
 
 What the tools list, and why it is no finding:
 
-- lint, a loose end at (994,1057): the west end of ledge-tfc332. The ground climbs there without a step.
+- reach, a cut-off spot of 61 square yalms at H-8/b4: the terrace, meant.
 - drops, three without a line: the south shed at (970,1043), a rock step 1.9 yalms long at (997,1046), and a boulder at (1041,1029).
