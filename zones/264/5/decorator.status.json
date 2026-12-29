@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e0b72f873186e5181d827f89fd473ecd455cbe74",
+    "edges.geojson": "e1a29fbc3b83fba962025521b4b6148973a1d5c0",
+    "features.geojson": "ea891dc9e8238ae736add666ee8b1fa3b68d2a40",
+    "frame.json": "851f57a5dd309b8df162518ac6ec573e822e91e6",
+    "trim.json": "65248be6a7fb86951411912a0b0469dff6d66a42",
+    "walkable.geojson": "08d4443ca5a16aa0b0dc2e54ed80f321f642d2bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "hollow-trunk-sides",
-   "text": "The two slim brown shapes beside the dashed way are the sides of the hollow fallen trunk. They stay open at both ends, so the way reads as a covered way.",
+   "text": "The two slim, ragged brown strips against the dashed lines are the sides of the hollow fallen trunk, 1012 to 1015 and 1025 to 1028 px. They are flat bark without an outline: at 3 px wide an outline would fill them. The way between them is clear and both mouths are open. svgq.py decor-check reports them on wall-1 and wall-2: that is meant, F001 asks for them directly against the dashed lines, and they cover no dash.",
    "applies_to": {
     "box": [
      1004,
@@ -129,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "d4eefad611167d4aee8178459d39f1667ebb5f58",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e0b72f873186e5181d827f89fd473ecd455cbe74",
+    "edges.geojson": "e1a29fbc3b83fba962025521b4b6148973a1d5c0",
+    "features.geojson": "ea891dc9e8238ae736add666ee8b1fa3b68d2a40",
+    "frame.json": "851f57a5dd309b8df162518ac6ec573e822e91e6",
+    "trim.json": "65248be6a7fb86951411912a0b0469dff6d66a42",
+    "walkable.geojson": "08d4443ca5a16aa0b0dc2e54ed80f321f642d2bf"
+   },
+   "outputs": {
+    "decor.svg": "d9bb5d4d5eda5a30be245ccd98b64fc61f6c257b",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
