@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -195,6 +195,35 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "be4bf1d18312e77f43af87029df77c56ae4c6120",
+      "drawing.svg": "bbfab76f6f8d837b89404a817b337e05bb924c69",
+      "labels.json": "a55343a6edf9e93e42a5bbc53695c760546ca133",
+      "map.svg": "727ca84b664b3e9a63be4f86807de4335380df4d"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:hill-maze": "24766bf0de7e",
+      "cartographer:miasmas": "639ab01595f5",
+      "cartographer:tor-cliff-lines": "d533962f2c5b",
+      "cartographer:tor-ledges": "9207769d6a08",
+      "cartographer:tor-no-route": "4019a3f56178",
+      "decorator:miasmas": "639ab01595f5",
+      "decorator:tor-cliff-lines": "d6a56c852170",
+      "decorator:tor-no-arrows": "5f46ad661d5d",
+      "decorator:tor-no-route": "f9f40a5f0bc2",
+      "reviewer:hill-maze": "addd26023535",
+      "reviewer:miasmas": "59cac1f4af77",
+      "reviewer:tor-cliff-lines": "1082ed6ec815",
+      "reviewer:tor-ledges": "ed5dcac561dc",
+      "reviewer:tor-no-arrows": "e7b3e35070af",
+      "reviewer:tor-no-route": "4019a3f56178"
+     }
     }
    ],
    "redo": [
@@ -206,7 +235,69 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:hill-maze",
+     "cartographer:tor-ledges",
+     "cartographer:tor-cliff-lines",
+     "cartographer:tor-no-route",
+     "cartographer:miasmas",
+     "decorator:tor-cliff-lines",
+     "decorator:tor-no-arrows",
+     "decorator:tor-no-route",
+     "decorator:miasmas",
+     "reviewer:hill-maze",
+     "reviewer:tor-ledges",
+     "reviewer:tor-cliff-lines",
+     "reviewer:tor-no-arrows",
+     "reviewer:tor-no-route",
+     "reviewer:miasmas"
+    ],
+    "remarks": {
+     "cartographer:hill-maze": "24766bf0de7e",
+     "cartographer:tor-ledges": "9207769d6a08",
+     "cartographer:tor-cliff-lines": "d533962f2c5b",
+     "cartographer:tor-no-route": "4019a3f56178",
+     "cartographer:miasmas": "639ab01595f5",
+     "decorator:tor-cliff-lines": "d6a56c852170",
+     "decorator:tor-no-arrows": "5f46ad661d5d",
+     "decorator:tor-no-route": "f9f40a5f0bc2",
+     "decorator:miasmas": "639ab01595f5",
+     "reviewer:hill-maze": "addd26023535",
+     "reviewer:tor-ledges": "ed5dcac561dc",
+     "reviewer:tor-cliff-lines": "1082ed6ec815",
+     "reviewer:tor-no-arrows": "e7b3e35070af",
+     "reviewer:tor-no-route": "4019a3f56178",
+     "reviewer:miasmas": "59cac1f4af77"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+      "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+      "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "ef1a611fcbb7ee3a927e1edc9502a02b1d681d60",
+      "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+      "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+      "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+      "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+      "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+     },
+     "decorator": {
+      "decorator.feedback.json": "0f5f42e96f0bed518ed5c78a863c1d908ea1042d",
+      "drawing.svg": "bbfab76f6f8d837b89404a817b337e05bb924c69",
+      "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+      "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+      "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+      "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+      "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -239,6 +330,16 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }
