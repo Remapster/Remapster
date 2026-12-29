@@ -1,10 +1,10 @@
-# Review r0, map 66/3 (Mamool Ja Training Grounds)
+# Review r1, map 66/3 (Mamool Ja Training Grounds)
 
-All 15 cells looked at. Two findings, both medium and both on one spot: the hollow in the east cave (I-7/d3) is a pool, not a pit. One is for the cartographer (take off the pit mark), one for the decorator (draw the pond).
+The pool in the east cave (I-7/d3) is now drawn as a pond: F001 and F002 are fixed. The seven cells of this review are clean and nothing is open.
 
 ## Unsure
 
-- **The pool.** The surveyor, the cartographer and the decorator all took it for a dry hollow, as its surface is dark and clear. I judge it water by its level edge in the 3D view, the height map and the data's water mark. The game map draws a closed shape there with no water colour, so an editor may see it otherwise.
+- **The pool.** The surveyor took it for a dry hollow, as its surface is dark and clear. I judge it water, and the cartographer and decorator followed; I go by its level edge in the 3D view, the height map and the data's water mark. The game map draws a closed shape there with no water colour, so an editor may see it otherwise.
 - **Red arrows (E-09).** Twelve corner hollows can only be dropped into and out of. The decorator left the arrows out, as even the small one is wider than a hollow. I agree and raised nothing; the editors may want arrows somewhere.
 - **The hut (G-7/b1).** The game map does not draw it. Two plain circles stand for a tall round hut with a long upper storey, which is left out because people walk under it. It explains the bulge in the wall, so I let it stand.
 - **The terrace strip at the west wall (F-7/c3).** Nobody seems able to reach it. It is a few px of ledge that also bounds the court, so I did not ask for paler lines (F-03).

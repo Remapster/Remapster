@@ -31,6 +31,27 @@
     "F-10": "The passage to 66/1 runs on and fades out. Clean."
    },
    "summary": "A careful, readable map: both courts, their terraces, corner hollows, ramps, plank bridges, tunnels and all four passages agree with the heights and the game map. One thing is wrong: the pool in the east cave is drawn as a pit."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:07Z",
+   "reviewed": {
+    "decor.svg": "06fd4ceafafc4049ebe05d06fc803054237fc8ec",
+    "drawing.svg": "4cff26fa1efc05da958f34b4753772fed3f0c21b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b851ced35d225fa6e7e3887dcf7979b23bf099cc"
+   },
+   "coverage": {
+    "I-7": "The pool is a pond up to the rock, its thin edge meets the wall at both ends, and the cave floor and tunnel stay open. The rest is as it was.",
+    "H-6": "North wall, dead-end tunnel and bridge landing unchanged and clean.",
+    "I-6": "North-east cave, both passages and the corner hollow unchanged and clean.",
+    "J-6": "Passage to 66/6 fades out, unchanged.",
+    "H-7": "Central rock, banks and plank bridges unchanged and clean.",
+    "H-8": "South bay and its hollows unchanged and clean.",
+    "I-8": "Corner hollow and passage to 66/4 unchanged and clean."
+   },
+   "summary": "The pool in the east cave is now a pond with a thin edge towards the floor and the cave wall behind it. Nothing else changed, and nothing is left open."
   }
  ],
  "findings": [
@@ -49,7 +70,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-20 marks the pool in the east cave as a pit",
@@ -71,6 +92,13 @@
      "changed": [
       "wall-20"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-20 has no pit mark and runs only along the rock, joined to wall-19 and wall-18; no brown fill is left."
     }
    ]
   },
@@ -86,7 +114,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pool in the east cave has no water",
@@ -109,6 +137,13 @@
       "east-cave-pool",
       "east-cave-pool-edge"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The pond fills the hollow up to the rock with no gap, and the thin water edge runs along the floor side only."
     }
    ]
   }
