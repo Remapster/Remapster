@@ -1,0 +1,295 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "upper",
+   "why": "the sanctum as the game map draws it: the four upper halls and every tunnel, roofs removed",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock roof over tunnels and halls"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1127",
+      "0:1128",
+      "0:1129",
+      "0:1130"
+     ],
+     "why": "the waterfall in the west hall: it hides the floor and the hole at its foot"
+    },
+    {
+     "op": "drop",
+     "box": [
+      245.4,
+      285.6,
+      250.6,
+      290.3
+     ],
+     "h": [
+      28.6,
+      40
+     ],
+     "why": "the icy door _1xo across the tunnel: a door is an opening"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1272"
+     ],
+     "why": "the ice pillar in the south-east lower hall: it stands on floor and hides it"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      249.4,
+      233.4,
+      262.3,
+      246.4
+     ],
+     "h": [
+      20,
+      45
+     ]
+    },
+    {
+     "box": [
+      249.4,
+      265.5,
+      262.5,
+      278.6
+     ],
+     "h": [
+      20,
+      45
+     ]
+    },
+    {
+     "box": [
+      297.5,
+      233.4,
+      310.6,
+      246.4
+     ],
+     "h": [
+      -10,
+      20
+     ]
+    },
+    {
+     "box": [
+      297.5,
+      265.5,
+      310.6,
+      278.6
+     ],
+     "h": [
+      -10,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lower",
+   "why": "the lower halls under the four upper halls",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      287.5,
+      232,
+      311,
+      250.5
+     ],
+     "h": [
+      22,
+      52
+     ]
+    },
+    {
+     "box": [
+      287.5,
+      261,
+      311,
+      279
+     ],
+     "h": [
+      22,
+      52
+     ]
+    },
+    {
+     "box": [
+      240,
+      229.5,
+      263,
+      247
+     ],
+     "h": [
+      46,
+      80
+     ]
+    },
+    {
+     "box": [
+      240,
+      265,
+      263,
+      282.5
+     ],
+     "h": [
+      50,
+      80
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock roof over tunnels and halls"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1127",
+      "0:1128",
+      "0:1129",
+      "0:1130"
+     ],
+     "why": "the waterfall in the west hall: it hides the floor and the hole at its foot"
+    },
+    {
+     "op": "drop",
+     "box": [
+      245.4,
+      285.6,
+      250.6,
+      290.3
+     ],
+     "h": [
+      28.6,
+      40
+     ],
+     "why": "the icy door _1xo across the tunnel: a door is an opening"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:342",
+      "0:359",
+      "0:360",
+      "0:362"
+     ],
+     "why": "the north-east upper hall and its tunnel mouth, over the lower hall"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:353",
+      "0:354",
+      "0:355",
+      "0:356"
+     ],
+     "why": "the south-east upper hall and its tunnel mouth, over the lower hall"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:378",
+      "0:379",
+      "0:380",
+      "0:381"
+     ],
+     "why": "the north upper hall and its tunnel mouth, over the lower hall"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:377",
+      "0:382",
+      "0:383",
+      "0:384"
+     ],
+     "why": "the south upper hall and its tunnel mouth, over the lower hall"
+    },
+    {
+     "op": "drop",
+     "box": [
+      287.5,
+      232.5,
+      311,
+      250.5
+     ],
+     "h": [
+      22,
+      52
+     ],
+     "why": "ice and plants standing on the north-east upper hall, left in the air without it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      287.5,
+      261.5,
+      311,
+      279
+     ],
+     "h": [
+      22,
+      52
+     ],
+     "why": "ice and plants standing on the south-east upper hall, left in the air without it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      249,
+      230,
+      263,
+      247
+     ],
+     "h": [
+      46,
+      80
+     ],
+     "why": "ice and plants standing on the north upper hall, left in the air without it"
+    },
+    {
+     "op": "drop",
+     "box": [
+      249,
+      265,
+      263,
+      279
+     ],
+     "h": [
+      50,
+      80
+     ],
+     "why": "ice and plants standing on the south upper hall, left in the air without it"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1272"
+     ],
+     "why": "the ice pillar in the south-east lower hall: it stands on floor and hides it"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (upper 0.989, lower 0.997; all floor 0.997); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-storeys",
+   "text": "The map has two storeys. Trim 'upper' shows it as the game map draws it: four upper halls lie over lower halls. Trim 'lower' has those halls and the ends of their tunnels removed and shows the floor below. The lower halls are floor that runs on under the upper ones, about 28 yalm further down.",
+   "applies_to": {
+    "box": [
+     246,
+     230,
+     311,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lower-tunnel-ends",
+   "text": "In trim 'lower' four tunnels stop with a straight edge at u 240 (v 231 and 280) and u 288 (v 248 and 264). Only the removed pieces end there: the tunnels run on into the upper halls. Take these ways, and their walls, from trim 'upper'.",
+   "applies_to": {
+    "box": [
+     238,
+     228,
+     290,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-over-hall",
+   "text": "The tunnel into the south-east upper hall runs over the north-west edge of the lower hall (u 288 to 298, v 262 to 268), and the tunnel into the south upper hall over the mouth of the way south (u 247 to 252, v 276 to 281). The floor under both shows in trim 'lower' only.",
+   "applies_to": {
+    "box": [
+     246,
+     262,
+     299,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "holes",
+   "text": "Each upper hall has one hole of about 2 map units in its floor, open to the lower hall: at (252.9, 269.5), (258.3, 237.5), (306.5, 242) and (302, 274.3). What shows in them in trim 'upper' is the lower floor. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     249,
+     233,
+     311,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "waterfall",
+   "text": "The waterfall in the west hall is removed in both trims: it hid the floor at its foot. The game map does not draw it. The floor there is very dark in the picture, but it is floor, at about 50 yalm, and no hole.",
+   "applies_to": {
+    "box": [
+     203,
+     250,
+     214,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-pillar",
+   "text": "A tall ice pillar in the south-east lower hall, foot about 4 map units wide, is removed in both trims. The data has floor under it and the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     298.4,
+     267.6,
+     302.4,
+     271.4
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-doors",
+   "text": "Door _1xo (248, 288) is an ice gate across the tunnel. Its upper part is removed; the white scraps at both sides are its rest and no walls of their own: the tunnel runs through. Door _1xq (336, 232) is the same kind of gate at the passage to 69/9. It stays, because its white ice is also the floor there.",
+   "applies_to": {
+    "box": [
+     245,
+     229,
+     339,
+     291
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "Two white spots in the halls, at (226, 243) and (302, 252.5), are rock pillars that reach the roof, cut open. Nobody walks there.",
+   "applies_to": {
+    "box": [
+     225,
+     242,
+     304,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   },
+   "outputs": {
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db"
+   }
+  }
+ ]
+}
