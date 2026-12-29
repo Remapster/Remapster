@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "259/15",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -33,5 +33,78 @@
    "summary": "The map is clean and reads at once: walkways, four green beds, platform, tunnel and stairs match the data and the shapes of the game map. No finding. The fill of the low ground is a choice for the editors, see the report."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-8",
+   "box": [
+    716,
+    948,
+    736,
+    972
+   ],
+   "ids": [
+    "wall-t6cbca"
+   ],
+   "severity": "high",
+   "category": "correctness",
+   "title": "The passage to map 1 is closed at the west walk",
+   "text": "wall-t6cbca runs down x 724 from y 928 to 992 and closes the west walk, which so reads as a dead end. In the game the walk goes on west through door _77s into the east chamber of map 1; mg view with --of zone shows it open from both sides. Right: break the line between y 951 and 969, keep it on both sides of the way, and let a short piece of floor run on west in context (E-01, E-02). Map 1 has its own finding for the other side.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-9",
+   "box": [
+    724,
+    904,
+    1092,
+    1272
+   ],
+   "ids": [
+    "ground.west",
+    "ground.garden",
+    "ground.platform"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The water round the walks is drawn as brown rock",
+   "text": "ground.west, ground.garden and ground.platform have rm-f-rock. All 14 other maps draw this same ground beside the walks as water, with rm-f-water, and the game map gives it the same green on this map as on them. The texture map has the same dark surface here as on map 5, for instance. A player who comes from map 1 would take it for another kind of place. Right: the same three shapes as water, rm-f-water on the water layer (Z-01, S-03). The four planted beds bed.nw, bed.ne, bed.sw and bed.se are right: the plants are in the texture.",
+   "status": "open"
+  }
+ ]
 }
