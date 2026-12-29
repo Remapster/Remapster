@@ -27,6 +27,31 @@
     "G-10": "The passage to 271/11 is open and fades out; clean."
    },
    "summary": "The cave is complete and matches the measured floor and the shape of the game map. All four passages are open, the 10 yalm cliff ledge-1 has its line and shadow, and nothing on the game map is missing. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:15Z",
+   "reviewed": {
+    "decor.svg": "c39722eb4794818c159ef2fc73aa0cd2aff158b3",
+    "drawing.svg": "f080bd56ead2eb1f43a7303e810e13bd2f1b02f0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "88aa87cd087d15ab37062f070b6e29c2174e0287"
+   },
+   "coverage": {
+    "G-7": "Unchanged: the tunnel to 271/2 is open and fades out past the cut.",
+    "H-7": "Unchanged: only the north wall of the way to the north-east caves, clean.",
+    "I-7": "Unchanged: north-east caves, both arms open, walls follow the floor.",
+    "J-7": "Unchanged: the passage to 271/8 is open and fades out.",
+    "G-8": "Unchanged: west side of the hall and the tunnel through door _pi7, open and clean.",
+    "H-8": "The arrow's head lies on the low floor with floor all round it and touches no wall; hall and south tunnel are unchanged.",
+    "I-8": "The arrow's tail just reaches in at the south edge, on the high floor, clear of the north wall; the dead-end cave is unchanged.",
+    "H-9": "The arrow crosses ledge-1 near its middle, and the ledge still reads on both sides of it and meets both walls.",
+    "I-9": "The arrow's tail ends before the bend; the passage to 271/12 is open and fades out.",
+    "G-9": "Unchanged: west caves, walls follow the floor, the east arm is closed at its tip.",
+    "G-10": "Unchanged: the passage to 271/11 is open and fades out."
+   },
+   "summary": "The red arrow drop.ledge-1 now crosses the cliff ledge-1, from the high floor in the east to the low floor in the west, clear of the walls. Nothing else changed. The map is complete, with no new findings."
   }
  ],
  "findings": [
@@ -56,6 +81,13 @@
      "changed": [
       "drop.ledge-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop.ledge-1 crosses ledge-1 at (1056, 1088), its tail on the floor at -10 in the east and its head on the floor at -20 in the west, clear of both walls. The full size is right by L-06, as the head (about 21 px) is narrower than the way (about 34 px). Map 12 is not in this folder, so its size there is not compared."
     }
    ],
    "role": "decorator",
@@ -73,7 +105,7 @@
    "category": "missing",
    "title": "The drop at ledge-1 has no red arrow, the same drops on map 12 have one",
    "text": "ledge-1 crosses the whole way that leads to the passage to map 12. East of it the floor is at about -10 yalm, west of it at about -20: people can drop down to the west, not walk up to the east. Without an arrow the line reads as a wall that closes the way between map 7 and map 12. Map 12 has the same 10 yalm drop twice, with the same rope hanging from the edge, and shows a red arrow at both (drop.west-pocket and drop.south). Right is the same here (E-09, Z-01): the stencil rm-one-way across ledge-1 at about 1056,1088, in the size map 12 uses, tail on the east side, head pointing west, clear of the walls.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
