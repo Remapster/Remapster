@@ -3,7 +3,7 @@
  "trims": [
   {
    "name": "nest",
-   "why": "the tunnels and chambers of the nest, all on one level",
+   "why": "the tunnels and chambers of the nest at ground level; in the middle chamber the ground under the shelf, ramp and north loft",
    "target": [
     {
      "source": "main"
@@ -14,17 +14,6 @@
      "op": "cut",
      "above": 1.5,
      "why": "the cave's ceiling and the walls that lean in over the edge of the way"
-    },
-    {
-     "op": "keep",
-     "ids": [
-      "0:333",
-      "0:334",
-      "0:336",
-      "0:347",
-      "0:348"
-     ],
-     "why": "the boulders in the round chambers: people walk round them"
     },
     {
      "op": "notfloor",
@@ -38,7 +27,7 @@
       34.4,
       60
      ],
-     "why": "west chamber: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34"
+     "why": "west chamber: ledges and holes high in the chamber wall, and barrel racks, lofts and goods that only upright ladders lead to: nobody gets up there; the way itself lies at 32 to 34"
     },
     {
      "op": "notfloor",
@@ -52,7 +41,7 @@
       34.4,
       60
      ],
-     "why": "north chamber: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34"
+     "why": "north chamber: ledges and holes high in the chamber wall, and barrel racks, lofts and goods that only upright ladders lead to: nobody gets up there; the way itself lies at 32 to 34"
     },
     {
      "op": "notfloor",
@@ -66,13 +55,27 @@
       34.4,
       60
      ],
-     "why": "south-east chamber: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34"
+     "why": "south-east chamber: ledges and holes high in the chamber wall, and barrel racks, lofts and goods that only upright ladders lead to: nobody gets up there; the way itself lies at 32 to 34"
     },
     {
      "op": "notfloor",
      "box": [
       297.5,
       278.6,
+      308.2,
+      289
+     ],
+     "h": [
+      34.4,
+      60
+     ],
+     "why": "middle chamber, south half: ledges high in the wall, goods on the deck, the wine press, and the south loft at 40, which only an upright ladder leads to; the way itself lies at 32 to 34"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      308.2,
+      282,
       313.5,
       289
      ],
@@ -80,7 +83,21 @@
       34.4,
       60
      ],
-     "why": "middle chamber, south half: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34"
+     "why": "middle chamber, south-east part: ledges high in the wall; the ramp ends north of it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      311.2,
+      278.6,
+      313.5,
+      282
+     ],
+     "h": [
+      34.4,
+      60
+     ],
+     "why": "middle chamber, east of the ramp: ledges high in the wall"
     },
     {
      "op": "notfloor",
@@ -92,9 +109,23 @@
      ],
      "h": [
       34.4,
+      39.4
+     ],
+     "why": "middle chamber, north-west part, under the loft: ledges in the wall, goods on the deck and the wine press"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      297.5,
+      270,
+      305.5,
+      278.6
+     ],
+     "h": [
+      40.6,
       60
      ],
-     "why": "middle chamber, north-west part: ledges and holes high in the chamber wall and the tops of its boulders: sheer rock, nobody gets up there; the way itself lies at 32 to 34"
+     "why": "middle chamber, north-west part, over the loft: crates, jars and ledges in the wall; the loft itself lies at 40"
     },
     {
      "op": "notfloor",
@@ -141,6 +172,20 @@
     {
      "op": "notfloor",
      "box": [
+      199.8,
+      231.7,
+      204.3,
+      236
+     ],
+     "h": [
+      34.6,
+      60
+     ],
+     "why": "north-west chamber: the foot of the barrel rack, furniture; the deck beside it is at 34.5"
+    },
+    {
+     "op": "notfloor",
+     "box": [
       335,
       257.5,
       341.7,
@@ -165,6 +210,73 @@
       60
      ],
      "why": "crossing: ledges and holes in the rock over the ways, 7 to 20 yalms up"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      300,
+      269.5,
+      309.9,
+      281.8
+     ],
+     "h": [
+      34.8,
+      60
+     ]
+    }
+   ]
+  },
+  {
+   "name": "loft",
+   "why": "middle chamber, upper level: the end of the north-east tunnel, the rock shelf it comes out on, the ramp down to the ground, the north loft and the plank to the wine press",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      300,
+      264,
+      309.9,
+      278.6
+     ],
+     "h": [
+      37.7,
+      41.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      309.9,
+      264,
+      314.5,
+      276.4
+     ],
+     "h": [
+      36,
+      41.6
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      307.8,
+      276.4,
+      311.2,
+      281.8
+     ],
+     "h": [
+      33,
+      41.6
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 1.5,
+     "why": "the cave's ceiling and the walls that lean in over the edge of the way"
     }
    ]
   }
