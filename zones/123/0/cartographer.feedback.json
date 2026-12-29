@@ -1,0 +1,57 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "f10-tunnel-mouth",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "F-10, the short tunnel under the cliff ledge-19, at about px (751, 1327). Open its lower mouth: carry the two dashed sides (wall-157 and wall-158) on south to the ledge, to about (746, 1327) and (755, 1327), and leave ledge-19 open between those two points. The rest of the ledge and the two short lines at the upper end stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the height map has one walkable slope here, from the high ground at -1 yalm down through the tunnel to the valley at -17. Now the dashes stop 7 px before the ledge and the ledge runs across the mouth, so the way looks shut. A covered way has two open mouths with no line across (E-08).",
+   "applies_to": {
+    "box": [
+     184.5,
+     321.0,
+     191.0,
+     334.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "k7-tunnel-mouth",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "K-7, the short tunnel under the cliff ledge-21, at about px (1391, 947). Open its lower mouth: carry the two dashed sides (wall-165 and wall-166) on east to the ledge, to about (1391, 942) and (1390, 952), and leave ledge-21 open between those two points. The rest of the ledge and the two short lines at the upper end stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the height map has one walkable slope here, from the high ground at -5 yalms down through the tunnel to the low ground at -21. Now the ledge runs across the mouth, so the way looks shut. A covered way has two open mouths with no line across (E-08).",
+   "applies_to": {
+    "box": [
+     337.5,
+     234.0,
+     350.0,
+     239.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "outpost-cave-full",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "G-11, the cave under the outpost valley (wall-181), px (850, 1380) to (893, 1427). Take data-unreached off wall-181, so that its dashed sides are as strong as those of the other covered ways. Its course stays as it is, and the cliff ledge-20 stays whole across its mouth.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the two holes above the cave, ledge-36 and ledge-37, are open in the game's collision down to its floor at -13 yalms, with no wall in the way, and from there one floor leads to the mouth in the cliff. So people can drop in and walk on (W-11). The data of the walkable floor calls the cave unreached only because it counts no drops. Half strength is for parts nobody can reach (F-03).",
+   "applies_to": {
+    "box": [
+     212.0,
+     344.0,
+     224.0,
+     357.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
