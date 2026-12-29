@@ -1,14 +1,14 @@
-# Review r0, map 275/13
+# Review r1, map 275/13
 
-One finding, medium, for the cartographer: the east corridor at J-7 is drawn open, but a slab closes its end and nothing lies behind it. The rest of the map is clean.
+F001 is fixed: the east corridor at J-7 ends at a wall. Nothing new, and no finding is open.
 
 ## Unsure
 
-- **The east end at J-7.** The brief lists a passage to 275/0 there. The 3D view shows only the slab and a narrow sill, then empty space. The pictures cannot show whether the slab ever opens in the game, or whether players are moved on from there. If an editor knows that they are, the end should stay open. The brief's passage list looks wrong at this spot.
-- **The red cross in the hall at I-7.** The drops check lists its edges, up to 7.3 yalm. The walkable floor runs level across it and the game map leaves it out, so I accept it as plain floor.
-- **The ways past the doors** are drawn 12 px wide, as wide as the doors. Behind them lie halls, and behind _7mu a wider corridor. I take the short faded piece as enough (E-02).
+- **The east end at J-7.** The brief still lists a passage to 275/0 there, and the reach check still counts it as a way out. The 3D view shows only a slab with empty space behind it. The data cannot show whether the slab ever opens in the game, or whether players are moved on from there. If an editor knows that they are, the end should be open again.
+- **The red cross in the hall at I-7** is left as plain floor. Its edges look up to 7.3 yalm deep, but the walkable floor runs level across it and the game map leaves it out.
+- **The ways past the doors** are drawn 12 px wide, as wide as the doors, though the space behind them is wider. I take the short faded piece as enough (E-02).
+- **The title** reads "[U1]"; the game map prints "[U]". mapgen adds the title, so I raised nothing.
 
 ## Checks
 
-Lint, reach, doors, labels, leaders and decor-check found nothing. Drops listed 41 places: the red cross, low plinths, wall feet and the top of the door frame in the dividing wall. None needs a line.
-No labels and no landmarks: the game map has none in the drawn area.
+Lint, reach and doors found nothing. Drops lists the same places as in r0; none needs a line.
