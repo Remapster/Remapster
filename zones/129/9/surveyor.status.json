@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.985; all floor 0.981); marked not floor, in none of these shares: 14 m.u.² of reached floor: cave.ops[1] 4.3 (top of a rock pillar standing in a chasm; nobody can reach it); cave.ops[2] 4.3 (top of a rock pillar standing in a chasm; nobody can reach it); cave.ops[3] 1.6 (top of a rock pillar standing in a chasm; nobody can reach it); cave.ops[4] 1.6 (top of a rock pillar standing in a chasm; nobody can reach it); cave.ops[5] 1.1 (top of a rock pillar standing in a chasm; nobody can reach it); cave.ops[6] 0.5 (top of a boulder (eli_iwa03) beside the chasm); cave.ops[7] 0.6 (top of a boulder (eli_iwa03) at the edge of the west chasm); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8d72c9fede5ad02b3b8f7fa8e5ce74f12f0942ef",
+    "frame.json": "8f0cf25f94e51b2c907b9ab31d4a71d7855e84c6",
+    "walkable.geojson": "0c4d9611b9e1b34b8d9e73679b15c7d4480e246e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasms",
+   "text": "The five black clefts at the edge of the cave are deep chasms, 16 to 24 yalms down, their bottom lost in black. They are not halls or tunnels. The game map shows them only as short branching cracks at the rim, not as whole shapes. The wall lines trace their full outline; the rim beside the floor is the part that matters.",
+   "applies_to": {
+    "box": [
+     195,
+     234,
+     272,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "floor-over-chasms",
+   "text": "The walkable floor of level 0 runs on as one piece over the inner ends of the west chasm (about 214 to 220, 243 to 252) and the south chasm (about 227 to 236, 260 to 266), in map units. The ground there lies 24 yalms down. Take the edge of the hall from the picture and the heights, not from the walkable floor.",
+   "applies_to": {
+    "box": [
+     213,
+     242,
+     237,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "In each chasm stands a rock pillar with a small flat top that nobody can reach, and two boulders beside the chasms have flat tops too. All seven are marked as not floor; they are still in the picture. With them gone from the count, the cave has one level.",
+   "applies_to": {
+    "box": [
+     208,
+     241,
+     263,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-lines",
+   "text": "The wall lines have gaps where there is a wall in the game: the south side of the arched tunnel between the two halls, and short pieces elsewhere. Close them along the edge of the picture. The arch in the middle of that tunnel, at (256, 248), is door _3ly: an opening, the tunnel runs on through it.",
+   "applies_to": {
+    "box": [
+     240,
+     244,
+     272,
+     256
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ceiling-removed",
+   "text": "Removed: the cave ceiling and all rock more than 3 yalms over the floor. The game map draws none of it. No shape of the game map is missing from the trim.",
+   "applies_to": {
+    "box": [
+     195,
+     209,
+     289,
+     286
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8d72c9fede5ad02b3b8f7fa8e5ce74f12f0942ef",
+    "frame.json": "8f0cf25f94e51b2c907b9ab31d4a71d7855e84c6",
+    "walkable.geojson": "0c4d9611b9e1b34b8d9e73679b15c7d4480e246e"
+   },
+   "outputs": {
+    "trim.json": "0fe9a5c6d40133f182b885d15473d9ef9a62d1f8"
+   }
+  }
+ ]
+}
