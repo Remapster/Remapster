@@ -1,0 +1,25 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: one floor on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's roof and upper walls over the floor"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 4
+   }
+  }
+ ]
+}

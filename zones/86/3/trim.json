@@ -1,0 +1,28 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the cave and its tunnels, one floor under one ceiling",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's ceiling and the upper walls, over the whole floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:7572"
+     ],
+     "why": "a boulder on the cave floor (level 1 piece P2 of the brief), no bridge: the floor goes on under it, and the game map does not draw it"
+    }
+   ]
+  }
+ ]
+}

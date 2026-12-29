@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "19836b20a023eee988a172c10c3484ef1e210d05",
+    "features.geojson": "e80ac6f590626fb76fd4c40988a650dde93a34c7",
+    "frame.json": "dfbdedc8540635763f73c2a2252ecbf9c09f7a45",
+    "trim.json": "20db92c7bc3399b6ff26bc038525217639b75a04",
+    "walkable.geojson": "fa8e2320ec683b5a0bb871d90611c7e40541cf32"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basin-north-west",
+   "text": "The wall is left open on purpose between (986, 877) and (1013, 862), as on the game map. The floor stops at the edge of the basin, along (999, 891), (1008, 893), (1015, 888), (1021, 880), (1020, 874), (1018, 869); the bare gap waits for the decorator's water and its edge. The outline of the cavern behind is not drawn, as the game map leaves it out.",
+   "applies_to": {
+    "box": [
+     960,
+     832,
+     1024,
+     896
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond-north-east",
+   "text": "The wall is left open on purpose between (1104, 864) and (1120, 877), as on the game map. The floor stops at the pond, along (1099, 868), (1097, 876), (1099, 882), (1105, 888), (1114, 888); the gap waits for the decorator's water and its edge.",
+   "applies_to": {
+    "box": [
+     1094,
+     858,
+     1126,
+     892
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-east-floor",
+   "text": "Floor is drawn across the wet hollow and the walls are joined past it: the data marks water, but no surface was found and the game map shows the cave running on. The hollow and side tunnel at (1190, 1054) are left out. Water drawn here would lie under the floor.",
+   "applies_to": {
+    "box": [
+     1152,
+     1032,
+     1200,
+     1066
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-south-west-floor",
+   "text": "As pool-east-floor: floor across the hollow, walls joined by hand on the south-west side, side tunnels left out.",
+   "applies_to": {
+    "box": [
+     900,
+     1048,
+     934,
+     1106
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-far-south-west-floor",
+   "text": "As pool-east-floor: floor across the hollow, walls joined by hand on both sides, side tunnels left out.",
+   "applies_to": {
+    "box": [
+     840,
+     1094,
+     876,
+     1130
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-cave-is-street",
+   "text": "The brief warns that the floor behind doors _kej and _kek could be a room. It is drawn as open cave with walls: the game map draws it so, and people walk through it to the passages to 86/12 and 86/16 (R-01).",
+   "applies_to": {
+    "box": [
+     832,
+     896,
+     940,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The game map closes the cave with a round end at all eight passages. They are open here, with 36 px of floor beyond each (E-01, E-03).",
+   "applies_to": {
+    "box": [
+     796,
+     796,
+     1152,
+     1188
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-steps",
+   "text": "Low broken rock steps cross the two slopes, here and at (1184, 1000). The walkable floor runs over them without a break and the game map draws none, so they have no ledge. They are rock, not built stairs.",
+   "applies_to": {
+    "box": [
+     976,
+     924,
+     1012,
+     956
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "19836b20a023eee988a172c10c3484ef1e210d05",
+    "features.geojson": "e80ac6f590626fb76fd4c40988a650dde93a34c7",
+    "frame.json": "dfbdedc8540635763f73c2a2252ecbf9c09f7a45",
+    "trim.json": "20db92c7bc3399b6ff26bc038525217639b75a04",
+    "walkable.geojson": "fa8e2320ec683b5a0bb871d90611c7e40541cf32"
+   },
+   "outputs": {
+    "drawing.svg": "946843b09d7380526411dbb4478ad05ce343596c"
+   }
+  }
+ ]
+}

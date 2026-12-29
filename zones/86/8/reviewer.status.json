@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "5296e40e969538fd6ddd659597e86b169aaf7c16",
+      "drawing.svg": "de8e5ca47ce99bb557239a3d5f3e3e288a70740a",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d623bd82de2cc769c131e8727eeeb17978739254"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-8/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The south wall misses the bulge of rock at (1011, 1069)"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ba6b31426547fb32fffa5a536dc2ff9b14138e62",
+      "frame.json": "1d0fff625a8e390437ef79864f35238975941e62",
+      "walkable.geojson": "fa0c8c1ca8f882e10b52d2921eff909c0ba46473"
+     },
+     "cartographer": {
+      "edges.geojson": "3e9eacb4e0e1ab7ddd159a072230b27df91df705",
+      "features.geojson": "ba6b31426547fb32fffa5a536dc2ff9b14138e62",
+      "frame.json": "1d0fff625a8e390437ef79864f35238975941e62",
+      "trim.json": "14b4e99ffddbe9f335da0152feff5e6d4fd41fa2",
+      "walkable.geojson": "fa0c8c1ca8f882e10b52d2921eff909c0ba46473"
+     },
+     "decorator": {
+      "drawing.svg": "de8e5ca47ce99bb557239a3d5f3e3e288a70740a",
+      "edges.geojson": "3e9eacb4e0e1ab7ddd159a072230b27df91df705",
+      "features.geojson": "ba6b31426547fb32fffa5a536dc2ff9b14138e62",
+      "frame.json": "1d0fff625a8e390437ef79864f35238975941e62",
+      "trim.json": "14b4e99ffddbe9f335da0152feff5e6d4fd41fa2",
+      "walkable.geojson": "fa0c8c1ca8f882e10b52d2921eff909c0ba46473"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/10",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:04Z",
+   "reviewed": {
+    "decor.svg": "b2d5d7be8a99c27a602ee60f798961ec17c785b0",
+    "drawing.svg": "940368e60171120424f518765fbf887a03dfe66c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7ad6fa3e9f41e7ca71019c93eaa9b0d32d9247c3"
+   },
+   "coverage": {
+    "I-7": "The passage to 86/4 is open and fades out; the bend follows the data and the game map. Clean.",
+    "I-8": "Both slopes to the east chamber have stone treads in the texture and the 3D view, so the stair lines are right. The walls follow the data. Clean.",
+    "J-8": "The four loose wall ends lint names are the open sides at the two ponds, as on the game map; the pond edges join them. Clean.",
+    "G-8": "The passage to 86/9 at (928,1024) is open and fades out; walls follow the data. Clean.",
+    "H-8": "The way past the data's shallow pool is open, as on the game map; the dark side holes are rightly left out. Door _2ep is open. Clean.",
+    "G-9": "The passage to 86/9 at (896,1184) is open and fades out; the west end of the upper hollow is right. Clean.",
+    "H-9": "ledge-1 stands on the 9 yalm cliff, meets the wall at both ends and has its shadow; the arrow points from the high side to the low one. Clean.",
+    "I-9": "The passage to 86/11 is open and fades out; the rock island wall-t8f981 is closed and in its place. Clean."
+   },
+   "summary": "The map shows the hollow as the game map does, with true shapes: all four passages are open, the cliff has its line and arrow, and both ponds are there. Every walked part can be reached. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:23Z",
+   "reviewed": {
+    "decor.svg": "3bdadcfd8d1f9c145dc9c5b146c5958f76bd7fed",
+    "drawing.svg": "940368e60171120424f518765fbf887a03dfe66c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0fb37739aa637f0010eff8d3094f7b1499688c42"
+   },
+   "coverage": {
+    "G-8": "Unchanged: the passage to 86/9 is open and fades out. Clean.",
+    "H-8": "Unchanged: the way past the pool is open, the walls join. Clean.",
+    "I-8": "Unchanged: both flights of treads and the walls are right. Clean.",
+    "J-8": "Unchanged: the wall ends are open at the two ponds on purpose, and the pond edges join them. Clean.",
+    "G-9": "Unchanged: the passage to 86/9 is open and fades out. Clean.",
+    "H-9": "The whole arrow crosses ledge-1 from the high side to the low one; its head touches no wall. Clean.",
+    "I-9": "The arrow's tip ends on open floor south of the rock island; the passage to 86/11 is open. Clean."
+   },
+   "summary": "Only the one-way arrow changed: it now has its whole size and stands well in the way. The rest of the map is as it was, and right. No new findings."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The arrow is now the whole rm-one-way, 112 by 40, with its anchor at the same spot on the edge, (1038,1118).",
+     "changed": [
+      "drop-ledge-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop-ledge-1 is now the whole rm-one-way, 112 by 40, and still crosses the edge at (1038,1118). Its head stands clear of the walls on both sides."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    1008,
+    1104,
+    1083,
+    1131
+   ],
+   "ids": [
+    "drop-ledge-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The red arrow is smaller than on 86/11 and 86/12",
+   "text": "The arrow has 65 % of its size, while those on 86/11 and 86/12 are whole. L-06 allows the small one only where the head is wider than the way. The way here is over 30 px wide and the whole head about 21, and 86/11 has whole arrows in ways as narrow. Right (Z-01): the whole rm-one-way, 112 by 40, at the same spot on the edge.",
+   "status": "fixed"
+  }
+ ]
+}

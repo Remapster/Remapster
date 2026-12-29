@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7378993429335e5363d2091bcb7fb6e8de480cd3",
+    "features.geojson": "c76d73ac4af33a200d04cb5df5c06509982ea2bd",
+    "frame.json": "04b3e252a77c7b649677ad5cf95f3d91dcad4c9e",
+    "trim.json": "17e5467988be6ec7b3219fdb6b6ce96d00655f03",
+    "walkable.geojson": "ea43de5792dbadeefb7ed451b19f5e4ff00cb8ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "natural-cave",
+   "text": "One natural cave: every wall is rm-s-wall and the floor is rm-f-floor_field, although the traced lines carried the class of built walls.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-as-floor",
+   "text": "The floor runs on over the shallow pool on purpose, with no line at its banks. It lies across the only way between the west passage and the south hall, the game map draws plain ground there, and in 3D it shows as slightly darker sand. Water drawn under the floor would be hidden here. If it is to show as water, the floor needs a hole first: send it back to the cartographer.",
+   "applies_to": {
+    "box": [
+     970,
+     1058,
+     998,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-arms-closed",
+   "text": "The wall runs straight across the mouths of the two low arms of the pool, north-east and west. They are no ways, and the game map draws neither.",
+   "applies_to": {
+    "box": [
+     960,
+     1048,
+     1012,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-ends-closed",
+   "text": "The wall closes the south hall and the east hall across the mouths of the rock clefts, at the foot of the rock. No floor people walk to lies in them; the game map closes both halls too.",
+   "applies_to": {
+    "box": [
+     974,
+     1036,
+     1182,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "buttress",
+   "text": "The notch in the north wall is a boulder about 7 yalm high. The wall goes round its foot. The game map leaves it out.",
+   "applies_to": {
+    "box": [
+     1100,
+     908,
+     1118,
+     922
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "Five passages are open, one to 86/16 (west) and four to 86/17, though the game map rounds them off. The floor past each follows the bend of the cave on the next map for about 32 px. The door frame at 1088,1056 is an opening inside this map, not a passage.",
+   "applies_to": {
+    "box": [
+     925,
+     850,
+     1190,
+     1082
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7378993429335e5363d2091bcb7fb6e8de480cd3",
+    "features.geojson": "c76d73ac4af33a200d04cb5df5c06509982ea2bd",
+    "frame.json": "04b3e252a77c7b649677ad5cf95f3d91dcad4c9e",
+    "trim.json": "17e5467988be6ec7b3219fdb6b6ce96d00655f03",
+    "walkable.geojson": "ea43de5792dbadeefb7ed451b19f5e4ff00cb8ca"
+   },
+   "outputs": {
+    "drawing.svg": "01674a5f879da38cf0150e30e91313de8d06c150"
+   }
+  }
+ ]
+}

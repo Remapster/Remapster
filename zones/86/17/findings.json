@@ -1,0 +1,207 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/17",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:06Z",
+   "reviewed": {
+    "decor.svg": "4dcec205ae9463c55b8cc38cb51b36aa5de4bf7f",
+    "drawing.svg": "946843b09d7380526411dbb4478ad05ce343596c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5d9f871757e5975e97e4df7169d27e1ce97e31f0"
+   },
+   "coverage": {
+    "H-6": "only the way past the north passage to 86/12; open and fading, clean",
+    "H-7": "cave hall and north passage follow data and game map; the basin sits in the open wall, its edge towards the floor is angular; the two flagged wall ends at (986, 877) and (1013, 862) meet the shore line and are meant",
+    "I-7": "north-east arm and pond at the right place; the pond's edge towards the floor is angular; the two flagged wall ends at (1104, 864) and (1120, 877) meet the shore line and are meant",
+    "G-7": "both passages to 86/12 are open and fade out, walls follow the data; clean",
+    "G-8": "west cave and its forks follow data and game map; the hollow at (920, 1064) is floor with walls joined past it",
+    "H-8": "the way south and the passage to 86/18 are open, walls follow the data; the drops listed on the slope at (994, 938) are broken rock steps on unbroken walkable floor, no ledge needed",
+    "F-9": "only the way past the west passage to 86/16; open and fading, clean",
+    "G-9": "the hollow at (856, 1112) is floor and its walls are joined past it; both ways run on, side holes left out rightly",
+    "I-8": "the slope and the passage to 86/18 are open; the wet hollow at (1176, 1044) is floor as on the game map, the side holes are left out; the steps on the slope are broken rock on unbroken walkable floor",
+    "H-9": "the junction and the passage south to 86/18 are open; the 1.9 yalm drop listed at (994, 1088) is the rock frame of door _ken in the trim, the 3D view shows flat floor there",
+    "I-9": "only the way past the passage to 86/18; open and fading, clean"
+   },
+   "summary": "A clean cave map: every way is open, all eight passages run on and fade, and the walls follow the data and the game map. Only the shore of the two ponds towards the floor is angular beside the smooth walls."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:24Z",
+   "reviewed": {
+    "decor.svg": "f2ac1b6ec1fbe0b124c61e3060754439ecf5fabb",
+    "drawing.svg": "946843b09d7380526411dbb4478ad05ce343596c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5232182f704fd096794e2fd7e77e77cdc47bd3b6"
+   },
+   "coverage": {
+    "H-6": "only the way past the north passage; unchanged and clean",
+    "H-7": "the basin is plain water with a shore of full strength; five faint step lines cross the west slope from wall to wall along the rock bands; the shore towards the floor is still angular (F001)",
+    "I-7": "the pond's shore has its full strength; its edge towards the floor is still angular (F001)",
+    "G-7": "both passages to 86/12 open and fading; unchanged and clean",
+    "G-8": "west cave unchanged; walls and forks follow the data",
+    "H-8": "unchanged; the way south and the passage to 86/18 are open",
+    "I-8": "five faint step lines cross the east slope from wall to wall along the rock bands; the passage to 86/18 is open",
+    "H-9": "unchanged; the junction and the passage south are open",
+    "I-9": "only the way past the passage to 86/18; unchanged and clean"
+   },
+   "summary": "A clean cave map: every way is open, all eight passages run on and fade. Both slopes now have their step lines and the north-west basin is plain water with a clear shore. Only the ponds' shore towards the floor is still angular."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b2",
+   "box": [
+    996,
+    866,
+    1116,
+    895
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ponds' shore towards the floor is angular",
+   "text": "The edge of floor-1 at the two ponds, (999, 891) to (1018, 869) and (1099, 868) to (1114, 888), runs in straight pieces with hard corners, while the walls beside it come out smooth (M-02). The texture shows a rounded shore at both. Add a few points so that each stretch bends softly, and keep the end points on the walls. The decorator's water.basin-north-west, water.basin-north-west-edge, water.pond-north-east and water.pond-north-east-edge follow the same points and must then be redrawn to match. Also in: I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "drawing.svg has not changed: the edge of floor-1 at both ponds still runs in straight pieces with hard corners."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both slopes have five thin step lines across the climb, along the bands of rock in the texture and from wall to wall.",
+     "changed": [
+      "stairs.slope-west-1",
+      "stairs.slope-west-2",
+      "stairs.slope-west-3",
+      "stairs.slope-west-4",
+      "stairs.slope-west-5",
+      "stairs.slope-east-1",
+      "stairs.slope-east-2",
+      "stairs.slope-east-3",
+      "stairs.slope-east-4",
+      "stairs.slope-east-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both slopes have five thin rm-s-stair lines across the climb, along the rock bands of the texture, and they end on the walls at both sides."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/b4",
+   "box": [
+    982,
+    926,
+    1010,
+    952
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The two stepped slopes have no steps",
+   "text": "Each is the same slope as on 86/5, 86/9, 86/10, 86/14 and 86/15: about 10 yalm down in bands of rock that run across the way in the texture. Those five maps draw the bands as steps (five or six rm-s-stair lines, F-08); here the slope is bare, so one kind of thing has two looks (Z-01). Right: the same thin lines across the climb, along the rock bands. They are at about (996,940), south-west of the north hall, and at about (1180,1002), on the way down its east side. The box is round the first.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The basin is plain water without the oval. Its shore and that of the north-east pond no longer have data-unreached, so they have the full strength of rm-s-water_edge.",
+     "changed": [
+      "water.basin-north-west",
+      "water.basin-north-west-shore",
+      "water.pond-north-east-shore"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The basin is plain water without the oval, and its shore and that of the north-east pond have the full strength of rm-s-water_edge."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/b2",
+   "box": [
+    964,
+    842,
+    1022,
+    892
+   ],
+   "ids": [
+    "water.basin-north-west",
+    "water.basin-north-west-shore"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The flooded cave has a hole in its water and a fainter edge than the others",
+   "text": "water.basin-north-west leaves an oval of bare paper at about (1007,866) that reads as an island. The game map shows plain green there, and the caves of 86/5, 86/10, 86/11, 86/14 and 86/15 are plain water. Its shore is also fainter than on any other map: rm-s-water_edge is pale already, and data-unreached halves it again. Right (Z-01): water without the oval, and a shore as strong as on 86/10 and 86/11, without data-unreached. The same goes for the shore of the pond in the north-east, water.pond-north-east-shore.",
+   "status": "fixed"
+  }
+ ]
+}

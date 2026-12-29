@@ -1,0 +1,197 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (caves 0.989; all floor 0.989); marked not floor, in none of these shares: 20.3 m.u.² of reached floor: caves.ops[1] 1.8 (hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it); caves.ops[2] 0.8 (hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it); caves.ops[3] 0.6 (hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it); caves.ops[4] 0.6 (hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it); caves.ops[5] 1.8 (hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it); caves.ops[6] 2.2 (hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it); caves.ops[7] 1.2 (hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it); caves.ops[8] 1.2 (hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it); caves.ops[9] 2.2 (hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it); caves.ops[10] 1.9 (hole in the cave wall over the pool, 3 to 4 yalms over its bed: the game map does not draw it); caves.ops[11] 0.9 (the same hole over the next pool); caves.ops[12] 0.8 (the same hole over the third pool); caves.ops[13] 1.9 (rock shelf on the cave wall, 4 to 5 yalms over the floor: nobody can reach it); caves.ops[14] 0.9 (rock shelf on the cave wall, 4 to 5 yalms over the floor: nobody can reach it); caves.ops[15] 0.9 (rock shelf on the cave wall, 4 to 5 yalms over the floor: nobody can reach it); caves.ops[16] 0.7 (top of a boulder standing on the cave floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e80ac6f590626fb76fd4c40988a650dde93a34c7",
+    "frame.json": "dfbdedc8540635763f73c2a2252ecbf9c09f7a45",
+    "walkable.geojson": "fa8e2320ec683b5a0bb871d90611c7e40541cf32"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pools-across-the-way",
+   "text": "The data marks the ground as water over the full width of the cave at three spots: (294, 261), (230, 266) and (214, 278) in map units. It is a dark, wet-looking hollow about half a yalm to 1.5 yalms lower than the floor beside it; no water surface was found over it. The data counts it as no walkable floor, so the floor stops at each and the wall lines break off or run across the way there. The game map draws the cave running on without a break. Do not draw a wall across; join the walls on both sides past the pool.",
+   "applies_to": {
+    "box": [
+     290,
+     258,
+     297,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-south-west",
+   "text": "The second of the pools in pools-across-the-way: the same join is needed here.",
+   "applies_to": {
+    "box": [
+     227,
+     263,
+     233,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-far-south-west",
+   "text": "The third of the pools in pools-across-the-way: the same join is needed here.",
+   "applies_to": {
+    "box": [
+     211,
+     275,
+     217,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "missing-wall-lines",
+   "text": "The wall lines are missing where the cave has a wall: the south side of the way from (208, 282) to (212, 280), and the west side from (229, 267) to (231, 276). Follow the edge of the floor there.",
+   "applies_to": {
+    "box": [
+     208,
+     266,
+     232,
+     283
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-west-water-cavern",
+   "text": "The dark cavern at the north-west corner is a basin whose bed is about 10 yalms under the cave floor, with rock pillars in it; the ground slopes into it at (250, 220). Nobody can walk there. The game map leaves the wall open here and shows only a pale green patch, no outline of the cavern.",
+   "applies_to": {
+    "box": [
+     240,
+     208,
+     256,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-east-pond",
+   "text": "A pond with water plants in a niche of the wall, 1 to 4 yalms lower than the cave floor. The game map leaves the wall open here and shows a pale green patch.",
+   "applies_to": {
+    "box": [
+     274,
+     215,
+     281,
+     222
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "holes-in-the-walls",
+   "text": "The narrow dark stubs outside the walls are holes high in the rock, out of reach over the cave floor or a pool. The trim counts them as no floor and the game map does not draw them. The brief and the floor pictures still show them as spikes on the floor's edge: run the wall straight past. So do the rock shelves, the small level 1 pieces at (220, 254), (254, 275.6) and (258, 284.4).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-bench",
+   "text": "Piece P13 of the brief is a low rock bench at the foot of the wall, no bridge: treat it as plain floor.",
+   "applies_to": {
+    "box": [
+     218,
+     255,
+     221,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulder",
+   "text": "The small level 1 piece here is the top of a boulder on the cave floor; the floor runs on round and under it.",
+   "applies_to": {
+    "box": [
+     267,
+     226,
+     269,
+     228.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e80ac6f590626fb76fd4c40988a650dde93a34c7",
+    "frame.json": "dfbdedc8540635763f73c2a2252ecbf9c09f7a45",
+    "walkable.geojson": "fa8e2320ec683b5a0bb871d90611c7e40541cf32"
+   },
+   "outputs": {
+    "trim.json": "20db92c7bc3399b6ff26bc038525217639b75a04"
+   }
+  }
+ ]
+}
