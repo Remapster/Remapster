@@ -1,0 +1,110 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d21f58161ed564ec3610d29b2576312c04934839",
+    "edges.geojson": "d2edca72a30eee356b0fbee7aa6697447208da3c",
+    "features.geojson": "6e06da83d1f63bad23738f537e1be31bb7b5b5f6",
+    "frame.json": "105d0cfebdc4f7ba5ba2cac41624ce26227e9884",
+    "trim.json": "e767a094f2804bca6662ad04a65f0e3ba1a9b119",
+    "walkable.geojson": "3585a018a327108082adaddbcbfe12688c73fcb9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "guntower-removed",
+   "text": "Row 4: the guntower at I-8 is gone in the game. Its shape, its label Grauberg Guntower and the leader are taken out. The game map of this zone does not name it either.",
+   "applies_to": {
+    "box": [
+     1149,
+     1061,
+     1178,
+     1078
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates-no-names",
+   "text": "Rows 1 to 3 and 17 to 19: the three exits are gone, so there is no exit name, arrow or decor at J-4, L-4 and C-14. The map has no exits.",
+   "applies_to": {
+    "box": [
+     1228,
+     392,
+     1556,
+     592
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rows-without-decor",
+   "text": "Rows 5 to 13, 15 and 16 (guard posts, the buildings at E-12 and G-10, a barricade at J-6): the decor had nothing on these places, so nothing of it changes. Row 14 (rocks at B-8) lies west of the drawn floor; nothing is drawn there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-lake-kept",
+   "text": "The lake east of J-9 stays as on the original: the game map of this zone draws it too. The texture shows a small valley of grass and rock at its west end and the brief lists no water there. A known difference from the data.",
+   "applies_to": {
+    "box": [
+     1249,
+     846,
+     1872,
+     1257
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d21f58161ed564ec3610d29b2576312c04934839",
+    "edges.geojson": "d2edca72a30eee356b0fbee7aa6697447208da3c",
+    "features.geojson": "6e06da83d1f63bad23738f537e1be31bb7b5b5f6",
+    "frame.json": "105d0cfebdc4f7ba5ba2cac41624ce26227e9884",
+    "trim.json": "e767a094f2804bca6662ad04a65f0e3ba1a9b119",
+    "walkable.geojson": "3585a018a327108082adaddbcbfe12688c73fcb9"
+   },
+   "outputs": {
+    "decor.svg": "3fb348e22ce5e77ddf21ef3d35205162e3dff609",
+    "labels.json": "dfa4ce4719e340c066a19ea4bb45e623698fa8e4"
+   }
+  }
+ ]
+}
