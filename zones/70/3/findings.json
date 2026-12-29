@@ -1,0 +1,57 @@
+{
+ "format": "remapster-findings/2",
+ "map": "70/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:44Z",
+   "reviewed": {
+    "decor.svg": "b886ebc62b8a0ba0a851381ee86351ae0c2cfe5a",
+    "drawing.svg": "e4a5af82e0d1120a738cd5166f08e7a1271efb7c",
+    "labels.json": "71ffc5a8988cbf0fd677d7583c6ca9d08f785cf9",
+    "map.svg": "f868f42e518b57a759f06fc770809bd408b17886"
+   },
+   "coverage": {
+    "G-8": "Exit arrow starts at the end of the way past the door, points north-west as on the game map and touches nothing; the name stands near its tip, where the game map prints it, clear of grid lines.",
+    "H-8": "North hall, both alcoves and the counter line match texture and game map. The wall is open at the double door, which 3D shows. The low octagonal platform is under 0.5 yalm and rightly has no line. The staff floor behind the counter is closed off on purpose; reach's island there is fine.",
+    "G-9": "Outer bend of the corridor and the west corner of the south hall: walls join, the way is clear.",
+    "H-9": "Corridor is open into both halls, walls join, the counter line ends on the hall's wall. The ticket windows are shuttered in 3D, so the straight south-west wall is right; no upper floor is drawn, rightly."
+   },
+   "summary": "A small, clean map: two halls joined by a bent corridor, with one exit to Bastok Mines. Walls, floor, counter line, label and arrow agree with the data and the game map, and every open floor can be reached from the exit. The one thing left is for the data: the exit is not in it, so its label has no link."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-8/a3",
+   "box": [
+    951,
+    1010,
+    984,
+    1043
+   ],
+   "ids": [
+    "exit.bastok-mines"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The exit to Bastok Mines is not in the data",
+   "text": "exits.json and the brief list no exit on this map, but the game map writes 'Bastok Mines' with an arrow here, and 3D shows a double door at about (979, 1038). The decorator added the label exit.bastok-mines by hand, so it has no link to its zone. Right would be an entry for this exit in the data, with the zone it leads to, so that the label gets its link. The drawing itself needs no change.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
