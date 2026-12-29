@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5665538c8df9230827de1b12c316f6322e243bf3",
+    "edges.geojson": "2c987ebef99910dbabc94f4fe618f068839ecd22",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8e279d1389a335be317d971a4513867b9f5c3e8e",
+    "trim.json": "c6ab1985afb6c134cde2952a0d9fe51ec489f3bb",
+    "walkable.geojson": "a7877e0c2ada178a8157e61b7c3f1627f463c45e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "exit-label-added",
+   "text": "exits.json lists no exit, so I added the label and arrow to Southern San d'Oria myself. The text and place are from the game map, which prints them beside the east door. The link, zone 230, is in no file here for this exit: please check the number.",
+   "applies_to": {
+    "box": [
+     1079,
+     985,
+     1420,
+     1088
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "counter-drawn",
+   "text": "The counter is drawn as the cartographer asked, in its true width of 3 to 4 px, so little paper shows between its two lines. It ends at the inner edge of the walls. The strip behind it is for staff and stays plain floor.",
+   "applies_to": {
+    "box": [
+     1012,
+     1034,
+     1032,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-platform-left-out",
+   "text": "The low platform of two steps in the west side room is left out on purpose: the game map does not draw it, people can step on it, and steps wholly inside a room are not drawn (F-08).",
+   "applies_to": {
+    "box": [
+     980,
+     1000,
+     1008,
+     1028
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5665538c8df9230827de1b12c316f6322e243bf3",
+    "edges.geojson": "2c987ebef99910dbabc94f4fe618f068839ecd22",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8e279d1389a335be317d971a4513867b9f5c3e8e",
+    "trim.json": "c6ab1985afb6c134cde2952a0d9fe51ec489f3bb",
+    "walkable.geojson": "a7877e0c2ada178a8157e61b7c3f1627f463c45e"
+   },
+   "outputs": {
+    "decor.svg": "da3c0469d0cd4da13984aa957af320ee7b62acd7",
+    "labels.json": "19c68a7e274f9845c7aff079a639ee2663fe0a37"
+   }
+  }
+ ]
+}
