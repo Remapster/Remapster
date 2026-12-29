@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+    "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+    "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+    "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+    "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+    "walkable.geojson": "fbd7c81fda5bedf270cfc7563d519e12a29d9a36"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "trees",
-   "text": "One conifer stands at each of the 20 trees the game map draws with a clear crown, its foot in the bite of the wall. The game map's crowns are over twice as tall; the stencil keeps its own size (L-06). Three more stand in the closed rings at (1011, 1044), (851, 1324) and (884, 1363), where the game map shows only a trunk, to say why the floor has a gap (L-03). At the 37 places where the game map shows a bare trunk without a clear crown, a plain pointed trunk of one shape stands with its foot in the bite.",
+   "text": "One conifer stands at each of the 20 trees the game map draws with a clear crown, its foot in the bite of the wall. The game map's crowns are over twice as tall; the stencil keeps its own size (L-06). Three more stand in the closed rings at (1011, 1044), (851, 1324) and (884, 1363), where the game map shows only a trunk, to say why the floor has a gap (L-03). At the 37 places where the game map shows a bare trunk without a clear crown, a plain pointed trunk of one shape stands with its foot in the bite. Eleven of them are shorter, 20 to 25 px, so that they do not close a narrow way or cover the south pit.",
    "applies_to": {
     "box": [
      540,
@@ -164,6 +182,23 @@
    },
    "outputs": {
     "decor.svg": "012bfa4f663f812e4186822ef04514a3f4c7b08a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+    "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+    "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+    "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+    "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+    "walkable.geojson": "fbd7c81fda5bedf270cfc7563d519e12a29d9a36"
+   },
+   "outputs": {
+    "decor.svg": "2069be9e155bce09ce50af39b1ca0cb611466d09",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

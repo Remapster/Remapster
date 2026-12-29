@@ -1,6 +1,7 @@
-# Escha - Zi'Tah, map 288/0, decorator, r1
+# Escha - Zi'Tah, map 288/0, decorator, r2
 
 There were no remarks. F001 (37 bare trunks missing): fixed, each is drawn as a plain pointed trunk.
+F002 (trunks that close a narrow way): fixed, ten trunks and the one at the south pit are shorter.
 
 ## Drawn
 - 20 conifers where the game map draws a tree with a clear crown, and 3 in the closed rings on the floor.
