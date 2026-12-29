@@ -9,3 +9,7 @@ No remarks and no findings were open.
 
 Unsure: whether the original left the middle range out only because tunnels ran there. If it was left out for another reason, take out mountain-middle-1 to -3.
 The leader of Thousandfall Ridge crosses five lines, as on the approved original; it is left alone.
+
+## Round r1
+
+The floorplan changed in one place: the gully (ledge-ta6d48) now ends in J-10. None of the decor or labels lay on the part that went, so decor.svg and labels.json are unchanged.
