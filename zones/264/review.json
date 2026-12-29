@@ -1,0 +1,252 @@
+{
+ "format": "remapster-findings/2",
+ "map": "264",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T06:01Z",
+   "reviewed": {
+    "264/1": "ababa849190a449ab3a817c3c58503b422eb4029",
+    "264/10": "db8b5c178c96d51a94eb2bfaeab5784bb6af2fb6",
+    "264/11": "afd2580598380143504ad200011337204dcc0410",
+    "264/2": "90874914d8b37d7020506553081a2bd9df3fe597",
+    "264/3": "a9d05b32fcfacc358cb3add15634bc738130bc14",
+    "264/4": "bdf07ee5b4bc7ec9f6021777eeb21f04f1d1d455",
+    "264/5": "dde927277649c944506987f7d2c6cee23a76682a",
+    "264/6": "c2e6a609cec00247aff713083d90301b027b0356",
+    "264/7": "2040f46e3d6ab39a46bde80d7c8e27bfd145dd40",
+    "264/8": "42342474537ff25bacf3f885e37cfe00c1800ff0",
+    "264/9": "eff5ad2b7140096aee7e4aeb886d9bf0eb097017"
+   },
+   "summary": "The 15 passages between the 11 maps line up and are open from both sides, and the 8 ways that end at a door without a second map are open too. 264/3 does not fit the others: its floor is a block of terrain squares and its walls have gaps and double lines. One door of roots is drawn on 264/8 but not on 264/3 and 264/9; the rest are small differences in how trees and titles are drawn.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "264/3",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    852,
+    892,
+    1300,
+    1276
+   ],
+   "ids": [
+    "floor-1",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-31",
+    "wall-32",
+    "wall-37"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The floor is a block of terrain squares, and the walls round it have gaps",
+   "text": "floor-1 follows the square edges of the game's terrain, not the walls. The high grass banks behind the walls have the floor's colour, also inside the island at (950, 1088), and the floor ends in straight steps, such as at (1108, 1148) and (916, 1212). On the ten other maps the floor stops at the walls and the banks are paper. So a player who comes from 264/2, 264/4 or 264/5 cannot tell way from bank here. The walls also leave gaps that look like ways: at (1055, 1100) between wall-9 and wall-10, and at (951, 1168) between wall-11 or wall-32 and wall-10. In the height map the sunken way lies at about 0 yalms and the bank behind both gaps at 5 or more. Right: floor-1 runs along the inner wall line, as on 264/11, with the island cut out; both gaps are closed; the four passages and their floor (floor-2 to floor-5) stay as they are, as they line up with the other maps. Also in: G-8, G-9, G-10, H-9, I-7, I-8, J-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "264/3",
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    857,
+    898,
+    1262,
+    1237
+   ],
+   "ids": [
+    "wall-23",
+    "wall-24",
+    "wall-25",
+    "wall-26",
+    "wall-27",
+    "wall-28",
+    "wall-29",
+    "wall-30",
+    "wall-31",
+    "wall-32",
+    "wall-33",
+    "wall-34",
+    "wall-35",
+    "wall-36",
+    "wall-37"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Second wall lines beside the first ones, and loose ends",
+   "text": "Along many ways a second line runs 5 to 10 px behind the wall: the top of the same bank. Others end loose on the bank, such as wall-35, wall-36, wall-30 and wall-31. No other map of the zone draws the banks so: there each side of a way is one line (Z-01). The strips between the two lines read as narrow ledges to walk on. Right: one line at the foot of each bank, joined from corner to corner, as on 264/2 and 264/11. Look at each of the named walls: keep a piece only where it is itself the edge of the floor or closes a gap. Also in: G-8, G-9, H-7, H-8, I-7, J-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "264/8",
+   "role": "decorator",
+   "cell": "I-11",
+   "box": [
+    1112,
+    1331,
+    1127,
+    1362
+   ],
+   "ids": [
+    "root-barrier",
+    "root-barrier-a",
+    "root-barrier-b",
+    "root-barrier-c",
+    "root-barrier-d"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A door of roots is drawn across the way here, and on no other map",
+   "text": "The roots across the way at (1120, 1344) are the door _7b2 in doors.md. The same roots, seen in 3D, stand on 264/3 at (1204, 924) and (884, 1180), doors _7b0 and _7b3, and on 264/9 at (908, 1168), door _7b1. Those maps leave the way open there. So a player reads this one way as blocked and the three others as free. The map draws no door symbols, and the way at a door is open (R-03). Right: the way open and empty here too, as on 264/3 and 264/9: take out the five shapes named.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "264/2",
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    888,
+    983,
+    914,
+    1006
+   ],
+   "ids": [
+    "great-tree-north",
+    "great-tree-north-trunk",
+    "great-tree-west",
+    "great-tree-west-trunk"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The big tree at the bend is drawn in another way than on 264/8",
+   "text": "Here the big tree is a dark, angular ring with an angular one inside. On 264/8 the same kind of tree at the same kind of bend is a brown, rounded outline with a dot in it, such as big-tree-nw. One kind of thing has one style (Z-01). Right: draw the two trees as on 264/8, rounded, rm-s-decoration with the dot; the wall round them stays. Also in: G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "264/11",
+   "role": "decorator",
+   "cell": "J-8",
+   "box": [
+    1206,
+    1020,
+    1264,
+    1077
+   ],
+   "ids": [
+    "root-hollow.grain"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The hollow tree at the dead end has grain lines only here",
+   "text": "The hollow tree round the dead end stands on 264/2 at (970, 1175) and 264/6 at (1080, 840) as well, as a plain outline. Only here it has three brown lines inside. Right: the plain outline, as on the two others (Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "264/1",
+   "role": "compose",
+   "cell": "H-2",
+   "box": [
+    960,
+    190,
+    1090,
+    236
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Only this map has \"Map #1\" under its title",
+   "text": "264/1 has the line \"Map #1\" under the title banner; 264/2 to 264/11 have none. exits.json has the map number 1 here and null on the others. How maps are numbered is still under discussion (E-04), but the maps of one zone should be alike: a number on all or on none.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "264/1",
+  "264/2",
+  "264/3",
+  "264/4",
+  "264/5",
+  "264/6",
+  "264/7",
+  "264/8",
+  "264/9",
+  "264/10",
+  "264/11"
+ ]
+}
