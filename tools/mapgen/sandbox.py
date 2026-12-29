@@ -123,7 +123,7 @@ SVGEDIT = ('svgedit.py', 'tools/mapgen/agent/svgedit.py')   # svgq's path editin
 SVGQ = [('svgq.py', 'tools/mapgen/agent/svgq.py'),      # every role's: the SVGs by element (SPEC 28), and the
         ('svgreach.py', 'tools/mapgen/agent/svgreach.py')]  # module of its reach, doors and diff --cells
 SVGQ_PARTS = [('svglabels.py', 'tools/mapgen/agent/svglabels.py'),   # svgq's commands in their own files, beside it
-              ('svgtraced.py', 'tools/mapgen/agent/svgtraced.py')]
+              ('svgtraced.py', 'tools/mapgen/agent/svgtraced.py'), ('svgbanner.py', 'tools/mapgen/agent/svgbanner.py')]
 COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'), *SVGQ,
                *SVGQ_PARTS, SVGEDIT]
 TERMS = ('terms.md', '.claude/skills/remapster-terminology/roles.md')    # every role's: the words mapgen uses
