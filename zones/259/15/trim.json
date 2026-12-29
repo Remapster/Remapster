@@ -1,0 +1,69 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "waterways",
+   "why": "the one storey of the waterways: walkways, planting beds, the stone platform and the tunnel to the east stairs",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "vaults and roofs over the walkways",
+     "box": [
+      0,
+      0,
+      302.5,
+      512
+     ]
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "kiarch01",
+      "kiarch05",
+      "kiarch06"
+     ],
+     "why": "timber gate frames and the open frames over the four planting beds: beams 5 to 9 yalms over the walkway, nobody walks on them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "saibai_obj01",
+      "saibai_obj02",
+      "saibai_obj03",
+      "saibai_obj04",
+      "_yasai_05",
+      "_yasai_08",
+      "_yasai_11",
+      "_yasai_12"
+     ],
+     "why": "crops and the poles they hang on, in the open beds between the walkways"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "suiimon"
+     ],
+     "why": "top edge of the closed water gate at the end of the south walkway"
+    },
+    {
+     "op": "cut",
+     "h": 13.5,
+     "box": [
+      302.5,
+      300,
+      309,
+      308
+     ],
+     "why": "upper half of the east stairs, which the game map draws: only the tunnel vault over them goes"
+    }
+   ]
+  }
+ ]
+}

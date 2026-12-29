@@ -1,0 +1,29 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole forest floor; the few raised pieces (roots, banks) show in the same picture",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns, branches and arches over the floor"
+    }
+   ],
+   "tracing": {
+    "reach_yalm": 5
+   }
+  }
+ ]
+}

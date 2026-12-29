@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4e3cb0c8624047388c3a7c6a091182c4c2bd83ac",
+    "features.geojson": "45d0a6901638724a9b4605760594cc385a672f51",
+    "frame.json": "ff18856e3e6450e224a69d610df39a1af987fb78",
+    "trim.json": "57a065f341263abbd3fef9de10ab7ccf2cdd93a3",
+    "walkable.geojson": "2a7fb0ed573cf5e0967ca6a53f2a71750cfd979e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "canal-water",
+   "text": "The strips between the inner lines (edges of the walkways) and the outer lines (canal walls) are the canal, green on the game map. They are bare paper in the drawing on purpose: water goes there. It runs on through the narrow necks beside the walkways at each door, about 7 px wide.",
+   "applies_to": {
+    "box": [
+     680,
+     640,
+     1376,
+     1408
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-canal-square",
+   "text": "The small closed square south-east of the large hall is open canal between the walkways, green on the game map: water, no hole or pit mark.",
+   "applies_to": {
+    "box": [
+     977,
+     1265,
+     1007,
+     1295
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "round-gates",
+   "text": "A closed round gate fills the canal at the north, south and three east passages. The canal ends at a wall line there, as on the game map, and only the walkway is open. svgq doors measures the whole gate (64 px) and reports these doors; the way people walk is 18 px wide.",
+   "applies_to": {
+    "box": [
+     960,
+     608,
+     1408,
+     1440
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-south-canals",
+   "text": "Known difference from the game map: it stops the north way at about y 700 and paints the south basin plain. The data has the same canal basin with a walkway at both, so both are drawn like the three in the east. Water belongs in both.",
+   "applies_to": {
+    "box": [
+     960,
+     640,
+     1024,
+     1408
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-stairs",
+   "text": "The game map draws a small box at the west end. It is a stairway that climbs west from x 576 to x 544, open at the top, with nothing in the data beyond. Its floor is on context and fades out; the stairs are the decorator's.",
+   "applies_to": {
+    "box": [
+     544,
+     759,
+     576,
+     777
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "clutter",
+   "text": "Crates, barrels and planks in the chambers and the large hall, wall brackets and pillar feet in the canal have no lines on purpose; measure.py drops still lists them.",
+   "applies_to": {
+    "box": [
+     680,
+     712,
+     1376,
+     1408
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4e3cb0c8624047388c3a7c6a091182c4c2bd83ac",
+    "features.geojson": "45d0a6901638724a9b4605760594cc385a672f51",
+    "frame.json": "ff18856e3e6450e224a69d610df39a1af987fb78",
+    "trim.json": "57a065f341263abbd3fef9de10ab7ccf2cdd93a3",
+    "walkable.geojson": "2a7fb0ed573cf5e0967ca6a53f2a71750cfd979e"
+   },
+   "outputs": {
+    "drawing.svg": "cf251714f34d34724e3ceb3de57f752de181cd4d"
+   }
+  }
+ ]
+}

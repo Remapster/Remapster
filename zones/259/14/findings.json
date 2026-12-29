@@ -1,0 +1,132 @@
+{
+ "format": "remapster-findings/2",
+ "map": "259/14",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:23Z",
+   "reviewed": {
+    "decor.svg": "75c826c049bf24d0eff2797a7c178bfc74d54610",
+    "drawing.svg": "ff2b99a67484df6554f406a8e90fd2c8c46ef74e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "63f75502f369d985b6e8d4eeadffec32be57289d"
+   },
+   "coverage": {
+    "F-6": "northwest passage open between the two gate bars, deck whole up to the gate, short fading way past it; channel walls match the data",
+    "G-6": "deck turns south with both edges closed, outer wall matches the game map, no line across the way",
+    "G-7": "square chamber with its two openings of true width; edges and channel match height and texture",
+    "H-6": "north passage open between its two gate bars, deck runs through, fading way past it",
+    "H-7": "chamber whole, the barrel racks along its west and south sides rightly left out, floor runs on under them; ways north and east open",
+    "I-7": "way from the north chamber enters the east hall open; hall's west edge follows the data's deck",
+    "J-7": "northeast corner of the hall with its notch as on the game map; crates on the edge left out, floor whole",
+    "I-8": "drawbridge at _p7r is floor straight through, both hall entrances and the way south open",
+    "J-8": "southeast part of the hall and the wide channel round it match height and game map",
+    "K-7": "only the channel's straight east wall on the cell's edge, bare land beyond",
+    "K-8": "east wall ends in a closed corner at the south, bare land beyond",
+    "G-8": "chamber with ways north, east and south, crates in the corners left out, all openings clear",
+    "H-8": "long deck to the drawbridge, straight and open, the wall blocks in the channel left out",
+    "G-9": "ramp down from the west side reaches the south hall open; hall is 4.8 yalm lower, but has the plain tone, as the map has little height (H-01)",
+    "H-9": "northeast ramp winds down to the hall round the channel corner, open and as on the game map",
+    "E-9": "west passage open between its gate bars, deck whole, fading way past it",
+    "F-9": "chamber with crates left out, ways west and south open, outline matches the data",
+    "F-10": "deck turns east round the bend, both edges and the channel wall closed",
+    "G-10": "southwest ramp winds down to the south hall and is open at both ends, corner of the channel as on the game map",
+    "I-9": "drawbridge at _p7s is floor straight through, bend to the west open, edges closed",
+    "H-10": "southeast ramp winds down to the hall and is open at both ends; timber by the east wall left out",
+    "I-10": "long deck east, straight and open; wall blocks in the channel left out",
+    "J-10": "dead-end chamber, open to the west only, closed round as in height and game map",
+    "K-10": "only the channel's straight east wall on the cell's edge, bare land beyond"
+   },
+   "summary": "The decks, chambers, two halls and four ramps match the data and the composition of the game map, and all three passages and both drawbridges are open. The channel has the water colour of the game map. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:32Z",
+   "reviewed": {
+    "decor.svg": "0cf6965dfda3ade65d0890888792ce86b8e79033",
+    "drawing.svg": "ff2b99a67484df6554f406a8e90fd2c8c46ef74e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e222be6dacce2ea0b0079bdd176b7e41eb34629b"
+   },
+   "coverage": {
+    "F-6": "both bars of the northwest gate now paper with a dark outline, 39 by 8 px, way between them open",
+    "G-6": "unchanged, deck and channel closed and clear",
+    "G-7": "unchanged, chamber and its openings clear",
+    "H-6": "both bars of the north gate redrawn as paper with a dark outline, meeting the channel walls, way between them open",
+    "H-7": "unchanged, chamber whole, ways north and east open",
+    "I-7": "unchanged, way into the east hall open",
+    "E-9": "both bars of the west gate redrawn as paper with a dark outline, way between them open",
+    "F-9": "unchanged, chamber and its ways clear",
+    "F-10": "unchanged, bend of the deck closed on both sides and open along the way"
+   },
+   "summary": "The six gate bars now have the drawing asked for in F001, paper with a dark outline, and all three passages stay open between them. Nothing else changed, and no new fault was found."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All six bars are now rm-f-paper rm-s-building on landmarks, 39 px long and 8 px thick, one on each side of the way, with the way between them open. Each lies with its long edge on the channel's end wall, so decor-check still lists them as on a wall; that is meant.",
+     "changed": [
+      "gate-northwest-1",
+      "gate-northwest-2",
+      "gate-north-1",
+      "gate-north-2",
+      "gate-west-1",
+      "gate-west-2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six bars are rm-f-paper rm-s-building on landmarks, 39 by 8 px, one on each side of each way, with the way between them open; seen on the map at all three gates."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    982,
+    714,
+    1082,
+    814
+   ],
+   "ids": [
+    "gate-northwest-1",
+    "gate-northwest-2",
+    "gate-north-1",
+    "gate-north-2",
+    "gate-west-1",
+    "gate-west-2"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The gate bars are drawn in another way than on the other maps",
+   "text": "The gates to the other maps are solid dark bars, rm-f-ink, 6 px thick and only 31 px long. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
+   "status": "fixed"
+  }
+ ]
+}

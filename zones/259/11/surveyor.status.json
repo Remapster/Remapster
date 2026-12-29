@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (waterways 1.000; all floor 1.000); marked not floor, in none of these shares: 464.4 m.u.² of reached floor: waterways.ops[1] 464.4 (roof beams, rafters, posts and rails high over the floor; the walkways and platforms all lie between 1 and 7.5 yalms); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "82a24ca929a4b1197f24d0898ad175f81dda1c6a",
+    "frame.json": "3bcd5288727fabe67f2e574e389016078250e9c2",
+    "walkable.geojson": "854752f1513008bdb80e4caa712fa9a6e0142142"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "beams-no-floor",
+   "text": "Everything on level 1 is roof beams, rafters and ledges, marked as not floor: P7, P8 and P18 in brief.md too. Draw no floor-L1 and no bar over the floor for them, although brief.md says they cross it. This map has one storey of floor.",
+   "applies_to": {
+    "box": [
+     145,
+     170,
+     360,
+     360
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "diagonals-no-floor",
+   "text": "The four thin diagonals over the pools in walkable.floor-L0.png are rafters under the roof, not ways. The hall has a ring and a cross of walkways with four open L-shaped pools, as the game map draws it.",
+   "applies_to": {
+    "box": [
+     219,
+     193,
+     243,
+     217
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "undrawn-east-ends",
+   "text": "At the two east passages the last piece of the walkway is floor in the data (height 5.8), but no object is drawn for it, so the pictures show the basin floor there. The floor runs on to the edge of the map at x 343 and y 317, 4 map units wide, and the wall lines stop short of it. Draw the walkway to the edge, open, as the game map does.",
+   "applies_to": {
+    "box": [
+     335,
+     250,
+     346,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "undrawn-west-south-ends",
+   "text": "The same at the west and south passages: the floor runs on to x 151 (y 251 to 255) and to y 349 (x 245 to 249), but the pictures show the walkway ending sooner. The lines of a large round gate stand across the end; the walkway is open there on the map.",
+   "applies_to": {
+    "box": [
+     150,
+     250,
+     250,
+     350
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "basins-are-water",
+   "text": "The dark ground beside the walkways is the bottom of basins, about 6 to 12 yalms down, and nobody walks there. The data has no water surface in this map's pictures; the game map colours all of it green as water, with the basin's outline round it.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "scraps-behind-gates",
+   "text": "Two small loose squares behind the west gate (about 145, 253) and the south gate (about 247, 355) lie past the end of this map's floor. The game map does not draw them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "jamb-scraps",
+   "text": "Tiny patches of level 0 floor at height -5 stand beside the gates, as at 167, 248 and 247 plus or minus 5, 333. They lie at the gate walls on the bottom of the basin and are no way.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "The small squares in the wall lines at the corners of the two large halls are stone pillars standing in the basins. The game map draws none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "82a24ca929a4b1197f24d0898ad175f81dda1c6a",
+    "frame.json": "3bcd5288727fabe67f2e574e389016078250e9c2",
+    "walkable.geojson": "854752f1513008bdb80e4caa712fa9a6e0142142"
+   },
+   "outputs": {
+    "trim.json": "183e274705cdabf063683eab4fac3f0c66a1d4e4"
+   }
+  }
+ ]
+}

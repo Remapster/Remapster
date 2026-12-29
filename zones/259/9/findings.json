@@ -1,0 +1,89 @@
+{
+ "format": "remapster-findings/2",
+ "map": "259/9",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:21Z",
+   "reviewed": {
+    "decor.svg": "6e65ab43100e822c097b96c35c9917f2119958ed",
+    "drawing.svg": "8316f4e4bd9d0b83b4267bfc531f80fa2b7882f6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "93cf0272f393d7233ae62f3a52c3d276f44037c9"
+   },
+   "coverage": {
+    "E-6": "basin and the bend of the way, walls join, as on the game map",
+    "F-6": "way runs unbroken from the bend into the big basin; the stepped basin corner is as in the data",
+    "E-7": "west landing and its basin closed and true, water up to the lines",
+    "F-7": "landing entrance open from the north, walls join, basin filled",
+    "G-6": "hall and its two north ways open into each other, corner pockets as in the data, walls join",
+    "H-6": "way crosses between the two basins without a break; the strips of waterway beside it are missing, see the finding",
+    "G-7": "south side of the hall closed, both ways south leave at the corners as on the game map",
+    "H-7": "bent way and its pocket true, open at door _p7e; strip between the basins is paper, as on the game map",
+    "I-6": "cross-shaped walkway with L openings, water in them, as the game map has it",
+    "J-6": "way to 259/11 runs through open, basins either side; _77b has no line because the way is open there",
+    "I-7": "south openings and hall edge true; no way south but the one at the corner",
+    "J-7": "bent way south joins the straight one, walls meet, pocket as in the data",
+    "K-6": "gate in two pieces with the way open between them, floor past it dashed and fading",
+    "E-8": "west side of the basin, one straight outer wall, water up to it",
+    "F-8": "walkway cross and L openings as on the game map, all closed outlines",
+    "E-9": "basin corner closed, nothing else here",
+    "F-9": "south openings and the hall edge true; the way south passes at the east edge",
+    "G-8": "both bent ways run through to their halls, pockets as in the data, strip between the basins is paper",
+    "H-8": "hall open to the way at its north-west corner; storage platforms along the walls have no line, about a step high and not on the game map",
+    "G-9": "way leaves the hall in F-9 at the east side and turns south, walls join",
+    "H-9": "hall closed to the south, platforms left without a line as in H-8",
+    "I-8": "outer wall of the hall basin and the north-south way with its stepped landing, all joined",
+    "J-8": "east half of the landing, steps true to the data, basin closed",
+    "I-9": "way leaves the hall at its south-east corner and goes south, pocket as in the data",
+    "J-9": "straight way between two narrow basins, open at both ends",
+    "F-10": "outer corner of the south-west bend, basin closed",
+    "G-10": "way turns east and enters the landing open, basins and stepped corner as on the game map",
+    "G-11": "west piece of the south gate meets the way at its side, way itself stays open and fades",
+    "H-10": "landing open to west, east and south, walls join, basins true",
+    "I-10": "south-east bend closed and joined; west half of the square landing with its basin",
+    "H-11": "way south runs out open between the gate pieces, dashed and fading past the passage",
+    "J-10": "way to 259/4 open, landing and basins joined; platforms on the landing left without a line, about a step high",
+    "K-10": "gate in two pieces, way open between them and fading, like the one in K-6"
+   },
+   "summary": "The map is true to the data and the game map: all ways run through, the halls, landings, basins and the three gates are there, and every wall joins. One blemish is left: the short strips of waterway beside each way where it goes through the wall between two basins are not drawn. Nobody walks there."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-6/b2",
+   "box": [
+    1014,
+    746,
+    1034,
+    790
+   ],
+   "ids": [
+    "wall-6",
+    "wall-7",
+    "wall-9",
+    "wall-10"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The strips of waterway beside the way between two basins are left out",
+   "text": "Where the way crosses from one basin to the next at x 1016 to 1032, the texture and the height map show the bottom of the waterway going on beside it: a strip about 7 px (2.2 yalms) deep and 16 px (5 yalms) long, north of the way at y 752 to 759 and south of it at y 777 to 784. The game map draws the same step in its walls. In the drawing the two outer walls run straight on to the way, so each basin ends there and paper lies between them. This is above the size W-07 lets go (1.5 yalms deep, 2 yalms wide). Right: the outer walls turn at y 752 and y 784 and join each other across the gap, so that a strip of waterway links the basins on both sides of the way; the small notch in the middle, about 4 px deep, stays out. The decorator's water then has to reach into the strips. The other crossings between two basins look alike in the texture, at about (760,768), (704,832), (1280,768), (832,960), (960,960), (1216,960), (1216,1088), (832,1216), (1088,1216), (1216,1216), (896,1280), (1024,1280), (1280,1280) and (960,1344); measure each one there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
