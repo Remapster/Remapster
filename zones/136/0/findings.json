@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "136/0",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -61,6 +61,53 @@
     "H-12": "covered way dashed to its end, open there, arrow and name below in line with it"
    },
    "summary": "The map follows the game map closely: every terrace, ramp, tower and exit is at its place, all ways are open and each cliff has its line. Two things need work: three small holes people can drop through are missing, and three unreached ledges end in a straight cut across open snow. The rest is small blemishes in the far cliff lines."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:32Z",
+   "reviewed": {
+    "decor.svg": "f369c0c960926d0879fc7f3170945685079c9ed6",
+    "drawing.svg": "1cd7148bc2bf90869b768ff6989adba084113a5e",
+    "labels.json": "731f9f9af15018bc9bc379a1b259a9dbf4db4b37",
+    "map.svg": "877b38c74ba40006cc466ce984aa1529883583d2"
+   },
+   "coverage": {
+    "K-4": "unchanged; the knot of F001 is still at (1465, 565)",
+    "K-5": "unchanged and clean",
+    "F-6": "unchanged; the way to Xarcabard [S] is open",
+    "G-6": "unchanged; the gate leaves the way open",
+    "F-7": "unchanged; tower-1 right",
+    "G-7": "floor-2 is gone with its straight edge, the paper between the two cliff lines is even",
+    "H-6": "unchanged; far cliffs clean",
+    "I-6": "the stubs are gone, wall-40 and wall-47 run round their bends in one line; the knot at (1143, 764) of F003 stays",
+    "H-7": "the hole wall-86 at (1061, 939) is closed and filled, clear of the cliff beside it",
+    "I-7": "floor-3 is gone with its slanted edge, tower-2 and its stairs unchanged",
+    "J-6": "wall-47 now carries the whole line, same course as before, clean",
+    "K-6": "unchanged; the knots of F003 at (1352, 796) and (1352, 804) stay",
+    "J-7": "unchanged; pit and north plateau right",
+    "K-7": "unchanged; the knot of F003 at (1372, 855) stays",
+    "I-8": "unchanged; ramp-2 open, black-spire-2 right",
+    "J-8": "unchanged; tower-4 and black-hold-4 right",
+    "F-8": "unchanged and clean",
+    "G-8": "unchanged; ramp-3 open at its top",
+    "F-9": "unchanged; the small knot at the foot of wall-35 belongs to F003",
+    "G-9": "the hole wall-85 at (907, 1157) is closed and filled, clear of the cliff south of it; the rest unchanged",
+    "H-8": "unchanged; tower-3 and the ways round it right",
+    "H-9": "unchanged; ramp-4 open, pit wall-3 right",
+    "I-9": "unchanged; ramp-5 open, black-spire-3 right",
+    "E-10": "unchanged but for wall-27, which is gone",
+    "F-10": "unchanged; black-spire-4 right, the way south closed at the bank",
+    "E-11": "wall-27 is gone, only the start of wall-29 is left, clean",
+    "F-11": "unchanged; far cliffs right",
+    "G-10": "floor-4 is gone with its straight edge; pit wall-2 and floor-5 right",
+    "H-10": "the hole wall-87 is drawn and filled but touches the cliff line north of it (finding); tower-6 unchanged",
+    "G-11": "unchanged; far cliffs right",
+    "H-11": "unchanged; the tunnel mouth is open",
+    "I-10": "unchanged; the narrow way to the south gate is open",
+    "I-11": "unchanged; the gate leaves the way open"
+   },
+   "summary": "The map is ready but for blemishes. The three holes are drawn, the three cut-off ledges and the stray lines are gone, and nothing else moved. What is left is low: the third hole touches the cliff line, and compose still draws dark knots where see-through lines meet."
   }
  ],
  "findings": [
@@ -92,6 +139,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the dark knot at (1465, 565) and the pale coast beside it are still there; nothing in compose changed"
     }
    ]
   },
@@ -111,7 +165,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-42 and wall-48 are 4 px stubs",
@@ -138,6 +192,13 @@
       "wall-48",
       "wall-49"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-42 and wall-48 are gone and both bends are one even line, no knob left"
     }
    ]
   },
@@ -177,6 +238,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the dark knots at (1352, 796), (1352, 804), (1372, 855) and (1143, 764) are all still there"
     }
    ]
   },
@@ -197,7 +265,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three unreached ledges end in a straight cut across open snow",
@@ -221,6 +289,13 @@
       "floor-3",
       "floor-4"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-2, floor-3 and floor-4 are gone, the paper runs on evenly at all three places, and the cliff lines beside them stayed"
     }
    ]
   },
@@ -239,7 +314,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-27 is a lone squiggle on bare paper",
@@ -261,6 +336,13 @@
      "changed": [
       "wall-27"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-27 is gone and wall-29 tapers where the data ends"
     }
    ]
   },
@@ -279,7 +361,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Three holes people can drop through are not drawn",
@@ -304,6 +386,43 @@
       "wall-87",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-85, wall-86 and wall-87 stand at the three shafts, closed and filled right up to their lines; 6 px wide is what it takes for the fill to show. How close wall-87 stands to the cliff is a new low finding of its own"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "H-10/a1",
+   "box": [
+    974,
+    1226,
+    984,
+    1236
+   ],
+   "ids": [
+    "wall-87"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The third hole touches the cliff line north of it",
+   "text": "The ring of wall-87 runs into the ink of the cliff line at about (976, 1229), so hole and cliff read as one blot, and only a hair's breadth of floor is left on its south side. In the texture the shaft at (977, 1230) lies free, with snow all round it, and people walk past it to the end of the ledge at x 952. Right is a ring with a thin strip of floor on both sides: about 5 px wide instead of 6, or 1 px farther south-east. The cliff lines stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
