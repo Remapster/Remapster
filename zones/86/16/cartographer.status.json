@@ -1,0 +1,141 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "83a33a75694ccf4ea10cf689e3b83367301c8bcc",
+    "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+    "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+    "trim.json": "6837437e9af8f8d0e75543814cedf9d8091217d8",
+    "walkable.geojson": "a2121f434136ab650857a60970cdac0d03312d0f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lake-water",
+   "text": "Two underground lakes, left without floor so that water shows. Water fills from the thin shore line (wall-4, wall-5) to the rock wall (wall-1, wall-2). The game map has soft green patches here and leaves the wall open; the rock closes behind both lakes in the data, so the wall is drawn all round. Nobody walks there.",
+   "applies_to": {
+    "box": [
+     1024,
+     1180,
+     1092,
+     1346
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lake-pillars",
+   "text": "Three rock pillars stand in the large lake, from bed to ceiling, about 16 px wide at (1056, 1311) and 7 px at (1049, 1328) and (1065, 1328). The drawing leaves them out, as the game map does. They can be seen from the shore, so the decorator may show the large one as a rock in the water.",
+   "applies_to": {
+    "box": [
+     1044,
+     1300,
+     1072,
+     1334
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dips-plain-floor",
+   "text": "The data flags three dips as water: near (936, 1043), (1069, 1064) and (1128, 1003). They are sand people walk through, and the game map has no water there. Plain floor from side to side on purpose: draw no water. The traced lines across the way are cut (wall-taccb1 is left out whole).",
+   "applies_to": {
+    "box": [
+     904,
+     984,
+     1148,
+     1092
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "holes-left-out",
+   "text": "The short dark holes in the rock at the three dips, the burrows high in the hall's walls and the four small ledges about 4 yalm up are left out on purpose, as on the game map. The wall runs straight past them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The ways to 86/11 (864, 960), 86/17 (1024, 928) and 86/18 (1152, 992) are open and run on a little; the game map closes them with a line. The bend of the pieces past the cut is judged by eye from the 3D of the zone.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-slope",
+   "text": "The way from the crossing down to the hall is a slope of about 9 yalm, no stairs. Rock steps of 1 to 1.7 yalm at its sides are short and people walk round them, so they have no line; the game map has none either.",
+   "applies_to": {
+    "box": [
+     974,
+     1137,
+     1016,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "83a33a75694ccf4ea10cf689e3b83367301c8bcc",
+    "features.geojson": "3361801eb9dfd8994c2889e2228a77b17d3da2aa",
+    "frame.json": "df449e11d8369246b909d7e0f4d8312c80428475",
+    "trim.json": "6837437e9af8f8d0e75543814cedf9d8091217d8",
+    "walkable.geojson": "a2121f434136ab650857a60970cdac0d03312d0f"
+   },
+   "outputs": {
+    "drawing.svg": "f2c615e6f93a9e37641a625ba8d5b06796939f4d"
+   }
+  }
+ ]
+}
