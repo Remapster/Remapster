@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "259/10",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -49,6 +49,35 @@
     "K-10": "passage to 259/5 open as wide as the deck, runs on and fades"
    },
    "summary": "The map shows the game map's halls, chambers and walkways in the true places of the data, with every way and all three passages open. Walls join, the space under the decks is water as the game map has it, and nothing is missing. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:33Z",
+   "reviewed": {
+    "decor.svg": "af9f3f8f1d90a1272341a0c732f57bf56dbafa04",
+    "drawing.svg": "f4e4dfec26a78aba4223318cc4c92f1db88f76ff",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b413c05ec677aa5da63cecfc345220512ba9fda6"
+   },
+   "coverage": {
+    "G-5": "west gate bar of the passage to 259/3 stands on the wall line; the side of the way past it is plain, not dashed",
+    "H-5": "east gate bar as the west one, way open as wide as the deck; the side past it is plain, not dashed",
+    "G-6": "unchanged, clean",
+    "H-6": "unchanged, north platform clean",
+    "J-6": "both bars of the gate to 259/4 stand on the wall line, way between them open",
+    "K-6": "outer half of the bars, clean; the sides of the way past them are plain, not dashed",
+    "J-7": "unchanged, east corridor clean",
+    "J-9": "unchanged, ramp of the southeast hall clean",
+    "J-10": "both bars of the gate to 259/5 stand on the wall line, way between them open",
+    "K-10": "outer half of the bars, clean; the sides of the way past them are plain, not dashed",
+    "F-6": "unchanged, northwest hall and its north ramp clean",
+    "I-6": "unchanged, northeast chamber clean",
+    "I-7": "unchanged, clean",
+    "I-9": "unchanged, upper openings of the southeast hall clean",
+    "I-10": "unchanged, lower openings and southeast ramp clean"
+   },
+   "summary": "The three gates to the other maps now have their bars, in the place and length the game map gives them, and the ways between stay open. Nothing else changed. What is left is a blemish: the sides of the way past the gates are plain lines, not dashed."
   }
  ],
  "findings": [
@@ -83,6 +112,13 @@
       "gate.southeast.north",
       "gate.southeast.south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six bars stand on the wall lines at the three gates, 39 by 8 px with paper inside, one on each side of the way, and the way between is open. At the north gate their place and length match the bar of the game map. The dashes past the gates are not the decorator's to set; that point is now a finding of its own for the cartographer."
     }
    ],
    "role": "decorator",
@@ -97,7 +133,39 @@
    "category": "missing",
    "title": "The gates to the other maps have no bars",
    "text": "The game map draws a bar across each gate to another map, and the maps on the other side of these gates have it. This map has none, at: (960, 640), (1344, 768), (1344, 1280). The sides of the way past the gate are plain lines here and dashed on the other maps, because a gate lies over the way; look whether they are dashed once the bars stand. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. (L-01, Z-01)",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-5/a2",
+   "box": [
+    945,
+    600,
+    975,
+    640
+   ],
+   "ids": [
+    "floor-902",
+    "floor-1006",
+    "floor-975"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The sides of the way past the three gates are plain, not dashed",
+   "text": "Past each gate the sides of the way are solid lines that fade out. A gate lies over the way there: the game map draws its bar right across, and in 3D a stone gate closes the north one. So the sides are dashed (E-02), and F001 says the other maps of the zone have them so (Z-01). compose does not see the cover by itself, also with the bars drawn. Put data-covered=\"yes\" on floor-902, floor-1006 and floor-975 in context; their shapes stay as they are. The decorator asks for the same in its handoffs way-covered-north, way-covered-northeast and way-covered-southeast. Also in: G-5, K-6, K-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
