@@ -158,6 +158,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Settled by F004: the hilltops are no floor any more, so path and hill no longer share a tone. The paths are now the main floor (about -0.3 yalm) and keep the plain tone. No heights are set: mg tone states a minimum of 120 yalm from lowest to highest, so a range as narrow as this map's -5 to 22 is not allowed.",
+     "changed": [
+      "floor-1"
+     ]
     }
    ]
   },
@@ -176,6 +186,22 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-1 now runs along the wall line at the foot of the banks, with the island cut out; the hilltops are paper. The gaps at 1055,1100 and 951,1168 are closed, and so are two more on the same banks that r1 had opened: at 1130,914 (wall-2, wall-3) and at the south side of the island, 965,1120 and 987,1121 (wall-18, wall-21). floor-2 to floor-5 are unchanged. One thing to weigh: the banks behind these gaps are 5 yalm or more up, but the ground rises to them gently enough to walk. By the height map the steepest part is about 31 degrees at 966,1167 and 31 to 40 at 1056,1099, under the 50 degree limit of the walkable data. So F-02 and the settled F001 (surveyor) speak for open hilltops, and Z-01 for closed ones. I followed this finding; the handoff hilltops-left-out names the four places. Only a test in the game can settle it.",
+     "changed": [
+      "floor-1",
+      "wall-2",
+      "wall-3",
+      "wall-10",
+      "wall-11",
+      "wall-18",
+      "wall-21"
      ]
     }
    ],
@@ -217,6 +243,32 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All the named second lines are taken out, and with them wall-22 and wall-t1eaea, which were second lines too. With the floor ending at the foot of the banks, none of them was an edge of the floor or closed a gap. Each bank has one line now, joined from corner to corner; svgq lint finds no loose end.",
+     "changed": [
+      "wall-22",
+      "wall-23",
+      "wall-t1eaea",
+      "wall-24",
+      "wall-25",
+      "wall-26",
+      "wall-27",
+      "wall-28",
+      "wall-29",
+      "wall-30",
+      "wall-31",
+      "wall-32",
+      "wall-33",
+      "wall-34",
+      "wall-35",
+      "wall-36",
+      "wall-37"
      ]
     }
    ],
