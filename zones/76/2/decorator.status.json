@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "827f683289f8d7aeec7ee85578fba92341b282d6",
+    "edges.geojson": "0e09b502633b93e37a146156e5089969b43be878",
+    "features.geojson": "42fbf35da03b0f8820c9fbffb8e0de30096230c1",
+    "frame.json": "26d3b745ab543491e581594317ca03bb103f5c36",
+    "trim.json": "92061efd57637078f5749e78842893466a586455",
+    "walkable.geojson": "29dd68bcf156e3fdaadcc0d796adc4a429bb2692"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -42,8 +60,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "teleporter-rings",
-   "text": "The ring in each of five rooms is the round plate of the platform there, from the texture and height maps, at its true place and about its true size. The game map does not draw it; it was added because the brief has a teleporter or map_to_a marker in each of these rooms. It has no fill, as people walk on it. If other maps of this zone show no such rings, these can go.",
+   "id": "teleporter-platforms",
+   "text": "The square with a disc in each of five rooms is the raised platform there, drawn the same on all maps of this zone (F001). The game map does not draw it. It has no fill, as people walk on it.",
    "applies_to": {
     "box": [
      888,
@@ -139,6 +157,23 @@
    },
    "outputs": {
     "decor.svg": "c3acfc364f4ea4a22f09e1ea6d945a7993ecfaec",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "827f683289f8d7aeec7ee85578fba92341b282d6",
+    "edges.geojson": "0e09b502633b93e37a146156e5089969b43be878",
+    "features.geojson": "42fbf35da03b0f8820c9fbffb8e0de30096230c1",
+    "frame.json": "26d3b745ab543491e581594317ca03bb103f5c36",
+    "trim.json": "92061efd57637078f5749e78842893466a586455",
+    "walkable.geojson": "29dd68bcf156e3fdaadcc0d796adc4a429bb2692"
+   },
+   "outputs": {
+    "decor.svg": "dd6d6ca30f013a2baa0ec3e571ad5e9a73dc8eee",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
