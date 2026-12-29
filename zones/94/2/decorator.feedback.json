@@ -35,6 +35,31 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "pond-green-water",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "All water on this map gets the greener colour of ponds: class rm-f-pond in place of rm-f-water on water.pond and water.blacktea-river. Shapes and edges stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Spalose, 2026-12-25: \"Windurst zones: other than the Port, use the greener pond color for water\". This is a Windurst zone and not the Port, and that word goes before S-03. It also goes before the zone review's finding F002 (here F005), which asked for the colour of lakes; the waters of 94/1 turn green as well, so the two maps stay alike."
+  },
+  {
+   "id": "river-name-on-water",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "L-4 to L-5, Blacktea River (water.blacktea-river): move the name from px (1661, 925) onto the river, on one line and turned along it. Anchor px (1538, 560), offset [0, 0], align center, valign middle, rotate 90, no line break. There it lies in the middle of the water, about 15 px from each bank, and reads downwards. Its type and wording stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: a name of water lies on that water (N-06), and now it stands on bare paper about 145 px south of the river's end. The place given in the list of water names is only a suggestion, made for a river that runs on farther south. On 238/1 Spalose asked for the same name to lie on the river itself, turned along it.",
+   "applies_to": {
+    "box": [
+     372.5,
+     117.5,
+     437.5,
+     242.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }
