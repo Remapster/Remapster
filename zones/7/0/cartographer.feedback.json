@@ -81,6 +81,23 @@
    "kind": "note",
    "text": "The mazes read badly at full size, the west one most: ways and hills have nearly the same colour. The ways are to be clearly darker than the inside of the hills, on this map. The decorator does this with a colour; keep the ground of the plains and the ledges of the Tor as separate floors, so that each can be told from the other.",
    "why": "decided by Akaden, 2026-12-29, after the map was tested in the game"
+  },
+  {
+   "id": "tor-fine-lines",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Only on Parradamo Tor, lines may stand on quarter px instead of whole px. The rest of the map keeps whole px and stays as it is. Trace the floor of the ledges and of the top anew from the height map and walkable.geojson: every ledge with its true width and run, smooth, no zigzag from the pixels of the data, a point only where the line turns. The old outlines hold no more detail, so smoothing them is not enough. Ledges stay apart from one another, and the ways that were tested in the game stay open. Look again at these spots, in px, and correct them if the finer data shows it: the lowest ledge from (1352,1134) to (1355,1142), and (1319,1035), (1262,1044) and (1377,1166).",
+   "why": "Akaden, 2026-12-29, after climbing the Tor in the game with the addon: \"The climb was nice with the map. Not a perfect way to climb but definitely convenient. I'm wondering if the jagged lines that fine detail are a result of the round pixels? If so, we can add an exception to these lines.\" The addon gets two deeper steps of zoom, so the lines will be seen larger still. Measured on the last drawing: its outlines follow the pixel edges of the height map, half of the pieces are under 0.6 px long and most turns are sharper than 40 degrees.",
+   "applies_to": {
+    "box": [
+     310.0,
+     253.5,
+     347.0,
+     297.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }

@@ -97,6 +97,23 @@
    "kind": "note",
    "text": "The two chains of boulders at px (1470,1124) and (841,1085) stay closed: tested in the game.",
    "why": "decided by Akaden, 2026-12-29, after the map was tested in the game"
+  },
+  {
+   "id": "tor-fine-lines",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "review",
+   "text": "Only on Parradamo Tor, lines may stand on quarter px instead of whole px. The rest of the map keeps whole px and stays as it is. Look at the Tor close up: its ledges have their true width and run by the data, their lines are smooth with no zigzag from the pixels of the data, and ledges stay apart from one another. Fractions of a px there are meant. Look at the lowest ledge from (1352,1134) to (1355,1142), and at (1319,1035), (1262,1044) and (1377,1166), in px.",
+   "why": "Akaden, 2026-12-29, after climbing the Tor in the game with the addon: \"The climb was nice with the map. Not a perfect way to climb but definitely convenient. I'm wondering if the jagged lines that fine detail are a result of the round pixels? If so, we can add an exception to these lines.\" The addon gets two deeper steps of zoom, so the lines will be seen larger still. Measured on the last drawing: its outlines follow the pixel edges of the height map, half of the pieces are under 0.6 px long and most turns are sharper than 40 degrees.",
+   "applies_to": {
+    "box": [
+     310.0,
+     253.5,
+     347.0,
+     297.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }
