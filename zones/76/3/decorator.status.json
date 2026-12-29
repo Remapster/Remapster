@@ -1,0 +1,102 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a0eebf135843c26bd3c70298a02171df4ff6f826",
+    "edges.geojson": "ac332f601a72fafeb3d90e1d036485551cbe83f8",
+    "features.geojson": "51ddd7fc4d018eeec6f750c33606b3bd926fe8e4",
+    "frame.json": "915a2b5b896641efb605f18dbfe1875e81a38f1a",
+    "trim.json": "e2510a74cbb177a4a67efd453e53e35147066f56",
+    "walkable.geojson": "7bc4f719c39bed867ef9e2fb8a71978901ca6144"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "teleporter-landmarks",
+   "text": "Six round landmarks stand for the teleporter platforms in the chambers where the way ends. The game map does not draw them; they are added from the texture and height maps because they are how players get on. The blue discs in the texture are not water.",
+   "applies_to": {
+    "box": [
+     803,
+     739,
+     1245,
+     1181
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "The map has no labels on purpose. The game map prints no name but the title, and the data gives no exit and no named place.",
+   "applies_to": {
+    "box": [
+     752,
+     720,
+     1296,
+     1360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-set",
+   "text": "What reach reports as an island is the whole map: it has no exit and no passage.",
+   "applies_to": {
+    "box": [
+     752,
+     720,
+     1296,
+     1360
+    ]
+   },
+   "meant": true,
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a0eebf135843c26bd3c70298a02171df4ff6f826",
+    "edges.geojson": "ac332f601a72fafeb3d90e1d036485551cbe83f8",
+    "features.geojson": "51ddd7fc4d018eeec6f750c33606b3bd926fe8e4",
+    "frame.json": "915a2b5b896641efb605f18dbfe1875e81a38f1a",
+    "trim.json": "e2510a74cbb177a4a67efd453e53e35147066f56",
+    "walkable.geojson": "7bc4f719c39bed867ef9e2fb8a71978901ca6144"
+   },
+   "outputs": {
+    "decor.svg": "b3c991ea38aba5cadb08e752d117f69d09ae89ac",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
