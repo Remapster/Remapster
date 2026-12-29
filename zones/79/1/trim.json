@@ -1,0 +1,360 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "surface",
+   "why": "the open ground of the mire, with the hilltops the tunnels run under",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      309.5,
+      329.5,
+      320.5,
+      349.2
+     ],
+     "h": [
+      -15.5,
+      2
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      271.5,
+      187,
+      284,
+      206.3
+     ],
+     "h": [
+      0.5,
+      15.5
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      151.5,
+      338.2,
+      162.6,
+      357.5
+     ],
+     "h": [
+      -15.5,
+      2
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      154.3,
+      283,
+      165.5,
+      298.9
+     ],
+     "h": [
+      -15.5,
+      -6.5
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      130.5,
+      295.5,
+      146.4,
+      309.6
+     ],
+     "h": [
+      -15.5,
+      -6.5
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      301.2,
+      285.2,
+      320,
+      294
+     ],
+     "h": [
+      -4.5,
+      7.4
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      308.7,
+      217.9,
+      326,
+      226.8
+     ],
+     "h": [
+      0.5,
+      15.4
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      329,
+      289.6,
+      346.8,
+      296.3
+     ],
+     "h": [
+      8.5,
+      24
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      337.6,
+      159.7,
+      349.3,
+      171.9
+     ],
+     "h": [
+      24.5,
+      32
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      273.4,
+      236.9,
+      278.3,
+      243.1
+     ],
+     "h": [
+      3.5,
+      12.5
+     ],
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_goz_hayashi",
+      "_go_ytr*",
+      "_go_yk*",
+      "_goz_ku*",
+      "_go_ckk*",
+      "_bk_ha_*",
+      "_goz_ll_ye*",
+      "_goz_up_*"
+     ],
+     "why": "trees and bushes over the ground"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      230,
+      273,
+      254,
+      302
+     ],
+     "why": "tops of the rocks at the northern way to Nashmau; the foot stays as wall"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      236,
+      322,
+      249,
+      342
+     ],
+     "why": "tops of the rocks at the southern way to Nashmau, east side"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      199,
+      320,
+      212,
+      341
+     ],
+     "why": "tops of the rocks at the southern way to Nashmau, west side"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_go_ytr*",
+      "_goz_hayashi"
+     ],
+     "why": "trunks and boughs of trees counted as floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "pba_tent*"
+     ],
+     "why": "tent tops of the camp in K-9"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "pba_tent*"
+     ],
+     "why": "the tents of the camp in K-9, over ground people walk on"
+    }
+   ]
+  },
+  {
+   "name": "tunnels",
+   "why": "the ten tunnels under the hills, roofs and hills off",
+   "target": [
+    {
+     "box": [
+      309.5,
+      329.5,
+      320.5,
+      349.2
+     ],
+     "h": [
+      -15.5,
+      2
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      271.5,
+      187,
+      284,
+      206.3
+     ],
+     "h": [
+      0.5,
+      15.5
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      151.5,
+      338.2,
+      162.6,
+      357.5
+     ],
+     "h": [
+      -15.5,
+      2
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      154.3,
+      283,
+      165.5,
+      298.9
+     ],
+     "h": [
+      -15.5,
+      -6.5
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      130.5,
+      295.5,
+      146.4,
+      309.6
+     ],
+     "h": [
+      -15.5,
+      -6.5
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      301.2,
+      285.2,
+      320,
+      294
+     ],
+     "h": [
+      -4.5,
+      7.4
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      308.7,
+      217.9,
+      326,
+      226.8
+     ],
+     "h": [
+      0.5,
+      15.4
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      329,
+      289.6,
+      346.8,
+      296.3
+     ],
+     "h": [
+      8.5,
+      24
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      337.6,
+      159.7,
+      349.3,
+      171.9
+     ],
+     "h": [
+      24.5,
+      32
+     ],
+     "source": "main"
+    },
+    {
+     "box": [
+      273.4,
+      236.9,
+      278.3,
+      243.1
+     ],
+     "h": [
+      3.5,
+      12.5
+     ],
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tunnel roofs and the hills over them"
+    }
+   ]
+  }
+ ]
+}
