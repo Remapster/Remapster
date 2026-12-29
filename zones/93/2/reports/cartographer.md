@@ -1,6 +1,10 @@
-# Ruhotz Silvermines, map 93/2, round r0
+# Ruhotz Silvermines, map 93/2, round r1
 
-No remarks and no findings to answer.
+## This round
+
+- **F001, fixed**: the edge of each rock shelf in the west hall is now one ledge from wall to wall. The gaps I had drawn are gone, as the ground drops there too. Nothing else changed.
+
+## The map
 
 - **Walls** follow the edge of the walkable floor, as the traced lines cut some corners. All are natural rock. They are open at the five ways to other maps and at the rockfall doors.
 - **North room**: the shaft is drawn as a hole, as floor of a map below lies under it.
@@ -11,4 +15,4 @@ No remarks and no findings to answer.
 ## Unsure
 
 - Whether players can drop into the shaft in the north room. If not, it is a pit (W-12).
-- Whether the shelf edges help more than they clutter. The gaps in them are drawn wider than they are.
+- Whether the ledges look the same as on 93/14 and 93/18, which I cannot see from here.
