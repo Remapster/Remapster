@@ -1,0 +1,201 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mire",
+   "why": "the open mire and the tunnels between its basins",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      247.8,
+      247.8,
+      256.2,
+      256.2
+     ],
+     "h": [
+      13.5,
+      20.5
+     ],
+     "why": "H-8: hilltop over the tunnel, joined to no other floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279.0,
+      275.0,
+      284.2,
+      280.2
+     ],
+     "h": [
+      7.95,
+      12.15
+     ],
+     "why": "rock over the tunnel mouth at I-9: nobody walks on it, the way runs under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247.0,
+      315.0,
+      252.2,
+      320.2
+     ],
+     "h": [
+      -0.05,
+      4.15
+     ],
+     "why": "rock over the tunnel mouth at H-10 east end: nobody walks on it, the way runs under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      203.0,
+      279.0,
+      208.2,
+      284.2
+     ],
+     "h": [
+      -8.25,
+      -3.85
+     ],
+     "why": "rock over the tunnel mouth at F-9 north: nobody walks on it, the way runs under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      243.0,
+      255.0,
+      248.2,
+      260.2
+     ],
+     "h": [
+      7.75,
+      12.15
+     ],
+     "why": "rock over the tunnel mouth at H-8 west: nobody walks on it, the way runs under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      263.8,
+      271.0,
+      269.0,
+      276.2
+     ],
+     "h": [
+      7.95,
+      12.15
+     ],
+     "why": "rock over the tunnel mouth at H-9 north: nobody walks on it, the way runs under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      275.0,
+      323.8,
+      280.2,
+      329.0
+     ],
+     "h": [
+      7.65,
+      12.15
+     ],
+     "why": "rock over the tunnel mouth at I-10 south: nobody walks on it, the way runs under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      211.0,
+      235.8,
+      216.2,
+      241.0
+     ],
+     "h": [
+      7.65,
+      12.15
+     ],
+     "why": "rock over the tunnel mouth at G-7 south: nobody walks on it, the way runs under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      219.8,
+      319.8,
+      225.0,
+      325.0
+     ],
+     "h": [
+      -8.25,
+      -3.85
+     ],
+     "why": "rock over the tunnel mouth at G-10 south: nobody walks on it, the way runs under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      251.8,
+      263.8,
+      257.0,
+      269.0
+     ],
+     "h": [
+      7.75,
+      12.15
+     ],
+     "why": "rock over the tunnel mouth at H-8 east: nobody walks on it, the way runs under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      211.8,
+      191.8,
+      217.0,
+      197.0
+     ],
+     "h": [
+      23.75,
+      28.15
+     ],
+     "why": "rock over the tunnel mouth at G-6 north-east: nobody walks on it, the way runs under it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      235.8,
+      315.0,
+      241.0,
+      320.2
+     ],
+     "h": [
+      -8.25,
+      -3.85
+     ],
+     "why": "rock over the tunnel mouth at G-10 east: nobody walks on it, the way runs under it"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "pba_tent01a",
+      "pa_mon02",
+      "_pba_maho01a"
+     ],
+     "why": "tops of the two tents, the gate and the lamps in I-9"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns over the mire, and the hills and tunnel ceilings over the tunnels"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.6
+   }
+  }
+ ]
+}
