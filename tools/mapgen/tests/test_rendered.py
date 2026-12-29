@@ -103,6 +103,13 @@ class Touched(Repository):
         self.assertEqual(self.maps({z: zone_doc(900, (0, {'visual_id': 1}), (1, {'visual_id': 3, 'visual_id_uncertain': True}))}), {})
         self.assertTrue(RD.is_input(x))
 
+    def test_a_new_number_does_not_count_for_a_map_line_by_hand(self):
+        z = 'zones/900/zone.json'
+        self.maps({'zones/900/0/title.json': '{"by_hand": {"line": "Map #2"}}', 'zones/900/1/title.json': '{"by_hand": {"line": ""}}'})
+        self.assertEqual(self.maps({z: zone_doc(900, (0, {'visual_id': 2}), (1, {'visual_id': 3}))}), {'900/1': [z]})
+        self.assertEqual(self.maps({z: zone_doc(900, (0, {'visual_id': 2}), (1, {'visual_id': 3}), name='Other')}),
+                         {'900/0': [z], '900/1': [z]})
+
     def test_world_json_counts_for_the_zones_whose_theme_changed(self):
         world = {'regions': [{'name': 'Region', 'children': [{'zone': 900, 'name': 'Renamed'}, {'zone': 901, 'name': 'Zone 901', 'theme': 'past'},
                                                              {'zone': 902, 'name': 'Zone 902'}]}], 'other': []}

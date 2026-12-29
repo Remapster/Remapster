@@ -1938,7 +1938,7 @@ Added 2026-12-24. When something that a finished map is composed from changes on
 
 | file | who gets a ticket |
 |---|---|
-| `zones/<zone>/zone.json` | the finished maps of the zone whose title or floor indicator it changes: the zone's name, a map's name, its `visual_id` or level. Also the finished maps of other zones with an exit that shows a number it changes (section 51). Types, marks and pictures change no finished map |
+| `zones/<zone>/zone.json` | the finished maps of the zone whose title or floor indicator it changes: the zone's name, a map's name, its `visual_id` or level. Also the finished maps of other zones with an exit that shows a number it changes (section 51). A map whose `title.json` has a map line by hand does not count for a new number. Types, marks and pictures change no finished map |
 | `zones/<zone>/exits.generated.json` | the finished maps of the zone with another number at an exit |
 | `zones/world.json` | the finished maps of the zones whose `theme` changed |
 | an original's `drawing.svg`, `decor.svg`, `labels.json`, feedback | also its finished alternates (section 46) |

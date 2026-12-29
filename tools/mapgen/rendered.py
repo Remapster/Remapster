@@ -5,7 +5,7 @@ COMPOSED and BESIDE are the one list of the files in a map's folder that compose
 the maps they change:
 
 - zones/<zone>/zone.json: the finished maps whose title or floor indicator it changes (`in_title`). Its other fields, such as the type,
-  are for setup, and a map that is drawn keeps what it was drawn as.
+  are for setup, and a map that is drawn keeps what it was drawn as. A map line by hand in title.json stays, whatever the number is.
   It also counts for the maps of other zones whose exits show a number it changes (`at_exits`), and so do a zone's
   exits.generated.json for its own maps.
 - zones/world.json: the finished maps of a zone whose `theme` changed. Its names are for the tools; the labels have theirs as text.
@@ -138,16 +138,17 @@ class Repo:
         return out
 
 
-def in_title(doc, mid):
+def in_title(doc, mid, by_hand=False):
     """What the title of a map takes from its zone.json: the names, the map's number and the levels (title.texts, levels.of).
-    A zone.json from before the numbers players see (2026-12-28) had Remapster's in the title."""
+    A zone.json from before the numbers players see (2026-12-28) had Remapster's in the title. `by_hand`: the map line is an
+    editor's, so the number and the map's own name are not in it."""
     maps = [m for m in (doc or {}).get('maps', []) if not any(m.get(k) for k in NOT_DRAWN)]
     own = next((m for m in maps if str(m.get('id')) == mid), None)
     if own is None:
         return None
     levels = [m.get('level') for m in maps]
     several = len(maps) > 1
-    return (doc.get('name'), several and (own.get(MN.FIELD, own.get('remapster')), own.get('name')),
+    return (doc.get('name'), several and not by_hand and (own.get(MN.FIELD, own.get('remapster')), own.get('name')),
             (own.get('level'), max(levels)) if all(type(x) is int for x in levels) and max(levels) else None)
 
 
@@ -204,7 +205,10 @@ def touched(repo, a, b):
             was, now = repo.zone(a, z[1]), repo.zone(b, z[1])
             for key in finished:
                 zone, mid = key.split('/')
-                if zone == z[1] and in_title(was, mid) != in_title(now, mid):
+                if zone != z[1] or in_title(was, mid) == in_title(now, mid):
+                    continue
+                title = repo.doc(b, f'zones/{key}/title.json') or {}
+                if not (title.get('by_hand') or {}).get('line') or in_title(was, mid, True) != in_title(now, mid, True):
                     add(key, path)
         elif path == WORLD:
             was, now = themes(repo.doc(a, WORLD)), themes(repo.doc(b, WORLD))
