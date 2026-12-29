@@ -5,20 +5,18 @@ use crate::{
     d3d8::Raw,
     hide_compass::find_compass,
     people::PLACES,
-    search::{find, number},
-    win,
+    search::{find, number, target},
+    win, windows,
 };
-use rm_core::state::{Time, Weather};
+use rm_core::{
+    draw::Rect,
+    state::{Time, Weather},
+};
 use std::{ffi::c_void, mem::transmute, sync::OnceLock};
 
 /// The game's code: where it starts, and a copy to search. `None` while the game is not loaded.
 fn code() -> Option<(usize, Vec<u8>)> {
     win::code(c"FFXiMain.dll")
-}
-
-/// Where the jump or call goes whose distance is at `at`.
-fn target(code: &[u8], at: usize) -> Option<usize> {
-    Some((at + 4).wrapping_add(number(code, at)?))
 }
 
 // ---- The device. The signatures are those of bootleg (MIT, Akaden). ----
@@ -69,6 +67,8 @@ struct Found {
     compass: Option<usize>,
     /// The address of the global with the object that has the settings.
     settings: Option<usize>,
+    /// See `windows`.
+    windows: Option<usize>,
     /// The addresses that a lift and a ship begin with.
     lift: Option<usize>,
     ship: Option<usize>,
@@ -89,6 +89,7 @@ fn found() -> Option<&'static Found> {
             names: find_names(&code),
             compass: find_compass(&code),
             settings: find_settings(&code),
+            windows: windows::find_windows(&code),
             lift: find_class(&code, MAKES_LIFT, 11, LIFT_HEIGHTS),
             ship: find_class(&code, MAKES_SHIP, 27, SHIP_PLACES),
         });
@@ -324,6 +325,20 @@ pub fn lift() -> Option<usize> {
 /// The same for a ship.
 pub fn ship() -> Option<usize> {
     FOUND.get()?.ship
+}
+
+// ---- The windows ----
+
+/// False when this version of the game has its windows elsewhere; `windows` then never knows.
+pub fn knows_windows() -> bool {
+    found().is_some_and(|f| f.windows.is_some())
+}
+
+/// Puts the places of the game's windows into `to`, in pixels of a picture of this size. False when they are not known. On the drawing
+/// thread, where the game opens, moves and closes them.
+pub fn windows(picture: [u32; 2], to: &mut Vec<Rect>) -> bool {
+    let list = FOUND.get().and_then(|f| f.windows);
+    list.and_then(|list| windows::read(list, picture, win::read_into, to)).is_some()
 }
 
 // ---- The look of the windows ----

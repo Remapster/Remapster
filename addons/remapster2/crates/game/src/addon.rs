@@ -20,7 +20,7 @@ use crate::{
     report, stats, tiles, win,
 };
 use rm_core::{
-    draw::DrawList,
+    draw::{DrawList, Rect},
     input::{Answer, Full, Hits, KeyEvent, Keyboard, Mouse, MouseEvent, MouseKind, Source, Turn},
     packets::{self, Order, Packet},
     scan::{Heard, Job},
@@ -158,6 +158,8 @@ struct Session {
     moving: Moving,
     /// A bad list is in the log.
     reported: bool,
+    /// Memory for the places of the game's windows.
+    windows: Vec<Rect>,
 }
 
 // ---- The launcher's thread ----
@@ -240,6 +242,11 @@ pub fn look_for_people() {
     }
     if !client::knows_widescan() {
         Line::Launcher.say("The map has no widescan: it does not know this version of the game.");
+    }
+    if !client::knows_windows() {
+        Line::Launcher.say(
+            "While a menu of the game is open, the map under it takes no clicks: it does not know this version of the game.",
+        );
     }
     for (what, class) in [("lifts", client::lift()), ("ships", client::ship())] {
         if class.is_none() {
@@ -535,6 +542,7 @@ impl Launcher {
             movers: Movers::default(),
             moving: Moving::default(),
             reported: false,
+            windows: Vec::new(),
         });
         self.waiting = self.new.send(session).err();
         Ok(())
@@ -869,6 +877,10 @@ impl Session {
             self.listed = (place, client::lists(place.0, place.1));
         }
         self.snapshot.can_scan = self.listed.1 && !client::in_mog_house() && table.is_some_and(|t| !t.is_moved());
+        if self.snapshot.menu_open {
+            let known = client::windows(renderer.screen, &mut self.windows);
+            self.core.games_windows(known.then_some(&self.windows));
+        }
         #[cfg(feature = "standin")]
         crate::standin::note(&self.snapshot);
         while let Some(done) = self.done.receive() {
