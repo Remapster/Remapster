@@ -18,3 +18,7 @@ Unsure of:
 
 - F001, fixed: the two legs of the great root tree are smooth, rounded brown shapes with a grain line each. Their fill reaches the wall, and the line ends stop on it. The way between them is as wide as before (8.3 px between the lines). Nothing else changed.
 - decor-check lists the two leg fills on wall-2 and wall-3. This is on purpose: they reach just under the wall's near edge, so that no floor shows between.
+
+## r2
+
+- F003, fixed: the root hollow at the east end has no grain lines any more, only its outline, as the finding says it has on 264/2 and 264/6. Nothing else changed; the grain lines in the legs of the great tree stay (F001).
