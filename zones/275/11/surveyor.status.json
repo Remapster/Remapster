@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (main 0.998; all floor 0.990); marked not floor, in none of these shares: 535.6 m.u.² of reached floor: main.ops[1] 75.6 (stepped brackets, wall lamps and lintels on the walls of the two northern chambers, 2 to 18 yalms over their floor at -80); main.ops[2] 76.3 (the same brackets, lamps and lintels in the two southern chambers, floor at -90); main.ops[3] 353.4 (brackets, lamps and wall ornaments of the great hall (floor -70, steps at its walls -69), and the top side of its ceiling at -44); main.ops[4] 12.5 (the end of the doorstep 0:4814 that sticks out through the north wall of the hall; no way or wall goes with it, and the game map does not draw it); main.ops[5] 12.5 (the same doorstep end, 0:4815, through the south wall); main.ops[6] 2.7 (the short end of the doorstep 0:3982 behind the south wall); main.ops[7] 2.6 (the short end of the doorstep 0:3979 behind the north wall); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "676c40c95b252b807fa390df13757779ce509b6c",
+    "frame.json": "6aafeb4a095261415c254c25be8664ad09c84610",
+    "walkable.geojson": "b557b304120b094a0f4a8521ee031b00f324b148"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The whole map is one floor in one trim, main. The two level 1 pieces the brief calls P1 and P2 (\"crosses the floor\") are the top side of the hall's ceiling, 26 yalms over its floor. They are no bridges: draw no bar and no walls-hidden for them. All other level 1 pieces (P43 to P52 and smaller) are brackets, wall lamps and ornaments on the walls.",
+   "applies_to": {
+    "box": [
+     198,
+     223,
+     312,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doorstep-ends",
+   "text": "Four doorsteps stick out through the hall's north and south walls into the void: two long ones (map units 266 to 269 by 234 to 243, and 305 to 308 by 269 to 278) and two short stubs opposite. They still show in the picture, and the long ones have a stray wall line each. They are no way out and the game map does not draw them: close the hall's wall there and leave them out.",
+   "applies_to": {
+    "box": [
+     264,
+     233,
+     310,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-corners",
+   "text": "Where the hall narrows in the middle, its walls run at a slant, as the game map draws them: from about (276, 243) to (282, 246), and the same mirrored at the other three corners. The traced lines follow the square floor edge behind them instead. The small pockets of floor behind the slanted walls are closed off. The red strips in the cover picture are these walls.",
+   "applies_to": {
+    "box": [
+     275,
+     242,
+     299,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-wedges",
+   "text": "In the middle of the hall's west and east walls a wedge of wall juts out about 3 map units, to (269, 256) and (305, 256). The traced lines show a scrap of the east one and nothing of the west one. The game map draws neither. Treat both alike: both drawn or both left out.",
+   "applies_to": {
+    "box": [
+     265,
+     251,
+     309,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-ends",
+   "text": "The south corridor goes on to map 275/10 at (223, 290), floor at -100; the height -86 the brief also gives there is the top of the door frame. The east corridor goes on to map 275/12 at (328, 248), floor at -80. The traced line closes the east end: it must be open, as wide as the door.",
+   "applies_to": {
+    "box": [
+     219,
+     245,
+     330,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "southeast-rocks",
+   "text": "The dark lumps on the floor of the southeast chamber, about (238, 263), are a few fallen rocks. They are no wall.",
+   "applies_to": {
+    "box": [
+     235,
+     259,
+     243,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes no shape the game map draws: only ceilings, arches, lintels, and brackets and lamps on the walls.",
+   "applies_to": {
+    "box": [
+     198,
+     223,
+     330,
+     293
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "676c40c95b252b807fa390df13757779ce509b6c",
+    "frame.json": "6aafeb4a095261415c254c25be8664ad09c84610",
+    "walkable.geojson": "b557b304120b094a0f4a8521ee031b00f324b148"
+   },
+   "outputs": {
+    "trim.json": "5951bc65603c24ff62f46e42d3d725006bc4474b"
+   }
+  }
+ ]
+}
