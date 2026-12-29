@@ -22,6 +22,20 @@
     "75/4": 2,
     "75/5": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T04:26Z",
+   "reviewed": {
+    "75/1": "64cc9774738108aa848ae58c6fca83960b015a5c",
+    "75/2": "dc983a8840dbc68138382545e568a1804308e849",
+    "75/3": "d3315cb9c00e5e8c36fc56f2528f05f5d0acb98d",
+    "75/4": "841df156fa158386b2bb8ca4bf5fb5bfb0bf0dc2",
+    "75/5": "797b97cc2f9e8373b77fc1a1c3c494d15ae46b12"
+   },
+   "summary": "The five maps now read as one hand: teleporters, plinths, wall crosses, doorways and round hall ends are drawn alike. Eight of the nine findings are fixed. What is left is low: the four hall columns on 75/2 are a little larger than on 75/1 and 75/3.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -38,7 +52,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The cross of walls in the middle chamber is missing",
@@ -50,6 +64,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-1 and wall-2 cross at (1024, 960), as long as the crosses on 75/1, and the ways round them are open."
     }
    ]
   },
@@ -66,7 +87,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The six teleporter platforms are missing",
@@ -78,6 +99,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All six platforms are there at the positions named, the same square and disc as on 75/1."
     }
    ]
   },
@@ -94,7 +122,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The five teleporter platforms are missing",
@@ -106,6 +134,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five platforms are there, the same square and disc as on 75/1, clear of the walls."
     }
    ]
   },
@@ -129,7 +164,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The teleporters are drawn otherwise than on 75/1 and 75/4",
@@ -141,6 +176,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five are now the square with a disc of radius 6, with the classes of 75/1."
     }
    ]
   },
@@ -162,7 +204,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The teleporter discs are a little smaller than on 75/1",
@@ -174,6 +216,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The three discs have radius 6 and the paper fill, the same as on 75/1."
     }
    ]
   },
@@ -196,7 +245,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Doorways are drawn as short necks, on the other maps as one wall with a gap",
@@ -208,6 +257,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Every doorway is one wall with an 8 px gap, as on the other maps. The chambers and halls kept their places, all ways are open, and the floor follows the walls."
     }
    ]
   },
@@ -236,6 +292,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The sixteen plinths have the shape, size, class, drawing layer and distance from the middle of those on 75/1. Only the columns differ: radius 5 here, 3 on 75/1 and 75/3. Left to do: r=\"3\" on northwest-hall.column, northeast-hall.column, southwest-hall.column and southeast-hall.column; the plinths stay."
     }
    ]
   },
@@ -252,7 +315,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The plinths in the four great halls are missing",
@@ -264,6 +327,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The plinths and columns in all four halls have the same shape, size, class and drawing layer as those on 75/1."
     }
    ]
   },
@@ -286,7 +356,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The round ends of the two north halls have corners, that of 75/5 is a smooth arc",
@@ -298,6 +368,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both outer walls are one arc of radius 85, as on 75/5, and both ledges end in a half circle. The ends join."
     }
    ]
   }
