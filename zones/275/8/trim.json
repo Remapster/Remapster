@@ -1,0 +1,257 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the three halls, the round chambers and the corridors, all on one storey",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      214,
+      254.5,
+      218.5,
+      259.6
+     ],
+     "h": [
+      149.8,
+      154.1
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      280,
+      300,
+      312,
+      308
+     ],
+     "h": [
+      177.9,
+      178.8
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the halls, chambers and corridors"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me1_enter01",
+      "me1_enter02",
+      "me1_wal_obj01",
+      "me1_wal_obj02",
+      "me1_wal_obj08"
+     ],
+     "why": "brackets, door frames and ornaments on the walls: their tops are 7 yalms and more over the floor, some feet lower"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      258,
+      218,
+      286,
+      247
+     ],
+     "h": [
+      185,
+      187
+     ],
+     "why": "a flat collision sheet 26 yalms over the middle hall, with nothing drawn on it: no floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      276,
+      300,
+      316,
+      308
+     ],
+     "h": [
+      185.5,
+      191.5
+     ],
+     "why": "sloped pillar tops and wall ledges in the south hall, 9 yalms and more over its ramp"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      275,
+      291,
+      317,
+      296.2
+     ],
+     "h": [
+      175.5,
+      176.5
+     ],
+     "why": "tops of the slanted side walls of the ramp in the south hall, 6 yalms over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223.8,
+      171,
+      229,
+      197
+     ],
+     "h": [
+      165.8,
+      166.2
+     ],
+     "why": "tops of the slanted side walls of the ramp in the north-west hall, 6 yalms over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214,
+      172,
+      220.2,
+      196
+     ],
+     "h": [
+      177.5,
+      178.5
+     ],
+     "why": "wall ledges in the north-west hall, 9 yalms over its ramp"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214,
+      255,
+      218,
+      260
+     ],
+     "h": [
+      175.5,
+      176.5
+     ],
+     "why": "the upper end of the roots in the round chamber, over its ceiling"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208,
+      248,
+      257,
+      263
+     ],
+     "h": [
+      162.5,
+      168.5
+     ],
+     "why": "pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      184,
+      272,
+      200
+     ],
+     "h": [
+      162.5,
+      168.5
+     ],
+     "why": "pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208,
+      280,
+      257,
+      296
+     ],
+     "h": [
+      172.5,
+      178.5
+     ],
+     "why": "pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      235,
+      174,
+      239,
+      194
+     ],
+     "h": [
+      172.5,
+      177.5
+     ],
+     "why": "pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      198,
+      170,
+      202,
+      199
+     ],
+     "h": [
+      182.5,
+      188.5
+     ],
+     "why": "pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      278,
+      282,
+      298,
+      285
+     ],
+     "h": [
+      182.5,
+      187.5
+     ],
+     "why": "pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      274,
+      318,
+      318,
+      322
+     ],
+     "h": [
+      192.5,
+      198.5
+     ],
+     "why": "pointed tops over the doorways, 12 yalms and more over the floor, sloped faces the names above leave"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      293,
+      327,
+      299,
+      333.5
+     ],
+     "h": [
+      185.2,
+      195
+     ],
+     "why": "top of the pointed shrine in the south wall niche, over the niche floor at 180"
+    }
+   ]
+  }
+ ]
+}

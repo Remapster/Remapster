@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.995; all floor 0.988); marked not floor, in none of these shares: 971.7 m.u.² of reached floor: halls.ops[1] 72.8 (wall brackets and arch tops 7 yalm and more over the chamber floor, nobody can reach them (floor at -80)); halls.ops[2] 70.3 (wall brackets and arch tops 7 yalm and more over the chamber floor, nobody can reach them (floor at -90)); halls.ops[3] 69.7 (wall brackets and arch tops 7 yalm and more over the chamber floor, nobody can reach them (floor at -90)); halls.ops[4] 69.6 (wall brackets and arch tops 7 yalm and more over the chamber floor, nobody can reach them (floor at -80)); halls.ops[5] 339.4 (northeast hall, floor at -70: wall brackets 8 yalm up, and a ledge 26 yalm up where nothing is drawn; nobody can reach them); halls.ops[6] 350 (south hall, floor at -100: wall brackets 8 yalm up, also over the door in its middle, and a ledge 26 yalm up where nothing is drawn; nobody can reach them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1ed583b8abd493d3728b96f0131aaacd2bb9a79b",
+    "frame.json": "fd3770e087ce89ba962e18613faae6c9ee67930d",
+    "walkable.geojson": "60c5abffcbd82444800df02e2c1fb80c254b90f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "plinth-spurs",
+   "text": "The thin strips that stick out of the two big halls are not ways. They are the stone plinths, 1 yalm high, at the foot of the walls; the model runs on behind the solid wall, where nobody can see or reach it. The data counts them as floor, so floor and wall lines follow them. End the floor at the hall wall. They are at, in map units: northeast hall (267-269, 201-209) and (291-293, 237-245), with stubs at (291-293, 208-210) and (267-269, 236-238); south hall (194-203, 274-276), (203-205, 301-309), (243-245, 265-273), (246-254, 297-300), and four beside its dividing wall at (220-228, 273-277) and (220-228, 297-301).",
+   "applies_to": {
+    "box": [
+     194,
+     200,
+     294,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-hall-divided",
+   "text": "The game map draws the south hall as one undivided rectangle. In the data a wall runs north to south through its middle, x 222.5 to 225.5, up to the ceiling, with one door, _7m0, at (224, 287), about 3 map units wide. The trim cuts the wall at 4 yalm. The picture shows floor texture between its two faces, because the floor model runs through under it: that strip is wall. Only the doorway is open. The hall also narrows on both sides of this wall.",
+   "applies_to": {
+    "box": [
+     213,
+     273,
+     235,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doorways-in-outer-wall",
+   "text": "Four doorways lead to other maps where the game map draws a closed wall: northwest chamber, west side (201, 215); south hall, west side (202, 295) and south side (240, 301); southeast chamber, south side (304, 301). In 3D the west doorway of the northwest chamber, the south doorway of the southeast chamber and the south doorway of the south hall are open and empty. The one in the west side of the south hall has a door, _7mr. The brief also lists a passage to 275/0 at 1214,1202 px, height -62, 1 yalm wide: that is a wall bracket 18 yalm over the floor, not a way.",
+   "applies_to": {
+    "box": [
+     200,
+     207,
+     312,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "level-1-is-no-floor",
+   "text": "All of level 1 is marked as not floor or is a lamp or a crumb of a wall, so the map has one storey and needs no upper floor and no dashed walls. P1, P2 and P3 in the brief, which it says cross the floor, are a ledge under the ceiling of the two big halls, 26 yalm up, that the 3D pictures do not show: do not draw bars there. The other pieces are brackets on the walls beside the doorways, 7 yalm and more up, and the tops of the arches.",
+   "applies_to": {
+    "box": [
+     200,
+     207,
+     312,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-things-on-floor",
+   "text": "No walls: six lamps, two in the northeast hall at (280, 219) and (280, 227), four in the south hall at (217, 281), (217, 293), (231, 281) and (231, 293); some small rubble in the middle of the northwest chamber; and the low sloping stones in the middle of the outer walls of the big halls, which give short lines just inside the wall.",
+   "applies_to": {
+    "box": [
+     203,
+     210,
+     293,
+     301
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes ceilings, door arches, and the brackets and ledges on the walls. The game map draws none of them, so nothing it draws is missing.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1ed583b8abd493d3728b96f0131aaacd2bb9a79b",
+    "frame.json": "fd3770e087ce89ba962e18613faae6c9ee67930d",
+    "walkable.geojson": "60c5abffcbd82444800df02e2c1fb80c254b90f7"
+   },
+   "outputs": {
+    "trim.json": "13561616a584676224867ee19c7a2a4317652d0b"
+   }
+  }
+ ]
+}

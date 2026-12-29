@@ -1,0 +1,146 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.990; all floor 0.990); marked not floor, in none of these shares: 457.7 m.u.² of reached floor: halls.ops[1] 234.4 (flat tops of the door heads and of the wall brackets, about 8 yalm or more over the floor of the round rooms and halls); halls.ops[2] 33 (door heads and wall brackets in the round room, 7 yalm or more over the floor at 150; the op on their names leaves the slanted rims); halls.ops[3] 69.1 (door heads and wall brackets in the round rooms, 7 yalm or more over the floor at 160; the op on their names leaves the slanted rims); halls.ops[4] 73.1 (door heads and wall brackets in the round rooms, 7 yalm or more over the floor at 170; the op on their names leaves the slanted rims); halls.ops[5] 32.9 (door heads and wall brackets in the round room, 7 yalm or more over the floor at 180; the op on their names leaves the slanted rims); halls.ops[6] 30.1 (door heads and wall brackets in the round room, 7 yalm or more over the floor at 200; the op on their names leaves the slanted rims); halls.ops[7] 35.5 (door heads and wall brackets in the round room, 7 yalm or more over the floor at 170; the op on their names leaves the slanted rims); halls.ops[8] 0.6 (thin rim on the wall behind the low terrace of the west hall, 6 yalm over the terrace (166), which stays); halls.ops[9] 0.3 (thin rim on the wall behind the low terrace of the west hall, 6 yalm over the terrace (166), which stays); halls.ops[10] 27.6 (ledge on the wall block at the north side of the west hall, 5 to 10 yalm over the floor there; nobody gets up there); halls.ops[11] 27.6 (ledge on the wall block at the south side of the west hall, 5 to 10 yalm over the floor there; nobody gets up there); halls.ops[12] 41.1 (top of the hall's shell over the west side of the north-east hall, 26 yalm up; collision only, nothing is drawn there); halls.ops[13] 42 (the same shell top over the south side of the north-east hall); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9870fc183eee65c5523d9f4402f7b5f6c74a26c5",
+    "frame.json": "85c92299067903f53b2067f63c714386fff260d7",
+    "walkable.geojson": "6a77fee840638e991e8194a6733e187a6b0c5b07"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "strips-behind-walls",
+   "text": "Narrow strips of floor run on past the corners of the north-east hall at the hall's floor height: at (259,170) and (259,195) on its west side, (304,180) and (304,220) on the east, (260,205) and (275,220) on the slanted south-west side. In the 3D view the two seen from close by, (259,173) and (305,180), lie outside the hall's wall, with nothing beyond. The game map draws none of them. Close the hall's wall straight across them.",
+   "applies_to": {
+    "box": [
+     256,
+     166,
+     309,
+     223
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "strips-west-hall",
+   "text": "The west hall has the same strips, at (195,300), (242,308) and (242,332). The two on the north side, seen in 3D, lie outside its wall; the one at (242,332) is judged by its shape and mesh. The game map draws a plain rectangle there. Close the wall across them.",
+   "applies_to": {
+    "box": [
+     193,
+     298,
+     245,
+     335
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-hall-terraces",
+   "text": "West hall: a ramp climbs east through the middle, from 160 to 168 yalm. On each side of it lies a low terrace, at 166 yalm in the corners (204,309) and (204,331), joined to a ledge at 168 yalm along the ramp, 1.5 to 2 yalm higher. Terraces and ledges are floor; their slanted front, from (201,307) to (207,313) and from (201,333) to (207,327), is a drop to the hall at 160. The data has more floor at 160 under the terraces: it is buried, draw none. The tops at 175 and 178 yalm near (214,309) and (214,331) are wall, no floor.",
+   "applies_to": {
+    "box": [
+     200,
+     306,
+     218,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sunken-part",
+   "text": "The south-west part of the north-east hall lies 10 yalm lower (180, the hall is 190). Its edge is the angled line from (262,202) to (278,202) to (278,218). Four slanted shapes at the edge, near (267,198), (275,198), (280,204) and (280,212), hide a little floor under them.",
+   "applies_to": {
+    "box": [
+     262,
+     192,
+     282,
+     218
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-bridges",
+   "text": "The brief lists P1, P2, P45, P46, P50 and P51 as pieces that cross the floor. None is a bridge. P1 and P2 are at 216 yalm, 26 over the hall, with nothing drawn there; P45 and P46 are tops of wall blocks in the west hall: draw none of these four. P50 and P51 are the low terraces of the west hall: draw them as plain floor with a ledge, and nothing under them. Small pieces such as P71 to P102 and P123 are tops of door heads and wall brackets: draw none.",
+   "applies_to": {
+    "box": [
+     193,
+     178,
+     307,
+     335
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes ceilings, door heads, beams and wall brackets. The game map draws none of these.",
+   "applies_to": {
+    "box": [
+     160,
+     161,
+     318,
+     335
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9870fc183eee65c5523d9f4402f7b5f6c74a26c5",
+    "frame.json": "85c92299067903f53b2067f63c714386fff260d7",
+    "walkable.geojson": "6a77fee840638e991e8194a6733e187a6b0c5b07"
+   },
+   "outputs": {
+    "trim.json": "3a01cf8fd06011695c1495e1316d91cd0e78f370"
+   }
+  }
+ ]
+}

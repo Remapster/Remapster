@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4eacd65edea47d82123040ef8123666dd3518e28",
+    "edges.geojson": "c1b8da8f653d5900f321bc0a2d490d49edaafda3",
+    "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+    "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+    "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902",
+    "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c29cb5b0ca47352e97f36086643004cfaa4ad6ad",
+    "edges.geojson": "c1b8da8f653d5900f321bc0a2d490d49edaafda3",
+    "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+    "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+    "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902",
+    "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty-on-purpose",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map shows only walls and floor here: no water, no gold, no landmark and no name but the title. The brief has no exits and no named places. The two passages get no label (E-04).",
+   "applies_to": {
+    "box": [
+     576,
+     880,
+     1472,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-without-stairs",
+   "text": "The corridors that change height are ramps. I saw no treads in the texture map on any of them, nor in 3D on the three I looked along (from 796,975 south; from 1436,995 north; from 1222,1084 east). So no stair lines (F-08).",
+   "applies_to": {
+    "box": [
+     687,
+     882,
+     1463,
+     1175
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-floor-pattern",
+   "text": "The light bands and squares on the floor of both halls are paving and slabs under 1 yalm high that people walk over. The game map leaves them out, and so do I. The small spots about 4 yalms over the floor in the height map, such as (636, 1036) and (1084, 1036), show as nothing standing on the floor in 3D; what they are I could not tell.",
+   "applies_to": {
+    "box": [
+     585,
+     1001,
+     1199,
+     1103
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-differ",
+   "text": "Past door _pmc the way to 275/13 is 18 px wide again, past door _pmb the way to 275/14 stays 12 px. In 3D a corridor goes on behind _pmc, but behind _pmb a hall of 275/14 begins at once. The 12 px piece there is only the way through the door, running out; I see no mistake in it.",
+   "applies_to": {
+    "box": [
+     1360,
+     880,
+     1384,
+     920
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4eacd65edea47d82123040ef8123666dd3518e28",
+    "edges.geojson": "c1b8da8f653d5900f321bc0a2d490d49edaafda3",
+    "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+    "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+    "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902",
+    "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+   },
+   "outputs": {
+    "decor.svg": "663c36e75fe570cdedd8db20ac485ed2bffcd054",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
