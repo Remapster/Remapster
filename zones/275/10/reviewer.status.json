@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "8bb081b8c649d2c0db8040353f440cf86d7ce346",
+      "drawing.svg": "c79029d39c8eff70b6403bbc30a502233a1c669c",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "630b1c4496543797b1f68366e7c82ebdb75a6792"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-9/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The east hall's south corridor ends open where nothing goes on"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "K-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Shade changes on the ramps end in ragged points"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  }
+ ]
+}

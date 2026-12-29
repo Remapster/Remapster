@@ -1,0 +1,108 @@
+{
+ "format": "remapster-findings/2",
+ "map": "275/10",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:29Z",
+   "reviewed": {
+    "decor.svg": "8bb081b8c649d2c0db8040353f440cf86d7ce346",
+    "drawing.svg": "c79029d39c8eff70b6403bbc30a502233a1c669c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "630b1c4496543797b1f68366e7c82ebdb75a6792"
+   },
+   "coverage": {
+    "F-6": "north hall square, closed but for the corridor south, as in the data and the game map; slab ends outside the wall rightly left out",
+    "G-6": "east side of the north hall, straight, the slab at the north-east rightly left out",
+    "F-7": "corridor falls 10 yalms to the north-west octagon with no wall across; shade changes once along the ramp, faintly",
+    "G-7": "corridor and north-east octagon, closed to north and east as on the game map; clean",
+    "H-7": "middle hall's north half; doorway _7ms north to 275/11 open and fading, slab end to the west left out",
+    "I-7": "corridor leaves the hall to the east and turns south, open all the way, both sides join",
+    "H-8": "partition with a 12 px opening at door _7m2, thick and joined to both sides; west corridor and south doorway open",
+    "I-8": "hall's east side with its steps, corridor down to the east hall open; the darker shade begins in a ragged point at 1147,992, raised for compose",
+    "J-7": "north point of the east hall; notches and corners meet and match the data and the game map",
+    "J-8": "east hall on its low level in one even shade; red cross is walkable floor in the data and rightly left plain; ways west, east and south open",
+    "K-8": "corridor climbs to the passage, walls join and it is open; the shade changes in a ragged blunt point at 1403,992, raised for compose",
+    "L-8": "only the last pale px of the east passage to 275/12, fading as it should",
+    "F-8": "south-west octagon with its three ways open, corners joined, as on the game map",
+    "G-8": "south-east octagon, closed to the south as in the data; three ways open",
+    "F-9": "winding corridor into the south hall, open all the way; small ragged shade change at 828,1120 (floor-2)",
+    "G-9": "outer corner of the corridor and the hall's north-east corner join; slab end left out",
+    "I-9": "only the east side of the south doorway _7mt, fading out; clean",
+    "J-9": "corridor climbs south to door _pmh and stops in a hard cut, open, with nothing behind it on any map: raised; the shade change at 1276,1120 is ragged",
+    "H-9": "only the west side of the south doorway _7mt, fading out; clean",
+    "G-10": "stepped east wall of the south hall, corners joined, matches the data and the game map's waist",
+    "E-10": "west corridor to door _7mw runs on to 275/0 at the corridor's true width and fades; clean",
+    "F-10": "south hall's west and south walls with the corridor mouth and doorway _7mv open; pillars at the mouth rightly left out",
+    "F-11": "only the doorway to 275/13 running on and fading; clean"
+   },
+   "summary": "The halls, octagons and corridors stand where the data has them, the walls join, and all five ways to the other maps are open. One corridor, south of the east hall, ends open at a door with nothing behind it and reads as a way on. The rest is clean but for ragged shade changes on the ramps."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-9/b3",
+   "box": [
+    1264,
+    1150,
+    1288,
+    1180
+   ],
+   "ids": [
+    "wall-te0efd",
+    "wall-tc2dbe",
+    "floor-9"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The east hall's south corridor ends open where nothing goes on",
+   "text": "wall-te0efd and wall-tc2dbe stop at 1267,1173 and 1285,1173, and floor-9 is cut off square between them. It reads as a way on, or as an unfinished line: the five real passages fade out, this end does not. The brief lists no exit or passage here, and in the 3D view of the whole zone a solid door slab (_pmh) fills the corridor's end from wall to wall, with no floor behind it. The game map closes the end with a line. Right: one straight wall across the end, from 1267,1173 to 1285,1173, joined to both side walls, with nothing drawn past it. The brief's general line that each door needs an opening does not help here, as this door leads to no floor on any map of the zone.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "K-8/b1",
+   "box": [
+    1398,
+    983,
+    1410,
+    1002
+   ],
+   "ids": [
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Shade changes on the ramps end in ragged points",
+   "text": "Where a ramp goes from one shade to the next, the edge between the two is a lobed point, like a torn arrowhead, about 7 to 12 px long. On floor with straight built walls it looks like a stain. H-02 shows the shades meeting in a straight line across the way. Clearest here at 1403,992; also in I-8 at 1147,992, J-9 at 1276,1120, F-9 at 828,1120 (floor-2) and, faintly, F-7 at 764,866 (floor-2).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
