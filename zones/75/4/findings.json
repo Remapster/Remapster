@@ -1,0 +1,238 @@
+{
+ "format": "remapster-findings/2",
+ "map": "75/4",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:50Z",
+   "reviewed": {
+    "decor.svg": "07aba56576a79653b20fe014d49b36a5796b4181",
+    "drawing.svg": "0051365cae6fa830c75ad87b96ef451434f008a6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f8a64e9a1ac173711540342fadff0dc3176a7bf2"
+   },
+   "coverage": {
+    "F-7": "west hall and corridor corner: walls join, doorway open at its true width",
+    "G-7": "stairs-northwest and all doorways open; wall-2 and wall-3 leave the shared doorway open; clean",
+    "G-8": "big hall and its two corridors match the data; the two small pillars are left out with good reason (W-08)",
+    "H-7": "middle hall with doors _23t and _23u open, corridors west and east join; clean",
+    "H-8": "stairs-middle in the corridor, teleporter hall closed in the south as in the data (shut door)",
+    "I-7": "stairs-northeast and doorways as in the data; wall-5 and wall-6 leave the way open; clean",
+    "J-7": "east hall and corridor corner join, doorway open; clean",
+    "I-8": "big hall mirrors the west one, corridors open at both ends; clean",
+    "F-9": "teleporter-west on its platform, its centre as in the data; hall closed in the west as in the data (shut door); clean",
+    "G-9": "both halls and the corridor join, doorways open at true width; clean",
+    "H-9": "stairs-southwest and stairs-southeast lie on the climb between hall and hall; walls join; clean",
+    "G-10": "corridor corner and south hall join, doorway open; clean",
+    "H-10": "south halls closed on their inner sides as in the data; the pillar in each is left out with good reason; clean",
+    "I-9": "halls, corridor and doorways mirror the west side; clean",
+    "J-9": "teleporter-east at its place, hall closed in the east as in the data (shut door); clean",
+    "I-10": "south hall and corridor corner join, doorway open; clean"
+   },
+   "summary": "The map follows the data and the game map: all halls and corridors are there, every doorway is open, and the five flights of stairs and three teleporters are at their places. No finding."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:24Z",
+   "reviewed": {
+    "decor.svg": "6a47d9e555f9bb7062288bf446899a1acc0b65cf",
+    "drawing.svg": "05736881ca457eacfe2141523ba4d15c98be82ac",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "841df156fa158386b2bb8ca4bf5fb5bfb0bf0dc2"
+   },
+   "coverage": {
+    "F-7": "the corridor's walls end on the hall's wall, wall-19 leaves the doorway open; clean",
+    "G-7": "wall-9 to wall-12 and wall-20 each leave the gap at its old place, no neck left; walls join; clean",
+    "G-8": "one cross wall at each end of the big hall's corridors, both open; clean",
+    "H-7": "doors _23t and _23u stand open in the walls at x 995 and x 1053; the tool finds no line there only because the walls stand 3 px from the door points; corridors join; clean",
+    "H-8": "stairs-middle in a corridor that ends on both halls, wall-57 to wall-60 leave the gaps; teleporter-middle-disc has radius 6 and paper inside; clean",
+    "I-7": "wall-33 to wall-36, wall-44 and wall-55 leave the doorways open, no neck left; stairs-northeast unchanged; clean",
+    "J-7": "the corridor ends on the hall wall, wall-43 leaves the gap; clean",
+    "I-8": "one cross wall at each end of the big hall, both open; mirrors the west; clean",
+    "F-9": "teleporter-west-disc has radius 6 and paper inside; hall closed in the west as in the data; clean",
+    "G-9": "wall-17 and wall-18 are the one shared wall between the halls, gap at y 1184; the other doorways open, no neck left; clean",
+    "H-9": "the stair corridors end on the halls, wall-26 and wall-50 leave the gaps; both flights unchanged; clean",
+    "G-10": "corridor ends on the south hall, wall-15, wall-16 and wall-27 leave the gaps; clean",
+    "H-10": "wall-28 and wall-52 leave the doorways open; halls keep their shape; clean",
+    "I-9": "wall-41 and wall-42 are the one shared wall between the halls, gap at y 1184; the other doorways open; clean",
+    "J-9": "teleporter-east-disc has radius 6 and paper inside; hall closed in the east as in the data; clean",
+    "I-10": "corridor ends on the south hall, wall-39, wall-40 and wall-51 leave the gaps; clean"
+   },
+   "summary": "Every doorway is now one wall with a gap, all of them open, and the halls and corridors keep their shape and place. The three teleporters have the disc asked for. No new finding."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three discs now have radius 6 and the classes rm-f-paper rm-s-building, as on 75/1. The squares are unchanged.",
+     "changed": [
+      "teleporter-west-disc",
+      "teleporter-east-disc",
+      "teleporter-middle-disc"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three discs have radius 6 and the classes rm-f-paper rm-s-building; the squares are unchanged and the three drawings are alike."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8/c3",
+   "box": [
+    1014,
+    1046,
+    1034,
+    1066
+   ],
+   "ids": [
+    "teleporter-west-disc",
+    "teleporter-east-disc",
+    "teleporter-middle-disc"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The teleporter discs are a little smaller than on 75/1",
+   "text": "The three discs have radius 5 and no fill of their own; that of 75/1 has radius 6 and the paper fill. In the texture the disc has about radius 6. Right: radius 6 and rm-f-paper rm-s-building, so that all maps have one drawing (Z-01). The squares are right as they are. Also in: G-9, J-9.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Every doorway is now one wall with an 8 px gap, in the same place along the wall as before. The corridors' long walls run on to the chamber's wall. The chambers side by side at (864, 1184) and (1184, 1184) share one wall. The corridor joints at (896, 960), (1152, 960), (896, 1088) and (1152, 1088) have one cross wall. The three floors follow. The chambers keep their shape and place, except that those four side by side each reach 3 px further to the shared wall.",
+     "changed": [
+      "floor-1",
+      "wall-1",
+      "wall-9",
+      "wall-10",
+      "wall-11",
+      "wall-12",
+      "wall-13",
+      "wall-14",
+      "wall-15",
+      "wall-16",
+      "wall-17",
+      "wall-18",
+      "wall-19",
+      "wall-20",
+      "wall-21",
+      "wall-22",
+      "wall-23",
+      "wall-24",
+      "wall-25",
+      "wall-26",
+      "wall-27",
+      "wall-28",
+      "wall-29",
+      "wall-30",
+      "wall-31",
+      "wall-32",
+      "floor-2",
+      "wall-4",
+      "wall-33",
+      "wall-34",
+      "wall-35",
+      "wall-36",
+      "wall-37",
+      "wall-38",
+      "wall-39",
+      "wall-40",
+      "wall-41",
+      "wall-42",
+      "wall-43",
+      "wall-44",
+      "wall-45",
+      "wall-46",
+      "wall-47",
+      "wall-48",
+      "wall-49",
+      "wall-50",
+      "wall-51",
+      "wall-52",
+      "wall-53",
+      "wall-54",
+      "wall-55",
+      "wall-56",
+      "floor-3",
+      "wall-7",
+      "wall-8",
+      "wall-57",
+      "wall-58",
+      "wall-59",
+      "wall-60"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Every doorway is one wall with an 8 px gap at its old place. The corridors' long walls end on the halls' walls, the halls side by side share one wall at x 864 and x 1184, and the corridor joints have one cross wall. All gaps are open, no neck is left, and the shapes stay but for the 3 px to the shared walls."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8/c1",
+   "box": [
+    803,
+    835,
+    1245,
+    1277
+   ],
+   "ids": [
+    "wall-1",
+    "wall-4",
+    "wall-7",
+    "wall-8"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Doorways are drawn as short necks, on the other maps as one wall with a gap",
+   "text": "Between a chamber and the next corridor or chamber this map draws two walls about 5 px apart with a small neck between them, such as at (1024, 960), (1024, 1024) and (864, 1184). 75/1, 75/2, 75/3 and 75/5 draw the same doorways as one wall with a gap in it, and so does this map at (864, 864) and (1184, 864) (wall-2, wall-3, wall-5, wall-6). At normal size the double lines read as thick blots, and the map looks as if another hand drew it (Z-01, W-07). Right: the corridor's long walls run on to the chamber's wall, and that one wall has the 8 px gap where it is now; between two chambers side by side one shared wall, as in the West Row of 75/1; between two corridor pieces one cross wall, as at (864, 864). Adapt floor-1, floor-2 and floor-3 to it. Shape and place of the chambers, halls and corridors stay. It is so at every other doorway of the map.",
+   "status": "fixed"
+  }
+ ]
+}
