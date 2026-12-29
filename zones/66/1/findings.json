@@ -1,0 +1,66 @@
+{
+ "format": "remapster-findings/2",
+ "map": "66/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:54Z",
+   "reviewed": {
+    "decor.svg": "ad15fc805d211cc3ca78b919df802aa32eb12462",
+    "drawing.svg": "1ab943b24b38db02cc0d7f18b1be4412f9cacc17",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f3324001fe3ac127b7795faeb072e30da7decb22"
+   },
+   "coverage": {
+    "F-7": "north half of the west arena: outline as on the game map, ledge and both corner hollows follow the height map, way east open",
+    "G-7": "cave ring and the way to 66/3 are open; ledge-16 and ledge-17 stand on real steps of 1.1 to 1.4 yalms and end where the ground becomes a slope",
+    "F-8": "west arena: the ledge breaks at the slope at 745,997 where the height map has it; both corner hollows closed as meant; the trunk at 759,1024 has no outline (new finding)",
+    "G-8": "cave ring closed and clean, tunnel into the middle arena open, the ledge breaks at the slope at 933,1066",
+    "I-7": "north-east tunnel: both walls run clean, the widening at 1188,930 is there",
+    "J-7": "the way to 66/4 is open and fades out; the rock step at the back of the cave (1255,857, 1.2 yalms) is against the wall and rightly has no line",
+    "I-8": "cave and low tunnel open; the ledge walk ends at the tunnel mouth on both sides, as in the height map; hollow at 1192,1002 as meant",
+    "J-8": "way north open, the ledge breaks at the slope at 1238,1061 as in the height map, hollow at 1238,1002 as meant",
+    "H-8": "dead ends at 972,992 and 1076,992 are closed as on the game map; arena corner, hollow and the low tunnel south are right",
+    "G-9": "the platform and its ramp read as upper floor, open to the ledge; hollows as meant; ledge-8 and ledge-tbf173 stand on a real drop of about 2 yalms at the mound's edge",
+    "H-9": "south ledge and the low tunnel's mouth at 1056,1112 are right; ledge-tb2632 follows the mound's edge and ends where the drop falls to about 1 yalm",
+    "I-9": "the upper way between the arenas is open at 1152,1120; hollows closed as meant; the ledge walk ends beside the low tunnel, as in the height map",
+    "J-9": "south-east corner of the east arena: outline, ledge and hollow follow the height map, the ledge walk runs through"
+   },
+   "summary": "The outline agrees with the game map and the data, all five doorways and the ways to 66/3 and 66/4 are open, and every spot can be reached. The ledges, the 14 corner hollows, the mounds and the wooden platform follow the height maps. One low finding: the thick tree trunks on the arena floors have no outline."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-8/b2",
+   "box": [
+    754,
+    1019,
+    765,
+    1029
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The thick tree trunk at 759,1024 has no outline",
+   "text": "A big tree stands on the floor of the west arena and people walk round it. In the height map (trim ground) its trunk is a ring about 9 px across, about 24 square yalms, well over the 9 square yalms up to which W-08 leaves a post out. Right would be a small closed natural outline (rm-s-wall) round the trunk, which W-01 describes for tree trunks up to 16 px; no hole or pit mark, as the ground does not drop away there. Six thinner trunks are about 6 px across, about 11 square yalms, only just over that limit: 771,961; 902,1091; 1013,1153; 1090,1143; 1223,1018; 1201,1061. Draw them the same way if they stay readable. The walkable floor in the data runs on under the trunks and the game map draws none, so a reasoned refusal is fine. Also in: F-7, G-9, H-9, I-9, J-8, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
