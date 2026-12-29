@@ -1,0 +1,520 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "terraces",
+   "text": "The land is flat terraces about 20 yalms apart. Each cliff is one line at its middle height, taken from the height map rather than from the broken traced lines, so the ids are new. Lines at half opacity are cliffs beyond the walked floor; the game map draws them, so they stay.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-1",
+   "text": "A ramp cut into the terrace, 80 down to 60 yalms. Its two side lines end in the open where the ramp reaches the upper terrace; people walk through. A slope without steps.",
+   "applies_to": {
+    "box": [
+     945,
+     930,
+     1015,
+     955
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-2",
+   "text": "A ramp cut into the terrace, 40 down to 20 yalms. Its two side lines end in the open where the ramp reaches the upper terrace; people walk through. A slope without steps.",
+   "applies_to": {
+    "box": [
+     1075,
+     995,
+     1145,
+     1018
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-3",
+   "text": "A ramp cut into the terrace, 100 down to 80 yalms. Its two side lines end in the open where the ramp reaches the upper terrace; people walk through. A slope without steps.",
+   "applies_to": {
+    "box": [
+     865,
+     1045,
+     890,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-4",
+   "text": "A ramp cut into the terrace, 60 down to 40 yalms. Its two side lines end in the open where the ramp reaches the upper terrace; people walk through. A slope without steps.",
+   "applies_to": {
+    "box": [
+     964,
+     1108,
+     985,
+     1176
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-5",
+   "text": "A ramp cut into the terrace, 20 down to 0 yalms. Its two side lines end in the open where the ramp reaches the upper terrace; people walk through. A slope without steps.",
+   "applies_to": {
+    "box": [
+     1075,
+     1158,
+     1145,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-north-plateau",
+   "text": "Terrace at 20 yalms that nobody reaches, drawn whole as floor. The brief lists its western part as floor nobody walks.",
+   "applies_to": {
+    "box": [
+     1170,
+     804,
+     1372,
+     985
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-west",
+   "text": "Ledge at 100 yalms that nobody reaches. The brief lists it from y 865; the drawing starts it at y 904, where it is narrow. North of that it is one with the high ground, which stays out. Its floor ends there without a line.",
+   "applies_to": {
+    "box": [
+     861,
+     904,
+     892,
+     938
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-tower-2",
+   "text": "Ledge at 40 yalms that nobody reaches, ended at its narrow place in the east without a line. The brief also lists the piece north of it, about (1112, 822) to (1133, 850); that is left out.",
+   "applies_to": {
+    "box": [
+     1092,
+     851,
+     1143,
+     890
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-south-west",
+   "text": "Ledge at 40 yalms that nobody reaches. The brief lists it to y 1376; the drawing ends it at y 1318, where it is narrow, without a line.",
+   "applies_to": {
+    "box": [
+     880,
+     1284,
+     910,
+     1319
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-south-west-2",
+   "text": "Ledge at 40 yalms that nobody reaches, between two cliffs.",
+   "applies_to": {
+    "box": [
+     886,
+     1252,
+     951,
+     1276
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tower-1",
+   "text": "Stone tower, a landmark the game map draws in white. Drawn: its round room, open to the south (entrance) and to the stairs, and the flight under the snow as a covered way. The snow above the flight is walked too (level 1 in the data); it has no piece of its own, as that would hide the way. Stairs lead down inside. A tower drawn over the room should leave the entrance clear.",
+   "applies_to": {
+    "box": [
+     743,
+     880,
+     761,
+     925
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tower-1-end",
+   "text": "The last bit of the covered flight lies under the cliff edge, so the cliff line crosses it.",
+   "applies_to": {
+    "box": [
+     749,
+     881,
+     755,
+     885
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tower-2",
+   "text": "Stone tower, a landmark the game map draws in white. Drawn: its round room, open to the south (entrance) and to the stairs, and the flight under the snow as a covered way. The snow above the flight is walked too (level 1 in the data); it has no piece of its own, as that would hide the way. Stairs lead down inside. A tower drawn over the room should leave the entrance clear.",
+   "applies_to": {
+    "box": [
+     1095,
+     880,
+     1113,
+     925
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tower-3",
+   "text": "Stone tower, a landmark the game map draws in white. Drawn: its round room, open to the south (entrance) and to the stairs, and the flight under the snow as a covered way. The snow above the flight is walked too (level 1 in the data); it has no piece of its own, as that would hide the way. Stairs lead down inside. A tower drawn over the room should leave the entrance clear.",
+   "applies_to": {
+    "box": [
+     999,
+     1040,
+     1017,
+     1085
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tower-4",
+   "text": "Stone tower, a landmark the game map draws in white. Drawn: its round room, open to the east (entrance) and to the stairs, and the flight under the snow as a covered way. The snow above the flight is walked too (level 1 in the data); it has no piece of its own, as that would hide the way. Stairs lead down inside. A tower drawn over the room should leave the entrance clear.",
+   "applies_to": {
+    "box": [
+     1200,
+     1031,
+     1245,
+     1049
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tower-5",
+   "text": "Stone tower, a landmark the game map draws in white. Drawn: its round room, open to the east (entrance) and to the stairs, and the flight under the snow as a covered way. The snow above the flight is walked too (level 1 in the data); it has no piece of its own, as that would hide the way. Stairs lead down inside. A tower drawn over the room should leave the entrance clear.",
+   "applies_to": {
+    "box": [
+     848,
+     1191,
+     893,
+     1209
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tower-6",
+   "text": "Stone tower, a landmark the game map draws in white. Drawn: its round room, open to the north (entrance) and to the stairs, and the flight under the snow as a covered way. The snow above the flight is walked too (level 1 in the data); it has no piece of its own, as that would hide the way. Stairs lead down inside. A tower drawn over the room should leave the entrance clear.",
+   "applies_to": {
+    "box": [
+     1063,
+     1283,
+     1081,
+     1328
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tower-6-end",
+   "text": "The last bit of the covered flight lies under the cliff edge, so the cliff line crosses it.",
+   "applies_to": {
+    "box": [
+     1070,
+     1324,
+     1075,
+     1328
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-north",
+   "text": "Two gate posts of black spires stand here on the floor, at the door _3s1. Not drawn; a landmark helps.",
+   "applies_to": {
+    "box": [
+     898,
+     824,
+     924,
+     840
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-south",
+   "text": "Two gate posts of black spires stand here on the floor, at the door _3s0. Not drawn; a landmark helps.",
+   "applies_to": {
+    "box": [
+     1092,
+     1337,
+     1114,
+     1351
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "black-spires",
+   "text": "The black structures on the snow and the front of the black fort at (1330, 1250) are left out as walls; the floor runs on under them. They are landmarks.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blocked-ways",
+   "text": "The game map shows a way going on at both places, but a steep bank blocks it in the data, so a line closes the floor: north-east at (1267, 850) and south-west at (814, 1331). The way beyond has paler lines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel",
+   "text": "The game map draws no tunnel, only the cliff and the arrow. The covered way is from the data: open to y 1424, dashed after. The cliff above it has a gap as wide as the tunnel at y 1455, so that no line crosses the way.",
+   "applies_to": {
+    "box": [
+     1032,
+     1418,
+     1080,
+     1590
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "coast-ends",
+   "text": "North of y 856 and south of y 1312 the data has no shore; the coast there follows the game map.",
+   "applies_to": {
+    "box": [
+     1384,
+     560,
+     1470,
+     1455
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "data-ends",
+   "text": "The game map draws more cliffs north and west of the data. They are left out; far cliff lines end where the data ends.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-drops",
+   "text": "Left out: curved snow drifts about 4 yalms high and 10 long in the east, boulders, and the shafts at (908, 1158), (1062, 940) and (979, 1233), where the cliff line runs on.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+   },
+   "outputs": {
+    "drawing.svg": "225c1a3848d2520a9fbf14c28aa4304c8922dc68"
+   }
+  }
+ ]
+}
