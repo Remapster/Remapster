@@ -1,0 +1,663 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "downs",
+   "why": "the open downs as they lie under the sky, with the grass mounds over the burrows and the three tunnels in the rock laid open",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      220.9,
+      204.9,
+      231.7,
+      215.7
+     ],
+     "h": [
+      4.090000000000001,
+      8.99
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      176.3,
+      164.9,
+      187.1,
+      175.7
+     ],
+     "h": [
+      20.09,
+      24.990000000000002
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      280.3,
+      204.9,
+      291.1,
+      215.7
+     ],
+     "h": [
+      -3.91,
+      0.99
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      296.3,
+      312.3,
+      307.1,
+      323.1
+     ],
+     "h": [
+      -11.91,
+      -7.010000000000001
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      242.7,
+      234.5,
+      253.5,
+      245.3
+     ],
+     "h": [
+      4.090000000000001,
+      8.99
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      218.5,
+      250.7,
+      229.3,
+      261.5
+     ],
+     "h": [
+      20.09,
+      24.990000000000002
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      130.7,
+      202.7,
+      141.5,
+      213.5
+     ],
+     "h": [
+      12.09,
+      16.990000000000002
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      266.2,
+      178.2,
+      275.1,
+      187.1
+     ],
+     "h": [
+      -3.91,
+      0.19
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      226.5,
+      226.5,
+      235.4,
+      235.4
+     ],
+     "h": [
+      4.090000000000001,
+      8.19
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      194.5,
+      204.6,
+      203.4,
+      213.5
+     ],
+     "h": [
+      12.09,
+      16.19
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      308.6,
+      242.5,
+      317.5,
+      251.4
+     ],
+     "h": [
+      -11.91,
+      -7.8100000000000005
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      162.5,
+      244.6,
+      171.4,
+      253.5
+     ],
+     "h": [
+      4.090000000000001,
+      8.19
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      250.5,
+      252.6,
+      259.4,
+      261.5
+     ],
+     "h": [
+      4.090000000000001,
+      8.19
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      260.6,
+      244.6,
+      269.5,
+      253.5
+     ],
+     "h": [
+      4.090000000000001,
+      8.19
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      284.6,
+      276.6,
+      293.5,
+      285.5
+     ],
+     "h": [
+      -3.91,
+      0.19
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      170.5,
+      135.9,
+      174.2,
+      141.6
+     ],
+     "why": "the mountain over the tunnel to Beaucedine Glacier, F-4"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      338.5,
+      226,
+      344.1,
+      229.4
+     ],
+     "why": "the rock over the cave in the cliff, K-7"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      303.2,
+      355.9,
+      307.4,
+      362.1
+     ],
+     "why": "the rock over the cave on the island, J-11, the way to The Eldieme Necropolis"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      170,
+      135.8,
+      174.5,
+      142
+     ],
+     "h": [
+      45,
+      75
+     ],
+     "why": "top of the mountain over the tunnel to Beaucedine Glacier: nobody can climb it"
+    }
+   ]
+  },
+  {
+   "name": "burrows",
+   "why": "the chambers under the fifteen grass mounds, each with its way in; the ground around them stays",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      220.9,
+      204.9,
+      231.7,
+      215.7
+     ],
+     "h": [
+      4.090000000000001,
+      8.99
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      176.3,
+      164.9,
+      187.1,
+      175.7
+     ],
+     "h": [
+      20.09,
+      24.990000000000002
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      280.3,
+      204.9,
+      291.1,
+      215.7
+     ],
+     "h": [
+      -3.91,
+      0.99
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      296.3,
+      312.3,
+      307.1,
+      323.1
+     ],
+     "h": [
+      -11.91,
+      -7.010000000000001
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      242.7,
+      234.5,
+      253.5,
+      245.3
+     ],
+     "h": [
+      4.090000000000001,
+      8.99
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      218.5,
+      250.7,
+      229.3,
+      261.5
+     ],
+     "h": [
+      20.09,
+      24.990000000000002
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      130.7,
+      202.7,
+      141.5,
+      213.5
+     ],
+     "h": [
+      12.09,
+      16.990000000000002
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      266.2,
+      178.2,
+      275.1,
+      187.1
+     ],
+     "h": [
+      -3.91,
+      0.19
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      226.5,
+      226.5,
+      235.4,
+      235.4
+     ],
+     "h": [
+      4.090000000000001,
+      8.19
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      194.5,
+      204.6,
+      203.4,
+      213.5
+     ],
+     "h": [
+      12.09,
+      16.19
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      308.6,
+      242.5,
+      317.5,
+      251.4
+     ],
+     "h": [
+      -11.91,
+      -7.8100000000000005
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      162.5,
+      244.6,
+      171.4,
+      253.5
+     ],
+     "h": [
+      4.090000000000001,
+      8.19
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      250.5,
+      252.6,
+      259.4,
+      261.5
+     ],
+     "h": [
+      4.090000000000001,
+      8.19
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      260.6,
+      244.6,
+      269.5,
+      253.5
+     ],
+     "h": [
+      4.090000000000001,
+      8.19
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      284.6,
+      276.6,
+      293.5,
+      285.5
+     ],
+     "h": [
+      -3.91,
+      0.19
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      220.1,
+      204.1,
+      232.5,
+      216.5
+     ],
+     "why": "the grass mound over the burrow at 905 841 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      175.5,
+      164.1,
+      187.9,
+      176.5
+     ],
+     "why": "the grass mound over the burrow at 727 681 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      279.5,
+      204.1,
+      291.9,
+      216.5
+     ],
+     "why": "the grass mound over the burrow at 1143 841 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      295.5,
+      311.5,
+      307.9,
+      323.9
+     ],
+     "why": "the grass mound over the burrow at 1207 1271 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      241.9,
+      233.7,
+      254.3,
+      246.1
+     ],
+     "why": "the grass mound over the burrow at 992 960 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      217.7,
+      249.9,
+      230.1,
+      262.3
+     ],
+     "why": "the grass mound over the burrow at 896 1024 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      129.9,
+      201.9,
+      142.3,
+      214.3
+     ],
+     "why": "the grass mound over the burrow at 544 832 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      265.4,
+      177.4,
+      275.9,
+      187.9
+     ],
+     "why": "the grass mound over the burrow at 1083 731 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      225.7,
+      225.7,
+      236.2,
+      236.2
+     ],
+     "why": "the grass mound over the burrow at 924 924 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      193.7,
+      203.8,
+      204.2,
+      214.3
+     ],
+     "why": "the grass mound over the burrow at 796 836 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      307.8,
+      241.7,
+      318.3,
+      252.2
+     ],
+     "why": "the grass mound over the burrow at 1252 988 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      161.7,
+      243.8,
+      172.2,
+      254.3
+     ],
+     "why": "the grass mound over the burrow at 668 996 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      249.7,
+      251.8,
+      260.2,
+      262.3
+     ],
+     "why": "the grass mound over the burrow at 1020 1028 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      259.8,
+      243.8,
+      270.3,
+      254.3
+     ],
+     "why": "the grass mound over the burrow at 1060 996 px"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      283.8,
+      275.8,
+      294.3,
+      286.3
+     ],
+     "why": "the grass mound over the burrow at 1156 1124 px"
+    }
+   ]
+  }
+ ]
+}
