@@ -11,3 +11,7 @@ There were no remarks and no findings.
 
 - The hut and the jar are not on the game map. The hut follows the cartographer's handoff; the jar is there because it is a door of the data.
 - Seven tall trees stand in the courts. They are left out: the game map has none, and the conifer stencil would cover ledges, walls or a walkway at five of the seven.
+
+## r1
+
+No findings or remarks for me. The floorplan has nine new ledge lines and one changed one, all in the north court. None touches the hut or the jar, and they are grass steps with no stairs on them. The decor, the empty labels and the handoff stay as they were.
