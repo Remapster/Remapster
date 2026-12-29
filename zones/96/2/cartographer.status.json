@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "89214146f2e93083229f64fe594fcccd5da5bbcd",
+    "features.geojson": "7991e04b4dffb28f193ab3c44fad8d226646cfd8",
+    "frame.json": "2994eca7a28b7d5d7739f263a995d37b922ec487",
+    "trim.json": "b7f79583e3fe747c1c88fabbb9e68cfe2542af20",
+    "walkable.geojson": "de22798a62d1264d8fc257db3d3f0972c68a5161"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -84,7 +101,7 @@
   },
   {
    "id": "towers-plain",
-   "text": "The five round towers are gold on the game map, so they have plain floor and no room outline (R-06). They need their gold shapes; without them the pale blocks look unfinished. The Spiritwell in the centre at 1025,1024 is plain floor for the same reason.",
+   "text": "The five round towers are gold on the game map, so they have plain floor and no room outline (R-06). The laid floor ends at the tower door; from there on it is the court's earth. They need their gold shapes; without them the pale blocks look unfinished. The Spiritwell in the centre at 1025,1024 is plain floor for the same reason.",
    "for": [
     "decorator",
     "reviewer"
@@ -128,7 +145,7 @@
   {
    "id": "cut-off-terrace-rabbitear",
    "meant": true,
-   "text": "This piece of terrace lies between tower and vault; the data has floor, but no way up to it was found.",
+   "text": "This piece of terrace lies between tower and vault; the data has floor, but no way up to it was found. Its outer wall is paler on purpose (F-03); the ledge to the court is not.",
    "applies_to": {
     "box": [
      930,
@@ -147,7 +164,7 @@
   {
    "id": "cut-off-terrace-wolfsnout",
    "meant": true,
-   "text": "As at Rabbitear: terrace between vault and tower, no way up found.",
+   "text": "As at Rabbitear: terrace between vault and tower, no way up found. Its outer wall is paler on purpose (F-03); the ledge to the court is not.",
    "applies_to": {
     "box": [
      928,
@@ -166,7 +183,7 @@
   {
    "id": "cut-off-terrace-spiderleg",
    "meant": true,
-   "text": "As at Rabbitear: terrace between vault and tower, no way up found.",
+   "text": "As at Rabbitear: terrace between vault and tower, no way up found. Its outer wall is paler on purpose (F-03); the ledge to the court is not.",
    "applies_to": {
     "box": [
      1308,
@@ -185,7 +202,7 @@
   {
    "id": "cut-off-terrace-tigermaw",
    "meant": true,
-   "text": "As at Rabbitear: terrace between tower and vault, no way up found.",
+   "text": "As at Rabbitear: terrace between tower and vault, no way up found. Its outer wall is paler on purpose (F-03); the ledge to the court is not.",
    "applies_to": {
     "box": [
      1308,
@@ -195,6 +212,17 @@
     ]
    },
    "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platforms-paved",
+   "text": "The 13 half-round and corner platforms at 76 yalms are laid stone, lighter than the earth terraces behind them. Their straight back edge is where the paving ends; there is no step.",
+   "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -216,6 +244,21 @@
    },
    "outputs": {
     "drawing.svg": "dd11cfa9efc62a85cd75a2a550c2d0061152e472"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "89214146f2e93083229f64fe594fcccd5da5bbcd",
+    "features.geojson": "7991e04b4dffb28f193ab3c44fad8d226646cfd8",
+    "frame.json": "2994eca7a28b7d5d7739f263a995d37b922ec487",
+    "trim.json": "b7f79583e3fe747c1c88fabbb9e68cfe2542af20",
+    "walkable.geojson": "de22798a62d1264d8fc257db3d3f0972c68a5161"
+   },
+   "outputs": {
+    "drawing.svg": "9dab5a7bd478ac93b3b1666adedbcdb5a897a345"
    }
   }
  ]
