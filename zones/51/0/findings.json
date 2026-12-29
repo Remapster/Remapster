@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "51/0",
- "next_id": 15,
+ "next_id": 19,
  "rounds": [
   {
    "loop": 1,
@@ -266,6 +266,135 @@
     "K-14": "Islet's southeast shore smooth now."
    },
    "summary": "The map reads much better: ways and hollows stand out darker than the high ground, the coast and the islet look natural, and every exit name points into its own way. All 16 exits can be reached. One small blemish is left, a square strip of paper south of the road to Al Zahbi."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T06:53Z",
+   "reviewed": {
+    "decor.svg": "77d59bcb95b1c91d40ab348fdef182ed275fdc9f",
+    "drawing.svg": "6b6206d4188d3b842f1e4dcfa2f6637ad02bce33",
+    "labels.json": "6fe84aad8f01c1efbe8c1468e4fc74e44f003795",
+    "map.svg": "2e75e6c5516f64fa5685142ded0d2fee29f35786"
+   },
+   "coverage": {
+    "B-4": "far shore of the straits only, follows the game map, water up to the line",
+    "C-4": "far shore only, loose bends as on the game map, clean",
+    "D-3": "far shore fades out with the sea at (562, 403), meant; no hard edge in the water",
+    "D-4": "far shore as on the game map, clean",
+    "E-4": "open sea and the west side of the Giwahb headland, clean",
+    "F-4": "headland coast bends freely, sea name clear of it by 3 px or more, top of the Giwahb hollow closed as on the game map",
+    "G-4": "sea name and the headland's east shore, clean",
+    "J-3": "east shore of the straits fades out with the sea at (1320, 403), meant",
+    "I-4": "open sea with the end of its name, coast as on the game map",
+    "J-4": "coast as on the game map, tip of the Bhaflau arrow on free paper",
+    "A-5": "far west shore as on the game map, clean",
+    "B-5": "far west shore, clean",
+    "A-6": "far shore fades with the sea at (88, 753), meant; name of Ghuluf Watchtower on open water, clear of lines",
+    "E-5": "coast of the headland, crossed once by the leader of Giwahb Watchtower, clean",
+    "F-5": "Giwahb hollow and its narrow way south as in the heights; the island reach lists is the tower itself, covered by its figure; leader's dot on the figure, right for a landmark",
+    "E-6": "bay on the northwest shore follows the data's sea; the closed end of the way at (632, 710) matches the game map",
+    "F-6": "way and hollow keep an open width, walls join, hills on bare land",
+    "G-5": "east coast of the headland, hills clear of it",
+    "H-5": "open sea with the exit name to Aydeewa Subterrane, clear of the coast",
+    "G-6": "round hollow with its three ways, all open and as on the game map",
+    "H-6": "way winds east at an even width, as in the heights and on the game map",
+    "I-5": "exit name on open water, its leader starts below it and crosses the coast once",
+    "J-5": "arrow to Bhaflau Thickets in line with the road's end, on free paper",
+    "I-6": "hollow of the northern tunnel closed all round; the dashed mouth is open and holds the leader's dot",
+    "J-6": "road to Bhaflau Thickets fades out at (1328, 704) below its arrow, hills clear of it",
+    "K-6": "road to Bhaflau Thickets open past its zone line at (1361, 767), sides whole, hills beside it",
+    "L-6": "north bank of the Al Zahbi road and hills, clean",
+    "M-6": "name of Al Zahbi above its arrow, on free paper",
+    "N-6": "name clear of the coast, clean",
+    "O-6": "coast fades out with the sea at (1955, 783), as on the game map",
+    "A-7": "far islet at the west edge, its line fades with the sea at (88, 915), meant",
+    "B-7": "western point of the land, coast near the game map, clean",
+    "A-8": "islet's south shore fades out, name of Halvung clear of it",
+    "B-8": "arrow to Halvung on open water beside its name, clear of the coast",
+    "C-7": "leader of Ghuluf Watchtower crosses the coast and one wall on its way in, allowed",
+    "D-7": "north coast and the hollow's top wall, clean",
+    "C-8": "hollow round Ghuluf Watchtower, its mouth to the Halvung tunnel is open; the island reach lists is the tower itself, covered by its figure; its leader's dot lies on the tower's own figure, which is right for a landmark",
+    "D-8": "way leaves the hollow east at an even width, walls whole; ground stays free between the tower and the wall",
+    "E-7": "bay shore and hills on bare land, clean",
+    "F-7": "long hollow with its narrow way north, open at both ends, as on the game map",
+    "E-8": "crossing of three ways and the wide place, all open, walls whole",
+    "F-8": "way east under Zfech Rise at an even width; the name's start on free paper",
+    "G-7": "tunnel mouth at (848, 857) open, leader's dot lies between its dashes, exit name on bare paper beside it",
+    "H-7": "exit name clear of the mountains and of the way in the east",
+    "G-8": "hollow south of Zfech Rise as in the heights; name and mountains stand free of it",
+    "H-8": "mountains of Zfech Rise east of their place on the game map, for the tunnel and its name: right, as they stay whole and beside their name",
+    "I-7": "hollow and the way south round the rise as on the game map; pond.north sits in its bay with a thin rim of floor behind it, see J-8",
+    "J-7": "way east at an even width, open at both ends, as in the heights",
+    "I-8": "broad way down from the north, lighter as it lies higher, walls whole",
+    "J-8": "broad hollow and its three ways open; pond.east at its true place in the corner",
+    "K-7": "crossing of the eastern ways, all five arms open and in one tone",
+    "L-7": "Al Zahbi road and the way to the eastern watchtower, both with two whole walls; the paper strip of F014 is gone",
+    "K-8": "two sunken ways south at an even width, as in the heights, hills between them",
+    "L-8": "way to the eastern watchtower follows the bent channel of the heights, right though the game map leaves it out",
+    "M-7": "eastern watchtower drawn upright as on the game map (F011); it covers its small inner floor and door _1f0, known from the handoffs; arrow to Al Zahbi clear",
+    "N-7": "east coast as on the game map, clean",
+    "M-8": "south side of the tower's hollow, a hill and the coast, clean",
+    "A-10": "west shore of the bay fades with the sea at (88, 1305), meant",
+    "B-10": "bay shore as on the game map, clean",
+    "C-9": "inlet and the arrow to Aydeewa Subterrane on it, name clear of the shore; exit names on water are free of lines, as the land has no room",
+    "C-10": "bay shore and hills, clean",
+    "D-9": "tunnel mouth open into the hollow; the arrow stands 54 px off on the inlet beyond the tunnel's faded end",
+    "D-10": "hollow narrows south into the sunken way, as in the heights; its west wall stands on level ground, looked at in 3D",
+    "E-9": "hollow with its mouth to the tunnel at (720, 1184) open, walls whole",
+    "F-9": "tunnel fades out on bare land, leader's dot between its dashes; the closed clearing in the east is rightly plain",
+    "E-10": "leader.z1fi runs lengthwise between the tunnel's dashes (finding); else clean",
+    "F-10": "tunnel-pocket closed all round and reached by its tunnel only, meant; the shared name is clear of all lines",
+    "G-9": "way under Zfech Rise closes round the corner as on the game map; hills clear",
+    "H-9": "way south from the crossing, widths as in the heights",
+    "G-10": "mouth of the tunnel at (917, 1328) open; its leader passes the name and ends in a hook (finding)",
+    "H-10": "sunken way south winds as in the heights, both walls whole down to the hollow",
+    "I-9": "sunken way at an even width into the next hollow, tunnel fades out on bare land",
+    "J-9": "hollow with its three ways, all open, walls whole",
+    "I-10": "hollow follows the heights, tunnel mouth open; the leader runs down beside its west wall (finding)",
+    "J-10": "narrow way round the corner open, about 10 px wide; coast clean",
+    "K-9": "hollow with its mouth to the tunnel open; Judenah Signal Tower stands at its true place over the tunnel, so it hides a piece of the dashes, right; the dot of its leader lies on the tower, right for a landmark",
+    "L-9": "coast crossed once by the exit leader, clean",
+    "K-10": "south coast and a hill, tower's leader clear, clean",
+    "L-10": "cape as on the game map, crossed once by the tower's leader",
+    "D-11": "wide place with its way north and the way round the hill's west side, open, as on the game map",
+    "E-11": "hill closed and empty with one stencil, ways clear on all its sides (H-03)",
+    "D-12": "way to the western Mamook tunnel, mouth open, walls whole",
+    "E-12": "mouth of the eastern Mamook tunnel open; leader's dot between the dashes, one dashed side crossed",
+    "F-11": "mouth of the tunnel at (788, 1424) open into the pond's hollow; way in the southwest clean",
+    "G-11": "hollow with pond.southwest at its place, ways south open on both sides of the closed land",
+    "F-12": "round place and its three sunken ways follow the channels of the heights, right though the game map shows only the place",
+    "G-12": "long way south narrows to about 7 px at (975, 1475), as the channel in the heights does; open",
+    "H-11": "broad hollow and its way south, open; pond.south stands in a bay with a thin rim of floor (finding)",
+    "I-11": "leader ends above the name, coast bends freely, clean",
+    "H-12": "way south at an even width into the last hollow, as in the heights; coast clean",
+    "I-12": "narrow sea between the land and Hazklah Islet, clean",
+    "J-11": "exit name on open water, leader ends at its left end, clean",
+    "J-12": "north shore of Hazklah Islet bends freely, name above it as on the game map",
+    "K-12": "islet's east shore and its name, clear of each other",
+    "E-13": "mamook-clearing with whole walls, name of Mamook clear by 3 px of wall-404 and readable",
+    "F-13": "ledge-1 is right: measured from x 688 to 715 the step is 1.9 yalms or more everywhere, over the climb of 1.0",
+    "E-14": "tunnel mouth at (608, 1744) open into the clearing, land south of it bare as on the game map",
+    "F-14": "west shore of the south bay as on the game map, clean",
+    "G-13": "south bay shore and hills, clean",
+    "H-13": "last hollow closed at its south end as in the heights; _1f1 is a rock at its edge by the surveyor's handoff, no opening needed",
+    "G-14": "tip of the southern land, clean",
+    "H-14": "open sea only",
+    "I-13": "islet's west shore bends freely, clean",
+    "J-13": "hollow of Hazklah Islet follows the data, broader than on the game map; not reached on foot, meant; door _1f2 is a rock at its north edge by the surveyor's handoff, no opening needed",
+    "I-14": "open sea and islet shore, clean",
+    "J-14": "south end of the hollow, hills and shore, clean",
+    "K-13": "islet's east shore and hills, clean",
+    "K-14": "islet's southeast shore, clean",
+    "E-15": "southern shore fades out with the sea at (633, 1935), meant",
+    "F-15": "southern shore as on the game map, clean",
+    "G-15": "open sea fading south, shore tip, clean",
+    "J-15": "south point of the islet and open sea, clean"
+   },
+   "remarks": {
+    "cartographer:broad-ways": "followed"
+   },
+   "summary": "The map now reads like the game map: a few broad ways and hollows in the floor colour with closed walls, and plain land with hills between them. All ways hang together without a step over 1 yalm across them, and every exit is open; the three parts not joined on foot are meant and explained. Four small blemishes are left, all low: three leaders of exit names and the thin rim of floor behind the ponds."
   }
  ],
  "findings": [
@@ -952,7 +1081,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "A square strip of paper is cut out of the high ground south of the Al Zahbi road",
@@ -977,6 +1106,134 @@
       "wall-407",
       "wall-408"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The strip is gone: the road to Al Zahbi has two whole walls and the land south of it is plain paper up to the hollow of the eastern watchtower."
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "role": "decorator",
+   "cell": "E-10/b3",
+   "box": [
+    608,
+    1286,
+    662,
+    1306
+   ],
+   "ids": [
+    "leader.z1fi"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The leader to the tunnel at (616, 1297) runs lengthwise between its dashes",
+   "text": "leader.z1fi comes from the name in the east and lies along the middle of the dashed way for about 45 px, some 4 px from the dashes on either side. The three lines side by side read as one thick bar, and the covered way cannot be told from the leader. N-11: straight parts keep clear of lines that run alongside, dashed ones too. Right: the leader comes in at a slant and crosses one dashed side once, for instance from the name's lower left corner to a dot at about (612, 1297), clear of the hill below it.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "role": "decorator",
+   "cell": "G-10/d3",
+   "box": [
+    920,
+    1290,
+    974,
+    1332
+   ],
+   "ids": [
+    "exit.zone_line:z1f4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The leader to the tunnel at (917, 1328) runs past the name and ends in a hook",
+   "text": "From its dot at (926, 1327) the leader climbs close by the last letter of Aydeewa Subterrane, bends at (966, 1295) and ends in a stub of a few px that points away from the name, to nothing. Its dot is also smaller than those of the other four leaders of this name. Right: the leader ends at the name, for instance straight up from the dot to just below the last letters, about (926, 1318), without a bend and 3 px clear of the letters, with the same dot as the others.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F017",
+   "role": "decorator",
+   "cell": "I-10/b3",
+   "box": [
+    1100,
+    1240,
+    1210,
+    1424
+   ],
+   "ids": [
+    "exit.zone_line:z1f2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The leader to the tunnel at (1136, 1237) runs down beside the hollow's west wall",
+   "text": "The leader goes straight down at x 1135 through the whole hollow, about 7 px beside its west wall for some 60 px, so it reads as a second wall or a kerb. N-11: the straight parts of a leader keep clear of lines that run alongside. Right: it leaves the dot at a slant, for instance from (1135, 1246) to the top of the name at about (1200, 1417), and still crosses only the wall wall-405 and the coast. The hill at about (1162, 1343) stands in that line and can move a little aside.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F018",
+   "role": "cartographer",
+   "cell": "H-11/a2",
+   "box": [
+    966,
+    1376,
+    1000,
+    1412
+   ],
+   "ids": [
+    "wall-416",
+    "wall-410"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The walls leave a thin rim of floor behind the ponds",
+   "text": "Behind pond.south the wall wall-416 runs round three sides at only 2 to 4 px from the water, and behind pond.north at (1198, 908) wall-410 does the same. Two outlines with a hair of floor between them read as a box round the pond, and nobody can walk there: the heights show no floor behind either pond, only bank. Right: on its far side the wall runs along the pond's own edge, so that water and bank meet, and the floor touches the pond on its open side only. The ponds keep their shape. The rims of pond.southwest and pond.east are as thin on one side. Also in: I-7, G-11, J-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

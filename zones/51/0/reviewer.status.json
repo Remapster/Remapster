@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -198,7 +198,56 @@
    "new_remarks": [
     "cartographer:broad-ways"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-29",
+     "reviewed": {
+      "decor.svg": "77d59bcb95b1c91d40ab348fdef182ed275fdc9f",
+      "drawing.svg": "6b6206d4188d3b842f1e4dcfa2f6637ad02bce33",
+      "labels.json": "6fe84aad8f01c1efbe8c1468e4fc74e44f003795",
+      "map.svg": "2e75e6c5516f64fa5685142ded0d2fee29f35786"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F015",
+       "role": "decorator",
+       "cell": "E-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader to the tunnel at (616, 1297) runs lengthwise between its dashes"
+      },
+      {
+       "id": "F016",
+       "role": "decorator",
+       "cell": "G-10/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader to the tunnel at (917, 1328) runs past the name and ends in a hook"
+      },
+      {
+       "id": "F017",
+       "role": "decorator",
+       "cell": "I-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader to the tunnel at (1136, 1237) runs down beside the hollow's west wall"
+      },
+      {
+       "id": "F018",
+       "role": "cartographer",
+       "cell": "H-11/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The walls leave a thin rim of floor behind the ponds"
+      }
+     ],
+     "remarks": {
+      "cartographer:broad-ways": "a10f0f01b7c5"
+     }
+    }
+   ],
    "redo": [
     "cartographer",
     "decorator",
@@ -208,7 +257,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-29",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:broad-ways"
+    ],
+    "remarks": {
+     "cartographer:broad-ways": "a10f0f01b7c5"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e24698ca4112ed1496601646a917faa8f6b4a740",
+      "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     },
+     "decorator": {
+      "drawing.svg": "6b6206d4188d3b842f1e4dcfa2f6637ad02bce33",
+      "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -236,6 +318,16 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "loop 2 started: feedback changed since the last loop; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 r0: open for the roles: 4 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
