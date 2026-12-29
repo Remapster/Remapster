@@ -21,6 +21,25 @@
     "I-9": "East chamber and passage mirror the west side, open at (1088,1150), corners closed. Clean."
    },
    "summary": "The map is complete and clean: outline, doorways, stairs, ledge and platform agree with the data and the game map, and every chamber is reached. No findings. It has no labels because the game map prints none and there are no exits."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:23Z",
+   "reviewed": {
+    "decor.svg": "6c345c59bdb4d88c119bf0f4cbbb19ccfd21c447",
+    "drawing.svg": "de1e1619fb85cb15f30ce398151e627f060ae2c1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "797b97cc2f9e8373b77fc1a1c3c494d15ae46b12"
+   },
+   "coverage": {
+    "H-7": "Unchanged: the rim follows the arcade and joins both side walls. Clean.",
+    "H-8": "Both platforms of the north hall stand on the pads of the texture, clear of the walls and the ledge, with floor all round. The rest is unchanged. Door _23x, which the doors check flags, is a trap door in the open doorway: plain floor is right (R-07). The drops listed are debris, pillar feet, the shaft inside and steps of about 1 yalm.",
+    "G-9": "The west platform stands in the middle of the west chamber, on its pad; the way round it and the doorway at (960,1150) are open.",
+    "H-9": "The south platform stands in the middle of the south chamber; all four sides and the three doorways stay open. Corridor and stairs are unchanged.",
+    "I-9": "The east platform mirrors the west one, on its pad, clear of the walls. Clean."
+   },
+   "summary": "The five teleporter platforms are now drawn at their places in the texture, all in one shape. Nothing else changed, and the map is complete and clean. No new findings."
   }
  ],
  "findings": [
@@ -59,6 +78,13 @@
       "teleporter.base.north-east",
       "teleporter.disc.north-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five platforms are there, at (1024,1184), (960,1120), (1088,1120), (981,1013) and (1067,1013): a 20 px square with a circle of radius 6 in the middle, paper inside, as the finding asks. They lie on the pads of the texture and touch no wall."
     }
    ],
    "role": "decorator",
@@ -73,7 +99,7 @@
    "category": "missing",
    "title": "The five teleporter platforms are missing",
    "text": "The texture has the raised square platform with the round blue disc five times: in the south chamber at (1024, 1184), in the west chamber at (960, 1120), in the east chamber at (1088, 1120), and in the north hall at (981, 1013) and (1067, 1013). 75/1, 75/2 and 75/4 draw theirs; here there is none. Right: at each of the five positions a 20 by 20 px square (rm-f-paper rm-s-building) with a circle of radius 6 in its middle, as teleporter.base and teleporter.disc on 75/1 (Z-01). Also in: H-8, I-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
