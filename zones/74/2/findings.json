@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "74/2",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -89,6 +89,37 @@
     "decorator:no-drop-arrows": "followed"
    },
    "summary": "The four red one-way arrows are gone, as decorator:no-drop-arrows asks, and the ledge lines of both southern halls run whole where they stood. Halls, crossing, corridors, doorways and stairs are clean, and drawing.svg is the one of the last review. No new faults found."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-29T15:40Z",
+   "reviewed": {
+    "decor.svg": "0364a0d67863da3525d79d1c552091a2d7d8f33f",
+    "drawing.svg": "49b937ed271cfcd94ba67cdf518a0f160398c81e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "19f465c009ca9f869a237b45e85f81b111c29a14"
+   },
+   "coverage": {
+    "G-7": "Northwest hall: closed but for its corridor to the east; platform with disc and the four wide columns in place, floor even. Clean.",
+    "H-7": "Bent corridor with its two doorway necks open, walls join at every corner, stairs faint. Clean.",
+    "I-7": "Northeast hall: closed but for its corridor to the south; platform, disc and four columns in place, floor even. Clean.",
+    "I-8": "Northeast corridor: both necks open, the bend joins, stairs faint. Clean.",
+    "G-9": "Southwest hall: floor whole, dark wall all round with the way in open at the north; platform, disc and columns in place. South wall and ledge meet at (843, 1212) and (949, 1212). A dark stub of under 2 px hangs below the wall at both spots (raised for compose).",
+    "F-10": "Bare paper but for the tip of the pale terrace outline at the cell's edge. Clean.",
+    "G-10": "West terrace has no floor and a pale outline (wall-1); the hall's round end keeps its floor and its dark ledge, as the remark asks.",
+    "H-9": "Southeast corridor: both necks open, walls join at the bend, stairs faint. Clean.",
+    "H-10": "Bare paper between the terraces, only the tips of their pale outlines at the edges. Clean.",
+    "G-8": "Southwest corridor: both necks open, the bend is clean, stairs toward the crossing are faint. Clean.",
+    "H-8": "Crossing: open on all four sides through the necks, platform with its four posts and disc in the middle, stairs on each side. Clean.",
+    "I-9": "Southeast hall: floor whole, dark wall all round with the way in open at the west; platform, disc and columns in place. The same two dark stubs at (1099, 1212) and (1205, 1212).",
+    "I-10": "East terrace has no floor and a pale outline (wall-2); the hall's round end keeps its floor and its dark ledge, the same drawing as in the west.",
+    "J-10": "Bare paper but for the tip of the pale terrace outline at the cell's edge. Clean."
+   },
+   "remarks": {
+    "cartographer:terraces-unreached": "followed"
+   },
+   "summary": "The two terraces south of the southern halls are now without floor and have pale outlines, as cartographer:terraces-unreached asks; the halls keep their round ends and dark ledges. Halls, crossing, corridors, doorways and stairs are clean. One blemish of compose: a tiny dark stub where each pale line meets its hall."
   }
  ],
  "findings": [
@@ -383,6 +414,39 @@
    "title": "Only one side of each balcony has its red arrow",
    "text": "In both south halls the ledge drops to the lower floor on the west and on the east side of the round balcony, but only the west side has an arrow. 74/7 has the same ledge and an arrow on each side, drop-west and drop-east (Z-01, E-09). Add the mirrored arrows on the east side, crossing the ledge at about (932, 1212) and (1188, 1212). Also in: I-9.",
    "status": "withdrawn"
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "G-9/a4",
+   "box": [
+    841,
+    1210,
+    951,
+    1216
+   ],
+   "ids": [
+    "ledge-t01149",
+    "ledge-t50064",
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "A dark stub at the start of each pale terrace line",
+   "text": "Where wall-1 and wall-2 (data-unreached) meet the hall's wall, at (843, 1212), (949, 1212), (1099, 1212) and (1205, 1212), the first 2 px or so below the wall are full dark, then the line turns pale. In map.svg the ledges ledge-t01149 and ledge-t50064 carry an added square join piece that runs down along the pale line at full strength. drawing.svg is right: its paths end on the wall. The pale line should be pale right from the edge of the dark wall (F-03), so a join with an unreached line needs no dark piece along that line. Also in: I-9.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
