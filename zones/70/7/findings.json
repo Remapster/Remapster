@@ -69,6 +69,58 @@
     "M-11": "corner of the pit edge only; clean"
    },
    "summary": "The circuit reads at once and matches the game map and the data: track, tunnel, bridge, grandstand, gold building, lake and pits are all there, and no wall crosses a way. Only three small blemishes in the wall lines are left."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:15Z",
+   "reviewed": {
+    "decor.svg": "4127977ba773bced74fdb4d4a45d93b438b89755",
+    "drawing.svg": "9165e8e278539a7663f9caedca64f9734741da4d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b54e09f1bbe394191263936d02439150d5e12ea2"
+   },
+   "coverage": {
+    "B-7": "headland shore closed, the water beside it fades softly; clean",
+    "C-7": "headland and bank strip as before; clean",
+    "B-8": "wall-61 is gone, no tail and no stray water left; clean",
+    "C-8": "west edge closed, no water shows south of the headland; clean",
+    "J-7": "wall-4 ends at the west mouth and the dashes start there, level with the south side; mouth open",
+    "K-7": "covered way as before; clean",
+    "G-10": "gold building, finish line and terrace front as before; clean",
+    "H-10": "wall-7 runs plainly to the corner of the gold building, no jog left; clean",
+    "G-11": "passages of boxes 3 and 4 have solid sides that fade, doors open; clean",
+    "H-11": "passage of box 5 has solid sides that fade, door open; clean",
+    "E-10": "wall-4 still meets the bridge, track runs under it; clean",
+    "F-10": "bridge, terrace front and gold building as before; clean",
+    "E-11": "paper below the edge; clean",
+    "F-11": "passages of boxes 1 and 2 have solid sides that fade, doors open; clean",
+    "C-5": "island as before; clean",
+    "D-5": "north shore as before, its open end fades with the water; clean",
+    "D-6": "open lake, even wash; clean",
+    "E-5": "shore and the north end of the land arm join; clean",
+    "E-6": "land arm and bank strip closed; clean",
+    "G-6": "upper field edge closed; clean",
+    "H-6": "upper field edge closed, rocks as before; clean",
+    "G-7": "edge, track and rocks as before; clean",
+    "H-7": "track runs through, edges join; clean",
+    "D-7": "shore closed, water reaches it; clean",
+    "E-7": "track and inner wall as before; clean",
+    "D-8": "inner bend as before; clean",
+    "F-7": "edges and track join; clean",
+    "F-8": "field edge and gold tower as before; clean",
+    "G-8": "lower field as before; clean",
+    "I-7": "edges and track join; clean",
+    "H-8": "corner of the lower field as before; clean",
+    "C-9": "west edge closed; the lake's shape reaches in here but nothing of it shows; clean",
+    "D-9": "inner bend and paper tower as before; clean",
+    "C-10": "west edge closed; clean",
+    "D-10": "south-west field and rock-w as before; clean",
+    "I-9": "north recess edge closed; clean",
+    "I-10": "wall-7, track and rock-e1 clean",
+    "D-11": "south-west field closed by wall-4 as before; clean"
+   },
+   "summary": "The four open findings are fixed and the changes brought no new fault. The circuit reads at once and matches the game map and the data; nothing is left to correct."
   }
  ],
  "findings": [
@@ -88,7 +140,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-4 runs on past the west tunnel mouth",
@@ -110,6 +162,13 @@
      "changed": [
       "wall-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-4 ends at the mouth at 1249,885, straight across from the end of wall-3, and the dashed wall-1 starts there."
     }
    ]
   },
@@ -128,7 +187,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Small jog in wall-7 beside the gold building",
@@ -151,6 +210,13 @@
       "wall-7",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-7 runs in one plain line from 1055,1232 to the gold building; the kink is gone."
     }
    ]
   },
@@ -169,7 +235,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-61 shows as a stray faint tail",
@@ -191,6 +257,13 @@
      "changed": [
       "wall-61"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-61 is out: no tail is left under the headland, wall-4 closes it, and the water fades before that corner."
     }
    ]
   },
@@ -224,6 +297,13 @@
       "floor-9",
       "floor-10"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five passages, floor-6 to floor-10, now have solid sides that fade at the open end, and their doors stay open."
     }
    ],
    "role": "cartographer",
@@ -245,7 +325,7 @@
    "category": "design",
    "title": "The five passages to the stables are dashed here and solid on 70/1",
    "text": "The five passages south of the stands are the other ends of the five stairways of 70/1. There their sides are solid (data-covered=\"no\"), here they are dashed, so one passage looks open on one map and covered on the other. In 3D each is a corridor of the same kind as on 70/1, with only its own ceiling over it: no rock and no other building (E-02). Put data-covered=\"no\" on floor-6, floor-7, floor-8, floor-9 and floor-10. Also in: G-11, H-11.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
