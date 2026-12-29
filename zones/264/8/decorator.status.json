@@ -1,0 +1,109 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5d7e98eeb8467850904fcb09b9f33763db7257d1",
+    "edges.geojson": "408b8ba9f8cbeaea36b1bd8b3ebde64807bb048c",
+    "features.geojson": "589660edce2551239bde3236b40295c79513155f",
+    "frame.json": "cf6f47c5edfc056345c4a250db23507b7c48717a",
+    "trim.json": "8f40c931fe5289abff5eaae9f44fcbc1b8719b7a",
+    "walkable.geojson": "28c2a092a369820e99c13344a83f137f3a49a3d0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "big-trees-as-trunks",
+   "text": "The nine very large trees are drawn as trunks seen from above, in their place inside the wall bulges, not as tree stencils: a stencil is 44 to 60 px wide and may not be scaled, so its crown would hide the ways, which are only about 14 px wide there.",
+   "applies_to": {
+    "sub_area": "weald"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root-barrier-drawn",
+   "text": "The two crossing roots at door _7b2 are a barrier that opens and closes. They stop short of both walls on purpose, so that they do not read as a wall. The floor runs on under them.",
+   "applies_to": {
+    "box": [
+     1112,
+     1328,
+     1130,
+     1364
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wood-extent",
+   "text": "The game map shows only a blurred round wood, and it may lie off the data. The wood here has its round shape and its gap to the north, but is laid round the ways of the data and reaches about 100 px farther south.",
+   "applies_to": {
+    "box": [
+     790,
+     870,
+     1340,
+     1486
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, there are no zone exits, and a passage to another map gets no label (E-04).",
+   "applies_to": {
+    "sub_area": "weald"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5d7e98eeb8467850904fcb09b9f33763db7257d1",
+    "edges.geojson": "408b8ba9f8cbeaea36b1bd8b3ebde64807bb048c",
+    "features.geojson": "589660edce2551239bde3236b40295c79513155f",
+    "frame.json": "cf6f47c5edfc056345c4a250db23507b7c48717a",
+    "trim.json": "8f40c931fe5289abff5eaae9f44fcbc1b8719b7a",
+    "walkable.geojson": "28c2a092a369820e99c13344a83f137f3a49a3d0"
+   },
+   "outputs": {
+    "decor.svg": "cf220975a5f70c37d4944ccc90bd7df440af6274",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
