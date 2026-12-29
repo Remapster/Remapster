@@ -1,0 +1,168 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "grounds",
+   "why": "the whole map as one walks it: both courts with their terraces, the tunnels and caves, with the plank bridges in place",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      232.1,
+      220.3,
+      248.7,
+      231.9
+     ],
+     "h": [
+      -3.4,
+      2.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      264.0,
+      199.1,
+      271.0,
+      215.8
+     ],
+     "h": [
+      -3.4,
+      2.5
+     ]
+    },
+    {
+     "source": "main",
+     "box": [
+      252.8,
+      231.4,
+      257.8,
+      240.7
+     ],
+     "h": [
+      -3.4,
+      2.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      190,
+      188,
+      292,
+      269.5
+     ],
+     "h": [
+      9.2,
+      28
+     ],
+     "why": "north court: hilltops and ledges above the terraces, the top of the central rock and the hut's balcony, all out of reach; the terraces themselves lie at about 5 yalm"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      210,
+      274.5,
+      253,
+      306
+     ],
+     "h": [
+      9.2,
+      28
+     ],
+     "why": "south court: hilltops and ledges above the terraces, out of reach"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "fu_rz4tua",
+      "door_waku1"
+     ],
+     "h": [
+      9.2,
+      16
+     ],
+     "why": "tops of the door frames across the tunnels"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_tank_base",
+      "komo_tana"
+     ],
+     "h": [
+      9.2,
+      16
+     ],
+     "why": "a tank on legs and a shelf in the south-east cave"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1793"
+     ],
+     "why": "the canopy of a small stall in the west court"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns over the courts, roofs of the tunnels and caves, the hut over the terrace"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1793"
+     ],
+     "why": "the stall: its canopy hides the court under it"
+    }
+   ]
+  },
+  {
+   "name": "under-bridges",
+   "why": "the ground under the three plank bridges and the small planks at the corners of the terraces",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns, roofs and the hut, as in grounds"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1793"
+     ],
+     "why": "the stall, as in grounds"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ts_hasi00_base",
+      "ts_hasi01_base",
+      "_hasi3_kazari",
+      "_ts_hasi00_ha",
+      "_ts_hasi01_ha",
+      "hasi2_coi1a",
+      "hasi2_coi1b"
+     ],
+     "why": "the plank bridges with their posts and ropes: they hide the ground below"
+    }
+   ]
+  }
+ ]
+}
