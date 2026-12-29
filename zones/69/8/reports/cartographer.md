@@ -1,6 +1,9 @@
-# Report, map 69/8, r1
+# Report, map 69/8, r2
 
-## Finding F001: fixed
+## Finding F004: fixed
+The ways past the passages to 69/9 and 69/5 had dashed sides because of their ice gates. They are now solid and fade out, as at the other passages of the zone. Nothing else in the drawing changed.
+
+## Finding F001 (r1): fixed
 Four rock faces of 3 to 4 yalm cross the ways from wall to wall. In r0 I left them without a line, because I took the rise between two samples for the whole face. Each now has a ledge along its top edge:
 
 | ledge | where | low side |
@@ -12,7 +15,7 @@ Four rock faces of 3 to 4 yalm cross the ways from wall to wall. In r0 I left th
 
 I sampled heights along the middle of the other ways, looking for rises within about 2 yalm. There are ramps, but no further face across a way.
 
-## As in r0
+## As before
 - All walls and floors are natural ground, from the traced lines, simplified and joined.
 - The four upper halls are on floor-L1 over the lower halls. The lower walls are dashed at the four tunnel mouths, where they part from the upper rims.
 - Each upper hall has its hole down to the lower hall. The game map leaves them out.
@@ -22,4 +25,3 @@ I sampled heights along the middle of the other ways, looking for rises within a
 ## Unsure
 - Whether people can climb the four ledges in the game. By height they cannot; the walkable floor of the data runs on over them.
 - Whether the dashed lines at the tunnel mouths could be read as closings. They are true to the data.
-- The ways past both passages are dashed because of their ice gates. For 69/5 I set that by hand.

@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "df6478b55755a16104dd9614ff700564bf6c3cf6",
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -217,7 +234,7 @@
   },
   {
    "id": "ice-gates",
-   "text": "Door _1xo (992, 1152) is an ice gate across the tunnel. The tunnel is as wide as the gate, so its two walls run through and the way is open; svgq doors reports it as 'wall through'. The passages to 69/9 (1344, 928) and 69/5 (1280, 1119) have ice gates too, so the ways past them are dashed.",
+   "text": "Door _1xo (992, 1152) is an ice gate across the tunnel. The tunnel is as wide as the gate, so its two walls run through and the way is open; svgq doors reports it as 'wall through'. The passages to 69/9 (1344, 928) and 69/5 (1280, 1119) have ice gates too. The ways past them still have solid, fading sides, as at all passages of the zone (F004).",
    "applies_to": {
     "box": [
      976,
@@ -264,6 +281,21 @@
    },
    "outputs": {
     "drawing.svg": "35c0af7650ef2447fab7c7d92635a03cba1b2a70"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "df6478b55755a16104dd9614ff700564bf6c3cf6",
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   },
+   "outputs": {
+    "drawing.svg": "57565bae8cf585715747addb05cd903b11b83117"
    }
   }
  ]
