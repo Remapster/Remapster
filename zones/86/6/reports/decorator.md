@@ -15,3 +15,7 @@ There were no remarks and no findings.
 ## Round r1
 
 The cartographer opened the small bay in the northeast rock, at (986, 986) to (1010, 1002). It is a dead end that the game map does not draw, so it gets no decor and no label. I looked at the new preview; `decor.svg` and `labels.json` stay empty. The question of the dark patch still stands: its water flag runs on into the bay.
+
+## Round r2
+
+The cartographer closed the northeast bay again: the wall passes the drain's mouth, as on the game map (F002). This replaces what r1 says about the bay. Nothing of mine lay there, so `decor.svg` and `labels.json` stay empty. The question of the dark patch at (972, 997) to (995, 1013) still stands; I took the bay out of its handoff entry.
