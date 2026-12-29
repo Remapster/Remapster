@@ -1,0 +1,121 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "grounds",
+   "why": "the whole training grounds: the camp with its terraces and plank bridges, and the caves",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "level": 0,
+     "box": [
+      243,
+      221.5,
+      246,
+      244
+     ],
+     "h": [
+      -4,
+      3
+     ]
+    },
+    {
+     "level": 0,
+     "box": [
+      246,
+      221.5,
+      262,
+      228.5
+     ],
+     "h": [
+      -4,
+      3
+     ]
+    },
+    {
+     "level": 0,
+     "box": [
+      263.2,
+      236.6,
+      265.6,
+      247.3
+     ],
+     "h": [
+      -4,
+      3
+     ]
+    },
+    {
+     "level": 0,
+     "box": [
+      233,
+      247.3,
+      243.3,
+      249.6
+     ],
+     "h": [
+      -4,
+      3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns over the camp and the roofs of the caves"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "fu_rz4tua",
+      "fu_rz4tub"
+     ],
+     "why": "beams of the wooden frames in the tunnels, counted as floor at 2 and 6 yalms: with them the lintels stay over the way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208,
+      205,
+      286,
+      270
+     ],
+     "h": [
+      12.4,
+      20
+     ],
+     "why": "tops of the cliffs round the camp and of its two rock hills, 7 to 11 yalms over the terraces: nobody gets up"
+    }
+   ]
+  },
+  {
+   "name": "under-bridges",
+   "why": "the floor of the camp under the plank bridges, with everything else as in grounds",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns over the camp and the roofs of the caves"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "*hasi*"
+     ],
+     "why": "the plank bridges with posts, rails and hangings; they show in grounds"
+    }
+   ]
+  }
+ ]
+}
