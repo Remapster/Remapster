@@ -55,6 +55,25 @@
     "J-8": "unchanged, the faded way behind door _7mu is open"
    },
    "summary": "The map is complete and clean: true shapes, joined walls, every part reachable. The east corridor at J-7 now ends at a wall, as in the game."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:48Z",
+   "reviewed": {
+    "decor.svg": "8cde6f530139d918713568226a6da53feeed8cf4",
+    "drawing.svg": "7e0c3912a133d52797ce3b91c70c22fca266bbe1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "90867fb05f515f921038933ae5558421c330888c"
+   },
+   "coverage": {
+    "I-6": "unchanged, corridor bends join and the way past door _7mt is open",
+    "I-7": "unchanged, hall outline whole and the corridor mouth to the east open",
+    "J-7": "corridor open at x 1297 at its full width, its walls run on without a step and fade out",
+    "I-8": "unchanged, corridor and the hall's stepped north side join",
+    "J-8": "unchanged, the faded way behind door _7mu is open"
+   },
+   "summary": "The map is complete and clean: true shapes, joined walls, every part reachable. The east corridor at J-7 is open at its door again, to match the three sister maps as F002 asks. F002 goes before F001."
   }
  ],
  "findings": [
@@ -135,6 +154,13 @@
       "floor-3",
       "wall-tbf6e9"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The end wall is gone, and floor-3 and both walls run on past x 1297 without a seam and fade out. In 3D from above, four slabs of the same kind stand round the empty middle of the zone, each at the end of such a corridor, so one drawing for all four is right (Z-01). This replaces F001, which judged this corridor alone."
     }
    ],
    "role": "cartographer",
@@ -153,7 +179,7 @@
    "category": "wrong",
    "title": "The east corridor of the north hall is closed at its door",
    "text": "The corridor to the middle of the zone ends at a wall here. In mg view a door stands at its end (passages.json has the way on at 1296, 896), the same door as at the end of the same corridors on 275/5 (1072, 1180), 275/9 (832, 876) and 275/14 (892, 1000), and those three maps are open there and fade out. A door is an opening (R-07, E-01). Right: the wall open at the end, as wide as the door, and a short way past it in context, as on 275/14. The game map draws the same closed end on all of these maps, so it does not tell them apart.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
