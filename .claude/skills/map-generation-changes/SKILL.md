@@ -65,7 +65,7 @@ When only compose's part changes, no role has to work. Compose the maps again (`
 4. If you will not be there for the merge, tell your coordinator or the editor that the tickets are still to be opened, with the command.
 
 - `--why` reaches the roles of the run, so say what they should do differently, not only which file changed. **Without `--kind`, a reason means full-regeneration.**
-- A ticket keeps the largest kind that anybody asked for. To raise one by hand, comment with a line of its own, such as `kind: review-loop`.
+- A ticket keeps the largest kind that anybody asked for. To raise one by hand, comment with its name on a line of its own, such as `review-loop` (`kind: review-loop` works too).
 - Choose with map names, zones, `--type dungeon,city`, `--event abyssea,dynamis` or `--all`, and take out with `--except 222,9/3`. Alternates of a named map come along only with `--alternates`: an original's own new drawing reaches them later by itself.
 - `--fresh` throws the drawing away. Only when the old one cannot be mended, and an editor agrees.
 - If the command breaks off, give it again: nothing is opened twice. `./mg q regen -h` has the rest, SPEC 48 how it works.

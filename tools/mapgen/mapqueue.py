@@ -18,7 +18,7 @@ answered. For the coordinator:
 
 **The kind of work** (KINDS): compose-only (no role works), review-loop (compose, the review, a role when a finding sends the map
 back) or full-regeneration (all roles). The workflow gives it by what changed (`kind_of_change`), `regen --kind` names it, and a member
-may ask for one with a line `kind: full-regeneration` in a comment (BY_HAND).
+may ask for one with its name on a line of its own in a comment, `review-loop` or `kind: review-loop` (BY_HAND).
 It is worked out from the ticket and all its comments that count, when it is asked (`kind_of`): the largest wins, whatever the order.
 The label and a line of the text show it. A compose-only ticket has the label `mapgen-compose-only` *instead of* `mapgen-queue`, so
 that an older checkout never sees it.
@@ -54,7 +54,8 @@ KINDS = ('compose-only', 'review-loop', 'full-regeneration')     # the smallest 
 KIND_LABELS = {k: f'mapgen-{k}' for k in KINDS}
 QUEUE, PR, COMPOSE = 'mapgen-queue', 'mapgen-pr', KIND_LABELS['compose-only']
 KIND_LINE = re.compile(r'^Kind of work: .*$', re.M)
-BY_HAND = re.compile(rf'^ {{0,3}}kind: *({"|".join(KINDS)})[ \t\r]*$', re.M | re.I)      # a line of its own: a mention in a sentence is none
+BY_HAND = re.compile(rf'^ {{0,3}}(?:kind: *)?({"|".join(KINDS)})[ \t\r]*$', re.M | re.I)   # a line of its own: a mention in a sentence is none
+QUOTE = re.compile(r'^ {0,3}>.*(\n(?![ \t\r]*$).*)*', re.M)                                # with the lines that Markdown draws into it
 FENCE = re.compile(r'^ {0,3}(```|~~~).*?(^ {0,3}\1|\Z)', re.M | re.S)                  # quoted as code, it is none either
 LABELS = {QUEUE: ('d4a72c', 'Regeneration ticket: a map that needs to be generated again'),
           PR: ('1f6feb', 'A pull request that has generated maps with mapgen'),
@@ -394,8 +395,8 @@ def kind_asked(a):
 
 
 def by_hand(text):
-    """The kinds of work that somebody wrote as a line of their own, `kind: full-regeneration` say."""
-    return [k.lower() for k in BY_HAND.findall(FENCE.sub('', text or ''))]
+    """The kinds of work that somebody wrote as a line of their own, `review-loop` or `kind: review-loop` say."""
+    return [k.lower() for k in BY_HAND.findall(QUOTE.sub('', FENCE.sub('', text or '')))]
 
 
 def asked_of(text):
@@ -465,8 +466,9 @@ def head(repo, at, key):
 
 def how_taken(kind):
     """The line of a ticket that says how one of this kind is taken."""
-    return 'Compose-only tickets need no role and no run: they are finished many at a time, in one pull request.' if kind == 'compose-only' else \
+    taken = 'Compose-only tickets need no role and no run: they are finished many at a time, in one pull request.' if kind == 'compose-only' else \
         '`./mg q next` claims the oldest free tickets and starts their runs.'
+    return taken + ' To ask for a larger kind of work, a member comments with its name, such as `review-loop`, on a line of its own.'
 
 
 def issue_text(repo, before, after, key, changes, parent=''):

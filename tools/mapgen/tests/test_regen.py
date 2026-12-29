@@ -285,8 +285,21 @@ class Regen(Queue):
         self.go('900/0', '--kind', 'compose-only')
         self.assertEqual((self.kind(), self.only()['labels']), ('full-regeneration', ['mapgen-queue', 'mapgen-full-regeneration']))
 
+    def test_the_bare_name_on_a_line_of_its_own(self):
+        for text, kind in (('review-loop', 'review-loop'), ('Please.\r\n\r\n  Full-Regeneration  \r\n', 'full-regeneration'),
+                           ('> a quote\n\ncompose-only', 'compose-only'), ('kind: review-loop', 'review-loop')):
+            with self.subTest(text):
+                self.assertEqual(Q.by_hand(text), [kind])
+        self.go('900/0', '--kind', 'compose-only')
+        self.assertIn('on a line of its own', self.only()['body'])
+        self.assertEqual(Q.by_hand(self.only()['body']), [])                    # the ticket's own words ask for nothing
+        self.gh.comment(self.only()['number'], 'review-loop')
+        self.assertEqual(self.kind(), 'review-loop')
+
     def test_what_is_no_line_by_hand(self):
-        for text in ('this could be kind: full-regeneration', 'full-regeneration', '> kind: full-regeneration', '    kind: full-regeneration', '```\nkind: full-regeneration\n```', 'kind: full-regeneration, maybe', 'kind: huge'):
+        for text in ('this could be kind: full-regeneration', 'this is no review-loop', 'full', '> kind: full-regeneration', '> review-loop',
+                     '> they wrote\nreview-loop', '    review-loop', '`review-loop`', '- review-loop', '```\nreview-loop\n```',
+                     'review-loop, maybe', 'kind: huge'):
             with self.subTest(text):
                 self.assertEqual(Q.by_hand(text), [])
         self.go('900/0', '--kind', 'compose-only')
