@@ -1,0 +1,40 @@
+trim: out/trim.json
+Floor no picture shows: 9 places of 20 m.u.² or more, 1949.6 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+9 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1132,1130 px (box [774, 832, 1536, 1274]): 1610.1 m.u.², height -8 to -5.5, under it nothing; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 1347,1116 px (box [1322, 1098, 1366, 1142]): 79.8 m.u.², height -8 to -5.5, under it nothing; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 1326,1186 px (box [1286, 1158, 1402, 1222]): 50 m.u.², height -8 to -5.7, under it nothing; the data says players reach it; marked as not floor
+  at 1445,1132 px (box [1414, 1079, 1486, 1190]): 47.2 m.u.², height -8 to -5.7, under it nothing; the data says players reach it; marked as not floor
+  at 1346,1138 px (box [1318, 1094, 1370, 1146]): 38.9 m.u.², height -8 to -5.7, under it nothing; the data says players reach it; marked as not floor
+  at 874,890 px (box [850, 850, 904, 936]): 36.7 m.u.², height -8 to -5.7, under it nothing; the data says players reach it; marked as not floor
+  at 1128,1178 px (box [1104, 1126, 1146, 1222]): 35.4 m.u.², height -8 to -5.5, under it nothing; the data says players reach it; marked as not floor
+  at 1454,1024 px (box [1446, 984, 1488, 1062]): 31.4 m.u.², height -8 to -5.5, under it nothing; the data says players reach it; marked as not floor
+  at 871,749 px (box [845, 696, 889, 776]): 20.1 m.u.², height -14.5 to -5.5, under it nothing; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+islands | 5708.6 | 1.4 | 0.9981 | 0.0019 | 0.0000 | 0.0000 | 1163.9
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 5707.2 m.u.² (bare 1.4 left out), visible in a layer 0.9981, in no trim's target 0.0000; by bake {'main': 0.9981}; unreached floor visible in a trim 0.4818
+
+islands: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:1939 nr_ba16_tu_ed1 1.3 [242.6, 237.9, 244.9, 239.7] floor [0.9, 5.3] surface [4.2, 15.3]
+  0:1942 nr_ba16_tu_ed1 0.9 [242.6, 248.3, 244.3, 250.1] floor [1.2, 5.2] surface [4.6, 15.3]
+  0:2492 nr_tnl_st1 0.7 [242.1, 240.3, 244.9, 247.7] floor [0.2, 3.6] surface [3.7, 6.3]
+  0:1871 nr_16a_st1_h 0.2 [240.8, 195.6, 241.2, 198.1] floor [0.3, 3.2] surface [5.7, 6.9]
+  0:1898 nr_16a_st1_h 0.2 [224.8, 275.6, 225.2, 278.1] floor [0.3, 3.2] surface [5.7, 6.9]
+  0:1918 nr_16a_st1_h 0.2 [358.8, 265.6, 359.2, 268.3] floor [0.4, 3.2] surface [5.6, 6.9]
+  0:1961 nr_16a_st1_h 0.2 [254.8, 265.6, 255.2, 268.3] floor [0.4, 3.2] surface [5.6, 6.9]
+  0:2494 nr_16a_st1_h 0.2 [225.6, 232.8, 228.3, 233.2] floor [0.3, 3.2] surface [5.7, 6.9]
+  0:1728 nr_16a_st1_h 0.1 [363.6, 246.8, 366.1, 247.2] floor [0.4, 3.2] surface [5.7, 6.9]
+  0:1732 nr_32c_coo1_h 0.1 [354.8, 283.3, 359.1, 288.0] floor [-5.4, -2.4] surface [-1.1, 0.6]
+  0:1732 nr_32c_coo1_h 0.1 [354.9, 282.4, 360.0, 286.3] floor [-5.4, -1.2] surface [-1.3, 1.7]
+  0:1734 nr_32c_coo1_h 0.1 [362.4, 274.9, 366.3, 280.0] floor [-5.4, -1.3] surface [-1.2, 1.7]
+  0:1741 nr_32c_coo1ed_h 0.1 [370.5, 243.5, 373.3, 245.0] floor [-5.4, 0.7] surface [4.1, 6.2]
+  0:1744 nr_32c_coo1_h 0.1 [322.4, 298.9, 326.3, 304.0] floor [-5.4, -1.8] surface [-1.5, 1.7]
+  0:1745 nr_16a_st2_h 0.1 [282.3, 265.0, 283.8, 265.4] floor [0.2, 1.0] surface [5.7, 6.2]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  islands.ops[0] | box [186, 165, 400, 335] h [-80, -5.4] | 2244.7 | an invisible plane at -8 yalms under the rim of the big island, where nothing is drawn, the cliff ledges beside it, and loose rocks and a tree foot far below; the island people walk on ends at -5.3
+  islands.ops[3] | names ["bah_*iwa*"] | 195.9 | tops of loose rocks, most of them floating beside the big island, that nobody can reach; the rocks stay in the picture
+passed (each layer and all floor at least 0.98): True
+cover run 7 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 7` brings it back); this text is in scratch/cover-history/007/cover.txt: read or grep it there rather than run cover again
