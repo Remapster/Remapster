@@ -13,3 +13,7 @@ There were no remarks and no findings.
 - Whether the platforms and watchtowers should show at all: the game map has none of them.
 - Whether the editors want the name Outpost kept.
 - The entry with an empty text that carries the second western arrow.
+
+## Round r1
+- F002: two short dashed lines over Drogaroga's Spine show the way that runs under it to the ramp at I-8. The bone stays whole.
+- The ramps' lines are round now (the cartographer's change); nothing of the decor or the labels had to move.

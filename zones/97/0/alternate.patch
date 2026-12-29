@@ -1,6 +1,6 @@
 alternate 97/0 of 119/0, layout 1
 drawing.svg   from 88c0ea3f713cc734b6d10ae23096514247684e98 gives 89bc40017d6d89b3bdf1478f9143134cd999cb5e
-decor.svg     from 75cdf488d003870b8f92349e140416e6bb1f24b2 gives 880edd790aaf8a6539a1ac340aa1dc80dd32b9d5
+decor.svg     from 75cdf488d003870b8f92349e140416e6bb1f24b2 gives 9e76d1d11ec99cc28164d9bdbed274bf21376b99
 labels.json   from 87eba91a3ce0191f90ca0493e21d96fb07f93ecc
 --- 119/0/drawing.svg
 +++ 97/0/drawing.svg
@@ -821,8 +821,12 @@ labels.json   from 87eba91a3ce0191f90ca0493e21d96fb07f93ecc
  </svg>
 --- 119/0/decor.svg
 +++ 97/0/decor.svg
-@@ -575,13 +575,16 @@ <path id="spine.joints" data-layer="landmarks" class="rm-s-detail" d="
+@@ -573,15 +573,20 @@ <path id="spine.joints" data-layer="landmarks" class="rm-s-detail" d="
+ M1392,1007
+ L1392,1013
  "/>
++<path id="spine.way.west" data-layer="decorations" class="rm-s-trail" data-name="Way under the Spine" d="M1139,998 L1139,1011"/>
++<path id="spine.way.east" data-layer="decorations" class="rm-s-trail" data-name="Way under the Spine" d="M1144,998 L1144,1011"/>
  </g>
  <g id="outpost" data-name="Outpost">
 -<path id="outpost.house" data-layer="landmarks" class="rm-f-paper rm-s-building" data-name="Outpost" d="
@@ -843,7 +847,7 @@ labels.json   from 87eba91a3ce0191f90ca0493e21d96fb07f93ecc
  </g>
  <g id="road-banks" data-name="Road banks">
  </g>
-@@ -593,4 +596,34 @@ <g id="zitah" data-name="The Sanctuary of Zi'Tah">
+@@ -593,4 +598,34 @@ <g id="zitah" data-name="The Sanctuary of Zi'Tah">
  </g>
  <g id="castle-oztroja" data-name="Castle Oztroja">
  </g>

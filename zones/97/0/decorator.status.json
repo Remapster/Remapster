@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "89bc40017d6d89b3bdf1478f9143134cd999cb5e",
+    "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+    "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+    "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -91,6 +109,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "spine-way",
+   "meant": true,
+   "text": "The way down to the ramp at I-8 runs more than 20 yalm below Drogaroga's Spine. The lines of the bone cross it on the map, and two short dashed lines show its sides (F002).",
+   "applies_to": {
+    "box": [
+     1134,
+     996,
+     1149,
+     1020
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -108,6 +145,23 @@
    },
    "outputs": {
     "decor.svg": "880edd790aaf8a6539a1ac340aa1dc80dd32b9d5",
+    "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "89bc40017d6d89b3bdf1478f9143134cd999cb5e",
+    "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+    "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+    "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+   },
+   "outputs": {
+    "decor.svg": "9e76d1d11ec99cc28164d9bdbed274bf21376b99",
     "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc"
    }
   }
