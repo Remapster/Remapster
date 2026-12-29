@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7926674dd1b9529a1e6a146ebd4c090505ba9246",
+    "features.geojson": "703f76082242b6509bd72c828a5cfad740e57d86",
+    "frame.json": "1ef4d36990064d3cdc69f2df3c5c9a979575c5f2",
+    "trim.json": "f4e84d0014f95d3c5e24bd1981cf972f75952040",
+    "walkable.geojson": "32d88d69e7804fe6849bc4072093a06d90017ee3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -98,7 +115,7 @@
   },
   {
    "id": "east-passage",
-   "text": "The east corridor from the hall at I-7 is a dead end: a slab fills it at about x 1297 and 275/0 has no floor behind it. The end wall is meant (F001), though the brief lists a passage to 275/0 there. Put no name or link to another map here.",
+   "text": "The east corridor from the hall at I-7 is open at its end, as a passage to 275/0 (F002, which goes before F001). The patterned slab at about x 1297 is taken as a door that fills nearly the whole width, so the opening is as wide as the corridor, 18 px. In 3D no floor shows right behind the slab, and the brief does not list it under its doors.",
    "applies_to": {
     "box": [
      1280,
@@ -107,7 +124,6 @@
      912
     ]
    },
-   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -202,6 +218,21 @@
    },
    "outputs": {
     "drawing.svg": "dff587cee9953f3e0cff1c8d3b37427f7f36da66"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7926674dd1b9529a1e6a146ebd4c090505ba9246",
+    "features.geojson": "703f76082242b6509bd72c828a5cfad740e57d86",
+    "frame.json": "1ef4d36990064d3cdc69f2df3c5c9a979575c5f2",
+    "trim.json": "f4e84d0014f95d3c5e24bd1981cf972f75952040",
+    "walkable.geojson": "32d88d69e7804fe6849bc4072093a06d90017ee3"
+   },
+   "outputs": {
+    "drawing.svg": "7e0c3912a133d52797ce3b91c70c22fca266bbe1"
    }
   }
  ]
