@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "25a62ab9a27764d8393dcaa319c675cec07c0529",
+    "features.geojson": "2831c5ee4cd292a773a8912326fa22f615dcc653",
+    "frame.json": "72e340e7d5179e22109f59e6517a3610693a5a5a",
+    "trim.json": "bf0c333376e4f6d233b9722ed0d3c2e5702910b8",
+    "walkable.geojson": "7f83b2c2f7d6c866710fda9ce883783b74c81797"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasms",
+   "text": "The four chasms are pits (data-pit). Each is drawn from its mouth in the cavern to the narrow neck behind the wall, about as far as the hooks on the game map; the wide shafts with the rock pillars behind the neck are left out on purpose. The data counts some of the bed near the mouths as floor; nothing here shows a way down to it.",
+   "applies_to": {
+    "box": [
+     964,
+     960,
+     1240,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-east",
+   "text": "A shelf 2 to 4 yalms under the floor, beside the east chasm. Its edge is one simple line round two notches. People can only drop onto it.",
+   "applies_to": {
+    "box": [
+     1158,
+     978,
+     1180,
+     1014
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-south",
+   "text": "A shelf 2 to 4 yalms under the floor, beside the south chasm, drawn as one simple line round two notches. People can only drop onto it.",
+   "applies_to": {
+    "box": [
+     1042,
+     1158,
+     1076,
+     1182
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terraces",
+   "text": "Three terraces about 4 yalms up, the same shape turned. The game map does not draw them. Each has two gaps in its edge; these are the slopes people walk up, not missing line.",
+   "applies_to": {
+    "box": [
+     964,
+     900,
+     1206,
+     1264
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound",
+   "text": "A round, stepped mound, up to 5 yalms high, that people walk up. Plain floor, no line in the drawing; it may deserve a landmark.",
+   "applies_to": {
+    "box": [
+     1064,
+     964,
+     1112,
+     1008
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rocks",
+   "text": "The two tallest free-standing rocks, 10 yalms, are small outlines with no floor inside. The lower boulders and thin rock columns are left out of the walls. A large shell lies on the north terrace at about (1158, 934).",
+   "applies_to": {
+    "box": [
+     1010,
+     900,
+     1180,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gamemap-offset",
+   "text": "The game map lies about 5 to 10 px east and south of the data in many places. The drawing follows the data.",
+   "applies_to": {
+    "box": [
+     860,
+     730,
+     1320,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "25a62ab9a27764d8393dcaa319c675cec07c0529",
+    "features.geojson": "2831c5ee4cd292a773a8912326fa22f615dcc653",
+    "frame.json": "72e340e7d5179e22109f59e6517a3610693a5a5a",
+    "trim.json": "bf0c333376e4f6d233b9722ed0d3c2e5702910b8",
+    "walkable.geojson": "7f83b2c2f7d6c866710fda9ce883783b74c81797"
+   },
+   "outputs": {
+    "drawing.svg": "06bf40e129c7e3ebb7eb5e37abc368b28d0a918e"
+   }
+  }
+ ]
+}
