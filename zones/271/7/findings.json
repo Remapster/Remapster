@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "271/7",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -29,5 +29,41 @@
    "summary": "The cave is complete and matches the measured floor and the shape of the game map. All four passages are open, the 10 yalm cliff ledge-1 has its line and shadow, and nothing on the game map is missing. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9",
+   "box": [
+    1015,
+    1066,
+    1097,
+    1110
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The drop at ledge-1 has no red arrow, the same drops on map 12 have one",
+   "text": "ledge-1 crosses the whole way that leads to the passage to map 12. East of it the floor is at about -10 yalm, west of it at about -20: people can drop down to the west, not walk up to the east. Without an arrow the line reads as a wall that closes the way between map 7 and map 12. Map 12 has the same 10 yalm drop twice, with the same rope hanging from the edge, and shows a red arrow at both (drop.west-pocket and drop.south). Right is the same here (E-09, Z-01): the stencil rm-one-way across ledge-1 at about 1056,1088, in the size map 12 uses, tail on the east side, head pointing west, clear of the walls.",
+   "status": "open"
+  }
+ ]
 }
