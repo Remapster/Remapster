@@ -1,0 +1,167 @@
+{
+ "format": "remapster-findings/2",
+ "map": "70/7",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:00Z",
+   "reviewed": {
+    "decor.svg": "c8d219b3933efc6b90c6f61f433789efc296666d",
+    "drawing.svg": "99915e56706d48d17f7635f164189cced9458287",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "70f6919e0f206c55400aa09d957a5a923e9187a5"
+   },
+   "coverage": {
+    "C-5": "the island and its peak stand as on the game map, at half strength (S-02)",
+    "D-5": "wall-60 follows the lake's north shore and ends in the open at 482,595, where the water should fade; see E-5 for its east end",
+    "D-6": "open lake, even wash, clean",
+    "E-5": "shore and north end of the lake arm join at 597,662; clean",
+    "E-6": "arm of land beside the lake, bank strip at 597,790 closed by its ledge as in the data; clean",
+    "G-6": "upper field edge follows the data; boulders at the game map's spots, clean",
+    "H-6": "upper field edge clean, rocks n1 to n3 at the texture's places",
+    "G-7": "track with two brown edges as on the game map, rocks beside it; no wall across",
+    "H-7": "track runs through, field edges join; clean",
+    "I-7": "track and both wall lines run on cleanly",
+    "J-7": "west tunnel mouth open; the solid wall-4 runs on past the mouth to about 1261,888 on the north side only",
+    "B-7": "lake fades out to the west as on the game map; headland closed",
+    "C-7": "headland shore closed, the bank strip at 409,882 has its ledge; clean",
+    "B-8": "wall-61 shows only as a faint tail of about 20 px at 315,975, the rest has faded away",
+    "C-8": "west edge follows the data, track runs beside it; clean",
+    "D-7": "shore closed, track bends clear of both walls",
+    "E-7": "track and inner wall clean",
+    "D-8": "inner bend wall follows the data; clean",
+    "F-7": "walls and track clean, rock-s1 at its place in the texture",
+    "F-8": "lower field edge and the gold tower as on the game map; clean",
+    "G-8": "lower field edge closed, rocks at the texture's places; clean",
+    "H-8": "only the corner of the lower field, its edge joins; clean",
+    "K-7": "covered way with two dashed sides, land-coloured (E-08); clean",
+    "L-7": "covered way bends to the east mouth; clean",
+    "L-8": "east tunnel mouth open, walls start at its corners, track begins there; clean",
+    "M-8": "outer edge of the east bend follows the data; clean",
+    "L-9": "wall-12 closes the north pit; the hole mark fits, as walkable.geojson has floor at the bottom (W-11)",
+    "M-9": "outer edge clean, north edge of the south pit joins it; the hole mark fits, as walkable.geojson has floor at the bottom (W-11)",
+    "C-9": "west edge clean",
+    "D-9": "inner wall and track clean, paper tower at its place",
+    "C-10": "west edge runs on; clean",
+    "D-10": "south-west field, rock-w as on the game map; clean",
+    "I-9": "north recess edge follows the data; clean",
+    "J-9": "recess closed, paper tower as on the game map; clean",
+    "I-10": "track and edges clean, rock-e1 at its place",
+    "J-10": "track and edges clean, rock-e2 at its place",
+    "K-9": "west side of the north pit closed and joined to wall-7; its niche under the rock at 1436,1118 is a dead end; the hole mark fits, as walkable.geojson has floor at the bottom (W-11)",
+    "K-10": "both edges and the track clean",
+    "D-11": "closed to the south, though the game map leaves it open: rock closes it in the data and there is no exit",
+    "E-10": "track runs under the gold bridge, whose ends meet the rock; clean",
+    "E-11": "paper only below the edge; clean",
+    "F-10": "gold bridge over the track, terrace front and gold building join their walls; clean",
+    "F-11": "boxes 1 and 2 with their stairs, side openings and doors open; ways south fade; clean",
+    "G-10": "finish line, terrace front, ledges of the boxes and gold building as in the data; clean",
+    "G-11": "boxes 3 and 4: stairs, side openings and doors open; clean",
+    "H-11": "box 5 closed to the east, its door open; clean",
+    "J-11": "south recess closed; clean",
+    "K-11": "recess edge joins; clean",
+    "H-10": "wall-7 has a small jog at 1037,1236 beside the gold building; the rest is clean",
+    "L-10": "both pit edges run clear of the track; the hole mark fits, as walkable.geojson has floor at the bottom (W-11)",
+    "L-11": "south edge of the south pit closed; clean",
+    "M-10": "outer edge of the south pit closed; the hole mark fits, as walkable.geojson has floor at the bottom (W-11)",
+    "M-11": "corner of the pit edge only; clean"
+   },
+   "summary": "The circuit reads at once and matches the game map and the data: track, tunnel, bridge, grandstand, gold building, lake and pits are all there, and no wall crosses a way. Only three small blemishes in the wall lines are left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-7/b2",
+   "box": [
+    1243,
+    876,
+    1265,
+    892
+   ],
+   "ids": [
+    "wall-4",
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-4 runs on past the west tunnel mouth",
+   "text": "On the north side the solid wall-4 goes on from the mouth at 1245,886 to 1261,880, along the covered way and over the start of the dashed wall-1. On the south side wall-3 stops right at the mouth, at 1249,911. The sides of a covered way are dashed from the mouth on (E-08). Right: wall-4 ends at the mouth, at 1245,886, and wall-1 starts there.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-10/c1",
+   "box": [
+    1030,
+    1230,
+    1044,
+    1242
+   ],
+   "ids": [
+    "wall-7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Small jog in wall-7 beside the gold building",
+   "text": "The west end of wall-7 goes 1055,1232 - 1038,1236 - 1037,1235 - 1037,1238 - 1025,1238. The 3 px step at 1037 shows as a kink in the line. Jogs this small are left out (W-07). Right: one plain run from 1055,1232 to the corner of the gold building at 1025,1238.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "B-8/d1",
+   "box": [
+    306,
+    960,
+    320,
+    984
+   ],
+   "ids": [
+    "wall-61"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "wall-61 shows as a stray faint tail",
+   "text": "wall-61 is the shore south of the headland, from 318,961 to 287,1021. The water fades out there, so only a pale smear of about 20 px is left hanging under the corner at 318,961, with neither water nor land beside it. Right: take out wall-61; the headland is closed by wall-4 without it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

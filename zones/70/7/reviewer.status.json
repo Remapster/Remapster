@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "c8d219b3933efc6b90c6f61f433789efc296666d",
+      "drawing.svg": "99915e56706d48d17f7635f164189cced9458287",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "70f6919e0f206c55400aa09d957a5a923e9187a5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-7/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "wall-4 runs on past the west tunnel mouth"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-10/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "Small jog in wall-7 beside the gold building"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "B-8/d1",
+       "severity": "low",
+       "category": "readability",
+       "title": "wall-61 shows as a stray faint tail"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+      "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+      "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+     },
+     "cartographer": {
+      "edges.geojson": "28f24f21a800abd8e943a305eea2f8cfb4886314",
+      "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+      "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+      "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819",
+      "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+     },
+     "decorator": {
+      "drawing.svg": "99915e56706d48d17f7635f164189cced9458287",
+      "edges.geojson": "28f24f21a800abd8e943a305eea2f8cfb4886314",
+      "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+      "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+      "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819",
+      "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 3 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
