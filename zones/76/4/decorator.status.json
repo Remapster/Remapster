@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cc5a38fab1e6d7e88d8dc43de0ec3cbf12ddef23",
+    "edges.geojson": "b52fd145b4f0e53fbfbbe54660eaff820dc5e25c",
+    "features.geojson": "30fa0814305f66baeddca721596684019dafa925",
+    "frame.json": "4da1129b6183cdba259f1fc6ae514be251230c63",
+    "trim.json": "da31a2c02334874b4d2c027fd3a1d61c2bdde7d0",
+    "walkable.geojson": "d29dddbd172500dccd72685ab97432f83a79e62e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints no name but the title, the data names no place, and the map has no exit.",
+   "applies_to": {
+    "box": [
+     800,
+     832,
+     1248,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platforms-drawn",
+   "text": "The three low platforms are drawn as a square with a round disc, though the game map leaves them out. They are the only landmarks inside the halls, and the hand-placed markers map_to_f, map_to_g and teleporter_h lie on or beside them. They are outlines without a fill, because people walk on them. The blue disc is a solid surface at the height of the platform, not water, so it has no water colour. Boxes of the other two: (1206, 918) to (1226, 938) and (1014, 1046) to (1034, 1066).",
+   "applies_to": {
+    "box": [
+     822,
+     918,
+     842,
+     938
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-narrower",
+   "text": "The stair lines of all five flights are 12 px long in a corridor 24 px wide. That is the true width of the treads: a smooth sloping strip runs along each side.",
+   "applies_to": {
+    "box": [
+     948,
+     916,
+     972,
+     940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-joint-centre",
+   "text": "In the preview the north wall of the centre hall looks slightly thicker at (1024, 1027), where wall-t03769 and wall-tae9c4 meet. One line across might be cleaner. Very small.",
+   "applies_to": {
+    "box": [
+     1016,
+     1022,
+     1032,
+     1032
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cc5a38fab1e6d7e88d8dc43de0ec3cbf12ddef23",
+    "edges.geojson": "b52fd145b4f0e53fbfbbe54660eaff820dc5e25c",
+    "features.geojson": "30fa0814305f66baeddca721596684019dafa925",
+    "frame.json": "4da1129b6183cdba259f1fc6ae514be251230c63",
+    "trim.json": "da31a2c02334874b4d2c027fd3a1d61c2bdde7d0",
+    "walkable.geojson": "d29dddbd172500dccd72685ab97432f83a79e62e"
+   },
+   "outputs": {
+    "decor.svg": "2ea4f3827e0b4380e5532a3a29958bc7067c6840",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
