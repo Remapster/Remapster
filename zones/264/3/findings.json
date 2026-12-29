@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "264/3",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -51,6 +51,30 @@
     "I-9": "only a corner of the hilltop floor, ending straight at the cut; wall-30 ends in the open where its bank runs out"
    },
    "summary": "The hilltops are floor now, with ledges along the banks and gaps where the ground slopes up; paths, passages and gaps agree with the height map. The floor ends in hard straight steps where the data was cut, which looks like a scan and not like open land. Whether people can climb the banks is still untested in the game."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T06:04Z",
+   "reviewed": {
+    "decor.svg": "330b77d2bf9b75c503d427c0c67483bcd1ac415b",
+    "drawing.svg": "2b1f5bd34a68a9cb607b9dd5468c9e3652d0af40",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "52a37c0cec917e856dd7d6ed58fae74e943723b2"
+   },
+   "coverage": {
+    "H-7": "wall-2 is the one line west of the hollow, wood and paper behind it",
+    "G-8": "passage at 948,1020 open; one line along each bank, the island is paper",
+    "H-8": "wall-tc37a0 joins on both sides without its second line; the way north-east is open",
+    "I-7": "wall-2 and wall-3 meet, so the gap at 1130,914 is closed; passage at 1140,892 open",
+    "J-7": "one line on each side, round the bend to the open passage at 1268,956",
+    "I-8": "hollow closed by wall-7 and wall-8, its mouth to the west open; paper outside",
+    "J-8": "way past to 264/4 fades between two open sides, the wood keeps clear",
+    "G-9": "wall-11 now closes the clearing's west side; one line on each side of the way at gate _7b3",
+    "H-9": "wall-10 meets wall-9 at 1060,1096 and runs unbroken round the clearing; the gaps of the last drawing are closed",
+    "G-10": "passage at 916,1244 open and fading, wall-13 joins it; paper to the south"
+   },
+   "summary": "The map shows the paths only again: one closed line along each bank, paper and wood behind it, and four open passages. It is clean and easy to read. The hilltops are left out to match the other maps of the zone, though the data has them as walkable floor; only a test in the game can settle that."
   }
  ],
  "findings": [
@@ -116,7 +140,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The hilltop floor ends in hard straight steps where the data was cut",
@@ -128,6 +152,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-1 no longer reaches the cuts of the data except at the four passages, and those fade out. No straight colour edge is left."
     }
    ]
   },
@@ -146,7 +177,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Paths and hilltops have nearly the same tone",
@@ -168,6 +199,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hilltops are paper now, so path and hill no longer share a tone. The cartographer's reason for setting no heights is good: mg tone asks for at least 120 yalm."
     }
    ]
   },
@@ -203,6 +241,13 @@
       "wall-18",
       "wall-21"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-1 follows the wall line, the island is cut out, and the banks are paper. The gaps at 1055,1100 and 951,1168 are closed, and so are those at 1130,914 and on the island's south side. The four passages are open as before. Whether the hilltops should be floor is a question for the editors, in a new finding for data."
     }
    ],
    "role": "cartographer",
@@ -226,7 +271,7 @@
    "category": "wrong",
    "title": "The floor is a block of terrain squares, and the walls round it have gaps",
    "text": "floor-1 follows the square edges of the game's terrain, not the walls. The high grass banks behind the walls have the floor's colour, also inside the island at (950, 1088), and the floor ends in straight steps, such as at (1108, 1148) and (916, 1212). On the ten other maps the floor stops at the walls and the banks are paper. So a player who comes from 264/2, 264/4 or 264/5 cannot tell way from bank here. The walls also leave gaps that look like ways: at (1055, 1100) between wall-9 and wall-10, and at (951, 1168) between wall-11 or wall-32 and wall-10. In the height map the sunken way lies at about 0 yalms and the bank behind both gaps at 5 or more. Right: floor-1 runs along the inner wall line, as on 264/11, with the island cut out; both gaps are closed; the four passages and their floor (floor-2 to floor-5) stay as they are, as they line up with the other maps. Also in: G-8, G-9, G-10, H-9, I-7, I-8, J-7.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -270,6 +315,13 @@
       "wall-36",
       "wall-37"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All the named second lines are gone. Each bank has one line that joins from corner to corner, and lint finds no loose end."
     }
    ],
    "role": "cartographer",
@@ -301,7 +353,37 @@
    "category": "design",
    "title": "Second wall lines beside the first ones, and loose ends",
    "text": "Along many ways a second line runs 5 to 10 px behind the wall: the top of the same bank. Others end loose on the bank, such as wall-35, wall-36, wall-30 and wall-31. No other map of the zone draws the banks so: there each side of a way is one line (Z-01). The strips between the two lines read as narrow ledges to walk on. Right: one line at the foot of each bank, joined from corner to corner, as on 264/2 and 264/11. Look at each of the named walls: keep a piece only where it is itself the edge of the floor or closes a gap. Also in: G-8, G-9, H-7, H-8, I-7, J-7.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "data",
+   "cell": "H-9/c1",
+   "box": [
+    944,
+    892,
+    1140,
+    1175
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "To test in the game: can players walk up onto the hilltops?",
+   "text": "The hilltops are drawn as paper behind closed walls, as F004 asks, so that this map matches the others of the zone. The walkable data says otherwise: it counts them as reached, and at four places the ground rises to them at less than the data's limit of 50 degrees: near 987,1121 (about 22 to 25 degrees), 1056,1099 (31 to 40), 966,1167 (about 31) and 1130,913. The brief gives 28800 yalm2 of floor with the hilltops, against 11300 for the paths alone in the first drawing. The gates across the paths speak for closed hilltops, as people could walk round them otherwise, and the data may lack a barrier. Please try the ramp from 987,1123 to 953,1100 and the shelf from 1056,1098 to 1064,1108 in the game. If both are blocked, the map is right as it is. If one is open, F-02 asks for the hilltop floor, on all maps of the zone alike.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

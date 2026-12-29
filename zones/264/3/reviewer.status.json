@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -110,7 +110,30 @@
    "at": "2026-12-29",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-29",
+     "reviewed": {
+      "decor.svg": "330b77d2bf9b75c503d427c0c67483bcd1ac415b",
+      "drawing.svg": "2b1f5bd34a68a9cb607b9dd5468c9e3652d0af40",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "52a37c0cec917e856dd7d6ed58fae74e943723b2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "data",
+       "cell": "H-9/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "To test in the game: can players walk up onto the hilltops?"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -125,7 +148,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-29",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+      "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+      "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+     },
+     "cartographer": {
+      "edges.geojson": "13bb0f746087c490f2429e1b909a076510267e77",
+      "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+      "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+      "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74",
+      "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+     },
+     "decorator": {
+      "drawing.svg": "2b1f5bd34a68a9cb607b9dd5468c9e3652d0af40",
+      "edges.geojson": "13bb0f746087c490f2429e1b909a076510267e77",
+      "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+      "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+      "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74",
+      "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -153,6 +204,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-29",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
