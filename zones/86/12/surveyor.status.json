@@ -1,0 +1,193 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (tunnels 0.988; all floor 0.988); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "63c6c292a0416ab61e14da06fbba69cc5c1ed869",
+    "frame.json": "b58584fa74c64205f018b702a82aa8db55afff48",
+    "walkable.geojson": "92380b5e9be1c77f138f6c85ef94a2552c9303f2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cliff-west",
+   "text": "A cliff the wall lines do not show, because the walkable data runs on across it. The tunnel north of it is at about -1 yalm, the one south of it at about -10: a sheer drop of about 9 yalms from wall to wall. Draw it as a ledge, high side north. Its edge runs, in px of the 2048 px map, about (1042,1048) (1048,1043) (1052,1038) (1060,1037) (1064,1041) (1070,1041). Tracing settings (reach, cliff run, waist, small objects) did not bring the line. The game map draws open floor here.",
+   "applies_to": {
+    "box": [
+     259,
+     257,
+     270,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cliff-east",
+   "text": "The same cliff again, the same rock piece 32 map units (128 px) further east: high side north, about 9 yalms. Its edge runs, in px, about (1170,1048) (1176,1043) (1180,1038) (1188,1037) (1192,1041) (1198,1041). No wall line shows it.",
+   "applies_to": {
+    "box": [
+     291,
+     257,
+     302,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cliff-one-way",
+   "text": "At both cliffs the ground can only be passed downward, north to south, if at all. That players do jump down there is likely from the shape, but not tested: decide on the red one-way arrow (E-09) with that in mind.",
+   "applies_to": {
+    "box": [
+     259,
+     257,
+     302,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pools",
+   "text": "Three shallow pools fill the whole width of a tunnel, at (236,246), (277,261) and (230,325) in map units. The data marks their beds as water, so walkable.geojson leaves them out. The beds lie about 0.5 to 1 yalm under the ground beside them, and the tunnel goes on behind them: keep the way open through each, with no wall line across. The game map draws plain ground there. The water surface is not in the pictures; they show the bed as darker ground.",
+   "applies_to": {
+    "box": [
+     224,
+     240,
+     281,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-tunnel",
+   "text": "The brief warns of floor behind door _2ek as a separate piece to draw in interiors. It is no room: it is the tunnel from the passage at (232,224) to the pool at (236,246), only the pool parts it from the rest. The game map draws it as a tunnel like the others.",
+   "applies_to": {
+    "box": [
+     229,
+     223,
+     237,
+     248
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pool-gullies",
+   "text": "Each pool has two narrow, dark side gullies that end after a few yalms, where its water comes in and goes out. The trim shows them, the game map does not, and nobody walks on through them: they are no way.",
+   "applies_to": {
+    "box": [
+     224,
+     240,
+     281,
+     330
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-shelves",
+   "text": "Four small shelves in hollows of the rock wall, at (307.6,258), (226,268), (291.6,274) and (236.3,306) in map units, are no floor for the map: they lie about 5 yalms over the ground, over a sheer face. They are pieces of floor-L1 in walkable.geojson; do not draw them. The trim does not mark them, because doing so made the wall lines close the passage at (296,288). The other two pieces of level 1, at (267,259.5) and (299,259.5), are the rims of the two cliffs and belong to the upper floor.",
+   "applies_to": {
+    "box": [
+     224,
+     256,
+     309,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-removed",
+   "text": "The trim takes away only the rock roof over the tunnels. No shape the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "southwest-wall",
+   "text": "At the passage at (224,328) the wall lines stop short on the south side: the bank from about (228,329) to (224,330.5) in map units has none. The rock wall goes on there to the data's edge; the passage itself is open to the west.",
+   "applies_to": {
+    "box": [
+     223,
+     324,
+     232,
+     332
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "63c6c292a0416ab61e14da06fbba69cc5c1ed869",
+    "frame.json": "b58584fa74c64205f018b702a82aa8db55afff48",
+    "walkable.geojson": "92380b5e9be1c77f138f6c85ef94a2552c9303f2"
+   },
+   "outputs": {
+    "trim.json": "d0aa1ba876c2d382b338ea91a03d8d6b307acb9a"
+   }
+  }
+ ]
+}
