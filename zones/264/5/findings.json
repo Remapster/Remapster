@@ -1,0 +1,67 @@
+{
+ "format": "remapster-findings/2",
+ "map": "264/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:16Z",
+   "reviewed": {
+    "decor.svg": "d4eefad611167d4aee8178459d39f1667ebb5f58",
+    "drawing.svg": "e0b72f873186e5181d827f89fd473ecd455cbe74",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d5fc5324e6e98527e5ba343f0854b7401c0bb714"
+   },
+   "coverage": {
+    "F-7": "only the loose edge of the canopy wood; clean",
+    "G-7": "west passage open and fading, walls sit on the foot of the banks in the height map",
+    "F-8": "west pocket and its narrow neck match the height map; the steps the drops list here are plants or bank",
+    "G-8": "the bumps at 908,974, 908,1030 and 891,1067 are a big trunk and rocks in texture and heights; walls join, ways open",
+    "H-7": "walls follow the heights; the point at 998,936 is the foot of a big trunk seen in 3D; the way to the hollow trunk is open",
+    "H-8": "trunk-west and trunk-east stand off the trunk they show (finding); the covered way is open at both mouths, the walls and the bank at 984,1030 fit the heights",
+    "F-9": "south tip of the west pocket closed as in the heights, the rest is wood; clean",
+    "G-9": "wood only; the brown piece near 895,1098 in the texture is scenery on the bank, no floor",
+    "H-9": "south passage open and fading; bank round 1068,1100 closed, walls fit the heights",
+    "I-8": "the way through door _7bz is open: wall-t6cf31 and wall-t67a3f are its two sides, the door box is wider than the way",
+    "I-9": "walls fit the heights; clearing-tree-2 stands on a real small tree, seen in 3D",
+    "J-8": "rim fits the lowest rock step, bump at 1220,1016 is a rock; clearing-tree-1 stands on a real small tree, seen in 3D",
+    "J-9": "rim fits the heights; loose roots and plants on the floor rightly have no line; the rest is wood"
+   },
+   "summary": "The ways, walls and both open passages match the heights and the texture, and every part of the floor can be reached. One fault: the two shapes for the hollow trunk stand away from the trunk and do not read as one."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "H-8/b1",
+   "box": [
+    1006,
+    966,
+    1034,
+    998
+   ],
+   "ids": [
+    "trunk-west",
+    "trunk-east"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The sides of the hollow trunk stand off the trunk",
+   "text": "trunk-west (x 1007 to 1012) and trunk-east (x 1028 to 1033) are two half-moons on the bank, with a gap of about 4 px to the dashed lines at 1016 and 1024. They look like brackets or a gate, not like a fallen trunk. In the texture and in 3D from above, the trunk is one long, nearly straight tube, about 1012 to 1028 px wide and 968 to 996 px long, and its two sides lie right along the way. Right looks like this: two long, slim, slightly uneven sides, about 1012 to 1016 and 1024 to 1028, each from about 969 to 995, directly against the dashed lines, with ragged ends and no round outer bulge. The way between them stays clear and both mouths stay open.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
