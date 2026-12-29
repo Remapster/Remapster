@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e5af7b3481fe1fa2324e5916fef78b3a24ebc6e4",
+    "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+    "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+    "trim.json": "8ec1119a38fa6b0beebd9ac66062ed2c5d6f02cd",
+    "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +60,7 @@
   },
   {
    "id": "mounds",
-   "text": "The four shapes between the gates are mounds of earth about 5 yalm high with steep sides. People walk round them. The game map leaves them out.",
+   "text": "The four outlines between the gates are mounds of earth about 5 yalm high with steep sides. Nobody gets up there, so they are no floor and the bare paper shows inside (F001). People walk round them on the three ways to the gates. The game map leaves them out.",
    "applies_to": {
     "box": [
      934,
@@ -54,82 +71,6 @@
    },
    "for": [
     "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "mound-1",
-   "meant": true,
-   "text": "The top of a mound of earth, which nobody can climb.",
-   "applies_to": {
-    "box": [
-     932,
-     936,
-     949,
-     977
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "mound-2",
-   "meant": true,
-   "text": "The top of a mound of earth, which nobody can climb.",
-   "applies_to": {
-    "box": [
-     958,
-     939,
-     987,
-     983
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "mound-3",
-   "meant": true,
-   "text": "The top of a mound of earth, which nobody can climb.",
-   "applies_to": {
-    "box": [
-     998,
-     939,
-     1026,
-     983
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "mound-4",
-   "meant": true,
-   "text": "The top of a mound of earth, which nobody can climb.",
-   "applies_to": {
-    "box": [
-     1036,
-     936,
-     1053,
-     978
-    ]
-   },
-   "for": [
     "reviewer"
    ],
    "units": "px",
@@ -244,6 +185,21 @@
    },
    "outputs": {
     "drawing.svg": "8c89dc88d55037cac60dcff68d943d341ea3cb77"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e5af7b3481fe1fa2324e5916fef78b3a24ebc6e4",
+    "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+    "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+    "trim.json": "8ec1119a38fa6b0beebd9ac66062ed2c5d6f02cd",
+    "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+   },
+   "outputs": {
+    "drawing.svg": "ebeab0c68e3654e3050e66ae2e13060f23fe1f1f"
    }
   }
  ]

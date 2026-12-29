@@ -1,6 +1,7 @@
-# Ruhotz Silvermines, map 93/7: cartographer, r0
+# Ruhotz Silvermines, map 93/7: cartographer, r1
 
-First drawing. There were no remarks and no findings.
+## This round
+- F001, fixed: the tops of the four mounds are no floor any more. The bare paper shows inside their outlines, which have not moved. Nothing else changed.
 
 ## Drawn
 - The hall with its three gates, the bridge, the decks and the four flights between them, and all tunnels and chambers.
@@ -9,7 +10,7 @@ First drawing. There were no remarks and no findings.
 
 ## Different from the game map
 - Behind the gates the game map shows one wide hall. The data has three separate tunnels there, so I drew the start of each.
-- The four mounds of earth between the gates have a ledge. The game map leaves them out.
+- The four mounds of earth between the gates have a ledge, and no floor inside. The game map leaves them out.
 - The ways up from the hall floor are drawn in full, each landing with its edge.
 - The walkway under the top deck is shown by two dashed lines.
 
