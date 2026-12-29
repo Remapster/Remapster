@@ -1,0 +1,57 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "330b77d2bf9b75c503d427c0c67483bcd1ac415b",
+      "drawing.svg": "822fdd74620a0ffb3644a00e1599a83f2fd66338",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "b57c4398502775a371c71b28fea4d858c46ffbf2"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "surveyor",
+       "cell": "H-9/c1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The bank at 1066,1104 is less steep than the hilltops handoff says, so the hilltops may be walkable floor"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "surveyor",
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the surveyor"
+  }
+ ]
+}

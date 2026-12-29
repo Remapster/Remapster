@@ -1,0 +1,63 @@
+{
+ "format": "remapster-findings/2",
+ "map": "264/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:20Z",
+   "reviewed": {
+    "decor.svg": "330b77d2bf9b75c503d427c0c67483bcd1ac415b",
+    "drawing.svg": "822fdd74620a0ffb3644a00e1599a83f2fd66338",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b57c4398502775a371c71b28fea4d858c46ffbf2"
+   },
+   "coverage": {
+    "H-7": "wall-t3640b follows the west rim of the hollow at d4; the corner it cuts off (drop of 3.5 yalm at 1058,925) is the trunk of the handoff trunks-and-rocks",
+    "G-8": "passage at 948,1020 open and fading, walls join; the stump bulge at d4 is in the height map",
+    "H-8": "path to the north-east open; the lines at thicket _7bx (wall-t48da9, wall-t35465) are its two sides, not across it",
+    "I-7": "passage at 1140,892 open; the two sides of the way at gate _7b0 (wall-t6eb92, wall-tb3d03) run along it, not across",
+    "J-7": "path bends south to the passage at 1268,956; walls join and follow the banks",
+    "I-8": "the hollow is a dead end in the data too, closed by wall-8; its mouth to the west is open",
+    "J-8": "the way past to 264/4 fades between two open sides, the wood keeps clear",
+    "G-9": "the way at gate _7b3 is open between wall-tcd308 and wall-11; the narrow link east under wall-t13bef is as wide as in the data",
+    "H-9": "walls follow the foot of the banks; at c1 a gentle way seems to lead up behind wall-t0dd80, raised as a finding",
+    "G-10": "passage at 916,1244 open and fading east, wall-12 meets it"
+   },
+   "summary": "The paths, the four passages and the wood read well, and every wall joins. One question is open: the land above the banks is left out as unreachable, but near 1066,1104 the ground rises to it gently enough to walk."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "surveyor",
+   "cell": "H-9/c1",
+   "box": [
+    1050,
+    1094,
+    1074,
+    1114
+   ],
+   "ids": [
+    "wall-t0dd80"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The bank at 1066,1104 is less steep than the hilltops handoff says, so the hilltops may be walkable floor",
+   "text": "The handoff hilltops takes the land above the banks out of the floor (weald.ops[1]) against the walkable data, which counts it as reached. It names one doubtful way up, a root from 264 275 to 266 278, at 40 to 50 degrees. Floor heights sampled there with mg view every 1 px (0.62 yalm) are gentler: about -0.1 yalm at 1054,1098, 1.9 at 1062,1098, 3.0 at 1066,1100, 3.8 at 1067,1102, 4.4 at 1067,1104, 5.4 at 1068,1108, 5.6 at 1068,1113, then level ground to the south at about 5.8. From 1062,1098 to the top there is a line of samples with no rise steeper than about 20 degrees and no step near 1 yalm. In 3D it is a grass shelf that starts level with the path. The brief lists the main hilltop as one piece of 7136 yalm2, so one way up would open most of it, and F-02 wants all walkable floor shown; F-05 leaves out only hilltops nobody can reach. That the root gates would then close nothing speaks against it, and an unseen barrier in the game is possible: I could not test either. Right looks like this: measure this way again along the shelf, not straight up the root. If it holds, take the reachable hilltops out of notfloor, so that the cartographer can draw them with ledges along the banks and open their passages. If they stay out, give a reason that does not rest on the steepness here, and ask the editors to try the spot in the game.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
