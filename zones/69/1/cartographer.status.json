@@ -1,0 +1,176 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4c8e972695a951ce2af6475eb4cc23e97ad3e79d",
+    "features.geojson": "f5abc3a1a9df5276a4e8ada3ca615d76a9419b38",
+    "frame.json": "4836dd98773a4fc06a2f191b6c98c799706cd55f",
+    "trim.json": "b8b23be2fa08042c0664a3da2fbc5fcf74e6e984",
+    "walkable.geojson": "29e53ea1876958ef44a02c39f10e9f5ed18a0b72"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-chambers",
+   "text": "Two chambers lie one above the other. The upper one (level 1) is drawn whole with solid edges; its west edge crosses the long hall below, and its edges at (981, 1004) and (982, 1040) cross the mouths of the two lower tunnels. These are drops of 20 yalms and more, not walls that close the lower ways: the hall, the lower chamber and both tunnels are joined under it. The dashed line across the tunnel at y 1001 is the wall of the lower chamber; the way from the north into the upper chamber is open.",
+   "applies_to": {
+    "box": [
+     925,
+     995,
+     992,
+     1052
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hole",
+   "text": "The closed line at (951, 1034) is the hole down to the lower chamber (data-hole). It needs no arrow. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     944,
+     1027,
+     958,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "The three small closed lines at (909, 1017), (1080, 1139) and (1229, 1208) are rock pillars from floor to ceiling, not holes. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     903,
+     1011,
+     1236,
+     1214
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-bank-west",
+   "text": "A bank of rock crosses the tunnel, about 3.7 yalms high, with the high side in the west. It is drawn as a ledge with a gap at y 1180 to 1188, where the rock is broken and less steep. The walkable floor goes through; that people climb it from the low side is likely, but not sure from the heights. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     976,
+     1167,
+     992,
+     1204
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-bank-east",
+   "text": "The same bank a second time, with the high side in the east, towards map 69/2. The gap is at y 1116 to 1123. The same doubt holds.",
+   "applies_to": {
+    "box": [
+     1185,
+     1102,
+     1200,
+     1138
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-steps",
+   "text": "The rises across the two long halls, at x 870 (y 1000 to 1048) and y 1062 (x 1064 to 1114), are rounded humps with steps of about 1 yalm and gentler spots beside them. People walk over them, so they have no line.",
+   "applies_to": {
+    "box": [
+     860,
+     996,
+     1116,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "The four ways to 69/2 (two), 69/3 and 69/5 go on past the edge of the map. The game map closes them with a rounded end. All four are marked as not covered, so that they look alike: what lies over the first one is only the ice rim of its doorway.",
+   "applies_to": {
+    "box": [
+     1024,
+     855,
+     1382,
+     1258
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4c8e972695a951ce2af6475eb4cc23e97ad3e79d",
+    "features.geojson": "f5abc3a1a9df5276a4e8ada3ca615d76a9419b38",
+    "frame.json": "4836dd98773a4fc06a2f191b6c98c799706cd55f",
+    "trim.json": "b8b23be2fa08042c0664a3da2fbc5fcf74e6e984",
+    "walkable.geojson": "29e53ea1876958ef44a02c39f10e9f5ed18a0b72"
+   },
+   "outputs": {
+    "drawing.svg": "f7818b4d476d189bab81de9b1312ddae8fa82665"
+   }
+  }
+ ]
+}
