@@ -19,12 +19,27 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "53ddbff5c34e556b9698ba63a1da3ac2614214c7",
+    "features.geojson": "3bd519e20d634338daa50a1822224edd81e3dfad",
+    "frame.json": "bc05abcb12b81d37599c7f11e56bf37d6e6d2a15",
+    "trim.json": "603451dfd47332f0b72a197e61bdfe3e48aafa00",
+    "walkable.geojson": "24caa4b841ca201f1e71ed90319f404de485672f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "court-walls-on-grass",
-   "text": "The courts, the east yard and the south court stand on grass, so their walls are natural lines and their floor is natural ground (W-01, F-01), though the walls are stone and the game map draws them straight. Only the platforms, stairs, stepped corridors and two chambers are laid stone.",
    "applies_to": {
     "box": [
      818,
@@ -33,13 +48,13 @@
      1312
     ]
    },
+   "id": "court-walls-on-grass",
+   "text": "The courts, the east yard and the south court stand on grass, so their walls are natural lines and their floor is natural ground (W-01, F-01), though the walls are stone and the game map draws them straight. Only the platforms, stairs, stepped corridors and two chambers are laid stone.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
   },
   {
-   "id": "court-inner-walls",
-   "text": "The free-standing walls inside the courts are 7 to 8 yalm high and people walk round them (W-08). The game map leaves most of them out; they are drawn on purpose, one line each. Their small buttresses are left out (W-07). Their free ends are real ends, no gaps.",
    "applies_to": {
     "box": [
      818,
@@ -48,13 +63,13 @@
      1312
     ]
    },
+   "id": "court-inner-walls",
+   "text": "The free-standing walls inside the courts are 7 to 8 yalm high and people walk round them (W-08). The game map leaves most of them out; they are drawn on purpose, one line each. Their small buttresses are left out (W-07). Their free ends are real ends, no gaps.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
   },
   {
-   "id": "court-stairs",
-   "text": "Each of the three northern courts has a stair from the cave up to its paved platform. The solid U is the edge of the stairwell, open at the top step; the dashed lines are the way under the court. The court wall is open there as on the game map, though in the data it stands over the way. Stairs to draw: north-west court (858,762)-(870,798), climbing north; north-east (1250,730)-(1286,742) and south-east (1250,986)-(1286,998), climbing east.",
    "applies_to": {
     "box": [
      848,
@@ -63,6 +78,8 @@
      1038
     ]
    },
+   "id": "court-stairs",
+   "text": "Each of the three northern courts has a stair from the cave up to its paved platform. The solid U is the edge of the stairwell, open at the top step; the dashed lines are the way under the court. The court wall is open there as on the game map, though in the data it stands over the way. Stairs to draw: north-west court (858,762)-(870,798), climbing north; north-east (1250,730)-(1286,742) and south-east (1250,986)-(1286,998), climbing east.",
    "for": [
     "decorator",
     "reviewer"
@@ -72,8 +89,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tunnel-under-court",
-   "text": "A tunnel runs under the south-east court and leaves it north, north-east and south; its sides are dashed under the court. Beside the inner walls the dashes are moved by up to 3 px, or lie on the wall, so that they do not crowd.",
    "applies_to": {
     "box": [
      1282,
@@ -82,6 +97,8 @@
      1044
     ]
    },
+   "id": "tunnel-under-court",
+   "text": "A tunnel runs under the south-east court and leaves it north, north-east and south; its sides are dashed under the court. Beside the inner walls the dashes are moved by up to 3 px, or lie on the wall, so that they do not crowd.",
    "for": [
     "decorator",
     "reviewer"
@@ -91,8 +108,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "platform-to-190-2",
-   "text": "The paved platform in the west half of the south court lies over the top of the stair of map 190/2. The data shows a closed slab with no opening, so it is plain floor here and nothing runs on in context. It needs the passage's label to make sense.",
    "applies_to": {
     "box": [
      945,
@@ -101,17 +116,17 @@
      1260
     ]
    },
+   "id": "platform-to-190-2",
+   "text": "The way down to map 190/2 is in the paved platform in the west half of the south court. The three-sided line wall-33 is the edge of its stairwell, x 952 to 965, y 1240 to 1253: open to the north at the top step, closed to the south, where the flight goes down under the platform. The texture of 190/1 shows a closed slab there; the opening is drawn on purpose, from the stair of 190/2, which fits it exactly. Stairs to draw inside it: treads running west to east, between about y 1242 and y 1251, climbing north. Nothing runs on in context, as the way lies under the court. The passage's label belongs here.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-28"
   },
   {
-   "id": "monuments",
-   "text": "A gravestone on a low plinth in the east half of the south court, about (1089,1254), and a tomb against the west wall of the tomb chamber, about (969,1056). Both are plain floor in the drawing. Low steps lead down into both chambers from their doorways, at about (954,992) and (1018,1056).",
    "applies_to": {
     "box": [
      960,
@@ -120,6 +135,8 @@
      1278
     ]
    },
+   "id": "monuments",
+   "text": "A gravestone on a low plinth in the east half of the south court, about (1089,1254), and a tomb against the west wall of the tomb chamber, about (969,1056). Both are plain floor in the drawing. Low steps lead down into both chambers from their doorways, at about (954,992) and (1018,1056).",
    "for": [
     "decorator"
    ],
@@ -128,8 +145,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cave-stubs",
-   "text": "The two stubs at the north cave, (984-1000,704-724) and (1069-1088,728-744), are left out: seen from the cave in 3D, rock closes both, and the game map has neither.",
    "applies_to": {
     "box": [
      976,
@@ -138,6 +153,8 @@
      748
     ]
    },
+   "id": "cave-stubs",
+   "text": "The two stubs at the north cave, (984-1000,704-724) and (1069-1088,728-744), are left out: seen from the cave in 3D, rock closes both, and the game map has neither.",
    "for": [
     "reviewer",
     "surveyor"
@@ -161,6 +178,21 @@
    },
    "outputs": {
     "drawing.svg": "094159a4a11eaefb3d484147d0a60293bbe6e841"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "53ddbff5c34e556b9698ba63a1da3ac2614214c7",
+    "features.geojson": "3bd519e20d634338daa50a1822224edd81e3dfad",
+    "frame.json": "bc05abcb12b81d37599c7f11e56bf37d6e6d2a15",
+    "trim.json": "603451dfd47332f0b72a197e61bdfe3e48aafa00",
+    "walkable.geojson": "24caa4b841ca201f1e71ed90319f404de485672f"
+   },
+   "outputs": {
+    "drawing.svg": "616c3a7806c2c15f4d51729bc16159f5a6b65fbf"
    }
   }
  ]
