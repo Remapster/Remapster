@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "75/5",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -23,5 +23,38 @@
    "summary": "The map is complete and clean: outline, doorways, stairs, ledge and platform agree with the data and the game map, and every chamber is reached. No findings. It has no labels because the game map prints none and there are no exits."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/c4",
+   "box": [
+    1014,
+    1174,
+    1034,
+    1194
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The five teleporter platforms are missing",
+   "text": "The texture has the raised square platform with the round blue disc five times: in the south chamber at (1024, 1184), in the west chamber at (960, 1120), in the east chamber at (1088, 1120), and in the north hall at (981, 1013) and (1067, 1013). 75/1, 75/2 and 75/4 draw theirs; here there is none. Right: at each of the five positions a 20 by 20 px square (rm-f-paper rm-s-building) with a circle of radius 6 in its middle, as teleporter.base and teleporter.disc on 75/1 (Z-01). Also in: H-8, I-9.",
+   "status": "open"
+  }
+ ]
 }
