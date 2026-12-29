@@ -1,0 +1,220 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (waterways 1.000; all floor 1.000); marked not floor, in none of these shares: 1284.4 m.u.² of reached floor: waterways.ops[1] 796.9 (tops of the roof beams, posts and leaning timbers, and a fleck on the vault: the highest real floor is the stone platforms at 7.5); waterways.ops[2] 511.8 (racks, low stands and the crates, barrels, sacks, coils and timber stored on them: goods nobody walks on); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "floor-at-door-bridges",
+   "text": "At the doors _p74, _p75 and _p76 the pictures show a dark gap in the walkway, with the bed at -5. The walkable data has floor there at about 5.8 yalms and the walkway goes on without a break: the game sets the bridge piece there as part of the door, so it is not in the 3D geometry. Draw the floor through, as the game map does.",
+   "applies_to": {
+    "box": [
+     314,
+     223,
+     324,
+     231
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "floor-at-door-p75",
+   "text": "Same as floor-at-door-bridges, door _p75: the walkway floor goes on through the dark gap.",
+   "applies_to": {
+    "box": [
+     331,
+     269,
+     337,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "floor-at-door-p76",
+   "text": "Same as floor-at-door-bridges, door _p76: the walkway floor goes on through the dark gap.",
+   "applies_to": {
+    "box": [
+     363,
+     269,
+     369,
+     279
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-passage-end",
+   "text": "The passage to 259/2. The drawn walkway stops at y 186, the walkable floor runs on at 5.8 yalms to y 178, where the data was cut. The piece between is missing from the geometry of the whole zone too (a drawbridge hangs there on ropes). Draw the floor to the edge and leave it open. The wall line across the walkway end and the single line along its middle in the preview are no walls.",
+   "applies_to": {
+    "box": [
+     342,
+     176,
+     358,
+     192
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-passage-end",
+   "text": "The passage to 259/8, as north-passage-end: the drawn walkway stops at x 438, the walkable floor runs on to x 446. Draw it to the edge and leave it open.",
+   "applies_to": {
+    "box": [
+     432,
+     266,
+     448,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-door-77s",
+   "text": "Door _77s at the east end of the south-east chamber. This map's floor ends at the door, and the data names no passage or exit behind it. The game map ends the walkway there with a line.",
+   "applies_to": {
+    "box": [
+     426,
+     332,
+     432,
+     344
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "channels",
+   "text": "The dark ground beside the walkways and decks is the bed of the waterway, at -5 yalms, 6 to 12 yalms below the floor. Nobody walks on it. The game map draws all of it as water, up to the outer walls. The data has no water surface, so no picture and no wall line marks one: the shore is the edge of the bed at the outer walls.",
+   "applies_to": {
+    "box": [
+     270,
+     176,
+     448,
+     354
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "goods-removed",
+   "text": "Removed in the north-east, west and centre chambers: racks, low stands, crates, barrels, sacks, coils and leaning timber. They are stored goods, not floor, and the game map draws none. The wooden deck under them is plain floor up to its rail. walkable.geojson and its pictures may still show pieces of floor on them (P15, P26, P31, P33, P36, P189): do not draw those as bridges or as an upper level.",
+   "applies_to": {
+    "box": [
+     282,
+     208,
+     416,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "beams-removed",
+   "text": "Removed everywhere: the roof beams and their posts, 8 to 17 yalms high. The brief lists some as pieces that cross the floor (P9, P10, P12, P23, P184); they are roof timbers with no way up, not bridges. The game map draws none. With these and the goods away the map has one level of floor and nothing for walls-hidden from them.",
+   "applies_to": {
+    "box": [
+     270,
+     176,
+     448,
+     354
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corner-pillars",
+   "text": "The small squares at the deck corners of the three large chambers are stone pillars that reach the vault, cut open. The game map draws no pillars there: where a walkway bends round one, it shows a small square of water.",
+   "applies_to": {
+    "box": [
+     282,
+     206,
+     416,
+     342
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   },
+   "outputs": {
+    "trim.json": "8623f7b388809b881148114184730736d725915b"
+   }
+  }
+ ]
+}

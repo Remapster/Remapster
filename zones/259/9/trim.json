@@ -1,0 +1,11 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "waterways", "why": "the whole map in one: corridors, halls and landings, without ceilings, roof beams and storage racks",
+   "target": [{"source": "main"}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "ceilings, vaults and the upper parts of the walls"},
+    {"op": "cut", "h": 12, "why": "corner scraps of the domed ceilings of J-8 and H-10, 27 yalms up over no floor"},
+    {"op": "notfloor", "names": ["kiarch01", "kiarch02", "kiarch04", "kiarch07"], "why": "roof beams on posts, 10 to 17 yalms up: nobody walks on them"},
+    {"op": "drop", "names": ["kiarch01", "kiarch02", "kiarch04", "kiarch07", "ramp01"], "why": "the roof beams, their posts and the lamps hung from them, which cross the halls and corridors"},
+    {"op": "notfloor", "names": ["takadai02", "box05", "box07", "box09", "box10", "taru01", "taru_a02", "hukuro01", "roap", "obj01", "obj02"], "why": "storage racks 3 yalms over the platforms they stand on, and crates, barrels, sacks and ropes: furniture"},
+    {"op": "drop", "names": ["takadai02", "hasigo_a", "box05", "box07", "box09", "box10", "taru01", "taru_a02", "hukuro01", "roap", "obj01", "obj02"], "why": "the racks with their ladders and the goods, which hide the low platforms along the walls of H-8 and H-9, and stand along the walls of G-6 and J-10"}
+   ]}]}

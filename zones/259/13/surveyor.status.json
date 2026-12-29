@@ -1,0 +1,150 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (waterways 1.000; all floor 0.999); marked not floor, in none of these shares: 635.5 m.u.² of reached floor: waterways.ops[1] 573.8 (roof beams and rafters 8 yalms and more over the planks, on posts; no way up); waterways.ops[3] 21.1 (top of a stack of timber leaning on the wall of the north hall); waterways.ops[4] 19.7 (top of a stack of timber leaning on the wall of the north hall); waterways.ops[5] 21 (top of a stack of timber leaning on the wall of the north hall); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+    "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+    "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crossing-footbridges",
+   "applies_to": {
+    "box": [
+     147,
+     358,
+     181,
+     372
+    ]
+   },
+   "text": "The game map draws a way across this map's way at (163, 365) and again at (163, 174). Both are footbridges (0:965 and 0:966, scaf_nobori), about 5.5 to 12 yalms high, over our planks at about 1 yalm. The zone's division gives them to map 259/4, so they are in none of this map's floor, pictures or wall lines, and no trim here can show them. The style guide's F-06 and F-07 ask for them as bars over the way: x 148.5 to 177.5, z 363.8 to 368.2, and x 148.5 to 177.5, z 171.8 to 176.2. ./mg extract view --of zone shows them untrimmed only under the vaults; ./mg view with --of zone shows them from below.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "missing-chamber",
+   "applies_to": {
+    "box": [
+     147,
+     350,
+     179,
+     382
+    ]
+   },
+   "text": "The chamber round the way at (163, 365) has no walls in the pictures and no wall lines: its mesh (0:71) belongs to map 259/4. The game map draws it here. It is the twin of the chamber round (163, 174) (mesh 0:58), which is complete: take the shape from there, 192 map units further north.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-gate-ends",
+   "applies_to": {
+    "box": [
+     161,
+     390,
+     165,
+     398
+    ]
+   },
+   "text": "The last 8 map units of the way to the south gate have floor at 5.8 yalms in the data, but nothing is drawn there: the planks belong to the gate, which is on the neighbouring map. The picture shows the dark ground at -5 instead. The same at box [257, 358, 261, 366]. The way goes on to the gate in the same width; take its floor from walkable.geojson. The wall lines stop short there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates",
+   "applies_to": {
+    "box": [
+     152,
+     129,
+     174,
+     150
+    ]
+   },
+   "text": "The two thin grey bars across the end of the way are the great gate (daisuimon) cut at 3 yalms, a door to the next map; the game map draws it as a bar across the end. The planks north of it, about z 130 to 138, are the gate's far side and are no floor of this map. The same at the gates round (259, 173) and (162, 270).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "beams-removed",
+   "text": "Level 1 of the walkable data and the brief's upper-level pieces (P17 to P22 and P31 among them) are roof beams and rafters on posts, 10 to 17 yalms high: crosses over five chambers, stars over the two halls, single beams over the tunnels. P32, P34 and P35 are the tops of three stacks of timber in the north hall. None is a bridge or floor, so floor-L1 needs none of them. The game map draws none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "way-and-ground",
+   "text": "People walk only on the plank ways, the stone and plank platforms and the two halls. The dark ground round them, inside the outer walls, lies at -5 yalms and is no floor. The game map tints it green. The data has no water surface there.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-hall-pits",
+   "applies_to": {
+    "box": [
+     291,
+     302,
+     323,
+     334
+    ]
+   },
+   "text": "The south hall's deck has four openings down to the ground at -5, as on the game map. The thin diagonals the walkable data shows across them are rafters 10 yalms and more up, not floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9029cbd0b057cb7d72ad328a54eb02605d3a9f3d",
+    "frame.json": "5b6c0f2a8f15c12a4cb5a45ff346d5df4cd78b50",
+    "walkable.geojson": "34a0318236dc035b10b33180c0749ba3a4dad819"
+   },
+   "outputs": {
+    "trim.json": "6a9a556acab5d24f7f9cdd23203c092d1c6a3614"
+   }
+  }
+ ]
+}

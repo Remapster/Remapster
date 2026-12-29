@@ -1,0 +1,239 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "channel-water",
+   "text": "All ground between the outer walls and the walkway edges is the channel bed at -5 yalms. The game map draws all of it as water, up to the outer walls. That includes the narrow strips beside the walkways in the necks between chambers, and the four L-shaped openings in the deck of the south chamber (see deck-wells). It has no floor on purpose.",
+   "applies_to": {
+    "box": [
+     1080,
+     704,
+     1792,
+     1416
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "deck-wells",
+   "text": "The four L-shaped outlines in the south deck are openings over the water, as on the game map. They carry no hole or pit mark on purpose: with water in them they are water (W-11).",
+   "applies_to": {
+    "box": [
+     1412,
+     1236,
+     1516,
+     1340
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-77s",
+   "text": "The walkway at door _77s is a passage to 259/15, left open and running on 36 px. The brief's passage table does not list it, and the game map closes it with a thin line. In 3D the walkway goes on into map 15. This replaces door-77s-closed of r0, which was wrong. The game map draws no thick bar here, unlike at the ways to 259/2 and 259/8. compose dashes the sides here because the gate wall lies over the way (E-02); I set no data-covered. The two 5 px gaps lint reports are the ends of the walkway sides at x 1717, 5 px past the outer wall they cross at x 1712: nothing is open there.",
+   "applies_to": {
+    "box": [
+     1704,
+     1328,
+     1760,
+     1376
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-ends",
+   "text": "The game map draws a thick bar across the ends of the north and east walkways, a round gate in 3D. They are the passages to 259/2 and 259/8, so the walkway is left open there and runs on 36 px. The end walls stand only on both sides of it. Since r2 their floors (floor-2, floor-3) carry data-covered=\"yes\", so compose dashes the sides past the gate (E-02).",
+   "applies_to": {
+    "box": [
+     1360,
+     672,
+     1440,
+     776
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-end-east",
+   "text": "As passage-ends, for the way to 259/8.",
+   "applies_to": {
+    "box": [
+     1720,
+     1056,
+     1824,
+     1136
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs",
+   "text": "I saw no steps. The two sloping walkways I viewed in 3D (west chamber, north platform) are plank ramps, and the height map shows the same even slope at the other bends and platforms: plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     1080,
+     704,
+     1792,
+     1416
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gamemap-offset",
+   "text": "The game map shows this same plan about 392 px further west than the data, at nearly the same height on the page. To compare, crop the game map 392 px to the left of the drawing. Positions here are those of the data.",
+   "applies_to": {
+    "box": [
+     1080,
+     704,
+     1792,
+     1416
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   },
+   "outputs": {
+    "drawing.svg": "bf3c8c3552fe8f40e0968ef3f5d777ee1a2e4758"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   },
+   "outputs": {
+    "drawing.svg": "aada144a0be539dc05e2f8bffc50c9fed9ed4683"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   },
+   "outputs": {
+    "drawing.svg": "67e43a9f385e222058ab78a4fd80aa70a2c52323"
+   }
+  }
+ ]
+}

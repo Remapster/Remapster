@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2b9dbb1878417dfbcc77af3518d741c95714d665",
+    "features.geojson": "82a24ca929a4b1197f24d0898ad175f81dda1c6a",
+    "frame.json": "3bcd5288727fabe67f2e574e389016078250e9c2",
+    "trim.json": "183e274705cdabf063683eab4fac3f0c66a1d4e4",
+    "walkable.geojson": "854752f1513008bdb80e4caa712fa9a6e0142142"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basins-are-water",
+   "text": "The space between the walkways and the outer wall lines is basin, 6 to 12 yalms down, and nobody walks there. It has no floor on purpose. The game map colours all of it green as water. The basins are one connected trough: at each neck between two areas about 7 px of it runs on along both sides of the walkway.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-hall-pools",
+   "text": "The four L-shaped openings in the floor of the north hall are basin too, water on the game map. They have no pit or hole mark on purpose.",
+   "applies_to": {
+    "box": [
+     876,
+     772,
+     972,
+     868
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "round-gate-west",
+   "text": "A large round stone gate closes off this passage; the game map draws it as a thick bar across the end, wider than the basin. The wall is left open here because the way leads on to 259/9. The gate bar is not drawn; it could be a landmark.",
+   "applies_to": {
+    "box": [
+     596,
+     964,
+     612,
+     1060
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "round-gate-northeast",
+   "text": "The same round gate, at the passage to 259/12. Its last piece of walkway is floor in the data, though the pictures show the basin there.",
+   "applies_to": {
+    "box": [
+     1340,
+     964,
+     1384,
+     1060
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "round-gate-southeast",
+   "text": "The same round gate, at the passage to 259/13. Its last piece of walkway is floor in the data, though the pictures show the basin there.",
+   "applies_to": {
+    "box": [
+     1324,
+     1236,
+     1416,
+     1284
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "round-gate-south",
+   "text": "The same round gate, at the passage to 259/4.",
+   "applies_to": {
+    "box": [
+     940,
+     1380,
+     1036,
+     1404
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose, as on the game map: the stone pillars in the basins of the two large halls, the small blocks along the basin walls, the crates and barrels on the platform and in the great hall, the gate jambs in the necks and the rafters over the floor.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2b9dbb1878417dfbcc77af3518d741c95714d665",
+    "features.geojson": "82a24ca929a4b1197f24d0898ad175f81dda1c6a",
+    "frame.json": "3bcd5288727fabe67f2e574e389016078250e9c2",
+    "trim.json": "183e274705cdabf063683eab4fac3f0c66a1d4e4",
+    "walkable.geojson": "854752f1513008bdb80e4caa712fa9a6e0142142"
+   },
+   "outputs": {
+    "drawing.svg": "a21d20b3657871116d9175c1601fc168b8d74a84"
+   }
+  }
+ ]
+}
