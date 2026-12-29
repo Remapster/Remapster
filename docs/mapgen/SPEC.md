@@ -2126,16 +2126,18 @@ Added 2026-12-29, approved by Akaden after an investigation with tries in the ga
 - an unseen wall under 6 yalms across, when something upright is drawn within 3 yalms behind all of it (people see what stops them), or when people walk round it within 100 yalms;
 - a wall under 12 yalms across round less than 25 yalm² (a post, a tree), when nothing lies past it or the ground past it is not far on foot either.
 
+We compared the lines with 1614 walks in the game, in 30 zones with 106 maps. Each drop the test character came down has its line, except where the walker gets back up within 100 yalms or cannot reach the top, such as a roof or a hilltop. Some walls that stopped somebody have none: they are short, with something drawn behind them.
+
 Pieces of one wall up to 3 yalms apart, and of one drop up to 5, are one line, unless a walker gets through between them. A stretch under 3 yalms takes the properties of the stretch beside it.
 
 | map | unseen walls without this | with it | drops without this | with it |
 |---|---|---|---|---|
-| 97/0 | 683 | 171 | 1908 | 115 |
-| 119/0 | 854 | 185 | 1926 | 118 |
-| 51/0 | 257 | 82 | 73 | 10 |
-| 79/2 | 70 | 22 | 28 | 5 |
-| 83/0 | 174 | 93 | 213 | 23 |
-| 118/0 | 256 | 129 | 166 | 14 |
+| 97/0 | 683 | 171 | 2735 | 119 |
+| 119/0 | 854 | 185 | 2701 | 113 |
+| 51/0 | 257 | 82 | 140 | 10 |
+| 79/2 | 70 | 22 | 48 | 6 |
+| 83/0 | 174 | 93 | 230 | 23 |
+| 118/0 | 256 | 129 | 264 | 14 |
 
 **The file.** GeoJSON lines in map units, in `zones/`. The points run so that people who come from the right are stopped, on the map as one looks at it; the right of a drop is its low side. Properties: `kind`; `stops`, `both ways` or `from the right`; `from` (a wall) or `down_to` (a drop), that side of the map, absent where the line bends too much; `beyond` (a wall), `ground` people reach or `unreached`; `fall` and `way_back` (a drop), whether the walker finds any way up again, however long; `h`, the lowest and highest height, and `length`, in yalms.
 
