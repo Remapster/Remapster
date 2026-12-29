@@ -9,4 +9,8 @@
 ## Unsure
 
 - The game map does not draw the platforms. They are there to help players find the centre; they can go if the editors want the map as plain as the game's.
-- Whether players can drop to the sunken north ends is not proven, so there is no red arrow.
+- Whether players can jump over the parapet to the sunken north ends is still not proven: an unseen barrier may stand there. The arrows follow finding F002 and map 73/7.
+
+## Round r1
+
+- **F002**, fixed: one small red one-way arrow across the ledge of each arched hall, from the hall floor to the lower floor. Nothing else changed.
