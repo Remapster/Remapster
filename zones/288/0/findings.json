@@ -107,6 +107,51 @@
     "K-13": "unchanged, clean"
    },
    "summary": "All 37 bare trunks of the game map now stand in their bites, in one plain drawing. Ten of them are so tall that they cover the whole width of a narrow way and make it look shut. Walls, floors, pits and tunnels are unchanged and right."
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-29T04:34Z",
+   "reviewed": {
+    "decor.svg": "2069be9e155bce09ce50af39b1ca0cb611466d09",
+    "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "71cf036de2ecbe088db76c98bd750eed9b9f27b9"
+   },
+   "coverage": {
+    "E-6": "nothing new drawn here, still clean",
+    "F-6": "nothing new drawn here, still clean",
+    "D-7": "nothing new drawn here, still clean",
+    "E-7": "trunk-1 unchanged; floor now shows between it and trunk-2",
+    "F-7": "nothing new drawn here, still clean",
+    "H-7": "nothing new drawn here, still clean",
+    "D-8": "nothing new drawn here, still clean",
+    "H-8": "nothing new drawn here, still clean",
+    "G-9": "nothing new drawn here, still clean",
+    "H-9": "nothing new drawn here, still clean",
+    "F-10": "nothing new drawn here, still clean",
+    "H-10": "nothing new drawn here, still clean",
+    "I-10": "nothing new drawn here, still clean",
+    "E-11": "nothing new drawn here, still clean",
+    "F-11": "nothing new drawn here, still clean",
+    "I-11": "nothing new drawn here, still clean",
+    "J-11": "nothing new drawn here, still clean",
+    "K-11": "nothing new drawn here, still clean",
+    "K-13": "nothing new drawn here, still clean",
+    "E-8": "trunk-2 is short, the way north of it is open",
+    "F-8": "the way between trunk-4 and trunk-6 is open",
+    "G-8": "trunk-5 is short, a clear band of floor below trunk-3",
+    "E-9": "the way between trunk-12 and trunk-15 is open",
+    "F-9": "trunk-9 ends at the middle of the way, trunk-6 is short; both ways open",
+    "E-10": "trunk-15 is short, its foot still in the bite",
+    "G-10": "trunk-18 ends below the south pit, the root between the halves is free",
+    "G-11": "trunk-26 is short, the way below trunk-24 is open",
+    "H-11": "trunk-28 ends at the middle of the way, floor shows up to wall-23",
+    "J-12": "trunk-36 is short, the way is open",
+    "K-12": "trunk-34 is short, the way below trunk-32 is open",
+    "J-13": "trunk-37 is short, the way below trunk-35 is open"
+   },
+   "summary": "The map is ready from my side. The eleven trunks are shorter now and every narrow way shows a clear band of floor. Walls, floors, pits, tunnels and trees match the data and the game map."
   }
  ],
  "findings": [
@@ -215,7 +260,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Ten trunks close the narrow way they stand beside",
@@ -247,6 +292,13 @@
       "trunk-36",
       "trunk-37"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "I looked at all eleven up close: the ten end at or before the middle of the way, with floor showing past the tip, and trunk-18 ends below the south pit. The feet are still in the bites."
     }
    ]
   }
