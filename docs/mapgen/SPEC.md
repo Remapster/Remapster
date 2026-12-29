@@ -1720,6 +1720,12 @@ It stops with a message, and makes the other maps, when a map was composed befor
 - The map editor lists the three as stencils, gives a new one its mark and refuses a ship without it. `svgq.py decor-check` names one without it to the decorator and the reviewer. `reach` does not take a ship for a wall.
 - The addon's own pictures of them are made from the same stencils: `python -m tools.addon.ships` ([`tools/addon/README.md`](../../tools/addon/README.md)). So Spalose draws each ship once.
 
+**The nation's banner** (2026-12-29, asked for by Akaden; style guide N-16). "The Kingdom of San d'Oria" with its crest, and the same for Bastok and Windurst, on the nine maps that have it in the hand-drawn set.
+- The stencils `banner-sandoria`, `banner-bastok` and `banner-windurst` hold the words too, in the classes `rm-t-nation_of` and `rm-t-nation`, so that Spalose draws each banner in one file. Their crests are redrawn as vectors after the hand-drawn ones.
+- The decorator puts it in `decor.svg` as a `<use>`. `svgq.py banner` (`agent/svgbanner.py`) knows the nine maps and says where it fits, at 100, 80 or 70 % of its size, and whether one that is there covers something. Nothing asks for a banner: a map without one is complete.
+- compose takes it out of the decor (`take_banner`), makes the map as if it were not there, and lays it on last, in `ornaments.gen.banner`. `compose.json` counts it as `banner`. The title and the compass look for their places round it (`title.obstacles`).
+- `compose-addon` leaves `ornaments.gen` out, so its files are the same with and without the banner (`test_banner.py`).
+
 **compose checks it at once** (2026-12-24, asked for by Akaden). After each `map.svg` that is not a preview, `compose` runs the same code (`addon.build`) on it and saves none of what it makes. A problem is a warning: a line under compose's own in `mg compose` and `mg run`, and `addon_problem` in `compose.json` (null for a good map). `map.svg` is written and compose succeeds, as with `contract_missing`: a failed compose sends the roles round again (section 22.7), and none of them can take a picture out of an `.art` layer. `mg compose-addon` still checks for itself, because `map.svg` can be edited by hand after compose.
 
 The tools that read `map.svg` skip the hidden groups: `svgq`, `joints.faults`, the `roles` picture, the watch page, and the reviewer's copy with everything made from it (`sandbox.without_hand_work`). A new tool that looks at the shapes calls `vectors.without` first.

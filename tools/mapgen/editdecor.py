@@ -30,12 +30,13 @@ HIDDEN = {BY_HAND: REMOVED, 'display': 'none'}
 # What the groups of map.svg hold that is from decor.svg alone; nothing of it is elsewhere, but for the paper round
 # symbols (`rm-halo`). editpic takes them out for `pics.bare`
 BARE = ('water.gen.fill', 'water.gen.edge', 'terrain.gen.roads', 'steps.gen.stairs', 'thin.decorations.gen.decor', 'thin.buildings.gen.landmarks',
-        'buildings.gen.landmarks', 'decorations.gen.decor', 'decorations.gen.stencils.standing', 'decorations.gen.live')
+        'buildings.gen.landmarks', 'decorations.gen.decor', 'decorations.gen.stencils.standing', 'decorations.gen.live', 'ornaments.gen.banner')
 
 STENCILS = {'tree': 'Broadleaf tree', 'conifer': 'Conifer', 'palm': 'Palm', 'canopy': 'Jungle tree', 'tuft': 'Tuft of grass', 'hill': 'Hill',
             'mountain': 'Mountain', 'rock': 'Rock', 'crystal': 'Crystal', 'waterfall': 'Waterfall', 'geyser': 'Geyser', 'hut': 'Hut or tent',
             'tower': 'Tower', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
-            'ship-manaclipper': 'Manaclipper'}
+            'ship-manaclipper': 'Manaclipper', 'banner-sandoria': "Banner of San d'Oria", 'banner-bastok': 'Banner of Bastok',
+            'banner-windurst': 'Banner of Windurst'}
 # name, layer, class, closed, more attributes
 KINDS = {
     'water': ('Sea, lake or river', 'water', 'rm-f-water', True),
