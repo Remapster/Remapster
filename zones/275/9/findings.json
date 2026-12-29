@@ -1,0 +1,101 @@
+{
+ "format": "remapster-findings/2",
+ "map": "275/9",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:27Z",
+   "reviewed": {
+    "decor.svg": "2bff2575d74fc195cd363119f2aea3a096ceb105",
+    "drawing.svg": "a44adcc79b2298c60cd8decbf7619b5f09003484",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6d9f2b09765a63f5b1752d03e65e7dce5748bc9a"
+   },
+   "coverage": {
+    "G-6": "west passage at (908, 800) open and fading; ramp from 150 down to 140 is darker to the west, as it should be; same course as the game map",
+    "H-6": "north chamber and the corridor to the north passage match the data and the game map; walls join; short traced bits at the corners rightly not drawn",
+    "I-6": "only the faded end of the north passage; the arm of plinth behind the square hall's wall is rightly left out",
+    "F-7": "west side of the north-west corridor; passage at (832, 876) open and fading, ramp down to 140 toned darker",
+    "G-7": "corridor walls straight and joined; middle chamber's west corner follows the data",
+    "F-8": "west chamber and corridor to the west passage (door _7mf) open, corners join, as on the game map",
+    "G-8": "both corridors open into the long hall; hall wall closed over the plinth's stub; the slanting wall goes on into G-9, see there",
+    "I-8": "corridor to the door _7mz open and fading, walls join; matches the game map",
+    "H-8": "east side of the long hall; plinth arm behind the wall rightly not drawn; walls join",
+    "H-7": "corridors open into the square hall at their true width, walls join; the west pedestal point stands in the data",
+    "I-7": "square hall with a point in the middle of each wall, each a stone pedestal in the 3D view; the two 4 px pedestals inside are too small for a line; corridors open",
+    "J-7": "corridor to the door _7m5 at (1320, 864), straight, open at its end",
+    "K-7": "only the faded end of the east passage",
+    "J-8": "only the faded end of the south-east passage",
+    "F-9": "corner of the south-west corridor, walls join, as on the game map",
+    "F-10": "west side of the south-west passage (door _7mg), open and fading",
+    "G-10": "south wall of the long hall with its cut corner follows the data; south-west passage open",
+    "G-9": "ramp and its two drops as in the data; the drop lines end square, and the low steps south of the ramp are missing (both raised); lint's two loose ends are where the drops run out; the slanting walls are solid blocks in 3D, so the corners behind them are rightly bare",
+    "H-9": "corridor to the south passage and the hall's cut corners follow the data; the steps raised in G-9 reach the hall's east wall here",
+    "H-10": "south passage (door _pm0) open and fading, walls join"
+   },
+   "summary": "A clean, simple map: every corridor, chamber and hall of the game map is there in its true shape, the walls join, and all eight doors and the passages are open. Two blemishes in the long hall are left: low steps at the top of the ramp are not drawn, and the two drop lines beside the ramp are cut off square. The empty decor and labels are right, as the game map has no landmark, water or name here."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "G-9/c2",
+   "box": [
+    890,
+    1122,
+    966,
+    1143
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The low steps at the top of the long hall's ramp are not drawn",
+   "text": "South of the ramp a low flight runs across the long hall in a zigzag. At its two ends, by the side walls, it lies at x 890 to 896 and x 960 to 966, y 1123 to 1131; from there it slants inward. The floor climbs there from 168.0 to 169.4 yalm (measured at x 893 and x 963), and the texture map shows a band of plain stone with lines across the climb exactly on the rise, unlike the tiles of the ramp. By F-08 such lines mean stairs. The handoff climbs-are-ramps speaks of the ramp and the corridors, and is right for those, but does not cover this band. What right looks like: two or three thin stair lines along the band, following its slant, from side wall to side wall as far as the rise can be made out; toward the middle of the hall it is only about 0.5 yalm high and may be left out. A second band behind it, at y 1137 to 1140, rises only about 0.5 yalm and needs nothing. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "G-9/c2",
+   "box": [
+    900,
+    1098,
+    956,
+    1130
+   ],
+   "ids": [
+    "wall-taad7e",
+    "wall-t2388c"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two drop lines beside the ramp are cut off square",
+   "text": "wall-taad7e ends at (905, 1126) and wall-t2388c at (951, 1126), both in the open floor where the drop runs out. By W-10 a line that ends in the open tapers to a point, but in map.svg both keep their full width to a square end. They are no sides of a door or opening. Right would be the usual taper over the last 28 px. The lines themselves are in the right place.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
