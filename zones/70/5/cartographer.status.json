@@ -1,0 +1,158 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e622ebcbfdc6bd707b10a8cd05ec1a75ea45f248",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "354476912639ad7c80a9e1db9d02893c08708b03",
+    "trim.json": "56b27ca8675a42bce55625196bc52678178490d3",
+    "walkable.geojson": "2f61f314d77becccb672f5f0acfd1cb3d8bc52d3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "counter",
+   "text": "The counter in the main hall is not in the drawing: W-05 gives counters no wall line. The game map draws it, so please draw it as a counter (R-05). It is a band about 3 px wide and 1 yalm high; its middle runs 973,1014 - 1003,1014 - 1006,1019 - 1042,1019 - 1045,1016 - 1045,1005. The strip north of it is plain floor.",
+   "applies_to": {
+    "box": [
+     972,
+     1004,
+     1048,
+     1022
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-door",
+   "text": "The wall is open on purpose at the double door at the south end of the main hall, with a short way past it. The brief lists no exit, but the game map has its arrow to Port Jeuno here, so the arrow and the label Port Jeuno belong here.",
+   "applies_to": {
+    "box": [
+     1016,
+     1066,
+     1032,
+     1106
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-mouths",
+   "text": "Both mouths of the corridor are open over its full width, 12 px, as on the game map. In the data the doorways are 8 px wide; the 2 px jambs are left out as nooks (W-07).",
+   "applies_to": {
+    "box": [
+     936,
+     992,
+     976,
+     1032
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "left-out-nooks",
+   "text": "Left out on purpose as small nooks (W-07): the three shuttered windows in the west wall of the west hall, and the shut door (x 982 to 989) and the trophy cabinet (x 1011 to 1030) in the north wall of the main hall.",
+   "applies_to": {
+    "box": [
+     912,
+     931,
+     1032,
+     1006
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "round-platform",
+   "text": "The eight-sided platform in the northeast alcove, centre 1069,985, is 0.3 to 0.4 yalm high and people step onto it. It is plain floor in the drawing. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1056,
+     973,
+     1082,
+     996
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-exit-in-data",
+   "meant": true,
+   "text": "svgq reach calls the whole floor an island, because the brief lists no exit. The way out is the south door to Port Jeuno, which only the game map shows.",
+   "applies_to": {
+    "box": [
+     912,
+     924,
+     1092,
+     1108
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e622ebcbfdc6bd707b10a8cd05ec1a75ea45f248",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "354476912639ad7c80a9e1db9d02893c08708b03",
+    "trim.json": "56b27ca8675a42bce55625196bc52678178490d3",
+    "walkable.geojson": "2f61f314d77becccb672f5f0acfd1cb3d8bc52d3"
+   },
+   "outputs": {
+    "drawing.svg": "129dd404195c05ad75f46ffee1b5f456fbadfb4f"
+   }
+  }
+ ]
+}
