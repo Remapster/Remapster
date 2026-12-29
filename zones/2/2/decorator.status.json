@@ -38,12 +38,48 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "424b1bed10da127bf4328e9d8f7d4f26071ddc6a",
+    "drawing.svg": "23b08831fd3ec6c79d66ce5871c9d1b74374059e",
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "424b1bed10da127bf4328e9d8f7d4f26071ddc6a",
+    "drawing.svg": "74214ab9ab5ec41bf9f2ae0527f9c8e519e8ea20",
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ferry-not-drawn",
-   "text": "The data has the decks of a ferry at the North Landing dock, but the feedback names no ship here, so none is drawn. If the editors want it, they need to say which ship and which way it lies.",
    "applies_to": {
     "box": [
      1028,
@@ -52,6 +88,8 @@
      1046
     ]
    },
+   "id": "ferry-not-drawn",
+   "text": "The data has the decks of a ferry at the North Landing dock, but the feedback names no ship here, so none is drawn. If the editors want it, they need to say which ship and which way it lies.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +98,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "logs-not-drawn",
-   "text": "Four logs and a few posts float beside the dock. The game map does not show them, and at about 12 by 1 px each they would run together into one blot, so they are left out on purpose.",
    "applies_to": {
     "box": [
      1008,
@@ -70,6 +106,8 @@
      1040
     ]
    },
+   "id": "logs-not-drawn",
+   "text": "Four logs and a few posts float beside the dock. The game map does not show them, and at about 12 by 1 px each they would run together into one blot, so they are left out on purpose.",
    "for": [
     "reviewer"
    ],
@@ -78,26 +116,24 @@
    "at": "2026-12-28"
   },
   {
-   "id": "river-ends-fade",
-   "text": "The river fades out at both ends, as on the game map, with no line across. In the south it runs to y 1220, level with the end of the shores; past y 1184 there is no measured water on this map. compose starts the fade at about y 1155.",
    "applies_to": {
     "box": [
-     1100,
-     732,
-     1340,
-     1224
+     1096,
+     748,
+     1336,
+     1244
     ]
    },
+   "id": "river-ends-fade",
+   "text": "The river fades out at both ends, as on the game map, with no line across. In the north it ends with the shores, at y 752 in the west and y 762 in the east. In the south it runs to y 1240, as both shores do; past y 1184 there is no measured water on this map. The fade there starts at about y 1180.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
-   "id": "landing-leader",
-   "text": "North Landing stands where the game map prints it, with a leader as there. The dot is in the middle of the landing's floor, not at the foot of the dock as on the game map, so that it keeps clear of the lines (N-11).",
    "applies_to": {
     "box": [
      660,
@@ -106,12 +142,51 @@
      1215
     ]
    },
+   "id": "landing-leader",
+   "text": "North Landing stands where the game map prints it, with a leader as there. The dot is in the middle of the landing's floor, not at the foot of the dock as on the game map, so that it keeps clear of the lines (N-11).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1004,
+     748,
+     1336,
+     1244
+    ]
+   },
+   "id": "river-follows-shores",
+   "text": "Remark river-course-water: the river's edge is the cartographer's shore lines, point for point, so where nobody can walk it lies off the texture on purpose, mostly up to about 10 px (more at the south end, see south-west-shore-end). The bends left in the east shore, (1138, 1003) to (1262, 1114), are those of the game map. The drawing of 2/1 is not in this sandbox, so whether both maps fit at the passage has to be checked with the two side by side.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "south-west-shore-end",
+   "applies_to": {
+    "box": [
+     1240,
+     1205,
+     1335,
+     1244
+    ]
+   },
+   "text": "Check this end against 2/1. In the 3D view of the whole zone the west shore turns east at about (1264, 1227) and reaches about x 1295 at y 1240; wall-tbeb37 ends at (1264, 1240), as on the game map. That is about 30 px apart, read by eye from the picture. The east shore agrees, at about x 1327. If 2/1 has its west shore near x 1295 there, the two maps do not meet; the water follows whatever shore is drawn.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
   }
  ],
  "pending": [
@@ -147,6 +222,42 @@
    "outputs": {
     "decor.svg": "d9340ab9de9f2ff42c8bae7dc77cba2f9ef0a165",
     "labels.json": "8630cb738f12f65318b5f1e4ace911bfe9452acf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "424b1bed10da127bf4328e9d8f7d4f26071ddc6a",
+    "drawing.svg": "23b08831fd3ec6c79d66ce5871c9d1b74374059e",
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   },
+   "outputs": {
+    "decor.svg": "8ced1b78a4803ee8856e5a2cfea4e719338b4337",
+    "labels.json": "2a88d42948d6226649de465d90bddb22d77c0e6f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "424b1bed10da127bf4328e9d8f7d4f26071ddc6a",
+    "drawing.svg": "74214ab9ab5ec41bf9f2ae0527f9c8e519e8ea20",
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   },
+   "outputs": {
+    "decor.svg": "8d8fbfd51b451bed76d38b576a32cb966f77eb04",
+    "labels.json": "2a88d42948d6226649de465d90bddb22d77c0e6f"
    }
   }
  ]
