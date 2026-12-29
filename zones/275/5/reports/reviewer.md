@@ -1,12 +1,12 @@
-# Review r0 of 275/5
+# Review r0 of 275/5, after the zone review
 
-All 16 cells looked at. Two findings, both low: solid sides on two ways past (cartographer), and square ends on the two ramp ledges (compose).
+All 16 cells looked at again. F003, F004 and F005 are fixed, F001 is accepted, F002 (compose, low) stays open. Nothing new.
 
 ## Unsure
 
-- **East gate (1073,1180).** The brief lists a passage to 275/0. In 3D a shut gate fills the end, and the zone's geometry has nothing behind it; three more corridors end at the same kind of gate round the same empty middle. I judge that it opens onto something the geometry lacks, and left it open. If it never opens, the way past goes and a wall closes the corridor at x 1073.
-- **Ledges beside the ramp.** The data does not say whether people can drop from the terraces. No red arrow was asked for.
-- **Tone.** The halls at 160 and 170 and the chambers at 150 have the same tone, as one step is 15 yalm. That follows the program's own setting, so it is no finding.
+- **East gate (1073,1180).** The brief lists a passage to 275/0. In 3D a shut gate fills the end, with nothing behind it in the zone's geometry. Left open. If it never opens, the way past goes and a wall closes the corridor at x 1073.
+- **One-way arrows.** That people can drop from the raised sides comes from F004, by the same ledges on 275/4. This map's data does not show it.
+- **Solid ways past.** E-02 dashes the sides where a gate or building lies over the way. The zone's maps have them solid, and this map now follows them. If the editors want dashes, that is for the whole zone.
 
 ## Flagged by the checks and judged fine
 
