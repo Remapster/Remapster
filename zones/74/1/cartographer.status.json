@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "af2f75a5341bbff180241359618a6738a42a63e7",
+    "features.geojson": "26ee55adb65dd9c0599bb0e7ecaaa626e6349872",
+    "frame.json": "6177a846571df3996b310e29d7e616dae4d671d1",
+    "trim.json": "1be89680c292d72fe7a3dbb2f4e898e2140faf12",
+    "walkable.geojson": "651b5f47b285438d98cb19625032b3d8b895c5ab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "text": "This map has no exits, so svgq reach reports the whole floor as one island. All halls and corridors are joined through their doorways. The north end of the north corridor is a closed wall, as on the game map.",
+   "applies_to": {
+    "box": [
+     736,
+     796,
+     1184,
+     1312
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doorways",
+   "text": "Between halls and corridors the floor narrows to the true doorway: 9 px from line to line, 6 px clear, for a door of 6.4 px. The game map draws these as wide as the corridor (R-06 of the dungeon page asks for the true width). The short crosswise walls at (960, 864), (960, 928) and (960, 992) are door frames too; the game map leaves them out.",
+   "applies_to": {
+    "box": [
+     736,
+     796,
+     1184,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-openings",
+   "text": "The blind niches and the four dummy doors named by the surveyor are drawn as straight wall, as on the game map. The half columns along the hall walls are left out too.",
+   "applies_to": {
+    "box": [
+     736,
+     796,
+     1184,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "centre-columns",
+   "text": "The small closed outlines at (768, 1024), (1024, 896), (1152, 1152) and (896, 1280) are thick columns up to the ceiling, about 12 square yalms, over the 9 of W-08. They are no holes or pits and have no mark. The game map does not draw them. The thinner columns in the halls and corridors are under that size and left out.",
+   "applies_to": {
+    "box": [
+     736,
+     796,
+     1184,
+     1312
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs",
+   "text": "Straight flights fill the middle of these corridors, each climbing about 4 yalms, floor left plain. Seen as ribbed treads on the texture map; one was viewed in 3D, at (832, 896). Climb runs north-south at (960, 896), (960, 960), (768, 960), (1024, 960), (1152, 960), (768, 1216), (896, 1216), (1152, 1216); east-west at (832, 896), (832, 1024), (1088, 896), (1088, 1152), (832, 1280), (1088, 1280). The treads cover about 22 px along the corridor and 12 px across. The other corridors are level.",
+   "applies_to": {
+    "box": [
+     736,
+     796,
+     1184,
+     1312
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporters",
+   "text": "The halls round (832, 960), (1088, 960), (832, 1216) and (1088, 1216) have a teleporter on a base 1 yalm high in the middle. It is walked on, so it is plain floor here with no ledge. It may be worth a landmark; the game map draws none.",
+   "applies_to": {
+    "box": [
+     800,
+     928,
+     1120,
+     1248
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "af2f75a5341bbff180241359618a6738a42a63e7",
+    "features.geojson": "26ee55adb65dd9c0599bb0e7ecaaa626e6349872",
+    "frame.json": "6177a846571df3996b310e29d7e616dae4d671d1",
+    "trim.json": "1be89680c292d72fe7a3dbb2f4e898e2140faf12",
+    "walkable.geojson": "651b5f47b285438d98cb19625032b3d8b895c5ab"
+   },
+   "outputs": {
+    "drawing.svg": "ddfd6132d7dbe6912bceeb2817bde81407a361d0"
+   }
+  }
+ ]
+}
