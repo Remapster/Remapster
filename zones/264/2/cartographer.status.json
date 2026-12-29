@@ -1,0 +1,499 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "605eba3e7a21740787ae9b4a3a85e5333c39f501",
+    "features.geojson": "f2b946dee44a6c32fe0b768ee76ee6c35c7c9c1e",
+    "frame.json": "2991f131c53e4fbfcc46963e82979ace38493e60",
+    "trim.json": "47c1be453c89711c77ddb7823f74584e62978338",
+    "walkable.geojson": "c3a8d4d0172f1fe5cd3052e0525ce2950ec95fbd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "banks",
+   "text": "Only the paths are floor. The green bank tops, 6 to 10 yalms up, are left as land, though walkable.geojson counts them as floor: the surveyor found no way up to them (bank-tops). No player has tried it.",
+   "applies_to": {
+    "box": [
+     744,
+     820,
+     1264,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map",
+   "text": "The game map shows only a faded wood, no paths. All shapes come from the texture and height maps, so the drawing cannot match its lines.",
+   "applies_to": {
+    "box": [
+     744,
+     820,
+     1264,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tree-north",
+   "text": "The bump in the wall is the foot of a great tree. Its roots run into the bank to the south-west, 4 to 7 yalms high, so the only way round is north and east of it. It needs a tree as landmark at about 903,993.",
+   "applies_to": {
+    "box": [
+     888,
+     980,
+     916,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tree-west",
+   "text": "The same: a great tree joined to the bank on its north-west side; people pass east and south of it. It needs a tree as landmark at about 835,1168.",
+   "applies_to": {
+    "box": [
+     820,
+     1154,
+     848,
+     1184
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-tree-room",
+   "text": "The east end of this clearing is the inside of a huge hollow tree, entered from the west. It needs a landmark to make sense. The floor inside climbs to about 9 yalms at the back.",
+   "applies_to": {
+    "box": [
+     945,
+     1155,
+     990,
+     1196
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulder-gap",
+   "text": "The gap between the boulders is about 4 px wide in the data. Both edges are moved back on purpose, to about 8 px, so that the way reads as open.",
+   "applies_to": {
+    "box": [
+     1030,
+     1022,
+     1050,
+     1038
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "thickets",
+   "text": "The four doors are thickets of purple bushes across an open path: _7by at the west passage, _7bj at the south-east one, _pea at 1004,984 and _pe9 at 1132,984 inside the map. The path is drawn open at all four, and svgq.py doors calls the last two 'wall through' only because the banks beside the path touch the door's box. The brief also names a door _7bl at the south passage, 908,1208, which is not in its table of doors.",
+   "applies_to": {
+    "box": [
+     870,
+     970,
+     1140,
+     1212
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-1",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     807,
+     1058,
+     815,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-2",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     823,
+     1012,
+     831,
+     1020
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-3",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     846,
+     1005,
+     854,
+     1013
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-4",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     872,
+     1004,
+     880,
+     1012
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-5",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     872,
+     960,
+     880,
+     968
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-6",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     1242,
+     858,
+     1250,
+     866
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-7",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     822,
+     1204,
+     830,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-8",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     865,
+     1204,
+     873,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-9",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     938,
+     1204,
+     946,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-10",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     982,
+     1204,
+     990,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-11",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     988,
+     1204,
+     996,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-12",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     997,
+     1204,
+     1005,
+     1212
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-13",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     999,
+     1056,
+     1007,
+     1064
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-14",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     1000,
+     1120,
+     1008,
+     1128
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-15",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     1007,
+     1076,
+     1015,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-16",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     1057,
+     1076,
+     1065,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-way-17",
+   "meant": true,
+   "text": "This way to the next map lies on a bank top, about 8 yalms over the paths. No floor is drawn there; see banks.",
+   "applies_to": {
+    "box": [
+     1116,
+     1076,
+     1124,
+     1084
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "605eba3e7a21740787ae9b4a3a85e5333c39f501",
+    "features.geojson": "f2b946dee44a6c32fe0b768ee76ee6c35c7c9c1e",
+    "frame.json": "2991f131c53e4fbfcc46963e82979ace38493e60",
+    "trim.json": "47c1be453c89711c77ddb7823f74584e62978338",
+    "walkable.geojson": "c3a8d4d0172f1fe5cd3052e0525ce2950ec95fbd"
+   },
+   "outputs": {
+    "drawing.svg": "14f1202bf537e0ced66ff39ab6b5bfa633cad017"
+   }
+  }
+ ]
+}
