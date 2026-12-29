@@ -1,6 +1,8 @@
-# Report, map 129/13 (Ghoyu's Reverie), r0
+# Report, map 129/13 (Ghoyu's Reverie)
 
-There were no remarks and no findings.
+r1: F001 fixed. The mound's ledge winds in to its raised middle, along the inner step left out in r0. Nothing else changed.
+
+r0: there were no remarks and no findings.
 
 ## Drawn
 - The cave as natural ground with natural walls, from the traced lines of the cave trim. The walls the tracer missed follow the texture map.
@@ -11,7 +13,6 @@ There were no remarks and no findings.
 ## Moved or left out on purpose
 - The north and east rifts end at their necks near the chamber, the south-east one partway into its basin, about where the game map's cracks end. In the data they run on into the rock.
 - The rock spires in the rifts, the deep rock lines, everything of the under-mound trim, and small rocks and bumps.
-- The inner step of the mound, about 1.5 yalms, as it would crowd the spiral.
 
 ## Unsure
 - Whether the editors want the rifts at their full length.

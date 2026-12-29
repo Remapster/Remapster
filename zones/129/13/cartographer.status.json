@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f15f936dc8418e9d3af2229f68ec26c9e0b8699a",
+    "features.geojson": "011bb63c534e61e110fa80db48c553ed2491a6cd",
+    "frame.json": "5cb6a6a286bb0e7929796b037877fd7712f73301",
+    "trim.json": "bf4d5e7adc230a55ac7860de09adeb5d13b245a8",
+    "walkable.geojson": "09b55d8ef51d2a75a309ae37a211d029bf721db0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -83,7 +100,7 @@
   },
   {
    "id": "mound-spiral",
-   "text": "A rock mound, 2 to 4 yalms high, that is a spiral ramp: people walk up from the north-west, so its ledge is one open spiral and both free ends are meant. No bridge, and nothing runs under it (P5 of the brief). The game map does not draw it.",
+   "text": "A rock mound, 2 to 4 yalms high, that is a spiral ramp: people walk up from the north-west, so its ledge is one open spiral that winds in to the raised middle, and both free ends are meant. No bridge, and nothing runs under it (P5 of the brief). The game map does not draw it.",
    "applies_to": {
     "box": [
      955,
@@ -162,6 +179,21 @@
    },
    "outputs": {
     "drawing.svg": "a8a031fe4bcbe614877393fdf607bc2e353130a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f15f936dc8418e9d3af2229f68ec26c9e0b8699a",
+    "features.geojson": "011bb63c534e61e110fa80db48c553ed2491a6cd",
+    "frame.json": "5cb6a6a286bb0e7929796b037877fd7712f73301",
+    "trim.json": "bf4d5e7adc230a55ac7860de09adeb5d13b245a8",
+    "walkable.geojson": "09b55d8ef51d2a75a309ae37a211d029bf721db0"
+   },
+   "outputs": {
+    "drawing.svg": "33c3d4421dae65a4e89c67e66f526510118ad29b"
    }
   }
  ]
