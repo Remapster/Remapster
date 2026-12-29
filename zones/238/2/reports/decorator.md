@@ -17,3 +17,9 @@
 - Rhinostery stands west of the place the game map prints it, clear of the river.
 - The step at the deck shows planks in the texture; its two stair lines are a reading of the height map.
 - The game map's small spit of land at (1370-1405, 1165-1210) is not in the shore line, so water lies there; handed to the cartographer.
+
+# Round r1
+- F002: the leader of Federal Magic Reserve slants in beside the jetty; the name moved 51 px west.
+- F003: the west side of the south-west house is one straight line at x 371.
+- `stairs.deck` took the new width of the deck's step, x 635 to 648 (the cartographer's change for F001).
+- Unsure: beside the bank the south-west house's west line looks slightly thicker, as the bank line bows out 1 px behind it.
