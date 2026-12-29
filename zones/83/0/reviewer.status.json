@@ -1,0 +1,143 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "ea7d0b62b7943e2bc87cfe784bf79b407a3c90c6",
+      "drawing.svg": "3d5715b06c86a9d842024d8b6aa6e499a2f73d0f",
+      "labels.json": "23873626a202d5beab10b6ff26e9eaa4d4f02e23",
+      "map.svg": "b66771dd968af40698ed37f5e36ff0df4e935da5"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-5/b3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "tree-7, tree-13 and tree-21 stand in the only ramp through their ledges"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "G-5/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "tower-ludiwa cuts through the wall behind it"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "K-5/a3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "wall-74 closes the mouth of the tunnel behind the palisade"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-8/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Trees lie over walls, ledges and a shore"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "G-10/a2",
+       "severity": "low",
+       "category": "missing",
+       "title": "Some tree marks of the game map have no tree"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "ce8deddc3114860e1b263c142794d00d7d6ef14c",
+      "drawing.svg": "19ca3f4cb144d07166151fef955703fdfc18d4d1",
+      "labels.json": "23873626a202d5beab10b6ff26e9eaa4d4f02e23",
+      "map.svg": "e606367304a0025033113c905a9799b27bf109bf"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+      "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+      "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+     },
+     "cartographer": {
+      "edges.geojson": "83eb1429c7907705cb9d56cb9799e66b8d33216b",
+      "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+      "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+      "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+      "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+     },
+     "decorator": {
+      "drawing.svg": "19ca3f4cb144d07166151fef955703fdfc18d4d1",
+      "edges.geojson": "83eb1429c7907705cb9d56cb9799e66b8d33216b",
+      "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+      "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+      "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+      "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

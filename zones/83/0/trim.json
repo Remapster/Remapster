@@ -1,0 +1,146 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole inlet: one level of open ground, with the trees and the tunnel roofs taken off",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_en_mori*",
+      "_ron_*",
+      "_gi_*",
+      "_or_w*",
+      "_bk_ha*",
+      "la_kare*",
+      "_la_leef"
+     ],
+     "why": "trees and foliage: their canopies hide most of the ground"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ym_md*"
+     ],
+     "why": "rock domes set on the cliff tops: they lap over the edges of the ground and the tunnels"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock over the tunnels (nr_tnl_*) and over their mouths (nr_16a_tu_ed1), the outer hills (md_*) that lie over tunnels, and the upper parts of towers, gates and camps"
+    },
+    {
+     "op": "cut",
+     "h": 61.05,
+     "box": [
+      306,
+      375.5,
+      326,
+      384.5
+     ],
+     "why": "the roof of the tunnel to Rolanberry Fields [S]: the data calls its floor unreached, so the cut over the floor does not open it"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "nr_8a*",
+      "nr_24a*",
+      "nr_32a*",
+      "nr_16a_tu_co1",
+      "nr_fl*",
+      "la_*",
+      "ri_*",
+      "se_*",
+      "gia_kyo_*"
+     ],
+     "why": "the terrain round the ways, with its cliffs: it hides no floor, and a cut would leave slits along the paths"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      120,
+      110,
+      360,
+      232
+     ],
+     "h": [
+      54,
+      95
+     ],
+     "why": "north: hilltops at 55 and 63 yalms above the cliffs; the ways and tunnels stay under 54"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      120,
+      232,
+      360,
+      304
+     ],
+     "h": [
+      58,
+      95
+     ],
+     "why": "middle: hilltops at 63 and 71 yalms above the cliffs; the ways stay under 58"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      143,
+      304,
+      340,
+      420
+     ],
+     "h": [
+      62.5,
+      95
+     ],
+     "why": "south: hilltops at 64 and 71 yalms above the cliffs; the ways and tunnels stay under 62.5"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      120,
+      304,
+      143,
+      340
+     ],
+     "h": [
+      69.5,
+      95
+     ],
+     "why": "south-west: hilltops above the tunnel to Jugner Forest [S], which itself climbs to 69"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      120,
+      340,
+      143,
+      420
+     ],
+     "h": [
+      62.5,
+      95
+     ],
+     "why": "south: hilltops at 64 and 71 yalms above the cliffs; the ways and tunnels stay under 62.5"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:567",
+      "0:568"
+     ],
+     "why": "the ramp and tunnel behind the closed gate of the eastern fort: floor at 49 to 53, over the cut; nobody reaches it, so its roof may stay to show its course"
+    }
+   ]
+  }
+ ]
+}

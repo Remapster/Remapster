@@ -1,0 +1,284 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "83eb1429c7907705cb9d56cb9799e66b8d33216b",
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+    "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "83eb1429c7907705cb9d56cb9799e66b8d33216b",
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+    "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-east-gate",
+   "meant": true,
+   "text": "The palisade north of the eastern fort is closed: the ramp and tunnel behind it are drawn with pale lines (F-03) because nobody reaches them.",
+   "applies_to": {
+    "box": [
+     1338,
+     636,
+     1400,
+     712
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "southeast-ledge",
+   "text": "The low south-east basin, which the Rolanberry Fields [S] tunnel leads to, has a ledge right across its north-west side. The bank is about 5 to 8 yalms high and steep along its whole length in the height map, and the 3D view shows an unbroken rock step. People can probably drop down there but not walk back up. This is judged from the pictures, not tested in the game, and the surveyor's note speaks of a way up. If it holds, it is a place for a one-way arrow. The ledge stops 1 px short of the wall at (1138,1453) on purpose, and the ink covers it. Joined, it makes compose shade the basin as high ground, because the walkable data has no floor there (it lies at 39 yalms, the main floor's height). So svgq reach calls exit z2b6 reachable only through that gap: with the ledge joined it reports the exit as cut off from the rest of the map.",
+   "applies_to": {
+    "box": [
+     1130,
+     1415,
+     1170,
+     1460
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-ludiwa",
+   "text": "The ledge at (817,700) runs from wall to wall with no ramp; its bank is over 60 degrees. It is a drop from the higher shelf on its west.",
+   "applies_to": {
+    "box": [
+     808,
+     682,
+     828,
+     720
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-southwest-fort",
+   "text": "The ledge round (580,1515) runs from wall to wall with no ramp; its bank is over 60 degrees. It is a drop from the higher ground in the south-east.",
+   "applies_to": {
+    "box": [
+     560,
+     1486,
+     596,
+     1524
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ponds",
+   "text": "Ludiwa Spring, Lake Jaroia and Memjar Spring are open gaps in the floor with no shore line: their water and edge are the decorator's. On the west of Ludiwa Spring and the south of Lake Jaroia the water reaches the wall, as on the game map; the low ground beyond is not reached and is left out.",
+   "applies_to": {
+    "box": [
+     650,
+     585,
+     950,
+     1615
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "double-shore",
+   "text": "Along the inlet two lines run side by side on purpose: the inner one is the edge people cannot walk past, the outer one the coast. The strip between is a steep bank, not floor. The sea starts at the outer line.",
+   "applies_to": {
+    "box": [
+     600,
+     740,
+     1435,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "coast-east",
+   "text": "The coast from (1340,911) to (1430,797) follows the game map loosely: the data has no ground there. The coast is open at (1110,676), (1246,617), (1518,576) and (1408,945), where the data ends; let the sea fade out there.",
+   "applies_to": {
+    "box": [
+     1100,
+     570,
+     1530,
+     960
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lighthouse",
+   "text": "The lighthouse islet, its causeway, the headland north of it and one large islet are drawn as coast only. The game map does not show them and nobody reaches them. The lighthouse stands at about (1572,652).",
+   "applies_to": {
+    "box": [
+     1455,
+     490,
+     1650,
+     826
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "palisades",
+   "text": "The palisades at the four gates are single straight lines, open as wide as the gate.",
+   "applies_to": {
+    "box": [
+     540,
+     526,
+     1230,
+     1380
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "landmarks",
+   "text": "Floor runs on under the tower at Nashron's Fist (892,1280), the same tower at (1368,752), the hut feet at (830,608) and (550,1419), and the broken stone paving at (665,1272). They are left as plain floor.",
+   "applies_to": {
+    "box": [
+     540,
+     600,
+     1380,
+     1430
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bridges",
+   "text": "The four inlet bridges and the lake bridge are drawn 6 to 7 px wide, a little wider than the 5 px they measure, so that floor shows between their edges.",
+   "applies_to": {
+    "box": [
+     714,
+     767,
+     1171,
+     1284
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "83eb1429c7907705cb9d56cb9799e66b8d33216b",
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+    "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+   },
+   "outputs": {
+    "drawing.svg": "3d5715b06c86a9d842024d8b6aa6e499a2f73d0f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "83eb1429c7907705cb9d56cb9799e66b8d33216b",
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+    "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+   },
+   "outputs": {
+    "drawing.svg": "19ca3f4cb144d07166151fef955703fdfc18d4d1"
+   }
+  }
+ ]
+}
