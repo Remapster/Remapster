@@ -1,0 +1,522 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "corner-planks-drawn",
+   "text": "The 22 small wooden bridges at the court corners are drawn (F003): each a laid floor of about 13 by 5 px on floor-L1, with the two sides of the gully under it on walls-hidden. The ledge runs along the bridge's inner side and stands for its edge there. The rock side has no edge line, and the gap of 2 to 4 px left between bridge and rock is not drawn: a line there would run into the wall.",
+   "applies_to": {
+    "box": [
+     784,
+     780,
+     1140,
+     1204
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-strip",
+   "text": "The short piece of terrace at the west wall has no plank on either side, unlike all others, so the ledges run right to the rock there. It is an island on purpose.",
+   "applies_to": {
+    "box": [
+     786,
+     884,
+     802,
+     911
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plank-bridges-drawn",
+   "text": "The three plank bridges are on floor-L1 with solid edges; the game map has none of them. Two join the terrace to the ledge round the central rock, the third ends at a platform over the court. The ledges are open where a bridge lands.",
+   "applies_to": {
+    "box": [
+     928,
+     796,
+     1086,
+     964
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "The ledge is broken on purpose at the two ramps, here and at 902,1164 to 942,1184: they are slopes without steps, the ways from the court ground up to a terrace. The ledge lines beside them run out to a point.",
+   "applies_to": {
+    "box": [
+     852,
+     864,
+     892,
+     884
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "banks",
+   "text": "Round the inner corners of the north court and the central rock lie eight low banks, 1.5 to 2 yalms over the ground. Each has its ledge, open for about 14 px at one end, where the ground rises at about 28 degrees and can be walked.",
+   "applies_to": {
+    "box": [
+     900,
+     840,
+     1082,
+     1018
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hut",
+   "text": "A tall round hut with a closed double door stands here. It has no floor plan in the drawing: like the game map, the wall only bulges out round it, and the floor is plain. Without a landmark the bulge makes no sense. Its front is about at y 854.",
+   "applies_to": {
+    "box": [
+     846,
+     840,
+     884,
+     862
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "central-rock",
+   "text": "The closed line in the middle of the north court is a high rock, no pit: paper inside, as on the game map.",
+   "applies_to": {
+    "box": [
+     1000,
+     872,
+     1048,
+     920
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-cave-pool",
+   "text": "The hollow in the east cave is a pool, not a pit (F001). The wall stands only along the rock, from 1173,919 by 1186,906 to 1205,931. The floor ends at the water along 1173,919 1176,927 1184,929 1192,925 1199,930 1205,931 and has no line there on purpose: that side is the pool's edge, for the decorator to draw thin with the water (S-04). Until the water is drawn, the pool shows as bare paper.",
+   "applies_to": {
+    "box": [
+     1173,
+     906,
+     1206,
+     932
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "All four passages run through rock tunnels to a door. They are open here, although the game map closes the tunnels at the ends to 66/1, 66/6 and 66/8 and leaves out the tunnel to 66/4. Their sides past the edge are dashed (data-covered yes), as on the zone's other maps (F004). The door frames leave about 6.5 px of a tunnel that is 9 px wide between its lines; a jamb would show by 1 px, so none is drawn. The same holds for the doors at 896,992 and 1056,1088.",
+   "applies_to": {
+    "box": [
+     1114,
+     728,
+     1252,
+     744
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-bank",
+   "text": "The short line in the north-east cave is a bank of up to 3 yalms. It ends in the open on purpose: north of it the ground is a slope.",
+   "applies_to": {
+    "box": [
+     1168,
+     732,
+     1182,
+     750
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-1",
+   "text": "A hollow at a court corner, about 4 yalms under the terrace and 4 over the court: people only drop into it and out of it.",
+   "applies_to": {
+    "box": [
+     787,
+     908,
+     822,
+     928
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-2",
+   "text": "A hollow at a court corner, about 4 yalms under the terrace and 4 over the court: people only drop into it and out of it.",
+   "applies_to": {
+    "box": [
+     791,
+     862,
+     820,
+     889
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-3",
+   "text": "A hollow at a court corner, about 4 yalms under the terrace and 4 over the court: people only drop into it and out of it.",
+   "applies_to": {
+    "box": [
+     1099,
+     797,
+     1120,
+     822
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-4",
+   "text": "A hollow at a court corner, about 4 yalms under the terrace and 4 over the court: people only drop into it and out of it.",
+   "applies_to": {
+    "box": [
+     928,
+     970,
+     949,
+     996
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-5",
+   "text": "A hollow at a court corner, about 4 yalms under the terrace and 4 over the court: people only drop into it and out of it.",
+   "applies_to": {
+    "box": [
+     970,
+     1163,
+     994,
+     1184
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-6",
+   "text": "A hollow at a court corner, about 4 yalms under the terrace and 4 over the court: people only drop into it and out of it.",
+   "applies_to": {
+    "box": [
+     1034,
+     1037,
+     1058,
+     1056
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-7",
+   "text": "A hollow at a court corner, about 4 yalms under the terrace and 4 over the court: people only drop into it and out of it.",
+   "applies_to": {
+    "box": [
+     973,
+     1118,
+     992,
+     1142
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-8",
+   "text": "A hollow at a court corner, about 4 yalms under the terrace and 4 over the court: people only drop into it and out of it.",
+   "applies_to": {
+    "box": [
+     864,
+     1162,
+     884,
+     1186
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-9",
+   "text": "A hollow at a court corner, about 4 yalms under the terrace and 4 over the court: people only drop into it and out of it.",
+   "applies_to": {
+    "box": [
+     928,
+     798,
+     948,
+     822
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-10",
+   "text": "A hollow at a court corner, about 4 yalms under the terrace and 4 over the court: people only drop into it and out of it.",
+   "applies_to": {
+    "box": [
+     992,
+     1034,
+     1013,
+     1060
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-11",
+   "text": "A hollow at a court corner, about 4 yalms under the terrace and 4 over the court: people only drop into it and out of it.",
+   "applies_to": {
+    "box": [
+     862,
+     1120,
+     886,
+     1140
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-12",
+   "text": "A hollow at a court corner, about 4 yalms under the terrace and 4 over the court: people only drop into it and out of it.",
+   "applies_to": {
+    "box": [
+     1098,
+     974,
+     1122,
+     992
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   },
+   "outputs": {
+    "drawing.svg": "b6757e64fe1f0f28def1000d0a74920e7a03688f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   },
+   "outputs": {
+    "drawing.svg": "4cff26fa1efc05da958f34b4753772fed3f0c21b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   },
+   "outputs": {
+    "drawing.svg": "ea3b83d2dff72dad8897283f7cefdabe361e22ae"
+   }
+  }
+ ]
+}

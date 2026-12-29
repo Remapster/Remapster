@@ -1,0 +1,218 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (grounds 0.993, under-bridges 0.999; all floor 0.999); marked not floor, in none of these shares: 241.6 m.u.² of reached floor: grounds.ops[1] 56.6 (beams of the wooden frames in the tunnels, counted as floor at 2 and 6 yalms: with them the lintels stay over the way); grounds.ops[2] 185 (tops of the cliffs round the camp and of its two rock hills, 7 to 11 yalms over the terraces: nobody gets up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "25e98ecba3ecd3adbffe52315905b28445bd66bc",
+    "frame.json": "e7d151e22c75a9cee4afc42d29f063b57e5dbb52",
+    "walkable.geojson": "5d99a3ef0d79a4605320d6a4df0bc2869c9f298b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bridges",
+   "text": "Plank bridges, decks at 5 to 6 yalms over camp floor at about -3, joined over the two rock hills: draw them in floor-L1 as bars with solid edges. The game map leaves them out. The trim grounds shows them, the trim under-bridges the floor and the hill edges below them.",
+   "applies_to": {
+    "box": [
+     233,
+     221,
+     266,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-bridges",
+   "text": "14 short plank bridges, about 6 by 3 yalms, cross the notches in the terraces beside the corners of the camp, decks at 5.5 to 6 yalms, the notch 2 to 4 yalms below. The brief does not list them as upper-level pieces. They are the brown planks in the picture of grounds.",
+   "applies_to": {
+    "box": [
+     213,
+     212,
+     283,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-hills",
+   "text": "The two white holes in the camp are the tops of rock hills, at 13 to 19 yalms, about 10 over the terrace round them. They are marked as not floor. Draw each as a closed wall outline; the terrace round it, at 5 to 6 yalms, is floor. The game map leaves the hills out.",
+   "applies_to": {
+    "box": [
+     244,
+     228,
+     268,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cliff-tops",
+   "text": "The tops of the cliffs round the camp, 12.4 yalms and up, are marked as not floor, so the wall stands at the foot of the cliff. Small dark specks just outside the rim are leftovers of the slope: ignore them.",
+   "applies_to": {
+    "box": [
+     208,
+     205,
+     286,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terraces",
+   "text": "The camp has terraces at 5 to 6 yalms over ground at -3, with lower steps at the corners. The wall lines follow their edges only in pieces; the heights show the whole edge.",
+   "applies_to": {
+    "box": [
+     208,
+     210,
+     284,
+     268
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-frames",
+   "text": "Wooden door frames stand across the tunnels. Their lintels are cut away; the small black marks at both sides of the way are their posts. The way goes through: a line across a tunnel there is no wall, nor is the one across the south end at (248, 304), the passage to 66/2.",
+   "applies_to": {
+    "box": [
+     208,
+     192,
+     321,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-tunnel",
+   "text": "The short way west out of the camp leads to 66/1 (stairs and door _1u3). The game map does not draw it. The preview puts a line across its end: leave it open.",
+   "applies_to": {
+    "box": [
+     207,
+     245,
+     214,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-east-end",
+   "text": "This tunnel ends in rock, in the data and on the game map. It is no passage: close it.",
+   "applies_to": {
+    "box": [
+     282,
+     213,
+     292,
+     219
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hut-furniture",
+   "text": "A tank on legs and hanging shelves stand in this cave. The floor runs on under them; the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     274,
+     258,
+     285,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees",
+   "text": "The trims remove the crowns of the big trees in the camp and on its rim. The game map does not draw them. No shape the game map draws is removed.",
+   "applies_to": {
+    "box": [
+     206,
+     200,
+     296,
+     278
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "25e98ecba3ecd3adbffe52315905b28445bd66bc",
+    "frame.json": "e7d151e22c75a9cee4afc42d29f063b57e5dbb52",
+    "walkable.geojson": "5d99a3ef0d79a4605320d6a4df0bc2869c9f298b"
+   },
+   "outputs": {
+    "trim.json": "de27e902ce710cd8a3e6f18c16c195d49a2e3b83"
+   }
+  }
+ ]
+}

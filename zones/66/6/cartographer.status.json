@@ -1,0 +1,379 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "30181dbbf413a6443d3cfe22735b1ecc64bf12ab",
+    "features.geojson": "2b3816fb0489587ea1144c4591023cf76809a65f",
+    "frame.json": "ad5a52e37382e5c083de0f13a7b96b1614cc4d65",
+    "trim.json": "b4eb8c29a99651bcccf30b06cc2c6ed620743a6c",
+    "walkable.geojson": "85912cceee0bc06f84f4fbee1f847c42e25ae405"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "30181dbbf413a6443d3cfe22735b1ecc64bf12ab",
+    "features.geojson": "2b3816fb0489587ea1144c4591023cf76809a65f",
+    "frame.json": "ad5a52e37382e5c083de0f13a7b96b1614cc4d65",
+    "trim.json": "b4eb8c29a99651bcccf30b06cc2c6ed620743a6c",
+    "walkable.geojson": "85912cceee0bc06f84f4fbee1f847c42e25ae405"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "footbridges",
+   "text": "26 wooden footbridges, 13 by 5 px, are small built floors on floor-L1 over the gullies between the corner terraces and the side terraces. They have no edge lines, as two would close up at this width. The short faint lines are the gully's two sides under each bridge, kept faint as far as the cliff, 3 to 5 px behind it. Draw no planks or stairs over them.",
+   "applies_to": {
+    "box": [
+     782,
+     846,
+     1198,
+     1146
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corner-shelves",
+   "text": "The 13 corner shelves lie about 4 yalm over the hall floor and 4 yalm under the terraces. The gully under the bridges is the shelf running on to the cliff. The openings in the terrace edge are only under the bridges.",
+   "applies_to": {
+    "box": [
+     782,
+     846,
+     1198,
+     1146
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corner-shelves",
+   "text": "The 13 corner shelves lie about 4 yalm over the hall floor and 4 yalm under the terraces. The gully under the bridges is the shelf running on to the cliff. The openings in the terrace edge are only under the bridges.",
+   "applies_to": {
+    "box": [
+     782,
+     846,
+     1198,
+     1146
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-ledges",
+   "text": "The game map shows the three halls as plain floor. The lines inside them are the terrace edges, about 8 yalm high, measured on the height map. They are drawn on purpose.",
+   "applies_to": {
+    "box": [
+     782,
+     846,
+     1198,
+     1146
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-north",
+   "text": "The two ledges that end in the open here leave room for the ramp from the hall floor up to the terrace. It is a slope without steps: draw no stairs, and do not close the lines.",
+   "applies_to": {
+    "box": [
+     978,
+     906,
+     1004,
+     930
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-south-west",
+   "text": "The two ledges that end in the open here leave room for the ramp from the hall floor up to the terrace. It is a slope without steps: draw no stairs, and do not close the lines.",
+   "applies_to": {
+    "box": [
+     852,
+     1098,
+     878,
+     1122
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-east",
+   "text": "The two ledges that end in the open here leave room for the ramp from the hall floor up to the terrace. It is a slope without steps: draw no stairs, and do not close the lines.",
+   "applies_to": {
+    "box": [
+     1106,
+     1034,
+     1132,
+     1058
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-low-step",
+   "text": "The curved line in front of the inner corner is a low step of about 2 yalm. It ends in the open at the north, where the ground slopes up to it.",
+   "applies_to": {
+    "box": [
+     1090,
+     975,
+     1142,
+     1014
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chamber-ledge-1",
+   "text": "A ledge of about 2 yalm across part of the tunnel chamber. Its free end is right: people walk round it on the slope beside it.",
+   "applies_to": {
+    "box": [
+     858,
+     998,
+     878,
+     1006
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chamber-ledge-2",
+   "text": "A ledge of about 2 yalm across part of the tunnel chamber. Its free end is right: people walk round it on the slope beside it.",
+   "applies_to": {
+    "box": [
+     932,
+     979,
+     942,
+     997
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chamber-ledge-3",
+   "text": "A ledge of about 2 yalm across part of the tunnel chamber. Its free end is right: people walk round it on the slope beside it.",
+   "applies_to": {
+    "box": [
+     986,
+     1061,
+     1006,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chamber-ledge-4",
+   "text": "A ledge of about 2 yalm across part of the tunnel chamber. Its free end is right: people walk round it on the slope beside it.",
+   "applies_to": {
+    "box": [
+     997,
+     1170,
+     1005,
+     1189
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chamber-ledge-5",
+   "text": "A ledge of about 2 yalm across part of the tunnel chamber. Its free end is right: people walk round it on the slope beside it.",
+   "applies_to": {
+    "box": [
+     914,
+     1178,
+     923,
+     1197
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chamber-ledge-6",
+   "text": "A ledge of about 2 yalm across part of the tunnel chamber. Its free end is right: people walk round it on the slope beside it.",
+   "applies_to": {
+    "box": [
+     1041,
+     1233,
+     1051,
+     1253
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pile",
+   "text": "The west side of this chamber climbs in low rock steps of about 1.2 to 2 yalm. They are left out as clutter, as the game map draws the chamber plain.",
+   "applies_to": {
+    "box": [
+     1232,
+     906,
+     1250,
+     942
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tone",
+   "text": "The main floor height is set to 0 yalm. With mapgen's own value, -0.9, the north hall's corner terraces turn paler with a hard seam where no line stands.",
+   "applies_to": {
+    "box": [
+     908,
+     843,
+     1078,
+     956
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "30181dbbf413a6443d3cfe22735b1ecc64bf12ab",
+    "features.geojson": "2b3816fb0489587ea1144c4591023cf76809a65f",
+    "frame.json": "ad5a52e37382e5c083de0f13a7b96b1614cc4d65",
+    "trim.json": "b4eb8c29a99651bcccf30b06cc2c6ed620743a6c",
+    "walkable.geojson": "85912cceee0bc06f84f4fbee1f847c42e25ae405"
+   },
+   "outputs": {
+    "drawing.svg": "eaf85fb0ee26b99a65212834d7869712901d4662"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "30181dbbf413a6443d3cfe22735b1ecc64bf12ab",
+    "features.geojson": "2b3816fb0489587ea1144c4591023cf76809a65f",
+    "frame.json": "ad5a52e37382e5c083de0f13a7b96b1614cc4d65",
+    "trim.json": "b4eb8c29a99651bcccf30b06cc2c6ed620743a6c",
+    "walkable.geojson": "85912cceee0bc06f84f4fbee1f847c42e25ae405"
+   },
+   "outputs": {
+    "drawing.svg": "0fbc23cc7290454846723a19b4bb967f3591ca84"
+   }
+  }
+ ]
+}

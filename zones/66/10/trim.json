@@ -1,0 +1,141 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "grounds",
+   "why": "the whole map: four sunken halls with their ledge walks, and the tunnels between them",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tree crowns, hills and tunnel ceilings over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      190,
+      195,
+      241,
+      275
+     ],
+     "h": [
+      11.5,
+      40
+     ],
+     "why": "two west halls: brush shelves (13) and hilltops (17 to 27), sheer banks 7 yalms and more over the ledge walk (6), nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241,
+      195,
+      292,
+      238.5
+     ],
+     "h": [
+      5.5,
+      40
+     ],
+     "why": "north-east hall: the same shelves (7) and hilltops over the ledge walk (0)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241,
+      238.5,
+      300,
+      273
+     ],
+     "h": [
+      -0.5,
+      40
+     ],
+     "why": "south-east hall, north part: the same shelves (1) and hilltops over the ledge walk (-6)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      273,
+      300,
+      289
+     ],
+     "h": [
+      -0.5,
+      40
+     ],
+     "why": "south-east hall, south part: the same shelves (1)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      278,
+      287,
+      282,
+      289
+     ],
+     "h": [
+      -10,
+      -5
+     ],
+     "why": "top of the door frame of _1uj: a black bar over the tunnel floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      310,
+      303,
+      314,
+      305
+     ],
+     "h": [
+      -10,
+      -5
+     ],
+     "why": "top of the door frame of _1uk: a black bar over the tunnel floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      254,
+      325,
+      257,
+      331
+     ],
+     "h": [
+      -10,
+      -5
+     ],
+     "why": "top of the door frame of _1ui, the passage to map 66/6"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1870",
+      "0:2727",
+      "0:1297"
+     ],
+     "why": "tops of the prison jar in the east cave (door _juq) and of the storage jar in the west cave: furniture"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1870",
+      "0:1871",
+      "0:2727",
+      "0:1297"
+     ],
+     "why": "the two jars hide the cave floor under them"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.6
+   }
+  }
+ ]
+}

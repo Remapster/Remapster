@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f46ea838f5a6224007536f7c1501328b7841250a",
+    "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+    "walkable.geojson": "5b41dc4c87f7dd18c82626093fb44252ca28c530"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trees-on-trunks",
+   "text": "Six conifer stencils stand on the six trunks of the floorplan, base on the trunk. The trees are real, very large evergreens in the yards; the game map does not draw them. All are 10 % smaller than the stencil, the least L-07 allows, to keep clear of the bridges. Those at 918,895; 1153,897; 1139,963 and 955,1217 still pass over a piece of ledge behind them. If that hides too much, take out these four stencils and leave the trunks.",
+   "applies_to": {
+    "box": [
+     903,
+     846,
+     1168,
+     1222
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hut-not-drawn",
+   "text": "A large Mamool Ja hut on stilts stands against the south cliff of the north yard, with a small open stall below it. Neither is drawn, since the game map shows neither and the floor runs on under them.",
+   "applies_to": {
+    "box": [
+     1014,
+     1037,
+     1105,
+     1096
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-pool-water",
+   "text": "The pool is drawn as a pond. The brief says the game map shows plain ground here, but it has a shore line and a greenish tone there, and the texture and 3D view show dark water. Its edge is the floorplan's shore line and wall, so it has no second edge.",
+   "applies_to": {
+    "box": [
+     1115,
+     648,
+     1145,
+     687
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only its title, the brief lists no exits, and passages to other maps have no name (E-04).",
+   "applies_to": {
+    "box": [
+     712,
+     648,
+     1208,
+     1386
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-one-way-arrows",
+   "text": "The terrace ledges of both yards have no red arrows: people can drop off nearly anywhere along them, and ramps lead back up, so no single spot is a one-way path. The mound has none either, as nobody can get onto it.",
+   "applies_to": {
+    "box": [
+     844,
+     836,
+     1208,
+     1266
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f46ea838f5a6224007536f7c1501328b7841250a",
+    "edges.geojson": "3bdbadbf0a41e2eb1e4763a6c904dcfc0ef2c1c9",
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b",
+    "walkable.geojson": "5b41dc4c87f7dd18c82626093fb44252ca28c530"
+   },
+   "outputs": {
+    "decor.svg": "2e2ed2ee1e6ee95a27295347b6b002c1715cebaf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

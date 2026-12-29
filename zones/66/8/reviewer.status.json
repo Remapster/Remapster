@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "475d9728d9fe3b7c4a1e886661f7ada8de76e93f",
+      "drawing.svg": "a82c4ee825955366e75592dc52dd0df7359c2f14",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "970a99a1da658f39bb0670c71aad7fef936381eb"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "G-7/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "drop-west has no room round its head"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "J-9/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "ledge-37 runs on past its bank and ends blunt"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4b8bf69390d691cb64d5931de9831c7b1664112f",
+      "frame.json": "58aaa2c87002bd157a7e74862bc1c8a057e21ef9",
+      "walkable.geojson": "127091d04dd2a27cabf5836613b6295beff8f740"
+     },
+     "cartographer": {
+      "edges.geojson": "abf298fe21c2522645926f0770a04a4f3b6aa1b6",
+      "features.geojson": "4b8bf69390d691cb64d5931de9831c7b1664112f",
+      "frame.json": "58aaa2c87002bd157a7e74862bc1c8a057e21ef9",
+      "trim.json": "b071214d8b1f2f03e0dabab8cf84042b7b771b87",
+      "walkable.geojson": "127091d04dd2a27cabf5836613b6295beff8f740"
+     },
+     "decorator": {
+      "drawing.svg": "a82c4ee825955366e75592dc52dd0df7359c2f14",
+      "edges.geojson": "abf298fe21c2522645926f0770a04a4f3b6aa1b6",
+      "features.geojson": "4b8bf69390d691cb64d5931de9831c7b1664112f",
+      "frame.json": "58aaa2c87002bd157a7e74862bc1c8a057e21ef9",
+      "trim.json": "b071214d8b1f2f03e0dabab8cf84042b7b771b87",
+      "walkable.geojson": "127091d04dd2a27cabf5836613b6295beff8f740"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "a12cb0b6ca774e794bfd4e5a100ed73cc9bfc031",
+      "drawing.svg": "014f06aaa72674d81f90022ac5657bc60228c216",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "4bd3e66bac1bb7200051b483cdfc913d886dce68"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "H-9/c2",
+       "severity": "low",
+       "category": "readability",
+       "title": "tree-3 stands in the mouth of the tunnel from the middle hall"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4b8bf69390d691cb64d5931de9831c7b1664112f",
+      "frame.json": "58aaa2c87002bd157a7e74862bc1c8a057e21ef9",
+      "walkable.geojson": "127091d04dd2a27cabf5836613b6295beff8f740"
+     },
+     "cartographer": {
+      "edges.geojson": "abf298fe21c2522645926f0770a04a4f3b6aa1b6",
+      "features.geojson": "4b8bf69390d691cb64d5931de9831c7b1664112f",
+      "frame.json": "58aaa2c87002bd157a7e74862bc1c8a057e21ef9",
+      "trim.json": "b071214d8b1f2f03e0dabab8cf84042b7b771b87",
+      "walkable.geojson": "127091d04dd2a27cabf5836613b6295beff8f740"
+     },
+     "decorator": {
+      "drawing.svg": "014f06aaa72674d81f90022ac5657bc60228c216",
+      "edges.geojson": "abf298fe21c2522645926f0770a04a4f3b6aa1b6",
+      "features.geojson": "4b8bf69390d691cb64d5931de9831c7b1664112f",
+      "frame.json": "58aaa2c87002bd157a7e74862bc1c8a057e21ef9",
+      "trim.json": "b071214d8b1f2f03e0dabab8cf84042b7b771b87",
+      "walkable.geojson": "127091d04dd2a27cabf5836613b6295beff8f740"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

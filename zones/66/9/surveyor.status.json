@@ -1,0 +1,202 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (grounds 0.990, under-bridges 1.000; all floor 0.991); marked not floor, in none of these shares: 322.3 m.u.² of reached floor: grounds.ops[0] 250.5 (shelves and hilltops of the cliffs round the north yard, and the top of its mound: 6 yalms and more over the terrace, sheer, nobody can reach them); grounds.ops[1] 62 (the same shelves and hilltops round the south yard, whose terrace is at 11); grounds.ops[2] 5.4 (top and table of the small stall in the north yard: no floor, the ground runs on under it); grounds.ops[3] 4.5 (hangings and beams of the hut on stilts: no floor); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "walkable.geojson": "5b41dc4c87f7dd18c82626093fb44252ca28c530"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wooden-bridges",
+   "text": "Two wooden bridges with small platforms cross the north yard at about 5 yalms; the ground under them is at about -3 and is real floor. The trim grounds shows the bridges, the trim under-bridges the ground under them and nothing else of use: take the rest of the map from grounds.",
+   "applies_to": {
+    "box": [
+     231,
+     232,
+     280,
+     248.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plank-bridges",
+   "text": "Short planks join the terraces in the corners of both yards, over gaps with lower floor 2 to 4 yalms down. That lower floor is hidden only under the planks themselves and is in no trim.",
+   "applies_to": {
+    "box": [
+     213,
+     213,
+     299,
+     314.5
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cliff-shelves",
+   "text": "The shelves and hilltops of the cliffs round both yards are taken out as no floor: about 12 to 17 yalms high round the north yard, up to 27 on its east side, over a terrace at 5; about 17 to 24 round the south yard, over a terrace at 11. The data counts them as reached, but in the 3D view they stand over sheer rock with no way up. The yard's edge is the foot of the cliff.",
+   "applies_to": {
+    "box": [
+     211,
+     209,
+     308,
+     316.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound",
+   "text": "A steep mound stands in the north yard, up to 16 yalms high. The game map does not draw it. It is kept whole; its top is marked as no floor.",
+   "applies_to": {
+    "box": [
+     274,
+     226,
+     286,
+     238
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hut-removed",
+   "text": "A Mamool Ja hut on stilts against the south cliff, with the dark paving before it, is removed, since it hides the terrace it stands on. The ground at about 5 yalms goes on under it. The game map does not draw the hut.",
+   "applies_to": {
+    "box": [
+     253.5,
+     263.3,
+     276.2,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stall-removed",
+   "text": "A small open stall with a table stands here and is removed from grounds; the ground runs on under it. The brief lists its top as piece P44, a bar that crosses the floor: it is no bridge, draw no bar.",
+   "applies_to": {
+    "box": [
+     255.5,
+     259.4,
+     259.5,
+     263.3
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-pool",
+   "text": "The dark basin is a sunken pool, about 2 to 3 yalms under the floor beside it. The brief says the game map shows plain ground, but a line and a darker tone can be seen there on the game map. I take it for water.",
+   "applies_to": {
+    "box": [
+     279,
+     162,
+     286,
+     171
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates-removed",
+   "text": "The black rings where pieces of tunnel meet, and the door frames across the cave ways, are removed. The thin bars left at 208,216, 296,208, 248,272 and 264,288 are remains of the rock there, not walls: the way is open.",
+   "applies_to": {
+    "box": [
+     178,
+     162,
+     299,
+     337
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stray-tunnel-line",
+   "text": "The wall lines of grounds have straight, slanted strokes beside the bends of this cave way that do not follow its wall. Take the edge from the picture.",
+   "applies_to": {
+    "box": [
+     242,
+     274,
+     270,
+     289
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "7de578c492881cd324ab01475c4aa121744395e2",
+    "frame.json": "f5c42b16b403604de231c1bb23e4aeaccac070c1",
+    "walkable.geojson": "5b41dc4c87f7dd18c82626093fb44252ca28c530"
+   },
+   "outputs": {
+    "trim.json": "9a023e42bcfe30154c414ecc9802d626ba5f3c9b"
+   }
+  }
+ ]
+}

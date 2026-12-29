@@ -1,0 +1,144 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "grounds",
+   "why": "the whole training grounds: courts, tunnels and chambers, with the three wooden walkways over the grass",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4,
+     "why": "tree crowns, tunnel roofs and the overhanging tops of the rock walls"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2851",
+      "0:2852",
+      "0:2859"
+     ],
+     "why": "a second, flat version of the ground laid over the south court; the walkable floor and the game map follow the version with the pit (i_rz3_rob)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      185,
+      310,
+      328
+     ],
+     "h": [
+      17,
+      60
+     ],
+     "why": "tops of the rock walls, of the rock block on the middle mound and the wooded hill in the east, well above the highest ledge people walk (about 12); nobody gets there"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      252.4,
+      214.4,
+      263.4,
+      216.8
+     ],
+     "h": [
+      2,
+      8.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      245.0,
+      220.4,
+      250.2,
+      229.9
+     ],
+     "h": [
+      2,
+      8.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      264.5,
+      229.9,
+      274.0,
+      235.0
+     ],
+     "h": [
+      2,
+      8.5
+     ]
+    }
+   ]
+  },
+  {
+   "name": "below-bridges",
+   "why": "the grass under the three wooden walkways and the gaps under the short footbridges in the corners of the courts",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 4,
+     "why": "tree crowns, tunnel roofs and the overhanging tops of the rock walls"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2851",
+      "0:2852",
+      "0:2859"
+     ],
+     "why": "a second, flat version of the ground laid over the south court; the walkable floor and the game map follow the version with the pit (i_rz3_rob)"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ts_hasi00_base",
+      "hasi1_base",
+      "hasi1_hasira",
+      "hasi1_tesuri",
+      "_hasi1_kazari1",
+      "_hasi1_kazari2",
+      "_hasi3_kazari",
+      "_ts_hasi00_ha",
+      "hasi2_coi1a",
+      "hasi2_coi1b"
+     ],
+     "why": "the wooden walkways, their posts, rails and ornaments, and the footbridges: the grounds trim shows them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      185,
+      310,
+      328
+     ],
+     "h": [
+      17,
+      60
+     ],
+     "why": "tops of the rock walls, of the rock block on the middle mound and the wooded hill in the east, well above the highest ledge people walk (about 12); nobody gets there"
+    }
+   ]
+  }
+ ]
+}

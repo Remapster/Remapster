@@ -1,0 +1,220 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5197dd2494ff48b1c0a6588734323f5f8cf76883",
+    "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+    "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+    "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75",
+    "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5197dd2494ff48b1c0a6588734323f5f8cf76883",
+    "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+    "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+    "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75",
+    "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5197dd2494ff48b1c0a6588734323f5f8cf76883",
+    "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+    "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+    "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75",
+    "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-edges",
+   "text": "The three pools are holes in the floor and have no line yet: water and pond edge are the decorator's (S-04). The low bank round each pool, at about -13, ends at the hole.",
+   "applies_to": {
+    "box": [
+     930,
+     740,
+     1182,
+     1054
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-at-cliff-foot",
+   "text": "Meant: in the pool chambers the wall stands at the foot of the cliff people walk along. Behind it lies a shelf 3 to 5 yalms wide and about 8 yalms higher that nobody reaches; it is left out. So the wall is up to 7 px inside the outline of the game map there, for example at (995, 713), (905, 797) and (1207, 925).",
+   "applies_to": {
+    "box": [
+     896,
+     704,
+     1216,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledges-round-pools",
+   "text": "The game map does not draw the ledges round the pools. The way along the wall lies 2 to 4 yalms above the bank. The gaps in the ledges are the ramps down to it: (1002, 734) and (926, 790) at the north pool, (1186, 918) and (1130, 861) at the east pool, (1002, 1058) and (926, 1002) at the south pool. Keep them clear.",
+   "applies_to": {
+    "box": [
+     896,
+     704,
+     1216,
+     1088
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "footbridges",
+   "text": "The pale pieces of laid floor on floor-L1 are the log footbridges, in their true place. Each fills the way from the ledge to the wall, and these two lines are its solid edges (F001). The two short faint lines across each are the sides of the gully that runs on under it (F003), no steps. The logs themselves are only 5 to 6 px wide: the low nook behind each, 3 to 8 px wide and a dead end, is left out, as its lines ran into one dark blot.",
+   "applies_to": {
+    "box": [
+     912,
+     720,
+     1200,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gaps-without-bridge",
+   "text": "Meant: at the south pool two gullies have no footbridge in the data, at (1000, 943) and (1040, 1062). There the ledges run to the wall on both sides, and people go round by the ramps.",
+   "applies_to": {
+    "box": [
+     990,
+     936,
+     1050,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-steps",
+   "text": "Two short ledges with a free end in the tunnels are steps of about 1.3 yalms beside a slope that people walk: (858, 790) and (1111, 1243). lint calls their ends loose. The bank against the east wall of the small cave at (1128, 1178) rises gently for the most part and has no line.",
+   "applies_to": {
+    "box": [
+     846,
+     780,
+     1136,
+     1256
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5197dd2494ff48b1c0a6588734323f5f8cf76883",
+    "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+    "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+    "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75",
+    "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+   },
+   "outputs": {
+    "drawing.svg": "f987356c73246fb165397ac3030f688d34e446a2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5197dd2494ff48b1c0a6588734323f5f8cf76883",
+    "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+    "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+    "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75",
+    "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+   },
+   "outputs": {
+    "drawing.svg": "02327f3f509f9a6603270f5336ac349466555f4a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5197dd2494ff48b1c0a6588734323f5f8cf76883",
+    "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+    "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+    "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75",
+    "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+   },
+   "outputs": {
+    "drawing.svg": "643292509324592622354a00c51600817aef7538"
+   }
+  }
+ ]
+}

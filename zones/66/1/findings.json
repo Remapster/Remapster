@@ -1,0 +1,395 @@
+{
+ "format": "remapster-findings/2",
+ "map": "66/1",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:54Z",
+   "reviewed": {
+    "decor.svg": "ad15fc805d211cc3ca78b919df802aa32eb12462",
+    "drawing.svg": "1ab943b24b38db02cc0d7f18b1be4412f9cacc17",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f3324001fe3ac127b7795faeb072e30da7decb22"
+   },
+   "coverage": {
+    "F-7": "north half of the west arena: outline as on the game map, ledge and both corner hollows follow the height map, way east open",
+    "G-7": "cave ring and the way to 66/3 are open; ledge-16 and ledge-17 stand on real steps of 1.1 to 1.4 yalms and end where the ground becomes a slope",
+    "F-8": "west arena: the ledge breaks at the slope at 745,997 where the height map has it; both corner hollows closed as meant; the trunk at 759,1024 has no outline (new finding)",
+    "G-8": "cave ring closed and clean, tunnel into the middle arena open, the ledge breaks at the slope at 933,1066",
+    "I-7": "north-east tunnel: both walls run clean, the widening at 1188,930 is there",
+    "J-7": "the way to 66/4 is open and fades out; the rock step at the back of the cave (1255,857, 1.2 yalms) is against the wall and rightly has no line",
+    "I-8": "cave and low tunnel open; the ledge walk ends at the tunnel mouth on both sides, as in the height map; hollow at 1192,1002 as meant",
+    "J-8": "way north open, the ledge breaks at the slope at 1238,1061 as in the height map, hollow at 1238,1002 as meant",
+    "H-8": "dead ends at 972,992 and 1076,992 are closed as on the game map; arena corner, hollow and the low tunnel south are right",
+    "G-9": "the platform and its ramp read as upper floor, open to the ledge; hollows as meant; ledge-8 and ledge-tbf173 stand on a real drop of about 2 yalms at the mound's edge",
+    "H-9": "south ledge and the low tunnel's mouth at 1056,1112 are right; ledge-tb2632 follows the mound's edge and ends where the drop falls to about 1 yalm",
+    "I-9": "the upper way between the arenas is open at 1152,1120; hollows closed as meant; the ledge walk ends beside the low tunnel, as in the height map",
+    "J-9": "south-east corner of the east arena: outline, ledge and hollow follow the height map, the ledge walk runs through"
+   },
+   "summary": "The outline agrees with the game map and the data, all five doorways and the ways to 66/3 and 66/4 are open, and every spot can be reached. The ledges, the 14 corner hollows, the mounds and the wooden platform follow the height maps. One low finding: the thick tree trunks on the arena floors have no outline."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:24Z",
+   "reviewed": {
+    "decor.svg": "91ebda7fca7b57f9b92846c29de5a396baba8c32",
+    "drawing.svg": "eb317813b79d2c641394f8c102779c0e0b4ac775",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ef1a25b1f05e8d91c796840ed0822e0604b1e826"
+   },
+   "coverage": {
+    "F-7": "four footbridges stand at the corners, open at both ends, the walk round is unbroken; conifer clear of the ledges, but the ring wall-102 shows through its crown",
+    "G-7": "the way to 66/3 is open and now has dashed, fading sides; the cave ring is unchanged and clean",
+    "F-8": "four footbridges at the corners as in the texture; conifer clear of the ledges, but the ring wall-101 shows through its crown",
+    "G-8": "two footbridges at the north-west corner are right; cave ring and tunnel as before; conifer tree-3 clear of the ledge",
+    "I-7": "unchanged: both tunnel walls run clean",
+    "J-7": "the way to 66/4 is open and now has dashed, fading sides",
+    "I-8": "two footbridges at the arena's north-west corner; cave and low tunnel open; tree-6 clear of the ledge, the ring wall-107 shows through it",
+    "J-8": "two footbridges at the north-east corner, way north open, the slope at 1238,1061 free; the ring wall-106 shows through tree-7",
+    "H-8": "two footbridges at the arena's north-east corner; dead ends and the low tunnel as before",
+    "G-9": "four footbridges in place as in the texture, platform and ramp unchanged; tree-3 stands clear of ledge-8, the ring wall-103 shows through it",
+    "H-9": "south ledge, tunnel mouth and mound as before; tree-4 clear of ledge-tb2632, the ring wall-104 shows through it",
+    "I-9": "six footbridges in place as in the texture, the upper way between the arenas open; tree-5 clear of the ledges, the ring wall-105 shows through it",
+    "J-9": "two footbridges at the south-east corner, the ledge walk runs through; outline as before"
+   },
+   "summary": "The 28 footbridges, the dashed ways to 66/3 and 66/4 and the seven trees are drawn and in the right places; every way is open. One low finding is left: the rings round the tree trunks show through the crowns of the trees that now stand there."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-8/b2",
+   "box": [
+    754,
+    1019,
+    765,
+    1029
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The thick tree trunk at 759,1024 has no outline",
+   "text": "A big tree stands on the floor of the west arena and people walk round it. In the height map (trim ground) its trunk is a ring about 9 px across, about 24 square yalms, well over the 9 square yalms up to which W-08 leaves a post out. Right would be a small closed natural outline (rm-s-wall) round the trunk, which W-01 describes for tree trunks up to 16 px; no hole or pit mark, as the ground does not drop away there. Six thinner trunks are about 6 px across, about 11 square yalms, only just over that limit: 771,961; 902,1091; 1013,1153; 1090,1143; 1223,1018; 1201,1061. Draw them the same way if they stay readable. The walkable floor in the data runs on under the trunks and the game map draws none, so a reasoned refusal is fine. Also in: F-7, G-9, H-9, I-9, J-8, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All seven trunks have a small closed natural outline, without a hole or pit mark, and the floor is taken out inside. The six thinner ones stay readable in the preview, so they are drawn the same way.",
+     "changed": [
+      "wall-101",
+      "wall-102",
+      "wall-103",
+      "wall-104",
+      "wall-105",
+      "wall-106",
+      "wall-107",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All seven trunks have their outline, as asked. The trees drawn since then make the rings superfluous; that is a new finding of this review, and the rings are not to come back."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All 28 footbridges are drawn: laid planks on floor-L1, at the size and place of the texture map, with the gully's two sides under each on walls-hidden. The edge towards the arena is a straight solid line. The edge towards the wall has none, as only 2 to 4 px are left there. I cannot see the drawing of 66/4 from here, so I followed the finding's words.",
+     "changed": [
+      "floor-5",
+      "floor-6",
+      "floor-7",
+      "floor-8",
+      "floor-9",
+      "floor-10",
+      "floor-11",
+      "floor-12",
+      "floor-13",
+      "floor-14",
+      "floor-15",
+      "floor-16",
+      "floor-17",
+      "floor-18",
+      "floor-19",
+      "floor-20",
+      "floor-21",
+      "floor-22",
+      "floor-23",
+      "floor-24",
+      "floor-25",
+      "floor-26",
+      "floor-27",
+      "floor-28",
+      "floor-29",
+      "floor-30",
+      "floor-31",
+      "floor-32",
+      "wall-3",
+      "wall-4",
+      "wall-5",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-9",
+      "wall-10",
+      "wall-11",
+      "wall-12",
+      "wall-13",
+      "wall-14",
+      "wall-15",
+      "wall-16",
+      "wall-17",
+      "wall-18",
+      "wall-19",
+      "wall-20",
+      "wall-21",
+      "wall-22",
+      "wall-23",
+      "wall-24",
+      "wall-25",
+      "wall-26",
+      "wall-27",
+      "wall-28",
+      "wall-29",
+      "wall-30",
+      "wall-31",
+      "wall-32",
+      "wall-33",
+      "wall-34",
+      "wall-35",
+      "wall-36",
+      "wall-37",
+      "wall-38",
+      "wall-39",
+      "wall-40",
+      "wall-41",
+      "wall-42",
+      "wall-43",
+      "wall-44",
+      "wall-45",
+      "wall-46",
+      "wall-47",
+      "wall-48",
+      "wall-49",
+      "wall-50",
+      "wall-51",
+      "wall-52",
+      "wall-53",
+      "wall-54",
+      "wall-55",
+      "wall-56",
+      "wall-57",
+      "wall-58"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 28 footbridges are there, at the place and size of the texture map: laid planks, a solid edge towards the arena and the gully's two sides short and faint under each. The ledge walk stays open over them. Leaving out the edge towards the wall is right, as only 2 to 4 px lie between."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-7/b3",
+   "box": [
+    717,
+    909,
+    1267,
+    1201
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The small wooden bridges at the corners of the halls are missing",
+   "text": "From each raised corner of a hall a short wooden bridge, about 13 px long and 5 px wide, leads over a gully to the ledge along the wall. 66/4, 66/7 and 66/9 draw them; here the ledge runs on as plain ground, as if there were no gully. Seen in the texture map, 28 of them, at about (755, 923), (784, 921), (729, 943), (805, 947), (729, 1040), (805, 1037), (755, 1061), (784, 1063), (879, 1049), (973, 1051), (859, 1075), (999, 1071), (857, 1104), (883, 1125), (1105, 1113), (1125, 1139), (921, 1168), (1127, 1168), (947, 1189), (1101, 1189), (1199, 985), (1229, 987), (1179, 1010), (1255, 1007), (1179, 1101), (1255, 1104), (1199, 1127), (1229, 1125). Draw each as on 66/4: a small rm-f-floor_built floor across the ledge, and the gully's two sides under it on walls-hidden, which compose makes short and faint (F-07, Z-01).",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F013",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-covered=\"yes\" is set on both ways; the preview shows their sides dashed.",
+     "changed": [
+      "floor-3",
+      "floor-4"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both ways, to 66/3 and 66/4, now have dashed sides that fade out, and are still open."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7/d2",
+   "box": [
+    918,
+    858,
+    1318,
+    898
+   ],
+   "ids": [
+    "floor-3",
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ways past the passages have solid sides, other maps have them dashed",
+   "text": "Solid here: both ways out, to 66/3 and 66/4. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" on these floors.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F024",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Checked in 3D: all six are tall trees, and so is the thicker trunk at 759,1024, which the finding does not list. All seven have a conifer, at 90 % of its size. To keep clear of the ledges, each crown lies over its trunk and the foot stands 14 to 31 px south of it. I cannot see 66/9 from here, so its size and placing there may differ. The cartographer's trunk rings (F001) show faintly through the crowns; the handoff suggests taking them out.",
+     "changed": [
+      "tree-1",
+      "tree-2",
+      "tree-3",
+      "tree-4",
+      "tree-5",
+      "tree-6",
+      "tree-7"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A conifer stands at each of the six trunks and at the seventh, 759,1024. All keep clear of the ledges and of the slopes people walk up. I could not compare them with 66/9 from here."
+    }
+   ],
+   "role": "decorator",
+   "cell": "F-8/c1",
+   "box": [
+    752,
+    940,
+    1242,
+    1174
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The big trees of the halls are drawn on 66/9 only",
+   "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (772, 960), (902, 1091), (1013, 1154), (1089, 1143), (1201, 1061), (1222, 1018). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "F-8/b2",
+   "box": [
+    755,
+    1020,
+    763,
+    1028
+   ],
+   "ids": [
+    "wall-101",
+    "wall-102",
+    "wall-103",
+    "wall-104",
+    "wall-105",
+    "wall-106",
+    "wall-107",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The trunk rings show through the crowns of the trees",
+   "text": "Each of the seven trunks now has a conifer (tree-1 to tree-7, F004), and its crown lies over the trunk's outline. The ring shows through as a small dark circle in the crown, off its middle, and looks like a mistake. The tree alone explains the spot (L-03), so the outline F001 asked for is no longer needed. Take out these seven rings, wall-101 to wall-107, and close the seven small holes they left in floor-1. The trees stay as they are. This replaces what F001 asked for. Also in: F-7, G-9, H-9, I-9, I-8, J-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

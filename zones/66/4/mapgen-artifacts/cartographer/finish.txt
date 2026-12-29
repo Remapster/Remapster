@@ -1,0 +1,119 @@
+finish: NOT OK, 2 of 4 checks to look at
+  lint: NOT OK, 12 stubs
+  reach: OK: all 0 exits reachable, floor at all 7 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+  doors: OK: all 6 doors open
+  drops: NOT OK, 34 beside walked floor with no drawn line, the tallest 5.2 yalm (6 more with a line just off, 0 elsewhere)
+
+== lint ==
+stub: ledge-31.2: a wall 2.0 px long (under 3.2)  at 947.9,862
+stub: ledge-43.2: a wall 2.0 px long (under 3.2)  at 1100.1,862
+stub: ledge-32.2: a wall 2.0 px long (under 3.2)  at 927,887.8
+stub: ledge-44.2: a wall 2.0 px long (under 3.2)  at 1121,888.1
+stub: ledge-33.2: a wall 2.0 px long (under 3.2)  at 885.9,927
+stub: ledge-34.2: a wall 2.0 px long (under 3.2)  at 862,948.8
+stub: ledge-36.2: a wall 3.0 px long (under 3.2)  at 883.9,994.5
+stub: ledge-42.2: a wall 3.0 px long (under 3.2)  at 1100.2,994.5
+stub: ledge-37.2: a wall 2.0 px long (under 3.2)  at 925,1036
+stub: ledge-39.2: a wall 3.0 px long (under 3.2)  at 1058.5,1037
+stub: ledge-38.2: a wall 2.0 px long (under 3.2)  at 950.9,1057
+stub: ledge-40.2: a wall 2.1 px long (under 3.2)  at 1033.2,1057
+out/drawing.svg: 12 stubs
+
+== reach ==
+reach: OK: all 0 exits reachable, floor at all 7 ways to other maps, no island, no wall cuts a data floor piece, no way closed by the ink of a wall
+out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
+  way to 66/1: drawn  at 832,996 G-8/a2
+  way to 66/1: drawn  at 833,992 G-8/a2
+  way to 66/2: drawn  at 992,1218 H-10/b1
+  way to 66/2: drawn  at 1282,1248 J-10/c2
+  way to 66/3: drawn  at 864,834 G-7/b1
+  way to 66/5: drawn  at 1248,962 J-8/b1
+  way to 66/6: drawn  at 1120,770 I-6/b3
+  ink: judged by the width each line gets (preview/map.svg is older than the drawing; ./mg compose <map> --preview makes one)
+  not a split: ledge-31.2, the edge of an upper floor drawn over lower floor
+  not a split: ledge-32.2, the edge of an upper floor drawn over lower floor
+  not a split: ledge-33.2, the edge of an upper floor drawn over lower floor
+  not a split: ledge-34.2, the edge of an upper floor drawn over lower floor
+  not a split: ledge-37.2, the edge of an upper floor drawn over lower floor
+  not a split: ledge-38.2, the edge of an upper floor drawn over lower floor
+  not a split: ledge-40.2, the edge of an upper floor drawn over lower floor
+  not a split: ledge-43.2, the edge of an upper floor drawn over lower floor
+  not a split: ledge-44.2, the edge of an upper floor drawn over lower floor
+  not a split: wall-49, the edge of an upper floor drawn over lower floor
+  not a split: wall-50, the edge of an upper floor drawn over lower floor
+  not a split: wall-51, the edge of an upper floor drawn over lower floor
+  not a split: wall-52, the edge of an upper floor drawn over lower floor
+  not a split: wall-53, the edge of an upper floor drawn over lower floor
+  not a split: wall-54, the edge of an upper floor drawn over lower floor
+  not a split: wall-55, the edge of an upper floor drawn over lower floor
+  not a split: wall-56, the edge of an upper floor drawn over lower floor
+  not a split: wall-57, the edge of an upper floor drawn over lower floor
+  not a split: wall-58, the edge of an upper floor drawn over lower floor
+  not a split: wall-59, the edge of an upper floor drawn over lower floor
+  not a split: wall-60, the edge of an upper floor drawn over lower floor
+  not a split: wall-61, the edge of an upper floor drawn over lower floor
+  not a split: wall-62, the edge of an upper floor drawn over lower floor
+  not a split: wall-63, the edge of an upper floor drawn over lower floor
+  not a split: wall-tabdbb, the edge of an upper floor drawn over lower floor
+  not a split: wall-65, the edge of an upper floor drawn over lower floor
+  not a split: wall-66, the edge of an upper floor drawn over lower floor
+  not a split: wall-67, the edge of an upper floor drawn over lower floor
+  not a split: wall-68, the edge of an upper floor drawn over lower floor
+  0 exits, 0 not reachable; 0 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 29 lines of another level split nothing
+
+== doors ==
+doors: OK: all 6 doors open
+door _jug at 992,832 H-6/b4: open, opening 16.1 of 12.9 px; wall-9 (walls, across), wall-10 (walls, across)
+door _juf at 1152,928 I-7/c4: open, opening 16.1 of 12.9 px; wall-5 (walls, across), wall-17 (walls, across)
+door _jue at 992,1088 H-9/b1: open, opening 16.1 of 12.9 px; wall-1 (walls, across), wall-15 (walls, across), wall-16 (walls, across)
+door _jud at 1184,1088 I-8/c4: open, opening 16.1 of 12.9 px; wall-17 (walls, across), wall-4 (walls, across)
+door _1u4 at 992,1216 H-9/b4: open, opening 16.0 of 12.8 px; wall-1 (walls, across), wall-16 (walls, across)
+door _1u6 at 1280,1248 J-10/b1: open, opening 16.0 of 12.8 px; wall-4 (walls, across), wall-3 (walls, across)
+out/drawing.svg: 6 doors: 6 open
+
+== drops ==
+layers under-bridges, grounds, box 0 0 2048 2048: 40 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 40, 6 of them with a line just off, the tallest other 5.2 yalm
+beside walked floor, tallest first:
+    5.2 yalm down (5.5 to 0.2), 2.5 long  (1115, 1063) -> (1118, 1064)  under-bridges
+    3.1 yalm down (2.3 to -0.8), 4.2 long  (1107, 1060) -> (1113, 1057)  under-bridges
+    2.4 yalm down (4.7 to 2.0), 2.1 long  (1007, 972) -> (1009, 973)  under-bridges
+    2.1 yalm down (-0.5 to -2.6), 1.6 long  (894, 964) -> (896, 964)  under-bridges
+    1.7 yalm down (-0.7 to -2.4), 1.6 long  (963, 897) -> (962, 895)  under-bridges
+    1.7 yalm down (-1.0 to -2.8), 1.6 long  (955, 895) -> (955, 897)  under-bridges
+    1.7 yalm down (-0.9 to -2.6), 1.2 long  (958, 900) -> (959, 900)  under-bridges
+    1.5 yalm down (-1.1 to -2.6), 1.9 long  (958, 892) -> (961, 893)  under-bridges
+    1.4 yalm down (4.8 to 3.4), 2.1 long  (1109, 1057) -> (1111, 1059)  under-bridges
+    1.4 yalm down (-1.2 to -2.6), 1.6 long  (899, 959) -> (899, 961)  under-bridges
+    1.4 yalm down (-1.5 to -2.9), 1.3 long  (981, 1040) -> (981, 1041)  under-bridges
+    1.3 yalm down (-1.3 to -2.6), 1.3 long  (1084, 895) -> (1084, 896)  under-bridges
+    1.2 yalm down (-1.2 to -2.4), 10.6 long  (937, 942) -> (920, 943)  under-bridges  traced here, not drawn: wall-t4802c
+    1.2 yalm down (-3.4 to -4.7), 5.1 long  (1175, 1178) -> (1177, 1185)  under-bridges
+    1.2 yalm down (-0.3 to -1.5), 4.7 long  (1188, 932) -> (1193, 937)  under-bridges  traced here, not drawn: wall-t2da0e
+    1.2 yalm down (-1.2 to -2.6), 4.7 long  (909, 935) -> (916, 938)  under-bridges  traced here, not drawn: wall-t4802c
+    1.2 yalm down (-1.2 to -2.6), 4.7 long  (1068, 982) -> (1075, 985)  under-bridges  traced here, not drawn: wall-t7917d
+    1.2 yalm down (-1.2 to -2.6), 4.7 long  (938, 1004) -> (935, 1011)  under-bridges  traced here, not drawn: wall-t8ad45
+    1.2 yalm down (-0.3 to -1.5), 4.7 long  (1124, 1060) -> (1129, 1065)  under-bridges  traced here, not drawn: wall-td1d2e
+    1.2 yalm down (-0.3 to -1.5), 4.7 long  (937, 1175) -> (932, 1180)  under-bridges  traced here, not drawn: wall-t3ad84
+    1.2 yalm down (-0.3 to -1.5), 4.7 long  (1239, 1239) -> (1244, 1244)  under-bridges  traced here, not drawn: wall-t4044c
+    1.2 yalm down (8.8 to 7.6), 3.6 long  (855, 856) -> (859, 860)  under-bridges  traced here, not drawn: wall-tf4ad4
+    1.2 yalm down (8.8 to 7.6), 3.6 long  (1047, 1112) -> (1051, 1116)  under-bridges  traced here, not drawn: wall-td324b
+    1.0 yalm down (-1.0 to -2.2), 3.4 long  (1051, 975) -> (1047, 978)  under-bridges  traced here, not drawn: wall-t7917d
+    1.0 yalm down (-1.0 to -2.2), 3.4 long  (942, 983) -> (945, 987)  under-bridges  traced here, not drawn: wall-t8ad45
+    1.0 yalm down (-1.5 to -2.6), 2.8 long  (947, 919) -> (947, 923)  under-bridges
+    1.0 yalm down (-1.5 to -2.6), 2.8 long  (919, 973) -> (923, 973)  under-bridges
+    1.0 yalm down (-1.5 to -2.6), 2.8 long  (1037, 997) -> (1037, 1001)  under-bridges
+    1.0 yalm down (-1.4 to -2.6), 2.5 long  (947, 924) -> (947, 927)  under-bridges
+    1.0 yalm down (-1.4 to -2.6), 2.5 long  (924, 973) -> (927, 973)  under-bridges
+    1.0 yalm down (-1.4 to -2.6), 2.5 long  (1037, 993) -> (1037, 996)  under-bridges
+    1.0 yalm down (-1.2 to -2.2), 1.9 long  (918, 940) -> (919, 942)  under-bridges  traced here, not drawn: wall-t4802c
+    1.0 yalm down (-1.2 to -2.2), 1.9 long  (1065, 978) -> (1066, 980)  under-bridges  traced here, not drawn: wall-t7917d
+    1.0 yalm down (-1.2 to -2.2), 1.9 long  (942, 1001) -> (940, 1002)  under-bridges  traced here, not drawn: wall-t8ad45
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+    6.8 yalm down (7.0 to 0.2), 1.6 long  (1104, 1063) -> (1106, 1065)  grounds  a drawn line 2.4 yalm off
+    2.3 yalm down (4.7 to 2.0), 2.4 long  (1037, 946) -> (1036, 943)  under-bridges  a drawn line 2.5 yalm off
+    1.4 yalm down (0.1 to -1.5), 1.6 long  (1047, 903) -> (1049, 904)  under-bridges  a drawn line 2 yalm off
+    1.1 yalm down (-1.0 to -2.4), 1.9 long  (904, 931) -> (906, 932)  under-bridges  traced here, not drawn: wall-t4802c  a drawn line 2 yalm off
+    1.1 yalm down (-1.0 to -2.4), 1.9 long  (1078, 988) -> (1080, 989)  under-bridges  a drawn line 2.1 yalm off
+    1.1 yalm down (-1.0 to -2.4), 1.9 long  (932, 1014) -> (931, 1016)  under-bridges  traced here, not drawn: wall-t8ad45  a drawn line 2.2 yalm off
+  left out: 147 yalm of drops that an earlier trim shows too
+  118.5 yalm in all

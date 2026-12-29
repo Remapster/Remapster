@@ -1,0 +1,250 @@
+{
+ "format": "remapster-findings/2",
+ "map": "66/6",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:01Z",
+   "reviewed": {
+    "decor.svg": "9e415527afcfab0affc35b2cb859461019e47d40",
+    "drawing.svg": "eaf85fb0ee26b99a65212834d7869712901d4662",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6d45fef0eb0897108f22059c32ee65177bc796f2"
+   },
+   "coverage": {
+    "H-5": "clean: the bend and the open passage to the east follow the floor of the data; the way past it fades under dashes",
+    "G-6": "clean: only the way past the west passage, dashed and fading",
+    "H-6": "clean: the junction, the west passage and the dead-end tunnel match texture and game map, nothing closes the way",
+    "F-8": "the passage tunnel, the terrace and its corner shelf (shelf-sw-nw) are right; the walls join",
+    "G-7": "the terrace strip runs round the west side of the north hall and joins the tunnel; the shelf lines (shelf-nh-nw, shelf-nh-sw) are meant and match the height map",
+    "G-8": "junction, chamber and hall mouth are open; ledge-21 and ledge-22 end free where the drop turns into a slope; shelf-sw-ne is meant; the small drop listed at (926, 980) is where the kettle stood",
+    "H-7": "ramp-north is open between ledge-1 and ledge-4, whose free ends fit the slope; terrace edges follow the height map, and the shelves on the east side (shelf-nh-ne, shelf-nh-se) are meant",
+    "I-7": "tunnel from the north hall opens onto the east terrace; the shelves (shelf-eh-nw, shelf-eh-ne) are meant",
+    "H-8": "tunnels and chamber are open; ledge-23 ends free where the drop flattens out; shelf-eh-w and shelf-eh-sw are meant",
+    "I-8": "ramp-east is open between ledge-13 and ledge-19; ledge-20 follows the 2 yalm step and ends where the ground slopes; the 2.4 yalm drop listed at (1087, 1013) is a single thin object, not a ledge; shelf-eh-se is meant",
+    "J-7": "the chamber and its passage are right; the rock steps on its west side break up into short pieces of 0.7 to 1.5 yalm, so leaving them out as clutter is fine",
+    "J-8": "the junction and the dead end to the south are right, as on the game map",
+    "F-9": "terrace, wall and shelf (shelf-sw-sw) match the data",
+    "G-9": "ramp-south-west is open between ledge-7 and ledge-10; ledge-25 stands on its drop of about 3 yalm and leaves the way round it; shelf-sw-se is meant; the drop listed at (908, 1090) is a single thin object",
+    "G-10": "only the way past the south passage, dashed and fading",
+    "H-9": "tunnel, dead end and chamber match the data and the game map; ledge-24 leaves the way open round it",
+    "H-10": "lower chamber and dead end are right; ledge-26 stands on its 3 yalm drop and leaves the way open",
+    "I-10": "only the way past the east passage, dashed and fading"
+   },
+   "summary": "The map reads at once: three halls with their terraces, the tunnels between them and six open passages, all as the data has them and with the composition of the game map. Every tunnel and ramp is open and the walls join. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:23Z",
+   "reviewed": {
+    "decor.svg": "a75708d2e67f25b7fdc7acb6d5187719652231e5",
+    "drawing.svg": "0fbc23cc7290454846723a19b4bb967f3591ca84",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f5be2e8606ea606b629408df645748313d6d823b"
+   },
+   "coverage": {
+    "G-6": "unchanged: only the way past the west passage, fading",
+    "H-6": "unchanged and clean, the north tunnel stays open into the hall",
+    "G-7": "the four bridges lie on their planks",
+    "H-7": "four bridges, and tree-2 stands clear of the ramp and the tunnel mouth",
+    "G-8": "two bridges at the north-east corner of the south-west hall sit on their planks; tunnels unchanged",
+    "H-8": "four bridges at the west side of the east hall; tunnels and chamber unchanged",
+    "I-7": "bridges and tree-4 clear of the lines; tunnel and terrace unchanged",
+    "J-7": "unchanged: chamber and passage are right",
+    "I-8": "tree-3, tree-4 and tree-5 stand on the hall floor clear of ledge-20 and the ramp; the two bridges at the south-east corner are right",
+    "J-8": "unchanged and clean",
+    "F-8": "two bridges at the north-west corner of the south-west hall are right; the passage tunnel is unchanged",
+    "F-9": "two bridges at the south-west corner sit on their planks",
+    "G-9": "two bridges at the south-east corner, tree-1 clear of the ramp and ledge-38; the lower chamber is unchanged",
+    "H-9": "unchanged: tunnel, dead end and chamber are right",
+    "G-10": "unchanged: only the way past the south passage",
+    "H-10": "unchanged: ledge-26 leaves the way open"
+   },
+   "summary": "The 26 footbridges and five conifers are in, and the halls now show how their corners join. All ways, ramps and passages are open and the walls join. Both open findings are fixed; no new ones."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All 26 bridges are drawn at the plank's place and size measured in the texture map: a small rm-f-floor_built floor each on floor-L1, with the gully's two sides under it on walls-hidden. The terrace edge no longer runs along the bridge: it opens there, so the gully shows as going on under it to the cliff. I have only 66/6 in my folder and could not lay it beside 66/4; I followed your description of it.",
+     "changed": [
+      "floor-8",
+      "ledge-53",
+      "ledge-54",
+      "floor-9",
+      "ledge-t772d2.1",
+      "ledge-56",
+      "floor-10",
+      "ledge-57",
+      "ledge-58",
+      "floor-11",
+      "ledge-tbf7c3.1",
+      "ledge-60",
+      "floor-12",
+      "ledge-t90d88.4",
+      "ledge-t90d88.5",
+      "floor-13",
+      "ledge-63",
+      "ledge-64",
+      "floor-14",
+      "ledge-t82064.2",
+      "ledge-t82064.1",
+      "floor-15",
+      "ledge-t82064.4",
+      "ledge-68",
+      "floor-16",
+      "ledge-t93a33.3",
+      "ledge-70",
+      "floor-17",
+      "ledge-t93a33.1",
+      "ledge-72",
+      "floor-18",
+      "ledge-td553d.5",
+      "ledge-74",
+      "floor-19",
+      "ledge-td553d.3",
+      "ledge-76",
+      "floor-20",
+      "ledge-77",
+      "ledge-78",
+      "floor-21",
+      "ledge-79",
+      "ledge-80",
+      "floor-22",
+      "ledge-81",
+      "ledge-82",
+      "floor-23",
+      "ledge-td553d.2",
+      "ledge-84",
+      "floor-24",
+      "ledge-85",
+      "ledge-86",
+      "floor-25",
+      "ledge-87",
+      "ledge-88",
+      "floor-26",
+      "ledge-89",
+      "ledge-90",
+      "floor-27",
+      "ledge-t4b095.2",
+      "ledge-92",
+      "floor-28",
+      "ledge-93",
+      "ledge-94",
+      "floor-29",
+      "ledge-t4b095.3",
+      "ledge-96",
+      "floor-30",
+      "ledge-t7b1f3.2",
+      "ledge-98",
+      "floor-31",
+      "ledge-99",
+      "ledge-100",
+      "floor-32",
+      "ledge-t6aef1.2",
+      "ledge-t6aef1.1",
+      "floor-33",
+      "ledge-103",
+      "ledge-104"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 26 bridges are there, 8 in the north hall, 8 in the south-west hall and 10 in the east hall, each a light built floor of about 13 by 5 px across the ledge; those I held against the texture map lie on their planks. The gully's sides show under them short and faint. The new free ends of the terrace edges stop at the bridges and go on as those faint lines."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7/d1",
+   "box": [
+    781,
+    845,
+    1201,
+    1139
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The small wooden bridges at the corners of the halls are missing",
+   "text": "From each raised corner of a hall a short wooden bridge, about 13 px long and 5 px wide, leads over a gully to the ledge along the wall. 66/4, 66/7 and 66/9 draw them; here the ledge runs on as plain ground, as if there were no gully. Seen in the texture map, 26 of them, at about (947, 859), (1041, 857), (921, 879), (1061, 882), (923, 909), (1063, 912), (943, 935), (1037, 933), (1139, 923), (1168, 921), (1113, 943), (1189, 946), (1074, 987), (1049, 1007), (1051, 1037), (1189, 1037), (1071, 1063), (1168, 1063), (819, 1051), (909, 1051), (793, 1071), (935, 1071), (795, 1101), (933, 1101), (815, 1127), (912, 1127). Draw each as on 66/4: a small rm-f-floor_built floor across the ledge, and the gully's two sides under it on walls-hidden, which compose makes short and faint (F-07, Z-01).",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F028",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "I checked each trunk in 3D. All four are big conifers, and there is a fifth of the same kind at (1091, 1014). Each now has a conifer at 90 % of its size (L-07). At their true foot four of them would cover a wall, ledge or the north tunnel's mouth, so those stand a little off: tree-1 23 px, tree-2 14 px, tree-3 30 px, tree-4 14 px. tree-5 stands at its trunk. All keep about 3 px or more from every line. I have only this map in my folder and could not lay it beside 66/9.",
+     "changed": [
+      "tree-1",
+      "tree-2",
+      "tree-3",
+      "tree-4",
+      "tree-5"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The 3D view shows a big conifer trunk at all four places and at a fifth, (1091, 1014). Each has its conifer on the right hall's floor, clear of the lines, ramps and mouths. Four stand 14 to 30 px off their trunk, which is needed to keep them clear."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-9/c1",
+   "box": [
+    885,
+    875,
+    1190,
+    1110
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The big trees of the halls are drawn on 66/9 only",
+   "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (905, 1090), (1004, 895), (1152, 1038), (1170, 972). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
+   "status": "fixed"
+  }
+ ]
+}
