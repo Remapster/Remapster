@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -192,7 +192,40 @@
    "new_remarks": [
     "decorator:g9-drop-arrow"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-29",
+     "reviewed": {
+      "decor.svg": "65dfc4fb4335d8f6ea3f976184eac6836bf3e2f3",
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "labels.json": "4432f43bdd7b14f3340511d2c0dcaa1252f12051",
+      "map.svg": "04757bda25a4044121256821ab89ff4357abf543"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "O-1/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast wall-2 fades away with the water"
+      },
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "H-8/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The way of z27a turns west, away from its arrow"
+      }
+     ],
+     "remarks": {
+      "decorator:g9-drop-arrow": "deea6347c938"
+     }
+    }
+   ],
    "redo": [
     "decorator",
     "compose"
@@ -200,7 +233,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-29",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:g9-drop-arrow"
+    ],
+    "remarks": {
+     "decorator:g9-drop-arrow": "deea6347c938"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+     },
+     "cartographer": {
+      "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+      "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "13fd9bfaee0d0eedf2c3d4cfd23a42a23fc4fd17",
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+      "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -238,6 +304,16 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "loop 3 started: feedback changed since the last loop; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
