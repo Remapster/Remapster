@@ -1,0 +1,148 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the hub, the five stables and the race halls under their ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings and roofs over the halls and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      194.8,
+      246,
+      231.5,
+      269.8
+     ],
+     "h": [
+      8.5,
+      14
+     ],
+     "why": "cornices, beams and column caps along the walls, 5 yalm over the hall's floor (4 to 5): nobody can reach them; north-west stable"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      194.8,
+      274.4,
+      231.5,
+      297.5
+     ],
+     "h": [
+      8.5,
+      14
+     ],
+     "why": "cornices, beams and column caps along the walls, 5 yalm over the hall's floor (4 to 5): nobody can reach them; south-west stable"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282.8,
+      246,
+      317.6,
+      269.8
+     ],
+     "h": [
+      8.5,
+      14
+     ],
+     "why": "cornices, beams and column caps along the walls, 5 yalm over the hall's floor (4 to 5): nobody can reach them; north-east stable"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282.8,
+      274.4,
+      317.6,
+      297.5
+     ],
+     "h": [
+      8.5,
+      14
+     ],
+     "why": "cornices, beams and column caps along the walls, 5 yalm over the hall's floor (4 to 5): nobody can reach them; south-east stable"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      242.5,
+      211,
+      266,
+      246
+     ],
+     "h": [
+      8.5,
+      14
+     ],
+     "why": "cornices, beams and column caps along the walls, 5 yalm over the hall's floor (4 to 5): nobody can reach them; north stable"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      243,
+      259,
+      269.2,
+      286.2
+     ],
+     "h": [
+      2.5,
+      12
+     ],
+     "why": "stove top, door lintels and cornices of the hub, whose floor is at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      243,
+      298,
+      269.2,
+      313
+     ],
+     "h": [
+      2.5,
+      12
+     ],
+     "why": "door lintels, cornices and column caps of the desk hall, whose floor is at 0"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      198,
+      307,
+      232,
+      326
+     ],
+     "h": [
+      -2.45,
+      6
+     ],
+     "why": "stall, column caps, lintels and shelves of the west race hall, whose floor is at -4"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282.8,
+      307,
+      316.5,
+      326
+     ],
+     "h": [
+      -2.45,
+      6
+     ],
+     "why": "stall, column caps, lintels and shelves of the east race hall, whose floor is at -4"
+    }
+   ]
+  }
+ ]
+}
