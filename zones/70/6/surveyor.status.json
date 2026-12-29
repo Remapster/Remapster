@@ -1,0 +1,149 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (rooms 1.000; all floor 0.995); marked not floor, in none of these shares: 85.6 m.u.² of reached floor: rooms.ops[1] 85.6 (tops of ceiling cornices, door frames, window arches and the sign frame hanging over the counter, 2.6 to 6.9 yalms up: no floor, no stairs lead there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "0b077d0cde0353e071671aae9af3a0012540248e",
+    "walkable.geojson": "a8c47ba92e3a884a7161ac6684a58498d42439ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "doorways-closed-in-preview",
+   "text": "The wall lines run across both open doorways of the bent passage. Open them: hall to passage at about x 1107, y 1020 to 1028 px, and passage to the north-east room at about y 995, x 1133 to 1139 px. The floor goes through both at one height; the 3D view shows no door in either.",
+   "applies_to": {
+    "box": [
+     276,
+     248,
+     286,
+     258
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-south-door",
+   "text": "The brief lists no exit, but the game map has an arrow south with the name Aht Urhgan Whitegate, below the south bay of the hall. The double door in the south wall of that bay, about x 1048 to 1064, y 1065 px, stands where the arrow points. The wall lines are closed there.",
+   "applies_to": {
+    "box": [
+     260,
+     262,
+     268,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "counter",
+   "text": "The dark bent band in the hall is a counter about 1 yalm high. Seen from above it runs from the north wall (x 1035 px) to the east wall (x 1107 px). The game map draws it as a line, with the strip behind it as a closed shape. The floor behind it is laid floor at the hall's height. The wall lines do not have the counter.",
+   "applies_to": {
+    "box": [
+     258,
+     251,
+     277,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-west-dais",
+   "text": "The octagon in the north-west bay is a low stepped dais, 0.2 to 0.4 yalm high, not a fountain or a pit. People can step on it, and it is floor. The short gaps in the wall lines beside it, at about y 985 to 991 px, are no openings: the bay's wall is unbroken there.",
+   "applies_to": {
+    "box": [
+     249,
+     243,
+     256,
+     250
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "level-1-is-no-floor",
+   "text": "Every level 1 piece in the brief (P2, P9, P11 and the smaller ones) is the top of a ceiling cornice or of the sign frame hanging over the counter. None is a bridge, also not P2, which the brief says crosses the floor. The map has one level: draw no floor-L1 and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     247,
+     231,
+     292,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-doors",
+   "text": "The three dark blocks outside the east wall of the north-east room belong to three shuttered windows with a sill, no ways out. The door in the hall's north wall behind the counter, about x 1095, y 1004 px, is shut and the data has no floor beyond it. The niche beside it, about x 1056 px, is a trophy cabinet.",
+   "applies_to": {
+    "box": [
+     262,
+     234,
+     292,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "0b077d0cde0353e071671aae9af3a0012540248e",
+    "walkable.geojson": "a8c47ba92e3a884a7161ac6684a58498d42439ce"
+   },
+   "outputs": {
+    "trim.json": "1429cc647a929a86b1bfa2d66424dfe9aa3a93f1"
+   }
+  }
+ ]
+}

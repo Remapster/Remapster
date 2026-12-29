@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "rooms",
+   "why": "the hall with its two side rooms, the bent passage and the stable room: one floor under one roof",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 2.5,
+     "why": "ceilings, roof beams, lamps and the upper part of the walls over the only floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      247,
+      231,
+      292,
+      268
+     ],
+     "h": [
+      2.6,
+      7.2
+     ],
+     "why": "tops of ceiling cornices, door frames, window arches and the sign frame hanging over the counter, 2.6 to 6.9 yalms up: no floor, no stairs lead there"
+    }
+   ]
+  }
+ ]
+}
