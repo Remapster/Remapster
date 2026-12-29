@@ -1,0 +1,70 @@
+{
+ "format": "remapster-findings/2",
+ "map": "69/10",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:43Z",
+   "reviewed": {
+    "decor.svg": "dcd96427104179ace39b3e24ed7a612d8787eb2b",
+    "drawing.svg": "267b73ffa1615f0f4dc0ac147c712d0439a4ea78",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "2ea8ae3f28c6597449bd3cc312dbf5e1bee0e5c7"
+   },
+   "coverage": {
+    "F-7": "cavern outline matches the data and the game map; ice-pillar sits right; frozen-waterfall lacks its north-east half",
+    "G-7": "tunnel and the small cave at the crossing are clean, walls join, ways open",
+    "F-8": "cavern's south part and the way south are clean; the stalagmite with no floor at (808, 972) is small and rightly left out",
+    "G-8": "bend with stairs-w matches the ribs in the texture; the head of drop-south lies on the low floor",
+    "H-7": "ledge-1 stands on the 3.5 yalm cliff of the height map, drop-north points down it; stairs-n matches the ribs",
+    "I-7": "only the outer wall of the bend, clean and joined",
+    "H-8": "dead end is closed in the data and on the game map; ledge-2 stands on its cliff, ways clean",
+    "I-8": "junction south is open, stairs-mid and stairs-ne match the ribs of the two bends",
+    "E-8": "passage to 69/9 is open and fades out; the 'wall through' of door _1xr is only the tunnel's side walls",
+    "F-9": "west side of the open passage at (832, 1088), fades out as it should",
+    "J-8": "wide chamber and stairs-e match the data; its outline is as simple as on the game map",
+    "I-9": "junction open, climb from 12 to 25 yalm gets lighter by steps; stairs-sw, stairs-s and stairs-se match the ribs",
+    "J-9": "passage to 69/7 is open and fades out; highest floor is the lightest; 'wall through' of door _1xw is only the side walls",
+    "K-8": "only the tip of the dead end, closed in the data and on the game map; clean",
+    "G-9": "east side of the passage at (832, 1088) and the faint end of the one at (984, 1120), both open and fading",
+    "H-9": "both junctions open, walls join; 'wall through' of doors _1xt and _1xu is only the tunnels' side walls",
+    "H-10": "passage to 69/6 is open and fades out"
+   },
+   "summary": "The tunnels, junctions, dead ends and five passages match the data and can be followed at a glance; both one-way drops and the nine stepped bends are really there. One fault: the frozen waterfall in F-7 is drawn without its north-east half, so open floor shows where ice stands against the wall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "F-7/d3",
+   "box": [
+    784,
+    882,
+    814,
+    910
+   ],
+   "ids": [
+    "frozen-waterfall"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "frozen-waterfall is drawn without its north-east half",
+   "text": "The outline runs in a straight cut from (793, 886) by (798, 892) and (802, 897) to (809, 901). In the texture and the height map the foot of the ice goes on north and east of that cut: its north strand reaches about (797, 883) and touches the cave wall near (805, 889), and its east strand reaches about (813, 899). So the map shows a sharp wedge, and a strip of open floor between the ice and the wall where the ice stands. Right would be one simple closed outline round the whole foot, about x 785 to 813 and y 883 to 909, that meets the cave wall wall-teafcc on its north-east side, with the paper colour inside as now. The wall stays as it is.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
