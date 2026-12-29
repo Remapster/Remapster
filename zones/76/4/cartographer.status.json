@@ -1,0 +1,241 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b52fd145b4f0e53fbfbbe54660eaff820dc5e25c",
+    "features.geojson": "30fa0814305f66baeddca721596684019dafa925",
+    "frame.json": "4da1129b6183cdba259f1fc6ae514be251230c63",
+    "trim.json": "da31a2c02334874b4d2c027fd3a1d61c2bdde7d0",
+    "walkable.geojson": "d29dddbd172500dccd72685ab97432f83a79e62e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The map has no exit and no passage in the data, so no wall is open to the outside. All halls hang together through their doorways: the whole floor is one island on purpose.",
+   "applies_to": {
+    "box": [
+     800,
+     832,
+     1248,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "joined-doorways",
+   "text": "Between a corridor and the next hall the data has a passage about 5 px long. Two walls that close would run together, so each corridor is drawn up to the hall's wall, with one wall line and one opening 8 px wide. Between two corridors (y 1024, y 1152, x 864, x 1184) the one line stands in the middle of the passage. The doors _24t and _24u are such openings: the wall line stands at x 995 and 1053, 3 px from the door, so svgq doors says 'no line'; both are open.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "The game map draws most ways between corridor and hall as wide as the corridor. They have their true width here, 8 px (dungeon.html R-06).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: the free-standing pillars (about 4.8 px, under 9 square yalms), the pillars along the walls, and the shallow niches of closed gates in the outer hall walls. The drops svgq finish lists are pillar bases. The game map draws none of these.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-north-west",
+   "text": "Stairs with real treads, 0 to 4 yalms, climbing south; the brief calls it a ramp. The floor is left plain. A sloping strip runs along each side. The box is about the flight.",
+   "applies_to": {
+    "box": [
+     954,
+     919,
+     966,
+     938
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-north-east",
+   "text": "Stairs with real treads, 0 to 4 yalms, climbing south; the brief calls it a ramp. The floor is left plain. A sloping strip runs along each side. The box is about the flight.",
+   "applies_to": {
+    "box": [
+     1082,
+     919,
+     1094,
+     938
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-centre",
+   "text": "Stairs of the same kind, 0 to 4 yalms, climbing north. The box is about the flight.",
+   "applies_to": {
+    "box": [
+     1018,
+     1110,
+     1030,
+     1129
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-south-west",
+   "text": "Stairs of the same kind, 0 to 4 yalms, climbing west. The box is about the flight.",
+   "applies_to": {
+    "box": [
+     886,
+     1242,
+     905,
+     1254
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-south-east",
+   "text": "Stairs of the same kind, 0 to 4 yalms, climbing east. The box is about the flight.",
+   "applies_to": {
+    "box": [
+     1143,
+     1242,
+     1162,
+     1254
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platform-west",
+   "text": "A low platform with a blue round surface in the middle of the hall, 0.5 yalm over the floor. It is walkable floor without a ledge, and the game map draws nothing there.",
+   "applies_to": {
+    "box": [
+     822,
+     918,
+     842,
+     938
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platform-east",
+   "text": "A low platform with a blue round surface in the middle of the hall, 0.5 yalm over the floor. It is walkable floor without a ledge, and the game map draws nothing there.",
+   "applies_to": {
+    "box": [
+     1206,
+     918,
+     1226,
+     938
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platform-centre",
+   "text": "A low platform with a blue round surface in the middle of the hall, about 1 yalm, with a sloping way up at its south side over the floor. It is walkable floor without a ledge, and the game map draws nothing there.",
+   "applies_to": {
+    "box": [
+     1014,
+     1046,
+     1034,
+     1066
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b52fd145b4f0e53fbfbbe54660eaff820dc5e25c",
+    "features.geojson": "30fa0814305f66baeddca721596684019dafa925",
+    "frame.json": "4da1129b6183cdba259f1fc6ae514be251230c63",
+    "trim.json": "da31a2c02334874b4d2c027fd3a1d61c2bdde7d0",
+    "walkable.geojson": "d29dddbd172500dccd72685ab97432f83a79e62e"
+   },
+   "outputs": {
+    "drawing.svg": "cc5a38fab1e6d7e88d8dc43de0ec3cbf12ddef23"
+   }
+  }
+ ]
+}
