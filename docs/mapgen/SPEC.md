@@ -2118,7 +2118,7 @@ Added 2026-12-29, approved by Akaden after an investigation with tries in the ga
 
 **What people reach** starts at the zone lines, doors and lifts of the zone and the seeds of `settings.json`; off the fields also on each ground of 100 yalm² or more on the map's floor.
 
-**Unseen**: a wall that the walker touches and that has nothing drawn within 0.4 yalms and 45 degrees along at least half of it, asked of each face of the collision (nearly all are under 5 yalms wide). It gets a line only where it is what closes the way: with all unseen walls taken away, the walker gets 2.5 yalms on. **Drop**: a fall of 2 yalms or more.
+**Unseen**: a wall that the walker touches and that has nothing drawn within 0.4 yalms and 45 degrees along at least half of it, asked of each face of the collision (nearly all are under 5 yalms wide). It gets a line only where it is what closes the way: with all unseen walls taken away, the walker gets 2.5 yalms on. **Drop**: an edge where the walker comes down 1 yalm or more in one step and 1.5 or more at the middle one of its places, with no step back up. It is the height at the edge alone: with the slope over it, people may fall twice as far.
 
 **What is left out**, so that the lists can be read:
 - a drop from whose foot people walk back to its top within 100 yalms, all along it, and one under 2 yalms wide beside a longer one or with any way back;
@@ -2129,12 +2129,12 @@ Pieces of one wall up to 3 yalms apart, and of one drop up to 5, are one line, u
 
 | map | unseen walls without this | with it | drops without this | with it |
 |---|---|---|---|---|
-| 97/0 | 587 | 136 | 1575 | 48 |
-| 119/0 | 756 | 151 | 1582 | 46 |
-| 51/0 | 225 | 86 | 46 | 8 |
-| 79/2 | 66 | 19 | 22 | 4 |
-| 83/0 | 165 | 74 | 202 | 7 |
-| 118/0 | 256 | 180 | 126 | 11 |
+| 97/0 | 683 | 171 | 1908 | 115 |
+| 119/0 | 854 | 185 | 1926 | 118 |
+| 51/0 | 257 | 82 | 73 | 10 |
+| 79/2 | 70 | 22 | 28 | 5 |
+| 83/0 | 174 | 93 | 213 | 23 |
+| 118/0 | 256 | 129 | 166 | 14 |
 
 **The file.** GeoJSON lines in map units, in `zones/`. The points run so that people who come from the right are stopped, on the map as one looks at it; the right of a drop is its low side. Properties: `kind`; `stops`, `both ways` or `from the right`; `from` (a wall) or `down_to` (a drop), that side of the map, absent where the line bends too much; `beyond` (a wall), `ground` people reach or `unreached`; `fall` and `way_back` (a drop), whether the walker finds any way up again, however long; `h`, the lowest and highest height, and `length`, in yalms.
 

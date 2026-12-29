@@ -27,7 +27,7 @@ from .walkable import unique_id
 
 NEAR = 0.4              # something drawn this near a wall, and along it, is the wall people see
 REACH = 3.0             # how far behind an unseen wall the ground is looked for, and how far a walker tries to go on
-STEP_DOWN, FALL = 1.0, 2.0      # yalms: of each place along a drop, and of the drop
+STEP_DOWN, FALL = 1.0, 1.5      # yalms: of each place along a drop, and of the drop
 ROUND = 100             # yalms: people who can walk round a thing within this are not kept from anywhere by it
 SHORT_WALL, POST = 6.0, 12.0    # yalms across: a wider unseen wall is worth a line, also where it stands in the open or is a post
 PIECE = 1.5             # the length in which a wall is looked at

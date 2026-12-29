@@ -209,7 +209,7 @@ def advice(stage, bundle, client=None):
             from . import stops
             return stops.build(bundle, client or Client())
         return ways.build(bundle, client or Client())
-    except Exception as e:
+    except (Exception, SystemExit) as e:          # zonecut ends the program where the game has no records of a zone
         bundle.log(f'{stage}-failed', t0, error=f'{type(e).__name__}:{e}'.replace(' ', '_')[:200])
         if bundle.exists('geometry', name):       # of an older floor
             os.remove(bundle.path('geometry', name))
