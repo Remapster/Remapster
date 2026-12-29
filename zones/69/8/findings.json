@@ -62,6 +62,30 @@
     "J-9": "unchanged; passage to 69/5 open and fading"
    },
    "summary": "The four rock faces across the ways now have their ledge lines, and three of them a red one-way arrow; the map no longer shows open floor where people can only drop. The rest is as before and follows the data and the game map. Nothing is left that sends the map back."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:58Z",
+   "reviewed": {
+    "decor.svg": "b82fc9e23e51c70043cda80dc6c354bba160727d",
+    "drawing.svg": "57565bae8cf585715747addb05cd903b11b83117",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bb1d4d5f5c7e9d3e97cf7f0052bb3b73217481dc"
+   },
+   "coverage": {
+    "H-7": "unchanged; upper hall, hole and the middle hall's arrow right",
+    "I-7": "unchanged; tunnel and stairs-ne right",
+    "H-8": "unchanged; ledge-t9f32e and its arrow clear of rim and walls",
+    "J-7": "walls run on without a seam into the passage; ledge-2 and its arrow unchanged and right",
+    "K-7": "way to 69/9 now has solid sides that fade out, open at the end",
+    "H-9": "unchanged; _1xo is open, its walls run along the way, so the doors warning is none",
+    "I-9": "unchanged; south hall, hole and stairs-e right",
+    "I-8": "one-way-east-hall crosses ledge-t6baec down to the south, its tail clear of the rock pillar; the head lies on the low strip, its point on the rim line, which is the best the strip allows",
+    "J-8": "the arrow's tail starts on the high floor of the hall; ledge, hole and east wall right",
+    "J-9": "way to 69/5 now has solid sides that fade out, open at the end, no seam"
+   },
+   "summary": "Both points of the zone review are done: the drop in the east hall has its red one-way arrow, and the ways to 69/5 and 69/9 have solid sides that fade out. All four ledges now show which way they work. The rest is unchanged and follows the data and the game map."
   }
  ],
  "findings": [
@@ -188,6 +212,13 @@
      "changed": [
       "one-way-east-hall"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-east-hall, the small arrow, crosses ledge-t6baec from the hall down to the south. Its head lies on the low strip and only its point meets the upper rim; the strip is 19 px deep at most, so there is no clearer place, and it reads well."
     }
    ],
    "role": "decorator",
@@ -205,7 +236,7 @@
    "category": "missing",
    "title": "The drop at the south end of the east hall has no red arrow",
    "text": "At ledge-t6baec the hall (-0.3 to -1.2 yalms) drops to the strip south of it (-4 to -5.2) over its whole width. It is the same step of about 4 yalms that has a red arrow at every other place, on this map at ledge-1, ledge-2 and ledge-t9f32e and on maps 3, 4, 6, 7 and 10. Without it a player coming from map 5 by the passage at (1280, 1120) does not see that this step only goes down. Right: an arrow from the hall to the south, across the ledge at about x 1214, in the small size; its head on the strip or as near to it as the room above allows.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -234,6 +265,13 @@
       "floor-6",
       "floor-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-6 and floor-7 have data-covered=\"no\"; on the finished map the sides of both ways are solid, go on from the walls without a seam and fade out."
     }
    ],
    "role": "cartographer",
@@ -252,7 +290,7 @@
    "category": "design",
    "title": "The two passages of map 8 have dashed sides, all others solid ones",
    "text": "The ways past the passages to map 9 (1360, 928) and map 5 (1298, 1120) end in dashed walls. All the other passages of the zone end in solid walls that fade out, also the other side of these two on maps 9 and 5. It is the same cave tunnel everywhere, so dashes say here that something lies over the way that lies over none of the others. Right: data-covered=\"no\" on floor-6 and floor-7, as maps 1, 2 and 4 have it.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
