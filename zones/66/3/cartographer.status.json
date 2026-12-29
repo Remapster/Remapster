@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -154,8 +171,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "east-cave-pit",
-   "text": "The hollow in the east cave is marked as a pit: about 2 yalms deep, its dark floor shows and nobody walks on it. The data calls it water, but the 3D view shows no surface, and the game map draws a closed shape in the colour of the land. If it is to be water, take off data-pit.",
+   "id": "east-cave-pool",
+   "text": "The hollow in the east cave is a pool, not a pit (F001). The wall stands only along the rock, from 1173,919 by 1186,906 to 1205,931. The floor ends at the water along 1173,919 1176,927 1184,929 1192,925 1199,930 1205,931 and has no line there on purpose: that side is the pool's edge, for the decorator to draw thin with the water (S-04). Until the water is drawn, the pool shows as bare paper.",
    "applies_to": {
     "box": [
      1173,
@@ -452,6 +469,21 @@
    },
    "outputs": {
     "drawing.svg": "b6757e64fe1f0f28def1000d0a74920e7a03688f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   },
+   "outputs": {
+    "drawing.svg": "4cff26fa1efc05da958f34b4753772fed3f0c21b"
    }
   }
  ]

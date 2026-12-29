@@ -1,6 +1,8 @@
-# Report of the cartographer, map 66/3, round r0
+# Report of the cartographer, map 66/3, round r1
 
-First drawing. There was no feedback and no finding.
+Round r1: F001 is fixed. The hollow in the east cave is a pool, so wall-20 has lost its pit mark and now runs only along the rock. The side towards the floor is left without a line for the decorator, who draws the water and its thin edge. Nothing else changed.
+
+The rest of this report is from the first drawing, r0, which had no feedback and no finding.
 
 ## What is drawn
 
@@ -21,6 +23,5 @@ First drawing. There was no feedback and no finding.
 
 ## Unsure
 
-- The hollow in the east cave is marked as a pit. The data calls it water, but the 3D view shows a floor and no surface.
 - From the ground of the north court the only ramp leads to the north-west terrace, and I found no walkable way from there to a passage. A steep shelf at 840 to 856, 928 looks like a way up in the heights, but the slope across it is about 70 degrees, so it is drawn as part of the ledge. Somebody who knows the place in the game should check it.
 - The banks: they are 1.5 to 2 yalms high and get a ledge by W-05. If the map looks too busy, they are the first lines to take out.
