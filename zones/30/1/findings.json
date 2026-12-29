@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "30/1",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -353,6 +353,106 @@
      "text": "exits.json is still empty and the two zone markers are still off the floor; the editors have to decide"
     }
    ]
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-10",
+   "box": [
+    486,
+    1005,
+    1659,
+    1456
+   ],
+   "ids": [
+    "floor-8",
+    "floor-9",
+    "floor-10",
+    "floor-11",
+    "floor-12",
+    "floor-13",
+    "floor-14",
+    "floor-15",
+    "floor-16",
+    "floor-17",
+    "floor-18",
+    "floor-19",
+    "floor-20",
+    "floor-21",
+    "floor-22",
+    "wall-33",
+    "wall-34",
+    "wall-35",
+    "wall-36",
+    "wall-37",
+    "wall-38",
+    "wall-39",
+    "wall-40",
+    "wall-41",
+    "wall-42",
+    "wall-43",
+    "wall-46",
+    "wall-47",
+    "wall-48",
+    "wall-49",
+    "wall-50"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The 15 islands of 30/2 are drawn as floor people walk on",
+   "text": "walkable.geojson of 30/1 has no floor on any of these islands (0 % of each floor shape); the floor people walk on there is on 30/2. Here they have full wall lines and floor, just like the central land, so a player takes them for part of this map. Floor belongs to one map (Z-02), and where the data has no floor none is drawn. The island at C-8 (islet-west) is already right: an outline at half opacity and no floor. Draw these islands the same way: take out the floor shapes named here and put data-unreached=\"1\" on the walls named here. The outlines stay, as the game map shows them. Also in: E-8, D-9, E-9, F-9, H-10, K-10, L-9, L-10, G-11, I-11, J-10, J-11, K-11, L-11. 30/2 has the same fault the other way round, in its own finding.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    1324,
+    1097,
+    1365,
+    1142
+   ],
+   "ids": [
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The rock in the pit is missing",
+   "text": "The game map draws a second ring inside this pit, and 30/2 draws it too (its wall-6). It is the grassy top of a rock that stands free in the shaft, lower than the floor round it; the texturemap and the 3D view show it. On 30/1 the pit is one plain brown fill, so one landmark is drawn in two ways (Z-01). Add the rock as a second closed part of wall-2 (W-12), a round shape of about 28 px across, centred near 1344,1119.",
+   "status": "open"
   }
  ]
 }
