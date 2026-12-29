@@ -23,6 +23,22 @@
     "70/4": 2,
     "70/7": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:16Z",
+   "reviewed": {
+    "70/1": "9792448209f56298a58ea1e63d013c3a9e688e2d",
+    "70/2": "f55948ceeb77fafa633d1f718b43e3e019634420",
+    "70/3": "c31ed24f3cda8fc15c27f170f0d37ac429f7fb49",
+    "70/4": "12075a7cbdcd73ce7708f26513917b737110682e",
+    "70/5": "aef6c45d2f2d86d0f6c38472687f6fff97318897",
+    "70/6": "9baa05f71d64db1d4de0f7097098f23eb857f108",
+    "70/7": "b54e09f1bbe394191263936d02439150d5e12ea2"
+   },
+   "summary": "All six findings are fixed. The five stable maps now draw the counter and the way out alike, and the five passages look the same on 70/1 and 70/7. Nothing new was found on the changed maps.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -42,7 +58,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The counter is drawn as a wall",
@@ -54,6 +70,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-1 is gone; the floor runs on to the hall's wall and the hall reads as one room."
     }
    ]
   },
@@ -70,7 +93,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The counter is missing from the decor",
@@ -82,6 +105,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The counter is there: a paper band between two rm-s-decoration lines, on the dark band of the texture, drawn as on 70/2, 70/5 and 70/6. Both ends meet the walls."
     }
    ]
   },
@@ -101,7 +131,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The counter is drawn as a wall",
@@ -113,6 +143,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-1 is gone; the hall's wall and the corridor's wall still join at (1088,1018)."
     }
    ]
   },
@@ -129,7 +166,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The counter is missing from the decor",
@@ -141,6 +178,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The counter is there: a paper band between two rm-s-decoration lines, on the dark band of the texture, drawn as on 70/2, 70/5 and 70/6. Both ends meet the walls."
     }
    ]
   },
@@ -160,7 +204,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way out is dashed, on the other four stable maps it is solid",
@@ -172,6 +216,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of the way out are solid and fade out, as on the other four stable maps."
     }
    ]
   },
@@ -195,7 +246,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The five passages to the stables are dashed here and solid on 70/1",
@@ -207,6 +258,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five passages have solid sides that fade out, as their other ends on 70/1, and are open."
     }
    ]
   }
