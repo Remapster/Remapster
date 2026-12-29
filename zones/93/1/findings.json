@@ -1,0 +1,33 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/1",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:44Z",
+   "reviewed": {
+    "decor.svg": "381e4be3795a725171ed8c5f06685118ba328df3",
+    "drawing.svg": "9086e081439dd7958e0f89c84d2c8327ebf7a130",
+    "labels.json": "04e89dc2e51525563c5329e1ad1546b2e04d0e9a",
+    "map.svg": "4f3335c2c26d30408f57946ae110e9940677c24c"
+   },
+   "coverage": {
+    "F-7": "the way past the passage at (800, 960) curves west and fades out, open, no wall across it",
+    "F-8": "tunnel and west rim lie on the data's edge and join; wall-3 stands on its rock column; no gap; the rock step at about (802, 1062) has no line for the same reason as those in G-8",
+    "G-8": "north rim, east rim and wall-1, wall-2, wall-4 fit the texture; tunnel at (960, 992) open; door _2l8 stands on open floor with no wall near, so its 'no line' is right; the rock steps along the north and east rim have no line, which is fine: the walkable floor runs over them in one piece and the game map draws none",
+    "H-8": "round chamber and both tunnels lie on the data's edge, the south side's wall gap of the data is closed; passage at (1088, 1056) open; carts and shed rightly left out",
+    "I-7": "tunnel bend to (1216, 928) follows texture and game map, open",
+    "I-8": "east chamber, its small nook at (1169, 1008) and the way past the passage at (1088, 1056) are right; the closed shed is rightly not drawn",
+    "J-7": "the way past the passage at (1216, 928) goes on straight and fades, no wall across",
+    "F-9": "south-west rim follows the data's edge; the hoist platform is rightly plain floor: its dark square is a closed iron hatch in the 3D view, no shaft",
+    "G-9": "south rim, tunnel and south chamber fit the texture and the game map; the lift platform is outlined and its leader crosses one wall only; the small nook at (880, 1201) is in the walkable floor",
+    "H-9": "tunnel bend follows texture and game map; label Elevator stands on bare paper, clear of walls and grid lines",
+    "H-10": "the way past the passage at (992, 1216) follows the zone's tunnel and fades out, open"
+   },
+   "summary": "The map shows the chambers, the tunnels and the four open passages where the data and the game map have them, and it reads as drawn by hand. Walls join, no way is closed, and the lift is outlined and named by E-10. This review raises no finding."
+  }
+ ],
+ "findings": []
+}
