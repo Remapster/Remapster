@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "waterways",
+   "why": "the canals, their walkways and the bridges over them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the vaults, arches and door frames over the walkways"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      132,
+      146,
+      380,
+      366
+     ],
+     "h": [
+      10.5,
+      23
+     ],
+     "why": "tops of posts, roof beams, door frames and the gate; the highest walkway is at 9.7 yalm"
+    }
+   ]
+  }
+ ]
+}

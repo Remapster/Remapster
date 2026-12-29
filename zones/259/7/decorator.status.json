@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fe95baea5f92d643eb63539663674ce8f11307ec",
+    "edges.geojson": "37c5a201958711acf49ef1a829bf5c723be2abfa",
+    "features.geojson": "02130a8036bc738b3322cf889d964f153f7c0516",
+    "frame.json": "4294d829cb85a8a97b2cf217666eff6d17e9e30c",
+    "trim.json": "9904517a2de89a0bcaa22b8e8a817b3417afe2c4",
+    "walkable.geojson": "afd65d3612aa1258df886d4101b55f9a21329ada"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name on this map except its title, and the brief lists no exits, so labels.json is empty on purpose. The three passages lead to other maps of the same zone and get no label.",
+   "applies_to": {
+    "box": [
+     640,
+     700,
+     1380,
+     1440
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "round-gates",
+   "text": "The game map draws one thick bar across the end of each of the three passages: the round metal gate. It is drawn as a paper-filled bar on each side of the way, so that the passage stays open (E-01). Each bar lies with one long side on the end wall of its basin on purpose; decor-check reports these six.",
+   "applies_to": {
+    "box": [
+     655,
+     710,
+     680,
+     1335
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-gate-bars",
+   "text": "The same as round-gates, for the gate at the south passage.",
+   "applies_to": {
+    "box": [
+     1000,
+     1400,
+     1112,
+     1425
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "No stairs are drawn. Where the walkways climb, round the central hall, into the north-east hall and to the two stone platforms, they are plank ramps without treads in the texture and in 3D (F-08).",
+   "applies_to": {
+    "box": [
+     780,
+     860,
+     1220,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "basins-water",
+   "text": "The basins have the river colour (rm-f-water), as they are waterways; the game map shows them green. The data has no water surface there, the game map decides. The short necks between the basins have no water, as on the game map.",
+   "applies_to": {
+    "box": [
+     672,
+     712,
+     1368,
+     1408
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fe95baea5f92d643eb63539663674ce8f11307ec",
+    "edges.geojson": "37c5a201958711acf49ef1a829bf5c723be2abfa",
+    "features.geojson": "02130a8036bc738b3322cf889d964f153f7c0516",
+    "frame.json": "4294d829cb85a8a97b2cf217666eff6d17e9e30c",
+    "trim.json": "9904517a2de89a0bcaa22b8e8a817b3417afe2c4",
+    "walkable.geojson": "afd65d3612aa1258df886d4101b55f9a21329ada"
+   },
+   "outputs": {
+    "decor.svg": "aa722fcf42b05b64b80daa3c00b128caa6543f5b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

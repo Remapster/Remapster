@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "142e9228c99a666e4f7a34b5cc0a9016e2dd8af1",
+    "features.geojson": "26ee0dd7b025c8b457d847f26745cea301cbfeb3",
+    "frame.json": "4802462fa25259923f37ae6aa4773539611b23a0",
+    "trim.json": "d3cbfdad8971dc5e37a7140cc428aa2869b885eb",
+    "walkable.geojson": "99489ea0109f86ed0d9564621ff5a01b590ac89f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basin-fill",
+   "text": "Between the outer wall and the edges of the walkways lies the basin, bottom at about -5 yalm. It has no drawn floor on purpose, in one connected area that runs on through the narrow throats between the chambers. The data has no water surface there; the game map fills it green, so the colour is the decorator's, from the game map. The land between the chambers (such as at 1100,1020 and 920,1204) is outside the outer wall and stays paper.",
+   "applies_to": {
+    "box": [
+     640,
+     740,
+     1380,
+     1480
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates",
+   "text": "At the three passages (672,896; 672,1408; 1056,768) the walkway is a wooden drawbridge that ends at a big round stone gate. The planks stop about 16 px before the gate, the data has floor up to it, so the walkway is drawn up to the gate and goes on 32 px past it in context. The game map marks each gate with a thick brown bar, wider than the chamber; it is not drawn here. It may need a landmark.",
+   "applies_to": {
+    "box": [
+     640,
+     740,
+     1100,
+     1440
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-pillars-no-clutter",
+   "text": "Left out on purpose: the square pillars and buttresses in the basin, the crates, barrels, racks and plank barricades on the platforms, and the low decks (1.0 to 1.2 yalm) on the southwest platform. The game map shows none of them. The drops svgq finish still lists lie at these things, at the drawbridge ends, or at the two doorways (_p79, _p7a), where the pictures show the basin bottom but the data has walkable floor at about 5.8 yalm: the way is drawn through there.",
+   "applies_to": {
+    "box": [
+     640,
+     740,
+     1380,
+     1480
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "The three ways into the northeast hall climb from 1 yalm to about 5.7 yalm as plain plank ramps, without steps: no stairs there.",
+   "applies_to": {
+    "box": [
+     1151,
+     863,
+     1345,
+     1057
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "142e9228c99a666e4f7a34b5cc0a9016e2dd8af1",
+    "features.geojson": "26ee0dd7b025c8b457d847f26745cea301cbfeb3",
+    "frame.json": "4802462fa25259923f37ae6aa4773539611b23a0",
+    "trim.json": "d3cbfdad8971dc5e37a7140cc428aa2869b885eb",
+    "walkable.geojson": "99489ea0109f86ed0d9564621ff5a01b590ac89f"
+   },
+   "outputs": {
+    "drawing.svg": "3ca647d16f7b5d5357e2838ae3c0d0165fd6f724"
+   }
+  }
+ ]
+}

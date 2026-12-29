@@ -1,0 +1,164 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (waterways 1.000; all floor 1.000); marked not floor, in none of these shares: 1201.3 m.u.² of reached floor: waterways.ops[1] 715.6 (roof beams on posts over the halls, platforms and walkways: nobody walks on them); waterways.ops[3] 1201.3 (tops of shelves, crates, broken racks, walls and gate parts: the highest walkway lies at 7.5 yalm); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "62f2bf6a295ab0cff27efb5988c68cf7ed2635d5",
+    "frame.json": "b63dbcd27de4018c821b406c937e13b77f529c14",
+    "walkable.geojson": "b28eedded088fa3978f747b896dbfa0becbe8c80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "door-bridges",
+   "text": "At the doors _p70 (1044,912 px) and _p71 (852,1104 px) the pictures show dark water between two walkways. The data has floor there at 5.8 yalm, and the game map draws the way as going through. The bridge itself is not in the zone's shapes, probably because it belongs to the door. Draw plain floor across each gap, as wide as the walkway on both sides.",
+   "applies_to": {
+    "box": [
+     208,
+     222,
+     265,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-end",
+   "text": "East passage to 259/7 (door _772): the planks end at about u 333, but the data's floor goes on at 5.8 yalm to u 341, where the data stops. The game map draws the way to its end too. Draw the floor on to the edge of the data. The cover lists this as floor no picture shows; no trim can show it.",
+   "applies_to": {
+    "box": [
+     325,
+     252,
+     342,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-end",
+   "text": "South passage to 259/2 (door _770): the planks end at about v 352, the data's floor goes on at 5.8 yalm to v 356. The bars at v 355 to 357 are the lower part of the great round gate, cut off by the trim, and the square at v 360 to 364 is a piece of the same object beyond the edge of the map. Neither piece is a separate place. The wall preview closes the way at v 343; it is open.",
+   "applies_to": {
+    "box": [
+     236,
+     338,
+     254,
+     366
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roof-beams",
+   "text": "The trim removes all roof beams: over the four large halls, the two square wooden platforms and the walkways. They stand on posts at 10 yalm and higher, and nobody walks on them. The brief lists them as upper-level pieces that cross the floor (P11, P12, P13, P16, P37): draw none of them as a bridge. The game map does not draw them either.",
+   "applies_to": {
+    "box": [
+     167,
+     182,
+     324,
+     338
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelves",
+   "text": "South-east hall: the shelves on the stands along the west, south and east sides are removed, with the crates on them. The stands stay; they are floor about 1 yalm over the hall, and the game map draws none of them. P14 of the brief is these shelves together with beams, and P41 to P43 are the tops of broken racks in the north-east hall: none is a floor of its own.",
+   "applies_to": {
+    "box": [
+     276,
+     195,
+     310,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-basin",
+   "text": "The dark ground round the walkways lies at -5 yalm, 6 to 12 yalm under them, and nobody walks there. The game map fills it green. The data does not mark it as water, apart from a few scraps. The four openings in the south-west hall look down on it too.",
+   "applies_to": {
+    "box": [
+     167,
+     182,
+     341,
+     356
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars-and-blocks",
+   "text": "The small closed squares in the wall preview are wall pillars at the corners of the large halls and stone blocks along the basin walls. Short strokes inside the halls are crates, stands and broken racks, not walls.",
+   "applies_to": {
+    "box": [
+     167,
+     182,
+     341,
+     356
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "62f2bf6a295ab0cff27efb5988c68cf7ed2635d5",
+    "frame.json": "b63dbcd27de4018c821b406c937e13b77f529c14",
+    "walkable.geojson": "b28eedded088fa3978f747b896dbfa0becbe8c80"
+   },
+   "outputs": {
+    "trim.json": "ba09af5d7a6a808dd36235d0f4878a864eeab309"
+   }
+  }
+ ]
+}
