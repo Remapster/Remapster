@@ -1,0 +1,215 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d2edca72a30eee356b0fbee7aa6697447208da3c",
+    "features.geojson": "6e06da83d1f63bad23738f537e1be31bb7b5b5f6",
+    "frame.json": "105d0cfebdc4f7ba5ba2cac41624ce26227e9884",
+    "trim.json": "e767a094f2804bca6662ad04a65f0e3ba1a9b119",
+    "walkable.geojson": "3585a018a327108082adaddbcbfe12688c73fcb9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-j4",
+   "text": "Row 1 and 18: the gate and its ground are gone. The way ends at the cliff foot at y 533-537. Nothing is drawn behind it; no exit name or arrow.",
+   "applies_to": {
+    "box": [
+     1228,
+     520,
+     1296,
+     560
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-c14",
+   "text": "Row 2 and 17: the gate and its ground are gone. The way ends at the cliff foot at x 436. Nothing is drawn behind it; no exit name or arrow. The game map ends some 15 px further east; the line follows the data.",
+   "applies_to": {
+    "box": [
+     428,
+     1744,
+     476,
+     1784
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-l4",
+   "text": "Row 3 and 19: the gate and its ground are gone. The way ends at the cliff foot at y 564-568. Nothing is drawn behind it; no exit name or arrow.",
+   "applies_to": {
+    "box": [
+     1500,
+     552,
+     1556,
+     592
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "guntower-gone",
+   "text": "Row 4: the guntower at I-8 is gone. Its outline is removed and the floor runs on. A landmark or label for it goes too.",
+   "applies_to": {
+    "box": [
+     1149,
+     1061,
+     1178,
+     1078
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "posts-gone",
+   "text": "Rows 6 to 13: the eight guard posts are gone, floor and walls removed. Bare ground lies there in the texture and all of it is walkable. Their boxes are in the brief's table. Any landmark, stairs or label the original has for them goes too.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "e12-building-gone",
+   "text": "Row 5: the building at E-12 is gone. Its laid floor, walls and inner block are removed and natural floor runs on.",
+   "applies_to": {
+    "box": [
+     644,
+     1560,
+     670,
+     1580
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "g10-camp-gone",
+   "text": "Row 15: the building at the cliff of G-10 is gone. The natural wall now runs on behind where it stood (wall-964, joined to wall-2).",
+   "applies_to": {
+    "box": [
+     858,
+     1268,
+     888,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-change-rows",
+   "text": "Rows 14 and 16 change nothing in the drawing: the object at B-8 lies west of the drawn floor, and the original draws no line for the barricades at J-6.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bones-left-out",
+   "text": "Low bone-like objects lie on the ground, such as round I-8 (1118-1190, 1012-1092). They are thin and people walk round them, so they have no line. The brief's table does not list them.",
+   "applies_to": {
+    "box": [
+     1115,
+     1010,
+     1192,
+     1095
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-end-kept",
+   "text": "The west end of Skyrend is as in the approved original: closed at x 320, though the data has more ground west of it (surveyor's west-end). The east valley at J-9 is likewise as in the original.",
+   "applies_to": {
+    "box": [
+     320,
+     992,
+     368,
+     1058
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d2edca72a30eee356b0fbee7aa6697447208da3c",
+    "features.geojson": "6e06da83d1f63bad23738f537e1be31bb7b5b5f6",
+    "frame.json": "105d0cfebdc4f7ba5ba2cac41624ce26227e9884",
+    "trim.json": "e767a094f2804bca6662ad04a65f0e3ba1a9b119",
+    "walkable.geojson": "3585a018a327108082adaddbcbfe12688c73fcb9"
+   },
+   "outputs": {
+    "drawing.svg": "d21f58161ed564ec3610d29b2576312c04934839"
+   }
+  }
+ ]
+}
