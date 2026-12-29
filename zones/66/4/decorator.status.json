@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "648695bbb45b46907b28a5dc5ec0c2d3c40b89f0",
+    "edges.geojson": "6c841e45658f0eefe206acc0ef613faebb1df948",
+    "features.geojson": "25e98ecba3ecd3adbffe52315905b28445bd66bc",
+    "frame.json": "e7d151e22c75a9cee4afc42d29f063b57e5dbb52",
+    "trim.json": "de27e902ce710cd8a3e6f18c16c195d49a2e3b83",
+    "walkable.geojson": "5d99a3ef0d79a4605320d6a4df0bc2869c9f298b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-meant",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map draws only the outline of the camp and the tunnels: no name, water, landmark or scenery. The brief lists no exits and no water. No steps are seen in the texture or the heights.",
+   "applies_to": {
+    "box": [
+     780,
+     740,
+     1300,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "camp-trees-left-out",
+   "text": "Five large conifers stand on the camp floor in the data, at (958, 896), (1088, 896), (1007, 937), (895, 960) and (978, 1040), trunks about 5 yalms wide. The game map has none. I tried the conifer stencil at each: at this scale it covers the terrace ways, the high plank bridge and the south rock hill. Plain rings of the trunk's size explain nothing (L-03). So they are left out. If they are wanted, rings of radius 4 px at these spots fit without touching a line.",
+   "applies_to": {
+    "box": [
+     890,
+     890,
+     1092,
+     1046
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-tank-left-out",
+   "text": "A tank on legs and jars stand in this cave. The game map does not draw them and nothing names them, so they are left out.",
+   "applies_to": {
+    "box": [
+     1096,
+     1032,
+     1140,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "648695bbb45b46907b28a5dc5ec0c2d3c40b89f0",
+    "edges.geojson": "6c841e45658f0eefe206acc0ef613faebb1df948",
+    "features.geojson": "25e98ecba3ecd3adbffe52315905b28445bd66bc",
+    "frame.json": "e7d151e22c75a9cee4afc42d29f063b57e5dbb52",
+    "trim.json": "de27e902ce710cd8a3e6f18c16c195d49a2e3b83",
+    "walkable.geojson": "5d99a3ef0d79a4605320d6a4df0bc2869c9f298b"
+   },
+   "outputs": {
+    "decor.svg": "a148698ddeaf847fcc08382fdb45f0b799fdd2d6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
