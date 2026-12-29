@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "259/5",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -92,6 +92,79 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    1244,
+    1170,
+    1284,
+    1198
+   ],
+   "ids": [
+    "ledge-18"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The stairs of the south room end at a wall",
+   "text": "ledge-18 closes the corridor at x 1280, right behind the stairs. Maps 2 (at 558, 768) and 15 (at 1215, 1216) have the same corridor with the same stairs, and leave it open and fading out. In mg view the stairs climb on past the edge here too. Right: open the end between y 1175 and 1193 and let a short piece of floor run on in context, as on maps 2 and 15 (E-01, Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-5",
+   "box": [
+    910,
+    622,
+    1010,
+    722
+   ],
+   "ids": [
+    "gate.north-chamber",
+    "gate.west-chamber",
+    "gate.north-east-walk",
+    "gate.east-chamber"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The gate bars are drawn in another way than on the other maps",
+   "text": "The gates to the other maps are solid dark bars, rm-f-ink, 6 px thick. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
+   "status": "open"
   }
  ]
 }
