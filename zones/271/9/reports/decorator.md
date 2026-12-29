@@ -1,6 +1,8 @@
-# Decorator report, 271/9 Cirdas Caverns [U], r0
+# Decorator report, 271/9 Cirdas Caverns [U], r1
 
-There were no remarks and no findings.
+There were no remarks and no findings for the decorator.
+
+What changed this round: the cartographer took out `ledge-1` (F002). None of my work touched it. I took my note on its missing one-way arrow out of the handoff; the shelf still gets no arrow, as people can walk round the drop at both ends.
 
 Nothing is added to the floorplan: `decor.svg` has no shapes and `labels.json` no labels.
 
@@ -9,7 +11,4 @@ Nothing is added to the floorplan: `decor.svg` has no shapes and `labels.json` n
 - Stairs: none. The floor changes height in soft slopes and rock lips.
 - Labels: the game map prints only the title, and there are no exits. The four openings are passages to other maps of the zone and get no label (E-04).
 
-Unsure of:
-
-- `ledge-1` has no one-way arrow, because people can walk round the drop at both ends of the shelf.
-- A small mound of rock at the north wall of the middle cave, near (1048, 976), also has a short edge of over 1 yalm in the height map, near (1048, 981). The floorplan does not draw it. It is about 10 px wide and I think it is fine left out.
+Unsure of: nothing that needs a change. The small mound of rock near (1048, 976), named in my last report, has no line either, which now fits the shelf beside it.
