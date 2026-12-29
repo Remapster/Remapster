@@ -1,0 +1,36 @@
+{
+ "format": "remapster-findings/2",
+ "map": "74/2",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:11Z",
+   "reviewed": {
+    "decor.svg": "6c5ea178f4a14ce391f72904ff64dbbcd36b7cc2",
+    "drawing.svg": "7b04987875174e0988d71b1a665623abf4f40133",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bd247d9eca488ae8a74839717aa011d8c0553087"
+   },
+   "coverage": {
+    "G-7": "northwest hall closed but for its corridor mouth; low floor platform and columns rightly left out",
+    "H-7": "corridor bends as on the game map, door _228 open between wall-1 and wall-2; the doors check flags _228 for its line ends, but the drawn gap is about 7 px and the data's neck 7 to 8 px, so it fits",
+    "G-8": "southwest corridor bend is clean, door _227 and the joint at x 928 open; the doors check flags _227 for its line ends, but the drawn gap is about 7 px and the data's neck 7 to 8 px, so it fits",
+    "H-8": "crossing has its four openings, stairs on all four sides stand where the texture has them",
+    "I-7": "northeast hall closed but for its south mouth, joins the corridor walls cleanly",
+    "I-8": "corridor bend as on the game map; door _225 and the joint at x 1120 open at about 7 px, their true width; the doors check flags _225 for its line ends, but the drawn gap is about 7 px and the data's neck 7 to 8 px, so it fits",
+    "G-9": "southwest hall closed but for its north mouth; arrow tail starts on the hall floor",
+    "F-10": "bare paper; only the terrace's corner touches the cell edge, the arcade outside is rightly left out",
+    "G-10": "terrace edge follows the walkable floor and the game map's arc; the 5 yalm drop has its ledge, shadow and a clear one-way arrow; the 1 yalm steps the drops check names are the pillar feet of the arcade",
+    "H-9": "corridor bend as on the game map; door _226 and the joint at y 1120 open at their true width; the doors check flags _226 for its line ends, but the drawn gap is about 7 px and the data's neck 7 to 8 px, so it fits",
+    "H-10": "bare paper between the two terraces, as on the game map",
+    "I-9": "southeast hall closed but for its west mouth; arrow tail starts on the hall floor",
+    "I-10": "terrace the same as in G-10: ledge, shadow and arrow at the 5 yalm drop; the 1 yalm steps the drops check names are the pillar feet of the arcade, no ledge needed",
+    "J-10": "bare paper; the paving outside the arcade is rightly left out"
+   },
+   "summary": "The map shows the four halls, the crossing and the bent corridors at their true places and as the game map has them, with every doorway open. The two southern terraces have their ledge and a one-way arrow. No faults found."
+  }
+ ],
+ "findings": []
+}
