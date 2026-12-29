@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "264/3",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -160,6 +160,96 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    852,
+    892,
+    1300,
+    1276
+   ],
+   "ids": [
+    "floor-1",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-31",
+    "wall-32",
+    "wall-37"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "title": "The floor is a block of terrain squares, and the walls round it have gaps",
+   "text": "floor-1 follows the square edges of the game's terrain, not the walls. The high grass banks behind the walls have the floor's colour, also inside the island at (950, 1088), and the floor ends in straight steps, such as at (1108, 1148) and (916, 1212). On the ten other maps the floor stops at the walls and the banks are paper. So a player who comes from 264/2, 264/4 or 264/5 cannot tell way from bank here. The walls also leave gaps that look like ways: at (1055, 1100) between wall-9 and wall-10, and at (951, 1168) between wall-11 or wall-32 and wall-10. In the height map the sunken way lies at about 0 yalms and the bank behind both gaps at 5 or more. Right: floor-1 runs along the inner wall line, as on 264/11, with the island cut out; both gaps are closed; the four passages and their floor (floor-2 to floor-5) stay as they are, as they line up with the other maps. Also in: G-8, G-9, G-10, H-9, I-7, I-8, J-7.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-9",
+   "box": [
+    857,
+    898,
+    1262,
+    1237
+   ],
+   "ids": [
+    "wall-23",
+    "wall-24",
+    "wall-25",
+    "wall-26",
+    "wall-27",
+    "wall-28",
+    "wall-29",
+    "wall-30",
+    "wall-31",
+    "wall-32",
+    "wall-33",
+    "wall-34",
+    "wall-35",
+    "wall-36",
+    "wall-37"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Second wall lines beside the first ones, and loose ends",
+   "text": "Along many ways a second line runs 5 to 10 px behind the wall: the top of the same bank. Others end loose on the bank, such as wall-35, wall-36, wall-30 and wall-31. No other map of the zone draws the banks so: there each side of a way is one line (Z-01). The strips between the two lines read as narrow ledges to walk on. Right: one line at the foot of each bank, joined from corner to corner, as on 264/2 and 264/11. Look at each of the named walls: keep a piece only where it is itself the edge of the floor or closes a gap. Also in: G-8, G-9, H-7, H-8, I-7, J-7.",
+   "status": "open"
   }
  ]
 }
