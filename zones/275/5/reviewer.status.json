@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "d1c63609387759665f0ff6a44e213b936d4e5a90",
+      "drawing.svg": "26cc6914b5568cf48bd9538e9d0b38c7126611dd",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8e38aaa5ab87436689fdfbf47725ad1834d78c43"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-9/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two of the seven ways past have solid sides, the others dashed"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "H-7/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The free ends of the two ramp ledges are cut square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d427e14da6f4276129124b64d86222f5c810231b",
+      "frame.json": "b9ed20dcbabbccb4870043299c7bb06c45947b83",
+      "walkable.geojson": "a72d83e03d6c2c6a756b16e7fc5adff0d7ebc46d"
+     },
+     "cartographer": {
+      "edges.geojson": "013a8e5f0d4f277f6d201ebb47d0c2d35351a111",
+      "features.geojson": "d427e14da6f4276129124b64d86222f5c810231b",
+      "frame.json": "b9ed20dcbabbccb4870043299c7bb06c45947b83",
+      "trim.json": "81f1d36d706d52447a2760d4825ec2209b847f0a",
+      "walkable.geojson": "a72d83e03d6c2c6a756b16e7fc5adff0d7ebc46d"
+     },
+     "decorator": {
+      "drawing.svg": "26cc6914b5568cf48bd9538e9d0b38c7126611dd",
+      "edges.geojson": "013a8e5f0d4f277f6d201ebb47d0c2d35351a111",
+      "features.geojson": "d427e14da6f4276129124b64d86222f5c810231b",
+      "frame.json": "b9ed20dcbabbccb4870043299c7bb06c45947b83",
+      "trim.json": "81f1d36d706d52447a2760d4825ec2209b847f0a",
+      "walkable.geojson": "a72d83e03d6c2c6a756b16e7fc5adff0d7ebc46d"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

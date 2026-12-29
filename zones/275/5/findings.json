@@ -1,0 +1,101 @@
+{
+ "format": "remapster-findings/2",
+ "map": "275/5",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:24Z",
+   "reviewed": {
+    "decor.svg": "d1c63609387759665f0ff6a44e213b936d4e5a90",
+    "drawing.svg": "26cc6914b5568cf48bd9538e9d0b38c7126611dd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8e38aaa5ab87436689fdfbf47725ad1834d78c43"
+   },
+   "coverage": {
+    "I-5": "the northeast way runs on to 275/2 past door _7ma, open, with dashed sides that fade out; clean",
+    "H-6": "north end of the large hall: walls join, the west opening is as wide as its corridor; clean",
+    "I-6": "northeast corridor and the hall's east opening: corners meet, nothing across the way; clean",
+    "G-6": "northwest corridor and its bend are right and open past door _pm3; its way past has solid sides although a door head lies over it, unlike the other doors: raised with H-9",
+    "H-7": "ramp, terraces, corner blocks and the three openings agree with the height map and the 3D view; the two free ledge ends beside the ramp are cut square: raised",
+    "I-7": "east side of the large hall: slanting block face and south opening _pm4 mirror the west side and join; clean",
+    "F-8": "west hall's northwest corner and the open way _7mm with dashed, fading sides; clean",
+    "G-8": "west hall and the corridor to the east chamber: openings as wide as the corridor, walls join; the foot at the middle of the east wall is a wall ornament in the height map and the walkable floor runs on over it, so no line is right",
+    "F-9": "west hall's southwest corner and the open way past door _7ml; clean",
+    "G-9": "south wall, corridor bend and west half of the south chamber join; the foot at the middle of the south wall is a sloping wall ornament in 3D, rightly left out",
+    "H-8": "east round chamber and its two corridors join, both mouths open; the way past _pm4 fades out; clean",
+    "I-8": "only the edge of the way past _pm4, fading; clean",
+    "H-9": "south chamber's east side and the east corridor: open, the darker tone from x 1013 is the ramp going down to 140 (H-02); the way past the gate has solid sides: raised",
+    "I-9": "end of the east way, fades out; its solid sides are raised with H-9",
+    "G-10": "southwest way past door _7mj: open, dashed, fading; clean",
+    "H-10": "corner of the south corridor, walls meet; clean"
+   },
+   "summary": "The map shows two halls, two round chambers and their corridors as the data has them, with all seven ways to other maps open. The ramp hall is truer than on the game map. Two small faults of drawing remain."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-9/d3",
+   "box": [
+    1072,
+    1170,
+    1110,
+    1189
+   ],
+   "ids": [
+    "floor-20",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two of the seven ways past have solid sides, the others dashed",
+   "text": "The sides of the ways past floor-20 (at 1073,1180) and floor-5 (at 956,757) are solid; at the other five they are dashed. In 3D a shut gate fills the end of the east corridor, and a door head lies over the northwest way at door _pm3, so both are ways with a gate or building over them (E-02), like the five others. Right: data-covered=\"yes\" on floor-20 and floor-5, so that all seven look alike. Keep both open. Also in: G-6, H-6, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "H-7/c1",
+   "box": [
+    1026,
+    850,
+    1078,
+    877
+   ],
+   "ids": [
+    "ledge-t7dd14",
+    "ledge-tcd1bc"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The free ends of the two ramp ledges are cut square",
+   "text": "The north ends of ledge-t7dd14 (1030,854) and ledge-tcd1bc (1074,854) stand free on the floor and are cut off square at full width. W-10 wants a line that ends in the open to taper to a point. Their place is right: the drop to the ramp is about 1.1 yalm there and less farther north. In map.svg both are plain strokes with a butt end. Right: compose tapers these two ends as at any other free end.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
