@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "74/7",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -24,5 +24,99 @@
    "summary": "The map is clean and easy to read: the chambers, corridors, great hall and curved south wall agree with the data and the game map, and all doorways are open at their true width. It adds the drop across the hall, the broken machine with its pit, the stairs and the teleporter platforms, which the game map leaves out. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    951,
+    855,
+    1097,
+    1043
+   ],
+   "ids": [
+    "teleporter-north",
+    "teleporter-north-inner",
+    "teleporter-west",
+    "teleporter-west-inner",
+    "teleporter-east",
+    "teleporter-east-inner",
+    "teleporter-hall-west",
+    "teleporter-hall-west-inner",
+    "teleporter-hall-east",
+    "teleporter-hall-east-inner"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Platforms with the blue disc are drawn as two rings",
+   "text": "The five platforms at (1024, 864), (960, 928), (1088, 928), (981, 1034) and (1066, 1034) are two rings. In the game they stand on a square base, and 74/4, 74/5 and 74/6 draw them so. Z-01 wants one drawing for one landmark. Take the one of 74/5, which shows both kinds the game has: a low, stepped one with slim columns, and a high one with a thick round post at each corner. The low one, without posts (north-east-hall.platform and north-east-hall.disc there): a 20 by 20 px square, rm-f-paper rm-s-building, with a circle of r 5 in it, rm-f-paper rm-s-decoration. The high one, with posts: the same, and four dots of r 3, rm-f-ink, 8 px left and right of and above and below the middle, at the corners (as centre-hall.pillar-1 to -4 there). Those at (960, 928), (1088, 928) and (1066, 1034) have posts; those at (1024, 864) and (981, 1034) have none. In the great hall keep the squares clear of the walls and of the arrows drop-west and drop-east. Also in: I-7, H-8.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    948,
+    852,
+    1100,
+    967
+   ],
+   "ids": [
+    "wall-t7afc3",
+    "wall-t19557",
+    "wall-t4990c",
+    "wall-t328f4",
+    "wall-tc7b3e",
+    "wall-t6befd",
+    "wall-t7c8ef",
+    "wall-t8040e",
+    "wall-t4bfb2",
+    "wall-t6785c",
+    "wall-t2eab3",
+    "wall-t223c3",
+    "wall-tb409c",
+    "wall-t556e2",
+    "wall-tf4819"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Doorways are gaps in one line, not the short necks of the other maps",
+   "text": "On 74/1, 74/4, 74/5 and 74/6 every doorway is a short neck about 5 px long and 8 px wide between two spaces that stand apart: at (1024, 864) of 74/4, wall-t62722 ends at y 861 and wall-tc7041 goes on at y 866. The floor of the data and the texture show the same neck here. On this map a doorway is a gap in one single line, so the same building looks drawn by another hand (Z-01; the true shape is that of the data, M-03). Draw the neck at each of the 6 doorways, 8 px wide, and end the floors on either side at it: (992, 864), (1056, 864), (960, 896), (1088, 896), (1024, 896), (1024, 960). Also in: I-7, H-8.",
+   "status": "open"
+  }
+ ]
 }
