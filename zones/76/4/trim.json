@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls and corridors, all on one storey",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "ceilings, vaults and wall tops over the halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      198,
+      206,
+      314,
+      322
+     ],
+     "h": [
+      7,
+      21
+     ],
+     "why": "upper sides of ceilings and vaults, wall ledges and pillar tops: the highest floor people walk on is under 6 yalms"
+    }
+   ]
+  }
+ ]
+}
