@@ -3,22 +3,192 @@
  "trims": [
   {
    "name": "desert",
-   "why": "the open desert with its cliffs, oases and open ruin trenches, as seen from above",
+   "why": "the open desert with its cliffs and oases, as seen from above; sand fills the ruin trenches of the original here",
    "target": [
     {
      "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
      "level": 1
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      106,
+      356,
+      114.3,
+      360
+     ],
+     "h": [
+      -1,
+      13
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      106,
+      360,
+      109.5,
+      368
+     ],
+     "h": [
+      -1,
+      6.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      106.5,
+      368,
+      112,
+      373.5
+     ],
+     "h": [
+      3,
+      14.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      112,
+      370.5,
+      115.5,
+      374.4
+     ],
+     "h": [
+      11,
+      25
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      112,
+      374.4,
+      116,
+      378.3
+     ],
+     "h": [
+      11,
+      25
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      186.5,
+      372.4,
+      194.5,
+      379.5
+     ],
+     "h": [
+      -10,
+      7.5
+     ]
     }
    ],
    "ops": []
   },
   {
    "name": "tunnels",
-   "why": "the ruin ways under the sand between the open trenches, and the caves at the exits",
+   "why": "the two natural caves left under the desert, at C-11 to D-12 and at F-12; the ruin ways of the original are filled with sand here",
    "target": [
     {
      "source": "main",
-     "level": 0
+     "level": 0,
+     "box": [
+      106,
+      356,
+      114.3,
+      360
+     ],
+     "h": [
+      -1,
+      13
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      106,
+      360,
+      109.5,
+      368
+     ],
+     "h": [
+      -1,
+      6.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      106.5,
+      368,
+      112,
+      373.5
+     ],
+     "h": [
+      3,
+      14.5
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      112,
+      370.5,
+      115.5,
+      374.4
+     ],
+     "h": [
+      11,
+      25
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      112,
+      374.4,
+      116,
+      378.3
+     ],
+     "h": [
+      11,
+      25
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      186.5,
+      372.4,
+      194.5,
+      379.5
+     ],
+     "h": [
+      -10,
+      7.5
+     ]
     }
    ],
    "ops": [
@@ -26,47 +196,25 @@
      "op": "drop",
      "names": [
       "de_fl_*",
-      "de_mob*",
+      "de_mob_st*",
+      "de_mob_coi*",
+      "de_mob_coo1*",
+      "de_mob_coo2_*",
+      "de_mob_coo3*",
+      "de_mobhi*",
       "de_hi*",
       "de_sl*",
       "de_moa*",
       "de_oa*",
-      "de_koisi*"
+      "de_koisi*",
+      "ga_*"
      ],
-     "why": "the desert land and its plants over the ruins and exit caves; the desert trim shows them"
+     "why": "the desert land, its plants and the filled ruins; the desert trim shows them. de_mob_coo2b and de_tua are the caves and stay"
     },
     {
      "op": "cut",
-     "above": 3,
-     "box": [
-      165,
-      160,
-      324,
-      312
-     ],
-     "why": "sand slabs and roofs over the ruin ways east, north-west and south"
-    },
-    {
-     "op": "cut",
-     "above": 3,
-     "box": [
-      95,
-      298,
-      128,
-      344
-     ],
-     "why": "sand slabs and roofs over the ruin ways at the west of Scorchvale"
-    },
-    {
-     "op": "cut",
-     "h": 12,
-     "box": [
-      118,
-      350,
-      142,
-      400
-     ],
-     "why": "sand slabs and roofs over the southern ruin way, whose floor lies at about 8"
+     "above": 2,
+     "why": "the ceilings of the caves, 4 to 6 over the floor in the middle and only 2 to 3 at their sides"
     }
    ]
   }
