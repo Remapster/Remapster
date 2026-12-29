@@ -482,6 +482,12 @@
      "by": "reviewer",
      "status": "accepted",
      "text": "The refusal is right. I measured the 0 % too, but in the 3D the land at floor-1 to floor-5 belongs to 30/2: from above, --of 2 shows it and --of 1 shows nothing at these places. 30/1 has a land of its own of much the same shape farther north, and --of zone shows both. So no floor is on two maps, and Z-02 does not apply. What speaks for floor here: home point 1 (1110, 1183) lies on level ground of floor-5, the brief wants the drawn floor to hold it, and the game map fills these parts light like the islands. Whether people really walk here the walkable data cannot say; that is raised apart, for data. If it turns out that nobody gets here, F007's change is the right one: open it again then."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-29T10:50Z",
+     "text": "The tries in the game client on 2026-12-29 settle it: nobody walks on the central land of 30/2, it has no collision floor, and home point 1 is on 30/1. So this finding is right about the drawing, though the reason is not that the floor belongs to 30/1. Make the change.",
+     "status": "open"
     }
    ],
    "role": "cartographer",
@@ -511,7 +517,7 @@
    "category": "wrong",
    "title": "The central land of 30/1 is drawn as floor people walk on",
    "text": "walkable.geojson of 30/2 has no floor under floor-1 to floor-5 (0 % of each); that floor is on 30/1. Here the land has full wall lines and floor and is the most prominent thing on the map, while the hills round it (such as wall-7 and wall-12) already have half their opacity. Floor belongs to one map (Z-02), and where the data has no floor none is drawn. Take out these five floor shapes and put data-unreached=\"1\" on the walls named here, so that the central land steps back like the hills. wall-6, the pit at J-9, also loses its data-pit mark, as there is no floor round it any more to have a pit in. The outlines stay, as the game map shows them. With this land gone from the floor, look at the tone of the islands again: their main floor may change. Also in: G-7, G-8, H-9, I-8, J-9, K-8, K-9.",
-   "status": "accepted"
+   "status": "open"
   },
   {
    "id": "F008",
@@ -532,7 +538,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 2,
    "raised": 0,
    "title": "The walkable data has no floor on the central land",
@@ -544,6 +550,12 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-29T10:50Z",
+     "text": "Answered by the tries in the game client on 2026-12-29. The walkable data is right: the central land has no collision floor and nobody walks there. Home point 1 is on the land of 30/1. F007 is open again for the change.",
+     "status": "accepted"
     }
    ]
   }
