@@ -20,12 +20,16 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `findings.json`: every finding with what was said on it: the roles' replies and the editors' words. One marked `earlier_run` is about an older drawing of this map: look whether it is still so, and open it again if it is.
 - `<role>.feedback.json`, where there is any: what the editors want on this map. It goes before the style guide. A remark with `drawings` was made on the map: what its `text` calls the circle, the arrow or the line is there, with its place and shape in px of the 2048 px map, and `pin` is the spot it is about.
 - `style-guide/`: how the maps look. Its pages (`*.html`) hold the rules, and the picture of the same name in `sheets/` shows them under their ids, right and wrong. This is what you judge by. Read all pages in two commands, half of them each, as a longer output is cut, and look at every sheet before the first review, and again before you call something a fault that may be a rule. `style/stencil-gallery-1.png` and `-2.png` show the common stencils, each with its id and when to use it; the specialized ones are in `style/stencils/`.
-- `brief.md`: exits, the passages to the other maps of the zone, levels, water, the doors and rooms. Where the map is an alternate of another one, also the places where the game differs from that original.
+- `brief.md`: exits, drops that may be one-way (check each: the data cannot tell), the passages to the other maps of the zone, levels, water, the doors and rooms. Where the map is an alternate of another one, also the places where the game differs from that original.
 - `changes.md`, on an alternate only: what the map has otherwise than its original, by those places. The original is finished and approved, so what the two have alike is no finding, unless this zone differs there. Raise a change that is at no listed place and has no reason, and a listed place where the map should have changed and did not. A way whose exit is gone and that people can walk must be closed at its end (E-01); behind a closed way or another closing (gate, wall, palisade) nothing is drawn (E-11), and a building nobody can enter here has no name (N-15).
 - `original.svg`, on an alternate only: the finished map of its original. `--maps map,original` shows both at the same place.
 - `map.svg`: the finished map. `drawing.svg`, `decor.svg` and `labels.json` are what it is made of.
 - `walls.svg`, `texturemap.<trim>.webp`, `heightmap.<trim>.webp`, `rooms.geojson`: the data. A wall that several trims have is in `walls.svg` once: `data-also` names the other trims, and `--trim` finds it in each.
-- `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop.
+- `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop. Red in both: rock faces and walls that this floor runs across, in `barriers.geojson` too. The brief lists the largest. Nobody crosses them, so most need a line.
+- `stops.geojson` and `stops.png`, when there: where people are stopped. `unseen` is a wall of the game with nothing drawn along it, which no picture shows; `drop` is a place where people get down but not back up near there. A simulated walker found them, by rules tried out in the game.
+  - A line stops people who come from its right, by the way its points run; `from` or `down_to` names that side of the map.
+  - `beyond` says what lies right behind a wall. `unreached` counts as much as `ground`: the reached floor may start a few yalms on.
+  - It knows no doors, gates, lifts, cutscenes or rooms, and a line past an exit means nothing. Look at each line yourself: nothing checks your work against it.
 - `gamemap.webp`: the game map. `xi` shows it lined up, as `gamemap`.
 - `gone.md`, with `gone.webp` and `gone-close.webp`, where `origin/master` has an earlier generated map of this one: what that map had and this one has nothing near, the largest first.
   For your information only: it needs no answer for each. The old map may be wrong, so check a spot against the game map before you raise it.
@@ -89,7 +93,8 @@ What to look for:
 - a closed line where people can walk, such as a cliff drawn on across a tunnel's mouth. A line of the ground above that crosses a tunnel behind its open mouth is right.
 - a way or dead end without a reason; a part nobody can reach whose lines are not paler (F-03)
 - an exit without a name, or without an arrow or leader of its own; exits to one zone close together share one name (E-05), and an Assault way has no arrow (N-01)
-- a ledge or cliff people can only drop down without its red arrow (E-09); a hole or pit has none
+- a ledge or cliff people can only drop down without its red arrow (E-09); a hole or pit has none. The drops of `stops.geojson` are the places to look at first.
+- an opening where `stops.geojson` has an unseen wall across the way. A line of it that the map leaves out is no finding by itself.
 - a tunnel that looks like an open way, unless the game map shows it openly (E-08), or an open way that looks like a tunnel
 - a landmark nobody can recognise, or of another kind than on the game map, such as a bush drawn as a mountain
 - a leader that reads as a wall, runs along a tunnel or misses its thing

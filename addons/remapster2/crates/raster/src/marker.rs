@@ -57,10 +57,6 @@ pub fn read(png: &[u8]) -> Result<Pixels, String> {
     let mut data = vec![0; (SIDE * SIDE * 4) as usize];
     let frame = reader.next_frame(&mut data).map_err(cannot)?;
     data.truncate(frame.buffer_size());
-    let pixel = |[r, g, b, a]: [u8; 4]| {
-        let times = |c: u8| ((u32::from(c) * u32::from(a) + 127) / 255) as u8;
-        [times(b), times(g), times(r), a]
-    };
     let data = match frame.color_type {
         ColorType::Rgba => data.as_chunks().0.iter().flat_map(|p| pixel(*p)).collect(),
         ColorType::GrayscaleAlpha => data.as_chunks().0.iter().flat_map(|[c, a]| pixel([*c, *c, *c, *a])).collect(),
@@ -69,8 +65,14 @@ pub fn read(png: &[u8]) -> Result<Pixels, String> {
     Ok(Pixels { w, h, data })
 }
 
+/// From red, green, blue and alpha to what `Pixels` has.
+pub fn pixel([r, g, b, a]: [u8; 4]) -> [u8; 4] {
+    let times = |c: u8| ((u32::from(c) * u32::from(a) + 127) / 255) as u8;
+    [times(b), times(g), times(r), a]
+}
+
 /// Each pixel is the mean of four. Past an odd side there is nothing.
-fn half(from: &Pixels) -> Pixels {
+pub fn half(from: &Pixels) -> Pixels {
     let (w, h) = (from.w.div_ceil(2), from.h.div_ceil(2));
     let at = |x: u32, y: u32, c: u32| {
         let inside = x < from.w && y < from.h;

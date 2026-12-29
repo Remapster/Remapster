@@ -3,7 +3,7 @@ the drawing roles to read. Nothing checks a drawing against it.
 
 An unseen wall is a wall of the collision with nothing drawn along it. Its line is in the file when it is what closes the
 way: a walker who starts in front of it goes on where it stands, once it is taken away. Where something people can see stops
-them there too, the line would say nothing. A drop is where a walker comes down more than FALL and cannot get back up there.
+them there too, the line would say nothing. A drop is where a walker comes down FALL or more and cannot get back up there.
 
 It walks over the zone's fixed ground outside the rooms. What it cannot know: doors and gates, which the server opens, things
 that move, and where a cutscene takes people.
@@ -83,10 +83,12 @@ def unseen(ground, drawn):
     return out
 
 
-def seen_behind(drawn, mid, out, h):
-    """Per piece of wall: whether something upright is drawn in the way within REACH behind it, at the height of a body."""
-    back, up = (v.ravel() for v in np.meshgrid(np.arange(0, REACH + 0.1, 0.5), (0.5, 1.2)))
-    points = np.concatenate([(mid[:, None] - out[:, None] * back[None, :, None]), h[:, None, None] + up[None, :, None]], 2)
+def seen_behind(drawn, mid, out, h, beyond):
+    """Per piece of wall: whether something upright is drawn in the way within REACH behind it, at the height of a body who walks
+    there: from the height `h` in front to `beyond` at the back. Over the steps of a stair."""
+    back, up = (v.ravel() for v in np.meshgrid(np.arange(0, REACH + 0.1, 0.5), (0.9, 1.3)))
+    points = np.concatenate([(mid[:, None] - out[:, None] * back[None, :, None]),
+                             (h[:, None] + (beyond - h)[:, None] * back / REACH + up)[:, :, None]], 2)
     points = points.reshape(-1, 3)
     upright = drawn.some(abs(drawn.normal[:, 2]) <= W.STEEP)
     return _along(drawn.tri, drawn.normal, *upright, drawn.origin, drawn.shape, points, np.zeros_like(points), 0.0) \
@@ -134,9 +136,13 @@ def pieces(ground, walls, places):
     end, _ = ground.walk(ground.x[p], ground.n[p], ground.h[p], W.DIRS[k, 0], W.DIRS[k, 1], far)
     at = _nearests(ground.faces.tri, face, end + (0, 0, W.CENTRE))[:, :2]
     out = ground.faces.normal[face][:, :2]
-    out = out / np.linalg.norm(out, axis=1)[:, None]
-    near = np.hypot(*(at - end[:, :2]).T) < W.RADIUS + 0.05
+    flat = np.hypot(*out.T) < 0.1                          # the edge of something overhead: out of it is where the body went
+    out = np.where(flat[:, None], end[:, :2] - at, out)
+    out = out / (np.linalg.norm(out, axis=1)[:, None] + 1e-9)
+    near = (np.hypot(*(at - end[:, :2]).T) < W.RADIUS + 0.05) & (np.hypot(*out.T) > 0.5)
     at, out, h = at[near], out[near], ground.h[p][near]
+    if not len(at):
+        return np.empty((0, 2)), np.empty((0, 2)), np.empty((0, 2)), np.empty(0)
     # one plane: about the same way out, the same distance from the origin, the same height
     turn = np.round(np.degrees(np.arctan2(out[:, 1], out[:, 0])) / 6) % 60
     plane = np.stack([turn, np.round((at * out).sum(1) / 0.4), np.round(h / 3)], 1)
@@ -147,7 +153,7 @@ def pieces(ground, walls, places):
         o = out[q].mean(0) / np.hypot(*out[q].mean(0))
         t = np.array([-o[1], o[0]])
         s, d = at[q] @ t, np.median(at[q] @ o)
-        w = np.argsort(s)
+        w = np.argsort(s, kind='stable')
         for r in np.split(w, np.flatnonzero(np.diff(s[w]) > 1.1) + 1):
             lo, hi = s[r[0]], max(s[r[-1]], s[r[0]] + 0.3)
             cut = np.linspace(lo, hi, max(1, math.ceil((hi - lo) / PIECE)) + 1)
@@ -204,20 +210,18 @@ def judge(ground, places, walls, reached, a, b, out, h):
 
 def in_the_open(ground, reached, size, across, front, back, past):
     """Whether a wall `across` yalms wide stands on open ground, so that it closes no way: people walk from its front to its
-    back and from there to its front again within ROUND. From ground nobody reaches they first come down to where people do.
-    The inside of a post or a tree is a NOOK: what counts is the ground past it."""
+    back and from there to its front again within ROUND. The inside of a post or a tree is a NOOK: what counts is the ground
+    past it, if there is any."""
     if front < 0 or across >= POST:
         return False
-    if size[back] < NOOK and not reached[back]:
-        if past < 0 or not reached[past]:
+    if not reached[back]:
+        if size[back] >= NOOK or past < 0 or not reached[past] and size[past] >= NOOK:
+            return False
+        if not reached[past]:
             return True
         back = past
-    elif across >= SHORT_WALL or not reached[back] and size[back] >= MIN_GROUND:
+    elif across >= SHORT_WALL:
         return False
-    elif not reached[back]:
-        back = ground.ways([back], reached, ROUND)[1][0]
-        if back < 0:
-            return False
     return bool(np.isfinite(ground.ways([front, back], [back, front], ROUND)[0]).all())
 
 
@@ -230,12 +234,15 @@ def chains(ground, ends, out, h, gap):
     i, j = cKDTree(ends).query_pairs(gap, output_type='ndarray').T
     on = (i // 2 != j // 2) & (i % 2 != j % 2) & (abs(h[i] - h[j]) < 2) & ((out[i] * out[j]).sum(1) > -0.3)
     i, j = i[on], j[on]
+    # the outer ends of two short pieces that lie end to end can be near each other too
+    on = np.hypot(*(ends[i] - ends[j]).T) <= np.hypot(*(ends[i ^ 1] - ends[j ^ 1]).T)
+    i, j = i[on], j[on]
     far, way = np.hypot(*(ends[i] - ends[j]).T), -(out[i] + out[j])
     way /= np.hypot(*way.T)[:, None] + 1e-9
     mid = (ends[i] + ends[j]) / 2
     end, _ = ground.walk(*(mid - way * 0.8).T, (h[i] + h[j]) / 2, *way.T, 1.6)
     shut = (far < 2 * W.RADIUS) | (((end[:, :2] - mid) * way).sum(1) < 0.3)
-    for k in np.argsort(far):
+    for k in np.argsort(far, kind='stable'):
         if shut[k] and i[k] not in mate and j[k] not in mate:
             mate[i[k]], mate[j[k]] = j[k], i[k]
     done, found = set(), []
@@ -256,7 +263,8 @@ def chains(ground, ends, out, h, gap):
 
 
 def smooth(label, length, least=3.0):
-    """The labels along a chain, where a stretch under `least` yalms takes the label of its longer neighbour."""
+    """The labels along a chain and its stretches of one label. A stretch under `least` yalms takes the label of its longer
+    neighbour. One that closes nothing (None) is taken only between two that do, and takes none itself."""
     label = list(label)
     while True:
         runs, i = [], 0
@@ -264,12 +272,14 @@ def smooth(label, length, least=3.0):
             if j == len(label) or label[j] != label[i]:
                 runs.append((sum(length[i:j]), i, j))
                 i = j
-        total, i, j = min(runs)
-        if len(runs) == 1 or total >= least:
+        for total, i, j in sorted(runs):
+            k = runs.index((total, i, j))
+            beside = [runs[q] for q in (k - 1, k + 1) if 0 <= q < len(runs) and label[runs[q][1]] is not None]
+            if total < least and len(beside) > (label[i] is None):
+                label[i:j] = [label[max(beside)[1]]] * (j - i)
+                break
+        else:
             return label, [(i, j) for _, i, j in runs]
-        k = runs.index((total, i, j))
-        longer = max(runs[q] for q in (k - 1, k + 1) if 0 <= q < len(runs))
-        label[i:j] = [label[longer[1]]] * (j - i)
 
 
 def wall_lines(ground, walls, drawn, reached, known, size):
@@ -279,7 +289,7 @@ def wall_lines(ground, walls, drawn, reached, known, size):
     if not len(a):
         return []
     label, front, back, past = judge(ground, Places(ground), walls, reached, a, b, out, h)
-    behind, lines = seen_behind(drawn, (a + b) / 2, out, h), []
+    behind, lines = seen_behind(drawn, (a + b) / 2, out, h, np.where(back >= 0, ground.h[back], h)), []
     for chain in chains(ground, np.stack([a, b], 1), np.stack([out, out], 1), np.stack([h, h], 1), GAP):
         names, runs = smooth([label[k] for k, _ in chain], [math.dist(a[k], b[k]) for k, _ in chain])
         for i, j in runs:
@@ -300,7 +310,7 @@ def wall_lines(ground, walls, drawn, reached, known, size):
     kept = []
     for w in lines:
         if w['stops'] != 'both ways' or not any(
-                v['stops'] == 'both ways' and abs(v['h'][0] - w['h'][0]) < 14
+                v['stops'] == 'both ways' and abs(v['h'][0] - w['h'][0]) < 4
                 and w['line'].intersection(v['line'].buffer(1.3)).length > 0.7 * w['length'] for v in kept):
             kept.append(w)
     return kept
@@ -327,11 +337,9 @@ def drop_lines(ground, known, part):
     tree, found = cKDTree(mid), {}
     merged = shapely.line_merge(MultiLineString(list(np.stack([mid + side, mid - side], 1))), directed=True)
     for line in shapely.get_parts(merged):
-        if line.length < 2:
-            continue
         at = tree.query([line.interpolate(s).coords[0] for s in np.arange(W.SPACING / 2, line.length, W.SPACING)])[1]
         top, foot = a[at], b[at]
-        if np.median(ground.h[top] - ground.h[foot]) >= FALL and np.isinf(ground.ways(foot[:1], top[:1], ROUND)[0][0]):
+        if np.median(ground.h[top] - ground.h[foot]) >= FALL and np.isinf(ground.ways(foot[::8], top[::8], ROUND)[0]).any():
             back = bool((part[top] == part[foot]).mean() > 0.5)
             found.setdefault(back, []).append((line.simplify(0.6), top, foot, way[at]))
     lines = []
@@ -344,7 +352,8 @@ def drop_lines(ground, known, part):
             lines.append({'line': line.reverse() if chain[0][1] else line, 'kind': 'drop', 'stops': 'from the right',
                           'way_back': way_back, 'fall': float(np.median(ground.h[top] - ground.h[foot])),
                           'h': [float(ground.h[foot].min()), float(ground.h[top].max())], 'length': line.length})
-    return lines
+    long = shapely.STRtree([w['line'] for w in lines if w['length'] >= 2])        # specks beside a ledge say nothing more
+    return [w for w in lines if w['length'] >= 2 or not w['way_back'] and not len(long.query(w['line'], 'dwithin', DROP_GAP))]
 
 
 def compass(points):

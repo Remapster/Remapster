@@ -801,7 +801,7 @@ class Records(Alternate):
         with mock.patch('tools.mapgen.reach.rid_boxes', side_effect=lambda c, z: list(boxes.get(z, boxes[900]))), \
                 mock.patch.object(Bundle, 'frame', return_value=frame), mock.patch('tools.mapgen.reach.cell_u2', return_value=1), \
                 mock.patch('tools.mapgen.reach.B.load_spans'), \
-                mock.patch('tools.mapgen.reach.flood_bake', side_effect=lambda m, p, b, *a: seen.append([x.kind for x in b]) or (_ for _ in ()).throw(Killed())):
+                mock.patch('tools.mapgen.reach.flood_bake', side_effect=lambda m, p, b, *a, **k: seen.append([x.kind for x in b]) or (_ for _ in ()).throw(Killed())):
             for zone, kind in ((900, '_'), (900, 'z'), (901, '_')):
                 boxes[zone] = [rid(kind)] if zone == 900 else boxes[zone]
                 with self.assertRaises(Killed):
@@ -830,7 +830,7 @@ class Records(Alternate):
             with mock.patch('tools.mapgen.reach.rid_boxes', side_effect=lambda c, z: list(lent.get(z, []))), \
                     mock.patch.object(Bundle, 'frame', return_value=frame), mock.patch('tools.mapgen.reach.cell_u2', return_value=1), \
                     mock.patch('tools.mapgen.reach.B.load_spans', return_value=spans), \
-                    mock.patch('tools.mapgen.reach.flood_bake', side_effect=lambda m, p, b, *a: seen.append((b, a[-1])) or (_ for _ in ()).throw(Killed())), \
+                    mock.patch('tools.mapgen.reach.flood_bake', side_effect=lambda m, p, b, *a, **k: seen.append((b, a[-1])) or (_ for _ in ()).throw(Killed())), \
                     self.assertRaises(Killed):
                 reach.build(self.b, client, {})
             self.assertEqual([b.kind for b in seen[-1][0]], want)

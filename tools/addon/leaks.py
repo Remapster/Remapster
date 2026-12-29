@@ -42,6 +42,7 @@ KINDS = [
     (r'FOLDER/maps/(index|\d+-\d+)\.json\.zst', 'json'),
     (r'FOLDER/maps/\d+-\d+\.svg\.zst', 'svg'),
     (r'FOLDER/maps/paper-[a-z]+\.jpg\.zst', 'paper'),
+    (r'FOLDER/maps/route-\d+-\d+\.png\.zst', 'route'),
     (r'FOLDER/data/([a-z]+\.toml|GUIDE\.md|themes/GUIDE\.md|themes/(paper|midnight|blueprint|dark-clean|game)/package\.toml|themes/paper/PICTURES\.md|PACK/((minimap|fullmap|compass)/)?theme\.toml|PACK/map(-[a-z]+)?\.toml|PACK/fonts/[\w-]+\.txt)', 'committed'),
     (r'FOLDER/data/PACK/icons(-[a-z]+)?/[\w-]+\.svg', 'committed svg'),
     (r'FOLDER/data/PACK/icons/[\w-]+\.png', 'committed png'),
@@ -214,10 +215,11 @@ def ships(path):
 
 
 def papers(commit):
-    """{name in the pack: the picture of the paper}, made again from a commit: the only pictures that may leave."""
+    """{name in the pack: the picture}: the papers, made again from a commit, and its hand-drawn ways. No other pictures of maps may leave."""
     def of(path):
         return subprocess.run(['git', 'cat-file', 'blob', f'{commit}:{path}'], cwd=REPO, capture_output=True, check=True).stdout
-    return paper.make(of(paper.SHEET), json.loads(of(paper.TOKENS)))
+    ways = [p for p in committed(commit) if p.startswith('routes/')]
+    return paper.make(of(paper.SHEET), json.loads(of(paper.TOKENS))) | {f'route-{os.path.basename(p)}': of(f'{SOURCE}/{p}') for p in ways}
 
 
 def git_hash(data):
@@ -250,9 +252,9 @@ def check(path, version, known, find, sheets):
                 data = z.read(info)
                 if name.endswith('.zst'):
                     data = unpack(data)
-                if kind == 'paper':
+                if kind in ('paper', 'route'):
                     if data != sheets.get(name.split('/')[-1].removesuffix('.zst')):
-                        raise Stop('is not the paper that the commit makes')
+                        raise Stop(f'is not the {kind} that the commit has')
                     continue
                 if kind == 'committed png':
                     check_png(data)

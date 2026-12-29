@@ -260,16 +260,19 @@ def out_of_date(bundle, trim):
     return bundle.frame().get('notfloor') != digest(ops(bundle, trim))
 
 
-def refresh(bundle, trim):
+def refresh(bundle, trim, client=None):
     """Reruns `walkable` and `heights` when the ops changed. Returns whether it did. While `heights` still has to run
     the digest says so, so a run cut short is done again."""
     if not out_of_date(bundle, trim):
         return False
-    from . import heights, walkable
+    from . import barriers, heights, walkable
     walkable.build(bundle)
     done = bundle.frame()
     bundle.write_json({**done, 'notfloor': 'heights to do'}, 'frame.json')
     heights.build(bundle)
+    barriers.advice('barriers', bundle)
+    barriers.advice('drops', bundle, client)
+    barriers.advice('stops', bundle, client)
     bundle.write_json(done, 'frame.json')
     return True
 

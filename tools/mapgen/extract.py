@@ -1042,7 +1042,7 @@ def build(bundle, client=None, measured=None):
     trim = read_trim(bundle)
     if not trim['trims']:
         raise SystemExit(f'{os.path.join(bundle.zone, TRIM)} has no trims')
-    redone = NF.refresh(bundle, trim)          # the data's floor without what is not floor, before anything reads it
+    redone = NF.refresh(bundle, trim, client)          # the data's floor without what is not floor, before anything reads it
     if not measured or measured['trim'] != trim:
         measured = None
     sc = measured['sc'] if measured else scene(bundle, client)

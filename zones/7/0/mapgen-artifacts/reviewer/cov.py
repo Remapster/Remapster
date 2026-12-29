@@ -1,7 +1,8 @@
-import json,sys,pathlib
-p=pathlib.Path('out/review-delta.json')
-d=json.loads(p.read_text()) if p.exists() else {"format":"remapster-review-delta/1","summary":"in progress","remarks":{},"coverage":{},"new":[],"changes":[]}
-u=json.load(sys.stdin)
-d["coverage"].update(u.get("coverage",{})); d["new"]+=u.get("new",[])
-if "summary" in u: d["summary"]=u["summary"]
-p.write_text(json.dumps(d,indent=1,ensure_ascii=False)); print(len(d["coverage"]),len(d["new"]))
+# usage: cov.py  < lines "CELL: words"
+import json,os,sys
+p='out/review-delta.json'
+d=json.load(open(p)) if os.path.exists(p) else {"format":"remapster-review-delta/1","summary":"in work","remarks":{},"coverage":{},"new":[],"changes":[]}
+for l in sys.stdin:
+    if ':' in l:
+        c,t=l.strip().split(':',1); d['coverage'][c]=t.strip()
+json.dump(d,open(p,'w'),indent=1); print(len(d['coverage']))

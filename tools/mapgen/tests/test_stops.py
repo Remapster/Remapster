@@ -82,19 +82,42 @@ class StopsTest(unittest.TestCase):
         solid = s().wall(30, 13.7, 30, 0, 0, 4).wall(30, 30, 30, 16.3, 0, 4)
         self.assertEqual(len(lines(solid, s())), 2)
 
+    def test_what_stands_behind_a_wall(self):
+        """Steps are no reason to leave a wall out, and the wall at the mouth of a way through rock is listed."""
+        s = lambda: Soup().floor(0, 0, 60, 5, 0).wall(60, 0, 0, 0, 0, 4).wall(0, 5, 60, 5, 0, 4)
+        steps = lambda: s().stairs(31, 0, 41, 5, 0, 3, 10)
+        self.assertEqual(len(lines(steps().wall(30, 5, 30, 0, 0, 4), steps())), 1)
+        rock = lambda: Soup().floor(0, 0, 60, 30, 0).wall(31, 30, 31, 17, 0, 4).wall(31, 13, 31, 0, 0, 4)
+        (_, line), = lines(rock().wall(30, 30, 30, 0, 0, 4), rock())
+        self.assertAlmostEqual(line.centroid.y, 512 - 15, delta=1)
+
+    def test_something_overhead(self):
+        """A low block that nobody sees: its under side has no way out to the side, and that is no trouble."""
+        s = lambda: Soup().floor(0, 0, 60, 30, 0)
+        lines(s().block(20, 10, 28, 18, 1.4, 4), s())
+
+    def test_a_short_wall_runs_one_way(self):
+        s = lambda: Soup().floor(0, 0, 60, 2.8, 0).wall(60, 0, 0, 0, 0, 4).wall(0, 2.8, 60, 2.8, 0, 4)
+        (p, line), = lines(s().wall(30, 2.8, 30, 0, 0, 4), s(), seeds=[(2, 1.4)])
+        self.assertEqual((p['from'], line.is_simple), ('W', True))
+        self.assertLess(line.length, 3)
+
     def test_what_stands_in_the_open_closes_nothing(self):
         s = lambda: Soup().floor(0, 0, 60, 30, 0)
         self.assertEqual(lines(s().block(20, 10, 23, 13, 0, 4), s()), [])              # a post
         self.assertEqual(len(lines(s().wall(30, 23, 30, 8, 0, 4), s())), 1)            # a long wall
 
     def test_a_drop_and_the_way_round(self):
-        """A ledge without a way up, one with a far way round, and one with steps close by, which is no news."""
-        ledge = lambda: Soup().floor(0, 0, 30, 60, 4).wall(30, 0, 30, 60, 0, 4).floor(30, 0, 60, 60, 0)
+        """A ledge without a way up, one with a ramp far off at one end, and one with a ramp close by, which is no news."""
+        ledge = lambda n=60: Soup().floor(0, 0, 30, n, 4).wall(30, 0, 30, n, 0, 4).floor(30, 0, 60, n, 0)
         (p, line), = lines(ledge())
         self.assertEqual((p['kind'], p['down_to'], p['way_back'], p['fall']), ('drop', 'E', False, 4))
         self.assertGreater(line.length, 55)
         self.assertGreater(line.coords[0][1], line.coords[-1][1])                      # up the map: its right is east
         self.assertEqual(lines(ledge().floor(30, 26, 42, 34, 4, h1=0)), [])
+        for n in (0, 192):
+            (p, _), = lines(ledge(200).floor(30, n, 42, n + 8, 4, h1=0))
+            self.assertTrue(p['way_back'])
 
     def test_the_side_of_the_map(self):
         self.assertEqual(stops.compass([(0, 0), (10, 0)]), 'S')

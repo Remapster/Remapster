@@ -31,6 +31,7 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
 - walkable.geojson (every role's, the surveyor's too): the walkable floor of each level and the rooms' floors, its
   `walkable` and `interior` features only (in px for the roles in px), and walkable.floor-L<k>.png, a picture of each
   level's floor on the 2048 px grid: inputs, to tell walkways from decoration and scenery; no check reads them;
+  barriers.geojson, the rock faces and thin walls that floor runs across, red in those pictures (SPEC 52);
 - stops.geojson, in px, and stops.png, a picture of it over the floor (SPEC 53), for a map whose setup made it: where
   something unseen stops people and where they can drop. An input too: no check reads it;
 - gallery/: the wall-simplification examples of assets/examples/gallery (pinned like the style files) and their
@@ -134,8 +135,9 @@ TERMS = ('terms.md', '.claude/skills/remapster-terminology/roles.md')    # every
 TOKENS, TOKENS_CSS = 'assets/style/tokens.json', 'assets/style/tokens.css'
 WITHHELD = ('edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
 WALKABLE = 'walkable.geojson'               # the walkable floor by level and the rooms: every role's input (Akaden)
+BARRIERS = 'barriers.geojson'                # beside it: the rock faces and walls its floor runs across (barriers.py)
 WALK_KINDS = ('walkable', 'interior')       # of its features: not the floor nobody walks, the edges or the water
-STOPS = 'stops.geojson'               # the unseen walls and the drops (SPEC 53)
+STOPS = 'stops.geojson'                     # the unseen walls and the drops (SPEC 53)
 ROOMS = 'rooms.geojson'                     # the rooms' floors from walkable.geojson, no street floor (SPEC 22.8)
 GALLERY = 'assets/examples/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
@@ -218,10 +220,11 @@ ZONE_REVIEWER = 'zone-reviewer'
 ROLES[ZONE_REVIEWER] = Role(ZONE_REVIEWER, 'review-in', None, ('review-delta.json',), (), (), draws=False)
 # What a sandbox may not hold: the paths and files of the hand-drawn maps, and the word itself. An editor's name is no
 # trace (Spalose gives remarks and runs mapgen from a folder of that name).
-TRACES = re.compile(r'mapgen\.agent|img/maps|assets/examples|art\.png|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
+TRACES = re.compile(r'mapgen\.agent|img/maps|assets/examples|remapster2/routes|art\.png|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
 TEXT = ('.md', '.json', '.geojson', '.txt', '.svg')
-# The folders of the hand-drawn maps and of their crops, wherever they stand (addons/remapster/img/maps): refs.ART_DIR
-DRAWN = ('img/maps', 'assets/examples')
+# The folders of the hand-drawn maps (addons/remapster/img/maps: refs.ART_DIR), of their crops and of the addon's
+# hand-drawn routes (addons/remapster2/routes), wherever they stand
+DRAWN = ('img/maps', 'assets/examples', 'remapster2/routes')
 
 
 def sha(path):
@@ -353,9 +356,10 @@ WALK_RGB = {0: (60, 170, 70), 1: (230, 140, 30), 2: (150, 70, 200), 3: (200, 60,
 ROOM_RGB = (60, 110, 230)
 
 
-def walkable_pictures(doc):
+def walkable_pictures(doc, barriers=()):
     """{level: RGB picture (PIL) of 2048 px}: one per level of walkable.geojson (map units), that level's floor
-    filled in its colour and its rooms in blue over the other levels' floor in grey, with the cell grid."""
+    filled in its colour and its rooms in blue over the other levels' floor in grey, with the cell grid. `barriers`: the features of
+    barriers.geojson (map units), red."""
     from PIL import Image, ImageDraw
     from shapely.geometry import shape
     feats = [(f['properties'], shape(f['geometry'])) for f in doc['features']
@@ -390,6 +394,9 @@ def walkable_pictures(doc):
                 edge = tuple(int(c * 0.6) for c in rgb)
                 for ring in (ext, *holes):
                     dr.line(ring, fill=edge)
+        red = [q for f in barriers if f['properties']['level'] == lv for q in f['geometry']['coordinates']]
+        for x, y in red:
+            dr.rectangle((x * s - 2, y * s - 2, x * s + 1, y * s + 1), fill=(210, 0, 0))
         for i in range(16):                          # the cells: A-O east, 1-15 south, 128 px from 64
             v = 64 + 128 * i
             dr.line([(v, 0), (v, 2047)], fill=(150, 150, 150))
@@ -397,7 +404,8 @@ def walkable_pictures(doc):
             if i < 15:
                 dr.text((128 + 128 * i - 4, 4), 'ABCDEFGHIJKLMNO'[i], fill=(0, 0, 0))
                 dr.text((4, 124 + 128 * i), str(i + 1), fill=(0, 0, 0))
-        dr.text((80, 2030), f'walkable floor of level {lv} (colour), its rooms (blue), the other levels (grey)',
+        dr.text((80, 2030), f'walkable floor of level {lv} (colour), its rooms (blue), the other levels (grey)'
+                + (', rock faces and walls in it (red)' if red else ''),
                 fill=(0, 0, 0))
         out[lv] = im
     return out
@@ -438,17 +446,23 @@ def _walkable_files(bundle, R, folder, placed):
         doc = json.load(fh)
     atomic_write(os.path.join(folder, WALKABLE), json_text(walkable_doc(doc, px=R.in_px)))
     placed[WALKABLE] = None
-    pictures = walkable_pictures(doc)
-    for lv, im in pictures.items():
+    red = []
+    if bundle.exists('geometry', BARRIERS):
+        lines = bundle.read_json('geometry', BARRIERS)
+        red = lines['features']
+        atomic_write(os.path.join(folder, BARRIERS), json_text(LY.px_geojson(lines) if R.in_px else lines))
+        placed[BARRIERS] = None
+    for lv, im in walkable_pictures(doc, red).items():
         rel = f'walkable.floor-L{lv}.png'
         im.save(os.path.join(folder, rel), optimize=True)
         placed[rel] = None
     src = os.path.join(bundle.zone, STOPS)
-    if R.in_px and pictures and os.path.exists(src):        # a map set up before SPEC 53 has none
+    floors = walkable_pictures(doc) if R.in_px and os.path.exists(src) else {}       # a map set up before SPEC 53 has no stops
+    if floors:
         with open(src, encoding='utf-8') as fh:
             doc = LY.px_geojson(json.load(fh))
         atomic_write(os.path.join(folder, STOPS), json_text(doc))
-        stops_picture(doc, pictures[min(pictures)]).save(os.path.join(folder, 'stops.png'), optimize=True)
+        stops_picture(doc, floors[min(floors)]).save(os.path.join(folder, 'stops.png'), optimize=True)
         placed.update({STOPS: None, 'stops.png': None})
 
 

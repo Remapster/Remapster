@@ -19,4 +19,5 @@ Use these words, and only in this meaning. Quote a remark as it was written.
 - **exit**: a way out to another zone. **Passage**: the way to another map of this zone. **Link**: only the button on the finished map that opens another map.
 - **place**: a named place on the map, with coordinates.
 - **drop**: a height difference people cannot walk up. **Ledge**: the line drawn at a drop.
+- **unseen wall**: a wall that stops people in the game with nothing drawn along it.
 - **landmark**: a thing people find their way by. **Ornament**: only the title banner, compass and the like.
