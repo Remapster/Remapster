@@ -26,6 +26,34 @@
     "I-10": "exit z480 is open, the way fades out at x 1120 as on the game map, arrow starts at its end, name clear; the tunnel the data has further on is rightly left out"
    },
    "summary": "The map is right and easy to follow: both tunnels and the chamber sit on the data, both exits are open and named, and the rock step and the broken tube are explained. Only small blemishes in the drawing are left. Whether the rock step and the two halves of the tube are as closed as drawn is read from the data and not tried in the game."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T00:12Z",
+   "reviewed": {
+    "decor.svg": "2db3338bcfc3fdbccac8795477cdbff28fdd8591",
+    "drawing.svg": "e3e2dac4abc88429e6c617e2c12d40a73d774f80",
+    "labels.json": "ed65add63f1b1c051f66c2cac77d42eadff7ab94",
+    "map.svg": "3ec22e6b8bddf2aadefc7405653cae6c2f663f38"
+   },
+   "coverage": {
+    "G-6": "the bend of the north tunnel is closed on both sides and follows the data; the soft change of tone at c3 is the slope",
+    "H-6": "the north way runs on past exit z482, open, and fades out; the arrow starts past its end",
+    "G-7": "ledge-1 crosses the whole tunnel, the smaller one-way arrow points north, down the step, and its head fits between the walls",
+    "G-8": "wall-7 closes the west half of the tube at x 912 from side to side, and paper fills it; the gap in the middle stays open; crystals and rubble read well; two tube ends are still blunt (F002)",
+    "H-8": "the east half of the tube is closed by wall-6 and filled up to its lines; the chamber wall is unbroken",
+    "G-9": "the chamber's south wall opens into the south tunnel at its true width; both sides unbroken",
+    "H-9": "the chamber's south-east corner is closed, as the data has it; the rest is land",
+    "G-10": "the bend of the south tunnel is closed on both sides and follows the data",
+    "H-10": "the south tunnel runs east at its true width, both sides unbroken, up to the way past the exit",
+    "I-10": "the south way runs on past exit z480, open, and fades out; the arrow starts past its end and points at the name"
+   },
+   "remarks": {
+    "cartographer:tube-west-closed": "followed",
+    "decorator:tube-west-like-east": "followed"
+   },
+   "summary": "The map is right and easy to follow: two tunnels, the chamber between them, and both exits open and named. Both halves of the tube are now closed and filled with paper, as the editors asked, and the gap between them is open. One low blemish for compose is left, two blunt line ends."
   }
  ],
  "findings": [
@@ -47,7 +75,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow's light border pales the ledge and the tunnel walls",
@@ -59,6 +87,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 and both tunnel walls have their full ink beside the arrow; the light border lies on the floor only, and the smaller arrow leaves the ledge easy to see"
     }
    ]
   },
@@ -90,6 +125,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "still so at zoom 10: wall-3 at (921, 1052) and wall-5 at (936, 1052) end round and in full width, while wall-4 and wall-t9c383 taper. The decorator's trial in the handoff tube-ends-blunt points to dark-ground as the cause at wall-5: a fill without an edge line is counted there as a line the wall meets"
     }
    ]
   },
@@ -108,7 +150,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A sliver of floor tone shows round the paper in the tube",
@@ -120,6 +162,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The paper now follows the inner edge of the wall ink on all four sides and goes about half a px under it, so no floor shows between. It does not go to the middle of the walls, because decorations are painted over them and would thin the ink. The new fill of the west half is made the same way.",
+     "changed": [
+      "tube-east-inside",
+      "tube-west-inside"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at zoom 10 the paper reaches the wall ink on all four sides of the east half, and of the new west half too; no strip of floor shows"
     }
    ]
   },
@@ -140,7 +200,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The dark ground has hard, angular corners",
@@ -152,6 +212,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All three patches are traced again from the texture map with curved outlines, in the same places and about the same sizes, flat and without an edge line.",
+     "changed": [
+      "dark-ground",
+      "dark-ground-west",
+      "dark-ground-east"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all three patches now have soft, bent outlines and match the dark patches of the texture map in place and size"
     }
    ]
   }

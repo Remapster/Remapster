@@ -85,6 +85,90 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "regeneration ticket #6",
+   "new_remarks": [
+    "cartographer:tube-west-closed",
+    "decorator:tube-west-like-east"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "2db3338bcfc3fdbccac8795477cdbff28fdd8591",
+      "drawing.svg": "e3e2dac4abc88429e6c617e2c12d40a73d774f80",
+      "labels.json": "ed65add63f1b1c051f66c2cac77d42eadff7ab94",
+      "map.svg": "3ec22e6b8bddf2aadefc7405653cae6c2f663f38"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-8/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two of the four broken tube ends are blunt"
+      }
+     ],
+     "remarks": {
+      "cartographer:tube-west-closed": "ae067a7d3a89",
+      "decorator:tube-west-like-east": "ad6eaf61822f"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:tube-west-closed",
+     "decorator:tube-west-like-east"
+    ],
+    "remarks": {
+     "cartographer:tube-west-closed": "ae067a7d3a89",
+     "decorator:tube-west-like-east": "ad6eaf61822f"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2e6582f2f8fbc9242b17f6ad11af87201b1b88f0",
+      "frame.json": "72bbc81b6b5b8046ba47d1f48733aaa70597d384",
+      "walkable.geojson": "8d1f14a6b6466e3f93647b93f80a7ad004a7aae8"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c3b7952f6b6607432b03987c1d210fa270838705",
+      "edges.geojson": "d2341f25f5ac232b49b8ed5c96efd2619396d352",
+      "features.geojson": "2e6582f2f8fbc9242b17f6ad11af87201b1b88f0",
+      "frame.json": "72bbc81b6b5b8046ba47d1f48733aaa70597d384",
+      "trim.json": "5ece05d374ab84a83435b5f07261affb11383abc",
+      "walkable.geojson": "8d1f14a6b6466e3f93647b93f80a7ad004a7aae8"
+     },
+     "decorator": {
+      "decorator.feedback.json": "7aabb9a0a0d2f7ee87c14823f486ab6ddb8aea1a",
+      "drawing.svg": "e3e2dac4abc88429e6c617e2c12d40a73d774f80",
+      "edges.geojson": "d2341f25f5ac232b49b8ed5c96efd2619396d352",
+      "features.geojson": "2e6582f2f8fbc9242b17f6ad11af87201b1b88f0",
+      "frame.json": "72bbc81b6b5b8046ba47d1f48733aaa70597d384",
+      "trim.json": "5ece05d374ab84a83435b5f07261affb11383abc",
+      "walkable.geojson": "8d1f14a6b6466e3f93647b93f80a7ad004a7aae8"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -102,6 +186,21 @@
    "by": "reviewer",
    "at": "2026-12-26",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 2 started: regeneration ticket #6; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
