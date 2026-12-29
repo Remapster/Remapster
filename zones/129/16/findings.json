@@ -23,6 +23,26 @@
     "I-9": "wall-4 closes the southeast chasm as a pit where it narrows; walls meet it on both sides, clean"
    },
    "summary": "The cave follows the data and keeps the composition of the game map: hall, north way, northeast way, four chasms. Walls join, both passages are open at their doors, and nothing is missing. One fault: the ledge at the small hollow in the northeast way reads as a stray hook."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:06Z",
+   "reviewed": {
+    "decor.svg": "1fab87834989b08966748e00b94d6e6b61bd1cf4",
+    "drawing.svg": "b9127acefbb569ec8ea7f70ddc597f8517edbc42",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ecd07bda51e773ba851992e0645cd59a26291458"
+   },
+   "coverage": {
+    "H-7": "unchanged: north way and its dead end follow the floor, east way open at door _llp",
+    "I-7": "unchanged: east way runs on past the door and fades out, clean",
+    "H-8": "unchanged: chasms are closed pits, shelf ledges stand on real drops",
+    "I-8": "ledge-5 is closed and stands free of the wall, floor on both sides; wall-t54e68 moved 1 px and still fits the rock",
+    "H-9": "unchanged: south wall, chasm pit and shelf ledge follow the data",
+    "I-9": "unchanged: southeast chasm is a closed pit, walls meet it on both sides"
+   },
+   "summary": "The map is ready from the reviewer's side. The hollow in the northeast way now has one closed thin outline on its rim and reads as a hollow; nothing else changed, and no new fault was found."
   }
  ],
  "findings": [
@@ -41,7 +61,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-5 reads as a stray hook, not as the edge of a hollow",
@@ -65,6 +85,13 @@
       "wall-t54e68",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-5 is one closed thin outline on the rim of the hollow, with the floor kept in it. It stands clear of wall-t54e68, the way past it is open, and lint finds no loose end."
     }
    ]
   }
