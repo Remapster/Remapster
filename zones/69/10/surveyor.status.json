@@ -1,0 +1,185 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (caves 0.989; all floor 0.980); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "03c5f4a7ef3a302c8b27a9476a637b95988bde9a",
+    "frame.json": "c51026e7a3d490c243044d1bfb2abdecfcb23263",
+    "walkable.geojson": "d5e53c3575ab9787dd4f3e15de0647654586169a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passage-ends",
+   "text": "The traced walls run straight across four passages: (176,256), (248,280), (256,305) and (314,280) in map units. Leave them open. The caves trim removes the ice doors there (mesh door01). For the last 1 to 2.5 map units at (248,280), (256,305) and (314,280) the picture is empty: that is the sill under the door, still floor.",
+   "applies_to": {
+    "box": [
+     170,
+     250,
+     318,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-south",
+   "text": "The way at (208,272) is cut straight by the data: it goes on to map 69/9. No door stands on this map's side; leave it open.",
+   "applies_to": {
+    "box": [
+     204,
+     264,
+     212,
+     274
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-column",
+   "text": "The white ring at (186,239) is the foot of a pillar of ice that reaches the ceiling, cut off about 3 yalms over the floor. It is a solid thing standing in the cavern. The brief's level 1 piece P4, 'crosses the floor', is a bulge on this pillar: it is no bridge, so draw no bar in floor-L1 and no dashed walls for it. The tracer gives the pillar no line. The game map draws nothing there.",
+   "applies_to": {
+    "box": [
+     181,
+     235,
+     190,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "frozen-waterfall",
+   "text": "The white ring at (200,224) is the foot of a frozen waterfall, several thick strands of ice up to the ceiling, cut off about 3 yalms over the floor. The black ground round it is a shallow hollow with a dark ground texture, about 1.5 yalms lower than the cavern floor. The data has it as floor and the brief lists no water there. The brief's level 1 piece P3 is a ledge on this ice, not a way: no floor-L1 for it.",
+   "applies_to": {
+    "box": [
+     193,
+     217,
+     207,
+     230
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-level-1",
+   "text": "The other eight pieces of level 1 (3 to 6 square yalms each) are three ledges on the ice doors and five on cave rock and stalagmites. None is a way: the map needs no floor-L1.",
+   "applies_to": {
+    "box": [
+     173,
+     218,
+     337,
+     307
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stalagmites",
+   "text": "Pale cones with a small hole in them, on the floor of the big cavern and along the tunnels, are stalagmites cut open by the trim. The largest is at (202,243), with an empty spot about 2 map units wide where the data has no floor. They are things on the floor, not walls; the game map draws none.",
+   "applies_to": {
+    "box": [
+     179,
+     218,
+     212,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-ends",
+   "text": "The tunnels at (256,247) and (336,264) end in rock, in the data and on the game map: closed ends, no passage.",
+   "applies_to": {
+    "box": [
+     250,
+     243,
+     338,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape that the game map draws. Removed are the cave ceilings, the upper parts of the pillar, the waterfall and the stalagmites, and the four ice doors, none of which the game map shows.",
+   "applies_to": {
+    "box": [
+     173,
+     218,
+     337,
+     307
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "03c5f4a7ef3a302c8b27a9476a637b95988bde9a",
+    "frame.json": "c51026e7a3d490c243044d1bfb2abdecfcb23263",
+    "walkable.geojson": "d5e53c3575ab9787dd4f3e15de0647654586169a"
+   },
+   "outputs": {
+    "trim.json": "e88453d16ee3e6f375bf291ccacfbca5769adbce"
+   }
+  }
+ ]
+}
