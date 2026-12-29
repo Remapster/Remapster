@@ -1,0 +1,173 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bb7385aa8912c106c9e300dd2cb861ebbedf055a",
+    "features.geojson": "a2bf9beb8230762c2371dd6c1f3e0d3fbff40834",
+    "frame.json": "1a910057b5e5907e55803fbf6e7e4a5a184bde27",
+    "trim.json": "976c90b4fa8f5eee4cd8c4651f04e5799c374d04",
+    "walkable.geojson": "7a43a0fa24fcc213e5355cffa2287bd0f429debb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-shelves",
+   "text": "The eight short ledges in the big west hall are the edges of four rock shelves, about 2 yalms above the ground below. People walk up through the gap in each; the gap is 8 to 11 px wide in the drawing and only 1 to 2 px in the data, so that it stays readable. The lower terraces have no line: they are mostly slopes people walk up, and only their tips, about 12 px long, are steep. The game map shows none of this.",
+   "applies_to": {
+    "box": [
+     788,
+     1108,
+     940,
+     1260
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-pillars",
+   "text": "The five small closed outlines in the west hall are rock pillars from floor to ceiling, not holes. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     812,
+     1132,
+     920,
+     1236
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-room-hole",
+   "text": "The closed outline is an open shaft with floor of a map below under it, seen in the 3D view of the whole zone, so it is marked as a hole. The game map does not draw it. Whether the game lets players drop in is not known.",
+   "applies_to": {
+    "box": [
+     980,
+     916,
+     1004,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lifts",
+   "text": "Two mine lifts stand here, drawn as plain floor: wooden platforms with ramps north and south, about 15 by 40 px, centres (830, 1168) and (902, 1200). They need the decorator's platform to show. The sides of the platforms drop about 1 yalm and have no ledge.",
+   "applies_to": {
+    "box": [
+     820,
+     1146,
+     912,
+     1220
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulder-doors",
+   "text": "Doors _2l9 and _2la are boulders standing on the hall floor, not doorways, so no wall is there to open. The low loose rocks in the hall are left out too.",
+   "applies_to": {
+    "box": [
+     852,
+     1120,
+     876,
+     1248
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "flat-niches",
+   "text": "Five niches about 2 yalms deep behind pit props are left out, as on the game map: near (977, 1040), (943, 1072), (1135, 1040), (1169, 1072) and (1232, 1104).",
+   "applies_to": {
+    "box": [
+     910,
+     1034,
+     1266,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-solid",
+   "text": "All five ways to other maps are marked as not covered: they are the same kind of open tunnel, and compose had dashed only the one at (768, 1248). Rockfalls that are doors stand at four of them; the one to 93/10 is open.",
+   "applies_to": {
+    "box": [
+     728,
+     1238,
+     770,
+     1258
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bb7385aa8912c106c9e300dd2cb861ebbedf055a",
+    "features.geojson": "a2bf9beb8230762c2371dd6c1f3e0d3fbff40834",
+    "frame.json": "1a910057b5e5907e55803fbf6e7e4a5a184bde27",
+    "trim.json": "976c90b4fa8f5eee4cd8c4651f04e5799c374d04",
+    "walkable.geojson": "7a43a0fa24fcc213e5355cffa2287bd0f429debb"
+   },
+   "outputs": {
+    "drawing.svg": "d64c871ff94af2e334b6be0ceeafbb47943dbabb"
+   }
+  }
+ ]
+}
