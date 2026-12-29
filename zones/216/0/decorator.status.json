@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0d867adc11eb770574b39eabcb79cbfa6be74501",
+    "edges.geojson": "b54eb9a90fcdb3080841c7e9b702f99decf3e6ca",
+    "features.geojson": "50fcf98921641d3c9f9f4fa695126ff9d4a74346",
+    "frame.json": "0852ebc7712b1c59ea9169a94d70e509dffe0175",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "8304d1cd666ba602bc6dabc1bc725c93ffb7ff0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "lookout-l12",
+   "text": "Place 2: the lookout and its ladder, which the original has on the beach, are taken out. The game has no miharidai here, and neither the texture nor the game map shows one.",
+   "applies_to": {
+    "box": [
+     1520,
+     1470,
+     1538,
+     1488
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "other-places",
+   "text": "Places 1 and 3 to 16: no decor or name needed a change. The copied files had no exit name, arrow, hut or camp object there, and the map has no exits. The trees and hills stay as on the original.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sea-name-box",
+   "text": "svgq labels says that Sea of Zafmlug crosses wall-62. Only the box round its three lines does: in the preview no letter touches the coast. The label keeps its given place, which is also where the game map prints it.",
+   "applies_to": {
+    "box": [
+     430,
+     1677,
+     935,
+     1844
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "0d867adc11eb770574b39eabcb79cbfa6be74501",
+    "edges.geojson": "b54eb9a90fcdb3080841c7e9b702f99decf3e6ca",
+    "features.geojson": "50fcf98921641d3c9f9f4fa695126ff9d4a74346",
+    "frame.json": "0852ebc7712b1c59ea9169a94d70e509dffe0175",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "8304d1cd666ba602bc6dabc1bc725c93ffb7ff0c"
+   },
+   "outputs": {
+    "decor.svg": "30115dade63ac5cd4457414a82da184adc1ec096",
+    "labels.json": "c35cc7901f95547b0ef964ac7c8473f3fa7ae172"
+   }
+  }
+ ]
+}
