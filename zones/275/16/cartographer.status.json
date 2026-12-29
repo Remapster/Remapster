@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c1459276b42925c0579c319c61c0546e225b5004",
+    "features.geojson": "c42bb5b6b03cad88554b12b915971c6fda58a91a",
+    "frame.json": "49457e28a2560d28659317f38f2179e2b38c9701",
+    "trim.json": "35092d1379a40249b057a3661b85e7c0bd6833d2",
+    "walkable.geojson": "c0fdc65fd79ebe113e84f9fe5e9abe6ec1b1ead4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hall-plain-square",
-   "text": "The square hall is drawn as a plain square, as on the game map. In the data a wall part leans in at the middle of each side; its pointed foot reaches about 13 px (8 yalms) into the hall. Left out on purpose; if wanted, it is one shallow point in each side's wall.",
+   "id": "hall-wall-points",
+   "text": "The four points in the sides of the square hall are the feet of wall parts that lean in (F001). The game map leaves them out and draws a plain square.",
    "applies_to": {
     "box": [
      1001,
@@ -42,8 +59,46 @@
    "at": "2026-12-28"
   },
   {
-   "id": "wall-faces",
-   "text": "Walls stand on the wall faces a player sees. The texture map and the walkable floor show up to 5 px more floor all round the chambers and beside the corridors: it lies behind those faces and nobody gets there. So the corridors are 12 px wide, narrower than on the game map.",
+   "id": "hanging-blocks",
+   "text": "At (1036, 1152) and (1068, 1152) in the square hall stands a slim ornament, a block about 3 yalms wide on a narrow foot. It is under the size W-08 asks a line for, and the game map does not draw it, so the drops check still lists both spots.",
+   "applies_to": {
+    "box": [
+     1032,
+     1148,
+     1072,
+     1156
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "leaning-walls",
+   "text": "This takes back my r0 entry wall-faces, which was wrong. The walls of the corridors and chambers lean in; their feet stand on the outer edge of the floor, 18 px apart in a corridor, and are drawn there. The lines in walls.svg lie up to 4 px further in, because they show the walls 3 yalms up.",
+   "applies_to": {
+    "box": [
+     928,
+     836,
+     1112,
+     1101
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-jambs",
+   "text": "The short stubs at both ends of each corridor and at the two passages are door frames: the doorway is narrower than the corridor. They are meant.",
    "applies_to": {
     "box": [
      928,
@@ -81,13 +136,13 @@
   },
   {
    "id": "passages-open",
-   "text": "The way west out of the north-west chamber (door _pma, to 275/14) and the way north out of the north-east chamber (door _7mp, to 275/0) are open and run on a short way, though the game map draws closed walls there: the brief lists both as passages.",
+   "text": "The way west out of the north-west chamber (door _pma, to 275/14) and the way north out of the north-east chamber (door _7mp, to 275/0) are open and run on a short way, though the game map draws closed walls there: the brief lists both as passages, and a corridor lies behind each.",
    "applies_to": {
     "box": [
-     892,
-     800,
-     1092,
-     872
+     887,
+     795,
+     1095,
+     875
     ]
    },
    "for": [
@@ -131,6 +186,21 @@
    },
    "outputs": {
     "drawing.svg": "a11c0f1270606743376a1a2522e7b3428ca34986"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c1459276b42925c0579c319c61c0546e225b5004",
+    "features.geojson": "c42bb5b6b03cad88554b12b915971c6fda58a91a",
+    "frame.json": "49457e28a2560d28659317f38f2179e2b38c9701",
+    "trim.json": "35092d1379a40249b057a3661b85e7c0bd6833d2",
+    "walkable.geojson": "c0fdc65fd79ebe113e84f9fe5e9abe6ec1b1ead4"
+   },
+   "outputs": {
+    "drawing.svg": "cd5b62a4fd3106d4b5cbc36a5ba95957cdd8ea1d"
    }
   }
  ]

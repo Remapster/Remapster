@@ -1,21 +1,20 @@
-# Report: 275/16 Outer Ra'Kaznar [U1], r0
+# Report: 275/16 Outer Ra'Kaznar [U1], r1
 
-First drawing. No remarks and no findings to answer.
+## Findings
+- F002, fixed: corridors 18 px wide, chambers full octagons 54 px across, with door jambs at the corridor mouths. In r0 I took the lines 3 yalms up for the wall faces. The walls lean in, and their feet stand on the edge of the floor.
+- F001, fixed: one point in each side of the square hall.
+- F003, fixed: solid sides on both ways past the passages.
 
 ## Drawn
-- Four chambers, five corridors and the square hall, all on `floor-L0`, laid floor and built walls. No rooms: every part is walked through (R-01, R-02).
-- The four chambers have one shape, so one octagon (T-07), open where a corridor or passage meets it.
-- Two passages, open with a short way past them: west from the north-west chamber (275/14), north from the north-east chamber (275/0). The game map draws walls there; the brief lists both as passages.
+- Four chambers, five corridors and the square hall, all on `floor-L0`, laid floor and built walls. No rooms (R-01, R-02).
+- Two passages, west (275/14) and north (275/0), open though the game map draws walls there. In 3D a corridor runs on behind both.
 
-## Moved or left out on purpose
-- Walls stand on the wall faces seen in 3D. Up to 5 px of floor behind them, which the texture map and the walkable floor show, is left out. Corridors are 12 px wide, narrower than on the game map.
-- The chamber outlines are up to 1 px off the traced lines, to make them regular.
-- The square hall is a plain square, as on the game map and as the surveyor advised. The feet of the leaning walls (three traced lines, wall-tfd00e, wall-t08fb4, wall-t62857) are not drawn.
-- The surveyor's plinth ends, the ring over the hall and the rubble are not drawn.
+## Left out on purpose
+- The surveyor's plinth ends, the ring over the hall and the rubble.
+- Two slim ornaments in the square hall at (1036, 1152) and (1068, 1152), too small for a line (W-08).
 
 ## Checks
-- `svgq.py finish`: lint, reach and doors are OK. Drops is not: 10 left, all in the square hall. Eight are the feet of the leaning walls. Two are spots about 2.5 yalms long at (1036, 1152) and (1068, 1152); I left them out as too small and did not find out what they are.
+- `svgq.py finish`: lint, reach and doors are OK. Drops lists 6: the two ornaments, and 4 edges at the hall's north and south points, where the drawn line runs 2 yalms off.
 
 ## Unsure
-- The hall's wall feet reach about 13 px (8 yalms) into the hall, more than the small nooks W-07 lets go. The reviewer may want them as a point in each side.
-- Passage north: in 3D its door (_7mp) stands closed. I went by the brief that it is a way through.
+- The doorways are 14 px from line to line, about 11 px clear; the door is 12.3 px. How the other maps of the zone draw their jambs I cannot see from this folder.
