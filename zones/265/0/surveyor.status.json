@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (field 1.000; all floor 1.000); marked not floor, in none of these shares: 4691 m.u.² of reached floor: field.ops[5] 3589.5 (snow tops over the steep banks of the eastern ways: the ways lie flat at 15 to 16.7 yalm; the game map draws the banks as the edge and nothing on the tops); field.ops[6] 1101.6 (snow tops over the steep banks of the south-western ways: the ways lie flat at 31.4 to 32.9 yalm; the game map draws the banks as the edge and nothing on the tops); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+    "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+    "walkable.geojson": "9a1177569e68e24c47c0653f12f592f9afae359a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "trees-dropped",
+   "text": "The trim removes all conifers and bare trees (_mo_tree2_h, _mo_tree3, _mo_tree4, mo_tree1a_h, mo_tree1b_h): their crowns hide the floor and edges of the snowy ways. The game map draws trees outside the field; those are for the decorator to place from the game map.",
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-tunnel-woh",
+   "text": "The way to Woh Gates (exit z7d2) goes into a tunnel under rock. The trim takes off the rock and the ceiling, so the whole tunnel shows, west and south to about (137, 345). The game map draws the open way with a stub at about (154, 334) and not the tunnel behind it. Draw a short piece, open at its end. The empty ground beside the tunnel is where the rock was cut away: no edge of the land.",
+   "applies_to": {
+    "box": [
+     136,
+     329,
+     156,
+     350
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-tunnel-moh",
+   "text": "The way to Moh Gates (exit z7d0) goes into a tunnel under rock, laid open like the other one, to about (379, 361). The game map stops at about (363, 350). Draw a short piece, open at its end. The empty ground beside it is where the rock was cut away: no edge of the land.",
+   "applies_to": {
+    "box": [
+     360,
+     345,
+     380,
+     362
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "snow-tops",
+   "text": "The snow tops beside the eastern ways and over the south-western ways are marked as no floor. The walkable data counts them as reached, in squares with straight sides, but they lie 2 yalm and more over the ways, behind steep banks, and the game map draws the banks as the edge. The ways are flat, at 15 to 16.7 yalm in the east and 31.4 to 32.9 in the south-west. The straight sides of walkable.geojson there are the ends of terrain pieces: do not draw them. Whether a player can climb a bank somewhere is not checked in the game.",
+   "applies_to": {
+    "box": [
+     316,
+     180,
+     374,
+     362
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "snow-tops-south-west",
+   "text": "The same as snow-tops, for the south-western ways and the bank down to the south edge.",
+   "applies_to": {
+    "box": [
+     140,
+     285,
+     205,
+     362
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-west-basin",
+   "text": "The pictures show a basin north-west of the field that no path reaches. The game map draws only the short spur towards it, at about (168, 165). Nothing is removed there; the walkable data has floor in it, and no exit is listed.",
+   "applies_to": {
+    "box": [
+     142,
+     120,
+     174,
+     175
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "high-ground-unreached",
+   "text": "The large areas in the middle and north of the field that the data does not reach show in the trim as open ground, at floor height or as terraces. The game map draws them as part of the field. Draw them as floor, with paler lines (F-03).",
+   "applies_to": {
+    "box": [
+     200,
+     165,
+     300,
+     270
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lava-cracks",
+   "text": "The dark red bands are cracks in the ground with lava, several yalm deep. The game map draws them as brown ridges. The traced lines along them are broken into short strokes: follow the picture. The seven pairs of doors in brief.md stand where a crack can be crossed (mo_kbtl1_h), such as (206, 189) and (254, 245); the way over is not a room.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "under-the-hill",
+   "text": "The one patch no trim shows, at px (839, 1141), is the ground sheet under a hill. Seen from below it has no way in: no cave, nothing to draw.",
+   "applies_to": {
+    "box": [
+     206,
+     281,
+     214,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+    "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+    "walkable.geojson": "9a1177569e68e24c47c0653f12f592f9afae359a"
+   },
+   "outputs": {
+    "trim.json": "20caf80f55c381a718541bf595f574a31639ff38"
+   }
+  }
+ ]
+}
