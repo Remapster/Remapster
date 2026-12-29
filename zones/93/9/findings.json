@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "93/9",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -54,6 +54,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F017",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9",
+   "box": [
+    1112,
+    1152,
+    1128,
+    1186
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The south passage is dashed, the other two solid",
+   "text": "A passage that simply runs on through the cave has solid sides that fade out on most maps of this zone. Here the one in the south is dashed, while 93/10 draws the same tunnel solid from its side, and the two other passages of this map are solid too. Right: data-covered=\"no\" on it (E-03, Z-01).",
+   "status": "open"
   }
  ]
 }
