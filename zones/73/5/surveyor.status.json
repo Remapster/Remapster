@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.998; all floor 0.997); marked not floor, in none of these shares: 415.1 m.u.² of reached floor: halls.ops[1] 387.8 (mouldings, cornices and column capitals on the walls, 9 yalms over the hall floors; no stair or ramp leads up); halls.ops[2] 22.3 (the same mouldings in the sunken north hall (floor at -4) and its stair corridor); halls.ops[3] 5 (tops of the four posts round the teleporter); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "9cd5ef4e1cd5a8eef47b5b36620f28808d84bf3a",
+    "frame.json": "32a980d03fc018d403c84b6d9a9e1b55266aea7c",
+    "walkable.geojson": "9459adecaf32816040218fe7fd8c70e3725887f3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The map is one storey. The level 1 and 2 pieces of walkable.floor-L1/L2 and of the brief (P1 to P347, 'crosses the floor') are mouldings, cornices and column capitals on the walls, about 9 yalms over the hall floors (5 yalms high in the sunken north hall). No stair leads up. They are marked as not floor: draw no floor-L1 bars and no walls-hidden for them. The cover lists two patches of them, round the west and east great halls, as floor no picture shows.",
+   "applies_to": {
+    "box": [
+     208,
+     200,
+     304,
+     312
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "centre-walls",
+   "text": "The central hall (floor at 0) has no way to the hall north of it (floor at -4) or south of it (floor at +4): solid brick walls stand on both sides, and the game map draws two separate walls there. The walkable floor in walkable.geojson runs through at x 256, y 248 and y 264; that is a fault of the data, so keep both walls closed. The central hall opens only west and east, at the doors _21d and _21e.",
+   "applies_to": {
+    "box": [
+     248,
+     246,
+     264,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blind-doors",
+   "text": "Four closed doors with nothing behind them, at (280, 224), (232, 288), (264, 240) and (248, 272). The game map draws plain wall there. Close the hall wall across them; the small floor stubs in the picture are the doorsteps.",
+   "applies_to": {
+    "box": [
+     231,
+     223,
+     281,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-lines",
+   "text": "The traced lines of the small halls have notches at the half columns, bent ends at the doorways, and the bent corridors have small gaps at their corners and ends. In the data the halls are plain squares and the corridors straight sided. The two small loops at (240, 224) and (272, 288) are one round column each, in the middle of the hall, on open floor.",
+   "applies_to": {
+    "box": [
+     208,
+     200,
+     304,
+     312
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs",
+   "text": "Two flights of stairs: the corridor at x 256, y 217 to 231 goes down from 0 to -4 towards the south, and the one at y 281 to 295 goes down from +4 to 0 towards the south. The middle part of each is steps, the ends are level.",
+   "applies_to": {
+    "box": [
+     252,
+     216,
+     260,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter",
+   "text": "Low platforms with a blue-green round plate, about 1 yalm high or less: the teleporter in the central hall (256, 256), with four posts of about 4 yalms at its corners, and two like it at (272, 224) and (240, 288). The colour is not water. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     238,
+     222,
+     274,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "9cd5ef4e1cd5a8eef47b5b36620f28808d84bf3a",
+    "frame.json": "32a980d03fc018d403c84b6d9a9e1b55266aea7c",
+    "walkable.geojson": "9459adecaf32816040218fe7fd8c70e3725887f3"
+   },
+   "outputs": {
+    "trim.json": "e0aa24b13d12f24be9c9bb900d17efd6eacffee0"
+   }
+  }
+ ]
+}
