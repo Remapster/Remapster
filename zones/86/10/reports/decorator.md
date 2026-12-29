@@ -1,11 +1,11 @@
-# Decorator, 86/10 Everbloom Hollow, r0
+# Decorator, 86/10 Everbloom Hollow, r1
 
-No remarks and no findings in this round.
+r0: no remarks and no findings. r1: F001 fixed, the arrow has its whole size as on 86/11 and 86/12.
 
 ## Drawn
 - Two ponds at the east end, where the game map paints green. The south one goes on under a rock arch into the dark cave.
 - Two flights of stone steps, on the north and the south way down to the east chamber. The texture shows low stone edges across both climbs (about -11 to -19 yalm).
-- A small one-way arrow (E-09) at the cliff, from the upper hollow east to the lower one.
+- A one-way arrow (E-09), in its whole size since r1 (F001), at the cliff, from the upper hollow east to the lower one.
 - No labels: the game map prints none, and there are no exits.
 
 ## Left out

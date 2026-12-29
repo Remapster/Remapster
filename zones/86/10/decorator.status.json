@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "940368e60171120424f518765fbf887a03dfe66c",
+    "edges.geojson": "30aa9f550a36c3d88c720d5f3d38a231ae5ce812",
+    "features.geojson": "a35b5e59f6b3ec144117a772d5db9deec0a57349",
+    "frame.json": "9093fa59bd9d772d751bb3c4250dda0b6fbee1a4",
+    "trim.json": "57930a24e7544b7367689003ceed5da5dc4c9c38",
+    "walkable.geojson": "c64c3401bf9a29a8b1b5375699221534fc1c386b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -86,10 +104,10 @@
    "text": "One-way arrow at ledge-1, going east. The upper floor runs level to the edge and then falls 6 to 10 yalm; that people can drop there is read from the heights and the 3D view, not tested in the game.",
    "applies_to": {
     "box": [
-     1009,
-     1104,
-     1083,
-     1131
+     994,
+     1097,
+     1106,
+     1137
     ]
    },
    "for": [
@@ -133,6 +151,23 @@
    },
    "outputs": {
     "decor.svg": "b2d5d7be8a99c27a602ee60f798961ec17c785b0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "940368e60171120424f518765fbf887a03dfe66c",
+    "edges.geojson": "30aa9f550a36c3d88c720d5f3d38a231ae5ce812",
+    "features.geojson": "a35b5e59f6b3ec144117a772d5db9deec0a57349",
+    "frame.json": "9093fa59bd9d772d751bb3c4250dda0b6fbee1a4",
+    "trim.json": "57930a24e7544b7367689003ceed5da5dc4c9c38",
+    "walkable.geojson": "c64c3401bf9a29a8b1b5375699221534fc1c386b"
+   },
+   "outputs": {
+    "decor.svg": "3bdadcfd8d1f9c145dc9c5b146c5958f76bd7fed",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
