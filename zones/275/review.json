@@ -73,6 +73,31 @@
     "275/9": 3,
     "275/12": 3
    }
+  },
+  {
+   "loop": 1,
+   "round": 2,
+   "at": "2026-12-29T05:56Z",
+   "reviewed": {
+    "275/1": "bcf12f2d905c1ca84d50a7612eb41303c91f33b0",
+    "275/10": "d16ca058c56757c110b5b79a3910d231e3292291",
+    "275/11": "9db672a4d49a759ad7863543bb7f8bb513ed4940",
+    "275/12": "75380696535e7c645e8f54df797ff4d070ae4b5b",
+    "275/13": "90867fb05f515f921038933ae5558421c330888c",
+    "275/14": "eea057c40312dd4fabb7df66e808a0b42e713892",
+    "275/15": "72d813eb43ae1bb9e2e2fc8c907b04375a44ea4e",
+    "275/16": "7a0b1108d9594db8fc3fe081894304b227db6f3c",
+    "275/2": "fa782fc3d241a6a8d56190187fc04e56262b117b",
+    "275/3": "6553ac6b58960346b1e81746f6c13182b37f861d",
+    "275/4": "7568e5464188443d64d3ebb0a20aab42db191e37",
+    "275/5": "07773e9e9f9f101bfd4d7b62391a4f8c8ca8a44f",
+    "275/6": "0daa03776f04adcb65568fb3501891ac9bb96cd7",
+    "275/7": "764c3a49b4120643f24edac70215027440d7d11e",
+    "275/8": "bb52455d835c73b71e4451cc529ac12d0a279d89",
+    "275/9": "5efd025880ccc0192cf55ecdda661424a824949c"
+   },
+   "summary": "The corridors and chambers have one size on all sixteen maps now, and every passage is open and in the same place on both sides. Only low points are left: the roots have a different shape on each map, the long hall of 275/9 has lost one of its two arrows, and only two maps have a number under the title.",
+   "taken": 3
   }
  ],
  "findings": [
@@ -529,7 +554,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The corridors are narrower than on the other maps",
@@ -548,6 +573,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "The refusal is right about the data, and my reason in r0 was wrong. I looked straight down at 880,860: the feet of the walls stand about 12.5 px apart, and the 18 px floor runs on behind them. 275/11 measures the same. What stays is the difference between the maps (Z-01): all fifteen others now draw 18 px, the width nearest to the game map, and 275/12 is the only narrow one, so its corridors change width at the passages to 275/10, 275/11 and 275/14. You offered to widen on a word from here: please do. Right: every corridor 18 px wide, the chambers octagons 54 px across, the doorways at 12 px. The editors are told in the report that 18 px is wider than the walls people see."
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Every corridor is 18 px wide, the bent one and the ways past the four passages too, and all eight chambers are full octagons 54 px across. That is the width on the other fifteen maps, and the passages meet 275/10, 275/11 and 275/14 at the same place. The chamber mouths may stay without wall ends, as on most maps."
     }
    ]
   },
@@ -970,7 +1002,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "fixed",
+   "status": "open",
    "loop": 1,
    "raised": 0,
    "title": "The ledges of the long hall have no one-way arrows",
@@ -989,6 +1021,13 @@
      "by": "zone-reviewer",
      "status": "fixed",
      "text": "Every ledge has its arrow from the raised side to the ramp, as on 275/4."
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Open again: the east arrow, drop-long-hall-east, is gone since the last review. Only the west ledge has one now (909, 1108), so the hall looks as if people can drop on one side only. The two ledges are alike, and the same hall on 275/5 and 275/8 has an arrow on both (Z-01, E-09). Right: one arrow on the east ledge too, the mirror of the west one, crossing at about 947, 1108. If the two heads come too close at this angle, turn both steeper, as on 275/5, where they cross the slanted part of the ledges and keep apart."
     }
    ]
   },
@@ -1024,6 +1063,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "The root is there, but as a cross with square ends, and the five maps with a root show five different shapes. No role could see 275/8, which is my fault: I gave no path. One landmark has one drawing (Z-01). Right: the path of 275/8 moved to this place, same classes. roots: d=\"M1242,1084 C1244,1081 1249,1080 1251,1083 C1253,1086 1252,1089 1250,1091 C1249,1094 1247,1097 1242,1097 C1237,1097 1235,1093 1237,1089 C1238,1087 1241,1087 1242,1084 Z\""
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The root is still a cross with square ends. The map did not come back since the last review, so nobody has had the path yet. It stands in the entry of r1: the path of 275/8 moved to this place."
     }
    ]
   },
@@ -1059,6 +1105,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "The root is there, but as a shape with four arms, and the five maps with a root show five different shapes. No role could see 275/8, which is my fault: I gave no path. One landmark has one drawing (Z-01). Right: the path of 275/8 moved to this place, same classes. roots: d=\"M1054,1180 C1056,1177 1061,1176 1063,1179 C1065,1182 1064,1185 1062,1187 C1061,1190 1059,1193 1054,1193 C1049,1193 1047,1189 1049,1185 C1050,1183 1053,1183 1054,1180 Z\""
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The root still has four arms. The map did not come back since the last review, so nobody has had the path yet. It stands in the entry of r1: the path of 275/8 moved to this place."
     }
    ]
   },
@@ -1094,6 +1147,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "The root is there, but as a star with six points, and the five maps with a root show five different shapes. No role could see 275/8, which is my fault: I gave no path. One landmark has one drawing (Z-01). Right: the path of 275/8 moved to this place, same classes. roots: d=\"M894,1024 C896,1021 901,1020 903,1023 C905,1026 904,1029 902,1031 C901,1034 899,1037 894,1037 C889,1037 887,1033 889,1029 C890,1027 893,1027 894,1024 Z\" roots-north: d=\"M958,768 C960,765 965,764 967,767 C969,770 968,773 966,775 C965,778 963,781 958,781 C953,781 951,777 953,773 C954,771 957,771 958,768 Z\""
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Both roots are still stars with six points. The map did not come back since the last review, so nobody has had the path yet. It stands in the entry of r1: the path of 275/8 moved to this place."
     }
    ]
   },
@@ -1132,6 +1192,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "The root is there, but as a plain circle, and the five maps with a root show five different shapes. No role could see 275/8, which is my fault: I gave no path. One landmark has one drawing (Z-01). Right: the path of 275/8 moved to this place, same classes. great-root (a path in place of the circle): d=\"M1086,892 C1088,889 1093,888 1095,891 C1097,894 1096,897 1094,899 C1093,902 1091,905 1086,905 C1081,905 1079,901 1081,897 C1082,895 1085,895 1086,892 Z\""
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The root is still a plain circle. The map did not come back since the last review, so nobody has had the path yet. It stands in the entry of r1: the path of 275/8 moved to this place."
     }
    ]
   },
@@ -1411,6 +1478,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "Still so: only 275/1 and 275/2 have a map number under the title."
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Still so: only 275/1 and 275/2 have a map number under the title."
     }
    ]
   },
@@ -1431,7 +1505,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "Stair lines on the ramp of the long hall",
@@ -1443,6 +1517,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 2,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both stair lines are gone and the ramp is plain floor, as in the same hall on 275/3, 275/5 and 275/8. This is no duplicate of F020: that one is about the arrows on the ledges, this one was about stair lines on the ramp beside them."
     }
    ]
   }

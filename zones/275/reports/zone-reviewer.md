@@ -1,16 +1,20 @@
-# Zone review of 275, r1
+# Zone review of 275, r2
 
-25 of the 31 findings are fixed. Open: the corridors of 275/12 (medium), the shape of the roots on 275/1, 275/2, 275/4 and 275/6 (low), and the map number under the title (low, for compose). New: two stair lines on 275/9 (low).
+The two changed maps, 275/9 and 275/12, were looked at with what they meet. 275/12 now has the corridor width of the other maps, and the stair lines on 275/9 are gone. No medium finding is left. Six low ones are open:
+
+- **Roots** on 275/1, 275/2, 275/4 and 275/6: each has another shape than on 275/8. These maps did not come back after r1, so the path given there has not been used. It is ready in the r1 entry of each finding.
+- **Arrow** on 275/9: the one on the east ledge of the long hall is gone, the one on the west ledge is there. Opened again as F020.
+- **Map number** under the title, only on 275/1 and 275/2 (for compose).
+
+F032 is no duplicate of F020: one is about stair lines, the other about arrows. The first is fixed.
 
 ## For the editors: the corridor width
 
-In r0 I said the corridors are truly 18 px wide. That was wrong. The cartographer of 275/12 showed it, and I checked it in 3D: the walls people see stand about 12.5 px (8 yalms) apart, and the floor in the data runs on about 3 px behind each of them. The game map draws the corridors about 18 px wide.
-
-Because of my finding ten maps were widened, and fifteen of sixteen now have 18 px. I ask 275/12 to follow, as one width for the zone matters more to a player than 3 px on each side, and the game map is nearer to it. If the editors want the true width, all sixteen maps have to go to about 12 px, and this finding is to be dropped.
+All sixteen maps draw the corridors 18 px wide, as the game map does. In 3D the walls people see stand only about 12.5 px (8 yalms) apart, and the floor in the data runs on behind them. My finding of r0 took 18 px for the true width, and that was wrong; ten maps were widened because of it, and 275/12 after them, for the sake of one width. If the true width is wanted, all sixteen maps have to change.
 
 ## Unsure
 
-- **Door frames.** 275/1, 275/6, 275/7, 275/8, 275/9, 275/11 and 275/16 draw short wall ends where a corridor meets a chamber; the other maps with chambers mostly do not. The frames are there in 3D, but there is no door. It is a small thing, so I raised nothing.
-- **Ways past the passages** are 12 px wide on some maps and 18 px on others. Both are open and in the right place.
-- **Doors to the middle.** All six are open now. Where they lead I still cannot see.
-- **One-way drops** are read from the heights and the 3D view, not tried in the game.
+- The east arrow on 275/9 may have been taken out on purpose, because the two heads came close together. I cannot see the map's own findings from here.
+- 275/1, 275/6, 275/7, 275/8, 275/9, 275/11 and 275/16 draw short wall ends where a corridor meets a chamber; most other maps do not. I raised nothing.
+- Where the six doors to the middle lead I cannot see. All are drawn open.
+- The one-way drops are read from the heights and the 3D view, not tried in the game.
