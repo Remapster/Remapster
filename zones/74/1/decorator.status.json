@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ddfd6132d7dbe6912bceeb2817bde81407a361d0",
+    "edges.geojson": "af2f75a5341bbff180241359618a6738a42a63e7",
+    "features.geojson": "26ee55adb65dd9c0599bb0e7ecaaa626e6349872",
+    "frame.json": "6177a846571df3996b310e29d7e616dae4d671d1",
+    "trim.json": "1be89680c292d72fe7a3dbb2f4e898e2140faf12",
+    "walkable.geojson": "651b5f47b285438d98cb19625032b3d8b895c5ab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no name inside the map, only its title, and the brief has no exits, so labels.json is empty on purpose. The area names in the drawing (Northwest Halls and so on) are only group names and are not printed.",
+   "applies_to": {
+    "box": [
+     736,
+     796,
+     1184,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-narrow",
+   "text": "The stair lines are 14 px wide in corridors 24 px wide on purpose: in 3D the treads fill only the middle, and the strips beside them are smooth ramps, which stay plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     736,
+     796,
+     1184,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporters-added",
+   "text": "The four teleporters at (832, 960), (1088, 960), (832, 1216) and (1088, 1216) are drawn though the game map leaves them out, as people find their way by them. All four have one simplified drawing. They have no paper fill because people walk on them, and the blue round is no water.",
+   "applies_to": {
+    "box": [
+     800,
+     928,
+     1120,
+     1248
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "column-bases",
+   "text": "The columns on low round bases in the middle of eight halls are left out, as on the game map: (896, 896), (896, 1024), (1024, 1024), (1152, 1024), (768, 1152), (896, 1152), (1024, 1152) and (1024, 1280).",
+   "applies_to": {
+    "box": [
+     736,
+     864,
+     1184,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ddfd6132d7dbe6912bceeb2817bde81407a361d0",
+    "edges.geojson": "af2f75a5341bbff180241359618a6738a42a63e7",
+    "features.geojson": "26ee55adb65dd9c0599bb0e7ecaaa626e6349872",
+    "frame.json": "6177a846571df3996b310e29d7e616dae4d671d1",
+    "trim.json": "1be89680c292d72fe7a3dbb2f4e898e2140faf12",
+    "walkable.geojson": "651b5f47b285438d98cb19625032b3d8b895c5ab"
+   },
+   "outputs": {
+    "decor.svg": "88531f60960d6cbb59c7c35001d29692f52967ce",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
