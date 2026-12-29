@@ -1,0 +1,265 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+    "walkable.geojson": "6e3d60040042acc42f038de957a5c8371e591593"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "terraces-left-out",
+   "text": "The flat land at about 12 yalms round the halls and between the ruins is left as paper, as on the game map. The walkable data has pieces of it, but its walls rise 6 to 8 yalms from the floor and the ramps run through tunnels under it; no way up was found. Its edges are the paler lines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "water-edges",
+   "text": "Every pool has a closed water edge in walls and a gap in the floor. Fill the water to that line; it needs no second edge. The fountain on the north plaza is a circle of 24 px round 1024,761; its ring and steps are yours.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs seen, drawn as plain floor: two flights in each hall down to the sunken floor (west: 385-450,705-762; 605-675,665-705; 200-245,935-1015; 205-235,1160-1240), the tunnels from the halls to the ruins, the two flights from the south plaza to the inner court at 905,1325 and 1143,1325, and the ramp at the north exit (1012-1036,600-645). The east side mirrors the west about x = 1024.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rotunda",
+   "text": "The round junction between two halls has an open shaft over it, which the game map draws as two circles at 340,869 and 1708,869. A landmark there helps.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "causeway-gates",
+   "text": "Doors _3e2 and _3e3 stand on the causeway between two pools. The game map draws the strip there as floor, so it is drawn as open causeway, with no room and no line across.",
+   "applies_to": {
+    "box": [
+     978,
+     870,
+     1070,
+     1355
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-bar-per-hall",
+   "text": "The game map draws two bars across each hall. The data has one whole bar; of the other only its two stubs and rubble are left, so only the stubs are drawn.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "frame-cut",
+   "text": "The outermost alcove of each outer hall reaches past the map's frame (to x = 29 and 2019). It is cut at the frame.",
+   "applies_to": {
+    "box": [
+     60,
+     1130,
+     110,
+     1262
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "frame-cut-east",
+   "text": "As frame-cut, on the east side.",
+   "applies_to": {
+    "box": [
+     1938,
+     1130,
+     1988,
+     1262
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lower-chamber-1",
+   "text": "A chamber level with the sunken floor; people enter it by a way under the walk round the hall, so it has no opening on the drawn level.",
+   "applies_to": {
+    "box": [
+     72,
+     1060,
+     128,
+     1154
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lower-chamber-2",
+   "text": "A chamber level with the sunken floor; people enter it by a way under the walk round the hall, so it has no opening on the drawn level.",
+   "applies_to": {
+    "box": [
+     1921,
+     1060,
+     1977,
+     1154
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lower-chamber-3",
+   "text": "A chamber level with the sunken floor; people enter it by a way under the walk round the hall, so it has no opening on the drawn level.",
+   "applies_to": {
+    "box": [
+     1504,
+     557,
+     1568,
+     619
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lower-chamber-4",
+   "text": "A chamber level with the sunken floor; people enter it by a way under the walk round the hall, so it has no opening on the drawn level.",
+   "applies_to": {
+    "box": [
+     480,
+     558,
+     544,
+     619
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "band-chamber-1",
+   "text": "A chamber under the raised strip; its door opens under the strip's edge to the low basin beside it.",
+   "applies_to": {
+    "box": [
+     469,
+     1226,
+     505,
+     1310
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "band-chamber-2",
+   "text": "A chamber under the raised strip; its door opens under the strip's edge to the low basin beside it.",
+   "applies_to": {
+    "box": [
+     1544,
+     1226,
+     1580,
+     1310
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+    "walkable.geojson": "6e3d60040042acc42f038de957a5c8371e591593"
+   },
+   "outputs": {
+    "drawing.svg": "1bfa40823508216eae52d908db7559401a0db1df"
+   }
+  }
+ ]
+}
