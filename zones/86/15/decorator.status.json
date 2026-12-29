@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1ad564da1f629b72a7b1a9b49d525d2c5cc76f39",
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -71,25 +89,6 @@
     ]
    },
    "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "angular-shores",
-   "text": "Optional: the shores of the three ponds look a little ruled beside the hand-drawn walls, as the edge of floor-1 has only three to five points there. The water edge follows floor-1 exactly, because the floor covers whatever lies outside its line, so it cannot be rounded in the decor alone. If a softer shore is wanted, floor-1 needs a rounder edge there first; the decorator then follows it.",
-   "applies_to": {
-    "box": [
-     926,
-     832,
-     1282,
-     1152
-    ]
-   },
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -129,6 +128,23 @@
    },
    "outputs": {
     "decor.svg": "738318a9f2d3b9714eec6138593fb6f20c5875b9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1ad564da1f629b72a7b1a9b49d525d2c5cc76f39",
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   },
+   "outputs": {
+    "decor.svg": "759e682000731576726173557c14947646e882cf",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
