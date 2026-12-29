@@ -147,7 +147,7 @@ def fit(use, walls, arrow):
     start = off
     sides = sorted((t / 2 for t in range(-2 * SIDE, 2 * SIDE + 1)), key=abs)
     size, best = k, None
-    while size >= LEAST - 1e-9:
+    while best is None or size >= LEAST - 1e-9:
         got = max(((*room(size, t, start + f), -f, -abs(t)) for t in sides for f in lead(size)),
                   key=lambda g: (round(min(g[0], ROOM + 1), 2), g[3], g[4]))
         if best is None or got[0] > best[0] + 0.05:
