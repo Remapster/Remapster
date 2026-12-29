@@ -1,19 +1,20 @@
-# Decorator report, 275/2 Outer Ra'Kaznar [U1], round r0
+# Decorator report, 275/2 Outer Ra'Kaznar [U1], round r1
 
-There were no remarks and no findings to answer.
+## Findings
 
-## What I drew
+- **F002, fixed**: a red one-way arrow crosses each slanting ledge in the north hall, from the raised side to the ramp. Both are the small size (65 %), as the raised side is narrow.
+- **F003, fixed**: the great root in the northwest round chamber is now a brown outline filled with paper, 16 px across, in place of the dot.
 
-- **Great root**, northwest round chamber: one plain brown dot inside the outline the cartographer drew round it. The game map does not show the root. Without the dot the outline is a gap in the floor that nothing explains.
+The cartographer's changes (the open south corridor, the whole floor under the root, the solid sides past the passages) needed nothing else from me.
 
 ## What I left out, and why
 
 - **Labels**: none. The game map prints only its title, there are no exits, and nothing in the folder names a hall or chamber.
-- **Stairs**: none. The corridors and the way down in the north hall are even slopes without treads, both in the measured heights and in the texture.
+- **Stairs**: none. The sloping corridors and the way down in the north hall are even slopes without treads.
 - **Water**: none on this map.
 - **Lamps, plinths and floor patterns**: the game map does not draw them, and they do not help a player find the way.
 
 ## What I am unsure of
 
-- **Slanting ledges in the north hall**: the upper floor runs level to their edge, with no parapet. Whether players can drop there is not in my data, so there is no red arrow. If they can, each ledge needs one.
-- **Root**: the picture of rule L-09 says that nothing is drawn for roots that hang in. I read this one differently, because it stands in the floor and people walk round it. The shape `great-root` can be taken out by itself.
+- **Shape of the root**: I cannot see 275/8 from here, so the circle follows the words of F003. The two still have to be compared.
+- **Drop at the ledges**: that people can drop there comes from F002. My own data does not show it.

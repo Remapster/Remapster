@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "46719fd6c689772fd4492cc6c4355efefa693c0c",
+    "edges.geojson": "2d52e66436f042ddc76648b07ec3832b3db2d80e",
+    "features.geojson": "377f4e065338d8771db1808094531c3563df77c1",
+    "frame.json": "71f6adb9e7b201900c408cb21d6b9fb88ce63759",
+    "trim.json": "721dde382fc463e8943454b08c016ada8c0f2aa2",
+    "walkable.geojson": "9abd709b5dac121a350074b3f15b3ee38b18e786"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -31,7 +49,7 @@
      776,
      712,
      1244,
-     1332
+     1362
     ]
    },
    "for": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "ramps-no-stairs",
-   "text": "No stairs are drawn. The corridors climb about 10 yalms each, but the heights change evenly and the texture has no lines across the climb, so they are ramps (F-08). The slope in the north hall is the same. The low sills in the two halls are single steps of the paving, not flights.",
+   "text": "No stairs are drawn. The sloping corridors change height evenly and the texture has no lines across the climb, so they are ramps (F-08). The slope in the north hall is the same. The low sills in the two halls are single steps of the paving, not flights.",
    "applies_to": {
     "box": [
      808,
@@ -61,31 +79,13 @@
   },
   {
    "id": "great-root",
-   "text": "The brown dot inside the cartographer's outline stands for the great root in the broken floor, whose stems the 3D view shows close together. The game map does not draw it. It is there so that the gap in the floor is explained (L-03). The picture of L-09 says nothing is drawn for roots that hang in; this one stands in the floor and people walk round it. If you read L-09 as covering it, take out the shape great-root in decor.svg.",
+   "text": "The brown circle filled with paper is the great root that stands in the broken floor. The game map does not draw it. It follows the description of 275/8 in F003; I could not compare the two shapes, as 275/8 is not in my folder.",
    "applies_to": {
     "box": [
      1080,
-     888,
-     1098,
-     906
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "north-hall-ledges",
-   "text": "Can players drop from the upper floor over the two slanting ledges in the north hall? In the 3D view the upper floor runs level to the edge with no parapet, but nothing in my folder says whether the game stops them there. I drew no one-way arrow (E-09). If they can drop, each ledge needs one.",
-   "applies_to": {
-    "box": [
-     813,
-     839,
-     979,
-     884
+     889,
+     1096,
+     905
     ]
    },
    "for": [
@@ -111,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "9680c113de7fc20389a02c62c441618efdc1b062",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "46719fd6c689772fd4492cc6c4355efefa693c0c",
+    "edges.geojson": "2d52e66436f042ddc76648b07ec3832b3db2d80e",
+    "features.geojson": "377f4e065338d8771db1808094531c3563df77c1",
+    "frame.json": "71f6adb9e7b201900c408cb21d6b9fb88ce63759",
+    "trim.json": "721dde382fc463e8943454b08c016ada8c0f2aa2",
+    "walkable.geojson": "9abd709b5dac121a350074b3f15b3ee38b18e786"
+   },
+   "outputs": {
+    "decor.svg": "13d42d6ef762d9e711758609cc32dbcae6214aa4",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
