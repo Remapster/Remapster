@@ -19,15 +19,32 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4d420fbc2c194ee6dd4f7cc9c356bd311ce72b6e",
+    "features.geojson": "58146e35252ddc31773150de5236747804539a88",
+    "frame.json": "0ff905645cefdc6165799f0779223b3d9a702e74",
+    "trim.json": "6ec0654d0ae4367f18f5e5ffb061fabed8af3e63",
+    "walkable.geojson": "05b8ff75cb1fdddbe70593a1f04428e36aa90d6b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "bay-ledge",
-   "text": "The short line in the south bay of the hall (ledge-tfc332) is a rock step of about 1.3 yalms. The game map does not draw it. Its west end is free on purpose: the ground climbs there without a step and people walk up into the bay.",
+   "text": "The line in the south bay of the hall (ledge-tfc332) is the edge of a rock terrace, about 2.5 yalms above the ground in front of it, from wall to wall. The game map does not draw it. The terrace behind it is cut off by the line on purpose, as on 93/14 and 93/18.",
    "applies_to": {
     "box": [
-     990,
+     980,
      1048,
      1016,
      1066
@@ -114,6 +131,21 @@
    },
    "outputs": {
     "drawing.svg": "55936691ae1c9e2c8d623b0a66fd38683a418ed0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4d420fbc2c194ee6dd4f7cc9c356bd311ce72b6e",
+    "features.geojson": "58146e35252ddc31773150de5236747804539a88",
+    "frame.json": "0ff905645cefdc6165799f0779223b3d9a702e74",
+    "trim.json": "6ec0654d0ae4367f18f5e5ffb061fabed8af3e63",
+    "walkable.geojson": "05b8ff75cb1fdddbe70593a1f04428e36aa90d6b"
+   },
+   "outputs": {
+    "drawing.svg": "9690e2861f8213299fbaf0ca287337458e408960"
    }
   }
  ]
