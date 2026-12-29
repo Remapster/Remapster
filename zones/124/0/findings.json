@@ -58,6 +58,62 @@
     "J-12": "road out of the temple fades open with its arrow, west wing closed as its handoff explains"
    },
    "summary": "The ways, clearings, swamps and the three temples follow the data, and nothing blocks a way. What is missing is the mark of the shafts at six dead ends, and an arrow for each road where two exits share a label. The rest are small blemishes at the temples."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T01:33Z",
+   "reviewed": {
+    "decor.svg": "b115a68180df8bca60c7d4b4764bdcd299ea2ae6",
+    "drawing.svg": "536e307c08ecac02b53e6920733849a88e4bc193",
+    "labels.json": "c002964bd72a872a0b3260b5ccae3e0d8f7d9fb2",
+    "map.svg": "6b19af2d5696e78ffc055190a4dd7cf32b68c4f7"
+   },
+   "coverage": {
+    "G-5": "unchanged: mountain's foot clear of the way to Ifrit's Cauldron",
+    "G-6": "only the wood was filled anew, clear of the way",
+    "H-6": "only the wood was filled anew, clear of both ways",
+    "I-5": "way fades out open as before, one tree of the wood moved",
+    "I-6": "wood filled anew, clear of the walls",
+    "G-7": "swamp, trunk and tunnel as before, trees off the walls",
+    "H-7": "wood filled anew between the ways, clear of both",
+    "E-7": "lower road still has no arrow of its own, else as before",
+    "F-7": "as before, one tree moved behind the palm",
+    "E-8": "wood filled anew, clear of the swamp walls",
+    "F-8": "the dead end now has its pit, the way to it is free",
+    "I-7": "spring and ways as before, wood filled anew",
+    "J-7": "leader of the spring runs clear between the trees",
+    "I-8": "Outpost dot and cave mouth as before, wood clear of the palm",
+    "J-8": "wood filled anew beside the way, clear of it",
+    "K-7": "way to Den of Rancor fades out open, arrow in place",
+    "D-9": "wood filled anew, road still fades out open",
+    "E-9": "shaft at (626, 1142) now marked, way to it free",
+    "G-8": "walls and bowl ledges as before",
+    "H-8": "tunnel and bowl as before, wood clear",
+    "G-9": "wood filled anew, ways clear",
+    "H-9": "shaft at (974, 1163) now marked, narrow but readable",
+    "F-9": "clearing as before, wood off the walls",
+    "E-10": "wood filled anew, swamp arm as before",
+    "F-10": "wood filled anew between the ways, clear",
+    "I-9": "cave and clearing as before",
+    "I-10": "wood filled anew, ways round it clear",
+    "J-10": "as before, lone trees off the walls",
+    "J-9": "thick bar gone, chamber still open to the west; stairs even in their flights",
+    "E-11": "road fades out open, trees clear of it",
+    "F-11": "as before, small wood filled anew",
+    "G-10": "wood filled anew, ways clear",
+    "H-10": "temple's entrance open, stairs moved a little and still in their flights",
+    "G-11": "wood filled anew, off the clearing's wall",
+    "H-11": "temple as before; the left road still has no arrow",
+    "K-10": "both shafts marked, spring as before, wood clear",
+    "L-10": "way round to the shaft free, leader clear of the trees",
+    "K-11": "as before, wood filled anew",
+    "L-11": "wood filled anew only",
+    "I-11": "shaft at (1110, 1455) now marked, way to it free",
+    "J-11": "hook at the bridge gone, its sides still taper; stairs even in their flights",
+    "J-12": "unchanged: road fades open, arrow in place"
+   },
+   "summary": "The six shafts are marked, and the two blemishes at the temples are gone. Nothing new is wrong; the woods were filled anew and stay clear of ways, labels and arrows. What stays open is for compose: an arrow for each road of a shared label, and the tapered sides of the bridge at the south-eastern temple."
   }
  ],
  "findings": [
@@ -76,7 +132,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The shafts at the six dead ends are not drawn",
@@ -108,6 +164,13 @@
       "wall-20",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six ends now have one closed outline with the pit fill, its outer side on the end wall. The fill shows at each, and the floor in front is free."
     }
    ]
   },
@@ -138,6 +201,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The road that ends at (608, 912) still has no arrow, nor have those at (1030, 1432) and (1336, 1126). It is for compose, so no role can settle it."
     }
    ]
   },
@@ -158,7 +228,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two walls run together into a thick bar",
@@ -183,6 +253,13 @@
       "wall-41",
       "floor-18"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "One line now closes the chamber's south side at y 1139, as thick as the walls around it, and the chamber is open to the west."
     }
    ]
   },
@@ -201,7 +278,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The bridge's east side ends in a small hook",
@@ -223,6 +300,13 @@
      "changed": [
       "wall-t99bfd.1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hook is gone; the line ends straight at (1271, 1388), level with the west side."
     }
    ]
   },
@@ -254,6 +338,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The west side still thins to a hairline from y 1416 to 1388, and the east side comes to a point over its last few px. It is for compose, so no role can settle it."
     }
    ]
   }
