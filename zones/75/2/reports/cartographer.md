@@ -1,6 +1,6 @@
-# Map 75/2, round r0
+# Map 75/2, round r1
 
-There were no remarks and no findings.
+There were no remarks. F003 is fixed: the outer walls and the ledges of the two north halls are true arcs now, like those of 75/5. The rest is as in round r0.
 
 ## Drawn
 - One floor on level 0: four halls, fifteen chambers and the corridors between them. The east half mirrors the west half.
