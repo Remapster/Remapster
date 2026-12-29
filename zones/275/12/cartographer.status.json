@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "cartographer",
@@ -19,6 +19,18 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f96538a06c479f06cbe8a5b831ed6e84689cb983",
+    "features.geojson": "1ed583b8abd493d3728b96f0131aaacd2bb9a79b",
+    "frame.json": "fd3770e087ce89ba962e18613faae6c9ee67930d",
+    "trim.json": "13561616a584676224867ee19c7a2a4317652d0b",
+    "walkable.geojson": "60c5abffcbd82444800df02e2c1fb80c254b90f7"
+   }
   }
  ],
  "handoff": [
@@ -108,6 +120,25 @@
      840,
      1172,
      1204
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-width",
+   "text": "The corridors are 12 px wide on purpose (F001). That is the space between the walls in 3D, about 8 yalms. The 18 px of the walkable floor include about 3 px behind the wall on each side. 275/11 has the same width in 3D but is drawn wider.",
+   "applies_to": {
+    "box": [
+     801,
+     837,
+     1239,
+     1211
     ]
    },
    "for": [
