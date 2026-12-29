@@ -1,0 +1,74 @@
+{
+ "format": "remapster-findings/2",
+ "map": "275/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:27Z",
+   "reviewed": {
+    "decor.svg": "50e54a25d294acf0ccd0695d084a515329d8fc7a",
+    "drawing.svg": "dd04098ec83b974d674426dee87dcb24d0c13274",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "97a4761e7a3d7386f5d81e9e488c0deac76a93ab"
+   },
+   "coverage": {
+    "I-5": "corridor open at both ends, walls join",
+    "J-5": "round room closed but for its one mouth; narrower than the floor data, see wall-foot",
+    "I-6": "hall wall joins, strips closed; ledge of the sunken part drawn at the top of its bank",
+    "G-6": "round room with four mouths, corridors join, west corridor turns to the 275/2 passage",
+    "H-6": "corridor meets the hall, strips closed, ledge joins the west wall; tone steps along the ramp are as H-02 has them",
+    "G-7": "passage to 275/2 runs on and fades; corridor corner clean",
+    "H-7": "slanted corridor mouth into the sunken part is open, walls join",
+    "I-7": "corridor south out of the hall is open, ledge ends on the south wall, no gaps",
+    "I-8": "two round rooms and their corridor join, all mouths open",
+    "H-8": "round room and corridors join, mouths open",
+    "G-9": "corridor corner towards the west hall clean",
+    "H-9": "round room with three mouths, all open, walls join",
+    "E-9": "passage to 275/2 runs on and fades; the tone step in the ramp is as H-02 has it",
+    "E-10": "lowest round room, two mouths open, walls join",
+    "F-10": "hall walls join, both west ways open; the terraces, 6 yalm up, are closed off as they should be",
+    "G-10": "south passage and north corridor open; the two ramp ledges end square at x 866, see the finding",
+    "H-10": "only the hall east wall, joins at both corners",
+    "G-11": "south passage to 275/0 fades out",
+    "I-9": "round room, three corridors join, all mouths open",
+    "I-10": "passage to 275/0 runs on past the door and fades"
+   },
+   "summary": "The map shows every hall, round room and corridor of the game map in its true place, with all five passages open and no wall across a way. The two halls also show the drops the game map leaves out. One blemish is left: two ledges end cut off square."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-10/b2",
+   "box": [
+    838,
+    1250,
+    872,
+    1310
+   ],
+   "ids": [
+    "ledge-t6395b",
+    "ledge-tbfd51"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two ramp ledges end cut off square",
+   "text": "In the west hall the ledges on both sides of the ramp end in the open at (866,1257) and (866,1303), where the ramp has climbed to their height. The end itself is right, but both lines keep their full width and stop square. W-10 wants a line that ends in the open to taper to a point over its last 28 px, which compose does. The lines in drawing.svg are plain, as they should be. Right: both ledges run out in a point at x 866. Perhaps the join of ledge-t275a7 and ledge-t5a09a at x 845, 21 px before the end, keeps the taper from being made; that is a guess.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

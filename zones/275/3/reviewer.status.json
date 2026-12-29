@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "50e54a25d294acf0ccd0695d084a515329d8fc7a",
+      "drawing.svg": "dd04098ec83b974d674426dee87dcb24d0c13274",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "97a4761e7a3d7386f5d81e9e488c0deac76a93ab"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-10/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The two ramp ledges end cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9870fc183eee65c5523d9f4402f7b5f6c74a26c5",
+      "frame.json": "85c92299067903f53b2067f63c714386fff260d7",
+      "walkable.geojson": "6a77fee840638e991e8194a6733e187a6b0c5b07"
+     },
+     "cartographer": {
+      "edges.geojson": "c0ec7c15a0dceb9841f70088b586e6b24fce6e6f",
+      "features.geojson": "9870fc183eee65c5523d9f4402f7b5f6c74a26c5",
+      "frame.json": "85c92299067903f53b2067f63c714386fff260d7",
+      "trim.json": "3a01cf8fd06011695c1495e1316d91cd0e78f370",
+      "walkable.geojson": "6a77fee840638e991e8194a6733e187a6b0c5b07"
+     },
+     "decorator": {
+      "drawing.svg": "dd04098ec83b974d674426dee87dcb24d0c13274",
+      "edges.geojson": "c0ec7c15a0dceb9841f70088b586e6b24fce6e6f",
+      "features.geojson": "9870fc183eee65c5523d9f4402f7b5f6c74a26c5",
+      "frame.json": "85c92299067903f53b2067f63c714386fff260d7",
+      "trim.json": "3a01cf8fd06011695c1495e1316d91cd0e78f370",
+      "walkable.geojson": "6a77fee840638e991e8194a6733e187a6b0c5b07"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
