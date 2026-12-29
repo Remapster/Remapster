@@ -1,0 +1,76 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [
+    "decorator:pond-green-water"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "27c5c42aa40c979b67dae6901aff9c0c33a71472",
+      "drawing.svg": "ab348b1597e144ca90c2e4ec1db84a8cc72bacde",
+      "labels.json": "be6a0a13b38a0492e9a8604c1ede7079c26e8416",
+      "map.svg": "6ae63d0d8090ba81553b737bfaf863940bff320c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "E-7/b1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "the way up to the deck of the two-storey house looks shut"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "G-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "the leader of Federal Magic Reserve runs up inside the jetty"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "C-10/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "the west side of the south-west house is bent"
+      }
+     ],
+     "remarks": {
+      "decorator:pond-green-water": "94848a94f735"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}

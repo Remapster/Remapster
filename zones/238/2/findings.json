@@ -1,0 +1,168 @@
+{
+ "format": "remapster-findings/2",
+ "map": "238/2",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:04Z",
+   "reviewed": {
+    "decor.svg": "27c5c42aa40c979b67dae6901aff9c0c33a71472",
+    "drawing.svg": "ab348b1597e144ca90c2e4ec1db84a8cc72bacde",
+    "labels.json": "be6a0a13b38a0492e9a8604c1ede7079c26e8416",
+    "map.svg": "6ae63d0d8090ba81553b737bfaf863940bff320c"
+   },
+   "coverage": {
+    "D-5": "north house and its yard as on the game map, bank closed",
+    "E-5": "house end lies on the east bank as on the game map, clean",
+    "D-6": "way between the yards open, west house whole",
+    "E-6": "way open; deck's north line wall-1 joins house and bank",
+    "H-5": "only the faded end of the way to 238/1, open",
+    "I-5": "only the east side of the same way, fades out well",
+    "H-6": "lake shore follows the data and joins the way; hill cut without floor is meant",
+    "I-6": "way north open, forks round the lake as on the game map; no arrow, as a passage has no name (E-04)",
+    "C-6": "west bank of the yard behind the house, clean",
+    "C-7": "bank meets the west house at its south-west end, as on the game map",
+    "D-7": "west house with its entrance, banks join, way south open",
+    "F-6": "Baren-Moren name clear of lines, near where the game map prints it; shore clean",
+    "G-6": "hatter's leader crosses only the shore; shore as on the game map",
+    "F-7": "west shore of the lake closed, water up to its line",
+    "G-7": "west and middle hut gold and whole, link between them drawn",
+    "J-6": "Rhinostery name on paper, its leader crosses only the shore",
+    "K-6": "name clear of the river; lake shore clean",
+    "K-7": "bay in the east shore as on the game map, line closed",
+    "E-7": "steps to the deck nearly shut between the gold landing and wall-3 (finding); house and landing as on the game map",
+    "D-8": "fork of the grove ways open; Gingerberry Grove's letters stand clear of the bank, though its box is only 1.7 px from it",
+    "E-8": "way east between even banks, open",
+    "F-8": "way to the street open, natural ground meets laid floor without a line, right",
+    "G-8": "quay and jetties right; the leader of Federal Magic Reserve runs up inside the narrow jetty (finding)",
+    "H-7": "east hut gold and whole, leader's dot in its middle, walkway open",
+    "I-7": "islet with paler line as F-03 asks, walkways straight and joined",
+    "H-8": "square, jetty and all three ways open; laid floor changes to natural ground without a line",
+    "I-8": "walkway to the Rhinostery island open, corners join, shore starts at the walkway",
+    "L-7": "south end of the Blacktea River fades out as on the game map; lake shore closed",
+    "K-8": "walkway to the round deck open and joined",
+    "L-8": "end of the deck closed, east shore clean",
+    "J-8": "Rhinostery's north oval and bridge as one gold shape, walk under the bridge hidden by R-06",
+    "I-9": "lake shore and the island's south-west corner closed, no gaps",
+    "J-9": "south oval with its gold stairs, ledge and steps down to the low landing open at the west end",
+    "K-9": "south-east shore follows the texture; the spit of the game map is not in the data, right to leave out",
+    "L-9": "lake corner closed, water up to its line",
+    "C-9": "north end of the south-west house meets the bank",
+    "D-9": "way south into the yard open, banks clean",
+    "D-10": "south-east house whole with its entrance, end on the bank as on the game map",
+    "E-10": "east bank of the south yard closed, clean",
+    "C-10": "south-west house has a bent west side (finding); bank and yard clean",
+    "H-9": "way to Port Windurst open across the exit line, no seam",
+    "H-10": "the way past the exit goes on south-west as on the game map, sides solid",
+    "I-10": "south-west corner of the lake closed, clean",
+    "J-10": "south shore of the lake closed, water even",
+    "K-10": "south-east shore closed, clean",
+    "G-10": "way bends south and fades out, no line across",
+    "G-11": "arrow starts at the end of the drawn way (E-05), name below it in the city size",
+    "C-11": "way into the south yard open, bank meets the house's west end",
+    "D-11": "south house whole with its entrance, bank meets its east end",
+    "C-12": "yard behind the south house closed, clean",
+    "D-12": "same yard, bank closed"
+   },
+   "remarks": {
+    "decorator:pond-green-water": "followed"
+   },
+   "summary": "The map follows the game map closely: the grove, the lake, the walkways and the Rhinostery are all there, the ways are open and the water has the green of ponds. One fault needs work: the way up to the deck of the two-storey house looks shut. The leader of Federal Magic Reserve and the west side of the south-west house are blemishes."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "E-7/b1",
+   "box": [
+    628,
+    850,
+    656,
+    872
+   ],
+   "ids": [
+    "wall-3",
+    "floor-18"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the way up to the deck of the two-storey house looks shut",
+   "text": "The step at (630-640, 857-869) is the way from the yard onto the wooden deck. In the finished map the gold landing of house.two-storey ends at x 635 and wall-3 begins at x 640, so with the width of both lines only about 2 to 3 px of opening are left, and at normal size the deck looks closed on all sides. The game map draws the step farther east, clear of the gold, about from x 636 to 650, and open. Right would be: wall-3 starts farther east, at about x 648, and the step of floor-18 reaches from the gold landing's corner to there, so that an opening of about 10 px shows. Leave the gold shape as it is. The decorator's stairs.deck (two lines, x 630 to 640) then has to take the width of the new step.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "G-8/d1",
+   "box": [
+    926,
+    928,
+    944,
+    1016
+   ],
+   "ids": [
+    "shop.magic-reserve"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the leader of Federal Magic Reserve runs up inside the jetty",
+   "text": "The leader goes straight up at x 935, exactly along the middle of the jetty of the middle hut, whose two sides wall-tcf264.1 and wall-tcf264.2 stand 5 px to its left and right. It fills the way in and reads as a third line of the jetty. N-11 asks that a leader's straight parts keep clear of lines that run alongside. The game map brings it in slanting from the lower left. Right would be: a slanting leader that crosses the quay and the water beside the jetty and ends on the same dot in the hut, for instance with the name some way to the left, nearer where the game map prints it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "C-10/b1",
+   "box": [
+    366,
+    1182,
+    404,
+    1294
+   ],
+   "ids": [
+    "house.south-west"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "the west side of the south-west house is bent",
+   "text": "The west side of house.south-west follows the bank: it runs at x 370 from y 1210 to 1235 and then slants in to x 374 at y 1273, so the house looks lopsided beside the other four. The texture shows a long oval with a straight west wall at about x 375, and the game map draws that side straight too. Right would be: one straight upright line for the west side, with rounded ends like those of the east side, still covering or meeting the bank line there so that no strip of floor or gap shows. Also in: C-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
