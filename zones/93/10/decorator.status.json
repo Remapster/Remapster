@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a7c3619ddf3ef3f42e5f5e173dcfb7c6dc3a069a",
+    "edges.geojson": "0d2abb1a82ac79d99cddb7e81418e9f292d1dee9",
+    "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+    "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+    "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3",
+    "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-no-labels",
+   "meant": true,
+   "text": "decor.svg and labels.json are empty on purpose. The game map shows only the outline of the cavern, the west cave and the tunnels, with no water, landmark or name inside, and the zone data lists no exits for this map (T-06, M-03, N-01).",
+   "applies_to": {
+    "box": [
+     896,
+     912,
+     1282,
+     1216
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cavern-things-left-out",
+   "text": "The texture shows two hoists, near (1080, 952) and (1052, 1024), and a heap of rubble near (1016, 988). The game map draws none of them, so they are left out. They are the best candidates if the editors want something to find the way by in the cavern.",
+   "applies_to": {
+    "box": [
+     1000,
+     940,
+     1104,
+     1040
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-patches-in-tunnels",
+   "text": "The small dark patches where the tunnels fork, near (992, 1108), (940, 1122) and (1183, 1132), may be shallow puddles. The folder has no water picture for this map, the brief lists no water and the game map shows none, so no water is drawn.",
+   "applies_to": {
+    "box": [
+     928,
+     1090,
+     1192,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "southwest-slope",
+   "text": "The southwest branch climbs about 2.5 yalm between y 1156 and 1183. The texture and the 3D view show bare rock with no lines across it: a ramp, so no stairs are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     920,
+     1150,
+     960,
+     1214
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a7c3619ddf3ef3f42e5f5e173dcfb7c6dc3a069a",
+    "edges.geojson": "0d2abb1a82ac79d99cddb7e81418e9f292d1dee9",
+    "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+    "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+    "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3",
+    "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+   },
+   "outputs": {
+    "decor.svg": "ed7838bb322e5ccf8cefbce1c582f635e7852f50",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
