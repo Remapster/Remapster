@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "73/4",
- "next_id": 1,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -29,5 +29,175 @@
    "summary": "The map shows the two separate halves of the game map with true shapes, narrow doorways and closed outer walls. Every hall and chamber of a half can be reached, both doors are open, and stairs, teleporters, platforms and columns stand where the texture and heights have them. Nothing to fix was found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1074,
+    882,
+    1102,
+    910
+   ],
+   "ids": [
+    "platform-north",
+    "platform-north-disc",
+    "platform-south",
+    "platform-south-disc",
+    "teleporter-north-east",
+    "teleporter-north-east-disc",
+    "teleporter-north-east-pole-1",
+    "teleporter-north-east-pole-2",
+    "teleporter-north-east-pole-3",
+    "teleporter-north-east-pole-4",
+    "teleporter-south-west",
+    "teleporter-south-west-disc",
+    "teleporter-south-west-pole-1",
+    "teleporter-south-west-pole-2",
+    "teleporter-south-west-pole-3",
+    "teleporter-south-west-pole-4"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The teleporter platforms are drawn in two ways, both unlike the other maps",
+   "text": "One landmark has one drawing in a zone (Z-01). Here two platforms are a heavy dark square and two a heavy dark circle with four black dots. In 3D all four are the same kind of thing as on the other maps: a square stepped base, a blue disc and four pillars; two are about half a yalm higher, a difference the other maps do not show either. The common form is that of maps 73/2, 73/3 and 73/6: a square outline round a ring, both rm-s-decoration and with no fill (20 by 20 px, ring r=6). Draw all four so, at (1024, 960), (1024, 1088), (1088, 896) and (960, 1152), without the dots. Also in: H-8, H-9.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    984,
+    792,
+    1064,
+    808
+   ],
+   "ids": [
+    "column-north-hall-1",
+    "column-north-hall-2",
+    "column-south-hall-1",
+    "column-south-hall-2",
+    "column-west-hall-1",
+    "column-west-hall-2",
+    "column-east-hall-1",
+    "column-east-hall-2",
+    "column-west-chamber-1",
+    "column-east-chamber-1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Columns are drawn on this map only, and look like teleporters",
+   "text": "Ten columns are small brown rings here. The same columns stand on other maps, such as in the long halls of map 73/3 (864, 928) and in a chamber of map 73/1 (896, 1024), and are not drawn there. The ring is nearly that of a teleporter disc (r=5 beside r=6), so a player coming from another map takes the columns for teleporters. Take these ten rings out, so that the level of detail is that of the other maps. Also in: H-10, G-8, H-8, I-8.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    1008,
+    857,
+    1040,
+    870
+   ],
+   "ids": [
+    "wall-t62722",
+    "wall-tc7041",
+    "wall-t0c306"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Doorways have a short neck here and a single line on the other maps",
+   "text": "At every doorway of this map the wall is drawn double, with a neck about 5 px long between the two sides. The doorways of the other six maps are the same in the game and are one line with a gap in it. Walls are to look as if one hand drew them. Draw each doorway of this map as one line with the gap as wide as it is now. Example: the doorway at (1024, 864); compare (1024, 928) on map 73/2. The other doorways on this map are the same: (1024, 928), (992, 960), (1056, 960), (960, 992), (1088, 928), (928, 1024), (1120, 1024), (1088, 1056), (992, 1088), (1056, 1088), (960, 1120), (1024, 1120), (1024, 1184). Also in: H-8, I-8, G-8, H-9, I-9.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1012,
+    883,
+    1036,
+    909
+   ],
+   "ids": [
+    "stair-north-1",
+    "stair-north-2",
+    "stair-south-1",
+    "stair-south-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
+   "text": "The flight is 12 px wide in the texture, between two raised borders, and maps 73/2 and 73/3 draw it so. Here its lines are 20 px long, nearly from wall to wall. Shorten each line to the 12 px of the flight, centred in the corridor, so that the same stairs look the same on all maps. Both flights, stair-north and stair-south, all their lines. Also in: H-9.",
+   "status": "open"
+  }
+ ]
 }
