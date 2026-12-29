@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "424b1bed10da127bf4328e9d8f7d4f26071ddc6a",
+    "drawing.svg": "74214ab9ab5ec41bf9f2ae0527f9c8e519e8ea20",
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -133,7 +152,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "river-follows-shores",
    "applies_to": {
     "box": [
      1004,
@@ -142,8 +160,28 @@
      1244
     ]
    },
-   "text": "Remark river-course-water: the river's edge is the cartographer's shore lines, point for point, so where nobody can walk it lies up to about 10 px off the texture on purpose. The bends left in the east shore, (1138, 1003) to (1262, 1114), are those of the game map. The drawing of 2/1 is not in this sandbox, so whether both maps fit at the passage has to be checked with the two side by side.",
+   "id": "river-follows-shores",
+   "text": "Remark river-course-water: the river's edge is the cartographer's shore lines, point for point, so where nobody can walk it lies off the texture on purpose, mostly up to about 10 px (more at the south end, see south-west-shore-end). The bends left in the east shore, (1138, 1003) to (1262, 1114), are those of the game map. The drawing of 2/1 is not in this sandbox, so whether both maps fit at the passage has to be checked with the two side by side.",
    "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "south-west-shore-end",
+   "applies_to": {
+    "box": [
+     1240,
+     1205,
+     1335,
+     1244
+    ]
+   },
+   "text": "Check this end against 2/1. In the 3D view of the whole zone the west shore turns east at about (1264, 1227) and reaches about x 1295 at y 1240; wall-tbeb37 ends at (1264, 1240), as on the game map. That is about 30 px apart, read by eye from the picture. The east shore agrees, at about x 1327. If 2/1 has its west shore near x 1295 there, the two maps do not meet; the water follows whatever shore is drawn.",
+   "for": [
+    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -201,6 +239,24 @@
    },
    "outputs": {
     "decor.svg": "8ced1b78a4803ee8856e5a2cfea4e719338b4337",
+    "labels.json": "2a88d42948d6226649de465d90bddb22d77c0e6f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "424b1bed10da127bf4328e9d8f7d4f26071ddc6a",
+    "drawing.svg": "74214ab9ab5ec41bf9f2ae0527f9c8e519e8ea20",
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   },
+   "outputs": {
+    "decor.svg": "8d8fbfd51b451bed76d38b576a32cb966f77eb04",
     "labels.json": "2a88d42948d6226649de465d90bddb22d77c0e6f"
    }
   }
