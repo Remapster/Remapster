@@ -1,0 +1,31 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "temple-one-way",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The broken stairs in the front walls of two temples. Put a small red one-way arrow, rm-one-way, across each edge, tail in the temple, head on the clearing: the eastern temple (J-9) at (1229,1131), turned to point west; the southern temple (H-10) at (1034,1325), turned to point north. About 0.35 of the full size, so that the tail stays clear of the inner walls, which stand 9 px behind the edge (x 1238 and y 1334).",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: both stairs end about 2 yalms above the clearing (height map), so people get down but cannot walk up. E-09 asks for a red arrow at such a drop."
+  },
+  {
+   "id": "second-yuhtunga-arrow",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "E-7, the lower of the two roads to Yuhtunga Jungle, whose dashed way ends at about (608,912). Give it an exit arrow of its own. A label carries only one arrow, so draw this one by hand on the layer decorations as two paths: the shaft, class rm-s-leader, d=\"M600,914 L556,914\", and the head, a filled triangle, class rm-f-label, d=\"M540,914 L556,907 L556,921 Z\". compose gives it the head of all exit arrows. Leave the name and the arrow of the upper road as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the data has a second exit to Yuhtunga Jungle on this road and the game map draws an arrow at both. Exits close together share a name (E-05), but without an arrow the road reads as a dead end.",
+   "applies_to": {
+    "box": [
+     134.0,
+     225.0,
+     153.0,
+     231.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
