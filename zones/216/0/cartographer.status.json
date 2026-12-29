@@ -1,0 +1,309 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b54eb9a90fcdb3080841c7e9b702f99decf3e6ca",
+    "features.geojson": "50fcf98921641d3c9f9f4fa695126ff9d4a74346",
+    "frame.json": "0852ebc7712b1c59ea9169a94d70e509dffe0175",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "8304d1cd666ba602bc6dabc1bc725c93ffb7ff0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cove-l7",
+   "text": "Places 1 and 14: the way to Lufaise Meadows is now a dead-end cove, closed by rock all round, as on the game map. No exit name or arrow here. The game map draws its east tip about 6 px further east; the wall follows the data.",
+   "applies_to": {
+    "box": [
+     1385,
+     815,
+     1485,
+     880
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "conflux-1",
+   "text": "The marker verdical_conflux_1 at (1440, 874) was placed by hand and falls about 4 px south of the cove's wall, on the bank (22.7 yalm; the cove floor is about 16). The brief asks for floor under it. The wall follows the rock, so the marker's position needs a check; (1440, 864) is on the cove floor.",
+   "applies_to": {
+    "box": [
+     1430,
+     860,
+     1450,
+     884
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "maw-cove",
+   "text": "The marker maw_abyssea_left at (1468, 827) is on the floor, but only 2 px inside the cove's north wall, so its icon will cover the wall.",
+   "applies_to": {
+    "box": [
+     1456,
+     818,
+     1480,
+     840
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-h4",
+   "text": "Places 8 and 13: the exit is gone. Floor ends 6 px into the old tunnel mouth, with a wall across, where the data's floor ends. No name or arrow.",
+   "applies_to": {
+    "box": [
+     936,
+     484,
+     1012,
+     510
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-g7",
+   "text": "Place 3: the tunnel behind the mouth is gone, so the covered way is out and a wall closes the mouth.",
+   "applies_to": {
+    "box": [
+     816,
+     880,
+     860,
+     920
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-k8",
+   "text": "Places 4 and 15: exit and tunnel gone, wall across the mouth. No name or arrow.",
+   "applies_to": {
+    "box": [
+     1380,
+     1040,
+     1436,
+     1102
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-k10",
+   "text": "Places 5 and 16: exit and tunnel gone, wall across the mouth. No name or arrow.",
+   "applies_to": {
+    "box": [
+     1412,
+     1234,
+     1468,
+     1294
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hut-e7",
+   "text": "Place 6: the hut is gone in the game, so its room is out. Plain ground.",
+   "applies_to": {
+    "box": [
+     668,
+     924,
+     696,
+     960
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hut-j11",
+   "text": "Place 7: the hut is gone in the game, so its room is out. Plain ground.",
+   "applies_to": {
+    "box": [
+     1260,
+     1338,
+     1296,
+     1368
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "beach-l12",
+   "text": "Place 2: miharidai (by its name a lookout) and two pieces of ground are gone, but the shore's shape is as drawn, so walls and floor stay. Take out any landmark for the lookout.",
+   "applies_to": {
+    "box": [
+     1456,
+     1468,
+     1540,
+     1512
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-things-i11",
+   "text": "Place 10: only a small hut or camp object and a fence are gone, which this drawing never had. Take out any decoration for them.",
+   "applies_to": {
+    "box": [
+     1168,
+     1336,
+     1192,
+     1360
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sairo-h9",
+   "text": "Place 9: sairo is gone; new ground is level with the floor round it, so nothing changes in walls or floor.",
+   "applies_to": {
+    "box": [
+     1000,
+     1160,
+     1020,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sairo-g9",
+   "text": "Place 11: sairo is gone. Low remains of a frame stand at about (920 to 939, 1078 to 1091), too small to draw. Nothing changes in walls or floor.",
+   "applies_to": {
+    "box": [
+     916,
+     1074,
+     942,
+     1096
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sairo-h8",
+   "text": "Place 12: sairo and a small object are gone; nothing changes in walls or floor.",
+   "applies_to": {
+    "box": [
+     1012,
+     1048,
+     1032,
+     1064
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b54eb9a90fcdb3080841c7e9b702f99decf3e6ca",
+    "features.geojson": "50fcf98921641d3c9f9f4fa695126ff9d4a74346",
+    "frame.json": "0852ebc7712b1c59ea9169a94d70e509dffe0175",
+    "trim.json": "ccd629d51e9e7da596c83293ebaef4b968ec31a3",
+    "walkable.geojson": "8304d1cd666ba602bc6dabc1bc725c93ffb7ff0c"
+   },
+   "outputs": {
+    "drawing.svg": "0d867adc11eb770574b39eabcb79cbfa6be74501"
+   }
+  }
+ ]
+}
