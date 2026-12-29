@@ -1,10 +1,11 @@
-# Review r0 of map 75/4
+# Review r0 of map 75/4, after the zone review
 
-No finding. Walls, doorways, stairs and teleporters agree with the data, and the layout with the game map. reach, lint, doors, labels, leaders and decor-check report nothing to fix.
+F001 and F002 are fixed, and there is no new finding. Every doorway is one wall with an open gap; the three teleporter discs have radius 6 and the paper colour.
 
 Unsure of:
 
-- **Pillars.** Eight free-standing pillars are left out. The outlines in walls.svg, on whole px, measure about 9 to 11 square yalms, right at the limit of 9 in W-08. I let it stand: the game map does not draw them, and people walk round them easily.
-- **Tone.** The lower halls (0 yalms) and the upper ones (about 4) have the same tone, so only the stairs show the climb, and not which end is high. H-01 says a map with little height hardly changes colour, so this is no finding.
-- **Teleporters.** The game map does not show the three teleporters. They are drawn as landmarks so that their halls do not look like dead ends. An editor may want them otherwise.
-- **Drops.** The tool lists 76 drops of up to 1.5 yalms with no line. The heights I looked at put them at the feet of columns and mouldings along the walls, not across a way. I did not open each one.
+- **Doors tool.** It reports "no line" at _23t and _23u. The walls now stand at x 995 and x 1053, 3 px from the door points, because of F002. Both doorways are open on the map.
+- **The other maps.** This folder holds only 75/4, so I judged the match with 75/1 by the text of the findings, not by eye.
+- **Pillars.** Still as in my last report: eight free-standing pillars of about 9 to 11 square yalms are left out, right at the limit of 9 in W-08. The game map does not draw them.
+- **Tone.** Still so too: the lower and upper halls, about 4 yalms apart, have the same tone, and only the stairs show the climb.
+- **Drops.** I did not run the drops check again. In the last review I looked at only some of the 76 drops it listed.
