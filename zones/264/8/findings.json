@@ -28,6 +28,32 @@
     "I-11": "the south hall's walls join and match the heights; the root barrier reads as an X (finding); door _7b2 is no wall across, svgq only sees a door box longer than the hall is wide"
    },
    "summary": "The ways, halls and rocks match the heights and the texture closely; all four ways out are open and nothing closes a way. The wood is a good reading of the blurred one on the game map. The root barrier in the south hall reads as a letter X instead of roots, and the big trunks are smaller than they are."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T05:45Z",
+   "reviewed": {
+    "decor.svg": "c6652e6d3226dfc3b3dc8f9aa39f08d52711310f",
+    "drawing.svg": "5d7e98eeb8467850904fcb09b9f33763db7257d1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "42342474537ff25bacf3f885e37cfe00c1800ff0"
+   },
+   "coverage": {
+    "G-8": "only the wood was filled anew; the way out to 264/7 is still open",
+    "H-8": "the trunk now fills the bulge and keeps clear of the wall; ways unchanged",
+    "G-9": "only the wood was filled anew, clear of the walls",
+    "H-9": "both trunks lie inside the rock, clear of its wall; the hall is unchanged",
+    "I-8": "only the wood was filled anew; the way out to 264/5 is still open and clear of trees",
+    "I-9": "the big trunk fills its bulge; the hall trunk now reaches into the point of the wall and is clear of it",
+    "G-10": "only the wood and the hall trunk at the south wall changed; that trunk sits in its bulge, clear of the wall",
+    "H-10": "the three trunks sit in their bulges, clear of the walls; the ways between the rocks and door _pef stay open",
+    "H-11": "only the wood was filled anew; the way out to 264/11 is still open",
+    "I-10": "the trunk fills its bulge, clear of the wall; the roots start just short of the north wall; the way to 264/10 is unchanged",
+    "J-10": "only the wood was filled anew; the way out to 264/10 is still open",
+    "I-11": "the roots are one slim band from wall to wall, lighter than the walls; door _7b2 has no wall across, svgq only sees a door box longer than the hall is wide"
+   },
+   "summary": "The ways, halls and rocks match the heights and the texture, and all four ways out are open. The barrier in the south hall now reads as a band of roots, and the big trunks fill their bulges. Nothing is left open."
   }
  ],
  "findings": [
@@ -47,7 +73,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The root barrier reads as a letter X, not as roots",
@@ -73,6 +99,13 @@
       "root-barrier-c",
       "root-barrier-d"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The X is gone. Slim roots now lie in one band about where the texture has it, joined by cross strands, with rounded ends just short of both walls. In the lighter line they read as roots and not as a wall."
     }
    ]
   },
@@ -96,7 +129,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The big trunks are drawn smaller than they are",
@@ -135,6 +168,13 @@
       "big-tree-south-hall",
       "big-tree-south-hall-heart"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The five big trunks are now about 18 to 20 px, fill their bulges and keep clear of the wall line, which itself runs on the trunk's outer edge. big-tree-east-hall reaches into the point of the wall; its middle stays a few px east of the true one, which is fine, as it would cross the wall otherwise."
     }
    ]
   }
