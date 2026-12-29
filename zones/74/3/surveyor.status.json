@@ -1,0 +1,168 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.999; all floor 0.999); marked not floor, in none of these shares: 499.1 m.u.² of reached floor: halls.ops[1] 499.1 (cornices, wall tops, door heads and tops of pillars and pedestals: all real floor of this map lies between 0 and 6.2 yalm, and no stairs lead higher); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1ece9b4515347fe8bd01079df13ef0d773620c6f",
+    "frame.json": "488b986eb7cc371ea045a556bb98cf56543fc6fe",
+    "walkable.geojson": "db3c8c5ee6194e500b3d17a5b3b26e048fabd42c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The map has one storey. Every upper-level piece in the brief (P1, P2 and all others, 7.25 yalm and higher), also those marked as crossing the floor, is a cornice, a wall top, a door head or the top of a pillar or pedestal. None is a bridge: draw none in floor-L1 and no walls-hidden for them. The trim marks them as no floor.",
+   "applies_to": {
+    "box": [
+     180,
+     220,
+     300,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-chambers-apart",
+   "text": "The three middle chambers are not joined to each other. The walkable floor has a narrow neck at (240, 264) and at (240, 280), but a solid wall with a pillar stands there (seen in 3D at both), and the floor steps from 4 yalm to 0. The game map has walls there too. Leave them closed.",
+   "applies_to": {
+    "box": [
+     236,
+     261,
+     244,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "short-necks",
+   "text": "Small stubs of floor stick out of the outer walls of halls and chambers, such as at (208, 248), (216, 256) and (184, 272). Nothing lies behind them and the game map has no opening there: the wall runs on.",
+   "applies_to": {
+    "box": [
+     180,
+     220,
+     300,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doorways",
+   "text": "Chambers and corridors are joined by narrow doorways with a short piece of floor in them. The wall lines leave a gap there and do not draw the sides of the doorway. The brief lists only two doors, (256, 296) and (224, 248), but every joint between corridor and chamber, and between the corridor pieces, is open the same way.",
+   "applies_to": {
+    "box": [
+     180,
+     220,
+     300,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-middle",
+   "text": "The middle chamber is the low point: floor at 0 yalm, all the rest at about 4. A flight of stairs goes down to it in each of the two straight corridors, at about u 221 to 228 and u 253 to 260.",
+   "applies_to": {
+    "box": [
+     216,
+     264,
+     264,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teal-discs",
+   "text": "The blue-green discs in the three middle chambers are the tops of low platforms, 0.5 to 1 yalm high, where the teleporter markers are. They are floor, not water. The four round things about the north and the south one are pedestals 3 to 4 yalm high.",
+   "applies_to": {
+    "box": [
+     233,
+     249,
+     247,
+     295
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars-cut",
+   "text": "The rings in the great halls and in the chambers at (208, 288) and (272, 256) are the feet of round pillars that the trim cuts off. The game map draws none of them. In the chambers at (192, 272) and (288, 272) the wall lines have a small loop in the centre: it is the thick round pillar in the middle of the chamber (seen in 3D at (192, 272)), and the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     180,
+     220,
+     300,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1ece9b4515347fe8bd01079df13ef0d773620c6f",
+    "frame.json": "488b986eb7cc371ea045a556bb98cf56543fc6fe",
+    "walkable.geojson": "db3c8c5ee6194e500b3d17a5b3b26e048fabd42c"
+   },
+   "outputs": {
+    "trim.json": "146fdb7b3e71b11439192eb0f384eac952d9a592"
+   }
+  }
+ ]
+}
