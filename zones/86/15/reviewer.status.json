@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "085e0dacd6139fd2d7f9fc9a5dee84cdeedfd1ed",
+      "drawing.svg": "04170942df8fd7d77a5cdbded12e7adde6f8dc07",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9c0e8f5358af8a5042d0e9e3421573fc41a8cee7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-7/b2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The three side caves are marked as pits but are ponds"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "J-7/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The water of the three side caves is not drawn"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  }
+ ]
+}

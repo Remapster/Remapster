@@ -1,0 +1,104 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/15",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:06Z",
+   "reviewed": {
+    "decor.svg": "085e0dacd6139fd2d7f9fc9a5dee84cdeedfd1ed",
+    "drawing.svg": "04170942df8fd7d77a5cdbded12e7adde6f8dc07",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9c0e8f5358af8a5042d0e9e3421573fc41a8cee7"
+   },
+   "coverage": {
+    "H-6": "Passage to 86/9 is open and fades out; its two sides run on from the walls.",
+    "G-7": "wall-3 fills the small side cave as a pit, but it reads as water in the data and on the game map; see the findings. The walls beside it join.",
+    "H-7": "Tunnel walls follow the ground and the game map, the burrows are rightly left out, the four stair lines lie on real rock steps.",
+    "I-6": "Passage to 86/11 is open and fades out, no line across.",
+    "J-6": "Only the top edge of wall-1 touches the cell line; nothing is missing.",
+    "I-7": "Tunnel and junction match the game map; both groups of stair lines keep between the walls.",
+    "J-7": "wall-1 is filled as a pit where data and game map have water; see the findings. East tunnel and its stair lines are fine.",
+    "G-8": "West wall of the cavern runs clean along the ground.",
+    "H-8": "Cavern walls join; the hollows near (992, 976) and (1012, 1000) are rightly plain floor. The three boulder ledges follow the steep grey bands in the texture; their free ends lie where sand ramps lead up, so what lint lists there is meant.",
+    "G-9": "South-west tunnel is open to the passage to 86/14, both sides fade out, the narrow bend keeps its width.",
+    "H-9": "wall-2 is filled as a pit where data and game map have water; see the findings. Stair lines and tunnel walls are fine.",
+    "I-8": "Hall walls follow the data; the stair lines lie on real rock steps and keep off the walls.",
+    "J-8": "The dead end closes in a round bend as on the game map; the east tunnel runs on to its passage.",
+    "I-9": "Nothing drawn and nothing missing here; the side cave of H-9 ends just west of it.",
+    "K-8": "Passage to 86/11 is open and fades out.",
+    "H-10": "The southern dead end is closed all round and has the shape of the game map; the burrows are rightly left out."
+   },
+   "summary": "The cave is complete and easy to follow: all four passages are open, walls join, stair lines and boulder ledges lie on what the ground shows. One thing is wrong: the three side caves are drawn as dry pits, while the data and the game map have water there."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-7/b2",
+   "box": [
+    1219,
+    833,
+    1280,
+    895
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The three side caves are marked as pits but are ponds",
+   "text": "wall-1, wall-2 and wall-3 carry data-pit, so they are filled brown as dry shafts. They read as water: the data flags water in all three, the game map colours exactly these three spots green and leaves the wall open there, and in the 3D view leaves of water plants lie flat in the air over the drop, level with the brim, as on a surface that the view does not show. The walkable floor also stops at the edge of the shallow hollow in each mouth, not at the line drawn now. W-11: with water in it, it is water. Right: take data-pit off the three; keep their outer line as the rock wall; take away the wall line across each mouth, so that the wall is open there as on the game map; and end floor-1 at the shore, the edge of the hollow. The shore runs about (1220, 872), (1222, 885), (1232, 893), (1241, 888) for wall-1; (1049, 1093), (1036, 1093), (1027, 1103), (1030, 1111) for wall-2; (950, 931), (952, 941), (948, 947), (941, 951), (933, 948) for wall-3. Draw no wall along that shore: its thin edge comes with the water, from the decorator. The hollows elsewhere stay plain floor, as the game map has no water there. Also in: H-9, G-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "J-7/b2",
+   "box": [
+    1219,
+    833,
+    1280,
+    895
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2",
+    "wall-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The water of the three side caves is not drawn",
+   "text": "This answers the handoff pits-or-water: ponds. The game map shows a green patch at each of the three side caves, the data flags water there, and the leaves of water plants hang level with the brim. Right: one pond (rm-f-pond) in each, filling the side cave up to its rock wall and the shallow hollow in its mouth out to the shore, with the thin water edge (rm-s-water_edge) along the shore where it meets the floor (S-01, S-03, S-04). Boxes: (1219, 833) to (1280, 895), (1026, 1091) to (1087, 1151) and (927, 926) to (952, 952). It needs the pit marks gone first; the cartographer has a finding for that. The rock pillars can stay left out. Draw no water in the other hollows. Also in: H-9, G-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
