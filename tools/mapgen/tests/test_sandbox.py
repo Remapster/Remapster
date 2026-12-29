@@ -604,12 +604,13 @@ class AgentInTests(Sandbox):
         self.assertTrue(any('"art"' in p for p in problems))
 
     def test_the_hand_drawn_maps_and_their_crops(self):
-        """The guards know the folder that a checkout of old has the maps in (refs.ART_DIR), and that of their crops."""
+        """The guards know the folder that a checkout of old has the maps in (refs.ART_DIR), that of their crops and that of the addon's
+        hand-drawn routes."""
         from tools.mapgen import refs
-        crops = ['assets/examples/style/map-sandoria.jpg', 'assets/examples/ornaments/compass.jpg']
-        for rel in crops:
+        drawn = ['assets/examples/style/map-sandoria.jpg', 'assets/examples/ornaments/compass.jpg', 'addons/remapster2/routes/7-0.png']
+        for rel in drawn:
             self.assertTrue(os.path.exists(os.path.join(TC.REPO, rel)), rel)
-        for rel in (f'{refs.ART_DIR}/245.png', *crops):
+        for rel in (f'{refs.ART_DIR}/245.png', *drawn):
             self.assertIsNotNone(sandbox.TRACES.search(f'see {rel}'), rel)
             at = self.path('scratch', *rel.split('/'))
             os.makedirs(os.path.dirname(at))
@@ -621,9 +622,10 @@ class AgentInTests(Sandbox):
             shutil.rmtree(self.path('scratch', rel.split('/')[0]))
 
     def test_no_role_is_given_a_hand_drawn_map(self):
-        """No document of a role comes from their folders, and no file of its sandbox is one of their crops."""
+        """No document of a role comes from their folders, and no file of its sandbox is one of their crops or a hand-drawn route."""
         from tools.mapgen import refs
-        drawn = {sandbox.git_blob(p) for at in ('style', 'ornaments') for p in glob.glob(os.path.join(TC.REPO, 'assets/examples', at, '*.*'))}
+        drawn = {sandbox.git_blob(p) for at in ('assets/examples/style', 'assets/examples/ornaments', 'addons/remapster2/routes')
+                 for p in glob.glob(os.path.join(TC.REPO, at, '*.*'))}
         self.assertGreater(len(drawn), 20)
         for role, R in sandbox.ROLES.items():
             self.assertFalse([s for _, s in R.docs(TC.REPO) if refs.ART_DIR in s or any(d in s for d in sandbox.DRAWN)], role)
@@ -634,7 +636,7 @@ class AgentInTests(Sandbox):
     def test_traces(self):
         hit = sandbox.TRACES.search
         for s in ('the art', 'ART.', 'see img/maps/245.png', 'see addons/remapster/img/maps/245.png',
-                  'assets/examples/style/map-sandoria.jpg', 'ref/art.png', 'rule mapgen.agent',
+                  'assets/examples/style/map-sandoria.jpg', 'addons/remapster2/routes/7-0.png', 'ref/art.png', 'rule mapgen.agent',
                   "Spalose's art", '/home/Spalose/addons/remapster/img/maps/245.png'):
             self.assertIsNotNone(hit(s), s)
         for s in ('art_style', 'start', 'party', 'artisan', 'cartography', 'heart', 'Spalose', 'as Spalose said',
