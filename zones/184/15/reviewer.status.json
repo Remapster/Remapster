@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -176,7 +176,41 @@
     "cartographer:behind-gate-543-corridor",
     "cartographer:behind-gate-543-stairs"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "a0620da345280a3eb20be0745c47bf1e03443770",
+      "drawing.svg": "184fb6838f614998eef75b5398f8ca8b8802bceb",
+      "labels.json": "226eef9faf248fd1de2785648cab9676ee96acef",
+      "map.svg": "ca831dca5eee6875a38162c079ac9e43263f9154"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "E-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "free ends of built walls are cut square"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "H-8/c1",
+       "severity": "low",
+       "category": "readability",
+       "title": "a tread lies under the dashed wall of the spiral stairs"
+      }
+     ],
+     "remarks": {
+      "cartographer:behind-gate-543-corridor": "13a16bc1b521",
+      "cartographer:behind-gate-543-stairs": "8810c622b8ea"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -187,7 +221,42 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:behind-gate-543-corridor",
+     "cartographer:behind-gate-543-stairs"
+    ],
+    "remarks": {
+     "cartographer:behind-gate-543-corridor": "13a16bc1b521",
+     "cartographer:behind-gate-543-stairs": "8810c622b8ea"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+      "frame.json": "24ef241da656f0690d15b1f7daeb2bbb287d478e",
+      "walkable.geojson": "1ff79f68b3045509c355ea9e3a10f9e97bcac857"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "af0e0bf3479369a1dd32bc5bad04a4ee70c2c389",
+      "edges.geojson": "ed54fa03d244b07d1fde5320984acc752e2cbb74",
+      "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+      "frame.json": "24ef241da656f0690d15b1f7daeb2bbb287d478e",
+      "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+      "walkable.geojson": "1ff79f68b3045509c355ea9e3a10f9e97bcac857"
+     },
+     "decorator": {
+      "drawing.svg": "184fb6838f614998eef75b5398f8ca8b8802bceb",
+      "edges.geojson": "ed54fa03d244b07d1fde5320984acc752e2cbb74",
+      "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+      "frame.json": "24ef241da656f0690d15b1f7daeb2bbb287d478e",
+      "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+      "walkable.geojson": "1ff79f68b3045509c355ea9e3a10f9e97bcac857"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -230,6 +299,16 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "loop 3 started: regeneration ticket #2; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
