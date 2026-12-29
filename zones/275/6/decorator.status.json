@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "409cf32f7c9700256c62fd460220229d0ad73fbb",
+    "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws no landmark, water or name besides its title, the data has no zone exit, no water and no rooms.",
+   "applies_to": {
+    "box": [
+     624,
+     736,
+     1312,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-not-stairs",
+   "text": "The corridors that climb 5 to 15 yalms are smooth ramps: the texture has no treads, heights rise evenly, and the 3D views looked at show plain paving. By F-08 they stay plain floor.",
+   "applies_to": {
+    "box": [
+     664,
+     762,
+     1286,
+     1257
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "great-hall-bank",
+   "text": "The L-shaped bank round the lower north-west corner of the great hall is a paved slope with ornaments and no steps in 3D. No stairs, and no one-way arrow, as the data counts it as walkable. The game map draws nothing there.",
+   "applies_to": {
+    "box": [
+     1080,
+     1076,
+     1176,
+     1176
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots",
+   "text": "Roots break through the floor in the middle of this hall. Left out by L-09, whose picture shows roots in a dungeon with nothing drawn; the game map has nothing there either.",
+   "applies_to": {
+    "box": [
+     884,
+     1016,
+     908,
+     1040
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots-north",
+   "text": "The same roots as in item roots, left out for the same reason.",
+   "applies_to": {
+    "box": [
+     948,
+     760,
+     972,
+     784
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "409cf32f7c9700256c62fd460220229d0ad73fbb",
+    "edges.geojson": "19987f9ab17e567e4184a8ee5841c6e4c90ab82a",
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   },
+   "outputs": {
+    "decor.svg": "712e2ea4941b0714c9ee7ff8f61cbf2f535a62ba",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
