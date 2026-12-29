@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e5f716e1c5080545543de8a3b5ada26c857279f0",
+    "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -97,14 +115,14 @@
    "at": "2026-12-28"
   },
   {
-   "id": "root-left-out",
-   "text": "The root and the hole round it in the northeast hall of the south ring are not drawn: the game map shows nothing there, and the dungeon sheet leaves roots out (L-09). If the hole is wanted, it is the cartographer's (W-11).",
+   "id": "root-shape",
+   "text": "The root in the northeast hall of the south ring follows this map's own texture and 3D view. The drawings of 275/2 and 275/8 are not in the decorator's sandbox, so its shape was not compared with theirs (Z-01). The game map does not draw it. People walk round it.",
    "applies_to": {
     "box": [
      1046,
-     1174,
-     1068,
-     1194
+     1176,
+     1067,
+     1196
     ]
    },
    "for": [
@@ -147,6 +165,23 @@
    },
    "outputs": {
     "decor.svg": "dcc98a68693156bcb796d58b4d9d4effeca6841f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e5f716e1c5080545543de8a3b5ada26c857279f0",
+    "edges.geojson": "2413a16b7176f99e0a77f2c8d43137793dd40237",
+    "features.geojson": "15d6a3bab6cdf524d8f79f2a519751de4df6ec7f",
+    "frame.json": "b02e58f165540deebc7ff017eef2413c8f79bcbe",
+    "trim.json": "b9385b99d1cd8bb771a71072729281b936e81919",
+    "walkable.geojson": "d8bdea44b4ead29607653d165431a1562944da9d"
+   },
+   "outputs": {
+    "decor.svg": "1c3a0dcdd5e6747201b4ba6986ba04333ac027cd",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
