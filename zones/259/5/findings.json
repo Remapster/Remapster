@@ -57,6 +57,49 @@
     "J-11": "south-east corner of the chamber joins; clean"
    },
    "summary": "The map follows the game map closely: every hall, chamber and way is there, walls join, all four passages are open and the beds are filled. No fault for a role was found. One finding goes to the editors: the south room belongs to no map in the data, so its drawing is not measured."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:34Z",
+   "reviewed": {
+    "decor.svg": "2936c556cc73612c2adf45c44807388e28648773",
+    "drawing.svg": "07f11172b829ebd3751febfb71220a5a7a268fcd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e2a7675f9b83dd0fca216537835cf0dd52a55eac"
+   },
+   "coverage": {
+    "G-5": "north gate's west half now an outlined paper bar, way beside it open; clean",
+    "F-6": "unchanged; north-west hall's walls join",
+    "G-6": "unchanged; north chamber's west way open, walls join",
+    "H-5": "north gate's east half an outlined paper bar like the west one, way open and fading; clean",
+    "H-6": "unchanged; north chamber's walls join, passage way open",
+    "J-6": "north-east gate's west half an outlined paper bar, way open; clean",
+    "K-6": "north-east gate's east half likewise, passage _77l open; clean",
+    "J-7": "unchanged; chamber and the way round the corner join",
+    "K-7": "unchanged; outer wall joins",
+    "E-7": "unchanged; west wall of the hall and platform edge",
+    "F-7": "unchanged; platform open to its south-east way",
+    "F-8": "unchanged; west chamber's way meets the west walk",
+    "I-7": "unchanged; middle hall's east way joins the north-east chamber",
+    "I-8": "unchanged; way to the east chamber open",
+    "D-8": "west gate an outlined paper bar on each side, passage open and fading; clean",
+    "E-8": "gate bar meets the short hall's end, way unbroken; clean",
+    "D-9": "lower end of the west gate's bar, closed; clean",
+    "E-9": "lower gate bar and the west chamber's south wall; clean",
+    "I-9": "south room's way now two sides, ledge-18 and ledge-21, both joined to the room; no floor data for it, F001",
+    "J-9": "stairs climb to an open end, floor and sides run on and fade out; F002 is fixed",
+    "J-8": "east gate's bars outlined paper, short hall and way join; clean",
+    "K-8": "east gate an outlined paper bar on each side, passage open and fading; clean",
+    "K-9": "lower end of the east gate's bar, closed; clean",
+    "F-9": "unchanged; walkway into the south-west hall open",
+    "F-10": "unchanged; west side of the south-west hall",
+    "H-9": "south room and its way from the middle hall joined; still no data under it, F001",
+    "H-10": "unchanged; south wall of the south room and the south walk join",
+    "I-10": "unchanged; south walk joins the south-east chamber",
+    "J-10": "unchanged; south-east chamber's way still closed at its carved slab, rightly"
+   },
+   "summary": "Both changes are right: the south room's stairs now lead to an open end that fades out, and the four gates are outlined paper bars with the way open between them. Nothing else on the map changed. Only F001 stays open, for the editors: the south room belongs to no map in the data."
   }
  ],
  "findings": [
@@ -90,6 +133,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The data has not changed: this map's texture, heights and walkable floor still stop at y 1112, so the south room is drawn without measured floor. Its way's north side is now ledge-21, which belongs to this finding too. It needs a new cut of the zone."
     }
    ]
   },
@@ -121,6 +171,13 @@
       "ledge-21",
       "floor-32"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "No line closes the way at x 1280 any more. The floor runs on to x 1316 between ledge-21 and ledge-18 and fades out with its sides, and the stairs before it are whole."
     }
    ],
    "role": "cartographer",
@@ -138,7 +195,7 @@
    "category": "correctness",
    "title": "The stairs of the south room end at a wall",
    "text": "ledge-18 closes the corridor at x 1280, right behind the stairs. Maps 2 (at 558, 768) and 15 (at 1215, 1216) have the same corridor with the same stairs, and leave it open and fading out. In mg view the stairs climb on past the edge here too. Right: open the end between y 1175 and 1193 and let a short piece of floor run on in context, as on maps 2 and 15 (E-01, Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -169,6 +226,13 @@
       "gate.west-chamber",
       "gate.east-chamber"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four gates are now paper with a building outline, one bar of 39 by 8 px on each side, and the way between the bars is open at each. This is the drawing the finding asks for; the other maps are not in this folder, so I compared with its text."
     }
    ],
    "role": "decorator",
@@ -189,7 +253,7 @@
    "category": "design",
    "title": "The gate bars are drawn in another way than on the other maps",
    "text": "The gates to the other maps are solid dark bars, rm-f-ink, 6 px thick. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
