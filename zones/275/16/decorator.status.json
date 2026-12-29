@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cd5b62a4fd3106d4b5cbc36a5ba95957cdd8ea1d",
+    "edges.geojson": "c1459276b42925c0579c319c61c0546e225b5004",
+    "features.geojson": "c42bb5b6b03cad88554b12b915971c6fda58a91a",
+    "frame.json": "49457e28a2560d28659317f38f2179e2b38c9701",
+    "trim.json": "35092d1379a40249b057a3661b85e7c0bd6833d2",
+    "walkable.geojson": "c0fdc65fd79ebe113e84f9fe5e9abe6ec1b1ead4"
+   }
   }
  ],
  "handoff": [
@@ -28,8 +41,8 @@
    "text": "decor.svg and labels.json are empty on purpose. The game map shows only the outline of the chambers, corridors and hall: no names, no water, no landmarks. The zone name in its banner is the title, which mapgen adds. The map has no exits, and a passage gets no label (E-04).",
    "applies_to": {
     "box": [
-     892,
-     800,
+     887,
+     795,
      1112,
      1208
     ]
@@ -61,7 +74,7 @@
   },
   {
    "id": "hall-floor-plain",
-   "text": "The pale slabs in the square hall are low paving on walkable floor, and the two high spots in the height map at (1036, 1152) and (1068, 1152) are the ends of blocks that hang from the ceiling. None stands in the way, and the game map leaves the hall plain, so nothing is drawn there.",
+   "text": "This takes back what I wrote in r0: the two high spots at (1036, 1152) and (1068, 1152) do not hang from the ceiling. They are urn-like ornaments that stand on low plinths on the hall floor, each about 3 yalms (5 px) wide; the cartographer's hanging-blocks says the same. They are left out because they are that small and the game map does not draw them. The walkable floor has no gap there. The pale slabs round them are low paving that people walk over, also left out.",
    "applies_to": {
     "box": [
      1001,
@@ -82,9 +95,9 @@
    "text": "The north and south corridors and the one to the square hall climb without steps in the texture map: ramps, so no stairs (F-08).",
    "applies_to": {
     "box": [
-     978,
-     858,
-     1090,
+     983,
+     855,
+     1093,
      1101
     ]
    },
