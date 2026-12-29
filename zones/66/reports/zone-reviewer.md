@@ -1,11 +1,10 @@
-# Zone review r0, zone 66
+# Zone review r1, zone 66
 
-I looked at all ten maps whole beside their game maps, at zoom 3 beside the texture maps, and at the spots that differ in 3D. The 21 passages of `passages.json` line up and are open on both maps. No map has labels or exits, and neither has any game map.
+I looked at the nine changed maps at zoom 3, and closer at the bridges, pools, trees and huts, against 66/9, which did not change. All 31 findings are closed: 29 fixed, 2 accepted. There are 7 new ones, all low, so they start no round of their own.
 
 ## What I am unsure of
 
-- **Trees.** Only 66/9 draws the big conifers. The style guide lets a dungeon have the trees that grow in it, so I asked the other maps for theirs (low). The halls are small and the stencils large, so the maps may get crowded. Taking the six trees off 66/9 would make the zone even as well; the editors may prefer that. I found the trunks as rings in the height map and saw only some of them in 3D, so the role has to check each. 66/5 shows no such rings.
-- **Water on 66/2 and 66/7.** The game map of 66/7 draws the pool's outline without green, unlike that of 66/5. In 3D it is the same dark water with floating leaves, so I judged by that.
-- **Dashed tunnel sides.** I looked at two of the doors in 3D (66/1 to 66/4, 66/8 to 66/7) and took the others to be alike, as each passage but one is listed as a door in a tunnel. Three maps set `data-covered="no"` on purpose; I do not have their reasons.
-- **Bridge positions** are read off the texture maps and good to about 3 px.
-- `passages.json` lists a second passage between 66/1 and 66/4 as stairs, at height 13.7. It lies at the same spot as the door _1u3, above it, and I took it for the tunnel's rock and not for a way.
+- **Trees.** 66/7 and 66/8 leave out six trees that have no clear spot near their trunks, and on other maps trees stand up to 30 px from their trunks. That is even enough for a player, but the places are not true everywhere. The editors may prefer no trees at all in this zone.
+- **Trunk rings on 66/9.** It is the only map where the tree stands in a ring. The style guide allows such a ring, so I left it.
+- **Bridges on 66/6, 66/8 and 66/10.** Their open ledge shows truly that the gully runs on under the bridge. I ask for the closed edge because seven maps have it and a bridge has solid edges.
+- **The hut on 66/7.** Its middle is read off a 3D view and good to about 3 px.

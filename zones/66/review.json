@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66",
- "next_id": 32,
+ "next_id": 39,
  "rounds": [
   {
    "loop": 1,
@@ -32,6 +32,25 @@
     "66/8": 2,
     "66/10": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:27Z",
+   "reviewed": {
+    "66/1": "ef1a25b1f05e8d91c796840ed0822e0604b1e826",
+    "66/10": "41e67be8a217274013e6e8ce6ffa3eb117879aa9",
+    "66/2": "160e52bf8c8c76748cc0e7a270cb1c45dc3529af",
+    "66/3": "904250936eea26fcc18c85e335fe0cf7f51a7750",
+    "66/4": "b3241a3eb9f42d950165e14b39adfe2180e09e60",
+    "66/5": "a430174d90467a1d65c23cf4dd8f58cbc59ba244",
+    "66/6": "f5be2e8606ea606b629408df645748313d6d823b",
+    "66/7": "7d93cf89e930298297586edfc73180935b507e6a",
+    "66/8": "4bd3e66bac1bb7200051b483cdfc913d886dce68",
+    "66/9": "e97dc3c987931ac23551b462a9148b22f4792024"
+   },
+   "summary": "The findings of the last review are settled: water, small bridges, tunnel sides, trees and jars are now the same kind of thing on all ten maps, and the passages still meet and are open. What is left are blemishes: the small bridges on 66/6, 66/8 and 66/10 have no edge line, the pool and the hut of 66/7 differ a little from their likes, and the trees of 66/1 and 66/9 sit less cleanly than the others.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -51,7 +70,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-14 marks a pool as a pit",
@@ -63,6 +82,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The pit mark and its brown fill are gone from the south court."
     }
    ]
   },
@@ -79,7 +105,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pool in the south court has no water",
@@ -91,6 +117,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The pool is green with an edge line, like the pools of 66/5. Its edge is thinner and straighter than theirs, which is a new low finding."
     }
    ]
   },
@@ -110,7 +143,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-6 marks a pond as a pit",
@@ -122,6 +155,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "No pit is left; wall-6 is the rock wall behind the pond only."
     }
    ]
   },
@@ -138,7 +178,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pond at the end of the cave has no water",
@@ -150,6 +190,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The pond is green, with a thin edge on the floor's side, as on 66/3."
     }
    ]
   },
@@ -169,7 +216,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The red arrow stands beside a ramp people walk both ways",
@@ -181,6 +228,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The arrow is gone and the ramp beside it is open."
     }
    ]
   },
@@ -197,7 +251,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The small wooden bridges at the corners of the halls are missing",
@@ -209,6 +263,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The bridges stand at all corners of the halls, with floor, faint gully lines and a solid inner edge, as on 66/4."
     }
    ]
   },
@@ -225,7 +286,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The small wooden bridges at the corners of the halls are missing",
@@ -237,6 +298,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The bridges stand at all corners of the halls, with floor, faint gully lines and the ledge as inner edge, as on 66/4."
     }
    ]
   },
@@ -253,7 +321,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The small wooden bridges at the corners of the halls are missing",
@@ -265,6 +333,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The bridges stand at all corners of the halls, with floor and faint gully lines. They have no edge line, which is a new low finding."
     }
    ]
   },
@@ -281,7 +356,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The small wooden bridges at the corners of the halls are missing",
@@ -293,6 +368,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The bridges stand at all corners of the halls, with floor and faint gully lines. They have no edge line, which is a new low finding."
     }
    ]
   },
@@ -309,7 +391,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The small wooden bridges at the corners of the halls are missing",
@@ -321,6 +403,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The bridges stand at the corners of the halls, with floor and gully lines. They have no edge line, which is a new low finding."
     }
    ]
   },
@@ -359,7 +448,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The small wooden bridges have their gully lines but no floor",
@@ -371,6 +460,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ten bridges are light laid floor now and read as bridges."
     }
    ]
   },
@@ -417,7 +513,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The gully under the small wooden bridges is not shown",
@@ -429,6 +525,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Two short faint lines run under each bridge, as on 66/4."
     }
    ]
   },
@@ -449,7 +552,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ways past the passages have solid sides, other maps have them dashed",
@@ -461,6 +564,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of all ways past the passages are dashed and fade out, and the mouths are open, as on 66/6, 66/7 and 66/9."
     }
    ]
   },
@@ -482,7 +592,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ways past the passages have solid sides, other maps have them dashed",
@@ -494,6 +604,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of all ways past the passages are dashed and fade out, and the mouths are open, as on 66/6, 66/7 and 66/9."
     }
    ]
   },
@@ -516,7 +633,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ways past the passages have solid sides, other maps have them dashed",
@@ -528,6 +645,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of all ways past the passages are dashed and fade out, and the mouths are open, as on 66/6, 66/7 and 66/9."
     }
    ]
   },
@@ -551,7 +675,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ways past the passages have solid sides, other maps have them dashed",
@@ -563,6 +687,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of all ways past the passages are dashed and fade out, and the mouths are open, as on 66/6, 66/7 and 66/9."
     }
    ]
   },
@@ -584,7 +715,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ways past the passages have solid sides, other maps have them dashed",
@@ -596,6 +727,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of all ways past the passages are dashed and fade out, and the mouths are open, as on 66/6, 66/7 and 66/9."
     }
    ]
   },
@@ -620,7 +758,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ways past the passages have solid sides, other maps have them dashed",
@@ -632,6 +770,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of all ways past the passages are dashed and fade out, and the mouths are open, as on 66/6, 66/7 and 66/9."
     }
    ]
   },
@@ -653,7 +798,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ways past the passages have solid sides, other maps have them dashed",
@@ -665,6 +810,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of all ways past the passages are dashed and fade out, and the mouths are open, as on 66/6, 66/7 and 66/9."
     }
    ]
   },
@@ -685,7 +837,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hut is drawn in another way than the same hut on 66/7",
@@ -697,6 +849,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The deck has eight sides and the hut on it six, as in 3D from above."
     }
    ]
   },
@@ -713,7 +872,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The barred jar in the east cave is not drawn",
@@ -725,6 +884,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The jar is drawn as on 66/2 and 66/7, clear of the wall."
     }
    ]
   },
@@ -744,7 +910,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The barred jar has a heavier line than on the other maps",
@@ -756,6 +922,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "jar-cell has the same line and size as the other jars."
     }
    ]
   },
@@ -775,7 +948,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A clay oven that no other map draws, and it looks like a barred jar",
@@ -787,6 +960,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "clay-jar is gone."
     }
    ]
   },
@@ -803,7 +983,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The big trees of the halls are drawn on 66/9 only",
@@ -815,6 +995,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The trees are drawn with the same conifer as on 66/9."
     }
    ]
   },
@@ -831,7 +1018,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The big trees of the halls are drawn on 66/9 only",
@@ -843,6 +1030,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both trees are drawn with the same conifer as on 66/9."
     }
    ]
   },
@@ -859,7 +1053,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The big trees of the halls are drawn on 66/9 only",
@@ -871,6 +1065,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Seven trees are drawn, clear of the lines, with the same conifer as on 66/9."
     }
    ]
   },
@@ -887,7 +1088,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The big trees of the halls are drawn on 66/9 only",
@@ -899,6 +1100,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Five trees are drawn, clear of the lines, with the same conifer as on 66/9."
     }
    ]
   },
@@ -915,7 +1123,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The big trees of the halls are drawn on 66/9 only",
@@ -927,6 +1135,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Five trees are drawn, clear of the lines, with the same conifer as on 66/9."
     }
    ]
   },
@@ -943,7 +1158,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The big trees of the halls are drawn on 66/9 only",
@@ -955,6 +1170,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "accepted",
+     "text": "Five of the seven trees are drawn. The other two have no clear spot near their trunks, and the halls read like those of the other maps without them."
     }
    ]
   },
@@ -971,7 +1193,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The big trees of the halls are drawn on 66/9 only",
@@ -983,6 +1205,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "accepted",
+     "text": "Three of the seven trees are drawn. The other four would cover lines or stand 17 px or more from their trunks, so leaving them out is fine."
     }
    ]
   },
@@ -999,7 +1228,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The big trees of the halls are drawn on 66/9 only",
@@ -1008,6 +1237,229 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Seven trees are drawn, clear of the lines, with the same conifer as on 66/9."
+    }
+   ]
+  },
+  {
+   "id": "F032",
+   "map": "66/6",
+   "role": "cartographer",
+   "cell": "G-7/d1",
+   "box": [
+    790,
+    850,
+    1198,
+    1130
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The small wooden bridges have no edge line towards the hall",
+   "text": "The ledge line stops on both sides of each small bridge at the hall corners, so the light floor lies between open line ends. On 66/1, 66/2, 66/3, 66/4, 66/5, 66/7 and 66/9 a solid line closes the bridge towards the hall, and a bridge has solid edges (F-07). Join the two ledge ends with a line along the bridge's inner edge, as on 66/4 at (944, 861). The faint lines under it stay (Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F033",
+   "map": "66/8",
+   "role": "cartographer",
+   "cell": "G-7/a4",
+   "box": [
+    820,
+    945,
+    1230,
+    1228
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The small wooden bridges have no edge line towards the hall",
+   "text": "The ledge line stops on both sides of each small bridge at the hall corners, so the light floor lies between open line ends. On 66/1, 66/2, 66/3, 66/4, 66/5, 66/7 and 66/9 a solid line closes the bridge towards the hall, and a bridge has solid edges (F-07). Join the two ledge ends with a line along the bridge's inner edge, as on 66/4 at (944, 861). The faint lines under it stay (Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F034",
+   "map": "66/10",
+   "role": "cartographer",
+   "cell": "G-6/b3",
+   "box": [
+    786,
+    787,
+    1202,
+    1132
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The small wooden bridges have no edge line towards the hall",
+   "text": "The ledge line stops on both sides of each small bridge at the hall corners, so the light floor lies between open line ends. On 66/1, 66/2, 66/3, 66/4, 66/5, 66/7 and 66/9 a solid line closes the bridge towards the hall, and a bridge has solid edges (F-07). Join the two ledge ends with a line along the bridge's inner edge, as on 66/4 at (944, 861). The gully's sides between the bridge and the hall wall are short solid stubs here, e.g. at (876, 789); on the other maps they are faint or left out. Leave them out (Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F035",
+   "map": "66/7",
+   "role": "decorator",
+   "cell": "H-9/d4",
+   "box": [
+    996,
+    1124,
+    1116,
+    1244
+   ],
+   "ids": [
+    "pool-south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The pool's edge is thinner and more angular than on 66/5",
+   "text": "pool-south has straight sides with sharp corners and a line about half as wide as the pools of 66/5, which have the same shape. There the edge is a line of its own on decorations with rounded bends (pond-edge-north-pool); here fill and edge are one shape on water, and the floor covers the outer half of the line. Draw the edge as on 66/5 (Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F036",
+   "map": "66/7",
+   "role": "decorator",
+   "cell": "G-7/a4",
+   "box": [
+    830,
+    914,
+    858,
+    943
+   ],
+   "ids": [
+    "hut-west"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The hut shows only a part of its deck, 66/3 shows all of it",
+   "text": "The building is the same as on 66/3, turned by a quarter. 66/3 now draws its whole eight-sided deck, 26 px wide, and the six-sided hut on it; hut-west is a narrow piece of the deck, without the hut. In 3D from above the hut's middle is at about (845, 928) and its long side runs from west to east. Draw it as on 66/3, with the deck 26 px wide round that middle, and check its place in 3D (Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F037",
+   "map": "66/1",
+   "role": "cartographer",
+   "cell": "F-8/c1",
+   "box": [
+    754,
+    957,
+    1227,
+    1158
+   ],
+   "ids": [
+    "wall-101",
+    "wall-102",
+    "wall-103",
+    "wall-104",
+    "wall-105",
+    "wall-106",
+    "wall-107"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Rings of the tree trunks show through the trees",
+   "text": "wall-101 to wall-107 are small rings at the trunks of the big trees. The trees are drawn now, and each ring shows as a dark circle in the middle of a crown. No other map but 66/9 has such rings, and there the tree stands with its foot in the ring. Take the seven rings out and close the floor there; the trees show where the trunks are (Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F038",
+   "map": "66/9",
+   "role": "decorator",
+   "cell": "G-7/c2",
+   "box": [
+    903,
+    846,
+    1168,
+    1220
+   ],
+   "ids": [
+    "tree-1",
+    "tree-2",
+    "tree-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Three trees lie over ledges, on the other maps all stand clear",
+   "text": "The crown of tree-1 covers the end of a ledge beside a ramp, tree-2 the raised corner and its ledge, and tree-6 a ledge and a wooden bridge. On the eight other maps with trees each stands clear of all lines, moved by some px where needed. Move these three likewise, at 90 % of the size if that helps, or leave out one that finds no clear spot within about 25 px (Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
