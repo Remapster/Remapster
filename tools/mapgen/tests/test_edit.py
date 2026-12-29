@@ -165,6 +165,7 @@ class Calls(Served):
         self.assertIn({'id': 'pond', 'name': 'Pond or spring', 'layer': 'water', 'class': 'rm-f-pond', 'closed': True, 'attrs': {}}, got['kinds'])
         self.assertEqual({'id', 'name', 'size', 'anchor', 'attrs', 'symbol'}, set(got['stencils'][0]))
         self.assertEqual([s['id'] for s in got['stencils'] if s['attrs'] == {'data-live': 'ship'}], ['ship-airship', 'ship-ferry', 'ship-manaclipper'])
+        self.assertEqual({s['id']: s['zones'] for s in got['stencils'] if 'zones' in s}, {'tower-horutoto': [115, 95], **{f'burrow-{n}': [105, 84] for n in ('hill', 'door-left', 'door-right', 'door-up', 'door-down')}})
 
     def test_a_shape_that_compose_does_not_draw_is_said_and_nothing_written(self):
         doc = self.call('GET', f'/api/map/{MAP}')[1]

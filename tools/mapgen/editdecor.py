@@ -34,7 +34,11 @@ BARE = ('water.gen.fill', 'water.gen.edge', 'terrain.gen.roads', 'steps.gen.stai
 
 STENCILS = {'tree': 'Broadleaf tree', 'conifer': 'Conifer', 'palm': 'Palm', 'canopy': 'Jungle tree', 'tuft': 'Tuft of grass', 'hill': 'Hill',
             'mountain': 'Mountain', 'rock': 'Rock', 'crystal': 'Crystal', 'waterfall': 'Waterfall', 'geyser': 'Geyser', 'hut': 'Hut or tent',
-            'tower': 'Tower', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
+            'tower': 'Tower', 'tree-bare-1': 'Bare tree, tall', 'tree-bare-2': 'Bare tree, low', 'tree-bare-3': 'Bare tree, straight',
+            'tree-jungle': 'Jungle tree of Elshimo', 'tree-adoulin': 'Tree of Ulbuka', 'tree-giant': 'Giant fir', 'bush-1': 'Bushes, large clump',
+            'bush-2': 'Bushes, two heads', 'bush-3': 'Bush, small', 'high-hill-1': 'High hill, one back', 'high-hill-2': 'High hills, two backs',
+            'high-hill-3': 'High hill with a dip', 'crystal-cluster': 'Crystals, dark blades', 'tower-aht-urhgan': 'Signal tower',
+            'tower-horutoto': 'Tower of the Horutoto Ruins', 'burrow-hill': 'Hill of a burrow', 'burrow-door-left': 'Burrow entrance, to the left', 'burrow-door-right': 'Burrow entrance, to the right', 'burrow-door-up': 'Burrow entrance, facing away', 'burrow-door-down': 'Burrow entrance, to the front', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
             'ship-manaclipper': 'Manaclipper', 'banner-sandoria': "Banner of San d'Oria", 'banner-bastok': 'Banner of Bastok',
             'banner-windurst': 'Banner of Windurst'}
 # name, layer, class, closed, more attributes
@@ -48,6 +52,10 @@ KINDS = {
     'wood-conifer': ('Wood of conifers', 'decorations', 'rm-s-wood', True, {'data-tree': 'conifer'}),
     'wood-palm': ('Wood of palms', 'decorations', 'rm-s-wood', True, {'data-tree': 'palm'}),
     'wood-canopy': ('Jungle', 'decorations', 'rm-s-wood', True, {'data-tree': 'canopy'}),
+    'wood-tree-bare': ('Wood of bare trees', 'decorations', 'rm-s-wood', True, {'data-tree': 'tree-bare'}),
+    'wood-tree-jungle': ('Jungle of Elshimo', 'decorations', 'rm-s-wood', True, {'data-tree': 'tree-jungle'}),
+    'wood-tree-adoulin': ('Wood of Ulbuka', 'decorations', 'rm-s-wood', True, {'data-tree': 'tree-adoulin'}),
+    'wood-bush': ('Bushes', 'decorations', 'rm-s-wood', True, {'data-tree': 'bush'}),
     'vegetation': ('Grass or farmland', 'decorations', 'rm-f-vegetation', True),
     'rock': ('Rock', 'decorations', 'rm-f-rock rm-s-decoration', True),
     'road': ('Road or trail', 'decorations', 'rm-f-road', True),
@@ -433,7 +441,7 @@ def _numbers(s, tag):
         return ['its size is below nothing.']
     if tag == 'use':
         name = s.get('href', '')
-        if not re.fullmatch(r'#rm-[a-z-]+', name) or name[4:] in (*NO_STENCILS, 'compass') or name[4:] not in _sizes():
+        if not re.fullmatch(r'#rm-[a-z0-9-]+', name) or name[4:] in (*NO_STENCILS, 'compass') or name[4:] not in _sizes():
             return [f'there is no stencil {name}.']
         live = _sizes()[name[4:]].get('live')
         if s.get(LIVE) != live:                   # without the mark the addon would show it twice, and what has it for nothing not at all
@@ -492,12 +500,13 @@ def _sizes(repo='.'):
 
 def stencils(repo='.'):
     """[{id, name, size, anchor, attrs, symbol}] of the stencils that finished maps use. `size` and `anchor` in px; `attrs`: what a new one
-    has besides its place."""
+    has besides its place; `zones`, when there: the page offers it on their maps only."""
     from . import draw
     sizes = _sizes(repo)
     symbol = lambda k: re.sub(r'\s*<title>[^<]*</title>| rm:anchor="[^"]*"', '', draw.symbol(k, repo))
     return [{'id': k, 'name': name, 'size': sizes[k]['size_px'], 'anchor': sizes[k]['anchor_px'],
-             'attrs': {LIVE: sizes[k]['live']} if 'live' in sizes[k] else {}, 'symbol': symbol(k)} for k, name in STENCILS.items()]
+             'attrs': {LIVE: sizes[k]['live']} if 'live' in sizes[k] else {}, 'symbol': symbol(k), **{n: sizes[k][n] for n in ('zones',) if n in sizes[k]}}
+            for k, name in STENCILS.items()]
 
 
 def kinds():
