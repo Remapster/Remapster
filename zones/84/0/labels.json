@@ -85,14 +85,14 @@
       },
       "arrow": {
         "angle": 180.0,
-        "gap": 92,
+        "gap": 48,
         "length": 84
       },
       "id": "exit.zone_line:z2c0",
       "label": {
         "align": "right",
         "offset": [
-          -192,
+          -148,
           0
         ],
         "text": "Jugner Forest [S]",
@@ -102,7 +102,7 @@
       "link": {
         "zone": 82
       },
-      "note": "exits.json: the exit label compose generates (rid:z2c0>z2a3). Wrapped as the game map has it",
+      "note": "exits.json: the exit label compose generates (rid:z2c0>z2a3). Wrapped as the game map has it. Arrow from the end of the drawn road (F002)",
       "style": "label.exit",
       "type": "exit"
     },
@@ -362,21 +362,16 @@
     {
       "anchor": {
         "map": [
-          559.28,
-          847.24
+          559,
+          847
         ]
-      },
-      "arrow": {
-        "angle": 170.0,
-        "gap": 92,
-        "length": 84
       },
       "id": "exit.zone_line:z2ck",
       "label": {
         "align": "right",
         "offset": [
-          -192,
-          33
+          -99,
+          37
         ],
         "text": "The Eldieme Necropolis [S]",
         "valign": "middle",
@@ -385,9 +380,22 @@
       "link": {
         "zone": 175
       },
-      "note": "exits.json: the exit label compose generates (rid:z2ck>z4vf). West of the mound, clear of Aged Arbor",
+      "note": "exits.json: the exit label compose generates (rid:z2ck>z4vf). West of the mound, clear of Aged Arbor, with a leader into the covered way (F001)",
       "style": "label.exit",
-      "type": "exit"
+      "type": "exit",
+      "leader": {
+        "points": [
+          [
+            -8,
+            -8
+          ],
+          [
+            -72,
+            -8
+          ]
+        ],
+        "shape": "straight"
+      }
     }
   ],
   "units": "px"
