@@ -19,18 +19,35 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "529fa4f8373ea86eb8159f870d31935a17c483c9",
+    "features.geojson": "586dac4feec2d8055d2a478a255d95ee80e64a41",
+    "frame.json": "62f4ab7093c7edf084fe659e5e467de1ef2d229b",
+    "trim.json": "595df8952f8e5b75dbd24298baffed0c045ed571",
+    "walkable.geojson": "7df453d1d56550cd5482d105b847e9d129a772cf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "crevices-as-cracks",
-   "text": "The four crevices in the arena rim are drawn as on the game map: the rim is closed across each, and two short open lines run out from it along the crevice's true sides and taper off. Their free ends are meant. Nothing is drawn of the rest of the crevices or of the rocks standing in them, and they have no pit mark, as they lie outside the rim.",
+   "id": "crevice-pits",
+   "text": "The four crevices in the arena rim are pits: one closed line each, with their whole shape from the data. The game map draws only short cracks there. The tips of the rocks standing in them are left out.",
    "applies_to": {
     "box": [
-     1030,
-     904,
-     1144,
-     1072
+     1029,
+     845,
+     1203,
+     1091
     ]
    },
    "for": [
@@ -42,8 +59,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "rim-upper-edge",
-   "text": "At the north and the east crevice the rim follows the upper edge of the drop. Between it and the black bottom lies a rock shelf about 3.5 to 4 yalms lower, up to 10 px wide, which people cannot walk back up from. The traced line and the game map run along the shelf's outer edge; the line was moved in on purpose and the shelf left out.",
+   "id": "pit-shelf",
+   "text": "At the north and the east crevice the pit begins at the upper edge of the drop. The rock shelf 3.5 to 4 yalms lower, up to 10 px wide, lies inside the pit's fill on purpose. Drawn as floor with its own ledge, it read as four small rings along the rim (F001).",
    "applies_to": {
     "box": [
      1036,
@@ -131,6 +148,21 @@
    },
    "outputs": {
     "drawing.svg": "fe4c3d6b62f9a3f45d027ad5a75645049cfc3b29"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "529fa4f8373ea86eb8159f870d31935a17c483c9",
+    "features.geojson": "586dac4feec2d8055d2a478a255d95ee80e64a41",
+    "frame.json": "62f4ab7093c7edf084fe659e5e467de1ef2d229b",
+    "trim.json": "595df8952f8e5b75dbd24298baffed0c045ed571",
+    "walkable.geojson": "7df453d1d56550cd5482d105b847e9d129a772cf"
+   },
+   "outputs": {
+    "drawing.svg": "32f0206d1bf477be175ded06b1841bddf949b85f"
    }
   }
  ]
