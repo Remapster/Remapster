@@ -1,0 +1,122 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "733f2ba71c999b84305ccb3fe033f2e78f2244b4",
+    "edges.geojson": "1155eda3bf43ffd7642a987cda5eff0232ff661c",
+    "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+    "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+    "trim.json": "e9ec32a2bcdeb7cb63a8266f34f6ae79134896fa",
+    "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "platforms-not-on-gamemap",
+   "meant": true,
+   "text": "The square with a disc in the centre of each hall and of the middle room is the low stepped platform seen in the texture and in 3D. The game map leaves it out; it is drawn on purpose, as a decoration. It has no fill because the data counts it as walkable floor, and it is not water.",
+   "applies_to": {
+    "box": [
+     880,
+     880,
+     1168,
+     1168
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-middle-room",
+   "meant": true,
+   "text": "Four flights climb 4 yalms to the middle room. The game map leaves them out. The treads span only the flight; the strips on both sides are ramps and stay plain floor.",
+   "applies_to": {
+    "box": [
+     948,
+     948,
+     1100,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "meant": true,
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, and the brief has no exits. The markers are teleporters, not places.",
+   "applies_to": {
+    "box": [
+     828,
+     768,
+     1220,
+     1220
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sunken-ends-no-arrow",
+   "meant": true,
+   "text": "No red arrow at the two sunken north ends: the data does not prove that players can drop down there. If the drop is confirmed, each edge needs one.",
+   "applies_to": {
+    "box": [
+     828,
+     768,
+     1220,
+     840
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "733f2ba71c999b84305ccb3fe033f2e78f2244b4",
+    "edges.geojson": "1155eda3bf43ffd7642a987cda5eff0232ff661c",
+    "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+    "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+    "trim.json": "e9ec32a2bcdeb7cb63a8266f34f6ae79134896fa",
+    "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+   },
+   "outputs": {
+    "decor.svg": "61db430f1316161cf7f282db3037b5c2d579154d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
