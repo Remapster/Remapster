@@ -1,0 +1,80 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "e5db72683a84fd05551708cc372bb889c257aaad",
+      "drawing.svg": "b67dbc8541d26bf55aad4fff3957651c940e11de",
+      "labels.json": "0f4bc9b930f67802acf86166e0d50931a48907a4",
+      "map.svg": "7c486a12323521fc41ef0b92b0a00524370d5414"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "K-12",
+       "severity": "medium",
+       "category": "design",
+       "title": "Coasts nobody can reach are drawn at full strength"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "O-13/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The coast ends at the frame need the same mark as the coasts they continue"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "O-14/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "wall-141 misses a small headland near the frame"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-8/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The pond's east edge is angular"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
+  }
+ ]
+}
