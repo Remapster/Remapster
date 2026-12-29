@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -212,7 +229,7 @@
   },
   {
    "id": "dead-ends",
-   "text": "The ways to (758, 1006), (626, 1142), (974, 1163), (1110, 1455), (1354, 1298) and (1458, 1270) end in dark holes of 17 yalms with no floor in the data below. They are drawn as closed ends, with no pit mark, as each hole is only 4 to 6 px wide.",
+   "text": "The ways to (758, 1006), (626, 1142), (974, 1163), (1110, 1455), (1354, 1298) and (1458, 1270) end in two small open shafts each, about 17 yalms down, with no floor in the data below. Each pair is one pit outline (data-pit) on the end wall (F001).",
    "applies_to": {
     "box": [
      750,
@@ -280,6 +297,21 @@
    },
    "outputs": {
     "drawing.svg": "b0e29eae53b98975f27315785083d953f7a3f7d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   },
+   "outputs": {
+    "drawing.svg": "536e307c08ecac02b53e6920733849a88e4bc193"
    }
   }
  ]

@@ -1,6 +1,9 @@
-# Yhoator Jungle, cartographer, r0
+# Yhoator Jungle, cartographer, r1
 
-There were no remarks and no findings.
+There were no remarks. In r1 there were three findings, all done:
+- F001: the shafts at the six dead ends are drawn as pits.
+- F003: the two walls beside a chamber of the eastern temple are one line.
+- F004: the hook at the entrance of the south-eastern temple is gone.
 
 ## What I did
 - Drew the clearings, tunnels and swamps as one natural floor. Its edge follows the walkable floor, simplified, and the wall lines run exactly on it.
@@ -17,6 +20,6 @@ There were no remarks and no findings.
 - The covered temple ways past the zone lines are drawn about 9 px longer than the data, to reach the 32 px the style guide asks for.
 
 ## Unsure
-- Six tunnels end in dark holes. I closed them; they may be shafts.
+- The shafts at the six dead ends (F001) are drawn as pits, as the data has no floor below. If they lead to another zone, they are holes.
 - The south-western corridor of the south-eastern temple, ending at (1235, 1509), has no zone line. I closed it.
 - The caves are not on the game map. An editor may want them left out.
