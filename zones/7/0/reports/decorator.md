@@ -13,3 +13,7 @@ No feedback and no findings were open.
 - The arrow of z074 is a label with an empty text. It draws well in the preview; I do not know whether anything after compose objects to it.
 - Whether players drop down at the three short lines on the chasm's ledge ways. I drew no arrows there.
 - What exactly Kabhukka's Claws names. The dot stands where the game map's leader ends, in the west plain.
+
+# r1
+
+The new floorplan has about 50 more standing rocks, changed mound arches and longer cliff lines at Parradamo Tor. None of it touches the decor or the labels, and both leaders run clear of the new rocks, so `decor.svg` and `labels.json` are unchanged. No findings were open for me. The points under "Unsure" still hold.
