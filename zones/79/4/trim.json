@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "island", "why": "Hediva Isle: the open ground, seen without its trees",
+   "target": [{"source": "main"}],
+   "exclude": [{"source": "main", "box": [235, 269.8, 253.4, 280.2], "h": [-8.6, 7.4]}],
+   "ops": [{"op": "drop", "names": ["_go_ytr*", "_goz_hayashi*"], "why": "tree crowns over the open ground"}]},
+  {"name": "tunnel", "why": "the tunnel under the hillside in the south, the way to Alzadaal Undersea Ruins",
+   "target": [{"source": "main", "box": [235, 269.8, 253.4, 280.2], "h": [-8.6, 7.4]}],
+   "ops": [{"op": "drop", "names": ["_go_ytr*", "_goz_hayashi*"], "why": "tree crowns over the hillside"},
+           {"op": "cut", "above": 2.5, "box": [234, 269.8, 254, 281], "why": "the hillside and the tunnel's roof over the way"}]}]}

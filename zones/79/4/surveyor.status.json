@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (island 0.999, tunnel 0.996; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "straight-floor-edges",
+   "text": "The walkable floor ends in straight lines on a grid of 8 map units (for example x 232, 272 and 296, y 256 and 264). There the terrain can be seen going on, but the data has no floor. These edges are the end of the data, not walls, and no wall line is traced along most of them. Where a bank stands near, let the wall follow the bank; the heights show it better than the texture, which is one dark colour. Do not draw the grid steps as walls.",
+   "applies_to": {
+    "box": [
+     216,
+     184,
+     304,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel",
+   "text": "A tunnel runs under the hillside. Its mouth is at about (252, 270), at the foot of the hollow the game map draws as a loop. It goes south to (252, 276), then west, then south to (236, 280), where the data ends. Only the trim tunnel shows it: take its sides from there. The exit to Alzadaal Undersea Ruins (z27m) lies in it at about (248, 276), just past the first bend; the floor west of that is the way past the exit. The lines the tunnel trim gives away from this box are not needed: take those from the trim island.",
+   "applies_to": {
+    "box": [
+     235,
+     269,
+     254,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-mouth-overlap",
+   "text": "The two small pieces of level 1 are ground on the bank, not storeys: one beside the tunnel mouth at (250, 270), one at (262.5, 241). The first is in the trim island, over the edge of the tunnel's mouth.",
+   "applies_to": {
+    "box": [
+     249,
+     269,
+     254,
+     272
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-and-east-basins",
+   "text": "The data has floor the game map does not show as open ground: a basin in the north (264 to 280, 184 to 208) and one in the east (280 to 296, 232 to 256). Each is joined to the middle by a narrow hollow, at about (277, 210) and (280, 229). The game map has only hills there, and a cliff with ticks at about x 270. I kept both as floor. Whether players get there is not certain, as the data was made without a test of what can be reached.",
+   "applies_to": {
+    "box": [
+     264,
+     184,
+     296,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-piece",
+   "text": "The floor in the south (240 to 264, 280 to 288) is a piece of its own, on the hillside above the tunnel, with no floor that joins it to the rest. Players probably cannot reach it. I kept it as floor; if it is drawn, it is an unreached part (F-03).",
+   "applies_to": {
+    "box": [
+     240,
+     280,
+     264,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond",
+   "text": "The dark patch at (260, 213) is a pond. The brief says the game map shows plain ground there, but the game map does draw a small round pond at about (259, 213), and the mesh is named goz_ka_lake1.",
+   "applies_to": {
+    "box": [
+     256,
+     209,
+     263,
+     216
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-trees",
+   "text": "Both trims remove the tall trees (_go_ytr*, _goz_hayashi*), whose crowns hide the ground. The lower trees and bushes stay. The game map draws no single trees here, only hills. The trim tunnel also removes the hillside over the tunnel; the trim island still shows it.",
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "azouph-isle",
+   "text": "The game map draws the coast of Hediva Isle, wider than the terrain in the data, and Azouph Isle in the west. This map's data has no floor or terrain for Azouph Isle, nor for the outer coast. Nothing was trimmed away there; the coasts can only come from the game map.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   },
+   "outputs": {
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c"
+   }
+  }
+ ]
+}
