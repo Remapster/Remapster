@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "49482aa62b5c750332f8155efcfe35085f9cdfa1",
+      "drawing.svg": "a92b419193217190b5aae8c73c023140321a846f",
+      "labels.json": "658606b5059beacb82c73da54d2f85ca9b0eed06",
+      "map.svg": "7c4366b018491063bac3a3626d80b37d6ae6d1d4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "H-7/c4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The exit to Windurst Woods is not in the data and has no link"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+      "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+     },
+     "cartographer": {
+      "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+      "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+      "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+     },
+     "decorator": {
+      "drawing.svg": "a92b419193217190b5aae8c73c023140321a846f",
+      "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+      "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+      "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+      "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+      "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "format": "remapster-findings/2",
+ "map": "70/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:43Z",
+   "reviewed": {
+    "decor.svg": "49482aa62b5c750332f8155efcfe35085f9cdfa1",
+    "drawing.svg": "a92b419193217190b5aae8c73c023140321a846f",
+    "labels.json": "658606b5059beacb82c73da54d2f85ca9b0eed06",
+    "map.svg": "7c4366b018491063bac3a3626d80b37d6ae6d1d4"
+   },
+   "coverage": {
+    "H-7": "the way past the north door fades out and the arrow starts at its end, pointing north to the name as on the game map; the exit has no link, see the finding for data",
+    "H-8": "hall, both alcoves and the counter's front match the data and the game map; the north door is open. The strip behind the counter is cut off, which is meant (counter-line). The corners at 1088,1005 and 1088,1018 are square in close crops at zoom 2, 4, 8 and 16; the nubs of corridor-wall-ends come from the picture's scaling",
+    "I-8": "the corridor is open to the hall and to the east room and matches the game map; leaving out the narrow door frames is right (W-07). The corners at 1110,1040 and 1123,1040 are square at zoom 16",
+    "I-9": "the south end of the east room is closed and square, with the shallow recess on its west side as on the game map; clean"
+   },
+   "summary": "The map shows the hall, the corridor and the east room as the data and the game map have them, on one level. Both doorways and the north door are open, and the name Windurst Woods stands with its arrow above the door. The drawing needs no change; only the exit's entry and link are missing from the data."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-7/c4",
+   "box": [
+    1024,
+    928,
+    1050,
+    976
+   ],
+   "ids": [
+    "exit.windurst-woods"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The exit to Windurst Woods is not in the data and has no link",
+   "text": "exits.json and the brief list no exit, but the game map prints Windurst Woods with an arrow to the north above the north alcove, and the surveyor found a double door there at about 1037,966. The decorator added the label exit.windurst-woods by hand, without a link, as no file here gives the zone it leads to. The drawing itself is right. Somebody with the zone data should confirm the exit, list it in exits.json and give the label its link.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
