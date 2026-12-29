@@ -1,0 +1,101 @@
+{
+ "format": "remapster-findings/2",
+ "map": "264/8",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:41Z",
+   "reviewed": {
+    "decor.svg": "cf220975a5f70c37d4944ccc90bd7df440af6274",
+    "drawing.svg": "5d7e98eeb8467850904fcb09b9f33763db7257d1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0d0ca9ea469e673304cd044b8394542cf2544c38"
+   },
+   "coverage": {
+    "G-8": "wood, and the way out to 264/7: open, both walls fade at its end",
+    "H-8": "the way bends round the big trunk in the north-west and runs on south and east; walls on the foot of the rock, nothing across",
+    "G-9": "wood only, the tops behind the rock are rightly no floor",
+    "H-9": "north hall, its rock with two trunks and the way round it match the heights; walls join",
+    "I-8": "the way out to 264/5 is open and fades at its end; the way east round the rock follows the heights",
+    "I-9": "trunk in the north-east, the long rock in the middle and the east hall match the heights; the wall goes round the hall trunk, all joined",
+    "G-10": "west hall and the rock in it match the heights; the stumps on its edges are left as bulges; wood behind",
+    "H-10": "door _pef is open; the trunks lie on the rock side of the wall, the ways between the rocks are open and as wide as in the data",
+    "H-11": "the way out to 264/11 is open, narrows and fades at its end as the ground does; clean",
+    "I-10": "the bend round the trunk to 264/10 matches the heights; the south hall's north wall joins",
+    "J-10": "the way out to 264/10 is open and fades at its end; wood round it",
+    "I-11": "the south hall's walls join and match the heights; the root barrier reads as an X (finding); door _7b2 is no wall across, svgq only sees a door box longer than the hall is wide"
+   },
+   "summary": "The ways, halls and rocks match the heights and the texture closely; all four ways out are open and nothing closes a way. The wood is a good reading of the blurred one on the game map. The root barrier in the south hall reads as a letter X instead of roots, and the big trunks are smaller than they are."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "I-11/b1",
+   "box": [
+    1112,
+    1328,
+    1130,
+    1364
+   ],
+   "ids": [
+    "root-barrier-a",
+    "root-barrier-b"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The root barrier reads as a letter X, not as roots",
+   "text": "root-barrier-a and root-barrier-b cross once in the middle, spread to 16 px (x 1113 to 1129) at both ends and are cut off square there. At map size that is a big X or an hourglass standing free in the hall, and a player cannot tell what it is. In the texture (./xi crop with --filter dark) and in mg view it is one band of thick roots twisted along each other, about 6 to 7 px wide (x about 1116 to 1123), running north to south from rock to rock. Right: two or three slim roots lying close together in that band, winding round each other along their length, with tapered or rounded ends that run up to the foot of the rock on both sides. Keep the lighter decoration line, so that it does not read as a wall; the floor stays open under it. Also in: I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-8/a3",
+   "box": [
+    974,
+    1022,
+    1000,
+    1048
+   ],
+   "ids": [
+    "big-tree-nw",
+    "big-tree-n",
+    "big-tree-ne",
+    "big-tree-sw",
+    "big-tree-se",
+    "big-tree-east-hall"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The big trunks are drawn smaller than they are",
+   "text": "The five big trunks in the bends are about 22 to 24 px across in the texture (big-tree-nw: x about 975 to 999, y 1023 to 1047), and the wall runs along their outer side. The drawn rings are about 16 px, stand loose inside the bulge and look like small flowers. Right: a ring of about the true size, just inside the wall line and 2 to 3 px clear of it, so that the trunk explains the bulge. big-tree-east-hall (I-9/d4) also stands about 5 px too far east: its trunk is centred near 1198,1193, behind the point of the wall. Also in: H-9, I-9, H-10, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
