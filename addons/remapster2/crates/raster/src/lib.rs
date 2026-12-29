@@ -31,6 +31,7 @@ mod package;
 mod paper;
 mod pins;
 mod readable;
+mod route;
 mod ship;
 pub mod skin;
 mod svg;
@@ -205,6 +206,9 @@ impl Worker {
             return Some(bad);
         }
         self.read_paper(look);
+        if key.route {
+            self.read_route(key.map);
+        }
         match self.maps.tile(key, look, spare()) {
             Ok(pixels) => {
                 self.sent += 1;
@@ -282,6 +286,17 @@ impl Worker {
             // Players send us the log, and their name may be in the folder.
             let why = why.replace(&self.folders.maps.display().to_string(), "maps");
             self.out.push_back(Done::Log(format!("The paper \"{}\" of the maps is flat: {why}", sheet.name())));
+        }
+    }
+
+    /// The hand-drawn way of the map that was loaded. Without it the map is as it is with the switch off, and the log says so, once.
+    fn read_route(&mut self, MapId { zone, map }: MapId) {
+        if let Err(why) = self.maps.read_route(&self.folders)
+            && self.missing.insert(format!("route of {zone}/{map}"))
+        {
+            // Players send us the log, and their name may be in the folder.
+            let why = why.replace(&self.folders.maps.display().to_string(), "maps");
+            self.out.push_back(Done::Log(format!("The map {zone}/{map} shows no route: {why}")));
         }
     }
 

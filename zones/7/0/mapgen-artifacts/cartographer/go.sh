@@ -1,0 +1,1 @@
+./mgpy scratch/maze.py && ./mg compose 7/0 --preview | tail -5 && ./xi crop 7 0 560,770 880,1280 --zoom 3 --maps map >/dev/null && ./xi crop 7 0 1090,870 1530,1340 --zoom 3 --maps map >/dev/null&& ./xi crop 7 0 1240,1014 1388,1188 --zoom 8 --maps map >/dev/null

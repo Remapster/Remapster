@@ -11,6 +11,7 @@ Files and folders are named here as they are in the repository on GitHub. In the
 | what | where |
 |---|---|
 | the hand-drawn maps | wherever the project publishes them. Only the examples below are not art here |
+| the hand-drawn routes that lie over a map | `addons/remapster2/routes` |
 | the maps that mapgen draws | `map.svg` and the other drawings in `zones/` |
 | the map data: markers, exits, positions and shapes | everything else in `zones/` but the scripts, and `addons/remapster/metadata`. The data and text files in the folders `mapgen-artifacts` are part of it. Some positions and boxes are not ours: see "What is not ours" below |
 | the markers | the PNG files in `addons/remapster2/themes/paper/paper/icons` |

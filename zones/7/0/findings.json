@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "7/0",
- "next_id": 5,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -99,6 +99,175 @@
     "L-10": "unchanged: south-east corner right"
    },
    "summary": "All four findings are fixed. Both plains now show their standing rocks, the cliff line of Parradamo Tor closes the two faces it left open, and the mounds in K-10 have their arches. The ways, bridges, exits, names and arrows are as right as before, and nothing new is wrong."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:30Z",
+   "reviewed": {
+    "decor.svg": "89fd5e866a1112c9a04bdc53a2fa3a9203b57a20",
+    "drawing.svg": "37f283b96dbe1844040452e98111efbe16ec9490",
+    "labels.json": "a55343a6edf9e93e42a5bbc53695c760546ca133",
+    "map.svg": "6104ed8e7d928ae0befeb8db76cc73e786dc55e9"
+   },
+   "coverage": {
+    "E-6": "the top edge of the west plain follows the data, nothing else is here",
+    "F-6": "plain's north tip, three rocks and the mouth of the covered way agree with the heights; the pit's end is closed",
+    "G-6": "pit, first bridge and mountains are clear, both arrows of Boneyard Gully start past the road's end",
+    "D-7": "only the west edge of the plain, right",
+    "E-7": "hills are closed and empty, every way between them open, the way under the rock span at (598,947) too; doors _071 and _072 stand in the open",
+    "D-8": "only the west edge of the plain, right",
+    "E-8": "hills and rocks sit on the heights; the closed nook at (605,997) and the spiky edge at (634,1024) follow the rock there",
+    "F-7": "hills, rocks and the ways between them agree with the data, the covered way joins the plain's edge",
+    "G-7": "bridges, ledge ways and covered ways are clear; ledge-1 marks the drop to the lower ledge way",
+    "F-8": "hills are closed, rocks stand free in the open part, the border follows the data",
+    "G-8": "pit, mountains and the plain's south edge are clear",
+    "H-7": "covered way from exit z074 runs clear of the mountains, its arrow starts past the open end",
+    "I-7": "mountains only, where the game map has them",
+    "H-8": "the drop of exit z074 has its ledge and small red arrow; pit and third bridge are closed properly",
+    "I-8": "border, covered way's mouth and rocks agree with the data",
+    "J-7": "border, rocks and the hills' north ends agree with the heights",
+    "K-7": "border right; the leader of Parradamo Tor crosses it once on open ground",
+    "J-8": "hills are closed, ways between them open; the Tor's north side has a thin line at each cliff and open floor at the miasma _07h",
+    "K-8": "hills, large rocks and the Tor's north-east corner agree with the heights; the leader crosses the cliffs to the top, as on the game map",
+    "L-8": "east rim of the plain, right, one rock",
+    "E-9": "border and rocks right; the leader of Kabhukka's Claws ends in the hill the game map points at",
+    "F-9": "all hills closed and empty, the ways between them open, rocks in their places",
+    "F-10": "south tip of the west plain right; Maze of Shakhrami stands clear of every line",
+    "G-9": "covered ways are open at their mouths, wall-13 parts the two tunnels side by side, the rocks beside the hill are right",
+    "H-9": "bridges and ledge ways joined, ledge-2 and ledge-3 mark the two drops onto the lower ledge way",
+    "G-10": "the way to Maze of Shakhrami fades out past the exit, its arrow is clear",
+    "H-10": "pit's south end closed, the covered loop is right",
+    "I-9": "border, rocks and the hills in the east are right, mountains stay off the plain",
+    "J-9": "the Tor's ledges at the four miasmas are open floor with a thin line at each cliff; the cracks in the top are lined, no arrow and no route",
+    "I-10": "border of the south-west arm follows the data",
+    "J-10": "hills and rocks agree with the heights, the hill at (1300,1270) does reach the border",
+    "K-9": "hills, rocks and the Tor's south-east ledges agree with the data, miasma _07j stands on open floor",
+    "L-9": "the plain's corner and the hill that closes the way to the south at (1474,1126) follow the data",
+    "K-10": "hills, rocks and the south border are right, _07g and the ways round it are open",
+    "L-10": "east border, right"
+   },
+   "remarks": {
+    "cartographer:hill-maze": "followed, but for two ways drawn open that the data blocks: see the finding",
+    "cartographer:tor-ledges": "followed",
+    "cartographer:tor-cliff-lines": "followed",
+    "cartographer:tor-no-route": "followed",
+    "cartographer:miasmas": "followed",
+    "decorator:tor-cliff-lines": "followed",
+    "decorator:tor-no-arrows": "followed",
+    "decorator:tor-no-route": "followed",
+    "decorator:miasmas": "followed",
+    "reviewer:hill-maze": "followed, but for two ways drawn open that the data blocks: see the finding",
+    "reviewer:tor-ledges": "followed",
+    "reviewer:tor-cliff-lines": "followed",
+    "reviewer:tor-no-arrows": "followed",
+    "reviewer:tor-no-route": "followed",
+    "reviewer:miasmas": "followed"
+   },
+   "summary": "The hills of both plains are now a readable maze of closed, empty outlines, and Parradamo Tor shows its ledges, cliffs and cracks as the data has them, with thin lines, no arrows and no route. Two ways between hills are drawn open though the walkable floor is blocked across them, while twelve alike are drawn shut. The chasm, bridges, covered ways, exits and names are right."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-29T05:40Z",
+   "reviewed": {
+    "decor.svg": "be4bf1d18312e77f43af87029df77c56ae4c6120",
+    "drawing.svg": "bbfab76f6f8d837b89404a817b337e05bb924c69",
+    "labels.json": "a55343a6edf9e93e42a5bbc53695c760546ca133",
+    "map.svg": "727ca84b664b3e9a63be4f86807de4335380df4d"
+   },
+   "coverage": {
+    "H-7": "unchanged, covered way and mountains clear",
+    "I-7": "unchanged, mountains only",
+    "J-7": "only floor-200 was redrawn, border, rocks and hill ends as before",
+    "K-7": "border and leader as before",
+    "H-8": "unchanged, drop, red arrow, pit and bridge right",
+    "I-8": "wall-568 now holds both hills, its west side runs on without a gap",
+    "J-8": "the way at (1220,1042) is closed at its west mouth and open as a dead end from the east; the loose chips are gone",
+    "K-8": "the two hills at (1386,998) are one outline, the ground under the rock span south of them stays open to the south; the leader still reads over it",
+    "L-8": "unchanged, east rim right",
+    "H-9": "unchanged, bridges and ledge ways right",
+    "I-9": "the joined hill wall-568 is closed all round, rocks as before",
+    "J-9": "chips gone, the Tor's cliffs and ledges as before",
+    "K-9": "wall-516 stays open inside and the ways on both sides of it are open; chips gone",
+    "L-9": "unchanged, right",
+    "H-10": "unchanged, covered loop right",
+    "I-10": "unchanged, border right",
+    "J-10": "unchanged, hills and rocks right",
+    "K-10": "unchanged, hills and south border right",
+    "L-10": "unchanged, border right"
+   },
+   "summary": "All three findings are fixed: the two blocked ways between hills are closed, the loose chips of ink on the Tor are gone, and the small rock wall-516 stays open. Nothing else changed for the worse, and there is no new finding."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-29T14:05Z",
+   "reviewed": {
+    "decor.svg": "c62419440f1574403bd839eace72d84a60872a64",
+    "drawing.svg": "7f88d963e624667c15e29edb4814fc081535d32b",
+    "labels.json": "86f1ab47a243c8d0877de9aa18d5560a47b939b5",
+    "map.svg": "b49decf4155ad50988bd012176cb3735ebf249dc"
+   },
+   "coverage": {
+    "E-6": "only the plain's north edge in d4, on the data's line; clean",
+    "F-6": "the plain's north end with three rocks, the covered way leaves by an open mouth in c3, the chasm's tip in d2; clean",
+    "G-6": "chasm runs down to its first bridge, five mountains as on the game map, the exit tunnel starts dashed; clean",
+    "D-7": "only the plain's west edge in d4, on the data's line; clean",
+    "D-8": "the plain's west edge in d1 and d2; clean",
+    "E-7": "hills closed and pale, ways dark and open between them; miasmas _071, _072 and _073 unmarked on open floor; clean",
+    "E-8": "hills closed, ways open, miasma _074 unmarked on open floor; the rock at (638,1025) has grown onto the plain's edge (low)",
+    "F-7": "maze closed and readable, the covered way leaves by an open mouth in d4; gas-15 judged with the 16 marks",
+    "F-8": "maze and standing rocks on their data, plain open; clean",
+    "G-7": "chasm with bridge and ledge ways, exit z072's tunnel fades out, tunnels dashed; clean",
+    "G-8": "chasm bends as in the data, mountains keep clear of it; clean",
+    "H-7": "exit z074's tunnel dashed, fading at its end under the arrow; mountains clear of the dashes; clean",
+    "I-7": "mountains only, and the east plain's corner in d4; clean",
+    "H-8": "bridge at (976,1004) and its ledge ways open to the tunnels, the drop of exit z074 has its line and red arrow pointing down; clean",
+    "I-8": "the covered way opens into the east plain in b2 and b3, two standing rocks, the maze starts in d4; clean",
+    "J-7": "plain's north end, the maze's first hills and rocks on their data; clean",
+    "K-7": "plain edge, hills closed; the leader of Parradamo Tor bends over paper outside the plain; clean",
+    "J-8": "hills closed, miasmas _075, _076, _078, _079 unmarked and open; north side of the Tor in thin lines with pale cliff faces",
+    "K-8": "hills closed, miasma _077 unmarked and open; the leader reaches the Tor's top past gas-1 without hiding it",
+    "L-8": "only the plain's east edge and two rocks; clean",
+    "E-9": "the plain's bay in the south-west, hills closed; the leader of Kabhukka's Claws ends in the hill where the game map's ends; clean",
+    "F-9": "gas-4, gas-5 and gas-6 lie across their ways, which run on at both sides; hills and rocks closed, ways open; clean",
+    "F-10": "south end of the plain with its last hill and rocks; Maze of Shakhrami stands clear below; clean",
+    "G-9": "the plain's east side, the tunnels dashed with open mouths, the dashed pair at (919,1167) parts two tunnels as the handoff says; clean",
+    "H-9": "both southern bridges with their ledge ways, the drops ledge-2 and ledge-3 have a line, tunnels open onto them; clean",
+    "G-10": "exit z070's tunnel fades out at its end and the arrow to Maze of Shakhrami starts beside it; clean",
+    "H-10": "the chasm's south tip, the looped tunnel opens into the east plain in d2; clean",
+    "I-9": "the plain's west side, mountains clear of the tunnel, maze starts in d1; clean",
+    "I-10": "only the plain's south-west edge, on the data's line; clean",
+    "J-10": "gas-7, gas-8 and gas-12 lie across their ways, which run on at both sides; miasmas _07f and _07g unmarked and open; clean",
+    "K-10": "hills closed, ways open, the arches of old are gone as the hills cannot be climbed; clean",
+    "L-9": "the plain's east edge with the closed boulder chain at (1470,1124); clean",
+    "L-10": "the plain's east edge in a1 to a3; clean",
+    "J-9": "hills closed, the south foot of the Tor and its cracks as in the heights, miasmas on the ledges unmarked; the way past wall-563 at the foot is narrow and open",
+    "K-9": "the lowest ledge runs on from (1366,1078), round the bay by (1352,1136) and on south, and both tested ways up are open at the ground; gas-10 lies across its way; the rock at the Tor's corner is cut off straight at x 1377 (low)"
+   },
+   "remarks": {
+    "cartographer:miasmas": "followed",
+    "cartographer:gas-blocked": "followed: 16 marks, all alike, each across an open gap; the way shows on both sides of each",
+    "cartographer:tor-lowest-ledge": "followed: the ledge is unbroken in the bay and from (1369,1114) to (1357,1129), and reaches (1366,1078); no line across the two ways up",
+    "cartographer:tor-small-steps": "followed: held against the heights, no cliff line of any length lies on a step under 1 yalm",
+    "cartographer:boulders": "followed",
+    "cartographer:ways-darker": "followed",
+    "decorator:miasmas": "followed",
+    "decorator:gas-blocked": "followed: 16 marks, all alike, each across an open gap; the way shows on both sides of each",
+    "decorator:ways-darker": "followed",
+    "decorator:tor-ledges-apart": "followed",
+    "decorator:tor-cliff-tone": "followed",
+    "decorator:tor-lowest-ledge": "followed: the ledge is unbroken in the bay and from (1369,1114) to (1357,1129), and reaches (1366,1078); no line across the two ways up",
+    "reviewer:miasmas": "followed",
+    "reviewer:gas-blocked": "followed: 16 marks, all alike, each across an open gap; the way shows on both sides of each",
+    "reviewer:tor-lowest-ledge": "followed: the ledge is unbroken in the bay and from (1369,1114) to (1357,1129), and reaches (1366,1078); no line across the two ways up",
+    "reviewer:ways-darker": "followed",
+    "reviewer:tor-ledges-apart": "followed",
+    "reviewer:tor-cliff-tone": "followed",
+    "reviewer:boulders": "followed"
+   },
+   "summary": "The ways of both mazes are now clearly darker than the hills, and the map reads at full size. All 16 gas marks are there and alike, with the way running on at both sides, and the 22 miasmas stay open and unmarked. The lowest ledge of Parradamo Tor runs on as tested, with both ways up open. Only two small blemishes are left."
   }
  ],
  "findings": [
@@ -351,6 +520,237 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "ledge-66 is gone and the slope is plain."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "K-8/b2",
+   "box": [
+    1378,
+    990,
+    1394,
+    1006
+   ],
+   "ids": [
+    "wall-525",
+    "wall-530",
+    "wall-568",
+    "wall-584"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "Two ways between hills are drawn open where the data blocks them",
+   "text": "In walkable.geojson a hole goes right across the way at two places the map leaves open: at (1386,998), x 1384 to 1387, between wall-525 and wall-530, and at (1220,1042), x 1218 to 1221, y 1039 to 1045, at the west mouth of the hole through the end of the hill between wall-568 and wall-584. Such a hole is no effect of the cracks in the ground: some 60 other cracked patches in the plains are walkable all through. At twelve places of the same kind the map is closed, as the data has it: (695,888), (696,983), (699,1050), (808,1129), (808,1159), (776,1194), (1315,974), (1400,1000), (1429,1160), (1234,1219), (1323,1224), (1225,1255). Right looks like this: these two are closed as well, the two hills joined at each. In 3D nothing visible stands in any of the fourteen gaps, so if you have a reason to hold the two for open, say it, as it would then count for the twelve too. Also in: J-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both are closed, the two hills joined at each: wall-530 is now part of wall-525, and wall-584 part of wall-568. I had no reason to hold them for open. At (1386,998) I had missed the hole in the walkable floor; at (1220,1042) I went by the 3D picture, which shows the hole through the hill open to the eye, and did not check the floor at its mouth. That hole is now a dead end from the east. The other twelve stay closed. All ground of the plains is still joined up.",
+     "changed": [
+      "wall-525",
+      "wall-530",
+      "wall-568",
+      "wall-584",
+      "floor-200"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both ways are closed: wall-525 and wall-568 each run round the two hills as one outline. I held the new floor against walkable.geojson again: no way is open any more that the data blocks, and all ground of the plains is still joined."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "J-9/b3",
+   "box": [
+    1248,
+    1024,
+    1355,
+    1164
+   ],
+   "ids": [
+    "cliff-9",
+    "cliff-10",
+    "cliff-11",
+    "cliff-12",
+    "cliff-13",
+    "cliff-14",
+    "cliff-15",
+    "cliff-16"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "Eight loose chips of ink on open floor of the Tor",
+   "text": "cliff-9 to cliff-14 lie alone on the top, cliff-15 and cliff-16 on the plain at the north foot. Each is 1 to 5 px long and nearly solid ink, with no floor edge going on from it, so zoomed in it reads as a speck and not as a cliff. On the top the ground there is only a short steep bit, with no step over 1 yalm, and people walk past its ends. Right looks like this: these eight are gone, or, where one is a real drop, it is a line like the others. Also in: J-8, K-8, K-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All eight are gone, with the rock tone under them. In the height map none of them has a step over 1 yalm. I took out four more of the same kind that you did not list: cliff-8, a chip at (1349,1047), and cliff-17 to cliff-19, specks under 1 px at the foot. At cliff-19 the heights step by 3.7 yalm, but a mark of 0.4 px cannot be read as a cliff. cliff-1 to cliff-7 are unchanged. The small holes in the floor stay and show as faint paper specks at high zoom (handoff tor-bare-chips).",
+     "changed": [
+      "cliff-8",
+      "cliff-9",
+      "cliff-10",
+      "cliff-11",
+      "cliff-12",
+      "cliff-13",
+      "cliff-14",
+      "cliff-15",
+      "cliff-16",
+      "cliff-17",
+      "cliff-18",
+      "cliff-19",
+      "cliff-faces"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The eight chips are gone, and four more of the kind. The faint paper specks left in the floor under them hardly show at zoom 8 and mislead nobody, so they may stay."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "K-9/c1",
+   "box": [
+    1430,
+    1110,
+    1440,
+    1118
+   ],
+   "ids": [
+    "wall-516"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The small rock wall-516 has closed up",
+   "text": "The outline at (1434,1114) is so flat that its two sides nearly touch and only a hair of paper is left inside: it reads as a blot of ink. Right looks like this: about 1 px more height, so that the hole stays open (W-01), with the ways beside it left as they are.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The rock is about 1 px higher, and its middle stays open in the preview. It grew only to the south-east, where there is room; the ways to wall-502 and wall-507 are still open.",
+     "changed": [
+      "wall-516",
+      "floor-200"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The outline is higher and shows paper inside at zoom 12, and the ways to wall-502 and wall-507 beside it are open."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "E-8/c2",
+   "box": [
+    630,
+    1016,
+    643,
+    1034
+   ],
+   "ids": [
+    "wall-682",
+    "wall-t43ee9.1",
+    "wall-t43ee9.2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The rock at (638,1025) is drawn grown onto the plain's edge",
+   "text": "wall-682 runs from the end of wall-t43ee9.1 at (633,1021) round the rock and back to wall-t43ee9.2 at (633,1030), with small spikes at (636,1019) and (636,1032) that make blots of ink. In the data the rock stands free: its outline is about x 636 to 641, y 1022 to 1030, and ground about 2 to 3 px wide runs past its west side, level with the plain and walkable. In 3D, from (634,1040) facing north, one sees that ground go through between rock and cliff. Right looks like this: the plain's edge goes on in one line from (633,1021) to (633,1030), and the rock is a small closed outline of its own beside it, with the gap wide enough to read as open. The wide way east of the rock stays as it is.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "cartographer",
+   "cell": "K-9/a3",
+   "box": [
+    1369,
+    1160,
+    1383,
+    1171
+   ],
+   "ids": [
+    "floor-200",
+    "wall-532"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The rock at the Tor's south-east corner is cut off straight at x 1377",
+   "text": "The hole in floor-200 at the Tor's corner ends in a straight upright edge from (1377.1,1163) to (1377.1,1169), so the cliff line and the rock tone the decorator laid along it make a small square box, and a slit of ground under 1 px wide parts it from wall-532. The heights, the texture and the walkable floor show one natural chain of rock there, from about (1371,1166) on to (1381,1164), with no straight side and no way through at x 1377. Right looks like this: the edge there follows the rock's uneven outline, and wall-532 joins it with no slit between. The decorator's cliff line and rock tone then follow the new edge.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

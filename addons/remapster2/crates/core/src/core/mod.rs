@@ -541,8 +541,10 @@ fn hand_over(scan: &mut Scan, dots: &mut Dots, scene: &Scene, clock: f64, holds:
     }
 }
 
-fn viewed(map: MapId, look: u32, view: &View, reach: Reach) -> Viewed {
-    Viewed { map, at: view.at.map(|v| v / pack::UNITS), across: view.pixels_per_unit * pack::UNITS, reach, look }
+/// `route`: whether the hand-drawn way of the map shows.
+fn viewed(map: MapId, look: u32, route: bool, view: &View, reach: Reach) -> Viewed {
+    let (at, across) = (view.at.map(|v| v / pack::UNITS), view.pixels_per_unit * pack::UNITS);
+    Viewed { map, at, across, reach, look, route }
 }
 
 fn heading(now: &Snapshot) -> f32 {

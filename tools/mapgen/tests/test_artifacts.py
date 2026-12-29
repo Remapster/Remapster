@@ -324,8 +324,9 @@ class Taken(Files, TD.Base):
         shutil.copy(os.path.join(TR.REPO, '.gitignore'), self.root)
         with self.assertLogs('mapgen', 'WARNING') as said:
             self.assertEqual(self.of(**{'geometry.json': '{"a": 1}', 'heights/a.txt': 'x', 'art.py': 'x', 'edges.geojson': '{"a": 1}',
-                                        'see.py': 'open("addons/remapster/img/maps/1.png")', 'ok.py': 'x'}), ['ok.py'])
-        self.assertEqual((len(said.output), said.output[0].count('cartographer/')), (1, 5), said.output)
+                                        'see.py': 'open("addons/remapster/img/maps/1.png")',
+                                        'way.py': 'open("addons/remapster2/routes/7-0.png")', 'ok.py': 'x'}), ['ok.py'])
+        self.assertEqual((len(said.output), said.output[0].count('cartographer/')), (1, 6), said.output)
         self.clean = self.git('status', '--porcelain', '--ignored', '--', 'zones')
         self.assertNotIn('!!', self.clean)
 

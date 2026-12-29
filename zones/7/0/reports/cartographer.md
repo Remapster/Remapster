@@ -1,28 +1,28 @@
-# Attohwa Chasm, 7/0, round r0
+# Attohwa Chasm, 7/0, round r0 (third run)
 
-First drawing. There was no feedback and there were no findings. Round r1 is at the end.
+## The remarks
+- gas-blocked: done. At all 16 places the floor runs on through the gap, the hills on both sides are apart and no wall crosses it. The 14 that were shut are cut open; (1303,967) is a little wider; (754,956) was open and is unchanged. The decorator draws the marks; the handoff says which way each gap runs.
+- tor-lowest-ledge: done. The ledge goes on round the bay, is one ledge from (1369,1114) to (1357,1129), and joins the ground at both tested ways up.
+- tor-small-steps: done. The place at (1366,1078) is open. The same mistake was all round the Tor, for two reasons: the old cut at 50 degrees lost ledges narrower than about 1 px, and it kept cliffs of less than 1 yalm. Both are put right on the whole Tor, by the heights.
+- miasmas: nothing drawn, all 22 open as before.
+- boulders: both chains still closed.
+- ways-darker: the ground of the plains and the ledges of the Tor are separate floors now. The strip of ground round the Tor's foot was among the Tor's floors and went to the plain.
+- hill-maze, tor-ledges, tor-cliff-lines, tor-no-route: still followed. No cliff line, wall or route is on the Tor.
 
-## Drawn
-- The two plains with natural walls, their standing rocks, and thin arches north of the mounds.
-- Parradamo Tor with its cliffs, open where the slope can be climbed, and the cracks on its top as pits.
-- The chasm as one pit, with the ledge ways along it and its five bridges.
-- All tunnels as covered ways, and the ways past the three exits.
+## New
+- The drawn ledges now join from the ground to the top of the Tor. In the last run they did not. A narrow ramp from the lowest ledge to the next, at (1368,1104) to (1369,1099), was missing; it shows clearly in 3D. The steps of the climb are in the handoff, not on the map.
 
-## Moved or left out on purpose
-- The three pieces of the chasm are joined into one line, as on the game map.
-- Ledge ways and bridges are about twice as wide as in the data, else their two lines would touch.
-- Traced lines on the mounds are left out where the drop is short and people walk round it. The arches stand for them.
-- Small rocks under about 15 square yalm, and the ridges outside the floor, are left out.
-- The 22 doors stand in the open, with no wall at them.
+## Moved on purpose
+- Two small standing rocks beside the gas, at (701,989) and (1437,1156), are 1 to 3 px off their place, so that the way past them stays open.
 
 ## Unsure
-- Whether players drop down at the three breaks in the ledge ways, (861,871), (1002,1160) and (1020,1159).
-- That the tunnel from exit z074 works one way only: seen from the heights, not tried.
-- Whether so many of the mounds' steep flanks may go without a line (W-05).
-- The way past exit z070: the pictures show it for about 20 px only. I drew it on to about (906,1324), where the brief says the data goes on.
+- The Tor above the lowest ledge is not tested in the game. Its joins come from the heights, whose steps are a third of a yalm. The steepest are at (1355,1143), about 60 degrees over a short piece, and at the edge of the top near (1357,1155), 47 to 54 degrees.
+- The ramp's twin in the south, (1325,1174) to (1328,1177), is joined because its heights are the same. I did not see it clearly in 3D.
+- The lowest ledge comes near the ground at (1366,1143) and (1284,1177) too, over a face of 1 to 2 yalm. I left both as cliffs. If people walk up there, they should be opened.
+- In the bay a higher ledge hides the lowest one from above, so its line there follows the points of the remark.
 
-## Round r1
-- F001: fixed. Drew 50 more rocks as small closed natural outlines, each with its floor left out: all 30 you list, and the 20 of about 4 by 4 px. The 19 smallest holes, under about 15 square yalm, stay out as they would close up. ledge-tc0a6e stood on the rock at (1221,1260), so the rock's outline wall-tc0a6e replaces it. Arches that ran into a rock are shortened.
-- F002: fixed. ledge-te2216 goes on west to (1308,1170). I led it along the upper strip that cannot be walked, y 1165 to 1171, as that one runs through without a break; the lower one at y 1175 ends at x 1317. ledge-t04201 follows the rock face to (1340,1040), and its loose hook in the north is gone. The gaps beside both stay open.
-- F003: fixed. Seven arches in K-10: one north of the west-east ridge, three on the ridge near x 1359, one near x 1424 and two near x 1456. Each mound is 8 to 10 yalm over the ground. The north end of the ridge at x 1424 has none of its own, as ledge-63 already bends round it.
-- F004: fixed. ledge-66 is gone. I measured the other arches too: all have ground at least 4 yalm lower to the north.
+## Reports
+- lint: 53 slivers, narrow ledges of the Tor.
+- reach: OK. What it lists is meant: exit z074, the ledges of the Tor, and two nooks in the bend of a rock that were there before.
+- doors: the same as before this round; all 22 stand in the open.
+- drops: 2254 places beside walked floor with no line. The tallest are the Tor's cliffs and cracks, whose lines are the decorator's. I did not go through the rest one by one.

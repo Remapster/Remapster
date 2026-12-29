@@ -12,6 +12,7 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 | `crates/preview` | Paints what the core wants drawn to a PNG, without the game. `rm-preview` alone lists its options, such as `--full` for the full map. |
 | `windower/` | The Windower addon that loads the DLL. |
 | `data/` | All words, and which marker has which picture. |
+| `routes/` | Hand-drawn routes over a map, by Spalose: see "Routes" below. |
 | `themes/` | [`GUIDE.md`](themes/GUIDE.md), which says how to make a theme, and our own theme `paper`: the folder, and the zip that is made of it. |
 | `tests/themes/` | Theme packages for tests only. `moonlight` and `lantern` are good examples too. |
 | `install/` | What players read first: install, update, remove, what to send us. One text for each launcher. |
@@ -73,7 +74,7 @@ The script says at its top what each needs. The maps come from [`tools/addon/`](
 
 The code of the addon is under the [Apache License 2.0](../../LICENSE). Whoever passes it on, changed or not, passes on [`NOTICE`](../../NOTICE) too, which names the project.
 
-The maps, the markers, the paper, our five themes and the map data are under [the licence of the art](../../ART-LICENCE.md). **A changed version of the addon may not have them in it without permission of Akaden or Spalose.** Only a theme that somebody made from `midnight`, `blueprint`, `dark-clean` or `game` needs no permission there, if it names us and has no pieces of `paper` in it. The DLL has our five themes in it, the zips in `themes`, so a changed version needs other themes there too.
+The maps, the routes over them, the markers, the paper, our five themes and the map data are under [the licence of the art](../../ART-LICENCE.md). **A changed version of the addon may not have them in it without permission of Akaden or Spalose.** Only a theme that somebody made from `midnight`, `blueprint`, `dark-clean` or `game` needs no permission there, if it names us and has no pieces of `paper` in it. The DLL has our five themes in it, the zips in `themes`, so a changed version needs other themes there too.
 
 Authors of themes may put pieces of `paper` into a theme of their own, and may begin with a copy of `midnight`, `blueprint`, `dark-clean` or `game`, if the theme names us. The pictures of ships (`ship-*.svg` in `paper`) are made from the stencils and are under the licence of the code, as those are. Some positions of markers in this repository come from a community mapping effort, and so do the boxes with which the gatherers choose the map of some exits. We do not claim them: the licence of the art says which. The packages have neither.
 
@@ -121,7 +122,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `hidecompass` | hides the game's own compass with its clock and position, or gives it back |
 | `lock` | the minimap lets clicks through to the game, or keeps them |
 | `top`, `under` | draws the minimap over the game's interface or under it |
-| `layer monsters` | shows or hides one of `travel`, `shops`, `npcs`, `monsters`, `players`, `party` and `pins`: in the full map while it is open, else in the minimap |
+| `layer monsters` | shows or hides one of `travel`, `shops`, `npcs`, `monsters`, `players`, `party`, `pins` and `route`: in the full map while it is open, else in the minimap |
 | `watch Leaping Lizzy` | puts a ring around the dots with that name, in capitals or not, with quotes or without |
 | `unwatch Leaping Lizzy`, `unwatch` | takes it away from that name, or from all of them |
 | `show`, `hide` | turns the map on and off |
@@ -166,6 +167,12 @@ The letters and numbers of the map's cells stay at the edges of the full map whi
 The switches at the left of the full map belong to the full map; `layer` has those of both. `[layers]` in the settings says what shows at the start. `core/tests/dots.rs` holds the rules of the table.
 
 **The pictures of markers** are those of the old addon, one PNG for each kind, drawn pixel for pixel: `raster/src/marker.rs`. The shop signs (76 to 78 pixels) have half their size below 1620 lines and their own above, all others always their own. The half is made once, with the sheet. `data/markers.toml` says which kind has which picture and which pixel of it stands on the place, and the pack takes that over as a share of the picture's size. A marker whose picture is missing or damaged has that of an exit, and chat says so once. A theme can make all of them larger or smaller, put a plate under them (`[markers]`), and have other pictures in some zones, in folders such as `icons-dynamis`. Only a theme that has such a folder is drawn again when the zone changes.
+
+## Routes
+
+Attohwa Chasm has a route that Spalose drew by hand for the first addon. The layer `route` shows it, off at the start: a switch at the left of the full map, below the pins, an entry in the right-click menu and in the menu of the minimap's layers, and `rmap layer route`. Only a map that has one has the switch. It has no route in Abyssea - Attohwa, whose slopes are others.
+
+The picture is `routes/<zone>-<map>.png`, 2048 by 2048, over the whole map. `tools/addon/pack.py` puts it into the pack and says `route` of the map in the index. `raster/src/route.rs` lays it over the finished tiles, as the paper is, so it is as sharp as they are and lies under names, markers and dots. It has its own colours in every theme.
 
 ## What moves
 

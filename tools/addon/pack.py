@@ -23,6 +23,8 @@ from .rules import NEAR, PX, UNITS, Atlas, Stop, is_exit
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = 'build/maps-pack'
+# The hand-drawn ways, each over all of the map that its name has, such as 7-0.png: by Spalose, from the first addon.
+ROUTES = 'addons/remapster2/routes'
 FORMAT = 4                    # crates/core/src/pack.rs
 COMPOSED_FORMAT = 2           # tools/mapgen/addon.py
 LEVEL = 19
@@ -267,6 +269,7 @@ def build(atlas, folder):
                 files[f'{name}.svg'] = got[0].encode()
                 drawn[m.key] = name, map_data(atlas, m, got[0], got[1], kinds)
                 files[f'{name}.json'] = text(drawn[m.key][1])
+                files |= route(atlas.repo, name)
         except (Exception, Stop) as e:           # all of them at once, each with its map
             wrong.append(str(e) if isinstance(e, Stop) else f'{m.key}: {type(e).__name__}: {e}')
     if wrong:
@@ -289,7 +292,7 @@ def build(atlas, folder):
         line = title_line(home)
         numbers[m.key] = int(said[1]) if (said := NUMBER.match(line)) else None
         zone['maps'][m.id] = {'file': name, 'name': own or (None if numbers[m.key] else line or None), 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y,
-                              'box': drawn_part(home, data)}
+                              'box': drawn_part(home, data), **({'route': True} if route_file(name) in files else {})}
     if not drawn:
         raise Stop('no composed map, so no pack')
     for zone, about in zones.items():
@@ -303,6 +306,20 @@ def build(atlas, folder):
     if kinds.left:
         atlas.notes['kinds of markers that are left out'] = [f'{kind}: {n} ({why})' for (kind, why), n in sorted(kinds.left.items())]
     return files
+
+
+def route_file(name):
+    """The name in the pack of the hand-drawn way of a map."""
+    return f'route-{name}.png'
+
+
+def route(repo, name):
+    """{its name in the pack: its bytes} for a map that has one, else {}."""
+    path = os.path.join(repo, ROUTES, f'{name}.png')
+    if not os.path.exists(path):
+        return {}
+    with open(path, 'rb') as fh:
+        return {route_file(name): fh.read()}
 
 
 def names(atlas, drawn):
@@ -419,6 +436,8 @@ def summary(atlas, files, sizes):
                    f'{len(data["exits"])} exits, {len(data["markers"])} markers')
     papers = [f for f in files if f.startswith('paper-')]
     yield f'the paper of {len(papers)} themes: {sum(sizes[f"{f}.zst"] for f in papers) / 1024:.0f} KB'
+    if routes := [f for f in files if f.startswith('route-')]:
+        yield f'hand-drawn ways: {len(routes)}, {sum(sizes[f"{f}.zst"] for f in routes) / 1024:.0f} KB'
     for what, where in atlas.notes.items():
         yield f'{what}: {len(where)}'
         yield from (f'  {w}' for w in where)

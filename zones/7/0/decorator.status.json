@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,67 @@
     "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
     "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0f5f42e96f0bed518ed5c78a863c1d908ea1042d",
+    "drawing.svg": "37f283b96dbe1844040452e98111efbe16ec9490",
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0f5f42e96f0bed518ed5c78a863c1d908ea1042d",
+    "drawing.svg": "bbfab76f6f8d837b89404a817b337e05bb924c69",
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5722ea13738f43e7dc6dc7ac2197200eae77a2c7",
+    "drawing.svg": "7f88d963e624667c15e29edb4814fc081535d32b",
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "second-arrow-z074",
-   "text": "Exits z072 and z074 both lead to Boneyard Gully and share one name (E-05). The generated label has one arrow, so the label exit.zone_line:z074 has an empty text and only carries the second arrow. The check says it overlaps the label of z072: it has no text, so nothing shows there.",
    "applies_to": {
     "box": [
      930,
@@ -47,6 +102,8 @@
      860
     ]
    },
+   "id": "second-arrow-z074",
+   "text": "Exits z072 and z074 both lead to Boneyard Gully and share one name (E-05). The generated label has one arrow, so the label exit.zone_line:z074 has an empty text and only carries the second arrow. The check says it overlaps the label of z072: it has no text, so nothing shows there.",
    "for": [
     "reviewer"
    ],
@@ -55,8 +112,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "mountains-moved",
-   "text": "The mountains follow the peaks of the game map, each moved up to 44 px to keep clear of the dashed ways, walls, chasm and arrows. Ten of the 65 peaks I listed found no room between the dashed ways and are left out, most of them beside the southern half of the chasm.",
    "applies_to": {
     "box": [
      760,
@@ -65,6 +120,8 @@
      1260
     ]
    },
+   "id": "mountains-moved",
+   "text": "The mountains follow the peaks of the game map, each moved up to 44 px to keep clear of the dashed ways, walls, chasm and arrows. Ten of the 65 peaks I listed found no room between the dashed ways and are left out, most of them beside the southern half of the chasm.",
    "for": [
     "reviewer"
    ],
@@ -73,8 +130,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "chasm-drops-no-arrow",
-   "text": "The three short lines across the ledge ways at (861,871), (1002,1160) and (1020,1159) have no red arrow. They are drops of about 20 yalm, and neither the data nor the two 3D views I took shows that players use them as a way down. If they do, each needs the small rm-one-way, pointing down.",
    "applies_to": {
     "box": [
      854,
@@ -83,6 +138,8 @@
      1164
     ]
    },
+   "id": "chasm-drops-no-arrow",
+   "text": "The three short lines across the ledge ways at (861,871), (1002,1160) and (1020,1159) have no red arrow. They are drops of about 20 yalm, and neither the data nor the two 3D views I took shows that players use them as a way down. If they do, each needs the small rm-one-way, pointing down.",
    "for": [
     "reviewer"
    ],
@@ -91,14 +148,14 @@
    "at": "2026-12-28"
   },
   {
-   "id": "tor-no-symbol",
-   "text": "The game map draws Parradamo Tor as one shaded hill. Its slopes and top are floor people walk on, and the floorplan shows its cliffs and cracks, so I put no hill symbol over it.",
+   "id": "tor-cliff-lines-drawn",
+   "text": "Remark tor-cliff-lines: the cliffs are cliff-1 to cliff-7, lines 0.5 px wide against 3 px for a wall, taken anew from this round's floor pieces, without smoothing. They lie inside the bare gaps, so no ledge gets narrower. They are filled shapes in rm-f-ink, not strokes: the thinnest solid line class that shows here is 1.5 px and would cover most of the ledges.",
    "applies_to": {
     "box": [
-     1244,
-     1020,
+     1246,
+     1022,
      1380,
-     1180
+     1184
     ]
    },
    "for": [
@@ -106,7 +163,115 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tor-foot-open",
+   "text": "Where a ledge or slope of the Tor touches the ground of the plain, its edge has no line, on purpose, as at the two tested ways up of remark tor-lowest-ledge. The darker ground alone parts them. The longest such stretches I saw elsewhere are near (1319,1035) and (1262,1044); I did not check in the game's 3D view whether people can walk up there.",
+   "applies_to": {
+    "box": [
+     1246,
+     1022,
+     1380,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tor-leader-crosses-cliffs",
+   "text": "The leader of Parradamo Tor has to cross the cliffs, two hills and the plain's edge to reach the top. It is steeper than before, as the old one ran over the gas mark at (1400,1000). It now runs beside wall-525 and wall-707 for about 20 px each; a search over starts and bends found nothing clearly better. The leader of Kabhukka's Claws ends inside a hill, where the game map's ends, so the check finds no floor under it.",
+   "applies_to": {
+    "box": [
+     1338,
+     920,
+     1576,
+     1068
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tor-bare-chips",
+   "text": "Finding F006: gaps in the Tor's floor under 5 square px get no cliff line and no tone, so that no loose chips of ink appear. They show as faint specks at high zoom only, such as near (1271,1157), (1349,1047) and (1351,1113).",
+   "applies_to": {
+    "box": [
+     1246,
+     1022,
+     1380,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tor-cliff-faces",
+   "text": "Remark tor-cliff-tone: cliff-faces keeps its pale rock tone, rm-f-rock, cut anew to the new gaps.",
+   "applies_to": {
+    "box": [
+     1246,
+     1022,
+     1380,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "ways-darker-fill",
+   "text": "Remark ways-darker: ways-west and ways-east lay rm-f-canopy over the ground of floor-100 and floor-200, up to the wall lines as compose draws them, under half a px into their edge. decor-check lists them on many walls for that; the lines keep their width in the preview. The shapes are made from this drawing: if the plains' walls or floors change, they must be made again (scratch/wash.py, after a compose). The height tone of the plains does not show through them.",
+   "applies_to": {
+    "box": [
+     560,
+     780,
+     1520,
+     1325
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "gas-marks",
+   "text": "Remark gas-blocked: gas-1 to gas-16 are one small dark cloud, the same at all 16 places, each with a pale edge (gas-<n>-edge) that parts it from the wall lines. The gaps are only about 2 to 8 px clear and the mark is about 12 px wide with its edge, so it lies over the ends of the walls beside it on purpose. The marks stand in the middle of the drawn way, up to 2.1 px from the px of the remark.",
+   "applies_to": {
+    "box": [
+     560,
+     780,
+     1520,
+     1325
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
   }
  ],
  "pending": [
@@ -125,6 +290,60 @@
    "outputs": {
     "decor.svg": "9dfadd6fe98b9e650027fb1ce2c4cb2441762b54",
     "labels.json": "8a44ff251c880efb8589235ddbc1b9729353e55e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0f5f42e96f0bed518ed5c78a863c1d908ea1042d",
+    "drawing.svg": "37f283b96dbe1844040452e98111efbe16ec9490",
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   },
+   "outputs": {
+    "decor.svg": "89fd5e866a1112c9a04bdc53a2fa3a9203b57a20",
+    "labels.json": "a55343a6edf9e93e42a5bbc53695c760546ca133"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0f5f42e96f0bed518ed5c78a863c1d908ea1042d",
+    "drawing.svg": "bbfab76f6f8d837b89404a817b337e05bb924c69",
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   },
+   "outputs": {
+    "decor.svg": "be4bf1d18312e77f43af87029df77c56ae4c6120",
+    "labels.json": "a55343a6edf9e93e42a5bbc53695c760546ca133"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "5722ea13738f43e7dc6dc7ac2197200eae77a2c7",
+    "drawing.svg": "7f88d963e624667c15e29edb4814fc081535d32b",
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   },
+   "outputs": {
+    "decor.svg": "c62419440f1574403bd839eace72d84a60872a64",
+    "labels.json": "86f1ab47a243c8d0877de9aa18d5560a47b939b5"
    }
   }
  ]

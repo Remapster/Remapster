@@ -5,6 +5,7 @@
 //! maps/245-0.svg.zst      the map, from `mg compose-addon`
 //! maps/245-0.json.zst     MapData
 //! maps/paper-default.jpg.zst  the paper of a tone
+//! maps/route-7-0.png.zst  a hand-drawn way over all of a map, for the few that have one
 //! maps/SHA256SUMS
 //! ```
 //! Every file is one zstd frame with its checksum, so a damaged file is found when it is unpacked.
@@ -59,6 +60,11 @@ impl Index {
     /// the map, each that it says is there.
     pub fn has(&self, id: MapId) -> Option<bool> {
         self.zones.get(&id.zone).map(|z| !z.decks.is_empty() || z.maps.contains_key(&id.map))
+    }
+
+    /// Whether a map has a hand-drawn way.
+    pub fn has_route(&self, id: MapId) -> bool {
+        self.zones.get(&id.zone).and_then(|z| z.maps.get(&id.map)).is_some_and(|map| map.route)
     }
 
     /// The map that somebody is on. `said`: the game's own number, which counts only in a zone without decks.
@@ -225,6 +231,9 @@ pub struct Map {
     /// The part of the sheet that has the floor, the names and the exits, in map units. `None`: not known.
     #[serde(rename = "box")]
     pub drawn: Option<Bounds>,
+    /// Whether the pack has a hand-drawn way for it, `route-7-0.png.zst`, which `Layer::Route` shows.
+    #[serde(default, deserialize_with = "or_default")]
+    pub route: bool,
 }
 
 /// Left, top, right, bottom.

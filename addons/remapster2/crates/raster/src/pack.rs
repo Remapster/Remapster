@@ -42,6 +42,11 @@ pub fn paper(maps: &Path, tone: &str) -> Result<Vec<u8>, String> {
     unpack(&read(&named(maps, &format!("paper-{tone}"), ".jpg.zst")?)?)
 }
 
+/// The hand-drawn way of a map, a PNG.
+pub fn route(maps: &Path, file: &str) -> Result<Vec<u8>, String> {
+    unpack(&read(&named(maps, &format!("route-{file}"), ".png.zst")?)?)
+}
+
 /// The labels and exits of a map. The core works with what they say as it is, so all of it is checked here.
 pub fn data(maps: &Path, file: &str) -> Result<MapData, String> {
     let data: MapData =
