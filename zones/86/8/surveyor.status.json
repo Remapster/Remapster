@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.988; all floor 0.985); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ba6b31426547fb32fffa5a536dc2ff9b14138e62",
+    "frame.json": "1d0fff625a8e390437ef79864f35238975941e62",
+    "walkable.geojson": "fa0c8c1ca8f882e10b52d2921eff909c0ba46473"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "burrows",
+   "text": "The two pairs of narrow dark spikes at the east end of the north chamber and the west end of the south chamber are small burrow holes in the cave wall, above the ground. They end blind after 2 to 3 map units and the game map does not draw them. The data counts them as floor, and the wall lines run into them. I suggest running the wall past their mouths, as the game map does. The boxes are [260, 245, 263, 251] and [233, 277, 236, 283].",
+   "applies_to": {
+    "box": [
+     260,
+     245,
+     263,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "burrows-west",
+   "text": "The west pair of burrow holes: see burrows.",
+   "applies_to": {
+    "box": [
+     233,
+     277,
+     236,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "The straight ends of the floor are where the data is cut, at the four passages: north (248, 240), north-east (280, 256), east (288, 264) and south (248, 288), in map units. The cave goes on behind each. The game map draws them as rounded, closed ends.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulders",
+   "text": "Three boulders stand on the floor beside the walls, at (245, 248), (248, 264) and (245.5, 278) in map units. They stay in the trim and hide about 1.5 square map units of floor each. The floor goes on under them, and the game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-tops",
+   "text": "The only level 1 floor is two small tops of rock against the wall, at (274, 259.6) and (244.5, 250.8) in map units, 10.7 and 5.4 square yalms. They are no storey and no way. The trim does not target them; no walls of their own are needed.",
+   "applies_to": {
+    "box": [
+     243,
+     250,
+     276,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-shapes",
+   "text": "The trim removes only the cave's roof and the upper part of its walls. The game map draws neither, so no shape of the game map is lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ba6b31426547fb32fffa5a536dc2ff9b14138e62",
+    "frame.json": "1d0fff625a8e390437ef79864f35238975941e62",
+    "walkable.geojson": "fa0c8c1ca8f882e10b52d2921eff909c0ba46473"
+   },
+   "outputs": {
+    "trim.json": "14b4e99ffddbe9f335da0152feff5e6d4fd41fa2"
+   }
+  }
+ ]
+}
