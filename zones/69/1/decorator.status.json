@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,45 +20,22 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a205e22763491be13220132152be44d2ec7f9493",
+    "edges.geojson": "4c8e972695a951ce2af6475eb4cc23e97ad3e79d",
+    "features.geojson": "f5abc3a1a9df5276a4e8ada3ca615d76a9419b38",
+    "frame.json": "4836dd98773a4fc06a2f191b6c98c799706cd55f",
+    "trim.json": "b8b23be2fa08042c0664a3da2fbc5fcf74e6e984",
+    "walkable.geojson": "29e53ea1876958ef44a02c39f10e9f5ed18a0b72"
+   }
   }
  ],
  "handoff": [
-  {
-   "id": "hall-banks-not-drawn",
-   "text": "A bank of rock crosses the west hall from wall to wall at x 868 to 871, y 1000 to 1048: the floor rises about 4 yalms from west (-9) to east (-5) within 3 to 4 px. No line is drawn there, while the same kind of bank has a ledge in the two tunnels (ledge-1 to ledge-4). mg view from (850, 1022) at yaw 90 shows it as a rock face. The game map does not draw it. Please draw a ledge or say why not.",
-   "applies_to": {
-    "box": [
-     864,
-     998,
-     874,
-     1050
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "east-hall-bank-not-drawn",
-   "text": "The same bank crosses the east hall at y 1058 to 1064, x 1065 to 1112: the north side is about 3.5 yalms lower (-4.5) than the south side (-1). No line is drawn there. mg view from (1088, 1040) at yaw 180 shows it.",
-   "applies_to": {
-    "box": [
-     1062,
-     1055,
-     1115,
-     1067
-    ]
-   },
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
   {
    "id": "no-one-way-arrows",
    "text": "The four rock banks (two in the halls, two in the tunnels) have no red one-way arrow. The walkable floor of the data runs over all four, and nothing here proves that people cannot climb them from the low side. If an editor knows that they work one way only, the high side is east in the west hall, south in the east hall, west at (984, 1184) and east at (1193, 1120).",
