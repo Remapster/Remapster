@@ -1,0 +1,73 @@
+{
+ "format": "remapster-findings/2",
+ "map": "69/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:35Z",
+   "reviewed": {
+    "decor.svg": "b127902d6b7cfcde11ed9acabe2ed71b223334c0",
+    "drawing.svg": "f7818b4d476d189bab81de9b1312ddae8fa82665",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7b670f80aae9060fd76add8b8780b563525996fd"
+   },
+   "coverage": {
+    "G-6": "dead end of the north tunnel, closed and rounded as on the game map; clean",
+    "G-7": "north chamber with its four ways open, outline follows the data and the game map; ice sheet rightly plain floor; clean",
+    "H-7": "passage to 69/5 open and fading, east bay as in the data; clean",
+    "F-7": "tunnel bend with stairs, 9 faint treads where the texture has uneven steps; walls join; clean",
+    "F-8": "tunnel loop down to the west hall, three flights of stairs follow the climb, walls closed, mouth into the hall open; clean",
+    "G-8": "rock bank across the west hall at x 870 has no line (new finding); pillar wall-5, hole and the upper chamber edge are right",
+    "H-8": "upper chamber edge over the two lower tunnel mouths is right (drops of 20 yalms, meant handoff judged and agreed); the bank across the east hall at y 1062 has no line (new finding, listed under G-8)",
+    "I-8": "passage to 69/2 open and fading; door _1x3 is flagged only because its box reaches over both tunnel sides, the way itself is open 27 px; bank of the east hall see the finding",
+    "H-9": "stairs at the bend, rock bank with ledge-1 and ledge-2 and its gap, pillar outline, all fit the data; clean",
+    "I-9": "ledge-3 and ledge-4 with a gap at the bank, passage to 69/2, south tunnel open; clean",
+    "G-9": "tunnel junction and the north end of the wide west passage, all ways open incl. door _1xx (opening 16 px); outline simple and true; clean",
+    "G-10": "wide passage and the way to the small chamber open, outline as in the data; clean",
+    "H-10": "east half of the small south chamber, a closed dead end as on the game map; clean",
+    "J-9": "passage to 69/2 fades out, north part of the east chamber with its pillar; clean",
+    "I-10": "stairs at the bend, door _1xy open (16 px), way into the east chamber open; clean",
+    "J-10": "south bay: the dark ground is walked floor about 1 yalm lower, no water, so plain is right; the frozen waterfall is left out as on the game map; clean",
+    "K-10": "passage to 69/3 open and fading; clean"
+   },
+   "summary": "The map follows the data and the game map well: every way, passage and door is open, the two stacked chambers read clearly, and nothing is invented. One fault: the rock banks across the two big halls, 3 to 4 yalms high, have no line, while the same kind of bank in the two tunnels has one."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/b2",
+   "box": [
+    864,
+    998,
+    876,
+    1050
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock banks across the west and the east hall have no ledge",
+   "text": "West hall: the floor rises from about -8.6 to -4.9 yalms between x 867 and 871, on every line measured from y 1005 to 1044. East hall, also in H-8/d4 and I-8/a4, box [1062, 1056, 1116, 1066]: from about -4.6 in the north to -1.0 in the south between y 1059 and 1063, on every line from x 1068 to 1108. Each is 3 to 4 yalms up within 2 to 3 yalms of ground, and mg view from (862, 1008) at yaw 90 and from (1078, 1046) at yaw 180 shows a rock face higher than the player's eye. The handoff hall-steps calls them rounded humps with steps of about 1 yalm; single samples do step by 1 to 2 yalms, but they add up to one face without a landing. W-05 asks for a line, and the banks in the tunnels (ledge-1 to ledge-4), about as high, have one, so a player now reads the halls as level. Right: a natural ledge along the top edge of each bank, x about 871 and y about 1063, from the hall's one side wall to the other, joined to both walls. The walkable floor runs over both banks, so leave a gap as in the tunnels, at the gentlest spot you find, so that the hall does not read as closed. ledge-1 to ledge-4 are right and stay as they are. If you find that people walk up the face anywhere along it, say how you can tell.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
