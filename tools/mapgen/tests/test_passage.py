@@ -5,6 +5,7 @@ import subprocess
 import unittest
 
 import numpy as np
+from lxml import etree
 from PIL import Image
 
 from tools.mapgen import compose, draw as D, passage as P
@@ -76,6 +77,16 @@ class PassageTests(unittest.TestCase):
     @staticmethod
     def arrows(root, i):
         return [e.get('href') for e in by_id(root, i).iter() if (e.get('href') or '').startswith('#rm-one-way')]
+
+    def test_pale_lines_that_meet_have_one_tone(self):
+        """257: they are one group at that opacity, a dashed line, whose group carries it, too, and what has another one stays."""
+        box = etree.fromstring('<g><path id="a" opacity="0.5" d="M0,0 L9,0"/><g id="b" opacity="0.5"><path d="M9,0 L9,4"/><path d="M9,5 L9,9"/></g>'
+                               '<path id="c" opacity="0.4" d="M0,0 L0,9"/><g id="d" opacity="0.5"><path opacity="0.5" d="M0,9 L9,9"/></g></g>'
+                               .replace('<g>', '<g xmlns="http://www.w3.org/2000/svg">', 1))
+        P.one_tone(box, '0.5')
+        self.assertEqual([(g.get('opacity'), [e.get('id') for e in g]) for g in box if not g.get('id')], [('0.5', ['a', 'b'])])
+        self.assertEqual({e.get('opacity') for e in box[0].iter() if e is not box[0]}, {None})
+        self.assertEqual([e.get('id') for e in box[1:]], ['c', 'd'])
 
     def test_lighter_lines_lie_under_the_walls(self):
         """W-04: whoever drew them; what lies on a building's gold stays there, its outline on top."""

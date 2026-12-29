@@ -1977,7 +1977,7 @@ const pen2d = document.createElement('canvas').getContext('2d');
 const pathOf = f => f.path ||= new Path2D(f.d);
 let order = { of: null, all: [] };
 const STANDING = new Set(['tree', 'conifer', 'palm', 'canopy', 'tuft', 'rock', 'mountain', 'hill', 'tower', 'hut', 'crystal',
-  'tree-bare-1', 'tree-bare-2', 'tree-bare-3', 'tree-jungle', 'tree-adoulin', 'tree-giant', 'bush-1', 'bush-2', 'bush-3', 'high-hill-1', 'high-hill-2', 'high-hill-3', 'crystal-cluster', 'tower-aht-urhgan', 'tower-horutoto', 'burrow-hill', 'burrow-door-left', 'burrow-door-right', 'burrow-door-up', 'burrow-door-down'].map(n => '#rm-' + n));       // tokens.json, woods.standing
+  'tree-bare-1', 'tree-bare-2', 'tree-bare-3', 'tree-jungle', 'tree-adoulin', 'tree-giant', 'bush-1', 'bush-2', 'bush-3', 'high-hill-1', 'high-hill-2', 'high-hill-3', 'crystal-cluster', 'tower-aht-urhgan', 'tower-horutoto', 'burrow-hill', 'burrow-door-south-west', 'burrow-door-south-east', 'burrow-door-north-west', 'burrow-door-north-east', 'watchtower-aht-urhgan', 'watchtower-whitegate', 'crag', 'bamboo-1', 'bamboo-2', 'bamboo-3'].map(n => '#rm-' + n));       // tokens.json, woods.standing
 const stands = i => i.tag === 'use' && (STANDING.has(i.attrs.href) || !!i.attrs['data-live']);       // a ship at its dock: compose.place_live
 const STANDS = 'Trees, towers and the like lie over all other shapes, and what stands lower on the map is in front. Ships lie over them.';
 function topFirst(t) {                                   // the items as compose lays them (woods.stand), the uppermost first
@@ -2076,7 +2076,7 @@ KINDS.item = {
     const new_ = movedItem({ ...i, id: newItemId(t, state, i.id.replace(/^hand\.|-[a-z0-9]{4}$/g, '')), inside: i.inside && i.inside.replace(/\sid="[^"]*"/g, '') }, by);      // an id is there once
     return [withItem(state, { ...new_, area: state.decor.areas.some(a => a.id === i.area) ? i.area : null }), 'item:' + new_.id];
   },
-  sign: (t, id) => { const i = item(t, id); return [id, t.nodes, i.tag, i.layer, i.attrs.class, i.attrs['data-tree'], remarksSign(t)].join(); },
+  sign: (t, id) => { const i = item(t, id); return [id, t.nodes, i.tag, i.layer, i.attrs.class, i.attrs['data-tree'], i.attrs['data-chain'], remarksSign(t)].join(); },
   panel: itemPanel,
 };
 function newItemId(t, state, from) {                     // letters and numbers by chance, so that two people's never meet in git
@@ -2298,9 +2298,9 @@ function shapePanel() {
 }
 
 // ---- what the panel says of them
-const classKey = (c, tree) => (c || '').split(/\s+/).filter(Boolean).sort().join(' ') + '|' + (tree || '');
+const classKey = (c, a) => (c || '').split(/\s+/).filter(Boolean).sort().join(' ') + '|' + (a['data-tree'] || a['data-chain'] || '');
 function kindOfItem(i) {
-  const like = START.kinds.filter(k => classKey(k.class, k.attrs['data-tree']) === classKey(i.attrs.class, i.attrs['data-tree']));
+  const like = START.kinds.filter(k => classKey(k.class, k.attrs) === classKey(i.attrs.class, i.attrs));
   return like.find(k => k.layer === i.layer) || like[0] || null;
 }
 const itemName = i => i.tag === 'use' ? sizeOf(i.attrs.href)?.name || 'Stencil' : i.tag === 'g' ? 'Group' : kindOfItem(i)?.name || 'Shape';
@@ -2321,7 +2321,7 @@ function itemPanel(t, id) {
     const nodes = h('button', { cls: 'line' + (t.nodes === id ? ' on' : ''), tip: 'Show the nodes of the shape, to drag, add and remove them (N, or double click)', onclick: () => showNodes(t, id) }, t.nodes === id ? 'Hide the nodes' : 'Show the nodes');
     const may = k => f.closed ? k.layer !== 'stairs' : !k.closed;
     parts.push(section(head, pick({ tip: 'What the shape is', all: () => START.kinds.filter(may), get: () => kindOfItem(i()), none: 'Of another kind', sample: kindSample,
-      set: k => put(x => ({ ...withAttrs(x, { 'data-tree': undefined, class: k.class, ...k.attrs }), layer: k.layer })) }),
+      set: k => put(x => ({ ...withAttrs(x, { 'data-tree': undefined, 'data-chain': undefined, class: k.class, ...k.attrs }), layer: k.layer })) }),
       f.segs && nodes,
       h('p', { cls: 'small muted' }, !f.segs ? 'Drag its handles to change its size.' : f.line && t.nodes !== id ? 'Drag its ends. With its nodes shown, the small dot in the middle adds one.' : t.nodes === id ? 'Drag a node. A small dot between two adds one. Alt+click or Delete takes one away. A chosen node of a curve shows its handles.' : 'The corners size it, the handle above turns it.'), kindSays(kindOfItem(first))));
   }

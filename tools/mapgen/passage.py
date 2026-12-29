@@ -8,6 +8,7 @@ the same share of its width, so the shade follows its bends, and fades out with 
 import base64
 import copy
 import io
+import itertools
 import subprocess
 
 import numpy as np
@@ -308,4 +309,23 @@ def thin_under(root, tokens, hidden=()):
             own = next((a.get('id') for a in el.iterancestors() if a.getparent() is top), top.get('id'))
             box = next((g for g in thin if g.get('id') == f'thin.{own}'), None)      # by who drew it (ximap_repo.maker_of)
             (etree.SubElement(thin, f'{SVG}g', id=f'thin.{own}') if box is None else box).append(lift(el, top))
+        for box in thin:
+            one_tone(box, f"{tokens['unreached']['opacity']:g}")
     return n
+
+
+def one_tone(box, share):
+    """The lines of what nobody can reach (compose.fade_unreached), each at the opacity `share`, as one group at that opacity:
+    where two of them met, their ends added up to a dark knot (257, 30/2)."""
+    parts = lambda el: [e for e in el.iter() if isinstance(e.tag, str) and etree.QName(e).localname in (*SR.SHAPES, 'use')]
+    # each shape has it itself, or a group round it, a dashed line's (compose.fit_dashes)
+    faded = lambda el: [[a for a in (e, *itertools.takewhile(lambda a: a is not box, e.iterancestors())) if a.get('opacity')] for e in parts(el)]
+    pale = [el for el in box if parts(el) and all([a.get('opacity') for a in up] == [share] for up in faded(el))]
+    if len(pale) < 2:
+        return
+    group = etree.Element(f'{SVG}g', opacity=share)
+    pale[0].addprevious(group)
+    for el in pale:
+        for a in {up[0] for up in faded(el)}:
+            a.attrib.pop('opacity')
+        group.append(el)

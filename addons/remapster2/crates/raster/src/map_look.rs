@@ -2,7 +2,7 @@
 //!
 //! A map is drawn as it is in the pack, in our colours. Each of its shapes has the name of its colour, as tools/mapgen/colour_names.py
 //! explains, so another look is a few more style rules for the names that this map has. In our own look there are none.
-use crate::{Folders, guarded, pack, paper::Paper, svg};
+use crate::{Folders, guarded, pack, paper::Paper, route::Route, svg};
 use resvg::usvg::{FontdbResolver, Tree};
 use rm_core::{
     draw::Pixels,
@@ -19,11 +19,13 @@ pub struct Maps {
     map: Option<(String, MapLook, Tree)>,
     /// The background that was needed last. `None` when it cannot be read: then its tiles are flat.
     paper: Option<(Sheet, Option<Paper>)>,
+    /// The hand-drawn way of the map that is being drawn, once it was needed. `None` inside when it cannot be read.
+    route: Option<Option<Route>>,
 }
 
 impl Maps {
     pub fn new(fonts: FontdbResolver) -> Self {
-        Self { fonts, map: None, paper: None }
+        Self { fonts, map: None, paper: None, route: None }
     }
 
     /// Makes a map the current one, in this look. `tone`: the colours that the pack has it in.
@@ -33,7 +35,7 @@ impl Maps {
             return Ok(());
         }
         // First, so that two maps are never in memory together.
-        self.map = None;
+        (self.map, self.route) = (None, None);
         let tree = guarded(|| {
             let map = pack::svg(&folders.maps, file)?;
             let tree = svg::parse(&map, &rules(&map, &look, MapLook::ours(tone)), &self.fonts)?;
@@ -47,7 +49,19 @@ impl Maps {
     }
 
     pub fn forget(&mut self) {
-        self.map = None;
+        (self.map, self.route) = (None, None);
+    }
+
+    /// Reads the hand-drawn way of the map that was loaded, once.
+    pub fn read_route(&mut self, folders: &Folders) -> Result<(), String> {
+        let Some((file, ..)) = self.map.as_ref().filter(|_| self.route.is_none()) else { return Ok(()) };
+        let read = guarded(|| Route::read(&pack::route(&folders.maps, file)?));
+        let (route, why) = match read {
+            Ok(route) => (Some(route), Ok(())),
+            Err(why) => (None, Err(why)),
+        };
+        self.route = Some(route);
+        why
     }
 
     /// Reads a background if it is not the last one.
@@ -76,12 +90,16 @@ impl Maps {
         Some(self.paper(look)?.part([r, g, b], part, data))
     }
 
-    /// Of the map that was loaded, on the paper that was read last if the look has that.
+    /// Of the map that was loaded, on the paper that was read last if the look has that, and under its hand-drawn way if the tile is to have
+    /// it.
     pub fn tile(&self, key: TileKey, look: &MapLook, data: Vec<u8>) -> Result<Pixels, String> {
         let (_, _, tree) = self.map.as_ref().ok_or("no map")?;
         guarded(|| {
             let mut pixels = tile(tree, [key.level, key.x, key.y], data);
             self.paper(look).inspect(|paper| paper.lay([key.level, key.x, key.y], &mut pixels));
+            if let Some(Some(route)) = self.route.as_ref().filter(|_| key.route) {
+                route.lay([key.level, key.x, key.y], &mut pixels);
+            }
             Ok(pixels)
         })
     }

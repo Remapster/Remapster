@@ -67,6 +67,8 @@ pub struct Content<'a> {
     pub mouse: Option<[f32; 2]>,
     /// The layers that it shows.
     pub layers: Layers,
+    /// Whether its map has a hand-drawn way, so that there is a switch for it.
+    pub route: bool,
     pub scan: Ready,
 }
 
@@ -106,7 +108,7 @@ impl Window {
         let room = map.h - 4.0 * end - knob;
         let most = px(sizes.track);
         let track = (room - count * px(sizes.tool + sizes.gap)).clamp(px(LEAST_TRACK).min(most), most).round();
-        let step = ((room - track) / count).min(px(sizes.tool + sizes.gap)).max(1.0);
+        let step = ((room - track) / count).floor().min(px(sizes.tool + sizes.gap)).max(1.0);
         let x = (if full.strip_right { map.x + map.w + all.x + all.w } else { all.x + map.x } / 2.0).round();
         let half = (step.min(tool) / 2.0).round();
         let settings = map.y + map.h - end - half;
@@ -321,7 +323,7 @@ impl Window {
 
         // In a strip without room they are close to each other.
         c.high = tool.min(self.step);
-        self.layers(&mut c, content.layers, thin);
+        self.layers(&mut c, content, thin);
         self.controls(&mut c, full);
         self.scan(&mut c, content.scan);
 
@@ -354,10 +356,10 @@ impl Window {
     }
 
     /// A switch for each layer, one below the other from the top of the strip, with a thin line between two.
-    fn layers(&self, c: &mut Controls, layers: Layers, thin: f32) {
-        for (n, layer) in Layer::ALL.into_iter().enumerate() {
+    fn layers(&self, c: &mut Controls, content: &Content, thin: f32) {
+        for (n, layer) in Layer::on_map(content.route).enumerate() {
             let ([icon, _], word, (middle, below)) = (Icon::of_layer(layer), Word::of_layer(layer), self.switch(n));
-            let on = layers.has(layer);
+            let on = content.layers.has(layer);
             c.tool(icon, middle, Some(Action::ToggleLayer(ViewKind::Full, layer)), on, word);
             let half = (13.0 * self.scale).round();
             let line = Rect { x: middle[0] - half, y: below, w: 2.0 * half, h: thin };

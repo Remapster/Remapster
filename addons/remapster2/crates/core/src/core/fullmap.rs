@@ -71,7 +71,8 @@ impl Core {
             (true, false) => menu::Pins::Full,
             (true, true) => menu::Pins::Room,
         };
-        let now = menu::MenuState { layers, turns: self.behaviour.turns, locked: self.behaviour.locked, pins };
+        let route = self.index.has_route(id);
+        let now = menu::MenuState { layers, route, turns: self.behaviour.turns, locked: self.behaviour.locked, pins };
         Some(Menu::new(&self.themes[Widget::Fullmap].entries, &now, id, thing, title, over, place))
     }
 
@@ -109,11 +110,13 @@ impl Core {
         self.want_names(subject, true);
         let (Some(window), theme) = (&self.window, &self.themes[Widget::Fullmap]) else { return };
         let of = |id: MapId| self.index.zones.get(&id.zone)?.maps.get(&id.map);
+        let layers = self.behaviour.layers.full;
+        let has_route = shown.as_ref().is_some_and(|(id, _)| self.index.has_route(*id));
+        let route = has_route && layers.has(Layer::Route);
         match &shown {
-            Some((id, view)) => self.tiles.look(viewed(*id, look, view, window.reach()), &mut list.uploads),
+            Some((id, view)) => self.tiles.look(viewed(*id, look, route, view, window.reach()), &mut list.uploads),
             None => self.tiles.stop(),
         }
-        let layers = self.behaviour.layers.full;
         let with_pins = layers.has(Layer::Pins);
         let pins_of = self.pins_of[Widget::Fullmap];
         let wanted = shown.as_ref().map(|(id, _)| (*id, true)).filter(|_| with_pins);
@@ -203,7 +206,8 @@ impl Core {
             }
             window.shade(&mut picture);
         }
-        let content = Content { full: &self.full, map: shown.map(|(id, _)| id), mouse, layers, scan: self.ready() };
+        let map = shown.map(|(id, _)| id);
+        let content = Content { full: &self.full, map, mouse, layers, route: has_route, scan: self.ready() };
         window.draw(list, sheet, &content, &mut self.hits);
         let (start, clip) = window.title();
         let title = self.names.title(subject).and_then(|(title, texts, whole)| {

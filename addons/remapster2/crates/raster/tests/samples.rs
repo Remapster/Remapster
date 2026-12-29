@@ -43,7 +43,7 @@ fn real_maps_look_as_librsvg_draws_them() {
                 // The four tiles around the middle, where most of a map is.
                 let middle = 1 << (level - 1);
                 let mut tile = |x, y| {
-                    let key = TileKey { map: MapId { zone: *zone, map: *map }, level, x, y, look: 1 };
+                    let key = TileKey { map: MapId { zone: *zone, map: *map }, level, x, y, look: 1, route: false };
                     let looks = Arc::new(vec![(1, MapLook::ours(index.tone(*zone)).without_sheet())]);
                     let wanted = Wanted { tiles: vec![key], looks, received: u64::MAX, ..Default::default() };
                     match worker.step(&wanted, &mut Vec::new) {
@@ -132,7 +132,7 @@ fn what_the_paper_costs() {
                 let mut with_own = ours.clone();
                 with_own.sheet = Some(Sheet::Own(own.clone()));
                 let looks = Arc::new(vec![(0, ours.without_sheet()), (1, ours.clone()), (2, with_own)]);
-                let key = TileKey { map, level, x, y, look: sheet };
+                let key = TileKey { map, level, x, y, look: sheet, route: false };
                 let wanted = Wanted { tiles: vec![key], looks, received, ..Default::default() };
                 let mut memory = vec![0; (TILE * TILE * 4) as usize];
                 // The player's pins and the themes come first.
