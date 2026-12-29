@@ -73,26 +73,27 @@ In a zone with several maps your data and pictures show your map only. `--of zon
 
 ## The walk
 
-The cells show whether a line is right. The walk shows whether the map can be read. Take the finished picture as somebody who has only this map and has never been there; put away what the data and the handoffs told you until something is doubtful.
+The cells show whether a line is right; the walk shows whether the map can be read. Look at the finished picture as somebody who has only this map and has never been there. The data comes in only where the picture leaves a doubt.
 
-1. Open the whole map at zoom 1, then its drawn part at zoom 2 in up to four pictures of about 5 by 5 cells, `--maps map` only.
-2. Start at an exit and follow the drawn ways to the other exits and to every named place. The table of exits and drops in `brief.md` says where to start; while there is none, its list of exits does, with the names on the map. It ends when every exit was a start or an end, and every opening, side way and loose line you passed has an answer:
-   - At each opening: would a player think they can go through here? At each line across the way: would they think they cannot?
-   - At each end: would they know why it ends?
-   - At each mark: would they know what it is?
-3. Where you doubt, and only there, crop the spot with `--maps map,height,walkable` at zoom 4, and `./mgpy measure.py line` across it. Raise a finding only when the data says otherwise than the picture, or the picture cannot be understood. Give the px, the cell and what the data says there. A doubt the data clears up is none.
+1. Open the whole map at zoom 1, and then its drawn part at zoom 2 in three to five pictures, `--maps map` alone.
+2. Start at an exit and follow the drawn ways to the other exits and to every named place, until every exit was a start or an end. Start from the table of exits and drops in `brief.md`; while there is none, from its list of exits, and from the ways that `svgq.py reach` says only a drop joins. On the way ask:
+   - at each opening: would a player think they can go through here? At each line across: would they think they cannot?
+   - at each end of a way: would they know why it ends? A way that leads to a gate, door or tower without a name may be an exit.
+   - at each mark, short stroke and pointer line: would they know what it is?
+3. Lay the game map beside the whole map once: is each landmark, wood and hill of the same kind there? Where its print is faint, crop one mark of each kind.
+4. Where you doubt, and only there, look whether a remark or handoff settles it; if not, crop the spot at zoom 4 with `--maps map,height,walkable,texture`. In a tunnel or gorge name the trim that shows it (`height:tunnels`). The walkable floor can run over a steep rock face: there the heights and the texture count, and a gap as steep as the drawn cliff beside it is cliff. Raise it when the data says otherwise than the picture, or when the picture alone misleads, with the px, the cell and what the data says. A doubt the data clears up is none.
 
 What to look for:
 
-- an opening that is none: a gap in a cliff, or short strokes and specks on open floor that are the rest of a longer cliff
-- a closed line where people can walk, such as a cliff drawn on in front of a tunnel's mouth
+- an opening that is none: a gap in a cliff that goes on, or specks and short strokes on open floor that are the rest of a longer cliff. The two short sides of a ramp are right.
+- a closed line where people can walk, such as a cliff drawn on across a tunnel's mouth. A line of the ground above that crosses a tunnel behind its open mouth is right.
 - a way or dead end without a reason; floor nobody can reach that looks like floor
-- an exit without an arrow or name of its own, a one-way drop without its red arrow
-- a tunnel that looks like an open way, or an open way that looks like a tunnel
-- a landmark nobody can recognise, or of another kind than on the game map: a bush as a mountain, a wood as bare hills
+- an exit without its name or without an arrow or pointer line, also when it shares its name with the next one; a one-way drop without its red arrow
+- a tunnel that looks like an open way, or an open way that looks like a tunnel (E-07, E-08)
+- a landmark nobody can recognise, or of another kind than on the game map, such as a bush drawn as a mountain
 - a pointer line that reads as a wall, runs along a tunnel or misses its thing
 
-These are findings like all others, with the same severities. In `report.md`, under "Routes", write one line for each: from where to where, by which cells, and what you raised or cleared up. A later review walks only the routes near what changed, and keeps the other lines.
+These are findings like all others, with the same severities. In `report.md`, under "Routes", write one line for each route: from where to where, by which cells, and what you raised or cleared up. A later review walks only the routes near what changed and keeps the other lines; so does the first review of an alternate, near its spots.
 
 ## What to look for
 
