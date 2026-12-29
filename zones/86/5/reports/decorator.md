@@ -1,14 +1,11 @@
-# Decorator, map 86/5 Everbloom Hollow, round r0
+# Decorator, map 86/5 Everbloom Hollow, round r1
 
-There were no remarks and no findings.
+- **F001, fixed**: the small water in the north-west passage and its edge are out. The floor under it is whole now, so the way to 86/4 is plain floor.
+- The floorplan's other change, the pale wall round the flooded cave, needs nothing from the decor. The west pool still fills it up to the wall.
 
-- **Water**: three waters in the pond colour, each with a thin edge where it meets the floor: the west pool, the east pool and the small water across the north-west passage.
-- **Stairs**: seven short flights on the ramps between the chambers, 4 or 5 lines each.
-- **Landmarks, decorations**: none. The game map draws none; the low plants and loose rocks of the texture are left out.
-- **Labels**: none. The game map prints only the title, and the map has no exit to another zone.
+What the map has: the west and the east pool in the pond colour, with a thin edge at the floor, and seven short flights of stairs on the ramps between the chambers. It has no landmarks and no labels: the game map draws no landmark and prints only the title, and there is no exit to another zone.
 
 ## Unsure
 
 - The stairs: the rock steps are natural and broken, and the game map draws none. F-08 reads them as stairs; the cartographer read them as ramps.
-- The north-west water is not on the game map. It is drawn because the data and the texture show it.
 - The game map's green patches lie a little off the two pools; the data's place is used.
