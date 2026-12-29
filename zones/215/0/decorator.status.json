@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fb556b9565e8130277addf8556a014cec91ff77b",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-exits-decor",
+   "text": "The three exits of the original (G-6, H-7, G-10) are gone here. Their names and arrows are not in labels.json, and no decor was drawn for them. The hills near the closed tunnel ends are the original's and stay: they are the range the game map shows, not part of a way.",
+   "applies_to": {
+    "box": [
+     868,
+     808,
+     1052,
+     1312
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gone-ground-decor",
+   "text": "The gone ground of rows 1 and 2 of the brief's table (G-10, G-6) needs no change of the decor: no stencil or label stood on it in the files this map began with, and the drawing already ends the tunnels there.",
+   "applies_to": {
+    "box": [
+     872,
+     808,
+     952,
+     1308
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-4-arrow-kept",
+   "text": "The red one-way arrow drop-z074 at ledge-4 stays though the exit north of it is gone. The height map still shows the tunnel floor higher north of the ledge than south of it, and Veridical Conflux 8 stands north of it at (1056, 968). That people get there by warp is inferred from the marker, not proved.",
+   "applies_to": {
+    "box": [
+     1040,
+     950,
+     1085,
+     1025
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fb556b9565e8130277addf8556a014cec91ff77b",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "241725dd3014cfc67d21e9160a85aff6f0ac614d",
+    "labels.json": "92efc83f882c2e88539740b8eac60a4b4ab72f5f"
+   }
+  }
+ ]
+}

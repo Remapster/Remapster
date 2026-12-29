@@ -1,0 +1,146 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (mine 1.000; all floor 0.999); marked not floor, in none of these shares: 47.7 m.u.² of reached floor: mine.ops[0] 47.7 (tops of the timber frames in the tunnels and rock ledges high on the hall's north wall, nobody can reach them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a486807be895ce0a6fb8ed28d24566e5602c7c95",
+    "frame.json": "eb544965c2865027cbd6412c8b29d4eba3d456e1",
+    "walkable.geojson": "61ff6eed06515a52c87284e656a8fba3cd25c5ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "timber-frames",
+   "text": "The short dark strokes and thin double lines along both sides of the tunnels are the posts and planks of timber frames that hold up the rock, cut off at 3.2 yalm. They are not walls of their own: the tunnel's wall is the rock edge just behind them. The beams over the way are removed, and the tops of the frames, which the data counts as level 1 (P53 too), are no floor: this map has one level and needs no floor-L1.",
+   "applies_to": {
+    "box": [
+     246,
+     240,
+     282,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pile-south",
+   "text": "A pile of rocks lies in the mouth of the south passage to 93/10 (_klb). It is removed because floor runs on under it. In the view of the whole zone, rock piles like it stand at the other two passages, _kla and _klc, though they are not in this map's own data. The brief lists all three as passages, so all three are open. The game map closes each of the three ends with a rounded line.",
+   "applies_to": {
+    "box": [
+     278,
+     286,
+     282,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "natural-walls",
+   "text": "All walls here are rock and the ground is natural, though the preview's lines carry the class for built walls and are rather straight. The hall bulges out in small bays at its west and east sides, which the lines partly cut off.",
+   "applies_to": {
+    "box": [
+     243,
+     227,
+     269,
+     240
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "line-jog",
+   "text": "The wall line has a small false step at (272.4, 279): it touches the timber planks there. The rock edge runs on evenly.",
+   "applies_to": {
+    "box": [
+     268,
+     277,
+     275,
+     280
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-patches",
+   "text": "The dark smooth patches where the tunnels meet look like shallow puddles or damp ground, in dips about 0.3 yalm below the floor beside them. People walk over them, the water data shows no water here, and the game map draws nothing: plain floor.",
+   "applies_to": {
+    "box": [
+     240,
+     244,
+     272,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-ledges",
+   "text": "Two rock ledges 6 to 10 yalm up on the hall's north wall, near (252, 228) and (260, 228), are marked as no floor and cut away. The game map draws a straight wall there. Apart from the ceiling, the timber beams and the rock pile, nothing is removed, and none of these is a shape the game map draws.",
+   "applies_to": {
+    "box": [
+     250,
+     227,
+     263,
+     230
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a486807be895ce0a6fb8ed28d24566e5602c7c95",
+    "frame.json": "eb544965c2865027cbd6412c8b29d4eba3d456e1",
+    "walkable.geojson": "61ff6eed06515a52c87284e656a8fba3cd25c5ee"
+   },
+   "outputs": {
+    "trim.json": "428c65cf0c09954a4ae44e92b3c7f2aee7c96ab7"
+   }
+  }
+ ]
+}

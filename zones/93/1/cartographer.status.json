@@ -1,0 +1,230 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0fc7f3cf55eca75496e29499a7858794e308ee6d",
+    "features.geojson": "e734a04688e17eb5f1c8d602e6d0b03b409f1f31",
+    "frame.json": "06c86901984a09499c8cd549eeac04e584b396d6",
+    "trim.json": "cf70c820cf387ace2c92f43d3bc416505e1ffb02",
+    "walkable.geojson": "f130c7eaa58c2329f0fe6e710ca239f1b3f27b88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0fc7f3cf55eca75496e29499a7858794e308ee6d",
+    "features.geojson": "e734a04688e17eb5f1c8d602e6d0b03b409f1f31",
+    "frame.json": "06c86901984a09499c8cd549eeac04e584b396d6",
+    "trim.json": "cf70c820cf387ace2c92f43d3bc416505e1ffb02",
+    "walkable.geojson": "f130c7eaa58c2329f0fe6e710ca239f1b3f27b88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "door-2l8",
+   "text": "The brief puts door _2l8 at (922, 1064), on a loose rock in the open floor. The surveyor's note calls the lift cage at about (898, 1086) this door; the two places are 24 px apart. There is no wall at either, so nothing is opened, and svgq doors reports 'no line' there. What the door is stays open.",
+   "applies_to": {
+    "box": [
+     917,
+     1059,
+     928,
+     1070
+    ]
+   },
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lift-and-hoist",
+   "text": "Two low wooden platforms are left as plain floor, without outline: the lift (890 1064 906 1101, ramp at its north end) and the hoist (820 1083 854 1102, ramp at its east end). The game map draws neither. Whether the dark square in the hoist's platform is an open shaft is not known; in the 3D view it looks like a dark panel level with the planks, so it is drawn as no pit.",
+   "applies_to": {
+    "box": [
+     820,
+     1064,
+     906,
+     1102
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-columns",
+   "text": "The four small closed outlines in the big chamber are rock columns from floor to ceiling that people walk round. They are no holes or pits. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     812,
+     1004,
+     918,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-ends",
+   "text": "The game map closes the four tunnel ends at (800, 960), (1216, 928), (1088, 1056) and (992, 1216). They are open here because the brief lists them as passages. A rock slab stands in each, and one more at (960, 992) inside the map. The way past each follows the tunnel as the zone's geometry shows it, and is marked as not covered: seen from above, nothing lies over it.",
+   "applies_to": {
+    "box": [
+     765,
+     918,
+     1252,
+     1254
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rim-steps",
+   "text": "The three rock terraces in the bulges of the big chamber (north, east, west) have one ledge each, along the edge of the upper shelf, where it falls about 2.3 yalm (F002). A lower shelf lies in front of each. Its far side slopes to the ground, but its tip falls about 2.4 yalm too, at about (846-864, 999-1002), (918-920, 1046-1054) and (807-810, 1057-1067). That second edge has no line, as F002 asks for one ledge per terrace, as on 93/14 and 93/18. The other short rock steps along the rims of both chambers, and the loose rocks, have none either: svgq drops lists them.",
+   "applies_to": {
+    "box": [
+     788,
+     980,
+     1062,
+     1126
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-north",
+   "meant": true,
+   "text": "The north terrace of the big chamber is closed off by its ledge from wall to wall (F002): its edge is a drop all along. svgq reach calls it an island.",
+   "applies_to": {
+    "box": [
+     840,
+     980,
+     876,
+     996
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-east",
+   "meant": true,
+   "text": "The east terrace of the big chamber is closed off by its ledge from wall to wall (F002): its edge is a drop all along. svgq reach calls it an island.",
+   "applies_to": {
+    "box": [
+     924,
+     1032,
+     939,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-west",
+   "meant": true,
+   "text": "The west terrace of the big chamber is closed off by its ledge from wall to wall (F002): its edge is a drop all along. svgq reach calls it an island.",
+   "applies_to": {
+    "box": [
+     789,
+     1044,
+     804,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0fc7f3cf55eca75496e29499a7858794e308ee6d",
+    "features.geojson": "e734a04688e17eb5f1c8d602e6d0b03b409f1f31",
+    "frame.json": "06c86901984a09499c8cd549eeac04e584b396d6",
+    "trim.json": "cf70c820cf387ace2c92f43d3bc416505e1ffb02",
+    "walkable.geojson": "f130c7eaa58c2329f0fe6e710ca239f1b3f27b88"
+   },
+   "outputs": {
+    "drawing.svg": "9086e081439dd7958e0f89c84d2c8327ebf7a130"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0fc7f3cf55eca75496e29499a7858794e308ee6d",
+    "features.geojson": "e734a04688e17eb5f1c8d602e6d0b03b409f1f31",
+    "frame.json": "06c86901984a09499c8cd549eeac04e584b396d6",
+    "trim.json": "cf70c820cf387ace2c92f43d3bc416505e1ffb02",
+    "walkable.geojson": "f130c7eaa58c2329f0fe6e710ca239f1b3f27b88"
+   },
+   "outputs": {
+    "drawing.svg": "c8e080e2585d8fadc6a0e6544c14e5cd8b98aae8"
+   }
+  }
+ ]
+}

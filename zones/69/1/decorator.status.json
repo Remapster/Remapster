@@ -1,0 +1,142 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f7818b4d476d189bab81de9b1312ddae8fa82665",
+    "edges.geojson": "4c8e972695a951ce2af6475eb4cc23e97ad3e79d",
+    "features.geojson": "f5abc3a1a9df5276a4e8ada3ca615d76a9419b38",
+    "frame.json": "4836dd98773a4fc06a2f191b6c98c799706cd55f",
+    "trim.json": "b8b23be2fa08042c0664a3da2fbc5fcf74e6e984",
+    "walkable.geojson": "29e53ea1876958ef44a02c39f10e9f5ed18a0b72"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a205e22763491be13220132152be44d2ec7f9493",
+    "edges.geojson": "4c8e972695a951ce2af6475eb4cc23e97ad3e79d",
+    "features.geojson": "f5abc3a1a9df5276a4e8ada3ca615d76a9419b38",
+    "frame.json": "4836dd98773a4fc06a2f191b6c98c799706cd55f",
+    "trim.json": "b8b23be2fa08042c0664a3da2fbc5fcf74e6e984",
+    "walkable.geojson": "29e53ea1876958ef44a02c39f10e9f5ed18a0b72"
+   }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c9bc5407167b61d1437d8db81fa8735d9f5bae95",
+    "edges.geojson": "4c8e972695a951ce2af6475eb4cc23e97ad3e79d",
+    "features.geojson": "f5abc3a1a9df5276a4e8ada3ca615d76a9419b38",
+    "frame.json": "4836dd98773a4fc06a2f191b6c98c799706cd55f",
+    "trim.json": "b8b23be2fa08042c0664a3da2fbc5fcf74e6e984",
+    "walkable.geojson": "29e53ea1876958ef44a02c39f10e9f5ed18a0b72"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the map has no exits to other zones, and passages to other maps of the zone get no label (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-not-on-game-map",
+   "text": "The six flights of stairs at the bends of the tunnels are not on the game map. The texture and mg view show uneven steps of rock there, and the floor climbs 6 to 7 yalms at each. The lines are evenly spaced, not traced from each step.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-left-plain",
+   "text": "The pale ice sheet in the north chamber is walked on and is no water, so it stays plain floor. The ice columns and the frozen waterfall are not drawn, as the game map leaves them out.",
+   "applies_to": {
+    "box": [
+     940,
+     872,
+     980,
+     920
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-arrows-in-halls",
+   "text": "The one-way arrows in the two halls have the small size, though the halls are wider than a full head: a full arrow runs into the end wall of the low part, and in the west hall into the pillar.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f7818b4d476d189bab81de9b1312ddae8fa82665",
+    "edges.geojson": "4c8e972695a951ce2af6475eb4cc23e97ad3e79d",
+    "features.geojson": "f5abc3a1a9df5276a4e8ada3ca615d76a9419b38",
+    "frame.json": "4836dd98773a4fc06a2f191b6c98c799706cd55f",
+    "trim.json": "b8b23be2fa08042c0664a3da2fbc5fcf74e6e984",
+    "walkable.geojson": "29e53ea1876958ef44a02c39f10e9f5ed18a0b72"
+   },
+   "outputs": {
+    "decor.svg": "b127902d6b7cfcde11ed9acabe2ed71b223334c0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c9bc5407167b61d1437d8db81fa8735d9f5bae95",
+    "edges.geojson": "4c8e972695a951ce2af6475eb4cc23e97ad3e79d",
+    "features.geojson": "f5abc3a1a9df5276a4e8ada3ca615d76a9419b38",
+    "frame.json": "4836dd98773a4fc06a2f191b6c98c799706cd55f",
+    "trim.json": "b8b23be2fa08042c0664a3da2fbc5fcf74e6e984",
+    "walkable.geojson": "29e53ea1876958ef44a02c39f10e9f5ed18a0b72"
+   },
+   "outputs": {
+    "decor.svg": "844d8114f37bb0ae7c600eb80991c4eda8a56ce9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

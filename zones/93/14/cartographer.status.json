@@ -1,0 +1,196 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d042355cae3d4cd6fbb71ca4da65d9dc099046e6",
+    "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+    "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+    "trim.json": "6ba7e26e94604c118084e6fb90ef8666a1f8c5ed",
+    "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-shelf",
+   "meant": true,
+   "text": "A rock shelf at the hall's north rim, about 3.5 yalms high, some 2 yalms over the ground at its foot. The ledge shuts it on purpose: it is too steep to walk up. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1030,
+     917,
+     1066,
+     934
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-shelf",
+   "meant": true,
+   "text": "A rock shelf at the hall's south rim, about 3.8 yalms high, shut by its ledge on purpose, as north-shelf.",
+   "applies_to": {
+    "box": [
+     1040,
+     1050,
+     1080,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-shelf",
+   "meant": true,
+   "text": "A rock shelf at the hall's east rim, about 3.8 yalms high, shut by its ledge on purpose, as north-shelf.",
+   "applies_to": {
+    "box": [
+     1114,
+     966,
+     1131,
+     1007
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lower-terraces",
+   "text": "In front of each of the three shelves lies a lower terrace, about 1.4 yalms high. It has no line on purpose: only its tip, about 8 px long, is too steep to walk, and people walk up on both sides of it. A trial with lines there read as stray strokes.",
+   "applies_to": {
+    "box": [
+     1036,
+     928,
+     1062,
+     940
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars-drawn",
+   "text": "The four small closed outlines in the hall are rock pillars from floor to ceiling, each with a foot of about 30 square yalms. They are rock, not holes, and people walk round them. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     1036,
+     940,
+     1108,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lift-platforms-plain",
+   "text": "Two timber lift towers stand on low wooden decks at about (1082, 958) and (1094, 1018). The height map puts the decks at about -0.5 yalm, up to 1 yalm over the ground, with a ramp at the west end, so they have no ledge and the floor is plain there. The towers may help as landmarks; the game map draws neither.",
+   "applies_to": {
+    "box": [
+     1064,
+     950,
+     1110,
+     1026
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-ends-closed",
+   "text": "The game map closes all three tunnel ends with a line. They are open here because each is a passage to another map: north to 93/11, west to 93/13, south-east to 93/5. A boulder is the door in each.",
+   "applies_to": {
+    "box": [
+     798,
+     858,
+     1130,
+     1184
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-east-way-past",
+   "text": "The way past the south-east passage is drawn at the tunnel's width for 32 px. In the data the tunnel opens into a chamber of map 93/5 from about y 1165; that chamber is left to its own map.",
+   "applies_to": {
+    "box": [
+     1110,
+     1152,
+     1130,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d042355cae3d4cd6fbb71ca4da65d9dc099046e6",
+    "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+    "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+    "trim.json": "6ba7e26e94604c118084e6fb90ef8666a1f8c5ed",
+    "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+   },
+   "outputs": {
+    "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce"
+   }
+  }
+ ]
+}

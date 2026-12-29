@@ -1,0 +1,114 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole field; it is one level under the open sky, and only the two exit tunnels lie under rock",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_mo_tree2_h",
+      "_mo_tree3",
+      "_mo_tree4",
+      "mo_tree1a_h",
+      "mo_tree1b_h"
+     ],
+     "why": "trees: their crowns hide the floor and edges of the snowy ways in the east and south-west, and the mouths of both exits"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      136,
+      329,
+      156,
+      350
+     ],
+     "why": "rock, cave mouth and ceiling over the tunnel to Woh Gates (exit z7d2)"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      360,
+      345,
+      380,
+      362
+     ],
+     "why": "rock, cave mouth and ceiling over the tunnel to Moh Gates (exit z7d0)"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:418",
+      "0:1434"
+     ],
+     "box": [
+      150,
+      332,
+      153.2,
+      334.3
+     ],
+     "h": [
+      28.5,
+      60
+     ],
+     "why": "the arch of the cave mouth to Woh Gates over the way; the ground stays"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:411",
+      "0:1432",
+      "0:1478"
+     ],
+     "box": [
+      363,
+      348,
+      366.5,
+      350.1
+     ],
+     "h": [
+      12.5,
+      45
+     ],
+     "why": "the arch of the cave mouth to Moh Gates over the way; the ground stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      316,
+      180,
+      374,
+      362
+     ],
+     "h": [
+      17.2,
+      32
+     ],
+     "why": "snow tops over the steep banks of the eastern ways: the ways lie flat at 15 to 16.7 yalm; the game map draws the banks as the edge and nothing on the tops"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      140,
+      285,
+      205,
+      362
+     ],
+     "h": [
+      33,
+      50
+     ],
+     "why": "snow tops over the steep banks of the south-western ways: the ways lie flat at 31.4 to 32.9 yalm; the game map draws the banks as the edge and nothing on the tops"
+    }
+   ]
+  }
+ ]
+}

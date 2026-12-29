@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (surface 0.983, tunnels 0.980, ridge-middle 0.986, ridge-upper 0.984; all floor 0.983); marked not floor, in none of these shares: 14314.5 m.u.² of reached floor: surface.ops[1] 2366.6 (the mountains around the fields: hilltops nobody can reach); surface.ops[2] 2925.2 (the west field goes up to 50.5 yalms, the land behind its cliffs starts at 59: land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[3] 3989.8 (the south-west field goes up to 42 yalms, the land behind its cliffs starts at 59: land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[4] 1201.3 (the field at H-8 goes up to 181 yalms, the land behind its cliffs starts at 189: land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[5] 1607.5 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[6] 1181.5 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[7] 297 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[8] 545.3 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[9] 827 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[10] 623.5 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[11] 295.6 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[12] 199.1 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[13] 1236.2 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[14] 156.6 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[15] 160 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[16] 166.4 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[17] 97.1 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[18] 327.7 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[19] 153 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[20] 1199.4 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[21] 337 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[22] 54.1 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[23] 44.2 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[24] 67.3 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[25] 119.9 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); surface.ops[26] 32.3 (land behind the cliffs, on which the mountains stand: hilltops nobody can reach, outside the fields of the game map); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+    "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+    "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "reach-off",
+   "text": "This map's data was made with reach off: it calls all terrain walkable, also the high land behind the cliffs and the mountains (enkei meshes). I marked both as no floor in the surface trim (hilltops nobody can reach). Checked with a flood over the heights from each field, climbing at most about 54 degrees: it stays inside the fields the game map draws. Do not take the outline of walkable.floor-L0 as the outline of the floor: the fields end at the cliff foot. The brief's upper pieces up on the mountains are no floor either.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gone-tunnels",
+   "text": "Tunnels of the original that are not in this map's geometry: under the field at I-5, under K-7, along J-10, from Bearclaw Pinnacle south at H-8/H-9, and the way out at F-12. The ground over them is closed. I took their targets and cuts out of the tunnel trim; the drawing should lose their dashed ways and mouths.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnels-left",
+   "text": "Tunnels between fields that are still there, all in the tunnel trim: F/G-6 to H-6, J-5 to K-6 with a short closed side arm, L-8 to K-9 along the east side, and H-11 to I-11.",
+   "applies_to": {
+    "box": [
+     220,
+     155,
+     378,
+     352
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ridge-storeys",
+   "text": "Thousandfall Ridge has three storeys of tunnels one above the other: the trims tunnels (lowest), ridge-middle and ridge-upper. Ramps join them, so a way that stops in one picture goes on in the next. The short closed end near 196,259 shows in ridge-middle. Whether players get in depends on the doors _711 to _717, which the pictures cannot show; this data counts all of it as floor, the original's did not.",
+   "applies_to": {
+    "box": [
+     170,
+     256,
+     232,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-hole",
+   "text": "The dark oval at the end of the lowest ridge tunnel is a small cavern with a pool at -3.6 yalms, not a pit. A strip of the pool runs on behind its rock wall and shows in no picture.",
+   "applies_to": {
+    "box": [
+     192,
+     258,
+     201,
+     265
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-walls-low",
+   "text": "The tunnel trim is cut 1.3 yalms over the floor (3 in the original's) because the ceilings are low. Its wall lines are about 4 percent shorter for it, mostly in the tunnel from J-5 to K-6: close small gaps along the tunnel's sides.",
+   "applies_to": {
+    "box": [
+     322,
+     155,
+     356,
+     194
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Nothing the game map draws is removed from the surface trim. The mountains stay in it; only the conifers of the lowest field are taken away there, as in the original, since their crowns hide floor.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+    "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+    "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+   },
+   "outputs": {
+    "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c"
+   }
+  }
+ ]
+}

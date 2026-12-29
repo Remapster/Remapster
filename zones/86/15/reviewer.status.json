@@ -1,0 +1,208 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "085e0dacd6139fd2d7f9fc9a5dee84cdeedfd1ed",
+      "drawing.svg": "04170942df8fd7d77a5cdbded12e7adde6f8dc07",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9c0e8f5358af8a5042d0e9e3421573fc41a8cee7"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "J-7/b2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The three side caves are marked as pits but are ponds"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "J-7/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The water of the three side caves is not drawn"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "738318a9f2d3b9714eec6138593fb6f20c5875b9",
+      "drawing.svg": "bfd21ca9154a39483e1708975f3ad14b718c0246",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6313761a2a12d404df1edf5524ade5031efad5a8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The shores of the three ponds have hard corners"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+      "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+      "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+     },
+     "cartographer": {
+      "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+      "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+      "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+      "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+      "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+     },
+     "decorator": {
+      "drawing.svg": "bfd21ca9154a39483e1708975f3ad14b718c0246",
+      "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+      "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+      "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+      "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+      "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "759e682000731576726173557c14947646e882cf",
+      "drawing.svg": "1ad564da1f629b72a7b1a9b49d525d2c5cc76f39",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f0db592b113d851f7f48f857542c5f737a302b84"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+      "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+      "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+     },
+     "cartographer": {
+      "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+      "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+      "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+      "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+      "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+     },
+     "decorator": {
+      "drawing.svg": "1ad564da1f629b72a7b1a9b49d525d2c5cc76f39",
+      "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+      "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+      "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+      "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+      "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

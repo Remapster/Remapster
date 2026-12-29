@@ -1,0 +1,199 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.991; all floor 0.990); marked not floor, in none of these shares: 38.7 m.u.² of reached floor: cave.ops[5] 4.4 (platform of the wooden scaffold, no way up); cave.ops[6] 8.1 (tops of the timber props and folds of the tunnel ceiling, 4 to 6 yalms over the tunnel floor; nobody gets there (west tunnel)); cave.ops[7] 5.2 (tops of the timber props and folds of the tunnel ceiling, 4 to 6 yalms over the tunnel floor; nobody gets there (east tunnel)); cave.ops[8] 3.3 (tops of the plank fence and folds of the ceiling along the wall of the east chamber, 4 to 5 yalms up; nobody gets there); cave.ops[9] 17.7 (tops of the timber props and folds of the tunnel ceiling, 4 to 6 yalms over the tunnel floor; nobody gets there (south tunnel)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "230b8758d711cfad2d7d7ead3bba1fb524325684",
+    "walkable.geojson": "9d4e1717c8139d17cdc6e8a53032716c4ae2e591"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool",
+   "text": "The dark basin at the north end is the pool the game map draws in green. The 3D view shows no water surface, only the bed about 8 yalms down, so `extract water` finds none. The brief lists water here but says the game map shows plain ground; the game map does show green here. Draw it as water, not as floor or a pit. Its south shore is the wall line at the floor's edge.",
+   "applies_to": {
+    "box": [
+     249.5,
+     231,
+     264,
+     238.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-cleft",
+   "text": "The black shape north of the pool is a flooded cleft in the rock, seen through a gap in the wall. It has no walkable floor. The traced lines in it are no walls of the map: the game map draws only a short tongue of green at its mouth, not the rock shape.",
+   "applies_to": {
+    "box": [
+     249,
+     212,
+     264,
+     231.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-ledges",
+   "text": "Two small patches of floor in the north-east corner by the pool, 3 to 6 yalms up, are rock shelves cut off from the cavern floor. They show in the trim, but the game map draws nothing of its own for them.",
+   "applies_to": {
+    "box": [
+     258,
+     231.5,
+     266,
+     234.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-passage",
+   "text": "A rock door (kn_dr_rock_h) stands across the west tunnel where it goes on to 93/10. The trim removes it, so the way is open there. The game map draws the tunnel's end closed; the zone's geometry shows the tunnel going on.",
+   "applies_to": {
+    "box": [
+     230,
+     254.5,
+     234,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-passage",
+   "text": "The south tunnel goes on to 93/14. A rock door stands there too, but it is not in this map's data, so the trim shows a plain cut edge. The brief gives this passage at px (1056, 1152), the west tunnel's at px (928, 1024): both are the middle of the cut.",
+   "applies_to": {
+    "box": [
+     262,
+     284,
+     266,
+     288.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rubble-heap",
+   "text": "The dark patch in the south of the cavern is a heap of rubble up to 3.7 yalms high, about 7 by 7 map units. It is solid, so the floor data has a hole in it. The trim keeps it whole; the game map does not draw it. The open line traced on it is only part of its foot.",
+   "applies_to": {
+    "box": [
+     253.8,
+     254.3,
+     260.7,
+     261.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-props",
+   "text": "Removed: the rock ceiling, the timber props and lamps in the three tunnels, and a wooden scaffold at (260.6, 244.4). The game map draws none of them, and floor runs on under each. The trim removes no shape the game map draws.",
+   "applies_to": {
+    "box": [
+     230,
+     240,
+     286,
+     288
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gap",
+   "text": "The traced wall has a gap on the south side of the south tunnel. The rock wall is unbroken there: close the line.",
+   "applies_to": {
+    "box": [
+     251.5,
+     281,
+     259,
+     282.5
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "natural-rock",
+   "text": "All walls here are cave rock, though the tracer marks some of its lines as built.",
+   "applies_to": {
+    "box": [
+     230,
+     231,
+     286,
+     288
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "230b8758d711cfad2d7d7ead3bba1fb524325684",
+    "walkable.geojson": "9d4e1717c8139d17cdc6e8a53032716c4ae2e591"
+   },
+   "outputs": {
+    "trim.json": "8b3162614422541793cb7eddbe0c8d019dd0a8e5"
+   }
+  }
+ ]
+}

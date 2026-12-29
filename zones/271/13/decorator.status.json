@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2a6150aad7bd9577762d93f11bc1a67a10976426",
+    "edges.geojson": "939e95eba5f2b9b849e5b03a94de02d49b74acaa",
+    "features.geojson": "81394ebf6345de64ef87407c4d3b909f68601f04",
+    "frame.json": "8008c2324df421a58ba80f3fe0d8889976188c9e",
+    "trim.json": "df75cfbd47a14da99710f5069326800bd8d99912",
+    "walkable.geojson": "c46880c031d7d3bc531b9689762e76426ee5cf81"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-to-decorate",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave, with no water, landmark or name, and the map has no exits to label. The three ramps have no steps in the texture, so they stay plain floor.",
+   "applies_to": {
+    "box": [
+     800,
+     734,
+     1176,
+     1264
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "power-stone-left-out",
+   "text": "The green stone near (1140, 876) and the mushrooms near (1155, 857) in the north-east end chamber are not drawn. The game map does not draw them, and the stone is only about 3 px wide at this scale. If the stone should show as a landmark, that is a choice for the reviewer or an editor.",
+   "applies_to": {
+    "box": [
+     1128,
+     844,
+     1168,
+     888
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2a6150aad7bd9577762d93f11bc1a67a10976426",
+    "edges.geojson": "939e95eba5f2b9b849e5b03a94de02d49b74acaa",
+    "features.geojson": "81394ebf6345de64ef87407c4d3b909f68601f04",
+    "frame.json": "8008c2324df421a58ba80f3fe0d8889976188c9e",
+    "trim.json": "df75cfbd47a14da99710f5069326800bd8d99912",
+    "walkable.geojson": "c46880c031d7d3bc531b9689762e76426ee5cf81"
+   },
+   "outputs": {
+    "decor.svg": "b1376054611e8468172a189553b9d64c2b3ac3d6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

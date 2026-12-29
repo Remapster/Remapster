@@ -1,0 +1,146 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.999; all floor 0.991); marked not floor, in none of these shares: 667.7 m.u.² of reached floor: halls.ops[1] 352.2 (middle hall: outer rim of the roof at -74, 26 yalms over the floor, and tops of wall and door ornaments; no way up); halls.ops[2] 119.6 (diamond hall: tops of door frames, the lamp under the ceiling and the flat strip behind the end wall; floor is at -110); halls.ops[3] 119.1 (diamond hall: tops of door frames, the lamp under the ceiling and the flat strip behind the end wall; floor is at -110); halls.ops[4] 84.8 (flat strip behind the south wall of the west diamond hall, 20 yalms up, nothing drawn on it); halls.ops[5] 84.5 (flat strip behind the east wall of the north diamond hall, 20 yalms up, nothing drawn on it); halls.ops[6] 0.2 (crumb over the door to map 13, 14 yalms over the floor); halls.ops[7] 0.2 (crumb over the door to map 12, 14 yalms over the floor); halls.ops[8] 11.4 (end of a low stone bench of the middle hall that runs on behind the wall, where nobody gets); halls.ops[9] 11.9 (end of a low stone bench of the middle hall that runs on behind the wall, where nobody gets); halls.ops[10] 6.9 (end of a low stone bench of the middle hall that runs on behind the wall, where nobody gets); halls.ops[11] 8.7 (end of a low stone bench of the middle hall that runs on behind the wall, where nobody gets); halls.ops[12] 8.7 (end of a low stone bench of the middle hall that runs on behind the wall, where nobody gets); halls.ops[13] 6.6 (end of a low stone bench of the middle hall that runs on behind the wall, where nobody gets); halls.ops[14] 12.2 (end of a low stone bench of the middle hall that runs on behind the wall, where nobody gets); halls.ops[15] 11.2 (end of a low stone bench of the middle hall that runs on behind the wall, where nobody gets); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "57304ab93431a5f939163b208c708d6cca85e03b",
+    "frame.json": "191bbe3967b6f6f9f07bbad7b31d107f9308aada",
+    "walkable.geojson": "b71ee219b13c8ea405ca4c17f1f1895d85084576"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "middle-hall-wall",
+   "text": "The game map draws the middle hall as one rectangle. In the data a full-height wall crosses it from side wall to side wall at y 294.5 to 295.5, x 269.4 to 288.6, with one door in it, _7m1, at x 277.6 to 280.4. The cut takes the wall's upper part away, and the traced lines show only its middle (x 272.5 to 278 and 280 to 286): run them on to both side walls and leave the door open.",
+   "applies_to": {
+    "box": [
+     269,
+     293.5,
+     289,
+     296.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "benches-behind-walls",
+   "text": "Eight grey spurs stick out of the middle hall. They are ends of low stone benches (1 yalm high) that run on behind the walls, where nobody gets. They are marked as not floor but still show in the picture: draw no floor and no walls there, and cut the short traced lines at y 293 and 297 outside x 269.4 to 288.6.",
+   "applies_to": {
+    "box": [
+     257,
+     265,
+     301,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-ends",
+   "text": "The traced lines close three corridor ends that are passages in brief.md: north end at (223, 249.5) and west end at (242, 231), both to 275/0, and east end at (312, 279) to 275/16. The south door of the middle hall at (287, 317) to 275/15 is closed by a traced line too. Open them.",
+   "applies_to": {
+    "box": [
+     241,
+     230,
+     313,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ends-to-map-0",
+   "text": "At the two ends to 275/0 a closed door panel (me3_dr_evdr, perhaps a lift door) stands across the corridor and nothing is drawn right behind it. brief.md measures floor of 275/0 there, so I take both as passages; check against map 275/0.",
+   "applies_to": {
+    "box": [
+     219,
+     226,
+     246,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-cross",
+   "text": "The dark red cross in the middle of each diamond hall is a sunken pattern, 2 to 8 yalms deep, under floor that people walk over at -110. It is plain floor, no pit: no wall lines round it. The other one is at (287, 231).",
+   "applies_to": {
+    "box": [
+     218,
+     290,
+     228,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hanging-things",
+   "text": "Removed by the cut and not on the game map: ceilings, door heads and the lamps under the ceilings of the diamond halls. Marked as not floor: the roof rim of the middle hall (-74) and the flat strips behind the end walls of the diamond halls (-90), all 20 yalms or more above the floor with no way up. Pieces P1, P2, P15, P16 in brief.md are these: they are no bridges. No shape the game map draws is removed.",
+   "applies_to": {
+    "box": [
+     202,
+     210,
+     312,
+     318
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "57304ab93431a5f939163b208c708d6cca85e03b",
+    "frame.json": "191bbe3967b6f6f9f07bbad7b31d107f9308aada",
+    "walkable.geojson": "b71ee219b13c8ea405ca4c17f1f1895d85084576"
+   },
+   "outputs": {
+    "trim.json": "2d60e9255f966f29f6fb2668ff558cdc55cbb3b7"
+   }
+  }
+ ]
+}

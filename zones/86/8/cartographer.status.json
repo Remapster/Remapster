@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3e9eacb4e0e1ab7ddd159a072230b27df91df705",
+    "features.geojson": "ba6b31426547fb32fffa5a536dc2ff9b14138e62",
+    "frame.json": "1d0fff625a8e390437ef79864f35238975941e62",
+    "trim.json": "14b4e99ffddbe9f335da0152feff5e6d4fd41fa2",
+    "walkable.geojson": "fa0c8c1ca8f882e10b52d2921eff909c0ba46473"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "burrow-mouths",
+   "text": "The wall runs straight past the two pairs of small burrow holes, as on the game map. They are blind holes in the rock above the ground, no ways; the walkable data has thin spikes of floor in them. The other pair is at [932, 1106, 946, 1132].",
+   "applies_to": {
+    "box": [
+     1038,
+     980,
+     1054,
+     1004
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The four passages, at (992, 960), (1120, 1024), (1152, 1056) and (992, 1152), are open, and a short way fades out past each. The game map draws them as closed, rounded ends. The cave goes on behind each of them: north and north-east to 86/6, east to 86/9, south to 86/13.",
+   "applies_to": {
+    "box": [
+     975,
+     920,
+     1190,
+     1190
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-rims",
+   "text": "The sandy bed of the cave lies about 2 yalms under the banks along its walls. The banks slope; only short pieces, up to about 2.5 yalms long, step by 1.1 to 1.6 yalms, and people walk round them. They have no line, as on the game map. The boulders at (980, 1002), (992, 1056) and (982, 1112), and the rock at (1011, 1069), have none either.",
+   "applies_to": {
+    "box": [
+     972,
+     976,
+     1132,
+     1116
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3e9eacb4e0e1ab7ddd159a072230b27df91df705",
+    "features.geojson": "ba6b31426547fb32fffa5a536dc2ff9b14138e62",
+    "frame.json": "1d0fff625a8e390437ef79864f35238975941e62",
+    "trim.json": "14b4e99ffddbe9f335da0152feff5e6d4fd41fa2",
+    "walkable.geojson": "fa0c8c1ca8f882e10b52d2921eff909c0ba46473"
+   },
+   "outputs": {
+    "drawing.svg": "de8e5ca47ce99bb557239a3d5f3e3e288a70740a"
+   }
+  }
+ ]
+}

@@ -1,0 +1,295 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9f6380403bc85d8582a7cf2b2c0cc9ff3f2a6e4e",
+    "features.geojson": "790f92b7d929df8004c22ceb4d1f19345e258f31",
+    "frame.json": "8577c6a8b81aa7ca79c7ebe7e75bd22debc26e39",
+    "trim.json": "1ee48f1ddc05144f783d123b354bf55cfdda98ad",
+    "walkable.geojson": "fc8cd88ae09c827e1ee2995af1e70694f1b0beb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9f6380403bc85d8582a7cf2b2c0cc9ff3f2a6e4e",
+    "features.geojson": "790f92b7d929df8004c22ceb4d1f19345e258f31",
+    "frame.json": "8577c6a8b81aa7ca79c7ebe7e75bd22debc26e39",
+    "trim.json": "1ee48f1ddc05144f783d123b354bf55cfdda98ad",
+    "walkable.geojson": "fc8cd88ae09c827e1ee2995af1e70694f1b0beb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-northwest",
+   "text": "A flight of stairs across the corridor, about 4 yalms high; I left plain floor. High end: west.",
+   "applies_to": {
+    "box": [
+     885,
+     858,
+     906,
+     870
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-northeast",
+   "text": "A flight of stairs across the corridor, about 4 yalms high; I left plain floor. High end: east.",
+   "applies_to": {
+    "box": [
+     1142,
+     858,
+     1163,
+     870
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-middle",
+   "text": "A flight of stairs across the corridor, about 4 yalms high; I left plain floor. High end: south.",
+   "applies_to": {
+    "box": [
+     1018,
+     982,
+     1030,
+     1002
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-southwest",
+   "text": "A flight of stairs across the corridor, about 4 yalms high; I left plain floor. High end: north.",
+   "applies_to": {
+    "box": [
+     954,
+     1173,
+     966,
+     1193
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-southeast",
+   "text": "A flight of stairs across the corridor, about 4 yalms high; I left plain floor. High end: north.",
+   "applies_to": {
+    "box": [
+     1082,
+     1173,
+     1094,
+     1193
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporters",
+   "text": "Three teleporters on low platforms, 0.5 to 1 yalm high: centres (832, 1184), (1216, 1184) and (1024, 1056). They are floor people step onto, not water, so no ledge is drawn. Without a landmark there these halls look like dead ends.",
+   "applies_to": {
+    "box": [
+     803,
+     1027,
+     1245,
+     1213
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-exits",
+   "text": "The brief lists no exit and no passage; people come and go by teleporter. The floor is one connected piece, which svgq.py reach reports as an island.",
+   "applies_to": {
+    "box": [
+     800,
+     832,
+     1248,
+     1280
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Halls and corridors join by openings 8 px wide, much narrower than the corridors, as in the data (R-06). The game map draws them as wide as the corridor.",
+   "applies_to": {
+    "box": [
+     800,
+     832,
+     1248,
+     1280
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-line-joints",
+   "text": "F002: every doorway is one wall with an 8 px gap. The data has two walls there, 4 to 6 px apart with a short neck between. The corridors run on up to 6 px to the chamber's wall. Between the chambers side by side the shared wall is at x 864 and x 1184, 3 px from each chamber's own edge; between corridor pieces the cross walls are at x 864 and 1184, y 960 and 1088.",
+   "applies_to": {
+    "box": [
+     800,
+     832,
+     1248,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "Eight free-standing round pillars, about 4 yalms across, are left out: at (960, 864), (1088, 864), (960, 1248), (1088, 1248), (879, 1024), (913, 1024), (1135, 1024) and (1169, 1024). The game map does not draw them and people walk round them easily.",
+   "applies_to": {
+    "box": [
+     876,
+     861,
+     1172,
+     1251
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shut-doors",
+   "text": "The niches at (803, 1184), (1245, 1184) and (1024, 1085) are shut doors with no floor behind: the wall is closed there on purpose, as on the game map.",
+   "applies_to": {
+    "box": [
+     798,
+     1080,
+     1250,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-doors",
+   "text": "The gaps for the doors _23t and _23u are in the middle chamber's walls at x 995 and x 1053, 3 px from the doors themselves, because of F002. svgq.py doors therefore reports 'no line' at both; they are open.",
+   "applies_to": {
+    "box": [
+     988,
+     920,
+     1060,
+     936
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9f6380403bc85d8582a7cf2b2c0cc9ff3f2a6e4e",
+    "features.geojson": "790f92b7d929df8004c22ceb4d1f19345e258f31",
+    "frame.json": "8577c6a8b81aa7ca79c7ebe7e75bd22debc26e39",
+    "trim.json": "1ee48f1ddc05144f783d123b354bf55cfdda98ad",
+    "walkable.geojson": "fc8cd88ae09c827e1ee2995af1e70694f1b0beb8"
+   },
+   "outputs": {
+    "drawing.svg": "0051365cae6fa830c75ad87b96ef451434f008a6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9f6380403bc85d8582a7cf2b2c0cc9ff3f2a6e4e",
+    "features.geojson": "790f92b7d929df8004c22ceb4d1f19345e258f31",
+    "frame.json": "8577c6a8b81aa7ca79c7ebe7e75bd22debc26e39",
+    "trim.json": "1ee48f1ddc05144f783d123b354bf55cfdda98ad",
+    "walkable.geojson": "fc8cd88ae09c827e1ee2995af1e70694f1b0beb8"
+   },
+   "outputs": {
+    "drawing.svg": "05736881ca457eacfe2141523ba4d15c98be82ac"
+   }
+  }
+ ]
+}

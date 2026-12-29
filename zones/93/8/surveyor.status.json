@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (mine 0.984; all floor 0.984); marked not floor, in none of these shares: 37.4 m.u.² of reached floor: mine.ops[1] 7.1 (tops of the pit props in the tunnel south of the big hall, over its floor at 0); mine.ops[2] 2.6 (tops of the pit props in the tunnel to the pond, over its floor at 0); mine.ops[3] 5.1 (tops of the pit props in the tunnel to 93/12, over its floor at 0); mine.ops[4] 2.6 (tops of the pit props in the south-west tunnel, over its floor at 0); mine.ops[5] 2.5 (tops of the pit props in the tunnel west of the big hall, over its floor at 0); mine.ops[6] 17.5 (roofs and platforms of two small watchtowers and two sheds, with no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1dac6459b390c563c67186cb4421325213fb7be7",
+    "frame.json": "01125e2848417a14b6c760491cad7bdd7cc9e2dc",
+    "walkable.geojson": "e9ed8da8de1c9e06f4a6b34a4a097a68c7b8fd5f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pond",
+   "text": "The east end of the east cave is a pond. The brief says the game map shows no water there, but it does: a small green patch with its own outline at about 292-299, 276-283. The 3D has a water surface there too (mesh mizu001).",
+   "applies_to": {
+    "box": [
+     291,
+     276,
+     299,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond-channel",
+   "text": "The dark straight strip east of the pond is a flooded channel under the rock, about 3 yalm under the water surface. Nobody reaches it and the game map does not draw it. The wall lines trace it as a box; I suggest to end the map at the pond's east shore.",
+   "applies_to": {
+    "box": [
+     297,
+     277,
+     305,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-pillar",
+   "text": "The white hole in the floor of the big hall is a rock pillar from floor to ceiling, with a wider foot. It has no wall line, and the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     258,
+     243,
+     262,
+     247
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-upper-level",
+   "text": "The mine has one storey. All of floor-L1 is roofs of wooden sheds and tops of pit props: P5 in the brief is a shed in the big hall, P18 a shed at the wall of the hall west of it. Neither is a bridge or a ledge; draw no upper floor.",
+   "applies_to": {
+    "box": [
+     228,
+     227,
+     273,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-props",
+   "text": "Removed: two small wooden watchtowers (230.7, 249.5 and 255.8, 260.8) and two sheds (260.6, 253.5 and 234.3, 240). They stand on hall floor that people walk on, and the game map draws none of them. The trim removes no shape the game map draws.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulder-93-9",
+   "text": "A boulder (mesh 0:401) stands in the passage to 93/9 and nearly fills it. I removed it, as the brief lists the passage as a door and the floor runs on under it. Whether it opens in play is not in the data I have.",
+   "applies_to": {
+    "box": [
+     270,
+     229,
+     274,
+     235
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-ends",
+   "text": "Three ways end straight where the data is cut, at the passages to 93/1 (216, 272), 93/12 (264, 304) and 93/9 (272, 232). The game map draws them with closed, rounded ends. The two short ends in the south-west (241, 296 and 248, 303) are real dead ends.",
+   "applies_to": {
+    "box": [
+     212,
+     228,
+     275,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1dac6459b390c563c67186cb4421325213fb7be7",
+    "frame.json": "01125e2848417a14b6c760491cad7bdd7cc9e2dc",
+    "walkable.geojson": "e9ed8da8de1c9e06f4a6b34a4a097a68c7b8fd5f"
+   },
+   "outputs": {
+    "trim.json": "59b2bd1a3c1f26e190733693a5ec8c0e260564d8"
+   }
+  }
+ ]
+}

@@ -1,0 +1,163 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "upper",
+   "why": "the terraces, platforms, bridges and tunnels at about 76 yalms, and the centre at 80",
+   "target": [
+    {
+     "source": "main",
+     "level": 1
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "h": [
+      72,
+      81.3
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "towers, and the rock over the tunnels at 76 and round the terraces"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5641",
+      "0:5623",
+      "0:5643",
+      "0:5619"
+     ],
+     "why": "the four gate vaults: the game map draws them, and no floor people walk on is under them"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5314",
+      "0:5315",
+      "0:5316",
+      "0:5795",
+      "0:5796",
+      "0:5797",
+      "0:5798"
+     ],
+     "why": "the seven turrets set in the rock round the courts: the game map draws them, and they hide no way"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239.8,
+      152.9,
+      253,
+      160.9
+     ],
+     "h": [
+      67.5,
+      86
+     ],
+     "why": "the vault over a shut gate (tr_dalgate01, no door in the data): its roof stands 4 yalms over the terrace, and the ground inside it is sealed"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239.8,
+      351.1,
+      253,
+      359.1
+     ],
+     "h": [
+      67.5,
+      86
+     ],
+     "why": "the vault over a shut gate (tr_dalgate01, no door in the data): its roof stands 4 yalms over the terrace, and the ground inside it is sealed"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      319.2,
+      163,
+      327.2,
+      176.2
+     ],
+     "h": [
+      67.5,
+      86
+     ],
+     "why": "the vault over a shut gate (tr_dalgate01, no door in the data): its roof stands 4 yalms over the terrace, and the ground inside it is sealed"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      319.2,
+      335.8,
+      327.2,
+      349
+     ],
+     "h": [
+      67.5,
+      86
+     ],
+     "why": "the vault over a shut gate (tr_dalgate01, no door in the data): its roof stands 4 yalms over the terrace, and the ground inside it is sealed"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      120,
+      120,
+      360,
+      392
+     ],
+     "h": [
+      81.3,
+      110
+     ],
+     "why": "window sills, tower ledges and roof ornaments; the highest ground people walk on is the centre at 80 to 81"
+    }
+   ]
+  },
+  {
+   "name": "ground",
+   "why": "the courts, the tower rooms and the tunnels at about 68 yalms, under the platforms, ramps and bridges",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "platforms, bridges, ramps, towers and rock over the courts, rooms and tunnels"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5641",
+      "0:5623",
+      "0:5643",
+      "0:5619"
+     ],
+     "why": "the four gate vaults: the game map draws them, and no floor people walk on is under them"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:5314",
+      "0:5315",
+      "0:5316",
+      "0:5795",
+      "0:5796",
+      "0:5797",
+      "0:5798"
+     ],
+     "why": "the seven turrets set in the rock round the courts: the game map draws them, and they hide no way"
+    }
+   ]
+  }
+ ]
+}

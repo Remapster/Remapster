@@ -1,0 +1,202 @@
+{
+  "format": "remapster-ornaments/1",
+  "zone": 96,
+  "map": 2,
+  "map_id": 2,
+  "projection": {
+    "scale": 4,
+    "off_x": -352,
+    "off_y": -256
+  },
+  "theme": "shadowreign",
+  "generator": {
+    "tool": "tools/mapgen (build step 4)",
+    "version": "4",
+    "rules": "docs/ornaments/ornament-rules.yaml",
+    "client": "2026-11-27",
+    "date": "2026-12-28",
+    "orphans": []
+  },
+  "generated": [
+    {
+      "id": "agent:fivespires",
+      "type": "region",
+      "anchor": {
+        "map": [
+          256,
+          104
+        ]
+      },
+      "label": {
+        "text": "Fivespires",
+        "offset": [
+          0,
+          0
+        ],
+        "align": "center"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "fivespires",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:tower.rabbitear",
+      "type": "building",
+      "anchor": {
+        "map": [
+          224,
+          132.5
+        ]
+      },
+      "label": {
+        "text": "Rabbitear",
+        "offset": [
+          -12,
+          -8
+        ],
+        "align": "right"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "tower.rabbitear",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:tower.spiderleg",
+      "type": "building",
+      "anchor": {
+        "map": [
+          347.5,
+          192
+        ]
+      },
+      "label": {
+        "text": "Spiderleg",
+        "offset": [
+          12,
+          0
+        ],
+        "align": "left"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "tower.spiderleg",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:tower.tigermaw",
+      "type": "building",
+      "anchor": {
+        "map": [
+          347.5,
+          320
+        ]
+      },
+      "label": {
+        "text": "Tigermaw",
+        "offset": [
+          12,
+          -1
+        ],
+        "align": "left"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "tower.tigermaw",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:tower.wolfsnout",
+      "type": "building",
+      "anchor": {
+        "map": [
+          224,
+          379.5
+        ]
+      },
+      "label": {
+        "text": "Wolfsnout",
+        "offset": [
+          -11,
+          7.5
+        ],
+        "align": "right"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "tower.wolfsnout",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:tower.falconeye",
+      "type": "building",
+      "anchor": {
+        "map": [
+          132.5,
+          256
+        ]
+      },
+      "label": {
+        "text": "Falconeye",
+        "offset": [
+          -12,
+          0
+        ],
+        "align": "right"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "tower.falconeye",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:spiritwell",
+      "type": "building",
+      "anchor": {
+        "map": [
+          256,
+          256
+        ]
+      },
+      "label": {
+        "text": "The Spiritwell",
+        "offset": [
+          -82.5,
+          -65.5
+        ],
+        "align": "right"
+      },
+      "leader": {
+        "points": [
+          [
+            -65.5,
+            -65.5
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "spiritwell",
+        "confidence": "medium"
+      }
+    }
+  ],
+  "manual": [],
+  "overrides": {}
+}

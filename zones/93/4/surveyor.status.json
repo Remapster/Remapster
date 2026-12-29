@@ -1,0 +1,97 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (mine 0.994; all floor 0.994); marked not floor, in none of these shares: 99.9 m.u.² of reached floor: mine.ops[0] 99.9 (tops of the rock vault, the timber frames, the scaffolds and the hut, and the last steep strip where the rock walls rise: nobody walks there. The tunnels and chambers lie at 20 to 26 yalms); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6f6186356b550f15e683bcb07b338c885959f862",
+    "frame.json": "3857b1fb17fa87990f708099603dd0812092b621",
+    "walkable.geojson": "ae3ec58ba2e7b2f6714a24c748c22c7865e27dc5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "deck-west-edge",
+   "text": "The long floor in the west is a plank deck (laid floor, about 20 yalms high) in the side of a large cavern of the zone. Its west edge, at about x 230, is a railing over a deep drop, not a wall of rock and not a passage. The game map draws two lines going on west from its north and south ends (y about 249 and 279) with pale ground between: that is the cavern, whose floor is not in this map's data. The dark block at x 224 to 230 in the untrimmed picture is only the cavern's ceiling.",
+   "applies_to": {
+    "box": [
+     222,
+     247,
+     240,
+     281
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-doors-removed",
+   "text": "The rock doors at (256, 248), (240, 296), (304, 312) and (256, 344) are taken out: floor runs on under each. Three stand at the edge of the data, at passages; the one at (240, 296) stands inside a tunnel, and the way goes on past it. The game map draws no line at any of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "objects-removed",
+   "text": "Taken away with the ceiling, and not drawn by the game map: the timber frames in the tunnels, three scaffolds at (230.5, 329), (262.7, 329.6) and (288, 315.8), a plank hut at (266, 320) and two plank shelters at (287.6, 323.8). Open floor lies under all of them, except that the hut is closed by its plank walls. No shape the game map draws is removed.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "level-1-is-no-floor",
+   "text": "The map has one storey. All 27 pieces of level 1 in the brief, P38 and P67 too, are tops of the rock vault, timber frames or the hut, at 27 yalms and more. Nothing is to be drawn on floor-L1.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-line-gaps",
+   "text": "The traced wall lines have short gaps along rock that is there: on the west side of the round east chamber near (280, 319), at the west chamber near (229, 323), and small breaks along the tunnels. Close them. The ends of the tunnels at the passages are open.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6f6186356b550f15e683bcb07b338c885959f862",
+    "frame.json": "3857b1fb17fa87990f708099603dd0812092b621",
+    "walkable.geojson": "ae3ec58ba2e7b2f6714a24c748c22c7865e27dc5"
+   },
+   "outputs": {
+    "trim.json": "86633b7f4834a1d219f0c512466b8f690c7ac3f1"
+   }
+  }
+ ]
+}

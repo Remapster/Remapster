@@ -1,0 +1,159 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (grounds 0.989; all floor 0.989); marked not floor, in none of these shares: 340.5 m.u.² of reached floor: grounds.ops[1] 164.6 (two west halls: brush shelves (13) and hilltops (17 to 27), sheer banks 7 yalms and more over the ledge walk (6), nobody can reach them); grounds.ops[2] 75.4 (north-east hall: the same shelves (7) and hilltops over the ledge walk (0)); grounds.ops[3] 69.2 (south-east hall, north part: the same shelves (1) and hilltops over the ledge walk (-6)); grounds.ops[4] 25 (south-east hall, south part: the same shelves (1)); grounds.ops[5] 0.8 (top of the door frame of _1uj: a black bar over the tunnel floor); grounds.ops[6] 0.8 (top of the door frame of _1uk: a black bar over the tunnel floor); grounds.ops[7] 0.8 (top of the door frame of _1ui, the passage to map 66/6); grounds.ops[8] 4.5 (tops of the prison jar in the east cave (door _juq) and of the storage jar in the west cave: furniture); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "53ac06e9ee37ea22e9ce06151ff8985da3f8b469",
+    "frame.json": "373fe899cfe90a9def37b05b484ae639d6f209cb",
+    "walkable.geojson": "f7f266da13ed0919b09095b56f746c7ab0d165e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "removed-shelves",
+   "text": "The trim removes the hilltops and the brush shelves round the four halls. The data counts them as floor, but they lie 7 yalms and more over the ledge walk behind sheer banks, and I saw no way up. The cover therefore lists one patch no picture shows, at 864,963 px: it is such a hilltop. Draw no floor there. The game map draws the land between the halls as solid.",
+   "applies_to": {
+    "box": [
+     195,
+     195,
+     300,
+     289
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-lines-of-game-map",
+   "text": "No shape the game map draws is removed. Its hall outlines run a little wider than the floor, since it takes in part of the shelves. The two straight tunnels between the halls, see straight-tunnels, are in the data and not on the game map.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "straight-tunnels",
+   "text": "Two short tunnels join halls at the height of their low floor: the two north halls at (240, 216), and the north-east with the south-east hall at (264, 240). The game map leaves both out, but they are walkable floor in the data. The ledge walk of a hall passes over the tunnel mouths, so a mouth lies under it for about 1 map unit.",
+   "applies_to": {
+    "box": [
+     233,
+     213,
+     267,
+     247
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-levels",
+   "text": "Each hall has a low floor and a ledge walk along its walls about 8 yalms higher, with a step halfway in the corners. Low floor and ledge walk by height: west halls -3 and 5 to 6, north-east hall -9 and 0, south-east hall -15 and -6. The banks between are drops, and need their line all round; the wall lines have it at the corners and only in parts between them. On the west halls the bank flattens to a slope at about (218, 216), (220, 248) and (217, 262): judge there by the height map whether a line belongs.",
+   "applies_to": {
+    "box": [
+     195,
+     195,
+     300,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "log-bridges",
+   "text": "The brown planks near each hall corner are short log bridges of the ledge walk, about 5 by 2.5 yalms, over a side gap 3 to 4 yalms deep. They hide the bit of floor under them (most of the red in the cover). They are kept, as people walk on them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-drops",
+   "text": "In the cave at (312, 295) a bank of about 4 yalms runs diagonally across: the way from the north and the dead end to the west lie at -18, the ways east and south at -14. It looks too high to climb, so the way probably goes only from the south and east down to the north. In the cave at (246, 183) the floor rises about 3 yalms from west to east by a bank; I could not tell whether people climb it.",
+   "applies_to": {
+    "box": [
+     240,
+     178,
+     318,
+     300
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-ends",
+   "text": "Doors _1uv (192, 264), _1uw (200, 224) and _1ui (256, 328) lead to other maps of the zone: leave the wall open there, also where a wall line closes the end of the way at (192, 264). Doors _1uj (280, 288) and _1uk (312, 304) stand in the tunnels; the tops of their frames are removed, and the floor runs through.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "jars",
+   "text": "Two jars are removed to show the floor: a man-high prison jar with a barred door in the east cave at (327.5, 299), whose door is _juq, so _juq is no opening in a wall and no room; and a storage jar in the west cave at (199, 231.5). The game map draws neither.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "scraps",
+   "text": "Thin dark slivers at about (239, 244), (238, 256), (239, 267) and (261, 270) are left over from the hills. They are no floor.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "53ac06e9ee37ea22e9ce06151ff8985da3f8b469",
+    "frame.json": "373fe899cfe90a9def37b05b484ae639d6f209cb",
+    "walkable.geojson": "f7f266da13ed0919b09095b56f746c7ab0d165e1"
+   },
+   "outputs": {
+    "trim.json": "6963bae844efa6a5f474ad46a903b3de0008bd4a"
+   }
+  }
+ ]
+}

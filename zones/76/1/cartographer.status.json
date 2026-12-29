@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ae0082611a618682f4ef06d3a5f68bbb71b3963c",
+    "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+    "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+    "trim.json": "dfd6979825754c8be660f7afe65f0c7a564cf5ea",
+    "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ae0082611a618682f4ef06d3a5f68bbb71b3963c",
+    "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+    "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+    "trim.json": "dfd6979825754c8be660f7afe65f0c7a564cf5ea",
+    "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "doorway-walls",
+   "text": "Every doorway is a short neck: the walls on both sides of it stand 6 px apart, with the two sides of the opening drawn between them. In the data they are 4 to 6 px apart; one gap of 6 px everywhere keeps the two lines from running together. Corridors therefore end up to 1 px short of the data.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Doorways have their true width, about 8 px, where the game map draws most of them as wide as the corridor (R-06 on the dungeon page).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "screens",
+   "text": "The crosses in the chambers centred on (832, 1216), (1024, 1280) and (1216, 1216) are screens nearly 8 yalms high that people walk round. The game map does not show them; they are drawn on purpose, as walls.",
+   "applies_to": {
+    "box": [
+     816,
+     1200,
+     1232,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "niches-sealed-doors",
+   "text": "The wall runs straight past the niches at the middle of the chamber sides and the five sealed doors at (864, 896), (1184, 896), (896, 1184), (1152, 1184) and (1024, 928). They lead nowhere.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "columns-pool",
+   "text": "Not drawn, as the game map leaves them out: single columns at (768, 1024), (896, 1024), (1152, 1024), (1280, 1024), (1024, 1088), (928, 1262), (928, 1298), (1120, 1262) and (1120, 1298); four plinths with three columns each, 0.5 yalm high, round the middle of the central hall; and the round basin about 1 yalm high at (1024, 960), with four posts. The basin is the one that may serve as a landmark. The floor runs on under all of them.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs",
+   "text": "Twelve straight corridors have a flight of stairs in the middle, 4 yalms high, left as plain floor. Middles, about: (1024, 768); (768, 960) and (1280, 960); (896, 960) and (1152, 960); (832, 1088) and (1216, 1088); (896, 1088) and (1152, 1088); (832, 1152) and (1216, 1152); (1024, 1216).",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The map has no exit, so the whole floor counts as one island. All of it hangs together through the doorways.",
+   "applies_to": {
+    "box": [
+     730,
+     730,
+     1320,
+     1350
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ae0082611a618682f4ef06d3a5f68bbb71b3963c",
+    "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+    "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+    "trim.json": "dfd6979825754c8be660f7afe65f0c7a564cf5ea",
+    "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+   },
+   "outputs": {
+    "drawing.svg": "1c1dfd71ba60db8377d2b6d4e111dd68a5acc45b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ae0082611a618682f4ef06d3a5f68bbb71b3963c",
+    "features.geojson": "1c004b852824bfde57e9bc68b332039459d90415",
+    "frame.json": "24085fecd9d4eb6a73fcac2072ca3f45bd67d469",
+    "trim.json": "dfd6979825754c8be660f7afe65f0c7a564cf5ea",
+    "walkable.geojson": "d37f952b920c111752ddc7f37a72e6342d8f35c2"
+   },
+   "outputs": {
+    "drawing.svg": "e1109e36e7c385950751d8e8b0cca830f55ffc65"
+   }
+  }
+ ]
+}

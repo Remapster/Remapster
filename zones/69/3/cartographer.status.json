@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5d798d4415d995ddb914c658ac69c49ebdf1d678",
+    "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+    "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+    "trim.json": "ff2db65c4164c532b8f9e03b2fe57c6398c6eae4",
+    "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-ledges",
+   "text": "Three ledges run from wall to wall across the big halls, each a drop of about 4 yalm. The game map does not draw them. People can only go down: north hall from south to north, west hall from south to north, east hall from north to south. Each is a place for the one-way sign (E-09).",
+   "applies_to": {
+    "box": [
+     990,
+     800,
+     1252,
+     1002
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-columns",
+   "text": "Two columns of ice stand from floor to ceiling at (1104,776) and (1216,888), about 20 px wide at the foot. The floor runs on under them and they have no outline in the drawing: they are left to the decorator as possible landmarks. The game map shows neither.",
+   "applies_to": {
+    "box": [
+     1092,
+     764,
+     1228,
+     900
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-column",
+   "text": "The small closed outline at (1203,968) is a solid rock column, not a hole or a pit: it has no mark on purpose. The game map leaves it out.",
+   "applies_to": {
+    "box": [
+     1197,
+     962,
+     1209,
+     973
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-rings",
+   "text": "Rings of ice with a round opening stand at the doors _1x5, _1x9, _1xa and _jxk. The way goes through them and is drawn open, as wide as the tunnel. svgq doors says 'wall through' for the first three only because the door's box is wider (24 px) than the tunnel (16 px): its lines are the two side walls.",
+   "applies_to": {
+    "box": [
+     756,
+     690,
+     1262,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The game map closes the six passages with a round end. They are open here, with a short way past each. Past (1249,828) the real tunnel widens into a chamber of map 69/4 after a few px; only a straight piece is drawn.",
+   "applies_to": {
+    "box": [
+     724,
+     650,
+     1316,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "southwest-end",
+   "text": "The tunnel ends at (737,1379) in the data and on the game map: a dead end, closed on purpose.",
+   "applies_to": {
+    "box": [
+     724,
+     1304,
+     752,
+     1384
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5d798d4415d995ddb914c658ac69c49ebdf1d678",
+    "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+    "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+    "trim.json": "ff2db65c4164c532b8f9e03b2fe57c6398c6eae4",
+    "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+   },
+   "outputs": {
+    "drawing.svg": "ce42293a20806e968fb79ce472062a86f3620eb1"
+   }
+  }
+ ]
+}

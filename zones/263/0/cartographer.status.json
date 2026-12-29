@@ -1,0 +1,208 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "de3fed8f3d05c33879ae287c61676c4986e8fa6f",
+    "features.geojson": "c40e04f9f8afa74a228e04e3f1e234ac079221ad",
+    "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+    "trim.json": "20d96ede94d657ed3b41d6fe9817a74aa60a10ae",
+    "walkable.geojson": "2f732a3f99c0c0653714f8c599fbb3cd6278ec86"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-arena-roots",
+   "text": "The arena is drawn to the bank behind its ring of great roots; the roots themselves are not drawn. The ring (about 6 to 8 px wide, open in the south-east where the path comes in) needs a landmark: without it the arena looks wider than what people walk on.",
+   "applies_to": {
+    "box": [
+     590,
+     1112,
+     662,
+     1186
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root-gates",
+   "text": "Four root gates cross the path here and at (944,956), (1232,1212) and (1072,1244): doors _7b0 to _7b3. The floor runs through under them on purpose, with no wall across.",
+   "applies_to": {
+    "box": [
+     1090,
+     810,
+     1118,
+     846
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root-thickets",
+   "text": "The 48 doors that measure about 10 to 11 by 6.5 yalms stand across narrow parts of the paths, and seem to be thickets that close a path for a time (from their size and place; not checked in the game). The paths are drawn open at each. Many door boxes reach into the banks, so svgq doors still reports a wall at some of them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond",
+   "text": "A small pond lies at the end of this path (water at about -2.5 yalms). The floor stops at its shore (wall-44) and the wall runs round behind it (wall-45). The space between is left empty for the water.",
+   "applies_to": {
+    "box": [
+     872,
+     785,
+     890,
+     806
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "covered-way",
+   "text": "A tunnel 5 to 8 yalms down joins the west arena with the maze. It is a covered way: paper colour and dashed sides, both mouths open.",
+   "applies_to": {
+    "box": [
+     744,
+     1108,
+     816,
+     1156
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-tunnels",
+   "text": "Both exits are tunnels: Woh Gates here, Cirdas Caverns at (1212,1052). Drawn as covered ways up to the zone line and as context past it. The last 10 px of each go past the end of the data, so that the fade has room. The first place of the Cirdas Caverns label and its arrow lies across the middle of the maze.",
+   "applies_to": {
+    "box": [
+     680,
+     862,
+     726,
+     924
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-ends",
+   "text": "Three paths end in a rock hollow under a high roof: here, at (1328,860) and at (1040,1340). The floor climbs to about 5.6 yalms at the back and is drawn to the rock; they are no exits.",
+   "applies_to": {
+    "box": [
+     990,
+     846,
+     1016,
+     872
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-shows-trees-only",
+   "text": "The game map draws only the crowns of the wood, no path and no wall. All paths here come from the data, so there is nothing on it to compare them with. The banks between the paths are left as bare land, without floor, as the surveyor asked.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots-left-out",
+   "text": "Claws of roots, single logs and the thin root fence at (1206,1312) stand on the floor and have no line; svgq drops lists them. The floor behind them is drawn as floor, as the brief asks.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "waypoint-fs-on-bank",
+   "text": "The marker waypoint_fs at (1330,977) was placed by hand and lies on the bank, about 7 yalms up and 4 px outside the wall. The wall follows the ground and was not moved for it: the marker belongs on the arena floor, west of the wall.",
+   "applies_to": {
+    "box": [
+     1320,
+     968,
+     1340,
+     986
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "de3fed8f3d05c33879ae287c61676c4986e8fa6f",
+    "features.geojson": "c40e04f9f8afa74a228e04e3f1e234ac079221ad",
+    "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+    "trim.json": "20d96ede94d657ed3b41d6fe9817a74aa60a10ae",
+    "walkable.geojson": "2f732a3f99c0c0653714f8c599fbb3cd6278ec86"
+   },
+   "outputs": {
+    "drawing.svg": "d978c23e77354ae03bc51841403a710660920217"
+   }
+  }
+ ]
+}

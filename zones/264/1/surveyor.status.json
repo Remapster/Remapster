@@ -1,0 +1,163 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (forest 0.998; all floor 0.997); marked not floor, in none of these shares: 3948.5 m.u.² of reached floor: forest.ops[4] 352.7 (tops of trunks, roots and plants over the ground, not floor); forest.ops[5] 3922 (hilltops behind the rock rims, 3 yalms and more up: the four doors in the valley's necks would close nothing if people walked over the hills. An inference: the data counts them as reachable. The cover passes without this op too); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d6f1eded329c25d7c1eac3e2801a7e8c031038ad",
+    "frame.json": "6a0df2895979f8d93b4fed1f9f3a9fcbb0c1d02e",
+    "walkable.geojson": "35c546b7cd5a981f6c70e060ed87f821df3db881"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hills-not-floor",
+   "text": "Judgement to check: the green hilltops round the valley (3 yalms and more up, mostly 7 to 10) are marked as not floor. The data counts them as reachable, and at some corners of the north and southwest arenas the grass climbs at about 36 degrees, which the data's walker takes. Against it: rock rims line the valley, and doors _peb, _pec, _ped and _7bp stand in its narrow necks, where they would close nothing if the hills were open. No in-game proof was at hand. With the hills counted the cover passes as well (99.2% of the target, 98.9% of all floor). To undo: remove the last op of the trim forest; the wall lines then break into 58 pieces.",
+   "applies_to": {
+    "box": [
+     200,
+     200,
+     305,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "brief-passages-on-hills",
+   "text": "The brief's passages at heights of about 8 to 11 yalms lie on those hilltops and are no ways if hills-not-floor holds. The ways out along the valley floor are the two at height -0.3: door _7b6 in the west, px (852, 932), and door _7bp in the southeast, px (1108, 1252). Leave the wall open there.",
+   "applies_to": {
+    "box": [
+     200,
+     200,
+     305,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "walkable-has-hills",
+   "text": "walkable.geojson and walkable.floor-L0.png still show the hills as floor, with straight outer edges where the data was cut. Follow the forest trim's picture and wall lines for the shape of the valley.",
+   "applies_to": {
+    "box": [
+     200,
+     200,
+     305,
+     325
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tree-hollows",
+   "text": "Six round green patches joined to arena corners by a thin neck are ground at the foot of trees on the hills, left by the cut. They are no floor: close the wall across the corner. They are near (237,215), (271,217), (235,233), (251,249), (220,279) and (220,298) in map units.",
+   "applies_to": {
+    "box": [
+     212,
+     210,
+     275,
+     302
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "central-tree",
+   "text": "The ring in the middle of the southeast arena is the mound of a giant tree; people walk round it. The trim removes its trunk and limbs.",
+   "applies_to": {
+    "box": [
+     257,
+     284,
+     265,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-wall-lines",
+   "text": "The wall preview has gaps at the west side of the southeast arena, near (248,278) to (248,296), and at the north side of the east hall, near (269,259) to (283,259). The rock rim goes on there in the picture.",
+   "applies_to": {
+    "box": [
+     245,
+     256,
+     285,
+     297
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The game map draws only a faint wood, with no ways or landmarks. The trim removes the canopy, trunks, limbs, giant flowers, two fallen roots and the root arches over the ways, which hid ground. It loses no shape the game map draws singly.",
+   "applies_to": {
+    "box": [
+     200,
+     200,
+     305,
+     325
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "d6f1eded329c25d7c1eac3e2801a7e8c031038ad",
+    "frame.json": "6a0df2895979f8d93b4fed1f9f3a9fcbb0c1d02e",
+    "walkable.geojson": "35c546b7cd5a981f6c70e060ed87f821df3db881"
+   },
+   "outputs": {
+    "trim.json": "40a018510a7bc480c86e2934a068ecf9270735f3"
+   }
+  }
+ ]
+}

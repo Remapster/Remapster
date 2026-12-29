@@ -1,0 +1,126 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (ground 0.988, under-bridges 0.999; all floor 0.999); marked not floor, in none of these shares: 364.4 m.u.² of reached floor: ground.ops[2] 362.8 (cliff terraces and hilltops round the arenas, a steep cliff of about 6 yalms over the ledges: too steep to walk up, although the data counts them as reached); ground.ops[3] 2.3 (the top of a water tank standing in the cave at 277 249); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+    "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+    "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-trims",
+   "text": "There is one storey. The trim ground is the whole map. The trim under-bridges is the same ground without the wooden platform and the footbridges. A wall line both trims have is in the preview only once, so the outline is complete only when the lines of both are taken together. Do not draw the ground twice.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platform",
+   "text": "A wooden platform on posts, 4.7 yalms up, with a ramp to the ledge south-west of it. It is upper floor (level 1) and people walk under it. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     231.9,
+     272.4,
+     239.3,
+     279.8
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "footbridges",
+   "text": "28 short wooden footbridges, about 3 by 1 map units, stand at the corners of the arenas (meshes hasi2_coi1a and hasi2_coi1b). They carry the ledge walk at 5.5 to 6.2 yalms over hollows at 1.5 to 3.5. The list of levels in the brief leaves them out. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledges",
+   "text": "In each arena the middle is low (about -3 yalms) and a ledge at about 5 yalms runs along the walls, with corners at about 6. The lines inside the arenas are these drops, not walls. The game map draws only the outer wall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hilltops-removed",
+   "text": "Everything over 12.3 yalms is removed: cliff terraces, hilltops and trees round the arenas. The highest walkway is a tunnel at 11.1. The data counts some of it as reached floor, and the cover lists two strips, at 1024,1208 px and 829,992 px. They lie behind the outer wall of the arenas, over a steep cliff, and the game map has no floor there. The outline of the walkable floor in the data can lie a little outside the wall for this reason. The trims remove no shape the game map draws.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-ends",
+   "text": "The tunnels at 243,248 and 269,248 are dead ends in the data of this map: closed there, as on the game map. The openings are the passages at 232,224 (to 66/3) and 320,216 (to 66/4).",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "water-tank",
+   "text": "The small round thing in the cave is a water tank on legs with jars round it. It is no floor and no wall.",
+   "applies_to": {
+    "box": [
+     276.5,
+     248.5,
+     278.2,
+     250.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+    "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+    "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+   },
+   "outputs": {
+    "trim.json": "89c64a514f409a443df9743527c5507643639d9b"
+   }
+  }
+ ]
+}

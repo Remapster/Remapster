@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1bfa40823508216eae52d908db7559401a0db1df",
+    "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+    "walkable.geojson": "6e3d60040042acc42f038de957a5c8371e591593"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-arrow-above-spire",
+   "text": "The gate of the Hall of the Gods is drawn as on the game map, upright, with its spire up to y 376. The game map prints the exit's name across the spire. L-02 keeps the landmark whole, so the name and the arrow stand above the spire, and the arrow starts past the end of its road.",
+   "applies_to": {
+    "box": [
+     880,
+     250,
+     1168,
+     630
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-on-wall",
+   "text": "decor-check lists the gate, its two buttresses and the fountain's ring as lying on a drawn line. That is meant: the gate stands on the plaza's north wall, its buttresses reach over the floor as in the game, and the ring meets the basin's edge.",
+   "applies_to": {
+    "box": [
+     890,
+     515,
+     1158,
+     812
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-without-lines",
+   "text": "No stairs at three slopes the cartographer named as stairs or a ramp: the two ways from the south plaza to the inner court and the slope at the north gate. Heights rise evenly there and the texture has no lines across, so they are ramps (F-08).",
+   "applies_to": {
+    "box": [
+     890,
+     1300,
+     1158,
+     1380
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-arcs",
+   "text": "The pale arcs on the land between the rings are the decorator's: the game map draws them. The height map shows the inner arc near y 1066 and the outer rim; for the arc at y 874 and the long one from (649, 993) to (486, 1230) it shows no step where they run, so those two follow the game map and the backs of the chambers.",
+   "applies_to": {
+    "box": [
+     340,
+     840,
+     1708,
+     1370
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1bfa40823508216eae52d908db7559401a0db1df",
+    "edges.geojson": "2bf5597b532ae969f6acadd486023540257cef06",
+    "features.geojson": "abc9cab781329542483bfd235ac29a0bc26f9a36",
+    "frame.json": "07bf08a33dd29959be09e2128715ea2a7d4284ad",
+    "trim.json": "f3174eb489a478de2b818e8e79e3de331084c961",
+    "walkable.geojson": "6e3d60040042acc42f038de957a5c8371e591593"
+   },
+   "outputs": {
+    "decor.svg": "29f12729e97a038011af1751eee2055f8cfbd44d",
+    "labels.json": "bdb6107ede6240ba83b5d58556dad11406a30c4d"
+   }
+  }
+ ]
+}

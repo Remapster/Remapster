@@ -1,0 +1,273 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the ground of the whole map: canyons, yards, the road through the three gates and the tunnel to the eastern exit",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "exclude": [
+    {
+     "box": [
+      271.9,
+      285.7,
+      274.7,
+      290.2
+     ],
+     "h": [
+      48.9,
+      53
+     ]
+    },
+    {
+     "box": [
+      222.8,
+      198.7,
+      225.2,
+      201.8
+     ],
+     "h": [
+      49.2,
+      53
+     ]
+    },
+    {
+     "box": [
+      160.6,
+      358.5,
+      163.5,
+      361.5
+     ],
+     "h": [
+      40.6,
+      45
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "gate decks and towers, rock and tree tops over the ground"
+    },
+    {
+     "op": "cut",
+     "h": -17,
+     "box": [
+      404,
+      266.9,
+      409,
+      268.6
+     ],
+     "why": "roof of the tunnel to exit z2o2, first part: floor -19 to -21, roof -13 to -15"
+    },
+    {
+     "op": "cut",
+     "h": -20,
+     "box": [
+      409,
+      264.5,
+      411.7,
+      268.6
+     ],
+     "why": "roof of the same tunnel at its bend: floor -21 to -26, roof -15 to -19"
+    },
+    {
+     "op": "cut",
+     "h": -23,
+     "box": [
+      411.7,
+      258.5,
+      417,
+      267.5
+     ],
+     "why": "roof of the same tunnel, last part: floor -27 to -28, roof about -21"
+    },
+    {
+     "op": "cut",
+     "h": 48.5,
+     "box": [
+      271.9,
+      285.3,
+      274.7,
+      290.8
+     ],
+     "why": "rest of the deck of the eastern gate (door _2o1) beside the road: deck 49.2, ground under 47"
+    },
+    {
+     "op": "cut",
+     "h": 40.2,
+     "box": [
+      160.6,
+      357.2,
+      163.5,
+      362.8
+     ],
+     "why": "rest of the deck of the southern gate (door _2o2) beside the road: deck 40.9, ground under 39"
+    }
+   ]
+  },
+  {
+   "name": "gate-decks",
+   "why": "the paved decks with cannons on top of the three gates, over the road",
+   "target": [
+    {
+     "box": [
+      271.9,
+      285.7,
+      274.7,
+      290.2
+     ],
+     "h": [
+      48.9,
+      53
+     ]
+    },
+    {
+     "box": [
+      222.8,
+      198.7,
+      225.2,
+      201.8
+     ],
+     "h": [
+      49.2,
+      53
+     ]
+    },
+    {
+     "box": [
+      160.6,
+      358.5,
+      163.5,
+      361.5
+     ],
+     "h": [
+      40.6,
+      45
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "towers and rock beside the decks"
+    },
+    {
+     "op": "cut",
+     "h": -60,
+     "box": [
+      0,
+      0,
+      512,
+      196
+     ],
+     "why": "everything north of the northern gate: the field trim shows it"
+    },
+    {
+     "op": "cut",
+     "h": -60,
+     "box": [
+      0,
+      204,
+      512,
+      283
+     ],
+     "why": "everything between the northern and the eastern gate: the field trim shows it"
+    },
+    {
+     "op": "cut",
+     "h": -60,
+     "box": [
+      0,
+      293,
+      512,
+      355
+     ],
+     "why": "everything between the eastern and the southern gate: the field trim shows it"
+    },
+    {
+     "op": "cut",
+     "h": -60,
+     "box": [
+      0,
+      365,
+      512,
+      512
+     ],
+     "why": "everything south of the southern gate: the field trim shows it"
+    },
+    {
+     "op": "cut",
+     "h": -60,
+     "box": [
+      0,
+      196,
+      219,
+      204
+     ],
+     "why": "everything west of the northern gate: the field trim shows it"
+    },
+    {
+     "op": "cut",
+     "h": -60,
+     "box": [
+      229,
+      196,
+      512,
+      204
+     ],
+     "why": "everything east of the northern gate: the field trim shows it"
+    },
+    {
+     "op": "cut",
+     "h": -60,
+     "box": [
+      0,
+      283,
+      270,
+      293
+     ],
+     "why": "everything west of the eastern gate: the field trim shows it"
+    },
+    {
+     "op": "cut",
+     "h": -60,
+     "box": [
+      277,
+      283,
+      512,
+      293
+     ],
+     "why": "everything east of the eastern gate: the field trim shows it"
+    },
+    {
+     "op": "cut",
+     "h": -60,
+     "box": [
+      0,
+      355,
+      158.5,
+      365
+     ],
+     "why": "everything west of the southern gate: the field trim shows it"
+    },
+    {
+     "op": "cut",
+     "h": -60,
+     "box": [
+      165.5,
+      355,
+      512,
+      365
+     ],
+     "why": "everything east of the southern gate: the field trim shows it"
+    }
+   ]
+  }
+ ]
+}

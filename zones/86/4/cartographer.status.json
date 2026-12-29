@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f0ac4dc9f7f4399f2527cfec1d706919840c8661",
+    "features.geojson": "cc514b374c5b3dd54ed09f35275b9b95bddb9e15",
+    "frame.json": "f28315af6372e17d005bd38beafa2ad956aec658",
+    "trim.json": "c6f2e644ad9bc8efbce203e3bd6604c5f9d91a13",
+    "walkable.geojson": "ca9a8d6061ba6783a9ec9df11546dd25c03a5cb0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-open",
+   "text": "The game map draws one closed line round the cave. The walls are open here on purpose at the six passages of the brief, and a short way goes on past each. In the zone's geometry the tunnels go on there and bend as drawn. The map has no exit to another zone.",
+   "applies_to": {
+    "box": [
+     928,
+     860,
+     1190,
+     1222
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-ends-rounded",
+   "text": "The north and west dead ends are rounded, as on the game map. The traced lines have spikes there: small holes high in the rock that lead nowhere. They are left out on purpose and are no passages.",
+   "applies_to": {
+    "box": [
+     996,
+     868,
+     1072,
+     1070
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "banks-and-boulders",
+   "text": "No ledge is drawn for the low banks of rock along the middle way. They are 1 to 1.7 yalm high, in short pieces with gentle ground between them, and the game map draws none. The drops report lists them. The five boulders at the wall and the loose rock at (1124, 920) are left out too, and the wall runs on behind the boulders.",
+   "applies_to": {
+    "box": [
+     1000,
+     868,
+     1152,
+     1204
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-island",
+   "text": "The closed outline in the south is solid rock that people walk round, no hole and no pit. It has no mark and no floor inside.",
+   "applies_to": {
+    "box": [
+     1071,
+     1074,
+     1117,
+     1167
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-climb",
+   "text": "The way to the west passage climbs about 10 yalms as a slope without steps. No stairs there or anywhere on this map.",
+   "applies_to": {
+    "box": [
+     960,
+     1110,
+     1040,
+     1135
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f0ac4dc9f7f4399f2527cfec1d706919840c8661",
+    "features.geojson": "cc514b374c5b3dd54ed09f35275b9b95bddb9e15",
+    "frame.json": "f28315af6372e17d005bd38beafa2ad956aec658",
+    "trim.json": "c6f2e644ad9bc8efbce203e3bd6604c5f9d91a13",
+    "walkable.geojson": "ca9a8d6061ba6783a9ec9df11546dd25c03a5cb0"
+   },
+   "outputs": {
+    "drawing.svg": "3a264305d4a4d826d56c5b1d18cf5c4f702b2abf"
+   }
+  }
+ ]
+}

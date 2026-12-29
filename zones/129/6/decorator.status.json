@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1830a0294cc58636de6c97bc29a52a74bb2c920c",
+    "edges.geojson": "ab194c21c426b4f27df4dc358ce5a558e272fffa",
+    "features.geojson": "55824c92c7f764f5e8e13f17d63558c98f9d6b0f",
+    "frame.json": "984fe3041cb35935c9b7e450f6cb234b345c78b4",
+    "trim.json": "f398588dfb646df539b7f5f11236ae1b00ec29d8",
+    "walkable.geojson": "fdfce211d5d2ddf704059e25316e7ce48c8ef17e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-no-labels",
+   "text": "decor.svg and labels.json are empty on purpose. The game map shows only the outline of the cave: no landmark, no water, no name but the title, which mapgen adds. The brief lists no exits, and passages to other maps of the zone get no label (E-04).",
+   "applies_to": {
+    "box": [
+     928,
+     904,
+     1184,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-chamber-plants",
+   "text": "The north chamber has a loose ring of small plants and four low rocks, each at most about 7 px long. They are not drawn: the game map shows none, an arena shows only the scenery the game map draws (T-06), and a dungeon has no stencils of the open land (L-09).",
+   "applies_to": {
+    "box": [
+     1032,
+     968,
+     1078,
+     1014
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1830a0294cc58636de6c97bc29a52a74bb2c920c",
+    "edges.geojson": "ab194c21c426b4f27df4dc358ce5a558e272fffa",
+    "features.geojson": "55824c92c7f764f5e8e13f17d63558c98f9d6b0f",
+    "frame.json": "984fe3041cb35935c9b7e450f6cb234b345c78b4",
+    "trim.json": "f398588dfb646df539b7f5f11236ae1b00ec29d8",
+    "walkable.geojson": "fdfce211d5d2ddf704059e25316e7ce48c8ef17e"
+   },
+   "outputs": {
+    "decor.svg": "56bdfe7fac8ff79cabdb37e9f9b07df3ae712212",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

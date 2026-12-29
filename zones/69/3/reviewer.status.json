@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "a6d4121944251fa5327c238a13c06aa3c961cb09",
+      "drawing.svg": "ce42293a20806e968fb79ce472062a86f3620eb1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9f0e88f96deb7dad90690253f6aeb13c7637ba06"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "J-7/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "ice-column.east nearly touches the north wall"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+      "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+      "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+     },
+     "cartographer": {
+      "edges.geojson": "5d798d4415d995ddb914c658ac69c49ebdf1d678",
+      "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+      "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+      "trim.json": "ff2db65c4164c532b8f9e03b2fe57c6398c6eae4",
+      "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+     },
+     "decorator": {
+      "drawing.svg": "ce42293a20806e968fb79ce472062a86f3620eb1",
+      "edges.geojson": "5d798d4415d995ddb914c658ac69c49ebdf1d678",
+      "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+      "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+      "trim.json": "ff2db65c4164c532b8f9e03b2fe57c6398c6eae4",
+      "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

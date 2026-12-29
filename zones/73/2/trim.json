@@ -1,0 +1,62 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the four halls, the middle room and the corridors between them; all the floor people walk on is one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      204,
+      192,
+      308,
+      306
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the halls and roofs of the corridors, over the floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ar_kaite00",
+      "ar_kaite01",
+      "ar_tou02",
+      "ar_tou00"
+     ],
+     "why": "cliffs and small model towers outside the north windows: a backdrop nobody can reach, and the game map leaves it out"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ar_kaite00",
+      "ar_kaite01",
+      "ar_tou02",
+      "ar_tou00"
+     ],
+     "why": "the same backdrop, so that it is not on the picture or in the wall lines"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      204,
+      192,
+      308,
+      306
+     ],
+     "h": [
+      8.5,
+      18.5
+     ],
+     "why": "cornices, wall tops and capitals 9 to 18 yalms up in the halls, corridors and middle room: no way leads up"
+    }
+   ]
+  }
+ ]
+}

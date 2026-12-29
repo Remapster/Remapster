@@ -1,0 +1,41 @@
+trim: out/trim.json
+Floor no picture shows: 5 places of 20 m.u.² or more, 391.1 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+5 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1088,969 px (box [1035, 874, 1142, 982]): 306.7 m.u.², height 186, under it other floor at 160; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 867,698 px (box [855, 685, 880, 710]): 21.1 m.u.², height 178, under it other floor at 168.8; the data says players reach it; marked as not floor
+  at 867,775 px (box [855, 762, 880, 787]): 21.1 m.u.², height 178, under it other floor at 168.9; the data says players reach it; marked as not floor
+  at 1113,1213 px (box [1101, 1200, 1126, 1225]): 21.1 m.u.², height 188, under it other floor at 178.9; the data says players reach it; marked as not floor
+  at 1254,1213 px (box [1242, 1200, 1267, 1225]): 21.1 m.u.², height 188, under it other floor at 178.8; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+halls | 5513.4 | 43.5 | 0.9860 | 0.0135 | 0.0004 | 0.0000 | 611.9
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 5582.1 m.u.² (bare 43.5 left out), visible in a layer 0.9662, in no trim's target 0.0201; by bake {'main': 0.9662}; unreached floor visible in a trim 0.8611
+
+halls: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:1029 me1_wl_st04 3.3 [305.8, 297.1, 311.0, 303.1] floor [172.0, 175.3] surface [176.0, 178.0]
+  0:1025 me1_ro_en06 3.2 [286.4, 327.2, 305.6, 331.1] floor [179.4, 182.6] surface [181.5, 186.4]
+  0:3170 me1_pil01 3.0 [283.1, 304.6, 289.6, 307.6] floor [176.4, 178.7] surface [179.3, 181.5]
+  0:3171 me1_pil01 3.0 [302.4, 304.6, 308.9, 307.6] floor [176.4, 178.7] surface [179.3, 181.5]
+  0:1028 me1_wl_st04 2.9 [281.1, 297.1, 284.6, 302.6] floor [171.1, 175.0] surface [173.5, 177.6]
+  0:1029 me1_wl_st04 2.9 [307.4, 297.1, 310.9, 302.6] floor [171.1, 175.0] surface [173.5, 177.6]
+  0:1028 me1_wl_st04 2.6 [280.9, 297.1, 286.1, 303.1] floor [172.5, 175.3] surface [176.0, 178.0]
+  0:1029 me1_wl_st04 2.0 [302.4, 301.0, 309.5, 304.9] floor [173.7, 176.6] surface [176.1, 178.7]
+  0:1028 me1_wl_st04 1.9 [282.5, 301.0, 289.6, 304.9] floor [173.7, 176.6] surface [176.1, 178.7]
+  0:1029 me1_wl_st04 1.9 [308.0, 301.6, 309.5, 304.0] floor [174.2, 175.9] surface [178.0, 178.0]
+  0:2035 me1_wl_st03b 1.7 [224.0, 171.2, 230.1, 177.2] floor [160.0, 160.3] surface [162.3, 164.8]
+  0:1028 me1_wl_st04 1.6 [282.5, 301.8, 283.9, 304.0] floor [174.3, 175.9] surface [178.0, 178.0]
+  0:2036 me1_wl_st03b 1.5 [224.0, 190.8, 230.0, 196.7] floor [160.0, 160.3] surface [162.3, 165.7]
+  0:2156 me1_ro_u1 1.4 [214.4, 254.9, 217.6, 258.6] floor [146.4, 148.6] surface [149.9, 151.0]
+  0:3192 me1_enter02 1.4 [275.1, 315.8, 275.6, 324.1] floor [180.0, 181.0] surface [187.9, 187.9]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  halls.ops[1] | names ["me1_enter01", "me1_enter02", "me1_wal_obj01", "me1_wal_obj02", "me1_wal_obj08"] | 323.2 | tops of brackets, door frames and ornaments high on the walls, 7 yalms and more over the floor
+  halls.ops[2] | box [258, 218, 286, 247] h [185, 187] | 306.7 | a flat collision sheet 26 yalms over the middle hall, with nothing drawn on it: no floor
+  halls.ops[3] | box [276, 300, 316, 308] h [185.5, 191.5] | 81.7 | sloped pillar tops and wall ledges in the south hall, 9 yalms and more over its ramp
+  halls.ops[4] | box [275, 291, 317, 296.2] h [175.5, 176.5] | 15.3 | tops of the slanted side walls of the ramp in the south hall, 6 yalms over the floor
+  halls.ops[5] | box [223.8, 171, 229, 197] h [165.8, 166.2] | 14.9 | tops of the slanted side walls of the ramp in the north-west hall, 6 yalms over the floor
+  halls.ops[6] | box [214, 172, 220.2, 196] h [177.5, 178.5] | 40.3 | wall ledges in the north-west hall, 9 yalms over its ramp
+  halls.ops[7] | box [214, 255, 218, 260] h [175.5, 176.5] | 9.6 | the upper end of the roots in the round chamber, over its ceiling
+passed (each layer and all floor at least 0.98): False
+cover run 3 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 3` brings it back); this text is in scratch/cover-history/003/cover.txt: read or grep it there rather than run cover again

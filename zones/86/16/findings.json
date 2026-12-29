@@ -1,0 +1,408 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/16",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:05Z",
+   "reviewed": {
+    "decor.svg": "2139883bff8241ccbe41a2d41e59697851ae327c",
+    "drawing.svg": "f2c615e6f93a9e37641a625ba8d5b06796939f4d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d123e49582e1d2cbf412aac72003ec805bdaf3c5"
+   },
+   "coverage": {
+    "G-7": "only the way on to 86/11: open, runs on about 32 px and fades out; clean",
+    "H-7": "north branch follows the data and the game map; the way on to 86/17 is open and fades out; clean",
+    "G-8": "north-west branch and the top of the west chamber match the data and the game map; the dip is open sand; its west side cave, level with the dip, is missing (c3); the east hole starts about 3 yalm up the rock and is rightly left out",
+    "H-8": "north branch and the start of the north-east branch match, wall-3 closes the spur between them cleanly; the dip at d4 is open sand; its side cave to the north-west is missing (d3); the south hole starts about 3 yalm up and is rightly left out",
+    "G-9": "west chamber and its corridor match the data and the game map; clean",
+    "H-9": "crossing open on all sides, the slope to the hall is plain floor, the small lake has its shore and rock edge; the low rock steps at the slope's sides need no line",
+    "I-8": "north-east branch matches the data and the game map; the dip at b2 is open sand; both holes there start 3 to 5 yalm up the rock and are rightly left out; the way on to 86/18 is open and fades out",
+    "I-9": "east chamber matches the data and the game map; clean",
+    "H-10": "hall, shore and rock edge match the data, the burrows are rightly left out; the lake is closed by rock behind, as in the data; the green pond colour follows the game map; lake-pillar is a regular hexagon in a fill of its own",
+    "I-10": "only the east tip of the south lake's rock edge touches the cell; clean",
+    "H-11": "only the south tip of the south lake's rock edge touches the cell; clean"
+   },
+   "summary": "The cave reads at a glance: the crossing, the five ways off it, the hall and the two lakes are at their place, and the three passages are open. Two short side caves that people can very likely walk into are missing at the dips. The rock in the south lake is drawn too square."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:08Z",
+   "reviewed": {
+    "decor.svg": "73a890f03ea5e4d98762fc432d5a977443ea44c3",
+    "drawing.svg": "4ff9b025c0566bdb5b8076b7e42c2b9d7908548b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "99e58139e14c8f5ab5c2735b85bf8cfad9907d4d"
+   },
+   "coverage": {
+    "G-8": "the west side cave is drawn, open to the dip and closed at its end, on the edge of the height map; the rest is as it was",
+    "H-8": "the side cave north-west of the dip is drawn on the edge of the height map and closed at its end; the rest is as it was",
+    "G-9": "west chamber and corridor unchanged; clean",
+    "H-9": "crossing, slope and small lake unchanged; clean",
+    "H-10": "lake-pillar is an uneven rock with the paper colour inside, at the same place; hall, shore and rock edge unchanged; clean",
+    "I-10": "only the east tip of the south lake's rock edge; unchanged, clean",
+    "H-11": "only the south tip of the south lake's rock edge; unchanged, clean",
+    "G-7": "the way on to 86/11 is open and fades out; unchanged, clean",
+    "H-7": "north branch and the way on to 86/17 are as before, open and fading; clean",
+    "I-8": "north-east branch, its dip and the way on to 86/18 unchanged; clean",
+    "I-9": "east chamber unchanged; clean"
+   },
+   "summary": "The map is in order: the crossing, its five ways, the hall, the two lakes and the three open passages are at their place. The two side caves at the dips are now drawn, and the rock in the south lake reads as a rock. Nothing is left open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:28Z",
+   "reviewed": {
+    "decor.svg": "72a21a5135ef8cfb727132075573f0db7e9c91ee",
+    "drawing.svg": "86218b00b11ca72fdbbaaa3e725e9cc15fd62562",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "220d548dbd051a8c7c412cb9bd193aeb0be676f3"
+   },
+   "coverage": {
+    "G-8": "the wall runs straight past the west side hole again, as on the game map; the dip is open; clean",
+    "H-8": "the wall runs straight past the side hole at d3 again, as on the game map; branches and dip are open; clean",
+    "G-9": "west chamber and corridor unchanged; clean",
+    "H-9": "six thin, faint step lines cross the slope from wall to wall, slanted as the rock bands in the texture; crossing and small lake unchanged; clean",
+    "H-10": "the wall round the flooded cave is pale, the wall beside the hall keeps its strength; lake-pillar is gone, the south lake is plain water",
+    "I-10": "only the east tip of the flooded cave's pale edge; clean",
+    "H-11": "only the south tip of the flooded cave's pale edge; clean",
+    "G-7": "the way on to 86/11 is open and fades out; unchanged, clean",
+    "H-7": "north branch and the way on to 86/17 are as before, open and fading; clean",
+    "I-8": "north-east branch, its dip and the way on to 86/18 unchanged; clean",
+    "I-9": "east chamber unchanged; clean"
+   },
+   "summary": "The four findings of the zone review are fixed: steps on the slope to the hall, a wall straight past the two side holes, a pale edge round the flooded cave and plain water in it. The ways are open and the walls join. Whether people can walk into the two side holes is for the editors to settle, for the whole zone."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/c3",
+   "box": [
+    908,
+    1036,
+    1068,
+    1062
+   ],
+   "ids": [
+    "floor-1",
+    "wall-t87797",
+    "wall-t56eee",
+    "wall-t50a96"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "accepted",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two walk-in side caves at the dips are not drawn",
+   "text": "The wall runs straight across the mouths of two short side caves. Also in: H-8/d3. The handoffs side-holes and holes-left-out leave out all six holes at the dips; that is right for four of them, which start 3 to 5 yalm up the rock. These two are different: in the height map their floor is flat at -12.4, the dip beside them is at -11.6, and the steps at the mouth are under 1 yalm. The 3D shows a mouth higher than a person, sand on the floor and a rock wall at the end. The walkable floor lacks them because the water flag of the dip covers them too. F-02 asks for every floor people can walk on, and M-01 for the floor the game map leaves out. Right: open the wall at each mouth and draw the cave as floor of the same level, closed at its end, in a few points. West one, about: mouth from (926,1049) to (933,1052), sides by (918,1052) and (925,1060), end from (915,1050) to (910,1055). East one, about: mouth from (1065,1053) to (1060,1061), sides by (1060,1047) and (1052,1050), end from (1062,1043) to (1057,1038). Take the exact edge from the height map. Leave the other four holes out. If you have proof that people cannot get in, say so and refuse.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both side caves are drawn as floor of level 0, open at the mouth and closed at the end, with the edge taken from the height map. The floor goes from -11.6 in the dip to -12.4 in the cave with no step over 1 yalm, and the 3D shows a mouth people fit through, so I agree. The other four holes stay out. The handoff says so now.",
+     "changed": [
+      "floor-1",
+      "wall-t87797",
+      "wall-t56eee",
+      "wall-t50a96"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both side caves are drawn on the edge of the height map, open to the dip and closed at the end; the other four holes stay out"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "F004 undoes this fix so that all maps of the zone look alike (Z-01), and the game map leaves the holes out too. The height map still shows level floor in both; if a look in the game proves that people can walk in, F-02 asks for them on every map of the zone."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-10/d4",
+   "box": [
+    1048,
+    1305,
+    1065,
+    1319
+   ],
+   "ids": [
+    "lake-pillar"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "lake-pillar looks like a built thing, not a rock",
+   "text": "The pillar is a natural rock, but it is drawn as a regular hexagon with straight sides and a grey-brown fill that nothing else on the map has, so it reads as a platform or a well. W-01 asks for uneven lines at rock, and the paper colour is what the land round the lake has. Right: the same place and size, an uneven outline of a few points, and rm-f-paper inside. Showing it is fine, and so is leaving out the two small ones.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The pillar keeps its place and size and is now an uneven rock outline of a few points, with the paper colour inside. The two small ones stay out.",
+     "changed": [
+      "lake-pillar"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the pillar has an uneven outline and the paper colour inside, at the same place and size"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Six thin step lines now run across the slope from wall to wall, along the rock bands of the texture and square to the climb. I cannot see the other five maps from here, so please check that the look matches theirs.",
+     "changed": [
+      "stair-hall-1",
+      "stair-hall-2",
+      "stair-hall-3",
+      "stair-hall-4",
+      "stair-hall-5",
+      "stair-hall-6"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "six thin, faint lines cross the slope from wall to wall, 5 to 6 px apart, slanted as the rock bands in the texture. I see only this map, so the match with the other five is for the zone review."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-9/b3",
+   "box": [
+    984,
+    1160,
+    1010,
+    1186
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The stepped slope to the south hall has no steps",
+   "text": "Each is the same slope as on 86/5, 86/9, 86/10, 86/14 and 86/15: about 10 yalm down in bands of rock that run across the way in the texture. Those five maps draw the bands as steps (five or six rm-s-stair lines, F-08); here the slope is bare, so one kind of thing has two looks (Z-01). Right: the same thin lines across the climb, along the rock bands. It is at about (995,1173), between the crossing and the south hall.",
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The wall and floor-1 pass both mouths again, as in r0 and on the zone's other maps. Please note that this undoes F001, which the brief lists as settled, so please decide between the two for the whole zone. One point of the finding does not match the data: the walkable floor lacks these two holes under the dip's water flag, so that does not prove they are out of reach. The height map has level floor there at -12.4, beside -11.6 in the dip, with no step over 1 yalm, and the 3D shows a mouth higher than a person. If people do walk in, F-02 would ask for them on all the maps named here. I have not tested it in the game.",
+     "changed": [
+      "floor-1",
+      "wall-t87797",
+      "wall-t56eee",
+      "wall-t50a96"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the wall and floor-1 run straight past both holes, at (918,1056) and (1057,1046), as on the game map"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8/c3",
+   "box": [
+    908,
+    1048,
+    934,
+    1062
+   ],
+   "ids": [
+    "wall-t87797",
+    "wall-t56eee",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "title": "Two drain mouths are drawn as dead ends",
+   "text": "The side of the wall runs out into a small hook with floor in it. It is the mouth of a drain beside the pool in the way: black in the texture, outside the walkable floor, and not on the game map. The same mouths are on 86/2, 86/5, 86/9, 86/11, 86/12, 86/14, 86/15, 86/17 and 86/18, and there the wall goes straight past them. Right (W-07, Z-01): the wall and floor-1 pass the mouth as on the game map. Here there are two, at about (918,1056) and (1057,1046). Also in: H-8.",
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-1 is now only the wall round the flooded cave, marked data-unreached. The two short pieces between the hall and the cave's mouth are wall-6 and wall-7, at full strength. The small lake's nook, wall-2, is as it was.",
+     "changed": [
+      "wall-1",
+      "wall-6",
+      "wall-7"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 round the flooded cave is pale; wall-6 and wall-7 beside the hall keep their strength and join it; the nook of water.lake-north keeps its full wall"
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-10/d4",
+   "box": [
+    1024,
+    1296,
+    1088,
+    1344
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The flooded cave has full wall lines, not pale ones",
+   "text": "People cannot walk into the flooded cave behind the pool, so its lines step back to half opacity (F-03). 86/14 does this with data-unreached=\"1\" on the cave's wall; 86/10 and 86/11 have a pale edge there too. Here the line round the cave of water.lake-south has its full strength. Right: mark the part of wall-1 round the cave as unreached. The nook of water.lake-north keeps its full wall.",
+   "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "lake-pillar is taken out; the south lake is plain water.",
+     "changed": [
+      "lake-pillar"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "lake-pillar is gone, the south lake is plain water"
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-10/d4",
+   "box": [
+    1046,
+    1303,
+    1067,
+    1322
+   ],
+   "ids": [
+    "lake-pillar"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "title": "A pillar in the flooded cave that the other maps leave out",
+   "text": "lake-pillar is one of three rock pillars in this cave in the texture. The same pillars stand in the flooded caves of 86/5, 86/10, 86/11, 86/14 and 86/15, which draw plain water, and the game map shows only green. Right (Z-01): plain water without lake-pillar.",
+   "status": "fixed"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "caves", "why": "the caves and tunnels, all on one level, without their ceilings",
+   "target": [{"source": "main"}],
+   "ops": [{"op": "cut", "h": -25, "why": "x"},
+           {"op":"notfloor","box":[210,175,332,306],"h":[-25,-15],"why":"x"}]}]}

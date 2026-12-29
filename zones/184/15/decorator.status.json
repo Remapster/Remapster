@@ -51,12 +51,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "184fb6838f614998eef75b5398f8ca8b8802bceb",
+    "edges.geojson": "ed54fa03d244b07d1fde5320984acc752e2cbb74",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "24ef241da656f0690d15b1f7daeb2bbb287d478e",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "1ff79f68b3045509c355ea9e3a10f9e97bcac857"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tower-outline",
-   "text": "The pale outline of the tower is on the game map only; the data has no shape for it. It is traced from the game map, at half opacity, and stops at the walls of the ways and the cells it meets, as there. It is no wall and nobody walks to it.",
    "applies_to": {
     "box": [
      490,
@@ -65,6 +81,8 @@
      1555
     ]
    },
+   "id": "tower-outline",
+   "text": "The pale outline of the tower is on the game map only; the data has no shape for it. It is traced from the game map, at half opacity, and stops at the walls of the ways and the cells it meets, as there. It is no wall and nobody walks to it.",
    "for": [
     "reviewer"
    ],
@@ -73,8 +91,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "basement-label",
-   "text": "The game map prints ~Basement~ under its title. It is a label here, without the two ornaments beside the word. If the title banner of the finished map says it already, the label can go.",
    "applies_to": {
     "box": [
      950,
@@ -83,6 +99,8 @@
      440
     ]
    },
+   "id": "basement-label",
+   "text": "The game map prints ~Basement~ under its title. It is a label here, without the two ornaments beside the word. If the title banner of the finished map says it already, the label can go.",
    "for": [
     "reviewer"
    ],
@@ -91,8 +109,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "spiral-treads",
-   "text": "The treads of the spiral stairs start at the foot in the south-east and go clockwise to the ledge at y 1024. The gap in the east is the flat way in; the flat floor under the top turn has no treads of its own.",
    "applies_to": {
     "box": [
      968,
@@ -101,6 +117,8 @@
      1080
     ]
    },
+   "id": "spiral-treads",
+   "text": "The treads of the spiral stairs start at the foot in the south-east and go clockwise to the ledge at y 1024. The gap in the east is the flat way in; the flat floor under the top turn has no treads of its own.",
    "for": [
     "reviewer"
    ],
@@ -109,8 +127,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-past-184-1",
-   "text": "Treads stop at the passages at (768, 1088) and (1024, 703). The faint floor past them belongs to 184/1 and has none.",
    "applies_to": {
     "box": [
      696,
@@ -119,12 +135,32 @@
      1096
     ]
    },
+   "id": "stairs-past-184-1",
+   "text": "Treads stop at the passage at (768, 1088). The faint floor past it belongs to 184/1 and has none.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-543-no-treads",
+   "applies_to": {
+    "box": [
+     560,
+     660,
+     1180,
+     930
+    ]
+   },
+   "text": "No treads behind the gate _543, on purpose: the remarks behind-gate-543-corridor and behind-gate-543-stairs leave out everything there. The flights at H-6 to G-6, F-7 and I-7 are gone with their floor. The texture still shows them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -160,6 +196,23 @@
    "outputs": {
     "decor.svg": "051a88e5cf903ae7af2f63af0c6c1e310d87e194",
     "labels.json": "81a0b789069b444df20bf801149eb4c521f98349"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "184fb6838f614998eef75b5398f8ca8b8802bceb",
+    "edges.geojson": "ed54fa03d244b07d1fde5320984acc752e2cbb74",
+    "features.geojson": "22aa692e17d96590332d35eb6eacaa27fc012ae7",
+    "frame.json": "24ef241da656f0690d15b1f7daeb2bbb287d478e",
+    "trim.json": "e8ab0ff3f3bc83b5190152a1d4304a1da7d39ce1",
+    "walkable.geojson": "1ff79f68b3045509c355ea9e3a10f9e97bcac857"
+   },
+   "outputs": {
+    "decor.svg": "a0620da345280a3eb20be0745c47bf1e03443770",
+    "labels.json": "226eef9faf248fd1de2785648cab9676ee96acef"
    }
   }
  ]

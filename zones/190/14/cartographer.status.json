@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-27",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0d9063d563359abf17374b22d008051ed67f91cf",
+    "features.geojson": "cf8c6cf97b1c35a1eea3775b9c0d588fc21763f1",
+    "frame.json": "cf883e9d986c472fe1982fd4913ef03dfd4f0072",
+    "trim.json": "0fdf5af5d2f213ae01f2dc619fc8f4f5642e1d3c",
+    "walkable.geojson": "6acb9696a8b804450ab596ddab741eea5dfca2da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chamber-circle",
+   "text": "The round chamber is one plain circle of radius 28 px, as on the game map. It runs along the wall face between the piers. Left out on purpose: the piers, which stand about 3.5 px (2 yalm) into the chamber, and the low openings at the foot of the wall, which reach about 2 px further out.",
+   "applies_to": {
+    "box": [
+     576,
+     832,
+     640,
+     894
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "monument",
+   "text": "A stone monument about 10 yalm high stands on the floor in the middle of the chamber. The floor runs on under it and the traced line wall-t5b52c round it is left out; svgq drops reports it for that reason. It is no hole. The game map does not draw it. If it is to be shown, it is a landmark, about x 599 to 617, y 854 to 870.",
+   "applies_to": {
+    "box": [
+     599,
+     853,
+     617,
+     871
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "two-grounds",
+   "text": "The chamber and antechamber are laid stone, with straight or round built walls. The corridor south of door _5a2 is dark uneven ground with uneven walls, so its floor colour and line change at y 918 on purpose. No stairs seen anywhere on this map.",
+   "applies_to": {
+    "box": [
+     596,
+     890,
+     620,
+     962
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  },
+  {
+   "id": "cave-beyond",
+   "text": "South of y 960 is the way on into 190/2: the corridor's last piece and the corner of the cave, because the game map draws that corner too. Its shape is read off top views of the 190/2 geometry, to about 2 px. It is context only and fades out to the east and south.",
+   "applies_to": {
+    "box": [
+     584,
+     960,
+     702,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-27"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-27",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0d9063d563359abf17374b22d008051ed67f91cf",
+    "features.geojson": "cf8c6cf97b1c35a1eea3775b9c0d588fc21763f1",
+    "frame.json": "cf883e9d986c472fe1982fd4913ef03dfd4f0072",
+    "trim.json": "0fdf5af5d2f213ae01f2dc619fc8f4f5642e1d3c",
+    "walkable.geojson": "6acb9696a8b804450ab596ddab741eea5dfca2da"
+   },
+   "outputs": {
+    "drawing.svg": "d11d7a47a37f54560f2067bc1f0cbec42f756ebb"
+   }
+  }
+ ]
+}

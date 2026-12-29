@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+    "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+    "walkable.geojson": "274ea86d054d3a7ef56ab74f1d4eb5bdb1c95def"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-is-floor",
+   "text": "The dark hollow in the north-east is ground about 1 yalm lower, flagged as water in the data. The renders show no water surface and the game map draws plain floor through it. It is the only way from the cave to the passage to 86/3, so the floor should run through. The walkable data leaves it out, so the wall preview draws a false line along its west and north side (about x 274.8, y 247.5 to 252.5), and no wall on the west side of the passage (about x 277.7, y 253 to 256).",
+   "applies_to": {
+    "box": [
+     274,
+     247,
+     283,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-slabs",
+   "text": "Three rock slabs (0:363, 0:366, 0:368, mesh mg2_t_ed2) fill the passages to 86/1, 86/7 and 86/3 where the brief lists doors _2e4, _2e5 and _2e6. The trim removes them, so the ways are open as the brief asks. The game map draws a closed rim at all three.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "side-holes",
+   "text": "Four narrow dark holes in the rock are not on the game map: at map units (230.5, 250), (234.3, 250), (280, 246) and (276, 255). The first two and the last have small bits of walkable data on steep ground, the one at (280, 246) is unreached. They are no passages in the brief. I suggest the wall runs past them, as on the game map.",
+   "applies_to": {
+    "box": [
+     229,
+     243,
+     282,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillar",
+   "text": "The hole in the middle of the big chamber is a solid rock pillar, also on the game map: a closed wall line, no floor inside.",
+   "applies_to": {
+    "box": [
+     235,
+     268,
+     244,
+     276
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "Removed: the cave ceiling and the three passage slabs. The game map draws neither ceiling nor slabs as shapes. The tip of the small standing rock at (233.2, 257) is cut with the ceiling; its foot stays.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+    "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+    "walkable.geojson": "274ea86d054d3a7ef56ab74f1d4eb5bdb1c95def"
+   },
+   "outputs": {
+    "trim.json": "288bb67849f9921140d9163d8d90b0abdd0d9941"
+   }
+  }
+ ]
+}

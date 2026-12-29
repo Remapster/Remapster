@@ -1,0 +1,135 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e",
+    "edges.geojson": "cfcff1843a55a88a988ea13dbb777b8151d4e08c",
+    "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+    "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+    "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2",
+    "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e",
+    "edges.geojson": "cfcff1843a55a88a988ea13dbb777b8151d4e08c",
+    "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+    "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+    "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2",
+    "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-drop-unknown",
+   "text": "The ledge between the platform (4 to 4.5 yalms) and the south floor (-0.5) has no red one-way arrow. The 3D view shows only a low sill of about half a yalm along it, no railing, and no way back up. Whether players can really step off is not in the data. If an editor confirms it, the arrow belongs on this ledge.",
+   "applies_to": {
+    "box": [
+     971,
+     1172,
+     1077,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "debris-left-out",
+   "text": "The debris on the south floor and the pillars at the corners of the five platforms are left out on purpose. The five platforms with their discs are drawn since r1, as on the other maps of the zone (F001), though the game map draws none.",
+   "applies_to": {
+    "box": [
+     928,
+     960,
+     1120,
+     1244
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name in the drawn area, the brief names none and there are no exits. The names of the areas in the drawing are working names.",
+   "applies_to": {
+    "box": [
+     928,
+     960,
+     1120,
+     1244
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e",
+    "edges.geojson": "cfcff1843a55a88a988ea13dbb777b8151d4e08c",
+    "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+    "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+    "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2",
+    "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+   },
+   "outputs": {
+    "decor.svg": "70584c2c6aeab0e16ad34c55c7b1eaf11f34b015",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "54541834349e4aa37a0630cdcf220a13260bb03e",
+    "edges.geojson": "cfcff1843a55a88a988ea13dbb777b8151d4e08c",
+    "features.geojson": "57a73024bae8c823217ea49c0017b3b75329daf8",
+    "frame.json": "81b209319e4907d3098ede93147aad5f8c2ff3a5",
+    "trim.json": "fc04013b7c4a1da27584b7fdf96d7505a51e5fb2",
+    "walkable.geojson": "6253dfb41823e74840873c54e61816086e7416a3"
+   },
+   "outputs": {
+    "decor.svg": "a85635c9916dbbce207afcad947a05058d413f46",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

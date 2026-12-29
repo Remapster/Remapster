@@ -1,0 +1,129 @@
+{
+ "format": "remapster-findings/2",
+ "map": "129/9",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:57Z",
+   "reviewed": {
+    "decor.svg": "923bedfb7318fa4709a14907df527061a7372743",
+    "drawing.svg": "1baba61d0dff59a8333b29cee11accfb6fb783e5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "674842993d3dd8acae47807533a7641684ce3884"
+   },
+   "coverage": {
+    "G-7": "The way to 129/5 is open and fades out; the hall's edge follows the texture and the game map. Clean.",
+    "H-7": "Only the faded west end of the passage at door _3lz, open as E-01 asks. Clean.",
+    "G-8": "Rim, shelves and crack lines sit where the data has them. The ten loose ends lint lists (two of them in H-8) are the crack lines of the game map and are meant. The three shelves are 2 to 4 yalm down with a ledge each; reach lists them as meant, and I agree. The small drops without a line are rock feet and slopes under 2 yalm. The four chasms here have no pit fill: see the finding.",
+    "H-8": "The tunnel runs open through the arch _3ly; the doors tool counts its two side walls, no line crosses the way. The chasm at d3 has no pit fill: see the finding.",
+    "I-7": "North chamber and crossing match the data; the passages at _3lz and _ll0 are open and fade out. Clean.",
+    "I-8": "The way south and the passage at _ll1 to 129/14 are open, walls join. Clean."
+   },
+   "summary": "The cave is drawn well: halls, tunnel, north chamber and all four passages are in place, open and true to the data. One thing is open: the five deep chasms at the rim look like plain rock, because they have no pit fill (W-12)."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:06Z",
+   "reviewed": {
+    "decor.svg": "923bedfb7318fa4709a14907df527061a7372743",
+    "drawing.svg": "cb6c8c91c0e235d7aa5e4bebf46661470dd4bfe4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "19af00ec0ea1e650b3bb71b77a8fc0a4c2c62622"
+   },
+   "coverage": {
+    "G-7": "The way to 129/5 is open as before; the north end of the north-east pit follows the chasm in the height map.",
+    "H-7": "The tip of the north-east pit just reaches in; the passage at _3lz is open and fades. Clean.",
+    "G-8": "All four chasms are closed outlines with an even pit fill up to the line; the shelves stay floor with their ledges, the hall's walls join the pits.",
+    "H-8": "The chasm at d3 is a filled pit too and meets the hall's walls; the tunnel is open through _3ly (the doors tool counts its side walls).",
+    "I-7": "Unchanged: chamber, crossing and both passages are open and match the data. Clean.",
+    "I-8": "The hall's south wall now starts at the pit's corner and runs on without a gap; the passage at _ll1 is open. Clean.",
+    "F-8": "The west pit runs out here to its tip as in the height map, one closed line, filled up to it. Clean.",
+    "G-9": "The south end of the south pit follows the height map, closed and filled. Clean."
+   },
+   "summary": "The five chasms are now closed, filled pits and read as drops with no way on. Halls, tunnel, north chamber and the four passages are open and true to the data. Nothing is left to change."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/d4",
+   "box": [
+    845,
+    971,
+    958,
+    1075
+   ],
+   "ids": [
+    "wall-t5642e",
+    "wall-2",
+    "wall-3",
+    "wall-t71337",
+    "wall-4",
+    "wall-5",
+    "wall-t745b1",
+    "wall-6",
+    "wall-7",
+    "wall-1",
+    "wall-8",
+    "wall-t76a9f",
+    "wall-tfac68",
+    "wall-10",
+    "wall-11"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The five chasms look like solid rock: no pit fill",
+   "text": "Beyond the rim the five chasms have the bare paper of the rock, so the rim reads as an ordinary cave wall and the crack lines as loose strokes. The height map shows the ground falling 16 to 24 yalm there, with no floor people walk at the bottom. W-12 asks for a brown fill on an open pit that nobody can walk on, and W-11 counts a drop against the floor's wall too. Right would be: each chasm is one closed rm-s-wall line with data-pit=\"1\", along the rim beside the hall (outside the ledge and shelf, which stay floor) and on along the crack lines, closed at the far end by the chasm's own outline in the height map, simplified. compose adds the fill. The west and south chasms end at straight cuts of the data in places; do not copy those as built corners. The game map draws only the crack lines and leaves the far end open. If you hold that this goes before W-12, say so in your reply. Also in: H-8/d3 (box 1041, 1031, 1080, 1060).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Each of the five chasms is now one closed rm-s-wall line with data-pit=\"1\": along the rim beside the hall, then round the chasm's own outline from the height map, simplified. The shelves and their ledges stay floor. The separate crack lines are gone, as the outline runs along them. The straight cuts of the data are drawn uneven. The pits are wall-t5642e, wall-t1044f, wall-t745b1, wall-1 and wall-tb375b.",
+     "changed": [
+      "wall-t5642e",
+      "wall-t1044f",
+      "wall-t745b1",
+      "wall-1",
+      "wall-tb375b",
+      "wall-t71337",
+      "wall-t71337.1",
+      "wall-tfac68",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-5",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-10",
+      "wall-11",
+      "wall-t76a9f"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five chasms are closed pit outlines with the brown fill, true to the height map; shelves and ledges are still floor and lines."
+    }
+   ]
+  }
+ ]
+}

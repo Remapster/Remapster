@@ -1,0 +1,32 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the one floor of the caves",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceiling over the whole floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ri_tuab_brb1"
+     ],
+     "h": [
+      5.77,
+      6.87
+     ],
+     "why": "outer top of the cave ceiling, three small flat spots nobody can reach"
+    }
+   ]
+  }
+ ]
+}

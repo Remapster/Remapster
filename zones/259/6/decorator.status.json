@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "699ba4e1a5a842f379f246b0ce07175f69e24bed",
+    "edges.geojson": "26193f022cb4adf70ec65d712a2853e5c07534e0",
+    "features.geojson": "62f2bf6a295ab0cff27efb5988c68cf7ed2635d5",
+    "frame.json": "b63dbcd27de4018c821b406c937e13b77f529c14",
+    "trim.json": "ba09af5d7a6a808dd36235d0f4878a864eeab309",
+    "walkable.geojson": "b28eedded088fa3978f747b896dbfa0becbe8c80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gates-in-two-parts",
+   "text": "The game map draws each great round gate as one thick bar right across the way. It is drawn here as two parts, one on each side, because the way must be open at a passage (E-01). It stands at the end of the data's floor (x 1364 and y 1424), where the 3D view and the texture show the gate, some 8 px farther out than on the game map. decor-check reports these four shapes on the basins' end walls: that is meant, the gate stands on that wall.",
+   "applies_to": {
+    "box": [
+     930,
+     990,
+     1396,
+     1456
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "basins-as-water",
+   "text": "The low ground round the walkways and in the four openings of the south-west hall is filled as water, in the colour of rivers. The game map fills it green, but the data does not mark it as water, apart from a few scraps.",
+   "applies_to": {
+    "box": [
+     668,
+     728,
+     1364,
+     1424
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief names no place, and the map has no exit to another zone. The two passages get no label (E-04).",
+   "applies_to": {
+    "box": [
+     668,
+     728,
+     1396,
+     1456
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "699ba4e1a5a842f379f246b0ce07175f69e24bed",
+    "edges.geojson": "26193f022cb4adf70ec65d712a2853e5c07534e0",
+    "features.geojson": "62f2bf6a295ab0cff27efb5988c68cf7ed2635d5",
+    "frame.json": "b63dbcd27de4018c821b406c937e13b77f529c14",
+    "trim.json": "ba09af5d7a6a808dd36235d0f4878a864eeab309",
+    "walkable.geojson": "b28eedded088fa3978f747b896dbfa0becbe8c80"
+   },
+   "outputs": {
+    "decor.svg": "861ce7b64827e84d557248f0780548298ca969e8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

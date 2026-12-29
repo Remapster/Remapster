@@ -1,0 +1,233 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0e09b502633b93e37a146156e5089969b43be878",
+    "features.geojson": "42fbf35da03b0f8820c9fbffb8e0de30096230c1",
+    "frame.json": "26d3b745ab543491e581594317ca03bb103f5c36",
+    "trim.json": "92061efd57637078f5749e78842893466a586455",
+    "walkable.geojson": "29dd68bcf156e3fdaadcc0d796adc4a429bb2692"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "whole-map-one-floor",
+   "text": "The battlefield has no exits, so reach calls the whole floor an island. The floor is closed on purpose.",
+   "applies_to": {
+    "box": [
+     735,
+     735,
+     1313,
+     1342
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "apse-drop-west",
+   "text": "The round south end lies about 4.5 yalms under the hall and its half-round balcony. The game map shows no line here; the drop is real in the height data, so it has a ledge (W-05). I found no stairs. Nothing shows whether people can jump down, so the walls keep full strength (no data-unreached) and no way down is claimed.",
+   "applies_to": {
+    "box": [
+     832,
+     1340,
+     960,
+     1404
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "apse-drop-east",
+   "text": "The round south end lies about 4.5 yalms under the hall and its half-round balcony. The game map shows no line here; the drop is real in the height data, so it has a ledge (W-05). I found no stairs. Nothing shows whether people can jump down, so the walls keep full strength (no data-unreached) and no way down is claimed.",
+   "applies_to": {
+    "box": [
+     1088,
+     1340,
+     1216,
+     1404
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "The game map draws the ways between rooms and corridors as wide as the corridor. The drawing has the short, narrow doorways of the data (floor about 4 yalms wide, door boxes 5), as the dungeon page's R-06 asks. The openings are drawn 8 px between the wall lines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-centre-north",
+   "text": "Flight of stairs in the corridor: rises to the south, 0 to 4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
+   "applies_to": {
+    "box": [
+     1012,
+     950,
+     1036,
+     970
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-west",
+   "text": "Flight of stairs in the corridor: rises to the east, 0 to 4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
+   "applies_to": {
+    "box": [
+     886,
+     1076,
+     906,
+     1100
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-east",
+   "text": "Flight of stairs in the corridor: rises to the west, 0 to 4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
+   "applies_to": {
+    "box": [
+     1142,
+     1076,
+     1162,
+     1100
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-south-west",
+   "text": "Flight of stairs in the corridor: goes down to the south, 0 to -4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
+   "applies_to": {
+    "box": [
+     756,
+     1206,
+     780,
+     1226
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-south-east",
+   "text": "Flight of stairs in the corridor: goes down to the south, 0 to -4 yalms. The drawing has plain floor. The treads are about 12 px wide, in the middle of the corridor.",
+   "applies_to": {
+    "box": [
+     1268,
+     1206,
+     1292,
+     1226
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "columns-left-out",
+   "text": "No walls for: the small loops at the hall centres, in the rooms at (832,1088) and (1216,1088), and beside the balconies (columns in the data, not on the game map); the four low rounded plinths with columns in each large hall; the teleporter platforms, up to 1 yalm high. The drops report names platform posts and column feet; they need no ledge (W-05).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "outside-terrace",
+   "text": "The floor ends in the row of pillars, as on the game map. The terrace, rocks and discs south of it are scenery and are not drawn.",
+   "applies_to": {
+    "box": [
+     776,
+     1364,
+     1272,
+     1588
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0e09b502633b93e37a146156e5089969b43be878",
+    "features.geojson": "42fbf35da03b0f8820c9fbffb8e0de30096230c1",
+    "frame.json": "26d3b745ab543491e581594317ca03bb103f5c36",
+    "trim.json": "92061efd57637078f5749e78842893466a586455",
+    "walkable.geojson": "29dd68bcf156e3fdaadcc0d796adc4a429bb2692"
+   },
+   "outputs": {
+    "drawing.svg": "827f683289f8d7aeec7ee85578fba92341b282d6"
+   }
+  }
+ ]
+}

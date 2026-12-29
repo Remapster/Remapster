@@ -27,6 +27,11 @@ impl Rect {
         Rect { x, y, w: (right - x).max(0.0), h: (bottom - y).max(0.0) }
     }
 
+    /// With its left and upper edge, without the others.
+    pub fn has(self, [x, y]: [f32; 2]) -> bool {
+        (self.x..self.x + self.w).contains(&x) && (self.y..self.y + self.h).contains(&y)
+    }
+
     pub fn middle(self) -> [f32; 2] {
         [self.x + self.w / 2.0, self.y + self.h / 2.0]
     }

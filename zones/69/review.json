@@ -1,0 +1,297 @@
+{
+ "format": "remapster-findings/2",
+ "map": "69",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:55Z",
+   "reviewed": {
+    "69/1": "e747801041b59c7697d80c726a023ba61c759a21",
+    "69/10": "a85342aa9f187c76692a87e0fa4ed6372c978bd8",
+    "69/2": "3cf776e8537663b3e46ce8033855afb70e2d91df",
+    "69/3": "9f0e88f96deb7dad90690253f6aeb13c7637ba06",
+    "69/4": "e60faa3435170f9073d93022b0693e5183cb4f5f",
+    "69/5": "71a46db16cc4a0f92e57fc33e9fd6f3486ab2e91",
+    "69/6": "4be803239c13c3a0dd279a9f5b10b11bf37937e4",
+    "69/7": "5b2d9c9b4b6a80e081cc0ddddf5938ed57b60918",
+    "69/8": "99f74abfcfd2e27302e27d1fb7d6e3c9c374fd35",
+    "69/9": "a908da49b6fb5a9f41e9b9d08255ccfb56e4a324"
+   },
+   "summary": "All 26 passages lie where the other map says and are open on both sides, no floor is missing or on two maps, and titles, walls and height tones look like one hand. What differs is how the same things are drawn: map 1 shows its four drops as open ways without arrows, map 7 leaves out its ice pillars, map 8 lacks one arrow and dashes its passages, and map 6 draws its ice pillars smaller.",
+   "taken": 1,
+   "sent": {
+    "69/1": 2,
+    "69/6": 2,
+    "69/7": 2,
+    "69/8": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:59Z",
+   "reviewed": {
+    "69/1": "acf3d920589f2aaf046b9786ca8d7ee1972abb0d",
+    "69/10": "a85342aa9f187c76692a87e0fa4ed6372c978bd8",
+    "69/2": "3cf776e8537663b3e46ce8033855afb70e2d91df",
+    "69/3": "9f0e88f96deb7dad90690253f6aeb13c7637ba06",
+    "69/4": "e60faa3435170f9073d93022b0693e5183cb4f5f",
+    "69/5": "71a46db16cc4a0f92e57fc33e9fd6f3486ab2e91",
+    "69/6": "e951f78667f5656322dd72e3fa95a4bb458e7c35",
+    "69/7": "9af99880697ba587813d694f218afce8e381151d",
+    "69/8": "bb1d4d5f5c7e9d3e97cf7f0052bb3b73217481dc",
+    "69/9": "a908da49b6fb5a9f41e9b9d08255ccfb56e4a324"
+   },
+   "summary": "All six findings are fixed on the maps. The drops, red arrows, ice pillars and passages are now drawn alike on all ten maps, and the 26 passages still fit from both sides. Nothing new.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "69/1",
+   "role": "cartographer",
+   "cell": "I-9",
+   "box": [
+    860,
+    997,
+    1202,
+    1202
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2",
+    "ledge-3",
+    "ledge-4",
+    "ledge-5",
+    "ledge-6",
+    "ledge-7",
+    "ledge-8"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The four drops of map 1 have a gap in their line, as if people could walk through",
+   "text": "Four ledges are drawn with an opening in the middle: ledge-5/ledge-6 at x 870, y 1000-1050 (G-8); ledge-7/ledge-8 at y 1062, x 1062-1111 (H-8); ledge-1/ledge-2 at x 983, y 1169-1202 (H-9); ledge-3/ledge-4 at x 1193, y 1104-1136 (I-9), just before the passage to map 2. The height map has the full step in the openings too: -8.3 to -4.9, -4.2 to -0.8, 2.9 to -0.5 and -0.5 to 2.9 yalms, each within about 5 px. Seen in 3D from its foot, the one at x 1193 is a sheer rock step from wall to wall, and it is the same piece of the game as the drop on map 10 at (1015, 928). Maps 3, 4, 6, 7, 8 and 10 draw this step as one closed line from wall to wall. As it is, a player on map 1 believes the way to map 2 is open in both directions. Right: one ledge line from wall to wall at each of the four places. If you have proof that people can walk up in an opening, say so in your reply: the other maps would then be the wrong ones.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "ledge-1, ledge-3, ledge-5 and ledge-7 are each one closed line from wall to wall, as on the other maps."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "69/1",
+   "role": "decorator",
+   "cell": "I-9",
+   "box": [
+    860,
+    997,
+    1202,
+    1202
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The four drops of map 1 have no red arrow",
+   "text": "The same step has a red one-way arrow (E-09) on maps 3, 4, 6, 7, 8 and 10; map 1 has none. Heights, high to low: at (870, 1024) from the east (-4.9) to the west (-8.3); at (1088, 1062) from the south (-0.5) to the north (-4.5); at (983, 1184) from the west (3.2) to the east (-0.5); at (1193, 1119) from the east (3.5) to the west (-0.5), so from the passage to map 2 into the hall. Right: one arrow across each, in the small size where the way is narrow, as on map 10 at (1015, 928). It goes with the finding for the cartographer on the lines of these ledges.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Each of the four drops has one red arrow from the high to the low side: west at x 871, north at y 1063, east at x 983, west at x 1193. The last one fits the passage from map 2."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "69/7",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    917,
+    762,
+    1229,
+    1230
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The three ice pillars of map 7 are not drawn",
+   "text": "Three large ice formations stand on the floor of map 7 and are not drawn: at about (929, 774) in the north cave (G-6), (942, 899) in the hall east of the ledge (G-7), and (1214, 1215) in the south-east cave (I-9). The texture shows each as a white ring of about 24 px, and in 3D they reach from the floor to the ceiling. The same ones are drawn on map 3 (ice-column.north, ice-column.east), on map 9 (ice-pillar) and on map 10 (ice-pillar, and frozen-waterfall for the kind at (1214, 1215)). Right: the same drawing here, an outline as rm-s-building filled with rm-f-paper, about 24 px wide. The arrow one-way-1 has its head near the pillar at (942, 899): keep the two apart.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three ice pillars are drawn with paper inside and the outline of a landmark, in the size of those on maps 3, 9 and 10. The lobed shape in the south-east cave is close to frozen-waterfall on map 10. The arrow one-way-1 keeps clear of the hall pillar."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "69/8",
+   "role": "decorator",
+   "cell": "I-8",
+   "box": [
+    1186,
+    1040,
+    1242,
+    1068
+   ],
+   "ids": [
+    "ledge-t6baec"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The drop at the south end of the east hall has no red arrow",
+   "text": "At ledge-t6baec the hall (-0.3 to -1.2 yalms) drops to the strip south of it (-4 to -5.2) over its whole width. It is the same step of about 4 yalms that has a red arrow at every other place, on this map at ledge-1, ledge-2 and ledge-t9f32e and on maps 3, 4, 6, 7 and 10. Without it a player coming from map 5 by the passage at (1280, 1120) does not see that this step only goes down. Right: an arrow from the hall to the south, across the ledge at about x 1214, in the small size; its head on the strip or as near to it as the room above allows.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "A small arrow crosses ledge-t6baec from the hall to the south. Its point touches the rim of the upper room, but the strip has no more room, and the way down is clear."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "69/8",
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    1280,
+    915,
+    1380,
+    1130
+   ],
+   "ids": [
+    "floor-6",
+    "floor-7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two passages of map 8 have dashed sides, all others solid ones",
+   "text": "The ways past the passages to map 9 (1360, 928) and map 5 (1298, 1120) end in dashed walls. All the other passages of the zone end in solid walls that fade out, also the other side of these two on maps 9 and 5. It is the same cave tunnel everywhere, so dashes say here that something lies over the way that lies over none of the others. Right: data-covered=\"no\" on floor-6 and floor-7, as maps 1, 2 and 4 have it.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of both ways are solid and fade out, as on maps 5 and 9 on the other side."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "69/6",
+   "role": "decorator",
+   "cell": "F-7",
+   "box": [
+    755,
+    880,
+    1175,
+    1050
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two ice pillars of map 6 are thin small rings, not the landmark of the other maps",
+   "text": "wall-1 at (767, 893) and wall-2 at (1162, 1036) (I-8) are the same ice pillars that maps 3, 9 and 10 draw as a landmark, paper inside and an outline as rm-s-building, 20 to 26 px wide. Here they are wall outlines of 15 px that come out thinner, though the texture shows the same white ring of about 24 px. Right: the landmark drawing of the other maps at both places, over the wall outlines.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both pillars are landmarks now, 21 and 22 px wide, and match those of maps 3, 9 and 10."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "69/1",
+  "69/2",
+  "69/3",
+  "69/4",
+  "69/5",
+  "69/6",
+  "69/7",
+  "69/8",
+  "69/9",
+  "69/10"
+ ]
+}

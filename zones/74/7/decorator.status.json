@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9456ce75f969215a7a9193549762faf4cb3a3138",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "dec47d59faf59ccf3bcbf03d2c7a8f1ea8f7f82b",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "No exits are in the data for this map: people come and go by teleporter. The north part has no opening to the outside on purpose.",
+   "applies_to": {
+    "box": [
+     930,
+     834,
+     1118,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-drop-one-way",
+   "meant": true,
+   "text": "The south part of the great hall lies 4.5 to 5 yalms below the north part. No stairs were found, so people only get there by dropping. Two small red one-way arrows show it, one on each side of the machine; the west one is the mirror image of the east one.",
+   "applies_to": {
+    "box": [
+     960,
+     1050,
+     1088,
+     1116
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints only the zone's title, and neither the brief nor the data names a room or exit.",
+   "applies_to": {
+    "box": [
+     924,
+     828,
+     1124,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter-platforms",
+   "text": "The five squares with a circle are the teleporter platforms of the texture map, drawn as on 74/5 (F001): three have four posts, two have none. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     950,
+     853,
+     1099,
+     1046
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9456ce75f969215a7a9193549762faf4cb3a3138",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   },
+   "outputs": {
+    "decor.svg": "8825230830ac15ecc1d3227e4b3e6592faf4a0f8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "dec47d59faf59ccf3bcbf03d2c7a8f1ea8f7f82b",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   },
+   "outputs": {
+    "decor.svg": "ef001f2bfaedfdd61eb740a0bfb2209a026fa6c5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

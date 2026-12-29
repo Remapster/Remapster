@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "570bc6089eb5702a0fe891d22dce752eedf0d6c3",
+    "edges.geojson": "fb7058966a0da6348973a6a5523966a30faa83b4",
+    "features.geojson": "70a035fa3dd529c847dd6473481b85500bf71127",
+    "frame.json": "344452e7ddc9939fec3bbe4c8ace3319b3670c41",
+    "trim.json": "d2a04797e48b15394c9415b0bdd0d24b783d381c",
+    "walkable.geojson": "40e49baeb2ba15161baca48c10cef16bbac701b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints no name on this map but its title, the data has no exits, and the group names of the drawing (North Hall and so on) are not names from the game.",
+   "applies_to": {
+    "box": [
+     735,
+     895,
+     1185,
+     1281
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "The ribbed stretches west and east of the centre room are stairs: mg view from (908, 1088), yaw 270, shows separate treads and risers. They are drawn as wide as the steps are, y 1082 to 1094; the strips between them and the walls are smooth slopes and stay plain. The game map draws no stairs here.",
+   "applies_to": {
+    "box": [
+     884,
+     1080,
+     1036,
+     1096
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platforms-added",
+   "text": "The three low platforms in the middle rooms are not on the game map. They are added as plain outlines, a square with its disc, because players find the teleporters by them. They have no fill, as people can stand on them, and are no ponds. The urns are left out as too small.",
+   "applies_to": {
+    "box": [
+     948,
+     1012,
+     972,
+     1164
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "570bc6089eb5702a0fe891d22dce752eedf0d6c3",
+    "edges.geojson": "fb7058966a0da6348973a6a5523966a30faa83b4",
+    "features.geojson": "70a035fa3dd529c847dd6473481b85500bf71127",
+    "frame.json": "344452e7ddc9939fec3bbe4c8ace3319b3670c41",
+    "trim.json": "d2a04797e48b15394c9415b0bdd0d24b783d381c",
+    "walkable.geojson": "40e49baeb2ba15161baca48c10cef16bbac701b8"
+   },
+   "outputs": {
+    "decor.svg": "23f2f8fa418119784e15f8213c0eee9d2f8a652e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

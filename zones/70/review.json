@@ -1,0 +1,282 @@
+{
+ "format": "remapster-findings/2",
+ "map": "70",
+ "next_id": 7,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:05Z",
+   "reviewed": {
+    "70/1": "9792448209f56298a58ea1e63d013c3a9e688e2d",
+    "70/2": "f55948ceeb77fafa633d1f718b43e3e019634420",
+    "70/3": "f868f42e518b57a759f06fc770809bd408b17886",
+    "70/4": "7c4366b018491063bac3a3626d80b37d6ae6d1d4",
+    "70/5": "aef6c45d2f2d86d0f6c38472687f6fff97318897",
+    "70/6": "9baa05f71d64db1d4de0f7097098f23eb857f108",
+    "70/7": "70f6919e0f206c55400aa09d957a5a923e9187a5"
+   },
+   "summary": "The seven maps fit together: the five passages between 70/1 and 70/7 are there and open on both, the names agree, and no floor is drawn twice. The five stable maps are not yet by one hand: 70/3 and 70/4 draw the counter as a wall. The ways out of 70/3 and 70/7 are dashed where their counterparts are solid.",
+   "taken": 1,
+   "sent": {
+    "70/3": 2,
+    "70/4": 2,
+    "70/7": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:16Z",
+   "reviewed": {
+    "70/1": "9792448209f56298a58ea1e63d013c3a9e688e2d",
+    "70/2": "f55948ceeb77fafa633d1f718b43e3e019634420",
+    "70/3": "c31ed24f3cda8fc15c27f170f0d37ac429f7fb49",
+    "70/4": "12075a7cbdcd73ce7708f26513917b737110682e",
+    "70/5": "aef6c45d2f2d86d0f6c38472687f6fff97318897",
+    "70/6": "9baa05f71d64db1d4de0f7097098f23eb857f108",
+    "70/7": "b54e09f1bbe394191263936d02439150d5e12ea2"
+   },
+   "summary": "All six findings are fixed. The five stable maps now draw the counter and the way out alike, and the five passages look the same on 70/1 and 70/7. Nothing new was found on the changed maps.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "70/3",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    981,
+    1059,
+    1040,
+    1113
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The counter is drawn as a wall",
+   "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here wall-1 is a built wall of 3 px instead, so the floor behind the counter looks like a walled-off room with no door. A counter gets no wall line (W-05). Take wall-1 out and leave the floor as it is; the decorator draws the counter in its place (own finding).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-1 is gone; the floor runs on to the hall's wall and the hall reads as one room."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "70/3",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    981,
+    1059,
+    1040,
+    1113
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The counter is missing from the decor",
+   "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here the decor has none, and the cartographer's wall-1 stands in its place (own finding: it goes). Draw the counter as on 70/5: paper fill, front and back line in rm-s-decoration, about 4 px deep. Its front runs where wall-1 is now: (1040,1068), (1031,1059), (1027,1059), (1000,1086), (1000,1094), (981,1113); the band lies on the south-east side of it, as the dark band in the texture.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The counter is there: a paper band between two rm-s-decoration lines, on the dark band of the texture, drawn as on 70/2, 70/5 and 70/6. Both ends meet the walls."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "70/4",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1014,
+    1014,
+    1088,
+    1030
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The counter is drawn as a wall",
+   "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here wall-1 is a built wall of 3 px instead, in one line with the corridor's wall, so the floor behind the counter looks like a walled-off room with no door. A counter gets no wall line (W-05). Take wall-1 out and leave the floor, the hall's wall wall-t0d06f and the corridor's wall wall-t26522 as they are; the decorator draws the counter in its place (own finding).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-1 is gone; the hall's wall and the corridor's wall still join at (1088,1018)."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "70/4",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1014,
+    1014,
+    1088,
+    1030
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The counter is missing from the decor",
+   "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here the decor has none, and the cartographer's wall-1 stands in its place (own finding: it goes). Draw the counter as on 70/5: paper fill, front and back line in rm-s-decoration, about 4 px deep. Its front runs where wall-1 is now: (1014,1030), (1014,1018), (1018,1014), (1056,1014), (1060,1018), (1088,1018); the band lies on the inner, south side of it, as the dark band in the texture. End it at the walls.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The counter is there: a paper band between two rm-s-decoration lines, on the dark band of the texture, drawn as on 70/2, 70/5 and 70/6. Both ends meet the walls."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "70/3",
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    951,
+    1010,
+    984,
+    1043
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way out is dashed, on the other four stable maps it is solid",
+   "text": "The way to Bastok Mines has dashed sides. The same way out of the same building is solid on 70/2, 70/4, 70/5 and 70/6. Dashes say that rock, a building or a gate lies over the way (E-02). In 3D nothing lies past this door, just as at the one of 70/5. Put data-covered=\"no\" on floor-2, so that its sides are solid and fade out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of the way out are solid and fade out, as on the other four stable maps."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "70/7",
+   "role": "cartographer",
+   "cell": "F-11",
+   "box": [
+    760,
+    1421,
+    1000,
+    1467
+   ],
+   "ids": [
+    "floor-6",
+    "floor-7",
+    "floor-8",
+    "floor-9",
+    "floor-10"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The five passages to the stables are dashed here and solid on 70/1",
+   "text": "The five passages south of the stands are the other ends of the five stairways of 70/1. There their sides are solid (data-covered=\"no\"), here they are dashed, so one passage looks open on one map and covered on the other. In 3D each is a corridor of the same kind as on 70/1, with only its own ceiling over it: no rock and no other building (E-02). Put data-covered=\"no\" on floor-6, floor-7, floor-8, floor-9 and floor-10. Also in: G-11, H-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five passages have solid sides that fade out, as their other ends on 70/1, and are open."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "70/1",
+  "70/2",
+  "70/3",
+  "70/4",
+  "70/5",
+  "70/6",
+  "70/7"
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "93c03b60fda8e4779b0bd4e9b6e7103b8c63c3c9",
+    "features.geojson": "63250842bcd37fd5b1337719b8867622a6ec029a",
+    "frame.json": "13b3da8e23831858e3c41a897ba5e09225f65bb7",
+    "trim.json": "289f409549f3e0254578261cabfd5e48e82aade1",
+    "walkable.geojson": "52d8dc69cd653e3c06cd0dfe6b8f69dc38d06cf8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-between-levels",
+   "text": "ledge-1 crosses the cave from wall to wall on purpose. The sand east of it lies about 9 yalm higher than the sand west of it. The game map draws it too, but no traced line has it. The two sides are joined on foot by the south-east tunnel. Whether people can jump down from east to west is not known, so a one-way arrow needs a check first.",
+   "applies_to": {
+    "box": [
+     1060,
+     1036,
+     1078,
+     1074
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-2e3",
+   "text": "Door _2e3 is open: the way between the two walls is about 16 px wide and nothing crosses it. svgq doors says 'wall through' because the door's box is wider than the cave there and reaches into the rock on both sides.",
+   "applies_to": {
+    "box": [
+     1044,
+     1080,
+     1068,
+     1096
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The game map closes both ends, east and south-west, with a round line. They are drawn open on purpose: they are the passages to 86/2 and 86/6. The floor past them follows the start of the next map's cave.",
+   "applies_to": {
+    "box": [
+     1144,
+     1040,
+     1190,
+     1076
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-boulders",
+   "text": "The two small bumps in the wall, here and at (1004,1068), are boulders about 5 yalm high that stand against it. The game map hardly shows them.",
+   "applies_to": {
+    "box": [
+     996,
+     994,
+     1012,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-rims",
+   "text": "svgq drops lists nine short drops of 1.2 to 1.3 yalm with no line, each under 5 yalm long. They are the rims of rocks and banks in the sand, people walk round them and the game map draws none, so they are left out.",
+   "applies_to": {
+    "box": [
+     919,
+     905,
+     1152,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "93c03b60fda8e4779b0bd4e9b6e7103b8c63c3c9",
+    "features.geojson": "63250842bcd37fd5b1337719b8867622a6ec029a",
+    "frame.json": "13b3da8e23831858e3c41a897ba5e09225f65bb7",
+    "trim.json": "289f409549f3e0254578261cabfd5e48e82aade1",
+    "walkable.geojson": "52d8dc69cd653e3c06cd0dfe6b8f69dc38d06cf8"
+   },
+   "outputs": {
+    "drawing.svg": "451893ccd01f4742955ba3d35098775b9e46ed84"
+   }
+  }
+ ]
+}

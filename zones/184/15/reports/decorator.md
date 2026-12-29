@@ -20,3 +20,12 @@ The cartographer closed the end of the spiral stairs' top turn with a ledge at y
 ## Round r2
 
 The cartographer drew the whole map anew with built walls (F002). All treads are fitted to the new walls, at the same places; the flight K-6 to K-7 is a little shorter, as the hall now begins higher up. The ends of the tower outline meet the new walls. The label is unchanged. Nothing was open for the decorator.
+
+## Run of 2026-12-28 (regeneration ticket), round r0
+
+The floorplan now ends at the gate _543, as the remarks behind-gate-543-corridor and behind-gate-543-stairs ask. No findings and no feedback were open for the decorator.
+
+- Taken out: the 75 treads behind the gate, at H-6 to G-6 (43), F-7 (10) and I-7 (22). They had no floor under them any more. The lines on stairs at these places in round r0 above no longer hold.
+- Unchanged: all other treads, the tower outline and the label "Basement". The outline does not meet the part that was left out.
+
+Unsure of: the same two points as before, whether "Basement" should be a label or part of the title, and how strong the tower outline should be.

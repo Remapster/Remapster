@@ -1,0 +1,49 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: its tunnels and chambers, one floor from end to end",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "the cave roof over all of its floor; low, because the walls lean in over the tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      227,
+      294,
+      232,
+      298
+     ],
+     "h": [
+      6.5,
+      8.5
+     ],
+     "why": "top of a rock pillar standing in the west fissure, a hilltop nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241,
+      300.5,
+      243.5,
+      303
+     ],
+     "h": [
+      -8.5,
+      -7
+     ],
+     "why": "top of a rock pillar standing in the south fissure, a hilltop nobody can reach"
+    }
+   ]
+  }
+ ]
+}

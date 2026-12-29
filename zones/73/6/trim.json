@@ -1,0 +1,6 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "floor", "why": "the one storey of this map: the hall, its three side chambers and the corridors",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+     {"op": "cut", "above": 3, "why": "ceilings, upper walls and column tops over the hall, chambers and corridors"},
+     {"op": "notfloor", "box": [215, 215, 297, 289], "h": [3, 20], "why": "tops of door heads (4 yalms), of the four posts round the south teleporter (3 to 4), of cornices, walls and capitals (8 to 16): no stairs or ramp lead up, all real floor is under 2 yalms"}]}]}

@@ -1,0 +1,212 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "track",
+   "why": "the race track with its tunnel, the ground beside it, and the terrace at the foot of the grandstand",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      182,
+      326,
+      258,
+      340
+     ],
+     "h": [
+      4,
+      6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      375,
+      296,
+      397,
+      318
+     ],
+     "h": [
+      -2,
+      1
+     ]
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "box": [
+      182,
+      334,
+      258,
+      368
+     ],
+     "h": [
+      11,
+      24
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the tunnel's rock, the bridge, the grandstand's boxes and canopies, awnings and tree tops over the track and the terrace"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "crs_cn_02",
+      "crs_cn_03"
+     ],
+     "why": "the bends of the track, which hang over the edge of the two pits"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "sal_back3_m",
+      "sal_back4_m",
+      "sal_back5_m"
+     ],
+     "why": "backdrop mountains in the east, 25 to 80 yalm up; the game map does not draw them"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "sal_back3_m",
+      "sal_back4_m",
+      "sal_back5_m"
+     ],
+     "why": "hilltops nobody can reach: the backdrop mountains"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      182,
+      292,
+      258,
+      311
+     ],
+     "h": [
+      6,
+      36
+     ],
+     "why": "roofs, awnings and window sills of the closed building opposite the grandstand"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      183.5,
+      296.8,
+      256.5,
+      305.4
+     ],
+     "h": [
+      -1,
+      1
+     ],
+     "why": "ground sheet inside that closed building, behind shut doors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      182,
+      328,
+      258,
+      349
+     ],
+     "h": [
+      -1,
+      1
+     ],
+     "why": "ground sheet inside the solid base of the grandstand, closed by its walls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      182,
+      326,
+      258,
+      368
+     ],
+     "h": [
+      15.6,
+      36
+     ],
+     "why": "wall tops, door roofs and canopies of the grandstand"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_sal_w02_h"
+     ],
+     "why": "tree tops"
+    }
+   ]
+  },
+  {
+   "name": "upper",
+   "why": "what stands over the track: the five boxes of the grandstand, the bridge and the roof of the closed building opposite",
+   "target": [
+    {
+     "source": "main",
+     "box": [
+      182,
+      332,
+      258,
+      368
+     ],
+     "h": [
+      11,
+      15.6
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      171,
+      302,
+      178,
+      338
+     ],
+     "h": [
+      13,
+      15.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the canopies over the boxes"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "wt_bld01a",
+      "wt_bld02",
+      "wt_bld03"
+     ],
+     "why": "the closed building the game map fills with gold: its roof and towers show its outline"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "sal_back3_m",
+      "sal_back4_m",
+      "sal_back5_m"
+     ],
+     "why": "backdrop mountains in the east; the game map does not draw them"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,129 @@
+{
+ "format": "remapster-findings/2",
+ "map": "275/14",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:30Z",
+   "reviewed": {
+    "decor.svg": "230aca90dd635faa12d8795c3a9175fe7b0b10f7",
+    "drawing.svg": "eae074ebe1e5a6a38dd4db54df468386d4be7b99",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "357504815e397089a7ca000cf94cbb8a7c8f4df5"
+   },
+   "coverage": {
+    "I-6": "corridor from _pm9 to the north hall joins at every corner; way past the door fades out; the door frame takes only 0.9 yalm a side, a jog that may go (W-07)",
+    "J-6": "east side of the _pm9 corridor, closed at its corner, clean",
+    "I-7": "north diamond hall: walls meet at every notch, both mouths open; the dark cross is walked floor, rightly without a line",
+    "J-7": "east point of the north hall closed, as on the game map",
+    "G-7": "west end to 275/0 is open and fades out, as brief.md lists a passage there; 3D shows a closed door panel and nothing behind it, see report.md",
+    "H-7": "corridor into the north hall has straight sides and joins the hall at both corners",
+    "G-8": "north end to 275/0 is open and fades out, both sides straight; the same doubt as in G-7, see report.md",
+    "H-8": "only the corner of the corridor to the middle hall, joined and clean",
+    "E-9": "only the faded way past door _7mu, dashed at its sides and open",
+    "F-9": "corridor from _7mu to the west hall: bends join, the way is open; the door frame takes only 0.9 yalm a side, a jog that may go (W-07)",
+    "I-8": "south mouth of the north hall and the bends to the middle hall join; the way is open",
+    "J-9": "east corridor to 275/16 has straight sides, is open and fades out",
+    "G-9": "west hall matches the data and the game map, all notches join; the dark cross is walked floor, rightly without a line",
+    "G-10": "south point of the west hall closed, as on the game map",
+    "H-10": "corridor from the west hall enters the middle hall through an open mouth, bends join",
+    "H-9": "west side of the middle hall steps in as the data does; the frame of door _7mq takes only 0.9 yalm a side, a jog that may go (W-07)",
+    "I-9": "the wall across the middle hall is real and full height in 3D, joins both sides and is open at _7m1; benches rightly without a line",
+    "I-10": "south door _pmb to 275/15 is open, the way past it fades out; the south wall joins"
+   },
+   "summary": "The map shows the two diamond halls, the middle hall and their corridors with true shapes, and it reads as the game map does. Every wall joins, every way and passage is open, and no landmark, water or name of the game map is missing. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:47Z",
+   "reviewed": {
+    "decor.svg": "230aca90dd635faa12d8795c3a9175fe7b0b10f7",
+    "drawing.svg": "0cea0e794334b0fe624adbb9f29870546a1d0f58",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "eea057c40312dd4fabb7df66e808a0b42e713892"
+   },
+   "coverage": {
+    "I-6": "the way past _pm9 now has solid sides that go on from the walls and fade out; corridor bends join",
+    "J-6": "east side of the way past _pm9 is solid and fades out, corner joined",
+    "I-7": "north hall unchanged, notches join, both mouths open",
+    "J-7": "east point of the north hall unchanged and closed",
+    "G-7": "way past to 275/0 unchanged: solid sides, fades out; whether people get through its door is in report.md",
+    "H-7": "corridor into the north hall unchanged, straight and joined",
+    "G-8": "way past to 275/0 unchanged: solid sides, fades out; same doubt as G-7",
+    "H-8": "corner of the corridor to the middle hall unchanged, joined",
+    "E-9": "the way past _7mu now has solid sides and fades out, no dashes left",
+    "F-9": "solid sides go on past _7mu without a seam; corridor to the west hall joined and open",
+    "I-8": "south mouth of the north hall and the corridor bends unchanged, joined and open",
+    "I-9": "wall across the middle hall unchanged, joined to both sides and open at _7m1",
+    "J-9": "way past to 275/16 unchanged: solid sides, fades out",
+    "G-9": "west hall unchanged, notches join, mouths open",
+    "G-10": "south point of the west hall unchanged and closed",
+    "H-9": "west side of the middle hall and the corridor to it unchanged, joined",
+    "H-10": "mouth into the middle hall unchanged and open",
+    "I-10": "the way past _pmb now has solid sides that go on from the south door and fade out, no dashes left"
+   },
+   "summary": "The three ways past the doors to 275/12, 275/13 and 275/15 now have solid sides that fade out, like the other three of this map. Nothing else changed: walls join and every way is open. No finding is left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F029",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-covered=\"no\" is set on the three context floors to 275/13, 275/12 and 275/15. Their sides are now solid and fade out, like the other three ways of this map.",
+     "changed": [
+      "floor-3",
+      "floor-6",
+      "floor-9"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3, floor-6 and floor-9 have data-covered=\"no\", and in map.svg the sides past _7mu, _pm9 and _pmb are solid, go on from the walls without a seam and fade out. All six ways past a passage now look alike."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8",
+   "box": [
+    688,
+    720,
+    1221,
+    1304
+   ],
+   "ids": [
+    "floor-3",
+    "floor-6",
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Ways past the passages are dashed, on the maps they lead to solid",
+   "text": "These ways past a passage have dashed sides. Seen from the other side, on 275/12, 275/13 and 275/15, the same passages have solid ones, and so do most maps of the zone. All are the same door with a corridor or hall behind it, so they need one style (Z-01, E-02). Right: data-covered=\"no\" on these context floors, as 275/1, 275/6 and 275/12 have it.",
+   "status": "fixed"
+  }
+ ]
+}

@@ -1,0 +1,123 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "waterways",
+   "why": "the whole map: every hall and corridor, with its ceilings, roof timbers and tall furniture removed",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the ceilings over every hall and corridor"
+    },
+    {
+     "op": "cut",
+     "h": 12,
+     "why": "two scraps of vaulted ceiling (26 to 28 yalm) in the pits beside the two round stone landings; no floor of the map is over 7.5 yalm"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "kiarch01",
+      "kiarch04",
+      "kiarch07"
+     ],
+     "why": "roof timbers: posts and beams under the ceilings of the halls and of the east corridor, nobody walks on them"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "kiarch01",
+      "kiarch04",
+      "kiarch07"
+     ],
+     "why": "the same roof timbers, they hide the floor of the halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      176,
+      287.8,
+      208.2,
+      320.2
+     ],
+     "h": [
+      8,
+      13
+     ],
+     "why": "the tops of the workbenches and of the crates on them, southwest hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      175,
+      200,
+      180,
+      216.5
+     ],
+     "h": [
+      2,
+      9.5
+     ],
+     "why": "the tops of the stacked planks, west side of the northwest hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      204,
+      208,
+      208.6,
+      214.5
+     ],
+     "h": [
+      2,
+      9.5
+     ],
+     "why": "the tops of the stacked planks, east side of the northwest hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      295.8,
+      183.8,
+      309,
+      200.2
+     ],
+     "h": [
+      7,
+      14
+     ],
+     "why": "the tops of the barrel racks and barrels, northeast hall"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "takadai02",
+      "sizai01",
+      "sizai03"
+     ],
+     "why": "workbenches, stacked planks and barrel racks: furniture that hides the floor under it; the low platforms under the workbenches stay"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "box05",
+      "box09",
+      "box10"
+     ],
+     "ids": [
+      "0:2143",
+      "0:2144",
+      "0:2172"
+     ],
+     "why": "the crates on and under the workbenches of the southwest hall, which would float without them"
+    }
+   ]
+  }
+ ]
+}

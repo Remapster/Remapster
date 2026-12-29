@@ -1,0 +1,442 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8523a3cdfc7b192cc004571cc25b15ed18111606",
+    "features.geojson": "45e0482dcbddb8c7b872545430e40d638a3fcd9a",
+    "frame.json": "32397c7f1c1ce99b0f07ec3ce1c85e2d9942a2de",
+    "trim.json": "00346f9e685b4459997cce5066bff644016d94b4",
+    "walkable.geojson": "f883bd56418106abec95cc998c547cb3b340ace8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bank-outline",
+   "text": "The wall runs along the foot of the banks, where the dark ground of the ways ends. The green tops of the banks are not drawn as floor, though the data counts them as floor: the surveyor marked them as not floor. The traced lines ran a few px up the bank in the corners, so most were moved inward by up to about 14 px.",
+   "applies_to": {
+    "box": [
+     728,
+     856,
+     1312,
+     1384
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "five-open-ways",
+   "text": "Five ways go on to other maps: (796,892) to 264/8, (1020,988) and (1148,1052) to 264/9, (1180,1084) and (924,1148) to 264/0. They are marked data-covered=no: seen in 3D, only the leaf roof lies over them, as over the whole wood. Thickets that open and close stand in them; no line is drawn for those.",
+   "applies_to": {
+    "box": [
+     760,
+     884,
+     1216,
+     1160
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-differs",
+   "text": "The game map shows only tree crowns here and none of the ways, so the drawing does not match it. Shapes come from the texture and height maps.",
+   "applies_to": {
+    "box": [
+     728,
+     856,
+     1312,
+     1384
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "things-in-the-way",
+   "text": "The surveyor names a hollow stump at (884,952) and a hollow log at (1168,1212) with the way going through them. The floor runs on there without a line. The small piece of level 1 floor near (872,960) is the top of a thing on the bank and is left out.",
+   "applies_to": {
+    "box": [
+     864,
+     936,
+     1180,
+     1220
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stumps-in-the-bank",
+   "text": "The round root at (1132,1113) stands against the bank and is drawn as a bulge of the wall, not as a loose ring.",
+   "applies_to": {
+    "box": [
+     1122,
+     1100,
+     1140,
+     1124
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-1",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     742,
+     1151,
+     752,
+     1161
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-2",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     750,
+     1106,
+     760,
+     1116
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-3",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     755,
+     1131,
+     765,
+     1141
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-4",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     806,
+     959,
+     816,
+     969
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-5",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     855,
+     1140,
+     865,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-6",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     919,
+     1163,
+     929,
+     1173
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-7",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     945,
+     1174,
+     955,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-8",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     1087,
+     1117,
+     1097,
+     1127
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-9",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     1175,
+     1099,
+     1185,
+     1109
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-10",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     1175,
+     1059,
+     1185,
+     1069
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-11",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     791,
+     939,
+     801,
+     949
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-12",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     791,
+     867,
+     801,
+     877
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-13",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     995,
+     983,
+     1005,
+     993
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-14",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     1035,
+     983,
+     1045,
+     993
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-15",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     1123,
+     1047,
+     1133,
+     1057
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-top-16",
+   "meant": true,
+   "text": "Top of a bank cut by the edge of the data, about 8 to 10 yalms up; no way, so no floor.",
+   "applies_to": {
+    "box": [
+     1163,
+     1047,
+     1173,
+     1057
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8523a3cdfc7b192cc004571cc25b15ed18111606",
+    "features.geojson": "45e0482dcbddb8c7b872545430e40d638a3fcd9a",
+    "frame.json": "32397c7f1c1ce99b0f07ec3ce1c85e2d9942a2de",
+    "trim.json": "00346f9e685b4459997cce5066bff644016d94b4",
+    "walkable.geojson": "f883bd56418106abec95cc998c547cb3b340ace8"
+   },
+   "outputs": {
+    "drawing.svg": "730ba5d28642d9cd5fea20bc1ebfba5c3e5dbe70"
+   }
+  }
+ ]
+}

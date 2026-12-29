@@ -1,0 +1,45 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave, its ceiling taken away",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the rock ceiling, and the walls that lean in over the floor edge (above 3 they hide 2.4% of the floor)"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1425"
+     ],
+     "why": "ledges on a free-standing rock column, 4 to 10 yalm up: the top of an object, no way for people"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      278.6,
+      267,
+      280,
+      274.2
+     ],
+     "h": [
+      -2,
+      10
+     ],
+     "why": "the rim of the giant shell that sticks out behind the rock wall of the hall: outside the cave"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4
+   }
+  }
+ ]
+}

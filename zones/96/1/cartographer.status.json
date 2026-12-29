@@ -1,0 +1,349 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+    "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+    "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+    "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+    "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+    "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+    "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+    "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+    "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "east-ledge",
+   "text": "The floor steps down about 4 yalm to the east here. People can drop down into the eastern valley and cannot climb back, so the ledge closes the way on purpose. A one-way arrow pointing east fits here (E-09). The data has no path east of the ledge; I found no other obstacle in the pictures.",
+   "applies_to": {
+    "box": [
+     1488,
+     1136,
+     1506,
+     1168
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-valley-one-way",
+   "text": "Exit z2o2 is reached only by the drop at the ledge, so reach reports it as cut off. The game map draws neither the valley nor the tunnel; the pictures show both.",
+   "applies_to": {
+    "box": [
+     1497,
+     1030,
+     1692,
+     1194
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-yard-ledge",
+   "text": "The yard at the mouth of the tunnel to map 96/2 lies about 5 yalm above the ground east of it. The ledge crosses the whole width: one way, down to the east (E-09).",
+   "applies_to": {
+    "box": [
+     909,
+     976,
+     957,
+     1006
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-yard-ledge",
+   "text": "The yard at the mouth of the tunnel to map 96/2 lies about 5 yalm above the ground south of it. The ledge crosses the whole width: one way, down to the south (E-09).",
+   "applies_to": {
+    "box": [
+     914,
+     1266,
+     942,
+     1308
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bay-north",
+   "text": "Two lines side by side: the ledge people stop at, and the shore below it. The strip between is ground nobody walks.",
+   "applies_to": {
+    "box": [
+     744,
+     622,
+     772,
+     692
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bay-middle",
+   "text": "As bay-north: ledge and shore.",
+   "applies_to": {
+    "box": [
+     614,
+     846,
+     640,
+     916
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bay-southwest",
+   "text": "As bay-north: ledge and shore.",
+   "applies_to": {
+    "box": [
+     456,
+     1458,
+     480,
+     1522
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates",
+   "text": "The three gates are drawn as a deck over the road, with the arch's sides hidden under it; the game map draws none of them. The road runs through at each. The decks show no stairs up. The deck ends where the rock stands, so the gate towers beside it are not drawn.",
+   "applies_to": {
+    "box": [
+     640,
+     1430,
+     656,
+     1450
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-valley",
+   "text": "People reach this valley through the tunnel from map 96/2 (door _2op there), so its lines are at full strength (F002). The walkable data of this map alone has no floor here, which is why reach may report it as an island. The first bend of the tunnel, near (700,1163), is hidden by rock in the pictures and drawn by estimate.",
+   "applies_to": {
+    "box": [
+     580,
+     1068,
+     768,
+     1174
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-valley-towers",
+   "text": "Three round towers joined by wall walks stand across the valley, at about (628,1080), (619,1104) and (631,1127). The valley counts as reachable now, so the towers need no paler lines (F001 rests on the old state).",
+   "applies_to": {
+    "box": [
+     610,
+     1074,
+     638,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "fort-inside",
+   "text": "The brief lists ways to map 96/2 at (767,1159), (861,1021) and (864,1023) that have no floor on this map; they lie inside the fort. Nothing is drawn there on purpose.",
+   "applies_to": {
+    "box": [
+     760,
+     1015,
+     870,
+     1165
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "coast",
+   "text": "The sea lies west of the coast line. The line follows the data's shore where there is one and the game map elsewhere. Its two ends, at (702,470) and (212,1533), are open as on the game map.",
+   "applies_to": {
+    "box": [
+     205,
+     465,
+     756,
+     1540
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "portal-east-canyon",
+   "text": "A small stone doorway stands in the rock on the west side here, with paving in front. It has no door in the data. Maybe a landmark.",
+   "applies_to": {
+    "box": [
+     1332,
+     998,
+     1344,
+     1012
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-drops",
+   "text": "Five low drops of 1.6 yalm in the open fields are drawn as short ledges. The shorter ones of the same kind, under 12 px, are left out: they read as specks.",
+   "applies_to": {
+    "box": [
+     930,
+     580,
+     1215,
+     1155
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+    "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+    "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+    "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+    "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+   },
+   "outputs": {
+    "drawing.svg": "f408333cff3f7ffcbb5d672cad0debd2411523cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+    "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+    "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+    "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+    "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+   },
+   "outputs": {
+    "drawing.svg": "d116b95821ad7321a57dbe949cfcda1f92b7ca1e"
+   }
+  }
+ ]
+}

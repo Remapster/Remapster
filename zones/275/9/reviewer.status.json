@@ -1,0 +1,275 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "2bff2575d74fc195cd363119f2aea3a096ceb105",
+      "drawing.svg": "a44adcc79b2298c60cd8decbf7619b5f09003484",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6d9f2b09765a63f5b1752d03e65e7dce5748bc9a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "G-9/c2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The low steps at the top of the long hall's ramp are not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-9/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The two drop lines beside the ramp are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     },
+     "cartographer": {
+      "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     },
+     "decorator": {
+      "drawing.svg": "a44adcc79b2298c60cd8decbf7619b5f09003484",
+      "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "a8ae47bb0181c128a23da2a8c0fe3e68b053ce43",
+      "drawing.svg": "e8534b324936c9ad303a5838810bdbf6da5d8a0f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5f123f43cdd2b00448daaa584713c32bb05600c0"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-9/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The two drop lines beside the ramp are cut off square"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "G-9/c1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The two red arrows make the long hall's ramp look one-way"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "the one review after zone review r0, open: 1 medium",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     },
+     "cartographer": {
+      "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     },
+     "decorator": {
+      "drawing.svg": "e8534b324936c9ad303a5838810bdbf6da5d8a0f",
+      "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     }
+    }
+   }
+  },
+  {
+   "loop": 3,
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "why": "zone review r1",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "4c9b9adaca93ee6bec1484d65dbec4fb8883f11b",
+      "drawing.svg": "e8534b324936c9ad303a5838810bdbf6da5d8a0f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5efd025880ccc0192cf55ecdda661424a824949c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-9/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The two drop lines beside the ramp are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    1
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     },
+     "cartographer": {
+      "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     },
+     "decorator": {
+      "drawing.svg": "e8534b324936c9ad303a5838810bdbf6da5d8a0f",
+      "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: 1 medium"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: the one review after zone review r0, open: 1 medium"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 started: zone review r1; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 completed: r0: no open medium+"
+  }
+ ]
+}

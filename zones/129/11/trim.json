@@ -1,0 +1,54 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: both chambers, the tunnels and the ways to the other maps",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the cave's ceiling and the overhanging upper walls of the tunnels"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:1995",
+      "0:1996",
+      "0:1997",
+      "0:1998",
+      "0:4446"
+     ],
+     "why": "rock shelves (kai_w04*) in the wall of the north chamber, about 3 to 10 yalm up, no way up to them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1995",
+      "0:1996",
+      "0:1997",
+      "0:1998",
+      "0:4446"
+     ],
+     "why": "the same rock shelves: they hide the chamber's floor and stick out behind its wall as slabs"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:2028",
+      "0:2042",
+      "0:2420",
+      "0:3669"
+     ],
+     "why": "tops of the free-standing rock pillars (eli_iwa*), nobody can climb them"
+    }
+   ]
+  }
+ ]
+}

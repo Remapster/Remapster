@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e37c21603f5057f33eddbeee5cc6f393c4530664",
+    "edges.geojson": "b1b597a20ed4dbb891a924a225f6e34ead77f74d",
+    "features.geojson": "676c40c95b252b807fa390df13757779ce509b6c",
+    "frame.json": "6aafeb4a095261415c254c25be8664ad09c84610",
+    "trim.json": "5951bc65603c24ff62f46e42d3d725006bc4474b",
+    "walkable.geojson": "b557b304120b094a0f4a8521ee031b00f324b148"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty-on-purpose",
+   "text": "decor.svg has no shapes and labels.json has no labels on purpose. The game map shows only floor and walls here: no landmark, no gold, no water and no name except the title, which mapgen adds. The brief lists no exits, and passages get no name (E-04).",
+   "applies_to": {
+    "box": [
+     798,
+     898,
+     1350,
+     1197
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The corridors climb by smooth ramps: the height map changes evenly along them and neither the texture nor the 3D view shows treads. So no stair lines are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     798,
+     898,
+     1316,
+     1163
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "fallen-rocks-left-out",
+   "text": "A few low fallen rocks lie on the floor of the southeast chamber. The game map does not draw them and the walkable floor runs on through them, so they are left out.",
+   "applies_to": {
+    "box": [
+     940,
+     1036,
+     972,
+     1072
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-floor-pattern-left-out",
+   "text": "The light blocks and bands in the hall are a paving pattern, raised by a low kerb that people walk over. The four small diamonds at (1116, 1008), (1180, 1008), (1116, 1040) and (1180, 1040) are ornaments that the brief counts as no floor of their own; the floor runs on under them. The game map draws none of this, so it is left out.",
+   "applies_to": {
+    "box": [
+     1065,
+     973,
+     1231,
+     1075
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e37c21603f5057f33eddbeee5cc6f393c4530664",
+    "edges.geojson": "b1b597a20ed4dbb891a924a225f6e34ead77f74d",
+    "features.geojson": "676c40c95b252b807fa390df13757779ce509b6c",
+    "frame.json": "6aafeb4a095261415c254c25be8664ad09c84610",
+    "trim.json": "5951bc65603c24ff62f46e42d3d725006bc4474b",
+    "walkable.geojson": "b557b304120b094a0f4a8521ee031b00f324b148"
+   },
+   "outputs": {
+    "decor.svg": "46b19354175196fae88c4a80b5126114e7e4f47e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

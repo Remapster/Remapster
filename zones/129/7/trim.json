@@ -1,0 +1,8 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "the one cave floor, its roof removed",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "why": "the cave's roof over the whole floor"},
+           {"op": "notfloor", "names": ["kai_w04_h", "kai_w04b_h"], "why": "rock shelves in the wall of the east chamber, tops 5 to 8 yalm over the floor with no way up; their backs stick out behind the rock"},
+           {"op": "drop", "names": ["kai_w04_h", "kai_w04b_h"], "why": "the same shelves overhang the chamber's floor and hide its edge"},
+           {"op": "notfloor", "names": ["kai_w06b_h", "kai_w06c_h", "kai_w06d_h", "kai_w06e_h", "kai_w06f_h", "kai_w06g_h"], "why": "stones piled up as pillars, tops nobody can reach"},
+           {"op": "notfloor", "box": [263.4, 259.2, 265.0, 261.0], "h": [8.0, 11.2], "why": "top of the hanging rock eli_iwa02 under the roof"}]}]}

@@ -1,0 +1,120 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the two halls, the three round chambers and the corridors between them; the map has one storey",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, beams and door heads over the halls, chambers and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248,
+      192,
+      264,
+      208
+     ],
+     "h": [
+      156,
+      190
+     ],
+     "why": "door heads, wall brackets and wall ledges 6 yalm and more over the floor (150) of the round chamber: carving nobody can stand on"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      232,
+      224,
+      248,
+      240
+     ],
+     "h": [
+      156,
+      190
+     ],
+     "why": "door heads, wall brackets and wall ledges 6 yalm and more over the floor (150) of the round chamber: carving nobody can stand on"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      240,
+      216,
+      256
+     ],
+     "h": [
+      156,
+      190
+     ],
+     "why": "door heads, wall brackets and wall ledges 6 yalm and more over the floor (150) of the round chamber: carving nobody can stand on"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      264.5,
+      210,
+      295.5,
+      240
+     ],
+     "h": [
+      165,
+      195
+     ],
+     "why": "door heads, brackets and pillar tops over the square hall (floor 160), and a ledge at 186 under its ceiling that is only in the collision data"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      217,
+      256,
+      248,
+      272
+     ],
+     "h": [
+      164,
+      195
+     ],
+     "why": "door heads, brackets and the tops of the slanting walls over the low end of the long hall (floor 160)"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      217,
+      272,
+      248,
+      287
+     ],
+     "h": [
+      173.5,
+      195
+     ],
+     "why": "the two big wall brackets (174 to 178) and wall tops beside the ramp, which climbs from 160 to 170"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      216,
+      287,
+      248,
+      311
+     ],
+     "h": [
+      175.5,
+      202
+     ],
+     "why": "door heads, brackets and wall ledges over the high end of the long hall (floor 170)"
+    }
+   ]
+  }
+ ]
+}

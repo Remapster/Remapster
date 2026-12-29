@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls and corridors of the floor, roofs cut away",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      215,
+      191,
+      297,
+      265
+     ],
+     "h": [
+      2.5,
+      19
+     ],
+     "why": "cornices, wall tops, roof tops, door heads and the shoulders of the pillars, 3 to 18 yalm over the one floor (0 to 2 yalm); no stair or ramp leads up"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, cornices, upper walls and door heads over the one floor; the bases of the pillars and the plinth of the walls stay"
+    }
+   ]
+  }
+ ]
+}

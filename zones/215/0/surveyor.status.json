@@ -1,0 +1,121 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (land 0.980; all floor 0.980); marked not floor, in none of these shares: 1007.3 m.u.² of reached floor: land.ops[24] 192.2 (invisible collision plane at -40 in the chasm, with the feet of the cliff faces on it: no ground is drawn there, the rock goes on down to -75 to -115); land.ops[25] 128.1 (invisible collision plane at -40 in the chasm, with the feet of the cliff faces on it: no ground is drawn there, the rock goes on down to -75 to -115); land.ops[26] 167.8 (invisible collision plane at -40 in the chasm, with the feet of the cliff faces on it: no ground is drawn there, the rock goes on down to -75 to -115); land.ops[27] 519.3 (leaf tops of the tall broad-leaved plants on the eastern plain: canopy tops, no floor; the ground under them then shows); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasm-plane",
+   "text": "The data has a flat floor at -40 yalm in the chasm: three straight-edged rectangles. No ground is drawn there, the rock goes on down to about -75 to -115, and walkable.geojson has no floor at that height. The trim marks it as not floor. Do not draw floor with straight edges in the chasm. The chasm itself stays as the game map draws it. Whether a player who falls in can stand on that plane is not known from the data.",
+   "applies_to": {
+    "box": [
+     209,
+     192,
+     259,
+     307
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-edges",
+   "text": "The traced wall lines follow the chasm's two edges only in part, since the plane at -40 no longer counts as floor. Keep the chasm edges of the original's drawing: the chasm is the same here. The game draws no rock at two bends, near (225, 238) and (263, 265) in map units, so the picture shows the chasm broken there; the game map draws it as one band.",
+   "applies_to": {
+    "box": [
+     200,
+     183,
+     265,
+     312
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-tunnels",
+   "text": "The three exits of the original are gone. The north tunnel can still be walked up to its closed end near (252, 214) in map units, and the short one at G-6 up to its closed end near (220, 206): draw both that far and close them with a wall. At G-10 the tunnel ends closed at (236, 314). There is no floor in the pieces the brief lists as gone at G-6 and G-10.",
+   "applies_to": {
+    "box": [
+     217,
+     202,
+     263,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plants-and-rocks",
+   "text": "The trim cuts tall plants and boulders 3 yalms over the floor. The leaf tops of the broad-leaved plants on the eastern plain (_objd1_h to _objd6_h) are marked as not floor, so the ground under them shows. The plants are not gone from the game: the drawn ones stay. Most short traced lines on both plains are rocks and small rises.",
+   "applies_to": {
+    "box": [
+     140,
+     192,
+     380,
+     332
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ridges-removed",
+   "text": "The game map draws mountains between the two plains and around the chasm. The trim removes them where they lie over the tunnels. They have no floor people walk on; the tunnels under them do.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68"
+   }
+  }
+ ]
+}

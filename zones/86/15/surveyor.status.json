@@ -1,0 +1,116 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.984; all floor 0.984); marked not floor, in none of these shares: 44.5 m.u.² of reached floor: cave.ops[1] 23.7 (ground buried inside the solid boulder 0:350 (mi_iwa_01); people walk over its top, which shows); cave.ops[2] 13.3 (ground buried inside the solid boulder 0:350 (mi_iwa_01); people walk over its top, which shows); cave.ops[3] 4.3 (ground buried inside the solid boulder 0:350 (mi_iwa_01); people walk over its top, which shows); cave.ops[4] 4 (ground buried inside the solid boulder 0:350 (mi_iwa_01); people walk over its top, which shows); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "boulder",
+   "text": "A solid boulder (mesh 0:350) stands in the big cavern. People walk up sandy ramps onto it: its top is floor, 2 to 9 yalm over the ground. The data also has ground inside it, which nobody can stand on: do not draw a way under it, and no dashed walls. The wall lines do not trace its steep sides; the texture picture shows them as grey bands. The game map does not draw the boulder.",
+   "applies_to": {
+    "box": [
+     253.5,
+     253,
+     267.5,
+     265.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "damp-hollows",
+   "text": "The dark patches at about (248, 244), (253, 250), (235, 282), (326, 234), (250, 214) and (330, 245) are hollows of darker sand with plants, about 1 yalm deep where measured. The data flags them as water, but the points probed at (247.5, 244) and (235, 282) have only the ground mesh and no water surface. The game map draws plain floor there. The last four lie across a tunnel: the floor runs on through them, also where the floor data and wall lines stop at their edge.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pits",
+   "text": "Dark side caves at about (314, 216) and (264, 282), and a smaller hole at (234, 233), drop about 6 to 10 yalm below the cavern floor. The data says nobody reaches them. The game map marks these three spots with a green patch and leaves the wall open there; glowing green plants grow at their mouths. The trim shows them down to the bottom. The hexagons in the two large ones are rock pillars, cut through.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-burrows",
+   "text": "The narrow dark spikes that stick out of the walls, straight or hooked, are small burrows in the rock. The game map draws none of them. The wall lines run into several: those stubs are not walls of the cave.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sw-tunnel",
+   "text": "The brief calls the south-west part floor behind door _kec. It is the cave going on: the game map draws it as one with the rest, and it leads to the passage to 86/14.",
+   "applies_to": {
+    "box": [
+     224,
+     280,
+     263,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-lost",
+   "text": "The trim removes the cave roof and the upper parts of walls and pillars only. No shape the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   },
+   "outputs": {
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67"
+   }
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "halls", "why": "the halls and corridors of the ruins, one walked level throughout",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "why": "ceilings and upper walls over the halls and corridors"},
+           {"op": "notfloor", "names": ["ar_rm_wall01", "ar_rm_wall01_1", "ar_rm_wall02", "ar_rm_wall02_1"], "why": "cornices and tops of the door frames on the hall walls, 8 yalms and more over the floor, no way up"},
+           {"op": "notfloor", "names": ["ar_co_ten01", "ar_st_ten01", "ar_slst_ten01"], "why": "ceiling edges of the corridors, 9 yalms over the floor, no way up"},
+           {"op": "notfloor", "names": ["ar_ts_pole01_h"], "why": "tops of the four squat pillars round each teleporter, over 3 yalms high"}]}]}

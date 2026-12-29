@@ -1,0 +1,213 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "bb2b936e0a2f9a9b901845150c1c364b9ca981aa",
+      "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "54a489c5c3a2736297b6600d493284adf7ecaf37"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "I-8/c1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The root legs of the great tree read as a scribble across the way"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "H-9/a2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "To check in the game: can people walk up onto the grassy bank tops?"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "8a528055005ed467df97509f6905764b64378acf",
+      "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "afd2580598380143504ad200011337204dcc0410"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "H-9/a2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "To check in the game: can people walk up onto the grassy bank tops?"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+      "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+      "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+     },
+     "cartographer": {
+      "edges.geojson": "46c5b809926d2537ed4254ea003a241a1a148762",
+      "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+      "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+      "trim.json": "926e5b8da754263141d8e7e07dd581059637bde7",
+      "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+     },
+     "decorator": {
+      "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+      "edges.geojson": "46c5b809926d2537ed4254ea003a241a1a148762",
+      "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+      "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+      "trim.json": "926e5b8da754263141d8e7e07dd581059637bde7",
+      "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "zone-reviewer",
+   "at": "2026-12-29",
+   "why": "zone review r0",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-29",
+     "reviewed": {
+      "decor.svg": "ebc6c5ba90f1c1fcbbf5ce1387a9d7036c02ba2e",
+      "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "0534b5962fd8a0c85d4bba436900eb08925792b6"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "H-9/a2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "To check in the game: can people walk up onto the grassy bank tops?"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "reviews": 1,
+   "zone": [
+    1,
+    0
+   ],
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-29",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+      "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+      "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+     },
+     "cartographer": {
+      "edges.geojson": "46c5b809926d2537ed4254ea003a241a1a148762",
+      "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+      "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+      "trim.json": "926e5b8da754263141d8e7e07dd581059637bde7",
+      "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+     },
+     "decorator": {
+      "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+      "edges.geojson": "46c5b809926d2537ed4254ea003a241a1a148762",
+      "features.geojson": "8f6879c8a97fffee7a45f2af4062a9acababe69b",
+      "frame.json": "157d629a930542119c75265e574a897de98c6f9b",
+      "trim.json": "926e5b8da754263141d8e7e07dd581059637bde7",
+      "walkable.geojson": "42ba03c3c915b153204e46431f1efb0abe853189"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "zone-reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+s=open('scratch/draw.py').read()
+s=s.replace("    x+=1; w=12","    x,w=(x-1,15) if (x,y)==(876,920) else (x+1,12)")
+s=s.replace("    y+=1; w=12","    y,w=(y-1,15) if y in(876,966) else (y+1,12)")
+s=s.replace("bridge(e1+' '+e2,[e1,e2])","bridge(e1+' '+e2,[e1.replace('975,977','975,976').replace('1048,909','1046,907'),e2.replace('982,977','982,975')])")
+open('scratch/draw.py','w').write(s)

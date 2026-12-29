@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "floor",
+   "why": "the one walkable floor of the map: two halls, the corridors and the small rooms between them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, roof edges and the upper parts of the walls over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      184,
+      224,
+      297,
+      320
+     ],
+     "h": [
+      6.8,
+      20.5
+     ],
+     "why": "mouldings halfway up the walls, tops of door frames, urn tops and the upper faces of the ceilings, 7 to 20 yalm up; the real floor ends at 6.2 yalm and no stairs lead higher"
+    }
+   ]
+  }
+ ]
+}

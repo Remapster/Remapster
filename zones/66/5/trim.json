@@ -1,0 +1,80 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "grounds",
+   "why": "the caves, tunnels and pools of the training grounds, roofs taken away",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "tunnel ceilings, tree crowns and the high rims over the floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "rz3_rob_st1",
+      "rz3_rob_coo1"
+     ],
+     "why": "second, dry version of six terraces and three banks (0:2853-2858 and the rz3_rob_coo1 tiles): grass over the pools and mounds over the walkable ground of the i_rz3_rob_* tiles in the same places; the game map draws the pools"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "_tank_base"
+     ],
+     "why": "top of the standing tank (there twice, 0:1212 and 0:2723): furniture, no floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_tank_base",
+      "tank_tubo",
+      "tank_tubo_futa",
+      "tank_kazari",
+      "tank_hisyaku"
+     ],
+     "why": "the tank with its jars, which hides the ground under it; the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:3061",
+      "0:3083",
+      "0:3082",
+      "0:3012",
+      "0:3013",
+      "0:3011",
+      "0:3053",
+      "0:3010"
+     ],
+     "h": [
+      -0.5,
+      7
+     ],
+     "why": "tops of the ceiling seams over eight tunnel gates, 9 yalms over the way, which the data counts as floor: the cut left them as black bars across the tunnels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      207.4,
+      198,
+      208.5,
+      202
+     ],
+     "h": [
+      2.4,
+      3.3
+     ],
+     "why": "top of the tunnel ceiling over the gate to map 66/6, where the data ends: the same seam as at the other gates"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,115 @@
+{
+ "format": "remapster-findings/2",
+ "map": "264/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:59Z",
+   "reviewed": {
+    "decor.svg": "0652a158a1a9e72ec77fffda4a8d353a1f3286ff",
+    "drawing.svg": "14f1202bf537e0ced66ff39ab6b5bfa633cad017",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "90874914d8b37d7020506553081a2bd9df3fe597"
+   },
+   "coverage": {
+    "H-7": "only wood on land outside the paths, as the game map's faded wood; no floor in the data's height map here",
+    "I-7": "the clearing and its bend follow the foot of the banks in the height map; closed all round, joined to the way south; the bump at 1168,914 is a tall rock, not a great tree",
+    "H-8": "walls and the bank island in the middle follow the heights; the way at door _pea (1004,984) is open, the tool's 'wall through' is only the banks beside it",
+    "I-8": "both ways round the island are open, door _pe9 (1132,984) is open between its banks, the passage at door _7bj is open and fades out",
+    "J-7": "the east wall of the clearing sits at the foot of the bank; the rest is wood on land, no way on",
+    "F-8": "wood on land; the small corner of the west path at d4 follows the bank",
+    "G-8": "the west passage at door _7by is open and fades out; the way round the great tree at 902,995 is open to the north and east, as the heights have it; the crossing below is right",
+    "F-9": "the west den is closed all round as the high banks there are; its neck to the east is open, south of the great tree at 835,1168",
+    "G-9": "the ways on both sides of the bank and the south clearing follow the heights; the jog at 904-929,1112-1120 is boulders; south passage open",
+    "H-9": "the east den is closed all round, its neck to the north open; the hollow tree is a paper ring round its floor, open to the west",
+    "I-9": "the passage at door _7bj goes on 34 px and fades out, no line across; the rest is wood on land",
+    "G-10": "the south passage at door _7bl goes on 34 px and fades out, no line across; wood kept clear of it"
+   },
+   "summary": "The paths, dens and clearings follow the texture and the heights, every way is open and the three passages at the doors are open and fade out. The wood has the outline of the game map, and the great trees and the hollow tree stand in their places. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T06:02Z",
+   "reviewed": {
+    "decor.svg": "64eff815098e269f08dafa93e22948de8d510e9d",
+    "drawing.svg": "14f1202bf537e0ced66ff39ab6b5bfa633cad017",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5de610baeb98dbf3bdc38544f9e8a7be45e8d959"
+   },
+   "coverage": {
+    "H-7": "unchanged, only wood on land",
+    "G-8": "great-tree-north is a rounded brown outline with a dot; the wall bends round it on the side of the path, the way past it stays open; the outline comes very near the wall at its south-east side and still reads as its own line",
+    "H-8": "unchanged and clean; the way at door _pea is open",
+    "F-8": "unchanged, wood on land and the corner of the west path",
+    "F-9": "the den and its neck are open to the east; the edge of great-tree-west lies close behind the wall and does not cross it",
+    "G-9": "great-tree-west is a rounded brown outline with a dot, close inside its wall, still two lines; the ways east and south of it stay open; the rest is unchanged",
+    "H-9": "unchanged; the hollow tree is open to the west",
+    "G-10": "unchanged; the south passage is open and fades out"
+   },
+   "summary": "The two great trees are now rounded brown outlines with a dot, inside their walls. Nothing else changed and every way is still open. No new fault found."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both great trees are now a rounded rm-s-decoration outline with a dot, inside the wall, which stays as it was. 264/8 is not in this sandbox, so size and dot follow the finding's words, not a look at big-tree-nw.",
+     "changed": [
+      "great-tree-north",
+      "great-tree-north-trunk",
+      "great-tree-west",
+      "great-tree-west-trunk"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both great trees are now rounded rm-s-decoration outlines with a dot, inside their walls, as the finding asks. The walls are as they were. 264/8 is not in this sandbox, so the likeness to big-tree-nw is judged by the finding's words only."
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    888,
+    983,
+    914,
+    1006
+   ],
+   "ids": [
+    "great-tree-north",
+    "great-tree-north-trunk",
+    "great-tree-west",
+    "great-tree-west-trunk"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The big tree at the bend is drawn in another way than on 264/8",
+   "text": "Here the big tree is a dark, angular ring with an angular one inside. On 264/8 the same kind of tree at the same kind of bend is a brown, rounded outline with a dot in it, such as big-tree-nw. One kind of thing has one style (Z-01). Right: draw the two trees as on 264/8, rounded, rm-s-decoration with the dot; the wall round them stays. Also in: G-9.",
+   "status": "fixed"
+  }
+ ]
+}

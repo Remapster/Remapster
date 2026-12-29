@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "1cfa9ce608c231c3bc40b83f331cdce4865d0d89",
+    "features.geojson": "f9138ec9dfd9643e7b98969720c92dac780a36ed",
+    "frame.json": "fc986fc5a2f397e479adb79a1b46850c1c1b35f1",
+    "trim.json": "95aa075f3a3c7b49224be8470689ddc4c521bb06",
+    "walkable.geojson": "953a9919e9a7d5a65d369428d28739267a5d0576"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gamemap-offset",
+   "text": "The game map lies off the data, by eye by about 5 to 10 px to the east and south in most places. The walls follow the data; do not move them to fit the game map.",
+   "applies_to": {
+    "box": [
+     820,
+     730,
+     1245,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "northeast-end",
+   "text": "The northeast tunnel climbs from about -30 to -8 yalms and ends closed near (1238, 795). The game map stops it short near (1190, 835). The data has the longer shape, so it is drawn whole. It is a ramp without steps: no stairs. The tall drops the reports list along its sides are the feet of the walls, not ledges.",
+   "applies_to": {
+    "box": [
+     1104,
+     784,
+     1242,
+     896
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-bends",
+   "text": "Past the edge the way to 271/8 bends north at once, as in the zone's geometry and on the game map; the ways to 271/3 and 271/9 run on west and a little north. The bends are meant.",
+   "applies_to": {
+    "box": [
+     785,
+     775,
+     832,
+     872
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "inner-doors",
+   "text": "Doors _pi3 (1116, 892) and _pii (1052, 1020) stand in the tunnels and fill their whole width. The tunnel is open there, with no line across and no narrowing.",
+   "applies_to": {
+    "box": [
+     1040,
+     885,
+     1128,
+     1026
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-bumps",
+   "text": "Bumps in the cave floor of 1 to 1.3 yalms, each 3 px long or so, have no line: they are uneven ground people walk round, not ledges.",
+   "applies_to": {
+    "box": [
+     990,
+     1200,
+     1085,
+     1262
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "1cfa9ce608c231c3bc40b83f331cdce4865d0d89",
+    "features.geojson": "f9138ec9dfd9643e7b98969720c92dac780a36ed",
+    "frame.json": "fc986fc5a2f397e479adb79a1b46850c1c1b35f1",
+    "trim.json": "95aa075f3a3c7b49224be8470689ddc4c521bb06",
+    "walkable.geojson": "953a9919e9a7d5a65d369428d28739267a5d0576"
+   },
+   "outputs": {
+    "drawing.svg": "5cff9e70bb989c00d7ce197dda903dec0a50f383"
+   }
+  }
+ ]
+}

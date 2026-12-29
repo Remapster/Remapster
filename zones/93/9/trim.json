@@ -1,0 +1,46 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the whole mine: the hall, the tunnels and the three passages lie on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      239,
+      227,
+      289,
+      289
+     ],
+     "h": [
+      4.4,
+      12
+     ],
+     "why": "tops of the timber frames in the tunnels and rock ledges high on the hall's north wall, nobody can reach them"
+    },
+    {
+     "op": "cut",
+     "h": 3.2,
+     "why": "rock ceiling and the cross beams of the timber frames over the floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:402"
+     ],
+     "why": "rock pile in the mouth of the passage to 93/10, floor runs on under it"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 5
+   }
+  }
+ ]
+}

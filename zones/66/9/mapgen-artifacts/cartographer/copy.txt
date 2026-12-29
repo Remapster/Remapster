@@ -1,0 +1,19 @@
+usage: svgq traced copy [-h] [-f FILE] [--json] [--box X0 Y0 X1 Y1] [--all]
+                        --area AREA [--trim TRIM] [--hidden] [--dry-run]
+                        [--walls WALLS]
+                        [ids ...]
+
+positional arguments:
+  ids                the traced ids (wall-t...)
+
+options:
+  -h, --help         show this help message and exit
+  -f, --file FILE    an SVG to read (repeatable); default the placed ones
+  --json             print JSON
+  --box X0 Y0 X1 Y1  or every line touching this box
+  --all              or every line
+  --area AREA        the area group they go in
+  --trim TRIM        only lines traced from these trims
+  --hidden           as walls-hidden (under a floor drawn over them)
+  --dry-run          print what would be added, change nothing
+  --walls WALLS      the walls.svg (default out/walls.svg, else walls.svg)

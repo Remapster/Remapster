@@ -1,0 +1,59 @@
+{
+ "format": "remapster-findings/2",
+ "map": "70/5",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:45Z",
+   "reviewed": {
+    "decor.svg": "ab3c645b1da7c5a0264a7a29f4252cbebd93a050",
+    "drawing.svg": "129dd404195c05ad75f46ffee1b5f456fbadfb4f",
+    "labels.json": "43c3ec59e9ab41d8df4d4adf9ce94e56d07a6cfe",
+    "map.svg": "aef6c45d2f2d86d0f6c38472687f6fff97318897"
+   },
+   "coverage": {
+    "G-7": "north half of the west hall: straight outline on the floor's edge; the shuttered windows are left out as nooks (W-07), fine",
+    "H-7": "only the shallow bay in the west hall's east wall; it follows the data and the game map, clean",
+    "G-8": "west hall and corridor: the doorway is open, the corridor is walled on both sides, clean",
+    "H-8": "main hall, both alcoves and the corridor mouth agree with the data. The two 1.1 yalm drops the check lists are the two sides of the counter, which is drawn as a counter with paper inside (R-05), so no ledge is due (W-05). The island is meant: the south door is open. The low platform and the carpet are walked over and not on the game map, so leaving them out is right",
+    "I-8": "only the main hall's east wall on the cell's west edge; it is whole, nothing else belongs here",
+    "H-9": "the way past the south door fades out, the arrow starts at its end and points at Port Jeuno as on the game map; the label is clear of lines. The exit has no link, see the finding for data"
+   },
+   "summary": "A small, clean map: two halls, the corridor between them, two alcoves and the way out to Port Jeuno. Walls, floor and counter agree with the data and the game map, and every way is open. Only the data for the exit is missing, so the finished map has no link to Port Jeuno."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "data",
+   "cell": "H-8/c4",
+   "box": [
+    1016,
+    1066,
+    1032,
+    1106
+   ],
+   "ids": [
+    "exit.port-jeuno"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The exit to Port Jeuno is not in the data, so its label has no link",
+   "text": "The brief and exits.json list no exit for this map, but the game map prints an arrow and the name Port Jeuno at the south door. The decorator added the arrow and label exit.port-jeuno by hand, which is right, but without the field link, as no file in the folder gives the zone's number. Right would be the exit in the data at about 1024,1070, leading south to Port Jeuno, or the link put in by hand by somebody with the zone list. The drawing itself needs no change. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,9 +1,13 @@
-# Report, map 143/1, round r1
+# Report, map 143/1, round r0 (regeneration ticket)
 
 ## This round
-- F001: right, and fixed. Four tunnels now end in a rounded wall on each side of a heap of rock, at (928,972), (968,992), (992,907) and (1148,992). The floor between the ends is out. In r0 I took the floor under the rock for a way through.
-- The fifth heap, at (972,1056), stays open because the game map leaves a gap there. In the data it blocks the tunnel as much as the others.
-- Every part of the mine can still be reached, also in a test with the fifth heap closed.
+- heap-fifth-closed: done. The tunnel at the heap of rock at (972,1056) now ends in a rounded wall on each side, at x 966 and x 976, like the four other heaps. The floor between is out.
+- The game map leaves a gap there. The remark goes before it: a tester found the heap shut from both sides in the game.
+- From the exit, the way to the water hall is now round over G-8 and H-7. The reach check finds the exit, both passages and the lift still joined, and no island.
+- The handoff heap-open is gone; heaps-closed now names all five. Nothing else in the drawing changed.
+
+## Earlier
+- F001, in the last run: the tunnels at (928,972), (968,992), (992,907) and (1148,992) were closed the same way.
 
 ## What I did
 - Walls follow the edge of the walkable floor, with few points. All ground is rock, so all walls are natural, except the lift platform.
@@ -18,9 +22,8 @@
 - Two gaps in the cave ledges, at (849,813) and (1197,880), are drawn 2 to 4 px wider than measured, so that the way up shows.
 
 ## Unsure
-- Whether people get past the heap at (972,1056), and so whether the straight way from the exit to the water hall is open. Nobody has tried any of the five in the game.
 - Whether people can jump from the south hall down to the water hall.
 - The heights are left as mapgen set them. The upper caves and the south hall, 8 to 16 yalm up, hardly look lighter than the rest.
 
 ## Checks
-reach and doors are fine. lint names only ends of ledges that stop in the open. The drops still listed are the tower, the boulders, low shelves and the part of the exit tunnel that is left out.
+reach and doors are fine. lint names only ends of ledges that stop in the open. The drops still listed were not looked at one by one this round. They include the heaps at (972,1056), (928,972) and (968,992), and the heap of dirt at (1186,927), which the surveyor notes as a heap with floor under it.

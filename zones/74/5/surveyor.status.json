@@ -1,0 +1,151 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.999; all floor 0.998); marked not floor, in none of these shares: 428.1 m.u.² of reached floor: halls.ops[1] 420.6 (cornices, vault tops and door lintels; the highest walked floor is the north middle hall at 4); halls.ops[2] 1.6 (door lintels and cornices of the south middle hall, whose floor is at -4); halls.ops[3] 6 (tops of the four big pillar stumps round the middle hall's teleporter); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8a44894cb332c0d53875ab9cc0561e424e15b481",
+    "frame.json": "0ba5509eb1bf1828a36d4c3161ac522ebeb9589a",
+    "walkable.geojson": "45e77eb85755f8e80de0c398a1a735e43a9c2b81"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "One trim, halls, shows the whole map. The pieces P1 to P361 that the brief lists over the floor, those marked as crossing it too, are wall cornices, corridor vaults and door lintels, 3 to 14 yalm over the floor. They look like ledges in the ceiling, with no stair up to them. Draw none of them in floor-L1 and no walls-hidden under them.",
+   "applies_to": {
+    "box": [
+     208,
+     200,
+     304,
+     312
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "heights",
+   "text": "Everything lies at 0 but the north middle hall (at 4) and the south middle hall (at -4). The two straight corridors with stairs lead to them: up going south in the north one, down going north in the south one.",
+   "applies_to": {
+    "box": [
+     248,
+     216,
+     264,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-halls-closed",
+   "text": "The three middle halls, one below the other, are not joined: about 1 map unit of nothing lies between them, and the floor differs by 4 yalm. The shallow niches facing each other at (256, 248) and (256, 264) are blind. The game map closes them too.",
+   "applies_to": {
+    "box": [
+     248,
+     246,
+     264,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blind-doors",
+   "text": "Four short stubs of floor end behind a closed door, with no floor of this map after them: north middle hall east (264, 240), north-east hall east (280, 224), south middle hall west (248, 272), south-west hall west (232, 288). The game map draws a plain wall there and the brief lists no exit: close the wall in front of them. The other small niches in the hall walls are ornament.",
+   "applies_to": {
+    "box": [
+     230,
+     222,
+     282,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Halls and corridors join through short doorways about 1.6 map units (4 yalm) wide, where the game map draws the full width of the corridor. The wall lines are ragged at the doorways, where the door frames stand: draw one straight opening of the true width. The two doors of the brief, _22d and _22e, are the west and east doorways of the centre hall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "posts-and-discs",
+   "text": "The centre hall has a low platform with a teleporter between four thick pillar stumps, 3 to 4 yalm high. The blue discs at (256, 256), (272, 224) and (240, 288) are the tops of such platforms, not water. The small closed line in the middle of the north-west hall (240, 224) and of the south-east hall (272, 288) is a column. The round bases in the two big halls, four in each, and in the northmost and southmost halls, one in each, carry columns; the trim cuts these off.",
+   "applies_to": {
+    "box": [
+     208,
+     200,
+     304,
+     312
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-lost",
+   "text": "The trim removes ceilings, vaults, columns and upper walls only. The game map draws none of them, so no shape of it is lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8a44894cb332c0d53875ab9cc0561e424e15b481",
+    "frame.json": "0ba5509eb1bf1828a36d4c3161ac522ebeb9589a",
+    "walkable.geojson": "45e77eb85755f8e80de0c398a1a735e43a9c2b81"
+   },
+   "outputs": {
+    "trim.json": "085167955ccf27b8daf9d73123752b9643c58d6d"
+   }
+  }
+ ]
+}

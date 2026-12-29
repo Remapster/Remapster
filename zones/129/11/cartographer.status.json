@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4c85ce6f758b9b5eb6e7738ff0d1bf5c93059b8e",
+    "features.geojson": "6f54b86af2fd374dfff742a94c5ae87b8d6fd528",
+    "frame.json": "1ecd771933debec9a0182e6d47eb3b57771e2337",
+    "trim.json": "de1aa6c1c14cdd2edd1493cdbe18d00c00f5482c",
+    "walkable.geojson": "b4464f76792c93f99918c34eaac17adb86451bec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-pillars-left-out",
+   "text": "Free-standing rock pillars at (890,899), (878,943), (926,1120) and (1020,1281), and a rock about 2.3 yalm high at (899,937), are not drawn: they are at most about 8 px wide, the game map shows none, and walkable.geojson has no hole for them. By their foot they are nearer 17 than 9 square yalms, so W-08 can be read either way. The reviewer may want them as small closed outlines.",
+   "applies_to": {
+    "box": [
+     874,
+     894,
+     1024,
+     1285
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-shelves-left-out",
+   "text": "The rock shelves in the walls of the north chamber have no line and no floor, and the bulges of walkable.geojson west of x 864 are left out: nobody gets up there. The wall is the edge of the ground floor.",
+   "applies_to": {
+    "box": [
+     852,
+     864,
+     932,
+     956
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The game map closes all eight ends of the tunnels. They are passages to maps 8, 12, 13, 15 and 17, so they are open here and run on 36 px.",
+   "applies_to": {
+    "box": [
+     832,
+     796,
+     1188,
+     1388
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doors-inside-tunnel",
+   "text": "svgq doors reports a wall through _llb (960,1120) and _lld (992,1216). Both doors stand across a tunnel: the lines it names are the tunnel's two sides, and the way between them is open at full width.",
+   "applies_to": {
+    "box": [
+     940,
+     1100,
+     1012,
+     1232
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-floor",
+   "text": "One floor piece for the whole cave, no crossing ways. The small chamber lies at about -10 yalm; the east tunnel goes down to -30 at the passage to map 13, so compose changes the tone near (1108,1178). That is the ramp, no ledge.",
+   "applies_to": {
+    "box": [
+     1001,
+     1111,
+     1152,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4c85ce6f758b9b5eb6e7738ff0d1bf5c93059b8e",
+    "features.geojson": "6f54b86af2fd374dfff742a94c5ae87b8d6fd528",
+    "frame.json": "1ecd771933debec9a0182e6d47eb3b57771e2337",
+    "trim.json": "de1aa6c1c14cdd2edd1493cdbe18d00c00f5482c",
+    "walkable.geojson": "b4464f76792c93f99918c34eaac17adb86451bec"
+   },
+   "outputs": {
+    "drawing.svg": "29b36a459bd28147efa71921309f81c722b02083"
+   }
+  }
+ ]
+}

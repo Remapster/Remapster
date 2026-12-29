@@ -1,0 +1,139 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (tunnels 0.992; all floor 0.987); marked not floor, in none of these shares: 8.2 m.u.² of reached floor: tunnels.ops[1] 4.7 (flank of the ice column (0:3224) that stands from floor to ceiling in the west chamber: nobody stands there; the floor at its foot stays); tunnels.ops[2] 2.6 (inner side of the ice arch 0:1802 (door _1xd), no walkway; the floor through the arch stays); tunnels.ops[3] 0.9 (inner side of the ice arch 0:1954 (door _jxc), no walkway; the floor through the arch stays); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "5b42e6f15b2db80025fc3e6730a48341407d1d42",
+    "frame.json": "5d1718b94ada5b1f4555ee0cd418b3f1dda85ec9",
+    "walkable.geojson": "d27a38f99dd96759a6d5d1518bed3f9291b1a9be"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-level",
+   "text": "One trim, tunnels, shows the whole map: natural cave tunnels and chambers that never cross over each other. Nothing here needs a bridge or a dashed wall. The level 1 pieces in the brief are not walkways: P2 is the flank of an ice column, P80 and P116 are the inner sides of ice arches. These three are marked as not floor. The other small level 1 pieces (under 8 square yalms each) are the same kind of arch side, or slivers of the tunnel mesh 6 to 10 yalms over the floor; draw none of them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-column",
+   "text": "A column of ice stands in the west chamber, from the floor to the ceiling, about 6 map units wide at its foot. The cut takes its upper part, so the picture shows a hollow white ring: it is a solid column people walk round, not a pit. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     251.5,
+     261.5,
+     258,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-floor",
+   "text": "The blue-grey sheet in the north of the west chamber is smooth ice, level with the ground and walked on. It is floor, not open water. The two brown humps in it are rocks.",
+   "applies_to": {
+    "box": [
+     250,
+     251,
+     262,
+     261
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-arches",
+   "text": "The white squares across the tunnels are arches of ice with icicles, at the places of the doors in the brief. The way runs through them: no wall across. The cut takes their tops.",
+   "applies_to": {
+    "box": [
+     180,
+     178,
+     334,
+     334
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-ends",
+   "text": "The wall preview puts a line, or part of one, across ways that go on to other maps. Open there: (254, 200) to 69/8, (287, 200) to 69/6, (320, 232) to 69/6, (280, 289) to 69/2, (254, 328) to 69/1. The way at (272, 184) to 69/9 is open already. The blunt ends at (183, 248), (232, 264) and (280, 264) are real dead ends, also in the data of the whole zone.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "Two spots where the wall preview is not right: the inner side of the bend has no line from about (252, 219) to (257, 218), though the rock wall goes on there; and the mouth from the west chamber to the tunnel north-east of it looks pinched. That mouth is open floor about 2 map units wide, from x 259 to 261 at y 253.",
+   "applies_to": {
+    "box": [
+     250,
+     215,
+     264,
+     256
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-shapes",
+   "text": "The trim removes no shape the game map draws: only the cave ceiling, the tops of the ice arches and the top of the ice column.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "5b42e6f15b2db80025fc3e6730a48341407d1d42",
+    "frame.json": "5d1718b94ada5b1f4555ee0cd418b3f1dda85ec9",
+    "walkable.geojson": "d27a38f99dd96759a6d5d1518bed3f9291b1a9be"
+   },
+   "outputs": {
+    "trim.json": "770d6b163f76903f1e0a820ba528216e159f8f40"
+   }
+  }
+ ]
+}

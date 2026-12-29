@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "fb203e233c6190284653357c050d536a86865f2a",
+      "drawing.svg": "0f868092cae8a200134658821672497e40d8c66c",
+      "labels.json": "9ee77aee075f2a2ede6525896bcc721d459b3410",
+      "map.svg": "4efb5201bc29acb502119b01a20136a9e81dfd96"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-11/d1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The road in the new bay at F-11 is not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-5/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The boulders at door _2i4 stand beside their real place"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "df8c975e41f45e5de1fd4d0253f62bcb78ecc9d9",
+      "frame.json": "535f471f1ff80f44a3d28f58aeb8ec0468383b41",
+      "walkable.geojson": "25c59ec31de44bf790d4d360baed4f542ab54535"
+     },
+     "cartographer": {
+      "edges.geojson": "40026dbfb1206446995bb1ebe8eba740c4f36a1b",
+      "features.geojson": "df8c975e41f45e5de1fd4d0253f62bcb78ecc9d9",
+      "frame.json": "535f471f1ff80f44a3d28f58aeb8ec0468383b41",
+      "trim.json": "d2a722cc63bbd6ca3edf4b890fab05e14d0fdecf",
+      "walkable.geojson": "25c59ec31de44bf790d4d360baed4f542ab54535"
+     },
+     "decorator": {
+      "drawing.svg": "0f868092cae8a200134658821672497e40d8c66c",
+      "edges.geojson": "40026dbfb1206446995bb1ebe8eba740c4f36a1b",
+      "features.geojson": "df8c975e41f45e5de1fd4d0253f62bcb78ecc9d9",
+      "frame.json": "535f471f1ff80f44a3d28f58aeb8ec0468383b41",
+      "trim.json": "d2a722cc63bbd6ca3edf4b890fab05e14d0fdecf",
+      "walkable.geojson": "25c59ec31de44bf790d4d360baed4f542ab54535"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}

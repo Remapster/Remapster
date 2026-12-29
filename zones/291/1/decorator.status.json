@@ -1,0 +1,189 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "89b76d964b7d930d322fb89a2832eaa46503deb0",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a7e0b780d4e9fcd1399ba95aedb2f73bbefcf112",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "small-dark-blot",
+   "text": "The game map draws a fourth, smaller dark blot at about (1060, 810) px. The data has no dome there, only the edge of the floor and the foot of the inner hill (seen in 3D). It is drawn all the same, as the game map shows it, 32 px in radius, moved by the 6 px west and 3 to 5 px north by which the game map's path and rivers sit off the data. Its size and place are from the game map alone.",
+   "applies_to": {
+    "box": [
+     1022,
+     775,
+     1086,
+     839
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "domes-drawn",
+   "text": "The three dark domes have the data's circle as outline, paper inside (L-01), and the game map's dark blot as a flat inner shape. The floor under their edges is hidden on purpose, and the bank lines of the middle and south rivers end at the circles.",
+   "applies_to": {
+    "box": [
+     680,
+     904,
+     884,
+     1688
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "footpath-on-ledges",
+   "text": "decor-check lists the footpath on the retaining walls and the sides of the bridges. Meant: those walls stand along the path, and the path crosses the three whole bridges. At the collapsed south bridge it stops on each stub. compose draws the lines over it.",
+   "applies_to": {
+    "box": [
+     680,
+     680,
+     1396,
+     1564
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "torii-place",
+   "text": "The upright torii is the game map's symbol, set just south of the cleft so that it lies on no wall. The gate itself is the pair of pillars at (1387, 1062) and (1397, 1062); the ten bars across the path north of it are the ten torii of the data.",
+   "applies_to": {
+    "box": [
+     1366,
+     980,
+     1418,
+     1160
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name but its title, and the brief lists no exit. The markers (portals, confluence) are not part of the drawing (N-02).",
+   "applies_to": {
+    "box": [
+     576,
+     576,
+     1512,
+     1700
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bamboo-drawn",
+   "text": "There is no bamboo stencil. The game map's 20 large bamboos are palm stencils, its small sprigs on the floor are tufts, and the wood off the floor is filled with palms. A bamboo stencil would suit this map better.",
+   "applies_to": {
+    "box": [
+     576,
+     576,
+     1545,
+     1690
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "89b76d964b7d930d322fb89a2832eaa46503deb0",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   },
+   "outputs": {
+    "decor.svg": "af176ed8940871b4b4c6b1ab6f16667683b328b1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a7e0b780d4e9fcd1399ba95aedb2f73bbefcf112",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   },
+   "outputs": {
+    "decor.svg": "3ce4be29068f5e051923c0e493f33d56d81dcc5b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

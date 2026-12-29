@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ed4204409c4d31099d0fbc7fbe016923e2c7671b",
+    "edges.geojson": "2ed9d09e553d17f9a6d10222106f736e17774dcc",
+    "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+    "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+    "trim.json": "288bb67849f9921140d9163d8d90b0abdd0d9941",
+    "walkable.geojson": "274ea86d054d3a7ef56ab74f1d4eb5bdb1c95def"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. The game map shows only the cave's rim and the pillar, both in the floorplan, and prints no name but the zone's title. The brief lists no exits and no rooms. Under T-06 nothing is invented.",
+   "applies_to": {
+    "sub_area": "cave"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-no-water",
+   "text": "No water is drawn in the hollow in the north-east. The data flags it as water, but the game map shows plain floor (S-01) and the 3D view shows no water surface, only darker sand with reeds and flowers near it. The reeds could hint at a shallow pool that the renders leave out; a look in the game would settle it.",
+   "applies_to": {
+    "box": [
+     1096,
+     976,
+     1124,
+     1016
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rocks-and-plants-left-out",
+   "text": "The boulders, low rock steps, reeds and flowers inside the cave are not drawn. The game map shows none of them. The slopes have no treads in the texture, so there are no stairs (F-08).",
+   "applies_to": {
+    "box": [
+     909,
+     974,
+     1118,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ed4204409c4d31099d0fbc7fbe016923e2c7671b",
+    "edges.geojson": "2ed9d09e553d17f9a6d10222106f736e17774dcc",
+    "features.geojson": "12b9939ab1bbf3edfc79126a293a574313d7c1f9",
+    "frame.json": "60cb10a014f5bf2ffb04cb3887c366a128b99f40",
+    "trim.json": "288bb67849f9921140d9163d8d90b0abdd0d9941",
+    "walkable.geojson": "274ea86d054d3a7ef56ab74f1d4eb5bdb1c95def"
+   },
+   "outputs": {
+    "decor.svg": "1ead44584f17a5db02ad37d1e6a3151e73d3dc17",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

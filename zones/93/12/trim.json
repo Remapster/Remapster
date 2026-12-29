@@ -1,0 +1,12 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "mine", "why": "the one storey of the mine: hall and tunnels, without their rock ceilings",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "the rock ceilings over the hall and the tunnels"},
+    {"op": "notfloor", "box": [190, 185, 234, 246], "h": [2.6, 20], "why": "tops of the timber frames and ledges high in the rock of the north-west tunnels and two chambers; the floor there lies lower"},
+    {"op": "notfloor", "box": [190, 261, 231, 285], "h": [2.6, 20], "why": "the same in the south-west tunnels"},
+    {"op": "notfloor", "box": [266, 244, 298, 268], "h": [2.6, 20], "why": "the same in the east tunnel"},
+    {"op": "notfloor", "box": [245.5, 241, 250.5, 245.7], "h": [3, 20], "why": "tops of the timber frame at the mouth of the north tunnel; the climbing floor behind it stays"},
+    {"op": "notfloor", "names": ["koya_a", "koya_b", "yagura1", "kn_roc_trp01"], "why": "roofs of the two sheds, the wooden tower and the tops of two pointed rocks in the hall"},
+    {"op": "drop", "ids": ["0:399", "0:400"], "why": "the rocks that block the ways at (216,272), door _klj, and (200,208), door _kld: the game map draws both open"}
+   ]}]}

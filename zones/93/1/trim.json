@@ -1,0 +1,199 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the arena, its tunnels and side chambers: one storey throughout",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "rock ceiling and shed roofs over the mine floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      220.6,
+      249.8,
+      224.7,
+      252.3
+     ],
+     "h": [
+      26.5,
+      28.5
+     ],
+     "why": "flat roof of the closed tool shed in the big chamber"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      285.8,
+      244.3,
+      290.2,
+      247.2
+     ],
+     "h": [
+      27.5,
+      31
+     ],
+     "why": "roof of the closed tool shed by the north-east ramp and the rock crest behind it; the floor there is under 26"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      250.4,
+      254.4,
+      252.7,
+      257.2
+     ],
+     "h": [
+      26,
+      27.5
+     ],
+     "why": "roof of the open shed in the east chamber"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:2778",
+      "0:3659"
+     ],
+     "why": "tops of the two timber scaffolds, no way up"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2778",
+      "0:3659"
+     ],
+     "why": "the two timber scaffolds stand on legs over open floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      205,
+      270.4,
+      211.9,
+      275.8
+     ],
+     "h": [
+      26,
+      35
+     ],
+     "why": "beams and windlass of the hoist frame"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      223,
+      270,
+      226.1,
+      272.7
+     ],
+     "h": [
+      27,
+      42
+     ],
+     "why": "roof of the lift cage and top of its shaft; the cage floor at 23.5 stays"
+    },
+    {
+     "op": "drop",
+     "box": [
+      223,
+      270,
+      226.1,
+      272.7
+     ],
+     "h": [
+      25.5,
+      42
+     ],
+     "why": "roof of the lift cage and its shaft, over the cage floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "ti_tua_br2",
+      "ti_tua_cr2"
+     ],
+     "why": "timber props of the tunnels, over the walkway"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      214,
+      282,
+      218.5,
+      288
+     ],
+     "h": [
+      27.2,
+      33
+     ],
+     "why": "timber beams and rock crests over the south tunnel; its floor is under 27"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      239.5,
+      294,
+      250,
+      304
+     ],
+     "h": [
+      27.2,
+      33
+     ],
+     "why": "timber beams and rock crests over the south-east tunnel; its floor is under 27"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      294,
+      230,
+      304,
+      240.5
+     ],
+     "h": [
+      27.2,
+      33
+     ],
+     "why": "timber beams and rock crests over the north-east tunnel; its floor is under 27"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.5,
+      246,
+      272.5,
+      250
+     ],
+     "h": [
+      27.2,
+      33
+     ],
+     "why": "timber beams and rock crests over the tunnel east of the round chamber; its floor is under 27"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.5,
+      262,
+      273,
+      266
+     ],
+     "h": [
+      27.2,
+      33
+     ],
+     "why": "timber beams and rock crests over the short tunnel to map 93/2 at (1088, 1056) px; its floor is under 27"
+    }
+   ]
+  }
+ ]
+}

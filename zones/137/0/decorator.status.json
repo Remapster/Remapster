@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "90cff3706e9f4bff887f768dfea84acbc71d9ccc",
+    "edges.geojson": "88a9145aefbc176752467480c5c882f9c504ff22",
+    "features.geojson": "8b6db1de2fb14f63251074d26949697214a6f67f",
+    "frame.json": "23113dd66b1cde5e549bbc3d8f2c2d64887ec38d",
+    "trim.json": "95d6a594a1e45bc025c8ea18d06239af160bbe11",
+    "walkable.geojson": "9a527faeb8ff086a3edbf99a60b0f1c5b0a8bdbc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "solid-fills",
+   "text": "decor-check lists 17 fills on walls. They are meant: camp walls, towers and the fort are filled with paper on the outlines the cartographer drew, as nobody goes in (L-01). The posts of the two gates stand on the walls of their ways.",
+   "applies_to": {
+    "box": [
+     752,
+     816,
+     1196,
+     1140
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "castle-gate-shape",
+   "text": "The two blocks beside the way at exit z3t2 are the foot of the gate of Castle Zvahl Baileys [S]. The game map draws nothing here; their west side is a plain cut, as the pictures do not show the building behind.",
+   "applies_to": {
+    "box": [
+     512,
+     914,
+     538,
+     973
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "few-trees",
+   "text": "The game map draws no trees. Three conifers stand for the snowy conifers of H-7 and I-7, moved a few px clear of walls; the rest are left out, as they would cover ledges.",
+   "applies_to": {
+    "box": [
+     985,
+     840,
+     1228,
+     966
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "crevice-spur",
+   "text": "The south crevice has a small spur at its northwest corner. In the texture this is a free-standing pillar at (545, 950), the twin of one at (545, 937), with snow between it and the crevice.",
+   "applies_to": {
+    "box": [
+     540,
+     945,
+     552,
+     955
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "90cff3706e9f4bff887f768dfea84acbc71d9ccc",
+    "edges.geojson": "88a9145aefbc176752467480c5c882f9c504ff22",
+    "features.geojson": "8b6db1de2fb14f63251074d26949697214a6f67f",
+    "frame.json": "23113dd66b1cde5e549bbc3d8f2c2d64887ec38d",
+    "trim.json": "95d6a594a1e45bc025c8ea18d06239af160bbe11",
+    "walkable.geojson": "9a527faeb8ff086a3edbf99a60b0f1c5b0a8bdbc"
+   },
+   "outputs": {
+    "decor.svg": "5936057d4985d8aa4e762abbcbd6b7465dc4eadd",
+    "labels.json": "dea209e36b5d298e3fb0db9ca085ffeaac555324"
+   }
+  }
+ ]
+}

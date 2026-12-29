@@ -1,0 +1,140 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (mine 0.997; all floor 0.997); marked not floor, in none of these shares: 55 m.u.² of reached floor: mine.ops[1] 6.7 (flat roof of the closed tool shed in the big chamber); mine.ops[2] 3.6 (roof of the closed tool shed by the north-east ramp and the rock crest behind it; the floor there is under 26); mine.ops[3] 4.1 (roof of the open shed in the east chamber); mine.ops[4] 8.9 (tops of the two timber scaffolds, no way up); mine.ops[6] 5 (beams and windlass of the hoist frame); mine.ops[7] 4.6 (roof of the lift cage and top of its shaft; the cage floor at 23.5 stays); mine.ops[10] 2.6 (timber beams and rock crests over the south tunnel; its floor is under 27); mine.ops[11] 6.1 (timber beams and rock crests over the south-east tunnel; its floor is under 27); mine.ops[12] 6 (timber beams and rock crests over the north-east tunnel; its floor is under 27); mine.ops[13] 4.8 (timber beams and rock crests over the tunnel east of the round chamber; its floor is under 27); mine.ops[14] 2.7 (timber beams and rock crests over the short tunnel to map 93/2 at (1088, 1056) px; its floor is under 27); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e734a04688e17eb5f1c8d602e6d0b03b409f1f31",
+    "frame.json": "06c86901984a09499c8cd549eeac04e584b396d6",
+    "walkable.geojson": "f130c7eaa58c2329f0fe6e710ca239f1b3f27b88"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The map is one storey. The level 1 and 2 pieces in the brief (P1, P7, P22, P27, P32, P43) are a shed roof, an open shed's roof, hoist beams, a shed roof, the lift cage's roof and hoist beams. The smaller ones are tunnel timbers. None is a bridge or upper floor, so no floor-L1 or floor-L2 and no dashed walls are needed, also not for P1, which the brief says crosses the floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-objects",
+   "text": "The trim removes no shape the game map draws. Removed and not on the game map: the rock ceiling, the timber props in the tunnels, two timber scaffolds, the shed roofs, the lift's roof and shaft, and the top of the hoist frame.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-columns",
+   "text": "The four white holes in the big chamber, at about (212, 252), (227, 260), (204, 267) and (212, 268) map units, are rock columns from floor to ceiling that people walk round. The wall lines leave them out because they are small; the game map does not draw them.",
+   "applies_to": {
+    "box": [
+     203,
+     250,
+     230,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lift",
+   "text": "A lift on a low wooden platform with a ramp at its north end. The cage in the middle is door _2l8 of the brief, and is no room. The loose magenta strokes in the wall preview here are the cage's sides.",
+   "applies_to": {
+    "box": [
+     222.6,
+     265.9,
+     226.4,
+     275.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hoist",
+   "text": "A low wooden platform with a hoist frame and windlass over it, and a ramp at its east end. The dark square in the picture is part of the platform; I did not find out if it is an open shaft.",
+   "applies_to": {
+    "box": [
+     205.1,
+     270.7,
+     213.4,
+     275.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-sheds",
+   "text": "Two small closed tool sheds, at box 221 250 224 252 and box 286 245 290 247. The roofs are cut away, so the ground shows through. The preview draws a box for the second and nothing for the first. They are furniture, not rooms: the data has no door for them.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "The wall lines have two gaps where the rock wall runs on: the west side of the big chamber at about (198 to 200, 268 to 273), and the south side of the round chamber at about (250 to 257, 265). Neither is an opening. Close them along the edge of the floor.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-ends",
+   "text": "The wall lines close the four tunnel ends at (200, 240), (304, 232), (272, 264) and (248, 304), where rock slabs stand at the cut of the data. All four are passages in the brief and stay open. The rock slab at (240, 248), door _2l2, is inside the map: the tunnel runs on through it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e734a04688e17eb5f1c8d602e6d0b03b409f1f31",
+    "frame.json": "06c86901984a09499c8cd549eeac04e584b396d6",
+    "walkable.geojson": "f130c7eaa58c2329f0fe6e710ca239f1b3f27b88"
+   },
+   "outputs": {
+    "trim.json": "cf70c820cf387ace2c92f43d3bc416505e1ffb02"
+   }
+  }
+ ]
+}

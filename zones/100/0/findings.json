@@ -178,6 +178,63 @@
     "cartographer:south-ground-4": "followed: no ground drawn in the box beyond the cliff line itself"
    },
    "summary": "The south now closes as on the game map: one cliff line from G-11 to J-12, nothing drawn below it, and the way to La Theine Plateau open between its cliffs. All exits are open and all names are clear. Only blemishes are left: square ends on short walls, which are for compose, and two ruined walls left out though others of their size are drawn."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-29T05:24Z",
+   "reviewed": {
+    "decor.svg": "6516325c8eed38597eb014aed123ac72f934745b",
+    "drawing.svg": "3949ce4ad2f570dce611f825e1571a2f07b28d1c",
+    "labels.json": "3bfba8b43280251bd7e2ca0c580f14e48723edc0",
+    "map.svg": "3098780dba05b7b50903022d85dbc58ffd21dd37"
+   },
+   "coverage": {
+    "E-4": "cave way to Ghelsba Outpost open, dashed sides fade out, both cliffs join it",
+    "F-4": "north cliff whole, close to the data",
+    "F-5": "west cliff whole; road starts on the floor, trees clear of the line",
+    "G-4": "only the corner of the north cliff, joined",
+    "G-5": "north cliff whole, road runs south without a break, trees clear",
+    "H-5": "cliff meets the city wall, hall in the wall arm closed to the field as the handoff says",
+    "H-6": "small rocks and the neck lines on the steep rock, gap between them open; road clear",
+    "I-5": "both ways to Northern San d Oria open with arrows, wall corners join; the loose ends lint names are the hall mouth",
+    "I-6": "south gate open, its way fades, wall joins on both sides",
+    "F-6": "west cliff whole; tower filled dark as on the game map, its small gap is the door",
+    "G-6": "large hill closed with no floor inside; neck lines wall-10 and wall-3 leave the walkable gap",
+    "F-7": "cliff whole and joined, trees clear of it",
+    "G-7": "open ground, road unbroken, trees in loose groups",
+    "J-6": "city wall turns north-east and passes into the pale east side drawn from the game map; arrow head clear of it",
+    "I-7": "cliff joins the wall arm, open ground above it",
+    "J-7": "arch to East Ronfaure open and fading; the cliff line east of it is kept from the game map and tapers",
+    "E-7": "corner of the cliff only, whole",
+    "E-8": "cave to Bostaunieux Oubliette open with dashed sides, arrow starts past its end",
+    "F-8": "cliffs whole, road runs through the open ground, trees clear of it",
+    "H-7": "trees and road, cliff tip closed and rounded",
+    "H-8": "three rocks closed, wall-1 and wall-t11f21 leave the walkable gap, saddle to the third rock open",
+    "I-8": "east cliff whole, follows the data",
+    "G-8": "rocks and the large hill closed, neck lines wall-6 and wall-9 leave their gap",
+    "F-9": "west cliff whole, no floor behind it",
+    "G-9": "Outpost house closed as the handoff says, its leader crosses one cliff line; road fork joins, hill closed",
+    "H-9": "north ridge: arch right, grass runs up to the saddle at (1009,1120), my way up from the height map needs about 30 to 40 degrees; rocks closed, neck gap open",
+    "I-9": "east ridge: arch right, saddle at (1102,1152) as easy as the north one; hill closed, cliff whole",
+    "H-10": "south ridge: arch may stay, a grass way leads to the saddle at about (1042,1312) but needs about 46 degrees, under the 50 of the data; hill and rock closed",
+    "I-10": "both missing ruined walls are drawn (F009), tree.31 is clear of them; square ends are F003; hill closed",
+    "J-9": "way to East Ronfaure open between its cliffs, walls go on and fade",
+    "K-9": "end of that way fades out, arrow starts past it",
+    "J-10": "east cliff whole, no floor behind it",
+    "F-10": "west cliff whole, wall-t79437 tapers at both ends now; a ruined wall of about 25 px at (816,1344) to (832,1334) is not drawn, which is fine: the walkable floor runs through it",
+    "G-10": "rock and hill closed, pond with soft bends and whole edge, road unbroken",
+    "F-11": "cliff whole, short wall wall-t25bc6 stands on it, road ends on the floor",
+    "G-11": "south cliff begins here as on the game map, nothing below it; Knightwell leader starts inside the water",
+    "F-12": "way to La Theine Plateau open between both cliffs, fades out, arrow clear below it",
+    "H-11": "pond end rounded, long field wall ends on the south cliff, trees clear of the walls",
+    "I-11": "field walls join the long wall, open ends taper; east tower filled, its gap is the door; strip behind closed as meant",
+    "H-12": "nothing but the leader of Knightwell, as the south is left out",
+    "I-12": "south cliff one line, nothing below it but the name Knightwell",
+    "J-11": "east cliff whole, long field wall ends on it",
+    "J-12": "south cliff bends up into the east cliff in one line"
+   },
+   "summary": "The ticket is settled: the three arches stay, as the data lets people walk onto each ridge from the ground, the south one only just. The rest of the map is sound: exits open, cliffs joined, names clear, the south closed as the editors asked. Only square ends on three short walls are left, which are for compose."
   }
  ],
  "findings": [
@@ -338,6 +395,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged: wall-t51787 is square at both ends, wall-tf0c71, wall-tcf844, wall-te13a6 and wall-t98438 at one. wall-t79437 in F-10 is square at its west end too. It is for compose."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Better, not done: wall-t51787, wall-tf0c71, wall-tcf844, wall-t98438 and wall-t79437 now taper at both ends. Still square are wall-te13a6 at its east end, wall-tb4c9e at its south end and the new wall-t6740a at its east end. It is for compose."
     }
    ]
   },
@@ -606,7 +670,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "two ruined field walls are left out, though others of their size are drawn",
@@ -618,6 +682,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both ruined walls are drawn as built walls on their stone in the texture and the height map: wall-t6740a from (1085,1305) down to (1085,1321) and east to (1093,1321), wall-tafe08 from (1159,1280) east to (1175,1280) and up to (1175,1272). I went over the holes in the walkable floor again: no other ruined wall of this size is missing inside the drawn floor. The decorator is told about tree.31.",
+     "changed": [
+      "wall-t6740a",
+      "wall-tafe08"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both ruined walls are drawn as built walls on their stone: wall-t6740a at (1085,1305) to (1093,1321), wall-tafe08 at (1159,1280) to (1175,1272). tree.31 is moved clear of them."
     }
    ]
   }

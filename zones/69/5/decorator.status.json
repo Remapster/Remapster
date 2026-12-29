@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f806e1b58a06f5847a79283a5ed86325147046c9",
+    "edges.geojson": "023a0b41a9646a1a404a86e0ce478637417c62ed",
+    "features.geojson": "5b42e6f15b2db80025fc3e6730a48341407d1d42",
+    "frame.json": "5d1718b94ada5b1f4555ee0cd418b3f1dda85ec9",
+    "trim.json": "770d6b163f76903f1e0a820ba528216e159f8f40",
+    "walkable.geojson": "d27a38f99dd96759a6d5d1518bed3f9291b1a9be"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "stairs-in-the-bends",
+   "text": "The eleven flights in the bends of the tunnels are steps cut in the ground, each about 0.47 yalm high in the height map, with a line across in the texture. The game map does not draw them. The lines are straight and evenly spaced; in the game the edges are bowed and uneven.",
+   "applies_to": {
+    "box": [
+     856,
+     728,
+     1320,
+     1272
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names-no-water",
+   "text": "The game map prints no name but the title and draws no water and no landmark. The brief has no exits, so labels.json is empty on purpose. The passages have no name, as E-04 asks.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-column",
+   "text": "The closed line in the west chamber is a solid column of ice, with the paper colour inside. It is no pit, and it needs no fill or symbol.",
+   "applies_to": {
+    "box": [
+     1008,
+     1047,
+     1032,
+     1070
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f806e1b58a06f5847a79283a5ed86325147046c9",
+    "edges.geojson": "023a0b41a9646a1a404a86e0ce478637417c62ed",
+    "features.geojson": "5b42e6f15b2db80025fc3e6730a48341407d1d42",
+    "frame.json": "5d1718b94ada5b1f4555ee0cd418b3f1dda85ec9",
+    "trim.json": "770d6b163f76903f1e0a820ba528216e159f8f40",
+    "walkable.geojson": "d27a38f99dd96759a6d5d1518bed3f9291b1a9be"
+   },
+   "outputs": {
+    "decor.svg": "d1de6fe590885f631712e8757bcd78657bba05c5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

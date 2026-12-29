@@ -1,0 +1,29 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole map: caverns and tunnels, one level of floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave ceilings over the caverns and tunnels"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "door01"
+     ],
+     "why": "the four ice doors: they hide the floor of the passages at (176,254), (248,280), (256,304) and (313,280)"
+    }
+   ]
+  }
+ ]
+}

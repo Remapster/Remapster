@@ -1,0 +1,168 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.997; all floor 0.987); marked not floor, in none of these shares: 559.7 m.u.² of reached floor: halls.ops[1] 36.6 (door heads, wall brackets and wall ledges 6 yalm and more over the floor (150) of the round chamber: carving nobody can stand on); halls.ops[2] 33.5 (door heads, wall brackets and wall ledges 6 yalm and more over the floor (150) of the round chamber: carving nobody can stand on); halls.ops[3] 36.6 (door heads, wall brackets and wall ledges 6 yalm and more over the floor (150) of the round chamber: carving nobody can stand on); halls.ops[4] 339.1 (door heads, brackets and pillar tops over the square hall (floor 160), and a ledge at 186 under its ceiling that is only in the collision data); halls.ops[5] 36.9 (door heads, brackets and the tops of the slanting walls over the low end of the long hall (floor 160)); halls.ops[6] 55.2 (the two big wall brackets (174 to 178) and wall tops beside the ramp, which climbs from 160 to 170); halls.ops[7] 21.8 (door heads, brackets and wall ledges over the high end of the long hall (floor 170)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+    "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+    "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "One trim, halls, shows the whole map. All floor people walk on is one storey. Every level 1 piece in brief.md (P1, P40, P43, P47, P48 and the small ones) is carving, a wall top or collision data high on the walls, so none is a bridge: draw no floor-L1 and no walls-hidden for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-186",
+   "text": "P1 is a ring at height 186, 26 yalm over the floor of the square hall. The cover lists it as floor no picture shows. Nothing is drawn there in the game's 3D shapes, so it is marked as not floor. Leave it out.",
+   "applies_to": {
+    "box": [
+     265.5,
+     210,
+     294,
+     238.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-brackets-long-hall",
+   "text": "P40 and P43 are two big brackets on the side walls of the long hall, 174 to 178 high, over side strips at 168. They are cut away. The small diamonds left at (222, 279) and (242, 279) are their lower tips: the wall runs straight past them.",
+   "applies_to": {
+    "box": [
+     218,
+     275,
+     246,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plinths-behind-walls",
+   "text": "A low stone plinth, about 1 yalm high, runs along the walls of both halls. Its pieces are longer than the walls and stick out behind them as thin arms: at the square hall two to the north (u 268 and 292, v 203 to 211), one to the east (u 293 to 301, v 236) and a stub at (268, 238); at the long hall at (250, 260) and (218, 260), and at u 220 and 244, v 283 to 288 and v 306 to 309. The data counts them as floor, but they lie behind the wall and the game map does not draw them. Cut their wall lines and close the hall's wall across them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sealed-corners",
+   "text": "In the two southern corners of the long hall's low end, a slanting wall 6 yalm high cuts off a triangle of floor (u 219 to 225 and 239 to 245, v 266 to 272). Its floor shows in the picture, but nobody seems able to get in. The game map draws the hall as a plain rectangle there. The slanting wall is what people stand in front of.",
+   "applies_to": {
+    "box": [
+     218.5,
+     265,
+     245.5,
+     272.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-long-hall",
+   "text": "The long hall climbs from 160 in the north to 170 in the south by a ramp in the middle (u 226 to 238, v 272 to 283). On both sides lies a strip at 168, open to the top of the ramp in the south. Its edge to the ramp is a drop, about 7 yalm in the north and nothing at v 283. The game map does not draw this drop.",
+   "applies_to": {
+    "box": [
+     222,
+     271,
+     242,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "closed-ends",
+   "text": "The wall preview closes some corridor ends that are passages or doors to other maps of the zone in brief.md: about (266, 184), (227, 200), (208, 219), (297, 248) and (256, 305), with short bits at (192, 258) and (208, 322). They stay open.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chamber-brackets",
+   "text": "In the three round chambers the brackets and door heads beside the doors are cut away. The chambers are plain octagons. Short lines just inside their corners by the doors come from small slivers of carving left there, not from walls.",
+   "applies_to": {
+    "box": [
+     200,
+     192,
+     264,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes nothing the game map draws: only ceilings, beams, door heads, brackets and wall tops go.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+    "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+    "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+   },
+   "outputs": {
+    "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726"
+   }
+  }
+ ]
+}

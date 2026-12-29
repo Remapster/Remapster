@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "fb7058966a0da6348973a6a5523966a30faa83b4",
+    "features.geojson": "70a035fa3dd529c847dd6473481b85500bf71127",
+    "frame.json": "344452e7ddc9939fec3bbe4c8ace3319b3670c41",
+    "trim.json": "d2a04797e48b15394c9415b0bdd0d24b783d381c",
+    "walkable.geojson": "40e49baeb2ba15161baca48c10cef16bbac701b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The map has no exits in the data, and the game map shows none. The whole floor is one connected piece, so what reach reports as an island is the map itself.",
+   "applies_to": {
+    "box": [
+     730,
+     890,
+     1190,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-wall-doorways",
+   "text": "At each doorway the data has a wall about 5 to 6 px thick with a short neck through it. It is drawn as one wall line with an opening, as two lines so close would run together. Between a corridor and a room it is the room's wall, and the corridor's sides run on up to 5 px to meet it; between two corridors it is the middle of the doorway. The openings are 10 px between line ends, about 7 px clear; the two doors in the data are 6.4 px wide. The game map draws no narrowing there.",
+   "applies_to": {
+    "box": [
+     736,
+     976,
+     1188,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-rooms-apart",
+   "text": "The centre room has no way to the rooms north and south of it: two walls stand between them, as on the game map. The walkable floor data shows a thin neck there, but 3D shows a solid wall.",
+   "applies_to": {
+    "box": [
+     928,
+     1048,
+     992,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars-left-out",
+   "text": "Left out on purpose, as on the game map: the single pillars, about 5.6 px wide, in the middle of the west room (768,1088) and the east room (1152,1088), those at (1088,1024) and (832,1152), and the half pillars along the walls. The drops still listed, 1.4 yalm at most, are the bases of pillars.",
+   "applies_to": {
+    "box": [
+     736,
+     992,
+     1188,
+     1184
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platforms",
+   "text": "The three middle rooms have a low platform with a blue disc, up to about 1 yalm high, that people can stand on. It is no pond. It is left as plain floor without a ledge. Four urns stand round the north and the south one.",
+   "applies_to": {
+    "box": [
+     932,
+     996,
+     988,
+     1180
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "The two corridors beside the centre room climb from 0 to 4 yalm over a ribbed stretch in their middle, about x 885 to 907 and x 1013 to 1035, y 1080 to 1096. I could not tell whether it is steps or a ramp; it is left as plain floor.",
+   "applies_to": {
+    "box": [
+     864,
+     1076,
+     1056,
+     1100
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "fb7058966a0da6348973a6a5523966a30faa83b4",
+    "features.geojson": "70a035fa3dd529c847dd6473481b85500bf71127",
+    "frame.json": "344452e7ddc9939fec3bbe4c8ace3319b3670c41",
+    "trim.json": "d2a04797e48b15394c9415b0bdd0d24b783d381c",
+    "walkable.geojson": "40e49baeb2ba15161baca48c10cef16bbac701b8"
+   },
+   "outputs": {
+    "drawing.svg": "570bc6089eb5702a0fe891d22dce752eedf0d6c3"
+   }
+  }
+ ]
+}

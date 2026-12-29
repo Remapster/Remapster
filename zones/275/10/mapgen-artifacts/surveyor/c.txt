@@ -1,0 +1,40 @@
+trim: out/trim.json
+Floor no picture shows: 7 places of 20 m.u.² or more, 1038.3 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+7 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1274,990 px (box [1256, 972, 1296, 1012]): 32.4 m.u.², height -110, under it nothing; the data says players reach it
+  at 796,809 px (box [743, 714, 850, 822]): 306.5 m.u.², height -44, under it other floor at -70; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 796,1321 px (box [743, 1280, 850, 1334]): 155.3 m.u.², height -44, under it other floor at -70; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 1052,1065 px (box [999, 1024, 1106, 1078]): 155 m.u.², height -74, under it other floor at -100; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 796,1175 px (box [743, 1162, 849, 1216]): 152.3 m.u.², height -44, under it other floor at -70; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 1052,919 px (box [999, 906, 1105, 960]): 152.3 m.u.², height -74, under it other floor at -100; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 1276,913 px (box [1225, 907, 1327, 920]): 84.5 m.u.², height -90, under it nothing; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+halls | 5543.2 | 44.0 | 0.9867 | 0.0126 | 0.0007 | 0.0000 | 1034.1
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 5499.2 m.u.² (bare 44.0 left out), visible in a layer 0.9867, in no trim's target 0.0000; by bake {'main': 0.9867}; unreached floor visible in a trim 0.8500
+
+halls: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:4 me1_ro_en04 2.5 [184.8, 304.4, 187.2, 319.8] floor [-70.0, -57.0] surface [-67.1, -53.5]
+  0:4146 me1_enter02 1.5 [258.8, 248.9, 267.1, 249.7] floor [-100.0, -99.0] surface [-92.1, -92.1]
+  0:2576 me1_enter02 1.1 [184.8, 259.8, 186.4, 267.9] floor [-80.0, -77.6] surface [-72.1, -72.1]
+  0:2584 me1_enter02 1.1 [184.8, 227.8, 186.4, 235.8] floor [-80.0, -77.6] surface [-72.1, -72.1]
+  0:3784 me1_enter02 1.1 [314.9, 266.2, 323.1, 267.4] floor [-110.0, -109.2] surface [-102.1, -102.1]
+  0:3786 me1_enter02 1.1 [337.2, 243.8, 338.5, 252.2] floor [-110.0, -109.2] surface [-102.1, -102.1]
+  0:2482 me1_enter02 1.0 [219.0, 225.6, 226.8, 227.3] floor [-90.0, -87.6] surface [-82.1, -82.1]
+  0:2534 me1_enter02 1.0 [218.8, 268.6, 226.8, 270.1] floor [-90.0, -87.6] surface [-82.1, -82.1]
+  0:3782 me1_enter02 1.0 [300.0, 243.8, 300.9, 252.2] floor [-110.0, -109.2] surface [-102.1, -102.1]
+  0:2484 me1_enter02 0.9 [228.0, 228.1, 229.1, 235.8] floor [-90.0, -87.6] surface [-82.1, -82.1]
+  0:4156 me1_enter02 0.7 [250.2, 259.8, 250.6, 267.9] floor [-100.0, -99.0] surface [-92.1, -92.1]
+  0:1234 me1_wl_st02_new 0.6 [186.4, 192.6, 188.2, 197.3] floor [-70.0, -69.0] surface [-67.7, -58.4]
+  0:4065 me1_wl_st01_new 0.6 [208.8, 317.1, 211.7, 321.9] floor [-69.8, -69.8] surface [-67.4, -66.4]
+  0:4127 me1_wl_st01_new 0.6 [272.8, 253.2, 275.6, 257.9] floor [-99.8, -99.8] surface [-97.4, -96.4]
+  0:4128 me1_wl_st01_new 0.6 [250.2, 237.9, 253.2, 242.8] floor [-99.8, -99.8] surface [-97.4, -90.6]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  halls.ops[1] | names ["me1_enter01", "me1_enter02", "me1_enter01_v2", "me1_enter04"] | 210.7 | tops of the door frames and corner pillars, 3 to 8 yalms over the floor; nobody gets up there
+  halls.ops[2] | box [185, 178, 277, 335] h [-44.5, -43.5] | 614.1 | top of the wall round the north and south halls, over their ceilings, 26 yalms up: roof, no way there
+  halls.ops[3] | box [248, 226, 277, 271] h [-74.5, -73.5] | 307.3 | top of the wall round the middle hall, 26 yalms up: roof, no way there
+  halls.ops[4] | box [305, 226, 333, 231] h [-90.5, -89.5] | 84.5 | ledge behind the north wall of the east hall, 20 yalms up: no way there
+passed (each layer and all floor at least 0.98): True
+cover run 6 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 6` brings it back); this text is in scratch/cover-history/006/cover.txt: read or grep it there rather than run cover again

@@ -1,0 +1,178 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0590ff2d160bfda705a184a74597fe37fbecba03",
+    "features.geojson": "3049255ae990378b3ddbb92a6198f3bea7d4c98e",
+    "frame.json": "86d3040a9946f1c64122ef98da98ee872e1e1d6e",
+    "trim.json": "a7409620fc0b08f5a0fafd147dd3fc775164be88",
+    "walkable.geojson": "5ec778eacb0b9deb35009867547e83e6dcd965fe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasm-pit",
+   "text": "The chasm east of the hall is one closed line with data-pit: a shaft with a black bottom about 24 yalms down and no way on. The game map draws only its jagged rim by the hall and lets the lines run out; here the whole shaft shows, as in the data. The walkable data counts part of its bottom, and a shelf 3 to 5 px wide at its north-east side (about 1064 to 1073, 1059 to 1071), 4 yalms under the hall, as floor; both are inside the pit on purpose. The rock pillar in it is not drawn.",
+   "applies_to": {
+    "box": [
+     1044,
+     1034,
+     1110,
+     1096
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sunken-ledge-north",
+   "meant": true,
+   "text": "A small ledge on the chasm's west rim, 2 yalms under the hall. People can drop onto it but not climb back, so no way leads to it.",
+   "applies_to": {
+    "box": [
+     1033,
+     1045,
+     1047,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sunken-ledge-south",
+   "meant": true,
+   "text": "A second small ledge on the chasm's west rim, 4 yalms under the hall. No way leads to it either.",
+   "applies_to": {
+    "box": [
+     1033,
+     1060,
+     1048,
+     1075
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "raised-middle",
+   "text": "The middle of the hall is about 4 yalms higher; the game map does not show it. The lines round it are ledges. They are open at the two ramps, from the west at (971, 1097) and from the north at (1011, 1042), and the free line ends beside the ramps are where the drop runs out. Both ramps are slopes without steps: draw no stairs.",
+   "applies_to": {
+    "box": [
+     964,
+     1034,
+     1024,
+     1132
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-pit",
+   "text": "A pit 3 to 4 yalms deep in the floor of the north-east branch, not on the game map. Marked data-pit, as nothing leads on from its bottom, though the data counts that bottom as floor. People pass it on its south side.",
+   "applies_to": {
+    "box": [
+     1029,
+     862,
+     1044,
+     876
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-tunnel-ends",
+   "text": "The game map closes the four tunnel ends with round caps. They are passages to 129/1, 129/6 and 129/9 (two), so they are open here.",
+   "applies_to": {
+    "box": [
+     852,
+     794,
+     1190,
+     1196
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "standing-rocks",
+   "text": "The standing rocks, the stack of balanced rocks at (1015, 1143) and the two boulders have no outline; the floor runs on under them. The game map draws none.",
+   "applies_to": {
+    "box": [
+     942,
+     860,
+     1098,
+     1150
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0590ff2d160bfda705a184a74597fe37fbecba03",
+    "features.geojson": "3049255ae990378b3ddbb92a6198f3bea7d4c98e",
+    "frame.json": "86d3040a9946f1c64122ef98da98ee872e1e1d6e",
+    "trim.json": "a7409620fc0b08f5a0fafd147dd3fc775164be88",
+    "walkable.geojson": "5ec778eacb0b9deb35009867547e83e6dcd965fe"
+   },
+   "outputs": {
+    "drawing.svg": "c18f0f306c7d49b9c2cfd2d96d5626ceeac9ddcc"
+   }
+  }
+ ]
+}

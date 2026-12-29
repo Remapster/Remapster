@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls and corridors, which lie on one storey, with their ceilings taken away",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings of the halls and corridors, and the tops of their walls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      190,
+      174,
+      322,
+      330
+     ],
+     "h": [
+      7,
+      21
+     ],
+     "why": "ceilings, ledges and tops of walls, door lintels, canopies on columns and tops of the teleporter posts: all people walk on lies under 6 yalm"
+    }
+   ]
+  }
+ ]
+}

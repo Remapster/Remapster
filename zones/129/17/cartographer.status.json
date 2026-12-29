@@ -1,0 +1,191 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9eb6b751543518895efd05926eff673df0c1ed4d",
+    "features.geojson": "af444d1c2e19f0d59e7eeb1694ebef5d9b9715c1",
+    "frame.json": "c20f419797ff72e69bde0e72ada7c5d18c19c7d5",
+    "trim.json": "c045a709cbbf291ce897fbbe167b9ea7eed3c0d3",
+    "walkable.geojson": "e271d019ba02e53e4a975f57209f12854d7ea632"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasm-pits",
+   "text": "The five chasms are pits (data-pit) with the full shape of the data, lip and back wall. The game map draws only their first part, as cracks that fade out in the rock. Nobody walks at the bottom: the surveyor calls the floor data there wrong. They are no exits, the east one neither. The rock pillars that stand in them are left out of the drawing; add none as floor.",
+   "applies_to": {
+    "box": [
+     970,
+     824,
+     1204,
+     1143
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-north",
+   "meant": true,
+   "text": "Sunken shelves 2 and 4 yalms under the cave floor, on the brink of the chasm; one ledge runs round both, the step between them is left out. The game map does not show them. No way on from there.",
+   "applies_to": {
+    "box": [
+     1030,
+     842,
+     1054,
+     878
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-middle",
+   "meant": true,
+   "text": "Sunken shelves 2 and 4 yalms under the cave floor, on the brink of the chasm; one ledge runs round both, the step between them is left out. The game map does not show them.",
+   "applies_to": {
+    "box": [
+     1062,
+     914,
+     1082,
+     950
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-east",
+   "meant": true,
+   "text": "A sunken shelf 2 to 4 yalms under the cave floor, on the brink of the chasm. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     1090,
+     904,
+     1120,
+     950
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-south",
+   "meant": true,
+   "text": "Sunken shelves 2 and 4 yalms under the cave floor, on the brink of the chasm; one ledge runs round both, the step between them is left out. The game map does not show them.",
+   "applies_to": {
+    "box": [
+     979,
+     1126,
+     1014,
+     1146
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-west-tunnel",
+   "text": "ledge-1 crosses the whole tunnel on purpose: a drop of about 6 yalms, high floor north, low floor south, one way only from north to south. It needs the one-way arrow, pointing south. The game map does not show the drop.",
+   "applies_to": {
+    "box": [
+     980,
+     1000,
+     1004,
+     1014
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-east-tunnel",
+   "text": "ledge-t359d4 crosses the whole tunnel on purpose: a drop of about 6 yalms, high floor south, low floor north, one way only from south to north. It needs the one-way arrow, pointing north. The game map does not show the drop.",
+   "applies_to": {
+    "box": [
+     1045,
+     1034,
+     1069,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-ends",
+   "text": "Five passages stay open where the game map closes them with a rounded wall: (1088, 800), (896, 864), (832, 992), (768, 1056) and (1216, 1056). The tunnel ends at (850, 1112) and (1172, 1001) are closed: the data has no passage there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9eb6b751543518895efd05926eff673df0c1ed4d",
+    "features.geojson": "af444d1c2e19f0d59e7eeb1694ebef5d9b9715c1",
+    "frame.json": "c20f419797ff72e69bde0e72ada7c5d18c19c7d5",
+    "trim.json": "c045a709cbbf291ce897fbbe167b9ea7eed3c0d3",
+    "walkable.geojson": "e271d019ba02e53e4a975f57209f12854d7ea632"
+   },
+   "outputs": {
+    "drawing.svg": "ffd13400cf3f1d936fcfd2fc1d4ce56b613f7153"
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "lower", "why": "the caves with the lower floor of the hall whole: the ledge over its west end is taken away, so the floor under it and the mouths of the west and south-west tunnels show",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "why": "the cave ceilings, and the ledge (36 yalms) over the west end of the hall (8 yalms)"},
+           {"op": "drop", "names": ["door01", "door03", "door04", "door05"], "box": [236, 244, 242, 251], "h": [2, 20], "why": "the crystal gate _1xn (all its crystals) across the tunnel: a door is an opening, and the floor goes on under it"}]},
+  {"name": "ledge", "why": "the caves as seen from above: the ledge that the north tunnel leads out on, over the west end of the hall",
+   "target": [{"source": "main"}],
+   "exclude": [{"source": "main", "box": [201, 217, 216.5, 231], "h": [5, 30]}],
+   "ops": [{"op": "cut", "above": 3, "why": "the cave ceilings"},
+           {"op": "drop", "names": ["door01", "door03", "door04", "door05"], "box": [236, 244, 242, 251], "h": [2, 20], "why": "the crystal gate _1xn (all its crystals) across the tunnel: a door is an opening, and the floor goes on under it"}]}]}

@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a281a71255780b5cc0cc4d1104679004917d0903",
+    "edges.geojson": "5832fa95f42ff78f17071e6c58896e0dacf81fde",
+    "features.geojson": "05a163501e78930a08ed1511798feafbc1ebe96f",
+    "frame.json": "f11f7ebd66122a223582da3bfa5572795ee197a0",
+    "trim.json": "dd76ccddf0814909ae681039bb52afe5ab914005",
+    "walkable.geojson": "84d38d972fdb8bb77e6ca3c916737df86986c00c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shell-left-out",
+   "text": "The large shell on the ground in the east of the north hall is left out on purpose: the game map does not draw it, and an arena shows only the scenery the game map draws (T-06, M-03). It is a real thing about 28 px wide and could serve as a landmark if the reviewer or the editors want it.",
+   "applies_to": {
+    "box": [
+     1208,
+     940,
+     1240,
+     968
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The two striped patches in the texture are no stairs. In 3D they are notches in the earth slope, with the rock texture stretched over their sides, and plants at their foot. The slopes, about 6 yalm high, are ramps and stay plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     1026,
+     953,
+     1038,
+     967
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-stairs-south",
+   "text": "As ramps-no-stairs: the second notch, in the south hall.",
+   "applies_to": {
+    "box": [
+     1075,
+     1081,
+     1085,
+     1095
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-arrows",
+   "text": "Both red arrows have 65 % of their size, as the tunnels are about 18 px wide (L-06). They cross the ledge nearer their tail than usual, by about 10 px, so that head and tail keep clear of the walls. The eastern one is mirrored, so that its bow follows the tunnel. In the eastern tunnel the head has only about 1 px to each wall: the way is no wider.",
+   "applies_to": {
+    "box": [
+     928,
+     980,
+     1130,
+     1058
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only the title, there are no exits to other zones, and passages to other maps have no label (E-04).",
+   "applies_to": {
+    "box": [
+     890,
+     850,
+     1270,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a281a71255780b5cc0cc4d1104679004917d0903",
+    "edges.geojson": "5832fa95f42ff78f17071e6c58896e0dacf81fde",
+    "features.geojson": "05a163501e78930a08ed1511798feafbc1ebe96f",
+    "frame.json": "f11f7ebd66122a223582da3bfa5572795ee197a0",
+    "trim.json": "dd76ccddf0814909ae681039bb52afe5ab914005",
+    "walkable.geojson": "84d38d972fdb8bb77e6ca3c916737df86986c00c"
+   },
+   "outputs": {
+    "decor.svg": "7cc5401c54b7209b38d214f1a955c9f5666e7778",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

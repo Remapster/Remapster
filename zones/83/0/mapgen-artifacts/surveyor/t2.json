@@ -1,0 +1,4 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "field", "why": "test",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "names": ["nr_tnl_*"], "why": "tunnel rock"},{"op": "cut", "above": 3, "box":[200,340,206,360], "why": "tunnel rock"}]}]}
