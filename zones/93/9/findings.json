@@ -1,0 +1,59 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/9",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:44Z",
+   "reviewed": {
+    "decor.svg": "014c5ce5c2fe113d5df9f87f2c5783c4713da7ef",
+    "drawing.svg": "4c05e1d6ba4d00365f0c40810b7d013c8c5ab4db",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6aaf86895243d4474538a85a94123aeea7daaac7"
+   },
+   "coverage": {
+    "H-7": "The hall has its true shape, with the small bays at both sides, and matches the texture and the game map; the raised corners are a walkable slope and rightly have no line.",
+    "G-8": "The west passage to 93/8 is open and its floor and solid sides run on and fade out.",
+    "H-8": "The loop of tunnels round the rock is closed on both sides, the three junctions are open, and no wall crosses a way.",
+    "I-8": "The east passage to 93/10 is open, its walls follow the rock, and its solid sides fade out past the cut.",
+    "H-9": "The tunnel south bends as in the texture, keeps its width, and both walls run on without a gap.",
+    "I-9": "The south passage to 93/10 is open and in its place, but its sides past the cut are dashed, unlike those of the other two passages."
+   },
+   "summary": "The map shows the hall, the loop of tunnels and the three passages in their true shape, and it matches the game map and the texture. All ways are open and nothing is missing. One blemish is left: the south passage has dashed sides, the other two solid ones."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-9/b3",
+   "box": [
+    1110,
+    1150,
+    1130,
+    1186
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south passage has dashed sides, the west and east ones solid",
+   "text": "Past the cut, the sides of the south passage (floor-3) are dashed, while those of the west passage (floor-2) and the east passage (floor-4) are solid. The three are the same kind of way: seen from inside with the whole zone loaded, each is a rock tunnel of the same width that goes on behind a pile of rocks. The dashes make the south one look like another kind of way (Z-01: one style for one kind of thing). The whole mine lies under rock and its tunnels are drawn with solid walls, so solid is right here too, as in the picture of E-03. compose judged floor-3 as covered; data-covered=\"no\" on floor-3 makes its sides solid like the others. Nothing else there needs to change.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

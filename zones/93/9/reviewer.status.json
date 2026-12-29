@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "014c5ce5c2fe113d5df9f87f2c5783c4713da7ef",
+      "drawing.svg": "4c05e1d6ba4d00365f0c40810b7d013c8c5ab4db",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6aaf86895243d4474538a85a94123aeea7daaac7"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-9/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The south passage has dashed sides, the west and east ones solid"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a486807be895ce0a6fb8ed28d24566e5602c7c95",
+      "frame.json": "eb544965c2865027cbd6412c8b29d4eba3d456e1",
+      "walkable.geojson": "61ff6eed06515a52c87284e656a8fba3cd25c5ee"
+     },
+     "cartographer": {
+      "edges.geojson": "28b0e2989bff8915d0040c73bf77de49d4c9ce0b",
+      "features.geojson": "a486807be895ce0a6fb8ed28d24566e5602c7c95",
+      "frame.json": "eb544965c2865027cbd6412c8b29d4eba3d456e1",
+      "trim.json": "428c65cf0c09954a4ae44e92b3c7f2aee7c96ab7",
+      "walkable.geojson": "61ff6eed06515a52c87284e656a8fba3cd25c5ee"
+     },
+     "decorator": {
+      "drawing.svg": "4c05e1d6ba4d00365f0c40810b7d013c8c5ab4db",
+      "edges.geojson": "28b0e2989bff8915d0040c73bf77de49d4c9ce0b",
+      "features.geojson": "a486807be895ce0a6fb8ed28d24566e5602c7c95",
+      "frame.json": "eb544965c2865027cbd6412c8b29d4eba3d456e1",
+      "trim.json": "428c65cf0c09954a4ae44e92b3c7f2aee7c96ab7",
+      "walkable.geojson": "61ff6eed06515a52c87284e656a8fba3cd25c5ee"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
