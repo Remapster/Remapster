@@ -22,6 +22,28 @@
     "I-8": "The way south and the passage at _ll1 to 129/14 are open, walls join. Clean."
    },
    "summary": "The cave is drawn well: halls, tunnel, north chamber and all four passages are in place, open and true to the data. One thing is open: the five deep chasms at the rim look like plain rock, because they have no pit fill (W-12)."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:06Z",
+   "reviewed": {
+    "decor.svg": "923bedfb7318fa4709a14907df527061a7372743",
+    "drawing.svg": "cb6c8c91c0e235d7aa5e4bebf46661470dd4bfe4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "19af00ec0ea1e650b3bb71b77a8fc0a4c2c62622"
+   },
+   "coverage": {
+    "G-7": "The way to 129/5 is open as before; the north end of the north-east pit follows the chasm in the height map.",
+    "H-7": "The tip of the north-east pit just reaches in; the passage at _3lz is open and fades. Clean.",
+    "G-8": "All four chasms are closed outlines with an even pit fill up to the line; the shelves stay floor with their ledges, the hall's walls join the pits.",
+    "H-8": "The chasm at d3 is a filled pit too and meets the hall's walls; the tunnel is open through _3ly (the doors tool counts its side walls).",
+    "I-7": "Unchanged: chamber, crossing and both passages are open and match the data. Clean.",
+    "I-8": "The hall's south wall now starts at the pit's corner and runs on without a gap; the passage at _ll1 is open. Clean.",
+    "F-8": "The west pit runs out here to its tip as in the height map, one closed line, filled up to it. Clean.",
+    "G-9": "The south end of the south pit follows the height map, closed and filled. Clean."
+   },
+   "summary": "The five chasms are now closed, filled pits and read as drops with no way on. Halls, tunnel, north chamber and the four passages are open and true to the data. Nothing is left to change."
   }
  ],
  "findings": [
@@ -54,7 +76,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The five chasms look like solid rock: no pit fill",
@@ -93,6 +115,13 @@
       "wall-11",
       "wall-t76a9f"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five chasms are closed pit outlines with the brown fill, true to the height map; shelves and ledges are still floor and lines."
     }
    ]
   }
