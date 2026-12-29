@@ -1,0 +1,97 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/16",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:05Z",
+   "reviewed": {
+    "decor.svg": "2139883bff8241ccbe41a2d41e59697851ae327c",
+    "drawing.svg": "f2c615e6f93a9e37641a625ba8d5b06796939f4d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d123e49582e1d2cbf412aac72003ec805bdaf3c5"
+   },
+   "coverage": {
+    "G-7": "only the way on to 86/11: open, runs on about 32 px and fades out; clean",
+    "H-7": "north branch follows the data and the game map; the way on to 86/17 is open and fades out; clean",
+    "G-8": "north-west branch and the top of the west chamber match the data and the game map; the dip is open sand; its west side cave, level with the dip, is missing (c3); the east hole starts about 3 yalm up the rock and is rightly left out",
+    "H-8": "north branch and the start of the north-east branch match, wall-3 closes the spur between them cleanly; the dip at d4 is open sand; its side cave to the north-west is missing (d3); the south hole starts about 3 yalm up and is rightly left out",
+    "G-9": "west chamber and its corridor match the data and the game map; clean",
+    "H-9": "crossing open on all sides, the slope to the hall is plain floor, the small lake has its shore and rock edge; the low rock steps at the slope's sides need no line",
+    "I-8": "north-east branch matches the data and the game map; the dip at b2 is open sand; both holes there start 3 to 5 yalm up the rock and are rightly left out; the way on to 86/18 is open and fades out",
+    "I-9": "east chamber matches the data and the game map; clean",
+    "H-10": "hall, shore and rock edge match the data, the burrows are rightly left out; the lake is closed by rock behind, as in the data; the green pond colour follows the game map; lake-pillar is a regular hexagon in a fill of its own",
+    "I-10": "only the east tip of the south lake's rock edge touches the cell; clean",
+    "H-11": "only the south tip of the south lake's rock edge touches the cell; clean"
+   },
+   "summary": "The cave reads at a glance: the crossing, the five ways off it, the hall and the two lakes are at their place, and the three passages are open. Two short side caves that people can very likely walk into are missing at the dips. The rock in the south lake is drawn too square."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-8/c3",
+   "box": [
+    908,
+    1036,
+    1068,
+    1062
+   ],
+   "ids": [
+    "floor-1",
+    "wall-t87797",
+    "wall-t56eee",
+    "wall-t50a96"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two walk-in side caves at the dips are not drawn",
+   "text": "The wall runs straight across the mouths of two short side caves. Also in: H-8/d3. The handoffs side-holes and holes-left-out leave out all six holes at the dips; that is right for four of them, which start 3 to 5 yalm up the rock. These two are different: in the height map their floor is flat at -12.4, the dip beside them is at -11.6, and the steps at the mouth are under 1 yalm. The 3D shows a mouth higher than a person, sand on the floor and a rock wall at the end. The walkable floor lacks them because the water flag of the dip covers them too. F-02 asks for every floor people can walk on, and M-01 for the floor the game map leaves out. Right: open the wall at each mouth and draw the cave as floor of the same level, closed at its end, in a few points. West one, about: mouth from (926,1049) to (933,1052), sides by (918,1052) and (925,1060), end from (915,1050) to (910,1055). East one, about: mouth from (1065,1053) to (1060,1061), sides by (1060,1047) and (1052,1050), end from (1062,1043) to (1057,1038). Take the exact edge from the height map. Leave the other four holes out. If you have proof that people cannot get in, say so and refuse.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-10/d4",
+   "box": [
+    1048,
+    1305,
+    1065,
+    1319
+   ],
+   "ids": [
+    "lake-pillar"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "lake-pillar looks like a built thing, not a rock",
+   "text": "The pillar is a natural rock, but it is drawn as a regular hexagon with straight sides and a grey-brown fill that nothing else on the map has, so it reads as a platform or a well. W-01 asks for uneven lines at rock, and the paper colour is what the land round the lake has. Right: the same place and size, an uneven outline of a few points, and rm-f-paper inside. Showing it is fine, and so is leaving out the two small ones.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
