@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce",
+    "edges.geojson": "d042355cae3d4cd6fbb71ca4da65d9dc099046e6",
+    "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+    "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+    "trim.json": "6ba7e26e94604c118084e6fb90ef8666a1f8c5ed",
+    "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "scenery-not-on-game-map",
+   "text": "The game map draws only the cave outline. The two lift platforms, the shed and the shelter come from the texture map and the 3D view. They are the largest things in the hall and help people find their way, so they are drawn in the thin brown decoration line. Boulders, carts, broken timber, lamp posts and tunnel props are left out as too small.",
+   "applies_to": {
+    "box": [
+     1024,
+     935,
+     1111,
+     1046
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lifts-without-label",
+   "text": "The two platforms carry timber lift towers, but nothing in this folder says that either lift works or takes people anywhere, so they have no label Elevator (E-10). The decks are walkable, so they have no fill.",
+   "applies_to": {
+    "box": [
+     1062,
+     949,
+     1111,
+     1027
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "The labels file is empty on purpose: the game map prints no name but the title, the brief lists no exits to other zones, and passages get no label (E-04).",
+   "applies_to": {
+    "box": [
+     798,
+     858,
+     1192,
+     1184
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "southeast-tunnel-ramp",
+   "text": "The south-east tunnel climbs about 24 yalms. Its texture has no lines across the climb, so it is a ramp without stairs (F-08).",
+   "applies_to": {
+    "box": [
+     1112,
+     1048,
+     1192,
+     1154
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "southeast-tunnel-tone-seam",
+   "text": "In the preview the floor tone changes in a hard upright edge across the south-east tunnel at about x 1162. No shape in decor.svg or drawing.svg has an edge there; it seems to come from the shading by height in compose.",
+   "applies_to": {
+    "box": [
+     1152,
+     1112,
+     1172,
+     1130
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9d1b8845eeb7e769834cd24aa09994e48e7b56ce",
+    "edges.geojson": "d042355cae3d4cd6fbb71ca4da65d9dc099046e6",
+    "features.geojson": "9ab259296a01bcd1399082b745a90e7ae177041b",
+    "frame.json": "899fcf58d9b4221a4d74d6885544b953549e9a3c",
+    "trim.json": "6ba7e26e94604c118084e6fb90ef8666a1f8c5ed",
+    "walkable.geojson": "61c6fcf6223a1a2f1d0446f7a332acabc07f4591"
+   },
+   "outputs": {
+    "decor.svg": "c4310ff6b50bdce3c2389bac72d00698bad39576",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
