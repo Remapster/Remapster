@@ -57,10 +57,13 @@ class Numbers(unittest.TestCase):
                          {'z33i': 1, 'z33c': 8, 'z33g': 10, 'z33e': 6, 'z338': 11, 'z33a': 12})
 
     def test_the_zone_files(self):
-        """A map of a zone with several has a number, but for the ships' lower decks, and no two of a zone have the same."""
+        """A map of a zone with several has a number, but for the ships' lower decks, and no two of a zone have the same.
+        No map has 0, also none that is not drawn (Akaden, 2026-12-29)."""
         without = set()
         for z in filter(str.isdigit, os.listdir(os.path.join(REPO, 'zones'))):
             doc = MN._read(os.path.join(REPO, 'zones', z, 'zone.json'))
+            for m in (doc or {}).get('maps', []):
+                self.assertGreater(m.get(MN.FIELD, 1), 0, f'{z}/{m["id"]}')
             maps = [m for m in (doc or {}).get('maps', []) if not any(m.get(k) for k in ('same_as', 'part_of', 'empty'))]
             if len(maps) < 2:
                 continue
