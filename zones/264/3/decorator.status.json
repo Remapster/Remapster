@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "82df086b8d968b3a722b09ac5d575f7c240e9032",
+    "edges.geojson": "13bb0f746087c490f2429e1b909a076510267e77",
+    "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+    "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+    "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74",
+    "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "wood-position",
-   "text": "The wood's outline is traced by eye from the game map, at the place where the game map shows it. The game map does not line up with the data by any known shift, so the wood may sit off by an unknown amount. All paths lie inside it.",
+   "text": "The wood's outline is traced by eye from the game map, at the place where the game map shows it. The game map does not line up with the data by any known shift, so the wood may sit off by an unknown amount. All floor lies inside it.",
    "applies_to": {
     "box": [
      634,
@@ -43,7 +61,7 @@
   },
   {
    "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints only the title, and the brief has no exits and names no place. The four passages lead to other maps of this zone and get no name.",
+   "text": "labels.json is empty on purpose: the game map prints only the title, and the brief has no exits and names no place. The passages lead to other maps of this zone and get no name.",
    "applies_to": {
     "box": [
      820,
@@ -61,7 +79,7 @@
   },
   {
    "id": "gates-not-drawn",
-   "text": "The root gates at 1204,924 and 884,1180 and the thicket at 1076,1020 are not drawn: the cartographer's handoff says they open during the event, and the game map does not show them.",
+   "text": "The root gates at 1204,924 and 884,1180 and the thicket at 1076,1020 are not drawn: the cartographer's handoff says the path runs on under them, and the game map does not show them.",
    "applies_to": {
     "box": [
      856,
@@ -79,13 +97,49 @@
   },
   {
    "id": "no-stairs",
-   "text": "The pale bands near 1195,925, 890,1165 and 1007,1115 have no lines across the climb in the texture, and the height map shows no flight of steps there. They are low banks that people walk over, so they stay plain floor.",
+   "text": "The pale bands near 1195,925, 890,1165 and 1007,1115 have no lines across the climb in the texture: they are low banks that people walk over. The ways up to the hilltops, and the ways the brief calls stairs, are grass slopes by both handoffs. All stay plain floor.",
    "applies_to": {
     "box": [
-     856,
-     892,
-     1212,
-     1184
+     846,
+     868,
+     1300,
+     1276
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hilltops-without-trees",
+   "text": "The hilltops are floor since r1, so compose keeps the wood off them and they are bare, though the game map has tree crowns there. Tree stencils are 44 to 60 px wide: at the trunks I checked they would cross ledges or hide a way up, so I put none.",
+   "applies_to": {
+    "box": [
+     846,
+     868,
+     1300,
+     1276
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "giant-root",
+   "text": "The shape between the two short ledges is the giant root that lies across the hill, traced by eye from the texture map. The game map does not show it. It is drawn because it explains the two ledges. The floor goes on under it.",
+   "applies_to": {
+    "box": [
+     948,
+     1160,
+     1012,
+     1196
     ]
    },
    "for": [
@@ -111,6 +165,23 @@
    },
    "outputs": {
     "decor.svg": "330b77d2bf9b75c503d427c0c67483bcd1ac415b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "82df086b8d968b3a722b09ac5d575f7c240e9032",
+    "edges.geojson": "13bb0f746087c490f2429e1b909a076510267e77",
+    "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+    "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+    "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74",
+    "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+   },
+   "outputs": {
+    "decor.svg": "2cea59f1a788e6036fb143095cb76e2b290e3f2c",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
