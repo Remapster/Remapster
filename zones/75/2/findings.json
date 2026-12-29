@@ -60,6 +60,25 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each of the five teleporters is now a 20 by 20 px square with a circle of radius 6 in its middle, round the same middle as before, both rm-f-paper rm-s-building. The old circles are gone; the ids are now teleporter-*.base and teleporter-*.disc.",
+     "changed": [
+      "teleporter-northwest.base",
+      "teleporter-northwest.disc",
+      "teleporter-northeast.base",
+      "teleporter-northeast.disc",
+      "teleporter-centre.base",
+      "teleporter-centre.disc",
+      "teleporter-southwest.base",
+      "teleporter-southwest.disc",
+      "teleporter-southeast.base",
+      "teleporter-southeast.disc"
+     ]
     }
    ],
    "role": "decorator",
@@ -98,6 +117,35 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "Each of the four halls now has its four rounded plinths and the column in the middle, all four halls alike. I cannot see 75/1 from this sandbox, so the shapes are traced from the texture here: plinths with corners of radius 7, their outer sides 30 px from the middle of the hall; a column of radius 5. They are on decorations, rm-f-paper rm-s-decoration. Please compare shape, size, class and drawing layer with plinth.* and hall-column on 75/1; if they differ, send me the path data and I take it over.",
+     "changed": [
+      "northwest-hall.plinth.nw",
+      "northwest-hall.plinth.ne",
+      "northwest-hall.plinth.sw",
+      "northwest-hall.plinth.se",
+      "northwest-hall.column",
+      "northeast-hall.plinth.nw",
+      "northeast-hall.plinth.ne",
+      "northeast-hall.plinth.sw",
+      "northeast-hall.plinth.se",
+      "northeast-hall.column",
+      "southwest-hall.plinth.nw",
+      "southwest-hall.plinth.ne",
+      "southwest-hall.plinth.sw",
+      "southwest-hall.plinth.se",
+      "southwest-hall.column",
+      "southeast-hall.plinth.nw",
+      "southeast-hall.plinth.ne",
+      "southeast-hall.plinth.sw",
+      "southeast-hall.plinth.se",
+      "southeast-hall.column"
      ]
     }
    ],

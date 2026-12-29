@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "79c25c6929dd90ef2e4646d1f3b3d7be622fbe80",
+    "edges.geojson": "4bec4b67ed357cbfc4423717f419146f1e17fb0b",
+    "features.geojson": "4d4fb596a412e27994cc15ae4e2848472c9f0ab2",
+    "frame.json": "304519760d00ad50f747a01165cc4c87bc462364",
+    "trim.json": "e8dd5328e1557e105cec48e982e0398c9ff58214",
+    "walkable.geojson": "b1ac6d3a68b498e9ce6bed6b40ed0a54573bed96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "teleporters-drawn",
-   "text": "The five circles teleporter-* are the teleporters of the data. The game map does not draw them; they are added because players find their way by them. Each is a plain circle of radius 8 px: the blue disc has about 6 px, its low square base about 10 px to each side. Without a label, as nothing here gives a name to print. To leave them out, remove these five shapes.",
+   "text": "The five teleporters are drawn as a 20 by 20 px square with a disc of radius 6, as F001 asks. The game map does not draw them. They have no label, as nothing here gives a name to print.",
    "applies_to": {
     "box": [
      884,
@@ -94,6 +112,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "plinths-traced",
+   "text": "The plinths and the column in the four great halls (F002) are traced from the texture of this map, not copied from 75/1, which the decorator cannot see. Their shape, class and drawing layer need a comparison with 75/1. The game map does not draw them. The large open floor ornament round the column is left out.",
+   "applies_to": {
+    "box": [
+     866,
+     866,
+     1182,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -111,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "bf6c99eb03a5273dd6a8b94455a2ac2797d74022",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "79c25c6929dd90ef2e4646d1f3b3d7be622fbe80",
+    "edges.geojson": "4bec4b67ed357cbfc4423717f419146f1e17fb0b",
+    "features.geojson": "4d4fb596a412e27994cc15ae4e2848472c9f0ab2",
+    "frame.json": "304519760d00ad50f747a01165cc4c87bc462364",
+    "trim.json": "e8dd5328e1557e105cec48e982e0398c9ff58214",
+    "walkable.geojson": "b1ac6d3a68b498e9ce6bed6b40ed0a54573bed96"
+   },
+   "outputs": {
+    "decor.svg": "fab0537ec55a0e4dc3f48c5f8edcd00916db991c",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
