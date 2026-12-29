@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/2",
- "next_id": 1,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -38,5 +38,187 @@
    "summary": "The map shows the two halls, the five round chambers and the corridors where the data has them, and with the outlines of the game map. All five ways to other maps of the zone are open, no wall crosses a way, and the drops in the north hall have their line and shadow. Nothing to fix."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-10",
+   "box": [
+    887,
+    1239,
+    905,
+    1332
+   ],
+   "ids": [
+    "wall-t51c2b"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The south corridor is closed at its door",
+   "text": "The corridor to the middle of the zone ends at a wall here. In mg view a door stands at its end (_pmg in doors.md, at 896, 1331), the same door as at the end of the same corridors on 275/5 (1072, 1180), 275/9 (832, 876) and 275/14 (892, 1000), and those three maps are open there and fade out. A door is an opening (R-07, E-01). Right: the wall open at the end, as wide as the door, and a short way past it in context, as on 275/14. The game map draws the same closed end on all of these maps, so it does not tell them apart.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F017",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    813,
+    812,
+    979,
+    884
+   ],
+   "ids": [
+    "ledge-tf5d96",
+    "ledge-teda7a"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The ledges of the north hall have no one-way arrows",
+   "text": "The raised sides of the north hall end in ledges that people can drop down and not climb. 275/4 has the same kind of ledge in its great hall, with a red arrow across each (948, 942 and 948, 1034). Here there is none (Z-01, E-09). Right: one rm-one-way across each ledge, from the raised side to the ramp, small if the full one does not fit.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F024",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1081,
+    889,
+    1097,
+    905
+   ],
+   "ids": [
+    "great-root"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The root is drawn in another way than on 275/8",
+   "text": "The root in the north-west chamber is a dark dot in a dark ring here. On 275/8 (865, 1029) the same root is a brown outline filled with paper. One landmark has one drawing (Z-01). Right: draw it as on 275/8, about 16 px across, in place of the dot. The ring round it is the cartographer's and has its own finding.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F025",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-7",
+   "box": [
+    1081,
+    889,
+    1097,
+    905
+   ],
+   "ids": [
+    "wall-1",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "A wall ring stands round the root",
+   "text": "wall-1 and the hole in floor-5 go round the root in the north-west chamber. 275/8 has whole floor there, and the root is the decorator's alone. Right: whole floor and no wall-1, so that the root looks the same on both maps (Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F026",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    776,
+    756,
+    1225,
+    1204
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-7",
+    "floor-17",
+    "floor-20"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Ways past the passages are dashed, on the maps they lead to solid",
+   "text": "These ways past a passage have dashed sides. Seen from the other side, on 275/1 and 275/3, the same passages have solid ones, and so do most maps of the zone. All are the same door with a corridor or hall behind it, so they need one style (Z-01, E-02). Right: data-covered=\"no\" on these context floors, as 275/1, 275/6 and 275/12 have it.",
+   "status": "open"
+  }
+ ]
 }
