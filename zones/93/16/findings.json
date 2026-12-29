@@ -1,0 +1,61 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/16",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:50Z",
+   "reviewed": {
+    "decor.svg": "27637c5afd23d546ae85db356932ff8a8a2d9098",
+    "drawing.svg": "b194af30cc177a82529cb8a8ae63bf8455333ef6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a55ffed81b854fbf437b309b281da5a19a9894fb"
+   },
+   "coverage": {
+    "F-8": "only the faded, dashed end of the west passage; clean",
+    "G-8": "west tunnel, round chamber and its three openings follow the data, the way is open throughout",
+    "G-9": "the south-west tunnel keeps the data's width and is open at its end, dashed past the cut",
+    "H-8": "walls, both pillars and the opening to the round chamber are right; ledge-1 stands on a real drop and its free end is meant; the front of the lower north terrace has no line (finding). The other drops listed here are hoist parts, boulders and rock feet, no ledges",
+    "I-8": "north-east passage open, pillar wall-3 right; ledge-2 stands on a real drop and its free end is meant; the front of the lower east terrace has no line (finding). The strip at (1123,1064) is too close to the wall for a line of its own",
+    "H-9": "south wall closed along the rock, south passage open and dashed past the cut; the rubble heap is left out as on the game map",
+    "I-9": "only the arena's south-east corner, follows the data; the hoist deck is left as floor, as the game map shows none"
+   },
+   "summary": "The cave follows the data: one arena, the round chamber and its tunnels, with all four passages and the three door openings open. The upper terrace edges are drawn as ledges, but the equally steep fronts of the terraces below them have no line. Everything else is clean, and the game map has no name or landmark that is missing here."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/c2",
+   "box": [
+    1040,
+    995,
+    1056,
+    1005
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The steep fronts of the two lower terraces have no ledge",
+   "text": "W-05 asks for a line at every drop of about 1 yalm or more that people cannot walk up. ledge-1 and ledge-2 mark the upper terrace edges, but the fronts of the lower terraces under them have none. The handoff terrace-foot calls that slope mostly about 45 degrees. That holds for the flanks, not for the fronts: the north one falls from 1.4 to -0.8 yalm within 1 px (0.6 yalm) at (1050,1001) to (1050,1002), the east one from 1.4 to -0.8 within 1 px at (1110.5,1050) to (1109.5,1050), both over 70 degrees. That is as steep and as high as the drop at ledge-2 (3.6 to 1.5 within about 1 px at (1117,1048)), and it is the first face a player on the arena floor runs into. Right would be one short natural line along each front, ending in the open where the flank gets gentler: in the north roughly from (1043,999) by (1047,1000) and (1049,1002) to (1054,1002); in the east roughly from (1113,1043) by (1111,1047) and (1110,1050) to (1111,1054). Take the exact course from the heights. ledge-1 and ledge-2 stay as they are, and the gentle flanks stay without a line. Also in: I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
