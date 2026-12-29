@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/10",
- "next_id": 1,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -35,5 +35,139 @@
    "summary": "The map is clean and reads well: four sunken halls with their ledge walks, the tunnels between them and three open passages, all as in the height map and close to the game map. The loose ends and closed corner steps the checks list have a reason, and the tallest drops with no line are single bumps a few px wide or rough ground at a wall. No finding."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6/b3",
+   "box": [
+    781,
+    781,
+    1203,
+    1139
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The small wooden bridges at the corners of the halls are missing",
+   "text": "From each raised corner of a hall a short wooden bridge, about 13 px long and 5 px wide, leads over a gully to the ledge along the wall. 66/4, 66/7 and 66/9 draw them; here the ledge runs on as plain ground, as if there were no gully. Seen in the texture map, 37 of them, at about (880, 794), (909, 795), (859, 819), (935, 815), (859, 909), (935, 912), (880, 935), (909, 933), (1011, 795), (1040, 793), (985, 815), (1061, 819), (1101, 859), (1127, 879), (985, 912), (1125, 909), (1011, 933), (1104, 935), (819, 987), (912, 985), (793, 1007), (933, 1010), (795, 1037), (935, 1040), (815, 1063), (909, 1061), (1007, 985), (1104, 985), (987, 1010), (1125, 1010), (985, 1040), (1011, 1061), (1165, 1051), (1191, 1071), (1049, 1104), (1189, 1101), (1168, 1127). Draw each as on 66/4: a small rm-f-floor_built floor across the ledge, and the gully's two sides under it on walls-hidden, which compose makes short and faint (F-07, Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F019",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-8/b4",
+   "box": [
+    726,
+    854,
+    1024,
+    1320
+   ],
+   "ids": [
+    "floor-25",
+    "floor-59",
+    "floor-73"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ways past the passages have solid sides, other maps have them dashed",
+   "text": "Solid here: all three ways out, to 66/6 and 66/9. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" in place of \"no\" on these floors.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F021",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-9/c4",
+   "box": [
+    1300,
+    1184,
+    1322,
+    1206
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The barred jar in the east cave is not drawn",
+   "text": "In this cave stands a large clay jar with a barred door (_juq at 1311, 1193). 66/2 (cage-north, cage-south-west, cage-south-east), 66/7 (barred-jar) and 66/8 (jar-cell) draw the same jar as a small circle. Draw it here too, at about (1310, 1197), with rm-f-paper and rm-s-decoration, r 4, as on 66/2 and 66/7 (Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F031",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-8/a2",
+   "box": [
+    839,
+    839,
+    1174,
+    1115
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The big trees of the halls are drawn on 66/9 only",
+   "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (859, 1014), (1026, 859), (1048, 1032), (1086, 894), (1093, 1077), (1154, 1095). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
+   "status": "open"
+  }
+ ]
 }
