@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "74/2",
- "next_id": 1,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -32,5 +32,168 @@
    "summary": "The map shows the four halls, the crossing and the bent corridors at their true places and as the game map has them, with every doorway open. The two southern terraces have their ledge and a one-way arrow. No faults found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    886,
+    886,
+    1162,
+    1162
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The five platforms with the blue disc are not drawn",
+   "text": "The texture and the 3D view show a raised platform with a blue disc in the middle of each hall, at (896, 896), (1152, 896), (896, 1152), (1152, 1152), and in the crossing at (1024, 1024). Here they are missing, while 74/1, 74/4, 74/5, 74/6 and 74/7 draw the same platforms. Z-01 wants one drawing for one landmark. Take the one of 74/5, which shows both kinds the game has: a low, stepped one with slim columns, and a high one with a thick round post at each corner. The low one, without posts (north-east-hall.platform and north-east-hall.disc there): a 20 by 20 px square, rm-f-paper rm-s-building, with a circle of r 5 in it, rm-f-paper rm-s-decoration. The high one, with posts: the same, and four dots of r 3, rm-f-ink, 8 px left and right of and above and below the middle, at the corners (as centre-hall.pillar-1 to -4 there). The four in the halls are without posts, the one in the crossing has posts. Also in: I-7, G-9, I-9, H-8.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    872,
+    872,
+    1176,
+    1176
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The columns in the four halls are missing",
+   "text": "74/5 and 74/6 draw the columns of the halls and chambers as small circles, rm-f-paper rm-s-decoration: r 6 for the wide column with a ring round its foot, and 74/5 r 4 for the plain one. Each hall here has four wide ones round its platform, as the halls of 74/5 have: (878, 878), (914, 878), (878, 914), (914, 914), (1134, 878), (1170, 878), (1134, 914), (1170, 914), (878, 1134), (914, 1134), (878, 1170), (914, 1170), (1134, 1134), (1170, 1134), (1134, 1170), (1170, 1170). Also in: I-7, G-9, I-9.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    884,
+    884,
+    1164,
+    1164
+   ],
+   "ids": [
+    "wall-tbe64c",
+    "wall-t1efd7",
+    "wall-t6a3b3",
+    "wall-tea7b8",
+    "wall-t4a5a6",
+    "wall-t4087f",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-tb261e",
+    "wall-t78f1e",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-tb3d8d",
+    "wall-t304c3",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-t9fd5e",
+    "wall-t12383",
+    "wall-13",
+    "wall-14",
+    "wall-15",
+    "wall-16"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "Doorways are gaps in one line, not the short necks of the other maps",
+   "text": "On 74/1, 74/4, 74/5 and 74/6 every doorway is a short neck about 5 px long and 8 px wide between two spaces that stand apart: at (1024, 864) of 74/4, wall-t62722 ends at y 861 and wall-tc7041 goes on at y 866. The floor of the data and the texture show the same neck here. On this map a doorway is a gap in one single line, so the same building looks drawn by another hand (Z-01; the true shape is that of the data, M-03). Draw the neck at each of the 12 doorways, 8 px wide, and end the floors on either side at it: (992, 896), (1024, 928), (1152, 992), (1120, 1024), (1056, 1152), (1024, 1120), (896, 1056), (928, 1024), (1024, 992), (1056, 1024), (1024, 1056), (992, 1024). Also in: I-8, H-9, G-8, H-8.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F019",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-9",
+   "box": [
+    843,
+    1190,
+    1205,
+    1252
+   ],
+   "ids": [
+    "one-way-southwest",
+    "one-way-southeast"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Only one side of each balcony has its red arrow",
+   "text": "In both south halls the ledge drops to the lower floor on the west and on the east side of the round balcony, but only the west side has an arrow. 74/7 has the same ledge and an arrow on each side, drop-west and drop-east (Z-01, E-09). Add the mirrored arrows on the east side, crossing the ledge at about (932, 1212) and (1188, 1212). Also in: I-9.",
+   "status": "open"
+  }
+ ]
 }
