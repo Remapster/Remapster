@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pits",
+   "text": "The three dark side caves are drawn as pits (data-pit, W-12): the ground falls about 6 to 10 yalm and nobody reaches the bottom. The game map leaves the wall open there and shows a green patch; here the edge of the drop is a line across the mouth. The game map colours them as water and glowing green plants grow at the mouths. The rock pillars in the two large ones are left out of the drawing.",
+   "applies_to": {
+    "box": [
+     926,
+     832,
+     1282,
+     1152
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulder",
+   "text": "The three short ledges are the steep sides of a boulder people walk up. They are open on purpose where sandy ramps lead up, so their free ends are meant. The game map does not draw it. Its top is not a separate floor-L1 piece, as there is no way under it.",
+   "applies_to": {
+    "box": [
+     1014,
+     1012,
+     1068,
+     1063
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "damp-hollows",
+   "text": "The hollows of darker sand are plain floor, about 1 yalm deep. The data flags them as water, but there is no water surface and the game map shows floor.",
+   "applies_to": {
+    "box": [
+     925,
+     848,
+     1328,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "burrows",
+   "text": "The narrow burrows in the rock are left out, as on the game map. The wall runs straight past their mouths, so traced lines that run into them were cut.",
+   "applies_to": {
+    "box": [
+     896,
+     840,
+     1344,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "The game map closes the cave with a round end at all four passages. They are open here, as the data has a passage to another map at each: 86/9 and 86/11 in the north, 86/11 in the east, 86/14 in the west.",
+   "applies_to": {
+    "box": [
+     862,
+     798,
+     1378,
+     1201
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "southwest-tunnel",
+   "text": "The south-west part is cave floor with walls, not a room behind door _kec: the game map draws it as one with the rest and it leads on to 86/14.",
+   "applies_to": {
+    "box": [
+     896,
+     1120,
+     1052,
+     1272
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   },
+   "outputs": {
+    "drawing.svg": "04170942df8fd7d77a5cdbded12e7adde6f8dc07"
+   }
+  }
+ ]
+}
