@@ -36,73 +36,120 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "e24698ca4112ed1496601646a917faa8f6b4a740",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ledges-measured",
-   "text": "Most ledges are not traced lines. They were measured on the height map at full resolution: the hollows and sunken ways have a step of about 2 yalms along their edge, which the traced lines have only in pieces. They match the hollows of the game map.",
+   "id": "broad-ways",
+   "text": "Drawn anew for cartographer:broad-ways. Floor is now only the ways, hollows and pockets; all other land is plain, with no ledge in it. The walls follow the banks, about 2 yalms high. Where the ground is level, the line stands at the dense hedge that closes the way in the 3D, close to where the game map has its edge, so a wall with no drop beside it is meant.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
-   "id": "high-ground",
-   "text": "The game map leaves out the high ground between the ways. The data has it as walked floor, so it is drawn as floor. The gaps in the ledges are where the height map lets people up. Whether players really get up there in the game is not checked.",
+   "id": "walkable-land",
+   "text": "walkable.geojson still counts the wooded land beside the ways as walked floor, since the trims leave out bushes and trees. It is closed here on purpose. All 18 harvesting points of the brief lie on the drawn ways and none on the closed land.",
    "for": [
+    "surveyor",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
-   "id": "no-line-at-data-end",
-   "text": "Where the ground only stops because the data ends, there is no wall: the floor ends there in a loose bend, up to about 20 px past the data's edge, as in the middle of the map, on Zfech Rise and in the southwest. The land between that edge and the coast is paper on purpose.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "coast",
-   "text": "The coast comes from the game map. Where the data's ground reaches past it, the line swings round that ground in loose bends, so Hazklah Islet is wider in the west than on the game map. The far shores in the west, northwest, northeast and southwest are drawn by hand from the game map and end where its sea fades out. The sea goes on their water side.",
+   "id": "further-ways",
+   "text": "Four pieces are not on the game map or are joined differently: the sunken way from (715, 1455) by (800, 1540) to (710, 1640), the way from (850, 1510) up to the pond at (880, 1427), the way from (1490, 947) to the eastern watchtower, and the two pockets at tunnel mouths (tunnel-pocket, mamook-clearing).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
-   "id": "sea-inlet",
-   "text": "The bay on the northwest shore is real: the data has the sea there, further east than on the game map.",
+   "id": "mamook-clearing",
    "applies_to": {
     "box": [
-     620,
-     700,
-     690,
-     850
+     550,
+     1640,
+     730,
+     1762
     ]
    },
+   "meant": true,
+   "text": "The clearing at the Mamook exit z1fu is reached from its tunnel. ledge-1, 1.2 to 2 yalms high, parts it from the lower hollow to the north: too high to climb, but people can probably drop down it. A red arrow at about (706, 1656) pointing north would fit if the editors agree; nobody tried it in the game.",
    "for": [
-    "decorator"
+    "decorator",
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tunnel-pocket",
+   "applies_to": {
+    "box": [
+     786,
+     1172,
+     860,
+     1276
+    ]
+   },
+   "meant": true,
+   "text": "The hollow at the Aydeewa Subterrane exit z1fg has steep banks all round and is reached only through its tunnel. The game map does not draw it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "closed-clearing",
+   "applies_to": {
+    "box": [
+     805,
+     1090,
+     890,
+     1168
+    ]
+   },
+   "text": "Open ground without trees, but behind banks too steep to walk on every side, so it is left as plain land (H-03).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
   },
   {
    "id": "islet",
-   "text": "Hazklah Islet is an island in the sea with no way on foot. It is open land, not a room; the doors _1f1 and _1f2 stand at rocks, so nothing is opened for them.",
    "applies_to": {
     "box": [
      1115,
@@ -112,8 +159,38 @@
     ]
    },
    "meant": true,
+   "text": "Hazklah Islet has no way on foot. Only its hollow is floor, as on the game map. The doors _1f1 and _1f2 stand at rocks, so nothing is opened for them.",
    "for": [
     "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "coast",
+   "text": "The coast is unchanged. It comes from the game map and swings round the ground of the data where that reaches past it. The far shores end where the sea of the game map fades out; those ends are free on purpose. The sea goes on their water side.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "sea-inlet",
+   "applies_to": {
+    "box": [
+     620,
+     700,
+     690,
+     850
+    ]
+   },
+   "text": "The bay on the northwest shore is real: the data has the sea there, further east than on the game map.",
+   "for": [
+    "decorator"
    ],
    "units": "px",
    "by": "cartographer",
@@ -121,29 +198,28 @@
   },
   {
    "id": "tunnels",
-   "text": "The 14 tunnels are covered ways up to their zone line, and fade out a little way behind it. Ledges that cross them lie on the ground above. The game map shows only their mouths.",
+   "text": "The 14 tunnels are covered ways up to their zone line and fade out a little way behind it, unchanged. They now run under plain land, and each mouth opens into a way or pocket.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
    "id": "towers",
-   "text": "The three octagons are the watchtowers, for a landmark each: Giwahb (784, 591), Ghuluf (432, 1010) and the eastern one (1616, 944), the only one with a door, on its west side. The door _1f0 itself is in the inner wall; the opening is in the outer outline in front of it.",
+   "text": "The three octagons are the watchtowers, for a landmark each: Giwahb (784, 591), Ghuluf (432, 1010) and the eastern one (1616, 944), the only one with a door, on its west side. The door _1f0 itself is in the inner wall; the opening is in the outer outline in front of it. The islands inside the two western ones are the towers.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
    "id": "signal-tower",
-   "text": "Judenah Signal Tower stands here. The floor is left plain; it needs its landmark.",
    "applies_to": {
     "box": [
      1396,
@@ -152,22 +228,33 @@
      1216
     ]
    },
+   "text": "Judenah Signal Tower stands here, now on plain land outside the ways, as on the game map. It needs its landmark; the tunnel z1f0 runs beside it.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
    "id": "ponds",
-   "text": "Four ponds are cut out of the floor and have no line, at (979, 1392), (880, 1427), (1263, 1011) and (1199, 908). They need their water and its edge.",
+   "text": "Four ponds are cut out of the floor and have no edge of their own, at (979, 1392), (880, 1427), (1263, 1011) and (1199, 908). The wall runs round their far side. They need their water and its edge.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
+  },
+  {
+   "id": "land-for-woods",
+   "text": "The plain land between the ways is dense wood in the 3D, and the game map has its hills and trees there. The room that the old ledges took is free now.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
   },
   {
    "id": "arches",
@@ -181,62 +268,14 @@
    "at": "2026-12-28"
   },
   {
-   "id": "coast-moved",
-   "text": "New in round r1: wall-6, wall-7 and wall-8 have moved, most round Hazklah Islet, the Giwahb headland and the southeast shore. The edges of water.sicklemoon and water.niuhe have to follow them.",
-   "for": [
-    "decorator"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
    "id": "tone",
-   "text": "The heights of the tone are set: main floor 14, highest 44 yalms, so that the sunken ways are darker than the ground beside them. This is lower than the height with half of the ground above it, on purpose (F012).",
+   "text": "The heights of the tone are set anew: main floor 22, highest 52 yalms. With the 14 of the last run (F012) the northern ways came out paler than the bare land. The closed high ground F012 compared them with is no floor any more.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "knoll",
-   "text": "The top of this knoll has ledges all round it; compose closes the small gap at its northeast corner, which is right.",
-   "applies_to": {
-    "box": [
-     788,
-     1138,
-     815,
-     1230
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shore-rocks",
-   "text": "Between these cliffs and the shore nobody walks. compose joins the ends of wall-230 and wall-279, which is right.",
-   "applies_to": {
-    "box": [
-     1330,
-     1195,
-     1380,
-     1245
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   }
  ],
  "pending": [
@@ -268,6 +307,22 @@
    },
    "outputs": {
     "drawing.svg": "ccb2a7d5a050caf37eb1516ecdb4fe95bdb72dad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e24698ca4112ed1496601646a917faa8f6b4a740",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "drawing.svg": "6b6206d4188d3b842f1e4dcfa2f6637ad02bce33"
    }
   }
  ]
