@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "49d5f6e6820cca60671239464ac2db40f91b297a",
+    "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+    "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+    "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+    "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+    "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-nearly-empty",
+   "text": "The game map prints no names here but the title, and draws no landmarks, water or gold buildings. The map has no exits to other zones. So labels.json is empty and the only decor is one arrow.",
+   "applies_to": {
+    "box": [
+     704,
+     800,
+     1384,
+     1206
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-not-stairs",
+   "text": "The sloping corridors are smooth ramps: along their middles the height map has no steps from tread to tread, and neither the texture nor the two corridors looked at in 3D show treads. No stair lines are drawn.",
+   "applies_to": {
+    "box": [
+     726,
+     850,
+     1348,
+     1154
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-one-way",
+   "text": "One one-way arrow (E-09) stands for the whole ledge, on its west side; the north side is the same drop (183.2 to 180.1 yalm). It is the small stencil, 65 %: the full one is 112 px long and its head would come close to the south-east door. That the drop can be used, and cannot be climbed, is read from the heights and the cartographer's note, not tried in the game.",
+   "applies_to": {
+    "box": [
+     828,
+     940,
+     930,
+     1030
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root-not-drawn",
+   "text": "In the ring's south-east chamber a thick tree root stands in a small broken hole, and players walk round it. The game map draws neither, so neither is drawn. If it should show, the hole is the cartographer's; the root would be a small paper-filled shape about 12 px wide at (1244, 1090).",
+   "applies_to": {
+    "box": [
+     1232,
+     1076,
+     1256,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "49d5f6e6820cca60671239464ac2db40f91b297a",
+    "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+    "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+    "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+    "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+    "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+   },
+   "outputs": {
+    "decor.svg": "10e457685eb32442b343c48b0145cad68579b1c0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
