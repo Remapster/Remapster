@@ -70,6 +70,33 @@
     "H-10": "south passage narrows to the door _pm0, open and fading"
    },
    "summary": "The corridors now have their true width on the edge of the walkable floor, with narrower doorways, and all walls join; the low steps of the long hall are drawn. One thing misleads: the two new red arrows in the long hall lie almost along the ledges and point down the ramp, so the ramp looks one-way."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-29T05:54Z",
+   "reviewed": {
+    "decor.svg": "4c9b9adaca93ee6bec1484d65dbec4fb8883f11b",
+    "drawing.svg": "e8534b324936c9ad303a5838810bdbf6da5d8a0f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5efd025880ccc0192cf55ecdda661424a824949c"
+   },
+   "coverage": {
+    "F-7": "unchanged: north-west corridor open and fading, walls join",
+    "G-7": "unchanged: corridor and the middle chamber's west corner join",
+    "F-8": "unchanged: west chamber, its doorways and the way past the door _7mf are clean",
+    "G-8": "only the head of the one arrow left; it stands on open floor, clear of every line",
+    "H-7": "unchanged: corridors and doorways join the square hall",
+    "H-8": "unchanged: hall corner and corridor join; the arrow's tip stays west of here",
+    "I-8": "unchanged: south-east corridor, open at the door _7mz",
+    "F-9": "unchanged: corner of the south-west corridor joins",
+    "F-10": "unchanged: way past the door _7mg open and fading",
+    "G-9": "the stair lines are gone, rightly, and one arrow goes plainly across the west ledge; the drop lines still end square (F002), which is what lint lists",
+    "H-9": "the east arrow and the steps are gone, the strip is clean; south corridor unchanged",
+    "G-10": "unchanged: hall's south wall and the passage's side join",
+    "H-10": "unchanged: south passage open and fading"
+   },
+   "summary": "The map is clean: true shapes, joined walls, every door and way to the other maps open. The long hall now has one clear one-way arrow across its west ledge and no stair lines. Only a blemish for compose is left, the square ends of the two drop lines beside the ramp."
   }
  ],
  "findings": [
@@ -85,7 +112,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "fixed",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "The low steps at the top of the long hall's ramp are not drawn",
@@ -115,6 +142,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "Two thin stair lines follow the band from side wall to side wall. Measured again: at x 928 the floor rises from 168.5 to 169.4 yalm between y 1157 and 1161, where the lines meet, so running them to the middle is right."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong. Seen from the side in 3D, from (903, 1128) looking west, the band is a smooth slope with no risers; the lines are only in its texture. F006 asked for the stair lines to go, and they are gone."
     }
    ]
   },
@@ -153,6 +187,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "wall-taad7e and wall-t2388c still end square at y 1126 in map.svg, with no taper."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-taad7e and wall-t2388c still end square at y 1126 in map.svg. compose has not changed them."
     }
    ]
   },
@@ -324,7 +365,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The two red arrows make the long hall's ramp look one-way",
@@ -347,6 +388,13 @@
       "drop-long-hall-west",
       "drop-long-hall-east"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "One arrow is left. Its tail is on the west strip near (895, 1127), it crosses wall-taad7e near y 1110 at about 45 degrees, and its head stands on open floor near (938, 1082), clear of the east ledge. It now reads as a step off the ledge, not as a one-way ramp. It is no duplicate: F001 was about steps in the floor, F004 about arrows that were missing, this one about how the arrows lay."
     }
    ]
   },
@@ -377,6 +425,13 @@
       "stair-long-hall-1",
       "stair-long-hall-2"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both stair lines are gone and the band is plain floor. The 3D views from (928, 1190) and from the side show a slope without steps, so that is right."
     }
    ],
    "role": "decorator",
@@ -395,7 +450,7 @@
    "category": "wrong",
    "title": "Stair lines on the ramp of the long hall",
    "text": "Two V-shaped stair lines cross the long hall. In 3D from 928,1190 looking north there are no steps there, only a V-shaped band in the paving at the top of the ramp. The same hall on 275/3 (F-10), 275/5 (H-7) and 275/8 (G-6) has the same band and is drawn as plain floor. A ramp without steps is plain floor (F-08), and one kind of hall has one drawing (Z-01). Right: both lines gone.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

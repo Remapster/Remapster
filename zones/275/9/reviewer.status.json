@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -158,7 +158,30 @@
    "at": "2026-12-28",
    "why": "zone review r1",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "4c9b9adaca93ee6bec1484d65dbec4fb8883f11b",
+      "drawing.svg": "e8534b324936c9ad303a5838810bdbf6da5d8a0f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5efd025880ccc0192cf55ecdda661424a824949c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-9/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The two drop lines beside the ramp are cut off square"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -171,7 +194,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     },
+     "cartographer": {
+      "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     },
+     "decorator": {
+      "drawing.svg": "e8534b324936c9ad303a5838810bdbf6da5d8a0f",
+      "edges.geojson": "0ed795717137f3d2475643df9651d15c7d841332",
+      "features.geojson": "5df6bb6c2784977cc8b50bc97ccef53e8db2e855",
+      "frame.json": "7f2c2f575a6c7dbda3acf06a9fe26b158e2a5c42",
+      "trim.json": "0976f2db528b8c925032197fda0abf38ccb6e726",
+      "walkable.geojson": "60f3fd42eb48b278366e189e56a88646d36a4205"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -209,6 +260,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-28",
    "what": "loop 3 started: zone review r1; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
