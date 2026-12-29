@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e1c85e9ede977e039a5ec83d7183f0cda8416481",
+    "edges.geojson": "d16f4d0468d09eb2a4300591571b7a02951588b3",
+    "features.geojson": "2d46d8f2c9efdc8abb3e75be1c9b4c8e2a0b87b0",
+    "frame.json": "464243f16c267eef998de41e3120456f8a8f66b6",
+    "trim.json": "3dccd9b98499aaa9a07b44f56680efd4d4b5bea2",
+    "walkable.geojson": "e185917efbeac4e355cc785e4d89f6de5d7c5c37"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -50,19 +68,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gate-bars",
-   "text": "The game map draws a thick bar across the way at the gates to the other maps. They are left out: the maps have no door symbols (R-03), and a passage is open (E-01).",
-   "applies_to": {
-    "sub_area": "passages"
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
    "id": "no-names",
    "text": "The game map prints no name but the title, and the map has no exits to other zones, so labels.json is empty.",
    "applies_to": {
@@ -81,15 +86,10 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gate-house-strips",
-   "text": "The strips north and south of the way east of the stone platform are masonry and have no water. The game map draws green up to a wider way there.",
+   "id": "gate-bars",
+   "text": "The bars at the eight gates lie on the end walls of the canals on purpose, so decor-check lists all 16 pieces. The way between them is open. The gate at (832, 713) has no bar, as the game map draws only a thin line there.",
    "applies_to": {
-    "box": [
-     1120,
-     876,
-     1156,
-     916
-    ]
+    "sub_area": "passages"
    },
    "for": [
     "reviewer"
@@ -114,6 +114,23 @@
    },
    "outputs": {
     "decor.svg": "7df6652cf5a201588c7dac3498d96eb961300f81",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e1c85e9ede977e039a5ec83d7183f0cda8416481",
+    "edges.geojson": "d16f4d0468d09eb2a4300591571b7a02951588b3",
+    "features.geojson": "2d46d8f2c9efdc8abb3e75be1c9b4c8e2a0b87b0",
+    "frame.json": "464243f16c267eef998de41e3120456f8a8f66b6",
+    "trim.json": "3dccd9b98499aaa9a07b44f56680efd4d4b5bea2",
+    "walkable.geojson": "e185917efbeac4e355cc785e4d89f6de5d7c5c37"
+   },
+   "outputs": {
+    "decor.svg": "8499fc1f0d97e542cc70c29600ecf6169b626986",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
