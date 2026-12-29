@@ -1,0 +1,62 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:40Z",
+   "reviewed": {
+    "decor.svg": "1ead44584f17a5db02ad37d1e6a3151e73d3dc17",
+    "drawing.svg": "3a264305d4a4d826d56c5b1d18cf5c4f702b2abf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "daf1aa3c0baba8a8e5ed059253aef046f820915c"
+   },
+   "coverage": {
+    "H-7": "north dead end rounded as on the game map, the two holes high in the rock rightly left out; north-west passage open and fading; low banks without a line are fine, short pieces up to 1.2 yalm with a way round",
+    "I-7": "north passage open, walls join; the east wall past it has a small hook at (1134, 881), see the finding",
+    "H-8": "middle way and west dead end follow the data; the banks drops lists here (up to 1.7 yalm) are short, lie along the wall and close no way, and the game map draws none, so no ledge is fine",
+    "I-8": "east passage open and fading, its bend agrees with the 3D view; boulder at (1108, 1004) rightly left out; top of the rock island right",
+    "G-9": "end of the west passage, open and fading on both sides; clean",
+    "H-9": "west way climbs evenly from -10 to 0 yalm, no steps in texture or heights, so plain floor is right and the tone hardly changes; south-west passage open; rock island closed and empty",
+    "I-9": "narrow way east of the rock island is open at its true width; south wall runs on behind the boulders; south-east passage open, but its south wall has a sharp hook at (1168, 1199), see the finding",
+    "I-10": "only the faded tip of the wall past the south-east passage reaches in at the top; nothing else belongs here"
+   },
+   "summary": "The cave is right: outline, rock island, both dead ends and all six passages agree with the data and the game map, and every way is open. Only a small blemish is left, two sharp hooks in the walls past the north and south-east passages."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-9/c4",
+   "box": [
+    1150,
+    1190,
+    1174,
+    1218
+   ],
+   "ids": [
+    "floor-5",
+    "floor-6"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two walls past a passage end in a sharp hook",
+   "text": "The south wall past the south-east passage turns straight down in one corner at (1168, 1199) and ends in a spur, where the passages on the west side and the east one bend softly. It comes from the corner of floor-5 between (1160, 1194), (1168, 1199) and (1169, 1220). The bend itself is right, the 3D view shows the tunnel turning south there. Right would be the same bend in two or three soft steps, as floor-4 has it on the south-west side. The same, smaller, on the east wall past the north passage at (1134, 881), from floor-6. Also in: I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
