@@ -1,0 +1,112 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a778f104b5d7854f1e8e164f6b140c448d0903ac",
+    "edges.geojson": "dc535cc4556faeeaf9f724dabf9e164f67d713ef",
+    "features.geojson": "9b3c94e3b7d84826b043350fce83e1d9f9f2bb66",
+    "frame.json": "2d361eaa0c7eb52a308bc8177c9cdc873c351870",
+    "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600",
+    "walkable.geojson": "4c8e0f984695225e1b85f8add143a36ec253db5f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "beds-as-water",
+   "text": "The beds between the walkways and the hall walls are filled as water (rm-f-water), because the game map colours all of them green and the zone is a waterway. The 3D data has dry stone there and water.webp has no water in the halls, so checks against the data may report it. The fill runs under the floor on purpose.",
+   "applies_to": {
+    "box": [
+     576,
+     672,
+     1376,
+     1368
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-bars",
+   "text": "The thick bars at the four passages (north 960 672, north-east 1344 800, west 576 1056, east 1344 1056) are the round gates, which the game map draws as thick bars wider than the hall. They stand at the gate's place in the data, up to 9 px from the game map's bar, and are open where the walkway goes through (E-01). They lie on the hall's end wall on purpose: decor-check reports the eight halves for that.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plank-ramps",
+   "text": "The slopes at the gates (about -2.6 to 5.8 yalms) and at the stone platforms (5.8 to 7.5) are plank ramps without steps in the 3D view, so they have no stairs.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-room-stairs-drawn",
+   "text": "The stairs at the end of the south room's way are seen in mg view --of zone only; the map's own height map lacks them. The game map marks them with one cross line at about x 1250, where the flight starts here.",
+   "applies_to": {
+    "box": [
+     1248,
+     1175,
+     1280,
+     1193
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name, no exit is listed, and passages to other maps of the zone get no label (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a778f104b5d7854f1e8e164f6b140c448d0903ac",
+    "edges.geojson": "dc535cc4556faeeaf9f724dabf9e164f67d713ef",
+    "features.geojson": "9b3c94e3b7d84826b043350fce83e1d9f9f2bb66",
+    "frame.json": "2d361eaa0c7eb52a308bc8177c9cdc873c351870",
+    "trim.json": "3536b0e60e2036395c00a53e831e1285d3646600",
+    "walkable.geojson": "4c8e0f984695225e1b85f8add143a36ec253db5f"
+   },
+   "outputs": {
+    "decor.svg": "f1a6735caf7f8b7be59efed90fb68d05f2859106",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
