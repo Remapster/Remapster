@@ -2054,6 +2054,7 @@ Added 2026-12-28. Akaden: players see bg-wiki's number of a map, or the number o
 - compose works the line out each time, from today's files. No `labels.json` keeps it, and `sub` on an exit there is not drawn. The sandboxes get it in `exits.json`, so `svgq.py` measures the label with it, and the map editor draws it.
 - Exits close together share one name. It then has the numbers of all of them, "Map #1, #2" (`second_lines`). An exit without a label counts for the nearest label, and a label without a text, an arrow alone, for the nearest name.
 - Its look is in one place, `labels.exit` and `labels.exit_city` of the tokens: `sub_size_px`, `sub_font`, `sub_opacity` (`draw.sub_style`). `text` in `mapnumbers.py` has the wording, for the title too.
+- The name and the line grow away from what they name, where the arrow comes from: a name above its exit moves up by the height of the line, one below it stays, one beside it moves up half of it (`draw.sub_share`). This holds for a label with `valign` middle; `top` and `bottom` grow that way already.
 - Passages between maps of one zone get no number.
 
 **The wrong towers.** Until 2026-12-26 `tools/gatherers/bounds.json` had the maps of ten zones, Pso'Xja's among them, under each other's numbers, so the exits of Beaucedine Glacier led to the wrong ones. The boxes were set right by the map id in the game's collision; `test_mapnumbers.py` holds the six towers.

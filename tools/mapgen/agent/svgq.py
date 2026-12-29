@@ -1436,14 +1436,16 @@ def label_layout(lab):
     cx, cy = x + dx, y + dy
     lines = wrap(text, lb.get('wrap'), size, line_wide('x' * 99, cls, size) / 99 / size)
     anchor = {'left': 'start', 'right': 'end'}.get(lb.get('align'), 'middle')
-    total = len(lines) + (1 if sub else 0)
-    top = {'top': cy + size * 0.8, 'bottom': cy - step * (total - 1) - size * 0.2}.get(
-        lb.get('valign'), cy - step * (total - 1) / 2 + size * 0.35)
+    below = sub_size * 1.05 if sub else 0
+    grow = 1 if dy < -size / 2 else 0 if dy > size / 2 else 0.5        # draw.py's sub_share
+    more = step * (len(lines) - 1)
+    top = {'top': cy + size * 0.8, 'bottom': cy - more - below - size * 0.2}.get(
+        lb.get('valign'), cy - more / 2 - below * grow + size * 0.35)
     w = max([line_wide(t, cls, size) for t in lines] + [len(sub) * GLYPH_EM * sub_size if sub else 0])
     x0 = {'start': cx, 'end': cx - w}.get(anchor, cx - w / 2)
     y0 = top - size * 0.8
     return {'x': x, 'y': y, 'cx': cx, 'cy': cy, 'size': size, 'lines': lines, 'rotate': lb.get('rotate'),
-            'box': (x0, y0, x0 + w, y0 + (total - 1) * line + size * 1.05), 'align': anchor, 'cls': cls, 'line': line,
+            'box': (x0, y0, x0 + w, y0 + (len(lines) - 1) * line + size * 1.05 + below), 'align': anchor, 'cls': cls, 'line': line,
             'sub': sub, 'sub_size': sub_size}
 
 

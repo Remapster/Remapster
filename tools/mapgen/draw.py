@@ -288,6 +288,12 @@ def line_wide(text, size, look):
     return max(len(text) * (SEA_EM + space) - space, 0) * look['wide'] * size
 
 
+def sub_share(dy, size):
+    """How far a name in the middle of its place moves up for the line below it, in lines. The two grow away from what they name, since
+    an arrow or a leader comes from there: a name above it moves up a line, one below it stays, one beside it moves half a line."""
+    return 1 if dy < -size / 2 else 0 if dy > size / 2 else 0.5
+
+
 def label_layout(o, frame, tokens, zone_name):
     """Where a text ornament goes: anchor, font class, size, lines, sub line, text anchor, first baseline and the
     text block's box (x0, y0, x1, y1), all in map units. None without an anchor."""
@@ -313,15 +319,17 @@ def label_layout(o, frame, tokens, zone_name):
     sub = resolve_text(lb.get('sub'), zone_name)
     sub_size = tokens['labels'][name].get('sub_size_px', tokens['labels'][name]['size_px'] * 0.67) / k
     anchor = {'left': 'start', 'right': 'end'}.get(lb.get('align'), 'middle')
-    total = len(lines) + (1 if sub else 0)
-    top = {'top': cy + size * 0.8, 'bottom': cy - step * (total - 1) - size * 0.2}.get(
-        lb.get('valign'), cy - step * (total - 1) / 2 + size * 0.35)
+    below = sub_size * 1.05 if sub else 0          # the height of the line below the name
+    more = step * (len(lines) - 1)
+    top = {'top': cy + size * 0.8, 'bottom': cy - more - below - size * 0.2}.get(
+        lb.get('valign'), cy - more / 2 - below * sub_share(dy, size) + size * 0.35)
     w = max([line_wide(t, size, look) for t in lines] + [len(sub) * GLYPH_EM * sub_size if sub else 0])
     x0 = {'start': cx, 'end': cx - w}.get(anchor, cx - w / 2)
     y0 = top - size * 0.8
     return {'x': x, 'y': y, 'cx': cx, 'cy': cy, 'name': name, 'fill': fill, 'size': size, 'lines': lines, 'sub': sub,
             'sub_size': sub_size, 'anchor': anchor, 'top': top, 'line': line, 'look': look, 'own': own, 'rotate': lb.get('rotate'),
-            'box': (x0, y0, x0 + w, y0 + (total - 1) * line + size * 1.05)}
+            'sub_y': y0 + (len(lines) - 1) * line + size * 1.05 + sub_size * 0.8,      # its baseline
+            'box': (x0, y0, x0 + w, y0 + (len(lines) - 1) * line + size * 1.05 + below)}
 
 
 def label_box(o, frame, tokens, zone_name):
@@ -449,7 +457,7 @@ def label_svg(o, frame, tokens, zone_name):
     spans = ''.join(f'<tspan x="{cx:.2f}" y="{top + i * lay["line"]:.2f}"{plain}>{spaced(t)}</tspan>'
                     for i, t in enumerate(lay['lines']))
     if lay['sub']:
-        spans += (f'<tspan x="{cx:.2f}" y="{top + len(lay["lines"]) * lay["line"]:.2f}" '
+        spans += (f'<tspan x="{cx:.2f}" y="{lay["sub_y"]:.2f}" '
                   f'style="{sub_style(lay, tokens)}">{escape(lay["sub"])}</tspan>')
     out = [leader_svg(o, lay),
            f'<text id={quoteattr(o["id"])} class="{cls}" text-anchor="{lay["anchor"]}"{style}{rot}>{spans}</text>']

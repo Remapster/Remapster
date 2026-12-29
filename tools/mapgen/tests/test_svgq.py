@@ -394,6 +394,8 @@ class LabelTests(Folder):
                     cases.append({'type': t, 'anchor': {'map': [400, 600]}, 'label': {
                         'text': 'The Long Name of\nA Place', 'offset': [12, -20], 'align': align, 'valign': valign,
                         'wrap': 160, 'sub': 'below' if t == 'exit' else None, 'rotate': 15 if align == 'left' else None}})
+        cases += [{'type': 'exit', 'anchor': {'map': [400, 600]}, 'label': {'text': 'Tower', 'offset': [9, dy], 'valign': 'middle', 'sub': 'Map #2'}}
+                  for dy in (-90, 0, 90)]
         cases.append({'type': 'exit', 'style': 'label.exit.city', 'anchor': {'map': [80, 80]},
                       'label': {'text': {'key': 'map.link', 'args': {'n': 2}}}})
         cases += [{**cases[k], 'look': {'size': size}} for k in (0, 45, 54) for size in (1.5, 9, 'big')]
