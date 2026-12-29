@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,30 @@
    "at": "2026-12-28",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "5700c8f527d5796fa113ac4596dbf2a0a21a0792",
+      "drawing.svg": "7ee568c42376eaa2927971246de4220be16c70f1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "9af99880697ba587813d694f218afce8e381151d"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-7/a2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The upper chamber is named a ledge"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -81,7 +104,35 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "16930b074977ce7645be15db7f63b0124258fa27",
+      "frame.json": "da7bca41a6dc08a9c5cfc7cbec9df652d2217519",
+      "walkable.geojson": "902cedd4c5518f078f3ecccff4d823ffc3865fa4"
+     },
+     "cartographer": {
+      "edges.geojson": "99047a8b05f973e77ae1f2ed4ff8a408b9a6bbb3",
+      "features.geojson": "16930b074977ce7645be15db7f63b0124258fa27",
+      "frame.json": "da7bca41a6dc08a9c5cfc7cbec9df652d2217519",
+      "trim.json": "8d5d1658011ad21de64f44f5441b34e17a856c58",
+      "walkable.geojson": "902cedd4c5518f078f3ecccff4d823ffc3865fa4"
+     },
+     "decorator": {
+      "drawing.svg": "7ee568c42376eaa2927971246de4220be16c70f1",
+      "edges.geojson": "99047a8b05f973e77ae1f2ed4ff8a408b9a6bbb3",
+      "features.geojson": "16930b074977ce7645be15db7f63b0124258fa27",
+      "frame.json": "da7bca41a6dc08a9c5cfc7cbec9df652d2217519",
+      "trim.json": "8d5d1658011ad21de64f44f5441b34e17a856c58",
+      "walkable.geojson": "902cedd4c5518f078f3ecccff4d823ffc3865fa4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -104,6 +155,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-28",
    "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

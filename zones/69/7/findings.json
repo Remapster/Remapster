@@ -34,6 +34,38 @@
     "J-10": "south-east corner of the chamber joins, small nook kept"
    },
    "summary": "The map is complete and close to the game map: all tunnels, chambers and both passages are there, walls join, and nothing closes a way that is open on its own level. The four drops with red arrows are real rock faces. One blemish is left, the name of the upper level over the west end of the hall."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:58Z",
+   "reviewed": {
+    "decor.svg": "5700c8f527d5796fa113ac4596dbf2a0a21a0792",
+    "drawing.svg": "7ee568c42376eaa2927971246de4220be16c70f1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9af99880697ba587813d694f218afce8e381151d"
+   },
+   "coverage": {
+    "F-6": "unchanged, the way to 69/10 open and fading",
+    "G-6": "ice-pillar-north stands on its white ring in the texture, with floor all round it",
+    "F-7": "unchanged, way to 69/4 open; level name still says ledge (F001)",
+    "G-7": "ice-pillar-hall sits right; the arrow crosses ledge-1 north of it and touches neither the pillar nor the wall",
+    "H-6": "unchanged, tunnel and stairs 3 right",
+    "I-6": "unchanged, stairs 1 and 2 on the terraces",
+    "H-7": "hall end clear, the moved arrow no longer reaches in here",
+    "I-7": "unchanged, ledge-3 and its arrow right",
+    "F-8": "unchanged, tunnel and small chamber follow the floor",
+    "G-8": "unchanged, ledge-2 and its arrow right; door _1xn is open, the tool names only the side walls",
+    "H-8": "unchanged, junction open on all sides",
+    "I-8": "unchanged, chamber and tunnel mouths right",
+    "G-9": "unchanged, dead end and loop chamber right",
+    "H-9": "unchanged, stairs 7, ledge-4 and its arrow right",
+    "I-9": "ice-pillar-southeast keeps its lobed shape on the white ring; the rest unchanged",
+    "J-9": "east lobe of the pillar stays clear of the cave wall",
+    "I-10": "south lobe of the pillar right; chamber and dead-end tunnel unchanged",
+    "J-10": "narrow gap between pillar and wall corner, both lines readable"
+   },
+   "summary": "The three ice pillars are now drawn, at the right places and in the right shape, and the arrow at ledge-1 keeps clear of the one in the hall. Nothing else on the map changed. One low finding is still open, the name of the upper level over the west end of the hall."
   }
  ],
  "findings": [
@@ -67,6 +99,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The cartographer has not run since: drawing.svg still has the group name Ledge over the hall and the three ledge ids. The lines themselves are right."
     }
    ]
   },
@@ -99,6 +138,13 @@
       "ice-pillar-southeast",
       "one-way-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three pillars stand on the white rings of the texture, about 24 px wide, as rm-s-building outlines with paper inside. The south-east one keeps clear of the cave wall, and the head of one-way-1 lies between ledge-1 and the hall pillar and touches neither."
     }
    ],
    "role": "decorator",
@@ -113,7 +159,7 @@
    "category": "missing",
    "title": "The three ice pillars of map 7 are not drawn",
    "text": "Three large ice formations stand on the floor of map 7 and are not drawn: at about (929, 774) in the north cave (G-6), (942, 899) in the hall east of the ledge (G-7), and (1214, 1215) in the south-east cave (I-9). The texture shows each as a white ring of about 24 px, and in 3D they reach from the floor to the ceiling. The same ones are drawn on map 3 (ice-column.north, ice-column.east), on map 9 (ice-pillar) and on map 10 (ice-pillar, and frozen-waterfall for the kind at (1214, 1215)). Right: the same drawing here, an outline as rm-s-building filled with rm-f-paper, about 24 px wide. The arrow one-way-1 has its head near the pillar at (942, 899): keep the two apart.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
