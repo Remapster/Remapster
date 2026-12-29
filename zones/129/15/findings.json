@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "129/15",
- "next_id": 2,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -63,6 +63,145 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1066,
+    962,
+    1114,
+    1010
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The spiral rise has no ledge, though its twins on maps 3 and 13 have one",
+   "text": "The spiral at (1088,987) is raised ground: it stands 2 to 4 yalms above the floor round it, with a steep outer side. Maps 3 (ledge-1) and 13 (ledge-t031c2) draw the same rise as a ledge, rm-s-wall. Here only a thin decoration line shows it. Right: a ledge along the top of the outer side, winding in as on map 3 (W-05, Z-01), open where the rise can be walked up. The decorator has a finding to take the decoration out. Also in: I-8.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1066,
+    962,
+    1114,
+    1010
+   ],
+   "ids": [
+    "fossil"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The spiral is a thin decoration here and a ledge on maps 3 and 13",
+   "text": "One thing is drawn in two ways (Z-01): fossil is a rm-s-decoration line, while maps 3 and 13 show the same raised spiral with a wall line, which fits its height of 2 to 4 yalms. Right: take fossil out, together with the ledge that the cartographer is asked to draw there. Also in: I-8.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1145,
+    917,
+    1175,
+    948
+   ],
+   "ids": [
+    "shell",
+    "shell-ribs"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "One shell is drawn here, and none of those on maps 1, 3, 8 and 17",
+   "text": "The texture has the same fan shells on map 1 (1224,953), on map 3 (five in the great hall), on map 8 ((1051,1146) and (1091,1138)) and on map 17 (three in the south hall), and none is drawn there, nor does the game map draw any. A player takes the single one for a special place. Right: take shell and shell-ribs out, so that the maps agree (Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-10",
+   "box": [
+    1005,
+    1025,
+    1152,
+    1280
+   ],
+   "ids": [
+    "wall-2",
+    "wall-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Small rocks are outlined here and left out on the other maps",
+   "text": "The outlines at (1143,1031) and (1015,1271) go round small standing rocks. The same rocks stand on nearly every map, for example at (986,863) on map 5, (1000,1057) on map 7, (906,1046) on map 10 and (1018,1022) on map 18, and only maps 2, 4 and 15 outline a few of them. Level of detail is to be the same on all maps (Z-01), and small free-standing things are left out (style guide, Walls). Right: take these outlines out and leave plain floor.",
+   "status": "open"
   }
  ]
 }
