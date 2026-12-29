@@ -1,15 +1,16 @@
-# Review r1, map 190/2
+# Review r0 of loop 2, map 190/2
 
-The 7 cells of this review looked at. F001 is fixed, F002 (low, compose) stays open, nothing new.
+All 22 cells looked at. F003 (medium) and F002 (low) are fixed, nothing new. No finding is open.
 
 ## What I am unsure of
 
-- **The courtyard's south wall.** It is drawn closed now, as the game's 3D data has it. Neither the cartographer nor I know of anything that opens it, but the data cannot rule out a script.
-- **The passage to 190/14** (608, 960). The same kind of rock lies across it as at the two short cave ends that were left out. It is drawn open, because the brief lists it. Somebody who knows the game should say whether people get through.
-- **F002.** compose may take the gap between these wall ends and the north wall for an opening, where ends keep their width. I read them as ends in the open.
+- **The passage to 190/14** (608, 960). Rock seems to lie across it, as at the two short cave ends that were left out, and the game map draws a wall there. It is drawn open, because the brief lists it. Somebody who knows the game should say whether people get through.
+- **The courtyard's south wall.** It is drawn closed, as the game's 3D data has it. The data cannot rule out that something opens it.
+- **190/1.** F003 asks for the same look as on 190/1. That map is not in my folder, so I judged by W-01 and the finding's words, not side by side.
 
 ## Checks
 
-- reach: two islands, both explained by handoffs. The courtyard is reached by the stairs under its north wall; the way south cannot be reached.
-- lint: the same four loose ends as before; two are F002, two are the sides of an opening.
-- drops: 99 with no line, 91 in r0. Those by the courtyard's south wall lie right on wall-tcdd6d, which the map shows. That wall is now a closed polygon, and so is wall-t73383, whose drops were listed in r0 too: measure.py seems not to count polygons as drawn lines. I did not look into its code.
+- reach: two islands, both explained by handoffs (the courtyard, the way south of it).
+- doors: _5a1 is open. No labels or leaders to check: the game map prints no name but its title.
+- lint: four loose ends, all free ends of the courtyard's inner walls; they taper as W-10 asks.
+- drops: 99 with no line. I read the tallest 43. By their positions they lie along drawn walls, at trees and wall posts in the courtyard, or on the stairs. I did not follow up each one.
