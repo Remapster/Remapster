@@ -1,30 +1,25 @@
 # Carpenters' Landing, map 2/1: cartographer
 
-## Round r1
-- F002: fixed. The north arm of the southern island ends in a rounded tip at (1467,1319), closed by hand, as the data stops at y 1312. Nothing else in the drawing changed.
-- The new brief only adds the handoff entries of the last round.
+## Round r0, second run
+- river-course: done. The river's course, both arms and the islands are traced from the game map. The arms meet at K-11 and the river leads on to L-12. In the north-west it now runs up to H-4, and the south arm ends at H-11, as on the game map. The floors and shores of the landings keep the data; the new banks start at their corners.
+- east-bank-strips: done. The strips of land along the east bank are gone; one shore line runs from the north to L-12.
 
-## Round r0
-First drawing. There were no remarks and no findings.
+## What follows from it
+- The islands and the north bank have lost their floor too and are bare paper, as on the game map. The remarks do not ask for this in words. Their floor in the data does not fit the game map's shapes, and nobody is known to walk there.
+- Their lines are no longer paler: they are coast (S-04).
+- The two small coves in the river at H-7 and H-10 are gone; the game map has other shapes there.
+- A small island at H-5 and the winding channel between the islands at I-7 and I-8 are new, from the game map.
+- Where a label's leader crosses a shore on the game map, the line is carried on by eye: at (1285,925), (1220,985), (1345,1200) and (1428,1123).
 
-## What I drew
-- The land, shores and river cliffs follow the walkable floor and the height map, simplified. River cliffs with no bank at their foot have a wall line.
-- The western landings, the coves beside them and the South Landing have full lines. The islands and the northern and eastern banks have paler lines, as parts nobody reaches (F-03).
-- The tunnels west and south are covered ways, open at their five mouths. Past the zone lines of z020 and z022 the way fades out.
-- The two wooden piers are laid floor. The three knolls are closed outlines.
-- I added a ledge on the southern Newtpool landing, where the ground drops 4 to 5 yalms.
+## Unchanged
+- The landings with their piers, knolls and the ledge on the southern Newtpool landing, the coves beside them, the tunnels and the two exits.
+- Left out as before: the barges, floating logs, log piles, and slopes over 15 yalms.
 
-## Left out or moved on purpose
-- The barges, the floating logs, and the log piles on the landings.
-- Slopes over 15 yalms that the data counts as floor, with the "stairs" to 2/2 on them.
-- The square gap in the big island is filled, as on the game map.
-
-## Differences from the game map
-- The game map's river, islands and banks lie off the data in places, above all the big island and the south-east arm. I kept to the data.
-- The data stops inside the river at the south and south-east. The banks end open there.
+## The checks
+- `svgq.py finish` still lists points. The loose ends are the river's three open ends and the ledge's end. The two doors belong to the barges. I looked at the list of drops only as far as its 40 tallest; the landings are as they were in the last run.
 
 ## Unsure
-- Whether the islands and far banks are out of reach; the data does not tell. If they can be reached, remove `data-unreached`.
+- Whether the islands and far banks are really out of reach; the data does not tell. If people can walk there, they need floor again.
+- North of y 608 the river follows this game map alone. It should be compared with map 2/2 once that is drawn.
 - The closed tunnel ends at (784,1044) and (724,1140). The game map seems to leave them open, but the data has no exit there.
-- The bank past y 608 is placed from a 3D view of map 2/2, so it is approximate. It should line up with map 2/2 once that is drawn.
-- The coves at (975,930), (960,990) and (1025,1185) join the landings in the walkable data, but are bare on the game map.
+- The coves at (975,930), (960,990) and (1025,1185) join the landings in the walkable data and stay floor, but are bare on the game map.
