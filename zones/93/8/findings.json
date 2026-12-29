@@ -26,6 +26,28 @@
     "I-9": "cave and pond as on the game map, shore line thin and joined to the walls, flooded channel rightly left out"
    },
    "summary": "The map shows the whole mine with its true shape: three halls, the tunnels, the pond and the three passages, all open and joined. It agrees with the game map and the data, and I found no fault. The game map prints no name but its title, so the map rightly has no labels."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:52Z",
+   "reviewed": {
+    "decor.svg": "6fe2221bb429eda432d3e8f7fdbdf6cc77717d5f",
+    "drawing.svg": "f3cc718c7cf61f7eeb957ac51689e2e24978c0bf",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bbad5f68792d6509997f4b63d645d5369951f44b"
+   },
+   "coverage": {
+    "H-7": "north end of the hall and the start of the way to 93/9 unchanged, open and clean",
+    "I-7": "way to 93/9 runs on and fades, unchanged",
+    "G-7": "middle hall north end unchanged, clean",
+    "G-8": "both tunnels open, unchanged; the tone edge at x 840 is a shade step on a ramp (H-02)",
+    "G-9": "way to 93/1 open, fades past the cut, unchanged",
+    "H-9": "tunnels, fork and the two dead ends unchanged, clean",
+    "H-8": "ledge-3 stands on the upper edge of the terrace and meets the wall at both ends, floor behind it kept; F001 is fixed, the rest of the hall unchanged",
+    "I-9": "cave and pond unchanged, shore line joined"
+   },
+   "summary": "The rock terrace at the east side of the big hall now has its ledge, from wall to wall and in the right place. Nothing else on the map changed, and I found no new fault. The three passages are open, and the halls, tunnels and pond follow the data and the game map."
   }
  ],
  "findings": [
@@ -55,6 +77,13 @@
      "changed": [
       "ledge-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-3 runs along the upper edge of the terrace, from the wall at (1061, 970) to the wall at (1062, 1001). The heights there fall from about 3.9 to 1.5 yalm at y 984, and the strip behind it is still floor. Whether it looks as on 93/18 cannot be seen from this folder."
     }
    ],
    "role": "cartographer",
@@ -69,7 +98,7 @@
    "category": "missing",
    "title": "The terrace at the east of the hall has no ledge",
    "text": "The halls of this zone are built from the same pieces: at the middle of a side, a rock terrace lies in the bulge of the wall, and its edge falls about 2.5 yalms to the ground in front, all along and at both ends (height map). 93/14 and 93/18 draw it as one ledge from wall to wall. Here there is none, so the bulge at the east, about 1052-1064, 972-1002, reads as level floor. Right: a ledge at the drop (W-05), drawn as on 93/18 (Z-01).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
