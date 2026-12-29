@@ -25,3 +25,6 @@ There was no feedback and there were no findings.
 - F003: the knoll at G-9 is a pale closed wall, wall-43. The decorator has to take out knoll-g9.
 - F004: the two land pieces at K-10 share one line where they touch.
 - brief.md only passes on my own handoff from r0; nothing to change for it.
+
+## Round r2
+- F006: the mound at F-10 is cut out of the floor and shows bare paper. In the earlier rounds it was filled as floor by mistake.
