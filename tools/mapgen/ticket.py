@@ -104,7 +104,7 @@ def number(bundle, gh=None):
 def waits(bundle):
     """Whether a ticket was claimed for the map and no run has begun for it: `mapgen run` then begins one on a finished map."""
     doc = load(bundle.map, bundle.repo)
-    return bool(doc) and not doc.get('begun')
+    return bool(doc) and not doc.get('begun') and not doc.get('composing')
 
 
 # ---- what changed ---------------------------------------------------------------------------------------------------
@@ -338,7 +338,7 @@ def begin(bundle, by, out, compose=composed):
     from . import review as R
     from . import session as SN
     doc = load(bundle.map, bundle.repo)
-    if not doc or doc.get('begun') or any(x.get('runs') for x in SN.load(bundle).get('roles', {}).values()):
+    if not doc or doc.get('begun') or doc.get('composing') or any(x.get('runs') for x in SN.load(bundle).get('roles', {}).values()):
         return
     AL.ready(bundle)
     rec, asked = R.record(bundle), doc.get('asked', [])

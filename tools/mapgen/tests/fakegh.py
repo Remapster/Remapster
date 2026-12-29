@@ -13,6 +13,7 @@ class FakeGh:
     """Give `run` to mapqueue.GitHub. `pulls`: {commit: [pull requests]}; `before(method, path)` is called ahead of each request."""
     def __init__(self):
         self.issues, self.said, self.labels, self.pulls, self.calls, self.fail = {}, {}, {}, {}, [], []
+        self.opened = {}                              # {pull request: what it was opened with}
         self.muted, self.no_mute = [], None           # [the tickets of each request]; what gh says, or raises, when muting fails
         self.before, self.n, self.lock = lambda method, path: None, 100, threading.RLock()
         self.me = OWNER                               # whose account `gh` runs as
@@ -37,8 +38,8 @@ class FakeGh:
         self.said[issue].append(x)
         return x
 
-    def pr(self, number, commit, labels=(), message_only=False):
-        doc = {'number': number, 'merged_at': WHEN, 'base': {'ref': 'master'}, 'merge_commit_sha': commit, 'labels': [{'name': x} for x in labels]}
+    def pr(self, number, commit, labels=(), message_only=False, branch='work'):
+        doc = {'number': number, 'merged_at': WHEN, 'base': {'ref': 'master'}, 'head': {'ref': branch}, 'merge_commit_sha': commit, 'labels': [{'name': x} for x in labels]}
         self.pulls[number] = doc
         if not message_only:
             self.pulls.setdefault(commit, []).append(doc)
@@ -107,6 +108,11 @@ class FakeGh:
         if method == 'PATCH' and (m := re.fullmatch(r'issues/(\d+)', at.path)):
             self.issues[int(m[1])].update(body)
             return 200, self.issues[int(m[1])]
+        if (method, at.path) == ('POST', 'pulls'):
+            n = self.new()
+            self.opened[n] = body
+            self.issues.setdefault(n, {'number': n, 'labels': [], 'state': 'pr', 'body': body['body'], **self.author(self.me)})
+            return 201, {'number': n, 'html_url': f'https://example.invalid/pull/{n}'}
         if m := re.fullmatch(r'labels/(.+)', at.path):
             return (200, {'name': m[1]}) if m[1] in self.labels else (404, 'Not Found')
         if (method, at.path) == ('POST', 'labels'):

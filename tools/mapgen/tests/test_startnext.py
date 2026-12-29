@@ -1,19 +1,20 @@
 """SPEC 48: `mapgen q next N`: which tickets it claims, the checkouts, and what it gives back. No run starts here: `start` is a stand-in."""
 import json
 import os
+import re
 import subprocess
 import threading
 import unittest
 from unittest import mock
 
-from tools.mapgen import config, mapqueue as Q, session as SN, startnext as S, ticket as T
+from tools.mapgen import composenext as C, config, mapqueue as Q, rendered as RD, session as SN, startnext as S, ticket as T
 from tools.mapgen.bundle import Bundle, work_root
 from tools.mapgen.tests import test_alternate as TA, test_late as TL
 from tools.mapgen.tests.test_mapqueue import Queue
 from tools.mapgen.tests.test_rendered import REPO
 
 
-class Next(Queue):
+class Checkouts(Queue):
     def setUp(self):
         super().setUp()
         self.git('remote', 'add', 'origin', self.root)              # fetch gives origin/master
@@ -38,6 +39,8 @@ class Next(Queue):
         code = S.go(hub or self.hub, n, by, self.root, start or self.start, said.append)
         return code, '\n'.join(said)
 
+
+class Next(Checkouts):
     def test_the_oldest_free_ones_run(self):
         for key in ('901/0', '900/1', '900/0', '902/0'):
             self.ticket(key)
@@ -76,7 +79,8 @@ class Next(Queue):
         self.ticket('902/0')
         code, text = self.go(5)
         self.assertEqual(sorted(x[0] for x in self.ran), ['900/1', '901/0', '902/0'], text)
-        self.assertIn('skipped 1 compose-only tickets', text)
+        self.assertIn('left 1 compose-only tickets', text)
+        self.assertIn('./mg q compose', text)
         self.assertIn('900/0', text)
         self.assertEqual(self.gh.said[min(self.gh.issues)], [])
 
@@ -229,6 +233,175 @@ class Next(Queue):
     @property
     def start_commit(self):
         return self.git('rev-parse', 'master~1')
+
+
+class Composed(Checkouts):
+    """`mapgen q compose`. compose itself is a stand-in: a map named in `differs` gets another picture, one in `hidden` another map.svg
+    alone, one in `breaks` fails; every map gets another line of versions."""
+    def setUp(self):
+        super().setUp()
+        self.git('config', 'user.name', 'Test')                        # the command commits
+        self.git('config', 'user.email', 'test@example.invalid')
+        self.differs, self.hidden, self.breaks, self.meanwhile, self.done = set(), set(), set(), lambda key: None, []
+
+    def compose(self, key, folder, repo, say):
+        self.done.append(key)
+        self.meanwhile(key)
+        for name, add in (('map.svg', '\n<metadata><rm:mapgen tokens="new"/></metadata>'), ('map.svg', '\n<g id="x.vec"/>'), (RD.PICTURE, 'x')):
+            if 'rm:mapgen' in add or key in self.differs or key in self.hidden and name == 'map.svg':
+                with open(os.path.join(folder, 'zones', key, name), 'a') as fh:
+                    fh.write(add)
+        if key in self.breaks:
+            raise S.Cannot('`mapgen compose`: broken')
+
+    def add(self, key, kind='compose-only'):
+        return self.gh.issue(f'<!-- mapgen-queue map={key} -->{Q.asked_note(None, False, kind)}', labels=Q.labels_of(kind))
+
+    def run_it(self, count=None):
+        said = []
+        code = C.go(self.hub, count, None, self.root, self.compose, said.append)
+        return code, '\n'.join(said)
+
+    def state(self, number):
+        return self.gh.issues[number]['state'], Q.holder(self.hub.comments(number)) is not None
+
+    def body(self):
+        [pr] = self.gh.opened.values()
+        return pr['body']
+
+    def test_one_pull_request_and_the_same_maps_closed_at_once(self):
+        a, b, big = self.add('900/0'), self.add('900/1'), self.add('901/0', 'review-loop')
+        raised = self.add('902/0')
+        self.gh.comment(raised, 'review-loop')
+        self.differs = {'900/0'}
+        code, text = self.run_it()
+        self.assertEqual((code, self.done), (0, ['900/0', '900/1']), text)
+        [(n, pr)] = self.gh.opened.items()
+        self.assertTrue(Q.COMPOSED_BY.fullmatch(pr['head']))                       # else the workflow opens tickets again
+        self.assertEqual((pr['head'], pr['base'], self.gh.issues[n]['labels']), ('mapgen/compose-1', 'master', ['mapgen-pr']))
+        self.assertTrue(pr['body'].endswith(f'Closes #{a}.'), pr['body'])
+        self.assertNotIn(f'#{b}', pr['body'])
+        self.assertEqual((self.state(a)[0], self.state(b)[0]), ('open', 'closed'))
+        self.assertIn('comes out the same', self.gh.said[b][-1]['body'])
+        self.assertEqual(self.git('diff', '--name-only', 'master', 'mapgen/compose-1').split(), ['zones/900/0/map.svg', f'zones/900/0/{RD.PICTURE}'])
+        self.assertEqual((self.state(big), self.state(raised)), (('open', False), ('open', False)))
+        self.assertIsNone(T.load('900/0', self.root))
+        self.assertIn('skipped', self.run_it()[1])                                  # claimed: nobody takes it twice
+
+    def test_shapes_that_no_picture_shows_count(self):
+        a = self.add('900/0')
+        self.hidden = {'900/0'}
+        self.assertEqual(self.run_it()[0], 0)
+        self.assertEqual((self.state(a)[0], f'Closes #{a}.' in self.body()), ('open', True))
+
+    def test_nothing_changed_leaves_no_checkout(self):
+        a = self.add('900/0')
+        self.assertEqual((self.run_it()[0], self.gh.opened, self.state(a)[0]), (0, {}, 'closed'))
+        self.assertNotIn('mapgen-compose', self.git('worktree', 'list'))
+
+    def test_a_comment_after_the_claim_keeps_a_same_map_open(self):
+        a = self.add('900/0')
+        self.meanwhile = lambda key: self.gh.comment(a, 'The files of this map changed on master again.')
+        self.assertEqual((self.run_it()[0], self.state(a)), (0, ('open', False)))
+
+    def test_master_is_fetched_after_the_claims(self):
+        self.add('900/0')
+        claim, heads = Q.claim, []
+
+        def then_a_change(*args, **kw):
+            got = claim(*args, **kw)
+            heads.append(self.commit('meanwhile', {'zones/900/0/title.json': '{}'}))
+            return got
+        with mock.patch.object(Q, 'claim', then_a_change):
+            self.differs = {'900/0'}
+            self.run_it()
+        self.assertIn(f'from master ({heads[0][:7]}', self.body())
+
+    def test_a_map_that_cannot_be_composed_is_given_back(self):
+        a, b = self.add('900/0'), self.add('900/1')
+        self.differs, self.breaks = {'900/0', '900/1'}, {'900/0'}
+        code, text = self.run_it()
+        self.assertEqual((code, self.state(a)), (1, ('open', False)), text)
+        self.assertEqual((f'#{a}' in self.body(), f'Closes #{b}.' in self.body()), (False, True))
+        self.assertNotIn('900/0', self.git('diff', '--name-only', 'master', 'mapgen/compose-1'))
+
+    def test_a_ticket_closed_by_hand_stops_nothing(self):
+        a, b = self.add('900/0'), self.add('900/1')
+        self.differs, self.breaks = {'900/1'}, {'900/0'}
+        self.meanwhile = lambda key: self.gh.issues[a].update(state='closed')
+        code, text = self.run_it()
+        self.assertEqual((code, f'Closes #{b}.' in self.body()), (1, True), text)
+
+    def test_raised_while_it_is_composed(self):
+        for where in ('comment', 'text'):
+            with self.subTest(where):
+                self.gh.issues.clear()
+                a = self.add('900/0')
+                raise_it = (lambda key: self.gh.comment(a, 'full-regeneration')) if where == 'comment' else \
+                    lambda key: self.gh.issues[a].update(body=self.gh.issues[a]['body'] + '\nfull-regeneration')
+                self.differs, self.meanwhile = {'900/0'}, raise_it
+                code, text = self.run_it()
+                self.assertEqual((code, self.gh.opened, self.state(a)), (0, {}, ('open', False)), text)
+
+    def break_off(self):
+        def stop(key):
+            raise KeyboardInterrupt
+        self.meanwhile = stop
+        with self.assertRaises(KeyboardInterrupt):
+            self.run_it()
+        self.meanwhile = lambda key: None
+
+    def test_a_command_that_broke_off_is_given_again(self):
+        self.add('900/0')
+        self.differs = {'900/0'}
+        self.break_off()
+        code, text = self.run_it()
+        self.assertEqual((code, len(self.gh.opened)), (0, 1), text)
+
+    def test_raised_after_it_broke_off_is_given_back(self):
+        a = self.add('900/0')
+        self.break_off()
+        self.gh.comment(a, 'review-loop')
+        self.run_it()
+        self.assertEqual((self.state(a), T.load('900/0', self.root)), (('open', False), None))
+
+    def test_one_command_at_a_time(self):
+        self.add('900/0')
+        self.differs = {'900/0'}
+
+        def again(key):
+            with self.assertRaisesRegex(SystemExit, 'another one is at work'):
+                self.run_it()
+        self.meanwhile = again
+        self.assertEqual((self.run_it()[0], len(self.gh.opened)), (0, 1))
+
+    def test_a_label_that_fails_opens_no_second_pull_request(self):
+        self.add('900/0')
+        self.differs = {'900/0'}
+        self.gh.before = lambda method, path: self.gh.fail.append((500, 'broken')) if method == 'POST' and re.fullmatch(r'issues/\d+/labels', path) else None
+        with self.assertRaisesRegex(SystemExit, r'pull request #\d+ has not got its label: ./mg q tag'):
+            self.run_it()
+        self.gh.before = lambda *a: None
+        self.run_it()
+        self.assertEqual(len(self.gh.opened), 1)
+
+    def test_a_map_with_an_open_run_is_left_alone(self):
+        a = self.add('900/0')
+        self.begin('900/0')
+        code, text = self.run_it()
+        self.assertEqual((code, self.done, self.state(a)), (0, [], ('open', False)), text)
+        self.assertIn('a run of it is open', text)
+
+    def test_at_most_so_many_and_no_run_takes_one_up(self):
+        self.add('900/0')
+        self.add('900/1')
+        self.assertEqual(len(C.take(self.hub, 1, None, self.root, lambda line: None)), 1)
+        self.assertTrue(T.load('900/0', self.root)['composing'])
+        b = Bundle('900/0', self.root)
+        self.assertFalse(T.waits(b))
+        out = []
+        T.begin(b, 'Bev', out)
+        self.assertEqual(out, [])
 
 
 class BringOver(TL.Changed):

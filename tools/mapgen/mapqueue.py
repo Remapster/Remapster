@@ -10,6 +10,8 @@ answered. For the coordinator:
 
     mapgen q [--count N]                  the open tickets, lowest number first: map, age, who has claimed it
     mapgen q next N [--by WHO]            claim the N oldest free tickets and start their runs (startnext.py)
+    mapgen q compose [N] [--by WHO]       claim the free compose-only tickets and compose their maps, in one pull request
+                                          (composenext.py)
     mapgen q claim <map> [--by WHO]       claim one ticket, and start nothing
     mapgen q release <map> [--by WHO]     give it back
     mapgen q regen <maps or zones> ...    open tickets by hand (regen.py)
@@ -67,6 +69,7 @@ CHANGES = re.compile(r'<!-- mapgen-changes (\[.*?\]) -->')
 ASKED = re.compile(r'<!-- mapgen-asked (\{.*?\}) -->')
 RELEASE = re.compile(r'<!-- mapgen-release claim=(\d+) -->')
 MERGE = re.compile(r'Merge pull request #(\d+) ')
+COMPOSED_BY = re.compile(r'mapgen/compose-\d+')   # the branch of a pull request of `q compose` (composenext.py)
 MASTER = 'master'
 MEMBERS = {'OWNER', 'MEMBER', 'COLLABORATOR'}       # what GitHub calls the author of an issue or comment (`author_association`)
 WORKFLOW = 'github-actions[bot]'            # it calls the workflow's own account NONE. No person's name can have brackets
@@ -269,6 +272,10 @@ def plan(repo, gh, before, after, labelled=()):
         at[key] = c, bool(pr) and (key in labelled or any(x['name'] == PR for x in pr['labels']))
         reasons, remade = groups.setdefault(key, ({}, set()))
         remade |= pictures
+        # `q compose` may change what no picture shows (the addon's shapes). Anywhere else a new map.svg alone may be a hand's work.
+        # GitHub keeps the branch's name in a merged pull request, also once the branch is deleted
+        if pr and COMPOSED_BY.fullmatch((pr.get('head') or {}).get('ref') or ''):
+            remade |= RD.remade(repo, parent, c, 'map.svg')
         for m, why in found.items():
             reasons.setdefault(m, set()).update(why)
     out, left = {}, []
@@ -607,8 +614,9 @@ def _ticket(gh, key):
     return found
 
 
-def claim(gh, key, by=None, repo='.', ticket=None):
-    """Claim a map's ticket. Returns (whether this claim holds, lines)."""
+def claim(gh, key, by=None, repo='.', ticket=None, composing=False):
+    """Claim a map's ticket. Returns (whether this claim holds, lines). `composing`: for `q compose`, which takes compose-only
+    tickets and no other; every other claim is for a run."""
     from . import notes as N
     from . import ticket as T
     me, ticket = _me(by, repo), ticket or _ticket(gh, key)
@@ -619,9 +627,9 @@ def claim(gh, key, by=None, repo='.', ticket=None):
         return False, [f'{key}: ticket #{n} is claimed by {who(held["claim"])}, {age(held["created_at"])} ago'
                        + (', on this computer' if here else '')]
     said = gh.comments(n)
-    if kind_of([ticket, *said]) == 'compose-only':
-        return False, [f'{key}: ticket #{n} is compose-only: no role works and there is no run. Compose the map in a pull request, then '
-                       '`./mg q tag <pull request>` (skill map-generation-changes, "Compose is enough")']
+    if (kind_of([ticket, *said]) == 'compose-only') != composing:
+        return False, [f'{key}: ticket #{n} asks for more than compose' if composing else
+                       f'{key}: ticket #{n} is compose-only: no role works and there is no run; `./mg q compose` does it']
     held = holder(said)
     if held:
         return taken(held)
@@ -646,7 +654,7 @@ def claim(gh, key, by=None, repo='.', ticket=None):
                 lines.append(f'{key}: warning: a reason in ticket #{n} names the hand-drawn maps, so no role gets it')
                 a[k] = None
     T.save(key, {'map': key, 'issue': n, 'claim': mine, **me, 'changes': [c for x in [ticket, *said] for c in told_changes(x.get('body'))],
-                 'asked': asked}, repo)
+                 'asked': asked, **({'composing': True} if composing else {})}, repo)
     return True, lines
 
 
@@ -698,14 +706,14 @@ def main(argv, gh=None, repo='.', start=None):
         return regen.main(argv[1:], gh, repo)
     p = argparse.ArgumentParser(prog='mapgen q', description='Regeneration tickets: GitHub issues with the label '
                                 f'{QUEUE}, opened when a map\'s files change on master, or by hand.')
-    p.add_argument('what', nargs='?', default='list', choices=['list', 'next', 'claim', 'release', 'regen', 'tag'],
+    p.add_argument('what', nargs='?', default='list', choices=['list', 'next', 'compose', 'claim', 'release', 'regen', 'tag'],
                    help='list (default); next: claim the N oldest free tickets and start their runs, each in a checkout of its own, and '
-                   'stay until they end; claim or release the ticket of one map, starting nothing; '
+                   'stay until they end; compose: claim the free compose-only tickets and compose their maps into one pull request; claim or release the ticket of one map, starting nothing; '
                    'regen: open tickets by hand, see `q regen -h`; '
                    f'tag: put the label {PR} on a pull request')
-    p.add_argument('key', nargs='?', help='next: how many (default 1); claim, release: the map (246, 9/3); tag: the pull request\'s number')
+    p.add_argument('key', nargs='?', help='next: how many (default 1); compose: at most how many (default all); claim, release: the map (246, 9/3); tag: the pull request\'s number')
     p.add_argument('--count', type=int, metavar='N', help='list: only the N oldest')
-    p.add_argument('--by', metavar='WHO', help='next, claim, release: who does it (default: "bot" in local.settings.json, else "editor")')
+    p.add_argument('--by', metavar='WHO', help='next, compose, claim, release: who does it (default: "bot" in local.settings.json, else "editor")')
     a = p.parse_args(argv)
     gh = gh or GitHub()
     try:
@@ -719,7 +727,7 @@ def _do(p, a, gh, repo, start):
         p.error(f'{a.what}: ' + ('takes no map' if a.what == 'list' else 'give the pull request\'s number' if a.what == 'tag' else 'name the map'))
     if a.count is not None and (a.count < 1 or a.what != 'list'):
         p.error('--count: 1 or more, for the list')
-    if a.what in ('next', 'tag') and not re.fullmatch(r'#?[1-9]\d*', a.key or '1'):
+    if a.what in ('next', 'compose', 'tag') and not re.fullmatch(r'#?[1-9]\d*', a.key or '1'):
         p.error(f'{a.what}: {a.key} is no number from 1')
     code = 0
     try:
@@ -728,6 +736,9 @@ def _do(p, a, gh, repo, start):
         elif a.what == 'next':
             from . import startnext
             return startnext.go(gh, int((a.key or '1').lstrip('#')), a.by, repo, **({'start': start} if start else {}))
+        elif a.what == 'compose':
+            from . import composenext
+            return composenext.go(gh, int(a.key.lstrip('#')) if a.key else None, a.by, repo, **({'compose': start} if start else {}))
         elif a.what == 'tag':
             lines = tag(gh, int(a.key.lstrip('#')))
         else:
