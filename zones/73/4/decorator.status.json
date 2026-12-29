@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c0ac0d12adbf52310d52426e72c0caa5c79b4e4c",
+    "edges.geojson": "efdd148ca21f25d720418a8db1745a55f0d39135",
+    "features.geojson": "132e1e2b2aad97fa2f8c77ab9f2aa26242adf347",
+    "frame.json": "707fa41cd682981573838a1e404dc5c8d16cc599",
+    "trim.json": "c64d2a17bea6a4a68af316a5d0ff1d76638230cd",
+    "walkable.geojson": "6d7d95143bb0427e966e637e66a4aae82219bf0b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,31 +61,13 @@
   },
   {
    "id": "more-than-game-map",
-   "text": "The game map draws only walls and floor. The stairs, the two teleporters, the two square platforms with a disc and the ten columns come from the texture, the height map and the 3D view. The blue discs are platforms, not water, so they have no water colour.",
+   "text": "The game map draws only walls and floor. The stairs and the four platforms come from the texture, the height map and the 3D view. The blue discs are platforms, not water, so they have no water colour. Columns are left out, as on the other maps of the zone (F002).",
    "applies_to": {
     "box": [
      820,
      760,
      1228,
      1288
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "stair-sides",
-   "text": "The treads in the texture are about 12 px wide, between raised sides that slope with them. The stair lines run nearly from wall to wall, over those sides too.",
-   "applies_to": {
-    "box": [
-     1012,
-     866,
-     1036,
-     1182
     ]
    },
    "for": [
@@ -93,6 +93,23 @@
    },
    "outputs": {
     "decor.svg": "dc9c7520b0ad41b727ecd846cb075a5c52d8310a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c0ac0d12adbf52310d52426e72c0caa5c79b4e4c",
+    "edges.geojson": "efdd148ca21f25d720418a8db1745a55f0d39135",
+    "features.geojson": "132e1e2b2aad97fa2f8c77ab9f2aa26242adf347",
+    "frame.json": "707fa41cd682981573838a1e404dc5c8d16cc599",
+    "trim.json": "c64d2a17bea6a4a68af316a5d0ff1d76638230cd",
+    "walkable.geojson": "6d7d95143bb0427e966e637e66a4aae82219bf0b"
+   },
+   "outputs": {
+    "decor.svg": "a54e6c5d81878fbff7fd0c58804328ce696a6e55",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

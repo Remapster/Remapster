@@ -1,20 +1,20 @@
-# Decorator, map 73/4, round r0
+# Decorator, map 73/4, round r1
 
-There were no remarks and no findings. The game map shows only walls and floor, with no names and no landmarks.
+## Findings
 
-## Drawn
+- F001, fixed: the four platforms have one drawing, a square outline round a ring, without fill or dots.
+- F002, fixed: the ten column rings are gone.
+- F004, fixed: the stair lines are 12 px long, as wide as the flight, in the middle of the corridor.
+
+The new doorways of the floorplan (F003) touch nothing of the decor.
+
+## On the map now
 
 - Stairs: two flights of six lines, north (y 886 to 906) and south (y 1142 to 1162).
-- Landmarks: the teleporters at (1088, 896) and (960, 1152), each a round platform with four poles; the square platforms with a round disc at (1024, 960) and (1024, 1088).
-- Decorations: the ten large columns, two in each hall and one each in the west and east chambers.
-- No water: the blue discs are platforms. No labels: nothing here is named, and there are no exits.
-
-## Left out
-
-The thinner columns in the chambers and corridors, the wall columns and the floor patterns, to keep the small chambers plain.
+- Landmarks: four platforms, at (1024, 960), (1024, 1088), (1088, 896) and (960, 1152).
+- No water, no labels and no exits: the game map and the brief have none.
 
 ## Unsure of
 
-- Whether the editors want the platforms and columns, which the game map does not draw.
-- Whether the teleporters should have a label. No source here gives a name for the map, only the marker ids.
-- The stair lines cross the raised sides of the flights; the treads themselves are narrower.
+- The form of the platforms follows the text of F001. The other maps of the zone are not in this sandbox, so it was not compared with them.
+- Whether the teleporters should have a label. Only the marker ids speak of them here.
