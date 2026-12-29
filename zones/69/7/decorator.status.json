@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "7ee568c42376eaa2927971246de4220be16c70f1",
+    "edges.geojson": "99047a8b05f973e77ae1f2ed4ff8a408b9a6bbb3",
+    "features.geojson": "16930b074977ce7645be15db7f63b0124258fa27",
+    "frame.json": "da7bca41a6dc08a9c5cfc7cbec9df652d2217519",
+    "trim.json": "8d5d1658011ad21de64f44f5441b34e17a856c58",
+    "walkable.geojson": "902cedd4c5518f078f3ecccff4d823ffc3865fa4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chamber-not-ledge",
+   "text": "The upper floor over the west end of the hall is no open ledge. mg view at level L1 from (835,893), (848,893) and (845,912) shows a closed chamber with rock walls and a ceiling of its own; from height 36 at (885,895), looking west, its outside is solid rock. Nobody can step off its east side, so ledge-5, ledge-t2a9c6 and ledge-6 are walls, not drops, and I put no one-way arrow there. The only way down is the hole (wall-2), which gets no arrow (W-11). Please check their ids and the level's name, 'Ledge over the hall'.",
+   "applies_to": {
+    "box": [
+     804,
+     866,
+     868,
+     924
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-drops",
+   "text": "The four red arrows stand on ledge-1 to ledge-4, rock steps 2.5 to 4 yalms high, over the climb of 1 yalm. The game map draws neither the drops nor arrows. That they work one way only comes from the heights, not from a remark. All four are the small arrow (65 %), as the tunnels past ledge-2 to ledge-4 are about 16 px wide and the hall ends about 60 px past ledge-1.",
+   "applies_to": {
+    "box": [
+     890,
+     868,
+     1156,
+     1205
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "columns-left-out",
+   "text": "The three ice columns at about (928,776), (944,900) and (1216,1216), the ice sheet in the north chamber and the dark hollow are not drawn: the game map has none of them. The arrow at ledge-1 passes over the foot of the column at (944,900), since no lane beside it is wide enough for the arrow.",
+   "applies_to": {
+    "box": [
+     916,
+     744,
+     1236,
+     1240
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-steps",
+   "text": "The seven flights of stairs are natural rock terraces at the bends of the steep tunnels. The texture shows their edges across the climb and mg view shows real steps, so they are drawn as stairs (F-08). The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     984,
+     721,
+     1191,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "There are no labels: the game map prints no name inside the frame but the title, and exits.json has no exit. The passages to 69/4 and 69/10 get no name (E-04).",
+   "applies_to": {
+    "box": [
+     728,
+     720,
+     1240,
+     1316
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "7ee568c42376eaa2927971246de4220be16c70f1",
+    "edges.geojson": "99047a8b05f973e77ae1f2ed4ff8a408b9a6bbb3",
+    "features.geojson": "16930b074977ce7645be15db7f63b0124258fa27",
+    "frame.json": "da7bca41a6dc08a9c5cfc7cbec9df652d2217519",
+    "trim.json": "8d5d1658011ad21de64f44f5441b34e17a856c58",
+    "walkable.geojson": "902cedd4c5518f078f3ecccff4d823ffc3865fa4"
+   },
+   "outputs": {
+    "decor.svg": "a04be31f88e966cc2212b46f02316c897783fb60",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
