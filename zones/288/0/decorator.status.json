@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+    "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+    "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+    "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+    "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+    "walkable.geojson": "fbd7c81fda5bedf270cfc7563d519e12a29d9a36"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The game map prints no place names besides its title, and the brief lists no exits. labels.json is empty on purpose. The area names in the drawing (North glade and so on) are working names, not names from the game.",
+   "applies_to": {
+    "box": [
+     540,
+     540,
+     1600,
+     1640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees",
+   "text": "One conifer stands at each of the 20 trees the game map draws with a clear crown, its foot in the bite of the wall. The game map's crowns are over twice as tall; the stencil keeps its own size (L-06). Three more stand in the closed rings at (1011, 1044), (851, 1324) and (884, 1363), where the game map shows only a trunk, to say why the floor has a gap (L-03). The other bites, where the game map shows a bare trunk without a clear crown, have no tree: they would crowd the narrow ways.",
+   "applies_to": {
+    "box": [
+     540,
+     540,
+     1440,
+     1640
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "great-tree",
+   "text": "The game map does not draw this tree. Its trunk is some 80 px across in the data, far larger than any other, and people see it from the whole clearing. It is drawn as a landmark: the outline of the trunk with one conifer in it. The north, east and south sides are traced from the texture map; the west side is hidden by the ground there and is estimated.",
+   "applies_to": {
+    "box": [
+     1500,
+     1140,
+     1592,
+     1246
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pits-no-water",
+   "text": "The brief lists water in the four pits, and very small spots of it elsewhere. None shows on the game map, and the surveyor saw none in 3D in the pits. No water is drawn. The pits have only the fill that compose gives them.",
+   "applies_to": {
+    "box": [
+     646,
+     1028,
+     1210,
+     1274
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+    "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+    "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+    "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+    "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+    "walkable.geojson": "fbd7c81fda5bedf270cfc7563d519e12a29d9a36"
+   },
+   "outputs": {
+    "decor.svg": "6887f5b4ca423642d3c1a99aad9ad1602f05a755",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
