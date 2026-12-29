@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "93/5",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -101,6 +101,43 @@
      "text": "The west side of ledge-1 runs on to 1021,999, where the third flight is only about 1 yalm over the second. The flights no longer look joined, and the landing at 8 is still open."
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F018",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1039,
+    982,
+    1052,
+    1005
+   ],
+   "ids": [
+    "wall-20",
+    "wall-21",
+    "floor-13"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The way under the upper deck is in another style than on 93/3 and 93/7",
+   "text": "The two lower decks are joined by a short way under the upper one. 93/3 (wall-8, wall-9) and 93/7 (wall-6, wall-7) draw its sides as rm-s-wall on walls-hidden; here they are thin rm-s-trail lines on walls. Right: as on the other two (F-07, Z-01).",
+   "status": "open"
   }
  ]
 }
