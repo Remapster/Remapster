@@ -44,6 +44,31 @@
     "J-10": "corner of the hall's outer wall joins, clean"
    },
    "summary": "The map has the chambers, walkways and basin of the game map in their true shape, all ways are open, and the walls join. The three stone gates are marked and the passages run on past them. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:32Z",
+   "reviewed": {
+    "decor.svg": "29f482633b2c02e064e7ba7fec8fd613c1520572",
+    "drawing.svg": "3ca647d16f7b5d5357e2838ae3c0d0165fd6f724",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a526b4defb2f3a342492b3584357be6d4da16fd7"
+   },
+   "coverage": {
+    "E-7": "gate-west is now two outlined paper bars, clear of the dashes, way open and fading",
+    "F-7": "unchanged, west platform open on both sides, clean",
+    "H-6": "gate-north is now two outlined paper bars, clear of the way, which is open and fading",
+    "G-7": "unchanged, bend of the walkway open, clean",
+    "H-7": "unchanged, north stone platform open to all its ways, clean",
+    "I-6": "east bar of gate-north, outlined paper like the west one, clean",
+    "I-7": "unchanged, way to the northeast hall open, clean",
+    "J-7": "unchanged, north edge of the northeast hall closed, clean",
+    "E-11": "gate-southwest is now two outlined paper bars, clear of the dashes, way open and fading",
+    "F-10": "unchanged, south corridor and its branch open, clean",
+    "F-11": "unchanged, southwest platform open north and west, clean"
+   },
+   "summary": "The three gates are now outlined paper bars, one on each side of the open way, as F001 asked. The rest of the map is as it was: true shapes, all ways open, walls joined. No new fault."
   }
  ],
  "findings": [
@@ -75,6 +100,13 @@
       "gate-southwest",
       "gate-north"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "gate-west, gate-southwest and gate-north are rm-f-paper rm-s-building on landmarks, one bar of 39 by 8 px on each side of the way, and the way between them is open, as the finding describes."
     }
    ],
    "role": "decorator",
@@ -94,7 +126,7 @@
    "category": "design",
    "title": "The gate bars are drawn in another way than on the other maps",
    "text": "The gates to the other maps are solid brown bars, rm-f-ink_deco, without an outline. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
