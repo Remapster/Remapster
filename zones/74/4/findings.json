@@ -27,6 +27,31 @@
     "H-10": "south hall: closed straight outline, open to its corridor in the north, no floor missing; pillar bases rightly have no line"
    },
    "summary": "The map is clean and complete: two separate halves of the same shape, with every hall, chamber and corridor of the game map at its true place. All 14 narrow doorways, two of them with doors, are open, the walls join, the stairs and the four platforms stand where the data has them. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:22Z",
+   "reviewed": {
+    "decor.svg": "cddd70a7f1b2adb7bca0ba6568baa268138862d8",
+    "drawing.svg": "4d43d6d577fea2970d308d7746be9c780d2b4e41",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0f8eaaf3fb623848024b2c3f2a6a91978c547fe6"
+   },
+   "coverage": {
+    "H-6": "north hall unchanged but for two wide column circles at (992, 800) and (1056, 800)",
+    "H-7": "platform squares now dark with paper inside, stairs and doorways as before",
+    "I-7": "teleporter platform restyled, posts dark, all clear of walls and doorway",
+    "G-7": "only the corridor bend, unchanged and closed",
+    "G-8": "west hall and neck unchanged, walls and doorways fine; three wide column circles added",
+    "H-8": "platform squares restyled and clear of the walls; column circles in the west and east chambers",
+    "I-8": "east hall, neck and chamber unchanged; three column circles at the places of the texture",
+    "H-9": "south platform and teleporter restyled, stairs and doorways as before",
+    "I-9": "only the corridor bend, unchanged and closed",
+    "G-9": "teleporter platform restyled, four dark posts in place; corridor and doorway as before, corner at (931, 1181) clean",
+    "H-10": "south hall unchanged but for two wide column circles at (992, 1248) and (1056, 1248)"
+   },
+   "summary": "The map is clean and complete. The platforms now have a dark outline and paper inside, and the ten wide columns stand at the places of the data. Walls, floor, stairs and doorways are as in the last review; nothing is open."
   }
  ],
  "findings": [
@@ -71,6 +96,13 @@
       "platform-southwest-post-3",
       "platform-southwest-post-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four squares have the dark building outline and paper inside, the circles are r 5 with paper inside, and the posts of the two teleporters are dark ink. They keep clear of the walls and doorways."
     }
    ],
    "role": "decorator",
@@ -103,7 +135,7 @@
    "category": "design",
    "title": "Platforms have a thin brown outline and no paper inside",
    "text": "The shapes and the choice of which two have posts are right. But the squares are rm-s-decoration with no fill, and the posts rm-f-ink_deco, while 74/5 and 74/6 draw the same platforms with a dark outline and paper inside (L-01, Z-01). Give the squares rm-f-paper rm-s-building, the circles rm-f-paper rm-s-decoration with r 5, and the posts rm-f-ink, as on 74/5. Also in: I-7, H-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -140,6 +172,13 @@
       "column-south-hall-2",
       "column-east-chamber"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All ten circles are at the places named, r 6 with paper inside. In the texture and in 3D a wide column stands in the north hall and the west chamber at these spots, and its foot is about as wide as the circle."
     }
    ],
    "role": "decorator",
@@ -154,7 +193,7 @@
    "category": "missing",
    "title": "The columns in the halls and chambers are missing",
    "text": "74/5 and 74/6 draw the columns of the halls and chambers as small circles, rm-f-paper rm-s-decoration: r 6 for the wide column with a ring round its foot, and 74/5 r 4 for the plain one. Here ten wide ones are missing: (992, 800), (1056, 800), (864, 992), (864, 1056), (1184, 992), (1184, 1056), (992, 1248), (1056, 1248), (960, 1024), (1088, 1024). Also in: G-8, I-8, H-10, H-8.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
