@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,28 +20,22 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "0638701381b1310dc6719352bc291a4201db8f39",
+    "edges.geojson": "28b0e2989bff8915d0040c73bf77de49d4c9ce0b",
+    "features.geojson": "a486807be895ce0a6fb8ed28d24566e5602c7c95",
+    "frame.json": "eb544965c2865027cbd6412c8b29d4eba3d456e1",
+    "trim.json": "428c65cf0c09954a4ae44e92b3c7f2aee7c96ab7",
+    "walkable.geojson": "61ff6eed06515a52c87284e656a8fba3cd25c5ee"
+   }
   }
  ],
  "handoff": [
-  {
-   "id": "south-passage-dashed",
-   "text": "In the preview the sides of the south passage to 93/10 are dashed past the cut, while those of the west and east passages are solid. By the brief all three are the same kind of way through rock. If they should look alike, data-covered on the context floor (floor-2, floor-3, floor-4) settles it; which of the two is right is for you to decide. The decorator changed nothing.",
-   "applies_to": {
-    "box": [
-     1108,
-     1144,
-     1134,
-     1188
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
   {
    "id": "no-decor-meant",
    "meant": true,
