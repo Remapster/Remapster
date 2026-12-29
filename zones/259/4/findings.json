@@ -68,6 +68,72 @@
     "L-5": "passage _77n dashed and fading"
    },
    "summary": "The map matches the data and the game map: all walkways, platforms, the hall, the nine passages, both doors and the two crossings are open and in place, and the canals are water as on the game map. One blemish: the two 8 px strips beside the way east of the stone platform are drawn as land, but are canal."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:35Z",
+   "reviewed": {
+    "decor.svg": "8499fc1f0d97e542cc70c29600ecf6169b626986",
+    "drawing.svg": "e1c85e9ede977e039a5ec83d7183f0cda8416481",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "94be47f1e8705272aa22375a4e29f9fc4419ba44"
+   },
+   "coverage": {
+    "H-7": "door _p7j open; platform and canals as before, right",
+    "I-7": "both strips are closed at x 1152 and filled with canal water; way keeps its width and end",
+    "H-8": "door _p7k open; pillar gone, its notch is plain water",
+    "I-8": "unchanged; ramp, stepped platform and canals match",
+    "J-4": "lower way's end, dashed and fading past the basin's wall; right",
+    "K-4": "as J-4, east side; right",
+    "J-5": "lower way's sides now solid in the basin, dashed only under the bridge",
+    "K-5": "crossing alike on the east side; gate bars above and below the way, way open between",
+    "J-6": "unchanged; platform and canal match",
+    "K-6": "lower way's fading south end; right",
+    "L-5": "bars end at the way's sides; passage _77n open, dashed and fading",
+    "D-6": "gate bars on both sides of passage _77c, way open between",
+    "E-6": "bars stand on the canal's end wall as on the game map; rest unchanged and right",
+    "F-5": "passage _77u's fading end, unchanged",
+    "G-5": "west bar of the north gate on the canal's end wall; way open",
+    "F-6": "unchanged; platform, walkway and canals match",
+    "G-6": "passage _77u open; rightly no bar, the game map has only a thin line there",
+    "H-5": "east bar of the north gate, mirror of the west one; way open",
+    "I-5": "unchanged; corner canal matches",
+    "H-6": "unchanged; stepped platform and ways open",
+    "I-6": "unchanged; walkway and canals match",
+    "D-8": "gate bars at passage _77d, way open between",
+    "E-7": "unchanged; canal matches",
+    "E-8": "bars on the canals' end walls; ramp to the stepped platform open",
+    "F-7": "unchanged; canal matches",
+    "G-7": "unchanged; canal matches",
+    "F-8": "pillar gone, water fills its place without a gap; ways open",
+    "G-8": "both north pillars gone; hall edge and notches as on the game map",
+    "J-7": "unchanged; canal matches",
+    "J-8": "east gate's bars close the canals' ends, way open between",
+    "K-8": "bars and fading way of passage _77k right",
+    "D-10": "gate bars at passage _77e, way open between",
+    "E-10": "bars on the canals' end walls; walkway and platform open",
+    "F-9": "pillar gone, water whole; walkway south open",
+    "G-9": "both south pillars gone; notches in the hall's edge stay, as in the data and on the game map",
+    "F-10": "unchanged; corner walkway and canals match",
+    "G-10": "unchanged; canals match",
+    "H-9": "pillar gone; canal whole and closed",
+    "I-9": "unchanged; canal matches",
+    "H-10": "unchanged; stepped platform and ways open",
+    "I-10": "unchanged; walkway and canals match",
+    "J-9": "unchanged; canal matches",
+    "J-10": "platform unchanged; lower way's north end fades past the basin's wall",
+    "K-10": "lower way's fading north end; right",
+    "G-11": "west bar of the south gate on the canal's end wall; way open",
+    "H-11": "east bar alike; passage _77h dashed and fading",
+    "I-11": "unchanged; corner canal matches",
+    "J-11": "lower way's sides solid in the basin, dashed only under the bridge",
+    "J-12": "lower way's fading south end; right",
+    "K-11": "crossing's east side solid as in the north; gate bars right, bridge way open",
+    "L-11": "bars and fading way of passage _77o right",
+    "K-12": "lower way's fading end; right"
+   },
+   "summary": "All four open findings are fixed: the strips by the stone platform are canal, the eight gates have their bars, the hall's pillars are gone and the lower ways have solid sides. The rest is as before and matches the data and the game map. Nothing new to raise."
   }
  ],
  "findings": [
@@ -88,7 +154,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Strips beside the way east of the stone platform are canal, not masonry",
@@ -112,6 +178,13 @@
       "wall-61",
       "wall-62"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-61 and wall-62 close both strips at x 1152, and both are filled with canal water; the way keeps its width and its closed end"
     }
    ]
   },
@@ -156,6 +229,13 @@
       "gate-11-east-bar-1",
       "gate-11-east-bar-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all eight gates named have a bar on each side, 39 by 8 px, paper inside, with the way open between them; the ninth gate at (832, 713) has only a thin line on the game map, so none is right there"
     }
    ],
    "role": "decorator",
@@ -170,7 +250,7 @@
    "category": "missing",
    "title": "The gates to the other maps have no bars",
    "text": "The game map draws a bar across each gate to another map, and the maps on the other side of these gates have it. This map has none, at: (576, 768), (576, 1024), (576, 1280), (960, 640), (960, 1408), (1344, 1024), (1472, 640), (1472, 1408). The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. (L-01, Z-01)",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -201,6 +281,13 @@
       "wall-tcf746",
       "wall-t8141e"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the four pillars are gone and the water is whole in their place; the notches in the hall's edge stay, as in the data and on the game map"
     }
    ],
    "role": "cartographer",
@@ -221,7 +308,7 @@
    "category": "design",
    "title": "Only this map draws the four corner pillars of its hall",
    "text": "wall-t41b74, wall-t47797, wall-tcf746 and wall-t8141e are the corner pillars of the hall, 16 px squares standing in the water. The same pillars are in walls.svg of every other map with such a hall (1, 2 and 5 to 15), and none of them draws them; nor does the game map. Right: take out these four, so that the halls look alike (Z-01, W-08).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -260,6 +347,13 @@
       "wall-26",
       "wall-27"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at both crossings the lower way's sides are solid in the basin, dashed only under the bridge, and fade past the basin's wall"
     }
    ],
    "role": "cartographer",
@@ -274,7 +368,7 @@
    "category": "design",
    "title": "The way that crosses below is paler than on map 13",
    "text": "Where the way of map 13 crosses under this map's walk, at (1344, 640) and again at (1344, 1408), its sides are pale lines over the whole basin. Only the piece under the walk is covered. Map 13 draws the same two crossings with solid sides beside the bridge and dashes only under it. Right: solid sides within the basin, dashed under the walk, and the fade only past the basin's wall (F-07, Z-01).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
