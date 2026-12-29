@@ -1,0 +1,86 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole field; all its floor is open to the sky",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_mo_tree2_h",
+      "_mo_tree3",
+      "_mo_tree4",
+      "mo_tree1a_h",
+      "mo_tree1b_h"
+     ],
+     "why": "trees: their crowns hide the floor and edges of the snowy ways in the east and south-west, and the mouths of both exits"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      143,
+      329,
+      156,
+      339
+     ],
+     "why": "rock, cave mouth and ceiling over the tunnel to Woh Gates (exit z7d2)"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      360,
+      345,
+      380,
+      362
+     ],
+     "why": "rock, cave mouth and ceiling over the tunnel to Moh Gates (exit z7d0)"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:418",
+      "0:1434"
+     ],
+     "box": [
+      150,
+      332,
+      153.2,
+      334.3
+     ],
+     "h": [
+      28.5,
+      60
+     ],
+     "why": "the arch of the cave mouth to Woh Gates over the way; the ground stays"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:411",
+      "0:1432",
+      "0:1478"
+     ],
+     "box": [
+      363,
+      348,
+      366.5,
+      350.1
+     ],
+     "h": [
+      12.5,
+      45
+     ],
+     "why": "the arch of the cave mouth to Moh Gates over the way; the ground stays"
+    }
+   ]
+  }
+ ]
+}
