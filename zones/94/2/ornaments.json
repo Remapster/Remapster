@@ -17,7 +17,153 @@
     "date": "2026-12-28",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "anchor": {
+        "map": [
+          249.5,
+          236.5
+        ]
+      },
+      "id": "agent:shop.baren-moren",
+      "label": {
+        "align": "center",
+        "offset": [
+          -52,
+          -50
+        ],
+        "text": "Baren-Moren\n- Hatter"
+      },
+      "leader": {
+        "attach": "right",
+        "points": [
+          [
+            -19.5,
+            -49.5
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "type": "building",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "shop.baren-moren",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          233.5,
+          233
+        ]
+      },
+      "id": "agent:shop.federal-magic-reserve",
+      "label": {
+        "align": "center",
+        "offset": [
+          -15,
+          55.5
+        ],
+        "text": "Federal Magic\nReserve"
+      },
+      "leader": {
+        "attach": "top",
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "type": "building",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "shop.federal-magic-reserve",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          316,
+          250.5
+        ]
+      },
+      "id": "agent:building.rhinostery",
+      "label": {
+        "align": "left",
+        "offset": [
+          19,
+          -64.25
+        ],
+        "text": "Rhinostery"
+      },
+      "leader": {
+        "points": [
+          [
+            0,
+            -64.25
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "type": "building",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "building.rhinostery",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          106,
+          261.5
+        ]
+      },
+      "id": "agent:place.gingerberry-grove",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          0
+        ],
+        "text": "Gingerberry\nGrove",
+        "valign": "middle"
+      },
+      "type": "place",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "place.gingerberry-grove",
+        "confidence": "medium"
+      }
+    },
+    {
+      "anchor": {
+        "map": [
+          415.25,
+          231.25
+        ]
+      },
+      "id": "agent:water.blacktea-river",
+      "label": {
+        "align": "center",
+        "text": "Blacktea\nRiver",
+        "valign": "middle"
+      },
+      "type": "water_name",
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "water.blacktea-river",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }
