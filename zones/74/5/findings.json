@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "74/5",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -65,6 +65,122 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F016",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    884,
+    820,
+    1164,
+    1230
+   ],
+   "ids": [
+    "wall-t778a8",
+    "wall-t3f48b",
+    "wall-td98f3",
+    "wall-t5936d",
+    "wall-t22ece",
+    "wall-t48ff3",
+    "wall-t54f94",
+    "wall-t1370f",
+    "wall-t4646e",
+    "wall-t47d3e",
+    "wall-tce66c",
+    "wall-t82502",
+    "wall-t9af5a",
+    "wall-t52ee0",
+    "wall-tc0ca3",
+    "wall-td41ee",
+    "wall-t86968",
+    "wall-t25b9f",
+    "wall-t4541c",
+    "wall-tb6f02",
+    "wall-t330dd",
+    "wall-t2853f",
+    "wall-t5ec48",
+    "wall-t94db5",
+    "wall-tde060",
+    "wall-t67543",
+    "wall-t1c618",
+    "wall-t4962a",
+    "wall-t068a2",
+    "wall-te49aa",
+    "wall-tc44e1",
+    "wall-t3db54",
+    "wall-te2635",
+    "wall-tdc9b3",
+    "wall-t43bba",
+    "wall-t5d939"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Doorways are narrower than on the other maps",
+   "text": "The necks are 6 px wide between the middles of their walls, so only about 3 px of floor shows. On 74/4 and 74/6 the same doorway is 8 px, on 74/1 it is 9. The floor of the data is about 8.5 px wide there, at (992, 1024), (1056, 1024) and (1024, 864). Move the two sides of each neck apart to 8 px and leave the rest of these walls as it is. Also in: H-8, I-7, G-7, H-9, I-9, H-10.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F018",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1014,
+    886,
+    1034,
+    1164
+   ],
+   "ids": [
+    "north-stairs.tread-1",
+    "north-stairs.tread-2",
+    "north-stairs.tread-3",
+    "north-stairs.tread-4",
+    "north-stairs.tread-5",
+    "north-stairs.tread-6",
+    "south-stairs.tread-1",
+    "south-stairs.tread-2",
+    "south-stairs.tread-3",
+    "south-stairs.tread-4",
+    "south-stairs.tread-5",
+    "south-stairs.tread-6"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Stairs are wider than on the other maps",
+   "text": "The lines are 20 px long and nearly touch the corridor walls. The same flight is 12 px wide on 74/2, 74/4 and 74/7 and 14 px on 74/1, and the steps in the texture are about 14 px wide between the side strips (Z-01, F-08). Make the lines 14 px long, about the middle of the corridor. Also in: H-9.",
+   "status": "open"
   }
  ]
 }
