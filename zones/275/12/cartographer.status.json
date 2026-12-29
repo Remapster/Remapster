@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "cartographer",
@@ -31,6 +31,23 @@
     "trim.json": "13561616a584676224867ee19c7a2a4317652d0b",
     "walkable.geojson": "60c5abffcbd82444800df02e2c1fb80c254b90f7"
    }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f96538a06c479f06cbe8a5b831ed6e84689cb983",
+    "features.geojson": "1ed583b8abd493d3728b96f0131aaacd2bb9a79b",
+    "frame.json": "fd3770e087ce89ba962e18613faae6c9ee67930d",
+    "trim.json": "13561616a584676224867ee19c7a2a4317652d0b",
+    "walkable.geojson": "60c5abffcbd82444800df02e2c1fb80c254b90f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -75,7 +92,7 @@
   },
   {
    "id": "passages-not-on-game-map",
-   "text": "Four passages are open where the game map draws a closed wall: northwest chamber west (801, 860) to 275/11, south hall west (813, 1180) to 275/10 at door _7mr, south hall south (960, 1199) to 275/14, southeast chamber south (1216, 1211) to 275/0. Their floor is marked as not covered, so that all four look like the other corridors of this map. The brief's fifth passage, at (1214, 1202), is a wall bracket 18 yalm up and is not drawn.",
+   "text": "Four passages are open where the game map draws a closed wall: northwest chamber west (805, 860) to 275/11, south hall west (813, 1180) to 275/10 at door _7mr, south hall south (960, 1199) to 275/14, southeast chamber south (1216, 1207) to 275/0. Their floor is marked as not covered, so that all four look like the other corridors of this map. The brief's fifth passage, at (1214, 1202), is a wall bracket 18 yalm up and is not drawn.",
    "applies_to": {
     "box": [
      760,
@@ -94,7 +111,7 @@
   },
   {
    "id": "floor-ends-at-walls",
-   "text": "The texture shows floor up to 4 px outside the walls of corridors and chambers, and long stone strips outside the two halls. That is the model running on behind the solid wall. The drawing ends at the wall face. svgq doors names _7mr as having no line: it is an open passage 12 px wide.",
+   "text": "The long stone strips the texture shows outside the two halls are the model running on behind the solid wall. The drawing ends at the hall wall. svgq doors names _7mr as having no line: it is an open passage 12 px wide.",
    "applies_to": {
     "box": [
      776,
@@ -132,13 +149,13 @@
   },
   {
    "id": "corridor-width",
-   "text": "The corridors are 12 px wide on purpose (F001). That is the space between the walls in 3D, about 8 yalms. The 18 px of the walkable floor include about 3 px behind the wall on each side. 275/11 has the same width in 3D but is drawn wider.",
+   "text": "The corridors are 18 px wide and the chambers 54 px across on purpose, so that all maps of the zone agree (F001). In 3D the corridor walls stand only about 12.7 px apart, and the outer 3 px on each side lie behind the wall. The doorways in the hall walls are 12 px, so a corridor is a little wider than its opening. The arches between chambers and corridors are not drawn as narrower.",
    "applies_to": {
     "box": [
-     801,
-     837,
-     1239,
-     1211
+     765,
+     833,
+     1243,
+     1247
     ]
    },
    "for": [
@@ -164,6 +181,21 @@
    },
    "outputs": {
     "drawing.svg": "241facce08732b905c8c940a7f980f7b44225e9e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f96538a06c479f06cbe8a5b831ed6e84689cb983",
+    "features.geojson": "1ed583b8abd493d3728b96f0131aaacd2bb9a79b",
+    "frame.json": "fd3770e087ce89ba962e18613faae6c9ee67930d",
+    "trim.json": "13561616a584676224867ee19c7a2a4317652d0b",
+    "walkable.geojson": "60c5abffcbd82444800df02e2c1fb80c254b90f7"
+   },
+   "outputs": {
+    "drawing.svg": "0c09211e13fa95aeb62ef64c161165e14172691e"
    }
   }
  ]
