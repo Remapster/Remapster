@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "264/8",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -177,6 +177,45 @@
      "text": "The five big trunks are now about 18 to 20 px, fill their bulges and keep clear of the wall line, which itself runs on the trunk's outer edge. big-tree-east-hall reaches into the point of the wall; its middle stays a few px east of the true one, which is fine, as it would cross the wall otherwise."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-11",
+   "box": [
+    1112,
+    1331,
+    1127,
+    1362
+   ],
+   "ids": [
+    "root-barrier",
+    "root-barrier-a",
+    "root-barrier-b",
+    "root-barrier-c",
+    "root-barrier-d"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "A door of roots is drawn across the way here, and on no other map",
+   "text": "The roots across the way at (1120, 1344) are the door _7b2 in doors.md. The same roots, seen in 3D, stand on 264/3 at (1204, 924) and (884, 1180), doors _7b0 and _7b3, and on 264/9 at (908, 1168), door _7b1. Those maps leave the way open there. So a player reads this one way as blocked and the three others as free. The map draws no door symbols, and the way at a door is open (R-03). Right: the way open and empty here too, as on 264/3 and 264/9: take out the five shapes named.",
+   "status": "open"
   }
  ]
 }
