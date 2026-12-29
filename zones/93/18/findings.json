@@ -1,0 +1,61 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/18",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:50Z",
+   "reviewed": {
+    "decor.svg": "5056696ea35d9689a450a7a9d4ff00d830c789f3",
+    "drawing.svg": "3ec9054ae7c4a115854fc055dfdc0d7300f33be0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "1f259ee1a666bc2de1242697beac3771ca116dd2"
+   },
+   "coverage": {
+    "G-7": "tunnel to 93/15 follows the floor, open at its end and fading, mouth into the hall open; clean",
+    "H-7": "tunnel to 93/17 open and fading; shelf-n and its ledge fit the height map (3.9 to 1.4 yalm), pillar wall-1 right; the nose of the terrace below the shelf is a drop with no line (low)",
+    "G-8": "west wall, shelf-w and pillar wall-3 fit the data, the way south out of the hall is open; the terrace nose at (937,997) has no line (low, see H-7)",
+    "H-8": "pillars wall-2, wall-4, wall-5 and the shelves east and south fit the data; winches, spoil heap and shed left plain, as on the game map; the terrace noses at (1046,985) and (997,1046) have no line (low, see H-7); the drops the tool lists at the winches and the lean-to are objects, not ground",
+    "G-9": "west end of the side chamber follows texture and game map, open to the hall in the north; its low slopes need no line; clean",
+    "H-9": "east end of the chamber and the start of the tunnel fit the data; the climb goes from shade to shade, as H-02 has it, and is a ramp with no stairs; clean",
+    "H-10": "tunnel bends and width fit the texture; it climbs to 22 yalm as a ramp, lighter as it rises; clean",
+    "I-10": "passage to 93/7 is open, runs on 32 px and fades, as E-02 and E-03 ask; clean"
+   },
+   "summary": "The mine hall, its side chamber and the three tunnels are drawn true to the data and close to the game map; every way is open and all three passages run on and fade. The game map has no names or landmarks here, so none are missing. One short drop, the same on all four sides of the hall, has no line."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b4",
+   "box": [
+    978,
+    933,
+    993,
+    940
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "No line at the steep nose of the terrace below each shelf",
+   "text": "The lower terrace in front of the shelf ends in a drop of about 2.3 yalm (1.4 to -0.9) within some 2 px, from about (980,935) round (986,938) to (990,937), 10 to 12 px long. The height grid and the 3D view from (985,950) both show it as a rock face. W-05 asks for a line at every drop people cannot walk up and makes no exception for a short one. The handoff lower-terraces leaves it out as a loose fleck beside ledge-1. Right would be one short natural line along the steep part only, open at both ends, where the sides are slopes people walk up. If it reads as clutter 7 px from ledge-1, refuse this with that reason. The four sides have to stay alike. Also in: H-8 (1046,985) and (997,1046), G-8 (937,997).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
