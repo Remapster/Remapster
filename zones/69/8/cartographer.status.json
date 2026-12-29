@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "df6478b55755a16104dd9614ff700564bf6c3cf6",
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -99,17 +116,99 @@
    "at": "2026-12-28"
   },
   {
-   "id": "low-steps",
-   "text": "No line on purpose at three cracked slopes across the way: v 998 in the middle hall, v 1050 in the east hall and u 1320 in the north-east tunnel, and one at u 1000 in the north tunnel. They measure 1.2 to 2.1 yalm in places and are a gentle slope beside that, the walkable floor runs on over them, and the game map draws none.",
+   "id": "ledge-middle-hall",
+   "text": "ledge-t9f32e, a rock face of about 4 yalm from wall to wall. Low side: north (23 yalm); high side: south (27 yalm).",
    "applies_to": {
     "box": [
-     980,
-     785,
-     1330,
-     1060
+     996,
+     992,
+     1056,
+     1002
     ]
    },
+   "meant": true,
    "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-east-hall",
+   "text": "ledge-t6baec, a rock face of 3 to 4 yalm from wall to wall. Low side: south (-4 to -5 yalm); high side: north (about -1 yalm).",
+   "applies_to": {
+    "box": [
+     1184,
+     1044,
+     1243,
+     1054
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-north-tunnel",
+   "text": "ledge-1, a rock face of about 3.5 yalm from wall to wall. Low side: west (27.5 yalm); high side: east (31 yalm).",
+   "applies_to": {
+    "box": [
+     998,
+     784,
+     1006,
+     816
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-north-east-tunnel",
+   "text": "ledge-2, a rock face of about 3.5 yalm from wall to wall. Low side: west (-0.5 yalm); high side: east (3 yalm), towards 69/9.",
+   "applies_to": {
+    "box": [
+     1316,
+     910,
+     1326,
+     945
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledges-one-way",
+   "text": "By height all four ledges can only be dropped down, from the high side to the low one. The walkable floor of the data runs on over them as one piece, so whether people get up is not proven either way. With the ledges drawn, svgq reach lists three parts of the map as islands. That follows from the ledges and is no gap or stray wall.",
+   "applies_to": {
+    "box": [
+     810,
+     780,
+     1330,
+     1130
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -150,6 +249,21 @@
    },
    "outputs": {
     "drawing.svg": "6560d660749ef233cbafe5ab843c97db9d04bc1a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "df6478b55755a16104dd9614ff700564bf6c3cf6",
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   },
+   "outputs": {
+    "drawing.svg": "35c0af7650ef2447fab7c7d92635a03cba1b2a70"
    }
   }
  ]
