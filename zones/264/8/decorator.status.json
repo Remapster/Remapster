@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5d7e98eeb8467850904fcb09b9f33763db7257d1",
+    "edges.geojson": "408b8ba9f8cbeaea36b1bd8b3ebde64807bb048c",
+    "features.geojson": "589660edce2551239bde3236b40295c79513155f",
+    "frame.json": "cf6f47c5edfc056345c4a250db23507b7c48717a",
+    "trim.json": "8f40c931fe5289abff5eaae9f44fcbc1b8719b7a",
+    "walkable.geojson": "28c2a092a369820e99c13344a83f137f3a49a3d0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -49,25 +67,6 @@
    },
    "for": [
     "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "root-barrier-drawn",
-   "text": "The band of twisted roots at door _7b2 is a barrier that opens and closes. Its tips end just short of both walls, in the lighter decoration line, so that it does not read as a wall. The floor runs on under it.",
-   "applies_to": {
-    "box": [
-     1112,
-     1328,
-     1130,
-     1364
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -117,6 +116,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "root-door-open",
+   "text": "The way at door _7b2 is open and empty on purpose. The roots there are a door that opens and closes, and the map draws no door symbols (R-03); 264/3 and 264/9 leave the same doors open (F003).",
+   "applies_to": {
+    "box": [
+     1112,
+     1328,
+     1130,
+     1364
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
   }
  ],
  "pending": [
@@ -151,6 +169,23 @@
    },
    "outputs": {
     "decor.svg": "c6652e6d3226dfc3b3dc8f9aa39f08d52711310f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5d7e98eeb8467850904fcb09b9f33763db7257d1",
+    "edges.geojson": "408b8ba9f8cbeaea36b1bd8b3ebde64807bb048c",
+    "features.geojson": "589660edce2551239bde3236b40295c79513155f",
+    "frame.json": "cf6f47c5edfc056345c4a250db23507b7c48717a",
+    "trim.json": "8f40c931fe5289abff5eaae9f44fcbc1b8719b7a",
+    "walkable.geojson": "28c2a092a369820e99c13344a83f137f3a49a3d0"
+   },
+   "outputs": {
+    "decor.svg": "8024035f9c3fb52ca782c9e0c1c237f7af3bddd6",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
