@@ -149,33 +149,35 @@ def fill(root, woods, tokens, seed, repo):
     edge = np.clip(most / 2, 1, t['edge_px'] / 4)[wood]
     out, defs, taken = [], [], {}
     cell = 4.0
-
-    for kind, mask in sorted(inside.items()):
-        size = tokens['stencils'][kind]
+    # Each kind of tree in turn; one with `variants` in the order of its list, the largest first, so that the small ones fill the gaps
+    for name, mask in ((n, mask) for kind, mask in sorted(inside.items()) for n in t['variants'].get(kind, [kind])):
+        kind = next((k for k, names in t['variants'].items() if name in names), name)
+        size = tokens['stencils'][name]
         big = t['size'].get(kind, 0.6)
         wide, high = (v / 4 * big for v in size['size_px'])
         foot, top = size['anchor_px'][1] / size['size_px'][1], (1 + t['vary'])
-        shape = outline(root, kind, wide * top, high * top, repo)
+        shape = outline(root, name, wide * top, high * top, repo)
         free = signal.fftconvolve(blocked.astype(np.float32), shape[::-1, ::-1].astype(np.float32), 'same') < 0.5
         down = round(high * (foot - MIDDLE) * k)                       # from the middle of the crown, which lies in the wood, to the foot
         free = np.vstack([free[down:], np.zeros((down, GRID), bool)])
         r, c = np.nonzero(mask & free)
         if not len(r):
             continue
-        defs += [s for _, s in tints(kind, tokens, repo)]
+        defs += [s for _, s in tints(name, tokens, repo)]
         at = np.column_stack([c, r]) / k + rng.random((len(r), 2)) / k
         order = rng.permutation(len(at))
-        dx, dy = (v * wide for v in t['spacing'])
+        dx, dy = (v * wide for v in t['spacing_of'].get(kind, t['spacing']))
+        widest = max([dx, *(q[3] for near in taken.values() for q in near)]) if kind in t['variants'] else dx
         for i in order:
             x, y = at[i]
             d = depth[r[i], c[i]]
             open_ = max(0.0, 1 - d / edge[r[i], c[i]])              # 1 at the open edge, 0 inside
             loose = 1 + t['loose'] * open_
-            gx, gy, reach = int(x // cell), int(y // cell), int(math.ceil(dx * (1 + t['loose']) / cell)) + 1
-            if any(((x - a) / dx) ** 2 + ((y - b) / dy) ** 2 < max(loose, l) ** 2 for u in range(gx - reach, gx + reach + 1)
-                   for v in range(gy - reach, gy + reach + 1) for a, b, l in taken.get((u, v), ())):
+            gx, gy, reach = int(x // cell), int(y // cell), int(math.ceil(widest * (1 + t['loose']) / cell)) + 1
+            if any(((x - a) / (w := (dx + e) / 2 if of == kind else dx)) ** 2 + ((y - b) / (w * dy / dx)) ** 2 < max(loose, l) ** 2 for u in range(gx - reach, gx + reach + 1)
+                   for v in range(gy - reach, gy + reach + 1) for a, b, l, e, of in taken.get((u, v), ())):
                 continue
-            taken.setdefault((gx, gy), []).append((x, y, loose))
+            taken.setdefault((gx, gy), []).append((x, y, loose, dx, kind))
             n = len(t['tints'])
             if open_ > 0:
                 tint = min(n - 1, 1 + int(open_ * (n - 2) + rng.random()))
@@ -183,8 +185,8 @@ def fill(root, woods, tokens, seed, repo):
                 tint = 0 if rng.random() < t['dark'] else 1
             s = 1 + t['vary'] * rng.uniform(-1, 1)
             w, h = wide * s, high * s
-            name = f'rm-wood-{kind}-{tint}{"m" if rng.random() < 0.5 else ""}'
-            u = etree.Element(f'{SVG}use', {'href': f'#{name}', SR.XLINK: f'#{name}', 'x': f'{x - w / 2:.2f}', 'y': f'{y + down / k - h * foot:.2f}', 'width': f'{w:.2f}', 'height': f'{h:.2f}'})
+            symbol = f'rm-wood-{name}-{tint}{"m" if rng.random() < 0.5 else ""}'
+            u = etree.Element(f'{SVG}use', {'href': f'#{symbol}', SR.XLINK: f'#{symbol}', 'x': f'{x - w / 2:.2f}', 'y': f'{y + down / k - h * foot:.2f}', 'width': f'{w:.2f}', 'height': f'{h:.2f}'})
             out.append((y + down / k, u))
     return out, defs
 
