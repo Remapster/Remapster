@@ -1,0 +1,174 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (field 0.998; all floor 0.998); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "8b6db1de2fb14f63251074d26949697214a6f67f",
+    "frame.json": "23113dd66b1cde5e549bbc3d8f2c2d64887ec38d",
+    "walkable.geojson": "9a527faeb8ff086a3edbf99a60b0f1c5b0a8bdbc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "terrain-cut",
+   "text": "The field trim cuts everything more than 6 yalm over the floor. Blank ground beside the floor is high land nobody can reach (plateaus, cliff tops), not a hole in the data. The square patches of ground around the map are terrain tiles kept for the cliffs on them: their straight sides are tile seams, never walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plateau-crater",
+   "text": "The game map draws an oval crater on top of the plateau at I-7. The cut removes it with the plateau top; only a small patch of its bottom shows. It hides no floor and nobody reaches it. Take its shape from the game map.",
+   "applies_to": {
+    "box": [
+     284,
+     222,
+     292,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "outer-cliffs",
+   "text": "The game map draws cliffs around the field that the trim shows only in part: the tiles that also carry walkable floor are cut. Missing are pieces of the north cliff where the north way passes under it, of the bay round the northeast way, the small hill at F-8 south of the first terrace, and of the cliffs beside the southwest and south ways. They stand on high land over the floor. Take the missing pieces from the game map. The wall lines have none of the outer cliffs.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "round-hill",
+   "text": "The two rings at H-6 are a round hill on the high land, drawn on the game map. Nobody reaches it and the wall lines do not have it.",
+   "applies_to": {
+    "box": [
+     248,
+     184,
+     264,
+     200
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnels",
+   "text": "Five ways end in a short tunnel in the rock with no zone line at its end: north, northeast, east, south and southwest. Players reach the floor in them. Their roofs are cut. The game map draws the ways and does not show the tunnels. A sixth is at F-7, see ledge-tunnel.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-tunnel",
+   "text": "A short tunnel leads east from the north end of the ledge at F-7. It runs under rock; the cut shows it open.",
+   "applies_to": {
+    "box": [
+     186,
+     210,
+     198,
+     215
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-terraces",
+   "text": "The west part climbs to the castle and is walkable, though the game map draws nothing west of about u 160. The long dark strips across it are deep crevices, not walls or water: draw both edges and no floor inside.",
+   "applies_to": {
+    "box": [
+     128,
+     205,
+     182,
+     276
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "camp-walls",
+   "text": "The dark oblong shapes with teeth on the field are pieces of fortress wall with towers of rock at the ends, cut open 6 yalm over the ground. They are solid objects on the field, not rooms. The small rings beside them are rocks.",
+   "applies_to": {
+    "box": [
+     190,
+     230,
+     268,
+     284
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "castle-gate",
+   "text": "The gate and the towers of Castle Zvahl Baileys [S] stood over the way west at the exit z3t2; they are cut so that the way shows. The dark strip is its floor. The game map draws neither.",
+   "applies_to": {
+    "box": [
+     105,
+     221,
+     136,
+     248
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "8b6db1de2fb14f63251074d26949697214a6f67f",
+    "frame.json": "23113dd66b1cde5e549bbc3d8f2c2d64887ec38d",
+    "walkable.geojson": "9a527faeb8ff086a3edbf99a60b0f1c5b0a8bdbc"
+   },
+   "outputs": {
+    "trim.json": "95d6a594a1e45bc025c8ea18d06239af160bbe11"
+   }
+  }
+ ]
+}
