@@ -1,6 +1,10 @@
 # Decorator, map 190/1, r0
 
-No feedback and no findings.
+No feedback, one finding.
+
+## This round
+
+- **F003, fixed**: the stairs down to map 190/2 are drawn, three lines in the stairwell on the platform in the south court. The rest of the decor and the labels are as in the last run.
 
 ## Done
 
@@ -16,4 +20,4 @@ No feedback and no findings.
 - The south court's great tree stands in a gap hardly wider than its symbol. The symbol is about 14 px south of the trunk.
 - More trees stand inside the courts, and many outside the walls. They are left out, so that the small courts stay readable.
 - The game map has one East Ronfaure for both arrows; E-05 led to two.
-- The platform over the way to map 190/2 has nothing that explains it (E-04).
+- The stairs to map 190/2 have no label (E-04, under discussion). The game's texture shows a closed platform there.
