@@ -1,0 +1,227 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (lower 0.992, ledge 0.991; all floor 0.993); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "16930b074977ce7645be15db7f63b0124258fa27",
+    "frame.json": "da7bca41a6dc08a9c5cfc7cbec9df652d2217519",
+    "walkable.geojson": "902cedd4c5518f078f3ecccff4d823ffc3865fa4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-over-hall",
+   "text": "The west end of the hall has two floors. The ledge (about 36 yalms) is an upper floor that only the north tunnel leads to; under it the hall floor (about 8 yalms) runs on to the west tunnel and the south-west tunnel. The trim 'ledge' shows the upper floor, the trim 'lower' the floor below; everywhere else both show the same. Take the walls of the lower floor under the ledge from 'lower' for walls-hidden. The line the game map draws there, at about x 214, is the east edge of the ledge, a drop of about 28 yalms.",
+   "applies_to": {
+    "box": [
+     201,
+     217,
+     215,
+     231
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hole-in-ledge",
+   "text": "The ledge has a real hole of about 2 by 2 map units: the hall floor 28 yalms below shows through it. The game map does not draw it. Its edge is a drop in the ledge floor.",
+   "applies_to": {
+    "box": [
+     209,
+     225,
+     212,
+     228
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-under-ledge",
+   "text": "The white gap in the trim 'lower' is a rock pillar on the lower floor, cut open at the top. It is no hole in the floor. It stands under the ledge, so it matters only for walls-hidden.",
+   "applies_to": {
+    "box": [
+     210,
+     220,
+     213,
+     224
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-ends-at-ledge",
+   "text": "In the trim 'lower' the north tunnel (about 36 yalms) stops in a rounded end over the hall, because the ledge it leads out on is taken away. It is open to the ledge: use 'ledge' for this mouth.",
+   "applies_to": {
+    "box": [
+     211,
+     214,
+     218,
+     221
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-end-north-of-hall",
+   "text": "This tunnel (about 38 yalms) is a dead end above the hall (about 8 yalms) and has no way into it, though the two nearly touch from above and the traced lines run together there. The game map closes it with a round end.",
+   "applies_to": {
+    "box": [
+     229,
+     213,
+     235,
+     219
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-columns",
+   "text": "Three great ice columns stand on the floor, at about (232, 194), (236, 225) and (304, 304). The trims cut them open a little over the floor, so each shows as a white ring; the ring is ice and not a wall line of the cave. They hide a little floor at their feet (about 5 to 8 square map units each), which I left. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     229,
+     190,
+     308,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-sheet",
+   "text": "The pale blue sheet at the east end of the north chamber is ice level with the floor, with walkable floor over it. It has no drop at its rim.",
+   "applies_to": {
+    "box": [
+     235,
+     186,
+     245,
+     198
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-hollow",
+   "text": "The dark ground round the south-east ice column is walkable floor at about -10 yalms, 1 to 1.5 yalms under the chamber floor. It is not a pit without a bottom.",
+   "applies_to": {
+    "box": [
+     297,
+     298,
+     309,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-removed",
+   "text": "The crystal gate _1xn that fills the tunnel is dropped in both trims, so that the floor under it shows: a door is an opening. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     236,
+     245,
+     241,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-passages",
+   "text": "The two straight west ends, at x 192 (to 69/4) and x 208 (to 69/10), are where the data was cut, not walls: leave them open. The game map draws a short closed end there. The traced preview has a line across the first.",
+   "applies_to": {
+    "box": [
+     190,
+     180,
+     212,
+     221
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trims remove cave ceilings and the crystal gate, and 'lower' also the ledge, which 'ledge' shows. No shape the game map draws is missing from both.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "16930b074977ce7645be15db7f63b0124258fa27",
+    "frame.json": "da7bca41a6dc08a9c5cfc7cbec9df652d2217519",
+    "walkable.geojson": "902cedd4c5518f078f3ecccff4d823ffc3865fa4"
+   },
+   "outputs": {
+    "trim.json": "8d5d1658011ad21de64f44f5441b34e17a856c58"
+   }
+  }
+ ]
+}

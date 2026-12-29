@@ -1,0 +1,139 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f83a91d4fd91ee536350455d914d45e6437a82be",
+    "features.geojson": "03c5f4a7ef3a302c8b27a9476a637b95988bde9a",
+    "frame.json": "c51026e7a3d490c243044d1bfb2abdecfcb23263",
+    "trim.json": "e88453d16ee3e6f375bf291ccacfbca5769adbce",
+    "walkable.geojson": "d5e53c3575ab9787dd4f3e15de0647654586169a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-way-drop-north",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1006,
+     908,
+     1026,
+     946
+    ]
+   },
+   "text": "ledge-1 crosses the whole tunnel on purpose. The floor falls about 3.5 yalms from west (3.2) to east (-0.5), and the game map does not draw it. People can drop east; a red one-way arrow pointing east fits here. Near (1015, 926) the rock is less steep, in steps of about 1 yalm, so whether people can climb back there is not certain.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-drop-south",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     958,
+     1036,
+     980,
+     1076
+    ]
+   },
+   "text": "ledge-2 crosses the whole tunnel on purpose. It is the same shape turned round: the floor falls about 3.5 yalms from east (3.2) to west (-0.5). A red one-way arrow pointing west fits here. The same doubt holds near (969, 1055).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-passages",
+   "applies_to": {
+    "box": [
+     680,
+     1000,
+     1300,
+     1260
+    ]
+   },
+   "text": "Five ways lead to other maps and are open: (703, 1028) and (832, 1088) and (984, 1120) to 69/9, (1026, 1224) to 69/6, (1258, 1117) to 69/7. The game map closes them; the data has floor on both sides. The doors tool says 'wall through' at four of them: these are the tunnel's own side walls, which stand inside the wide door box. Nothing crosses the way.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-things",
+   "applies_to": {
+    "box": [
+     724,
+     868,
+     828,
+     972
+    ]
+   },
+   "text": "The pillar of ice at (744, 956) and the frozen waterfall at (800, 896) have no line from me: they are things standing on the floor, and the game map draws neither. They are landmarks if anything. The level 1 pieces P3 and P4 are parts of this ice, so there is no floor-L1.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "applies_to": {
+    "box": [
+     880,
+     900,
+     1320,
+     1200
+    ]
+   },
+   "text": "The ribbed bends of the tunnels, for instance at (1075, 930), (1095, 1045), (1215, 1045), (1150, 1175) and (1210, 1180), are rounded slopes in the rock, not built stairs. I left plain floor.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f83a91d4fd91ee536350455d914d45e6437a82be",
+    "features.geojson": "03c5f4a7ef3a302c8b27a9476a637b95988bde9a",
+    "frame.json": "c51026e7a3d490c243044d1bfb2abdecfcb23263",
+    "trim.json": "e88453d16ee3e6f375bf291ccacfbca5769adbce",
+    "walkable.geojson": "d5e53c3575ab9787dd4f3e15de0647654586169a"
+   },
+   "outputs": {
+    "drawing.svg": "267b73ffa1615f0f4dc0ac147c712d0439a4ea78"
+   }
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "format": "remapster-findings/2",
+ "map": "69/4",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:39Z",
+   "reviewed": {
+    "decor.svg": "bab9e0155a0383dce48368d75cdf8fdf74ab9402",
+    "drawing.svg": "6ed0390f3771072b70964cc3fb11abb3761808a1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e60faa3435170f9073d93022b0693e5183cb4f5f"
+   },
+   "coverage": {
+    "H-4": "T junction as in the data and on the game map; west passage open, runs on and fades; the walls flagged at door _1xm are the tunnel sides, none crosses the way",
+    "I-4": "east passage open, runs on and fades; the walls flagged at door _1xv are the tunnel sides",
+    "H-5": "tunnel and north of the chamber follow the data and the game map; the bend at d1 has rock treads in the texture, looked at with the other four bends",
+    "G-6": "ledge-1 stands on the real drop and closes wall to wall, arrow points down it to the east, west passage open and fading, also floor-6",
+    "H-6": "chamber, junction and both ways clean; walls flagged at door _1x8 are the tunnel sides",
+    "G-7": "dead end at c1 closed as in the data and on the game map; the west bend turns south and has rock treads in the texture",
+    "H-7": "junction, ice frame place open, widening to the hall; the long west way is clean",
+    "G-8": "passage south open, runs on and fades",
+    "H-8": "ledge-2 stands on the real drop, wall to wall, arrow points down it to the north and its head lies on the lower floor",
+    "I-7": "way through the ice frame open (walls flagged at door _1xc are the tunnel sides), chamber outline as in the data",
+    "I-8": "rock pillar ring at its true place and big enough to be drawn, tunnel south open through the ice frame",
+    "H-9": "passage south past the ledge is open, runs on and fades",
+    "I-9": "the C-shaped hall has its true shape, both ends join the tunnel",
+    "H-10": "passage west open and fading, bend to the south-west clean",
+    "I-10": "chamber with four ways, all open; walls flagged at door _1xb are the tunnel sides",
+    "F-11": "west passage open and fading, chamber outline right; walls flagged at door _1x7 are the tunnel sides",
+    "G-11": "chamber and tunnel south clean; the north bend of the loop has rock treads in the texture",
+    "G-12": "junctions right; the south dead end is closed but drawn as a sharp point, raised as low",
+    "H-11": "hall, ice frame place and the loop's junction right, the way through door _1xz is open",
+    "I-11": "bend to the east dead end as in the data and on the game map",
+    "H-12": "loop closes; the south bend has rock treads in the texture",
+    "J-11": "east dead end closed at its true place, pointed on the game map too"
+   },
+   "summary": "The map is true to the data and the game map: every way is open, all eight passages run on and fade, and both ledges and their one-way arrows stand on real drops. One blemish is left: the south dead end is drawn as a sharp point."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "G-12/b3",
+   "box": [
+    854,
+    1556,
+    876,
+    1574
+   ],
+   "ids": [
+    "wall-tdb1c2",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south dead end is a sharp point, the tunnel ends blunt",
+   "text": "wall-tdb1c2 runs (871,1561), (865,1571), (858,1561), so the dead end looks like a spear tip. In the texture and the walkable floor the tunnel keeps nearly its width down to about y 1567 and ends blunt, and the game map draws a blunt end too. Right would be an end about 10 px wide, for instance (870,1562), (869,1567), (865,1570), (859,1569), (858,1562), with the edge of floor-1 on the same points.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
