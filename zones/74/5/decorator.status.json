@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "06ce7df82af5ee6dd4a5efb7882b746f211adfdd",
+    "edges.geojson": "c06f4e490f89b072e197c43e42820c47be500fbd",
+    "features.geojson": "8a44894cb332c0d53875ab9cc0561e424e15b481",
+    "frame.json": "0ba5509eb1bf1828a36d4c3161ac522ebeb9589a",
+    "trim.json": "085167955ccf27b8daf9d73123752b9643c58d6d",
+    "walkable.geojson": "45e77eb85755f8e80de0c398a1a735e43a9c2b81"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,7 +61,7 @@
   },
   {
    "id": "platforms-drawn",
-   "text": "The game map does not draw the three platforms. They are drawn as landmarks because players find their way by them, the centre one with its teleporter and four pillar stumps. All three can be walked on.",
+   "text": "The game map does not draw the three platforms. They are drawn as landmarks because players find their way by them, the centre one with its teleporter and four pillar stumps. All three can be walked on. They have no fill, so the floor shows inside.",
    "applies_to": {
     "box": [
      950,
@@ -79,7 +97,7 @@
   },
   {
    "id": "stairs-drawn",
-   "text": "Two flights of stairs, y 887 to 907 (up going south) and y 1143 to 1163 (down going north), from the height map and the treads in the texture. The game map shows neither.",
+   "text": "Two flights of stairs, y 887 to 907 (up going south) and y 1143 to 1163 (down going north), from the height map and the treads in the texture. The game map shows neither. The lines are 14 px long, as wide as the steps in the texture, not as the corridor (F003).",
    "applies_to": {
     "box": [
      1012,
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "07de59e77cd71d04f62326e606d12a22ec8ba15d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "06ce7df82af5ee6dd4a5efb7882b746f211adfdd",
+    "edges.geojson": "c06f4e490f89b072e197c43e42820c47be500fbd",
+    "features.geojson": "8a44894cb332c0d53875ab9cc0561e424e15b481",
+    "frame.json": "0ba5509eb1bf1828a36d4c3161ac522ebeb9589a",
+    "trim.json": "085167955ccf27b8daf9d73123752b9643c58d6d",
+    "walkable.geojson": "45e77eb85755f8e80de0c398a1a735e43a9c2b81"
+   },
+   "outputs": {
+    "decor.svg": "24fc7b4d59ef4a425083fb8505afc3dc2333bdff",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -15,3 +15,9 @@ No remarks and no findings were open.
 - The game map draws neither platforms nor columns. They are there because they help the player (L-03) and can be taken out without touching anything else.
 - 28 thin columns, four in each of seven halls, are left out as too small. The two thin ones in the middle of a hall are drawn, at 8 px across, a little over their true size, so that they can be read.
 - The other maps of this zone are not in this folder, so I could not check that the same platforms and columns look the same there (Z-01).
+
+## Round r1
+
+- F001: fixed. The three platforms have a thin brown line and no fill, so that they read as floor.
+- F003: fixed. The lines of both stairs are 14 px long, about the middle of the corridor.
+- The doorways in the drawing are wider now; nothing of the decor touches them.
