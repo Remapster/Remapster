@@ -1,0 +1,457 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86",
+ "next_id": 14,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:15Z",
+   "reviewed": {
+    "86/1": "9b61dee2b31fbe0f0e356467cb5ecb30a3eda7b2",
+    "86/10": "7ad6fa3e9f41e7ca71019c93eaa9b0d32d9247c3",
+    "86/11": "1c6dbeedf86c661cc4c84032b8445d8dcb33634a",
+    "86/12": "51476a163e3d15c220a17832399126bdcee806ab",
+    "86/13": "04b5ac61c026965a305a21fe182d892022c2b345",
+    "86/14": "e466262447ab731b0abf6fa4f6f41f998dac9342",
+    "86/15": "6313761a2a12d404df1edf5524ade5031efad5a8",
+    "86/16": "99e58139e14c8f5ab5c2735b85bf8cfad9907d4d",
+    "86/17": "5d9f871757e5975e97e4df7169d27e1ce97e31f0",
+    "86/18": "61778d9848dc6ca01ee2d427b74ff38be344ee92",
+    "86/2": "753c2d0f6679f9582d436ae8a30873daddb07745",
+    "86/3": "d34beaf73741c4c9d0b784bf4bfd3a9377e9f475",
+    "86/4": "daf1aa3c0baba8a8e5ed059253aef046f820915c",
+    "86/5": "6cbdda16a30e4a3179a5097d359212a9855b6481",
+    "86/6": "38143afb8040aaff5490541d08098a6c31991b57",
+    "86/7": "02d85053ede74b05cf22b3c0499ab6406e11bb54",
+    "86/8": "d623bd82de2cc769c131e8727eeeb17978739254",
+    "86/9": "cafbe987598cfcc0e54fb5266317816da019ff41"
+   },
+   "summary": "The eighteen maps fit together: all 42 passages are open on both sides and lie at the same place, no floor is on two maps, and walls and ground look like one hand. What differs is how things that repeat are drawn: a drop without its arrow on 86/1, a pond in the way on 86/5, and stepped slopes left bare on 86/11, 86/16 and 86/17. The rest are small differences in the flooded caves, the drains and the size of one red arrow.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "86/1",
+   "role": "decorator",
+   "cell": "H-8/d3",
+   "box": [
+    1062,
+    1037,
+    1078,
+    1072
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The drop at ledge-1 has no red arrow",
+   "text": "ledge-1 lies right across the way. The height map falls there from about 0 yalm in the east to about -10 in the west, so people can jump down to the west and not climb back. On 86/10, 86/11, 86/12 and 86/14 every such drop has the red one-way arrow (E-09); here there is none, and the line reads as a wall that closes the way. Right: one rm-one-way across ledge-1 near (1073,1056), the tail on the floor to the east, the head on the floor to the west, clear of the walls.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "86/5",
+   "role": "decorator",
+   "cell": "G-7/b2",
+   "box": [
+    868,
+    864,
+    884,
+    878
+   ],
+   "ids": [
+    "pond-north-west",
+    "pond-north-west-edge"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A pond lies in the way to 86/4 that no other map has",
+   "text": "pond-north-west fills most of the narrow way between the hall and the northern passage to 86/4 (864,896), so the way looks blocked by water. The game map shows no green here; its green spots are pond-west and pond-east only. The brown pool on the floor in the texture is the same one that lies in the ways of 86/2, 86/6, 86/9, 86/10, 86/11, 86/12, 86/14, 86/15, 86/16, 86/17 and 86/18, and none of those maps draws it, nor does their game map. Right (S-01, Z-01): plain floor here, without this pond and its edge. The other two ponds stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "86/11",
+   "role": "decorator",
+   "cell": "I-6/d4",
+   "box": [
+    1106,
+    718,
+    1270,
+    890
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The six stepped slopes have no steps",
+   "text": "Each is the same slope as on 86/5, 86/9, 86/10, 86/14 and 86/15: about 10 yalm down in bands of rock that run across the way in the texture. Those five maps draw the bands as steps (five or six rm-s-stair lines, F-08); here the slope is bare, so one kind of thing has two looks (Z-01). Right: the same thin lines across the climb, along the rock bands. They are at about (1122,732), (1255,740), (1105,860) and (1185,880) round the north hall, and at (1108,1245) and (1244,1236) at the south hall. The box is round the first four. Also in: I-10, J-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "86/16",
+   "role": "decorator",
+   "cell": "H-9/b3",
+   "box": [
+    984,
+    1160,
+    1010,
+    1186
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stepped slope to the south hall has no steps",
+   "text": "Each is the same slope as on 86/5, 86/9, 86/10, 86/14 and 86/15: about 10 yalm down in bands of rock that run across the way in the texture. Those five maps draw the bands as steps (five or six rm-s-stair lines, F-08); here the slope is bare, so one kind of thing has two looks (Z-01). Right: the same thin lines across the climb, along the rock bands. It is at about (995,1173), between the crossing and the south hall.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "86/17",
+   "role": "decorator",
+   "cell": "H-7/b4",
+   "box": [
+    982,
+    926,
+    1010,
+    952
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two stepped slopes have no steps",
+   "text": "Each is the same slope as on 86/5, 86/9, 86/10, 86/14 and 86/15: about 10 yalm down in bands of rock that run across the way in the texture. Those five maps draw the bands as steps (five or six rm-s-stair lines, F-08); here the slope is bare, so one kind of thing has two looks (Z-01). Right: the same thin lines across the climb, along the rock bands. They are at about (996,940), south-west of the north hall, and at about (1180,1002), on the way down its east side. The box is round the first.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "86/6",
+   "role": "cartographer",
+   "cell": "H-8/b2",
+   "box": [
+    988,
+    986,
+    1012,
+    1000
+   ],
+   "ids": [
+    "wall-tb4042",
+    "wall-t66fe9",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A drain's mouth is drawn as a dead end",
+   "text": "The side of the wall runs out into a small hook with floor in it. It is the mouth of a drain beside the pool in the way: black in the texture, outside the walkable floor, and not on the game map. The same mouths are on 86/2, 86/5, 86/9, 86/11, 86/12, 86/14, 86/15, 86/17 and 86/18, and there the wall goes straight past them. Right (W-07, Z-01): the wall and floor-1 pass the mouth as on the game map. Here it is at about (1000,992).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "86/16",
+   "role": "cartographer",
+   "cell": "G-8/c3",
+   "box": [
+    908,
+    1048,
+    934,
+    1062
+   ],
+   "ids": [
+    "wall-t87797",
+    "wall-t56eee",
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two drain mouths are drawn as dead ends",
+   "text": "The side of the wall runs out into a small hook with floor in it. It is the mouth of a drain beside the pool in the way: black in the texture, outside the walkable floor, and not on the game map. The same mouths are on 86/2, 86/5, 86/9, 86/11, 86/12, 86/14, 86/15, 86/17 and 86/18, and there the wall goes straight past them. Right (W-07, Z-01): the wall and floor-1 pass the mouth as on the game map. Here there are two, at about (918,1056) and (1057,1046). Also in: H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "86/5",
+   "role": "cartographer",
+   "cell": "G-8/c3",
+   "box": [
+    896,
+    1025,
+    954,
+    1085
+   ],
+   "ids": [
+    "wall-t6a56a"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The flooded cave has full wall lines, not pale ones",
+   "text": "People cannot walk into the flooded cave behind the pool, so its lines step back to half opacity (F-03). 86/14 does this with data-unreached=\"1\" on the cave's wall; 86/10 and 86/11 have a pale edge there too. Here the line round the cave of pond-west has its full strength. Right: split wall-t6a56a where the floor's edge meets the pond and mark only the part round the cave as unreached. The small nook of pond-east keeps its full wall, as on 86/14.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "86/15",
+   "role": "cartographer",
+   "cell": "J-7/b1",
+   "box": [
+    1220,
+    832,
+    1281,
+    894
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two flooded caves have full wall lines, not pale ones",
+   "text": "People cannot walk into the flooded cave behind the pool, so its lines step back to half opacity (F-03). 86/14 does this with data-unreached=\"1\" on the cave's wall; 86/10 and 86/11 have a pale edge there too. Here the lines round pond-northeast (wall-1) and pond-south (wall-2, at about (1056,1125)) have their full strength. Right: mark the parts round the two caves as unreached. The small nook of pond-northwest keeps its full wall. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "86/16",
+   "role": "cartographer",
+   "cell": "H-10/d4",
+   "box": [
+    1024,
+    1296,
+    1088,
+    1344
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The flooded cave has full wall lines, not pale ones",
+   "text": "People cannot walk into the flooded cave behind the pool, so its lines step back to half opacity (F-03). 86/14 does this with data-unreached=\"1\" on the cave's wall; 86/10 and 86/11 have a pale edge there too. Here the line round the cave of water.lake-south has its full strength. Right: mark the part of wall-1 round the cave as unreached. The nook of water.lake-north keeps its full wall.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "86/16",
+   "role": "decorator",
+   "cell": "H-10/d4",
+   "box": [
+    1046,
+    1303,
+    1067,
+    1322
+   ],
+   "ids": [
+    "lake-pillar"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A pillar in the flooded cave that the other maps leave out",
+   "text": "lake-pillar is one of three rock pillars in this cave in the texture. The same pillars stand in the flooded caves of 86/5, 86/10, 86/11, 86/14 and 86/15, which draw plain water, and the game map shows only green. Right (Z-01): plain water without lake-pillar.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "86/17",
+   "role": "decorator",
+   "cell": "H-7/b2",
+   "box": [
+    964,
+    842,
+    1022,
+    892
+   ],
+   "ids": [
+    "water.basin-north-west",
+    "water.basin-north-west-shore"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The flooded cave has a hole in its water and a fainter edge than the others",
+   "text": "water.basin-north-west leaves an oval of bare paper at about (1007,866) that reads as an island. The game map shows plain green there, and the caves of 86/5, 86/10, 86/11, 86/14 and 86/15 are plain water. Its shore is also fainter than on any other map: rm-s-water_edge is pale already, and data-unreached halves it again. Right (Z-01): water without the oval, and a shore as strong as on 86/10 and 86/11, without data-unreached. The same goes for the shore of the pond in the north-east, water.pond-north-east-shore.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "86/10",
+   "role": "decorator",
+   "cell": "H-9/c1",
+   "box": [
+    1008,
+    1104,
+    1083,
+    1131
+   ],
+   "ids": [
+    "drop-ledge-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The red arrow is smaller than on 86/11 and 86/12",
+   "text": "The arrow has 65 % of its size, while those on 86/11 and 86/12 are whole. L-06 allows the small one only where the head is wider than the way. The way here is over 30 px wide and the whole head about 21, and 86/11 has whole arrows in ways as narrow. Right (Z-01): the whole rm-one-way, 112 by 40, at the same spot on the edge.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "86/1",
+  "86/2",
+  "86/3",
+  "86/4",
+  "86/5",
+  "86/6",
+  "86/7",
+  "86/8",
+  "86/9",
+  "86/10",
+  "86/11",
+  "86/12",
+  "86/13",
+  "86/14",
+  "86/15",
+  "86/16",
+  "86/17",
+  "86/18"
+ ]
+}
