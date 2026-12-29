@@ -60,6 +60,36 @@
     "J-9": "unchanged; the dead end east is closed as in the data"
    },
    "summary": "The footbridges now run from the ledge to the wall and read as bridges. The ways, walls, pools and passages match the data and the game map, and every part can be reached. Only a blemish for compose is left, the blunt ends of two short ledges."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:22Z",
+   "reviewed": {
+    "decor.svg": "cc4359ef45e5296f92a1b522666e59ff6069d8b3",
+    "drawing.svg": "643292509324592622354a00c51600817aef7538",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a430174d90467a1d65c23cf4dd8f58cbc59ba244"
+   },
+   "coverage": {
+    "F-6": "the way to map 66/6 has dashed sides now, is open and fades out",
+    "G-6": "floor-2 and floor-11 have the two faint lines of the gully and read as bridges; ledge-1 still ends blunt",
+    "F-7": "only the hand-drawn sway of the walls differs; dead end and side tunnel match the data",
+    "G-7": "floor-9, floor-10, floor-27 and floor-28 have their two faint lines; the tunnel is open",
+    "H-6": "floor-3 to floor-6 each have two faint lines from ledge to wall; the ramp is clear",
+    "H-7": "floor-7, 8, 17, 18, 19, 20 and 26 each have their two faint lines; the tunnel is open",
+    "F-8": "the way to map 66/4 has dashed sides now, is open and fades out",
+    "G-8": "floor-22 and floor-29 have their two faint lines; the ramp at (926, 1002) is clear",
+    "I-7": "floor-12 and floor-21 have their two faint lines; both ramps of the east pool are clear",
+    "H-8": "floor-23, floor-24 and floor-25 have their two faint lines; the two gullies without a bridge are as before",
+    "I-8": "floor-13 to floor-16 have their two faint lines; the tunnel south is open",
+    "I-9": "only the hand-drawn sway of the walls differs; every joint of the ring is open",
+    "J-9": "dead end east, closed as in the data",
+    "H-9": "tunnel bend matches the data and the game map",
+    "H-10": "the way to map 66/2 has dashed sides now, is open and fades out",
+    "I-10": "junction and south tunnel are open; ledge-2 still ends blunt"
+   },
+   "summary": "The footbridges show the gully that runs on under them, and the ways past the three passages have dashed sides. The ways, walls, pools and passages match the data and the game map, and every part can be reached. Only a blemish for compose is left, the blunt ends of two short ledges."
   }
  ],
  "findings": [
@@ -199,6 +229,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged: ledge-1 and ledge-2 narrow only over the last few px and still end blunt. It is for compose, a blemish only."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: ledge-1 and ledge-2 still end blunt instead of in a point. It is for compose, a blemish only."
     }
    ]
   },
@@ -283,6 +320,13 @@
       "wall-55",
       "wall-56"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "I looked at all 28 bridges: each has two short faint lines from the ledge to the wall, on the bridge and not past the walls, and reads as a bridge over the gully."
     }
    ],
    "role": "cartographer",
@@ -327,7 +371,7 @@
    "category": "missing",
    "title": "The gully under the small wooden bridges is not shown",
    "text": "floor-2 to floor-29 are the short wooden bridges at the corners of the pools, light patches without anything under them. On 66/4, 66/7 and 66/9 the gully's two sides run on under each as two short faint lines, which make it read as a bridge. Add those lines on walls-hidden; the height map shows the gully beside each bridge, e.g. at (944, 725) (F-07, Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -357,6 +401,13 @@
       "floor-31",
       "floor-32"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The ways to 66/2, 66/4 and 66/6 have dashed sides that fade out, and their mouths are open."
     }
    ],
    "role": "cartographer",
@@ -376,7 +427,7 @@
    "category": "design",
    "title": "The ways past the passages have solid sides, other maps have them dashed",
    "text": "Solid here: all three ways out, to 66/2, 66/4 and 66/6. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" on these floors.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

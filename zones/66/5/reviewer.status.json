@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -108,7 +108,30 @@
    "at": "2026-12-28",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "cc4359ef45e5296f92a1b522666e59ff6069d8b3",
+      "drawing.svg": "643292509324592622354a00c51600817aef7538",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "a430174d90467a1d65c23cf4dd8f58cbc59ba244"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "G-6/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two short ledges end blunt instead of in a point"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -123,7 +146,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+      "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+      "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+     },
+     "cartographer": {
+      "edges.geojson": "5197dd2494ff48b1c0a6588734323f5f8cf76883",
+      "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+      "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+      "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75",
+      "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+     },
+     "decorator": {
+      "drawing.svg": "643292509324592622354a00c51600817aef7538",
+      "edges.geojson": "5197dd2494ff48b1c0a6588734323f5f8cf76883",
+      "features.geojson": "e3d2df20c7323b5745adc524a31d2bfc8d443285",
+      "frame.json": "6a2e9cdecb0659a7490c1bac277f31b5c1a7a27e",
+      "trim.json": "ff7e61e7fbaa64ab0d17b4f3ed517b6de08f1f75",
+      "walkable.geojson": "2bdfe01eef22b9f20e635e994c701ff8431c6c69"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -151,6 +202,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-28",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
