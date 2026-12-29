@@ -92,6 +92,17 @@ class Touched(Repository):
         # a third map that nobody has drawn yet gets no ticket of it
         self.assertEqual(self.maps({z: zone_doc(900, (0, {}), (1, {}), (2, {}), name='Third')}), {'900/0': [z], '900/1': [z]})
 
+    def test_a_new_number_counts_for_its_title_and_for_the_exits_that_show_it(self):
+        z, x = 'zones/900/zone.json', 'zones/901/exits.generated.json'
+        exits = lambda *to: json.dumps({'exits': [{'map': 0, 'x': i, 'y': 0, 'ref': f'z{i}->900/a{i}', 'to': {'zone': 900, 'map': m}}
+                                                  for i, m in enumerate(to)]})
+        self.assertEqual(self.maps({z: zone_doc(900, (0, {'visual_id': 1}), (1, {'visual_id': 2}))}), {})     # as Remapster's was
+        self.assertEqual(self.maps({x: exits(0, 0)}), {})                                                     # both to one map
+        self.assertEqual(self.maps({x: exits(0, 1)}), {'901/0': [x]})
+        self.assertEqual(self.maps({z: zone_doc(900, (0, {'visual_id': 1}), (1, {'visual_id': 3}))}), {'900/1': [z], '901/0': [z]})
+        self.assertEqual(self.maps({z: zone_doc(900, (0, {'visual_id': 1}), (1, {'visual_id': 3, 'visual_id_uncertain': True}))}), {})
+        self.assertTrue(RD.is_input(x))
+
     def test_world_json_counts_for_the_zones_whose_theme_changed(self):
         world = {'regions': [{'name': 'Region', 'children': [{'zone': 900, 'name': 'Renamed'}, {'zone': 901, 'name': 'Zone 901', 'theme': 'past'},
                                                              {'zone': 902, 'name': 'Zone 902'}]}], 'other': []}

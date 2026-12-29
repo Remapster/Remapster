@@ -15,11 +15,13 @@ zones/<zone>/<id>/title.json, in px of the 2048 px map:
 - `size`: 1, or where nothing is free for that, 0.8 or 0.7: the whole title at that share of its size (SIZES).
 - `by_hand` is the editors': any of HAND. It goes first, here and in compose, and the step never changes it. A `place` or an `at`
   by hand is taken as it is, also over something; the step says so.
+- `line` is what the place was found for. compose takes the line from zone.json again, unless one is there by hand.
 - The levels are not in here. They are in zone.json (levels.py), and the step and compose read them there. The step works them
   out first, for the whole zone, and says which other finished maps need a new title for it.
 - With no title `generated` has a `why`: the zone has no name, nothing is free, or the name is too long for the map.
 
-The texts: the name from zone.json; the line "Map #1" in a zone with more maps than one, by Remapster's number, with " - " and
+The texts: the name from zone.json; the line "Map #1" in a zone with more maps than one, by the number players see
+(mapnumbers.py), with " - " and
 the map's own name where an editor gave it one there; no number, no line.
 The shape is assets/ornaments/title.svg, which says itself how it is used (docs/ornaments/format.md).
 """
@@ -38,6 +40,7 @@ from shapely.geometry import box
 
 from . import alternate
 from . import levels as LV
+from . import mapnumbers as MN
 from . import svgread as SR
 from . import zonefile
 from .bundle import Bundle
@@ -425,6 +428,12 @@ def read(bundle):
     return doc
 
 
+def map_line(doc, own):
+    """'Map #1', 'Map #1 - First Floor': the line of a map of a zone with several, by its entry in zone.json; None without a number."""
+    n = own.get(MN.FIELD)
+    return None if n is None else MN.text(n) + (f' - {own["name"]}' if own.get('name') not in (None, doc.get('name')) else '')
+
+
 def texts(key, repo='.', doc=None):
     """({title, line} of a map, (its level, how many the zone has), [what is missing]) by zone.json, or by `doc` in its place;
     NoTitle without a name."""
@@ -435,10 +444,9 @@ def texts(key, repo='.', doc=None):
         raise NoTitle(f'zone {zone} has no name in zone.json')
     out, floor, missing = {'title': doc['name']}, LV.of(doc, mid), []
     if zonefile.several(zone, repo):
-        if own.get('remapster'):
-            out['line'] = f'Map #{own["remapster"]}' + (f' - {own["name"]}' if own.get('name') not in (None, doc['name']) else '')
-        else:
-            missing.append('no map line, it has no Remapster number')
+        out |= {'line': line} if (line := map_line(doc, own)) else {}
+        if not line:
+            missing.append(f'no map line, it has no {MN.FIELD} in zone.json')
         if floor[1] is None:
             none = [f'{zone}/{m["id"]}' for m in zonefile.to_draw(doc) if LV.LEVEL not in m]
             missing.append(f'no floor indicator until every map of the zone has a level: {", ".join(none)}')
@@ -495,8 +503,16 @@ def step(bundle, repo='.'):
     return [s for s in (build(bundle, repo), *more) if s]
 
 
+def _line_now(key, repo):
+    """The map line by zone.json as it is now, so that a new number needs compose alone."""
+    try:
+        return texts(key, repo)[0].get('line')
+    except NoTitle:                               # an editor's title in a zone without a name
+        return None
+
+
 def standing(bundle, repo='.'):
-    """(the title of a map, at, align) by title.json and the levels in zone.json; None for a map without one."""
+    """(the title of a map, at, align) by title.json, and by zone.json the map line and the levels; None for a map without one."""
     doc = read(bundle)
     if not doc:
         return None
@@ -504,6 +520,7 @@ def standing(bundle, repo='.'):
     if said.get('hidden') or not said.get('title'):
         return None
     zone, mid = zonefile.resolve(bundle.map, repo)
+    said['line'] = doc['by_hand'].get('line') or _line_now(bundle.map, repo)
     title = Title(said, Shape(repo), said.get('size') or 1, LV.of(zonefile.load(zone, repo) or {'maps': []}, mid))
     at, align = by_hand_at(title, doc['by_hand']) or (said.get('at'), said.get('align') or 'center')
     return (title, at, align) if at else None

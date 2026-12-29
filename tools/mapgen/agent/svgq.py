@@ -161,7 +161,7 @@ DECOR_DROPPED = ('doors',)                        # older decor files: the map d
 AREA_LAYERS = ('interiors', 'context', 'water')   # closed shapes there are areas, whatever their class
 # The labels as compose draws them (tools/mapgen/draw.py and assets/style/tokens.json, which the tests compare with):
 # the class of each type or style, its font size and sub-line size in px, and the average glyph width in font sizes.
-LABEL_SIZE = {'zone_title': (38, None), 'nation': (52, None), 'exit': (42, 28), 'exit_city': (48, None),
+LABEL_SIZE = {'zone_title': (38, None), 'nation': (52, None), 'exit': (42, 32), 'exit_city': (48, 32),
               'area': (36, None), 'building': (34, None), 'region': (32, None), 'door': (26, None),
               'water': (28, None), 'sea': (36, None), 'grid': (42, None)}
 STYLE_CLASS = {'label.exit': 'exit', 'label.exit.city': 'exit_city', 'label.exit.field': 'exit',
@@ -1319,7 +1319,9 @@ def read_labels(path):
                 for key in keys:
                     if isinstance(lab.get(part), dict) and lab[part].get(key) is not None:
                         lab[part][key] = times(lab[part][key])
-    return labels
+    lines = {e['id']: e['label']['sub'] for e in exit_labels(path) if e['label'].get('sub')}
+    return [{**lab, 'label': {**lab['label'], 'sub': lines[lab['id']]}}          # compose writes it under the name (E-04)
+            if lab.get('id') in lines and (lab.get('label') or {}).get('text') else lab for lab in labels]
 
 
 ZONES = 'addons/remapster/metadata/zones'

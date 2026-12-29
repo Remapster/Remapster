@@ -415,6 +415,17 @@ def letters(text, space):
     return escape(parts[0]) + ''.join(f'<tspan dx="{space:g}">{escape(c)}</tspan>' for c in parts[1:]) if parts else ''
 
 
+def sub_style(lay, tokens):
+    """How the second line of a label is written, by the `sub_*` of its class in the tokens: the one place for its look."""
+    look, out = lay['look'], [f'font-size:{lay["sub_size"]:.2f}px']
+    if 'sub_font' in look:
+        font = tokens['fonts'][look['sub_font']]
+        out += [f'font-style:{font.get("style", "normal")}', f'font-weight:{font["weight"]}']
+    if 'sub_opacity' in look:
+        out.append(f'fill-opacity:{look["sub_opacity"] * lay["own"].get("opacity", 1):g}')
+    return ';'.join(out)
+
+
 def label_svg(o, frame, tokens, zone_name):
     """One text ornament (exit, place...) as SVG: its lines at anchor + offset, its leader and its arrow."""
     lay = label_layout(o, frame, tokens, zone_name)
@@ -439,7 +450,7 @@ def label_svg(o, frame, tokens, zone_name):
                     for i, t in enumerate(lay['lines']))
     if lay['sub']:
         spans += (f'<tspan x="{cx:.2f}" y="{top + len(lay["lines"]) * lay["line"]:.2f}" '
-                  f'style="font-size:{lay["sub_size"]:.2f}px">{escape(lay["sub"])}</tspan>')
+                  f'style="{sub_style(lay, tokens)}">{escape(lay["sub"])}</tspan>')
     out = [leader_svg(o, lay),
            f'<text id={quoteattr(o["id"])} class="{cls}" text-anchor="{lay["anchor"]}"{style}{rot}>{spans}</text>']
     arrow = o.get('arrow')

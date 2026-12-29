@@ -80,6 +80,7 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 |---|---|---|
 | **zone** | an area of the game, by the game's number: 151 | area |
 | **map** | one map of a zone, by the game's number: 151/1. Also its finished drawing | bundle, floor |
+| **map number** | the number players see on a map's title and at exits: `visual_id` in `zone.json`, bg-wiki's where it has one. Not the game's number, which names files and commands | visual number |
 | **Remapster number** | the number the addon uses for a map: `151_2` | - |
 | **game map** | the map the game itself shows | original, client map |
 | **alternate** | a map that shows the place of another map in another time or state, nearly the same: 82/0 of 104/0. Stored as its differences from that one, in `alternate.patch` | variant, copy |

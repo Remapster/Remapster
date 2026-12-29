@@ -300,8 +300,9 @@ def exits_doc(bundle, repo='.'):
     else:
         doc = {'generated': []}
     keep = [o for o in doc.get('generated', []) if str(o.get('source', {}).get('rule', '')).startswith('exit.')]
-    return {'about': 'the exit labels compose draws on this map: the anchor, the text and the arrow',
-            'zone': doc.get('zone'), 'map': doc.get('map'), 'exits': keep}
+    from .mapnumbers import with_lines
+    return {'about': 'the exit labels compose draws on this map: the anchor, the text, its second line and the arrow',
+            'zone': doc.get('zone'), 'map': doc.get('map'), 'exits': with_lines(bundle.map, keep, repo)}
 
 
 def _px_frame(frame):

@@ -1342,6 +1342,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 | `maps[].id` | the game's number | the client's map records |
 | `maps[].name` | the map's name, or null | the zone's when it has one map, else people |
 | `maps[].remapster`, `image` | its place, from 1, in `maps` of `addons/remapster/metadata/zones/<zone>.json`, and its picture in `addons/remapster/img/maps`; null without one | `addons/remapster/metadata/zones` |
+| `maps[].visual_id`, `visual_id_uncertain` | the number players see (section 51); `true` where nobody has made sure of it | people |
 | `maps[].linked_by` | what ties the two: the `id` there, its picture's DAT, or both having one map | computed |
 | `maps[].level` | the storey of the zone the map lies on, 0 the lowest (section 43) | computed from the height maps by `mg levels` and a title's step; an editor's where `"level_by_hand": true` stands beside it |
 | `maps[].same_as`, `part_of`, `empty` | drawn once, as that map; drawn as part of that map; no geometry of its own | people |
@@ -1562,7 +1563,7 @@ Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on
 **The sandboxes.** Each role gets only the pages it works by (`zonefile.ROLE_PAGES`; the reviewers get all) and the page of the map's type, for a battlefield also that of its look, each with its picture sheet in `style-guide/sheets/`. The zone reviewer gets the page of each type among its maps. They are pinned like the role guide, and run.json notes when the guide changed during a run. `style/style-sheet.md` is no longer placed. The reviewers judge by the guide, and raise nothing it leaves open or lists as not built.
 
 **What else follows from the guide:**
-- An exit's label has no second line. The text `map.link.sub` stays known to `draw.py` and `svgq.py`, for the maps drawn before.
+- ~~An exit's label has no second line.~~ It has one where exits lead to several maps of a zone (section 51). The text `map.link.sub` stays known to `draw.py` and `svgq.py`, for the maps drawn before.
 - A covered way (`rm-f-paper` on a floor layer) is floor to every tool, but compose puts no height tone, edge or shadow on it.
 - Its sides are dashed, `rm-s-trail` on `walls` (Akaden, 2026-12-23; thin solid lines before). They bound water there like any wall. In the decor `rm-s-trail` bounds nothing, as before.
 - What compose draws of it by itself, the ground's darker edge, the shadow at drops and the tapered line ends: section 39.
@@ -1760,7 +1761,7 @@ Then there is no title, and `title.json` says why. Of the 80 maps finished on 20
 
 **The scroll** is `assets/ornaments/title.svg`, in px of the 2048 px map, for Inkscape. Its ids are what compose goes by, and the file says what each is for. The left end is drawn as it is and mirrored for the right one. Only the middle is stretched, and it holds nothing but level lines, so every line keeps its width. The name is in Crimson Pro 400, thinner than the labels: of the weights 600, 500, 450 and 400 it comes nearest to the hand-drawn scrolls (Akaden, 2026-12-24). Its width is the sum of the font's own letter widths and the letter spacing. The middle is at least 180 px, so that "Norg" has a scroll too, and a name too long for the map gets none.
 
-**The map line** is there in zones with several maps to draw: "Map #1", by Remapster's number, and "Map #1 - First Floor" where the map has a name of its own in `zone.json`. A map without a number has no line.
+**The map line** is there in zones with several maps to draw: "Map #1", by the number players see (section 51; Remapster's until 2026-12-28), and "Map #1 - First Floor" where the map has a name of its own in `zone.json`. A map without a number has no line. compose takes the line from `zone.json` again, unless one is in `by_hand`, so a new number needs compose alone; where a map gets its first line, let the title's step look for a place too.
 
 **The levels.** A level is a storey, not a map, and 0 is the lowest. Each map has its `level` on its line in `zones/<zone>/zone.json`, so a person sees all maps of a zone side by side. That is the only place: `title.json` has no copy, and the step and compose read `zone.json`.
 
@@ -1937,7 +1938,8 @@ Added 2026-12-24. When something that a finished map is composed from changes on
 
 | file | who gets a ticket |
 |---|---|
-| `zones/<zone>/zone.json` | the finished maps of the zone whose title or floor indicator it changes: the zone's name, a map's name, Remapster number or level. Types, marks and pictures change no finished map |
+| `zones/<zone>/zone.json` | the finished maps of the zone whose title or floor indicator it changes: the zone's name, a map's name, its `visual_id` or level. Also the finished maps of other zones with an exit that shows a number it changes (section 51). Types, marks and pictures change no finished map |
+| `zones/<zone>/exits.generated.json` | the finished maps of the zone with another number at an exit |
 | `zones/world.json` | the finished maps of the zones whose `theme` changed |
 | an original's `drawing.svg`, `decor.svg`, `labels.json`, feedback | also its finished alternates (section 46) |
 | `assets/`, the code | nobody. Whoever changes them opens the tickets by hand (`mg q regen`, below) |
@@ -2040,6 +2042,21 @@ Added 2026-12-27, for the map editor (`mg edit`, `docs/mapgen/EDITOR.md`), in wh
 - An exit whose label was removed is not seeded into the decorator's `labels.json`. `svgq label` changes no label by hand, and `gone.md` does not list a removed name as lost.
 - `mg fresh` leaves `labels.json` with the entries by hand and `removed`, and `decor.svg` with the marked shapes. The next decorator starts from them. `labels.before.json` has no removed name. An alternate's `decor.svg` goes, as it is built from the patch; `title.json` and `compass.json` stay as before.
 - An alternate starts with its original's names. One that is by hand there is an ordinary one here, with its look but without the mark, and one that was removed there is not here, nor is the list: nobody has worked on this map yet. `mg patch --update` compares the original's names without their marks and keeps what is by hand or removed on the alternate itself. The shapes come with the original's file, so their marks hold on the alternate too.
+
+## 51. The number of a map: `mapnumbers.py`
+
+Added 2026-12-28. Akaden: players see bg-wiki's number of a map, or the number on our list where bg-wiki has none. The tools keep the game's number, `id`, for files, folders and commands. Remapster's number (`remapster`) only leads to the old addon's data and is shown nowhere on a map.
+
+**`visual_id`** stands on each map's line in `zones/<zone>/zone.json`. An editor sets it, for each map by itself: no code works one out, and a map without it shows no number. The first numbers came from Akaden's list of 519 maps; 84 differ from the game's. Basements count on: 2, 3. `"visual_id_uncertain": true` marks the 21 that could not be proved: `grep visual_id_uncertain zones/*/zone.json` lists them. Whoever proves one takes the mark away. `mg zones` keeps both fields. Not on the list were the ships and airships: their main deck keeps the 1 it had, their lower deck has none.
+
+**At exits** (style guide E-04) a second line, "Map #2", stands under the name of an exit where exits of that map lead to different maps of the same zone, and nowhere else. The map behind an exit is `to.map` in `exits.generated.json`, which the gatherers take from the game's zone lines. An exit placed by hand alone, as the one-way ones in Adoulin, has no label and does not count.
+
+- compose works the line out each time, from today's files. No `labels.json` keeps it, and `sub` on an exit there is not drawn. The sandboxes get it in `exits.json`, so `svgq.py` measures the label with it, and the map editor draws it.
+- Exits close together share one name. It then has the numbers of all of them, "Map #1, #2" (`second_lines`). An exit without a label counts for the nearest label, and a label without a text, an arrow alone, for the nearest name.
+- Its look is in one place, `labels.exit` and `labels.exit_city` of the tokens: `sub_size_px`, `sub_font`, `sub_opacity` (`draw.sub_style`). `text` in `mapnumbers.py` has the wording, for the title too.
+- Passages between maps of one zone get no number.
+
+**The wrong towers.** Until 2026-12-26 `tools/gatherers/bounds.json` had the maps of ten zones, Pso'Xja's among them, under each other's numbers, so the exits of Beaucedine Glacier led to the wrong ones. The boxes were set right by the map id in the game's collision; `test_mapnumbers.py` holds the six towers.
 
 ## Review responses
 
