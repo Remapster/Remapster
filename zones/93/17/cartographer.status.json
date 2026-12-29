@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0786c5f514db6be9a9f6fbc096c97657f24e2861",
+    "features.geojson": "b6e6761f57386e434b8ad475029388f842223879",
+    "frame.json": "b147fc9ffbd5014acf601f6e23f76c085b470a89",
+    "trim.json": "9aa26976da2d235c08e6725264dd4fa91f9f3316",
+    "walkable.geojson": "32a60102a92e2aa0cf471c65b830f30061f7e9e8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-falls-open",
+   "text": "Rock falls lie across the ways at the doors _klp (992, 960) and _klq (1120, 960). Both are doors, so the way is drawn open and nothing marks the rocks; the game map draws none either.",
+   "applies_to": {
+    "box": [
+     980,
+     950,
+     1132,
+     970
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "klp-way-solid",
+   "text": "The way past the passage to 93/16 at (992, 960) has data-covered=no. compose dashed it because of the rock fall, which is the door itself; behind it the tunnel goes on as at the passage at (864, 960), so both look the same.",
+   "applies_to": {
+    "box": [
+     980,
+     924,
+     1004,
+     962
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-run-on",
+   "text": "The game map closes the tunnel ends with a round line. They are passages to 93/16, 93/18, 93/5 and 93/7, so they are open here and run on about 34 px. The wooden gates at the ends to 93/5 and 93/7 belong to those maps and are not drawn.",
+   "applies_to": {
+    "box": [
+     784,
+     890,
+     1292,
+     1228
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "walls-on-floor-edge",
+   "text": "The walls follow the edge of the walkable floor, not the traced lines: those cut the inner corners of the bends by up to about 3 px and run across the ends at 93/5 and 93/7.",
+   "applies_to": {
+    "box": [
+     784,
+     890,
+     1264,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-patches",
+   "text": "Dark patches with a sharp edge lie on the floor where the tunnels meet, near (806, 1058), (928, 1045), (992, 980), (1056, 1003) and (1184, 938). In 3D they look like shallow puddles. The brief lists no water and the game map draws none, so they are plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     784,
+     890,
+     1264,
+     1200
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0786c5f514db6be9a9f6fbc096c97657f24e2861",
+    "features.geojson": "b6e6761f57386e434b8ad475029388f842223879",
+    "frame.json": "b147fc9ffbd5014acf601f6e23f76c085b470a89",
+    "trim.json": "9aa26976da2d235c08e6725264dd4fa91f9f3316",
+    "walkable.geojson": "32a60102a92e2aa0cf471c65b830f30061f7e9e8"
+   },
+   "outputs": {
+    "drawing.svg": "5d33950fb566ec4cc876fae0962026ba74d19f5e"
+   }
+  }
+ ]
+}
