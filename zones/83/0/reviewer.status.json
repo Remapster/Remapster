@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "ea7d0b62b7943e2bc87cfe784bf79b407a3c90c6",
+      "drawing.svg": "3d5715b06c86a9d842024d8b6aa6e499a2f73d0f",
+      "labels.json": "23873626a202d5beab10b6ff26e9eaa4d4f02e23",
+      "map.svg": "b66771dd968af40698ed37f5e36ff0df4e935da5"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "H-5/b3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "tree-7, tree-13 and tree-21 stand in the only ramp through their ledges"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "G-5/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "tower-ludiwa cuts through the wall behind it"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "K-5/a3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "wall-74 closes the mouth of the tunnel behind the palisade"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-8/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "Trees lie over walls, ledges and a shore"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "G-10/a2",
+       "severity": "low",
+       "category": "missing",
+       "title": "Some tree marks of the game map have no tree"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, 4 low, sent back from the cartographer"
+  }
+ ]
+}
