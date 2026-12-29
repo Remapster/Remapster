@@ -1,6 +1,11 @@
-# Abyssea - Attohwa, map 215/0, decorator, round r0
+# Abyssea - Attohwa, map 215/0, decorator, round r1
 
-This map is an alternate of 7/0. No open findings. The work of this round: the shapes in `decor.svg` that were cut from the floor of 7/0. `labels.json` is unchanged.
+This map is an alternate of 7/0. The work of r0: the shapes in `decor.svg` that were cut from the floor of 7/0. `labels.json` is unchanged.
+
+## Round r1
+
+- **F001**: fixed. The red arrow at ledge-4 has the size it has on the original, with floor free on both sides.
+- **New floorplan near (1436, 1223)**: `ways-east` was cut again. The darker ground now runs through the gap between the hill and the free-standing rock, and round the rock. The edges along the rest of that hill's wall were fitted too. Nothing else changed.
 
 ## The remarks
 
@@ -20,5 +25,5 @@ This map is an alternate of 7/0. No open findings. The work of this round: the s
 - The lowest ledge in the bay, near (1352, 1136): other ledges lie over it in the height map. The clear strip there was set by hand from the cartographer's handoff and the few heights that show. Nobody has walked it in this zone.
 - Short gaps in the heights on the flat top, with a rise of about 1.3 to 2.3 yalm across: read as slopes people walk over, so no line. That was not tested.
 - The boulders at the Tor's south-east corner, near (1372, 1165), show as small ledges with cliff lines. Whether people can stand on them is not known.
-- The way at (1420, 1196) is very narrow between its two walls; handed to the cartographer.
+- The way at (1420, 1195) is very narrow between its two walls; handed to the cartographer in r0 and still so.
 - As before: whether people reach the tunnel north of ledge-4 by warp. Its one-way arrow stays.
