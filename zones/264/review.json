@@ -28,6 +28,26 @@
     "264/8": 2,
     "264/11": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T06:05Z",
+   "reviewed": {
+    "264/1": "ababa849190a449ab3a817c3c58503b422eb4029",
+    "264/10": "db8b5c178c96d51a94eb2bfaeab5784bb6af2fb6",
+    "264/11": "0534b5962fd8a0c85d4bba436900eb08925792b6",
+    "264/2": "5de610baeb98dbf3bdc38544f9e8a7be45e8d959",
+    "264/3": "52a37c0cec917e856dd7d6ed58fae74e943723b2",
+    "264/4": "bdf07ee5b4bc7ec9f6021777eeb21f04f1d1d455",
+    "264/5": "dde927277649c944506987f7d2c6cee23a76682a",
+    "264/6": "c2e6a609cec00247aff713083d90301b027b0356",
+    "264/7": "2040f46e3d6ab39a46bde80d7c8e27bfd145dd40",
+    "264/8": "1e35211be4ef5468ea62231c1ae22134eba3f9bf",
+    "264/9": "eff5ad2b7140096aee7e4aeb886d9bf0eb097017"
+   },
+   "summary": "The maps of the zone now fit together. 264/3 has the same kind of floor and walls as the others, the door of roots is open on every map, and the big trees and the hollow tree are drawn in one way. All 15 passages still line up. Only the line \"Map #1\" on 264/1 is left, for the editors.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -53,7 +73,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The floor is a block of terrain squares, and the walls round it have gaps",
@@ -65,6 +85,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The floor now ends at the walls, the island is cut out and the banks are paper, as on the ten other maps. Both gaps are closed, and the four passages to 264/2, 264/4 and 264/5 still line up and are open."
     }
    ]
   },
@@ -98,7 +125,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Second wall lines beside the first ones, and loose ends",
@@ -110,6 +137,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Each bank has one line, joined from corner to corner, as on 264/2 and 264/11. No second line and no loose end is left."
     }
    ]
   },
@@ -133,7 +167,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A door of roots is drawn across the way here, and on no other map",
@@ -145,6 +179,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The roots are gone and the way at (1120, 1344) is open, like those at the same doors on 264/3 and 264/9."
     }
    ]
   },
@@ -167,7 +208,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The big tree at the bend is drawn in another way than on 264/8",
@@ -179,6 +220,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Seen beside 264/8, both trees now have the same brown, rounded outline with a dot. They are a little rounder than there, which is fine for one kind of tree."
     }
    ]
   },
@@ -198,7 +246,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hollow tree at the dead end has grain lines only here",
@@ -210,6 +258,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The three brown lines are gone; the hollow tree is a plain outline as on 264/2 and 264/6."
     }
    ]
   },
@@ -238,6 +293,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Still so: 264/1 has \"Map #1\" under its title and the ten others have nothing. It is for the editors, as no role draws the title."
     }
    ]
   }
