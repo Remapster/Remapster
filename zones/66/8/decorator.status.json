@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "014f06aaa72674d81f90022ac5657bc60228c216",
+    "edges.geojson": "abf298fe21c2522645926f0770a04a4f3b6aa1b6",
+    "features.geojson": "4b8bf69390d691cb64d5931de9831c7b1664112f",
+    "frame.json": "58aaa2c87002bd157a7e74862bc1c8a057e21ef9",
+    "trim.json": "b071214d8b1f2f03e0dabab8cf84042b7b771b87",
+    "walkable.geojson": "127091d04dd2a27cabf5836613b6295beff8f740"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -32,24 +50,6 @@
      700,
      1320,
      1304
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "one-way-crossings",
-   "text": "The two red arrows mark the banks of about 3.6 yalm that run right across the way (ledge-30, ledge-31). They stand 8 to 10 px south of the usual spot on the edge, so that the head lies in the wider part of the low chamber and not in the narrow tunnel north of it. The arrow still crosses the edge.",
-   "applies_to": {
-    "box": [
-     860,
-     860,
-     1190,
-     935
     ]
    },
    "for": [
@@ -78,14 +78,14 @@
    "at": "2026-12-28"
   },
   {
-   "id": "trees-left-out",
-   "text": "Seven giant trees and some small ones stand in the four halls. The game map shows none. Conifer stencils were tried at the seven trunks: five of them lay over ledges, the mound or a tunnel mouth, so none are drawn. The west and east hall have room for one each if the editors want trees.",
+   "id": "one-way-crossings",
+   "text": "The two red arrows mark the banks of about 3.6 yalm that run right across the way (ledge-30, ledge-31). They stand about 10 to 13 px south of the usual spot on the edge, so that the head lies in the wider part of the low chamber. Each still crosses its edge.",
    "applies_to": {
     "box": [
-     804,
-     940,
-     1244,
-     1244
+     860,
+     860,
+     1190,
+     935
     ]
    },
    "for": [
@@ -96,14 +96,32 @@
    "at": "2026-12-28"
   },
   {
-   "id": "jars-drawn",
-   "text": "The game map shows neither jar. The jar-shaped cell with the door _jup is a small landmark, as people can find it by its door; the clay jar in the south-east chamber is a small decoration. The log bridges are left out: at 3 by 8 px they would not be readable.",
+   "id": "trees-of-the-middle-hall",
+   "text": "Three conifers are drawn, at the trunks in the west, east and south halls. Four more trunks, at (977, 996), (1057, 990), (1016, 1064) and (1166, 996), have no stencil: it would lie over walls, corner steps or the mound, and the nearest clear spots are 17 to 26 px away.",
    "applies_to": {
     "box": [
-     1136,
-     808,
-     1304,
-     1168
+     950,
+     940,
+     1180,
+     1070
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "barred-jar",
+   "text": "The game map does not show the barred jar with the door _jup. It is drawn as a small landmark, as on 66/2 and 66/7.",
+   "applies_to": {
+    "box": [
+     1150,
+     812,
+     1162,
+     824
     ]
    },
    "for": [
@@ -129,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "475d9728d9fe3b7c4a1e886661f7ada8de76e93f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "014f06aaa72674d81f90022ac5657bc60228c216",
+    "edges.geojson": "abf298fe21c2522645926f0770a04a4f3b6aa1b6",
+    "features.geojson": "4b8bf69390d691cb64d5931de9831c7b1664112f",
+    "frame.json": "58aaa2c87002bd157a7e74862bc1c8a057e21ef9",
+    "trim.json": "b071214d8b1f2f03e0dabab8cf84042b7b771b87",
+    "walkable.geojson": "127091d04dd2a27cabf5836613b6295beff8f740"
+   },
+   "outputs": {
+    "decor.svg": "a12cb0b6ca774e794bfd4e5a100ed73cc9bfc031",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

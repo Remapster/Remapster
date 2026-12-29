@@ -1,16 +1,13 @@
-# Decorator, map 66/8, round r0
+# Decorator, map 66/8, round r1
 
-There was no feedback and no finding.
+- **F001, fixed:** the west one-way arrow stands clear of the walls.
+- **F005, fixed:** the barred jar has the thinner line of the other maps.
+- **F006, fixed:** the clay oven is taken out.
+- **F007, partly:** three conifers are drawn, one each in the west, east and south halls. The one in the south hall stands 8 px south-east of its trunk, to keep the tunnel mouth open. Four other big trees are not drawn: the stencil would cover walls, steps or the mound, and the nearest clear spots are 11 to 16 yalm from the trunks.
 
-- **Water:** the brief and the pictures have none. None is drawn.
-- **One-way arrows:** two, at the crossings by (896, 896) and (1152, 896). People drop north there and cannot climb back.
-- **Landmark:** the jar-shaped cell with its door, at (1155, 818).
-- **Decoration:** the clay jar at (1289, 1154).
-- **Stairs:** none. The ramps in the halls are earth slopes.
-- **Labels:** none. The game map prints only the title, and there are no exits to other zones.
+As before: no water and no stairs, as the map has none, and no labels, as the game map prints only the title and there are no exits to other zones.
 
 ## Unsure
 
-- The game map shows neither jar. Each can go if the editors want only what it shows.
-- Giant trees stand in the halls. Stencils were tried and left out, as most hid ledges or the mound.
-- The arrows stand 8 to 10 px south of the usual spot, to keep their heads out of the narrow tunnels.
+- Whether the four other trees should be drawn away from their true places, to look more like 66/9. The spots are in the reply to F007.
+- The drawing now has log bridges and new ledges. Nothing of the decor touches them.
