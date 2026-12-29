@@ -52,6 +52,35 @@
     "I-8": "Corner hollow and passage to 66/4 unchanged and clean."
    },
    "summary": "The pool in the east cave is now a pond with a thin edge towards the floor and the cave wall behind it. Nothing else changed, and nothing is left open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:24Z",
+   "reviewed": {
+    "decor.svg": "4bacbf82193e4903899e05ee5cf83b02fa924536",
+    "drawing.svg": "ea3b83d2dff72dad8897283f7cefdabe361e22ae",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "904250936eea26fcc18c85e335fe0cf7f51a7750"
+   },
+   "coverage": {
+    "G-6": "Both corner bridges cross the gully at their measured places; the ledge and the way past them stay open.",
+    "H-6": "tree-4 stands clear of the ledge and the plank bridge; wall and dead-end tunnel as before.",
+    "I-6": "Two corner bridges added, and the way to 66/8 is dashed and fades out. Clean.",
+    "J-6": "The way to 66/6 is dashed and fades out. Clean.",
+    "F-7": "Two corner bridges at the west end, tree-1 clear of the hollow's ledges. Clean.",
+    "G-7": "The hut has its eight-sided deck and long six-sided top as in 3D, and wall-4 meets it on both sides; the ramp stays free.",
+    "H-7": "tree-2, tree-4 and tree-5 touch no bank and no bridge; the rest as before.",
+    "I-7": "Pond and cave as before, tree-5 on its true spot in the court. Clean.",
+    "G-8": "Two corner bridges added at the tunnel's corner; tunnel unchanged. Clean.",
+    "H-8": "Four corner bridges added; tree-3 stands between the two banks and touches neither.",
+    "I-8": "Two corner bridges added, and the way to 66/4 is dashed and fades out. Clean.",
+    "F-9": "South-west tunnel unchanged and clean.",
+    "G-9": "Four corner bridges added; tree-6 is clear of the hollows. The tip of tree-7 stands below the tunnel mouth, which still reads as open, and the ramp is free.",
+    "H-9": "Four corner bridges added; tunnel and south-east cave unchanged. Clean.",
+    "F-10": "The way to 66/1 is dashed and fades out. Clean."
+   },
+   "summary": "The corner bridges, the dashed ways past the passages, the eight-sided hut and seven conifers are drawn, and the ways stay clear. All four open findings are fixed as far as this map alone can show; their likeness to the other maps is for the zone review."
   }
  ],
  "findings": [
@@ -238,6 +267,13 @@
       "ledge-80",
       "ledge-81"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 22 bridges are there at the listed places, as light laid floor with the gully's two sides short and faint under them, and none closes the way."
     }
    ],
    "role": "cartographer",
@@ -252,7 +288,7 @@
    "category": "missing",
    "title": "The small wooden bridges at the corners of the halls are missing",
    "text": "From each raised corner of a hall a short wooden bridge, about 13 px long and 5 px wide, leads over a gully to the ledge along the wall. 66/4, 66/7 and 66/9 draw them; here the ledge runs on as plain ground, as if there were no gully. Seen in the texture map, 22 of them, at about (943, 793), (1104, 793), (923, 819), (1125, 819), (815, 857), (819, 933), (923, 973), (1127, 976), (943, 999), (1101, 997), (987, 1037), (1063, 1040), (1007, 1063), (1037, 1061), (883, 1115), (976, 1113), (857, 1136), (997, 1139), (859, 1165), (999, 1168), (880, 1191), (973, 1189). Draw each as on 66/4: a small rm-f-floor_built floor across the ledge, and the gully's two sides under it on walls-hidden, which compose makes short and faint (F-07, Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -283,6 +319,13 @@
       "floor-8",
       "floor-13"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-1, floor-7, floor-8 and floor-13 now have dashed sides that fade out."
     }
    ],
    "role": "cartographer",
@@ -303,7 +346,7 @@
    "category": "design",
    "title": "The ways past the passages have solid sides, other maps have them dashed",
    "text": "Solid here: all four ways out, to 66/1, 66/4, 66/6 and 66/8. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" in place of \"no\" on these floors.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -332,6 +375,13 @@
       "hut",
       "hut-roof"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "hut has eight sides and hut-roof is the long six-sided top; the 3D view from above shows both shapes so."
     }
    ],
    "role": "decorator",
@@ -350,7 +400,7 @@
    "category": "design",
    "title": "The hut is drawn in another way than the same hut on 66/7",
    "text": "hut and hut-roof are two circles, one inside the other. On 66/7 the same building, a hut on an eight-sided wooden deck, is hut-west, an outline with corners. In 3D from above the deck has eight sides, and nothing on it is round. Draw the deck with eight sides, as on 66/7, and leave out the small circle or make it the hut's own six-sided outline (Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -384,6 +434,13 @@
       "tree-6",
       "tree-7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seven conifers stand for the seven trunks; I saw three of the trunks in 3D, tree-1, tree-4 and tree-7. They are moved by up to 24 px to keep clear of the lines, and L-06 allows no smaller symbol, so that is right."
     }
    ],
    "role": "decorator",
@@ -398,7 +455,7 @@
    "category": "design",
    "title": "The big trees of the halls are drawn on 66/9 only",
    "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (881, 1156), (968, 959), (1029, 1016), (1040, 826), (1090, 956). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
