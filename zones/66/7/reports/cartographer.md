@@ -1,8 +1,12 @@
-# Mamool Ja Training Grounds, 66/7, round r1
+# Mamool Ja Training Grounds, 66/7, round r2
 
 There were no remarks.
 
 ## This round
+- F004: the dark shape in the south court is a pool, not a pit. Its wall line and pit mark are gone; the floor keeps a hole in its shape, and the decorator draws the water and its edge. Until then the hole shows as bare paper.
+- Nothing else changed.
+
+## Round r1
 - F001: the terrace east of ledge-49 has its ledge, also under the walkway. In r0 I had left it out after measuring at one spot where the step is low; that was wrong.
 - F002: ledge-68 goes on under the walkway and past it to the south.
 - F003: the four short steps have a short ledge each.
@@ -12,7 +16,7 @@ There were no remarks.
 - The outer wall, closed all round and open only at the two passages to 66/8 (doors _1un and _1uo).
 - The ledge round each court, with openings at its seven ramps, and the lower terraces in the corners of the north and southwest courts.
 - The mound with its rock block and lower terrace, the three wooden walkways and the 34 log footbridges.
-- The pit in the south court, marked as a pit.
+- The hole in the floor for the pool in the south court.
 
 All lines are redrawn by hand along the heights, so none keeps its traced id.
 

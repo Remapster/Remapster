@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4fd44e27b9ea2dcb28d79ae858d6a1b5ddc3c90b",
+    "features.geojson": "58f907b00cdf2ba95b5c01203a5e5db900b04680",
+    "frame.json": "81056885446e7c4b48992f86a6bf6e0aa36bc72f",
+    "trim.json": "39ab4b4b5c3f315a5dd455a8ad26e670d8a98020",
+    "walkable.geojson": "aae043657cb584b60dcf29cc9d5742bcab16ce35"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -135,8 +152,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "pit-not-water",
-   "text": "The dark shape in the south court is a pit with a dry bottom that nobody reaches. compose fills it; it needs no water.",
+   "id": "south-court-pool",
+   "text": "The dark shape in the south court is a pool: dark water with leaves on it, like the pools of 66/5 (F004). It is no pit, whatever the older notes in the brief say. The floor has a hole of exactly its shape and no wall line round it: the decorator draws the water and its edge as an inner pond, along that hole (the second inner ring of the path floor-1).",
    "applies_to": {
     "box": [
      996,
@@ -221,6 +238,21 @@
    },
    "outputs": {
     "drawing.svg": "89b1ac784bdf91176aaf8cc9d35279b5411fd0aa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4fd44e27b9ea2dcb28d79ae858d6a1b5ddc3c90b",
+    "features.geojson": "58f907b00cdf2ba95b5c01203a5e5db900b04680",
+    "frame.json": "81056885446e7c4b48992f86a6bf6e0aa36bc72f",
+    "trim.json": "39ab4b4b5c3f315a5dd455a8ad26e670d8a98020",
+    "walkable.geojson": "aae043657cb584b60dcf29cc9d5742bcab16ce35"
+   },
+   "outputs": {
+    "drawing.svg": "8f46cba44e31b24a203b1211eccda6ecbd2a995f"
    }
   }
  ]
