@@ -1,6 +1,9 @@
-# Bhaflau Remnants, map 75/3: cartographer, round r0
+# Bhaflau Remnants, map 75/3: cartographer, round r1
 
-There were no remarks and no findings.
+## This round
+
+- F001, fixed: the middle chamber now has its cross of walls, `wall-1` and `wall-2`. I had taken it for five columns with nothing between them. The game map does not draw it. In 3D I looked at five other chambers of the west half, and none has such a cross.
+- Nothing else in the drawing changed. There were no remarks.
 
 ## What I drew
 
@@ -20,7 +23,7 @@ Four halls, seventeen smaller chambers and the corridors between them, on one le
 
 ## Checks
 
-- `lint` finds nothing.
+- `lint` names four loose ends: the free ends of the cross in the middle chamber, meant so.
 - `reach` finds one island: the map has no exits, and all its floor hangs together.
 - `doors` reports "no line" at _23n, _23o, _23m and _23p. Their openings are drawn 3 px beside the door.
 - `drops` lists only the feet of columns along the walls, 1.6 yalms at most. None has a line.
