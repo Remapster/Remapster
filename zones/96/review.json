@@ -16,6 +16,17 @@
    "sent": {
     "96/1": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T01:39Z",
+   "reviewed": {
+    "96/1": "9335cb6ac274cf6b0756ae85acc78f5915efe131",
+    "96/2": "ec096545f00309c639f50c4c6b61d64d457b02a3"
+   },
+   "summary": "The two maps fit together. All seven tunnels between the canyons and the fort lie at the same place on both, are open and drawn alike, and the names agree. The western field on 96/1 now reads as land people can reach, as 96/2 shows it.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -36,7 +47,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The western field is drawn as unreachable, but the fort's tunnel leads into it",
@@ -48,6 +59,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-64 and wall-65 have full strength like the walls of the other canyons, and the field opens into the tunnel that 96/2 shows."
     }
    ]
   },
@@ -67,7 +85,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The western tunnel has other dashes than the six other tunnels to the fort",
@@ -79,6 +97,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The tunnel has the same thin dashes and paper floor as the six others, fades out past x = 736 like them, and its mouth on the field is open."
     }
    ]
   }
