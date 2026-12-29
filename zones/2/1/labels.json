@@ -63,8 +63,8 @@
     {
       "anchor": {
         "map": [
-          1350,
-          885
+          1358,
+          880
         ]
       },
       "id": "water.emfea-waterway",
@@ -73,59 +73,63 @@
         "text": "Emfea Waterway",
         "valign": "middle"
       },
-      "type": "water_name",
-      "note": "gamemap: printed at (1560, 865), with a leader to the river. Moved from the place in water-names.json to the paper beside the river, for F005 (N-08)"
+      "note": "gamemap: printed at (1560, 865), with a leader to the river. Stands on the paper beside the river instead of the place in water-names.json, for F005 (N-08); moved 8 px right and 5 px up to clear the new shore line (N-06)",
+      "type": "water_name"
     },
     {
       "anchor": {
         "map": [
-          1000,
-          1024
+          975,
+          1036
         ]
       },
       "id": "water.newtpool",
       "label": {
         "align": "center",
-        "text": "Newtpool",
-        "valign": "middle",
         "offset": [
-          -352,
-          -102
-        ]
+          -327,
+          -114
+        ],
+        "text": "Newtpool",
+        "valign": "middle"
       },
-      "type": "water_name",
-      "note": "gamemap: printed at (648, 930), with a leader into the pool. Position from water-names.json, moved 8 px up so that the leader passes clear above the knoll, for F006 (N-03, N-11)",
       "leader": {
+        "attach": "right",
         "points": [
           [
-            -114,
-            -102
+            -13,
+            -42
+          ],
+          [
+            -89,
+            -114
           ]
         ],
         "shape": "straight",
-        "attach": "right",
         "start": "dot"
-      }
+      },
+      "note": "gamemap: printed at (648, 930), with a leader into the pool. Position from water-names.json, 8 px up so that the leader passes above the knoll, for F006 (N-03). The dot moved into the middle of the open water, as the new shore of the big island runs past its old place (N-11)",
+      "type": "water_name"
     },
     {
-      "id": "place.central-landing",
-      "type": "place",
       "anchor": {
         "map": [
           942,
           846
         ]
       },
+      "id": "place.central-landing",
       "label": {
-        "text": "Central\nLanding",
+        "align": "center",
         "offset": [
           -232,
           -190
         ],
-        "align": "center",
+        "text": "Central\nLanding",
         "valign": "middle"
       },
       "leader": {
+        "attach": "right",
         "points": [
           [
             -142,
@@ -133,27 +137,26 @@
           ]
         ],
         "shape": "straight",
-        "attach": "right",
         "start": "dot"
       },
-      "note": "gamemap: printed at (710, 650)"
+      "note": "gamemap: printed at (710, 650)",
+      "type": "place"
     },
     {
-      "id": "place.south-landing",
-      "type": "place",
       "anchor": {
         "map": [
           1232,
           1306
         ]
       },
+      "id": "place.south-landing",
       "label": {
-        "text": "South\nLanding",
+        "align": "center",
         "offset": [
           24,
           209
         ],
-        "align": "center",
+        "text": "South\nLanding",
         "valign": "middle"
       },
       "leader": {
@@ -161,7 +164,8 @@
         "shape": "straight",
         "start": "dot"
       },
-      "note": "gamemap: printed at (1615, 1075). Moved to the south side: a leader from there crosses the east bank and the south island and runs along their lines (N-11)"
+      "note": "gamemap: printed at (1615, 1075). Moved to the south side: a leader from there crosses the east bank and the south island and runs along their lines (N-11)",
+      "type": "place"
     }
   ],
   "units": "px"

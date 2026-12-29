@@ -56,12 +56,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "16ceba2080671c5eb0d5d98effac4ca8d8d23fc4",
+    "drawing.svg": "75929a9373926aa3a2544d44db03674f5abb77da",
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-exit-name-twice",
-   "text": "The game map prints Jugner Forest once, with an arrow from each of the two exits. The drawn road ends lie about 285 px apart, more than the 160 px of E-05, so each exit has its own name here. The arrows start at the ends of the drawn roads.",
    "applies_to": {
     "box": [
      555,
@@ -70,6 +87,8 @@
      1535
     ]
    },
+   "id": "one-exit-name-twice",
+   "text": "The game map prints Jugner Forest once, with an arrow from each of the two exits. The drawn road ends lie about 285 px apart, more than the 160 px of E-05, so each exit has its own name here. The arrows start at the ends of the drawn roads.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-landing-name",
-   "text": "South Landing is printed east of the river at (1615, 1075) on the game map. A leader from there crosses the east bank and the south island and runs along their lines (N-11), so the name stands south of the landing.",
    "applies_to": {
     "box": [
      1220,
@@ -88,6 +105,8 @@
      1560
     ]
    },
+   "id": "south-landing-name",
+   "text": "South Landing is printed east of the river at (1615, 1075) on the game map. A leader from there would be about 400 px long and cross the east bank, both sides of the south island and the landing's shore, so the name stays south of the landing, where it was in the last run.",
    "for": [
     "reviewer"
    ],
@@ -96,16 +115,16 @@
    "at": "2026-12-28"
   },
   {
-   "id": "river-ends",
-   "text": "The river runs a little past the data's cut edges in the south arm, in the south east and at (1440, 1344), and compose fades it there. The game map draws the one in the south east farther, and joins the last one to the river; the data has a cliff there.",
    "applies_to": {
     "box": [
-     1000,
-     1310,
-     1490,
-     1575
+     870,
+     455,
+     1600,
+     1595
     ]
    },
+   "id": "river-ends",
+   "text": "For river-course-water the river fills the cartographer's new shores, traced from the game map, so it lies off the texture and the data's water on purpose. It runs about 20 px past the shore lines at its three open ends (north-west, south, south-east), and compose fades it there. The decorator's own two shore lines in the north are gone, as wall-2 and wall-9 replace them.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +133,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-trees",
-   "text": "The texture shows trees on the banks. The game map draws none, so there are none here (L-07).",
    "applies_to": {
     "box": [
      818,
@@ -124,6 +141,8 @@
      1536
     ]
    },
+   "id": "no-trees",
+   "text": "The texture shows trees on the banks. The game map draws none, so there are none here (L-07).",
    "for": [
     "reviewer"
    ],
@@ -132,27 +151,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "river-north",
-   "text": "Past y 608 the river and its shores follow the geometry of map 2/2 as mg view shows it, read off by eye (F001). The two shore lines there are the decorator's and join wall-9 and the edge of floor-8. They use rm-s-building, as compose left rm-s-decoration thin and brown.",
-   "applies_to": {
-    "box": [
-     910,
-     465,
-     1140,
-     612
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "islets-bare",
-   "text": "The two islets in Newtpool have no rock: in its own size it would hide their outline (F003).",
    "applies_to": {
     "box": [
      936,
@@ -161,6 +159,8 @@
      1115
     ]
    },
+   "id": "islets-bare",
+   "text": "The two islets in Newtpool have no rock: in its own size it would hide their outline (F003).",
    "for": [
     "reviewer"
    ],
@@ -169,8 +169,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "water-names-moved",
-   "text": "Emfea Waterway and Newtpool no longer stand quite where water-names.json puts them (F005, F006). Newtpool has a leader, though N-08 names water without one, as the name does not fit in its pool. svgq.py leaders reports that it ends on no drawn floor: it ends on the water it names.",
    "applies_to": {
     "box": [
      590,
@@ -179,8 +177,28 @@
      1030
     ]
    },
+   "id": "water-names-moved",
+   "text": "Emfea Waterway and Newtpool do not stand quite where water-names.json puts them (F005, F006). Newtpool has a leader, though N-08 names water without one, as the name does not fit in its pool. It has two bends, to pass through the narrow part of the landing and end in open water. svgq.py leaders reports that it ends on no drawn floor: it ends on the water it names.",
    "for": [
     "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shore-kink",
+   "text": "Where wall-8 meets wall-26 at (1135, 1184), the two lines make a tiny loop on the finished map, about 5 px wide. Small, but visible when zoomed in.",
+   "applies_to": {
+    "box": [
+     1124,
+     1172,
+     1150,
+     1200
+    ]
+   },
+   "for": [
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -237,6 +255,24 @@
    "outputs": {
     "decor.svg": "b32b9388e5ac6961329514f0394b2c3f4f1b8e29",
     "labels.json": "64f6817ca42f13130712fdf8a8f55b443b7386e6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "16ceba2080671c5eb0d5d98effac4ca8d8d23fc4",
+    "drawing.svg": "75929a9373926aa3a2544d44db03674f5abb77da",
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   },
+   "outputs": {
+    "decor.svg": "d81d8658d534191dd75c3831e19e550e6443e853",
+    "labels.json": "82dde2975991f6815356ccff23584204f6444ffd"
    }
   }
  ]
