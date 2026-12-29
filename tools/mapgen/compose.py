@@ -1266,9 +1266,13 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
         win = window(on, 4)
         share = nearest(smooth[win], on[win])
         heights.light = V.Shade(share.astype(np.float32), TONE_GRID, win)
-        grey = dithered(share, 8)
-        light = [f'<image {image_at(win, TONE_GRID)} href="{png_uri(grey)}"/>']
+        light = [light_picture(heights.light)]
     return paths, light, info
+
+
+def light_picture(light):
+    """The light of the open (a V.Shade) as the picture in its mask."""
+    return f'<image {image_at(light.window, light.size)} href="{png_uri(dithered(light.share, 8))}"/>'
 
 
 def lighten(smooth, heights, floor, h, bands, at, walls, soft):
@@ -3324,6 +3328,10 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         win, _, dark = grey['drops']
         dark = RL.off_roads(dark, win, shapely.union_all(roads), tokens)
         grey = {**grey, 'drops': (win, png_uri(dark), dark)}
+    if heights.light:
+        edge = grey['edge'] and (grey['edge'][0], grey['edge'][2])
+        heights.light = RL.held_light(heights.light, shapely.union_all(roads), shows(drawing, 'rm-f-floor_field'), edge, tokens)
+        light_paths = [light_picture(heights.light)]
     defs = []
     lit = any(not p.startswith('<path fill="#000000"') for p in light_paths)
     if lit:

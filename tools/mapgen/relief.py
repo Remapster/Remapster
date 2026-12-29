@@ -251,6 +251,39 @@ def off_roads(grey, win, roads, tokens):
     return np.rint(grey * (1 - share)).astype(np.uint8)
 
 
+def held_light(light, roads, natural, edge, tokens):
+    """The light of the height tone in the open (a V.Shade), held back on natural ground in two places, where high ground came
+    out as pale as what it has to stand out from: along its darker edge (`edge`, ground_edge's window and greys), so that at a
+    wall it stays darker than the paper outside (style guide F-01), and beside the `roads`, softly over road.ground_px, so
+    that a road stays road.apart levels of luminance lighter than the ground (L-05). The road keeps its light."""
+    size, sh, pal, k = light.size, tokens['shading']['height'], tokens['palette'], light.size / 2048
+    white, most = CO.luminance(CO.hex_rgb(CO.colour_of(tokens, sh['light']))), sh['light_opacity']
+    lum = {n: CO.luminance(CO.hex_rgb(pal[n]['value'])) for n in ('floor_field', 'floor_edge', 'road', 'paper')}
+    win = tuple(slice(w.start or 0, (w.start or 0) + n) for w, n in zip(light.window, light.share.shape))
+    share = light.share.astype(np.float32)
+    ground, rim = share, np.zeros_like(share)
+    if edge:
+        full, by = np.zeros((GRID, GRID), np.float32), GRID // size
+        full[edge[0]] = edge[1] / 255
+        rim = full.reshape(size, by, size, by).mean(axis=(1, 3))[win]
+        at_wall = (lum['paper'] - tokens['ground_edge']['under_paper'] - lum['floor_edge']) / (white - lum['floor_edge']) / most
+        ground = np.minimum(ground, 1 - (1 - np.clip(at_wall, 0, 1)) * rim)
+    on_road = np.zeros_like(share)
+    if not roads.is_empty:
+        t = tokens['road']
+        road = CO.poly_part(roads, size, win)[1]
+        if road.any():
+            own = lum['floor_field'] + (lum['floor_edge'] - lum['floor_field']) * rim
+            its = lum['road'] + share * most * (white - lum['road'])
+            least = np.clip((its - t['apart'] - own) / (white - own) / most, 0, 1)
+            near = 1 - CO.distance_to(road, t['ground_px'] * k)
+            near = near * near * (3 - 2 * near)
+            ground = ground - near * np.maximum(ground - least, 0)
+            on_road = ndimage.gaussian_filter(road.astype(np.float32), t['edge_blur_px'] / 2 * k)
+    here = CO.poly_part(natural, size, win)[1]
+    return light._replace(share=np.where(here, on_road * share + (1 - on_road) * ground, share).astype(np.float32))
+
+
 def reach(free, whose, far):
     """Each free pixel within `far` px takes the number of the nearest start (`whose` >= 0), by the way there that stays
     on free pixels; -1 elsewhere."""
