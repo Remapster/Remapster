@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c18f0f306c7d49b9c2cfd2d96d5626ceeac9ddcc",
+    "edges.geojson": "0590ff2d160bfda705a184a74597fe37fbecba03",
+    "features.geojson": "3049255ae990378b3ddbb92a6198f3bea7d4c98e",
+    "frame.json": "86d3040a9946f1c64122ef98da98ee872e1e1d6e",
+    "trim.json": "a7409620fc0b08f5a0fafd147dd3fc775164be88",
+    "walkable.geojson": "5ec778eacb0b9deb35009867547e83e6dcd965fe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "meant": true,
+   "text": "labels.json is empty on purpose. The game map prints only its title, which mapgen adds; the map has no exits to other zones, and passages to maps of the same zone get no name (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-raised-middle",
+   "text": "The only decor is one small red one-way arrow at (1018, 1120), where the raised middle of the hall drops 3.9 yalms to the south part (E-09). It stands for the whole ledge. The lane east of the ledge is about 30 px wide, too narrow for the arrow, so it stands at the south-east corner and points into the wider floor. The game map draws neither ledge nor arrow.",
+   "applies_to": {
+    "box": [
+     1005,
+     1095,
+     1035,
+     1162
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sunken-ledges-no-arrow",
+   "text": "The two sunken ledges at the west rim of the chasm (1.7 and 4 yalms under the hall) have no one-way arrow: each is only about 10 px wide, so no arrow head fits on them, and nothing leads on from them.",
+   "applies_to": {
+    "box": [
+     1033,
+     1045,
+     1048,
+     1075
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs-no-rocks",
+   "text": "Both ramps to the raised middle are slopes without steps, so no stairs are drawn. The standing rocks, boulders and small plants on the floor are left out: the game map draws none of them.",
+   "applies_to": {
+    "box": [
+     942,
+     860,
+     1098,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c18f0f306c7d49b9c2cfd2d96d5626ceeac9ddcc",
+    "edges.geojson": "0590ff2d160bfda705a184a74597fe37fbecba03",
+    "features.geojson": "3049255ae990378b3ddbb92a6198f3bea7d4c98e",
+    "frame.json": "86d3040a9946f1c64122ef98da98ee872e1e1d6e",
+    "trim.json": "a7409620fc0b08f5a0fafd147dd3fc775164be88",
+    "walkable.geojson": "5ec778eacb0b9deb35009867547e83e6dcd965fe"
+   },
+   "outputs": {
+    "decor.svg": "ca54feb17de0b0d6c2e6598927a6c7f3b5b36489",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
