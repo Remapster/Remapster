@@ -19,12 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0d2abb1a82ac79d99cddb7e81418e9f292d1dee9",
+    "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+    "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+    "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3",
+    "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "closed-on-game-map",
-   "text": "The game map closes the tunnel ends at (960, 928), (928, 1088), (1024, 1120), (1184, 1152) and (1248, 1088). They are drawn open on purpose: the brief lists a passage at each, and E-01 and R-07 ask for an opening. In the 3D views a pile of rock stands in the way at (960, 928), (1024, 1120) and (1184, 1152); the other two were not seen clearly. If the editors want the game map's closed ends, close the wall there and take the piece of context away.",
+   "text": "The game map closes the tunnel ends at (960, 928), (928, 1088), (1024, 1120), (1184, 1152) and (1248, 1088). They are drawn open on purpose: the brief lists a passage at each, and E-01 and R-07 ask for an opening. A pile of rock stands in the way at all five (F001, a question for the editors). If the editors want the game map's closed ends, close the wall there and take the piece of context away.",
    "applies_to": {
     "box": [
      896,
@@ -80,13 +97,53 @@
   },
   {
    "id": "plain-cavern-floor",
-   "text": "No line is drawn for the banks along the cavern wall, the two hoists at (1080, 952) and (1052, 1024), the boulders and the rubble heap at (1016, 988). The drops still reported there are short folds of the banks, the frames of a hoist and boulders. The game map shows none of them.",
+   "text": "The two rock terraces in the bulges of the cavern wall, north and south, have a ledge (F003). No line is drawn for the lower banks, the crane at (1052, 1024), the boulders and the rubble heap at (1016, 988). The lower shelf in front of each terrace has a second drop of up to about 2.4 yalm, near (1050, 937) and (1062, 1046); it runs out into the slope and is left out on purpose, as F003 asks for one ledge. The platform at (1080, 952) is plain floor here; the lift on it is F002.",
    "applies_to": {
     "box": [
      984,
      918,
      1128,
      1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-top-north",
+   "text": "The top of the north terrace is closed off by its ledge on purpose: people can drop from it, not climb up (F003).",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1032,
+     918,
+     1069,
+     932
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-top-south",
+   "text": "The top of the south terrace is closed off by its ledge on purpose: people can drop from it, not climb up (F003).",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1043,
+     1051,
+     1080,
+     1067
     ]
    },
    "for": [
@@ -112,6 +169,21 @@
    },
    "outputs": {
     "drawing.svg": "a7c3619ddf3ef3f42e5f5e173dcfb7c6dc3a069a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0d2abb1a82ac79d99cddb7e81418e9f292d1dee9",
+    "features.geojson": "a5dad156998334621ccee25ae3db3e4d8d8f1cb8",
+    "frame.json": "660bcc77385ea96ea8a59ad49f230ee37e9e301f",
+    "trim.json": "586aad2732d062fbe4dd797bcc9637cad7a211f3",
+    "walkable.geojson": "8e1367aa8332010d09ae5f4bc5d5808d5bae12da"
+   },
+   "outputs": {
+    "drawing.svg": "8723ac50c42a9230e418a28835307bac03cbda43"
    }
   }
  ]

@@ -1,6 +1,7 @@
-# Ruhotz Silvermines, 93/10: cartographer, round r0
+# Ruhotz Silvermines, 93/10: cartographer, round r1
 
-There were no remarks and no findings.
+## This round
+- **F003, fixed:** the two rock terraces in the bulges of the cavern wall, north and south, each have one ledge from wall to wall. Nothing else changed.
 
 ## Drawn
 - One level of natural floor: the cavern, the round cave in the west and the tunnels. All walls are natural, as the ground is rock; the traced lines had the class for built walls.
@@ -9,12 +10,13 @@ There were no remarks and no findings.
 - Three rock pillars in the cavern, which the game map leaves out.
 
 ## Left out on purpose
-- Banks, hoists, boulders, the rubble heap, the wooden stand and the shed: plain floor.
+- Lower banks, hoists, boulders, the rubble heap, the wooden stand and the shed: plain floor.
 - The tone heights are as mapgen works them out.
 
 ## Unsure
-- **Five passages the game map draws closed.** Only the east one, at (1152, 992), is open there. The brief and the style guide ask for an opening at each, so they are open. In 3D, piles of rock block at least three of them, (960, 928), (1024, 1120) and (1184, 1152). Whether they ever clear during play is not in the data I have. An editor should decide.
-- **The banks.** They are mostly 1 to 2 yalm high, with a few short drops just over the climb. The walkable floor runs across them, so they have no ledge.
+- **Five passages the game map draws closed.** Only the east one, at (1152, 992), is open there. The brief and the style guide ask for an opening at each, so they are open. In 3D, a pile of rock blocks each of them (F001 asks the editors). Whether they ever clear during play is not in the data I have. An editor should decide.
+- **The lower shelf in front of each terrace**, near (1050, 937) and (1062, 1046), has a second drop of up to about 2.4 yalm. It runs out into the slope and has no line, as F003 asks for one ledge.
+- **The match with 93/18** is by the finding's description; that map is not in this folder.
 
 ## Checks
-`svgq finish`: lint, reach and doors are OK. Drops lists 20 without a line, none longer than 7 yalm: hoist frames, boulders, folds of the banks and the rock pile at (962, 928).
+`svgq finish`: lint, reach and doors are OK; the two terrace tops are closed off by their ledges and marked as meant. The drops still listed are hoist frames, boulders, the lower shelves and the rock pile at (962, 928).
