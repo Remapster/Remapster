@@ -1,0 +1,64 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "880edd790aaf8a6539a1ac340aa1dc80dd32b9d5",
+      "drawing.svg": "c02078656dd3a49692fd8b33f023fbadfbe4c537",
+      "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc",
+      "map.svg": "0d320c17fca441dca3cb1dc0e1b50ee53a9bd86d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/c2",
+       "severity": "medium",
+       "category": "design",
+       "title": "The lines of the eight ramps are built walls with ends cut off square"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-8/b2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Drogaroga's Spine hides the way to the ramp at I-8"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  }
+ ]
+}
