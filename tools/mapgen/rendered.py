@@ -200,6 +200,6 @@ def touched(repo, a, b):
 
 
 def remade(repo, a, b):
-    """The maps whose picture is another one, or new, at b."""
+    """The maps that are another, or new, at b: the picture, or map.svg, which also has what no picture shows (the addon's shapes)."""
     return {f'{m[1]}/{m[2]}' for p, how in repo.changed(a, b).items()
-            if how != 'D' and (m := MAP_FILE.fullmatch(p)) and m[3] == PICTURE}
+            if how != 'D' and (m := MAP_FILE.fullmatch(p)) and m[3] in (PICTURE, 'map.svg')}

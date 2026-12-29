@@ -5,7 +5,7 @@ On a push to master .github/workflows/mapgen-queue.yml runs
     python3 -m tools.mapgen.mapqueue --before SHA --after SHA [--dry-run]
 
 It opens a ticket for each map whose files changed (rendered.py), or comments on the map's open one. It leaves out a map whose
-change came in through a pull request with the label `mapgen-pr` that also remade the map's picture, but for a remark that no run has
+change came in through a pull request with the label `mapgen-pr` that also remade the map's picture or map.svg, but for a remark that no run has
 answered. For the coordinator:
 
     mapgen q [--count N]                  the open tickets, lowest number first: map, age, who has claimed it
@@ -15,12 +15,11 @@ answered. For the coordinator:
     mapgen q claim <map> [--by WHO]       claim one ticket, and start nothing
     mapgen q release <map> [--by WHO]     give it back
     mapgen q regen <maps or zones> ...    open tickets by hand (regen.py)
-    mapgen q tag <pull request's number>  put the label `mapgen-pr` on a pull request that has generated maps again, and close
-                                          the compose-only tickets of its maps with it
+    mapgen q tag <pull request's number>  put the label `mapgen-pr` on a pull request that has generated maps again
 
 **The kind of work** (KINDS): compose-only (no role works), review-loop (compose, the review, a role when a finding sends the map
 back) or full-regeneration (all roles). The workflow gives it by what changed (`kind_of_change`), `regen --kind` names it, and a member
-may ask for one with its name on a line of its own in a comment, `review-loop` or `kind: review-loop` (BY_HAND).
+may ask for one with its name on a line of its own in a comment, such as `review-loop` (BY_HAND).
 It is worked out from the ticket and all its comments that count, when it is asked (`kind_of`): the largest wins, whatever the order.
 The label and a line of the text show it. A compose-only ticket has the label `mapgen-compose-only` *instead of* `mapgen-queue`, so
 that an older checkout never sees it.
@@ -56,7 +55,7 @@ KINDS = ('compose-only', 'review-loop', 'full-regeneration')     # the smallest 
 KIND_LABELS = {k: f'mapgen-{k}' for k in KINDS}
 QUEUE, PR, COMPOSE = 'mapgen-queue', 'mapgen-pr', KIND_LABELS['compose-only']
 KIND_LINE = re.compile(r'^Kind of work: .*$', re.M)
-BY_HAND = re.compile(rf'^ {{0,3}}(?:kind: *)?({"|".join(KINDS)})[ \t\r]*$', re.M | re.I)   # a line of its own: a mention in a sentence is none
+BY_HAND = re.compile(rf'^ {{0,3}}({"|".join(KINDS)})[ \t\r]*$', re.M | re.I)   # a line of its own: a mention in a sentence is none
 QUOTE = re.compile(r'^ {0,3}>.*(\n(?![ \t\r]*$).*)*', re.M)                                # with the lines that Markdown draws into it
 FENCE = re.compile(r'^ {0,3}(```|~~~).*?(^ {0,3}\1|\Z)', re.M | re.S)                  # quoted as code, it is none either
 LABELS = {QUEUE: ('d4a72c', 'Regeneration ticket: a map that needs to be generated again'),
@@ -397,7 +396,7 @@ def kind_asked(a):
 
 
 def by_hand(text):
-    """The kinds of work that somebody wrote as a line of their own, `review-loop` or `kind: review-loop` say."""
+    """The kinds of work that somebody wrote as a line of their own, `review-loop` say."""
     return [k.lower() for k in BY_HAND.findall(QUOTE.sub('', FENCE.sub('', text or '')))]
 
 
@@ -667,23 +666,10 @@ def release(gh, key, by=None, repo='.', why=None):
 
 
 def tag(gh, number):
-    """Put the label of a run's pull request on it, and close with it the compose-only tickets of the maps whose picture it makes
-    anew. It may be given again, after more maps came in."""
+    """Put the label of a run's pull request on it."""
     gh.label(PR)
     gh.api('POST', f'issues/{number}/labels', {'labels': [PR]})
-    out = [f'#{number} has the label {PR}']
-    made = {m[1] for f in gh.all(f'pulls/{number}/files') if f.get('status') != 'removed'
-            and (m := re.fullmatch(rf'zones/(\d+/\d+)/{re.escape(RD.PICTURE)}', f['filename']))}
-    closing = [x['number'] for key, x in gh.tickets().items()
-               if key in made and kind_of([x, *(gh.comments(x['number']) if x.get('comments') else [])]) == 'compose-only']
-    if closing:
-        body = gh.api('GET', f'pulls/{number}').get('body') or ''
-        new = [n for n in closing if not re.search(rf'\bcloses #{n}\b', body, re.I)]
-        if new:
-            line = ', '.join(f'{"c" if i else "C"}loses #{n}' for i, n in enumerate(new)) + '.'
-            gh.api('PATCH', f'pulls/{number}', {'body': f'{body.rstrip()}\n\n{line}'.lstrip()})
-        out.append(f'its merge closes {len(closing)} compose-only tickets: {", ".join(f"#{n}" for n in closing)}')
-    return out
+    return [f'#{number} has the label {PR}']
 
 
 def mute(gh, repo='.', say=print):
@@ -719,7 +705,7 @@ def main(argv, gh=None, repo='.', start=None):
                    help='list (default); next: claim the N oldest free tickets and start their runs, each in a checkout of its own, and '
                    'stay until they end; compose: claim the free compose-only tickets and compose their maps into one pull request; claim or release the ticket of one map, starting nothing; '
                    'regen: open tickets by hand, see `q regen -h`; '
-                   f'tag: put the label {PR} on a pull request and close with it the compose-only tickets of its maps')
+                   f'tag: put the label {PR} on a pull request')
     p.add_argument('key', nargs='?', help='next: how many (default 1); compose: at most how many (default all); claim, release: the map (246, 9/3); tag: the pull request\'s number')
     p.add_argument('--count', type=int, metavar='N', help='list: only the N oldest')
     p.add_argument('--by', metavar='WHO', help='next, compose, claim, release: who does it (default: "bot" in local.settings.json, else "editor")')

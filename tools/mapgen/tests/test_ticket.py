@@ -101,7 +101,7 @@ class Run(RUN.Base):
         self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
         said = []
         Q.push(RD.Repo(self.root), self.hub, a, c, say=said.append)
-        self.gh.comment(max(self.gh.issues), 'kind: review-loop')             # else what compose reads is compose-only, with no run
+        self.gh.comment(max(self.gh.issues), 'review-loop')             # else what compose reads is compose-only, with no run
         self.assertTrue(Q.claim(self.hub, '900/0', 'Bev', self.root)[0], said)
         self.issue = T.load('900/0', self.root)['issue']
         return c

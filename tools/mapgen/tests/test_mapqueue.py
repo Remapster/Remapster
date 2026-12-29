@@ -109,7 +109,7 @@ class Pushes(Queue):
         both = {'zones/900/0/map.svg': MAP + ' ', f'zones/900/0/{RD.PICTURE}': 'new', 'zones/900/1/map.svg': MAP + ' '}
         c = self.commit('a run', both)
         self.gh.pr(12, c, ['mapgen-pr'])
-        self.assertEqual(self.push(self.at, c), {'900/1': 'opened'})                      # labelled, but no new picture
+        self.assertEqual(self.push(self.at, c), {})                                        # a new map.svg counts, with no new picture
         self.assertIn('900/0: left out, #12 generated it again', self.said)
         d = self.commit('no label', {'zones/900/0/map.svg': MAP, f'zones/900/0/{RD.PICTURE}': 'newer'})
         self.gh.pr(13, d)
@@ -335,7 +335,7 @@ class Claims(Queue):
         self.push(self.at, c)
         d = self.commit('two', {'zones/900/1/labels.json': '{"labels": []}'})
         self.push(c, d)
-        self.gh.comment(max(self.gh.issues), 'kind: review-loop')                                    # compose-only has no run
+        self.gh.comment(max(self.gh.issues), 'review-loop')                                    # compose-only has no run
         code, said = self.main('claim', '900/1')
         self.assertEqual(code, 0)
         self.assertIn('./mg run 900/1', said)

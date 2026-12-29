@@ -104,7 +104,7 @@ def number(bundle, gh=None):
 def waits(bundle):
     """Whether a ticket was claimed for the map and no run has begun for it: `mapgen run` then begins one on a finished map."""
     doc = load(bundle.map, bundle.repo)
-    return bool(doc) and not doc.get('begun')
+    return bool(doc) and not doc.get('begun') and not doc.get('composing')
 
 
 # ---- what changed ---------------------------------------------------------------------------------------------------

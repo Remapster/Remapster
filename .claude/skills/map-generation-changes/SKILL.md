@@ -56,7 +56,7 @@ When only compose's part changes, no role has to work. Compose the maps again (`
 
 - In the same pull request as your change: no map needs a ticket.
 - Later, or by somebody else: open a compose-only ticket for each map that comes out different, `./mg q regen <maps> --kind compose-only --why "..."`. After your merge, `./mg q compose` composes them all into one pull request that closes them.
-- Composed by hand in a pull request instead: `./mg q tag` writes the closing lines into its text, for each map whose picture it changes. Give it again after adding maps.
+- Composed by hand in a pull request instead: its text says `Closes #N` for each. Write that only for a map that the branch composed with your change.
 
 ## The tickets
 
@@ -66,7 +66,7 @@ When only compose's part changes, no role has to work. Compose the maps again (`
 4. If you will not be there for the merge, tell your coordinator or the editor that the tickets are still to be opened, with the command.
 
 - `--why` reaches the roles of the run, so say what they should do differently, not only which file changed. **Without `--kind`, a reason means full-regeneration.**
-- A ticket keeps the largest kind that anybody asked for. To raise one by hand, comment with its name on a line of its own, such as `review-loop` (`kind: review-loop` works too).
+- A ticket keeps the largest kind that anybody asked for. To raise one by hand, comment with its name on a line of its own, such as `review-loop`.
 - Choose with map names, zones, `--type dungeon,city`, `--event abyssea,dynamis` or `--all`, and take out with `--except 222,9/3`. Alternates of a named map come along only with `--alternates`: an original's own new drawing reaches them later by itself.
 - `--fresh` throws the drawing away. Only when the old one cannot be mended, and an editor agrees.
 - If the command breaks off, give it again: nothing is opened twice. `./mg q regen -h` has the rest, SPEC 48 how it works.
