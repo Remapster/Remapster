@@ -1,10 +1,13 @@
-# Review r0, map 66/10
+# Review after the zone review, map 66/10
 
-No finding. All 17 cells were looked at against the heights, the texture and the game map.
+F001 to F004 are fixed. No new finding. All 17 cells were looked at again.
+
+In my first review I accepted that the log bridges were left out. That was wrong: the gullies are real and the logs show clearly in the texture map.
 
 Unsure of:
 
-- **The red arrow in the cave (J-9).** The bank rises about 3 yalms within 2 yalms of ground, from wall to wall, so it looks too steep to climb. That is read from the heights; nothing in the data says outright that people can drop there and not climb back. Somebody who knows the place could confirm it.
-- **The ledge walk in the southwest corner of the northeast hall (H-7).** It joins no tunnel and I saw no way up to it. Its lines keep full strength, as its outer wall is the hall's wall. If the editors count it as a part nobody can reach (F-03), its lines would be paler.
-- **Height tone.** The ledge walks lie about 8 yalms over the hall floors, and both have nearly the same tone, as one step of tone is 15 yalms here. The shadows at the foot of the banks show which side is low, so I raised nothing. The three heights could be set if the editors want more contrast.
-- **The two straight tunnels (G-7 to H-7, H-7 to H-8)** are in the data and not on the game map. They are drawn, which I think is right, as people can walk them.
+- **Match with the other maps.** I see only this map, so I could not compare the logs, the jar and the conifers with 66/2, 66/4, 66/7 and 66/9. The logs have no edge lines of their own, though F-07 asks for solid edges on a bridge. At 5 px wide two edges would nearly fill them, and F001 did not ask for any.
+- **tree-4 (G-8)** stands 27 px south of its trunk, and its foot is about 3 px from the tip of the ramp's line. The ramp still reads as open. Leaving this tree out would be the other choice.
+- **The red arrow in the cave (J-9)** is still read from the heights only: the bank looks too steep to climb.
+- **The ledge walk in the southwest corner of the northeast hall (H-7)** joins no tunnel. If the editors count it as a part nobody can reach (F-03), its lines would be paler.
+- **Height tone.** The ledge walks and the hall floors about 8 yalms below have nearly the same tone; the shadows show which side is low.
