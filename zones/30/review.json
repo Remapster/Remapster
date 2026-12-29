@@ -128,7 +128,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "withdrawn",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The central land of 30/1 is drawn as floor people walk on",
@@ -147,6 +147,12 @@
      "by": "zone-reviewer",
      "status": "withdrawn",
      "text": "I was wrong that this floor is on 30/1. Seen from above at (1100, 1100), the land under floor-1 to floor-5 is there with --of 2, and with --of 1 there is nothing. So no floor is on two maps and Z-02 does not apply. There is level ground at (1110, 1183), where the brief puts home point 1, which speaks for people walking there. That walkable.geojson has no floor here is a question for data, raised on the map. If it turns out that nobody gets there, open this again."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-29T11:07Z",
+     "text": "The tries in the game client on 2026-12-29 settle it: nobody walks on the central land of 30/2, it has no collision floor, and home point 1 is on 30/1. The change was made on 30/2 (F007 there): no floor, pale outlines.",
+     "status": "fixed"
     }
    ]
   },

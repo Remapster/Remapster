@@ -22,7 +22,7 @@
  "handoff": [
   {
    "id": "central-land-no-floor-data",
-   "text": "DATA GAP. The big central land (about 200 to 398 by 182 to 320 map units) is ground in the 3D and on the game map, and home point 1 (1110, 1183 px) stands on it, but the walkable data has no floor there except one 8 by 8 unit tile. The cover figures therefore say nothing about it. Do not leave it out and do not draw it as unreached: take its floor and ledges from the texture and height maps, and which parts are walkway from the game map, which fits the data with no shift by eye.",
+   "text": "SETTLED 2026-12-29 by tries in the game client, at the request of Akaden: nobody walks on the big central land (about 200 to 398 by 182 to 320 map units). It has no collision floor, so the walkable data is right, and home point 1 is on 30/1. Draw this land as unreached, pale outlines without floor, as the remark central-land-unreached says. The cover figures are for the islands only.",
    "applies_to": {
     "box": [
      200,
