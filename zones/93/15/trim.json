@@ -1,0 +1,48 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "mine",
+   "why": "the tunnels and the cave with the pond: one storey under rock",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling and the roof timbers over the whole mine"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      233.5,
+      229,
+      283,
+      298.5
+     ],
+     "h": [
+      26.6,
+      31
+     ],
+     "why": "tops of the roof timbers and the rock over them, 3 to 6 yalms over the tunnel floor (23.5 to 24.5); nobody can stand there"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:440",
+      "0:441",
+      "0:442"
+     ],
+     "why": "the three rock doors that stand in the passages to map 3: they hide the floor in the open way"
+    }
+   ],
+   "tracing": {
+    "shortest_line_yalm": 5
+   }
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (mine 0.992; all floor 0.992); marked not floor, in none of these shares: 53.3 m.u.² of reached floor: mine.ops[1] 53.3 (tops of the roof timbers and the rock over them, 3 to 6 yalms over the tunnel floor (23.5 to 24.5); nobody can stand there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "88e18b10456f0b0e94d685e7cf34a420db68d779",
+    "frame.json": "6d36277df2e683b0948f3a60c5c21cd0fa99d987",
+    "walkable.geojson": "1ab2834e14e55f82e4b9fe96b2176852dd844415"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "roof-timbers",
+   "text": "The small pieces of level 1 (floor-L1, 28 to 30 yalms) are the tops of the mine's roof timbers and the rock over them, not a storey: draw nothing for them. The thin posts and planks still seen along the tunnel sides are the lower parts of the same timbers, not walls.",
+   "applies_to": {
+    "box": [
+     233,
+     229,
+     283,
+     298
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-doors",
+   "text": "At the three passages to map 3 a door of fallen rocks (mesh kn_dr_rock_h: 0:440, 0:441, 0:442) lies across the way. The trim removes them, because floor runs on under them. The passages are at map units (256, 232), (272, 264) and (280, 288). The passage to map 18, at (264, 320), has a like door that is not in this map's own data. The brief asks for open ways here, the game map draws all four ends round and closed. Whether they open during play is not known from the data.",
+   "applies_to": {
+    "box": [
+     246,
+     229,
+     283,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-pond",
+   "text": "The dark hollow in the west of the cave is a real drop: its bottom lies at about 15 to 20 yalms, the cave floor at 23. The game map tints it green, as water. The brief lists water there, but extract finds no water surface from above, and the 3D views show bare dark rock.",
+   "applies_to": {
+    "box": [
+     215,
+     248,
+     223,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-chasm",
+   "text": "West of the hollow a cleft falls to 2 yalms. It has no reached floor and the game map leaves it out. The wall lines traced in it follow scenery and can go.",
+   "applies_to": {
+    "box": [
+     200,
+     249,
+     215,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-west-ledges",
+   "text": "The small pieces of level 0 at 27 to 33 yalms are ledges in the rock face, and a hole high in it, 4 yalms or more over the cave floor and across the hollow. They look out of reach, though the data counts them as reached floor. They stay visible in the trim; the game map draws a short spur of line there.",
+   "applies_to": {
+    "box": [
+     215,
+     245,
+     220,
+     254
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-boulder",
+   "text": "The small closed line on the cave floor is a boulder standing there (mesh kn_roc_trp01), not a wall. The trim traces short lines too, since without them two stretches of tunnel wall near (250, 263) and (259, 263) were missing.",
+   "applies_to": {
+    "box": [
+     222,
+     256,
+     227,
+     260
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "88e18b10456f0b0e94d685e7cf34a420db68d779",
+    "frame.json": "6d36277df2e683b0948f3a60c5c21cd0fa99d987",
+    "walkable.geojson": "1ab2834e14e55f82e4b9fe96b2176852dd844415"
+   },
+   "outputs": {
+    "trim.json": "1c1a83eb12aa425d7922b5af11a473dcaf15ea74"
+   }
+  }
+ ]
+}
