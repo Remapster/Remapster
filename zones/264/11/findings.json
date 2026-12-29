@@ -1,0 +1,100 @@
+{
+ "format": "remapster-findings/2",
+ "map": "264/11",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:55Z",
+   "reviewed": {
+    "decor.svg": "bb2b936e0a2f9a9b901845150c1c364b9ca981aa",
+    "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "54a489c5c3a2736297b6600d493284adf7ecaf37"
+   },
+   "coverage": {
+    "G-7": "only wood outside the floor, looser toward its edge; the data has no way here; clean",
+    "H-7": "the bend and the narrow way at door _peg are open, walls follow the foot of the banks; clean",
+    "G-8": "west wall of the long clearing follows the foot of the bank, wood keeps clear of it; clean",
+    "H-8": "way south to the round basin is open and the basin closed as in the height map; clean",
+    "I-7": "the clearing and the narrow way east are open, walls on the foot of the banks; clean",
+    "J-7": "the north passage is open past door _7b7 and fades out as it should; clean",
+    "I-8": "the ways join as in the data; the two root legs at 1166,985 are in place but hard to read, see the finding",
+    "J-8": "the hollow is open to the west, closed at the back, and the root round it matches the 3D view; clean",
+    "G-9": "west basin, clearing and the way at door _peh are open and joined as in the data; clean",
+    "G-10": "the south-west clearing and its outer wall follow the foot of the bank; clean",
+    "H-10": "the way round the south bank is open, wood keeps clear; clean",
+    "H-9": "the east basin is closed and the ways round the banks are open; the grassy ramp at 960,1108 is walled off, see the finding for data",
+    "I-9": "the loop round the east bank is open and the south passage has no line across it; clean",
+    "I-10": "the south passage goes on past door _7br and fades out; clean"
+   },
+   "summary": "The ways, clearings and basins are all there, join as in the data, and both passages are open. The wood follows the game map. One spot is hard to read, the root legs of the great tree in I-8, and one question about the bank tops needs a look in the game."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "I-8/c1",
+   "box": [
+    1150,
+    968,
+    1184,
+    1000
+   ],
+   "ids": [
+    "root-tree.west",
+    "root-tree.west-fill",
+    "root-tree.east",
+    "root-tree.east-fill"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The root legs of the great tree read as a scribble across the way",
+   "text": "The two legs stand where the height map (trim ways) has them, and the gap of about 8 px between them is right: keep both. But at the map's own size nobody can tell that they are roots. They look like two loose loops of wall that nearly close the way between I-7 and I-8. Three things cause it. Each leg is an open, sharp-cornered line leaning on the wall, in nearly the wall's weight. Nothing inside says root, while root-hollow has its grain lines. The fills stop short of the walls, so a thin strip of floor colour shows inside both legs, along wall-3 at about 1157,985 and along wall-2 at about 1176,979. Also, the north end of root-tree.east pokes out past wall-2 at 1173,973. Right looks like this: two smooth, rounded root shapes, paper colour right up to the wall, line ends that stop on the wall, and a short rm-s-detail grain line in each if it fits, as on root-hollow. The way between them stays as wide as it is now.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "H-9/a2",
+   "box": [
+    944,
+    1100,
+    984,
+    1136
+   ],
+   "ids": [
+    "wall-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "To check in the game: can people walk up onto the grassy bank tops?",
+   "text": "The map leaves the bank tops out, and wall-3 runs across the foot of a ramp here. The data has the tops as walkable floor that players reach. Measured in trim banks from 950,1100 to 985,1140, the ground climbs from 0.2 to 9.0 yalm with no step over 1 yalm, and the 3D view shows a grassy strip going up between the rocks. The game map draws trees and hills there, so the drawing may well be right; no tool here shows unseen barriers. Somebody should try to walk up at this spot in the game. If it works, the tops are floor, the walls open at the ramps, and the ways the brief lists at about 8 yalm at the data's edge count as passages. If not, nothing changes. The surveyor names more ramps in bank-tops-open-question.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "bb2b936e0a2f9a9b901845150c1c364b9ca981aa",
+      "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "54a489c5c3a2736297b6600d493284adf7ecaf37"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "I-8/c1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The root legs of the great tree read as a scribble across the way"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "H-9/a2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "To check in the game: can people walk up onto the grassy bank tops?"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  }
+ ]
+}
