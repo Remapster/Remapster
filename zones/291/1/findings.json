@@ -1,0 +1,185 @@
+{
+ "format": "remapster-findings/2",
+ "map": "291/1",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:06Z",
+   "reviewed": {
+    "decor.svg": "af176ed8940871b4b4c6b1ab6f16667683b328b1",
+    "drawing.svg": "89b76d964b7d930d322fb89a2832eaa46503deb0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "3eea0557bbfcd0972ca480207f3cfdc805631231"
+   },
+   "coverage": {
+    "E-5": "mountains as on the game map, wood edge light and loose, clean",
+    "F-5": "river follows the channel of the data, banks change weight where people can wade, small shrine in place, clean",
+    "E-6": "river runs on to where land and game map end it, bank lines taper, clean",
+    "F-6": "open floor with tufts and palms as on the game map, no wall across, clean",
+    "G-5": "floor edge open under the wood, palms as on the game map; floor stops short of the land in c3 to d3, checked against the walkable floor",
+    "H-5": "footpath and its retaining wall sit on the path of the texture",
+    "G-6": "footpath in place, both ledges are retaining walls beside it, way free",
+    "H-6": "small dark blot stands where the game map has it, tufts fit, no way closed",
+    "I-5": "footpath straight as in the texture, floor edge open, tufts fit; clean",
+    "J-5": "river and banks follow the data, bank lines taper at the north end, clean",
+    "I-6": "wood fills the hill off the floor, floor edge open, clean",
+    "J-6": "bridge open for the path, its two edges solid, river runs under it, ledges are retaining walls",
+    "K-5": "wood light and loose at its edge, mountains beyond, clean",
+    "K-6": "floor ends open into the wood as the data does, clean",
+    "F-7": "north dome stands on the data's circle, floor edge open beside it, clean",
+    "E-8": "dome edge and loose wood, floor begins where the data has it, clean",
+    "F-8": "middle river comes out from under the dome, footpath and its two retaining walls in place, clean",
+    "G-7": "footpath with its retaining walls, ruin's terrace walls drawn straight, the arc is the steep face of a round hill (seen in 3D)",
+    "H-7": "ruin's walls crowd but follow the drops, floor edge open into the wood",
+    "G-8": "bridge open for the path, middle river solid beside it, tufts and palm fit; clean",
+    "H-8": "floor ends open, loose wood and mountains as on the game map, clean",
+    "J-7": "river turns as in the data, banks light where people can wade, _832 lies in the water and needs no opening",
+    "K-7": "footpath on the path of the texture, floor edge open, clean",
+    "J-8": "river's bend and banks right, floor edge open, clean",
+    "K-8": "the stone gate shuts the way to the look, and the retaining wall narrows the steps; torii and boulders are right",
+    "E-9": "floor edge open into loose wood, footpath bend right, clean",
+    "F-9": "path and its retaining wall in place, pool's west bank fits the data, clean",
+    "E-10": "bridge open for the path, _830 on it is open; west end of the river as the data has it, clean",
+    "F-10": "river's banks light where people wade and heavy farther east as the data has it, dome on its circle, clean",
+    "G-9": "pool and the river's loop follow the data's shore, _831 lies in the water and needs no opening, floor edge open into the wood",
+    "J-9": "river and rock edge follow the data, clean",
+    "K-9": "cleft open at its end where the data's floor stops, torii of the game map just south of it on no wall, clean",
+    "E-11": "floor edge open, loose wood, palm as on the game map, clean",
+    "F-11": "footpath and its retaining wall follow the texture, clean",
+    "E-12": "south river's bend right, wood loose, clean",
+    "G-11": "wood off the floor as on the game map, dome's edge clean",
+    "G-12": "wood right, east end of the south river where the land ends, clean",
+    "F-12": "the south bridge is drawn whole though it has collapsed, and the footpath runs over its gap; river and dome are right",
+    "E-13": "south dome's edge and the end of the river beside it, clean"
+   },
+   "summary": "The map reads well and keeps the game map's composition: footpath, rivers, domes, wood and mountains are all there and in their true places, and the floor matches the walkable floor. The south bridge is drawn whole although it has collapsed, and the stone gate at the shrine is drawn as a closed bar across the only way. The rest is blemishes."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-12/c3",
+   "box": [
+    777,
+    1536,
+    791,
+    1559
+   ],
+   "ids": [
+    "floor-4",
+    "wall-57",
+    "wall-58"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south bridge is drawn whole but has collapsed",
+   "text": "The bridge at (784, 1548) is broken in the middle. The texture and the 3D view from (797, 1548) looking west show two stubs with their stones lying in the river. Along x 784 the floor ends at about y 1545 (18 yalm), falls to the river bed at 9 to 11 yalm, and starts again at about y 1550 (19.9 yalm). The game map draws no bridge here either. Right: two short stubs, floor-4 split into y 1538 to 1545 and y 1550 to 1557, with wall-57 and wall-58 split the same way and open water between them. Close no bank across the gap with a heavy line, as the data lets people wade here. The other three bridges are whole in the texture and stay as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "F-12/c3",
+   "box": [
+    779,
+    1544,
+    789,
+    1551
+   ],
+   "ids": [
+    "footpath"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The footpath runs across the gap of the broken south bridge",
+   "text": "The footpath goes on without a break over the river at (784, 1548), where the bridge has collapsed: there is no deck from about y 1545 to 1550 (see the texture, and the 3D view from (797, 1548) looking west). Right: end the path on the north stub at about y 1545, start it again on the south stub at about y 1550, and let the river's water show between them. On the game map too the path stops at this river. The cartographer has the bridge itself in a finding of its own.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "K-8/b4",
+   "box": [
+    1385,
+    1060,
+    1399,
+    1065
+   ],
+   "ids": [
+    "stone-gate"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stone gate reads as a bar that shuts the way to the shrine",
+   "text": "stone-gate is a closed box 12 px wide, wider than the path and the steps, so at normal size it looks like a wall across the only way to the cleft. In 3D it is a gate with two pillars and a beam high overhead, and people walk through it. Right: the way stays visibly open, for example with only its two pillars as small shapes on either side at about x 1387 and x 1397, and nothing between them. The steps and the ten torii north of it can stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "K-8/b4",
+   "box": [
+    1379,
+    1053,
+    1405,
+    1057
+   ],
+   "ids": [
+    "wall-61",
+    "wall-62"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The retaining wall leaves only half the width of the steps open",
+   "text": "wall-61 ends at x 1389 and wall-62 starts at x 1395, exactly at the sides of the steps, but the drawn ends reach about 1.5 px farther, so only about 3 of the 6 px stay open. Right: end wall-61 at about x 1387 and start wall-62 at about x 1397, so that the full width of the steps shows.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
