@@ -220,7 +220,7 @@
 <path id="hut.west" class="rm-f-building rm-m-building" d="M211.5,230 A6,6,0,0,1,223.5,230 V236 A6,6,0,0,1,211.5,236 Z" data-area="huts"/>
 <path id="hut.middle" class="rm-f-building rm-m-building" d="M227.75,230 A6,6,0,0,1,239.75,230 V236 A6,6,0,0,1,227.75,236 Z" data-area="huts"/>
 <path id="hut.east" class="rm-f-building rm-m-building" d="M243.5,233.25 A6,6,0,0,1,255.5,233.25 V239.5 A6,6,0,0,1,243.5,239.5 Z" data-area="huts"/>
-<path id="rhinostery.building" class="rm-f-building rm-m-building" d="M312.25,243.5 H328 A6.75,6.75,0,0,1,328,257 H319 V268.75 H325.25 V271 H328 A6.75,6.75,0,0,1,328,284.5 H327 V288 H310.75 V284.25 A6.75,6.75,0,0,1,312.25,271 H315 V257 H312.25 A6.75,6.75,0,0,1,312.25,243.5 Z" data-area="rhinostery"/>
+<path id="rhinostery.building" class="rm-f-building rm-m-building" d="M310,243.5 H330.25 L334.75,248 V252.5 L330.25,257 H319 V268.75 H325.25 V271 H330.25 L334.75,275.5 V280 L330.25,284.5 H327 V288 H310.75 V284.5 L305.5,280 V275.5 L310,271 H315 V257 H310 L305.5,252.5 V248 Z" data-area="rhinostery"/>
 <path id="rhinostery.stairs-edge" class="rm-m-building" d="M310.750,284.500 L323.562,284.500" data-area="rhinostery" style="stroke-linecap:butt"/>
 <path id="rhinostery.stairs-edge.joint" d="M310.438,284.500 a0.3125,0.3125 0 1 0 0.625,0 a0.3125,0.3125 0 1 0 -0.625,0 Z" class="rm-f-ink"/></g>
 </g>
@@ -228,7 +228,9 @@
 </g>
 <g id="decorations" inkscape:groupmode="layer" inkscape:label="decorations"><g id="decorations.gen">
 <g id="decorations.gen.stencils"/>
-<g id="decorations.gen.decor"/>
+<g id="decorations.gen.decor"><path id="north.arrow" class="rm-m-leader" d="M268.5,168 V152.5" data-area="north-way"/>
+<path id="north.arrow-head" class="rm-f-label" d="M268.5,147.5 L271,154.5 L268.5,152.5 L266,154.5 Z" data-area="north-way"/>
+</g>
 </g>
 <g id="decorations.art" inkscape:groupmode="layer" inkscape:label="decorations.art"/>
 </g>
