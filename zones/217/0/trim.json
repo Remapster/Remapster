@@ -8,6 +8,16 @@
     {
      "source": "main",
      "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      216,
+      144,
+      404,
+      260
+     ]
     }
    ],
    "ops": [
@@ -35,17 +45,6 @@
      "op": "cut",
      "above": 3,
      "why": "the rock over the tunnels (nr_tnl_*) and over their mouths (nr_16a_tu_ed1), the outer hills (md_*) that lie over tunnels, and the upper parts of towers, gates and camps"
-    },
-    {
-     "op": "cut",
-     "h": 61.05,
-     "box": [
-      306,
-      375.5,
-      326,
-      384.5
-     ],
-     "why": "the roof of the tunnel to Rolanberry Fields [S]: the data calls its floor unreached, so the cut over the floor does not open it"
     },
     {
      "op": "keep",
@@ -116,7 +115,7 @@
       69.5,
       95
      ],
-     "why": "south-west: hilltops above the tunnel to Jugner Forest [S], which itself climbs to 69"
+     "why": "south-west: hilltops above the closed tunnel mouth at D-10, whose floor climbs to 69"
     },
     {
      "op": "notfloor",
@@ -133,12 +132,11 @@
      "why": "south: hilltops at 64 and 71 yalms above the cliffs; the ways and tunnels stay under 62.5"
     },
     {
-     "op": "keep",
-     "ids": [
-      "0:567",
-      "0:568"
+     "op": "notfloor",
+     "names": [
+      "se_lw_fl*"
      ],
-     "why": "the ramp and tunnel behind the closed gate of the eastern fort: floor at 49 to 53, over the cut; nobody reaches it, so its roof may stay to show its course"
+     "why": "the surface of the sea, a painted sheet at -1 yalm under the 30 yalm cliffs: the game map draws it as water"
     }
    ]
   }
