@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,17 +78,16 @@
    "at": "2026-12-28"
   },
   {
-   "id": "door-77s-closed",
-   "text": "The walkway ends at door _77s with a line across, so svgq doors reports it shut. This is meant: the game map closes it there, this map's floor ends there, and the brief names no passage. In 3D (whole zone) a walkway does go on east of the door, but I found it in no other map of the zone.",
+   "id": "passage-77s",
+   "text": "New in r1 (F001): the walkway at door _77s is a passage to 259/15, left open and running on 36 px. The brief's passage table does not list it, and the game map closes it with a thin line. In 3D the walkway goes on into map 15. This replaces door-77s-closed of r0, which was wrong. The game map draws no thick bar here, unlike at the ways to 259/2 and 259/8. compose dashes the sides here because the gate wall lies over the way (E-02); I set no data-covered. The two 5 px gaps lint reports are the ends of the walkway sides at x 1717, 5 px past the outer wall they cross at x 1712: nothing is open there.",
    "applies_to": {
     "box": [
      1704,
      1328,
-     1728,
+     1760,
      1376
     ]
    },
-   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -170,6 +186,21 @@
    },
    "outputs": {
     "drawing.svg": "bf3c8c3552fe8f40e0968ef3f5d777ee1a2e4758"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   },
+   "outputs": {
+    "drawing.svg": "aada144a0be539dc05e2f8bffc50c9fed9ed4683"
    }
   }
  ]
