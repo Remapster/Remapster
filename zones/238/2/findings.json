@@ -70,6 +70,48 @@
     "decorator:pond-green-water": "followed"
    },
    "summary": "The map follows the game map closely: the grove, the lake, the walkways and the Rhinostery are all there, the ways are open and the water has the green of ponds. One fault needs work: the way up to the deck of the two-storey house looks shut. The leader of Federal Magic Reserve and the west side of the south-west house are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T01:10Z",
+   "reviewed": {
+    "decor.svg": "c2115a54a6b73540a391c85ca7fd930b4856e248",
+    "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+    "labels.json": "ae9f01180d216f9389f351caad29c4e699fc12bb",
+    "map.svg": "2357760bf613bc5ce192a1df2a8d535c5d1ebb26"
+   },
+   "coverage": {
+    "D-6": "unchanged, west house and bank clean",
+    "E-6": "unchanged, deck's north line joins house and bank",
+    "D-7": "unchanged, ways of the yard open",
+    "E-7": "way up to the deck now open, about 10 px; wall-3 is only a short stub at the bank, which does no harm; steps as wide as the opening",
+    "F-6": "unchanged, name and shore clean",
+    "G-6": "unchanged, hatter's leader clear",
+    "F-7": "unchanged, west shore closed",
+    "G-7": "leader now slants to the dot in the middle hut, clear of the link",
+    "H-6": "unchanged, shore meets the way north",
+    "H-7": "unchanged, east hut and walkway clean",
+    "D-8": "unchanged, fork of the grove ways open, name's letters clear of the bank",
+    "E-8": "unchanged, way east open",
+    "F-8": "unchanged, way to the street open",
+    "G-8": "leader crosses quay and water beside the jetty, whose way in is free now",
+    "H-8": "unchanged, square and its ways open",
+    "I-8": "unchanged, walkway open and joined",
+    "H-9": "name of the Magic Reserve moved out of the cell, way to Port Windurst open",
+    "I-9": "unchanged, shores closed",
+    "C-9": "south-west house's north end follows the bank round, no gap",
+    "D-9": "unchanged, way south open",
+    "C-10": "west side of the house is straight, bank joins at its south end without a gap",
+    "D-10": "unchanged, south-east house whole",
+    "E-10": "unchanged, east bank closed",
+    "G-10": "unchanged, way fades out open",
+    "H-10": "unchanged, sides of the way closed",
+    "I-10": "unchanged, lake corner closed",
+    "C-11": "unchanged, way into the south yard open",
+    "D-11": "unchanged, south house whole"
+   },
+   "summary": "All three findings are fixed: the way up to the deck of the two-storey house is open, the leader of Federal Magic Reserve runs clear of the jetty, and the south-west house has a straight west side. Nothing new was found in the changed cells and those next to them."
   }
  ],
  "findings": [
@@ -89,7 +131,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the way up to the deck of the two-storey house looks shut",
@@ -113,6 +155,13 @@
       "wall-3",
       "wall-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3 starts at x 648 and the step of floor-18 runs from x 635 to 648, so about 10 px stay open beside the gold landing; stairs.deck has the same width"
     }
    ]
   },
@@ -131,7 +180,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the leader of Federal Magic Reserve runs up inside the jetty",
@@ -153,6 +202,13 @@
      "changed": [
       "shop.magic-reserve"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader slants in from the lower left over the quay and the water, clear of the jetty's sides, and ends on the same dot in the middle hut"
     }
    ]
   },
@@ -171,7 +227,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the west side of the south-west house is bent",
@@ -193,6 +249,13 @@
      "changed": [
       "house.south-west"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the west side is one upright line at x 371 with a rounded lower end; it covers or meets the bank line, and no strip of floor shows"
     }
    ]
   }
