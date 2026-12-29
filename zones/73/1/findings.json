@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "73/1",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -36,5 +36,83 @@
    "summary": "The map shows all halls, corridors and doorways of the data in the layout of the game map, with every wall joined and every hall reachable. Stairs are drawn where the texture has them, and the four dummy doors and the south end are closed. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    820,
+    948,
+    844,
+    972
+   ],
+   "ids": [
+    "teleporter-a",
+    "teleporter-b",
+    "teleporter-c",
+    "teleporter-d"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The teleporter platforms are a bare ring, unlike on the other maps",
+   "text": "One landmark has one drawing in a zone (Z-01). The four platforms here are the same thing in the game as on the other maps: a square stepped base with a blue disc. Here each is a ring alone. The common form is that of maps 73/2, 73/3 and 73/6: a square outline round a ring, both rm-s-decoration and with no fill (20 by 20 px, ring r=6). Give each of the four its square base and the same ring, at (832, 960), (1088, 960), (832, 1216) and (1088, 1216). Also in: I-8, G-10, I-10.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F008",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    820,
+    884,
+    844,
+    908
+   ],
+   "ids": [
+    "stair-832-896-1",
+    "stair-832-896-2",
+    "stair-832-896-3",
+    "stair-832-896-4",
+    "stair-832-896-5"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
+   "text": "The flight is 12 px wide in the texture, between two raised borders, and maps 73/2 and 73/3 draw it so. Here its lines are 20 px long, nearly from wall to wall. Shorten each line to the 12 px of the flight, centred in the corridor, so that the same stairs look the same on all maps. The ids are those of the flight at (832, 896); the other flights of this map have the same length of line. Also in: H-8, I-7, F-8, G-8, F-10, G-10, I-9, I-10, H-10.",
+   "status": "open"
+  }
+ ]
 }
