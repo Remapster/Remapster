@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "264/11",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -146,6 +146,41 @@
      "text": "The drawing here is unchanged and nobody has checked it in the game yet. The data still has the ramp and the tops as walkable, so the question stays with the editors."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-8",
+   "box": [
+    1206,
+    1020,
+    1264,
+    1077
+   ],
+   "ids": [
+    "root-hollow.grain"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The hollow tree at the dead end has grain lines only here",
+   "text": "The hollow tree round the dead end stands on 264/2 at (970, 1175) and 264/6 at (1080, 840) as well, as a plain outline. Only here it has three brown lines inside. Right: the plain outline, as on the two others (Z-01).",
+   "status": "open"
   }
  ]
 }
