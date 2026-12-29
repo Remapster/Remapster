@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "aab3e70bf9ee06ee7d6c83db19a86f70fc5b9666",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "judenah-place",
+   "text": "Judenah Signal Tower stands at its place in the data, (1408, 1203). The game map prints its figure about 70 px further east. Its figure is the game map's, made smaller so that it covers neither the wall north of it nor the dashed tunnel beside it.",
+   "applies_to": {
+    "box": [
+     1386,
+     1170,
+     1430,
+     1222
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "aydeewa-names",
+   "text": "The game map does not name the tunnels. The walls leave no room for most of their names, so four Aydeewa Subterrane names and one Mamook name stand outside with a leader instead of an arrow. The leader of the one for (848, 875) crosses two ledges.",
+   "applies_to": {
+    "box": [
+     830,
+     500,
+     1480,
+     1540
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "aydeewa-shared",
+   "text": "One label, exit.zone_line:z1f4, names five tunnels, as compose groups them: (917, 1328), (788, 1424), (720, 1184), (789, 1265) and (616, 1297). It stands in the middle of them without an arrow, because one arrow would show only one of the five. It lies over a grid line and touches the ends of two or three short ledges; no free spot was found near.",
+   "applies_to": {
+    "box": [
+     600,
+     1180,
+     940,
+     1430
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hills",
+   "text": "The hills follow the groups on the game map, moved up to 32 px to keep clear of walls and names. 37 for which there was no room are left out. Some stand on floor: the high ground that the game map draws as hills is floor in the data.",
+   "applies_to": {
+    "box": [
+     340,
+     500,
+     1560,
+     1860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "frame-walls",
+   "text": "wall-1, wall-2 and wall-3 run along the outer edge of the picture (x 0, y 0 and y 2048), where there is no wall in the zone. They look like leftovers.",
+   "applies_to": {
+    "feature": "wall-1"
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "aab3e70bf9ee06ee7d6c83db19a86f70fc5b9666",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "decor.svg": "dba82d57db5380ee1659fe98eeefe398807b5840",
+    "labels.json": "160e13d6ddc9485cfd85bd41ac48e0c03080e6a3"
+   }
+  }
+ ]
+}
