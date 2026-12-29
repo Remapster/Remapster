@@ -1,0 +1,91 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the whole walkable floor: the cave ways and halls, their rock ceilings cut away",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "rock ceilings and arches over the ways"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      273.8,
+      194.5,
+      275.4,
+      195.6
+     ],
+     "h": [
+      11.75,
+      13.35
+     ],
+     "why": "a shoulder high on the ice column of the north hall, 5 yalm over the ground"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      303.7,
+      220.7,
+      305.3,
+      222.5
+     ],
+     "h": [
+      12.45,
+      15.05
+     ],
+     "why": "a shoulder high on the ice column of the east hall, 5 yalm over the ground"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      221.5,
+      279.1,
+      225.7,
+      281.6
+     ],
+     "h": [
+      9.15,
+      11.35
+     ],
+     "why": "shoulders of the ice ring door01 in the way between the two halls: frame, not floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      299.8,
+      240.9,
+      301.7,
+      243.1
+     ],
+     "h": [
+      8.65,
+      10.65
+     ],
+     "why": "top of a rock column in the east hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      274.9,
+      263.9,
+      277.1,
+      265.0
+     ],
+     "h": [
+      16.35,
+      17.55
+     ],
+     "why": "a fold in the tunnel's rock ceiling, 9 yalm over the way"
+    }
+   ]
+  }
+ ]
+}

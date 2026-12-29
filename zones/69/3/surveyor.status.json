@@ -1,0 +1,167 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (caves 0.992; all floor 0.992); marked not floor, in none of these shares: 6.9 m.u.² of reached floor: caves.ops[1] 0.4 (a shoulder high on the ice column of the north hall, 5 yalm over the ground); caves.ops[2] 0.5 (a shoulder high on the ice column of the east hall, 5 yalm over the ground); caves.ops[3] 4.6 (shoulders of the ice ring door01 in the way between the two halls: frame, not floor); caves.ops[4] 0.5 (top of a rock column in the east hall); caves.ops[5] 1 (a fold in the tunnel's rock ceiling, 9 yalm over the way); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+    "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+    "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-drops",
+   "text": "Each of the three big halls is cut in two by a rock drop of about 4 yalm that runs from wall to wall. The game map does not draw them. The preview traces only their middle: run each ledge to both walls. North hall, at about y 201: high south (11 yalm), low north (7). West hall, at about y 249: high south (7), low north (3). East hall, at about y 231: high north (7), low south (3). No ramp was seen inside the halls; the ways round are the tunnels with the slopes at (249,218) and (279,262). So each is a drop people can only go down.",
+   "applies_to": {
+    "box": [
+     249,
+     199,
+     312,
+     252
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "The preview leaves gaps in natural walls where the rock stands all the same: north hall, inner corner (279..285, 198..204); the two south-western halls, east walls (236, 268..274) and (220, 284..290); short ones at (283,241), (298,223) and (248,251). Close them along the floor edge.",
+   "applies_to": {
+    "box": [
+     212,
+     197,
+     299,
+     291
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-ends",
+   "text": "The preview draws a line across the ends of the tunnels at (190,297), (231,224), (239,296), (280,174), (312,207) and (320,248). They are the passages of the brief, and open. At (190,297), (280,174) and (312,207) the way goes through a ring of ice (door01), white in the picture: its flared rim reaches past the tunnel walls and is not the shape of the wall.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-ring",
+   "text": "The white thing in the short way between the two south-western halls is a ring of ice (door01, door _jxk of the brief) with a round opening in the middle. The way goes through it, and the game map draws it open.",
+   "applies_to": {
+    "box": [
+     221,
+     277,
+     227,
+     283
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-columns",
+   "text": "Two columns of ice go from floor to ceiling at (276,194) and (304,222), about 5 map units wide at the foot; the trim shows the foot, cut open at the top. A rock column at (300.5,242) shows as a white hole: solid rock, not a hole in the floor. The game map draws none of the three.",
+   "applies_to": {
+    "box": [
+     273,
+     191,
+     307,
+     244
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-upper-floor",
+   "text": "The map has one floor. All six pieces the data has on level 1, P64 of the brief too, are crumbs on ice, rock columns and the tunnel ceiling, and are marked as not floor: draw no floor-L1 and no bridge at P64.",
+   "applies_to": {
+    "box": [
+     221,
+     194,
+     306,
+     282
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "southwest-end",
+   "text": "The tunnel in the south-west ends at (184,344) in the data, and the brief lists no exit or passage there. It is a dead end, closed on the game map too.",
+   "applies_to": {
+    "box": [
+     181,
+     326,
+     188,
+     346
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes only the rock ceiling and what hangs from it, and the tops of columns and ice rings. No shape the game map draws is gone.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+    "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+    "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+   },
+   "outputs": {
+    "trim.json": "ff2db65c4164c532b8f9e03b2fe57c6398c6eae4"
+   }
+  }
+ ]
+}
