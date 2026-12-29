@@ -1,6 +1,12 @@
-# Mamool Ja Training Grounds, 66/7, round r0
+# Mamool Ja Training Grounds, 66/7, round r1
 
-First drawing. There were no remarks and no findings.
+There were no remarks.
+
+## This round
+- F001: the terrace east of ledge-49 has its ledge, also under the walkway. In r0 I had left it out after measuring at one spot where the step is low; that was wrong.
+- F002: ledge-68 goes on under the walkway and past it to the south.
+- F003: the four short steps have a short ledge each.
+- Nothing else changed.
 
 ## What I drew
 - The outer wall, closed all round and open only at the two passages to 66/8 (doors _1un and _1uo).
@@ -14,7 +20,7 @@ All lines are redrawn by hand along the heights, so none keeps its traced id.
 - Shape and place follow the data. The game map is drawn a little larger, up to about 14 px off at the edges.
 - South court: the wall stands at the foot of the rock. The strips on top of the rock, about 7 yalms over the ledge, are not drawn as floor.
 - Footbridges reach to the outer wall; the true gap is 1 to 4 px.
-- Two of the low banks at the foot of the spurs are drawn in full and one in part; the one under the east walkway is left out (0.9 to 1.2 yalm where measured).
+- The low terraces at the four inner corners of the north court (about 5 yalms, the grass at 3.3) have a ledge where their edge is a step. Between the ledges the ground slopes and is open.
 - Small steps in the caves, the cart, jars, crates and tree trunks have no line.
 
 ## Unsure
