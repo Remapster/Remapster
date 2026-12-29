@@ -36,13 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "9c4fd2040c16a8c570715a221956e38fb674a4d5",
+    "edges.geojson": "0e7743f92cf9b2a8d4d1db87ae3b7092b84db289",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "65247e290de3c83035ccfe42d0b02cdfc35b577d",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "986bc5d340f55b2b0b028814b25fe91d0ede9f34"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "stair-top-line",
-   "meant": true,
-   "text": "The line across the top end of this spiral, at u 704, is the edge of the stairs 12 yalms above the hall floor. The passage to map 2 leads on over it at that height, so it shuts nothing for people on the stairs. The way in from the hall is the open foot on the east side, at v 832.",
    "applies_to": {
     "box": [
      696,
@@ -51,6 +66,9 @@
      892
     ]
    },
+   "id": "stair-top-line",
+   "meant": true,
+   "text": "The line across the top end of this spiral, at u 704, is the edge of the stairs 12 yalms above the hall floor. The passage to map 2 leads on over it at that height, so it shuts nothing for people on the stairs. The way in from the hall is the open foot on the east side, at v 832.",
    "for": [
     "decorator",
     "reviewer"
@@ -60,9 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stair-top-line-south",
-   "meant": true,
-   "text": "The line across the top end of this spiral, at u 704, is the edge of the stairs 12 yalms above the hall floor. The passage to map 2 leads on over it at that height, so it shuts nothing for people on the stairs. The way in from the hall is the open foot on the east side, at v 1216. The way out of the west corridor passes below the line.",
    "applies_to": {
     "box": [
      696,
@@ -71,6 +86,9 @@
      1200
     ]
    },
+   "id": "stair-top-line-south",
+   "meant": true,
+   "text": "The line across the top end of this spiral, at u 704, is the edge of the stairs 12 yalms above the hall floor. The passage to map 2 leads on over it at that height, so it shuts nothing for people on the stairs. The way in from the hall is the open foot on the east side, at v 1216. The way out of the west corridor passes below the line.",
    "for": [
     "decorator",
     "reviewer"
@@ -90,8 +108,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "way-under-stairs",
-   "text": "The west corridor runs on below the last part of the south-west spiral into the hall. The ring's line across its mouth is the edge of the stairs above, not a wall; the dashed line is the corridor's south side below. The game map stops at the ring.",
    "applies_to": {
     "box": [
      646,
@@ -100,6 +116,8 @@
      1218
     ]
    },
+   "id": "way-under-stairs",
+   "text": "The west corridor runs on below the last part of the south-west spiral into the hall. The ring's line across its mouth is the edge of the stairs above, not a wall; the dashed line is the corridor's south side below. The game map stops at the ring.",
    "for": [
     "decorator",
     "reviewer"
@@ -109,8 +127,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pits-water",
-   "text": "The four grated pits are closed outlines without floor and without a pit mark. The game map fills them with the grey-green of water and the data flags water in them, so they are left for the water colour. Without that fill they look like empty paper. Nobody gets in; the line across each mouth is a low sill.",
    "applies_to": {
     "box": [
      855,
@@ -119,6 +135,8 @@
      1431
     ]
    },
+   "id": "pits-water",
+   "text": "The four grated pits are closed outlines without floor and without a pit mark. The game map fills them with the grey-green of water and the data flags water in them, so they are left for the water colour. Without that fill they look like empty paper. Nobody gets in; the line across each mouth is a low sill.",
    "for": [
     "decorator",
     "reviewer"
@@ -128,8 +146,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "basement-stairs",
-   "text": "The way east from the west corridor is on no game map beyond its mouth. It is in the data: it goes down to map 15.",
    "applies_to": {
     "box": [
      655,
@@ -138,6 +154,8 @@
      1122
     ]
    },
+   "id": "basement-stairs",
+   "text": "The way east from the west corridor is on no game map beyond its mouth. It is in the data: it goes down to map 15.",
    "for": [
     "decorator",
     "reviewer"
@@ -147,8 +165,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "straight-walls",
-   "text": "The half columns along all halls and corridors, 3 to 5 px deep, are left out (W-07). The lobes of the halls are circles of 54 px radius, as in the data.",
    "applies_to": {
     "box": [
      623,
@@ -157,6 +173,8 @@
      1430
     ]
    },
+   "id": "straight-walls",
+   "text": "The half columns along all halls and corridors, 3 to 5 px deep, are left out (W-07). The lobes of the halls are circles of 54 px radius, as in the data.",
    "for": [
     "reviewer"
    ],
@@ -174,6 +192,27 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "closed-door-545",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1000,
+     680,
+     1050,
+     750
+    ]
+   },
+   "text": "The way south from the north corridor ends at a plain wall at the door _545, v 686, by the remark behind-door-545: players never get behind that door. The data has floor and a passage to map 15 behind it; both are left out on purpose, so reach and doors name them. No opening, no door symbol, nothing past the wall. The other passage to map 15, at (768, 1088), stays open.",
+   "for": [
+    "surveyor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -205,6 +244,22 @@
    },
    "outputs": {
     "drawing.svg": "0c5f6898976074a6f364ca5f1b435d655bb5fc15"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "9c4fd2040c16a8c570715a221956e38fb674a4d5",
+    "edges.geojson": "0e7743f92cf9b2a8d4d1db87ae3b7092b84db289",
+    "features.geojson": "d80d11dc5803d0d51c55ea36710262a3c28f55e7",
+    "frame.json": "65247e290de3c83035ccfe42d0b02cdfc35b577d",
+    "trim.json": "80066f2aa68213ff1b555c50809c36a9361d1786",
+    "walkable.geojson": "986bc5d340f55b2b0b028814b25fe91d0ede9f34"
+   },
+   "outputs": {
+    "drawing.svg": "1838e6e75fd6c38140602201eb95d311897dd5e1"
    }
   }
  ]
