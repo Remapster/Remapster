@@ -95,6 +95,17 @@
      "by": "reviewer",
      "status": "accepted",
      "text": "The reply is right; I measured it again. Looking straight down in 3D, the feet of the walls stand 7.9 to 8.1 yalm (about 12.8 px) apart at (880, 860), (1216, 1116) and in both arms of the bent corridor, (1024, 1085) and (1005, 1116). The height map has the walls themselves there, about 13 px apart; the floor in walkable.geojson and the texture runs on about 3 px behind each. Position and shape come from the data (M-03), so 12 px stays. The corridors past the four passages, on 275/11, 275/10, 275/14 and 275/0, measure the same 8 yalm in 3D. So the difference between the maps is real, but where a map of this zone draws 18 px, it is that map that is too wide. Whether to have one width for the zone, and which, is for the zone review or the editors."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "The refusal is right about the data, and my reason in r0 was wrong. I looked straight down at 880,860: the feet of the walls stand about 12.5 px apart, and the 18 px floor runs on behind them. 275/11 measures the same. What stays is the difference between the maps (Z-01): all fifteen others now draw 18 px, the width nearest to the game map, and 275/12 is the only narrow one, so its corridors change width at the passages to 275/10, 275/11 and 275/14. You offered to widen on a word from here: please do. Right: every corridor 18 px wide, the chambers octagons 54 px across, the doorways at 12 px. The editors are told in the report that 18 px is wider than the walls people see.",
+     "zone": [
+      1,
+      1
+     ]
     }
    ],
    "role": "cartographer",
@@ -118,7 +129,7 @@
    "category": "correctness",
    "title": "The corridors are narrower than on the other maps",
    "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. Right: the corridor walls on the edge of the walkable floor, about 18 px apart. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
-   "status": "accepted"
+   "status": "open"
   }
  ]
 }
