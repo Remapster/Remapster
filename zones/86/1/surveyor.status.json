@@ -1,0 +1,132 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.987; all floor 0.987); marked not floor, in none of these shares: 4.7 m.u.² of reached floor: cave.ops[1] 0.9 (top of a rock bulge in the wall, 4 to 5 yalm over the sand; nobody gets up there); cave.ops[2] 0.9 (top of a rock bulge in the wall, 4 to 5 yalm over the sand; nobody gets up there); cave.ops[3] 0.9 (top of the same rock bulge in the upper cave; nobody gets up there); cave.ops[4] 1 (top of a boulder at the wall, about 5 yalm over the sand); cave.ops[5] 1 (top of a boulder at the wall, about 5 yalm over the sand); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "63250842bcd37fd5b1337719b8867622a6ec029a",
+    "frame.json": "13b3da8e23831858e3c41a897ba5e09225f65bb7",
+    "walkable.geojson": "52d8dc69cd653e3c06cd0dfe6b8f69dc38d06cf8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-between-levels",
+   "text": "A rock ledge crosses the cave here from wall to wall. The sand east of it lies about 9 yalm higher (about -1 yalm) than the sand west of it (about -10). The traced wall lines have NO line for it, though the game map draws one. Draw it from the picture and the heights: its lower edge runs about px (1061,1041), (1070,1048), (1073,1056), (1072,1064), (1068,1071). The two sides are joined on foot only by the way round through the south-east tunnel. Whether people can jump down from east to west is not in the data I have.",
+   "applies_to": {
+    "box": [
+     264,
+     259,
+     271,
+     269
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-sill",
+   "text": "Door _2e3 stands in this narrow part. The two bands of rock across the floor in the picture are the foot of its frame, not a wall: the way is open, and the floor goes on through it.",
+   "applies_to": {
+    "box": [
+     261,
+     270.5,
+     267,
+     273.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-east",
+   "text": "The straight edge at u 288 is where the data was cut: the passage to map 86/2. Leave it open. The band of rock along it is half of a door frame.",
+   "applies_to": {
+    "box": [
+     286,
+     261,
+     289,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-south-west",
+   "text": "The straight edge at v 288 is where the data was cut: the passage to map 86/6. Leave it open. The band of rock along it is half of a door frame.",
+   "applies_to": {
+    "box": [
+     229,
+     286,
+     235,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-tops",
+   "text": "Five rock tops at the wall are marked as no floor: three bulges at (258,275.6), (254,236.3) and (274,268.3), and two boulders at (251,251) and (251,267). They stand about 4 to 6 yalm over the sand and belong to the wall. walkable.floor-L1 still shows the three bulges, and one piece at (268.5,267), which is the rim of the ledge: none of the four is an upper storey.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes only the cave's ceiling and the upper part of its walls. No shape the game map draws is gone.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "63250842bcd37fd5b1337719b8867622a6ec029a",
+    "frame.json": "13b3da8e23831858e3c41a897ba5e09225f65bb7",
+    "walkable.geojson": "52d8dc69cd653e3c06cd0dfe6b8f69dc38d06cf8"
+   },
+   "outputs": {
+    "trim.json": "289f409549f3e0254578261cabfd5e48e82aade1"
+   }
+  }
+ ]
+}
