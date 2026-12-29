@@ -1,9 +1,9 @@
-# Rala Waterways [U], map 259/1: decorator, r1
+# Rala Waterways [U], map 259/1: decorator, r2
 
 There are no remarks.
 
 ## Findings
-- **F002**, partly: the four gate bars are drawn at the ways to 259/2 and 259/8. The sides of the way past them are still plain lines; to dash them, the cartographer has to set `data-covered="yes"` on `floor-2` and `floor-3`.
+None is open for me. F002 (the gate bars) is settled, and the cartographer has since had the sides of the way past both gates dashed. In r2 I changed nothing on the map.
 
 ## Drawn
 - **Water**: all channels between the outer walls and the walkway edges, the necks between the chambers, and the four L-shaped openings in the south deck, in the colour of rivers. Its edges are the drawing's own walls, because `water.webp` marks the empty ground outside the walls and not the channels.

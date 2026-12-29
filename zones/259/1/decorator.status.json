@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,6 +38,19 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "67e43a9f385e222058ab78a4fd80aa70a2c52323",
+    "edges.geojson": "e197c266dff6b8a0b4b28d24a1438fd80337da11",
+    "features.geojson": "0bc035e3df11218a0a64ef8e3280e231707907ce",
+    "frame.json": "2aad3069b75b74ac8892b0eba1e5283e7a4cb264",
+    "trim.json": "8623f7b388809b881148114184730736d725915b",
+    "walkable.geojson": "81bc4a9ddf925a531fd6090418b1dd1b56e58fb6"
+   }
   }
  ],
  "handoff": [
@@ -89,25 +102,6 @@
     ]
    },
    "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "gate-sides-not-dashed",
-   "text": "F002: the gate bars now stand at the ways to 259/2 and 259/8, but compose still draws the sides of the way past them as plain lines. A gate lies over both ways, so they should be dashed (E-02). That is set on the floor in the drawing, which is the cartographer's: data-covered=\"yes\" on floor-2 (north) and floor-3 (east). The way to 259/15 is dashed already.",
-   "applies_to": {
-    "box": [
-     1384,
-     670,
-     1416,
-     716
-    ]
-   },
-   "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
