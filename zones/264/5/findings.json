@@ -29,6 +29,33 @@
     "J-9": "rim fits the heights; loose roots and plants on the floor rightly have no line; the rest is wood"
    },
    "summary": "The ways, walls and both open passages match the heights and the texture, and every part of the floor can be reached. One fault: the two shapes for the hollow trunk stand away from the trunk and do not read as one."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T05:20Z",
+   "reviewed": {
+    "decor.svg": "d9bb5d4d5eda5a30be245ccd98b64fc61f6c257b",
+    "drawing.svg": "e0b72f873186e5181d827f89fd473ecd455cbe74",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "dde927277649c944506987f7d2c6cee23a76682a"
+   },
+   "coverage": {
+    "F-7": "only trees of the wood stand elsewhere, clear of the passage; clean",
+    "G-7": "trees moved, none on a wall or way; west passage still open and fading",
+    "F-8": "trees moved, clear of the west pocket; walls as before",
+    "G-8": "one bank tree moved, clear of the walls; the rest as before",
+    "H-7": "trees moved, clear of the north wall; walls as before",
+    "H-8": "the trunk sides now lie along the dashed way and read as bark; way and both mouths clear (F001)",
+    "F-9": "trees moved, clear of the tip of the west pocket; clean",
+    "G-9": "wood only, trees moved, crowded and looser at its edge; clean",
+    "H-9": "trees moved, clear of walls; south passage open and fading",
+    "I-8": "trees moved, clear of the way; door _7bz open, its box is only wider than the way",
+    "I-9": "trees moved, clear of the walls and the passage; walls as before",
+    "J-8": "trees moved, clear of the rim; clearing as before",
+    "J-9": "trees moved, clear of the rim; clean"
+   },
+   "summary": "The hollow trunk now reads as a trunk along its way, which was the only fault. Walls and ways are unchanged and fit the data; the trees of the wood stand elsewhere, clear of every wall and way. Nothing is open."
   }
  ],
  "findings": [
@@ -48,7 +75,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The sides of the hollow trunk stand off the trunk",
@@ -71,6 +98,13 @@
       "trunk-west",
       "trunk-east"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "trunk-west and trunk-east are now slim, ragged strips at 1012 to 1015 and 1025 to 1028 px, directly against the dashed lines, as in the texture; they cover no dash, and the way and both mouths are clear."
     }
    ]
   }
