@@ -1976,7 +1976,8 @@ function nodeHandles(t, segs) {
 const pen2d = document.createElement('canvas').getContext('2d');
 const pathOf = f => f.path ||= new Path2D(f.d);
 let order = { of: null, all: [] };
-const STANDING = new Set(['tree', 'conifer', 'palm', 'canopy', 'tuft', 'rock', 'mountain', 'hill', 'tower', 'hut', 'crystal'].map(n => '#rm-' + n));       // tokens.json, woods.standing
+const STANDING = new Set(['tree', 'conifer', 'palm', 'canopy', 'tuft', 'rock', 'mountain', 'hill', 'tower', 'hut', 'crystal',
+  'tree-bare-1', 'tree-bare-2', 'tree-bare-3', 'tree-jungle', 'tree-adoulin', 'tree-giant', 'bush-1', 'bush-2', 'bush-3', 'high-hill-1', 'high-hill-2', 'high-hill-3', 'crystal-cluster', 'tower-aht-urhgan', 'tower-horutoto', 'burrow'].map(n => '#rm-' + n));       // tokens.json, woods.standing
 const stands = i => i.tag === 'use' && (STANDING.has(i.attrs.href) || !!i.attrs['data-live']);       // a ship at its dock: compose.place_live
 const STANDS = 'Trees, towers and the like lie over all other shapes, and what stands lower on the map is in front. Ships lie over them.';
 function topFirst(t) {                                   // the items as compose lays them (woods.stand), the uppermost first
@@ -2115,7 +2116,7 @@ let ghost = null;                                        // a removed item that 
 function elementOf(i) {                                  // only what an item may be, attribute by attribute
   const e = document.createElementNS(NS, i.tag);
   for (const [k, v] of Object.entries(i.attrs)) {
-    if (!ATTRS.has(k) || k === 'href' && !/^#rm-[a-z-]+$/.test(v)) continue;
+    if (!ATTRS.has(k) || k === 'href' && !/^#rm-[a-z0-9-]+$/.test(v)) continue;
     e.setAttribute(k, k === 'class' ? v.split(/\s+/).filter(c => /^rm-[sf]-\w+$/.test(c)).join(' ') : v);
   }
   if (i.tag === 'g') e.append(...insideOf(i).map(elementOf));
@@ -2198,7 +2199,8 @@ function showNodes(t, id) {
   paint();
   if (t.nodes && !nodeHandles(t, f.segs).length) note('Zoom in to see its nodes: there are too many in sight.');
 }
-const kindNow = () => START.kinds.find(k => k.id === last.kind) || START.kinds[0], stencilNow = () => START.stencils.find(s => s.id === last.stencil) || START.stencils[0];
+const kindNow = () => START.kinds.find(k => k.id === last.kind) || START.kinds[0], stencilsHere = () => START.stencils.filter(s => !s.zones || tab && s.zones.includes(+tab.map.split('/')[0])),     // without another zone's own
+  stencilNow = () => stencilsHere().find(s => s.id === last.stencil) || stencilsHere()[0];
 function addItem(t, i) {
   t.nodes = null;
   commit(t, withItem(t.state, i), ['item:' + i.id]); t.node = null;
@@ -2223,7 +2225,7 @@ const endPen = t => { if (t?.pen) addShape(t, t.pen, false, false); };        //
 function lastNode(t) { t.pen = t.pen.length > 1 ? t.pen.slice(0, -1) : null; paint(); cursor(); }
 // The sizes that compose needs: water fades out from its edge (tokens.json, fills.water.fade_px; compose.water_fade), and a tree stands only where
 // all of it is clear (woods; woods.fill). drive_parts holds them against the file
-const FADE = 64, TREES = { size: { canopy: .56, tree: .62, conifer: .62, palm: .62 }, vary: .08, clear: 4 };
+const FADE = 64, TREES = { size: { canopy: .56, tree: .62, conifer: .62, palm: .62, 'tree-bare': .62, 'tree-jungle': 1, 'tree-adoulin': 1, bush: .8 }, vary: .08, clear: 4 };
 function roomIn(i) {                                     // how far its middle is from its edge, in px
   const f = formOf(i), b = f.box, ps = f.segs.flatMap((s, n) => n ? curve(f.segs[n - 1].p, s) : [s.p]), N = 24;
   let most = 0;
@@ -2234,12 +2236,13 @@ function roomIn(i) {                                     // how far its middle i
   return most;
 }
 function smallSaid(t, i) {
-  const b = formOf(i).box, size = [b[2] - b[0], b[3] - b[1]], tree = START.stencils.find(s => s.id === i.attrs['data-tree']);
+  const b = formOf(i).box, size = [b[2] - b[0], b[3] - b[1]], kind = i.attrs['data-tree'],
+    tree = START.stencils.filter(s => s.id === kind || kind && /^-\d$/.test(s.id.replace(kind, ''))).at(-1);        // of variants the last, the smallest
   if (i.attrs.class === 'rm-f-water' || i.attrs.class === 'rm-f-pond') {
     const beside = itemsOf(t.state).some(x => x.id !== i.id && x.layer === 'water' && meet(formOf(x).box, b));
     if (!beside && roomIn(i) < FADE * .8) note(`Away from floors and walls, water fades out over ${FADE} px from its edge, so one this narrow is faint on the finished map. A pond with an edge keeps its colour.`);
   } else if (tree) {
-    const need = tree.size.map(v => Math.ceil(v * (TREES.size[tree.id] || .6) * (1 + TREES.vary) + 2 * TREES.clear));
+    const need = tree.size.map(v => Math.ceil(v * (TREES.size[kind] || .6) * (1 + TREES.vary) + 2 * TREES.clear));
     if (size.some((v, k) => v < need[k])) note(`A tree needs ${need.join(' x ')} px with no floor, line or name in it. This wood is smaller, so it may stay empty.`);
   }
 }
@@ -2270,7 +2273,7 @@ TOOLS.stencil = {
     addItem(t, { id: newItemId(t, t.state, s.id), area: null, layer: 'decorations', tag: 'use', attrs: { ...s.attrs, href: '#rm-' + s.id, x: n2(p[0] - s.anchor[0]), y: n2(p[1] - s.anchor[1]), width: n2(w), height: n2(hh) }, inside: null });
   },
   panel: () => [section('New stencil', h('p', { cls: 'small muted' }, 'Choose one, then click on the map. Each click sets one more.'),
-    h('div', { cls: 'stencils' }, START.stencils.map(s => { const b = h('button', { tip: s.name, onclick: () => { keepLast({ stencil: s.id }); panelSync(); } }, stencilPicture(s), h('span', {}, s.name)); sync(() => { b.classList.toggle('on', stencilNow() === s); b.setAttribute('aria-pressed', String(stencilNow() === s)); }); return b; })),
+    h('div', { cls: 'stencils' }, stencilsHere().map(s => { const b = h('button', { tip: s.name, onclick: () => { keepLast({ stencil: s.id }); panelSync(); } }, stencilPicture(s), h('span', {}, s.name)); sync(() => { b.classList.toggle('on', stencilNow() === s); b.setAttribute('aria-pressed', String(stencilNow() === s)); }); return b; })),
     h('button', { cls: 'line', tip: 'Esc', onclick: () => setTool('select') }, 'Done'))],
 };
 function stencilPicture(s) {

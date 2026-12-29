@@ -382,6 +382,11 @@ class AgentInTests(Sandbox):
             self.assertNotIn(name, sizes)
             self.assertNotIn(f'rm-{name}', sprite)
             self.assertNotIn(f'>{name}<', sprite)
+        for name in ('burrow', 'tower-horutoto'):                              # the art of other zones
+            self.assertNotIn(f'style/stencils/{name}.svg', man)
+            self.assertNotIn(name, sizes)
+            self.assertNotIn(f'rm-{name}', sprite)
+        self.assertFalse([rel for rel in man if 'stencil-gallery' in rel])     # for the decorator and the reviewer
         for d in sandbox.WRITABLE:
             self.assertTrue(os.access(self.path(d), os.W_OK), d)
         self.assertFalse(os.access(self.path('brief.md'), os.W_OK))

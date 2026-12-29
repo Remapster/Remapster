@@ -1,0 +1,52 @@
+"""The stencil gallery (tools/style/gallery.py): of the stencils and tokens as they are now, every stencil in it once."""
+import copy
+import json
+import os
+import re
+import sys
+import unittest
+
+from PIL import Image
+
+from tools.mapgen import sandbox
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, os.path.join(REPO, 'tools', 'style'))
+import gallery as SG  # noqa: E402
+
+AGAIN = 'run ./mgpy tools/style/build.py --png'
+
+
+def read(*rel):
+    with open(os.path.join(REPO, *rel), encoding='utf-8') as fh:
+        return fh.read()
+
+
+class StencilGalleryTests(unittest.TestCase):
+    def setUp(self):
+        self.tokens = json.loads(read('assets/style/tokens.json'))
+        self.names = [n for n in self.tokens['stencils'] if n != 'note']
+
+    def test_the_pictures_are_up_to_date(self):
+        symbols = {n: re.search(r'<symbol\b.*?</symbol>', read('assets/stencils', f'{n}.svg'), re.S)[0] for n in self.names}
+        for name, svg in zip(SG.names(), SG.pictures(self.tokens, symbols, read('assets/style/tokens.css'))):
+            self.assertEqual(read(SG.FOLDER, f'{name}.svg'), svg, AGAIN)
+            with Image.open(os.path.join(REPO, SG.FOLDER, f'{name}.png')) as im:
+                self.assertEqual(im.info.get('gallery'), SG.sha(svg), AGAIN)
+                self.assertLessEqual(max(im.size), 1500, 'a role would see it smaller: split it (PAGES)')
+        self.assertEqual([os.path.basename(p) for p in sandbox.STENCIL_GALLERY], [f'{n}.png' for n in SG.names()])
+
+    def test_every_stencil_a_role_may_use_is_in_it_and_no_other(self):
+        ids = re.findall(r'class="id"[^>]*>rm-([\w-]+)<', ''.join(read(SG.FOLDER, f'{n}.svg') for n in SG.names()))
+        self.assertEqual(sorted(ids), sorted(set(self.names) - {*sandbox.NO_STENCILS, 'compass'}))
+
+    def test_a_stencil_without_its_use_stops_the_build(self):
+        for key in ('use', 'group'):
+            t = copy.deepcopy(self.tokens)
+            del t['stencils']['tree'][key]
+            with self.assertRaisesRegex(SystemExit, 'stencils.tree'):
+                SG.shown(t)
+
+
+if __name__ == '__main__':
+    unittest.main()

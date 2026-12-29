@@ -10,6 +10,7 @@ Writes:
   assets/ornaments/*.svg             the same block
   assets/stencils/stencils.svg       every symbol, pattern and filter in one file, with a catalogue to look at
   assets/examples/style/*.jpg        reference crops of the hand-drawn maps
+  assets/style/stencil-gallery-*.svg the stencils a role may use, with their ids and when to use each (gallery.py); .png with --png
   assets/style/preview.svg           the review sheet
   assets/style/preview.png           with --png, rendered by rsvg-convert
 
@@ -32,6 +33,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import arrows  # noqa: E402
+import gallery  # noqa: E402
 
 STYLE = 'assets/style'
 CROPS = 'assets/examples/style'
@@ -488,6 +490,7 @@ def main():
                 g.write(f.read().replace('"%s/' % HREF, '"crops/'))
             subprocess.run([exe, os.path.join(d, 'preview.svg'), '-o', png], check=True)
         print('wrote', png)
+    print('wrote', ', '.join(gallery.write(t, symbols, css, png=args.png)))
 
 
 if __name__ == '__main__':
