@@ -1,0 +1,18 @@
+# Decorator, map 69/10, round r0
+
+There were no remarks and no findings.
+
+## Drawn
+- Stairs in nine tunnel bends. The 3D view of the northern one, near (1075, 930), shows rounded treads in the rock; the other eight have the same lines in the texture. The lines are evenly fanned, not one for each tread.
+- Two landmarks in the big cavern: the pillar of ice at (744, 956) and the frozen waterfall at (800, 896), as plain outlines with paper inside. The waterfall is a little smaller than in the data on its north-east side, to keep clear of the wall.
+- Two small one-way arrows: east over ledge-1, west over ledge-2.
+
+## Left out
+- Water: the data lists none. The dark ground under the waterfall is ground.
+- Labels: the game map prints only the title, and the map has no exits.
+- Stalagmites, small ice and frost on the floor: the game map draws none.
+
+## Unsure
+- Whether people can climb back up at the two ledges. The data does not prove it.
+- Whether the bends should count as stairs: the cartographer took them for slopes.
+- Whether the two ice landmarks should stay, as the game map does not show them.

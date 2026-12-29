@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "267b73ffa1615f0f4dc0ac147c712d0439a4ea78",
+    "edges.geojson": "f83a91d4fd91ee536350455d914d45e6437a82be",
+    "features.geojson": "03c5f4a7ef3a302c8b27a9476a637b95988bde9a",
+    "frame.json": "c51026e7a3d490c243044d1bfb2abdecfcb23263",
+    "trim.json": "e88453d16ee3e6f375bf291ccacfbca5769adbce",
+    "walkable.geojson": "d5e53c3575ab9787dd4f3e15de0647654586169a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-steps",
+   "text": "The nine ribbed bends of the tunnels have faint stair lines. The cartographer took them for slopes. The 3D view of the one near (1075, 930) shows rounded treads across the climb, and the others have the same lines in the texture; such lines mean stairs (F-08). The lines are evenly fanned round each bend, not one for each tread. The floor under them is right as it is.",
+   "applies_to": {
+    "box": [
+     880,
+     900,
+     1320,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-landmarks",
+   "text": "The pillar of ice at (744, 956) and the frozen waterfall at (800, 896) are drawn although the game map shows neither: they are large solid things in the middle of floor people walk on. The data counts the hollow inside each as floor, but nobody can get in.",
+   "applies_to": {
+    "box": [
+     724,
+     868,
+     828,
+     972
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-drops",
+   "text": "Red arrows cross ledge-1 to the east and ledge-2 to the west, at 65 percent of their size as the tunnel is narrower than the full head. The floor falls about 3.5 yalms at both. Whether people can climb back near (1015, 926) and (969, 1055) is not proven by the data.",
+   "applies_to": {
+    "box": [
+     920,
+     908,
+     1064,
+     1076
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only the title, the map has no exits, and passages get no name (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "267b73ffa1615f0f4dc0ac147c712d0439a4ea78",
+    "edges.geojson": "f83a91d4fd91ee536350455d914d45e6437a82be",
+    "features.geojson": "03c5f4a7ef3a302c8b27a9476a637b95988bde9a",
+    "frame.json": "c51026e7a3d490c243044d1bfb2abdecfcb23263",
+    "trim.json": "e88453d16ee3e6f375bf291ccacfbca5769adbce",
+    "walkable.geojson": "d5e53c3575ab9787dd4f3e15de0647654586169a"
+   },
+   "outputs": {
+    "decor.svg": "dcd96427104179ace39b3e24ed7a612d8787eb2b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
