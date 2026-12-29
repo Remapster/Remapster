@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/7",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -54,6 +54,35 @@
     "I-8": "unchanged, east ledge and the fading passage are right"
    },
    "summary": "The three courts, their caves and the ways between them are right and easy to follow. The four low terraces of the north court now all have their ledges, open where the ground slopes."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:25Z",
+   "reviewed": {
+    "decor.svg": "8160a653c4540b048e51fd89bcb750a70fd4aea3",
+    "drawing.svg": "8f46cba44e31b24a203b1211eccda6ecbd2a995f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7d93cf89e930298297586edfc73180935b507e6a"
+   },
+   "coverage": {
+    "G-6": "unchanged, corner and footbridges joined",
+    "H-6": "unchanged, ramp open, northeast corner clean",
+    "G-7": "tree-1 and tree-2 stand on their trunks, clear of the ledges and of the west ramp",
+    "H-7": "unchanged but for the edge of tree-1, which keeps clear of the mound",
+    "I-6": "unchanged, the alcove is closed",
+    "I-7": "tree-3 begins south of the walkway's platform; cave mouth and passage open",
+    "I-8": "tree-3 stands on its trunk, clear of ledge-64; the passage fades out as it should",
+    "G-8": "the way between the courts is open; the tips of tree-4 and tree-5 stay clear of the north ledge",
+    "H-8": "unchanged, west ledge and ramp clean",
+    "G-9": "tree-4 and tree-5 leave the ramp in the south open",
+    "H-9": "the pool has its water; its outline is angular",
+    "G-10": "unchanged, the cave and barred-jar are right",
+    "H-10": "the pool's south shore fits the hole in the floor; ramp between ledge-130 and ledge-132 open",
+    "I-9": "door _1um and the ramp are open; the pool's east shore fits, though angular",
+    "I-10": "unchanged but for the pool's corner; cave, passage and alcove right"
+   },
+   "summary": "The three courts, their caves and the ways between them are right and easy to follow. The south court now has its pool, and five big conifers stand clear of the lines. Only the pool's angular outline is a blemish."
   }
  ],
  "findings": [
@@ -231,6 +260,13 @@
      "changed": [
       "wall-14"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-14 and its pit mark are gone, and the floor has a hole in the pool's shape; mg view from 1055,1184 shows water with leaves on it"
     }
    ],
    "role": "cartographer",
@@ -248,7 +284,7 @@
    "category": "wrong",
    "title": "wall-14 marks a pool as a pit",
    "text": "wall-14 has data-pit, so the pool in the south court is filled brown as an empty shaft. It is the same dark water as the three pools of 66/5 (north, east and south pool), with leaves floating on it, and has their shape; 66/5 and its game map show those green. In 3D the two look alike (66/7 from 1055,1184 to the east, 66/5 from 992,800 to the north-west). Take data-pit off, and leave the pool's outline to the decorator as an inner pond edge, as on 66/5 (W-12, Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -276,6 +312,13 @@
      "changed": [
       "pool-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "pool-south is one pond shape with a thin edge, and fills the hole in the floor with no gap"
     }
    ],
    "role": "decorator",
@@ -290,7 +333,7 @@
    "category": "missing",
    "title": "The pool in the south court has no water",
    "text": "The game shows still water here, as in the pools of 66/5, but the map shows a brown pit. Draw it as on 66/5: one rm-f-pond shape on water with an rm-s-water_edge line round it, along the outline that wall-14 has now. The game map here shows only the outline, without green; the same goes for the ponds of 66/3 and 66/9, which are drawn as ponds. The cartographer takes the pit mark off in a finding of its own.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -322,6 +365,13 @@
       "tree-4",
       "tree-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "five of the seven conifers are drawn, clear of every line; the two at 1026,828 and 1051,898 would have to stand 25 px or more from their trunks, so leaving them out is right"
     }
    ],
    "role": "decorator",
@@ -336,7 +386,37 @@
    "category": "design",
    "title": "The big trees of the halls are drawn on 66/9 only",
    "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (898, 1099), (952, 913), (964, 1087), (1026, 828), (1102, 1000). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
-   "status": "open"
+   "status": "accepted"
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "H-9/d4",
+   "box": [
+    996,
+    1124,
+    1116,
+    1244
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The pool's outline is a sharp-cornered polygon",
+   "text": "The hole that floor-1 leaves for the pool has about 40 straight pieces with hard corners, such as those at 1012,1191, 1077,1127 and 1113,1212, and pool-south follows it exactly. So the shore looks cut with a ruler among natural walls that are all rounded. In mg view from 1055,1184 at yaw 90 the shore is grass in soft curves. W-01 and M-02 ask for a natural edge that looks drawn by hand. Right is the same shape with its corners rounded into soft bends. Round the hole in floor-1 first and hand the new outline to the decorator, whose pool-south must follow it with no gap. Also in: I-9, H-10, I-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
