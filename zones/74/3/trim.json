@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the two great halls, the chambers and the corridors between them: one storey, all under ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, arches and the upper walls over every hall, chamber and corridor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      180,
+      220,
+      300,
+      324
+     ],
+     "h": [
+      7,
+      25
+     ],
+     "why": "cornices, wall tops, door heads and tops of pillars and pedestals: all real floor of this map lies between 0 and 6.2 yalm, and no stairs lead higher"
+    }
+   ]
+  }
+ ]
+}

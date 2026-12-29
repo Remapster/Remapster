@@ -1,0 +1,182 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (main 0.989; all floor 0.989); marked not floor, in none of these shares: 186 m.u.² of reached floor: main.ops[1] 91.5 (tops of wall cornices, door frames and vaults in the north rooms and corridors; the floor there is at 0 to 4); main.ops[2] 83 (tops of wall cornices, arches, pole tops and the machine's hanging drum in the great hall; the highest floor there is at 6); main.ops[3] 5.8 (tops of the four posts round the west teleporter); main.ops[4] 5.8 (tops of the four posts round the east teleporter); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-arc",
+   "text": "The south wall of the great hall is an arcade of windows on one smooth curve, as the game map draws it. The wall lines have only short pieces of its piers there. Draw one curve from pier to pier; do not follow the piers' outlines.",
+   "applies_to": {
+    "box": [
+     238,
+     269,
+     274,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-removed",
+   "text": "A curved terrace outside the windows (meshes 0:8, 0:9, 0:19) is removed. The data has no walkable floor on it and the game map does not draw it. The map ends at the arcade.",
+   "applies_to": {
+    "box": [
+     233,
+     269,
+     279,
+     285
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-drop",
+   "text": "The great hall has two heights: the north part at 4 yalms, the south part at about -0.5. The drop between them runs the whole width at y 263, broken only by the ramp in the middle (x 254 to 258). The game map does not draw this drop. The wall lines leave a gap in it at the west and east ends: close them. No stairs down to the south part were found.",
+   "applies_to": {
+    "box": [
+     240,
+     261,
+     272,
+     265
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "machine",
+   "text": "The round thing in the south part is a broken machine: a ring 5 to 6 yalms high round a pit whose bottom is at -6. A ramp leads from the north part onto the ring and ends over the pit. The game map does not draw it. Its wall lines are broken pieces: use the picture and heights for two circles and the ramp. The lower floor that the cover shows as hidden here lies inside the solid ring and under the ramp.",
+   "applies_to": {
+    "box": [
+     250,
+     261,
+     262,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "machine-top-removed",
+   "text": "The drum that hangs from the ceiling over the machine is cut away with the ceilings. Nobody can stand on it.",
+   "applies_to": {
+    "box": [
+     251,
+     263,
+     261,
+     273
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "upper-pieces-no-floor",
+   "text": "The upper-level pieces of 6.5 yalms and higher in brief.md (P5, P9, P10, P12, P250, P20, P18, P42, P43, P46, P52, P53, P55, P56 and the like) are tops of wall cornices, arches, door frames and the hanging drum, not bridges or galleries. Draw no floor-L1 or floor-L2 bars for them, although the brief says some cross the floor. The small ones at 3 to 4 yalms are the tops of four posts round each side teleporter. The one real way over other floor is the end of the machine's ramp.",
+   "applies_to": {
+    "box": [
+     231,
+     207,
+     281,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doorways",
+   "text": "The rooms and corridors are joined by narrow doorways, about 2 map units wide, where the game map draws the corridor at full width. The wall lines stop short of some of them. The outer doorways without a corridor behind them, such as those at the west and east ends of the side rooms, are shallow niches: no exit is in the data.",
+   "applies_to": {
+    "box": [
+     231,
+     207,
+     281,
+     242
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-stairs",
+   "text": "A flight of stairs in the middle corridor climbs south from 0 to 4 yalms.",
+   "applies_to": {
+    "box": [
+     253,
+     229,
+     259,
+     236
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   },
+   "outputs": {
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4"
+   }
+  }
+ ]
+}
