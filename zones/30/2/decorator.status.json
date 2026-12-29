@@ -1,0 +1,93 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "66752e6b58fba1acfc977109899ebd2180456922",
+    "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+    "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+    "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor-on-game-map",
+   "text": "The game map of this map draws only the edges of the land, the walkways, the title and the compass. It prints no name and draws no water, building, stairs, road, tree or other symbol, and the data has no water or rooms. So labels.json is empty, and decor.svg holds one line, the knoll at G-9. That is meant. The 3D shows many trees on the central land; they are left out because the game map draws none (L-07).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "knoll-g9",
+   "text": "The game map draws a small oval on the plateau at G-9, south of the round rock. The height map has a rock knoll there, about 25 yalm high on ground of 15. The floorplan has no line for it, so it is in the decor as an outline of land nobody reaches. compose leaves it a little thinner and lighter than the pale walls beside it. If the cartographer draws it as a pale wall like the round rock north of it, the decor's line goes.",
+   "applies_to": {
+    "box": [
+     928,
+     1119,
+     961,
+     1152
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "zone-markers-without-exit",
+   "text": "The brief lists two zone markers, at (636, 940) and (1764, 1105), and features.geojson gives them the zones 31 and 25. Neither stands on drawn floor, the table of exits is empty, and no file here has the names of the two zones. So no exit label is placed. If the map should name them, the exits have to come with the data first.",
+   "applies_to": {
+    "box": [
+     620,
+     924,
+     1780,
+     1121
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "66752e6b58fba1acfc977109899ebd2180456922",
+    "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+    "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+    "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+   },
+   "outputs": {
+    "decor.svg": "a9e5c73cd412bf642d9a5f7ebdbb63160dd491a9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
