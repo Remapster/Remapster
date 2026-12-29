@@ -1,17 +1,10 @@
-# Decorator report, map 66/1, round r0
+# Decorator report, map 66/1, round r1
 
-There were no remarks and no findings.
+**F004, the big trees: fixed.** Seven conifers (tree-1 to tree-7), one for each big trunk on the arena floors. In 3D all seven are tall trees, the thicker one at 759,1024 too, which the finding does not list. In r0 I had left the trees out because they covered the ledges. Now they are at 90 % of their size, with the crown over the trunk and the foot 14 to 31 px south of it, and they cover no ledge or wall.
 
-**Drawn:** nothing. The game map shows only the outline of the arenas and tunnels, with no water, landmark, building or name inside it. The title and the compass are added by mapgen. There are no exits, and passages get no label (E-04), so `labels.json` is empty too.
-
-**Looked at and left out**
-
-- Trees: seven big trees stand on the arena floors. I tried the tree stencil on all of them; most cover the ledges or the ways down, so I took them out again.
-- Water tank in the north-east cave: about 7 px wide and not on the game map.
-- One-way arrows at the 14 corner hollows: the smallest arrow is more than twice as long as a hollow is wide.
-- Stairs: none found. The passage to 66/4 is nearly level ground up to a gate, and the platform has a plank ramp.
+**Still not drawn:** the water tank in the north-east cave (about 7 px wide, not on the game map), one-way arrows at the 14 corner hollows (too long for them) and stairs (none found). The game map has no names inside its frame, so there are no labels.
 
 **Unsure**
 
-- Whether the editors want the trees or the tank after all. The trees would need a smaller stencil.
-- Whether the drops into the hollows need some other sign that they work one way only.
+- The trunk rings the cartographer drew for F001 show faintly through the crowns. I suggest taking them out; the reviewer decides.
+- I cannot see 66/9, so the size and placing of the trees there may differ.

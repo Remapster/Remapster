@@ -20,11 +20,48 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "eb317813b79d2c641394f8c102779c0e0b4ac775",
+    "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+    "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+    "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+    "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+    "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty",
+   "id": "trees-over-trunks",
+   "applies_to": {
+    "box": [
+     745,
+     930,
+     1240,
+     1178
+    ]
+   },
+   "text": "Each of the seven trunks now has a conifer (tree-1 to tree-7). With its foot on the trunk, a tree covers the ledge north of it in most places, so each crown lies over its trunk instead and the foot stands 14 to 31 px south of it. The trunk rings wall-101 to wall-107 show faintly through the crowns. With the trees drawn they are no longer needed: I suggest taking them out and closing the floor under them. That goes against the answer to F001, so the reviewer decides.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names-no-water",
    "applies_to": {
     "box": [
      700,
@@ -33,25 +70,7 @@
      1215
     ]
    },
-   "text": "decor.svg and labels.json are empty on purpose. Inside its frame the game map draws only the outline: no water, landmark, building or name. The brief lists no water and no exit, and the two passages get no label (E-04).",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "trees-left-out",
-   "applies_to": {
-    "box": [
-     735,
-     920,
-     1245,
-     1165
-    ]
-   },
-   "text": "Big trees stand on the arena floors; the trunks show as rings in the height map at about 771,961; 759,1024; 902,1091; 1013,1154; 1089,1143; 1223,1018 and 1201,1061. I tried the tree stencil on all seven (L-09 allows it): at 44 by 52 px most of them cover the ledges or the breaks in them where people walk down. The game map draws none, so they are left out.",
+   "text": "labels.json is empty on purpose, and the trees are the only decor. The game map draws no water, landmark, building or name here. There is no exit, and the two passages get no label (E-04).",
    "for": [
     "reviewer"
    ],
@@ -129,6 +148,23 @@
    },
    "outputs": {
     "decor.svg": "ad15fc805d211cc3ca78b919df802aa32eb12462",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "eb317813b79d2c641394f8c102779c0e0b4ac775",
+    "edges.geojson": "f2c8e9e5468cb3d5e1dface93ffa5868f6259e5c",
+    "features.geojson": "a2ed234fb6a5955e6618e53f169b542ca2176f54",
+    "frame.json": "11469e060f45313a591d0251e08a5c4423ba8459",
+    "trim.json": "89c64a514f409a443df9743527c5507643639d9b",
+    "walkable.geojson": "2b2ae9508761396340fe6620a286818adf076f74"
+   },
+   "outputs": {
+    "decor.svg": "91ebda7fca7b57f9b92846c29de5a396baba8c32",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
