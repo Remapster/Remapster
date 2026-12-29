@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "96/1",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -113,6 +113,77 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "E-9/d1",
+   "box": [
+    590,
+    1076,
+    716,
+    1162
+   ],
+   "ids": [
+    "wall-64",
+    "wall-65"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The western field is drawn as unreachable, but the fort's tunnel leads into it",
+   "text": "wall-64 and wall-65 have data-unreached=\"1\", so the western field has pale lines, which mean that players cannot get there (F-03). 96/2 shows the way to it as an open passage in the usual lines: the tunnel from Falconeye, at (384, 1088) there, which is (736, 1168) here. Its floor on 96/2 is walkable from the tower to the edge of that map, and passages.json has floor of both maps meeting there. In the 3D view of the whole zone the tunnel goes on without a barrier and comes out on the field at about (704, 1155). Its door (_2op on 96/2) looks like those of the other tunnels. The field is an island only as long as 96/1 is looked at alone, which is probably why walkable.geojson lacks it. Right: take data-unreached off wall-64 and wall-65, so that they have full strength like the walls of the other canyons. If you have a reason in the data why nobody gets through, say it in the reply; then 96/2 has to change instead.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-9/a3",
+   "box": [
+    696,
+    1152,
+    770,
+    1173
+   ],
+   "ids": [
+    "floor-29"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The western tunnel has other dashes than the six other tunnels to the fort",
+   "text": "The tunnel from the western field to the fort has thicker dashes and a lighter floor than the six others, and than the same tunnel on 96/2 (Z-01, E-08). The whole tunnel is one shape on context, floor-29, so compose makes its sides. The others, such as floor-6 with wall-29 and wall-tc4e6a.1, have the tunnel itself as rm-f-paper on floor-L0 with two rm-s-trail sides, and only the short way past the map's edge on context. Right: draw this one the same way, the tunnel up to x = 736 and the way past from there to 768, with its mouth on the field open.",
+   "status": "open"
   }
  ]
 }
