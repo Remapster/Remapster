@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "70/3",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -52,6 +52,108 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    981,
+    1059,
+    1040,
+    1113
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The counter is drawn as a wall",
+   "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here wall-1 is a built wall of 3 px instead, so the floor behind the counter looks like a walled-off room with no door. A counter gets no wall line (W-05). Take wall-1 out and leave the floor as it is; the decorator draws the counter in its place (own finding).",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    981,
+    1059,
+    1040,
+    1113
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The counter is missing from the decor",
+   "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here the decor has none, and the cartographer's wall-1 stands in its place (own finding: it goes). Draw the counter as on 70/5: paper fill, front and back line in rm-s-decoration, about 4 px deep. Its front runs where wall-1 is now: (1040,1068), (1031,1059), (1027,1059), (1000,1086), (1000,1094), (981,1113); the band lies on the south-east side of it, as the dark band in the texture.",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    951,
+    1010,
+    984,
+    1043
+   ],
+   "ids": [
+    "floor-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The way out is dashed, on the other four stable maps it is solid",
+   "text": "The way to Bastok Mines has dashed sides. The same way out of the same building is solid on 70/2, 70/4, 70/5 and 70/6. Dashes say that rock, a building or a gate lies over the way (E-02). In 3D nothing lies past this door, just as at the one of 70/5. Put data-covered=\"no\" on floor-2, so that its sides are solid and fade out.",
+   "status": "open"
   }
  ]
 }
