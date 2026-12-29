@@ -20,12 +20,53 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2c128cec229ffa1d87d1bee478f19360857e87c2",
+    "drawing.svg": "cbf03dfec04781b65886c6f250d8d09f029795c7",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2c128cec229ffa1d87d1bee478f19360857e87c2",
+    "drawing.svg": "e738439ea278c009d2588f5ab396958d1aebfe26",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "closed-exits-decor",
-   "text": "The three exits of the original (G-6, H-7, G-10) are gone here. Their names and arrows are not in labels.json, and no decor was drawn for them. The hills near the closed tunnel ends are the original's and stay: they are the range the game map shows, not part of a way.",
    "applies_to": {
     "box": [
      868,
@@ -34,6 +75,8 @@
      1312
     ]
    },
+   "id": "closed-exits-decor",
+   "text": "The three exits of the original (G-6, H-7, G-10) are gone here. Their names and arrows are not in labels.json, and no decor was drawn for them. The hills near the closed tunnel ends are the original's and stay: they are the range the game map shows, not part of a way.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +85,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gone-ground-decor",
-   "text": "The gone ground of rows 1 and 2 of the brief's table (G-10, G-6) needs no change of the decor: no stencil or label stood on it in the files this map began with, and the drawing already ends the tunnels there.",
    "applies_to": {
     "box": [
      872,
@@ -52,6 +93,8 @@
      1308
     ]
    },
+   "id": "gone-ground-decor",
+   "text": "The gone ground of rows 1 and 2 of the brief's table (G-10, G-6) needs no change of the decor: no stencil or label stood on it in the files this map began with, and the drawing already ends the tunnels there.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +103,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ledge-4-arrow-kept",
-   "text": "The red one-way arrow drop-z074 at ledge-4 stays though the exit north of it is gone. The height map still shows the tunnel floor higher north of the ledge than south of it, and Veridical Conflux 8 stands north of it at (1056, 968). That people get there by warp is inferred from the marker, not proved.",
    "applies_to": {
     "box": [
      1040,
@@ -70,12 +111,78 @@
      1025
     ]
    },
+   "id": "ledge-4-arrow-kept",
+   "text": "The red one-way arrow drop-z074 at ledge-4 stays though the exit north of it is gone. The height map still shows the tunnel floor higher north of the ledge than south of it, and Veridical Conflux 8 stands north of it at (1056, 968). That people get there by warp is inferred from the marker, not proved.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "ways-cut-to-composed-walls",
+   "text": "ways-west and ways-east were cut again from the ground of this map, up to the edge of the wall lines as compose draws them. That edge differs a little from the straight lines in drawing.svg, so decor-check says the fill lies on walls; on the composed map it does not lie over them. When a wall changes, both shapes have to be cut again.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tor-cliffs-recut",
+   "applies_to": {
+    "box": [
+     1250,
+     1026,
+     1378,
+     1182
+    ]
+   },
+   "text": "cliff-faces and the cliff lines of the Tor were made again from the cartographer's floor and the heights of 215/0. Lines run where floor meets rock, and where two floors that touch differ by more than 1 yalm. cliff-7 is now part of cliff-1. A ledge with no line towards the ground has no step over 1 yalm there: people may walk up. On the flat top the height map has a few short gaps with a rise of about 1.3 to 2.3 yalm across them; no line was drawn there, as the cartographer has floor across most of them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tor-lowest-ledge-open",
+   "applies_to": {
+    "box": [
+     1350,
+     1074,
+     1376,
+     1146
+    ]
+   },
+   "text": "The two ways up and the lowest ledge round the bay (remark tor-lowest-ledge) have no line and no rock colour across them. In the bay other ledges lie over it in the height map, so a strip about 0.8 px wide was kept clear by hand from (1357,1129) to (1355,1142), with a line on its ground side. That follows the cartographer's handoff and was not walked in this zone.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "narrow-way-1420-1196",
+   "applies_to": {
+    "box": [
+     1412,
+     1188,
+     1428,
+     1202
+    ]
+   },
+   "text": "svgq reach says the ink closes a way 4 px wide at (1420,1196), between the hill wall-518 and the hill south of it. On the composed map it still shows as a very narrow way, and the texture shows open ground there. Look whether the two outlines can stand a little farther apart.",
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
   }
  ],
  "pending": [
@@ -94,6 +201,60 @@
    "outputs": {
     "decor.svg": "241725dd3014cfc67d21e9160a85aff6f0ac614d",
     "labels.json": "92efc83f882c2e88539740b8eac60a4b4ab72f5f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2c128cec229ffa1d87d1bee478f19360857e87c2",
+    "drawing.svg": "cb684bbbdaf8f7f5374e174bb8b42db3a92e2ce9",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "56144adb32cd45581fdc0eda44e357330943dbc8",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2c128cec229ffa1d87d1bee478f19360857e87c2",
+    "drawing.svg": "cbf03dfec04781b65886c6f250d8d09f029795c7",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "463cd1a0abd32b47882df14afe2d101cc5f0cab7",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2c128cec229ffa1d87d1bee478f19360857e87c2",
+    "drawing.svg": "e738439ea278c009d2588f5ab396958d1aebfe26",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "8cc5ca904131b97a24e076ee3a4ad51cbd3a36b0",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b"
    }
   }
  ]

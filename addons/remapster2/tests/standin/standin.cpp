@@ -536,6 +536,20 @@ static void look(float to) {
 // draw call.
 static short* compass_x = nullptr; // where the game's compass is, if that can be read
 static short drawn_at = 0; // and where it was when the game drew its interface
+static float cursor[2]; // the middle of the game's mouse cursor on the screen, none at 0
+// Four corners as the game has them for its cursor: one of the pictures of its pointer, turned by 45 degrees. Its red is 0x40.
+static void draw_cursor(float scale) {
+    const float x = cursor[0] / scale + 2, y = cursor[1] / scale + 9;
+    const V v[4] = {{x, y, 0, 1, 0x80400000, 0, 0.34375f}, {x - 11, y - 11, 0, 1, 0x80400000, 0.5f, 0.34375f},
+                    {x + 7, y - 7, 0, 1, 0x80400000, 0, 0.65625f}, {x - 4, y - 18, 0, 1, 0x80400000, 0.5f, 0.65625f}};
+    dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, v, sizeof(V));
+}
+// The same picture lies level in the game's menus. This one comes after the cursor.
+static void draw_pointer() {
+    const V v[4] = {{182, 120, 0, 1, 0x80200000, 0, 0.34375f}, {198, 120, 0, 1, 0x80200000, 0.5f, 0.34375f},
+                    {182, 130, 0, 1, 0x80200000, 0, 0.65625f}, {198, 130, 0, 1, 0x80200000, 0.5f, 0.65625f}};
+    dev->DrawPrimitiveUP(D3DPT_TRIANGLESTRIP, 2, v, sizeof(V));
+}
 static HRESULT frame() {
     if (!stopped) launcher->frame();
     IDirect3DSurface8* z;
@@ -576,6 +590,7 @@ static HRESULT frame() {
     dev->SetTexture(1, off_texture);
     if (scaled) {
         dev->SetRenderTarget(interface_picture, nullptr);
+        if (cursor[0]) draw_cursor(pp.BackBufferWidth / 320.f);
         dev->SetRenderTarget(back, nullptr);
     }
     const D3DVIEWPORT8 menus = {180, 100, 20, 180, 0, 1};
@@ -584,6 +599,11 @@ static HRESULT frame() {
     const std::string before = states();
     if (interface_there) dev->DrawPrimitive(D3DPT_TRIANGLESTRIP, 0, 2);
     if (compass_x) drawn_at = *compass_x;
+    if (cursor[0]) {
+        if (!scaled) draw_cursor(1);
+        draw_pointer();
+        dev->SetStreamSource(0, menu, sizeof(V)); // Direct3D takes it away for vertices from memory
+    }
     same_states &= before == states();
     dev->EndScene();
     same_states &= before == states();
@@ -770,6 +790,34 @@ static void test_compass() {
     }
     launcher->command("compass");
     CHECK(whole_frames(3) && !over_menu() && menu_over_map() && map_there(), "off: only the map");
+}
+
+// The game's mouse cursor lies over all of ours, once and with the game's own states, and nothing else of the game comes along.
+static bool cursor_there() { return at(int(cursor[0]), int(cursor[1])) >> 16 == 0x40; }
+static bool pointer_there() { return at(190, 125) >> 16 == 0x20; }
+static void test_cursor() {
+    cursor[0] = 190, cursor[1] = 240;
+    CHECK(whole_frames(3) && cursor_there() && pointer_there() && menu_over_map(), "the map is under it: the game draws its cursor");
+    launcher->command("top");
+    CHECK(whole_frames(3) && cursor_there() && !menu_over_map() && !pointer_there(), "on top: the cursor alone lies over the map: %06lx", at(190, 240));
+    cursor[0] = 250;
+    CHECK(whole_frames(1) && cursor_there() && at(190, 240) >> 16 != 0x40, "it moves, and is there once");
+    scaled = true;
+    CHECK(whole_frames(1) && cursor_there(), "the interface has a size of its own: the cursor is where it belongs: %06lx", at(250, 240));
+    scaled = false;
+    launcher->command("under"), launcher->command("compass");
+    cursor[0] = 190, cursor[1] = 206;
+    CHECK(whole_frames(3) && at(190, 206) == 0x40FF00 && menu_over_map() && pointer_there(), "over a part that lies over the interface: %06lx", at(190, 206));
+    launcher->command("compass"), launcher->command("full");
+    cursor[0] = 450, cursor[1] = 450;
+    CHECK(soon([] { return at(430, 430) != WORLD; }) && whole_frames(1) && cursor_there(), "over the full map");
+    const HRESULT hr = reset(1024, 768);
+    CHECK(SUCCEEDED(hr) && soon([] { return at(430, 430) != WORLD; }) && whole_frames(1) && cursor_there(), "reset while we have it: %08lx", hr);
+    reset(800, 600);
+    launcher->command("full");
+    CHECK(soon([] { return at(430, 430) == WORLD; }), "the full map is gone");
+    cursor[0] = 0;
+    CHECK(map_comes() && whole_frames(3), "no cursor: all is as before");
 }
 
 static void test_state() {
@@ -2316,6 +2364,7 @@ int main(int argc, char** argv) {
     CHECK(launcher->console.size() == 1 && launcher->console[0] == "standin_console", "a line for the console gets there, and not into chat");
     for (auto& line : launcher->chat) CHECK(line.find("standin_console") == std::string::npos, "no line for the console in chat");
     test_compass();
+    test_cursor();
     test_state();
     test_mouse();
     test_quiet_frames();

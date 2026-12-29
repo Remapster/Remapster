@@ -1,6 +1,9 @@
 //! The part of Direct3D 8 that we use, by place in the method tables of d3d8.h. No crate has it: Microsoft's starts at
 //! Direct3D 9. What this module exports is safe once `Device::from_raw` got a live device.
-use crate::view::{self, Matrix};
+use crate::{
+    cursor::{Corner, Quad},
+    view::{self, Matrix},
+};
 use rm_core::state::Eye;
 use std::{ffi::c_void, marker::PhantomData, mem::transmute, ptr::null_mut};
 
@@ -58,6 +61,7 @@ mod texture {
 
 const A8R8G8B8: u32 = 21;
 const TRIANGLES: u32 = 4;
+pub const STRIP: u32 = 5;
 /// D3DTS_VIEW and D3DTS_PROJECTION.
 const VIEW: u32 = 2;
 const PROJECTION: u32 = 3;
@@ -117,6 +121,13 @@ struct Com(Raw);
 impl Com {
     fn new(p: Raw) -> Res<Com> {
         if p.is_null() { Err(INVALID) } else { Ok(Com(p)) }
+    }
+
+    /// Width and height, of a surface.
+    fn size(&self) -> Res<[u32; 2]> {
+        let mut desc: SurfaceDesc = [0; 8];
+        call!(self.0, surface::GET_DESC, &mut desc => *mut SurfaceDesc)?;
+        Ok([desc[6], desc[7]])
     }
 }
 
@@ -221,9 +232,7 @@ impl Device<'_> {
     }
 
     pub fn back_buffer_size(self) -> Res<[u32; 2]> {
-        let mut desc: SurfaceDesc = [0; 8];
-        call!(self.back_buffer()?.0, surface::GET_DESC, &mut desc => *mut SurfaceDesc)?;
-        Ok([desc[6], desc[7]])
+        self.back_buffer()?.size()
     }
 
     /// The window that the game made the device for, null if it named none.
@@ -235,12 +244,18 @@ impl Device<'_> {
 
     /// Whether the game draws to the back buffer now, and not to a texture.
     pub fn on_back_buffer(self) -> bool {
-        let target = || {
-            let mut p = null_mut();
-            call!(self.0, device::GET_RENDER_TARGET, &mut p => *mut Raw)?;
-            Com::new(p)
-        };
-        matches!((self.back_buffer(), target()), (Ok(back), Ok(target)) if back.0 == target.0)
+        matches!((self.back_buffer(), self.target()), (Ok(back), Ok(target)) if back.0 == target.0)
+    }
+
+    fn target(self) -> Res<Com> {
+        let mut p = null_mut();
+        call!(self.0, device::GET_RENDER_TARGET, &mut p => *mut Raw)?;
+        Com::new(p)
+    }
+
+    /// The size of the picture that the game draws to now.
+    pub fn target_size(self) -> Res<[u32; 2]> {
+        self.target()?.size()
     }
 
     /// The game's camera: where it looks, and what it sees if that can be told. These are the matrices that the game gave Direct3D to
@@ -308,6 +323,12 @@ impl Device<'_> {
         }
         call!(self.0, slot::DRAW_UP, TRIANGLES => u32, count as u32 => u32, vertices.as_ptr().cast() => *const c_void,
             size_of::<Vertex>() as u32 => u32)
+    }
+
+    /// Draws a picture of the game's interface with the states that the device has now.
+    pub fn games_quad(self, quad: &Quad) -> Res {
+        call!(self.0, slot::DRAW_UP, STRIP => u32, 2 => u32, quad.as_ptr().cast() => *const c_void,
+            size_of::<Corner>() as u32 => u32)
     }
 
     /// Notes which states `f` sets, and to what, without setting them.

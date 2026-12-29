@@ -34,7 +34,8 @@ XLINK = 'http://www.w3.org/1999/xlink'
 STYLE_ID = 'rm-tokens'
 DRAWING_LAYERS = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'slopes', 'doors', 'decorations']
 DECOR_LAYERS = ['water', 'stairs', 'landmarks', 'decorations']
-TREES = ('canopy', 'tree', 'conifer', 'palm', 'tree-bare', 'tree-jungle', 'tree-adoulin', 'bush')           # what a wood can be of (L-07)
+TREES = ('canopy', 'tree', 'conifer', 'palm', 'tree-bare', 'tree-jungle', 'tree-adoulin', 'bush', 'bamboo')           # what a wood can be of (L-07)
+CHAINS = ('crystal-chain',)               # what compose lays along a line, data-chain (L-06)
 DECOR_ALWAYS = ('landmarks', 'decorations')
 # The map draws no door symbols (2026-12-19): pieces on this layer are read into their own group, which compose skips
 # and names in compose.json, never drawn as decorations. Stairs are the decorator's again since 2026-12-23 (F-08).
@@ -342,6 +343,9 @@ def _decor_layer(el, wrong):
         return 'decorations'
     if 'rm-s-wood' in (el.get('class') or '').split() and (el.get('data-tree') not in TREES or layer != 'decorations'):
         wrong(f'the outline of a wood is on decorations and names its kind of tree, data-tree="{"|".join(TREES)}"', el.get('id') or f'<{local(el)}>')
+    for e in el.iter():
+        if e.get('data-chain') and (e.get('data-chain') not in CHAINS or layer != 'decorations' or local(e) not in ('path', 'polyline')):
+            wrong(f'a chain is a line on decorations with data-chain="{"|".join(CHAINS)}"', e.get('id') or f'<{local(e)}>')
     return layer
 
 
