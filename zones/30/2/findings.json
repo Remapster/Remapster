@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "30/2",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -404,6 +404,53 @@
      "text": "the mound inside wall-25 has the paper colour of the land outside (#edd08e), and the floor round it and the wall are as before."
     }
    ]
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9",
+   "box": [
+    778,
+    848,
+    1490,
+    1270
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "floor-5",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-17",
+    "wall-18"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The central land of 30/1 is drawn as floor people walk on",
+   "text": "walkable.geojson of 30/2 has no floor under floor-1 to floor-5 (0 % of each); that floor is on 30/1. Here the land has full wall lines and floor and is the most prominent thing on the map, while the hills round it (such as wall-7 and wall-12) already have half their opacity. Floor belongs to one map (Z-02), and where the data has no floor none is drawn. Take out these five floor shapes and put data-unreached=\"1\" on the walls named here, so that the central land steps back like the hills. wall-6, the pit at J-9, also loses its data-pit mark, as there is no floor round it any more to have a pit in. The outlines stay, as the game map shows them. With this land gone from the floor, look at the tone of the islands again: their main floor may change. Also in: G-7, G-8, H-9, I-8, J-9, K-8, K-9.",
+   "status": "open"
   }
  ]
 }
