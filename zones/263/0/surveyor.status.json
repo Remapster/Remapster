@@ -1,0 +1,183 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (forest 0.998; all floor 0.998); marked not floor, in none of these shares: 12184.1 m.u.² of reached floor: forest.ops[3] 247.7 (tops of roots, trunks and fallen logs (levels 0 and 1 of the data show them as small floors)); forest.ops[4] 12171.1 (the grass on top of the banks, 6 to 9 yalms over the paths, behind banks of 45 degrees and more: hilltops nobody can reach. The paths lie between -8 and 2 yalms); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c40e04f9f8afa74a228e04e3f1e234ac079221ad",
+    "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+    "walkable.geojson": "2f732a3f99c0c0653714f8c599fbb3cd6278ec86"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "banks-are-hilltops",
+   "text": "The map is a maze of sunken paths (about -3 to 2 yalms) between grass banks 6 to 9 yalms high. The data counts the grass on the banks as floor players reach (levels L0 and L1 of the walkable files, about 11800 square map units). The surveyor marked everything over 3 yalms as not floor: hilltops nobody can reach. Reasons: in the area measured (box 200 225 260 285) almost none of the grass is reached over slopes under 45 degrees, half of it only at 50; all 53 doors stand on the paths. This is a judgement from the shapes, not checked in the game. Draw floor on the brown and grey paths, a wall along the foot of the banks, and no floor on the grass. walkable.floor-L0.png still shows the grass as floor: do not follow it there.",
+   "applies_to": {
+    "box": [
+     140,
+     160,
+     365,
+     375
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-arena-is-floor",
+   "text": "The round arena in the west is floor at about -1 yalm, ringed by great roots. The data says nobody reaches it, but the path from the east runs into it without a step at about 163, 293. Draw it as normal floor, not with the paler lines of a part nobody reaches. The small patches of the data on the roots round it are no floor.",
+   "applies_to": {
+    "box": [
+     144,
+     275,
+     176,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "covered-way",
+   "text": "The S-shaped tunnel, 5 to 8 yalms below the paths, joins the western part with the maze: a covered way inside this map. Its roof is cut away. The white slits at its two mouths come from the cut; the floor goes on there.",
+   "applies_to": {
+    "box": [
+     186,
+     275,
+     207,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-tunnels",
+   "text": "Two more tunnels are the exits: to Woh Gates in the west (about 171 to 182, 219 to 231) and to Cirdas Caverns (299 to 311, 253 to 265). Their roofs are cut away; the white slits at the mouths come from the cut.",
+   "applies_to": {
+    "box": [
+     170,
+     218,
+     312,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-ends",
+   "text": "Three paths end in a rock hollow under a high roof (21 to 32 yalms): at 251, 215, at 332, 215 and at 260, 335. The roof is cut away. The white strips along both sides are the cut rock walls, not openings.",
+   "applies_to": {
+    "box": [
+     248,
+     212,
+     336,
+     338
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "root-gates",
+   "text": "Four root gates cross a path, at 276, 207, at 308, 303, at 268, 311 and at 236, 239 (doors _7b0 to _7b3; a colonization reive marker stands by each). The floor runs through under them.",
+   "applies_to": {
+    "box": [
+     233,
+     205,
+     311,
+     314
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-trees",
+   "text": "The game map draws only the tree crowns of the wood, no path or wall. The trim removes the crowns, since they hide all the floor, and 16 stilted roots of great trees people walk under (yok_ne01, yok_ne02). Trunks and small roots are cut 3 yalms over the ground, so holes and star shapes on the banks are cut trunks.",
+   "applies_to": {
+    "box": [
+     110,
+     160,
+     365,
+     380
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "land-edges",
+   "text": "The straight edges of the grass, the thin brown lines with leaves and the loose rings outside it are the ends of the terrain, cut hedges and cut trunks standing on nothing. They are no walls.",
+   "applies_to": {
+    "box": [
+     110,
+     160,
+     365,
+     380
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c40e04f9f8afa74a228e04e3f1e234ac079221ad",
+    "frame.json": "31ee6ad39fb6a3f5cb13590a06023423fb0f1f16",
+    "walkable.geojson": "2f732a3f99c0c0653714f8c599fbb3cd6278ec86"
+   },
+   "outputs": {
+    "trim.json": "20d96ede94d657ed3b41d6fe9817a74aa60a10ae"
+   }
+  }
+ ]
+}
