@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6f04049cbb9221b9a5ebcf98405c0544cabd7a7b",
+    "features.geojson": "a6ad64e59f3d04db94e7a12d81d08a2298b0c08f",
+    "frame.json": "660a825e14a560e12d045d9d7be5a25bf8bfdd9a",
+    "trim.json": "d2b582cf37026048b1fcdd52b9f17824755434d0",
+    "walkable.geojson": "d48a7c0863cf051971349423dc2937ca9805f06d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "plateau",
+   "text": "The rock plateau in the main chamber, 3 to 4.5 yalm over the floor, is drawn from the height map; the game map does not show it. It reaches the wall on both sides, so people cross between the north and south parts over its two ramps only. The ramps are slopes without steps: no stairs.",
+   "applies_to": {
+    "box": [
+     968,
+     1024,
+     1072,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-sides",
+   "text": "The loose ledge ends at 975,1032, 987,1041, 1028,1071 and 1039,1071 are meant. They are the sides of the west and south ramps and end where the drop falls to about 1 yalm. Both ramp feet are open.",
+   "applies_to": {
+    "box": [
+     968,
+     1024,
+     1072,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "Left out on purpose, as on the game map: three small rock pillars at 963,1021, 1178,987 and 1186,997, and two rock columns on the plateau at 1001,1057 and 1055,1039. They are solid rock, not holes.",
+   "applies_to": {
+    "box": [
+     955,
+     980,
+     1195,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-shelves",
+   "text": "The rock shelves in the wall of the east chamber cannot be reached and have no line. The chamber's edge follows the texture, not walkable.geojson, which has square corners there.",
+   "applies_to": {
+    "box": [
+     1176,
+     964,
+     1214,
+     1006
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "All five passages are open and run on about 34 px past the door, as the style guide asks; the game map draws them closed and rounded. The north way bends north-west and the south way south-east, as in the zone's 3D view (about 2 px of doubt). The west and south-east ways open into wider caves on the next maps; only a strip as wide as the door is drawn.",
+   "applies_to": {
+    "box": [
+     860,
+     924,
+     1196,
+     1188
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6f04049cbb9221b9a5ebcf98405c0544cabd7a7b",
+    "features.geojson": "a6ad64e59f3d04db94e7a12d81d08a2298b0c08f",
+    "frame.json": "660a825e14a560e12d045d9d7be5a25bf8bfdd9a",
+    "trim.json": "d2b582cf37026048b1fcdd52b9f17824755434d0",
+    "walkable.geojson": "d48a7c0863cf051971349423dc2937ca9805f06d"
+   },
+   "outputs": {
+    "drawing.svg": "767c0815e403606246613c9f8f841b52385b506d"
+   }
+  }
+ ]
+}
