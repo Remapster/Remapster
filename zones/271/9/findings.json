@@ -24,6 +24,26 @@
     "H-10": "south mouth to 271/13 open, the way bends south-east and fades out"
    },
    "summary": "The cave system reads clearly: outline, widths and all four passages follow the data and the game map, and nothing of the game map is missing. One blemish: the west end of ledge-1 in the middle cave runs over a slope people can walk up."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:22Z",
+   "reviewed": {
+    "decor.svg": "656627a92112305d0dbab45bda601642094c2da6",
+    "drawing.svg": "db61fdfd5dade575996f1f341a5fba29386f159c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f44e50d22552cecee02eb6d45187b6ccf85cbc76"
+   },
+   "coverage": {
+    "G-7": "north cave as before: walls clean, the tunnels to 271/8 open",
+    "H-7": "as before: east side of the north cave and the tunnel south, lines clean",
+    "G-8": "as before: west mouth open and fading, the west arm ends closed",
+    "H-8": "ledge-1 is gone, with its shadow; the floor is even there and the cave wall west of it is unchanged. The drops check lists the shelf again, 1.2 to 1.3 yalm: left without a line on purpose, as on maps 13 and 17 (F002)",
+    "H-9": "as before: south cave and its three ways, no line across a way",
+    "I-9": "as before: east mouth to 271/4 open and fading out"
+   },
+   "summary": "The cave system reads clearly: outline, widths and all four passages follow the data and the game map. The short ledge in the middle cave is gone, as the zone review asked, and nothing else changed."
   }
  ],
  "findings": [
@@ -42,7 +62,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The west end of ledge-1 lies on a walkable slope",
@@ -64,6 +84,13 @@
      "changed": [
       "ledge-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the west end on the slope is gone, with the whole of ledge-1"
     }
    ]
   },
@@ -93,6 +120,13 @@
      "changed": [
       "ledge-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 is taken out and wall-t470ee west of it is as it was. The game map has no line there either"
     }
    ],
    "role": "cartographer",
@@ -110,7 +144,7 @@
    "category": "correctness",
    "title": "A low lip has a line here, the same lip on maps 13 and 17 has none",
    "text": "This short line stands free in the cave, on a lip of about 1 yalm beside the wall that runs out at both ends. The same piece of cave is on map 13 (near 842,1030) and map 17 (near 844,1160), with the same lip in the height map, and neither draws it. The game map shows no line here either. Right is one way on all three (Z-01): leave out this one line on map 9 and keep the cave wall west of it as it is.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
