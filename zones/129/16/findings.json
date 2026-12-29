@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "129/16",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -94,6 +94,41 @@
      "text": "ledge-5 is one closed thin outline on the rim of the hollow, with the floor kept in it. It stands clear of wall-t54e68, the way past it is open, and lint finds no loose end."
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    1106,
+    1003,
+    1124,
+    1021
+   ],
+   "ids": [
+    "ledge-5"
+   ],
+   "severity": "low",
+   "category": "wrong",
+   "title": "The small hole in the dead-end tunnel is not filled",
+   "text": "ledge-5 goes round a dark hole about 5 yalms deep, but is a plain outline with floor colour inside, so it reads as a rock. The same hole in the same kind of tunnel is a filled pit on map 3 (wall-taf101), map 5 (wall-2) and map 13 (wall-1). Right: the closed line with data-pit=\"1\" and its shape taken out of the floor (W-12).",
+   "status": "open"
   }
  ]
 }
