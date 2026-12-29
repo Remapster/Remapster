@@ -29,6 +29,28 @@
     "I-10": "passage to 93/5 (_kl8) is open at the gate and fades past it"
    },
    "summary": "The map shows the tunnels, hall and west chamber true to the data and the game map; all seven passages are open and no wall crosses a way. The only faults are at the rock shelf in the north of the hall: its ledge stops halfway along the rock face, and the step below it has no line."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T00:54Z",
+   "reviewed": {
+    "decor.svg": "5e972800cae4273d190b9df05e689565e440e857",
+    "drawing.svg": "87731553983aa062a70cb6f92fff9452b575644e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8141b04f1bb30455c1182d17750fecc0b479de19"
+   },
+   "coverage": {
+    "G-6": "unchanged: the passage to 93/10 is open and fades",
+    "H-6": "unchanged: tunnel walls whole",
+    "G-7": "unchanged: west chamber and its tunnel clean",
+    "H-7": "ledge-1 closes the shelf on the north wall; the cut-off spot reach lists is meant, as the rock face leaves no way up. ledge-2 stands apart from ledge-1 and the pillar; its two open ends in lint are right, the step runs out in the west. The two drops left are loose boulders",
+    "I-6": "unchanged: the passage to 93/10 is open and fades",
+    "I-7": "unchanged: hall's east side and tunnel mouth clean",
+    "H-8": "unchanged: winding tunnel whole",
+    "I-8": "unchanged: the bend is clean"
+   },
+   "summary": "The rock shelf in the north of the hall is now closed by its ledge, and the step below it has its line. The rest is unchanged: tunnels, hall and west chamber fit the data and the game map, and all seven passages are open. No finding is left."
   }
  ],
  "findings": [
@@ -47,7 +69,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-1 stops halfway along the shelf's rock face",
@@ -69,6 +91,13 @@
      "changed": [
       "ledge-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1 follows the rock face to the north wall and ends on it at (1066, 858), with no loose end and no thick stroke where they meet"
     }
    ]
   },
@@ -84,7 +113,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the step below the shelf has no line at its front",
@@ -106,6 +135,13 @@
      "changed": [
       "ledge-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-2 marks the front of the lower step and reads apart from the pillar and from ledge-1; leaving the short east side, about 1 yalm high, without a line is fine"
     }
    ]
   }
