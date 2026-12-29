@@ -59,6 +59,29 @@
     "C-14": "tip of the cape clean, water fades evenly"
    },
    "summary": "The hollow, the tunnel, the exit and both coasts read well, and every spot is reachable. One coast line on Azouph Isle stands alone on the land where the game map has a prong of water. The rest are two blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T00:54Z",
+   "reviewed": {
+    "decor.svg": "6936efc7f5fe56d6e3e7d3ad94220be92ae78683",
+    "drawing.svg": "eb25f5fc2b2cbd25e63cacdad5b0b6682bf99385",
+    "labels.json": "0add94331558db7c80e15c77bd37ada149f7bf69",
+    "map.svg": "bcec73421c2fa95ea82331c387157d223881ec68"
+   },
+   "coverage": {
+    "A-5": "the prong is whole: one shore line from wall-14 round the tip, water up to it",
+    "B-5": "the islet wall-17 is at half strength now, coast unchanged",
+    "A-6": "south shore of the inlet runs on from the prong, no loose line",
+    "B-6": "plain land, coast at the east edge clean",
+    "C-5": "unchanged, coast clean",
+    "C-6": "unchanged, bay clean",
+    "A-7": "unchanged, the small inlet wall-16 clean",
+    "I-7": "unchanged: the hollow into the basin is open; the north end is still cut in a hard straight line (F003)",
+    "I-8": "unchanged: ledges on real drops; the south end is still cut in a hard straight line (F003)"
+   },
+   "summary": "Both coast faults on Azouph Isle are put right, and nothing else on the map changed. Only a low finding for compose stays open: the hard floor edges of the east basin."
   }
  ],
  "findings": [
@@ -77,7 +100,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Half of the inlet's prong is missing, so wall-15 ends loose on the land",
@@ -99,6 +122,13 @@
      "changed": [
       "wall-15"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-15 runs in one line round the prong, as on the game map, and the water fills it to its tip; no loose line is left on the land"
     }
    ]
   },
@@ -117,7 +147,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The islet has full-strength lines",
@@ -139,6 +169,13 @@
      "changed": [
       "wall-17"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the line of the islet wall-17 is at half strength now, its shape and place are the same"
     }
    ]
   },
@@ -169,6 +206,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the floor still stops in hard straight lines at y 924 and y 1024; compose has not changed it"
     }
    ]
   }
