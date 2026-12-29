@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "99047a8b05f973e77ae1f2ed4ff8a408b9a6bbb3",
+    "features.geojson": "16930b074977ce7645be15db7f63b0124258fa27",
+    "frame.json": "da7bca41a6dc08a9c5cfc7cbec9df652d2217519",
+    "trim.json": "8d5d1658011ad21de64f44f5441b34e17a856c58",
+    "walkable.geojson": "902cedd4c5518f078f3ecccff4d823ffc3865fa4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "drops",
+   "text": "Four drops that the game map does not draw, each with a ledge line from wall to wall: ledge-1 in the hall (about 7.5 down to 3.5 yalms, east side low), ledge-2 (3 down to -0.5, south side low), ledge-3 (-1 down to -4.5, west side low) and ledge-4 (-6 down to -8.5, east side low). In mg view each is a rock step 2.5 to 4 yalms high, over the climb. They look one-way (E-09).",
+   "applies_to": {
+    "box": [
+     905,
+     868,
+     1135,
+     1205
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-loop-south",
+   "text": "What reach calls an island here is the loop behind ledge-2 and before ledge-4: people drop in from the north and go on by dropping at ledge-4.",
+   "applies_to": {
+    "box": [
+     911,
+     1047,
+     1048,
+     1202
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-way-loop-east",
+   "text": "What reach calls an island here is the loop between ledge-4 and ledge-3: people drop in at ledge-4 and leave by dropping west at ledge-3, back towards the hall.",
+   "applies_to": {
+    "box": [
+     1047,
+     910,
+     1240,
+     1318
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hole-in-ledge",
+   "text": "The hole in the ledge (wall-2) leads down to the hall floor 28 yalms below. It is a hole, marked data-hole; the game map does not draw it. It gets no red arrow (W-11).",
+   "applies_to": {
+    "box": [
+     834,
+     898,
+     848,
+     913
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "under-the-ledge",
+   "text": "The hall floor runs on under the ledge to the west tunnel and the south-west tunnel. Its walls there lie on the outline of the ledge, so walls-hidden is empty: the one other piece, about 14 px across the mouth of the north tunnel at (848,871) to (859,879), came out as a line shutting that mouth and is left out. The rock pillar under the ledge at (846,888) is left out too. The two tunnels end at the ledge's edge on the map, but are open below it.",
+   "applies_to": {
+    "box": [
+     804,
+     866,
+     868,
+     924
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-end-north-of-hall",
+   "text": "The dead end over the hall stops a few px short of its true end, so that its line and the hall's do not merge.",
+   "applies_to": {
+    "box": [
+     918,
+     852,
+     938,
+     876
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "columns-and-hollow",
+   "text": "The three ice columns at about (928,776), (944,900) and (1216,1216) are plain floor in the drawing, as is the ice sheet in the north chamber. The dark hollow in the south-east has a soft rim and gets no ledge.",
+   "applies_to": {
+    "box": [
+     916,
+     744,
+     1236,
+     1240
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "99047a8b05f973e77ae1f2ed4ff8a408b9a6bbb3",
+    "features.geojson": "16930b074977ce7645be15db7f63b0124258fa27",
+    "frame.json": "da7bca41a6dc08a9c5cfc7cbec9df652d2217519",
+    "trim.json": "8d5d1658011ad21de64f44f5441b34e17a856c58",
+    "walkable.geojson": "902cedd4c5518f078f3ecccff4d823ffc3865fa4"
+   },
+   "outputs": {
+    "drawing.svg": "7ee568c42376eaa2927971246de4220be16c70f1"
+   }
+  }
+ ]
+}
