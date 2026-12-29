@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "df6478b55755a16104dd9614ff700564bf6c3cf6",
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-storeys",
+   "text": "Four upper halls lie about 28 yalm over the lower halls. They are floor-L1 with solid rims. The lower floor runs on under them. Its walls are dashed only where they part from the upper rim: at the mouths of the four tunnels. Elsewhere both walls lie within a few px of each other and only the upper one is drawn.",
+   "applies_to": {
+    "box": [
+     984,
+     920,
+     1244,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-mouths",
+   "text": "The short dashed lines across the tunnel mouths near (1006, 941), (994, 1112), (1194, 985) and (1173, 1059) are walls of the lower floor. They close nothing: the tunnels run into the upper halls there.",
+   "applies_to": {
+    "box": [
+     984,
+     930,
+     1204,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "holes",
+   "text": "One hole in the floor of each upper hall, marked data-hole. People drop through to the lower hall. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     1008,
+     944,
+     1232,
+     1103
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "The two small closed outlines at (904, 973) and (1209, 1010) are rock pillars up to the roof, not holes.",
+   "applies_to": {
+    "box": [
+     899,
+     969,
+     1213,
+     1014
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-steps",
+   "text": "No line on purpose at three cracked slopes across the way: v 998 in the middle hall, v 1050 in the east hall and u 1320 in the north-east tunnel, and one at u 1000 in the north tunnel. They measure 1.2 to 2.1 yalm in places and are a gentle slope beside that, the walkable floor runs on over them, and the game map draws none.",
+   "applies_to": {
+    "box": [
+     980,
+     785,
+     1330,
+     1060
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-gates",
+   "text": "Door _1xo (992, 1152) is an ice gate across the tunnel. The tunnel is as wide as the gate, so its two walls run through and the way is open; svgq doors reports it as 'wall through'. The passages to 69/9 (1344, 928) and 69/5 (1280, 1119) have ice gates too, so the ways past them are dashed.",
+   "applies_to": {
+    "box": [
+     976,
+     910,
+     1360,
+     1164
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "df6478b55755a16104dd9614ff700564bf6c3cf6",
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   },
+   "outputs": {
+    "drawing.svg": "6560d660749ef233cbafe5ab843c97db9d04bc1a"
+   }
+  }
+ ]
+}
