@@ -55,6 +55,33 @@
     "E-13": "south dome's edge and the end of the river beside it, clean"
    },
    "summary": "The map reads well and keeps the game map's composition: footpath, rivers, domes, wood and mountains are all there and in their true places, and the floor matches the walkable floor. The south bridge is drawn whole although it has collapsed, and the stone gate at the shrine is drawn as a closed bar across the only way. The rest is blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:15Z",
+   "reviewed": {
+    "decor.svg": "3ce4be29068f5e051923c0e493f33d56d81dcc5b",
+    "drawing.svg": "a7e0b780d4e9fcd1399ba95aedb2f73bbefcf112",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ee0907c98b8addbc40bbbbf541d965f1d801b217"
+   },
+   "coverage": {
+    "J-7": "unchanged: river and banks follow the data, clean",
+    "K-7": "unchanged: footpath on the path of the texture, clean",
+    "J-8": "unchanged: river's bend and floor edge right, clean",
+    "K-8": "the gate is two pillars with the way open between them, and the steps show in full width; clean",
+    "J-9": "unchanged: river and rock edge follow the data, clean",
+    "K-9": "unchanged: cleft open at its end, torii on no wall, clean",
+    "E-11": "unchanged: floor edge open, clean",
+    "F-11": "footpath unchanged here, follows the texture, clean",
+    "G-11": "unchanged: wood off the floor, clean",
+    "E-12": "unchanged: south river's bend right, clean",
+    "F-12": "the south bridge is two stubs with open water between, the footpath stops on each; clean",
+    "G-12": "unchanged: wood and river end right, clean",
+    "E-13": "unchanged: south dome's edge and the river beside it, clean"
+   },
+   "summary": "All four findings of the last review are fixed: the collapsed south bridge shows as two stubs with water between, the footpath stops on each, and the way through the shrine's gate is open. I found nothing new in the changed cells or beside them. The map reads well and keeps the game map's composition."
   }
  ],
  "findings": [
@@ -75,7 +102,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south bridge is drawn whole but has collapsed",
@@ -104,6 +131,13 @@
       "wall-65",
       "wall-66"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Two stubs are drawn, y 1538 to 1545 and y 1550 to 1557, with a thin edge at each broken end and open water between them. No heavy line closes the bank."
     }
    ]
   },
@@ -122,7 +156,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The footpath runs across the gap of the broken south bridge",
@@ -145,6 +179,13 @@
       "footpath",
       "footpath-south"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The light band ends on the north stub and starts again on the south one; the water between them is clear of it."
     }
    ]
   },
@@ -163,7 +204,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The stone gate reads as a bar that shuts the way to the shrine",
@@ -187,6 +228,13 @@
       "stone-gate-west",
       "stone-gate-east"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The gate is two small pillars at the sides, and the way between them is open."
     }
    ]
   },
@@ -206,7 +254,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The retaining wall leaves only half the width of the steps open",
@@ -229,6 +277,13 @@
       "wall-61",
       "wall-62"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-61 and wall-62 now stop clear of the steps, which show in their full width."
     }
    ]
   }
