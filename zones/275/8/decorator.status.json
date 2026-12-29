@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8a6fc0e6f00f5d59172df020344f789cca3f42d9",
+    "edges.geojson": "f3cab54aed11e51f7a72df4968e93cca3d6fcc3a",
+    "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+    "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+    "trim.json": "9fd3e6e80b930f47aacf431d16f0dabc660a52d6",
+    "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -94,6 +112,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "flat-arrows",
+   "text": "The two one-way arrows in the north-west hall cross their ledges at a flat angle on purpose: the raised strip behind each ledge is 16 px deep, and the tail of a small arrow is 24 px long. Square to the ledge it would lie over the wall.",
+   "applies_to": {
+    "box": [
+     850,
+     698,
+     918,
+     774
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -111,6 +147,23 @@
    },
    "outputs": {
     "decor.svg": "5c9d76382a236460c7473ef94d2d4cf93e25be45",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8a6fc0e6f00f5d59172df020344f789cca3f42d9",
+    "edges.geojson": "f3cab54aed11e51f7a72df4968e93cca3d6fcc3a",
+    "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+    "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+    "trim.json": "9fd3e6e80b930f47aacf431d16f0dabc660a52d6",
+    "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+   },
+   "outputs": {
+    "decor.svg": "73e88b90c8cb18ee35fe389e8ed9b57a2b0ecdca",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
