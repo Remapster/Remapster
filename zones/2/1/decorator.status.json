@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "afb5d78a215f13f978c3d5c1c912e10f4a1c251c",
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -79,11 +97,11 @@
   },
   {
    "id": "river-ends",
-   "text": "The river runs a little past the data's cut edges in the north, in the south arm, in the south east and at (1440, 1344), and compose fades it there. The game map draws the first and the third farther, and joins the last one to the river; the data has a cliff there.",
+   "text": "The river runs a little past the data's cut edges in the south arm, in the south east and at (1440, 1344), and compose fades it there. The game map draws the one in the south east farther, and joins the last one to the river; the data has a cliff there.",
    "applies_to": {
     "box": [
-     980,
-     560,
+     1000,
+     1310,
      1490,
      1575
     ]
@@ -112,6 +130,43 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "river-north",
+   "text": "Past y 608 the river and its shores follow the geometry of map 2/2 as mg view shows it, read off by eye (F001). The two shore lines there are the decorator's and join wall-9 and the edge of floor-8. They use rm-s-building, as compose left rm-s-decoration thin and brown.",
+   "applies_to": {
+    "box": [
+     910,
+     465,
+     1140,
+     612
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "islets-bare",
+   "text": "The two islets in Newtpool have no rock: in its own size it would hide their outline (F003).",
+   "applies_to": {
+    "box": [
+     936,
+     1062,
+     988,
+     1115
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -129,6 +184,23 @@
    },
    "outputs": {
     "decor.svg": "d61bcf979bf110a64bbe10fc9b372a04945a5900",
+    "labels.json": "17e95b1f0bf820013dbf221bef31567e6c2c4c76"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "afb5d78a215f13f978c3d5c1c912e10f4a1c251c",
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   },
+   "outputs": {
+    "decor.svg": "b32b9388e5ac6961329514f0394b2c3f4f1b8e29",
     "labels.json": "17e95b1f0bf820013dbf221bef31567e6c2c4c76"
    }
   }
