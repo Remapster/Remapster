@@ -1,0 +1,159 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "field",
+   "why": "the whole map: one level of open ground, with its bridges, camps and tunnels",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_go_ytr02_h",
+      "_go_ytr03_h",
+      "_go_ytr04_h",
+      "_go_ytr06_h",
+      "_go_ytr07_h",
+      "_go_yk_05_h",
+      "_drasu01"
+     ],
+     "why": "the trees of the woods and the 14 nests in their crowns (_drasu01, 6 to 12 yalms over the ground): crowns over the floor; the ground under them is one open field"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      197,
+      384,
+      208,
+      390
+     ],
+     "why": "rock over a small dead-end cave (F-12, west of the south field): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      272,
+      176,
+      278,
+      187.5
+     ],
+     "why": "rock over a small dead-end cave (I-6, south of the north road): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      125,
+      402,
+      136,
+      408.5
+     ],
+     "why": "rock over a small dead-end cave (D-13, south-west of the hut): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      332.5,
+      224,
+      344,
+      230
+     ],
+     "why": "rock over a small dead-end cave (K-7, south of the north-east field): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      178,
+      157,
+      184,
+      168
+     ],
+     "why": "rock over a small dead-end cave (F-5, north-west corner of Witchfire Glen): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      344.5,
+      370,
+      354.5,
+      376.5
+     ],
+     "why": "rock over a small dead-end cave (K-12, east end of the south field): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      165,
+      306,
+      176,
+      312
+     ],
+     "why": "rock over a small dead-end cave (E-10, beside the stream): the data says its floor is walked on"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      120,
+      264,
+      131.5,
+      270
+     ],
+     "why": "rock over a small dead-end cave (D-8, south of Skyrend): the data says its floor is walked on"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2893",
+      "0:2965"
+     ],
+     "why": "two loose rocks leaning over the neck of the way at the west end of Skyrend"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      327.4,
+      112.5,
+      328.5,
+      116.4
+     ],
+     "why": "the wooden walkway and gate over the passage of the north-west gate to Pashhow Marshlands [S]; the towers beside it stay"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      383.4,
+      133.5,
+      384.5,
+      137.4
+     ],
+     "why": "the wooden walkway and gate over the passage of the north-east gate to Pashhow Marshlands [S]; the towers beside it stay"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      95.4,
+      453,
+      96.6,
+      456.8
+     ],
+     "why": "the wooden walkway and gate over the passage of the gate to North Gustaberg [S]; the towers beside it stay"
+    }
+   ]
+  }
+ ]
+}
