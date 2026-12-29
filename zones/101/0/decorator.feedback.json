@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "tomb-tunnel-one-way",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "J-11, the mouth of the tunnel to King Ranperre's Tomb, at about px (1328, 1450). The map shows no sign that this way works one way: people only come out of it, down the drop to the field, and cannot go in. Draw the red one-way arrow (E-09) across the mouth, pointing north, with its tail in the tunnel and its head on the field south of the watchtower. The tower's wall at y 1430 is only 20 px away, so use the smallest size, 0.3, with its crossing point at about (1328, 1454): then the head ends near y 1434 and touches nothing. The name, its brown arrow and the dashed sides of the tunnel stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the marker of this exit, set by hand, is zone_to, a one-way passage out of King Ranperre's Tomb. The client's data has a zone line in both directions and does not show this. The height map agrees: the tunnel's floor lies about 8 yalms above the field (18.8 against 10). E-09 asks for the red arrow at a drop that works one way.",
+   "applies_to": {
+    "box": [
+     329.5,
+     357.5,
+     335.0,
+     368.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
