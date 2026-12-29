@@ -33,6 +33,19 @@
     "trim.json": "af0dc2218a83433b21d0dcdc0476b266c55f5a5b",
     "walkable.geojson": "ba985ea803dc0d3dda194ff0949b66df33ea14aa"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "02da317853553e4b291921177fccc606a1388453",
+    "edges.geojson": "17be69f20e1b36c8b2118d5297d23fcd47f33ecf",
+    "features.geojson": "cd201f87780d4ad85741ab6cc8e587aa880b7059",
+    "frame.json": "15cbc3a2e8b33c5d67906a78762144ce341a66f7",
+    "trim.json": "af0dc2218a83433b21d0dcdc0476b266c55f5a5b",
+    "walkable.geojson": "ba985ea803dc0d3dda194ff0949b66df33ea14aa"
+   }
   }
  ],
  "handoff": [
@@ -63,6 +76,24 @@
      1010,
      1108,
      1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terraces-no-arrow",
+   "text": "ledge-1 and ledge-2 now close off the two upper terraces, and reach calls each a place people can only drop out of. I put no red one-way arrow (E-09) there: as drawn, no way leads up, so nobody comes to the drop, and in the data the ends of the edges count as walkable both ways (the cartographer's reply to F003). My data does not show whether the zone's other maps have an arrow at these terraces; if they do, this map should have the same (Z-01).",
+   "applies_to": {
+    "box": [
+     1030,
+     982,
+     1131,
+     1072
     ]
    },
    "for": [
