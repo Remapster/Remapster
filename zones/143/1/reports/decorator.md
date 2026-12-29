@@ -1,21 +1,19 @@
-# Decorator, map 143/1, round r0
+# Decorator, map 143/1, round r0 (regeneration ticket)
 
-There were no remarks or findings.
+No findings and no feedback for the decorator. The water, the labels and the leader are unchanged.
 
-- Water: the channel in the water hall, filled up to the bank lines and the south ledge, in the colour of rivers. The game map tints it greener, but it is a channel and no pond.
-- Labels: "North Gustaberg" on one line, with its arrow where the game map has it. "Elevator" with a leader to the lift; the name comes from the brief, as the game map does not print it.
-- No stairs: every climb in the texture is bare rock, a ramp or a ledge.
-- No other decorations: the game map shows none. Carts, timbers and the heap of dirt at (1186, 928) are left out.
+- What changed on the map: the floorplan now also closes the tunnel at the fifth heap of rock, (972, 1056), as the cartographer's remark heap-fifth-closed asks. Nothing of mine lies there. No rock is drawn in the gap, the same as at the four other heaps.
+- Looked at again, in the preview beside the game map: the water channel, "North Gustaberg" with its arrow, "Elevator" with its leader. All still fit. The checks of labels, leaders and decor find no fault; one note remains, that the exit arrow starts 10 px beside its road (handoff exit-arrow-row).
+- The handoffs of the last run still hold and are kept.
+
+From the last run, still so:
+
+- Water: the channel is filled up to the bank lines and the south ledge, in the colour of rivers.
+- "Elevator" comes from the brief, as the game map does not print it. Its type is door, as on map 3 (F002).
+- No stairs: the last run found every climb to be bare rock, a ramp or a ledge. No other decorations: the game map shows none.
 
 Unsure:
-- whether the channel should have the greener pond colour;
-- whether the small brick pier south of the lift should be drawn; it is about 5 by 10 px;
+
+- whether the channel should have the greener pond colour, which is nearer to the game map's;
+- whether the small brick pier south of the lift, about 5 by 10 px, should be drawn;
 - whether people can jump from the south hall into the water hall. There is a fence, so no red arrow.
-
-## Round r1
-
-No findings for the decorator. The floorplan now closes four tunnels at heaps of rock (F001). The water, both labels and the leader still fit, and nothing of mine changed. No rock is drawn in the gaps: the game map shows none there. The handoffs still hold.
-
-## Round r2
-
-- F002, fixed: "Elevator" has type door, the same as on map 3. Its place and leader are kept. Nothing else changed.
