@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "259/10",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -166,6 +166,43 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F019",
+   "loop": 1,
+   "raised": 1,
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      1
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-5",
+   "box": [
+    946,
+    600,
+    974,
+    644
+   ],
+   "ids": [
+    "floor-902",
+    "floor-975",
+    "floor-1006"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The sides of the way past the gates are not dashed",
+   "text": "Past the gates at (960, 640), (1344, 768) and (1344, 1280) the sides go on as plain lines. On all other maps they are dashed there, because the gate lies over the way, and the other side of each of these gates shows it so. The bars alone did not change it. Right: data-covered=\"yes\" on floor-902, floor-975, floor-1006 (E-02, Z-01). If this map's own reviewer has raised the same, one fix answers both.",
+   "status": "open"
   }
  ]
 }
