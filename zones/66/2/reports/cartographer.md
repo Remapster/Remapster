@@ -1,6 +1,8 @@
-# Report, cartographer, 66/2 r0
+# Report, cartographer, 66/2 r1
 
-No remarks and no findings to answer.
+**F001, fixed:** the ledge now follows both banks of the west slope, to (739,1000) and (752,994); the slope is open to the north between them. The same fault, smaller, was on the north bank of the south slope: that ledge now goes on to (801,1040).
+
+Nothing else changed since r0. The rest of this report still holds.
 
 **Drawn:** one natural cave floor with its rock walls, laid along the edge of the walkable floor (within 3 px of the traced lines for 95 % of their length). The three passages run on 34 px in `context`. All nine doors in the tunnels are open at the tunnel's width.
 
