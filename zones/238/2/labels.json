@@ -1,0 +1,154 @@
+{
+  "units": "px",
+  "labels": [
+    {
+      "id": "exit.zone_line:z6m2",
+      "type": "exit",
+      "anchor": {
+        "map": [
+          895,
+          1372
+        ]
+      },
+      "style": "label.exit.city",
+      "link": {
+        "zone": 240
+      },
+      "arrow": {
+        "angle": 90,
+        "gap": 8,
+        "length": 84
+      },
+      "label": {
+        "text": "Port Windurst",
+        "align": "center",
+        "valign": "top",
+        "offset": [
+          0,
+          112
+        ],
+        "wrap": 320
+      },
+      "source": {
+        "confidence": "high",
+        "key": "rid:z6m2>z6o3",
+        "kind": "generated",
+        "rule": "exit.zone_line"
+      },
+      "note": "exits: Port Windurst. Game map prints it at (1115, 1475); moved to where the drawn way ends, so that the arrow starts there (E-05)"
+    },
+    {
+      "id": "place.gingerberry-grove",
+      "type": "place",
+      "anchor": {
+        "map": [
+          540,
+          1030
+        ]
+      },
+      "label": {
+        "text": "Gingerberry\nGrove",
+        "offset": [
+          -107,
+          15.4
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (505, 1055)"
+    },
+    {
+      "id": "shop.hatter",
+      "type": "building",
+      "room": 382,
+      "anchor": {
+        "map": [
+          998,
+          952
+        ]
+      },
+      "label": {
+        "text": "Baren-Moren\n- Hatter",
+        "offset": [
+          -80,
+          -214.4
+        ],
+        "align": "right"
+      },
+      "note": "gamemap: printed at (814, 741)",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      }
+    },
+    {
+      "id": "shop.magic-reserve",
+      "type": "building",
+      "room": 381,
+      "anchor": {
+        "map": [
+          935,
+          941
+        ]
+      },
+      "label": {
+        "text": "Federal Magic\nReserve",
+        "offset": [
+          -60,
+          200
+        ],
+        "align": "center"
+      },
+      "note": "gamemap: printed at (795, 1194)",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "top"
+      }
+    },
+    {
+      "id": "building.rhinostery",
+      "type": "building",
+      "room": 396,
+      "anchor": {
+        "map": [
+          1268,
+          1001
+        ]
+      },
+      "label": {
+        "text": "Rhinostery",
+        "offset": [
+          95,
+          -268
+        ],
+        "align": "center"
+      },
+      "note": "gamemap: printed at (1515, 710); moved west, clear of the river, which it crosses there",
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "bottom"
+      }
+    },
+    {
+      "id": "water.blacktea-river",
+      "type": "water_name",
+      "anchor": {
+        "map": [
+          1661,
+          926
+        ]
+      },
+      "label": {
+        "text": "Blacktea\nRiver",
+        "align": "center",
+        "valign": "middle"
+      },
+      "note": "gamemap: printed at (1661, 936); water-names position moved 10 px up, clear of the grid line y=960"
+    }
+  ]
+}
