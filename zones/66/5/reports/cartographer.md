@@ -1,6 +1,11 @@
-# Report, 66/5 Mamool Ja Training Grounds, r0
+# Report, 66/5 Mamool Ja Training Grounds, r1
 
-There were no remarks and no findings. The map is new: three pool chambers and the tunnels between them.
+## This round
+
+- F001, fixed: the 28 footbridges now reach from the ledge to the wall, so that both lines are their edges. Nothing else in the drawing changed.
+- The brief changed only by the notes handed on from r0. They ask for nothing new.
+
+There are no remarks. The map was new in r0: three pool chambers and the tunnels between them.
 
 ## Drawn
 
@@ -12,7 +17,7 @@ There were no remarks and no findings. The map is new: three pool chambers and t
 ## Moved or left out on purpose
 
 - In the chambers the wall stands at the foot of the cliff. The game map's outline runs up to 7 px further out, round a shelf about 8 yalms higher that nobody reaches.
-- Each footbridge has a line on its pool side only. With both edges and the low nook behind it drawn, the lines ran into a dark blot.
+- Each footbridge is drawn as wide as the way, up to the wall. The logs are only 5 to 6 px wide, with a low nook behind them that is a dead end. With the nook drawn, the lines ran into a dark blot.
 - The pools have no edge line: that is the decorator's (S-04).
 - The bank against the east wall of the small cave at (1128, 1178) has no line. It rises gently, but for some 6 px with a step of 1.3 yalms at its south end.
 
@@ -25,5 +30,4 @@ There were no remarks and no findings. The map is new: three pool chambers and t
 ## Unsure of
 
 - Whether the shelves should show as floor behind a second line, as F-03 could be read. F-05 (hilltops nobody can reach) was followed.
-- Whether the footbridges are clear enough with one line each.
 - Whether the two short ledges in the tunnels are worth their lines.
