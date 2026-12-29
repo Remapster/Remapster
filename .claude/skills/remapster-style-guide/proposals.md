@@ -1,6 +1,6 @@
 # Rules suggested by the map check of 2026-12-29
 
-Bev compared 100 zones and collected these. None is decided: an editor confirms, changes or drops each one. Part 1 stands in the pages of this guide as "proposed". Part 2 does not, because the pages of a role may not get longer than what it can read in one go: a rule from here goes in when an editor confirms it, shortened or in place of something else. No role gets this file.
+Bev compared 100 zones and collected these. None is decided: an editor confirms, changes or drops each one. Part 1 stands in the pages of this guide as "proposed". Part 2 does not: a rule from here goes in when an editor confirms it. No role gets this file.
 
 ## 1. In the guide as proposed
 
