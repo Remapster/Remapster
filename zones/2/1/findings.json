@@ -57,6 +57,55 @@
     "L-11": "end of the south-east bank and the back edge of island-south, lines join"
    },
    "summary": "The landings, tunnels, mouths and shores follow the data, and both exits and all names of the game map are there. The one clear fault is the river's way on to 2/2 in the north, which stops well short of the game map. The rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T00:55Z",
+   "reviewed": {
+    "decor.svg": "b32b9388e5ac6961329514f0394b2c3f4f1b8e29",
+    "drawing.svg": "afb5d78a215f13f978c3d5c1c912e10f4a1c251c",
+    "labels.json": "17e95b1f0bf820013dbf221bef31567e6c2c4c76",
+    "map.svg": "a30eb61656ad3bff47867ee98679567325eb56ef"
+   },
+   "coverage": {
+    "G-4": "the river runs on north-west to about y 476 and fades there with its pale west shore",
+    "H-4": "both shores past the cut have their line and fade with the water, in the direction of the game map",
+    "G-5": "unchanged; back line of the north bank fades at the cut",
+    "H-5": "the new shore joins floor-8's edge without a gap",
+    "I-5": "the new east shore meets wall-9 at the cut, same ink, no gap; the join shows only a 1 px step",
+    "H-6": "unchanged, pier closed on the water side as before",
+    "I-6": "unchanged, banks join",
+    "D-7": "bare paper; F004 named this cell by mistake, the name Newtpool stands in E-7",
+    "G-6": "unchanged, tunnel mouth in b4 open, leader crosses one wall",
+    "F-7": "unchanged, west nook of the landing",
+    "G-7": "unchanged, knoll with its rock, leader's dot clear",
+    "H-7": "unchanged, shores and the pale cove join",
+    "J-6": "unchanged, back edge of the north-east bank",
+    "I-7": "unchanged, tip of the north bank",
+    "J-7": "unchanged, wall-11 meets the pale bank",
+    "G-8": "unchanged, mouth in a1 open, shores join",
+    "H-8": "unchanged; the islet floor-17 is bare, which is accepted in F003",
+    "G-9": "unchanged, both mouths open; the islet floor-16 is bare, accepted in F003",
+    "H-9": "unchanged, the landing runs round the rock spit",
+    "I-8": "unchanged, islands keep their shape",
+    "J-8": "unchanged, shore and bank-east join",
+    "I-9": "unchanged, the narrow tip in b4 follows the data",
+    "J-9": "South Landing's east arm as before; island-south's shore here did not move",
+    "K-8": "unchanged, back edge of bank-east",
+    "K-9": "wall-32 was redrawn but keeps its line here; banks join",
+    "L-9": "unchanged, back edge of the south-east bank",
+    "K-10": "the north arm of island-south now ends in a closed rounded tip, floor up to its line",
+    "L-10": "the river passes the new tip and fades as before, bank unchanged",
+    "I-10": "unchanged, knoll with its rock, both arms open",
+    "J-10": "unchanged, pier and leader's dot as before; island-south's shore did not move",
+    "I-11": "unchanged, mouth in d1 open",
+    "J-11": "unchanged, west shore",
+    "K-11": "shores and island-south join; the east arm's fade is unchanged",
+    "L-11": "unchanged, the back edges of both banks",
+    "K-12": "unchanged, south-east arm open at the cut and fading"
+   },
+   "summary": "The river to 2/2 now runs on north-west as on the game map, and the tip of island-south is closed. Nothing new was found and nothing else moved. Only the place of the two water names is left, a question for the editors."
   }
  ],
  "findings": [
@@ -75,7 +124,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The river to 2/2 stops about 95 px short of the game map",
@@ -99,6 +148,13 @@
       "shore.north-west",
       "shore.north-east"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "water.river runs on north-west and fades at about y 476. Both shores have their line, meet floor-8 and wall-9 without a gap and fade with the water. It lies some 40 px east of the game map's river, as the data has it (M-03)."
     }
    ]
   },
@@ -118,7 +174,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north arm of island-south is cut off flat",
@@ -141,6 +197,13 @@
       "wall-32",
       "floor-12"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-32 closes in a rounded tip at (1467,1319) and floor-12 runs up to it; the river beside it is unchanged."
     }
    ]
   },
@@ -156,7 +219,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The two islets in Newtpool have no mark",
@@ -175,6 +238,13 @@
      "by": "decorator",
      "reply": "refused",
      "text": "Left bare, as the finding allows. The islets are about 15 px wide, the rock in its own size (L-06) is drawn in a box of 28 by 20 px, so it would hide the outline of each islet and stand out over the water. The outlines themselves show where the islets are."
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The rock in its own size is 28 by 20 px, the islets about 15 px wide, so it would hide their outlines. The finding allowed for that; the outlines show the islets."
     }
    ]
   },
@@ -206,6 +276,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Both names stand where they did, without a leader. It is for the editors. The cell given was wrong: Newtpool stands in E-7, Emfea Waterway in L-7 and M-7; the box is right."
     }
    ]
   }
