@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "32d56cfac225c336beebea2fe411b93f03cbd82c",
+    "edges.geojson": "1ebf30f4d3f1aa5e70c901f272b1c6f919904236",
+    "features.geojson": "44348d3cd747fa5505f5e8b7a5de996e2a730816",
+    "frame.json": "a75a273b35e41d453081889413d384dd411a1acc",
+    "trim.json": "3907cc9e204f9d67c659565c9355231e53e2f875",
+    "walkable.geojson": "dfa65c67784bb5da29b6301d54b2d9fb47bdce2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shared-exit-names",
+   "text": "Meant: one Nashmau for the three ways there, as the game map prints the name once between them, and one Arrapago Reef for the two ways to it. The ends of the two reef ways, and of the northern Nashmau way, lie over 160 px apart (E-05), but there is no room for a name at each. The other arrows are exit entries with an empty text.",
+   "applies_to": {
+    "box": [
+     760,
+     560,
+     1380,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-names-on-sea",
+   "text": "Meant: Talacca Cove, Hazhalm Testing Grounds and both Alzadaal Undersea Ruins stand on the sea. The land beside their ways is too narrow for a name between coast, basin and tunnels, so two of the arrows are long.",
+   "applies_to": {
+    "box": [
+     190,
+     1120,
+     1460,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "azouph-isle-moved",
+   "text": "Meant: Azouph Isle stands about 120 px north-west of where the game map prints it, as the name of the exit to Arrapago Reef needs that place.",
+   "applies_to": {
+    "box": [
+     1010,
+     490,
+     1290,
+     660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "marsh-name",
+   "text": "Meant: Deadmist Marsh stands beside its marsh without a leader (N-08). The game map prints it far south in the sea, with a line to the marsh.",
+   "applies_to": {
+    "box": [
+     1050,
+     1210,
+     1330,
+     1310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-islets",
+   "text": "The small islets that the floorplan leaves out are drawn in the decor, traced by eye from the game map, with pale lines (S-02).",
+   "applies_to": {
+    "box": [
+     90,
+     80,
+     890,
+     1090
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "camp-and-tree",
+   "text": "One tent stands for the two of the camp, about 12 px south of them so that it stays inside the walls. The tree on the islet is the big tree of the data. The game map shows neither.",
+   "applies_to": {
+    "box": [
+     1080,
+     1110,
+     1434,
+     1290
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "32d56cfac225c336beebea2fe411b93f03cbd82c",
+    "edges.geojson": "1ebf30f4d3f1aa5e70c901f272b1c6f919904236",
+    "features.geojson": "44348d3cd747fa5505f5e8b7a5de996e2a730816",
+    "frame.json": "a75a273b35e41d453081889413d384dd411a1acc",
+    "trim.json": "3907cc9e204f9d67c659565c9355231e53e2f875",
+    "walkable.geojson": "dfa65c67784bb5da29b6301d54b2d9fb47bdce2b"
+   },
+   "outputs": {
+    "decor.svg": "d48281481ccb9c9c90b29a43bc50ba491266c3a6",
+    "labels.json": "75dd06ce4f3a7b36de009862213863b8891b1a8f"
+   }
+  }
+ ]
+}
