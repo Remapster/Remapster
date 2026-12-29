@@ -9,3 +9,7 @@ There were no remarks and no findings.
 Unsure of:
 
 - The pale paving, the low platforms, the six lamps and the rubble are left out because the game map does not show them. A plain outline of the paving in the two halls would be possible if the editors want the halls to stand out.
+
+## r1
+
+Only the brief changed: the cartographer notes that the 12 px corridors are meant (F001, still with the reviewer). The floorplan is the same and no finding is for the decorator, so the decor and labels stay as they were. If the corridors are widened later, nothing of the decorator's is in the way.
