@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a11c0f1270606743376a1a2522e7b3428ca34986",
+    "edges.geojson": "c1459276b42925c0579c319c61c0546e225b5004",
+    "features.geojson": "c42bb5b6b03cad88554b12b915971c6fda58a91a",
+    "frame.json": "49457e28a2560d28659317f38f2179e2b38c9701",
+    "trim.json": "35092d1379a40249b057a3661b85e7c0bd6833d2",
+    "walkable.geojson": "c0fdc65fd79ebe113e84f9fe5e9abe6ec1b1ead4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg and labels.json are empty on purpose. The game map shows only the outline of the chambers, corridors and hall: no names, no water, no landmarks. The zone name in its banner is the title, which mapgen adds. The map has no exits, and a passage gets no label (E-04).",
+   "applies_to": {
+    "box": [
+     892,
+     800,
+     1112,
+     1208
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rubble-left-out",
+   "text": "The loose rubble in the middle of the north-west chamber is left out: it is a few px wide, the game map does not draw it, and the four chambers keep one drawing (T-07).",
+   "applies_to": {
+    "box": [
+     936,
+     844,
+     976,
+     884
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-floor-plain",
+   "text": "The pale slabs in the square hall are low paving on walkable floor, and the two high spots in the height map at (1036, 1152) and (1068, 1152) are the ends of blocks that hang from the ceiling. None stands in the way, and the game map leaves the hall plain, so nothing is drawn there.",
+   "applies_to": {
+    "box": [
+     1001,
+     1101,
+     1103,
+     1203
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-plain",
+   "text": "The north and south corridors and the one to the square hall climb without steps in the texture map: ramps, so no stairs (F-08).",
+   "applies_to": {
+    "box": [
+     978,
+     858,
+     1090,
+     1101
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a11c0f1270606743376a1a2522e7b3428ca34986",
+    "edges.geojson": "c1459276b42925c0579c319c61c0546e225b5004",
+    "features.geojson": "c42bb5b6b03cad88554b12b915971c6fda58a91a",
+    "frame.json": "49457e28a2560d28659317f38f2179e2b38c9701",
+    "trim.json": "35092d1379a40249b057a3661b85e7c0bd6833d2",
+    "walkable.geojson": "c0fdc65fd79ebe113e84f9fe5e9abe6ec1b1ead4"
+   },
+   "outputs": {
+    "decor.svg": "ef4961cb53bfd30a6dec4dc3e2bdff8494cb5371",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
