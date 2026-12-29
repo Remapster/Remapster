@@ -1,21 +1,15 @@
-# Review r0 of map 79/3, Caedarva Mire
+# Review r1 of map 79/3, Caedarva Mire
 
-All 74 cells looked at. Four findings: one medium, three low.
+All 75 cells looked at. F001 to F004 are fixed. One new finding, low.
 
-- Medium, cartographer: the coasts nobody can reach (wall-102 to wall-141) are at full strength; the style guide asks for half opacity.
-- Low, decorator: the coast ends at the frame need the same mark.
-- Low, cartographer: wall-141 misses a small headland in O-14.
-- Low, decorator: the pond's east edge is angular.
+- Low, cartographer: small dark dots at the 16 places where the coasts are pieced together near the frame. They came with the half opacity. The cure is one line per coast, and the decorator then has to take its own 16 ends out. Both have to be done, or the lines lie double.
 
 ## Flagged by the tools, and fine
 
-- Door _27b lies at a rock about 1 yalm wide, with no wall to open. Door _275 lies on Dvucca Isle, which has no floor on this map.
-- The floor is an island in reach: the data gives this map no exit. The handoff floor-island says so, and I agree.
-- The loose ends in lint are ledges that stop where the ground can be walked, and coasts that the decorator's lines carry on to the frame.
-- The drops left beside the floor are at most 2 yalms, most of them short. The two long ones lie on the high ground west of the pond, which is left out of the floor.
+- Doors _27b and _275, the floor as an island, the loose ends and the drops beside the floor: as in review r0, nothing there has changed.
 
 ## What I am unsure of
 
-- The floor is larger than on the game map: its two squares go up to about 15 px past the game map's edge. The data counts that ground as walkable, but no bank stands at most of its edge, and neither the surveyor nor I know what stops people there. I raised nothing. Somebody who can stand there in the game could settle it.
-- wall-101, the coast of Sharug Isle, is out of reach too, as the floor ends inland. I left it at full strength because the isle itself is walked on. An editor may see it otherwise.
-- The headland in O-14 lies beside a crack in the game map's paper and is faint. I am fairly sure of its west side, less of where it fades out.
+- The dots are about 3 px wide, but on the whole map they can be seen as specks along the east and south edge. I call them low, as they mislead nobody. With only this left the loop ends, so an editor may want to decide whether they are worth one more round.
+- The floor is larger than on the game map, by up to about 15 px. The data counts that ground as walkable, but no bank stands at most of its edge. Somebody who can stand there in the game could settle it.
+- wall-101, the coast of Sharug Isle, is out of reach too, but keeps its full strength because the isle itself is walked on. An editor may see it otherwise.
