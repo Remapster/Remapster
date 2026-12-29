@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "2/1",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -285,6 +285,76 @@
      "text": "Both names stand where they did, without a leader. It is for the editors. The cell given was wrong: Newtpool stands in E-7, Emfea Waterway in L-7 and M-7; the box is right."
     }
    ]
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "L-7",
+   "box": [
+    1460,
+    845,
+    1660,
+    890
+   ],
+   "ids": [
+    "water.emfea-waterway"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "Emfea Waterway stands over 200 px from the river",
+   "text": "The name lies on bare paper, its first letter at x 1467, while the nearest water ends at about x 1235 at that height. It has no leader, though the game map draws one to the river. A player cannot tell what it names, and it is the river both maps share. N-08 wants a water's name inside or beside it. There is free paper right beside the river: centred at about (1350, 885) it clears the shore and the bank below, and lies between the grid lines at y 832 and 960. If it stays where it is, it needs the game map's leader, ending in the river.",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "E-7",
+   "box": [
+    590,
+    908,
+    706,
+    952
+   ],
+   "ids": [
+    "water.newtpool"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "Newtpool stands over 200 px from its pool",
+   "text": "The pool is the water round the two islets at (945, 1105) and (976, 1071). The name stands on bare paper at (648, 930), with the west tunnels and the landing between, and no leader, so it seems to name the land or the tunnels. The game map draws a leader from the name to about (943, 1080), in the pool. Right: the name in or right beside the pool (N-08); if it does not fit there clear of the shores and islets, a leader as on the game map, ending on open water, over as few lines as can be (N-03, N-11).",
+   "status": "open"
   }
  ]
 }
