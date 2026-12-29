@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "2cfda945fb0dc4f979e66538f41a1a6035573d7d",
+    "edges.geojson": "85898127b6066a6b33303958cd0d3ba8921757ee",
+    "features.geojson": "0d95fee4cdfb6684e494e4f0c2a07a1a23b3cc73",
+    "frame.json": "c39c7c0cb1e0f93a55272390d3a6fb5c39518433",
+    "trim.json": "b3d32d0b70dc59fcbce951936a37802accf921e7",
+    "walkable.geojson": "581b92976f82a806b7c1f2be9e4ad04c2e869fc0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gamemap-shows-ways",
+   "text": "The game map does show the ways, though the brief says it does not: with more contrast (xi crop --maps gamemap --contrast 3 --brightness 0.85) they are the pale gaps in the wood. The big clearing at 1200,950, the island at 1014,1010 and the way south at 1104,1100 lie where the floorplan has them, so it seems to line up with the data. No change to the floorplan is asked for.",
+   "applies_to": {
+    "box": [
+     888,
+     850,
+     1300,
+     1150
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wood-from-gamemap",
+   "text": "The outline of the wood is that of the game map. It leaves the west and south side of the hall in the south-west with few or no trees, as there. The bare strips along the walls and on narrow banks come from compose, which keeps the trees clear of lines.",
+   "applies_to": {
+    "box": [
+     740,
+     1140,
+     930,
+     1320
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stone-ring",
+   "text": "The four curved pieces in the big clearing are low stones seen in the texture and in 3D, under 1 yalm high. The game map does not show them. People can walk between them, and probably over them. They are drawn a little more regular than they lie.",
+   "applies_to": {
+    "box": [
+     1168,
+     918,
+     1234,
+     984
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "There are no labels: the game map prints no name but the title, and the brief lists no exit to another zone. The four open ways are passages to other maps of the zone, which get no name (E-04). There is no water either: the low hollows are dry ground in 3D.",
+   "applies_to": {
+    "box": [
+     728,
+     784,
+     1384,
+     1340
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "2cfda945fb0dc4f979e66538f41a1a6035573d7d",
+    "edges.geojson": "85898127b6066a6b33303958cd0d3ba8921757ee",
+    "features.geojson": "0d95fee4cdfb6684e494e4f0c2a07a1a23b3cc73",
+    "frame.json": "c39c7c0cb1e0f93a55272390d3a6fb5c39518433",
+    "trim.json": "b3d32d0b70dc59fcbce951936a37802accf921e7",
+    "walkable.geojson": "581b92976f82a806b7c1f2be9e4ad04c2e869fc0"
+   },
+   "outputs": {
+    "decor.svg": "ed433a192308452c9d8a4b7101168892240d16c9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
