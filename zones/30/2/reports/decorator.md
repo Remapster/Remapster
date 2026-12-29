@@ -1,6 +1,10 @@
 # Decorator, map 30/2 (Riverne - Site #A01)
 
-There were no remarks and no findings for this role in r0, r1 or r2.
+There were no remarks and no findings for this role in r0 to r3.
+
+## Round r3
+
+- Only the brief changed, not the drawing. Decor and labels are as they were. F007, whether the central land is floor of this map, is the cartographer's and still open; no decor or label depends on it.
 
 ## Round r2
 
