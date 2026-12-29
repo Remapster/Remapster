@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5ba6979a48f706d77f42ea117b824397c9608351",
+    "edges.geojson": "c06f4e490f89b072e197c43e42820c47be500fbd",
+    "features.geojson": "8a44894cb332c0d53875ab9cc0561e424e15b481",
+    "frame.json": "0ba5509eb1bf1828a36d4c3161ac522ebeb9589a",
+    "trim.json": "085167955ccf27b8daf9d73123752b9643c58d6d",
+    "walkable.geojson": "45e77eb85755f8e80de0c398a1a735e43a9c2b81"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-names",
+   "text": "The map has no labels on purpose: the game map prints no name but the title, the data names no area, and there is no exit and no passage. No water either: the three blue discs are the tops of platforms.",
+   "applies_to": {
+    "box": [
+     824,
+     792,
+     1224,
+     1256
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platforms-drawn",
+   "text": "The game map does not draw the three platforms. They are drawn as landmarks because players find their way by them, the centre one with its teleporter and four pillar stumps. All three can be walked on.",
+   "applies_to": {
+    "box": [
+     950,
+     886,
+     1098,
+     1162
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "columns-drawn",
+   "text": "The game map draws no columns. The ten thick ones, four in each big hall and one in the north and the south hall, are drawn as decorations, and so is the thin one in the middle of the north-west and of the south-east hall. The thin columns, four round the middle of each of the other halls and of these two, are left out: they are about 5 px wide and would only clutter the map.",
+   "applies_to": {
+    "box": [
+     835,
+     803,
+     1213,
+     1245
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-drawn",
+   "text": "Two flights of stairs, y 887 to 907 (up going south) and y 1143 to 1163 (down going north), from the height map and the treads in the texture. The game map shows neither.",
+   "applies_to": {
+    "box": [
+     1012,
+     886,
+     1036,
+     1164
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5ba6979a48f706d77f42ea117b824397c9608351",
+    "edges.geojson": "c06f4e490f89b072e197c43e42820c47be500fbd",
+    "features.geojson": "8a44894cb332c0d53875ab9cc0561e424e15b481",
+    "frame.json": "0ba5509eb1bf1828a36d4c3161ac522ebeb9589a",
+    "trim.json": "085167955ccf27b8daf9d73123752b9643c58d6d",
+    "walkable.geojson": "45e77eb85755f8e80de0c398a1a735e43a9c2b81"
+   },
+   "outputs": {
+    "decor.svg": "07de59e77cd71d04f62326e606d12a22ec8ba15d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
