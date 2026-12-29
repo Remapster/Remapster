@@ -31,6 +31,35 @@
     "I-10": "south-east corridor's lower corner joins, rest is bare paper"
    },
    "summary": "The map is complete and true to the data and the game map: every hall and corridor is there, all doorways are open at their true width, the blind doors and the three middle halls are closed as they should be. One blemish: the three low platforms look like closed boxes, though people walk on them."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:21Z",
+   "reviewed": {
+    "decor.svg": "24fc7b4d59ef4a425083fb8505afc3dc2333bdff",
+    "drawing.svg": "06ce7df82af5ee6dd4a5efb7882b746f211adfdd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e16e032eac459d3b9f48583f0b846e959cd5bbf6"
+   },
+   "coverage": {
+    "G-6": "north-west corridor's corner joins as before, rest is bare paper",
+    "H-6": "both side doorways of the north hall are wider and open, wall ends meet",
+    "G-7": "three wider doorways are open, their walls still meet the hall and corridor corners",
+    "H-7": "doorways wider and joined; six treads now 14 px, clear of the corridor walls",
+    "I-6": "north-east corridor's corner joins as before, rest is bare paper",
+    "I-7": "doorway into the north-east hall is wider and open; platform is a thin brown line with floor inside",
+    "H-8": "doors _22d and _22e are wider and open; platform now a thin line with floor inside, pillars whole; middle halls stay closed from each other",
+    "I-8": "east hall as before, corridors open west and south, four columns in place",
+    "G-8": "west hall as before, corridors open north and east, four columns in place",
+    "G-9": "south-west hall's doorway is wider and open; platform now a thin line with floor inside",
+    "H-9": "doorways wider and joined; six treads now 14 px, clear of the corridor walls",
+    "G-10": "south-west corridor's corner joins as before, rest is bare paper",
+    "H-10": "both side doorways of the south hall are wider and open, wall ends meet",
+    "I-9": "doorways of the east corridor and south-east hall are wider and open, corners join",
+    "I-10": "south-east corridor's corner joins as before, rest is bare paper"
+   },
+   "summary": "The map is complete and true to the data and the game map. The three low findings are fixed: all 18 doorways are 8 px wide and open, the stairs are as wide as their steps, and the platforms read as floor. Nothing new was found."
   }
  ],
  "findings": [
@@ -51,7 +80,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the three low platforms look like closed boxes",
@@ -75,6 +104,13 @@
       "north-east-hall.platform",
       "south-west-hall.platform"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all three platforms have the thin brown line and no fill, so the floor shows inside; the discs and the four pillars are as they were"
     }
    ]
   },
@@ -149,6 +185,13 @@
       "wall-t43bba",
       "wall-t5d939"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all 18 doorways measure 8 px between the middles of their walls in drawing.svg, about 5 px of floor shows, and the walls still meet the hall and corridor corners"
     }
    ],
    "role": "cartographer",
@@ -201,7 +244,7 @@
    "category": "correctness",
    "title": "Doorways are narrower than on the other maps",
    "text": "The necks are 6 px wide between the middles of their walls, so only about 3 px of floor shows. On 74/4 and 74/6 the same doorway is 8 px, on 74/1 it is 9. The floor of the data is about 8.5 px wide there, at (992, 1024), (1056, 1024) and (1024, 864). Move the two sides of each neck apart to 8 px and leave the rest of these walls as it is. Also in: H-8, I-7, G-7, H-9, I-9, H-10.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -240,6 +283,13 @@
       "south-stairs.tread-5",
       "south-stairs.tread-6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all twelve lines run from x 1017 to 1031, 14 px, in the middle of the corridor and clear of its walls"
     }
    ],
    "role": "decorator",
@@ -268,7 +318,7 @@
    "category": "correctness",
    "title": "Stairs are wider than on the other maps",
    "text": "The lines are 20 px long and nearly touch the corridor walls. The same flight is 12 px wide on 74/2, 74/4 and 74/7 and 14 px on 74/1, and the steps in the texture are about 14 px wide between the side strips (Z-01, F-08). Make the lines 14 px long, about the middle of the corridor. Also in: H-9.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }

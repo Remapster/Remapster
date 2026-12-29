@@ -1,16 +1,15 @@
-# Review r0 of 74/5, Arrapago Remnants
+# Second review (r0) of 74/5, Arrapago Remnants
 
-The map is complete. All 15 cells were looked at; there is one low finding and nothing that sends the map back.
+All 15 cells were looked at again. F001, F002 and F003 are fixed, and there is no new finding.
 
-Checked and fine:
-
-- `svgq.py finish`: lint and doors are clean. Reach lists the whole map as one island, which is meant: the brief lists no exit or passage.
-- Drops: the 70 listed are 1.3 to 1.5 yalm high and under 2 yalms long. By their places and the height map they are the feet of columns along the walls, which need no line (W-05). Not each one was looked at in 3D.
-- Closed doors: the one at (1056, 960) was seen in 3D as a shut door. The others were judged by the height map, the texture and the game map.
-- Stairs: the north flight was seen in 3D, the south one in the height map and the texture.
+- Doorways (F002): all 18 measure 8 px in the drawing. The first report called the old 6 px their true width; that followed the door size in the brief, and the zone review measured the floor of the data as wider.
+- Stairs (F003): all twelve lines are 14 px long and in the middle of the corridor.
+- Platforms (F001): a thin brown line, with the floor showing inside.
+- `svgq.py finish`: lint and doors are clean, and the one island reach lists is meant, as the map has no exit. The 70 drops are the same as before: feet of columns, 1.3 to 1.5 yalm high, which need no line (W-05).
 
 Unsure of:
 
-- The platforms. The style guide wants the paper colour inside a landmark (L-01), but floor people walk on is to show (F-02), and a low stage has no tone of its own (H-04). The finding goes by the last two; an editor may prefer the first.
-- The doorways are 4 yalm wide, so only about 3 px stay open between the lines. That is their true width (R-06), but at full map size they are hard to see. No finding, as the rule asks for it.
-- The north middle hall (at 4) and the south one (at -4) have the same tone as the rest. The map has little height, so H-01 allows it; only the stairs show the climb.
+- The widths on the other maps of the zone, which F002 and F003 compare with, cannot be seen from this folder. They are taken from the zone review.
+- The platforms: L-01 wants the paper colour inside a landmark, F-02 and H-04 want walked floor to show. The map now follows the last two.
+- The north middle hall (at 4) and the south one (at -4) have the same tone as the rest. H-01 allows it on a map with little height; only the stairs show the climb.
+- The drops were judged by their places and the height map, not each in 3D.
