@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "30/2",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -121,6 +121,46 @@
     "F-10": "the mound inside wall-25 is bare paper, the floor round it reaches its walls all round; clean"
    },
    "summary": "The mound on the island at F-10 shows bare paper now, so nothing is left for a role to fix. The map fits the heights and the game map. Only the small dark dots where pale lines meet stay open, for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:29Z",
+   "reviewed": {
+    "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
+    "drawing.svg": "ce6effd22322e8482088e3165183c34176595758",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "428b0fe04f389558ae5348c7ca930fca0bcceaca"
+   },
+   "coverage": {
+    "G-7": "floor-1 unchanged; it is land of this map, so it stays as floor (F007)",
+    "F-8": "west arm of floor-2 unchanged, stays as floor (F007)",
+    "G-8": "floor-2 unchanged, stays as floor (F007)",
+    "H-7": "pale terrace line only, unchanged",
+    "I-7": "pale end of wall-12 only, unchanged",
+    "H-8": "finger of floor-3 unchanged, stays as floor (F007)",
+    "I-8": "floor-4 unchanged, stays as floor (F007)",
+    "K-7": "pale ring wall-10 only, unchanged",
+    "J-8": "floor-4's east end and floor-5's north unchanged, stay as floor (F007)",
+    "K-8": "floor-5 and wall-7 unchanged, floor stays (F007)",
+    "L-7": "pale lines unchanged; dark dots where they meet are still there (F005)",
+    "L-8": "head of floor-5 unchanged, stays as floor (F007); dark dot at wall-42 still there (F005)",
+    "F-9": "islands E-9 and F-9 unchanged, clean",
+    "G-9": "floor-2, floor-3 and the knoll unchanged, floor stays (F007)",
+    "F-10": "mound still bare paper, island clean",
+    "G-10": "tip of floor-3 unchanged, stays as floor (F007)",
+    "H-9": "floor-3 unchanged, stays as floor (F007)",
+    "I-9": "floor-4 and floor-5 unchanged, home point 1 stands on floor-5; both stay as floor (F007)",
+    "H-10": "island H-10 and the south edge of floor-3 unchanged, clean",
+    "I-10": "floor-5's south-west unchanged, stays as floor (F007)",
+    "J-9": "floor-5 and pit-k9 unchanged, both stay (F007)",
+    "K-9": "floor-5 and pit-k9 unchanged, both stay (F007)",
+    "J-10": "floor-5's south tip unchanged, stays as floor (F007)",
+    "K-10": "floor-5's south unchanged; dark dots where wall-16 meets wall-15 still there (F005)",
+    "L-9": "island L-9 and the edge of floor-5 unchanged, clean",
+    "L-10": "islands K-10 and L-10 unchanged, clean"
+   },
+   "summary": "The finished map has not changed. The central land stays as floor: it is land of this map and not of 30/1, so the reason F007 gives does not hold. That the game's data has no walkable floor there is a question of its own, now raised for data. Beside it only the dark dots where pale lines meet are open."
   }
  ],
  "findings": [
@@ -355,6 +395,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "compose has not changed: the dots still show at (1497, 974), (1521, 951) and (1523, 943). A blemish for the editors to decide on; no role can fix it."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose has not changed: the dark dots still show at L-7, L-8, I-9 and K-10. A blemish for the editors to decide on."
     }
    ]
   },
@@ -428,6 +475,13 @@
      "by": "cartographer",
      "reply": "refused",
      "text": "Nothing is changed; the reviewer decides. The 0 % is right, I measured it too, but this land is not the floor of 30/1. In the 3D, mg view at (1100, 1100) looking straight down shows it with --of 2 and nothing at all there with --of 1. 30/1 has a land of nearly the same shape of its own, farther north in the zone; --of zone from high above shows the two side by side. So Z-02 does not apply: no floor is on both maps. The missing floor is what the surveyor calls a data gap in the brief (central-land-no-floor-data): 'Do not leave it out and do not draw it as unreached'. The brief also puts home point 1 at (1110, 1183), on floor-5, among the points the drawn floor must hold, and the game map fills these five pieces like the islands. What I cannot rule out: that this land is scenery nobody gets to, and home point 1 belongs on the land of 30/1. The surveyor can settle it: is the floor missing in the game's own data here, and on which land does home point 1 stand? If it is scenery, I make the change just as F007 asks and set the tone again."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The refusal is right. I measured the 0 % too, but in the 3D the land at floor-1 to floor-5 belongs to 30/2: from above, --of 2 shows it and --of 1 shows nothing at these places. 30/1 has a land of its own of much the same shape farther north, and --of zone shows both. So no floor is on two maps, and Z-02 does not apply. What speaks for floor here: home point 1 (1110, 1183) lies on level ground of floor-5, the brief wants the drawn floor to hold it, and the game map fills these parts light like the islands. Whether people really walk here the walkable data cannot say; that is raised apart, for data. If it turns out that nobody gets here, F007's change is the right one: open it again then."
     }
    ],
    "role": "cartographer",
@@ -457,7 +511,41 @@
    "category": "wrong",
    "title": "The central land of 30/1 is drawn as floor people walk on",
    "text": "walkable.geojson of 30/2 has no floor under floor-1 to floor-5 (0 % of each); that floor is on 30/1. Here the land has full wall lines and floor and is the most prominent thing on the map, while the hills round it (such as wall-7 and wall-12) already have half their opacity. Floor belongs to one map (Z-02), and where the data has no floor none is drawn. Take out these five floor shapes and put data-unreached=\"1\" on the walls named here, so that the central land steps back like the hills. wall-6, the pit at J-9, also loses its data-pit mark, as there is no floor round it any more to have a pit in. The outlines stay, as the game map shows them. With this land gone from the floor, look at the tone of the islands again: their main floor may change. Also in: G-7, G-8, H-9, I-8, J-9, K-8, K-9.",
-   "status": "open"
+   "status": "accepted"
+  },
+  {
+   "id": "F008",
+   "role": "data",
+   "cell": "I-9",
+   "box": [
+    778,
+    848,
+    1490,
+    1270
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "floor-5"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The walkable data has no floor on the central land",
+   "text": "walkable.geojson covers 0 % of floor-1 to floor-5, while the islands have 52 to 95 %. It holds one single square of this land, (1344, 800) to (1376, 832), and its heights (4.95 to 16.05 yalm) are those of the ground there. That looks like floor lost when the data was read, but it is no proof. The five floors are therefore drawn after the heights and the game map. To check in the game's own data or in the game: do people walk on this land, and does home point 1 at (1110, 1183) stand on it, or on the land of nearly the same shape in 30/1? If people walk here, the map is right, and the data should be read again to confirm the edges and the two closed valleys at (1055, 1047) and (1190, 1120). If nobody gets here, the cartographer makes the change F007 describes.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

@@ -1,13 +1,21 @@
-# Review r2, Riverne - Site #A01 (30/2)
+# Review r0 after the zone review, Riverne - Site #A01 (30/2)
 
-F006 is fixed: the mound at F-10 is bare paper. F005 stays open, low, for compose: dark dots where see-through pale lines meet, at L-7, L-8, I-9 and K-10. No new findings.
+The finished map has not changed. All 26 cells of this review looked at.
 
-## Unsure, for the editors
+- **F007, accepted as it is**: the cartographer refused it, and I agree. The central land is in the 3D of 30/2 and not in that of 30/1, which has a land of nearly the same shape farther north.
+- **New, medium, for data**: the walkable data has no floor on this land but one square. Somebody has to settle whether people walk there.
+- **F005, open, low, for compose**: dark dots where see-through pale lines meet.
 
-- **two-valleys-closed**: the game map draws a walkway through the ground at (1055, 1047) and (1190, 1120), the heights show a rise there. Accepted as closed; the walkable data has no floor for the central land, so nothing in this folder proves which way players go.
-- **zone-markers-without-exit**: two markers name the zones 31 and 25, but the brief lists no exit. Should this map show an exit?
-- **Rims of the islands**: the outlines follow the grass, as on the game map; the outermost strip of some islands is probably too steep to walk on.
+## How sure I am about the central land
 
-## Tools
+Sure: which map the land belongs to, and that the walkable data covers 0 % of it.
 
-lint (10 loose ends), reach (21 places, all meant), doors and the count of drops are as in r1. I did not go through the list of drops one by one.
+Not sure: that people walk on it. For it speak home point 1, the light fill on the game map and the one square of floor whose heights are those of the ground. But the home point was entered by hand, and I could not check from here whether it stands on this land or on that of 30/1. Of six spots I measured on the game map in these floors, five are as light as the islands; the one at (1210, 1250) is as dark as the land left unfilled, perhaps because it lies at a line.
+
+If nobody gets there, the floor goes and the walls turn pale, as F007 asks.
+
+## Unsure, as before
+
+- **two-valleys-closed**: the game map draws a walkway through (1055, 1047) and (1190, 1120), the heights show a rise there. Accepted as closed.
+- **zone-markers-without-exit**: two markers name the zones 31 and 25, but the brief lists no exit.
+- **Rims of the islands**: the outermost strip of some islands is probably too steep to walk on.
