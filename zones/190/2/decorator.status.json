@@ -33,12 +33,23 @@
     "trim.json": "aaa4e1416c64d8d37c6226aac7016d9007f41b44",
     "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "89dd408f2eafaca77f0052754c128a8c531abf77",
+    "edges.geojson": "b6e28dcab3d58d50b25755095b70f02509dc6823",
+    "features.geojson": "b96b0045c59873dae356061e516eed709d35e61b",
+    "frame.json": "0dc2c61d9513dac4a66d9d55b63a768b359888af",
+    "trim.json": "aaa4e1416c64d8d37c6226aac7016d9007f41b44",
+    "walkable.geojson": "c4a4d541b921f8119ea9c60930b528771385e241"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose. The game map prints no name but its title, the brief lists no exit to another zone, and a passage gets no name (E-04). There is no water and no landmark on the game map.",
    "applies_to": {
     "box": [
      560,
@@ -47,6 +58,8 @@
      1260
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints no name but its title, the brief lists no exit to another zone, and a passage gets no name (E-04). There is no water and no landmark on the game map.",
    "for": [
     "reviewer"
    ],
@@ -55,8 +68,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tufts-not-trees",
-   "text": "The courtyard is a walled garden with real trees and shrubs (L-09). A tree stencil, 44 by 52 px, would lie across its walls, so two tufts stand for the growth. The game map draws neither.",
    "applies_to": {
     "box": [
      1011,
@@ -65,6 +76,8 @@
      1094
     ]
    },
+   "id": "tufts-not-trees",
+   "text": "The courtyard is a walled garden with real trees and shrubs (L-09). A tree stencil, 44 by 52 px, would lie across its walls, so two tufts stand for the growth. The game map draws neither.",
    "for": [
     "reviewer"
    ],
@@ -73,8 +86,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stairs-extent",
-   "text": "The north flight has treads from y 792 to 823 only; from there to y 838 the paving is level, so no lines there. Of the courtyard flight only the open part is drawn, y 1018 to 1031. Two low steps lead up to the paving before door _5a1. They do not reach the cave's walls in the game either.",
    "applies_to": {
     "box": [
      888,
@@ -83,6 +94,8 @@
      838
     ]
    },
+   "id": "stairs-extent",
+   "text": "The north flight has treads from y 792 to 823 only; from there to y 838 the paving is level, so no lines there. Of the courtyard flight only the open part is drawn, y 1018 to 1031. Two low steps lead up to the paving before door _5a1. They do not reach the cave's walls in the game either.",
    "for": [
     "reviewer"
    ],
@@ -91,8 +104,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "door-columns",
-   "text": "The two small circles before door _5a1 are stone columns that people walk round. The game map leaves them out.",
    "applies_to": {
     "box": [
      1298,
@@ -101,12 +112,32 @@
      1134
     ]
    },
+   "id": "door-columns",
+   "text": "The two small circles before door _5a1 are stone columns that people walk round. The game map leaves them out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "stub-closed",
+   "text": "The textures and the walkable floor show a short cave end east of the cave, x 942 to 960. Seen from inside the cave, rock closes its mouth, and the game map draws a wall there. The floorplan leaves it out, and so do I.",
+   "applies_to": {
+    "box": [
+     940,
+     918,
+     962,
+     938
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
