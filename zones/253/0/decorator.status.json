@@ -1,0 +1,92 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cabc10711668cd8d2a0de60595ee3c9038690fff",
+    "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+    "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+    "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+    "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+    "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bearclaw-name",
+   "text": "The game map prints Bearclaw Pinnacle at H-8/I-8, but the labels this map began with did not have it. It is added, 16 px lower than printed to clear the grid line y=960. No leader: the game map has none.",
+   "applies_to": {
+    "box": [
+     1060,
+     960,
+     1264,
+     1048
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-range",
+   "text": "Added on purpose: the large mountain range the game map shows south of the name Bearclaw Pinnacle. The decor from the original had none there; the gone tunnels of the pinnacle and of J-9 ran near by, so I take them for the reason, but the original's drawing is not in my folder to prove it.",
+   "applies_to": {
+    "box": [
+     1055,
+     1085,
+     1285,
+     1200
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "differences-checked",
+   "text": "Places 1 to 13 of the table: the decor had no name, arrow or shape left for the gone tunnels, holes and exits, so nothing was taken out. There are no exits, so no exit labels. The two one-way arrows stay: the ledges at 684,1058 and 833,1235 are still drops of about 34 yalms.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cabc10711668cd8d2a0de60595ee3c9038690fff",
+    "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+    "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+    "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+    "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+    "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+   },
+   "outputs": {
+    "decor.svg": "b50f345dc7134cf72dcda0ed6729b103270823f7",
+    "labels.json": "7a81e4815dbaaed8c48f68608b86e87e776a58e6"
+   }
+  }
+ ]
+}
