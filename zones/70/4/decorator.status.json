@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a92b419193217190b5aae8c73c023140321a846f",
+    "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+    "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+    "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-exit-link",
+   "text": "exits.json lists no exit, so the label exit.windurst-woods was added by hand from the game map's name and arrow. It has no link field: no file in the sandbox gives the zone number it leads to. Somebody with the zone data should add the link.",
+   "applies_to": {
+    "box": [
+     917,
+     704,
+     1168,
+     970
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-decor",
+   "text": "decor.svg is empty on purpose. The game map draws only the walls, the counter and the name Windurst Woods; the counter is the cartographer's line. Seen in the texture but not on the game map, and left out: the carpet before the counter, the low stepped octagon in the south-west alcove (0.4 yalm high, people can step onto it), and the three shuttered counter windows in the east wall.",
+   "applies_to": {
+    "box": [
+     960,
+     960,
+     1160,
+     1110
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-wall-ends",
+   "text": "Low: in the preview, small nubs stick out where separate wall lines meet or end at the corridor: at (1088, 1005), (1088, 1018), (1110, 1040) and (1123, 1040). The square line ends overshoot the corners. Running the walls through these corners as one line would remove them.",
+   "applies_to": {
+    "box": [
+     1080,
+     998,
+     1130,
+     1046
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a92b419193217190b5aae8c73c023140321a846f",
+    "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+    "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+    "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+   },
+   "outputs": {
+    "decor.svg": "49482aa62b5c750332f8155efcfe35085f9cdfa1",
+    "labels.json": "658606b5059beacb82c73da54d2f85ca9b0eed06"
+   }
+  }
+ ]
+}
