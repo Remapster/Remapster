@@ -196,11 +196,11 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
             say(text, **({'flush': True} if say is print else {}))
     mine, composed = [], []
     for key, ticket in gh.tickets().items():
-        if len(mine) == count:
-            break
         try:
             if Q.kind_of([ticket, *(gh.comments(ticket['number']) if ticket.get('comments') else [])]) == 'compose-only':
-                composed.append(key)
+                composed.append(key)                  # all are counted, also past the last one claimed
+                continue
+            if len(mine) == count:
                 continue
             held, lines = Q.claim(gh, key, by, repo, ticket)
         except Q.GhError as e:
@@ -210,8 +210,7 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
             tell(line if held else f'{line}: skipped')
         mine += [key] * held
     if composed:
-        tell(f'skipped {len(composed)} compose-only tickets, which need no run (skill map-generation-changes, "Compose is enough"): '
-             + ', '.join(composed))
+        tell(f'left {len(composed)} compose-only tickets, which need no run: `./mg q compose` does them ({", ".join(composed)})')
     if len(mine) < count:
         tell(f'{len(mine)} of the {count} asked for: no more tickets are free' if mine else 'no regeneration ticket is free')
 

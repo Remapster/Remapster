@@ -1929,7 +1929,7 @@ A veil over the [U] maps, when it is built, should take the token `paper` like e
 
 **Finished maps** get both with `mg compose <map>` and `mg picture <map>`. `ximap` calls a map out of date when its zone has another theme now, or when `paper.py` or the tokens changed. It does not notice a new sheet: after `tools/style/paper.py`, run `mg picture` for every finished map.
 
-## 48. Regeneration tickets: `rendered.py`, `mapqueue.py`, `regen.py`, `ticket.py`, `startnext.py`, `compare.py`
+## 48. Regeneration tickets: `rendered.py`, `mapqueue.py`, `regen.py`, `ticket.py`, `startnext.py`, `composenext.py`, `compare.py`
 
 Added 2026-12-24. When something that a finished map is composed from changes on master, a GitHub issue says so: the map's **regeneration ticket** (Akaden's term). A coordinator takes the oldest ones with `mg q next N`. Nothing starts a run by itself, and no ticket blocks a run or a merge.
 
@@ -1984,7 +1984,7 @@ Which roles run for a ticket with no changed file:
 | `--fresh` | all roles, from nothing: `mg q next` runs `mg fresh` in the map's checkout, which keeps the feedback and the places of the labels. Files that changed on master are then nothing to keep |
 | never drawn | all roles, as in a map's first run |
 
-With changed files as well, the earlier of the two first steps counts. A compose-only ticket has no run: `mg q claim` refuses it.
+With changed files as well, the earlier of the two first steps counts. A compose-only ticket has no run: `mg q claim` refuses it, and `mg q compose` takes it (below).
 
 **Claims.** All of us use one GitHub account, so an assignee says nothing. A claim is a comment with `bot` and `editor` of `local.settings.json`; of two at the same moment the lower comment number holds, and the other one is taken back. A claim that lost stays void. `mg q release` gives a ticket back. What was claimed on this computer is in `<work root>/queue/<zone>-<id>.json`.
 
@@ -2000,7 +2000,7 @@ With changed files as well, the earlier of the two first steps counts. A compose
 - The workflow never mutes: it runs as `github-actions`. A ticket it opened is muted when somebody claims it. `mg q` alone mutes nothing: it would have to ask GitHub each time which tickets are muted already.
 - A checkout of `mg q next` gets a copy of this checkout's settings. Any git worktree whose file does not have the key takes the main checkout's.
 
-**`mg q next N`** claims the N oldest free tickets, whatever others claim meanwhile, and says so when there are fewer. It leaves out the compose-only ones and says which. Each map gets a checkout beside this one, `../mapgen-<zone>-<id>-<n>`, on the branch `mapgen/<zone>-<id>-<n>` from `origin/master`, with this checkout's settings and work root. There `mg wait` runs it, so `maxAgents` and the heavy lock hold as for any run. The command stays until the runs end. When a run cannot start, before any session, its ticket is given back, its checkout is removed, and the command says why. A run that stops later keeps its ticket.
+**`mg q next N`** claims the N oldest free tickets, whatever others claim meanwhile, and says so when there are fewer. It leaves out the compose-only ones, says how many and which, and names `mg q compose`. Each map gets a checkout beside this one, `../mapgen-<zone>-<id>-<n>`, on the branch `mapgen/<zone>-<id>-<n>` from `origin/master`, with this checkout's settings and work root. There `mg wait` runs it, so `maxAgents` and the heavy lock hold as for any run. The command stays until the runs end. When a run cannot start, before any session, its ticket is given back, its checkout is removed, and the command says why. A run that stops later keeps its ticket.
 
 **Changes by hand stay** (Akaden). A run starts from the files on master. A change in `map.svg` itself would be lost with the next compose, unless it is in a group `.art` or a layer of its own. In a ticket's run (`ticket.begin`):
 
@@ -2012,7 +2012,14 @@ With changed files as well, the earlier of the two first steps counts. A compose
 
 The roles do this work, not a program: the message and the review are what holds it. The run has the changes that the ticket named when it was claimed. What lands on master later is a new comment on the ticket.
 
-**A pull request that composes maps again** closes their compose-only tickets: `mg q tag <pull request>` also writes `Closes #N` into its text for each map whose `renders/map.webp` it changes and whose open ticket is compose-only. It may be given again. A ticket with a larger kind is left open. A map that looks the same after compose is in no pull request, so its ticket is closed by hand.
+**`mg q compose [N]`** (Akaden, 2026-12-28) picks up the compose-only tickets, all free ones or the N oldest. It claims them, makes one checkout `../mapgen-compose-<n>` on the branch `mapgen/compose-<n>` from `origin/master`, and there composes each map and makes its picture, one at a time under the heavy lock. No role works and no session starts. It commits, pushes, and opens one pull request with the label `mapgen-pr` whose text closes the tickets.
+
+- A map whose picture comes out the same is put back, and its ticket closes with the rest. When none of them looks different there is no pull request, and the tickets are closed with a comment.
+- A map that cannot be composed is put back and its ticket given back.
+- A ticket raised to a larger kind is not taken, also when that happens while its map is composed: the map is put back.
+- Given again after it broke off, it takes up the tickets that this computer claimed for it and that have no pull request.
+
+**A pull request that composes maps again** otherwise closes their compose-only tickets: `mg q tag <pull request>` also writes `Closes #N` into its text for each map whose `renders/map.webp` it changes and whose open ticket is compose-only. It may be given again. A ticket with a larger kind is left open. A map that looks the same after compose is in no pull request, so its ticket is closed by hand.
 
 **The pull request** of a run has the usual text (section 21), then `Closes #N`, and the comparison picture: the map's picture on master above, "Before", the new one below, "After", at one scale. A map without an earlier picture shows the new one alone. The hand-drawn maps are never in it. The picture is not in master's files: one commit of the branch adds `renders/compare.webp` and the next one takes it out, and the text links to the first. Merge with a merge commit, as always here: a squash would drop that commit, and with the branch gone the link would break in time. `renders/map.webp` is made as before.
 

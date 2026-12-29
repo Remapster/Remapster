@@ -13,7 +13,7 @@ class FakeGh:
     """Give `run` to mapqueue.GitHub. `pulls`: {commit: [pull requests]}; `before(method, path)` is called ahead of each request."""
     def __init__(self):
         self.issues, self.said, self.labels, self.pulls, self.calls, self.fail = {}, {}, {}, {}, [], []
-        self.files, self.bodies = {}, {}              # {pull request: its files}, {pull request: its text}
+        self.files, self.bodies, self.opened = {}, {}, {}              # {pull request: its files}, {pull request: its text}
         self.muted, self.no_mute = [], None           # [the tickets of each request]; what gh says, or raises, when muting fails
         self.before, self.n, self.lock = lambda method, path: None, 100, threading.RLock()
         self.me = OWNER                               # whose account `gh` runs as
@@ -108,6 +108,11 @@ class FakeGh:
         if method == 'PATCH' and (m := re.fullmatch(r'issues/(\d+)', at.path)):
             self.issues[int(m[1])].update(body)
             return 200, self.issues[int(m[1])]
+        if (method, at.path) == ('POST', 'pulls'):
+            n = self.new()
+            self.opened[n] = body
+            self.issues.setdefault(n, {'number': n, 'labels': [], 'state': 'pr', 'body': body['body'], **self.author(self.me)})
+            return 201, {'number': n, 'html_url': f'https://example.invalid/pull/{n}'}
         if m := re.fullmatch(r'pulls/(\d+)/files', at.path):
             return 200, page(self.files.get(int(m[1]), []))
         if method == 'PATCH' and (m := re.fullmatch(r'pulls/(\d+)', at.path)):
