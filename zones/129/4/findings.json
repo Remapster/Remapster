@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "129/4",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -28,5 +28,89 @@
    "summary": "The map is clear and true to the data: one winding cave with three chambers, all six passages open, and four pits that read as drops with no way on. The cracks and the overall shape are those of the game map. No faults found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-9",
+   "box": [
+    1090,
+    980,
+    1212,
+    1265
+   ],
+   "ids": [
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-7",
+    "wall-8",
+    "wall-9",
+    "wall-10",
+    "wall-11",
+    "wall-12",
+    "wall-13",
+    "wall-14",
+    "wall-15"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The pits are cut short and end in pairs of loose lines",
+   "text": "The four chasms (wall-4 to wall-7) are filled only near the floor; behind the fill two loose lines run on over bare paper (wall-8 to wall-15). Every other map with filled chasms closes the outline and draws no such lines, so here one chasm is drawn in two ways at once (Z-01). Right: no loose lines; let each closed outline run on into the chasm where it should look longer, as on maps 9 and 17. Also in: I-8.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "I-8",
+   "box": [
+    984,
+    918,
+    1166,
+    1040
+   ],
+   "ids": [
+    "wall-t4c9ab",
+    "wall-16",
+    "wall-17"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Small rocks are outlined here and left out on the other maps",
+   "text": "The outlines at (1157,1032), (1150,1014) and (990,926) go round small standing rocks. The same rocks stand on nearly every map, for example at (986,863) on map 5, (1000,1057) on map 7, (906,1046) on map 10 and (1018,1022) on map 18, and only maps 2, 4 and 15 outline a few of them. Level of detail is to be the same on all maps (Z-01), and small free-standing things are left out (style guide, Walls). Right: take these outlines out and leave plain floor.",
+   "status": "open"
+  }
+ ]
 }
