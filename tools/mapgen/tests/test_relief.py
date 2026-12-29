@@ -224,11 +224,12 @@ class Ends(unittest.TestCase):
             self.assertEqual(self.ends([(name, w, [(40, 70), (100, 70)])], [other])[name][1], want, (name, other))
 
     def test_a_wall_beside_another(self):
-        """172: the two lines of a canal's wall end side by side and both taper; a line that begins where the wall ends, a step aside,
-        is the wall going on (127)."""
-        for other, want in (([(40, 71.2), (100, 71.2)], True), ([(100, 71.2), (160, 71.2)], False)):
-            got = self.ends([('a', 'rm-m-wall', [(40, 70), (100, 70)]), ('b', 'rm-m-wall', other)])
-            self.assertEqual(got['a'][1], want, other)
+        """172, 43/1: a canal's wall and the bank beside it end together, and the wall tapers. Not where the bank only begins there,
+        nor beside another wall: the two sides of a narrow mouth keep their width both (5/0)."""
+        for cls, other, want in (('water_edge', [(40, 71.2), (100, 71.2)], True), ('water_edge', [(40, 70.3), (100, 70.3)], True),
+                                 ('water_edge', [(100, 71.2), (160, 71.2)], False), ('wall', [(40, 71.2), (100, 71.2)], False)):
+            got = self.ends([('a', 'rm-m-wall', [(40, 70), (100, 70)]), ('b', f'rm-m-{cls}', other)])
+            self.assertEqual(got['a'][1], want, (cls, other))
 
     def test_a_short_piece_that_goes_on(self):
         """102: the last 2 map units of a ledge are a line of their own. Their point is that of the whole ledge."""

@@ -321,6 +321,7 @@ def open_ends(walls, others, floor, frame, tokens, beside=(), wild=Polygon()):
     join, gap = t['join_px'] / k, max(t['opening_yalm'] * frame['s'], 4 * t['join_px'] / k)
     door, near = t['door_yalm'] * frame['s'], max(t['line_yalm'] * frame['s'], 2 * join)
     ledge = lambda el: (el.get('id') or '').startswith('ledge')
+    bank = lambda j: j < len(mine) and 'rm-m-water_edge' in CO.cls_of(mine[j][0])        # a canal's, beside its wall (172)
     line = lambda end: near if wild.contains(end) else gap
     mine = [(el, i, ln) for el, lns in walls for i, ln in enumerate(lns) if ln.length > 0]
     every = np.array([ln for _, _, ln in mine] + [ln for ln in others if ln.length > 0], dtype=object)
@@ -334,7 +335,7 @@ def open_ends(walls, others, floor, frame, tokens, beside=(), wild=Polygon()):
             pts = np.asarray(ln.coords)[::-1] if side else np.asarray(ln.coords)
             own, end = LineString(pts), Point(pts[0])
             rest = substring(own, 2 * join, own.length) if own.length > 3 * join else None
-            if any(j != n and not (met[j].distance(end) > join / 2 and alongside(own, 0, met[j], near, join)) for j in meets.query(end, 'dwithin', join)) or (rest is not None and rest.distance(end) <= join):
+            if any(j != n and not (bank(j) and alongside(own, 0, met[j], near, join)) for j in meets.query(end, 'dwithin', join)) or (rest is not None and rest.distance(end) <= join):
                 continue
             free[n, side] = end
             if 'rm-m-wall' not in CO.cls_of(el):
@@ -372,7 +373,7 @@ def alongside(ln, side, other, gap, behind=None):
     part = other.intersection(end.buffer(gap))
     u = np.array([end.x - back.x, end.y - back.y])
     u /= max(np.hypot(*u), 1e-9)
-    if LineString([(end.x, end.y), (end.x + gap * u[0], end.y + gap * u[1])]).distance(other) < LINE_WIDE:
+    if LineString([(end.x + d * u[0], end.y + d * u[1]) for d in (2 * LINE_WIDE, max(gap, 3 * LINE_WIDE))]).distance(other) < LINE_WIDE:
         return False
     if behind is not None and (part.is_empty or ((shapely.get_coordinates(part) - (end.x, end.y)) @ u).min() > -behind):
         return False
