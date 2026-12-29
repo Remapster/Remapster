@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "490bbcdded62c153474e4d6ef05ec4a56d894819",
+    "features.geojson": "d776a9ccc6b771e5d9da69b8e19aaaed4b844e45",
+    "frame.json": "344e4934117f1579a204a5fda9f34932820c0dfa",
+    "trim.json": "958a925d8044dbae86fc1c73df2b01fab8c874e4",
+    "walkable.geojson": "b5b18f1d7ab01912e63b031c490971e4b545c0b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -59,8 +76,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "northeast-bay",
-   "text": "The small bay is a side hole level with the cave floor. The game map leaves it out. It is a dead end, closed by rock: no passage, no label, no water.",
+   "id": "drain-mouth-left-out",
+   "text": "The wall and the floor pass the mouth of the northeast side hole on purpose (F002): the same drain mouths are on many maps of the zone, and the wall goes straight past them there and on the game map. This replaces F001, which had asked for a bay here.",
    "applies_to": {
     "box": [
      986,
@@ -183,6 +200,21 @@
    },
    "outputs": {
     "drawing.svg": "8837a00430ce6bc06fb009591ae68cca27ba1538"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "490bbcdded62c153474e4d6ef05ec4a56d894819",
+    "features.geojson": "d776a9ccc6b771e5d9da69b8e19aaaed4b844e45",
+    "frame.json": "344e4934117f1579a204a5fda9f34932820c0dfa",
+    "trim.json": "958a925d8044dbae86fc1c73df2b01fab8c874e4",
+    "walkable.geojson": "b5b18f1d7ab01912e63b031c490971e4b545c0b4"
+   },
+   "outputs": {
+    "drawing.svg": "069173e59231aed7e638ac2cf276fe930fbc65f8"
    }
   }
  ]
