@@ -1,6 +1,11 @@
-# Everbloom Hollow, map 86/16: decorator, round r0
+# Everbloom Hollow, map 86/16: decorator, round r1
 
-No remarks and no findings to answer.
+No remarks.
+
+- F002, fixed: the pillar in the south lake has an uneven rock outline and the paper colour inside, at the same place and size.
+- The floorplan now has two short side caves at the dips. They need no water and touch nothing of the decor.
+
+The whole decor:
 
 - Water: the two underground lakes, in the pond colour, from the shore line to the rock wall.
 - Decoration: the large rock pillar in the south lake.
@@ -10,4 +15,3 @@ No remarks and no findings to answer.
 
 Unsure:
 - Pond green or lake colour for the two lakes. The game map is green there; the brief calls them lakes.
-- Whether the pillar should stay, as the game map does not have it.
