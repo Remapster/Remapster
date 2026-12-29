@@ -11,4 +11,7 @@ There was no feedback and there were no findings.
 
 **Unsure of:**
 - One-way arrows. The 3D views show railings along the deck, the bridge, the landings and the terraces, so I took it that people do not drop there. I could not test that. The arrow would also be longer than the hall is wide between the deck and the bridge.
-- The line between the second and the third flight ends about 6 px early. It is the cartographer's line, so it is in the handoff.
+
+## r1
+
+The cartographer's line between the second and the third flight now runs on to y 999, as my handoff asked, so I took that entry out. The treads beside it still fit and nothing in the decor changed. There were no findings and no new feedback.
