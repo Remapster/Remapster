@@ -19,18 +19,54 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c1b8da8f653d5900f321bc0a2d490d49edaafda3",
+    "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+    "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+    "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902",
+    "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "walls-inside-slab",
-   "text": "The corridors are drawn 12 px (7.5 yalm) wide and the chambers 44 px across, narrower than the floor in the texture map, walkable.geojson and the game map (about 18 and 54 px). Seen in 3D from inside, the walls stand on these inner lines; the outer strip is floor slab behind the walls, where nobody gets. The traced lines say the same.",
+   "id": "width-as-zone",
+   "text": "For F001 the corridors are 18 px (11.5 yalm) wide and the chambers full octagons 54 px across, on the edge of the walkable floor, as on the other maps of the zone. This replaces the note walls-inside-slab. Traced lines about 3 to 5 px inside are the visible wall faces and have no line on purpose.",
    "applies_to": {
     "box": [
      687,
      916,
      1463,
      1175
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "two-doors-narrow",
+   "text": "The way narrows to 12 px only at the two doors, _pmc to 275/13 and _pmb to 275/14. The archways without a door, at chambers and halls, are drawn as wide as the corridor.",
+   "applies_to": {
+    "box": [
+     914,
+     892,
+     1382,
+     930
     ]
    },
    "for": [
@@ -130,6 +166,21 @@
    },
    "outputs": {
     "drawing.svg": "4eacd65edea47d82123040ef8123666dd3518e28"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c1b8da8f653d5900f321bc0a2d490d49edaafda3",
+    "features.geojson": "f7e34e46f61f340c3ccc390d5e67b57d7baae292",
+    "frame.json": "26411bf561e94a5a0110560d73d6bb0e1bc8a377",
+    "trim.json": "0a6ef6e211adb73d3e6054daf650caf781b84902",
+    "walkable.geojson": "010faec6d421e22ce21ee66b1eccf912bfb9ab2c"
+   },
+   "outputs": {
+    "drawing.svg": "c29cb5b0ca47352e97f36086643004cfaa4ad6ad"
    }
   }
  ]
