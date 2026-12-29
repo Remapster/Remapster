@@ -1,12 +1,11 @@
-# Decorator's report, map 275/9, round r1
+# Decorator's report, map 275/9, round r2
 
 There were two findings and no remarks.
 
 ## Changed
 
-- **F001, fixed.** The low steps south of the ramp in the long hall are drawn as two thin stair lines, from side wall to side wall. In r0 this band was missed.
-- **F004, fixed.** Each ledge beside the ramp has a small one-way arrow, from the raised side down to the ramp.
-- The cartographer widened the corridors and narrowed the doorways. Nothing of the decor touched them. The handoff about the corner post at (907, 791) is gone, as the floor now reaches it.
+- **F005, fixed.** One small one-way arrow is left in the long hall, across the west ledge at 45 degrees. The east arrow is gone.
+- **F006, fixed.** The two stair lines in the long hall are gone. The band there is a smooth slope with lines in its texture. In r1 I took those lines for treads and said so in the answer to F001; that was wrong.
 
 ## As before
 
@@ -16,5 +15,6 @@ There were two findings and no remarks.
 
 ## Unsure
 
-- Whether people can step off the two ledges. The arrows follow F004; the data here shows only the drop.
-- The arrows stand steeply and their tails lie over the ends of the low steps, as the side strips are only 15 px wide. Their heads end about 7 px apart in the middle of the hall.
+- F001 and F006 ask for opposite things. The map now follows F006. By the letter of F-08, lines across a climb in the texture mean stairs, so an editor may want to settle such bands for the whole zone.
+- Whether people can step off the ledges: the arrow follows the findings, and the data here shows only the drop.
+- The east ledge has no arrow, though it is the same kind of drop.

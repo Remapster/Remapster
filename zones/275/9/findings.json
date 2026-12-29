@@ -336,6 +336,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Only the west arrow is left, now at 45 degrees. Its tail is on the raised strip near (895, 1127), it crosses wall-taad7e near y 1110, and its head ends near (938, 1082), clear of the east ledge. The east arrow is gone.",
+     "changed": [
+      "drop-long-hall-west",
+      "drop-long-hall-east"
+     ]
     }
    ]
   },
@@ -354,6 +365,17 @@
      "zone": [
       1,
       1
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both lines are gone. Looked at again in 3D from the side, from (903, 1128) looking west: the band is one smooth slope of about 1.4 yalm with lines in its texture and no risers. My answer to F001 said a 3D view shows treads there; that was wrong, I took the lines in the texture for treads. This undoes F001, which is marked as settled; the handoff band-long-hall says why.",
+     "changed": [
+      "stair-long-hall-1",
+      "stair-long-hall-2"
      ]
     }
    ],
