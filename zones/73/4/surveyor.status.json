@@ -1,0 +1,191 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.997; all floor 0.996); marked not floor, in none of these shares: 364.1 m.u.² of reached floor: halls.ops[1] 303.6 (cornices along the walls, column bands and wall tops, 9 yalms up over floor at 0 to 5.8; nobody can get up there); halls.ops[2] 2.3 (the sloping cornice beside the south stairs, over steps at -4 to 0); halls.ops[3] 48.1 (cornices and column bands of the south hall and its corridor, 9 yalms over floor at -4); halls.ops[4] 5 (tops of the four poles round the teleporter, north-east chamber); halls.ops[5] 5.1 (tops of the four poles round the teleporter, south-west chamber); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "132e1e2b2aad97fa2f8c77ab9f2aa26242adf347",
+    "frame.json": "707fa41cd682981573838a1e404dc5c8d16cc599",
+    "walkable.geojson": "6d7d95143bb0427e966e637e66a4aae82219bf0b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The map has one storey. The upper pieces of the brief (levels 1 and 2, also those marked 'crosses the floor') are cornices along the walls, column bands, wall tops and the tops of the poles round the teleporters. They are marked as not floor. Draw no floor-L1, no bridges and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     205,
+     190,
+     307,
+     322
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "two-halves",
+   "text": "The map is two separate halves, as on the game map: north (north hall, stairs, north chamber, west chamber and west hall, north-east chamber) and south (south hall, stairs, south chamber, east chamber and east hall, south-west chamber). No way joins them; the empty square in the middle is not floor. The south half is halls and corridors like the north one: draw both as floor with walls, not as an interior behind door _21b, whatever the brief's warning says.",
+   "applies_to": {
+    "box": [
+     205,
+     190,
+     307,
+     322
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-21c",
+   "text": "Door _21c stands between the bent corridor and the north-east teleporter chamber. The game map draws the chamber as open floor with the rest: leave an opening of the door's width.",
+   "applies_to": {
+    "box": [
+     269,
+     229,
+     275,
+     234
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-21b",
+   "text": "Door _21b stands between the bent corridor and the south-west teleporter chamber. The game map draws the chamber as open floor with the rest: leave an opening of the door's width.",
+   "applies_to": {
+    "box": [
+     237,
+     278,
+     243,
+     282
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Chambers and corridors meet in doorways much narrower than the corridor. The game map draws them as wide as the corridor; the true width counts. The wall lines are broken and ragged at the door frames there: tidy them into plain jambs. Column feet along the chamber walls make small jogs in the lines too; the walls are straight.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blank-doors-north",
+   "text": "Small stubs of floor stick out of the chamber walls at (256,248), (248,256), (240,263), (272,217), (265,224) and (280,224). They are recesses of doorways that lead nowhere on this map. The game map shows no way there: run the wall straight past them.",
+   "applies_to": {
+    "box": [
+     232,
+     216,
+     281,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blank-doors-south",
+   "text": "The same recesses stand at (256,264), (265,256), (272,249), (232,288), (248,288) and (240,295): run the wall straight past them.",
+   "applies_to": {
+    "box": [
+     231,
+     248,
+     281,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs",
+   "text": "Two straight flights: the north one climbs north from 0 to 4 yalms, the south one goes down south from 0 to -4. The halls beyond lie at 4 and -4, everything else at 0.",
+   "applies_to": {
+    "box": [
+     252,
+     217,
+     260,
+     295
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "round-platforms",
+   "text": "The blue discs are low platforms in the middle of four chambers. Those of the north-east (272,224) and south-west (240,288) chambers are the teleporters, about 1 yalm high with four poles. The round bases in the halls and in the west and east chambers carry columns. None is water, and the floor runs on under all.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes ceilings, door lintels and the upper parts of walls and columns only. No shape the game map draws is removed.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "132e1e2b2aad97fa2f8c77ab9f2aa26242adf347",
+    "frame.json": "707fa41cd682981573838a1e404dc5c8d16cc599",
+    "walkable.geojson": "6d7d95143bb0427e966e637e66a4aae82219bf0b"
+   },
+   "outputs": {
+    "trim.json": "c64d2a17bea6a4a68af316a5d0ff1d76638230cd"
+   }
+  }
+ ]
+}
