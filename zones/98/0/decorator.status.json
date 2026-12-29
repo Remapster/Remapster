@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a80912cd308a26e12867e68ee3d923a689f75246",
+    "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+    "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+    "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rampart-ramps",
+   "text": "The two ways up the west rampart (feet at 761,731 and 765,783) are smooth paved ramps in the 3D view, with no steps and only the paving of the walk itself. By F-08 they stay plain floor, so no stair lines are drawn.",
+   "applies_to": {
+    "box": [
+     755,
+     726,
+     775,
+     799
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "craters-north-shore",
+   "text": "The game map draws six craters. Two of them, at 1292,716 and 1362,716, lie behind the new north wall and are left out (E-11). crater-1 crossed that wall and moved 8 px to the crater in the texture, now at 1264,731. crater-6 moved 9 px east, off the short wall at 1361-1383,855, towards its crater in the texture.",
+   "applies_to": {
+    "box": [
+     1250,
+     700,
+     1410,
+     870
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "harbor-bridge-gone",
+   "text": "The label Harbor Bridge is taken out with the closed way to Port Jeuno (E-11), though the game map still prints it.",
+   "applies_to": {
+    "box": [
+     270,
+     640,
+     700,
+     780
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-shore-water",
+   "text": "The sea now ends at the shore line wall-113. Before, it ran up to 13 px past it, which the original's floor had covered.",
+   "applies_to": {
+    "box": [
+     1230,
+     655,
+     1395,
+     710
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "campaign-fort-mark",
+   "text": "The campaign fort has a landmark that the game map lacks: four corner towers and the keep, from the texture and height maps, on paper colour as nobody can enter. The corner towers lie on the corners of wall-133 on purpose. It has no name: no source here gives one.",
+   "applies_to": {
+    "box": [
+     993,
+     833,
+     1023,
+     863
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-names-on-sea",
+   "text": "Rolanberry Fields [S] and the western Garlaige Citadel [S] stand on the sea. The first does so on the game map too. The second has no room on the land beside its arrow. The arrow of the second crosses the coast line with its shaft, not its head. The two Garlaige exits are 294 px apart, too far for one shared label (E-05).",
+   "applies_to": {
+    "box": [
+     120,
+     970,
+     1070,
+     1600
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a80912cd308a26e12867e68ee3d923a689f75246",
+    "edges.geojson": "53f6eeba64e50dbf65c2d8c5c850de69f60aebe0",
+    "features.geojson": "3ffd20e42909835312480d8b58cec188fe2f52bb",
+    "frame.json": "25be27d7e3839f0085adc99854434745efedf152",
+    "trim.json": "b5eaba7caaffbd7616e14cae946605a7a0905b83",
+    "walkable.geojson": "c2f9c328e6acb463a3f688fa6891fbc39ce15d53"
+   },
+   "outputs": {
+    "decor.svg": "eab01efbbceae0152c9e3cca19d0f72f2d9251b4",
+    "labels.json": "fb929eb6590944abf8ae8c8f02680ee71e850a24"
+   }
+  }
+ ]
+}

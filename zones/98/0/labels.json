@@ -35,26 +35,6 @@
     {
       "anchor": {
         "map": [
-          372,
-          740
-        ]
-      },
-      "id": "bridge.harbor",
-      "label": {
-        "align": "center",
-        "offset": [
-          0,
-          0
-        ],
-        "text": "Harbor Bridge",
-        "valign": "middle"
-      },
-      "note": "gamemap: printed at (372, 740)",
-      "type": "place"
-    },
-    {
-      "anchor": {
-        "map": [
           320,
           908
         ]
@@ -91,6 +71,126 @@
       },
       "note": "gamemap: printed at (1170, 1020)",
       "type": "relief_name"
+    },
+    {
+      "anchor": {
+        "map": [
+          595,
+          874
+        ]
+      },
+      "arrow": {
+        "angle": 150.0,
+        "gap": 204,
+        "length": 84
+      },
+      "id": "exit.zone_line:z2q2",
+      "label": {
+        "align": "right",
+        "offset": [
+          -269,
+          106
+        ],
+        "text": "Rolanberry Fields [S]",
+        "valign": "top",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 91
+      },
+      "note": "exits.json: rid:z2q2>z2j5; anchor moved onto the line of the bridge, so that the arrow starts where the drawn bridge ends; stands on the sea as the game map prints it",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1440,
+          1430
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 84,
+        "length": 78
+      },
+      "id": "exit.zone_line:z2q0",
+      "label": {
+        "align": "center",
+        "offset": [
+          42,
+          182
+        ],
+        "text": "Meriphataud Mountains [S]",
+        "valign": "top",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 97
+      },
+      "note": "exits.json: rid:z2q0>z2p9; anchor moved to the middle of the road's drawn end, so that the arrow starts there",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          972.8,
+          1366.28
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 39,
+        "length": 82
+      },
+      "id": "exit.zone_line:z2q4",
+      "label": {
+        "align": "center",
+        "offset": [
+          0,
+          136
+        ],
+        "text": "Garlaige Citadel [S]",
+        "valign": "top",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 164
+      },
+      "note": "exits.json: rid:z2q4>z4k1; on the sea: no room on the land beside the arrow next to the other Garlaige label",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1267.2,
+          1336.04
+        ]
+      },
+      "arrow": {
+        "angle": 90.0,
+        "gap": 39,
+        "length": 60
+      },
+      "id": "exit.zone_line:z2q6",
+      "label": {
+        "align": "right",
+        "offset": [
+          -20,
+          13
+        ],
+        "text": "Garlaige Citadel [S]",
+        "valign": "top",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 164
+      },
+      "note": "exits.json: rid:z2q6>z4k3; beside its arrow, on the land",
+      "style": "label.exit",
+      "type": "exit"
     }
   ],
   "units": "px"

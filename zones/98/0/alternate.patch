@@ -1,6 +1,6 @@
 alternate 98/0 of 120/0, layout 1
 drawing.svg   from 8c2af05fdab1d82a33a9f66e64d8768cc59716af gives a80912cd308a26e12867e68ee3d923a689f75246
-decor.svg     from 08719080d8884c8bb5410a833fb4bc2cf48c97a1 gives 8ae003da8b74f22e734331ae6ece73c14a525ea7
+decor.svg     from 08719080d8884c8bb5410a833fb4bc2cf48c97a1 gives eab01efbbceae0152c9e3cca19d0f72f2d9251b4
 labels.json   from 1036147d610f35ffe899b56a876bf0bbd02802e9
 --- 120/0/drawing.svg
 +++ 98/0/drawing.svg
@@ -740,3 +740,97 @@ labels.json   from 1036147d610f35ffe899b56a876bf0bbd02802e9
 +"/>
 +</g>
  </svg>
+--- 120/0/decor.svg
++++ 98/0/decor.svg
+@@ -351,12 +351,10 @@ <path id="ridge-south" data-layer="landmarks" class="rm-f-paper rm-s-decoration"
+ C1116,1160 1111,1152 1109,1153
+ Z
+ "/>
+-<circle id="crater-1" data-layer="landmarks" class="rm-s-decoration" cx="1267" cy="724" r="8"/>
+-<circle id="crater-2" data-layer="landmarks" class="rm-s-decoration" cx="1292" cy="716" r="8"/>
+-<circle id="crater-3" data-layer="landmarks" class="rm-s-decoration" cx="1362" cy="716" r="8"/>
++<circle id="crater-1" data-layer="landmarks" class="rm-s-decoration" cx="1264" cy="731" r="8"/>
+ <circle id="crater-4" data-layer="landmarks" class="rm-s-decoration" cx="1260" cy="755" r="8"/>
+ <circle id="crater-5" data-layer="landmarks" class="rm-s-decoration" cx="1356" cy="813" r="8"/>
+-<circle id="crater-6" data-layer="landmarks" class="rm-s-decoration" cx="1388" cy="851" r="8"/>
++<circle id="crater-6" data-layer="landmarks" class="rm-s-decoration" cx="1397" cy="854" r="8"/>
+ <use id="hill-27" data-layer="decorations" height="36.7" href="#rm-hill" width="38.9" x="772.6" y="843.4"/>
+ <use id="hill-28" data-layer="decorations" height="32" href="#rm-hill" width="33.8" x="832.1" y="883.9"/>
+ <use id="hill-29" data-layer="decorations" height="35.7" href="#rm-hill" width="37.8" x="882.1" y="918.4" transform="translate(1802,0) scale(-1,1)"/>
+@@ -465,6 +463,48 @@ <path id="tower-6" data-layer="landmarks" class="rm-f-ink_deco" d="
+ "/>
+ </g>
+ <g id="forts" data-name="Forts">
++<path id="campaign-fort.yard" data-layer="landmarks" class="rm-f-paper" d="
++M999,839
++L1017,839
++L1017,857
++L999,857
++Z
++"/>
++<path id="campaign-fort.keep" data-layer="landmarks" class="rm-f-ink_deco" d="
++M1004,844
++L1012,844
++L1012,852
++L1004,852
++Z
++"/>
++<path id="campaign-fort.tower-1" data-layer="landmarks" class="rm-f-ink" d="
++M994,834
++L1000,834
++L1000,840
++L994,840
++Z
++"/>
++<path id="campaign-fort.tower-2" data-layer="landmarks" class="rm-f-ink" d="
++M1016,834
++L1022,834
++L1022,840
++L1016,840
++Z
++"/>
++<path id="campaign-fort.tower-3" data-layer="landmarks" class="rm-f-ink" d="
++M1016,856
++L1022,856
++L1022,862
++L1016,862
++Z
++"/>
++<path id="campaign-fort.tower-4" data-layer="landmarks" class="rm-f-ink" d="
++M994,856
++L1000,856
++L1000,862
++L994,862
++Z
++"/>
+ </g>
+ <g id="old-walls" data-name="Old walls">
+ </g>
+@@ -512,11 +552,22 @@ <path id="water.sea" data-layer="water" class="rm-f-water" d="
+ L1425,610
+ L1405,645
+ L1390,661
+-L1378,676
+-L1335,700
+-L1290,706
+-L1258,700
+-L1243,676
++L1387,663
++L1368,663
++L1358,659
++L1342,662
++L1335,667
++L1331,681
++L1322,691
++L1314,694
++L1306,694
++L1298,691
++L1288,695
++L1278,694
++L1269,690
++L1261,682
++L1257,667
++L1253,663
+ L1237,662
+ L1226,645
+ L1215,620
