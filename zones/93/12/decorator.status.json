@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,6 +20,19 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9690e2861f8213299fbaf0ca287337458e408960",
+    "edges.geojson": "4d420fbc2c194ee6dd4f7cc9c356bd311ce72b6e",
+    "features.geojson": "58146e35252ddc31773150de5236747804539a88",
+    "frame.json": "0ff905645cefdc6165799f0779223b3d9a702e74",
+    "trim.json": "6ec0654d0ae4367f18f5e5ffb061fabed8af3e63",
+    "walkable.geojson": "05b8ff75cb1fdddbe70593a1f04428e36aa90d6b"
+   }
   }
  ],
  "handoff": [
@@ -61,12 +74,30 @@
   },
   {
    "id": "hall-objects-left-out",
-   "text": "The two sheds, the wooden tower and the loose boulders in the hall are left out: the game map draws none of them. The climbs in the north tunnel and to the south bay show no treads in the texture, so they are slopes without stair lines.",
+   "text": "The two sheds, the wooden tower and the loose boulders in the hall are left out: the game map draws none of them. The climb in the north tunnel shows no treads in the texture, so it is a slope without stair lines.",
    "applies_to": {
     "box": [
      932,
      896,
      1044,
+     1066
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-no-arrow",
+   "text": "The terrace in the south of the hall has no one-way arrow, on purpose: its ledge runs from wall to wall and people cannot get up there, so nobody comes down over it either.",
+   "applies_to": {
+    "box": [
+     980,
+     1048,
+     1016,
      1066
     ]
    },
