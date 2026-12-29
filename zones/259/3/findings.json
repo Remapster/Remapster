@@ -34,6 +34,29 @@
     "K-9": "southeast gate as a bar in two halves, way open and dashed beyond; the standing gate's bars are rightly not walls; clean"
    },
    "summary": "The map follows the game map closely: two square halls, two stepped crossings and the great hall on one walkway over the canal, with all seven passages open. No wall closes a way and nothing misleads. One blemish is left, the blunt end of the canal at the north passage."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:35Z",
+   "reviewed": {
+    "decor.svg": "f4df7416080edb304592a334be9d1661dc043d8f",
+    "drawing.svg": "ea89c2b202e642b59a0fc7204b3288e5029927ce",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c9a04583fd7d014ed1547c916761f18c004c4617"
+   },
+   "coverage": {
+    "E-7": "unchanged northwest gate, way open and dashed beyond; clean",
+    "E-8": "unchanged stepped crossing, four ways open; clean",
+    "F-7": "chamber with the canal round it, open to the walk south and the corridor east, at the game map's edges; canal walls now join",
+    "F-8": "junction runs on into the north chamber, canal joined through the neck; three ways open",
+    "G-7": "corridor east of the chamber with six thin stair lines at its end, closed at x 960 as on the game map; clean",
+    "H-7": "only the end wall of the corridor on the cell's west edge, joined at both corners; clean",
+    "G-8": "unchanged west end of the great hall, open to the walkway; clean",
+    "H-8": "unchanged middle of the great hall, clear of the new corridor; clean",
+    "I-8": "unchanged east end of the great hall, open to the walkway; clean"
+   },
+   "summary": "The north chamber, its corridor and stairs are now drawn with the canal round them, at the edges of the game map. With them the map shows everything the game map draws, and the six gates to other maps stay open. All three open findings are fixed and nothing new was found."
   }
  ],
  "findings": [
@@ -54,7 +77,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The canal ends blunt beside the fading north passage",
@@ -66,6 +89,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The canal no longer ends there: it runs through the neck into the water round the north chamber, and wall-20 and wall-21 join the chamber's outer walls, wall-53 and wall-54."
     }
    ]
   },
@@ -100,6 +130,13 @@
       "wall-54",
       "wall-55"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The chamber, the walk to its south side and the corridor to x 960 are floor with joined walls, and match the game map laid under them. The 3D view of the whole zone shows the corridor and stairs there."
     }
    ],
    "role": "cartographer",
@@ -121,7 +158,7 @@
    "category": "missing",
    "title": "The north chamber and its corridor are on no map",
    "text": "The game map of this map draws a chamber north of the walk, round (768, 896), with a corridor east to x 960 that ends in stairs. Here the way only fades out at y 915, and no other map has the chamber. It is in the game: mg view with --of zone from (768, 990) north and from (780, 896) east shows the chamber, the corridor and the stairs. The walkable floor lacks it only because the cut gives it to no map. Map 5 had the same case with its south room at (1088, 1184) and draws it. Right: draw it as map 5 does: the chamber floor about x 735 to 801 and y 863 to 929, the walk joined to its south side, the corridor about y 887 to 905 to x 960, the outer wall about x 712 to 824 and y 840 to 952, narrow at the doorway near y 960. The way is then no passage, so floor-19 leaves context. Check the edges in mg view and on the game map.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -156,6 +193,13 @@
       "stair.north-chamber-5",
       "stair.north-chamber-6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Water fills the ring round the chamber and stops at its walls. Six thin stair lines cross the corridor from x 928 to 953, where the game map marks the flight and the 3D view shows steps going up east. The water beside the walk ends at its walls now."
     }
    ],
    "role": "decorator",
@@ -170,7 +214,7 @@
    "category": "missing",
    "title": "Water and stairs of the north chamber",
    "text": "Goes with the cartographer's finding on the north chamber. The game map draws water round that chamber as round every other, and stairs at the east end of its corridor, about x 928 to 960. Right: fill the water between the chamber floor and its outer wall, and draw the stairs like stair.south-room-1 to -6 on map 5. The water beside the walk now ends open at y 951; it should end at its wall.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
