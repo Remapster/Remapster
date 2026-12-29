@@ -51,25 +51,38 @@ class FitTests(unittest.TestCase):
     USE = '<use id="a" href="#rm-one-way" x="56" y="79" width="112" height="40"/>'          # its edge at (100, 100)
 
     def fit(self, half, use=USE):
-        walls = [LineString([(0, 100 - half), (200, 100 - half)]), LineString([(0, 100 + half), (200, 100 + half)]),
-                 LineString([(100, 100 - half), (100, 100 + half)])]
+        walls = [(False, LineString([(0, 100 - half), (200, 100 - half)])), (False, LineString([(0, 100 + half), (200, 100 + half)])),
+                 (True, LineString([(100, 100 - half), (100, 100 + half)]))]
         return F.fit(use, walls, F.shapes())
 
     def test_an_arrow_with_room_stays(self):
         self.assertIsNone(self.fit(40)[0])
 
     def test_a_narrow_way_makes_it_smaller_on_its_edge(self):
-        new, before, after, _, room = self.fit(10)
+        new, before, after, _, room, _ = self.fit(10)
         self.assertEqual(before, 1)
         self.assertLess(after, 1)
         self.assertGreaterEqual(room, F.ROOM - 0.05)
-        self.assertAlmostEqual(float(F.attr(new, 'x')) + 44 * after, 100, 1)
+        self.assertAlmostEqual(F.placed(new)[0], 100, 1)
         self.assertIsNone(self.fit(10, new)[0])
 
-    def test_a_mirrored_one_is_left_alone(self):
-        new, *_, room = self.fit(10, self.USE.replace('/>', ' transform="translate(200 0) scale(-1 1)"/>'))
-        self.assertIsNone(new)
-        self.assertIsNone(room)
+    def test_one_off_its_edge_goes_back_onto_it(self):
+        new, _, after, *_, off = self.fit(40, self.USE.replace('"56"', '"80"'))
+        self.assertAlmostEqual(off, -24, 1)
+        self.assertEqual(after, 1)
+        self.assertAlmostEqual(F.placed(new)[0], 100, 1)
+
+    def test_a_mirrored_one_keeps_its_direction(self):
+        use = self.USE.replace('/>', ' transform="translate(200 0) scale(-1 1)"/>')
+        self.assertTrue(F.placed(use)[4])
+        self.assertIsNone(self.fit(40, use)[0])
+        x, y, turn, _, mirrored = F.placed(self.fit(10, use)[0])
+        self.assertAlmostEqual(x, 100, 1)
+        self.assertEqual((abs(round(turn)), mirrored), (180, False))
+
+    def test_a_wall_that_is_the_edge_only_here_still_counts_beside_it(self):
+        one = [(False, LineString([(0, 90), (100, 90), (100, 110), (200, 110)])), (False, LineString([(0, 110), (90, 110)]))]
+        self.assertLess(F.fit(self.USE, one, F.shapes())[2], 1)
 
 
 class LandingTests(unittest.TestCase):
