@@ -723,6 +723,19 @@ fn a_hand_drawn_way_lies_where_it_was_drawn_at_every_level() {
     let pack = Pack::new("route", &[&compress_to_vec(flat.as_bytes(), Fastest)]);
     let file = way(|x, y| (1200..1600).contains(&x) && (1101..1500).contains(&y));
     fs::write(pack.0.join("route-1-0.png.zst"), compress_to_vec(&file[..], Fastest)).unwrap();
+    // Two pixels of the picture are up to 64 on the finest level.
+    lies_where_it_was_drawn(&pack, |level| 2 + (1u32 << level) / 2);
+
+    // The drawing goes before the picture, and is as sharp at every level.
+    let drawing = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2048 2048'>\
+                   <rect x='1200' y='1101' width='400' height='399' fill='#00f' fill-opacity='.502'/></svg>";
+    fs::write(pack.0.join("route-1-0.svg.zst"), compress_to_vec(drawing.as_bytes(), Fastest)).unwrap();
+    fs::write(pack.0.join("route-1-0.png.zst"), "way").unwrap();
+    lies_where_it_was_drawn(&pack, |_| 2);
+}
+
+/// `soft`: how many pixels beside its edge it has its whole colour or none.
+fn lies_where_it_was_drawn(pack: &Pack, soft: impl Fn(u8) -> u32) {
     let mut worker = pack.worker();
     let blue = [0x8E, 0xD0, 0xED].map(|c: u8| c / 2);
     let blue = [blue[0] + 128, blue[1], blue[2]];
@@ -735,8 +748,7 @@ fn a_hand_drawn_way_lies_where_it_was_drawn_at_every_level() {
         let (_, tile) = tile(step(&mut worker, &wanted(&[key], sent as u64)));
         let [left, top] = [corner[0] - f64::from(x) * 510.0, corner[1] - f64::from(y) * 510.0].map(|v| v as u32 + 1);
         let near = |got: [u8; 4], want: [u8; 3]| (0..3).all(|n| got[n].abs_diff(want[n]) <= 3) && got[3] == 255;
-        // Two pixels of the picture are up to 64 on the finest level.
-        let soft = 2 + (1u32 << level) / 2;
+        let soft = soft(level);
         let inside = [left + soft, top + soft].map(|v| v.min(511));
         assert!(near(at(&tile, inside[0], inside[1]), blue), "{level}: {:?}", at(&tile, inside[0], inside[1]));
         for [x, y] in [[left.saturating_sub(soft), inside[1]], [inside[0], top.saturating_sub(soft)]] {
@@ -755,16 +767,24 @@ fn a_way_that_cannot_be_read_leaves_the_map_as_it_is() {
         png::Encoder::new(&mut file, 1, 1).write_header().unwrap().write_image_data(&[0]).unwrap();
         file
     };
-    for (name, file) in [
-        ("none", None),
-        ("text", Some(&b"way"[..])),
-        ("cut", Some(&good[..good.len() / 2])),
-        ("small", Some(&small)),
-        ("empty", Some(&way(|_, _| false))),
+    let drawing =
+        |size: &str, body: &str| format!("<svg xmlns='http://www.w3.org/2000/svg' {size}>{body}</svg>").into_bytes();
+    let square = "viewBox='0 0 512 512'";
+    for (name, ending, file) in [
+        ("none", "png", None),
+        ("text", "png", Some(&b"way"[..])),
+        ("cut", "png", Some(&good[..good.len() / 2])),
+        ("small", "png", Some(&small)),
+        ("empty", "png", Some(&way(|_, _| false))),
+        ("svg-text", "svg", Some(b"way")),
+        ("svg-long", "svg", Some(&drawing("viewBox='0 0 512 500'", "<rect width='9' height='9'/>"))),
+        ("svg-empty", "svg", Some(&drawing(square, ""))),
+        ("svg-blur", "svg", Some(&drawing(square, "<filter id='f'/><rect width='9' height='9'/>"))),
+        ("svg-large", "svg", Some(&drawing(square, &"<rect width='9' height='9'/>".repeat(50_001)))),
     ] {
         let pack = Pack::new(&format!("route-{name}"), &[&compress_to_vec(svg().as_bytes(), Fastest)]);
         if let Some(file) = file {
-            fs::write(pack.0.join("route-1-0.png.zst"), compress_to_vec(file, Fastest)).unwrap();
+            fs::write(pack.0.join(format!("route-1-0.{ending}.zst")), compress_to_vec(file, Fastest)).unwrap();
         }
         let mut worker = pack.worker();
         let tiles = [0, 1].map(|level| TileKey { route: true, ..key(MAP, level, 0, 0) });

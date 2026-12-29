@@ -42,7 +42,7 @@ KINDS = [
     (r'FOLDER/maps/(index|\d+-\d+)\.json\.zst', 'json'),
     (r'FOLDER/maps/\d+-\d+\.svg\.zst', 'svg'),
     (r'FOLDER/maps/paper-[a-z]+\.jpg\.zst', 'paper'),
-    (r'FOLDER/maps/route-\d+-\d+\.png\.zst', 'route'),
+    (r'FOLDER/maps/route-\d+-\d+\.(png|svg)\.zst', 'route'),
     (r'FOLDER/data/([a-z]+\.toml|GUIDE\.md|themes/GUIDE\.md|themes/(paper|midnight|blueprint|dark-clean|game)/package\.toml|themes/paper/PICTURES\.md|PACK/((minimap|fullmap|compass)/)?theme\.toml|PACK/map(-[a-z]+)?\.toml|PACK/fonts/[\w-]+\.txt)', 'committed'),
     (r'FOLDER/data/PACK/icons(-[a-z]+)?/[\w-]+\.svg', 'committed svg'),
     (r'FOLDER/data/PACK/icons/[\w-]+\.png', 'committed png'),
@@ -255,7 +255,8 @@ def check(path, version, known, find, sheets):
                 if kind in ('paper', 'route'):
                     if data != sheets.get(name.split('/')[-1].removesuffix('.zst')):
                         raise Stop(f'is not the {kind} that the commit has')
-                    continue
+                    if not name.endswith('.svg.zst'):
+                        continue
                 if kind == 'committed png':
                     check_png(data)
                 elif kind == 'committed jpg':
@@ -265,7 +266,8 @@ def check(path, version, known, find, sheets):
                 if kind not in ('dll', 'committed png', 'committed jpg') and 'font' not in kind:
                     data.decode('utf-8')
                 look('it', data, name.split('/')[-2:-1] != ['licences'])
-                if kind == 'json' or kind.endswith('svg'):
+                is_svg = kind.endswith('svg') or name.endswith('.svg.zst')
+                if kind == 'json' or is_svg:
                     text = data.decode('utf-8')
                     check_text(text)
                     # Also as it reads without the escapes, which can hide a broken line.
@@ -275,7 +277,7 @@ def check(path, version, known, find, sheets):
                     source = source.removeprefix('data/') if source.startswith('data/themes/') else source
                     if known.get(source) != git_hash(data):
                         raise Stop(f'is not {source} of the commit')
-                if kind.endswith('svg'):
+                if is_svg:
                     check_svg(data)
                 if kind == 'dll':
                     check_dll(data, version)

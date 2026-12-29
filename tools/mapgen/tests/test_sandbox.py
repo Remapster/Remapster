@@ -660,7 +660,7 @@ class AgentInTests(Sandbox):
     def test_traces(self):
         hit = sandbox.TRACES.search
         for s in ('the art', 'ART.', 'see img/maps/245.png', 'see addons/remapster/img/maps/245.png',
-                  'assets/examples/style/map-sandoria.jpg', 'addons/remapster2/routes/7-0.png', 'ref/art.png', 'rule mapgen.agent',
+                  'assets/examples/style/map-sandoria.jpg', 'addons/remapster2/routes/7-0.png', 'addons/remapster2/routes/7-0.svg', 'ref/art.png', 'rule mapgen.agent',
                   "Spalose's art", '/home/Spalose/addons/remapster/img/maps/245.png'):
             self.assertIsNotNone(hit(s), s)
         for s in ('art_style', 'start', 'party', 'artisan', 'cartography', 'heart', 'Spalose', 'as Spalose said',

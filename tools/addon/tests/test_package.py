@@ -128,6 +128,7 @@ class Package(unittest.TestCase):
         self.known = {of_repository(path): leaks.git_hash(b) for path, b in self.data.items()} | {'README.md': '0'}
         self.maps = {'1-2.svg.zst': packed(SVG), '1-2.json.zst': packed(b'{"a":1}'), 'index.json.zst': packed(b'{}'), 'SHA256SUMS': b'0  x\n'}
         self.sheets = {'paper-default.jpg': b'\xff\xd8\xffpaper', 'route-1-2.png': b'\x89PNG\r\n\x1a\nway'}
+        self.way = b'<svg xmlns="http://www.w3.org/2000/svg"><path d="M0,0h9"/></svg>'
         self.maps |= {f'{name}.zst': packed(b) for name, b in self.sheets.items()}
         self.legal = {'LICENCES.txt': b'MIT\r\n', 'rust-standard-library.html': b'<p>MIT</p>'} | {name: b'ours\r\n' for name in package.OURS}
         self.install = {f'install/{name}.txt': b'Version VERSION\n' for name in ('windower', 'ashita')}
@@ -193,6 +194,14 @@ class Package(unittest.TestCase):
             self.refused('is not the paper', self.files() | {base + f'maps/paper-{name}.jpg.zst': packed(picture)})
         for name, picture in [('1-2', b'\x89PNG\r\n\x1a\nmap'), ('1-3', self.sheets['route-1-2.png'])]:
             self.refused('is not the route', self.files() | {base + f'maps/route-{name}.png.zst': packed(picture)})
+        name = 'route-1-3.svg'
+        self.refused('is not the route', self.files() | {base + f'maps/{name}.zst': packed(self.way)})
+        self.sheets[name] = self.way
+        self.check(self.files() | {base + f'maps/{name}.zst': packed(self.way)})
+        for says, body in [('has a <image>', b'<image/>'), ('leads', b'<use href="a.svg"/>'), ('about the computer', b'<title>/home/me/a.svg</title>')]:
+            self.sheets[name] = self.way.replace(b'<path', body + b'<path')
+            self.refused(says, self.files() | {base + f'maps/{name}.zst': packed(self.sheets[name])})
+        del self.sheets[name]
         self.refused('is not themes/GUIDE.md of the commit', self.files() | {base + 'data/themes/GUIDE.md': b'other'})
         for name in ['data/themes/paper/paper/icons/gear.svg', 'remapster2.lua', 'maps/1-2.svg.zst', *(f'licences/{n}' for n in package.OURS)]:
             files = self.files()
