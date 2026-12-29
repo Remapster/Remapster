@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "93/6",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -24,5 +24,41 @@
    "summary": "The map is right and easy to read: two caves in natural ground, the ramps, and the plank arena between them. Its shapes follow the data, and it shows what the game map shows. Both passages are open and nothing is cut off. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F019",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    996,
+    1030,
+    1116,
+    1046
+   ],
+   "ids": [
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The rock wall behind the deck is straight",
+   "text": "The decks of 93/4, 93/5 and 93/6 are the same. Behind each stands bare rock, uneven in the texture and on the game map. 93/4 (wall-2) and 93/5 draw it uneven, here it is a straight built wall. Right: an uneven rm-s-wall, as on 93/4 (M-03, Z-01). The straight edge of the deck, ledge-1, is right.",
+   "status": "open"
+  }
+ ]
 }
