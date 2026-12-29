@@ -156,6 +156,26 @@ class Drops(unittest.TestCase):
         self.assertEqual(at(got, 78, 70), 0)
 
 
+class HeldLight(unittest.TestCase):
+    def test_a_road_and_the_rim_stand_out_on_high_ground(self):
+        """102, 108: under the full light of high ground a road was as pale as the ground, and the rim as the paper outside."""
+        lum = lambda name: compose.luminance(compose.hex_rgb(TOKENS['palette'][name]['value']))
+        size, most = 512, TOKENS['shading']['height']['light_opacity']
+        seen = lambda own, share: own + share * most * (compose.luminance((255, 255, 255)) - own)
+        light = compose.V.Shade(np.ones((size, size), np.float32), size)
+        road, ground = box(100, 0, 110, 512), box(0, 0, 512, 512)
+        got = relief.held_light(light, road, ground, None, TOKENS).share
+        self.assertEqual((got[256, 105], got[256, 300]), (1, 1))                  # the road and the ground far from it keep their light
+        self.assertGreater(seen(lum('road'), 1) - seen(lum('floor_field'), got[256, 112]), 20)       # 8 px beside it; it was 9
+        self.assertLess(np.abs(np.diff(got[256, 112:200])).max(), 0.15)           # softly
+        edge = (slice(0, relief.GRID), slice(0, relief.GRID // 4)), np.full((relief.GRID, relief.GRID // 4), 255.0)
+        got = relief.held_light(light, Polygon(), ground, edge, TOKENS).share
+        self.assertLess(seen(lum('floor_edge'), got[256, 60]), lum('paper') - TOKENS['ground_edge']['under_paper'] + 0.5)
+        self.assertEqual(got[256, 300], 1)
+        got = relief.held_light(light, road, Polygon(), edge, TOKENS).share
+        self.assertEqual(got.min(), 1)                                            # laid floor: nothing changes
+
+
 class Ends(unittest.TestCase):
     FLOOR = box(20, 20, 220, 120)
 
@@ -195,6 +215,32 @@ class Ends(unittest.TestCase):
         self.assertEqual(self.ends([('a', w, [(60, 40), (40, 40), (40, 80), (90, 80), (90, 40), (66, 46)])])['a'], (False, False))
         self.assertEqual(self.ends([('a', w, [(60, 40), (66, 40)])])['a'], (True, True))
         self.assertEqual(self.ends([('a', w, [(40, 70), (100, 70)]), ('b', 'rm-m-wall', [(106, 72), (106, 110)])])['b'], (True, True))
+
+    def test_a_ledge_with_a_line_at_its_side(self):
+        """230 F037, 102 F001: the end of a ledge beside a stair or a wall that only runs along it tapers; a line it points at keeps
+        it wide, and so does any line for a wall of a building."""
+        w, along, ahead = 'rm-m-wall_built', LineString([(80, 74), (130, 74)]), LineString([(104, 60), (104, 80)])
+        for name, other, want in (('ledge-1', along, True), ('ledge-1', ahead, False), ('wall-1', along, False)):
+            self.assertEqual(self.ends([(name, w, [(40, 70), (100, 70)])], [other])[name][1], want, (name, other))
+
+    def test_a_wall_beside_another(self):
+        """172, 43/1: a canal's wall and the bank beside it end together, and the wall tapers. Not where the bank only begins there,
+        nor beside another wall: the two sides of a narrow mouth keep their width both (5/0)."""
+        for cls, other, want in (('water_edge', [(40, 71.2), (100, 71.2)], True), ('water_edge', [(40, 70.3), (100, 70.3)], True),
+                                 ('water_edge', [(100, 71.2), (160, 71.2)], False), ('wall', [(40, 71.2), (100, 71.2)], False)):
+            got = self.ends([('a', 'rm-m-wall', [(40, 70), (100, 70)]), ('b', f'rm-m-{cls}', other)])
+            self.assertEqual(got['a'][1], want, (cls, other))
+
+    def test_a_short_piece_that_goes_on(self):
+        """102: the last 2 map units of a ledge are a line of their own. Their point is that of the whole ledge."""
+        got = self.ends([('a', 'rm-m-wall', [(40, 70), (100, 70)]), ('ledge-b', 'rm-m-wall', [(100, 70), (102, 70)])])
+        self.assertEqual(got, {'a': (True, False), 'ledge-b': (False, 62.0)})
+        self.assertEqual(self.ends([('a', 'rm-m-wall', [(40, 70), (100, 70)]), ('b', 'rm-m-wall', [(100, 70), (102, 70)])])['b'], (False, True))
+        _, (tip,) = draw.tapered(LineString([(100, 70), (102, 70)]), TOKENS, 'wall_built', (False, 20.0))       # a short built one
+        xs = [float(p.split(',')[0]) for p in re.findall(r'[-\d.]+,[-\d.]+', tip)]
+        self.assertAlmostEqual(max(xs) - min(xs), 2, delta=0.01)
+        self.assertAlmostEqual(draw.taper_length(TOKENS, 2.0, 62.0), 2.0)
+        self.assertAlmostEqual(draw.taper_length(TOKENS, 2.0), 2 / 3)
 
     def test_a_wall_that_runs_on_as_a_kerb(self):
         """231: a line it can meet, not the other side of an opening."""
