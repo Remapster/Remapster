@@ -19,372 +19,62 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "13bb0f746087c490f2429e1b909a076510267e77",
+    "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+    "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+    "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74",
+    "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "hilltops",
+   "text": "New in r1: the grass on the rock banks is floor, so the ledges have floor on both sides. Its straight outer edges are where the data was cut and the hilltop goes on into the next map: no wall there, on purpose. No floor is drawn past them, since compose would add side walls that do not exist. Draw no stairs at the ways the brief calls stairs: they are grass slopes.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-up",
+   "text": "Gaps in the ledges are ramps from the paths to the hilltops, not mistakes. Two are the surveyor's: near 987,1121 (by 966,1111 to 953,1104) and near 1056,1099. Two I found in the height map and saw in 3D: near 1130,913 up north between two ledges, and near 966,1167 west out of the clearing. The small gap at 965,1120 leads only to a low shelf. None was tested in the game.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "unclosed-slopes",
+   "text": "Three places are borderline, about 43 to 47 degrees in the height map, and are drawn as ledges: 1057,1054 by the shelf at 1045,1056; 864,1202 on the west bank; 951,1105 on the middle hill. If people can walk up there, the ledge needs a gap.",
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
    "id": "four-openings",
-   "text": "Only four passages are at the height of the paths, and only they are open: 948,1020 and 1140,892 to 264/2, 1268,956 to 264/4, 916,1244 to 264/5. A thicket stands across each at the cut; the way beyond lies in the open, so its sides are solid (data-covered no). Its flare was judged by eye from 3D pictures.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-1",
-   "meant": true,
-   "text": "The brief's way to 264/0 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     927,
-     1184,
-     935,
-     1192
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-2",
-   "meant": true,
-   "text": "The brief's way to 264/1 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     848,
-     1257,
-     856,
-     1265
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-3",
-   "meant": true,
-   "text": "The brief's way to 264/1 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     848,
-     1227,
-     856,
-     1235
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-4",
-   "meant": true,
-   "text": "The brief's way to 264/2 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     862,
-     1016,
-     870,
-     1024
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-5",
-   "meant": true,
-   "text": "The brief's way to 264/2 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     1022,
-     1016,
-     1030,
-     1024
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-6",
-   "meant": true,
-   "text": "The brief's way to 264/2 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     1028,
-     1016,
-     1036,
-     1024
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-7",
-   "meant": true,
-   "text": "The brief's way to 264/2 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     1037,
-     1016,
-     1045,
-     1024
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-8",
-   "meant": true,
-   "text": "The brief's way to 264/2 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     1039,
-     868,
-     1047,
-     876
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-9",
-   "meant": true,
-   "text": "The brief's way to 264/2 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     1040,
-     932,
-     1048,
-     940
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-10",
-   "meant": true,
-   "text": "The brief's way to 264/2 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     1047,
-     888,
-     1055,
-     896
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-11",
-   "meant": true,
-   "text": "The brief's way to 264/2 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     1097,
-     888,
-     1105,
-     896
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-12",
-   "meant": true,
-   "text": "The brief's way to 264/2 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     1156,
-     888,
-     1164,
-     896
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-13",
-   "meant": true,
-   "text": "The brief's way to 264/4 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     1244,
-     952,
-     1252,
-     960
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-14",
-   "meant": true,
-   "text": "The brief's way to 264/4 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     1296,
-     929,
-     1304,
-     937
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-15",
-   "meant": true,
-   "text": "The brief's way to 264/5 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     889,
-     1272,
-     897,
-     1280
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-16",
-   "meant": true,
-   "text": "The brief's way to 264/5 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     944,
-     1208,
-     952,
-     1216
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-17",
-   "meant": true,
-   "text": "The brief's way to 264/5 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     1008,
-     1208,
-     1016,
-     1216
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "hilltop-way-18",
-   "meant": true,
-   "text": "The brief's way to 264/5 here lies on a hilltop 8 to 10 yalm up (surveyor's handoff passages): no floor, no opening and no stairs.",
-   "applies_to": {
-    "box": [
-     1033,
-     1208,
-     1041,
-     1216
-    ]
-   },
+   "text": "The passages at path height are 948,1020 and 1140,892 to 264/2, 1268,956 to 264/4, 916,1244 to 264/5. A thicket stands across each at the cut; the way beyond lies in the open, so its sides are solid (data-covered no). Its flare was judged by eye from 3D pictures.",
    "for": [
     "decorator",
     "reviewer"
@@ -395,7 +85,7 @@
   },
   {
    "id": "gates",
-   "text": "Gates of roots cross the path at _7b0 (1204,924) and _7b3 (884,1180), a thicket at _7bx (1076,1020). They open during the event, so the path runs on under them. The game's boxes for them are wider than the path; the lines svgq doors names there are the path's two sides, not walls across it.",
+   "text": "Gates of roots cross the path at _7b0 (1204,924) and _7b3 (884,1180), a thicket at _7bx (1076,1020). The path runs on under them. The game's boxes for them are wider than the path; the lines svgq doors names there are the path's two sides, not walls across it.",
    "applies_to": {
     "box": [
      856,
@@ -414,7 +104,26 @@
   },
   {
    "id": "trunks-and-rocks",
-   "text": "Bulges of the wall into the path are real: a hollow stump at 938,1064, mossy rocks at 976,1069, 1003,1037, 1058,955, 1074,928 and 889,1048, large tree trunks at 1060,933 and 872,1112.",
+   "text": "Bulges of the ledges into the path are real: a hollow stump at 938,1064, mossy rocks at 976,1069, 1003,1037, 1058,955, 1074,928 and 889,1048, large tree trunks at 1060,933 and 872,1112.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "giant-root",
+   "text": "A giant root lies across the hill from 950,1180 to 1006,1168. It is no floor and no wall; the floor goes on under it. Two short ledges at 948,1183 and 1013,1180 are drops beside it.",
+   "applies_to": {
+    "box": [
+     945,
+     1140,
+     1016,
+     1194
+    ]
+   },
    "for": [
     "decorator",
     "reviewer"
@@ -425,7 +134,167 @@
   },
   {
    "id": "walls-only-from-data",
-   "text": "The game map shows only a round wood of tree crowns and does not line up. All shapes here come from the data; the hilltops are left as bare land.",
+   "text": "The game map shows only a round wood of tree crowns and does not line up. All shapes here come from the data.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-1",
+   "meant": true,
+   "text": "A grass shelf half way up the bank, between two ledges. It is floor in the data, with no walked way onto it found; people can only drop onto it.",
+   "applies_to": {
+    "box": [
+     899,
+     1139,
+     909,
+     1237
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-2",
+   "meant": true,
+   "text": "A grass shelf half way up the bank, between two ledges. It is floor in the data, with no walked way onto it found; people can only drop onto it.",
+   "applies_to": {
+    "box": [
+     1164,
+     899,
+     1225,
+     909
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-3",
+   "meant": true,
+   "text": "A grass shelf half way up the bank, between two ledges. It is floor in the data, with no walked way onto it found; people can only drop onto it.",
+   "applies_to": {
+    "box": [
+     1192,
+     941,
+     1262,
+     949
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-4",
+   "meant": true,
+   "text": "A grass shelf half way up the bank, between two ledges. It is floor in the data, with no walked way onto it found; people can only drop onto it.",
+   "applies_to": {
+    "box": [
+     1023,
+     1051,
+     1060,
+     1061
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-5",
+   "meant": true,
+   "text": "A grass shelf half way up the bank, between two ledges. It is floor in the data, with no walked way onto it found; people can only drop onto it.",
+   "applies_to": {
+    "box": [
+     1051,
+     941,
+     1062,
+     973
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-6",
+   "meant": true,
+   "text": "A grass shelf half way up the bank, between two ledges. It is floor in the data, with no walked way onto it found; people can only drop onto it.",
+   "applies_to": {
+    "box": [
+     1094,
+     932,
+     1101,
+     963
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-7",
+   "meant": true,
+   "text": "A grass shelf half way up the bank, between two ledges. It is floor in the data, with no walked way onto it found; people can only drop onto it.",
+   "applies_to": {
+    "box": [
+     1071,
+     1053,
+     1082,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelf-8",
+   "meant": true,
+   "text": "A grass shelf half way up the bank, between two ledges. It is floor in the data, with no walked way onto it found; people can only drop onto it.",
+   "applies_to": {
+    "box": [
+     858,
+     1132,
+     866,
+     1152
+    ]
+   },
    "for": [
     "decorator",
     "reviewer"
@@ -449,6 +318,21 @@
    },
    "outputs": {
     "drawing.svg": "822fdd74620a0ffb3644a00e1599a83f2fd66338"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "13bb0f746087c490f2429e1b909a076510267e77",
+    "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+    "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+    "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74",
+    "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+   },
+   "outputs": {
+    "drawing.svg": "82df086b8d968b3a722b09ac5d575f7c240e9032"
    }
   }
  ]

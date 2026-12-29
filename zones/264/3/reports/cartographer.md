@@ -1,19 +1,20 @@
-# Yorcia Weald [U], 264/3, round r0
+# Yorcia Weald [U], 264/3, round r1
 
-There were no remarks and no findings.
+There were no remarks and no findings for the cartographer. The surveyor's change is taken over: the hilltops are floor now.
 
-**Drawn.** The forest paths as one natural floor on level 0, with the rock bank in the middle left out. The walls follow the foot of the banks, from the traced lines, joined and simplified. Four passages are open, each with a short way beyond.
-
-**Moved on purpose**
-- Sloping bank feet are outside the wall, such as at 1075,1062, 956,1116 and the south end of the clearing at 980,1171. The traced lines there ended or ran higher up the bank.
-- The wall goes round the stump, rocks and trunks that stand against the banks.
+**Changed**
+- The floor runs over the whole map to the edges of the data. The bank lines of r0 stay as ledges, with floor on both sides.
+- Second ledges are drawn behind the first where a terrace is wide enough to show, placed from the height map.
+- Four ways up are open. Two are the surveyor's: near 987,1121 and near 1056,1099. Two are new: near 1130,913 to the northern hilltop, and near 966,1167 out of the clearing to the southern one. In the height map the worst slope on the way is about 38 and 31 degrees.
+- Lines of the retrace have the new ids where they fit.
 
 **Left out on purpose**
-- The hilltops and the 20 ways of the brief on them, as the surveyor advises.
-- The two root gates and the thicket at _7bx: the path runs on through them.
-- Low steps, roots and plants on the paths.
+- Walls along the straight outer edges, where the hilltops go on into the next maps, and floor beyond them. I tried strips of floor there; compose gave them side walls that do not exist.
+- Terraces under about 5 px wide, which would only double the line, and slopes round two hollows in the hilltops, at 931,1180 and 1027,1180, and one at 1077,1129.
+- Steps, roots, plants and the giant root in the south.
 
 **Unsure**
-- Whether players can climb the root from about px 1056,1100 to 1064,1112 onto the hilltop (surveyor's handoff hilltops, not tested in the game). It is drawn as closed.
+- Nothing was tested in the game. An unseen barrier may close any way up.
+- Three places of about 43 to 47 degrees are drawn closed: 1057,1054, 864,1202 and 951,1105.
+- The straight edges of the floor look cut off. The style guide has no rule for hilltops that end on a cut this long; an editor may want another look.
 - The width of the ways past the four openings, judged by eye from 3D pictures.
-- The thickets at the four openings are drawn as open ways, because the way itself lies in the open.
