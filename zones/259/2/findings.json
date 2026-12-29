@@ -51,6 +51,39 @@
     "K-10": "east passage to 259/8 open, dashed and fading; canal closed beside it; door _775 flagged only for the gate's width"
    },
    "summary": "The map follows the data and the game map closely: every chamber, corridor and passage is there, open and reachable, and the walls join. The canal is filled as water all round the walkways. No faults found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T04:33Z",
+   "reviewed": {
+    "decor.svg": "a5c35be5b3899896706c5c9853e5bca12e4b5fc6",
+    "drawing.svg": "cf251714f34d34724e3ceb3de57f752de181cd4d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f28309f6832453c52947183fbeafc255ff840232"
+   },
+   "coverage": {
+    "G-5": "outer end of the north gate's west bar, closed and against the canal's end wall; clean",
+    "F-6": "unchanged; ways and door _77r open, walls joined",
+    "G-6": "unchanged; corridor and canals even",
+    "H-5": "north gate now has its two bars against the canal's end wall, the passage to 259/6 open between them; door _770 flagged only for the gate's width",
+    "H-6": "unchanged; crossing chamber open to all four ways",
+    "I-6": "unchanged; corridor and necks open",
+    "J-6": "unchanged; chamber open west, south and east",
+    "K-6": "gate to 259/7 now has its two bars where the game map draws the bar; way open between them; door _773 flagged only for the gate's width",
+    "J-7": "unchanged; corridor straight and open",
+    "J-8": "unchanged; stepped chamber open west, north and east",
+    "K-8": "gate to 259/3 now has its two bars, alike the one in K-6; way open; door _774 flagged only for the gate's width",
+    "F-10": "unchanged; square chamber and its way east",
+    "G-10": "unchanged; hall's south edge and canal",
+    "G-11": "outer end of the south gate's west bar, closed and against the basin's end wall; clean",
+    "H-10": "unchanged; ways south and east open, canal bay as in the data",
+    "I-10": "unchanged; corridor and necks open",
+    "H-11": "south gate now has its two bars where the game map draws the bar; passage to 259/1 open between them",
+    "J-10": "unchanged; square chamber open west and east",
+    "K-10": "gate to 259/8 now has its two bars, alike K-6 and K-8; way open; door _775 flagged only for the gate's width"
+   },
+   "summary": "All five gates to the other maps now have a bar on each side of the way, alike and in the form the zone uses, with the way open between them. The rest of the map is as it was: every way open, the walls joined. No new faults."
   }
  ],
  "findings": [
@@ -89,6 +122,13 @@
       "gate-bar-s-w",
       "gate-bar-s-e"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at all five gates: each has two bars, 39 by 8 px, rm-f-paper rm-s-building on landmarks, against the outer side of the canal's end wall, with the way open between them. At the three east gates and the south one they stand where the game map draws its bar; the north one is drawn the same, as the finding asks."
     }
    ],
    "role": "decorator",
@@ -103,7 +143,7 @@
    "category": "missing",
    "title": "The gates to the other maps have no bars",
    "text": "The game map draws a bar across each gate to another map, and the maps on the other side of these gates have it. This map has none, at: (992, 640), (1376, 768), (1376, 1024), (1376, 1280), (992, 1408). At (992, 640) the game map of this map has none, but it is the gate that map 6 shows at (980, 1425), so it gets one too. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. (L-01, Z-01)",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
