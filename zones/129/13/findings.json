@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "129/13",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -28,5 +28,41 @@
    "summary": "The cave reads at once: one chamber with a spiral mound, three rifts on its east side, a small junction in the south-west and five open passages. Walls, ledges and pits agree with the texture, the heights and the game map, and every way is open. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    955,
+    967,
+    999,
+    1011
+   ],
+   "ids": [
+    "ledge-t031c2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The spiral is an open ring here, not a spiral as on map 3",
+   "text": "ledge-t031c2 goes once round and stops, so it reads as an unfinished circle. Texture and heights show the same spiral as on map 3, turned: the edge winds on inwards to the raised middle at (977,989). Right: let the line wind in from its inner end for about half a turn more, as ledge-1 of map 3 does.",
+   "status": "open"
+  }
+ ]
 }
