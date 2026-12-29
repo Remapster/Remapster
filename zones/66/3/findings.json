@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/3",
- "next_id": 3,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -146,6 +146,144 @@
      "text": "The pond fills the hollow up to the rock with no gap, and the thin water edge runs along the floor side only."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F007",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6/d3",
+   "box": [
+    803,
+    781,
+    1139,
+    1203
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The small wooden bridges at the corners of the halls are missing",
+   "text": "From each raised corner of a hall a short wooden bridge, about 13 px long and 5 px wide, leads over a gully to the ledge along the wall. 66/4, 66/7 and 66/9 draw them; here the ledge runs on as plain ground, as if there were no gully. Seen in the texture map, 22 of them, at about (943, 793), (1104, 793), (923, 819), (1125, 819), (815, 857), (819, 933), (923, 973), (1127, 976), (943, 999), (1101, 997), (987, 1037), (1063, 1040), (1007, 1063), (1037, 1061), (883, 1115), (976, 1113), (857, 1136), (997, 1139), (859, 1165), (999, 1168), (880, 1191), (973, 1189). Draw each as on 66/4: a small rm-f-floor_built floor across the ledge, and the gully's two sides under it on walls-hidden, which compose makes short and faint (F-07, Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-6/a2",
+   "box": [
+    728,
+    728,
+    1254,
+    1254
+   ],
+   "ids": [
+    "floor-1",
+    "floor-7",
+    "floor-8",
+    "floor-13"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ways past the passages have solid sides, other maps have them dashed",
+   "text": "Solid here: all four ways out, to 66/1, 66/4, 66/6 and 66/8. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" in place of \"no\" on these floors.",
+   "status": "open"
+  },
+  {
+   "id": "F005",
+   "zone_finding": "F020",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7/b1",
+   "box": [
+    850,
+    823,
+    880,
+    853
+   ],
+   "ids": [
+    "hut",
+    "hut-roof"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The hut is drawn in another way than the same hut on 66/7",
+   "text": "hut and hut-roof are two circles, one inside the other. On 66/7 the same building, a hut on an eight-sided wooden deck, is hut-west, an outline with corners. In 3D from above the deck has eight sides, and nothing on it is round. Draw the deck with eight sides, as on 66/7, and leave out the small circle or make it the hut's own six-sided outline (Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F026",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-9/b3",
+   "box": [
+    861,
+    806,
+    1110,
+    1176
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The big trees of the halls are drawn on 66/9 only",
+   "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (881, 1156), (968, 959), (1029, 1016), (1040, 826), (1090, 956). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
+   "status": "open"
   }
  ]
 }
