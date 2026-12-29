@@ -1,10 +1,12 @@
-# Report, map 73/5, round r0
+# Report, map 73/5, round r1
 
-There were no remarks and no findings.
+- F001, fixed: the three teleporter platforms are drawn, at (1088, 896), (1024, 1024) and (960, 1152), each a 20 by 20 px square round a ring of r=6, without fill. The two great halls stay empty.
+- F002, fixed: all ten treads of the two flights are 12 px long, x 1018 to 1030, as wide as the flight in the texture map.
 
-- Stairs: two flights, five treads each, 5 px apart. The north one goes down from 0 to -4 towards the south (y 886 to 906), the south one from +4 to 0 (y 1142 to 1162). The texture map shows lines across the climb in both, and the height map falls there.
-- Water: none. The blue-green plates are teleporters.
-- Landmarks and decorations: none, as the game map draws none.
+As before:
+
+- Stairs: two flights, five treads each, 5 px apart: north y 886 to 906, south y 1142 to 1162.
+- Water: none; the blue-green plates are teleporters.
 - Labels: none. The game map prints only the title, and there are no exits.
 
-Unsure: whether the editors want the three teleporters, at (1024, 1024), (1088, 896) and (960, 1152), drawn as landmarks. They are left out because the game map leaves them out.
+Unsure: the other maps of the zone are not in this folder, so the likeness to them rests on the sizes given in F001 and F002.
