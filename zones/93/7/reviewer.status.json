@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -41,8 +41,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "200d739c8374e2721a2579867508077cca082ae4",
+      "drawing.svg": "ebeab0c68e3654e3050e66ae2e13060f23fe1f1f",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "49e82d5ea78ef6838be726e9a572834fcd53ab77"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-8/d3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The steep rock west of the west deck is drawn as floor"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+      "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+      "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+     },
+     "cartographer": {
+      "edges.geojson": "e5af7b3481fe1fa2324e5916fef78b3a24ebc6e4",
+      "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+      "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+      "trim.json": "8ec1119a38fa6b0beebd9ac66062ed2c5d6f02cd",
+      "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+     },
+     "decorator": {
+      "drawing.svg": "ebeab0c68e3654e3050e66ae2e13060f23fe1f1f",
+      "edges.geojson": "e5af7b3481fe1fa2324e5916fef78b3a24ebc6e4",
+      "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+      "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+      "trim.json": "8ec1119a38fa6b0beebd9ac66062ed2c5d6f02cd",
+      "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -55,6 +105,16 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
