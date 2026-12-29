@@ -1,6 +1,8 @@
-# Ruhotz Silvermines, 93/13: cartographer, round r0
+# Ruhotz Silvermines, 93/13: cartographer, round r1
 
-There were no remarks and no findings.
+There were no remarks. Two findings in round r1, both fixed:
+- F001: the ledge of the rock shelf now runs on to the north wall and closes the shelf. My earlier note of a slope there was wrong.
+- F002: the lower step in front of the shelf has a short ledge along its front. Its short east side has none, as a line there curled into a hook.
 
 ## What I drew
 - One level of natural floor: the hall, the west chamber, the winding tunnel, the crossing and the tunnels south of it. All walls are natural, as the ground is rock everywhere.
@@ -8,10 +10,11 @@ There were no remarks and no findings.
 - All seven passages are open, with a short way past each that follows the next map's tunnel. The door inside the map (_klh) is open.
 
 ## On purpose
-- The rock pillar in the hall has an outline, and the rock shelf in the north has a ledge at its 2.2 yalm drop. The game map draws neither.
+- The rock pillar in the hall has an outline, and the rock shelf in the north and the step below it have ledges. The game map draws none of these.
 - Boulders, carts, crates, the hut and the timber frames are left out.
 - The sides of the passages to 93/12 and 93/14 are set to solid, like those of the other five.
 
 ## Unsure
-- Whether players can get up on the shelf. The data counts it as walked floor, over a steep slope at its east end.
+- The data counts the shelf as walked floor, but every side of it is a drop of more than 1 yalm. I drew it as closed.
+- Whether the short ledge between shelf and pillar helps a player: it is small and stands close to both.
 - The way past the two gates to 93/5 is a plain straight piece of 32 px. In the data the ground beyond widens into a large hall at once.
