@@ -1,0 +1,556 @@
+{
+ "format": "remapster-findings/2",
+ "map": "259",
+ "next_id": 17,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:30Z",
+   "reviewed": {
+    "259/1": "e86f6302a0a8bec1c7ec274282caf5598897380e",
+    "259/10": "929023fc9fc968fdf499f20efcb43252230db781",
+    "259/11": "c7f5da2a068c47f1d878bfa809d666d8014190bc",
+    "259/12": "6a9b38d6371180a6ef3e287765a743230cd368f2",
+    "259/13": "0b36ed2517e0efc7e858e2e49fbaff5d9710e9b4",
+    "259/14": "63f75502f369d985b6e8d4eeadffec32be57289d",
+    "259/15": "fc453f6551375c165360c95029ff9a2ec04a1721",
+    "259/2": "17d6d3674f6611b0a844e015b0d0b0825431ad64",
+    "259/3": "1aee2fd7975e30bd739117c0f710e820b823ec04",
+    "259/4": "56d815a9daae02d591930149370c816cbaeac6f7",
+    "259/5": "5ac675de6a3b1f524108d74bd75de6910f92939f",
+    "259/6": "dc7171bf6e0f5959a7a5df851149f05fad3343e6",
+    "259/7": "31c776ad2120e0e860a0121ba1b64f56684581ff",
+    "259/8": "be24cd5af37b8d1a158372966cb772f5adc69f5c",
+    "259/9": "93cf0272f393d7233ae62f3a52c3d276f44037c9"
+   },
+   "summary": "The 15 maps fit together well: names, scale, walls and all 27 gate passages between two maps in passages.json agree and are open on both sides. A further passage, between maps 1 and 15, is closed on both, and the north chamber of map 3 is on no map. The gates are drawn in three ways or left out, and map 15 shows its water as rock.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "259/1",
+   "role": "cartographer",
+   "cell": "M-11",
+   "box": [
+    1684,
+    1336,
+    1724,
+    1368
+   ],
+   "ids": [
+    "ledge-tfe737"
+   ],
+   "severity": "high",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The passage to map 15 is closed at the east chamber",
+   "text": "ledge-tfe737 runs across the end of the way at x 1717, so the east chamber reads as a dead end. In the game the way goes on: door _77s stands at (1720, 1352), and mg view with --of zone shows the walkway running straight on through it into the west walk of map 15 (its door end is about (716, 960) there). passages.json misses this one. Right: open the end between y 1343 and 1361 and let a short piece of floor run on in context, as at the two other passages of this map (E-01, E-02). Map 15 has its own finding for the other side.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "259/15",
+   "role": "cartographer",
+   "cell": "F-8",
+   "box": [
+    716,
+    948,
+    736,
+    972
+   ],
+   "ids": [
+    "wall-t6cbca"
+   ],
+   "severity": "high",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The passage to map 1 is closed at the west walk",
+   "text": "wall-t6cbca runs down x 724 from y 928 to 992 and closes the west walk, which so reads as a dead end. In the game the walk goes on west through door _77s into the east chamber of map 1; mg view with --of zone shows it open from both sides. Right: break the line between y 951 and 969, keep it on both sides of the way, and let a short piece of floor run on west in context (E-01, E-02). Map 1 has its own finding for the other side.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "259/3",
+   "role": "cartographer",
+   "cell": "G-7",
+   "box": [
+    704,
+    836,
+    964,
+    970
+   ],
+   "ids": [
+    "floor-19",
+    "wall-20",
+    "wall-21",
+    "wall-22",
+    "wall-23"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The north chamber and its corridor are on no map",
+   "text": "The game map of this map draws a chamber north of the walk, round (768, 896), with a corridor east to x 960 that ends in stairs. Here the way only fades out at y 915, and no other map has the chamber. It is in the game: mg view with --of zone from (768, 990) north and from (780, 896) east shows the chamber, the corridor and the stairs. The walkable floor lacks it only because the cut gives it to no map. Map 5 had the same case with its south room at (1088, 1184) and draws it. Right: draw it as map 5 does: the chamber floor about x 735 to 801 and y 863 to 929, the walk joined to its south side, the corridor about y 887 to 905 to x 960, the outer wall about x 712 to 824 and y 840 to 952, narrow at the doorway near y 960. The way is then no passage, so floor-19 leaves context. Check the edges in mg view and on the game map.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "259/3",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    704,
+    836,
+    964,
+    970
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Water and stairs of the north chamber",
+   "text": "Goes with the cartographer's finding on the north chamber. The game map draws water round that chamber as round every other, and stairs at the east end of its corridor, about x 928 to 960. Right: fill the water between the chamber floor and its outer wall, and draw the stairs like stair.south-room-1 to -6 on map 5. The water beside the walk now ends open at y 951; it should end at its wall.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "259/5",
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    1244,
+    1170,
+    1284,
+    1198
+   ],
+   "ids": [
+    "ledge-18"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The stairs of the south room end at a wall",
+   "text": "ledge-18 closes the corridor at x 1280, right behind the stairs. Maps 2 (at 558, 768) and 15 (at 1215, 1216) have the same corridor with the same stairs, and leave it open and fading out. In mg view the stairs climb on past the edge here too. Right: open the end between y 1175 and 1193 and let a short piece of floor run on in context, as on maps 2 and 15 (E-01, Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "259/15",
+   "role": "decorator",
+   "cell": "G-9",
+   "box": [
+    724,
+    904,
+    1092,
+    1272
+   ],
+   "ids": [
+    "ground.west",
+    "ground.garden",
+    "ground.platform"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The water round the walks is drawn as brown rock",
+   "text": "ground.west, ground.garden and ground.platform have rm-f-rock. All 14 other maps draw this same ground beside the walks as water, with rm-f-water, and the game map gives it the same green on this map as on them. The texture map has the same dark surface here as on map 5, for instance. A player who comes from map 1 would take it for another kind of place. Right: the same three shapes as water, rm-f-water on the water layer (Z-01, S-03). The four planted beds bed.nw, bed.ne, bed.sw and bed.se are right: the plants are in the texture.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "259/1",
+   "role": "decorator",
+   "cell": "K-6",
+   "box": [
+    1350,
+    662,
+    1450,
+    762
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gates to the other maps have no bars",
+   "text": "The game map draws a bar across each gate to another map, and the maps on the other side of these gates have it. This map has none, at: (1400, 712), (1784, 1096). The sides of the way past the gate are plain lines here and dashed on the other maps, because a gate lies over the way; look whether they are dashed once the bars stand. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. (L-01, Z-01)",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "259/2",
+   "role": "decorator",
+   "cell": "H-5",
+   "box": [
+    942,
+    590,
+    1042,
+    690
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gates to the other maps have no bars",
+   "text": "The game map draws a bar across each gate to another map, and the maps on the other side of these gates have it. This map has none, at: (992, 640), (1376, 768), (1376, 1024), (1376, 1280), (992, 1408). At (992, 640) the game map of this map has none, but it is the gate that map 6 shows at (980, 1425), so it gets one too. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. (L-01, Z-01)",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "259/4",
+   "role": "decorator",
+   "cell": "E-6",
+   "box": [
+    526,
+    718,
+    626,
+    818
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gates to the other maps have no bars",
+   "text": "The game map draws a bar across each gate to another map, and the maps on the other side of these gates have it. This map has none, at: (576, 768), (576, 1024), (576, 1280), (960, 640), (960, 1408), (1344, 1024), (1472, 640), (1472, 1408). The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. (L-01, Z-01)",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "259/10",
+   "role": "decorator",
+   "cell": "H-5",
+   "box": [
+    910,
+    590,
+    1010,
+    690
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gates to the other maps have no bars",
+   "text": "The game map draws a bar across each gate to another map, and the maps on the other side of these gates have it. This map has none, at: (960, 640), (1344, 768), (1344, 1280). The sides of the way past the gate are plain lines here and dashed on the other maps, because a gate lies over the way; look whether they are dashed once the bars stand. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. (L-01, Z-01)",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "259/5",
+   "role": "decorator",
+   "cell": "H-5",
+   "box": [
+    910,
+    622,
+    1010,
+    722
+   ],
+   "ids": [
+    "gate.north-chamber",
+    "gate.west-chamber",
+    "gate.north-east-walk",
+    "gate.east-chamber"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gate bars are drawn in another way than on the other maps",
+   "text": "The gates to the other maps are solid dark bars, rm-f-ink, 6 px thick. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "map": "259/8",
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    1006,
+    718,
+    1106,
+    818
+   ],
+   "ids": [
+    "gate-west",
+    "gate-southwest",
+    "gate-north"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gate bars are drawn in another way than on the other maps",
+   "text": "The gates to the other maps are solid brown bars, rm-f-ink_deco, without an outline. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F013",
+   "map": "259/13",
+   "role": "decorator",
+   "cell": "E-4",
+   "box": [
+    602,
+    518,
+    702,
+    618
+   ],
+   "ids": [
+    "gate-north-gate-1",
+    "gate-north-gate-2",
+    "gate-northeast-gate-1",
+    "gate-northeast-gate-2",
+    "gate-west-gate-1",
+    "gate-west-gate-2",
+    "gate-southwest-gate-1",
+    "gate-southwest-gate-2",
+    "gate-southeast-gate-1",
+    "gate-southeast-gate-2"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gate bars are drawn in another way than on the other maps",
+   "text": "The gates to the other maps are solid dark bars, rm-f-ink, 6 px thick. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F014",
+   "map": "259/14",
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    982,
+    714,
+    1082,
+    814
+   ],
+   "ids": [
+    "gate-northwest-1",
+    "gate-northwest-2",
+    "gate-north-1",
+    "gate-north-2",
+    "gate-west-1",
+    "gate-west-2"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gate bars are drawn in another way than on the other maps",
+   "text": "The gates to the other maps are solid dark bars, rm-f-ink, 6 px thick and only 31 px long. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "map": "259/4",
+   "role": "cartographer",
+   "cell": "G-9",
+   "box": [
+    820,
+    1012,
+    972,
+    1164
+   ],
+   "ids": [
+    "wall-t41b74",
+    "wall-t47797",
+    "wall-tcf746",
+    "wall-t8141e"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Only this map draws the four corner pillars of its hall",
+   "text": "wall-t41b74, wall-t47797, wall-tcf746 and wall-t8141e are the corner pillars of the hall, 16 px squares standing in the water. The same pillars are in walls.svg of every other map with such a hall (1, 2 and 5 to 15), and none of them draws them; nor does the game map. Right: take out these four, so that the halls look alike (Z-01, W-08).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F016",
+   "map": "259/4",
+   "role": "cartographer",
+   "cell": "K-5",
+   "box": [
+    1284,
+    580,
+    1404,
+    700
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The way that crosses below is paler than on map 13",
+   "text": "Where the way of map 13 crosses under this map's walk, at (1344, 640) and again at (1344, 1408), its sides are pale lines over the whole basin. Only the piece under the walk is covered. Map 13 draws the same two crossings with solid sides beside the bridge and dashes only under it. Right: solid sides within the basin, dashed under the walk, and the fade only past the basin's wall (F-07, Z-01).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "259/1",
+  "259/2",
+  "259/3",
+  "259/4",
+  "259/5",
+  "259/6",
+  "259/7",
+  "259/8",
+  "259/9",
+  "259/10",
+  "259/11",
+  "259/12",
+  "259/13",
+  "259/14",
+  "259/15"
+ ]
+}
