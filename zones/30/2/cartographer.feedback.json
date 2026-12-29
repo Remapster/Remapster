@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "central-land-unreached",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The central land is no ground anybody walks on. Make the change that F007 asks for: take out floor-1 to floor-5, put data-unreached=\"1\" on wall-1 to wall-6, wall-17 and wall-18, and take data-pit off wall-6. The outlines stay where they are. Home point 1 is not on this map but on the land of 30/1, so nothing here has to hold it; this settles what the brief and the surveyor's handoff say about both. The 16 islands keep their floor, walls and shapes. Change nothing else on the map.",
+   "why": "tried in the game client on 2026-12-29 by the tester of remy, at the request of Akaden, who said yes to this correction. The client's own collision stopped the tester. The central land has no collision floor: the tester was set down 9 times at 5 spots and could not take a step, and 0 of 3 lines led there from the island H-10. The server puts home point 1 at x 189, north 362, which is on 30/1, where the land was walked.",
+   "applies_to": {
+    "box": [
+     194.0,
+     212.0,
+     373.0,
+     318.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

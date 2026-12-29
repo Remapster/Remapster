@@ -1,0 +1,31 @@
+trim: out/trim.json
+Floor no picture shows: 1 places of 20 m.u.² or more, 59.6 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+1 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 1009,1007 px (box [992, 992, 1024, 1024]): 59.6 m.u.², height 13.6 to 20.1, under it nothing; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+mire | 4437.8 | 0.1 | 0.9965 | 0.0034 | 0.0001 | 0.0000 | 137.7
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 4437.7 m.u.² (bare 0.1 left out), visible in a layer 0.9965, in no trim's target 0.0000; by bake {'main': 0.9965}; unreached floor visible in a trim 0.6747
+
+mire: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:271 goz_jisp_ana1 0.9 [254.1, 266.7, 255.2, 269.1] floor [0.1, 3.0] surface [10.2, 11.5]
+  0:437 goz_jisp_ana1 0.9 [222.1, 322.7, 223.2, 325.1] floor [-15.9, -13.0] surface [-5.8, -4.5]
+  0:458 goz_jisp_ana1 0.9 [214.1, 194.7, 215.2, 197.1] floor [16.1, 19.0] surface [26.2, 27.5]
+  0:256 goz_jisp_ana1 0.7 [210.7, 237.9, 212.9, 239.2] floor [0.1, 3.3] surface [9.7, 11.5]
+  0:303 goz_jisp_ana1 0.7 [237.9, 314.7, 239.2, 316.9] floor [-15.9, -12.7] surface [-6.3, -4.5]
+  0:383 goz_jisp_ana1 0.7 [274.7, 325.9, 276.9, 327.2] floor [0.1, 3.3] surface [9.7, 11.5]
+  0:265 goz_jisp_ana1 0.6 [267.0, 272.9, 269.3, 274.1] floor [0.1, 3.2] surface [9.7, 11.2]
+  0:4286 pa_mon02 0.5 [291.6, 287.0, 292.7, 287.6] floor [6.7, 6.9] surface [11.7, 11.7]
+  0:5418 pba_tent01a 0.5 [297.6, 284.3, 298.8, 285.3] floor [8.2, 10.1] surface [11.6, 13.0]
+  0:5425 pba_tent01a 0.5 [299.3, 282.0, 300.3, 283.0] floor [7.6, 9.7] surface [11.3, 12.7]
+  0:256 goz_jisp_ana1 0.4 [210.8, 237.9, 213.3, 239.5] floor [0.1, 2.7] surface [3.6, 9.5]
+  0:265 goz_jisp_ana1 0.4 [267.1, 272.5, 269.2, 274.1] floor [0.1, 2.7] surface [3.6, 9.5]
+  0:303 goz_jisp_ana1 0.4 [237.9, 314.8, 239.6, 317.3] floor [-15.9, -12.2] surface [-12.4, -6.5]
+  0:312 goz_jisp_ana1 0.4 [202.7, 281.0, 205.0, 282.1] floor [-15.8, -12.8] surface [-6.3, -5.2]
+  0:317 goz_jisp_ana1 0.4 [242.7, 257.0, 245.0, 258.1] floor [0.2, 3.2] surface [9.7, 10.8]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  mire.ops[0] | box [247.8, 247.8, 256.2, 256.2] h [13.5, 20.5] | 59.6 | H-8: hilltop over the tunnel, joined to no other floor
+passed (each layer and all floor at least 0.98): True
+cover run 2 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 2` brings it back); this text is in scratch/cover-history/002/cover.txt: read or grep it there rather than run cover again
