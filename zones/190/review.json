@@ -30,6 +30,18 @@
     "190/1": 2,
     "190/2": 2
    }
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-29T00:36Z",
+   "reviewed": {
+    "190/1": "3f41638c5b0f38558343906d292c116a47444839",
+    "190/14": "17490e365a197e3da36ceb60383a006e5d3f46f3",
+    "190/2": "816ae2f06c01e75fb7d7acf4f2b8c371441de2b3"
+   },
+   "summary": "All three findings are fixed. The passage between 190/1 and 190/2 now shows on both maps at the same place and width, and the tomb courtyards of both look like one hand. The passage between 190/2 and 190/14 is as good as before. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -49,7 +61,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The stairs down to 190/2 are not drawn",
@@ -61,6 +73,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "stair-south-1 to stair-south-3 lie across the climb inside the opening, like those of the other tombs, and lead the way 190/2 comes up."
     }
    ]
   },
@@ -80,7 +99,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The slab has no opening for the passage to 190/2",
@@ -92,6 +111,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "wall-33 is a three-sided line, x 952 to 965 and y 1240 to 1253, open to the north. It has the place and the width of the stairway of 190/2 at (895, 792)."
     }
    ]
   },
@@ -116,7 +142,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The courtyard walls are straight here and uneven on 190/1",
@@ -128,6 +154,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The six walls are uneven now and look like the courtyard walls of 190/1. They still join, and the lines at the stairs stay straight, as on 190/1."
     }
    ]
   }
