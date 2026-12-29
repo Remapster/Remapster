@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "54895ef60ba7df4356e3dc62ecf0d4908402f15b",
+    "features.geojson": "c3ffc36307805e2b50718d8fc836f540e638efe7",
+    "frame.json": "85bcb85335a0eec64903807156b4ce909d3de5f0",
+    "trim.json": "fa5244399c1b98c2ab6debbe6d94768518fe7d4b",
+    "walkable.geojson": "97bafb520d1c13ac97b7185ab6607351acfa799f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "54895ef60ba7df4356e3dc62ecf0d4908402f15b",
+    "features.geojson": "c3ffc36307805e2b50718d8fc836f540e638efe7",
+    "frame.json": "85bcb85335a0eec64903807156b4ce909d3de5f0",
+    "trim.json": "fa5244399c1b98c2ab6debbe6d94768518fe7d4b",
+    "walkable.geojson": "97bafb520d1c13ac97b7185ab6607351acfa799f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-ledge",
+   "text": "The line ledge-t6dd27 round the lower north-east quarter of the great hall is a real drop: a riser of 3 yalm stands upright at the foot of the slope (180 to 183), and the slope goes on up to 189 above it. People can climb 1 yalm. The game map has no line here, and the surveyor's note slope-in-hall calls the slope smooth; the height map and mg view at 990,970 yaw 0 and at 1056,1026 yaw 90 show the riser. Down only, so a one-way arrow (E-09) from the south-west onto the lower floor fits; the way back up is through the east corridors and the east chamber. Not tested in the game.",
+   "applies_to": {
+    "box": [
+     970,
+     954,
+     1062,
+     1045
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "slope-ornaments",
+   "text": "Wedges and small triangles on the slope and at its foot are ornament and have no line. The small triangles at the foot (989,976), (989,1008), (1008,1027) and (1040,1027) come within about 1.2 yalm of the slope beside them, just over the climb.",
+   "applies_to": {
+    "box": [
+     970,
+     954,
+     1062,
+     1045
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "benches-cut",
+   "text": "The floor ends at the hall's walls. The thin arms in the pictures are ends of benches behind the walls; nobody gets there and the game map has none.",
+   "applies_to": {
+    "box": [
+     872,
+     932,
+     1084,
+     1144
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "Both passages are open by E-01, north to 275/4 at (992,795) and east to 275/8 at (1207,1024); the game map draws both closed. Their way past is marked as not covered, as only their own ceiling lies over them.",
+   "applies_to": {
+    "box": [
+     980,
+     756,
+     1244,
+     1034
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-width",
+   "text": "Since r1 the corridors are 18 px wide, on the edge of the walkable floor, and the round chambers are full octagons 54 px across, as on the other maps of the zone. The short stubs at the mouths leave each doorway its 12 px. In 3D the walls people see stand about 3 px further in.",
+   "applies_to": {
+    "box": [
+     832,
+     760,
+     1248,
+     1184
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "54895ef60ba7df4356e3dc62ecf0d4908402f15b",
+    "features.geojson": "c3ffc36307805e2b50718d8fc836f540e638efe7",
+    "frame.json": "85bcb85335a0eec64903807156b4ce909d3de5f0",
+    "trim.json": "fa5244399c1b98c2ab6debbe6d94768518fe7d4b",
+    "walkable.geojson": "97bafb520d1c13ac97b7185ab6607351acfa799f"
+   },
+   "outputs": {
+    "drawing.svg": "18ddf765bc53fa22ac4e008abcbb311ddcf6745a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "54895ef60ba7df4356e3dc62ecf0d4908402f15b",
+    "features.geojson": "c3ffc36307805e2b50718d8fc836f540e638efe7",
+    "frame.json": "85bcb85335a0eec64903807156b4ce909d3de5f0",
+    "trim.json": "fa5244399c1b98c2ab6debbe6d94768518fe7d4b",
+    "walkable.geojson": "97bafb520d1c13ac97b7185ab6607351acfa799f"
+   },
+   "outputs": {
+    "drawing.svg": "3d4d5e9a075aa54326f4a38e394f7d9e3cccd414"
+   }
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.994; all floor 0.988); marked not floor, in none of these shares: 220.1 m.u.² of reached floor: halls.ops[2] 98.6 (those brackets and corbels are wall ornament, no way up (F-05). Two me1_wal_obj01 at the west wall (230.4, 252.8 and 230.4, 259.2) are plinths under 1 map unit wide that stand on the floor); halls.ops[3] 85 (two strips on the outer side of the great hall ceiling, 26 yalm over its floor: roof nobody can reach, nothing drawn there (F-05)); halls.ops[4] 12.1 (east round chamber: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)); halls.ops[5] 9.3 (north-west round chamber: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)); halls.ops[6] 6.7 (south-west round chamber: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)); halls.ops[7] 3.3 (south door of the great hall: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)); halls.ops[8] 0.9 (north door of the great hall: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)); halls.ops[9] 0.9 (east door of the great hall: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)); halls.ops[10] 3.4 (north-east door of the great hall: heads of the door arches, about 12 yalm over the doorway: ornament, no way up (F-05)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c3ffc36307805e2b50718d8fc836f540e638efe7",
+    "frame.json": "85bcb85335a0eec64903807156b4ce909d3de5f0",
+    "walkable.geojson": "97bafb520d1c13ac97b7185ab6607351acfa799f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "benches-through-walls",
+   "text": "The low benches beside three doors and the diagonal door of the great hall (me1_enter03a/b, top 1 yalm over the floor) run on through the hall's walls into empty space. The pictures and the wall lines show these ends as thin arms: west at (219-227, 235-237) and (219-227, 275-277), north and south at (240-245, 235-237) and (240-245, 275-277), at the east side (267-269, 259-264) and (267-269, 277-285), and at the diagonal door (251-256, 234-240) and (264-270, 247-253). The data counts them as floor, but they lie behind the wall and nobody gets there. The game map does not draw them. Suggestion: end the floor at the hall's wall. I left them in, because they are no item on the style guide's list of what is not floor.",
+   "applies_to": {
+    "box": [
+     218,
+     233,
+     271,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "slope-in-hall",
+   "text": "The north-east quarter of the great hall lies 10 yalm lower (180) than the rest (190). Between them is a smooth slope of 45 degrees without steps, which the data counts as walkable floor. The wall lines preview has a line along its foot (x about 247 and y about 257) and short strokes at the wedge ornaments on it. That is no wall, and the game map has no line there. I could not test in the game that people walk the slope.",
+   "applies_to": {
+    "box": [
+     242,
+     237,
+     267,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-openings",
+   "text": "Two doorways lead to other maps of the zone: north at (248, 199) to 275/4 by door _7mi, and east at (302, 256) to 275/8 by door _7mh. The wall lines preview closes both; the game map draws both closed too. The brief counts them as passages, so by E-01 they are open.",
+   "applies_to": {
+    "box": [
+     245,
+     196,
+     305,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-ornament",
+   "text": "The trim removes the stone brackets on the walls beside the doors and in the corners of the round chambers, and small corbels and plinths at the walls. The round chambers are plain octagons without them, as on the game map. The game map draws no shape that the trim removes.",
+   "applies_to": {
+    "box": [
+     208,
+     200,
+     305,
+     296
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "level-1-is-not-floor",
+   "text": "No floor of level 1 is to be drawn. All 38 pieces of it are ornament or roof: P1 and P2, which the brief lists as crossing the floor at height 216, lie on the outer side of the ceiling 26 yalm over the hall, with nothing drawn there; the others are heads of door arches, tops of brackets and corbels. So there is no bar over the hall and nothing for walls-hidden.",
+   "applies_to": {
+    "box": [
+     208,
+     200,
+     305,
+     296
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c3ffc36307805e2b50718d8fc836f540e638efe7",
+    "frame.json": "85bcb85335a0eec64903807156b4ce909d3de5f0",
+    "walkable.geojson": "97bafb520d1c13ac97b7185ab6607351acfa799f"
+   },
+   "outputs": {
+    "trim.json": "fa5244399c1b98c2ab6debbe6d94768518fe7d4b"
+   }
+  }
+ ]
+}

@@ -1,0 +1,128 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the four chambers, their corridors and the square hall",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, door frames and wall brackets, all over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      249,
+      272,
+      277.5,
+      303
+     ],
+     "h": [
+      -66,
+      -43
+     ],
+     "why": "the flat ring round the square hall 26 yalms up and the wall tops under it: nothing is drawn at the ring, and no way leads up"
+    },
+    {
+     "op": "notfloor",
+     "h": [
+      -83,
+      -71
+     ],
+     "box": [
+      230,
+      207,
+      248,
+      257
+     ],
+     "why": "tops of the door frames and wall brackets in the two west chambers, 8 and 13 yalms over the floor at -90"
+    },
+    {
+     "op": "notfloor",
+     "h": [
+      -73,
+      -61
+     ],
+     "box": [
+      262,
+      207,
+      279,
+      257
+     ],
+     "why": "tops of the door frames and wall brackets in the two east chambers, 8 and 13 yalms over the floor at -80"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      276.6,
+      275,
+      285,
+      278.2
+     ],
+     "h": [
+      -71.5,
+      -66
+     ],
+     "why": "the end of the corner plinth that pokes out behind the solid wall of the square hall; nobody gets there and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      241.5,
+      298,
+      249.4,
+      301
+     ],
+     "h": [
+      -71.5,
+      -66
+     ],
+     "why": "the end of the corner plinth that pokes out behind the solid wall of the square hall; nobody gets there and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248.4,
+      275,
+      249.4,
+      278.2
+     ],
+     "h": [
+      -71.5,
+      -66
+     ],
+     "why": "the end of the corner plinth that pokes out behind the solid wall of the square hall; nobody gets there and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      276.6,
+      298,
+      278,
+      301
+     ],
+     "h": [
+      -71.5,
+      -66
+     ],
+     "why": "the end of the corner plinth that pokes out behind the solid wall of the square hall; nobody gets there and the game map does not draw it"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4794",
+      "0:4795"
+     ],
+     "why": "two corner plinths of the square hall, under 1 yalm high, that run on 7 map units behind the solid wall; the hall floor lies under them"
+    }
+   ]
+  }
+ ]
+}

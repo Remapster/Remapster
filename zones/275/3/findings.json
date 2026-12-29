@@ -1,0 +1,315 @@
+{
+ "format": "remapster-findings/2",
+ "map": "275/3",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:27Z",
+   "reviewed": {
+    "decor.svg": "50e54a25d294acf0ccd0695d084a515329d8fc7a",
+    "drawing.svg": "dd04098ec83b974d674426dee87dcb24d0c13274",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "97a4761e7a3d7386f5d81e9e488c0deac76a93ab"
+   },
+   "coverage": {
+    "I-5": "corridor open at both ends, walls join",
+    "J-5": "round room closed but for its one mouth; narrower than the floor data, see wall-foot",
+    "I-6": "hall wall joins, strips closed; ledge of the sunken part drawn at the top of its bank",
+    "G-6": "round room with four mouths, corridors join, west corridor turns to the 275/2 passage",
+    "H-6": "corridor meets the hall, strips closed, ledge joins the west wall; tone steps along the ramp are as H-02 has them",
+    "G-7": "passage to 275/2 runs on and fades; corridor corner clean",
+    "H-7": "slanted corridor mouth into the sunken part is open, walls join",
+    "I-7": "corridor south out of the hall is open, ledge ends on the south wall, no gaps",
+    "I-8": "two round rooms and their corridor join, all mouths open",
+    "H-8": "round room and corridors join, mouths open",
+    "G-9": "corridor corner towards the west hall clean",
+    "H-9": "round room with three mouths, all open, walls join",
+    "E-9": "passage to 275/2 runs on and fades; the tone step in the ramp is as H-02 has it",
+    "E-10": "lowest round room, two mouths open, walls join",
+    "F-10": "hall walls join, both west ways open; the terraces, 6 yalm up, are closed off as they should be",
+    "G-10": "south passage and north corridor open; the two ramp ledges end square at x 866, see the finding",
+    "H-10": "only the hall east wall, joins at both corners",
+    "G-11": "south passage to 275/0 fades out",
+    "I-9": "round room, three corridors join, all mouths open",
+    "I-10": "passage to 275/0 runs on past the door and fades"
+   },
+   "summary": "The map shows every hall, round room and corridor of the game map in its true place, with all five passages open and no wall across a way. The two halls also show the drops the game map leaves out. One blemish is left: two ledges end cut off square."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:49Z",
+   "reviewed": {
+    "decor.svg": "be2e910440b6f30ee6d4ae8cb604bf1276050074",
+    "drawing.svg": "a87b50172e1cf56f093c8871cd36c9d8ac3e3d2d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6553ac6b58960346b1e81746f6c13182b37f861d"
+   },
+   "coverage": {
+    "I-5": "corridor now 18 px, meets hall and round room without gaps",
+    "J-5": "full octagon, slanted sides run to the corridor mouth, clean",
+    "I-6": "hall doorway 12 px wide, corridor walls end on the hall wall; arrow tail lies on the high floor",
+    "G-6": "full octagon with three mouths, all corridors 18 px and joined",
+    "H-6": "corridor meets the hall at its narrower doorway, no gap; arrow head on the sunken floor",
+    "G-7": "way narrows to the door at the 275/2 passage, then fades out",
+    "H-7": "slanted corridor joins the hall wall on both sides of the 12 px doorway",
+    "I-7": "south corridor 18 px wide, joins hall and round room, doorway open",
+    "H-8": "octagon with two mouths, walls join",
+    "I-8": "two octagons and their corridor join; the narrow door _7m8 stands open",
+    "G-8": "only the west edge of the octagon at the border to H-8, nothing else here",
+    "G-9": "corridor corner clean, 18 px wide",
+    "H-9": "octagon with three open mouths, walls join",
+    "E-9": "way narrows at the door _7mb and runs on past it, fading; tone step as in H-02",
+    "E-10": "octagon with two mouths, walls join",
+    "F-10": "corridor meets the hall at the 12 px doorway, west passage open, terraces unchanged",
+    "I-9": "octagon with three open mouths, corridor corner clean",
+    "H-10": "only the hall east wall, joins at both corners",
+    "I-10": "way narrows at the door _7m4 and runs on past it, fading",
+    "G-10": "north corridor and south passage open; the two ramp ledges still end square, F001",
+    "G-11": "south passage to 275/0 fades out"
+   },
+   "summary": "The corridors and round rooms now have the width and shape of the walkable floor, all join, and all five passages are open. The drop in the north-east hall has its red arrow. Only the square ends of two ledges are left, a blemish for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-10/b2",
+   "box": [
+    838,
+    1250,
+    872,
+    1310
+   ],
+   "ids": [
+    "ledge-t6395b",
+    "ledge-tbfd51"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two ramp ledges end cut off square",
+   "text": "In the west hall the ledges on both sides of the ramp end in the open at (866,1257) and (866,1303), where the ramp has climbed to their height. The end itself is right, but both lines keep their full width and stop square. W-10 wants a line that ends in the open to taper to a point over its last 28 px, which compose does. The lines in drawing.svg are plain, as they should be. Right: both ledges run out in a point at x 866. Perhaps the join of ledge-t275a7 and ledge-t5a09a at x 845, 21 px before the end, keeps the taper from being made; that is a guess.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at again: both ledges still end at full width and square at (866,1257) and (866,1303), with no taper. Nothing for a role to do, as the lines in drawing.svg are plain."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All 14 corridors are now 18 px wide on the edge of the walkable floor, and all eight round rooms are full octagons 54 px across, their slanted sides running to the corridor mouths. The way narrows to 12 px only at the four doors and where a corridor or passage opens into one of the two halls, which has the same door frame. The short piece past each passage keeps the doorway's width. The halls and their ledges are unchanged. For the record: in the 3D view the corridor walls stand about 3 px inside the floor's edge on each side, which is why they were 12 px before; the width now follows the walkable floor, the game map and the other maps of the zone.",
+     "changed": [
+      "floor-3",
+      "wall-t829fc",
+      "floor-4",
+      "wall-t225b1",
+      "wall-te840a",
+      "wall-t05f49",
+      "floor-5",
+      "wall-t6bce2",
+      "wall-tb8f00",
+      "floor-6",
+      "wall-t9a326",
+      "wall-t23e13",
+      "wall-t0e989",
+      "floor-7",
+      "wall-t03b6e",
+      "wall-t92cdf",
+      "floor-8",
+      "wall-tb8e6f",
+      "wall-t2c973",
+      "wall-t3cf3e",
+      "floor-9",
+      "wall-tdda20",
+      "wall-t62317",
+      "wall-t38dbe",
+      "floor-10",
+      "wall-td7dd7",
+      "wall-t62251",
+      "floor-11",
+      "wall-tdc8dc",
+      "wall-t7f41f",
+      "floor-12",
+      "wall-td213b",
+      "wall-tc732d",
+      "floor-13",
+      "wall-t87324",
+      "wall-t2c46b",
+      "floor-15",
+      "wall-t6e95f",
+      "wall-tdf815",
+      "floor-16",
+      "wall-td9005",
+      "wall-t976c2",
+      "floor-17",
+      "wall-te53d6",
+      "wall-tbbf7d",
+      "floor-18",
+      "wall-t33d18",
+      "wall-t1b4a6",
+      "floor-19",
+      "wall-t1f0a7",
+      "wall-t57c88",
+      "floor-20",
+      "wall-t8c899",
+      "wall-tf2901",
+      "floor-21",
+      "wall-tc7a08",
+      "wall-tc685a",
+      "floor-22",
+      "wall-t141f4",
+      "wall-t6abef",
+      "floor-23",
+      "wall-t70442",
+      "wall-taa613",
+      "floor-25",
+      "wall-t0ef7d",
+      "wall-t7fb28",
+      "floor-27",
+      "wall-t53d28",
+      "wall-ta763e"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All corridors are 18 px wide and the eight round rooms are full octagons 54 px across, on the floor of the data; their slanted sides run to the corridor mouths. The way narrows to 12 px only at the doors and hall doorways, and every wall joins."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8",
+   "box": [
+    646,
+    650,
+    1266,
+    1331
+   ],
+   "ids": [
+    "wall-tdc8dc",
+    "wall-t7f41f",
+    "wall-td213b",
+    "wall-tc732d",
+    "wall-t87324",
+    "wall-t2c46b",
+    "wall-t6e95f",
+    "wall-tdf815",
+    "wall-td9005",
+    "wall-t976c2",
+    "wall-te53d6",
+    "wall-tbbf7d",
+    "wall-t33d18",
+    "wall-t1b4a6",
+    "wall-t1f0a7",
+    "wall-t57c88",
+    "wall-t8c899",
+    "wall-tf2901",
+    "wall-tc7a08",
+    "wall-tc685a",
+    "wall-t141f4",
+    "wall-t6abef",
+    "wall-t70442",
+    "wall-taa613",
+    "wall-t0ef7d",
+    "wall-t7fb28",
+    "wall-t53d28",
+    "wall-ta763e"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The corridors are narrower than on the other maps",
+   "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. The round chambers are too small as well: they are drawn about 44 px across with short cut corners, and the floor is a true octagon about 54 px across, its slanted sides running right to the corridor's mouth (see 275/2, H-7 to I-8). Right: the corridor walls on the edge of the walkable floor, about 18 px apart, and the chambers as full octagons. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F015",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "North-east hall: done as asked. One rm-one-way in full size crosses ledge-t92829 at (1126, 830), pointing west; its tail lies on the high floor, its head on the low one, clear of all walls. West hall: tried and left out, as the small arrows do not fit. I rendered one across the ramp side of ledge-t6395b at (855, 1257) and one across the slanted front of ledge-tbfd51 at (818, 1317). The floor above the edge is only about 15 px deep at the ramp side and about 7 px at the slanted front, and the tail of the small arrow is about 28 px long, so it starts outside the hall and crosses its wall. No smaller size is allowed (L-06). The ramp beside the ledges joins the two heights anyway, so no way is lost to the reader.",
+     "changed": [
+      "oneway-sunken-part"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "One arrow crosses ledge-t92829 at (1126,830) pointing west, tail on the high floor, head on the low one, clear of the walls. The west hall was asked for only if arrows fit there: its floor above the ledges is 7 to 15 px deep and the small arrow's tail needs about 28 px, so leaving them out is right."
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    1046,
+    790,
+    1126,
+    870
+   ],
+   "ids": [
+    "ledge-t92829"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The drop in the north-east hall has no one-way arrow",
+   "text": "The lower corner of the great hall lies about 10 yalms below the rest, and the ledge round it has no red arrow. 275/1 (857, 990) and 275/7 (989, 990) have the same hall with the same drop and an arrow across the ledge. One thing, one drawing (Z-01, E-09). Right: one rm-one-way across ledge-t92829, at its east side (1126, 830), pointing west, from the high floor to the low one. The two side ledges of the west hall (ledge-t6395b, ledge-tbfd51, F-10) are one-way drops as well, like those with arrows in the hall of 275/4; give them small arrows if they fit.",
+   "status": "fixed"
+  }
+ ]
+}

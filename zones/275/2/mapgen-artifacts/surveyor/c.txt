@@ -1,0 +1,40 @@
+trim: out/trim.json
+Floor no picture shows: 3 places of 20 m.u.² or more, 348.9 m.u.² in all. The cover may pass all the same: this is a report, it fails nothing
+3 that people walk on or that cross like a bridge (what the trim marks as not floor comes last). Is one a bridge, a way or a deck the game map draws? Keep it in a trim, or say in handoff.json why not:
+  at 992,1157 px (box [939, 1062, 1046, 1170]): 306.7 m.u.², height 186.1, under it other floor at 160.1; the data says players reach it; marked as not floor; nothing is drawn there even untrimmed, so no trim can show it
+  at 826,831 px (box [813, 816, 838, 844]): 21.1 m.u.², height 188.1, under it other floor at 178.8; the data says players reach it; marked as not floor
+  at 967,831 px (box [954, 816, 979, 844]): 21.1 m.u.², height 188.1, under it other floor at 178.8; the data says players reach it; marked as not floor
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+halls | 4170.0 | 32.2 | 0.9896 | 0.0103 | 0.0000 | 0.0000 | 605.4
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 4171.9 m.u.² (bare 32.2 left out), visible in a layer 0.9815, in no trim's target 0.0082; by bake {'main': 0.9815}; unreached floor visible in a trim 0.7194
+
+halls: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:1039 me1_wl_st04 4.3 [233.8, 207.9, 239.1, 214.0] floor [172.0, 175.3] surface [176.0, 178.0]
+  0:1040 me1_wl_st04 3.7 [208.8, 207.9, 214.1, 213.9] floor [172.6, 175.3] surface [176.0, 178.0]
+  0:1040 me1_wl_st04 3.5 [209.1, 208.2, 212.8, 214.0] floor [171.0, 175.1] surface [173.2, 177.6]
+  0:3242 me1_pil01 3.5 [211.1, 203.4, 217.6, 206.7] floor [176.2, 178.7] surface [179.3, 181.5]
+  0:1039 me1_wl_st04 3.3 [235.3, 208.2, 239.1, 214.9] floor [170.3, 175.1] surface [172.9, 177.6]
+  0:3241 me1_pil01 2.9 [230.3, 203.4, 236.8, 206.4] floor [176.4, 178.7] surface [179.3, 181.5]
+  0:1039 me1_wl_st04 2.2 [236.0, 207.0, 237.5, 209.2] floor [174.4, 175.9] surface [178.0, 178.0]
+  0:1039 me1_wl_st04 2.0 [230.3, 206.2, 237.5, 210.0] floor [173.7, 176.6] surface [176.1, 178.7]
+  0:1040 me1_wl_st04 2.0 [210.5, 206.2, 217.6, 210.0] floor [173.7, 176.6] surface [176.1, 178.7]
+  0:1040 me1_wl_st04 2.0 [210.5, 207.0, 211.9, 209.2] floor [174.4, 175.9] surface [178.0, 178.0]
+  0:1036 me1_ro_en06 1.5 [214.3, 179.8, 233.8, 183.3] floor [179.4, 180.9] surface [181.5, 183.5]
+  0:2660 me1_ro_u1 1.4 [269.9, 221.8, 273.5, 225.6] floor [156.4, 158.6] surface [159.9, 161.0]
+  0:2028 me1_wl_st03b 1.2 [203.3, 210.4, 210.3, 221.1] floor [170.1, 173.4] surface [172.3, 177.6]
+  0:2027 me1_wl_st03b 1.1 [238.8, 215.1, 244.8, 221.1] floor [170.1, 170.3] surface [172.3, 173.5]
+  0:2661 me1_root_ne1 0.9 [270.6, 223.6, 272.9, 225.6] floor [156.1, 161.0] surface [158.2, 164.1]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  halls.ops[2] | ids ["0:4758", "0:4759", "0:4852", "0:4853", "0:4785", "0:4877", "0:4878", "0:3270", "0:3511"] | 135.2 | tops of the same plinths, a yalm over the floor, partly behind the wall
+  halls.ops[3] | names ["me1_enter01", "me1_enter02", "light_kabe", "light_shita2"] | 179.2 | tops of the door frames, of the brackets beside them and of the wall lamps, 7 yalms and more over the floor; and the standing lamps
+  halls.ops[4] | box [201, 177, 247, 214.5] h [183.5, 205] | 126.5 | north hall, upper floor at 178 to 181: ledges on the two great pillars, the wall columns, the shrine front and the wall tops
+  halls.ops[5] | box [201, 214.5, 247, 232] h [175.5, 205] | 46.2 | north hall, lower floor at 170: tops of the slanting side walls and ledges of the south wall, 5 yalms and more over it
+  halls.ops[6] | box [234, 265, 262, 293.5] h [165, 190] | 338.5 | square hall, floor at 160: top of its walls, 26 yalms up, and ledges on its beams
+  halls.ops[7] | box [264.5, 215, 311.5, 231] h [166, 190] | 84.4 | the two northern round chambers, floor at 160: wall tops, brackets and the edge of the hole in the ceiling where the root comes through
+  halls.ops[8] | box [264.5, 247, 311.5, 263] h [156, 180] | 71.2 | the two southern round chambers, floor at 150: wall tops and brackets
+  halls.ops[9] | box [216, 295, 232, 311] h [156, 180] | 36.4 | the southwestern round chamber, floor at 150: wall tops and brackets
+passed (each layer and all floor at least 0.98): True
+cover run 4 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 4` brings it back); this text is in scratch/cover-history/004/cover.txt: read or grep it there rather than run cover again

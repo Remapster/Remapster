@@ -1,0 +1,353 @@
+{
+ "format": "remapster-findings/2",
+ "map": "275/1",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:26Z",
+   "reviewed": {
+    "decor.svg": "10e457685eb32442b343c48b0145cad68579b1c0",
+    "drawing.svg": "49d5f6e6820cca60671239464ac2db40f91b297a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "491967f97d0b7ab7df44677c6562b9045abfed58"
+   },
+   "coverage": {
+    "F-6": "The north-west chamber's top half: its eight sides stand as in the data and on the game map; clean",
+    "F-7": "Chamber door, bent corridor and the hall's north-west door are open and join; the hall's stepped corner is one diagonal, as on the game map",
+    "G-7": "The hall's north side with its shallow bay is as on the game map, the east door is open, the ledge's north line joins the east wall; the short drops listed at y 945 are four low blocks on the slope, no ledge; the one at (857, 891) is a small ornament on the floor",
+    "F-8": "The hall west side and its south-west door are open and join; the corridor runs down with both walls whole; the 2 yalm drop listed at (795, 953) in F-7 is a small ornament on the floor, no ledge",
+    "G-8": "The ledge stands on a real step (183.2 to 180.1 yalm) and closes the low corner from the higher floor; the arrow crosses it west to east with its head on clear floor; the south-east door is open; the four plinth ends are left out",
+    "H-7": "East corridor, chamber and bent corridor join, and both chamber doors are open; the floor data past the 12 px runs on behind the walls",
+    "H-8": "Only the bent corridor's outer wall runs along the top edge; it joins the chamber wall in I-8; the rest is bare paper, rightly",
+    "I-7": "The ring's north-west chamber is open on its three used sides, the corridor east is whole",
+    "I-8": "The ring's west corridor joins both chambers; one step of tone marks the way down, no wall across it",
+    "J-7": "North-east corridor bends and joins the chamber with the door open; both walls run whole to the passage",
+    "K-7": "The way to 275/2 is open and fades out 36 px past the data's end, as asked; the game map's closing line there is rightly left out",
+    "J-8": "Ring's east corridor joins both chambers, tone goes down one step with the ramp, no wall across",
+    "F-9": "South-west corridor turns the corner with both walls whole and joins the south chamber",
+    "G-9": "South chamber open west, east and south; the way to 275/4 runs on 36 px and fades; the game map draws it closed there, but the data has the passage",
+    "I-9": "The ring's south-west chamber closes along its south side, as in the data; the south corridor joins it; corridors are 12 px wide, which holds in 3D: their walls stand on the drawn lines",
+    "J-9": "South-east chamber open to 275/5, where 3D shows a corridor going on; the drops listed at (1244, 1090) are the small hole a tree root fills, rightly not drawn (L-09)"
+   },
+   "summary": "The map is clean: every chamber, corridor and passage of the data is there, open where people walk and closed elsewhere, in the shape the game map gives. The ledge in the big hall and its one-way arrow add what the game map leaves out. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:51Z",
+   "reviewed": {
+    "decor.svg": "9629d82736e182e55f81b72098f01ddb525b0262",
+    "drawing.svg": "d8a9aeed323a1393acc723cc503e4fcc68a096d4",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bcf12f2d905c1ca84d50a7612eb41303c91f33b0"
+   },
+   "coverage": {
+    "E-6": "Only the edge of the north-west chamber wall touches this cell at x 704; nothing else to draw",
+    "E-7": "Only the edge of the north-west chamber wall touches this cell; bare paper else",
+    "F-6": "North-west chamber is now a full octagon 54 px across, its outline whole",
+    "F-7": "Chamber slants run to the mouth, corridor 18 px wide with short frame ends at both doors; joins are whole; the tone border in the bend is ragged (raised)",
+    "G-7": "Hall north side and east door whole, corridor 18 px wide meets the wall cleanly, ledge joins the east wall",
+    "H-7": "Octagon and both corridors join, frame ends at both mouths stand on the door line",
+    "G-8": "Ledge, arrow and shadow as before; the south-east corridor meets the slanted wall cleanly, its door gap is a little narrower than the others (raised)",
+    "H-8": "Only the bent corridor outer wall along the top edge; bare paper else",
+    "I-7": "North-west chamber of the ring is a full octagon, open west, east and south, corridor walls join its corners",
+    "J-7": "North-east chamber and corridor join, mouth open, bend square and whole",
+    "I-8": "West corridor 18 px wide joins both octagons, tone goes down one step in a clean line",
+    "J-8": "East corridor as the west one, tone steps down cleanly; the root is there, its top arm in this cell",
+    "K-7": "The way to 275/2 is open and fades on at 18 px; its door gap of 9 px in ink is narrower than the 11 px of the chamber mouths (raised)",
+    "F-8": "Hall west side and south-west door whole; the 18 px corridor meets the hall south wall cleanly",
+    "F-9": "South-west corridor turns square and joins the south chamber corner",
+    "G-9": "South chamber is a full octagon, open west, east and south; the way to 275/4 fades on at 18 px",
+    "H-9": "Only the edge of the ring south-west chamber wall touches this cell; bare paper else",
+    "I-9": "South-west chamber of the ring is a full octagon, closed on its south side as in the data",
+    "J-9": "The root stands in the middle of the chamber with floor all round it; the way to 275/5 fades on at 18 px"
+   },
+   "summary": "The corridors and chambers are now as wide as the zone's other maps are said to draw them, everything joins, and the root stands in the ring's south-east chamber. Three low blemishes are left: door gaps of two widths, a ragged tone border in the west corridor, and a question to the editors about which edge a corridor's wall follows."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Right: the corridors are now 18 px wide on the edge of the walkable floor, and all seven chambers are full octagons 54 px across, their slanted sides running to the corridor's mouth. My r0 measurement was wrong: from above, trim on the walls hid the floor at their feet. In 3D a door frame stands at every mouth, not only at the two listed doors, so short wall ends narrow each mouth to 9 to 11 px in ink. I cannot see the other maps of the zone from here: if they draw the mouths without a frame at places with no listed door, say so and I take these ends out.",
+     "changed": [
+      "floor-1",
+      "wall-t28347",
+      "wall-t403b4",
+      "wall-1",
+      "wall-2",
+      "floor-2",
+      "wall-t1b2fc",
+      "floor-3",
+      "wall-t89a41",
+      "wall-t8c09f",
+      "floor-4",
+      "wall-t8a2e5",
+      "wall-t40652",
+      "floor-5",
+      "wall-t44d06",
+      "wall-t85c42",
+      "floor-6",
+      "wall-tdbd4e",
+      "wall-t65ff5",
+      "floor-7",
+      "wall-t72a4b",
+      "wall-t76ab8",
+      "wall-t655d2",
+      "floor-8",
+      "wall-t99091",
+      "wall-tbd8e0",
+      "floor-9",
+      "wall-3",
+      "wall-4",
+      "wall-tf7196",
+      "floor-10",
+      "floor-110",
+      "wall-td21ae",
+      "wall-tcbfd7",
+      "wall-5",
+      "wall-6",
+      "floor-11",
+      "wall-t09197",
+      "wall-t62897",
+      "floor-12",
+      "wall-te2e56",
+      "wall-t2b10b",
+      "floor-13",
+      "wall-taa1d5",
+      "wall-t3ff5c",
+      "floor-14",
+      "wall-t755ef",
+      "wall-t58220",
+      "floor-15",
+      "floor-115",
+      "wall-t14f3a",
+      "wall-t99caf",
+      "wall-7",
+      "wall-8",
+      "wall-9",
+      "floor-16",
+      "floor-116",
+      "wall-10",
+      "wall-11",
+      "wall-12",
+      "wall-13",
+      "wall-14",
+      "floor-17",
+      "wall-t0871c",
+      "wall-tabdd7",
+      "floor-18",
+      "wall-t83411",
+      "wall-ta7180"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All corridors are 18 px wide on the edge of the walkable floor and all seven chambers are octagons 54 px across with slants to the mouths, as the finding asks; every wall joins. For the editors: the visible walls in 3D stand further in, where r0 had them, so this follows the zone's other maps and the floor data, not the visible wall (see the new finding for data)."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    710,
+    806,
+    1348,
+    1170
+   ],
+   "ids": [
+    "wall-t89a41",
+    "wall-t8c09f",
+    "wall-t8a2e5",
+    "wall-t40652",
+    "wall-tdbd4e",
+    "wall-t65ff5",
+    "wall-t99091",
+    "wall-tbd8e0",
+    "wall-td21ae",
+    "wall-tcbfd7",
+    "wall-t09197",
+    "wall-t62897",
+    "wall-te2e56",
+    "wall-t2b10b",
+    "wall-t755ef",
+    "wall-t58220",
+    "wall-t0871c",
+    "wall-tabdd7",
+    "wall-t83411",
+    "wall-ta7180"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "title": "The corridors are narrower than on the other maps",
+   "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. The round chambers are too small as well: they are drawn about 44 px across with short cut corners, and the floor is a true octagon about 54 px across, its slanted sides running right to the corridor's mouth (see 275/2, H-7 to I-8). Right: the corridor walls on the edge of the walkable floor, about 18 px apart, and the chambers as full octagons. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
+   "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F021",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Right: the root now stands in the chamber, about 18 px across round (1244, 1088), as one plain closed shape with paper fill and rm-s-decoration, id roots. Its outline simplifies the root and hole in this map's texture and 3D view. The drawing of 275/8 is not in my sandbox, so I could not compare the shapes: if they differ, send me the path of 275/8 and I take it over.",
+     "changed": [
+      "roots"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The path roots stands at (1244, 1089) over the hole and stumps of the texturemap, with paper fill and rm-s-decoration, and floor all round it. Whether its shape equals the one on 275/8 cannot be seen from this sandbox."
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-9",
+   "box": [
+    1234,
+    1078,
+    1254,
+    1098
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The root in the south-east chamber of the ring is missing",
+   "text": "A great root breaks through the floor of this chamber (dark spot in the texturemap; plain to see in mg view). The map shows nothing there. The same root is drawn on 275/2 (1089, 897) and 275/8 (865, 1029), so a player takes this chamber for an empty one (Z-01). Right: the root at 1244, 1088, drawn as on 275/8 (path roots: paper fill, rm-s-decoration).",
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "K-7/a3",
+   "box": [
+    1344,
+    880,
+    1354,
+    904
+   ],
+   "ids": [
+    "wall-td21ae",
+    "wall-tcbfd7",
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Two door gaps are narrower than the others",
+   "text": "The doors _pm2 and _7mo have the same size in the brief, 7.7 yalm or about 12 px. At _pm2 the ends of wall-td21ae and wall-tcbfd7 stand at y 886 and 898, which leaves about 9 px clear between the ink. The chamber mouths, _7mo among them, have ends 14 px apart and leave about 11 px. The big hall's south-east door has the same fault: wall-1 ends at (914, 1001) and wall-2 at (905, 1010), about 10 px clear. Right: the same gap as at the other mouths, ends 14 px apart or a little more, so at _pm2 y 885 and 899. Also in: G-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "compose",
+   "cell": "F-7/a2",
+   "box": [
+    724,
+    882,
+    744,
+    902
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The tone border in the west corridor's bend is ragged",
+   "text": "The corridor climbs from the hall (190 yalm) to the north-west chamber (200 yalm), and its tone changes in the bend. The border there runs as an uneven bulge from (739, 885) by (727, 891) to (733, 899), so it looks like a stain. In the ring's corridors the same change is one straight line across the way. Right: one straight border across the corridor (H-02).",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "data",
+   "cell": "J-8/b3",
+   "box": [
+    1235,
+    983,
+    1253,
+    1057
+   ],
+   "ids": [
+    "wall-te2e56",
+    "wall-t2b10b"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The floor data runs on behind the visible walls",
+   "text": "A question for the editors, for the whole zone; nothing to change on this map alone. In walkable.geojson the corridor floor is 18 px wide, but in 3D the wall stands about 3 px further in on each side. A camera in the ring's east corridor at (1251.5, 1025) and one in the east corridor at (987, 899.5) both stand behind the wall, with floor under them and nothing beyond. The wall's foot is at about x 1250.4, the floor ends at 1253. In the ring's south-west chamber the south wall's foot is at about y 1106 and the floor ends at 1111. So the visible corridor is about 13 px wide and the chamber about 44 px. The map now follows the floor data, as F001 asks and as it says the other maps do. Should walls stand on the edge of the floor data, or on the visible wall? Also in: H-7, I-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,81 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the halls and the corridors between them",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, upper walls, arches and door frames over the halls and corridors; 3 also clears the pillars beside the doors"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me1_enter01",
+      "me1_enter02",
+      "me1_enter01_v2",
+      "me1_enter04"
+     ],
+     "why": "tops of the door frames and corner pillars, 3 to 8 yalms over the floor; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      185,
+      178,
+      277,
+      335
+     ],
+     "h": [
+      -44.5,
+      -43.5
+     ],
+     "why": "top of the wall round the north and south halls, over their ceilings, 26 yalms up: roof, no way there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      248,
+      226,
+      277,
+      271
+     ],
+     "h": [
+      -74.5,
+      -73.5
+     ],
+     "why": "top of the wall round the middle hall, 26 yalms up: roof, no way there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      305,
+      226,
+      333,
+      231
+     ],
+     "h": [
+      -90.5,
+      -89.5
+     ],
+     "why": "ledge behind the north wall of the east hall, 20 yalms up: no way there"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:3787",
+      "0:3788"
+     ],
+     "why": "two wall beams high up at the north corner of the east hall; the cut left loose scraps of them outside the wall"
+    }
+   ]
+  }
+ ]
+}

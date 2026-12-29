@@ -1,0 +1,190 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.994; all floor 0.985); marked not floor, in none of these shares: 583.6 m.u.² of reached floor: halls.ops[2] 315 (door heads, the lamps on them and the wall brackets, 3 to 28 yalms over the floor: ornaments nobody can reach); halls.ops[3] 10.8 (wall ornaments of the great hall, 8 to 18 yalms over its floor); halls.ops[4] 42.6 (top of a wall over a door of the great hall, 26 yalms up: nothing is drawn there and nobody gets there); halls.ops[5] 41.9 (top of a wall over a door of the great hall, 26 yalms up: nothing is drawn there and nobody gets there); halls.ops[6] 9.6 (top end of the roots, at the ceiling); halls.ops[7] 9.6 (top end of the roots, at the ceiling); halls.ops[8] 12.5 (end of a wall plinth that sticks out behind the wall of the great hall: no way there); halls.ops[9] 12.5 (end of a wall plinth that sticks out behind the wall of the great hall: no way there); halls.ops[10] 12.5 (end of a wall plinth that sticks out behind the wall of the great hall: no way there); halls.ops[11] 7.7 (end of a wall plinth that sticks out behind the wall of the great hall: no way there); halls.ops[12] 8.3 (end of a wall plinth that sticks out behind the wall of the great hall: no way there); halls.ops[13] 7.7 (end of a wall plinth that sticks out behind the wall of the great hall: no way there); halls.ops[14] 7.5 (end of a wall plinth that sticks out behind the wall of the great hall: no way there); halls.ops[15] 7.5 (end of a wall plinth that sticks out behind the wall of the great hall: no way there); halls.ops[16] 21.3 (ledges over the doors, 12 to 19 yalms over the floor: two western halls of the north loop); halls.ops[17] 24.3 (ledges over the doors, 12 to 19 yalms over the floor: two eastern halls of the north loop); halls.ops[18] 19.9 (ledges over the doors, 12 to 19 yalms over the floor: two northern halls of the west loop); halls.ops[19] 24.4 (ledges over the doors, 12 to 19 yalms over the floor: two southern halls of the west loop); halls.ops[20] 12.3 (ledges over the doors, 12 to 19 yalms over the floor: hall north of the great hall); halls.ops[21] 9.5 (ledges over the doors, 12 to 19 yalms over the floor: hall west of the great hall); halls.ops[22] 3.4 (ledges over the doors, 12 to 19 yalms over the floor: north-west door of the great hall); halls.ops[23] 0.9 (ledges over the doors, 12 to 19 yalms over the floor: west door of the great hall); halls.ops[24] 1 (ledges over the doors, 12 to 19 yalms over the floor: north door of the great hall); halls.ops[25] 3.4 (ledges over the doors, 12 to 19 yalms over the floor: east door of the great hall); halls.ops[26] 6.6 (ledges over the doors, 12 to 19 yalms over the floor: last hall in the south-east); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "closed-doorways",
+   "text": "Three round halls have an open doorway to another map which the game map and the wall lines both show as closed wall: north side of the hall at 192,256 (to 275/9), west side of the hall at 240,192 (to 275/9), east side of the hall at 272,192 (to 275/0). In 3D each is an open arch with a corridor behind it. brief.md lists them as passages, so the wall should be open there. The data does not tell whether the event keeps these doors shut.",
+   "applies_to": {
+    "box": [
+     184,
+     184,
+     281,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-corridor-end",
+   "text": "The corridor ends at u 166 because the data is cut there: it is the passage to 275/8 (door _pm1), not a wall. The game map draws a closing line there.",
+   "applies_to": {
+    "box": [
+     164,
+     300,
+     172,
+     308
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "great-hall-plinths",
+   "text": "Eight narrow strips stick out of the corners of the great hall, in the picture and in some wall lines. They are ends of wall plinths behind the walls: nobody gets there and the game map does not draw them. They are marked as not floor, but still stand in the picture. Do not draw them as floor or walls.",
+   "applies_to": {
+    "box": [
+     265,
+     265,
+     318,
+     318
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "great-hall-bank",
+   "text": "The north-west corner of the great hall lies 10 yalms lower (180) than the rest (190). Between them runs an L-shaped bank, from u 288.7 to about 291 and from v 288.7 to about 291, at about 45 degrees. The data counts it as walkable, and no stairs were seen. The long L-shaped line in the preview (near u 286, v 287) follows a step of about 0.4 yalms in the lower floor, not a wall; the short strokes beside it are ornaments on the bank. The game map draws none of this.",
+   "applies_to": {
+    "box": [
+     270,
+     269,
+     293,
+     293
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots",
+   "text": "In the middle of two round halls roots break through the floor and rise to the ceiling, with rubble and tilted slabs round a small pit about 4 yalms deep. The trim cuts the roots 3 yalms over the floor; the black spot in the picture is the pit. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     221,
+     254,
+     227,
+     260
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots-north",
+   "text": "The same roots and pit as in item roots, in the hall at 240,192.",
+   "applies_to": {
+    "box": [
+     237,
+     190,
+     243,
+     196
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-jambs",
+   "text": "The short strokes at the doorways of the round halls are door jambs. The gaps between hall and corridor lines are only the thickness of the door: the way runs through.",
+   "applies_to": {
+    "box": [
+     184,
+     184,
+     328,
+     328
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "walls-over-doors",
+   "text": "P1 and P2 in brief.md (height 216) are no bridges: they are flat tops over the north and west doors of the great hall, 26 yalms up, with nothing drawn there. P63 and P64 are the top ends of the roots at the ceiling. The other upper pieces are door heads, lamps, wall brackets and wall ornaments, except P113 and P114, the broken floor round the roots, which is floor. Draw nothing else on floor-L1 or floor-L2.",
+   "applies_to": {
+    "box": [
+     184,
+     184,
+     328,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes ceilings, door heads, lamps, wall brackets and the upper roots. The game map draws none of them.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b94307165de3ec186a74d2409b1092171f9063fa",
+    "frame.json": "fb2af6b625ec1d85c9a75ed34f815341fffdfcc5",
+    "walkable.geojson": "3d22db30a0f9f1f6676f554030143095495680e7"
+   },
+   "outputs": {
+    "trim.json": "cdd3e3b93ae50a00adee61e73aaaf3fdd43bd719"
+   }
+  }
+ ]
+}
