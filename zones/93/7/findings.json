@@ -1,0 +1,69 @@
+{
+ "format": "remapster-findings/2",
+ "map": "93/7",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:46Z",
+   "reviewed": {
+    "decor.svg": "200d739c8374e2721a2579867508077cca082ae4",
+    "drawing.svg": "8c89dc88d55037cac60dcff68d943d341ea3cb77",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8c523cf6065229c9fe98bcb70d89fd79368be599"
+   },
+   "coverage": {
+    "G-7": "north-west gate _kl4 open, its way fades out; the mound ledge-1 beside it has floor on top (finding)",
+    "H-7": "gates _kl5 and _kl6 open, the short ways on are right; the mounds inside ledge-t813ad, ledge-tfc8f8 and ledge-2 have floor on top (finding)",
+    "G-8": "tunnel to 93/0 open and fading, bridge head and west deck join well; the line of the deck's north edge stands for the shelf too, as on the game map",
+    "H-8": "the four flights can be followed from the hall to the top deck, no line across them; bridge and walkway under the top deck are right",
+    "F-8": "only the way on to 93/0 from door _2lx, open and fading out",
+    "F-9": "chamber, junction and tunnels follow the data; the ways to 93/0 and 93/18 are open and fade out",
+    "G-9": "chamber and tunnels join without gaps, the junctions are open; shapes as in the data",
+    "I-8": "tunnel and junction follow the data, walls join and the three ways are open",
+    "H-9": "chamber and tunnel walls follow the data, door _2lz is open",
+    "I-9": "chamber narrows into the tunnel as in the data, door _kl0 is open",
+    "J-8": "the dead-end chamber is closed and has the shape of the data and the game map",
+    "F-10": "the forked dead end is closed at both tips and follows the data"
+   },
+   "summary": "The map is complete and easy to follow: tunnels, decks, flights, bridge and all seven doors agree with the data and the game map. One thing misleads: the tops of the four earth mounds at the north gates are drawn as floor, though nobody can get up there."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b4",
+   "box": [
+    932,
+    936,
+    1053,
+    983
+   ],
+   "ids": [
+    "floor-1",
+    "ledge-1",
+    "ledge-t813ad",
+    "ledge-tfc8f8",
+    "ledge-2"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tops of the four mounds are drawn as floor",
+   "text": "Between the gates, floor-1 goes on over the tops of the four mounds of earth, a shade lighter than the hall, so they look like four closed chambers beside the ways to the gates. Nobody can get up there: the height map rises 2 to 3 yalm within about 1 px at the west, south and east side of the mound at (974, 962), to nearly 6 yalm, and the handoffs mound-1 to mound-4 say the same. F-05 counts hilltops nobody can reach as not floor, though walkable.geojson has a surface there. Right: keep the four outlines where they are and take the floor inside them out of floor-1, so that the bare paper shows and only the three ways to the gates and the hall read as floor. The two outer mounds then join the land outside, along wall-t1f69d and wall-t9c85a. Also in: G-7, G-8, H-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
