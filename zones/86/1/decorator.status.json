@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "451893ccd01f4742955ba3d35098775b9e46ed84",
+    "edges.geojson": "93c03b60fda8e4779b0bd4e9b6e7103b8c63c3c9",
+    "features.geojson": "63250842bcd37fd5b1337719b8867622a6ec029a",
+    "frame.json": "13b3da8e23831858e3c41a897ba5e09225f65bb7",
+    "trim.json": "289f409549f3e0254578261cabfd5e48e82aade1",
+    "walkable.geojson": "52d8dc69cd653e3c06cd0dfe6b8f69dc38d06cf8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "decor-empty",
-   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's walls and the ledge, and prints no name but the title. The map has no water, no exits to other zones and no rooms, and passages get no label (E-04). The plants in the texture are left out (L-09, T-06).",
+   "id": "decor-nearly-empty",
+   "text": "The red arrow at ledge-1 is the only decor, and labels.json is empty, on purpose. The game map draws only the cave's walls and the ledge, and prints no name but the title. The map has no water, no exits to other zones and no rooms, and passages get no label (E-04). The plants in the texture are left out (L-09, T-06).",
    "applies_to": {
     "box": [
      890,
@@ -42,14 +60,14 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ledge-no-arrow",
-   "text": "ledge-1 has no one-way arrow. The east side lies about 9 yalm higher and a low rock rim runs along its edge. Nothing in the data I have shows whether people can jump down from east to west. If somebody confirms it in the game, the arrow belongs here, pointing west (E-09).",
+   "id": "ledge-arrow",
+   "text": "ledge-1 has the red one-way arrow, pointing west, as F001 asks (E-09). It has the small size (65 %): at full size its tail would end about 2 px from the rock wall at (1112, 1056). That people can jump down here is taken from the heights and from F001; nobody has reported it checked in the game.",
    "applies_to": {
     "box": [
-     1060,
-     1036,
-     1078,
-     1074
+     1029,
+     1037,
+     1102,
+     1073
     ]
    },
    "for": [
@@ -93,6 +111,23 @@
    },
    "outputs": {
     "decor.svg": "5296e40e969538fd6ddd659597e86b169aaf7c16",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "451893ccd01f4742955ba3d35098775b9e46ed84",
+    "edges.geojson": "93c03b60fda8e4779b0bd4e9b6e7103b8c63c3c9",
+    "features.geojson": "63250842bcd37fd5b1337719b8867622a6ec029a",
+    "frame.json": "13b3da8e23831858e3c41a897ba5e09225f65bb7",
+    "trim.json": "289f409549f3e0254578261cabfd5e48e82aade1",
+    "walkable.geojson": "52d8dc69cd653e3c06cd0dfe6b8f69dc38d06cf8"
+   },
+   "outputs": {
+    "decor.svg": "de1cc6af19579532c4dc2c95d75214a5e0d0e69e",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
