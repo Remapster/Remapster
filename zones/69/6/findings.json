@@ -34,6 +34,36 @@
     "H-10": "The passage to 69/2 is open and fades out south; clean."
    },
    "summary": "The map follows the data and the game map, all seven passages are open, and every way can be reached. The two rock faces are real drops, each with its ledge and a red arrow on the right side. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:57Z",
+   "reviewed": {
+    "decor.svg": "ad410da1ad673f77bee98ce1daf33b6a2eac5518",
+    "drawing.svg": "4beecdf98bd8d7a52ede241b8d03211dde93e370",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e951f78667f5656322dd72e3fa95a4bb458e7c35"
+   },
+   "coverage": {
+    "E-7": "The west passage is as before, open and fading; clean.",
+    "F-7": "The ice pillar is a landmark now, paper inside, with room to walk all round; it hides wall-1 wholly. The doors check flags _1xf only for the tunnel side walls. decor-check flags its fill on wall-1: meant, F001 asks for it.",
+    "E-8": "Only the faded end of the west passage, as before; clean.",
+    "F-8": "The tunnel bend and the passage at _1xg are as before; clean.",
+    "G-7": "The north climb with its faint lines is as before; clean.",
+    "H-7": "The high north cave is as before; clean.",
+    "G-8": "The junctions and the south climb are as before. The doors check flags _1xh and _1xg only for the tunnel side walls.",
+    "H-8": "The arrow tail, 4 px higher now, still starts on the high floor, clear of the walls; the rest is as before.",
+    "I-7": "The passage north and the top of the big cave are as before; clean.",
+    "J-7": "The passage north, ledge-1 and its small arrow are as before; clean.",
+    "I-8": "The ice pillar is a landmark now, on the ring in the texture, and hides wall-2 wholly. The arrow, 4 px higher, still crosses the ledge west to east, clear of the pillar. decor-check flags its fill on wall-2: meant, F001 asks for it.",
+    "J-8": "The east end of the big cave is as before; clean.",
+    "G-9": "The low cave and its two tunnels are as before; clean.",
+    "H-9": "The small south cave is as before. The doors check flags _1xj only for the tunnel side walls.",
+    "I-9": "The two south tunnels leave the cave as before; clean.",
+    "J-9": "The passage at _1xl is as before, open and fading. The doors check flags it only for the tunnel side walls."
+   },
+   "summary": "Only the two ice pillars and the red arrow in the big cave changed. The pillars are landmarks now, and the arrow keeps clear of the larger one. All passages are open, every way can be reached, and no new fault was found."
   }
  ],
  "findings": [
@@ -65,6 +95,13 @@
       "ice-pillar-big-cave",
       "drop-big-cave"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both pillars have paper inside and a rm-s-building outline, 21 and 22 px wide, on the outer edge of the white ring in the texture. They hide wall-1 and wall-2 wholly. The drawings of maps 3, 9 and 10 are not here, so the match with them is judged by the finding's words."
     }
    ],
    "role": "decorator",
@@ -83,7 +120,7 @@
    "category": "design",
    "title": "The two ice pillars of map 6 are thin small rings, not the landmark of the other maps",
    "text": "wall-1 at (767, 893) and wall-2 at (1162, 1036) (I-8) are the same ice pillars that maps 3, 9 and 10 draw as a landmark, paper inside and an outline as rm-s-building, 20 to 26 px wide. Here they are wall outlines of 15 px that come out thinner, though the texture shows the same white ring of about 24 px. Right: the landmark drawing of the other maps at both places, over the wall outlines.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
