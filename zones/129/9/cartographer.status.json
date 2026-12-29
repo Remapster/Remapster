@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6d0ce826934eccfb42c74937b6a6baba356200f0",
+    "features.geojson": "8d72c9fede5ad02b3b8f7fa8e5ce74f12f0942ef",
+    "frame.json": "8f0cf25f94e51b2c907b9ab31d4a71d7855e84c6",
+    "trim.json": "0fe9a5c6d40133f182b885d15473d9ef9a62d1f8",
+    "walkable.geojson": "0c4d9611b9e1b34b8d9e73679b15c7d4480e246e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -43,13 +60,13 @@
   },
   {
    "id": "chasms",
-   "text": "Five chasms, 16 to 24 yalm deep, open at the rim of the halls. As on the game map only the rim and short crack lines beside each mouth are drawn; the free ends of those lines are meant. They are no ways out. No pit fill was used. The full outline of each chasm runs on further into the rock.",
+   "text": "Five chasms, 16 to 24 yalm deep, that nobody can walk in. Each is one closed wall line marked as a pit, and compose fills it. The game map draws only short crack lines at each mouth; the full outline here is from the height map (finding F001). They are no ways out. Where the data is cut off straight, at the north of the west chasm and the west of the south one, the outline is drawn uneven on purpose.",
    "applies_to": {
     "box": [
-     840,
-     965,
+     778,
+     935,
      1085,
-     1080
+     1142
     ]
    },
    "for": [
@@ -171,6 +188,21 @@
    },
    "outputs": {
     "drawing.svg": "1baba61d0dff59a8333b29cee11accfb6fb783e5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6d0ce826934eccfb42c74937b6a6baba356200f0",
+    "features.geojson": "8d72c9fede5ad02b3b8f7fa8e5ce74f12f0942ef",
+    "frame.json": "8f0cf25f94e51b2c907b9ab31d4a71d7855e84c6",
+    "trim.json": "0fe9a5c6d40133f182b885d15473d9ef9a62d1f8",
+    "walkable.geojson": "0c4d9611b9e1b34b8d9e73679b15c7d4480e246e"
+   },
+   "outputs": {
+    "drawing.svg": "cb6c8c91c0e235d7aa5e4bebf46661470dd4bfe4"
    }
   }
  ]
