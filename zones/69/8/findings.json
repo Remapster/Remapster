@@ -33,6 +33,35 @@
     "J-9": "passage to 69/5 open, runs on 36 px dashed and fades; upper rim solid over the tunnel mouth as on the game map"
    },
    "summary": "Walls, tunnels, the two storeys, holes, stairs and passages follow the data and the game map well, and the map is easy to read. One thing misleads: four rock faces of about 3 to 5 yalm lie across the ways with no line, so the map shows open floor where people can only drop down. They need ledges and one-way arrows."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:51Z",
+   "reviewed": {
+    "decor.svg": "8d92a3028fe889060a168712bb345f7b1c28d331",
+    "drawing.svg": "35c0af7650ef2447fab7c7d92635a03cba1b2a70",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "99f74abfcfd2e27302e27d1fb7d6e3c9c374fd35"
+   },
+   "coverage": {
+    "G-6": "unchanged; bend and stairs-nn right",
+    "G-7": "unchanged; stairs, tunnels and the hall's mouths right",
+    "H-6": "ledge-1 goes wall to wall at the drop; the small arrow points west to the low side, clear of the walls",
+    "H-7": "north upper hall and hole unchanged and right; the arrow's head lies on open low floor east of the upper rim",
+    "I-7": "unchanged; tunnel and stairs-ne right, open to the lower hall",
+    "J-7": "ledge-2 goes wall to wall at the drop; the small arrow points west, its head in the wider part",
+    "I-8": "ledge-t6baec starts on the west wall and lies on the drop; tunnels open",
+    "J-8": "ledge-t6baec ends on the east wall; no arrow, as the low strip to the upper rim is too shallow for its head",
+    "K-7": "passage to 69/9 still open and fading; the arrow's tail starts just past the gate, on the high side",
+    "G-8": "unchanged; west hall, its ways and the rock pillar right",
+    "H-8": "ledge-t9f32e joins both walls; the whole-size arrow crosses it once and ends on the low floor, clear of rim and walls",
+    "G-9": "unchanged; dead-end tunnel and stairs-w right",
+    "H-9": "unchanged; _1xo is open, its two walls run along the way, so the doors warning is none",
+    "I-9": "unchanged; south hall, hole and stairs-e right",
+    "J-9": "unchanged; passage to 69/5 open and fading"
+   },
+   "summary": "The four rock faces across the ways now have their ledge lines, and three of them a red one-way arrow; the map no longer shows open floor where people can only drop. The rest is as before and follows the data and the game map. Nothing is left that sends the map back."
   }
  ],
  "findings": [
@@ -52,7 +81,7 @@
    ],
    "severity": "high",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four ledges across the ways have no line",
@@ -77,6 +106,13 @@
       "ledge-1",
       "ledge-2"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four ledges are drawn: ledge-t9f32e, ledge-t6baec, ledge-1 and ledge-2 lie on the drops of the height map and join the wall at both sides. The three islands reach lists follow from them and are meant."
     }
    ]
   },
@@ -92,7 +128,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "One-way arrows at the four ledges",
@@ -116,6 +152,13 @@
       "one-way-north-tunnel",
       "one-way-north-east-tunnel"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "Three arrows are there, point to the low side and lie clear of walls and rims. The east hall has none, for a good reason: the low strip between ledge-t6baec and the upper rim is 19 px deep at most and the small head is 16 px long, so it would touch a line or lie on the wrong level. The ledge line and its shadow show the drop there."
     }
    ]
   }
