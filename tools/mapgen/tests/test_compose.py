@@ -499,6 +499,18 @@ class ComposeTests(unittest.TestCase):
         order = [g.get('id') for g in by_id(root, 'terrain.gen')]
         self.assertLess(order.index('terrain.gen.roads'), order.index('terrain.gen.tone'))
 
+    def test_a_road_on_high_ground_darkens_the_ground_beside_it(self):
+        """L-05 (108): the light of the height tone is held back beside a road, and nowhere else."""
+        def light(deco):
+            b = self.repo.bundle(FIELD, {0: street(lambda x, y: np.clip((x - 40) / 160 * 60, 0, 60))}, theme='field', decor=HEAD + f'<g id="decorations">{deco}</g></svg>')
+            im = by_id(parse(compose.build(b, self.repo.root)), 'rm-tone-light').find(f'{{{compose.NS["svg"]}}}image')
+            a, x0, y0 = image_of(im)[..., 0].astype(float), float(im.get('x')), float(im.get('y'))
+            return lambda x, y: a[int((y - y0) * 2) - 2:int((y - y0) * 2) + 2, int((x - x0) * 2) - 2:int((x - x0) * 2) + 2].mean()
+        bare, road = light(''), light('<path id="road" class="rm-f-road" d="M180,72 L184,72 L184,118 L180,118 Z"/>')
+        self.assertLess(road(187, 95), bare(187, 95) - 40)
+        self.assertAlmostEqual(road(182, 95), bare(182, 95), delta=12)
+        self.assertAlmostEqual(road(205, 95), bare(205, 95), delta=2)
+
     def test_open_sea_fades_out_from_the_coast(self):
         """Style guide S-05: water that reaches the square edge of the map is sea, full at every drawn coast, the floor's or not, and
         gone a short way out; a lake keeps its strength, and so does a narrow sea."""
@@ -1185,6 +1197,21 @@ class ComposeTests(unittest.TestCase):
             with mock.patch('tools.mapgen.overhead.shares', return_value=[None]):
                 root = parse(compose.build(b, self.repo.root))
             self.assertEqual(by_id(root, 'steps.gen.stairs').get('mask'), 'url(#rm-way-fade)' if faded else None)
+            self.assertEqual(by_id(root, 'tread.vec') is not None, faded)                    # the addon has no masks
+
+    def test_the_sides_of_a_narrow_way_do_not_cross_it(self):
+        """104: a way 2 map units wide with a wall on one side only: the other side began on the first one, across the mouth."""
+        for walls in ((), ('M100,40 L100,60',), ('M100,40 L100,60', 'M100,62 L100,90')):
+            for covered in (None, 0.0, 20.0):
+                els = [compose.fragment(f'<path id="w{i}" class="rm-m-wall_built" d="{d}"/>')[0] for i, d in enumerate(walls)]
+                drawing = mock.Mock(floors={0: shapely.box(20, 20, 100, 120)}, groups={'walls': els})
+                drawing.lines = lambda g: [(e, SR.lines_of(SR.element_rings(e))) for e in drawing.groups.get(g, [])]
+                way = compose.fragment('<path id="way" class="rm-f-floor_built"/>')[0]
+                sides = [(LineString([(100.6, y), (139, y)]), 0) for y in (60, 62)]
+                compose.way_walls(drawing, [(shapely.box(100, 60, 140, 62), [way])], sides, [covered], {'s': 1.0}, False)
+                lines = [ln for g in drawing.groups.values() for e in g for ln in SR.lines_of(SR.element_rings(e))]
+                middle = LineString([(100.3, 61), (138, 61)])
+                self.assertFalse(any(ln.crosses(middle) or ln.intersects(middle) for ln in lines), (walls, covered, [ln.wkt for ln in lines]))
 
     def test_the_dashed_sides_of_a_way_nobody_can_reach_are_paler(self):
         """F-03 on a way past an exit: the mark on its floor counts for the sides compose draws, that on a wall for the
@@ -1440,6 +1467,9 @@ class ComposeTests(unittest.TestCase):
         dashed = [ln for e in root.iter() if e.get('class') == 'rm-m-room_below' for ln in SR.lines_of(SR.element_rings(e))]
         self.assertAlmostEqual(sum(ln.length for ln in dashed), 75, delta=2)
         self.assertLess(max(ln.bounds[2] for ln in dashed), 91)
+        own = compose.fragment(f'<g>{low}</g>')                                    # the floor it stands on itself is not over it
+        compose.place_rooms_below(own[0], {0: shapely.box(200, 20, 300, 100), 1: shapely.box(60, 40, 140, 90)})
+        self.assertEqual({e.get('class') for e in own[0].iter() if e.get('d')}, {'rm-m-room'})
 
     def test_a_gold_building_hides_its_room_and_stairs(self):
         """R-06: the room more than half under gold is left out, one beside it or under a paper shape or a fill with no outline

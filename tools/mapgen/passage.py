@@ -8,6 +8,7 @@ the same share of its width, so the shade follows its bends, and fades out with 
 import base64
 import copy
 import io
+import itertools
 import subprocess
 
 import numpy as np
@@ -317,12 +318,14 @@ def one_tone(box, share):
     """The lines of what nobody can reach (compose.fade_unreached), each at the opacity `share`, as one group at that opacity:
     where two of them met, their ends added up to a dark knot (257, 30/2)."""
     parts = lambda el: [e for e in el.iter() if isinstance(e.tag, str) and etree.QName(e).localname in (*SR.SHAPES, 'use')]
-    pale = [el for el in box if parts(el) and all(e.get('opacity') == share for e in parts(el))]
+    # each shape has it itself, or a group round it, a dashed line's (compose.fit_dashes)
+    faded = lambda el: [[a for a in (e, *itertools.takewhile(lambda a: a is not box, e.iterancestors())) if a.get('opacity')] for e in parts(el)]
+    pale = [el for el in box if parts(el) and all([a.get('opacity') for a in up] == [share] for up in faded(el))]
     if len(pale) < 2:
         return
     group = etree.Element(f'{SVG}g', opacity=share)
     pale[0].addprevious(group)
     for el in pale:
-        for e in parts(el):
-            e.attrib.pop('opacity')
+        for a in {up[0] for up in faded(el)}:
+            a.attrib.pop('opacity')
         group.append(el)

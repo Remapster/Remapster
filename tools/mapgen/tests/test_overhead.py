@@ -37,14 +37,15 @@ class OverheadTests(unittest.TestCase):
         """249: a street of 12 yalm before the tunnel. A short stretch, or a beam over the open part, does not count."""
         way = box(0, 0, 40, 4)
         pts = O.grid(way)
-        def begins(*roofs):
-            tris = [t for p in (plate(0, 0, 40, 4, 0), *roofs) for t in p]
+        def begins(*roofs, floor=plate(0, 0, 40, 4, 0)):
+            tris = [t for p in (floor, *roofs) for t in p]
             tri, h = (np.array([[p[n] for p in t] for t in tris], float) for n in (0, 1))
             return O.begins(O.covered_points(pts, O.heights_at(tri, h, pts), pts[:, 0], 0.0), pts[:, 0])
         self.assertAlmostEqual(begins(plate(12, 0, 40, 4, 5)), 12, delta=1.5)
         self.assertAlmostEqual(begins(plate(12, 0, 40, 4, 5), plate(4, 0, 6, 4, 5)), 12, delta=1.5)
         self.assertEqual(begins(plate(2, 0, 40, 4, 5)), 0)
         self.assertEqual(begins(plate(0, 0, 40, 4, 5)), 0)
+        self.assertEqual(begins(plate(10, 0, 40, 4, 5), floor=plate(10, 0, 40, 4, 0)), 0)      # no models before it: not known to be open
 
     def test_leaves_are_no_roof(self):
         """241, 104: a road under trees is open. Leaves and branches are the alpha-tested meshes."""

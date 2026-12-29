@@ -48,6 +48,7 @@ writes only <sandbox>/preview/map.png and map.svg (which `ximap`'s `map` draws):
 """
 import ast
 import base64
+import collections
 import copy
 import functools
 import glob
@@ -1464,7 +1465,7 @@ def place_drawing(root, drawing, tokens, walls_by_level, lines):
         for el in drawing.groups.get(gid, []):
             by_id(root, target).append(copy.deepcopy(el))
     place_slopes(by_id(root, 'steps.gen.slopes'), tokens)
-    place_rooms_below(by_id(root, 'walls.gen.interiors'), shapely.union_all([g for k, g in drawing.floors.items() if k > min(drawing.levels)]))
+    place_rooms_below(by_id(root, 'walls.gen.interiors'), drawing.floors)
     for k in drawing.levels:
         for el, lns in walls_by_level.get(('all', k), []):
             if el.getparent() is not None and any(a.get('id') == 'walls-hidden' for a in el.iterancestors()):
@@ -2592,12 +2593,12 @@ def way_walls(drawing, found, sides, covered, frame, field):
     the walls already drawn along them, go into the group `walls-covered`, to be dashed; before that they stay solid. What nobody can reach (`data-unreached`
     on the way's floor, or on the wall a side goes on from) keeps that mark, for `fade_unreached`. Returns the new elements of `walls`."""
     near, floor = way_near(frame), shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
-    ground, lines, changed = floor.buffer(near), [], set()       # lines: [element or None, points, class, whether covered, closed, unreached, the way it is a side of]
+    ground, lines, changed = floor.buffer(near), [], set()       # lines: [element or None, points, class, whether covered, closed, unreached, [(way, its side that this line goes on as)]]
     kinds = ('rm-m-wall', 'rm-m-wall_built', 'rm-m-trail')
     unreached = lambda el: any(e.get('data-unreached') is not None for e in (el, *el.iterancestors()))
     for el, lns in drawing.lines('walls'):
         kind = next((c for c in cls_of(el) if c in kinds), None)
-        lines += [[el, [p[:2] for p in ln.coords], kind, False, ln.is_closed, unreached(el), None] for ln in lns]
+        lines += [[el, [p[:2] for p in ln.coords], kind, False, ln.is_closed, unreached(el), []] for ln in lns]
     for (way, _), from_ in zip(found, covered):
         if from_ is None:
             continue
@@ -2608,16 +2609,20 @@ def way_walls(drawing, found, sides, covered, frame, field):
             along = [p for p in shapely.get_parts(shapely.line_merge(g.intersection(zone))) if p.geom_type == 'LineString' and p.length > max(4 * near, 3)]
             if along:
                 rest = g.difference(shapely.union_all(along).buffer(1e-6))
-                lines += [[None, list(p.coords), row[2], True, False, row[5], None] for p in along]
-                lines += [[row[0], list(p.coords), row[2], False, False, row[5], None] for p in shapely.get_parts(shapely.line_merge(rest)) if p.length > 0.05]
+                lines += [[None, list(p.coords), row[2], True, False, row[5], []] for p in along]
+                lines += [[row[0], list(p.coords), row[2], False, False, row[5], []] for p in shapely.get_parts(shapely.line_merge(rest)) if p.length > 0.05]
                 lines = [r for r in lines if r is not row]
                 changed.add(row[0])
+    begun = collections.defaultdict(list)          # {way: where its sides begin}
     for line, n, under in [(part, n, under) for ln, n in sides for part, under in under_roof(ln, ground, covered[n])]:
         paper = any('rm-f-paper' in cls_of(el) for el in found[n][1])
         want, start = kinds if paper or under else kinds[:2], np.array(line.coords[0])
         bridge = field and any('rm-f-floor_built' in cls_of(el) for el in found[n][1])
-        other = lambda r: r[6] == n and LineString(r[1]).distance(Point(start)) > PAST_GRID / 4       # the side across a narrow way (104)
-        near_ends = [(math.dist(r[1][-e], start), i, e) for i, r in enumerate(lines) if r[2] in want and not r[4] and not other(r) for e in (0, 1)]
+        across = lambda r: [g.distance(Point(start)) for way, g in r[6] if way == n]      # to the other side of a narrow way (104)
+        on = lambda r: nearest_points(LineString(r[1]), Point(start))[0].coords[0]
+        gone = lambda to: math.dist(to, start) > PAST_GRID / 4 and any(math.dist(to, p) <= PAST_GRID / 4 for p in begun[n])      # the other side began there
+        other = lambda r: any(PAST_GRID / 4 < d <= LineString(r[1]).distance(Point(start)) + 1e-6 for d in across(r)) or gone(on(r))
+        near_ends = [(math.dist(r[1][-e], start), i, e) for i, r in enumerate(lines) if r[2] in want and not r[4] and not other(r) for e in (0, 1) if not gone(r[1][-e])]
         far, i, e = min(near_ends, default=(9e9, None, None))
         if far > WAY_SNAP:
             beside = [(LineString(r[1]).distance(Point(start)), i) for i, r in enumerate(lines) if r[2] in want and not other(r)]
@@ -2632,13 +2637,15 @@ def way_walls(drawing, found, sides, covered, frame, field):
         else:
             pts = np.array(run_on(line, near).coords)
         pts = [tuple(p) for p in pts]
+        begun[n].append(pts[0])
         shut = far <= WAY_SNAP and lines[i][5] or any(unreached(el) for el in found[n][1])
         if e is not None and far <= WAY_SNAP and lines[i][2] == kind and (kind == kinds[2] or lines[i][3] == under) and (lines[i][5] or not shut):
             row = lines[i]
             row[1] = row[1] + pts[1:] if e else pts[:0:-1] + row[1]
+            row[6].append((n, LineString(pts)))
             changed.add(row[0])
         else:
-            lines.append([None, pts, kind, under, False, shut, n])
+            lines.append([None, pts, kind, under, False, shut, [(n, LineString(pts))]])
     new, dashed = [], drawing.groups.setdefault('walls-covered', [])
     d = lambda pts, closed: 'M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in (pts[:-1] if closed else pts)) + (' Z' if closed else '')
     for el in changed - {None}:
@@ -2961,15 +2968,19 @@ def fit_dashes(root, tokens, water=None):
     return n
 
 
-def place_rooms_below(dest, over=Polygon()):
-    """The lower of two rooms one above the other (style guide R-04), or a room under a street or walkway, the floor `over`
-    it (F-07; 246's shops under Harbor Bridge): its outline is solid like any room's and dashed only where it runs inside
-    what lies above. The cartographer gives the whole outline the class `room_below`."""
+def place_rooms_below(dest, floors=None):
+    """The lower of two rooms one above the other (style guide R-04), or a room under a street or walkway (F-07; 246's shops under Harbor Bridge): its outline is solid like any room's and dashed only where it runs inside
+    what lies above. `floors`: {level: its floor}; a room stands on the lowest whose floor covers
+    most of it. The cartographer gives the whole outline the class `room_below`."""
     below = [el for el in dest if 'rm-m-room_below' in cls_of(el)]
     if not below:
         return
-    upper = shapely.union_all([over, *(room_area(el) for el in dest if 'rm-m-room' in cls_of(el))]).buffer(-ROOM_EDGE)
+    rooms = [room_area(el) for el in dest if 'rm-m-room' in cls_of(el)]
     for el in below:
+        area = room_area(el)
+        own = min((k for k, g in (floors or {}).items() if g.intersection(area).area > area.area / 2), default=None)
+        over = [g for k, g in (floors or {}).items() if own is not None and k > own]
+        upper = shapely.union_all([*over, *rooms]).buffer(-ROOM_EDGE)
         lines = shapely.union_all(SR.lines_of(SR.element_rings(el)))
         parts = []
         for cls, g in (('rm-m-room', lines.difference(upper)), ('rm-m-room_below', lines.intersection(upper))):

@@ -203,7 +203,7 @@ def tapered(line, tokens, stroke, ends):
         if not end:
             continue
         short = short_wall(tokens, stroke, whole(line.length, end))
-        far = line.length * short['share'] if short else taper_length(tokens, line.length, end)
+        far = min(whole(line.length, end) * short['share'], line.length) if short else taper_length(tokens, line.length, end)
         cut[0 if start else 1] = far - 0.05                      # no seam
         part = substring(line, 0, far) if start else substring(line, line.length, line.length - far)     # tip first
         n = max(int(part.length * 4), 4)

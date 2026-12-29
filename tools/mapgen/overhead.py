@@ -62,13 +62,13 @@ def covered_share(pts, over, start, floor):
 
 def begins(under, start):
     """How far from the exit a covered way's roof begins, 0 when it does so within OPEN: the distance that parts the points
-    of `covered_points` best into open ones before it and covered ones from it on."""
+    of `covered_points` best into open ones before it and covered ones from it on. Where the models know nothing before it, that is no open stretch."""
     far = np.array([start[i] for i in under])
     roof = np.array(list(under.values()), bool)
     at = np.unique(far)
     wrong = [(roof & (far < d)).sum() + (~roof & (far >= d)).sum() for d in at]
     d = float(at[int(np.argmin(wrong))]) if len(at) else 0.0
-    return d if d > OPEN else 0.0
+    return d if d > OPEN and (~roof & (far < d)).any() else 0.0
 
 
 def covered_points(pts, over, start, floor):
@@ -149,7 +149,7 @@ def shares(bundle, ways, floors, near):
         return []
     frame = bundle.frame()
     key = hashlib.sha256(json.dumps([[[round(c, 2) for c in p] for p in w.exterior.coords] for w, _ in ways]
-                                    + [frame.get('client'), frame.get('cut'), frame['s'], HEAD, STEP, POINTS, OPEN, 3]).encode()).hexdigest()[:24]
+                                    + [frame.get('client'), frame.get('cut'), frame['s'], HEAD, STEP, POINTS, OPEN, 4]).encode()).hexdigest()[:24]
     path = os.path.join(bundle.cache, FILE)
     try:
         with open(path, encoding='utf-8') as fh:
