@@ -1,8 +1,7 @@
-# Cartographer, map 259/3, round r1
+# Cartographer, map 259/3, round r2
 
 ## Findings
-- F002, fixed: the north chamber and its corridor are drawn. In round r0 they were left out as floor of map 259/0; the finding shows that no map has them. Their edges come from the 3D view of the whole zone and the game map, as the walkable data lacks them.
-- F001 is for compose, but its cause is gone: the canal no longer ends at y 951.
+- F004, fixed: the corridor of the north chamber is open at x 960, and its floor runs on a little and fades out, as on maps 2, 5 and 15. The game map closes it with a line.
 
 ## Drawn
 - One level of laid floor: the walkway from west to east, two square halls, two stone crossings with their arms, the great hall, and the way to the north door.
@@ -15,6 +14,6 @@
 - Wall supports, slots in the necks, crates, roof timbers, and the bars and far decks of the gates.
 
 ## Unsure
-- The top of the stairs at (960, 896): closed by a wall, as on the game map. The 3D view shows only darkness there, and no exit is listed. If it is the way out of the zone, it should be open.
+- Where the stairs at (960, 896) lead: the brief lists no exit there.
 - The gates: the game map shows them as thick bars. The drawing leaves the way open.
 - The dashes were set by hand at all six gates. The 3D data of this map holds only two of the gates; the other four are taken from the doors of the brief and the game map.
