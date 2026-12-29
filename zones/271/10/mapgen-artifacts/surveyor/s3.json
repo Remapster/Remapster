@@ -1,0 +1,8 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "the four chambers and the tunnels between them, one floor from end to end",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "cut", "above": 3, "why": "the rock ceiling, and the walls that lean in over the edge of the tunnel floor"},
+           {"op": "drop", "names": ["root_*"], "why": "tree roots hanging along the cave walls, over the edge of the floor"},
+           {"op": "drop", "names": ["sil_wall01"], "why": "rock slabs that close the two west passages and the middle tunnel, each a door of the game"},
+           {"op": "notfloor", "names": ["root_*"], "why": "flat tops of the tree roots on the walls: nobody walks there"},
+           {"op": "notfloor", "box": [215, 212, 279.9, 300], "h": [-26.8, -15], "why": "small shelves in the rock walls, 3 to 12 yalms over the cave floor, which lies at -30 here; no way up"}]}]}
