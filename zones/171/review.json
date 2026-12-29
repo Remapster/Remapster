@@ -1,0 +1,57 @@
+{
+ "format": "remapster-findings/2",
+ "map": "171",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:46Z",
+   "reviewed": {
+    "171/1": "1867e50508d729db56cbc92b4f31c840cfc14211",
+    "171/2": "f83dc9ed0cafa0c7a26fcb4c39f8ef6bb83c8d05",
+    "171/3": "d1abae5314f28c33421313b6f2d104ed04ba54a2"
+   },
+   "summary": "The three maps fit together. Both passages are open on both sides and lie where the other map says, the exit label has one spelling, and floors, walls and tones look drawn by one hand. One blemish: the passage from map 1 to map 3 is dashed on map 1 alone.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "171/1",
+   "role": "cartographer",
+   "cell": "J-10/a3",
+   "box": [
+    1238,
+    1278,
+    1264,
+    1316
+   ],
+   "ids": [
+    "floor-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The passage to map 3 is dashed on this map only",
+   "text": "The sides of the way past the passage (floor-4) are dashed. The same passage on 171/3 (its floor-3, at 1248, 848), the other passage on this map (floor-3, at 1054, 1008) and its other side on 171/2 (floor-3, at 1056, 1326) all have solid sides that fade out. It is the same open cave tunnel in all four places, and the game map draws its walls solid here too. Right: solid sides that fade out, as at the others. data-covered=\"no\" on floor-4 does it; its shape can stay.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "171/1",
+  "171/2",
+  "171/3"
+ ]
+}
