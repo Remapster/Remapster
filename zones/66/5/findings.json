@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "66/5",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -201,6 +201,105 @@
      "text": "Unchanged: ledge-1 and ledge-2 narrow only over the last few px and still end blunt. It is for compose, a blemish only."
     }
    ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-6/d1",
+   "box": [
+    910,
+    712,
+    1210,
+    1070
+   ],
+   "ids": [
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "floor-5",
+    "floor-6",
+    "floor-7",
+    "floor-8",
+    "floor-9",
+    "floor-10",
+    "floor-11",
+    "floor-12",
+    "floor-13",
+    "floor-14",
+    "floor-15",
+    "floor-16",
+    "floor-17",
+    "floor-18",
+    "floor-19",
+    "floor-20",
+    "floor-21",
+    "floor-22",
+    "floor-23",
+    "floor-24",
+    "floor-25",
+    "floor-26",
+    "floor-27",
+    "floor-28",
+    "floor-29"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "title": "The gully under the small wooden bridges is not shown",
+   "text": "floor-2 to floor-29 are the short wooden bridges at the corners of the pools, light patches without anything under them. On 66/4, 66/7 and 66/9 the gully's two sides run on under each as two short faint lines, which make it read as a bridge. Add those lines on walls-hidden; the height map shows the gully beside each bridge, e.g. at (944, 725) (F-07, Z-01).",
+   "status": "open"
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F017",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "F-6/d4",
+   "box": [
+    792,
+    792,
+    1024,
+    1256
+   ],
+   "ids": [
+    "floor-30",
+    "floor-31",
+    "floor-32"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The ways past the passages have solid sides, other maps have them dashed",
+   "text": "Solid here: all three ways out, to 66/2, 66/4 and 66/6. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" on these floors.",
+   "status": "open"
   }
  ]
 }
