@@ -1,0 +1,53 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: one floor under rock ceilings",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the cave floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272.7,
+      274.9,
+      275.3,
+      276.4
+     ],
+     "h": [
+      5.77,
+      6.87
+     ],
+     "why": "top of a rock shelf in the wall, over 4 yalm above the way; no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236.7,
+      283.6,
+      239.3,
+      285.1
+     ],
+     "h": [
+      5.77,
+      6.87
+     ],
+     "why": "the same rock shelf in the south wall; no way up"
+    }
+   ],
+   "tracing": {
+    "cliff_drop_yalm": 3
+   }
+  }
+ ]
+}

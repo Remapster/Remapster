@@ -1,0 +1,180 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.992; all floor 0.992); marked not floor, in none of these shares: 1.9 m.u.² of reached floor: cave.ops[1] 0.9 (top of a rock shelf in the wall, over 4 yalm above the way; no way up); cave.ops[2] 0.9 (the same rock shelf in the south wall; no way up); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c79332712d5b6cf0e3495bb2ba1c993a8ca8b92b",
+    "frame.json": "49a5515da7f6437295c530d9adaa78313e040e74",
+    "walkable.geojson": "42a3cfcf4e67469e932ca37ff561822b7e76ad49"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "dark-sand-is-floor",
+   "text": "The dark patch in the north-east of the ring way is a shallow hollow of dark sand, about 0.5 yalm below the ground beside it. The data flags it as water, so walkable.geojson leaves it out and the floor looks cut there. No water surface is seen in 3D and the game map draws open way. Draw the floor through it, with no water and no wall across, so that the way runs all round the rock pillar.",
+   "applies_to": {
+    "box": [
+     274,
+     263,
+     280,
+     270
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-holes",
+   "text": "Dark holes in the rock wall: one north-east of the dark sand, one in the pillar south of it, two at the head of the north-west bay. They are small dead ends in the rock and the game map draws none. Close the wall across their mouths. The traced lines run into some of them, and walkable.geojson has a small floor piece in the pillar's hole (275.2 269.6 to 276.5 271.8) that is not to be drawn.",
+   "applies_to": {
+    "box": [
+     245,
+     259,
+     282,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillar-outline",
+   "text": "The rock pillar in the ring way is a closed shape, as on the game map. The traced line is open on its north-east side, where the hole is: close it there.",
+   "applies_to": {
+    "box": [
+     268,
+     268,
+     278,
+     276
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulders-at-wall",
+   "text": "Three tall boulders (tops at about 6.6 yalm) lean on the cave wall: at 245 283, 267 283 and 261 267. The game map runs its wall behind them without a mark. Traced lines have a gap or a short stub there: the west wall from 261 267 to 260 274, and the south wall at 267 283. Join the wall over the gaps.",
+   "applies_to": {
+    "box": [
+     244,
+     265,
+     269,
+     285
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-banks-inside",
+   "text": "Low rock banks run inside the cave along its walls and round the pillar, with sand above them up to about 2 yalm higher. Both sides are one connected floor. The game map draws no line for them and the tracer gives none.",
+   "applies_to": {
+    "box": [
+     236,
+     259,
+     279,
+     286
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "natural-walls",
+   "text": "All walls are cave rock and the ground is sand: natural walls and natural floor, though the preview gives its lines the built class.",
+   "applies_to": {
+    "box": [
+     224,
+     256,
+     288,
+     288
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-and-middle-door",
+   "text": "The floor ends with straight data edges at four passages: north (264 256), east (288 280), west (224 280) and south-west (232 288). Leave them open, though the game map closes them with a wall. The door _2ee at 256 280 is in the middle of this map: the way runs through it, with no line across.",
+   "applies_to": {
+    "box": [
+     224,
+     256,
+     288,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-ceiling",
+   "text": "Only the rock ceiling is removed. No shape that the game map draws is lost.",
+   "applies_to": {
+    "box": [
+     224,
+     256,
+     288,
+     288
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c79332712d5b6cf0e3495bb2ba1c993a8ca8b92b",
+    "frame.json": "49a5515da7f6437295c530d9adaa78313e040e74",
+    "walkable.geojson": "42a3cfcf4e67469e932ca37ff561822b7e76ad49"
+   },
+   "outputs": {
+    "trim.json": "aeb3daa1f7c5dc4f7c4209f1057ff40753df8431"
+   }
+  }
+ ]
+}
