@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "76/2",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -40,5 +40,45 @@
    "summary": "The map shows the halls, rooms and corridors of the game map with their true, narrow doorways, and both halves match. All 10 doors are open, the walls join, and the five flights of stairs lie where the data has them. I found nothing that needs a change."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    950,
+    758,
+    970,
+    778
+   ],
+   "ids": [
+    "teleporter-north-west-room",
+    "teleporter-north-east-room",
+    "teleporter-south-west-room",
+    "teleporter-south-east-room",
+    "teleporter-centre-lift"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The round platforms are drawn otherwise than on 76/1 and 76/4",
+   "text": "The same raised square platform with a blue disc stands in rooms of all five maps (texture and 3D). Here it is a bare circle, on 76/3 two circles, on 76/1 and 76/4 a square with a disc. One landmark has one drawing (Z-01). Right for all five maps, as 76/4 has it (platform-centre and platform-centre-disc): a square of 20 by 20 px with a disc of radius 6 at its centre, both rm-s-decoration, no fill. The centres here are right: (960,768), (1088,768), (896,1152), (1152,1152), (1024,896).",
+   "status": "open"
+  }
+ ]
 }
