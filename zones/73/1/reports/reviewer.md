@@ -1,6 +1,6 @@
-# Review r0 of 73/1, Zhayolm Remnants
+# Review r0 of 73/1, Zhayolm Remnants, after the zone review
 
-No findings. All 18 cells were compared with the texture, the height map and the game map.
+F001 (teleporter platforms) and F002 (width of the stairs) are fixed. No new findings. All 18 cells were looked at again; only the platforms and the stairs changed.
 
 What the checks still print, and why it is fine:
 
@@ -10,6 +10,6 @@ What the checks still print, and why it is fine:
 
 For the editors, where I am unsure:
 
-- **Rings in the teleporter halls** (`teleporter-a` to `teleporter-d`): the game map does not draw them. They are the round plates in the texture and tell these halls from the others, so I left them. Whether they stay is a matter of taste.
+- **Teleporter platforms**: the game map does not draw them. They are in the texture and now have the form F001 asks for. I see only this map, so I could not compare them, or the stairs, with maps 73/2, 73/3 and 73/6 myself.
 - **Height tone**: the halls lie between about 8 and 20 yalm, yet all have the same tone; only the low south corridor is darker. This comes from mapgen's minimum range of 120 yalm (`mg tone`), and the style guide says a map with little height hardly changes colour. The stairs show the climbs, but not which way they go up.
 - **South end**: the marker `assault_seal` lies just past the closed end. The data has no exit or floor there and the game map closes it, so the wall is right by what we have.
