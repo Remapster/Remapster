@@ -1,6 +1,6 @@
-# Review r0, 73/5 Zhayolm Remnants
+# Review r0 after the zone review, 73/5 Zhayolm Remnants
 
-No findings. All 15 cells looked at; shapes, doorways and stairs agree with the texture, the heights and the game map.
+F001 (teleporter platforms) and F002 (width of the stairs) are fixed. No new findings. All 15 cells looked at again; only the platforms and the treads changed.
 
 What the checks flag, and why it is fine:
 
@@ -13,4 +13,4 @@ Unsure of:
 - The sunken hall (-4) and the raised hall (+4) have the same tone as the rest. One step of tone is 15 yalms, and H-01 says a map with little height hardly changes colour, so this is no finding. An editor who wants them to differ would have to change that.
 - The central hall is closed north and south, although the walkable data runs through. In 3D both walls are brick with a column before the middle, and the game map draws two walls.
 - The four blind doors, at (1120, 896), (928, 1152), (1056, 960) and (992, 1088), are drawn as plain wall, as on the game map. In 3D each is a closed double door. The data of this map has no floor behind them and lists no door there; whether one ever opens in the game cannot be seen from it.
-- The three teleporters have no sign. The game map has none, and signs for warps are not built yet (P-01).
+- The three teleporters are drawn as a square and a ring with no fill, the form F001 names for maps 73/2, 73/3 and 73/6. Those maps are not in this sandbox, so the likeness was not checked by eye. L-01 asks for the paper colour inside a landmark that is not gold; F001 asks for no fill, and that was followed.
