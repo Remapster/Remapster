@@ -40,6 +40,25 @@
     "H-9": "unchanged: the passage to 86/8 is open and fades out"
    },
    "summary": "The cave is clear and true to the data: one way through, four open passages, walls that join, and now the side bay in the northeast that the game map leaves out. Nothing is left to change."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:29Z",
+   "reviewed": {
+    "decor.svg": "5296e40e969538fd6ddd659597e86b169aaf7c16",
+    "drawing.svg": "069173e59231aed7e638ac2cf276fe930fbc65f8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b87d7b47d83e907867478ac418419eb1d051103a"
+   },
+   "coverage": {
+    "G-7": "unchanged: the passage to 86/1 is open and fades out",
+    "G-8": "unchanged: both walls follow the rock, the way to 86/8 is open; the short rock faces flagged as drops need no line",
+    "H-8": "the wall and the floor pass the drain's mouth in one line, joined at (990, 996), with no hook or gap left; the way beside it keeps its full width. The flagged drops are the same as before: the step at the west hole, and short faces at the wall and rocks",
+    "I-8": "the passage to 86/7 is open and fades out; the wall line shifted only by a hair",
+    "H-9": "unchanged: the passage to 86/8 is open and fades out"
+   },
+   "summary": "The cave is clear and as on the game map: one way through, four open passages, walls that join. The wall passes the drain's mouth in the northeast again, as on the zone's other maps. Nothing is left to change."
   }
  ],
  "findings": [
@@ -122,6 +141,13 @@
       "wall-tb4042",
       "wall-t66fe9"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tb4042 and wall-t66fe9 meet at (990, 996) and pass the mouth as on the game map, and floor-1 ends at them. This takes back the bay I asked for in F001: the same mouths are left out on the zone's other maps, and one place is to be drawn one way (Z-01)"
     }
    ],
    "role": "cartographer",
@@ -141,7 +167,7 @@
    "category": "wrong",
    "title": "A drain's mouth is drawn as a dead end",
    "text": "The side of the wall runs out into a small hook with floor in it. It is the mouth of a drain beside the pool in the way: black in the texture, outside the walkable floor, and not on the game map. The same mouths are on 86/2, 86/5, 86/9, 86/11, 86/12, 86/14, 86/15, 86/17 and 86/18, and there the wall goes straight past them. Right (W-07, Z-01): the wall and floor-1 pass the mouth as on the game map. Here it is at about (1000,992).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
