@@ -29,6 +29,29 @@
     "G-10": "Passage at _2lv open and fading out."
    },
    "summary": "The tunnels, caves, bridge and terraces agree with the game map and the data, and every passage is open. The hall reads well for its size. One line between two flights of log steps stops too early, so the flights look joined."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T00:53Z",
+   "reviewed": {
+    "decor.svg": "cde3dea017c8acb556af54719c272cf28fee908b",
+    "drawing.svg": "64607d514a58e1853e305af9228f3ec5f0976c11",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "90bf69c4a6879f95b20aac8585640b85e02795db"
+   },
+   "coverage": {
+    "H-8": "ledge-1 now ends at y 999: the two flights are apart, and the landing at 8 is open between them south of it. The rest is as before and clean.",
+    "G-7": "Unchanged: tunnel loop and deck clean; _kl7 is under the deck, so its solid edge is right.",
+    "H-7": "Unchanged: passage open, bridge head and north terrace clean.",
+    "I-7": "Unchanged: horseshoe cave clean, way open.",
+    "G-8": "Unchanged: deck edge solid over _kl8 and _kl9, their ways dashed below; mounds have their lines.",
+    "I-8": "Unchanged: long cave and the ways round it clean and open.",
+    "G-9": "Unchanged: large cave and its pillar clean.",
+    "H-9": "Unchanged: junctions and dead-end cave clean.",
+    "I-9": "Unchanged: tunnel bend clean and open."
+   },
+   "summary": "The line between the second and third flight of log steps now runs as far as the drop does, and the way over the landing at 8 stays open. Nothing else changed. The map agrees with the data and the game map; nothing is left open."
   }
  ],
  "findings": [
@@ -47,7 +70,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-1 stops too early between two flights of steps",
@@ -69,6 +92,13 @@
      "changed": [
       "ledge-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The west side of ledge-1 runs on to 1021,999, where the third flight is only about 1 yalm over the second. The flights no longer look joined, and the landing at 8 is still open."
     }
    ]
   }
