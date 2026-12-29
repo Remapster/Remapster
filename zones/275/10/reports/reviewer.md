@@ -1,16 +1,12 @@
-# Review r0, map 275/10
+# Review r1, map 275/10
 
-The map is right in its shapes and ways. Two findings: one for the cartographer (medium), one for compose (low).
+F001 is fixed. F002 (low, for compose) is still open. Nothing new.
 
 ## What I am unsure of
 
-- **The south corridor of the east hall (door _pmh, J-9/b3).** I ask for a wall across its end: the zone's 3D shapes show a solid door with nothing behind it, the brief lists no exit or passage, and the game map closes it. The brief also says that each door needs an opening. If an editor knows that players leave the zone or are moved on through this door, the end should stay open and fade like the passages.
-- **The ragged shade changes on the ramps.** They are faint, so I raised them as low.
+- **The closed end at door _pmh (J-9/b3).** It is closed because no floor lies behind the door on any map of the zone, the brief lists no exit or passage there, and the game map closes it. If an editor knows that players leave or are moved on through this door, it should be open and fade like the passages.
+- **The dark red cross in the east hall** is plain floor on the map, as the data has walkable floor across it. I did not test it in the game.
 
 ## Judged and left as they are
 
-- The partition of the middle hall with its door _7m2 is not on the game map, but the data has it and the 3D view shows it.
-- The dark red cross in the east hall: the data has walkable floor across it, and the game map does not draw it. Plain floor is right. I did not test it in the game.
-- The slab ends outside the halls and the wall tops are not drawn, which is right.
-- `finish` is not OK on doors and drops. _7mw lies in an open passage; _pmh is the finding above. The drops are short pieces at pillars, door frames, wall slabs and low blocks along the walls, and the edge of the red cross; no ledge across floor is missing.
-- No labels: the game map prints none, and no source here names a place.
+- `finish` is not OK on doors and drops. It reports no line at _pmh, though the wall is drawn at y 1173, and _7mw lies in an open passage. The drops are the same as in r0: pillars, door frames, wall slabs, low blocks and the edge of the red cross.

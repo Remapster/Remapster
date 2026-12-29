@@ -39,6 +39,25 @@
     "F-11": "only the doorway to 275/13 running on and fading; clean"
    },
    "summary": "The halls, octagons and corridors stand where the data has them, the walls join, and all five ways to the other maps are open. One corridor, south of the east hall, ends open at a door with nothing behind it and reads as a way on. The rest is clean but for ragged shade changes on the ramps."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T05:33Z",
+   "reviewed": {
+    "decor.svg": "8bb081b8c649d2c0db8040353f440cf86d7ce346",
+    "drawing.svg": "3d37658aeeac5ade6cd3932e9c04be1385c851b8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0c44dc727e36a2a9558a7fa3bab1b51ed33b7f80"
+   },
+   "coverage": {
+    "I-8": "unchanged: corridor to the east hall open, hall's stepped east side joined; the ragged shade edge at 1147,992 is still there (F002)",
+    "I-9": "unchanged: only the east side of the doorway _7mt, fading; clean",
+    "J-9": "the south corridor is closed by a straight wall at 1173, both corners joined, nothing past it; ragged shade edge at 1276,1120 still there (F002)",
+    "J-8": "unchanged after its two south walls became one line: hall closed all round, its three ways open",
+    "K-8": "unchanged: corridor open to 275/12 and fading, walls joined after the merge; ragged shade edge at 1403,992 still there (F002)"
+   },
+   "summary": "The east hall's south corridor is now closed at the door that leads nowhere, and nothing else moved. The halls and corridors match the data, the walls join, and all five ways to the other maps are open. Only the ragged shade changes on the ramps are left, for compose."
   }
  ],
  "findings": [
@@ -59,7 +78,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The east hall's south corridor ends open where nothing goes on",
@@ -82,6 +101,13 @@
       "wall-te0efd",
       "wall-tc2dbe"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "A straight wall closes the corridor from 1267,1173 to 1285,1173, both corners join, and nothing is drawn past it."
     }
    ]
   },
@@ -112,6 +138,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose draws the same lobed edges as before at 1403,992, 1147,992 and 1276,1120; F-7 and F-9 did not change either."
     }
    ]
   }
