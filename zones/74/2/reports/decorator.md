@@ -1,14 +1,12 @@
-# Decorator's report, map 74/2 (Arrapago Remnants), round r1
+# Decorator's report, map 74/2 (Arrapago Remnants), round r0 of 2026-12-29
 
-**Findings**
-- F001, fixed: the five platforms with their disc are drawn, the one in the crossing with four posts.
-- F002, fixed: four wide columns stand round the platform in each hall, sixteen in all.
-- F004, fixed: each southern hall has a mirrored arrow on the east side of its round end.
+**Remark no-drop-arrows: done**
+- The four red one-way arrows at the terraces of the two southern halls are taken out: one-way-southwest, one-way-southwest-east, one-way-southeast and one-way-southeast-east.
+- The ledge lines are the cartographer's and stay closed, as they were.
+- The handoff one-way-terraces now says that nobody drops there or gets up, and that F004, which had asked for the second arrows, no longer holds.
 
-**The new floorplan**: the doorways are now short necks. Nothing of the decor touches them; the stairs stay as they were.
-
-**From round r0, unchanged**: four flights of stairs beside the crossing, no labels (the game map prints only the title), no water (the data has none).
+**Nothing else is changed**: stairs, platforms, columns and the empty labels are as in the last run.
 
 **Unsure**
-- Whether players can get back up from the terraces, or can drop to them at all. The data does not settle it. If the way is closed, or there is a way back, all four arrows go.
-- I cannot see the other maps of the zone, so the platforms and columns follow the measures in the findings.
+- 74/7 was noted earlier as having the same ledge. The test was on 74/2 only, so its arrows, if it has any, need their own check.
+- Nobody can reach the two terraces now, as far as the test shows. E-11 says that a part nobody can reach has paler lines (F-03); here their lines have full strength. I left them, as no-drop-arrows asks for no other change.

@@ -58,6 +58,37 @@
     "J-10": "bare paper, nothing changed"
    },
    "summary": "All four open findings are fixed: the platforms and columns stand on their places, the twelve doorways are short open necks, and each southern hall has an arrow on both sides. The rest of the map is as it was, and no new faults were found."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-29T13:40Z",
+   "reviewed": {
+    "decor.svg": "0364a0d67863da3525d79d1c552091a2d7d8f33f",
+    "drawing.svg": "22a3656c58e04164554932ff5d1f750fe16d9b41",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "cedd04766a2a68ef9e6d77426fa51ace43662963"
+   },
+   "coverage": {
+    "G-7": "northwest hall: closed square, platform with disc and four columns, open to the corridor on the east; clean",
+    "H-7": "corridor with two open necks and the north stairs; walls join, nothing across the way",
+    "G-8": "corridor bend with two open necks and the west stairs; clean",
+    "H-8": "crossing with four open necks, platform, disc and four posts; walls join",
+    "I-7": "northeast hall: platform with disc and four columns, open to the corridor on the south; clean",
+    "I-8": "corridor bend with two open necks and the east stairs; clean",
+    "G-9": "southwest hall: platform, disc and four columns; both arrows are gone and the ledge line runs whole where they crossed it; clean",
+    "F-10": "only paper, and the west tip of the terrace's arc at its east edge, which joins; clean",
+    "G-10": "southwest terrace: ledge and outer line whole, no arrow or trace of one, soft shadow at the foot of the drop; the steps drops names at the pillar feet are 1 yalm and need no line",
+    "H-9": "corridor bend with two open necks and the end of the south stairs; clean",
+    "H-10": "only paper between the two terraces, and their tips at its edges; the paving behind the arches is backdrop and rightly left out",
+    "I-9": "southeast hall: platform, disc and four columns, open to the corridor on the west; both arrows are gone and the ledge line runs whole; clean",
+    "I-10": "southeast terrace: the same as G-10, ledge and outer line whole and no trace of an arrow. Both terraces are cut off on purpose, as the remark says nobody drops there or gets up",
+    "J-10": "only paper, and the east tip of the terrace's arc at its west edge; clean"
+   },
+   "remarks": {
+    "decorator:no-drop-arrows": "followed"
+   },
+   "summary": "The four red one-way arrows are gone, as decorator:no-drop-arrows asks, and the ledge lines of both southern halls run whole where they stood. Halls, crossing, corridors, doorways and stairs are clean, and drawing.svg is the one of the last review. No new faults found."
   }
  ],
  "findings": [
@@ -327,6 +358,12 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "Both southern halls have the mirrored arrow on the east side, crossing the ledge at (932, 1212) and (1188, 1212), with the head clear on the terrace."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-29T13:55Z",
+     "text": "Settled by the tries in the game client on 2026-12-29: nobody drops at these ledges, on either side. All four arrows are taken out. Do not ask for them again.",
+     "status": "withdrawn"
     }
    ],
    "role": "decorator",
@@ -345,7 +382,7 @@
    "category": "design",
    "title": "Only one side of each balcony has its red arrow",
    "text": "In both south halls the ledge drops to the lower floor on the west and on the east side of the round balcony, but only the west side has an arrow. 74/7 has the same ledge and an arrow on each side, drop-west and drop-east (Z-01, E-09). Add the mirrored arrows on the east side, crossing the ledge at about (932, 1212) and (1188, 1212). Also in: I-9.",
-   "status": "fixed"
+   "status": "withdrawn"
   }
  ]
 }
