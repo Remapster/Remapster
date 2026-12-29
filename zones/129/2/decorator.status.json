@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a4a97c176f646d3d08a3e10a92787ad6261419ae",
+    "edges.geojson": "9166b80f75530774bba5a19fca9705c497486730",
+    "features.geojson": "981f2ab621c4115d74b6f58feb960681a1c95e4a",
+    "frame.json": "087f9944a3aa919f95b38c42b2f31ce0ec3f8a70",
+    "trim.json": "c89ff9fe242be3c79d2d22d77d0f98de5cc807de",
+    "walkable.geojson": "d6b322b8d64c57ce217f16bc422eb464fe71cac7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the walls here and prints only the title; there is no water, no exit to another zone and no stairs (the climbs are slopes without treads). Passages get no name (E-04).",
+   "applies_to": {
+    "box": [
+     850,
+     900,
+     1200,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shells-left-out",
+   "text": "The giant shell lying flat in the hall at (1032-1056, 1076-1096), and the low one in the east wall at (1096-1118, 1070-1098), are left out: the game map draws neither (M-03), and people walk over the flat one. If the hall should have a landmark, the flat shell is the one to add, as a plain outline with a few ribs.",
+   "applies_to": {
+    "box": [
+     1030,
+     1068,
+     1120,
+     1100
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-column-plain",
+   "text": "The small closed outline is a free-standing rock column people walk round, no pit. It shows the paper colour inside like the rock around the cave, so nothing is added to it.",
+   "applies_to": {
+    "box": [
+     920,
+     1117,
+     932,
+     1128
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a4a97c176f646d3d08a3e10a92787ad6261419ae",
+    "edges.geojson": "9166b80f75530774bba5a19fca9705c497486730",
+    "features.geojson": "981f2ab621c4115d74b6f58feb960681a1c95e4a",
+    "frame.json": "087f9944a3aa919f95b38c42b2f31ce0ec3f8a70",
+    "trim.json": "c89ff9fe242be3c79d2d22d77d0f98de5cc807de",
+    "walkable.geojson": "d6b322b8d64c57ce217f16bc422eb464fe71cac7"
+   },
+   "outputs": {
+    "decor.svg": "7584c90fc55a730a345c98cdcf7d6bdef4c0486f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
