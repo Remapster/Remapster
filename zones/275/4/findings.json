@@ -65,6 +65,40 @@
     "G-9": "unchanged, corridor and hall join, clean"
    },
    "summary": "All three findings are fixed and nothing else moved. Every way is open, the walls join, and the map reads clearly."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:49Z",
+   "reviewed": {
+    "decor.svg": "1c3a0dcdd5e6747201b4ba6986ba04333ac027cd",
+    "drawing.svg": "e5f716e1c5080545543de8a3b5ada26c857279f0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7568e5464188443d64d3ebb0a20aab42db191e37"
+   },
+   "coverage": {
+    "G-5": "corridor now 18 px wide, passage door north keeps 12 px between two short jambs, way past it fades out",
+    "H-5": "full octagon, its slanted sides run into the corridor mouths, all joined",
+    "G-6": "wide corridor, corner joins, clean",
+    "H-6": "full octagon and wide corridors join, ways open",
+    "I-5": "dead-end octagon closed and joined, darker by its depth of 150 yalms",
+    "I-6": "octagon, corridor and corner join; the darker tone starts and ends on the ramps with a slightly slanted edge, faint enough",
+    "F-7": "west edge of the great hall, clean",
+    "G-7": "wide corridor opens into the hall, joints closed; pillar, ledge pair and arrow as before",
+    "F-8": "full octagon, door _7mk 12 px between two jambs, corridor 18 px, thin diamond for the platform, clean",
+    "G-8": "west mouth 18 px wide between the slanted walls, plain floor, south pillar and ledge pair right",
+    "H-7": "terrace edge meets the slanted wall, wide corridor east open and joined",
+    "I-7": "both ways to 275/5 have a 12 px doorway between jambs and fade out past it",
+    "I-8": "corner joins, doorway south to 275/8 with its jambs, way past it fades out",
+    "H-8": "east side joins the wide corridor, arrow heads on the low floor; the raised foot of the east wall rightly has no line",
+    "H-9": "full octagon, root drawn at the hole of the texturemap with clear floor all round it, east doorway open between its jambs",
+    "I-9": "way east to 275/8 solid and fading, 18 px wide, clean",
+    "G-9": "wide corridor, corner and full octagon join, ways open",
+    "G-10": "full octagon joined, south doorway 12 px between two jambs",
+    "H-10": "full octagon at the corner, both corridors open into it, clean",
+    "G-11": "way south to 275/7 solid and fading, 18 px wide, clean"
+   },
+   "summary": "The corridors and octagonal halls now have their full width and match the game map in their proportions, and the root stands in its hall. Every way is open and every wall joins. No new findings."
   }
  ],
  "findings": [
@@ -282,6 +316,13 @@
       "wall-11",
       "wall-12"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all corridors are 18 px wide on the edge of the walkable floor, the nine chambers are full octagons 54 px across with slanted sides that run to the corridor mouths, and only the six passage doors and door _7mk narrow to 12 px"
     }
    ],
    "role": "cartographer",
@@ -310,7 +351,7 @@
    "category": "correctness",
    "title": "The corridors are narrower than on the other maps",
    "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. The round chambers are too small as well: they are drawn about 44 px across with short cut corners, and the floor is a true octagon about 54 px across, its slanted sides running right to the corridor's mouth (see 275/2, H-7 to I-8). Right: the corridor walls on the edge of the walkable floor, about 18 px apart, and the chambers as full octagons. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -338,6 +379,13 @@
      "changed": [
       "roots"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the root is drawn at (1056, 1186), over the hole in the texturemap, with paper fill and a rm-s-decoration outline as asked; whether its shape is that of 275/8 cannot be seen from this sandbox"
     }
    ],
    "role": "decorator",
@@ -352,7 +400,7 @@
    "category": "missing",
    "title": "The root in the south ring is missing",
    "text": "A great root breaks through the floor of this chamber (dark spot in the texturemap; plain to see in mg view). The map shows nothing there. The same root is drawn on 275/2 (1089, 897) and 275/8 (865, 1029), so a player takes this chamber for an empty one (Z-01). Right: the root at 1056, 1185, drawn as on 275/8 (path roots: paper fill, rm-s-decoration).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
