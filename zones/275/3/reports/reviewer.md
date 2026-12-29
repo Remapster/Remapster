@@ -1,14 +1,15 @@
-# Review r0 of 275/3, Outer Ra'Kaznar [U1]
+# Review r0 after the zone review, 275/3, Outer Ra'Kaznar [U1]
 
-All 20 cells looked at. One finding, low, for compose: the two ledges beside the ramp of the west hall end square instead of in a point (W-10).
+All 21 cells looked at. F002 and F003 are fixed, nothing new. F001 (low, compose) stays open: the two ramp ledges of the west hall still end square instead of in a point (W-10).
 
 ## Unsure
 
-- **Sunken part of the north-east hall, one-way drop (E-09).** The bank slopes from about 190 to 183 yalm and then falls about 3 yalm to the floor at 180. Whether people can drop in there has not been tested in the game. No finding; if an editor confirms it, a red arrow across the north ledge near (1084,790) is needed.
-- **Width of the corridors and round rooms.** They are drawn about 3 px narrower on each side than the floor data and the game map have them. A 3D view from above of the round room at (924,800) gives about 45 px across, against 44 px drawn, so the drawing holds there. The other rooms and the corridors were not measured one by one.
+- **One-way drop in the north-east hall.** The arrow is drawn because the other maps of the zone have it at the same drop. That people can drop in there is still not tested in the game, as far as the handoffs say.
+- **Drops in the west hall.** Its two side ledges have no arrow, though the zone review says the hall of 275/4 has them. The small arrow does not fit here: the floor above the ledges is 7 to 15 px deep and the tail needs about 28 px. An editor may want both halls alike.
+- **Width of the corridors.** They now follow the walkable floor, as the zone review asked. The cartographer says the walls stand about 3 px further in on each side in the 3D view. My last report found the narrower drawing supported there, for one round room; the wider one matches the floor data and the game map.
 
 ## Looked at and left
 
-- The hard tone steps in the climbing corridors: H-02 has a long ramp go from shade to shade.
-- The drops the check lists without a line: the five of 3.3 yalm are the foot of the sunken part's bank, whose ledge is drawn along the top. The next two, of 2.2 yalm, are 4 yalm long, and the eight of 1.1 yalm are 2.8 yalm long each: small detail (W-07). The twelve others have a drawn line just off them.
-- The two closed spots at the terraces of the west hall: they are 6 yalm over the hall floor, with no way up from it.
+- The drops the check lists without a line are those of the last review: the foot of the sunken part's bank, and small detail.
+- The two closed terraces of the west hall and the tone steps in the climbing corridors: as in the last review, both are meant.
+- The ways past the passages at (668,1144) and (860,837) are as narrow as their doors; in the 3D view a wide floor of the next map begins right behind them.
