@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "259/14",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -42,5 +42,46 @@
    "summary": "The decks, chambers, two halls and four ramps match the data and the composition of the game map, and all three passages and both drawbridges are open. The channel has the water colour of the game map. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F014",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    982,
+    714,
+    1082,
+    814
+   ],
+   "ids": [
+    "gate-northwest-1",
+    "gate-northwest-2",
+    "gate-north-1",
+    "gate-north-2",
+    "gate-west-1",
+    "gate-west-2"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The gate bars are drawn in another way than on the other maps",
+   "text": "The gates to the other maps are solid dark bars, rm-f-ink, 6 px thick and only 31 px long. One gate stands on two maps, and it should look the same on both. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. Change the bars named here to that. (L-01, Z-01)",
+   "status": "open"
+  }
+ ]
 }
