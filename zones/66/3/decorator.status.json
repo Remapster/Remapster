@@ -38,37 +38,36 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ea3b83d2dff72dad8897283f7cefdabe361e22ae",
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "hut-drawn",
-   "text": "The tall round hut is drawn as a landmark: two circles, paper inside. The game map does not draw it, but its wall bulges round this spot. The hut stands half in the rock, so the circle lies over wall-4 on purpose: compose opens the wall there and the wall ends meet the circle. decor-check reports it. The long upper storey, which hangs over the terrace on both sides, is left out: people walk under it.",
+   "text": "The hut is drawn as its eight-sided deck, with the six-sided hut on it as the inner line, paper inside (F005). The game map does not draw it, but its wall bulges round this spot. The hut stands half in the rock, so it lies over wall-4 on purpose: compose opens the wall there and the wall ends meet the deck. decor-check reports it. The long upper storey, which hangs over the terrace on both sides, is left out: people walk under it.",
    "applies_to": {
     "box": [
      850,
      823,
      880,
      853
-    ]
-   },
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "corner-planks-left-out",
-   "text": "The 22 small planks at the court corners are not drawn. I tried 17 of them as thin boards: they fill the terrace from ledge to wall and read as gates across it. The way goes on over them as plain floor, as drawn.",
-   "applies_to": {
-    "box": [
-     784,
-     780,
-     1140,
-     1204
     ]
    },
    "for": [
@@ -151,6 +150,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "trees-moved",
+   "text": "Seven conifers stand for the seven big trunks on the court floors (F006). The symbol is about 50 px tall and the courts are narrow, so six stand beside their trunk to keep clear of the lines. True trunk, then drawn foot: tree-1 (834, 902), (830, 912); tree-2 (968, 959), (963, 959); tree-3 (1029, 1016), (1023, 1018); tree-4 (1040, 826), (1035, 849); tree-5 (1090, 956), the same; tree-6 (881, 1156), (891, 1170); tree-7 (935, 1142), (929, 1160). All are 10 % smaller than the stencil, the most L-06 allows.",
+   "applies_to": {
+    "box": [
+     815,
+     800,
+     1106,
+     1172
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -185,6 +202,23 @@
    },
    "outputs": {
     "decor.svg": "06fd4ceafafc4049ebe05d06fc803054237fc8ec",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ea3b83d2dff72dad8897283f7cefdabe361e22ae",
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   },
+   "outputs": {
+    "decor.svg": "4bacbf82193e4903899e05ee5cf83b02fa924536",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
