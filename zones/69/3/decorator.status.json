@@ -1,0 +1,110 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ce42293a20806e968fb79ce472062a86f3620eb1",
+    "edges.geojson": "5d798d4415d995ddb914c658ac69c49ebdf1d678",
+    "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+    "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+    "trim.json": "ff2db65c4164c532b8f9e03b2fe57c6398c6eae4",
+    "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "small-one-way-arrows",
+   "text": "The three one-way arrows on the hall ledges have the small size (65 %, L-06), though the halls are wider than the head of the large one. The low part of each hall is only some 60 px deep, so the head of a large arrow would touch the far wall.",
+   "applies_to": {
+    "box": [
+     990,
+     765,
+     1250,
+     1035
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-steps",
+   "text": "The three tunnel bends with steps are stairs on purpose: the texture has lines across the climb and the height map falls there by 4 to 8 yalm. They are rock steps, not laid stone. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     915,
+     850,
+     1130,
+     1215
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-columns-drawn",
+   "text": "The two outlined shapes at (1104,776) and (1214,886) are ice columns from floor to ceiling. The game map does not draw them; they are added because they stand out in the halls and stand in the way. The floor data runs on under them.",
+   "applies_to": {
+    "box": [
+     1090,
+     763,
+     1230,
+     902
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints only the zone title, the brief has no exits, and passages get no label (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ce42293a20806e968fb79ce472062a86f3620eb1",
+    "edges.geojson": "5d798d4415d995ddb914c658ac69c49ebdf1d678",
+    "features.geojson": "6fd0c86080d5a332f1d9949152a6af73bc5b4142",
+    "frame.json": "a5771b708a4466a39951a4feb572d1f1328f1384",
+    "trim.json": "ff2db65c4164c532b8f9e03b2fe57c6398c6eae4",
+    "walkable.geojson": "d8295dfc3462b394a5179ca9176a384a79a34831"
+   },
+   "outputs": {
+    "decor.svg": "a6d4121944251fa5327c238a13c06aa3c961cb09",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
