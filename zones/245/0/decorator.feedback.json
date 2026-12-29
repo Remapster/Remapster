@@ -68,6 +68,57 @@
    "kind": "note",
    "text": "End the two stall lines of the Chocobo Stables (stalls.454) on the room's outline, so that no stub shows outside its wall (finding F023).",
    "why": "the owner's review of pull request 80"
+  },
+  {
+   "id": "othon-dot",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Move the dot of the leader of Othon's Garments (upper room 458, on the border of H-9 and I-9) from px (1074,1122) to about px (1090,1133), the middle of the part of the room east of the dashed line. Only the upper shop reaches there, so the dot also tells it from Waag-Deeg's Magic Shop below. The bend at px (1208,1256) and the name stay where they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: N-11 wants a dot as far from walls and lines as it can be, dashed ones too; now it is about 7 px from the dashed wall of room 461.",
+   "applies_to": {
+    "box": [
+     262.5,
+     271.5,
+     278.0,
+     290.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "kshama-dot",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Move the dot of the leader of Gems by Kshama (room 459, H-9) from px (1029,1206) to about px (1012,1200), on the open floor west of the counter and of the dashed line. Set the leader's bend at about px (1276,1430) and move the name 24 px to the right, so that it starts at about x 1313 and the leader keeps its short level part. The leader may cross the counter, but not the corner of room 463 at px (1088,1274): stay about 6 px clear of it, as now.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: N-11 wants a dot as far from walls and lines as it can be, dashed ones too; now it is about 4 px from the dashed passage.",
+   "applies_to": {
+    "box": [
+     247.5,
+     294.0,
+     263.0,
+     310.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "arches-thin",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "note",
+   "text": "Keep the arches overhead (bar.north, bar.walkway, bar.south and bar.gate) as they are: thin brown decoration lines between the towers, never as heavy as a wall.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: people walk under them; the walkable floor is closed only at the towers.",
+   "applies_to": {
+    "box": [
+     185.25,
+     234.75,
+     272.75,
+     373.25
+    ]
+   },
+   "units": "map"
   }
  ]
 }
