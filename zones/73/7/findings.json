@@ -25,6 +25,29 @@
     "I-8": "east room and corridor mirror the west side and fit the data, door gap at (1088,1021) open; clean"
    },
    "summary": "The map has the outline of the game map in its true shape, and adds the drop in the north hall, the round machine with its pit, the stairs and the low platforms. All ways between the rooms are open and the walls join. No fault found; whether players can drop at y 868 is not known from the data."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:29Z",
+   "reviewed": {
+    "decor.svg": "789076b832051839717dcaf67fb15dfd9d73443e",
+    "drawing.svg": "da679157c5e9dd58a0517ddf7c874bc6cdac6c8e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "a00f3194795c87022c787cf3b9a22aeaa16dc8e1"
+   },
+   "coverage": {
+    "G-6": "bare paper, unchanged; clean",
+    "H-6": "the arc is unchanged; the arrow's tip lies on open lower floor, clear of arc and machine",
+    "I-6": "bare paper, unchanged; clean",
+    "I-7": "bare paper, unchanged; clean",
+    "G-7": "bare paper, unchanged; clean",
+    "H-7": "both platforms now have their square base, where the texture has it; the moved arrow crosses only the ledge and keeps clear of the square and the machine's ring",
+    "G-8": "the west platform has its square round the ring, centred in the room; the rest is unchanged and clean",
+    "H-8": "three platforms with their squares, clear of walls and doors; stair lines are the narrow flight in mid-corridor; doors still lists _21g (its gap lies between the wall ends) and _21i (trap door, plain floor)",
+    "I-8": "the east platform has its square round the ring, centred in the room; the rest is unchanged and clean"
+   },
+   "summary": "The five platforms now have the square base with the ring, the stairs have the width of their flight, and the moved red arrow keeps clear of both platform and machine. Both open findings are fixed and nothing else changed. No new fault found; whether players can drop at y 868 is still not known from the data."
   }
  ],
  "findings": [
@@ -59,6 +82,13 @@
       "platform-south-base",
       "one-way-hall"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five rings (r 6) now have a 20 by 20 px square round them, centred, without fill, in the form the finding gives; it fits the platforms in the texture. The arrow was moved and touches neither the square at (981, 885) nor the machine. Maps 73/2, 73/3 and 73/6 are not in this folder, so the match was judged by the sizes in the finding."
     }
    ],
    "role": "decorator",
@@ -80,7 +110,7 @@
    "category": "design",
    "title": "The teleporter platforms are a bare ring, unlike on the other maps",
    "text": "One landmark has one drawing in a zone (Z-01). The five platforms with a blue disc here are a ring alone, without their square base. The common form is that of maps 73/2, 73/3 and 73/6: a square outline round a ring, both rm-s-decoration and with no fill (20 by 20 px, ring r=6). Add the square round each of the five rings, at (981, 885), (1066, 885), (960, 992), (1088, 992) and (1024, 1056). The two in the arched hall stand near the red arrow one-way-hall: keep the squares clear of it, and move the arrow a little along the ledge if they touch. Also in: H-7, I-8.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -112,6 +142,13 @@
       "stair-4",
       "stair-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five stair lines run from x 1018 to 1030, 12 px, which is the width of the flight in the texture between its raised borders."
     }
    ],
    "role": "decorator",
@@ -130,7 +167,7 @@
    "category": "correctness",
    "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
    "text": "The flight is 12 px wide in the texture, between two raised borders, and maps 73/2 and 73/3 draw it so. Here its lines are 20 px long, nearly from wall to wall. Shorten each line to the 12 px of the flight, centred in the corridor, so that the same stairs look the same on all maps. All lines of the one flight.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
