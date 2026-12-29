@@ -1,0 +1,122 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "348336702a6ecdf416b527a178cffe6b46f3e4b2",
+    "features.geojson": "9989b7b4b3d0377f0363b4277a12d3c6db7bdb95",
+    "frame.json": "4c11733f31a90f5a406e28ec9a62b2dffdf2046d",
+    "trim.json": "cb15514219a36bf11dce92404e834de58144def1",
+    "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ice-pillar-floor",
+   "text": "A cone of ice stands here from floor to ceiling and people walk round it. The brief rules out an outline, so it is plain floor in the drawing. It may deserve a landmark; the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1268,
+     1144,
+     1296,
+     1172
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillar-outline",
+   "text": "The small closed line is a rock pillar from floor to ceiling, with no floor inside: neither a hole nor a pit. It is over 9 square yalms, so it is drawn, though the game map leaves it out.",
+   "applies_to": {
+    "box": [
+     1228,
+     1154,
+     1240,
+     1165
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-ways",
+   "text": "Six ways go on to other maps of the zone and are open here, where the game map closes them: west at (800,1056) to map 8 and (800,1184) to map 5, north at (1088,1024) and (1217,1080) and east at (1376,1120) to map 10, south at (1280,1226) to map 6. The bends of the short pieces beyond follow the zone's geometry.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ice-doorways-plain",
+   "text": "The ten doors are rings of ice across the tunnels. The floor runs through at nearly the tunnel's width, so the walls pass them without narrowing. svgq doors names _jxd, _1xs, _1xp and _1xk: their door boxes are as wide as or wider than the tunnel, and it reads the tunnel's side walls as walls across. No way is shut.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "frozen-pool-floor",
+   "text": "A frozen pool people walk on: floor, with no shore line. The two low rocks in it are left out.",
+   "applies_to": {
+    "box": [
+     1296,
+     1128,
+     1332,
+     1176
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "348336702a6ecdf416b527a178cffe6b46f3e4b2",
+    "features.geojson": "9989b7b4b3d0377f0363b4277a12d3c6db7bdb95",
+    "frame.json": "4c11733f31a90f5a406e28ec9a62b2dffdf2046d",
+    "trim.json": "cb15514219a36bf11dce92404e834de58144def1",
+    "walkable.geojson": "e835d7f2c6073b86087126ad974b33c86e4acd27"
+   },
+   "outputs": {
+    "drawing.svg": "d84cbc8718329dc9f1dbe832c0c193160bc1dc91"
+   }
+  }
+ ]
+}
