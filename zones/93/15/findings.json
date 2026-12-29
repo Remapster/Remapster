@@ -23,6 +23,27 @@
     "H-10": "the ramp down to the south fits the data and is rightly without stairs; its one step of tone follows the height. The last dash of the passage's east side turns in across the open end"
    },
    "summary": "The tunnels, the cave and its pond have the shape of the data and the composition of the game map. Every way is open, and the four passages run on in the direction of the zone's own tunnels. Only a blemish is left: at two passages the last dash of one side turns in across the open end."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:50Z",
+   "reviewed": {
+    "decor.svg": "36d9f4d1007492d44f9240e70c3ba5a615c54e93",
+    "drawing.svg": "f9d97b6d75b29c0dffb94d376410caa729687c91",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "71f6d2331489fc759a48e1556b1a0565799fbda2"
+   },
+   "coverage": {
+    "H-7": "the passage to the north-east now has solid sides that go on from the walls without a gap and fade out; the end is open",
+    "G-8": "cave and pond are as before, only the hand-drawn shift of the lines differs; the two drops with no line are the ledge high in the rock, left out with reason, and a boulder",
+    "H-8": "both junctions are open and the walls join, as before",
+    "I-8": "the passage to the east has solid sides that fade out straight on, its end is open",
+    "H-9": "the long tunnel and its lower junction are as before, no wall crosses the way",
+    "I-9": "the passage has solid sides that fade out; its east side still turns in by about 1 px at the very end, hardly seen (F001)",
+    "H-10": "the south passage has solid sides that fade out; its east side still turns in at the open end (F001)"
+   },
+   "summary": "The tunnels, the cave and its pond have the shape of the data and the composition of the game map. All four passages are open and now run on with solid sides that fade out. Only the low blemish F001 is left: at two passages one side turns in at the open end."
   }
  ],
  "findings": [
@@ -54,6 +75,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The sides are solid now, but the fault is the same: at floor-5 the east side still turns at the corner (1074, 1304) and runs about 3 px back along the end edge, as a faint hook. At floor-4 it turns in by about 1 px at (1135, 1129). The other sides fade out straight on, as they should."
     }
    ]
   },
@@ -86,6 +114,13 @@
       "floor-4",
       "floor-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four passages, floor-2 to floor-5, have data-covered=\"no\". On the map their sides are solid, go on from the walls without a gap and fade out."
     }
    ],
    "role": "cartographer",
@@ -106,7 +141,7 @@
    "category": "design",
    "title": "All four passages are dashed, on the other side solid",
    "text": "A passage that simply runs on through the cave has solid sides that fade out on most maps of this zone. Here all four are dashed, by data-covered=\"yes\", while 93/3 and 93/18 draw the same tunnels solid from their side. Dashes stand for something that lies over the way, and nothing but the cave does here. Right: data-covered=\"no\" on the four (E-03, Z-01). Also in: H-7, I-8, I-9, H-10.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
