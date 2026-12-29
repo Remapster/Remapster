@@ -1,6 +1,10 @@
 # Decorator, map 30/2 (Riverne - Site #A01)
 
-There were no remarks and no findings for this role in r0 or r1.
+There were no remarks and no findings for this role in r0, r1 or r2.
+
+## Round r2
+
+- Only the floor of the island at F-10 changed: its mound is cut out now. Nothing of the decor depends on it, and decor and labels are as they were.
 
 ## Round r1
 
