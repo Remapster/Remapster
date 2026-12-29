@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "76",
- "next_id": 11,
+ "next_id": 12,
  "rounds": [
   {
    "loop": 1,
@@ -23,6 +23,20 @@
     "76/4": 2,
     "76/5": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:54Z",
+   "reviewed": {
+    "76/1": "70fb1ad86f4ef738290805bf881a36703b3555d1",
+    "76/2": "fbcfbbdf9e9e0a1a919e274611cca8d6a0ef469a",
+    "76/3": "10080104f091b498e953366f94fa9b1f9203cdec",
+    "76/4": "124cadb9bc7a0d16dc565d4ff0716f6f89646f4a",
+    "76/5": "15b62ccaeeff95ae584073c8a560d69b55a50c46"
+   },
+   "summary": "The five maps now read as one hand: platforms, doorways, plinths, stairs and the cross-shaped walls are drawn alike. All ten findings are fixed. One blemish is left: the doorways of 76/1 are 2 px wider than those of the other maps.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -46,7 +60,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The round platforms are drawn otherwise than on 76/1 and 76/4",
@@ -58,6 +72,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five platforms are the square with the disc, in the same size and line as on 76/4."
     }
    ]
   },
@@ -88,7 +109,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The round platforms are drawn otherwise than on 76/1 and 76/4",
@@ -100,6 +121,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All six platforms are the square with the disc, without fill, as on 76/4."
     }
    ]
   },
@@ -116,7 +144,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The five round platforms are missing, all other maps draw them",
@@ -128,6 +156,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five platforms are there, at the places named, drawn as on the other maps."
     }
    ]
   },
@@ -148,7 +183,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The round platform is heavier than on 76/4",
@@ -160,6 +195,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Square and disc are thin brown lines without fill, as on 76/4."
     }
    ]
   },
@@ -182,7 +224,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four plinths in the hall that the same halls on 76/2 and 76/3 do not have",
@@ -194,6 +236,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The plinths are gone; the hall is plain floor like those of 76/2 and 76/3."
     }
    ]
   },
@@ -272,7 +321,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Stairs run from wall to wall, on 76/2, 76/4 and 76/5 only over the flight",
@@ -284,6 +333,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lines of all twelve flights cover only the steps, as on the other maps."
     }
    ]
   },
@@ -304,7 +360,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Stairs run from wall to wall, on 76/2, 76/4 and 76/5 only over the flight",
@@ -316,6 +372,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both flights cover only the steps and no longer touch the walls."
     }
    ]
   },
@@ -332,7 +395,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The cross-shaped wall in the centre chamber is missing, 76/1 draws it",
@@ -344,6 +407,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The cross stands at (1024,1088), in the same size as the three on 76/1, and the way round it is open."
     }
    ]
   },
@@ -371,7 +441,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Doorways are a gap in one line, on 76/2, 76/3 and 76/5 a short neck",
@@ -383,6 +453,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Every doorway is a short neck now, as on the other maps. The necks are 2 px wider than there, which is a finding of its own, low."
     }
    ]
   },
@@ -412,7 +489,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Doorways are a gap in one line, on 76/2, 76/3 and 76/5 a short neck",
@@ -421,6 +498,51 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Every doorway is a neck 6 px long and 8 px wide, as on 76/2, 76/3 and 76/5."
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "76/1",
+   "role": "cartographer",
+   "cell": "H-6",
+   "box": [
+    1019,
+    797,
+    1029,
+    803
+   ],
+   "ids": [
+    "wall-112",
+    "wall-113",
+    "wall-101",
+    "wall-103",
+    "wall-19",
+    "wall-20",
+    "wall-245",
+    "wall-247"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The necks of the doorways are 10 px wide, on the other four maps 8",
+   "text": "The two sides of each doorway stand 10 px apart here, at (1024,800) on x 1019 and 1029. On 76/2, 76/3, 76/4 and 76/5 they stand 8 px apart, on 1020 and 1028. The doors are the same on all maps, 5 yalms in doors.md, which is 8 px. Right: the sides 4 px to each side of the doorway's middle, with the ends of the walls and the floor that meet them. It holds for every doorway of this map, also those between two rooms side by side (wall-19 and wall-20); the ids are examples.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
