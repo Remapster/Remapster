@@ -1,0 +1,73 @@
+{
+ "format": "remapster-findings/2",
+ "map": "70/1",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:47Z",
+   "reviewed": {
+    "decor.svg": "2cf7e3749d9e5d1c75b95cba7f73621a2b61670b",
+    "drawing.svg": "7d116bcbc87e898e93ef0518915c9d70748644a2",
+    "labels.json": "99043b8c84e31cb93cdfce95e1f87c3bb7cd0868",
+    "map.svg": "9792448209f56298a58ea1e63d013c3a9e688e2d"
+   },
+   "coverage": {
+    "G-6": "only the faded tip of the north corridor reaches in; clean",
+    "H-6": "north corridor, its two flights and its open, fading end match the data; the turn west is in the texture",
+    "H-7": "north stable, side hall, counters and stairs in place; way past _1y2 open, 17.9 px for a door of 11.5; leader dot on clear floor",
+    "F-8": "north-west stable, counters, flights and open fading corridor end match texture and game map; gate _1y1 open; no wall across the way",
+    "G-8": "side hall and alcove in place, dot well inside the side hall; corridor to the hub and its two flights right",
+    "F-9": "south-west stable, its west corridor (open, fading) and the way south match; gate _1y0 open; the Bastok leader crosses the corridor, but halls and corridors close the stable in on every side, so three walls is the least any leader needs",
+    "G-9": "south half mirrors G-8; alcove, side hall and corridor to the hub right, Bastok dot on clear floor",
+    "H-8": "hub, its stepped outline and the two flights to the north stable match the texture; the low octagon at (1024,1072) is left out as on the game map",
+    "H-9": "counter ring with stove drawn at its true place, the game map has a square there; both ways south to the desk hall open, the block between them right",
+    "I-8": "mirrors G-8; corridor from the hub, alcove and side hall right, all open",
+    "I-9": "mirrors G-9; corridor, flights, alcove and side hall right, Windurst dot on clear floor",
+    "J-8": "north-east stable end, counters, flights and corridor with its open fading end match; gate _1y3 open, no wall across it",
+    "J-9": "south-east stable end, east corridor and the way south match; gate _1y4 open; the Windurst leader crosses the corridor, as few walls as any way out of this closed-in stable allows",
+    "F-10": "race hall west side and its earth strip; in 3D a tiled wall closes the strip end, so the closed end is right although the game map lets it run out",
+    "G-10": "race hall, columns as strokes, stall and the way to the desk hall right; a darker blob lies on the earth at the open gateway (raised)",
+    "H-10": "desk hall, its counter and both ways out match; the recess behind the counter is in the texture",
+    "I-10": "race hall, columns, stall and strip mirror the west one and match the texture; the same darker blob at the gateway (raised under G-10)",
+    "J-10": "east end of the race hall; the strip end is closed by a tiled wall in 3D, so closed is right; way north to the stable open"
+   },
+   "summary": "The map is complete and true: every hall, corridor, flight, counter and name of the game map is there, and all ways are open. The closed ends of the earth strips differ from the game map but are walls in 3D. One small blemish: a darker blob on the earth at the two south gateways."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "G-10/a3",
+   "box": [
+    835,
+    1276,
+    877,
+    1325
+   ],
+   "ids": [
+    "ground.edge",
+    "floor-13",
+    "floor-20"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A darker blob lies on the earth at the south gateways",
+   "text": "The earth strip of the race hall is even in tone all along its straight, built walls, but round the open gateway at (854,1293) it darkens in a soft blob, about x 835 to 877 from y 1280 down, and along both sides of the way past (floor-13). The heights are flat there (-4), and all walls beside it are rm-s-wall_built. F-01 darkens natural ground along natural walls only, and not across an open mouth. It looks as if compose takes the sides of the way past on natural floor for natural walls. Right is one even earth tone from the strip into the gateway, which then only fades out. Also in: I-10/d3, the same at (1194,1293), floor-20.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
