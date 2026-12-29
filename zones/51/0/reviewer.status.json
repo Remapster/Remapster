@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -137,8 +137,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "ec46da72975bd09ed36041717431a92eb12eb1e4",
+      "drawing.svg": "ccb2a7d5a050caf37eb1516ecdb4fe95bdb72dad",
+      "labels.json": "89391ebf564b1bef9d84196713482e60ce523168",
+      "map.svg": "073d9773d788f947afb61cb233c4f0c6db272248"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F014",
+       "role": "cartographer",
+       "cell": "L-7/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "A square strip of paper is cut out of the high ground south of the Al Zahbi road"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     },
+     "cartographer": {
+      "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     },
+     "decorator": {
+      "drawing.svg": "ccb2a7d5a050caf37eb1516ecdb4fe95bdb72dad",
+      "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -151,6 +201,16 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 r0: open for the roles: 10 medium, 3 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
