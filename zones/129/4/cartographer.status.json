@@ -19,31 +19,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "43cb6bb8d95e8ab581b7c2e523185016cbefa0ac",
+    "features.geojson": "a511657fdb3b4a8da8871889778f74cac41eb8cc",
+    "frame.json": "d10082845c00deeeead3136aa54916d5dc26774b",
+    "trim.json": "d52734368a58e82fdc543ec93f5b8790a3e1024b",
+    "walkable.geojson": "70feed08a3f33d2c1fd67dda977f6e41eaf4cb09"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "crevice-pits",
-   "text": "The four closed shapes with data-pit are the mouths of deep crevices in the cave wall, 16 to 24 yalm below the chamber floor. The game map leaves them out as rock; they are drawn because the chamber floor really ends there. They are no passages. Each pit is closed at the narrow neck where the crevice goes on into the rock.",
-   "applies_to": {
-    "box": [
-     1092,
-     982,
-     1208,
-     1264
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "crack-lines",
-   "text": "The two short lines that run out from each pit into the rock and end free are the cracks the game map draws there, laid along the true sides of the crevices. The loose ends lint names are meant. Nothing more of the crevices is drawn: no floor and no water.",
+   "text": "The four closed shapes with data-pit are deep crevices in the cave wall, 16 to 24 yalm below the chamber floor. The game map leaves them out as rock and draws only cracks there; they are drawn because the chamber floor really ends there. They are no passages. Each runs a little way into the crevice and closes there, three in a point and the north-west one with a short blunt end; the crevices go on further in the rock, which is left out. No crack lines are drawn (F001).",
    "applies_to": {
     "box": [
      1092,
@@ -72,25 +70,6 @@
     ]
    },
    "meant": true,
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "standing-rocks",
-   "text": "Three small closed outlines are standing rocks people walk round, at (1157,1032), (1150,1014) and (990,926). The game map leaves them out. They are rock, not holes, and need no other landmark.",
-   "applies_to": {
-    "box": [
-     984,
-     920,
-     1165,
-     1039
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -136,6 +115,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "rocks-left-out",
+   "text": "Standing rocks at (1157,1032), (1150,1014) and (990,926) are left out on purpose, as on the other maps of the zone (F002). The floor runs on under them.",
+   "applies_to": {
+    "box": [
+     984,
+     920,
+     1165,
+     1039
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -152,6 +150,21 @@
    },
    "outputs": {
     "drawing.svg": "c1e06ce0bfe200baa879fa6323291a309bda11e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "43cb6bb8d95e8ab581b7c2e523185016cbefa0ac",
+    "features.geojson": "a511657fdb3b4a8da8871889778f74cac41eb8cc",
+    "frame.json": "d10082845c00deeeead3136aa54916d5dc26774b",
+    "trim.json": "d52734368a58e82fdc543ec93f5b8790a3e1024b",
+    "walkable.geojson": "70feed08a3f33d2c1fd67dda977f6e41eaf4cb09"
+   },
+   "outputs": {
+    "drawing.svg": "bb2675209b291efa35584f7c04c9f1724cc086cb"
    }
   }
  ]
