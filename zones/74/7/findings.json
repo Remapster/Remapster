@@ -22,6 +22,26 @@
     "I-9": "only the paper beside the end of the south curve; no floor in the data here, nothing missing"
    },
    "summary": "The map is clean and easy to read: the chambers, corridors, great hall and curved south wall agree with the data and the game map, and all doorways are open at their true width. It adds the drop across the hall, the broken machine with its pit, the stairs and the teleporter platforms, which the game map leaves out. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:22Z",
+   "reviewed": {
+    "decor.svg": "ef001f2bfaedfdd61eb740a0bfb2209a026fa6c5",
+    "drawing.svg": "dec47d59faf59ccf3bcbf03d2c7a8f1ea8f7f82b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "87c1ae83cb9fc9d091d73b933ded0546b3f78523"
+   },
+   "coverage": {
+    "G-7": "west corridor and chamber now joined by a short neck at (960, 896), open and 8 px wide; the platform is a square with circle and four posts, clear of the walls",
+    "H-7": "necks at the north chamber's three doorways and into both side chambers are open and closed at their sides; north platform has the low kind without posts; stairs unchanged",
+    "H-8": "neck at (1024, 960) is open, _22i is a lid in the floor; both hall platforms are clear of walls and arrows; the arrows cross the drop and their heads clear the machine's ring; the drops listed without a line are posts, fallen pieces and the inside of the pit",
+    "I-7": "east side mirrors the west: neck at (1088, 896) open, corridor's end closed beside it, platform with four posts in the middle of the chamber",
+    "H-9": "only the tips of the red arrows moved; they lie on the lower floor with room round them; the south curve is unchanged and closed",
+    "I-9": "unchanged: paper beside the end of the south curve, nothing missing"
+   },
+   "summary": "Both open findings are fixed: the six doorways are short necks between spaces that stand apart, and the five platforms are squares with a circle, with posts where the game has them. The rest of the map is as it was, clean and easy to read. No new findings."
   }
  ],
  "findings": [
@@ -74,6 +94,13 @@
       "drop-west",
       "drop-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five are the 20 by 20 px square with a circle of r 5 in paper colour. Those at (960, 928), (1088, 928) and (1066, 1034) have four corner posts, the other two none. In the great hall they keep clear of the walls and of both arrows."
     }
    ],
    "role": "decorator",
@@ -100,7 +127,7 @@
    "category": "design",
    "title": "Platforms with the blue disc are drawn as two rings",
    "text": "The five platforms at (1024, 864), (960, 928), (1088, 928), (981, 1034) and (1066, 1034) are two rings. In the game they stand on a square base, and 74/4, 74/5 and 74/6 draw them so. Z-01 wants one drawing for one landmark. Take the one of 74/5, which shows both kinds the game has: a low, stepped one with slim columns, and a high one with a thick round post at each corner. The low one, without posts (north-east-hall.platform and north-east-hall.disc there): a 20 by 20 px square, rm-f-paper rm-s-building, with a circle of r 5 in it, rm-f-paper rm-s-decoration. The high one, with posts: the same, and four dots of r 3, rm-f-ink, 8 px left and right of and above and below the middle, at the corners (as centre-hall.pillar-1 to -4 there). Those at (960, 928), (1088, 928) and (1066, 1034) have posts; those at (1024, 864) and (981, 1034) have none. In the great hall keep the squares clear of the walls and of the arrows drop-west and drop-east. Also in: I-7, H-8.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -146,6 +173,13 @@
       "floor-3",
       "floor-6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six doorways are necks 5 px long and 8 px wide, open, with their sides joined to the walls, and they lie on the necks of the texture. The doors check finds _22g and _22h open."
     }
    ],
    "role": "cartographer",
@@ -177,7 +211,7 @@
    "category": "design",
    "title": "Doorways are gaps in one line, not the short necks of the other maps",
    "text": "On 74/1, 74/4, 74/5 and 74/6 every doorway is a short neck about 5 px long and 8 px wide between two spaces that stand apart: at (1024, 864) of 74/4, wall-t62722 ends at y 861 and wall-tc7041 goes on at y 866. The floor of the data and the texture show the same neck here. On this map a doorway is a gap in one single line, so the same building looks drawn by another hand (Z-01; the true shape is that of the data, M-03). Draw the neck at each of the 6 doorways, 8 px wide, and end the floors on either side at it: (992, 864), (1056, 864), (960, 896), (1088, 896), (1024, 896), (1024, 960). Also in: I-7, H-8.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
