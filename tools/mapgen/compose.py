@@ -1126,6 +1126,10 @@ def soft_edge(dark, region, bars, soft):
     """[(share of the first step's light, shape)] across the edge between `dark`, the part of a region on or under the main
     floor, and its lighter rest, each to be drawn over the one before: the light comes up evenly over `soft` map units.
     None where the edge runs along `bars`, the drawn walls and the cliffs no wall follows: there it stays clear."""
+    if dark.geom_type == 'GeometryCollection':           # it has no boundary; mostly it is empty (245)
+        dark = shapely.union_all(polygons(dark))
+    if dark.is_empty:
+        return []
     free = region.difference(bars)
     edge = dark.boundary.intersection(region.buffer(-0.1)).difference(bars.buffer(0.5))
     edge = shapely.union_all([ln for ln in getattr(edge, 'geoms', [edge]) if ln.geom_type == 'LineString' and ln.length > 0.5])

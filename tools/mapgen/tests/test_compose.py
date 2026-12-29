@@ -768,6 +768,8 @@ class ComposeTests(unittest.TestCase):
         self.assertLess(max(b - a for a, b in zip(shares, shares[1:])), 0.21)
         self.assertEqual((shares[0], shares[-1]), (0, 1))
         self.assertEqual(compose.soft_edge(dark, way, LineString([(50, 0), (50, 10)]).buffer(0.5), 8), [])
+        self.assertEqual(compose.soft_edge(shapely.GeometryCollection(), way, none, 8), [])                # 245
+        self.assertEqual(len(compose.soft_edge(shapely.GeometryCollection([dark, Point(60, 5)]), way, none, 8)), len(got))
         wall = LineString([(40, 5), (60, 5)]).buffer(0.5)                  # two ways side by side, one light all along
         beside = compose.soft_edge(box(0, 0, 50, 5), way, wall, 8)
         self.assertTrue(beside)
