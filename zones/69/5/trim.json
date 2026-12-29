@@ -1,0 +1,64 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "tunnels",
+   "why": "the whole map: one level of cave tunnels and chambers",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceiling over tunnels and chambers"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      252.5,
+      262.5,
+      256.8,
+      266.7
+     ],
+     "h": [
+      5.7,
+      8.1
+     ],
+     "why": "flank of the ice column (0:3224) that stands from floor to ceiling in the west chamber: nobody stands there; the floor at its foot stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224.1,
+      231.1,
+      226.5,
+      233.1
+     ],
+     "h": [
+      9.04,
+      11.14
+     ],
+     "why": "inner side of the ice arch 0:1802 (door _1xd), no walkway; the floor through the arch stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      271.4,
+      214.9,
+      273.7,
+      217.2
+     ],
+     "h": [
+      -1.86,
+      -0.36
+     ],
+     "why": "inner side of the ice arch 0:1954 (door _jxc), no walkway; the floor through the arch stays"
+    }
+   ]
+  }
+ ]
+}
