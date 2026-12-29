@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "cf251714f34d34724e3ceb3de57f752de181cd4d",
+    "edges.geojson": "4e3cb0c8624047388c3a7c6a091182c4c2bd83ac",
+    "features.geojson": "45d0a6901638724a9b4605760594cc385a672f51",
+    "frame.json": "ff18856e3e6450e224a69d610df39a1af987fb78",
+    "trim.json": "57a065f341263abbd3fef9de10ab7ccf2cdd93a3",
+    "walkable.geojson": "2a7fb0ed573cf5e0967ca6a53f2a71750cfd979e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -66,13 +84,13 @@
    "meant": true,
    "applies_to": {
     "box": [
-     952,
-     720,
-     1392,
-     1416
+     940,
+     628,
+     1388,
+     1420
     ]
    },
-   "text": "The thick bars on the game map at the south passage and the three east passages are the closed round gates. They are left out: the map has no door symbols, and the canal's end wall already stands there, open at the walkway.",
+   "text": "Each of the five gates to other maps has a bar on both sides of the way, as F001 asks. The way between them is open on purpose: people walk through. The north gate has bars though this map's game map draws none there; map 6 shows that gate. decor-check lists the ten bars because each shares its long edge with the end wall of the canal; that is meant, and the wall stays visible as one line.",
    "for": [
     "reviewer"
    ],
@@ -107,6 +125,23 @@
    },
    "outputs": {
     "decor.svg": "e1402e5085af40f1606238613df32bcee41baeea",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "cf251714f34d34724e3ceb3de57f752de181cd4d",
+    "edges.geojson": "4e3cb0c8624047388c3a7c6a091182c4c2bd83ac",
+    "features.geojson": "45d0a6901638724a9b4605760594cc385a672f51",
+    "frame.json": "ff18856e3e6450e224a69d610df39a1af987fb78",
+    "trim.json": "57a065f341263abbd3fef9de10ab7ccf2cdd93a3",
+    "walkable.geojson": "2a7fb0ed573cf5e0967ca6a53f2a71750cfd979e"
+   },
+   "outputs": {
+    "decor.svg": "a5c35be5b3899896706c5c9853e5bca12e4b5fc6",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
