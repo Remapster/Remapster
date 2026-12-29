@@ -18,6 +18,40 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "harbour-water-east",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "I-3 to J-5, the harbour's water (water.docks), north of the end of the hall's east wall at px (1254, 640): take its east edge from x 1254 out to x 1290, from the water's north edge at y 310 down to y 640. South of y 640 the edge stays at x 1254, against the wall, with no water east of the wall. The name Airship Docks stays where it is: the water has faded out before it.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the game map colours the harbour evenly up to about x 1250 from y 384 down (S-01). The water's open edge fades over about 55 px, so a shape that ends at x 1254 is already pale from about x 1205. The west and north edges are drawn past the game map's edge for the same reason. This settles the open finding F005.",
+   "applies_to": {
+    "box": [
+     297.5,
+     77.5,
+     325.0,
+     172.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "cargo-b-dot",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "H-9, the leader of Cargo Room B: end it a little earlier on the same slanted line, with its dot at px (1048, 1152) instead of (1056, 1160). The name, the level part of the leader and its bend at px (962, 1066) stay where they are, and it still goes through the room's north door.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the dot is 6 px from the room's dashed east wall at x 1062. A dot ends well inside the shape it points to, never right beside a line (N-11). At the new place it has about 13 px of clear floor to the nearest walls.",
+   "applies_to": {
+    "box": [
+     255.0,
+     279.5,
+     268.0,
+     292.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }
