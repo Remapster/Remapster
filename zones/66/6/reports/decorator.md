@@ -1,17 +1,15 @@
-# Decorator's report, map 66/6, r0
+# Decorator's report, map 66/6, r1
 
-There were no remarks and no findings.
+## Findings
 
-I added no decor and no labels. The game map shows plain halls and tunnels, without water, landmarks or names, and the brief lists no exits.
+- **F002, fixed.** A conifer now stands for each big tree of the halls: one in the south-west hall, one in the north hall, three in the east hall. The finding lists four; the fifth, at (1091, 1014), is of the same kind. They are at 90 % of their size. Four stand 14 to 30 px from their trunk, so that they cover no wall, ledge or tunnel mouth.
 
-Looked at and left out:
+## The rest
 
-- **Trees.** Five big conifers and some young trees stand in the halls; the game map draws none. I tried the conifer stencil at the five trunks: four of them covered ledges, walls or the mouth of the north tunnel. I took them out again.
-- **Stairs.** The ramps and sloping tunnels have no treads in the texture, so they stay plain floor.
-- **One-way arrows.** Each hall has a ramp between floor and terrace, and the arrow is too long for the terraces and corner shelves.
-- **Kettle and footbridges.** The game map draws neither, and both are too small to read.
+The new footbridges and ledges in the floorplan touch nothing of mine. There are still no labels: the game map prints no names and the brief lists no exits. Stairs, one-way arrows, the kettle and the thin young trees are left out.
 
-Unsure of:
+## Unsure of
 
-- Whether the editors want the trees, perhaps with a smaller stencil.
+- tree-3 stands farthest from its trunk, 30 px; the hall is too narrow there for less.
+- I cannot see 66/9 from here, so I could not compare the size of its trees.
 - Whether people can step off the terrace ledges in the game, and whether that should be shown.
