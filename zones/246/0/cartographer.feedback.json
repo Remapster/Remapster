@@ -17,6 +17,40 @@
    "kind": "note",
    "text": "Draw the terminal rooms (arrivals and departures) between the stairs and the docks as real walkable map, not as hidden rooms: filled floor on their level with real walls, open at their doors, like the halls and docks beside them. They are sub-areas 470, 473, 495, 498 in the north and 471, 472, 496, 497 in the south.",
    "why": "the owner's review of pull request 79: players walk through them between the street and the docks"
+  },
+  {
+   "id": "dutyfree-dashed",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Draw the whole outline of the Duty-Free Shop (room 469, floor-9, H-8, px x 991 to 1032, y 1017 to 1057) dashed, like the walls of the passage beside it: put its lines on walls-hidden as rm-s-wall_built wall pieces, in place of floor-9 on interiors. Shape and place stay the same, and so does the door opening to the passage at px x 1032, y 1033 to 1041.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the shop lies 8 yalms under the street, which covers it wholly, and people walk over it (F-07). The class rm-s-room_below is dashed only under another room, so here it comes out solid and reads as walls on the street.",
+   "applies_to": {
+    "box": [
+     246.0,
+     252.5,
+     260.0,
+     266.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "stables-dashed",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Draw the whole outline of the Chocobo Stables (room 468, floor-8, I-8 and J-8, px x 1163 to 1274, y 990 to 1050) dashed, like the walls of the passage beside them: put its lines on walls-hidden as rm-s-wall_built wall pieces, in place of floor-8 on interiors. Shape and place stay the same, and so does the door opening to the passage at px x 1163, y 1007 to 1015.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the stables lie 8 yalms under the street, which covers them wholly, and people walk over them (F-07). The class rm-s-room_below is dashed only under another room, so here it comes out solid and reads as walls on the street.",
+   "applies_to": {
+    "box": [
+     289.0,
+     246.0,
+     320.5,
+     264.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }
