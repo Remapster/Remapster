@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "271/9",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -56,6 +56,41 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F002",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1028,
+    996,
+    1046,
+    1030
+   ],
+   "ids": [
+    "ledge-1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "A low lip has a line here, the same lip on maps 13 and 17 has none",
+   "text": "This short line stands free in the cave, on a lip of about 1 yalm beside the wall that runs out at both ends. The same piece of cave is on map 13 (near 842,1030) and map 17 (near 844,1160), with the same lip in the height map, and neither draws it. The game map shows no line here either. Right is one way on all three (Z-01): leave out this one line on map 9 and keep the cave wall west of it as it is.",
+   "status": "open"
   }
  ]
 }
