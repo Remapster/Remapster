@@ -87,6 +87,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Confirmed in the heights and in 3D: the floor breaks off at y 1545 and starts again at y 1550. The bridge is now two stubs, y 1538 to 1545 (floor-4) and y 1550 to 1557 (floor-101), with their side edges split the same way. The side edges stop 1 px short of the break, as their drawn ends reach farther. Each broken end has a thin water edge, no heavy line. The channel between is free for water. The handoff now tells the decorator to stop the path at the gap.",
+     "changed": [
+      "floor-4",
+      "floor-101",
+      "wall-57",
+      "wall-58",
+      "wall-63",
+      "wall-64",
+      "wall-65",
+      "wall-66"
+     ]
     }
    ]
   },
@@ -178,6 +195,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-61 now ends at x 1387 and wall-62 starts at x 1397. In the preview about 7 px stay open, the full width of the steps.",
+     "changed": [
+      "wall-61",
+      "wall-62"
+     ]
     }
    ]
   }
