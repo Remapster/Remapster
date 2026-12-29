@@ -12,3 +12,8 @@ There were no remarks and no findings.
 - The game map does not draw the teleporters. They are there because the halls look like dead ends without them.
 - Their paper colour follows L-01, but may read as a thing people walk round, while they step onto it.
 - "Teleporter" is not written on the game map, so they have no label. An editor may want one.
+
+## Round r1
+
+- **F001**, fixed: the three teleporter discs have radius 6 and the paper fill, as the finding gives them for 75/1. The squares are unchanged.
+- The cartographer drew the doorways anew, each as one wall with a gap. No stairs or teleporter is touched by it, so the rest of the decor stays.
