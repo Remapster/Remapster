@@ -1,0 +1,113 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1a9cf61d407dfca24f64edde12399221c11b4adc",
+    "edges.geojson": "538b6cd36d604ad7cb416710d543d21e48222c30",
+    "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+    "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+    "trim.json": "bd87ac091c98f703b7bd8733e723c895a83656e8",
+    "walkable.geojson": "6bef8719ba2fadc734057ab9ed8a398873010da2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pond-low-hall",
+   "text": "The green patch of the game map is drawn as a pond in the hollow itself, in the south-east corner of the low hall. The game map prints it about 10 px farther south-east, past the wall line. The data flags the hollow as water and lily pads float there, so the pond stops at the rock wall.",
+   "applies_to": {
+    "box": [
+     1092,
+     1092,
+     1124,
+     1122
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dips-plain",
+   "text": "The dips at (1172, 918), (916, 1044) and (876, 1064) are flagged as water in the data but have no water here: the game map draws the way unbroken over them.",
+   "applies_to": {
+    "box": [
+     1160,
+     900,
+     1190,
+     944
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-low-hall",
+   "text": "Three slopes lead down some 10 yalm into the low hall, and each has treads of rock across the climb, some of them broken in the middle. They are drawn as stairs from side to side, five lines each; the game map shows none. The west way and the way to the passage at (1216, 1120) slope as well, but have no treads: they are ramps and stay plain floor.",
+   "applies_to": {
+    "box": [
+     1030,
+     966,
+     1140,
+     1144
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints only the title, the brief names no place, and the map has no exit to another zone.",
+   "applies_to": {
+    "sub_area": "hollow"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1a9cf61d407dfca24f64edde12399221c11b4adc",
+    "edges.geojson": "538b6cd36d604ad7cb416710d543d21e48222c30",
+    "features.geojson": "72e335de70c596492f3a596a1a82ed504cd58ce2",
+    "frame.json": "8a57ed422e9ed697375a2819ccf712292e31556e",
+    "trim.json": "bd87ac091c98f703b7bd8733e723c895a83656e8",
+    "walkable.geojson": "6bef8719ba2fadc734057ab9ed8a398873010da2"
+   },
+   "outputs": {
+    "decor.svg": "382b1ac06688f3839812e944094fb247e5bb6eca",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
