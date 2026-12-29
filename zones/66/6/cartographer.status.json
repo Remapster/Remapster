@@ -19,272 +19,67 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "30181dbbf413a6443d3cfe22735b1ecc64bf12ab",
+    "features.geojson": "2b3816fb0489587ea1144c4591023cf76809a65f",
+    "frame.json": "ad5a52e37382e5c083de0f13a7b96b1614cc4d65",
+    "trim.json": "b4eb8c29a99651bcccf30b06cc2c6ed620743a6c",
+    "walkable.geojson": "85912cceee0bc06f84f4fbee1f847c42e25ae405"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "shelf-nh-nw",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     925,
-     863,
-     952,
-     886
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shelf-nh-sw",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     926,
-     904,
-     949,
-     931
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shelf-nh-ne",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     1033,
-     863,
-     1058,
-     889
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shelf-nh-se",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     1033,
-     903,
-     1059,
-     930
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shelf-sw-ne",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     904,
-     1055,
-     931,
-     1078
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shelf-sw-se",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     907,
-     1096,
-     930,
-     1123
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shelf-sw-nw",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     798,
-     1055,
-     823,
-     1081
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shelf-sw-sw",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     797,
-     1095,
-     823,
-     1122
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shelf-eh-nw",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     1117,
-     927,
-     1144,
-     950
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shelf-eh-w",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     1053,
-     991,
-     1080,
-     1014
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shelf-eh-sw",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     1054,
-     1032,
-     1077,
-     1059
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shelf-eh-ne",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     1161,
-     927,
-     1186,
-     953
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "shelf-eh-se",
-   "meant": true,
-   "text": "A corner shelf half way between the hall floor and the terrace: about 4 yalm up from the floor and 4 yalm down from the terrace. A line on both sides is right, and nobody walks into it.",
-   "applies_to": {
-    "box": [
-     1161,
-     1031,
-     1187,
-     1058
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
    "id": "footbridges",
-   "text": "The 26 wooden footbridges are not drawn as bridges. Each is about 13 by 4 px, so two side lines would close up into a blot. The terrace floor runs on over them, and the ledge follows their inner edge. The small gap between a bridge and the cliff is left out too. The game map draws none of it.",
+   "text": "26 wooden footbridges, 13 by 5 px, are small built floors on floor-L1 over the gullies between the corner terraces and the side terraces. They have no edge lines, as two would close up at this width. The short faint lines are the gully's two sides under each bridge, kept faint as far as the cliff, 3 to 5 px behind it. Draw no planks or stairs over them.",
+   "applies_to": {
+    "box": [
+     782,
+     846,
+     1198,
+     1146
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corner-shelves",
+   "text": "The 13 corner shelves lie about 4 yalm over the hall floor and 4 yalm under the terraces. The gully under the bridges is the shelf running on to the cliff. The openings in the terrace edge are only under the bridges.",
+   "applies_to": {
+    "box": [
+     782,
+     846,
+     1198,
+     1146
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corner-shelves",
+   "text": "The 13 corner shelves lie about 4 yalm over the hall floor and 4 yalm under the terraces. The gully under the bridges is the shelf running on to the cliff. The openings in the terrace edge are only under the bridges.",
    "applies_to": {
     "box": [
      782,
@@ -563,6 +358,21 @@
    },
    "outputs": {
     "drawing.svg": "eaf85fb0ee26b99a65212834d7869712901d4662"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "30181dbbf413a6443d3cfe22735b1ecc64bf12ab",
+    "features.geojson": "2b3816fb0489587ea1144c4591023cf76809a65f",
+    "frame.json": "ad5a52e37382e5c083de0f13a7b96b1614cc4d65",
+    "trim.json": "b4eb8c29a99651bcccf30b06cc2c6ed620743a6c",
+    "walkable.geojson": "85912cceee0bc06f84f4fbee1f847c42e25ae405"
+   },
+   "outputs": {
+    "drawing.svg": "0fbc23cc7290454846723a19b4bb967f3591ca84"
    }
   }
  ]
