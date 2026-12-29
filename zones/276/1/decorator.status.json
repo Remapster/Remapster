@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,12 +20,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5d3c0d46e60c93168bdc66fae2e9f7b6d8b55c5c",
+    "edges.geojson": "85b85306171d77bd487b2811ade44f0e6f9cc0a9",
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+    "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4",
+    "walkable.geojson": "7515d855b7aab6e62ed1bdb98e68ee4e2f671382"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "west-square",
-   "text": "The thin square of the game map is drawn as a landmark, in the place and size the game map gives it, open where the corridor runs in. It has no fill of its own: the ground in it is plain paper already, and a fill would cover the end of the corridor. In 3D there is an open shaft with the same middle (1046, 888), but its walls stand clearly farther out, roughly 300 px across instead of 144. The size is therefore the game map's, not the data's.",
    "applies_to": {
     "box": [
      968,
@@ -34,6 +45,8 @@
      966
     ]
    },
+   "id": "west-square",
+   "text": "The thin square of the game map is drawn as a landmark, in the place and size the game map gives it, open where the corridor runs in. It has no fill of its own: the ground in it is plain paper already, and a fill would cover the end of the corridor. In 3D there is an open shaft with the same middle (1046, 888), but its walls stand clearly farther out, roughly 300 px across instead of 144. The size is therefore the game map's, not the data's.",
    "for": [
     "reviewer",
     "cartographer"
@@ -43,35 +56,16 @@
    "at": "2026-12-28"
   },
   {
-   "id": "east-hall-missing",
-   "text": "Still missing on this map: the platform at (1364, 888), the corridor east of it and the large hall that the game map draws at about x 1460 to 1652, y 792 to 984. A 3D view of the whole zone shows the platform, the corridor and a large chamber it runs into, so the place exists in the zone's data; this map's data has none of it. It is floor, so the decorator has not drawn it.",
    "applies_to": {
     "box": [
-     1340,
-     784,
-     1660,
-     992
+     376,
+     220,
+     1712,
+     1556
     ]
    },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
    "id": "no-stairs",
    "text": "No stairs are drawn. The corridors climb evenly, up to about 1 yalm in 3, and neither the texture nor the 3D view shows treads: they are ramps (F-08). The dark slabs along the middle platforms of the long halls look like steps from above, but the floor there is level.",
-   "applies_to": {
-    "box": [
-     376,
-     220,
-     1712,
-     1556
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -80,8 +74,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose. The game map prints no name but the title, there is no exit in the data and no named place in the brief. The six platforms with a funnel in the middle have no Elevator label, as nothing confirms that they are lifts.",
    "applies_to": {
     "box": [
      376,
@@ -90,6 +82,8 @@
      1556
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints no name but the title, there is no exit in the data and no named place in the brief. The six platforms with a funnel in the middle have no Elevator label, as nothing confirms that they are lifts.",
    "for": [
     "reviewer"
    ],
