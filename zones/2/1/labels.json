@@ -1,0 +1,153 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          1038,
+          1490
+        ]
+      },
+      "arrow": {
+        "angle": 180,
+        "gap": 10,
+        "length": 56
+      },
+      "id": "exit.zone_line:z020",
+      "label": {
+        "align": "right",
+        "offset": [
+          -78,
+          16
+        ],
+        "text": "Jugner Forest",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 104
+      },
+      "note": "exits.json: Jugner Forest (rid:z020>z2w9); arrow moved to the end of the drawn road. gamemap: printed at (820, 1545), one name for both exits; they lie over 160 px apart, so each has its own (E-05)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          784,
+          1362
+        ]
+      },
+      "arrow": {
+        "angle": 90,
+        "gap": 10,
+        "length": 44
+      },
+      "id": "exit.zone_line:z022",
+      "label": {
+        "align": "center",
+        "offset": [
+          -103,
+          84
+        ],
+        "text": "Jugner Forest",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 104
+      },
+      "note": "exits.json: Jugner Forest (rid:z022>z2wb); arrow moved to the end of the drawn road. gamemap: printed at (820, 1545), one name for both exits; they lie over 160 px apart, so each has its own (E-05)",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          1560,
+          865
+        ]
+      },
+      "id": "water.emfea-waterway",
+      "label": {
+        "align": "center",
+        "text": "Emfea Waterway",
+        "valign": "middle"
+      },
+      "type": "water_name",
+      "note": "gamemap: Emfea Waterway; place from water-names.json"
+    },
+    {
+      "anchor": {
+        "map": [
+          648,
+          930
+        ]
+      },
+      "id": "water.newtpool",
+      "label": {
+        "align": "center",
+        "text": "Newtpool",
+        "valign": "middle"
+      },
+      "type": "water_name",
+      "note": "gamemap: Newtpool; place from water-names.json"
+    },
+    {
+      "id": "place.central-landing",
+      "type": "place",
+      "anchor": {
+        "map": [
+          942,
+          846
+        ]
+      },
+      "label": {
+        "text": "Central\nLanding",
+        "offset": [
+          -232,
+          -190
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            -142,
+            -172
+          ]
+        ],
+        "shape": "straight",
+        "attach": "right",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (710, 650)"
+    },
+    {
+      "id": "place.south-landing",
+      "type": "place",
+      "anchor": {
+        "map": [
+          1232,
+          1306
+        ]
+      },
+      "label": {
+        "text": "South\nLanding",
+        "offset": [
+          24,
+          209
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1615, 1075). Moved to the south side: a leader from there crosses the east bank and the south island and runs along their lines (N-11)"
+    }
+  ],
+  "units": "px"
+}
