@@ -1,10 +1,21 @@
 # Survey of 276/1, Ra'Kaznar Inner Court, round r0
 
-One trim, `halls`. All floor is one storey of halls, corridors and end rooms, between 430 and 531 yalms, so each place needs only its ceiling taken away.
+One trim, `halls`, taken over from the last run. Only the east hall is new. All floor is one storey of halls, corridors and end rooms, between 430 and 531 yalms, so each place needs only its ceiling taken away.
 
-Cover: passed. 99.0% of the trim's target and 98.6% of all floor is visible.
+Cover: passed. 99.0% of the trim's target and 98.6% of all floor is visible, as before.
 
-## What is removed, and why
+## The remark
+
+**east-hall-in-data**: done.
+
+- The platform at (341, 222) and the corridor show. The old trim already showed them once they were in the data.
+- The hall has no floor, so the general cut had nothing to measure from and left parts of its walls standing at uneven heights, or none. Two new operations fix that: a cut at height 474 in the hall's box takes the roof off, and a `keep` saves the foot of the walls. They now show as a closed square, x 365 to 413, y 198 to 246, as on the game map.
+- Two more operations remove the door leaves between corridor and hall, and mark the ledges on them as not floor. The four other doors were treated the same way before.
+- The handoff `missing-east-way` is replaced by `east-hall`.
+
+The rest of the trim is unchanged.
+
+## What else is removed, and why
 
 - Everything more than 3 yalms over the floor, and the feet of the roofs.
 - The huge stone blocks floating in the void: no floor, and not on the game map.
@@ -14,13 +25,13 @@ Cover: passed. 99.0% of the trim's target and 98.6% of all floor is visible.
 
 "Floor no picture shows" lists four places. All four are the door frames.
 
-## Feedback and findings
+## Findings
 
-None this round.
+None for the surveyor. The small bridge piece at (298, 352), named in F001, is in the data now and shows.
 
 ## Unsure
 
-- **Parts of the game map are not in this map's data.** The platform and corridor at (341, 222) were given to map 276/0 when the zone was divided. The square halls at (390, 222) and (261, 222) have no floor in this map's data either. This needs a decision on how the zone was divided; a trim cannot solve it.
-- A bridge piece at (298, 352) is missing in the same way.
+- The wall preview has almost no lines at the east hall, because lines are traced from floor. The cartographer has to draw the square by hand.
+- The square hall in the west at (261, 222) has no floor in the data, and no walls show there either. The handoff `missing-west-hall` still holds.
 - The openings in six small platforms look like lifts or teleporters. I did not confirm which.
 - The pedestals are removed as ornaments. If they should be landmarks, the two `me3_is0*` operations are the ones to take back.

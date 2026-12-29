@@ -144,6 +144,43 @@
       445
      ],
      "why": "an end room of map 276/0 at 430, under the broken bridge piece at (309, 358)"
+    },
+    {
+     "op": "cut",
+     "h": 474,
+     "box": [
+      364,
+      196,
+      415,
+      248
+     ],
+     "why": "roof and upper walls of the square east hall (east-hall-in-data); it has no floor for the first cut to measure from"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "me3_bs_rs1",
+      "me3_bs_rf1"
+     ],
+     "h": [
+      460,
+      474
+     ],
+     "why": "foot of the walls of the square east hall, which the first cut takes away in the west and south"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me3_dr_evdr"
+     ],
+     "why": "ledges on the door leaves between the corridor and the square east hall"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "me3_dr_evdr"
+     ],
+     "why": "the door leaves themselves, which stand across the doorway of the square east hall"
     }
    ]
   }
