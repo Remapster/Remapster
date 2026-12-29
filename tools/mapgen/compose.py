@@ -174,6 +174,7 @@ WAY_ON = 8.0              # map units: a wall that goes on for longer than this 
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
 TONE_GRID = 1024         # px: the grid of the smooth tone in the open
 TONE_EVEN = 2.0          # yalm: over this the heights of a town or dungeon are evened out before they are parted in steps
+SOFT_STEPS = 10          # shapes: the light of the first step comes up in so many along a slope
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
 PREVIEW_PX = 4096         # px: a preview's picture, and the most its shading is worked out at (a large field's is 8192)
 HIDDEN_OPACITY = '0.8'     # of the walls under a bridge
@@ -1121,9 +1122,29 @@ def evened(a, apart, soft):
     return nearest(a, free) if free.any() else a
 
 
+def soft_edge(dark, region, bars, soft):
+    """[(share of the first step's light, shape)] across the edge between `dark`, the part of a region on or under the main
+    floor, and its lighter rest, each to be drawn over the one before: the light comes up evenly over `soft` map units.
+    None where the edge runs along `bars`, the drawn walls and the cliffs no wall follows: there it stays clear."""
+    free = region.difference(bars)
+    edge = dark.boundary.intersection(region.buffer(-0.1)).difference(bars.buffer(0.5))
+    edge = shapely.union_all([ln for ln in getattr(edge, 'geoms', [edge]) if ln.geom_type == 'LineString' and ln.length > 0.5])
+    if edge.is_empty:
+        return []
+    out = []
+    for side, area in ((1, free.difference(dark)), (-1, free.intersection(dark))):
+        for i in range(SOFT_STEPS // 2):                 # from far to near
+            far = 1 - 2 * i / SOFT_STEPS
+            near = edge.buffer(far * soft / 2).intersection(area)
+            near = [p for p in polygons(near) if p.dwithin(edge, 0.1)]      # not what lies behind a wall
+            if near:
+                out.append((0.5 + side * (far / 2 - 0.5 / SOFT_STEPS), shapely.union_all(near)))
+    return out
+
+
 def tone(drawing, walls_by_level, heights, frame, tokens):
     """SPEC 10.1, 23: (paths, light, info). `paths` darken floor under the main floor (multiplied), `light` is
-    the mask that lightens floor over it (grey per step, the same shapes). One path per level and step: the lighter
+    the mask that lightens floor over it (grey per step, the same shapes, and `soft_edge` where a slope passes the first). One path per level and step: the lighter
     steps first, each darker one on top of them, and level by level so an upper floor's tone covers the floor under
     it. In the open `light` is one picture with no steps (`lighten`)."""
     Y = frame['s']
@@ -1133,6 +1154,8 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
     level_flat = min(LEVEL_FLAT, heights.step() / 3)
     every = [ln for k in drawing.levels for ln in walls_by_level.get(k, [])]      # a ledge may be filed one floor up
     darker = tokens['shading']['height'].get('darker', {}).get(frame['params']['theme_kind'], 1.0)
+    soft = tokens['shading']['height']['first_soft_px'] / tokens['units']['px_per_map_unit']
+    drawn = shapely.union_all(every).buffer(0.5) if every else Polygon()
     paths, light, info = [], [], {'regions': 0, 'isoband_regions': 0, 'level_regions': 0}
     smooth = None if town else np.full((TONE_GRID, TONE_GRID), np.nan, np.float32)      # in the open: the light, 0 to 1
     for k in drawing.levels:
@@ -1186,12 +1209,12 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                 if split or levels:
                     raw[win][inside] = steps[inside]
             mask |= m
-            regions.append((grown, m, b, split or levels, levels))
+            regions.append((grown, m, b, split or levels, levels, (win, cliff)))
         raw = level_low_raises(raw, h, mask)
         if not town:
             lighten(smooth, heights, floor.difference(drawing.rooms) if k == drawing.levels[0] else floor, h, raw, at, every, tokens['shading']['height']['soft_px'])
-        flat, shapes = [], {}
-        for grown, m, b, split, levels in regions:
+        flat, shapes, slopes = [], {}, []
+        for grown, m, b, split, levels, (win, cliff) in regions:
             steps = np.unique(raw[m])
             if split:
                 b = int(steps.max())             # the whole region in its lightest step, the darker ones on top
@@ -1202,6 +1225,9 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                     tracer = Tracer(m, grown, Y, size, at)
                     for b2, g in zip(below, each(lambda b2: tracer.trace(raw <= b2), below)):
                         shapes.setdefault(b2, []).append(g)
+                        if town and b2 == max((s for s in below if s <= 0), default=None):
+                            steep = mask_polygons(cliff, size, (at[0] + win[0].start, at[1] + win[1].start)).buffer(0.5) if cliff.any() else Polygon()
+                            slopes += soft_edge(g, grown, drawn.union(steep), soft)
             else:
                 b = int(np.median(raw[m]))
             shapes.setdefault(b, []).append(grown)
@@ -1226,6 +1252,10 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                         fill = tone_colour(tokens, b, bands, FILLS[wild], darker)
                         paths.append(f'<path id="tone.L{k}.b{b}{end}" fill="{fill}" d="{D.poly_d(shape)}"/>')
                 light.append(f'<path fill="{light_grey(b, bands, first)}" d="{d}"/>')
+        for share, g in slopes:
+            g = g.difference(drawing.rooms) if k == drawing.levels[0] else g
+            if not g.is_empty:
+                light.append(f'<path fill="{light_grey(1, bands, first * share)}" d="{D.poly_d(g)}"/>')
     info['shapes'] = len(paths)
     if not town and np.nanmax(np.where(np.isfinite(smooth), smooth, 0)) > 0:
         on = np.isfinite(smooth)

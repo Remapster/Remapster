@@ -754,6 +754,25 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual((at[0] < 0, at[2], at[-1] > 1), (True, 0, True), at)
         self.assertGreater(len(set(at)), 3)
 
+    def test_the_first_light_comes_up_softly_along_a_slope(self):
+        """205/17, 205/18, 208/6: where a way climbs past the main floor with no wall, its light began at a hard edge. At a wall, or a
+        cliff with none, it still does, and it does not come round the end of a wall into the next way."""
+        from shapely.geometry import Point
+        way, dark, none = box(0, 0, 100, 10), box(0, 0, 50, 10), Polygon()
+        got = compose.soft_edge(dark, way, none, 8)
+        shares = []
+        for x in np.arange(45.5, 55):
+            on = [s for s, g in got if g.contains(Point(x, 5))]
+            shares.append(on[-1] if on else float(x > 50))
+        self.assertEqual(shares, sorted(shares))
+        self.assertLess(max(b - a for a, b in zip(shares, shares[1:])), 0.21)
+        self.assertEqual((shares[0], shares[-1]), (0, 1))
+        self.assertEqual(compose.soft_edge(dark, way, LineString([(50, 0), (50, 10)]).buffer(0.5), 8), [])
+        wall = LineString([(40, 5), (60, 5)]).buffer(0.5)                  # two ways side by side, one light all along
+        beside = compose.soft_edge(box(0, 0, 50, 5), way, wall, 8)
+        self.assertTrue(beside)
+        self.assertFalse(any(g.contains(Point(x, 8)) for _, g in beside for x in range(44, 57)))
+
     def test_the_edge_of_a_step_runs_straight_across_a_way(self):
         """160/4, 62/3, 274/1: heights that rise toward the walls and waver do not make it run along the way or ragged."""
         got = self.tones(lambda x, y: (x - 20) / 200 * 80 + 0.8 * np.sin(x * 2.1) * np.sin(y * 1.7)
