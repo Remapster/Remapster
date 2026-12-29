@@ -1,0 +1,175 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c06f4e490f89b072e197c43e42820c47be500fbd",
+    "features.geojson": "8a44894cb332c0d53875ab9cc0561e424e15b481",
+    "frame.json": "0ba5509eb1bf1828a36d4c3161ac522ebeb9589a",
+    "trim.json": "085167955ccf27b8daf9d73123752b9643c58d6d",
+    "walkable.geojson": "45e77eb85755f8e80de0c398a1a735e43a9c2b81"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "meant": true,
+   "text": "The map has no exit and no passage: people come and go by teleporter. The outer wall is closed all the way round on purpose, so svgq reach reports the whole map as one island.",
+   "applies_to": {
+    "box": [
+     824,
+     792,
+     1224,
+     1256
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doorways",
+   "text": "All 18 doorways between halls and corridors are drawn 6 px wide, their true 4 yalm (R-06). The game map draws them as wide as the corridor. About 3 px stay open between the inked lines. _22d and _22e are the west and east doorways of the centre hall.",
+   "applies_to": {
+    "box": [
+     824,
+     792,
+     1224,
+     1256
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-halls",
+   "text": "The three middle halls are not joined: the north one lies at 4, the centre one at 0, the south one at -4 yalm. Each has its own closed wall there, as on the game map.",
+   "applies_to": {
+    "box": [
+     992,
+     928,
+     1056,
+     1120
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blind-doors",
+   "text": "Four stubs behind closed doors have a plain wall in front, as on the game map: (1056, 960), (1120, 896), (992, 1088) and (928, 1152). Nothing of this map lies behind them. The shallow niches in the walls are left out too.",
+   "applies_to": {
+    "box": [
+     920,
+     888,
+     1128,
+     1160
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-north",
+   "text": "Stairs across the whole corridor from about y 887 to y 906, rising 4 yalm going south. Plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     1012,
+     886,
+     1036,
+     907
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-south",
+   "text": "Stairs across the whole corridor from about y 1143 to y 1162, going down 4 yalm going north. Plain floor in the drawing.",
+   "applies_to": {
+    "box": [
+     1012,
+     1142,
+     1036,
+     1163
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platforms-and-columns",
+   "text": "No walls round these, as they are low or small (W-05, W-08): the platform in the centre hall (1024, 1024), under 1 yalm high, with a teleporter and four pillar stumps; the platforms at (1088, 896) and (960, 1152); the columns at (960, 896) and (1088, 1152); the round column bases, four in each big hall, and one at (1024, 832) and at (1024, 1216). The blue discs are platform tops, not water.",
+   "applies_to": {
+    "box": [
+     832,
+     800,
+     1216,
+     1248
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c06f4e490f89b072e197c43e42820c47be500fbd",
+    "features.geojson": "8a44894cb332c0d53875ab9cc0561e424e15b481",
+    "frame.json": "0ba5509eb1bf1828a36d4c3161ac522ebeb9589a",
+    "trim.json": "085167955ccf27b8daf9d73123752b9643c58d6d",
+    "walkable.geojson": "45e77eb85755f8e80de0c398a1a735e43a9c2b81"
+   },
+   "outputs": {
+    "drawing.svg": "5ba6979a48f706d77f42ea117b824397c9608351"
+   }
+  }
+ ]
+}
