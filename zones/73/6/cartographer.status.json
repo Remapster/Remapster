@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "29566e3b912924d28f7d09837930f96894fc654b",
+    "features.geojson": "7fb230168eeab58b6a600cd7600254ad5b4c0eb6",
+    "frame.json": "a56a6667f00b8f5d023c9d496171000650692877",
+    "trim.json": "594ee5c5f5f36bbc209aa115dcbdbf9005224426",
+    "walkable.geojson": "377de50564e420c9b56918b28b2614d9232684e5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "narrow-doorways",
+   "text": "The three doorways to the side chambers, at (928, 928), (1120, 992) and (1024, 1088), have their true width of about 5 yalms (8 px). The game map draws them as wide as the corridor. The wall between corridor and chamber is about 4 yalms thick; it is drawn as one line, so the chamber side there lies about 3 px towards the corridor.",
+   "applies_to": {
+    "box": [
+     916,
+     904,
+     1132,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-end-corridors",
+   "text": "The north-east and south-west corridors are closed at their ends, as on the game map. The doors there are dummies with no floor behind.",
+   "applies_to": {
+    "box": [
+     928,
+     914,
+     1120,
+     1006
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-exits",
+   "text": "The data has no exit or passage for this map, so the whole floor is one closed island. People arrive and leave by teleporter.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     860,
+     860,
+     1188,
+     1156
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-lines-in-hall",
+   "text": "Column bases, columns and the two low teleporter platforms at (1024, 992) and (1024, 1120) are plain floor without lines; the game map draws none of them. The remaining drops of 1.5 yalms in the finish check are column bases. The platforms are the decorator's, if they help.",
+   "applies_to": {
+    "box": [
+     963,
+     867,
+     1085,
+     1149
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "29566e3b912924d28f7d09837930f96894fc654b",
+    "features.geojson": "7fb230168eeab58b6a600cd7600254ad5b4c0eb6",
+    "frame.json": "a56a6667f00b8f5d023c9d496171000650692877",
+    "trim.json": "594ee5c5f5f36bbc209aa115dcbdbf9005224426",
+    "walkable.geojson": "377de50564e420c9b56918b28b2614d9232684e5"
+   },
+   "outputs": {
+    "drawing.svg": "572d4b5b9e798c9c14881fb6f7f48cbc2fa2becc"
+   }
+  }
+ ]
+}
