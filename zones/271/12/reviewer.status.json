@@ -1,0 +1,91 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "190802b0549a742d480cb808144e8bad8e9d4f32",
+      "drawing.svg": "b53a38ae76c49c01e297251f3a7b66316edaecce",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f9d3b67bbcb85614ccb9cae4dca5553d31caf135"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-7/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Two ways past flare into a pale patch"
+      },
+      {
+       "id": "F002",
+       "role": "data",
+       "cell": "G-8/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "A rope hangs down both drops: are they one-way?"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e8e2078630ecf43714cf7ea29644a95e7c3931ee",
+      "frame.json": "9ad74b616ba54ee55ab24990cbdee9d6dfa7258b",
+      "walkable.geojson": "a997db73c8e215f4bf60688b6ebc380f79f5731e"
+     },
+     "cartographer": {
+      "edges.geojson": "bb562b74649e1a07f6c066e62d1c0b5d0093142e",
+      "features.geojson": "e8e2078630ecf43714cf7ea29644a95e7c3931ee",
+      "frame.json": "9ad74b616ba54ee55ab24990cbdee9d6dfa7258b",
+      "trim.json": "7f91248560f15b0555889ae61533266075343467",
+      "walkable.geojson": "a997db73c8e215f4bf60688b6ebc380f79f5731e"
+     },
+     "decorator": {
+      "drawing.svg": "b53a38ae76c49c01e297251f3a7b66316edaecce",
+      "edges.geojson": "bb562b74649e1a07f6c066e62d1c0b5d0093142e",
+      "features.geojson": "e8e2078630ecf43714cf7ea29644a95e7c3931ee",
+      "frame.json": "9ad74b616ba54ee55ab24990cbdee9d6dfa7258b",
+      "trim.json": "7f91248560f15b0555889ae61533266075343467",
+      "walkable.geojson": "a997db73c8e215f4bf60688b6ebc380f79f5731e"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
