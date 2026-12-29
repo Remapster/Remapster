@@ -91,7 +91,7 @@ impl Default for Behaviour {
             fades: false,
             faded: 0.5,
             // At 2 the map is as sharp as it gets on a screen 1080 high.
-            zoom: Zoom { min: 0.71, max: 16.0, start: [2.0; 4] },
+            zoom: Zoom { min: 0.71, max: 32.0, start: [2.0; 4] },
             layers: ViewLayers { minimap: layers, full: layers },
             paper: true,
             cone: true,
