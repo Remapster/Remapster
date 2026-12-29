@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "916c79b83e2cc540fc7e3e4d3ff13428ef6eacfd",
+    "edges.geojson": "c19b15faf2ba6d238b5699ec1d8b347aa1badf81",
+    "features.geojson": "f0c80ec6ac183cf365d3564b7dab86d032ddd562",
+    "frame.json": "0bf68e68ffa8a2792a7424e0253affc38bef3476",
+    "trim.json": "6d276d66764c8df58e89c3cec64be686ba4f3baf",
+    "walkable.geojson": "d49f00eb3224f7a3f9bd2a95e00fc336c79f8741"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ledge-between-flights",
+   "text": "The line between the second and the third flight of log steps (ledge-1, x 1021) ends at y 994. In the height map the drop between the two flights is still about 4.8 yalm there, 3.4 at y 996, 2.3 at y 998 and 1.4 at y 1000, and is gone at about y 1002. The line could run on to about y 1000. As drawn, the two flights seem joined over the last 6 px.",
+   "applies_to": {
+    "box": [
+     1019,
+     992,
+     1024,
+     1002
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-one-way-arrows",
+   "text": "No one-way arrows at the drops in the hall. In the 3D views wooden railings run along the west deck, the bridge, the landings and the terraces, and the game map marks no drop. Whether the railings really stop people was not tested; svgq reach counts these edges as drops. The small arrow is also 73 px long, more than the 52 px between the west deck and the bridge.",
+   "applies_to": {
+    "box": [
+     938,
+     931,
+     1056,
+     1053
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-named",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief has no exits, and passages to other maps of the zone get no label. The game map shows no water, gold building or landmark either, and the brief lists no water.",
+   "applies_to": {
+    "box": [
+     732,
+     847,
+     1268,
+     1252
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "916c79b83e2cc540fc7e3e4d3ff13428ef6eacfd",
+    "edges.geojson": "c19b15faf2ba6d238b5699ec1d8b347aa1badf81",
+    "features.geojson": "f0c80ec6ac183cf365d3564b7dab86d032ddd562",
+    "frame.json": "0bf68e68ffa8a2792a7424e0253affc38bef3476",
+    "trim.json": "6d276d66764c8df58e89c3cec64be686ba4f3baf",
+    "walkable.geojson": "d49f00eb3224f7a3f9bd2a95e00fc336c79f8741"
+   },
+   "outputs": {
+    "decor.svg": "cde3dea017c8acb556af54719c272cf28fee908b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
