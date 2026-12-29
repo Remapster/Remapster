@@ -2638,7 +2638,12 @@ def way_walls(drawing, found, sides, covered, frame, field):
             pts = np.array(run_on(line, near).coords)
         pts = [tuple(p) for p in pts]
         begun[n].append(pts[0])
-        shut = far <= WAY_SNAP and lines[i][5] or any(unreached(el) for el in found[n][1])
+        if far <= WAY_SNAP:
+            pale = lines[i][5]
+        else:                                     # nobody reaches the side across a narrow way: nor this one (61)
+            pale = min(((LineString(r[1]).distance(Point(start)), r[5]) for r in lines if r[2] in want), default=(9e9, False))
+            pale = pale[0] <= WAY_SNAP and pale[1]
+        shut = pale or any(unreached(el) for el in found[n][1])
         if e is not None and far <= WAY_SNAP and lines[i][2] == kind and (kind == kinds[2] or lines[i][3] == under) and (lines[i][5] or not shut):
             row = lines[i]
             row[1] = row[1] + pts[1:] if e else pts[:0:-1] + row[1]

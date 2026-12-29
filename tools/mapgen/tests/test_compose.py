@@ -1211,7 +1211,18 @@ class ComposeTests(unittest.TestCase):
                 compose.way_walls(drawing, [(shapely.box(100, 60, 140, 62), [way])], sides, [covered], {'s': 1.0}, False)
                 lines = [ln for g in drawing.groups.values() for e in g for ln in SR.lines_of(SR.element_rings(e))]
                 middle = LineString([(100.3, 61), (138, 61)])
+                self.assertEqual([e.get('data-unreached') for g in drawing.groups.values() for e in g if e not in els], [None] * sum(e not in els for g in drawing.groups.values() for e in g))
                 self.assertFalse(any(ln.crosses(middle) or ln.intersects(middle) for ln in lines), (walls, covered, [ln.wkt for ln in lines]))
+
+    def test_both_sides_of_a_narrow_way_nobody_can_reach_are_marked(self):
+        """61: the wall beside it is marked on one side only; the other side takes the mark though it does not go on from there."""
+        wall = compose.fragment('<path id="w" class="rm-m-wall_built" data-unreached="1" d="M100,40 L100,60"/>')[0]
+        drawing = mock.Mock(floors={0: shapely.box(20, 20, 100, 120)}, groups={'walls': [wall]})
+        drawing.lines = lambda g: [(e, SR.lines_of(SR.element_rings(e))) for e in drawing.groups.get(g, [])]
+        way = compose.fragment('<path id="way" class="rm-f-floor_built"/>')[0]
+        sides = [(LineString([(100.6, y), (139, y)]), 0) for y in (60, 62)]
+        compose.way_walls(drawing, [(shapely.box(100, 60, 140, 62), [way])], sides, [0.0], {'s': 1.0}, False)
+        self.assertEqual([e.get('data-unreached') for e in drawing.groups['walls-covered']], ['1', '1'])
 
     def test_the_dashed_sides_of_a_way_nobody_can_reach_are_paler(self):
         """F-03 on a way past an exit: the mark on its floor counts for the sides compose draws, that on a wall for the
