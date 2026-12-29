@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b6757e64fe1f0f28def1000d0a74920e7a03688f",
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hut-drawn",
+   "text": "The tall round hut is drawn as a landmark: two circles, paper inside. The game map does not draw it, but its wall bulges round this spot. The hut stands half in the rock, so the circle lies over wall-4 on purpose: compose opens the wall there and the wall ends meet the circle. decor-check reports it. The long upper storey, which hangs over the terrace on both sides, is left out: people walk under it.",
+   "applies_to": {
+    "box": [
+     850,
+     823,
+     880,
+     853
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corner-planks-left-out",
+   "text": "The 22 small planks at the court corners are not drawn. I tried 17 of them as thin boards: they fill the terrace from ledge to wall and read as gates across it. The way goes on over them as plain floor, as drawn.",
+   "applies_to": {
+    "box": [
+     784,
+     780,
+     1140,
+     1204
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-names",
+   "text": "The map has no labels: the game map prints only the title, the brief lists no exits to other zones, and a passage to another map of the zone gets no name (E-04).",
+   "applies_to": {
+    "box": [
+     704,
+     704,
+     1280,
+     1280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-cave-pit-kept",
+   "text": "No water is drawn in the east cave. The data has a water flag there, but the 3D view shows a dark hollow with no clear surface, and the game map a closed shape in the colour of the land. The cartographer's pit stays.",
+   "applies_to": {
+    "box": [
+     1173,
+     906,
+     1206,
+     932
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-one-way-arrows",
+   "text": "svgq reach says people can only drop into the 12 corner hollows from the terrace, and only drop on from them to the court. They have no red arrows (E-09): each hollow is about 20 px wide, less than even the small arrow, and 24 arrows would cover the terraces. The ledge lines show the drops. If the editors want arrows, they should say where.",
+   "applies_to": {
+    "box": [
+     784,
+     780,
+     1140,
+     1204
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-ledge-unreached",
+   "text": "The short piece of terrace at the west end of the north court lies between two hollows, and the texture shows no plank to it, unlike the other corners. svgq reach finds no way onto it. Please check whether it is floor nobody can reach (F-03).",
+   "applies_to": {
+    "box": [
+     789,
+     886,
+     799,
+     909
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b6757e64fe1f0f28def1000d0a74920e7a03688f",
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   },
+   "outputs": {
+    "decor.svg": "fa75feaee23f6ab3af8242b3f023b084e75a5469",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
