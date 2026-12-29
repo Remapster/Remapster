@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "79/2",
- "next_id": 6,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -315,6 +315,184 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F006",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-9/d1",
+   "box": [
+    1170,
+    1100,
+    1216,
+    1146
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The camp with tents is not shown, while its twin on map 1 is",
+   "text": "The hollow at the north-east end of the floor holds a camp: two tents with crates, at about (1200, 1128) and (1191, 1140) in the game's 3D shapes (./mg view 79 2 --at 1190,1118 --yaw 150 --pitch -10 --height 12 --of zone). The camp on Azouph Isle has the same tents, and 79/1 marks it with the stencil rm-hut (camp-tent, K-9). Here the hollow is empty, so a player who knows the sign from 79/1 takes it for a dead end. One style for one kind of thing (Z-01). Right: one rm-hut in the same size as on 79/1, on the floor of the hollow near the tents, about (1188, 1118), clear of the walls.",
+   "status": "open"
+  },
+  {
+   "id": "F007",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "N-6",
+   "box": [
+    596,
+    78,
+    1850,
+    1290
+   ],
+   "ids": [
+    "wall-11",
+    "wall-13",
+    "wall-14",
+    "wall-15",
+    "wall-17",
+    "wall-18",
+    "wall-19",
+    "wall-20",
+    "wall-22",
+    "wall-24",
+    "wall-25",
+    "wall-26",
+    "wall-27",
+    "wall-28",
+    "wall-29",
+    "wall-30",
+    "wall-31",
+    "wall-32",
+    "wall-34",
+    "wall-35",
+    "wall-39",
+    "wall-40",
+    "wall-41",
+    "wall-42",
+    "wall-43",
+    "wall-46",
+    "wall-47",
+    "wall-48",
+    "wall-50",
+    "wall-51",
+    "wall-52",
+    "wall-53",
+    "wall-55",
+    "wall-56",
+    "wall-59",
+    "wall-60",
+    "wall-61"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Small islets have full lines here and pale ones on maps 1, 3 and 4",
+   "text": "The small islets only the game map has are drawn with full lines; just the four of the decorator (islet-1 to islet-4) are pale. The same islets are pale on 79/1 and 79/3, for instance wall-17 here and islet-12 on 79/1. S-02 asks for half opacity. Right: data-unreached=\"1\" on the lines named here. The large isles keep their full coast (S-04), also those of middle size that 79/1 draws full: wall-12, wall-21, wall-23, wall-33, wall-37, wall-38.",
+   "status": "open"
+  },
+  {
+   "id": "F008",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "I-3",
+   "box": [
+    980,
+    360,
+    1280,
+    410
+   ],
+   "ids": [
+    "arrapago-islands"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "\"The Arrapago Islands\" has another type than on map 1",
+   "text": "The name is a place label here (36 px, stronger) and a region label on 79/1 (32 px, light), so one name looks different on two maps (Z-01). A group of islands is a region, as Sharug Isle, Dvucca Isle and Azouph Isle are on this map (N-08, N-09). Right: type region. Its position can stay.",
+   "status": "open"
+  },
+  {
+   "id": "F009",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    868,
+    1006,
+    1098,
+    1346
+   ],
+   "ids": [
+    "hill-16",
+    "hill-17",
+    "hill-18",
+    "hill-44",
+    "hill-45",
+    "hill-46"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Large mountains of the game map are small hills here",
+   "text": "The game map draws the same large mountain at about (1049, 1024) and (914, 1314) here as at (1194, 769) and (894, 1164) on 79/1. 79/1 shows it with the stencil rm-mountain; here three small hills stand at each of the two places, so the land looks lower than on 79/1 (Z-01, L-08). Right: rm-mountain in the size of 79/1 in place of hill-16 to hill-18 and of hill-44 to hill-46, clear of the tunnels and the floor. Also in: G-10.",
+   "status": "open"
   }
  ]
 }
