@@ -1,15 +1,15 @@
-# Report, map 74/7, round r0
+# Report, map 74/7, round r1
 
-First drawing. There were no remarks and no findings.
+## This round
+- F002, fixed: each of the six doorways is a neck 5 px long and 8 px wide, where the data has it. The rooms stand apart again, each with its own wall, and the north chamber's south wall is back on its floor edge.
+- brief.md changed only by the handoffs of round r0: nothing to do.
 
 ## Drawn
 - Three chambers, their corridors and the great hall, as floor with built walls. No place is a room: people walk through all of them.
-- Doorways at their true width (R-06), where the game map draws the corridors at full width.
+- Doorways as short necks at their true width (R-06), where the game map draws the corridors at full width.
 - Two things the game map leaves out: the drop across the great hall, and the broken machine with its ring, ramp and pit.
 
 ## Moved on purpose
-- Between two rooms the data has two walls 4 to 5 px apart. Each pair is one line, and corridors run up to it.
-- The south wall of the north chamber is 2 px south of its floor edge, to meet door _22g.
 - The south wall of the hall is one curve through the arcade.
 
 ## Left out
@@ -17,7 +17,7 @@ First drawing. There were no remarks and no findings.
 
 ## Reports
 - `reach` names two islands. The map has no exits, and the south part of the hall lies below a drop. Both are marked as meant.
-- `doors` says "no line" at _22g and _22h: the openings are there. The line ends stand 10 px apart, which leaves 7 px clear between the 3 px lines, for doors of 6.4 px. With ends 8 px apart the check passes, but only 5 px stay clear. _22i lies in the floor and is no opening.
+- `doors` names only _22i, which lies in the floor and is no opening.
 - `drops` still names the pit's inner step, fallen columns and column feet.
 
 ## Unsure

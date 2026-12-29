@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -117,24 +134,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "single-walls",
-   "text": "The rooms and corridors stand 4 to 5 px apart, with short doorways between them. Each such gap is drawn as one wall line, as on the game map, with an opening of the true door width. The south wall of the north chamber is 2 px south of its floor edge for that, so that it meets door _22g.",
-   "applies_to": {
-    "box": [
-     931,
-     835,
-     1117,
-     963
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
    "id": "niches",
    "text": "The outer doorways of the side chambers, and the shallow niches of the other rooms, are left out: they are 2 to 4 px deep, lead nowhere, and the game map has none.",
    "applies_to": {
@@ -209,17 +208,18 @@
    "at": "2026-12-28"
   },
   {
-   "id": "door-openings",
-   "text": "All doorways have their line ends 10 px apart, which leaves 7 px clear between the 3 px lines, for doors of 6.4 px. The doors check says 'no line' at _22g and _22h because of that; both are open. _22i is a lid in the floor.",
+   "id": "door-necks",
+   "text": "Each doorway is a neck 5 px long and 8 px wide between two spaces that stand apart, as in the data and on the other maps of the zone (F002). _22i is a lid in the floor, not an opening.",
    "applies_to": {
     "box": [
-     1016,
-     890,
-     1032,
-     964
+     948,
+     852,
+     1100,
+     967
     ]
    },
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -241,6 +241,21 @@
    },
    "outputs": {
     "drawing.svg": "9456ce75f969215a7a9193549762faf4cb3a3138"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   },
+   "outputs": {
+    "drawing.svg": "dec47d59faf59ccf3bcbf03d2c7a8f1ea8f7f82b"
    }
   }
  ]
