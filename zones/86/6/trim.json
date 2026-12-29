@@ -1,0 +1,36 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave floor of the map, with its roof cut away",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "cave roof and rock over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224.7,
+      242.9,
+      227.3,
+      244.4
+     ],
+     "h": [
+      5.77,
+      6.87
+     ],
+     "why": "a shelf in the rock wall about 6 yalm up, over the chamber floor: part of the wall, nobody gets there"
+    }
+   ]
+  }
+ ]
+}
