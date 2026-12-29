@@ -29,6 +29,28 @@
     "H-10": "south end of the hall and the tunnel west are open, walls join and match the data and the game map"
    },
    "summary": "The map is clean: all five ways to the other maps are open, the walls join, and shape and floor follow the data and the game map. The shaft, the pillars, the rock shelves and the two lifts, which the game map does not draw, are there in the data and drawn as the style guide has it. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:48Z",
+   "reviewed": {
+    "decor.svg": "3e5b426e3cc6f733e069398104fb17db6cd0815a",
+    "drawing.svg": "4426d3d031ac0919d75ff439dd71522457b5cb9f",
+    "labels.json": "cd0f4b685cc790cc3134adf16fb9fadad88c9a7f",
+    "map.svg": "7f1b108e9b9e6d1d5589319385b5f2c908d98f23"
+   },
+   "coverage": {
+    "G-8": "unchanged: way west, crossing and hall open and true to the data",
+    "H-8": "unchanged: tunnel to the north room and the hall's east end join cleanly",
+    "G-9": "ledge-1 and ledge-5 now run from wall to wall and sit on the edge in the height map; pillars, lift outlines and walls as before; door _2l9 is a boulder",
+    "H-9": "unchanged: both tunnels reach the south hall open, walls join",
+    "F-9": "ledge-7 now runs from wall to wall along the drop; way to 93/1 open, Elevator leader clear of the ledge",
+    "F-10": "unchanged: way to 93/4 open and fading",
+    "G-10": "ledge-3 now runs from wall to wall along the drop; way east open, label clear; door _2la is a boulder",
+    "H-10": "unchanged: south end of the hall and the tunnel west are open, walls join"
+   },
+   "summary": "The four rock shelves in the west hall now each have one ledge from wall to wall, which fits the heights. The rest of the map is as before: all five ways to the other maps are open and the walls join. Nothing new was found."
   }
  ],
  "findings": [
@@ -65,6 +87,13 @@
       "ledge-7",
       "ledge-8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-1, ledge-3, ledge-5 and ledge-7 each run from wall to wall with both ends on the wall. The heights fall about 1.3 to 2.6 yalms within 2 to 4 px along all four, also where the gaps were, so there is no way up that the lines close. Not compared with 93/14 and 93/18, which are not in this sandbox."
     }
    ],
    "role": "cartographer",
@@ -89,7 +118,7 @@
    "category": "correctness",
    "title": "The ledges of the terraces are open in the middle",
    "text": "The halls of this zone are built from the same pieces: at the middle of a side, a rock terrace lies in the bulge of the wall, and its edge falls about 2.5 yalms to the ground in front, all along and at both ends (height map). 93/14 and 93/18 draw it as one ledge from wall to wall. Here each is two short pieces with a gap between, as if there were a way up. In the north the ground falls from 27 to 24.5 yalms in that gap too (about 866-870, 1112-1118). Right: each pair is one ledge from wall to wall, as on 93/18 (Z-01).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
