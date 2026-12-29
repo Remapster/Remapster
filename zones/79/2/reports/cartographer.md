@@ -24,7 +24,7 @@ The rest is from round r0.
 
 ## Unsure
 - Whether wall-12 is to be full or pale: F001 and F007 differ.
-- Whether people can climb any of the three ledges.
+- Whether people can climb any of the three ledges. *Added 2026-12-29: settled by tries in the game client, at the request of Akaden. Nobody gets up at any of the three. People drop down at each, in G-9 only at px x 923 to 933.*
 - The coast under the two lines of lettering.
 - Wall lines where the ground rises gently and the data ends in straight squares (handoff `open-hill-edges`).
 - Where the tunnel behind door _273 leads.
