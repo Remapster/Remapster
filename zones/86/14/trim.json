@@ -1,0 +1,43 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: hardly any floor lies over other floor, so one trim shows it all",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the cave's ceiling and rock arches over the ways"
+    },
+    {
+     "op": "cut",
+     "h": -17,
+     "box": [
+      255,
+      271,
+      272,
+      287
+     ],
+     "why": "the ceiling of the pond chamber in the north, so that the pond shows whole"
+    },
+    {
+     "op": "cut",
+     "h": -17,
+     "box": [
+      223,
+      288,
+      236.5,
+      305
+     ],
+     "why": "the ceiling of the pond chamber in the west, so that the pond shows whole"
+    }
+   ]
+  }
+ ]
+}

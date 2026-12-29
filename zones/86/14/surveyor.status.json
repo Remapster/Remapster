@@ -1,0 +1,162 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.996; all floor 0.996); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "42171f0a9c3c6c1ad6c58bd5767e0affb7a6f2a5",
+    "frame.json": "a1a3197d31b32a5c11c8d87aaf3a04b3ca0398a1",
+    "walkable.geojson": "bc25ffe481e2c4cb7b43fd052964bf73418ceddf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wing-ledge-west",
+   "text": "A high drop with no wall line in the preview: the west wing (about 0 to 3 yalm high) ends in a rock face over the main hall (about -10). The game map draws a line right across here. Draw the ledge; the texture shows it as a grey band. The lip overhangs the hall a little (piece P7), which is the only floor of the hall that stays hidden.",
+   "applies_to": {
+    "box": [
+     241,
+     243,
+     248,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wing-ledge-east",
+   "text": "The same drop at the other end of the hall: the east wing (about 0 to 3 yalm) ends over the hall (about -10). The game map draws a line across, the preview has none. Draw the ledge.",
+   "applies_to": {
+    "box": [
+     264,
+     243,
+     271,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond-west",
+   "text": "A pond in a chamber of its own; the game map has a green patch here. Its bed goes down to about -30, the water stands at about -20.8. My pictures show the dark bed, not the water surface. Its ceiling is cut away so that the shore shows whole. The preview has no line round the chamber. The hexagonal rings in it are rock pillars, cut off. Nobody walks here.",
+   "applies_to": {
+    "box": [
+     223,
+     288,
+     240,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond-north",
+   "text": "As pond-west: a pond chamber with cut-off rock pillars, green on the game map, bed at about -30, water at about -20.8, no line round it in the preview.",
+   "applies_to": {
+    "box": [
+     255,
+     271,
+     272,
+     288
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond-south",
+   "text": "A small pond with a deep hole at its back, green on the game map. The water stands at about -21; the picture shows its bed.",
+   "applies_to": {
+    "box": [
+     257,
+     306,
+     265,
+     314
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pools-in-the-way",
+   "text": "Four shallow pools lie right across the ways: at (249, 219), (261, 213), (236, 262) and (277, 267) in map units. The walkable data leaves their beds out, so the floor looks broken there and the preview draws lines across the way. The game map shows plain, unbroken ground. The bed at (249, 219) lies at about -11.7, only about half a yalm under the edge of the floor beside it. I take the ways to go on through the pools, but have not proved that people can wade through. The lines across are not walls.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-holes",
+   "text": "The short dark horns that stick out of the walls, at the pools, round the southern chambers and at the east end of the east wing, are small holes in the rock and no ways. The game map has none of them. Some lines of the preview run into them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim takes away only the cave's ceiling, the upper parts of its walls, and the ceilings and pillar tops of the two pond chambers. I found no shape of the game map that is missing from it.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "42171f0a9c3c6c1ad6c58bd5767e0affb7a6f2a5",
+    "frame.json": "a1a3197d31b32a5c11c8d87aaf3a04b3ca0398a1",
+    "walkable.geojson": "bc25ffe481e2c4cb7b43fd052964bf73418ceddf"
+   },
+   "outputs": {
+    "trim.json": "61198a7a8f7d0b7a1d80926a4b7b1735d31675e5"
+   }
+  }
+ ]
+}
