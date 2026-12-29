@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "70/4",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -52,6 +52,73 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    1014,
+    1014,
+    1088,
+    1030
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "title": "The counter is drawn as a wall",
+   "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here wall-1 is a built wall of 3 px instead, in one line with the corridor's wall, so the floor behind the counter looks like a walled-off room with no door. A counter gets no wall line (W-05). Take wall-1 out and leave the floor, the hall's wall wall-t0d06f and the corridor's wall wall-t26522 as they are; the decorator draws the counter in its place (own finding).",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1014,
+    1014,
+    1088,
+    1030
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The counter is missing from the decor",
+   "text": "The five stable maps (70/2 to 70/6) have the same hall with the same counter. 70/2, 70/5 and 70/6 draw it as a counter: a narrow band of paper colour between two rm-s-decoration lines (R-05), as 70/1 does with its counters. Here the decor has none, and the cartographer's wall-1 stands in its place (own finding: it goes). Draw the counter as on 70/5: paper fill, front and back line in rm-s-decoration, about 4 px deep. Its front runs where wall-1 is now: (1014,1030), (1014,1018), (1018,1014), (1056,1014), (1060,1018), (1088,1018); the band lies on the inner, south side of it, as the dark band in the texture. End it at the walls.",
+   "status": "open"
   }
  ]
 }
