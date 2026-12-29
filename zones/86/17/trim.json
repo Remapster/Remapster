@@ -1,0 +1,245 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the cave floor of the whole map, rock ceiling taken away",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling over the caves"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      258.6,
+      213,
+      261,
+      217.4
+     ],
+     "h": [
+      -6,
+      1
+     ],
+     "why": "hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      266.6,
+      214,
+      269,
+      218.2
+     ],
+     "h": [
+      -6,
+      1
+     ],
+     "why": "hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      259.4,
+      230.2,
+      261.6,
+      234
+     ],
+     "h": [
+      -6,
+      1
+     ],
+     "why": "hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      263.4,
+      229.4,
+      266,
+      232.4
+     ],
+     "h": [
+      -6,
+      1
+     ],
+     "why": "hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267.2,
+      230.6,
+      269.6,
+      235
+     ],
+     "h": [
+      -6,
+      1
+     ],
+     "why": "hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      289.6,
+      230.4,
+      293.6,
+      234.8
+     ],
+     "h": [
+      -6,
+      2
+     ],
+     "why": "hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      293.6,
+      234.8,
+      298.4,
+      238
+     ],
+     "h": [
+      -6,
+      2
+     ],
+     "why": "hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      277.8,
+      242,
+      282.2,
+      245.4
+     ],
+     "h": [
+      -6,
+      2
+     ],
+     "why": "hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      282.6,
+      245.2,
+      286.2,
+      249.6
+     ],
+     "h": [
+      -6,
+      2
+     ],
+     "why": "hole high in the cave wall, 4 to 8 yalms over the cave floor: nobody can reach it and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      287.8,
+      258.8,
+      291.2,
+      261
+     ],
+     "h": [
+      1,
+      5
+     ],
+     "why": "hole in the cave wall over the pool, 3 to 4 yalms over its bed: the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      229.2,
+      261,
+      232.4,
+      264.8
+     ],
+     "h": [
+      -13.5,
+      -10
+     ],
+     "why": "the same hole over the next pool"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215.6,
+      277.6,
+      219,
+      280.8
+     ],
+     "h": [
+      -13.5,
+      -10
+     ],
+     "why": "the same hole over the third pool"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      219.4,
+      252.4,
+      221.4,
+      259.8
+     ],
+     "h": [
+      -14.6,
+      -12.9
+     ],
+     "why": "rock shelf on the cave wall, 4 to 5 yalms over the floor: nobody can reach it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      252,
+      274.6,
+      256,
+      276.6
+     ],
+     "h": [
+      5.4,
+      7
+     ],
+     "why": "rock shelf on the cave wall, 4 to 5 yalms over the floor: nobody can reach it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256,
+      283.4,
+      260,
+      285.4
+     ],
+     "h": [
+      5.4,
+      7
+     ],
+     "why": "rock shelf on the cave wall, 4 to 5 yalms over the floor: nobody can reach it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      267,
+      226.2,
+      269,
+      228.2
+     ],
+     "h": [
+      -9.2,
+      -7.5
+     ],
+     "why": "top of a boulder standing on the cave floor"
+    }
+   ]
+  }
+ ]
+}
