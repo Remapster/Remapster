@@ -33,12 +33,23 @@
     "trim.json": "8b3162614422541793cb7eddbe0c8d019dd0a8e5",
     "walkable.geojson": "9d4e1717c8139d17cdc6e8a53032716c4ae2e591"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8f73b82861561183f64a6e4e0cf5d4dcfb5d8b06",
+    "edges.geojson": "0ec2f08700bc2f68d46fa74c0d54fea4776cbc56",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "230b8758d711cfad2d7d7ead3bba1fb524325684",
+    "trim.json": "8b3162614422541793cb7eddbe0c8d019dd0a8e5",
+    "walkable.geojson": "9d4e1717c8139d17cdc6e8a53032716c4ae2e591"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "pool-tongue-end",
-   "text": "The pool's tongue has no wall across its north end, on purpose: the game map lets the green fade out there. It ends in a plain rounded edge at about y 913, 6 px past the end of the measured water at y 919, as the game map shows green that far and the cartographer's two lines run to y 914.",
    "applies_to": {
     "box": [
      1015,
@@ -47,6 +58,8 @@
      924
     ]
    },
+   "id": "pool-tongue-end",
+   "text": "The pool's tongue has no wall across its north end, on purpose: the game map lets the green fade out there. It ends in a plain rounded edge at about y 913, 6 px past the end of the measured water at y 919, as the game map shows green that far and the cartographer's two lines run to y 914.",
    "for": [
     "reviewer"
    ],
@@ -55,8 +68,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose. The game map prints only the title, the map has no exits to other zones, and nothing on a map says which map a passage leads to (E-04).",
    "applies_to": {
     "box": [
      900,
@@ -65,6 +76,8 @@
      1190
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose. The game map prints only the title, the map has no exits to other zones, and nothing on a map says which map a passage leads to (E-04).",
    "for": [
     "reviewer"
    ],
@@ -73,8 +86,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "scenery-left-out",
-   "text": "The rubble heap, the boulders and the wooden scaffold in the cavern are not drawn. The game map shows none of them, and an arena gets no scenery the game map does not draw (T-06).",
    "applies_to": {
     "box": [
      990,
@@ -83,12 +94,14 @@
      1050
     ]
    },
+   "id": "scenery-left-out",
+   "text": "The rubble heap is the cartographer's wall-4, the small closed rock at about px (1030, 1031), drawn after the remark rubble-heap-solid. It needs nothing from the decorator: its inside shows the paper colour. The game map does not draw it; that is a known difference. The boulders and the wooden scaffold in the cavern are left out: the game map shows neither, and an arena gets no scenery the game map does not draw (T-06).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   }
  ],
  "pending": [
