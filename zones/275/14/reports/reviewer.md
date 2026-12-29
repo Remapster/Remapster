@@ -1,6 +1,6 @@
 # Review r0 of map 275/14
 
-No findings. All 18 cells were looked at.
+Second visit, after the zone review. F001 is fixed: the ways past _7mu, _pm9 and _pmb have solid sides now. No new findings. All 18 cells were looked at again. The other maps of the zone are not in this folder, so that they have solid sides too is taken from F001.
 
 ## Unsure
 
