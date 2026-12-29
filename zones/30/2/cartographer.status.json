@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "cartographer",
@@ -65,107 +65,28 @@
     "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
     "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
    }
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "dc7828d361eee2d08f95ee2fc3ba154c245e075b",
+    "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+    "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+    "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "cut-off-central-land-north-west",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
-   "applies_to": {
-    "box": [
-     847,
-     847,
-     935,
-     942
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "cut-off-central-land-west",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
-   "applies_to": {
-    "box": [
-     777,
-     943,
-     933,
-     1168
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "cut-off-central-land-south-west",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
-   "applies_to": {
-    "box": [
-     911,
-     1050,
-     1071,
-     1239
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "cut-off-central-land-north",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
-   "applies_to": {
-    "box": [
-     1079,
-     1017,
-     1223,
-     1104
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "cut-off-central-land-east",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
-   "applies_to": {
-    "box": [
-     1102,
-     977,
-     1490,
-     1271
-    ]
-   },
-   "meant": true,
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "cut-off-island-f-10",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      653,
@@ -174,7 +95,9 @@
      1327
     ]
    },
+   "id": "cut-off-island-f-10",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -183,8 +106,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-d-9",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      485,
@@ -193,7 +114,9 @@
      1215
     ]
    },
+   "id": "cut-off-island-d-9",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -202,8 +125,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-k-11",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      1324,
@@ -212,7 +133,9 @@
      1427
     ]
    },
+   "id": "cut-off-island-k-11",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -221,8 +144,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-l-9",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      1548,
@@ -231,7 +152,9 @@
      1171
     ]
    },
+   "id": "cut-off-island-l-9",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -240,8 +163,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-i-11",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      1135,
@@ -250,7 +171,9 @@
      1426
     ]
    },
+   "id": "cut-off-island-i-11",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -259,8 +182,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-h-10",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      1006,
@@ -269,7 +190,9 @@
      1331
     ]
    },
+   "id": "cut-off-island-h-10",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -278,8 +201,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-l-11",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      1572,
@@ -288,7 +209,9 @@
      1436
     ]
    },
+   "id": "cut-off-island-l-11",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -297,8 +220,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-g-11",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      844,
@@ -307,7 +228,9 @@
      1436
     ]
    },
+   "id": "cut-off-island-g-11",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -316,8 +239,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-e-9",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      653,
@@ -326,7 +247,9 @@
      1172
     ]
    },
+   "id": "cut-off-island-e-9",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -335,8 +258,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-k-10",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      1441,
@@ -345,7 +266,9 @@
      1375
     ]
    },
+   "id": "cut-off-island-k-10",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -354,8 +277,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-c-8",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      420,
@@ -364,7 +285,9 @@
      1023
     ]
    },
+   "id": "cut-off-island-c-8",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -373,8 +296,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-l-10",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      1584,
@@ -383,7 +304,9 @@
      1271
     ]
    },
+   "id": "cut-off-island-l-10",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -392,8 +315,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-e-8",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      577,
@@ -402,7 +323,9 @@
      1051
     ]
    },
+   "id": "cut-off-island-e-8",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -411,8 +334,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-f-9",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      782,
@@ -421,7 +342,9 @@
      1208
     ]
    },
+   "id": "cut-off-island-f-9",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -430,8 +353,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-j-11",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      1228,
@@ -440,7 +361,9 @@
      1457
     ]
    },
+   "id": "cut-off-island-j-11",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -449,8 +372,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cut-off-island-j-10",
-   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "applies_to": {
     "box": [
      1253,
@@ -459,7 +380,9 @@
      1375
     ]
    },
+   "id": "cut-off-island-j-10",
    "meant": true,
+   "text": "This floor is cut off from all other floor by drops or open air, in the 3D too. The brief lists no exit on this map. No break in the wall is missing.",
    "for": [
     "reviewer"
    ],
@@ -468,8 +391,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "two-valleys-closed",
-   "text": "The game map draws a walkway through two short valleys, at (1055, 1047) and (1190, 1120). The height map and the 3D show ground at 15 yalm there, as high as the plateau, with a rock face of about 5 yalm at each end. They are drawn closed, after the data.",
    "applies_to": {
     "box": [
      1025,
@@ -478,73 +399,36 @@
      1155
     ]
    },
+   "id": "two-valleys-closed",
+   "text": "The game map draws a walkway through two short valleys, at (1055, 1047) and (1190, 1120). The height map and the 3D show ground at 15 yalm there, as high as the plateau, with a rock face of about 5 yalm at each end. They are drawn closed, after the data. Nobody walks on this land (remark central-land-unreached), so it closes no way.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
-   "id": "pale-lines",
-   "text": "Pale lines (data-unreached) are the tops of the cliffs, the high terraces, the north edge and the low land the game map leaves unfilled. They are lines only, with no floor, as on the game map. Their open north ends are where the 3D or the game map stops.",
    "applies_to": {
     "box": [
-     840,
+     776,
      735,
      1590,
      1300
     ]
    },
+   "id": "pale-lines",
+   "text": "All lines of the central land are pale (data-unreached): the foot and the tops of its cliffs, the terraces, the north edge and the low land round it. They are lines only, with no floor. The open north ends are where the 3D or the game map stops.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
-   "id": "central-floor-from-heights",
-   "text": "The walkable data has no floor for the central land. Its floor here is the low ground (about -5 to 3.5 yalm) out to the edge of the grass, taken from the height map and checked against the filled parts of the game map.",
-   "applies_to": {
-    "box": [
-     776,
-     846,
-     1492,
-     1272
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "pit-k9",
-   "text": "Open air round a rock pillar: a pit, with the pillar as the second closed part of its line. No floor of this map lies below.",
-   "applies_to": {
-    "box": [
-     1320,
-     1096,
-     1368,
-     1144
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "island-outlines",
-   "text": "The islands follow the edge of their grass, so on those with a sloping rim the line lies outside the walkable data.",
    "applies_to": {
     "box": [
      420,
@@ -553,6 +437,8 @@
      1458
     ]
    },
+   "id": "island-outlines",
+   "text": "The islands follow the edge of their grass, so on those with a sloping rim the line lies outside the walkable data.",
    "for": [
     "reviewer"
    ],
@@ -561,8 +447,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "mound-f10",
-   "text": "The oval in the island at F-10 is a mound nobody walks on, not a hole: high ground inside a ledge.",
    "applies_to": {
     "box": [
      704,
@@ -571,6 +455,8 @@
      1312
     ]
    },
+   "id": "mound-f10",
+   "text": "The oval in the island at F-10 is a mound nobody walks on, not a hole: high ground inside a ledge.",
    "for": [
     "decorator",
     "reviewer"
@@ -580,23 +466,61 @@
    "at": "2026-12-28"
   },
   {
-   "id": "central-land-is-of-this-map",
-   "text": "F007 takes the central land for that of 30/1. The 3D of 30/1 has nothing here; its own land of nearly the same shape lies farther north in the zone. To settle: does the game's data really have no floor on this land, and does home point 1 at (1110, 1183) stand here or on the land of 30/1? If nobody gets here, floor-1 to floor-5 go and the walls turn pale.",
+   "id": "central-land-no-floor",
    "applies_to": {
     "box": [
      776,
-     846,
+     848,
      1492,
      1272
     ]
    },
+   "text": "The central land has outlines and no floor, on purpose, after the remark central-land-unreached and F007: nobody walks there. The game map fills parts of it like the islands; that difference is known. The surveyor's central-land-no-floor-data, which says to draw it as reached, no longer holds.",
    "for": [
-    "surveyor",
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
+  },
+  {
+   "id": "home-point-1-elsewhere",
+   "applies_to": {
+    "box": [
+     1094,
+     1167,
+     1126,
+     1199
+    ]
+   },
+   "text": "The brief lists home point 1 at (1110, 1183). By the remark central-land-unreached it is on 30/1 and not on this map, so no floor holds it here, and it should have no marker or label on this map.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "pillar-k9",
+   "applies_to": {
+    "box": [
+     1320,
+     1096,
+     1368,
+     1144
+    ]
+   },
+   "text": "The two closed lines are the edge of an open shaft and the rock pillar in it. They are no longer marked as a pit and get no fill, as there is no floor round them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
   }
  ],
  "pending": [
@@ -643,6 +567,22 @@
    },
    "outputs": {
     "drawing.svg": "ce6effd22322e8482088e3165183c34176595758"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "dc7828d361eee2d08f95ee2fc3ba154c245e075b",
+    "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+    "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+    "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+   },
+   "outputs": {
+    "drawing.svg": "1504e86f953a74f4b00e7b44eac5cb1444810095"
    }
   }
  ]
