@@ -1,0 +1,24 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "isle",
+   "why": "the ground of Sharug Isle, under its trees",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "names": [
+      "_*"
+     ],
+     "why": "trees, bushes, grass and mushrooms on the isle: plants over the floor, no floor on them"
+    }
+   ]
+  }
+ ]
+}
