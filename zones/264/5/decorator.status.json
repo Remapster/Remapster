@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "e0b72f873186e5181d827f89fd473ecd455cbe74",
+    "edges.geojson": "e1a29fbc3b83fba962025521b4b6148973a1d5c0",
+    "features.geojson": "ea891dc9e8238ae736add666ee8b1fa3b68d2a40",
+    "frame.json": "851f57a5dd309b8df162518ac6ec573e822e91e6",
+    "trim.json": "65248be6a7fb86951411912a0b0469dff6d66a42",
+    "walkable.geojson": "08d4443ca5a16aa0b0dc2e54ed80f321f642d2bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "wood-and-game-map",
+   "text": "The game map's drawing of the wood fits the data nowhere, so only its extent and its crowded round crowns are taken over, as one canopy wood round all the ways. The round clump it prints near 1050,1102 is shown by the tree on the island there.",
+   "applies_to": {
+    "box": [
+     750,
+     830,
+     1348,
+     1248
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-trees",
+   "text": "bank-tree-1 to bank-tree-8 are the canopy stencil at 29 to 33 px, not its own 60 px: the size compose gives the trees of a wood. compose finds no room for its trees on these narrow banks, and a full-size stencil would cover the ways. They mark the banks as wood; they do not stand on the feet of the five big trees, where a crown would lie over floor or wall.",
+   "applies_to": {
+    "box": [
+     812,
+     950,
+     1080,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-trunk-sides",
+   "text": "The two slim brown shapes beside the dashed way are the sides of the hollow fallen trunk. They stay open at both ends, so the way reads as a covered way.",
+   "applies_to": {
+    "box": [
+     1004,
+     968,
+     1036,
+     998
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "clearing-trees",
+   "text": "The two trees in the big eastern clearing stand on its floor in the data, seen in 3D at about 1242,1076 and 1201,1107. The game map does not show them.",
+   "applies_to": {
+    "box": [
+     1175,
+     1020,
+     1268,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the zone has no exit on this map, and a passage to another map gets no name (E-04).",
+   "applies_to": {
+    "box": [
+     750,
+     830,
+     1348,
+     1248
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "e0b72f873186e5181d827f89fd473ecd455cbe74",
+    "edges.geojson": "e1a29fbc3b83fba962025521b4b6148973a1d5c0",
+    "features.geojson": "ea891dc9e8238ae736add666ee8b1fa3b68d2a40",
+    "frame.json": "851f57a5dd309b8df162518ac6ec573e822e91e6",
+    "trim.json": "65248be6a7fb86951411912a0b0469dff6d66a42",
+    "walkable.geojson": "08d4443ca5a16aa0b0dc2e54ed80f321f642d2bf"
+   },
+   "outputs": {
+    "decor.svg": "d4eefad611167d4aee8178459d39f1667ebb5f58",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
