@@ -1225,16 +1225,15 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual([e.get('data-unreached') for e in drawing.groups['walls-covered']], ['1', '1'])
 
     def test_a_covered_way_goes_on_from_its_trails(self):
-        """E-08 (61): both sides of a way on paper are trails, though the first lies nearer to the end of the second's."""
-        trails = [compose.fragment(f'<path id="t{i}" class="rm-m-trail" d="{d}"/>')[0] for i, d in enumerate(('M60,60.8 L97,60.8', 'M60,62 L99.6,62'))]
-        wall = compose.fragment('<path id="w" class="rm-m-wall" d="M90,58 L100,58"/>')[0]
-        drawing = mock.Mock(floors={0: shapely.box(20, 20, 100, 120)}, groups={'walls': [*trails, wall]})
+        """E-08 (61): both sides of a way on paper are trails, though the first one begins at the end of the second's."""
+        els = [compose.fragment(f'<path id="{c}" class="rm-m-{c}" d="{d}"/>')[0] for c, d in (('trail', 'M112,59 L102,60.5'), ('wall', 'M106,56 L116,56'))]
+        drawing = mock.Mock(floors={0: shapely.box(20, 20, 120, 60)}, groups={'walls': els})
         drawing.lines = lambda g: [(e, SR.lines_of(SR.element_rings(e))) for e in drawing.groups.get(g, [])]
         way = compose.fragment('<path id="way" class="rm-f-paper"/>')[0]
-        sides = [(LineString([(100.6, y), (139, y)]), 0) for y in (60.4, 62)]
-        compose.way_walls(drawing, [(shapely.box(100, 60, 140, 62), [way])], sides, [0.0], {'s': 1.0}, False)
-        far = [e for g in drawing.groups.values() for e in g if max(c[0] for ln in SR.lines_of(SR.element_rings(e)) for c in ln.coords) > 130]
-        self.assertTrue(far and {e.get('class') for e in far} == {'rm-m-trail'}, [(e.get('id'), e.get('class')) for e in far])
+        sides = [(LineString([(x, y), (x, 100)]), 0) for x, y in ((100, 61.8), (102.3, 61.7))]
+        compose.way_walls(drawing, [(shapely.box(100, 61, 102.3, 100), [way])], sides, [0.0], {'s': 1.0}, False)
+        lines = {(e.get('class'), round(ln.bounds[3])) for g in drawing.groups.values() for e in g for ln in SR.lines_of(SR.element_rings(e))}
+        self.assertEqual({c for c, far in lines if far > 90}, {'rm-m-trail'}, lines)
 
     def test_the_dashed_sides_of_a_way_nobody_can_reach_are_paler(self):
         """F-03 on a way past an exit: the mark on its floor counts for the sides compose draws, that on a wall for the
