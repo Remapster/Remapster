@@ -20,4 +20,6 @@ First drawing of the map. There were no remarks and no findings.
 ## Unsure
 - The ledge at 176 yalms is only about 9 px wide between its two lines. One line for both drops would be calmer.
 - The gap round the root could be a pit (W-12). It is a few px wide and mostly filled by the root, so it stays plain floor.
-- compose dashes the sides of the two passages the game map does not show and leaves the other four solid. I did not override that.
+
+## Round r1
+- F002, fixed: the ways past the south door (floor-4) and the east door (floor-5) are marked as not covered, so their sides are solid like those of the other four. Nothing else changed.
