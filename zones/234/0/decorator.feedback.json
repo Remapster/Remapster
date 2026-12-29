@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "auction-gold-to-wall",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "H-7 to I-8, the gold of the South Auction House (auction-roof): on the north, west and east sides, bring its edge out to the terrace wall that runs round it (wall-t09ec5 in the floorplan), so that gold and wall share one line and no pale strip is left between them. That is y 917 to 922 in the north, x 991 to 998 in the west and x 1179 to 1185 in the east, from the north down to about y 1002. From there the gold leaves the wall and goes back to its south front as it is now, so that the terrace in front of the hall and its three stairs stay open. Let the tops of the two inner lines (auction-ridge-w and auction-ridge-e) end on the new north edge.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the strip is 5 to 8 px wide and reads as a path behind the hall, but the data has no floor there that players reach. The game map has the gold right up to one single line on these three sides (L-01).",
+   "applies_to": {
+    "box": [
+     246.0,
+     227.0,
+     298.0,
+     253.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "auction-dot-inside",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "H-8, the leader of South Auction House (building.auction): move its dot from px (1044, 1008) to about (1064, 988), farther into the middle part of the hall. That lies on the same slanted line, so the leader keeps its course and its bend, and the name stays where it is: only the anchor changes, and the offsets with it.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the dot is only about 10 px from the front wall of the hall. A dot ends well inside its shape, as far from the walls as it can be (N-11); at the new spot it has over 30 px on each side.",
+   "applies_to": {
+    "box": [
+     252.5,
+     243.0,
+     271.0,
+     260.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
