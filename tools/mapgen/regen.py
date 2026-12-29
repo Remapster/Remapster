@@ -1,6 +1,6 @@
 """`mapgen q regen`: regeneration tickets opened by hand (SPEC 48). Our own code.
 
-    mapgen q regen 9/3 9/4 76 [--why '...'] [--fresh] [--alternates]
+    mapgen q regen 9/3 9/4 76 [--kind compose-only|review-loop|full-regeneration] [--why '...'] [--fresh] [--alternates]
     mapgen q regen --all | --type dungeon,city | --event abyssea,dynamis  [--except 222,9/3] [--dry-run]
 
 One ticket for each map; a map with an open one gets a comment there. A change on master needs none of this, since the workflow opens
@@ -144,16 +144,21 @@ def choose(master, words, every=False, types=None, themes=None, but=None, altern
     return [k for k in keys if k not in out], lines
 
 
-def text(master, key, why, fresh, by, parent=''):
-    """(title, body) of the ticket of a map that has none."""
+def text(master, key, why, fresh, by, parent='', kind=None):
+    """(title, body) of the ticket of a map that has none. `kind`: as named with --kind, or full for a new map."""
     title, which = Q.head(master.repo, master.at, key)
     new = key not in master.finished
+    shown = Q.kind_asked(Q.asked(why, fresh, kind))
     return title, '\n'.join([
-        'This is a new map: it has not been drawn yet.' if new else _wish(fresh), '', *which, '', *_said(why, by), parent.strip(), '',
-        '`./mg q next` claims the oldest free tickets and starts their runs.', '', f'<!-- mapgen-queue map={key} -->', Q.asked_note(why, fresh)])
+        'This is a new map: it has not been drawn yet.' if new else _wish(fresh, kind), '', *which, '', f'Kind of work: {shown}', '',
+        *_said(why, by), parent.strip(), '', Q.how_taken(shown), '', f'<!-- mapgen-queue map={key} -->', Q.asked_note(why, fresh, kind)])
 
 
-def _wish(fresh):
+def _wish(fresh, kind=None):
+    if kind == 'compose-only':
+        return 'This map is to be composed again. No role works.'
+    if kind == 'review-loop':
+        return 'This map is to be composed and reviewed again. A role works only when a finding sends the map back.'
     return 'This map is to be drawn again from nothing. The feedback stays, and the labels keep their places where they can.' if fresh else \
         'This map is to be generated again. The run goes on from the drawing it has.'
 
@@ -162,38 +167,52 @@ def _said(why, by):
     return [*([f'Reason: {Q.plain(why)}', ''] if why else []), f'Asked for by {Q.plain(by)}.', '']
 
 
-def _has(texts, why, fresh):
+def _has(texts, why, fresh, kind):
     """The first of these issues or comments with the same request, or None."""
-    return next((x for x in texts if {'why': why, 'fresh': bool(fresh)} in Q.told_asked(x.get('body'))), None)
+    same = lambda a: (a['why'] or a.get('note'), a['fresh'], Q.kind_asked(a))
+    want = same(Q.asked(why, fresh, kind))
+    return next((x for x in texts if want in map(same, Q.asked_of(x.get('body')))), None)
 
 
-def ask(gh, master, keys, why=None, fresh=False, by='somebody', say=print):
-    """Open the tickets, or comment on the open ones. Returns {map: 'opened', 'commented' or 'said before'}."""
-    if not gh.dry:
-        gh.label(Q.QUEUE)
-    have, did = gh.tickets(), {}
+def ask(gh, master, keys, why=None, fresh=False, by='somebody', say=print, kind=None, kinds=None):
+    """Open the tickets, or comment on the open ones. Returns {map: 'opened', 'commented' or 'said before'}; `kinds`, a dict, gets
+    {map: the kind of work its ticket then has}."""
+    have, did, kinds, made = gh.tickets(), {}, {} if kinds is None else kinds, set()
     for key in keys:
         issue, held, note = have.get(key), None, ''
+        named = kind or (None if key in master.finished else 'full-regeneration')
+        mine = Q.kind_asked(Q.asked(why, fresh, named))
         if issue:
             said = gh.comments(issue['number']) if issue.get('comments') else []
-            held, before = Q.holder(said), _has([issue, *said], why, fresh)
+            held, before, was = Q.holder(said), _has([issue, *said], why, fresh, named), Q.kind_of([issue, *said])
+            now = kinds[key] = max(filter(None, (was, mine)), key=Q.KINDS.index)
             did[key] = 'said before' if before else 'commented'
+            if was and was != mine:
+                note = f'; the ticket {f"was {was} and is now" if now != was else "stays"} {now}, the larger kind'
             if not before:
-                gh.comment(issue['number'], '\n'.join([_wish(fresh) if key in master.finished else 'This map is still to be drawn.', '',
-                                                       *_said(why, by), Q.asked_note(why, fresh)]))
+                lines = [_wish(fresh, named) if key in master.finished else 'This map is still to be drawn.', '']
+                if was and was != mine:
+                    lines += [f'Two kinds of work were asked for, and the larger one counts: {now}.', '']
+                gh.comment(issue['number'], '\n'.join([*lines, *_said(why, by), Q.asked_note(why, fresh, named)]))
+            gh.show(issue, now)                    # also after a command that broke off between the comment and the label
             if held:
                 has_it = before is issue or before and before['id'] < held['id']
-                note = f'; claimed by {Q.who(held["claim"])}' + (
+                note += f'; claimed by {Q.who(held["claim"])}' + (
                     ', whose run has it' if has_it else
                     ': the run under way does not take this in, and its merge closes the ticket. Look then whether it is still needed')
         else:
             of = master.originals.get(key)
-            title, body = text(master, key, why, fresh, by, Q.original_md(of, have.get(of)) if of and key in master.finished and not fresh else '')
-            issue = have[key] = gh.open(title, body)
+            title, body = text(master, key, why, fresh, by, Q.original_md(of, have.get(of)) if of and key in master.finished and not fresh else '', named)
+            kinds[key] = mine
+            for name in Q.labels_of(mine):
+                if name not in made:
+                    gh.label(name)
+                    made.add(name)
+            issue = have[key] = gh.open(title, body, Q.labels_of(mine))
             did[key] = 'opened'
         what = {'opened': 'would open', 'commented': 'would comment on'}.get(did[key], did[key]) if gh.dry else did[key]
-        kind = ' (new map)' if key not in master.finished else ''
-        say(f'{key}{kind}: {what}{f" #{issue["number"]}" if issue["number"] else " a ticket" if gh.dry else ""}{note}')
+        new = ' (new map)' if key not in master.finished else ''
+        say(f'{key}{new}: {what}{f" #{issue["number"]}" if issue["number"] else " a ticket" if gh.dry else ""}{note}')
     return did
 
 
@@ -202,6 +221,9 @@ def main(argv, gh=None, repo='.'):
     p = argparse.ArgumentParser(prog='mapgen q regen', description='Open a regeneration ticket for each of these maps, or comment on its open one. '
                                 'The maps named, and those that --all, --type and --event choose, together. No run starts.')
     p.add_argument('maps', nargs='*', metavar='map or zone', help='9/3, or 9 for all maps of the zone; also maps that were never drawn')
+    p.add_argument('--kind', choices=Q.KINDS, help='the work the maps need. compose-only: no role works and `q next` leaves the '
+                   'ticket out. review-loop: compose, then the review; a role works only when a finding sends the map back. full: all roles. '
+                   'Without it: full with --why or --fresh or for a new map, else as any run of a finished map (the roles whose inputs changed)')
     p.add_argument('--why', metavar='TEXT', help='the reason, for the ticket and for the roles of the run')
     p.add_argument('--fresh', action='store_true', help='draw them from nothing (`mapgen fresh`: the feedback and the places of the labels stay); else the run goes on from the drawing')
     p.add_argument('--alternates', action='store_true', help='also the finished alternates of the maps chosen')
@@ -220,6 +242,8 @@ def main(argv, gh=None, repo='.'):
         p.error('--why: there is no reason in it')
     if why and len(why) > Q.WHY_MOST:
         p.error(f'--why: {len(why)} letters, the most is {Q.WHY_MOST}')
+    if a.fresh and a.kind in ('compose-only', 'review-loop'):
+        p.error(f'--fresh draws from nothing, which is full work, not --kind {a.kind}')
     from . import notes as N
     if why and N.leaks(why):
         p.error(f'--why: "{N.leaks(why)[0][1]}": the reason reaches the roles, and none may know of the hand-drawn maps. Say it in another word')
@@ -234,6 +258,9 @@ def main(argv, gh=None, repo='.'):
     say = lambda text: print(text, flush=True)
     for line in lines:
         say(line)
+    new_ones = [k for k in keys if k not in master.finished]
+    if a.kind in ('compose-only', 'review-loop') and new_ones:
+        raise SystemExit(f'q regen: nothing was opened\n  --kind {a.kind}: never drawn, so they need all roles: {", ".join(new_ones)}')
     if not keys:
         say('no map is chosen')
         return 1
@@ -243,8 +270,9 @@ def main(argv, gh=None, repo='.'):
     def told(text):
         did.append(text)
         say(text)
+    kinds = {}
     try:
-        got = ask(gh, master, keys, why, a.fresh, Q.who(me), told)
+        got = ask(gh, master, keys, why, a.fresh, Q.who(me), told, a.kind, kinds)
     except Q.GhError as e:
         raise SystemExit(f'q regen: GitHub did not answer as it should: {e}\n{len(did)} of {len(keys)} maps are done. The same command again goes on '
                          'with the rest: a ticket that says this already gets nothing more') from None
@@ -255,4 +283,5 @@ def main(argv, gh=None, repo='.'):
     several = lambda k, word: f'{k} {word}{"s" * (k != 1)}'
     say(several(len(keys), 'map') + (f', {new} of them never drawn' if new else '') + f': {several(n("opened"), "ticket")} {"to open" if a.dry_run else "opened"}, '
         f'{several(n("commented"), "comment")}, {n("said before")} said before' + ('. Nothing was written' if a.dry_run else ''))
+    say('kinds of work: ' + ', '.join(f'{k} {sum(v == k for v in kinds.values())}' for k in Q.KINDS if k in kinds.values()))
     return 0

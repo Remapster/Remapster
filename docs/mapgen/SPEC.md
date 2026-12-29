@@ -1933,6 +1933,19 @@ A veil over the [U] maps, when it is built, should take the token `paper` like e
 
 Added 2026-12-24. When something that a finished map is composed from changes on master, a GitHub issue says so: the map's **regeneration ticket** (Akaden's term). A coordinator takes the oldest ones with `mg q next N`. Nothing starts a run by itself, and no ticket blocks a run or a merge.
 
+**The kind of work** (Akaden, 2026-12-28). Each ticket says how much work its map needs:
+
+| kind | what is done | label |
+|---|---|---|
+| `compose-only` | compose and the picture. No role works, and there is no run | `mapgen-compose-only` |
+| `review-loop` | a run of compose and the review. A role works only when a new remark names it, a shape of `map.svg` is its to take over, or a finding sends the map back | `mapgen-queue`, `mapgen-review-loop` |
+| `full-regeneration` | a run of all roles, from the surveyor on | `mapgen-queue`, `mapgen-full-regeneration` |
+
+- The workflow gives it by what changed on master: an editor's remark (new, changed or gone) is `review-loop`; what compose reads (the files below, a zone's names and levels, a theme) is `compose-only`; several at once give the larger one. Two changes are `review-loop` although compose reads them. `map.svg`, since compose would draw over what was changed in it by hand. And a file of an alternate's original: the alternate's patch keeps the version of the original that it was made from, so composing alone brings nothing in, and the update (section 46) may need a decision or a look.
+- By hand, `mg q regen --kind` names it. A member may also ask for one with a line of its own in the ticket's text or in a comment: `kind: compose-only`, `kind: review-loop` or `kind: full-regeneration`. A kind that is only mentioned in a sentence, quoted or written as code does not count.
+- **It is worked out when it is asked for, from the ticket and all its comments that count** (members and the workflow, below): the larger one wins, in whatever order they came, and a smaller one never lowers it. It is read from the markers and those lines. The label and the line "Kind of work" of the text show it; they are brought up to date when mg next writes on the ticket or claims it.
+- A compose-only ticket does not have the label `mapgen-queue`, by which code from before the kinds finds tickets: an older checkout never takes one for a run. Below full-regeneration the marker carries the reason as `note`, since that code reads a `why` as "all roles".
+
 **Which files count** is in `rendered.py` and nowhere else; `test_rendered.py` compares the list with what compose opens. In a map's folder: `drawing.svg`, `decor.svg`, `labels.json`, `title.json`, `compass.json`, `heightmap.L*`, `map.svg`, `alternate.patch`, `frame.json`, `ornaments.json`, `settings.json`. The editors' feedback, `<role>.feedback.json`, counts too, for a finished map: a remark that is new, gone or says something else. Who wrote it and when does not count, and what a run records about feedback is in other files. Pictures, findings, status files, histories, reports and `mapgen-artifacts/` do not count. Files that several maps share are looked into:
 
 | file | who gets a ticket |
@@ -1946,30 +1959,32 @@ Added 2026-12-24. When something that a finished map is composed from changes on
 
 **What mapgen has just generated opens no ticket.** A map is left out when its change came in through a pull request with the label `mapgen-pr` that also changed its `renders/map.webp`. Both are needed: the label alone would hide a map that was forgotten, the picture alone a map somebody drew by hand. Two things still get a ticket, each for itself alone: a new or changed remark that no run has answered, and what touched the map on master while its run was at work, since the merge closes the ticket that said so. Each run of a map writes its `mapgen-artifacts/run.json` anew. So a remark is unanswered when it came after the last run in the pull request (one "for next time"), or when the pull request has no run of the map: names moved in the map editor and remarks written there may come in one commit. The label is read when the merge lands, so it has to be there before (`mg q tag <pull request>`). A pull request that composes many maps again needs it as much as a run's.
 
-**The ticket** has the label `mapgen-queue` and a hidden marker with the map, by which it is found, so its title is free. A second marker has the commits and files, for the run. The labels are made when they are missing.
+**The ticket** has the labels of its kind of work and a hidden marker with the map, by which it is found, so its title is free. A second marker has the commits and files, for the run. The labels are made when they are missing. A ticket that somebody has claimed and that shows no kind keeps its labels.
 
 **Alternates.** Which maps they are is in one place, the marks `alternate_of` in the zone.json files at the pushed commit; `mg alternates` reads the same list. The ticket of an alternate names the original's change and links the original's ticket. The original's is opened first, so it has the lower number, but the alternate does not wait for it (Akaden): its run takes what is on master when it starts. When the original's own run is merged later and changes its drawing again, the alternate is told again, in its open ticket or in a new one.
 
 **By hand: `mg q regen`** (added 2026-12-25). For what no file of a map says: mapgen itself changed, a map is to be drawn from nothing, or for the first time.
 
+- `--kind compose-only|review-loop|full-regeneration` names the kind of work. Without it the command means what it did before there were kinds: full-regeneration with `--why` or `--fresh` or for a map never drawn, else review-loop, whose run starts with a role whose inputs changed. So a ticket for a new rule needs `--kind review-loop` beside its `--why`. `--fresh` goes with full-regeneration alone, and a map never drawn takes no smaller kind. A map whose open ticket has a larger kind keeps it, and the comment says so.
 - `mg q regen 9/3 76 --why '...'` opens a ticket for each map in the order typed, or comments on its open one. A zone number means all maps that its `zone.json` has to draw. The maps are looked up on `origin/master`, where runs start. All names are checked first, and one that is wrong stops everything, with the maps there are.
 - `--all`, `--type T,T` and `--event E,E` choose finished maps, alternates too. Values of one flag are "or", type and event together "and". `--type` goes by the type in `zone.json`, `--event` by the `theme` in `zones/world.json`. They go together with named maps. `--except M,M` takes zones and maps out again and always wins.
 - The finished alternates of a map are named in the output and taken with `--alternates`.
 - `--dry-run` shows the maps and what each would get, and writes nothing.
 - A zone without a `zone.json` is refused: the game has no map record of it, and a run takes a map's place and scale from that (`frame.py`). So 156 and 222 cannot run at all.
-- A third marker, `mapgen-asked`, has the reason and `fresh`. A ticket that has the same one already gets nothing more, so a command that broke off can be given again. Two writes are at least a second apart, and a "too much" of GitHub is waited out; GitHub takes about 500 new issues and comments an hour. In the visible text the reason cannot format, mention or link anything, and in the marker it cannot end it. A reason that names the hand-drawn maps is refused, as in feedback.
+- A third marker, `mapgen-asked`, has the reason, `fresh` and the named kind. A ticket that has the same one already gets nothing more, so a command that broke off can be given again. Two writes are at least a second apart, and a "too much" of GitHub is waited out; GitHub takes about 500 new issues and comments an hour. In the visible text the reason cannot format, mention or link anything, and in the marker it cannot end it. A reason that names the hand-drawn maps is refused, as in feedback.
 - A claimed ticket gets the comment too, but the run under way does not have it, and its merge closes the ticket. The command says so.
 
 Which roles run for a ticket with no changed file:
 
 | | first step |
 |---|---|
-| with a reason | the surveyor, then all roles, since the reason may concern any of them. Each has it in its message, and the reviewer checks it |
-| without one | as for any run of a finished map: the earliest role whose inputs changed since it ran, setup's new data included; else compose and the review alone |
+| full-regeneration, or a reason without a kind | the surveyor, then all roles, since the reason may concern any of them. Each has it in its message, and the reviewer checks it |
+| review-loop | compose, then the review. The reviewer has the reason and sends the map back where it is needed |
+| neither a kind nor a reason | as for any run of a finished map: the earliest role whose inputs changed since it ran, setup's new data included; else compose and the review alone |
 | `--fresh` | all roles, from nothing: `mg q next` runs `mg fresh` in the map's checkout, which keeps the feedback and the places of the labels. Files that changed on master are then nothing to keep |
 | never drawn | all roles, as in a map's first run |
 
-With changed files as well, the earlier of the two first steps counts.
+With changed files as well, the earlier of the two first steps counts. A compose-only ticket has no run: `mg q claim` refuses it.
 
 **Claims.** All of us use one GitHub account, so an assignee says nothing. A claim is a comment with `bot` and `editor` of `local.settings.json`; of two at the same moment the lower comment number holds, and the other one is taken back. A claim that lost stays void. `mg q release` gives a ticket back. What was claimed on this computer is in `<work root>/queue/<zone>-<id>.json`.
 
@@ -1985,19 +2000,21 @@ With changed files as well, the earlier of the two first steps counts.
 - The workflow never mutes: it runs as `github-actions`. A ticket it opened is muted when somebody claims it. `mg q` alone mutes nothing: it would have to ask GitHub each time which tickets are muted already.
 - A checkout of `mg q next` gets a copy of this checkout's settings. Any git worktree whose file does not have the key takes the main checkout's.
 
-**`mg q next N`** claims the N oldest free tickets, whatever others claim meanwhile, and says so when there are fewer. Each map gets a checkout beside this one, `../mapgen-<zone>-<id>-<n>`, on the branch `mapgen/<zone>-<id>-<n>` from `origin/master`, with this checkout's settings and work root. There `mg wait` runs it, so `maxAgents` and the heavy lock hold as for any run. The command stays until the runs end. When a run cannot start, before any session, its ticket is given back, its checkout is removed, and the command says why. A run that stops later keeps its ticket.
+**`mg q next N`** claims the N oldest free tickets, whatever others claim meanwhile, and says so when there are fewer. It leaves out the compose-only ones and says which. Each map gets a checkout beside this one, `../mapgen-<zone>-<id>-<n>`, on the branch `mapgen/<zone>-<id>-<n>` from `origin/master`, with this checkout's settings and work root. There `mg wait` runs it, so `maxAgents` and the heavy lock hold as for any run. The command stays until the runs end. When a run cannot start, before any session, its ticket is given back, its checkout is removed, and the command says why. A run that stops later keeps its ticket.
 
-**Changes by hand stay** (Akaden). A run starts from the files on master and with the earliest role that has something to do with the change. So far a changed `drawing.svg` brought the decorator back, a changed `decor.svg` or `labels.json` only compose, and a change in `map.svg` itself was lost with the next compose, unless it was in a group `.art` or a layer of its own. In a ticket's run (`ticket.begin`):
+**Changes by hand stay** (Akaden). A run starts from the files on master. A change in `map.svg` itself would be lost with the next compose, unless it is in a group `.art` or a layer of its own. In a ticket's run (`ticket.begin`):
 
-- The first step is the role whose file changed, then the roles after it, compose and the review. What no role makes, such as `title.json`, needs compose and the review.
+- The run is compose and the review (since 2026-12-28; before, it began with the role whose file changed). A new remark brings in the role it is for first, with the roles after it, and so does a shape of `map.svg` that a role takes over.
 - Each role's message, in every round, names the files and shapes that changed on master and says that they stay. The reviewer's says so too: a wanted change is no finding, a lost one is.
 - A shape changed in `map.svg` alone counts when the commit altered it and compose, run on the files as they are, would not draw it so. What a new look changed is thereby left out. The sandbox gets these shapes as `changed.svg`, in px, and the role takes them over into its own file.
 - The title and the compass in `map.svg` are the exception: compose places them by `title.json` and `compass.json`, where `by_hand` keeps a change. The run warns.
-- An alternate whose original changed gets the change first, by `mg patch <map> --update` (section 46): `mg q next` runs it in the map's checkout, prints its list and commits. When both maps changed a piece, the run waits: the command names the pieces and the checkout, the ticket stays claimed, and `mg wait` there goes on after the decision. Changes that cannot be merged give the ticket back. The run then starts with the decorator. For a ticket claimed with `mg q claim`, run the update yourself; the run warns when the change is not in.
+- An alternate whose original changed gets the change first, by `mg patch <map> --update` (section 46): `mg q next` runs it in the map's checkout, prints its list and commits. When both maps changed a piece, the run waits: the command names the pieces and the checkout, the ticket stays claimed, and `mg wait` there goes on after the decision. Changes that cannot be merged give the ticket back. For a ticket claimed with `mg q claim`, run the update yourself; the run warns when the change is not in.
 
 The roles do this work, not a program: the message and the review are what holds it. The run has the changes that the ticket named when it was claimed. What lands on master later is a new comment on the ticket.
 
-**The pull request** has the usual text (section 21), then `Closes #N`, and the comparison picture: the map's picture on master above, "Before", the new one below, "After", at one scale. A map without an earlier picture shows the new one alone. The hand-drawn maps are never in it. The picture is not in master's files: one commit of the branch adds `renders/compare.webp` and the next one takes it out, and the text links to the first. Merge with a merge commit, as always here: a squash would drop that commit, and with the branch gone the link would break in time. `renders/map.webp` is made as before.
+**A pull request that composes maps again** closes their compose-only tickets: `mg q tag <pull request>` also writes `Closes #N` into its text for each map whose `renders/map.webp` it changes and whose open ticket is compose-only. It may be given again. A ticket with a larger kind is left open. A map that looks the same after compose is in no pull request, so its ticket is closed by hand.
+
+**The pull request** of a run has the usual text (section 21), then `Closes #N`, and the comparison picture: the map's picture on master above, "Before", the new one below, "After", at one scale. A map without an earlier picture shows the new one alone. The hand-drawn maps are never in it. The picture is not in master's files: one commit of the branch adds `renders/compare.webp` and the next one takes it out, and the text links to the first. Merge with a merge commit, as always here: a squash would drop that commit, and with the branch gone the link would break in time. `renders/map.webp` is made as before.
 
 ## 49. The torn edge: `edge.py`
 

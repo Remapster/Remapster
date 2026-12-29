@@ -50,11 +50,11 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg advance 246 --done ROLE` | the same step for sessions started by hand |
 | `./mg next 246` | what comes next, and why |
 | `./mg q [--count N]` | the open regeneration tickets, GitHub issues for finished maps whose files, feedback or original changed on master: lowest number first, with map, age and who claimed it (SPEC 48) |
-| `./mg q next N` | claim the N oldest free ones and run them side by side, each in a checkout of its own; in the background |
-| `./mg q regen 9/3 76 [--why T] [--fresh] [--alternates]` | open a ticket by hand for each map (a zone: all its maps, also those never drawn), or comment on its open one. `--why` reaches the roles, `--fresh` draws from nothing, but for the places of the labels |
+| `./mg q next N` | claim the N oldest free ones and run them side by side, each in a checkout of its own; in the background. Compose-only tickets get no run and are left out |
+| `./mg q regen 9/3 76 [--kind K] [--why T] [--fresh] [--alternates]` | open a ticket by hand for each map (a zone: all its maps, also those never drawn), or comment on its open one. `--kind` is the work it needs: `compose-only`, `review-loop` or `full-regeneration`, and the larger one wins (a line `kind: review-loop` in a member's comment asks for one too). `--why` reaches the roles and without `--kind` means full-regeneration, `--fresh` draws from nothing, but for the places of the labels |
 | `./mg q regen --all`, `--type dungeon,city`, `--event abyssea` `[--except 222,9/3] [--dry-run]` | the same for finished maps, chosen by type and theme. When a change to mapgen needs it: the skill `map-generation-changes` |
 | `./mg q claim 246`, `./mg q release 246` | claim one ticket and start nothing; give it back |
-| `./mg q tag <pull request>` | put the label `mapgen-pr` on a pull request with maps that mapgen generated: without it their merge opens new tickets |
+| `./mg q tag <pull request>` | put the label `mapgen-pr` on a pull request with maps that mapgen generated: without it their merge opens new tickets. It also closes, with the merge, the compose-only tickets of the maps whose picture it changes |
 | `./mg accept 246 surveyor --by WHO --why W`, `./mg reruns 246 --cap N --by WHO` | the coordinator's: accept a failed trim (`reviewer`: a review of too few cells); set how many extra rounds a failed role or step gets in a review loop |
 | `./mg review 246 --by WHO` | a new review loop on a finished map; `--again` sends a reviewer that looked at too little back once more |
 | `./mg feedback add 246 --role R --by WHO --id ID --kind K --text T --why W` | add a remark to a role's feedback |

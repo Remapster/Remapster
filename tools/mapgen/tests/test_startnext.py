@@ -66,6 +66,20 @@ class Next(Queue):
         self.assertEqual((code, self.ran), (1, []))
         self.assertIn('no regeneration ticket is free', text)
 
+    def test_compose_only_tickets_get_no_run(self):
+        compose, review = Q.asked_note(None, False, 'compose-only'), Q.asked_note(None, False, 'review-loop')
+        add = lambda key, note: self.gh.issue(f'<!-- mapgen-queue map={key} -->{note}', labels=['mapgen-compose-only'])
+        add('900/0', compose)
+        raised, lowered = add('900/1', compose), add('901/0', review)
+        self.gh.comment(raised, 'kind: review-loop')
+        self.gh.comment(lowered, compose)
+        self.ticket('902/0')
+        code, text = self.go(5)
+        self.assertEqual(sorted(x[0] for x in self.ran), ['900/1', '901/0', '902/0'], text)
+        self.assertIn('skipped 1 compose-only tickets', text)
+        self.assertIn('900/0', text)
+        self.assertEqual(self.gh.said[min(self.gh.issues)], [])
+
     def test_two_at_once_take_different_ones(self):
         for key in ('900/0', '900/1', '901/0', '903/0'):
             self.ticket(key)

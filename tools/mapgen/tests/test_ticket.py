@@ -101,6 +101,7 @@ class Run(RUN.Base):
         self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
         said = []
         Q.push(RD.Repo(self.root), self.hub, a, c, say=said.append)
+        self.gh.comment(max(self.gh.issues), 'kind: review-loop')             # else what compose reads is compose-only, with no run
         self.assertTrue(Q.claim(self.hub, '900/0', 'Bev', self.root)[0], said)
         self.issue = T.load('900/0', self.root)['issue']
         return c
@@ -123,25 +124,23 @@ class Run(RUN.Base):
     def test_a_drawing_changed_by_hand(self):
         drawing = TS.PX_DRAWING.replace('L880,80 L880,272', 'L900,80 L900,272')
         c = self.by_hand(drawing__svg=drawing)
-        code, text = self.again('cartographer', 'decorator')
+        code, text = self.again()
         self.assertEqual(code, 0, text)
         self.assertIn('a new run: the last one is over', text)
-        self.assertEqual(self.ran(), ['cartographer1', 'decorator1', 'reviewer1'])
-        said = self.first_message('cartographer')
+        self.assertEqual(self.ran(), ['reviewer1'])
+        said = self.first_message('reviewer')
         self.assertIn('files of this map changed on master since its last run (zones/900/0/drawing.svg)', said)
-        self.assertIn('Those changes stay.', said)
-        self.assertRegex(said, r'- changed: wall-1 \([A-Z]-\d+/\w+, px 80 80 900 480\)')
-        self.assertNotIn('changed: wall-1', self.first_message('decorator'))          # the cartographer's
-        self.assertRegex(self.first_message('reviewer'), r'- changed: wall-1 .*of the cartographer')
+        self.assertIn('Those changes are wanted.', said)
+        self.assertRegex(said, r'- changed: wall-1 \([A-Z]-\d+/\w+, px 80 80 900 480\), of the cartographer')
         self.assertEqual(self.read('drawing.svg'), drawing)
         self.assertEqual(len(c), 40)
 
     def test_labels_changed_by_hand(self):
         self.by_hand(labels__json=json.dumps({'units': 'px', 'labels': [{'id': 'gate', 'type': 'place', 'anchor': {'map': [400, 300]}, 'label': {'text': 'Gate'}}]}))
-        code, text = self.again('decorator')
+        code, text = self.again()
         self.assertEqual(code, 0, text)
-        self.assertEqual(self.ran(), ['decorator1', 'reviewer1'])
-        self.assertIn('- new: gate', self.first_message('decorator'))
+        self.assertEqual(self.ran(), ['reviewer1'])
+        self.assertIn('- new: gate', self.first_message('reviewer'))
         self.assertIn('gate', self.read('labels.json'))
 
     def test_feedback_of_an_editor(self):
@@ -195,13 +194,13 @@ class Run(RUN.Base):
 
     def test_the_text_closes_the_ticket(self):
         self.by_hand(drawing__svg=TS.PX_DRAWING.replace('L880,80 L880,272', 'L900,80 L900,272'))
-        code, text = self.again('cartographer', 'decorator')
+        code, text = self.again()
         with open(os.path.join(self.b.root, 'pr', 'body.md')) as fh:
             self.assertIn(f'\nCloses #{self.issue}.\n', fh.read())
         self.assertFalse(T.waits(self.b))
         n = len(self.gh.calls)
         self.assertEqual(self.step(), 0)                     # nothing begins again
-        self.assertEqual(self.ran(), ['cartographer1', 'decorator1', 'reviewer1'])
+        self.assertEqual(self.ran(), ['reviewer1'])
         self.assertEqual({m for m, _, _ in self.gh.calls[n:]} - {'GET'}, set())
 
     def asked(self, *asked, changes=()):
@@ -227,6 +226,22 @@ class Run(RUN.Base):
         self.assertEqual(code, 0, text)
         self.assertEqual((self.ran(), len(self.composed)), (['reviewer1'], n + 1))
         self.assertIn('without a reason. No file changed for it.', self.first_message('reviewer'))
+
+    def test_a_named_kind_says_where_the_run_starts(self):
+        a = lambda kind, why=None: {'why': why, 'fresh': False, **({'kind': kind} if kind else {})}
+        with mock.patch('tools.mapgen.review.role_done', side_effect=lambda b, r: r != 'decorator'):
+            for asked, first in (([a('review-loop')], 'compose'), ([a('compose-only'), a('review-loop')], 'compose'), ([a('full-regeneration')], 'surveyor'),
+                                 ([a('review-loop'), a('full-regeneration')], 'surveyor'), ([a('full-regeneration'), a('compose-only')], 'surveyor'),
+                                 ([a('compose-only'), a(None)], 'decorator')):
+                with self.subTest(asked):
+                    self.assertEqual(T.first_asked(self.b, asked), first)
+
+    def test_a_review_loop_is_compose_and_the_review_with_the_reason(self):
+        T.save('900/0', {'map': '900/0', 'issue': 7, 'claim': 1, 'changes': [],
+                         'asked': [{'why': None, 'note': 'new floor tone', 'fresh': False, 'kind': 'review-loop'}]}, self.root)
+        code, text = self.again()
+        self.assertEqual((code, self.ran()), (0, ['reviewer1']), text)
+        self.assertIn('- "new floor tone"', self.first_message('reviewer'))
 
     def test_by_hand_without_a_reason_a_role_whose_inputs_changed(self):
         with mock.patch('tools.mapgen.review.role_done', side_effect=lambda b, r: r != 'decorator'):
@@ -274,7 +289,7 @@ class Run(RUN.Base):
 
 class Alternates(TA.Alternate):
     def test_the_original_changed(self):
-        """The update comes before the run; then the decorator works first. A run without it says what is missing."""
+        """The update comes before the run; then the review looks at it. A run without it says what is missing."""
         self.start()
         self.write(self.b, 'map.svg', '<svg/>')
         self.commit('the alternate begins')
@@ -287,8 +302,7 @@ class Alternates(TA.Alternate):
         self.assertEqual(why, {('zones/901/0/drawing.svg', '901/0')})
         doc = {'map': '900/0', 'issue': 7, 'changes': [[12, b, [list(r) for r in why]]]}
         self.assertEqual(T.found(self.b, doc['changes']), ([], [], []))
-        self.assertEqual(T.first_step([], doc['changes']), 'decorator')
-        self.assertEqual(T.first_step([], [[12, b, [['zones/901/0/decorator.feedback.json', '901/0']]]]), 'compose')
+        self.assertEqual(T.first_step([]), 'compose')
         for update in (False, True):
             if update:
                 L.update(self.b)
