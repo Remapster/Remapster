@@ -41,6 +41,45 @@
     "J-10": "south-east chamber and the bend below it mirror the west side, clean"
    },
    "summary": "The map shows the four halls, the chambers and their corridors as the game map does, at the data's place, with doorways at their true width, both flights of stairs and the six teleporter platforms. Every way is open, every wall joins, and no fault was found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:53Z",
+   "reviewed": {
+    "decor.svg": "85748bf1faf440ee9d9bd96e1458da230d727a3a",
+    "drawing.svg": "13cedd95236ed66244bc3a7a3b6ca4a42cb04980",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "10080104f091b498e953366f94fa9b1f9203cdec"
+   },
+   "coverage": {
+    "F-6": "unchanged; upper corner chamber and bend, doorways open, corners join",
+    "G-6": "platform is now a square with a disc, on the one in the texture, no fill; walls and doorways as before",
+    "F-7": "platform redrawn the same way, in the middle of its chamber, clear of the walls",
+    "G-7": "east half of that platform is right; chamber and bend unchanged, doorways open",
+    "H-6": "both platforms are the same square with a disc, centred in their chambers; walls as before",
+    "H-7": "unchanged; north hall open west, east and south only",
+    "I-6": "west part of the platform chamber right, corridor and bend unchanged with open doorways",
+    "I-7": "chamber, bend and hall corridor unchanged; the platform at its east edge is redrawn like the rest",
+    "J-6": "unchanged; upper corner chamber and bend, doorways open",
+    "J-7": "platform redrawn as a square with a disc, centred and clear of the walls; chamber open to the south",
+    "I-8": "unchanged; hall corridor and chamber join at an open doorway",
+    "J-8": "unchanged; east hall closed on its east and south sides",
+    "F-8": "unchanged; west hall closed on its west and south sides",
+    "G-8": "unchanged; hall corridor, chamber and bend join, doorways open",
+    "F-9": "unchanged; bend and south-west chamber join",
+    "G-9": "platform redrawn as a square with a disc, centred; chamber open only to the west",
+    "H-8": "north flight now only over the steps, x 1018 to 1030; the cross stands clear of the doorways, so the way round it is open",
+    "H-9": "south flight likewise; wall-1 and wall-2 cross at the middle of the chamber; their free ends, which lint lists, stop at columns and are meant",
+    "I-9": "platform redrawn as a square with a disc, centred; chamber open only to the east",
+    "F-10": "unchanged; south-west chamber and bend, doorways open",
+    "G-10": "unchanged; chamber open east and west, corners join",
+    "H-10": "unchanged; south hall open north, west and east only",
+    "I-10": "unchanged; chamber open west and east",
+    "J-9": "unchanged; bend and south-east chamber join, doorways open",
+    "J-10": "unchanged; chamber and the bend below it, corners join"
+   },
+   "summary": "All three findings of the zone review are put right: the six teleporter platforms are a square with a disc, the two flights of stairs lie only over their steps, and the cross-shaped wall stands in the centre chamber. The rest of the map is as it was, every way is open, and no new fault was found."
   }
  ],
  "findings": [
@@ -81,6 +120,13 @@
       "teleporter-east-south-end-chamber",
       "teleporter-east-south-end-chamber-disc"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All six are a 20 by 20 px square with a disc of radius 6, rm-s-decoration, no fill, on the same centres. At (960,768) the square and disc lie on those in the texture and the height map."
     }
    ],
    "role": "decorator",
@@ -109,7 +155,7 @@
    "category": "design",
    "title": "The round platforms are drawn otherwise than on 76/1 and 76/4",
    "text": "Here the platform is two circles, the outer one in wall ink with a paper fill. It is the same square platform with a blue disc as on the other maps, and people step on it, so it must not read as closed. Right for all five maps, as 76/4 has it (platform-centre and platform-centre-disc): a square of 20 by 20 px with a disc of radius 6 at its centre, both rm-s-decoration, no fill. The centres here are right: (960,768), (1088,768), (832,896), (1216,896), (896,1152), (1152,1152).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -138,6 +184,13 @@
       "stairs-north",
       "stairs-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both flights run from x 1018 to 1030, over the steps the texture shows, and no longer touch the walls. Their y positions still fit the climb."
     }
    ],
    "role": "decorator",
@@ -156,7 +209,7 @@
    "category": "correctness",
    "title": "Stairs run from wall to wall, on 76/2, 76/4 and 76/5 only over the flight",
    "text": "The texture shows steps only from x 1018 to 1030, with smooth borders on both sides. 76/2, 76/4 and 76/5 draw the same flight so, here the lines are 24 px long and touch both walls. Right: the same lines from x 1018 to 1030. Also in: H-9 (stairs-south).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -185,6 +238,13 @@
       "wall-1",
       "wall-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-1 and wall-2 are drawn as asked and cross at (1024,1088), between the columns. The 3D view shows solid panels there. The way round them to all four doorways is open."
     }
    ],
    "role": "cartographer",
@@ -199,7 +259,7 @@
    "category": "missing",
    "title": "The cross-shaped wall in the centre chamber is missing, 76/1 draws it",
    "text": "The room at (1024,1088) is the same as three rooms of 76/1, which have a cross of free-standing walls between five pillars (wall-88 to wall-93 there). ./mg view 76 3 --at 1024,1112 --yaw 0 --pitch -20 --height 8 shows the same panels here. The heightmap's notfloor list has them, their top at 11.85 over a floor of 4, from 1010.8 to 1037.2 in x and 1074.8 to 1101.2 in y; the halls trim cuts them away, so texture and heights do not show them. A player who comes in by one door has to walk round them. Right: two rm-s-wall_built lines as on 76/1, M1012,1088 L1036,1088 and M1024,1076 L1024,1100.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
