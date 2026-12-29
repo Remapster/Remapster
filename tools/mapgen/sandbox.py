@@ -32,6 +32,8 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   `walkable` and `interior` features only (in px for the roles in px), and walkable.floor-L<k>.png, a picture of each
   level's floor on the 2048 px grid: inputs, to tell walkways from decoration and scenery; no check reads them;
   barriers.geojson, the rock faces and thin walls that floor runs across, red in those pictures (SPEC 52);
+- stops.geojson, in px, and stops.png, a picture of it over the floor (SPEC 53), for a map whose setup made it: where
+  something unseen stops people and where they can drop. An input too: no check reads it;
 - gallery/: the wall-simplification examples of assets/examples/gallery (pinned like the style files) and their
   texture-map triples from <work root>/cache/gallery, leaving out every spot from the zone being drawn, its caption in
   gallery.json too (SPEC 9.5);
@@ -90,6 +92,7 @@ import glob
 import hashlib
 import json
 import logging
+import math
 import os
 import re
 import shutil
@@ -134,6 +137,7 @@ WITHHELD = ('edges.geojson', 'floor.geojson')     # the checks' reference: never
 WALKABLE = 'walkable.geojson'               # the walkable floor by level and the rooms: every role's input (Akaden)
 BARRIERS = 'barriers.geojson'                # beside it: the rock faces and walls its floor runs across (barriers.py)
 WALK_KINDS = ('walkable', 'interior')       # of its features: not the floor nobody walks, the edges or the water
+STOPS = 'stops.geojson'                     # the unseen walls and the drops (SPEC 53)
 ROOMS = 'rooms.geojson'                     # the rooms' floors from walkable.geojson, no street floor (SPEC 22.8)
 GALLERY = 'assets/examples/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
@@ -407,9 +411,34 @@ def walkable_pictures(doc, barriers=()):
     return out
 
 
+def stops_picture(doc, floor):
+    """stops.geojson (px) over a picture of the floor, made pale: RGB (PIL). Short strokes point to the side people come
+    from, for a drop its low side."""
+    from PIL import Image, ImageDraw
+    im = Image.blend(floor, Image.new('RGB', floor.size, (255, 255, 255)), 0.6)
+    dr = ImageDraw.Draw(im)
+    for f in doc['features']:
+        p, pts = f['properties'], f['geometry']['coordinates']
+        rgb = (20, 70, 220) if p['kind'] == 'drop' else (210, 0, 0) if p['stops'] == 'both ways' else (235, 110, 0)
+        dr.line([tuple(q) for q in pts], fill=rgb, width=3)
+        at = 3.0                                           # how far on the next stroke is
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]) if p['stops'] != 'both ways' else ():
+            long = math.hypot(x1 - x0, y1 - y0)
+            while at < long:                               # to the right of the way the line runs
+                ux, uy = (x1 - x0) / long, (y1 - y0) / long
+                dr.line([(x0 + ux * at, y0 + uy * at), (x0 + ux * at - uy * 7, y0 + uy * at + ux * 7)], fill=rgb)
+                at += 8
+            at -= long
+    dr.rectangle([70, 2024, 1130, 2047], fill=(255, 255, 255))
+    dr.text((80, 2030), 'red: an unseen wall that stops people both ways. orange: one that stops only who comes from the side of the '
+            'strokes. blue: a drop, the strokes on its low side', fill=(0, 0, 0))
+    return im
+
+
 def _walkable_files(bundle, R, folder, placed):
     """walkable.geojson and walkable.floor-L<k>.png in the sandbox: what people walk on, to tell walkways from
-    decoration and scenery (Akaden, 2026-12-20). An input only: no check reads the sandbox's copy."""
+    decoration and scenery (Akaden, 2026-12-20). Beside them, for the roles in px, stops.geojson and its picture. Inputs
+    only: no check reads the sandbox's copies."""
     src = os.path.join(bundle.zone, WALKABLE)
     if not os.path.exists(src):
         return
@@ -427,6 +456,14 @@ def _walkable_files(bundle, R, folder, placed):
         rel = f'walkable.floor-L{lv}.png'
         im.save(os.path.join(folder, rel), optimize=True)
         placed[rel] = None
+    src = os.path.join(bundle.zone, STOPS)
+    floors = walkable_pictures(doc) if R.in_px and os.path.exists(src) else {}       # a map set up before SPEC 53 has no stops
+    if floors:
+        with open(src, encoding='utf-8') as fh:
+            doc = LY.px_geojson(json.load(fh))
+        atomic_write(os.path.join(folder, STOPS), json_text(doc))
+        stops_picture(doc, floors[min(floors)]).save(os.path.join(folder, 'stops.png'), optimize=True)
+        placed.update({STOPS: None, 'stops.png': None})
 
 
 def _px_text(name, text, css, repo):

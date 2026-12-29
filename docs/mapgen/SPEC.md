@@ -109,6 +109,7 @@ zones/
       walkable.geojson             pieces, interiors, water and unreached components per level, in map units
       edges.geojson                outline and inner edges with their side (rise, drop, water, void)
       features.geojson             doors, zone lines (exits), lifts, sub-area boxes, markers
+      stops.geojson                unseen walls and drops (section 53)
       drawing.svg                  the agent's drawing
       labels.json                  the agent's labels (ornament entries)
       ornaments.json               the map's ornament file (docs/ornaments/format.md), for the maps that have one
@@ -182,6 +183,8 @@ The data stages make the files the agent reads and the checks use. Most are v1's
 | `walkable` | as v1 6.4, without line classes (the agent picks them). With `reach: off`, floors over each other keep their levels (below) | `walkable.geojson`, `edges.geojson` |
 | `features` | as v1 6.6, including the exit ornaments in `zones/<zone>/<id>/ornaments.json` | `features.geojson` |
 | `heights` | v1 6.5, written as 8-bit WebP per level with min and max in the sidecar, only for levels that have floor in `walkable.geojson`. The float rasters stay in the cache. The hillshade is computed in `compose`, not stored. | `heightmap.L<k>.webp` |
+| `barriers`, `drops` | section 52 | (cache) |
+| `stops` | the unseen walls and the drops people cannot get back up, section 53 | `stops.geojson` |
 | `texture` | **new**, section 7 | ~~`texturemap.L<k>.webp`, `texturemap.full.webp`~~ (cache, section 24) |
 | `refs` | game map as WebP. Spalose's art goes to the cache only, for `check`. | ~~`gamemap.webp`~~ (cache, section 24) |
 | `brief` | generated facts for the agent (section 9.1), from the data steps only | ~~`brief.md`~~ (`brief.md` in the run folder, section 24) |
@@ -189,7 +192,7 @@ The data stages make the files the agent reads and the checks use. Most are v1's
 
 **Levels with `reach: off`** (added 2026-12-22, after the run of zone 173). Zones with three or more maps count every floor of the bake, reached or not, because floors behind drops, lifts and doors are not reached from an entry (v1 Q10), and a cut map may hold no entry at all. v1 made one outline of all of it, on one level, so a bridge over a hall was in no level of its own: 173/2's was missed by the surveyor and the brief. The outline stays as it was, so no floor is lost, and each part of it has the lowest level that lies in it. The floors above that come on top of it, one outline per level, by the levels `reach` gives every span (the floors under it in its column). So a level-1 piece lies over level-0 floor, as with `reach: on`, and `heights`, `texture`, the brief and the surveyor's cover get every level there is. With `reach: on` nothing changed.
 
-~~`all`~~ `setup` runs these stages in this order (`cli.SETUP_PARTS`): frame, collision, bake, reach, features, walkable, heights, render, texture, refs, brief. The agent comes next, then ~~`drawcheck`,~~ `compose` and `check`.
+~~`all`~~ `setup` runs these stages in this order (`cli.SETUP_PARTS`): frame, collision, bake, reach, features, walkable, heights, barriers, drops, stops, render, texture, refs, brief. The agent comes next, then ~~`drawcheck`,~~ `compose` and `check`.
 
 ## 7. The texture map
 
@@ -2104,6 +2107,47 @@ Of the maps whose reach is `on`, this changes 10: 125/0, and by 0.3% to 36% of t
 `measure.py drops` stays as it is. It compares a drawing with the height maps, which know neither walls nor what is joined on foot, so it lists every cliff: right for finding a missing line, too much for finding a one-way.
 
 Measured against drops known by eye: all five on 5/0, five of seven on 125/0, the one on 100/0, 91/0 and 110/0 each, all three broken bridges of 149/0, the river bank of 82/0 but not its palisades and stones, four or so of the eleven of 267/0, whose mouths are slopes with small faces. Most maps list 0 to 8; 79/1 with its terraces of ruins lists 28.
+
+## 53. Unseen walls and drops: `walker.py`, `stops.py`
+
+Added 2026-12-29, approved by Akaden after an investigation with tries in the game. Setup's stage `stops` writes `stops.geojson`: lines where something people cannot see stops them (`unseen`), and where they can drop but not get back up near there (`drop`). It is data for the drawing roles and the reviewer. No check, gate or finding of the software reads it.
+
+**The walker** (`walker.py`) goes over the zone's collision as a player does. We chose its rules from walks of our own with a test character in the client; no other project's code or numbers are in it.
+- The body is a ball of radius 0.70, its centre 0.75 yalms over the feet. A face whose normal has an up part of 0.72 or less is a wall. It pushes only from the side its normal looks to, so many walls let people through from behind.
+- The feet stand on the highest surface at most 0.45 over them, and fall from any height where there is none.
+- `Ground` has a standing place each half yalm on every floor, and where a step in 8 directions leads from it. Ground less than 2 yalms under a face that looks up is inside something and is left out.
+
+**What people reach** starts at the zone lines, doors and lifts of the zone and the seeds of `settings.json`; off the fields also on each ground of 100 yalm² or more on the map's floor.
+
+**Unseen**: a wall that the walker touches and that has nothing drawn within 0.4 yalms and 45 degrees along at least half of it, asked of each face of the collision (nearly all are under 5 yalms wide). It gets a line only where it is what closes the way: with all unseen walls taken away, the walker gets 2.5 yalms on. **Drop**: an edge where the walker comes down 1 yalm or more in one step and 1.5 or more at the middle one of its places, with no step back up. It is the height at the edge alone: with the slope over it, people may fall twice as far.
+
+**What is left out**, so that the lists can be read:
+- a drop from whose foot people walk back to its top within 100 yalms, all along it, and one under 2 yalms wide beside a longer one or with any way back;
+- an unseen wall under 6 yalms across, when something upright is drawn within 3 yalms behind all of it (people see what stops them), or when people walk round it within 100 yalms;
+- a wall under 12 yalms across round less than 25 yalm² (a post, a tree), when nothing lies past it or the ground past it is not far on foot either.
+
+We compared the lines with 1614 walks in the game, in 30 zones with 106 maps. Each drop the test character came down has its line, except where the walker gets back up within 100 yalms or cannot reach the top, such as a roof or a hilltop. Some walls that stopped somebody have none: they are short, with something drawn behind them.
+
+Pieces of one wall up to 3 yalms apart, and of one drop up to 5, are one line, unless a walker gets through between them. A stretch under 3 yalms takes the properties of the stretch beside it.
+
+| map | unseen walls without this | with it | drops without this | with it |
+|---|---|---|---|---|
+| 97/0 | 683 | 171 | 2735 | 119 |
+| 119/0 | 854 | 185 | 2701 | 113 |
+| 51/0 | 257 | 82 | 140 | 10 |
+| 79/2 | 70 | 22 | 48 | 6 |
+| 83/0 | 174 | 93 | 230 | 23 |
+| 118/0 | 256 | 129 | 264 | 14 |
+
+**The file.** GeoJSON lines in map units, in `zones/`. The points run so that people who come from the right are stopped, on the map as one looks at it; the right of a drop is its low side. Properties: `kind`; `stops`, `both ways` or `from the right`; `from` (a wall) or `down_to` (a drop), that side of the map, absent where the line bends too much; `beyond` (a wall), `ground` people reach or `unreached`; `fall` and `way_back` (a drop), whether the walker finds any way up again, however long; `h`, the lowest and highest height, and `length`, in yalms.
+
+**In the sandboxes** of the roles that work in px it is `stops.geojson`, with `stops.png`, all lines over the floor; the zone reviewer has the file for each map. A map set up before has none, and all works without it.
+
+**What it cannot know**: doors and gates, which the server opens; things that move; cutscenes and warps. The rooms are left out too: the tries did not cover them. `beyond` looks only at the strip right behind a wall, so `unreached` lines count as well.
+
+**Not `barriers.geojson`** (section 52), which lists where `walkable.geojson` runs across a rock face or a wall, seen or not. The brief's table of drops comes from the bake and has more; `stops.geojson` has the places the walker found.
+
+**No finished map is out of date for it.** `stops.py` and `walker.py` are not in `made.CODE`, the file is not in `made.DATA`, and no role's `reads` name it. When the stage fails, the log says so and setup goes on without the file (`barriers.advice`). `notfloor` makes it anew with the floor.
 
 ## Review responses
 

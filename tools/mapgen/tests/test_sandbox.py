@@ -475,6 +475,26 @@ class AgentInTests(Sandbox):
             fh.write('{}')
         self.assertTrue(any('edges.geojson' in p for p in sandbox.verify(self.folder, self.repo.root, pin=False)))
 
+    def test_the_unseen_walls_are_an_input_when_there(self):
+        """stops.geojson (SPEC 53) in px, with its picture, for the roles in px. A map from before it has none."""
+        self.assertFalse(os.path.exists(self.path('stops.geojson')))
+        line = {'type': 'LineString', 'coordinates': [[230, 30], [230, 60]]}
+        self.b.write_features([{'type': 'Feature', 'id': 'drop.0.a', 'geometry': line,
+                                'properties': {'kind': 'drop', 'stops': 'from the right', 'down_to': 'W'}}], 'geometry', 'stops.geojson')
+        bare = sandbox.walkable_pictures(self.b.read_json('geometry', 'walkable.geojson'))[0]
+        for role, there in (('cartographer', True), ('surveyor', False)):
+            placed = {}
+            with tempfile.TemporaryDirectory() as d:
+                sandbox._walkable_files(self.b, sandbox.ROLES[role], d, placed)
+                self.assertEqual({'stops.geojson', 'stops.png'} <= set(placed), there)
+                if there:
+                    with open(os.path.join(d, 'stops.geojson')) as fh:
+                        doc = json.load(fh)
+        self.assertEqual(doc['features'][0]['geometry']['coordinates'], [[920, 120], [920, 240]])
+        im = sandbox.stops_picture(doc, bare)
+        blue = [x for x in range(905, 935) if im.getpixel((x, 123)) == (20, 70, 220)]          # a stroke, to the low side
+        self.assertEqual((min(blue), max(blue)), (913, 921))
+
     def test_frame_and_exits(self):
         with open(self.path('frame.json')) as fh:
             fr = json.load(fh)

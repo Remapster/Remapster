@@ -197,15 +197,19 @@ def build(bundle):
 
 
 def advice(stage, bundle, client=None):
-    """`build` here or the drops' (ways.py). Both only help the roles: when one fails, the log says so and setup goes on without its list."""
+    """`build` here, the drops' (ways.py) or the stops' (stops.py). All only help the roles: when one fails, the log says so and setup
+    goes on without its list."""
     from . import ways
-    t0, name = time.time(), FILE if stage == 'barriers' else ways.FILE
+    t0, name = time.time(), {'barriers': FILE, 'drops': ways.FILE, 'stops': 'stops.geojson'}[stage]
     try:
         if stage == 'barriers':
             return build(bundle)
         from tools.gatherers.dat import Client
+        if stage == 'stops':
+            from . import stops
+            return stops.build(bundle, client or Client())
         return ways.build(bundle, client or Client())
-    except Exception as e:
+    except (Exception, SystemExit) as e:          # zonecut ends the program where the game has no records of a zone
         bundle.log(f'{stage}-failed', t0, error=f'{type(e).__name__}:{e}'.replace(' ', '_')[:200])
         if bundle.exists('geometry', name):       # of an older floor
             os.remove(bundle.path('geometry', name))
