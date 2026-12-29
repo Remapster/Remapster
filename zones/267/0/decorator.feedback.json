@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "cave-drops-one-way",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Draw a red one-way arrow (E-09) at each of these eleven cave mouths, where the covered way ends high above the snow field. Each arrow crosses the drop at the px given, with its tail in the cave and its head on the field: F-8 (817, 994) pointing down (south); G-9 (871, 1100) right (east); H-7 (1039, 915) up (north); H-8 (1041, 996) down; I-8 (1168, 963) down; H-9 (1080, 1197) left (west); I-10 (1168, 1219) down; G-10 (857, 1228) left; G-10 (870, 1323) right; H-10 (984, 1324) left; H-11 (1041, 1348) down. The ways are only about 8 to 10 px wide, so use the smallest size, 0.3, and move an arrow by a px or two where its head would touch a wall. The other cave mouths get no arrow.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: in the height map the cave floor ends about 7 yalms above the field at each of these mouths, and the ground there is steeper than 50 degrees on every line through the mouth, so people can drop out but not climb back in. Without the arrow the caves look open both ways.",
+   "applies_to": {
+    "box": [
+     200.0,
+     225.0,
+     296.25,
+     341.25
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
