@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "93/18",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -56,6 +56,38 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    973,
+    954,
+    1013,
+    970
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The lift in the north of the hall is not drawn",
+   "text": "It is the same covered lift tower on a plank platform that 93/1 and 93/2 draw and name (seen with mg view). It stands here with its ramps at about 973-1013, 954-970 in the texture, and the map shows bare floor. Right: a plain platform with the label \"Elevator\" as on 93/2 (E-10, Z-01). The other platform, at 1012-1044, 1017-1033, carries an open crane and is no lift: it stays out, as on 93/1.",
+   "status": "open"
   }
  ]
 }
