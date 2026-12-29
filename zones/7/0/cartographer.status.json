@@ -1,0 +1,190 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasm-pit",
+   "text": "The chasm is a pit (W-12). Its bottom at -40 yalm in the data is an invisible surface. The data has it in three pieces with straight ends; I joined them round (900,955) and (1050,1062) into one line as the game map draws it, so nothing in the data stands behind those two joins.",
+   "applies_to": {
+    "box": [
+     796,
+     736,
+     1062,
+     1250
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-ways-wide",
+   "text": "The ledge ways along the chasm and its five bridges are only 3 to 4 px wide in the data. They are drawn about 8 px wide, so that floor shows between their two lines; the pit is narrower there.",
+   "applies_to": {
+    "box": [
+     836,
+     808,
+     1028,
+     1208
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-ledge-ends",
+   "text": "Short lines across the ledge ways at (861,871), (1002,1160) and (1020,1159): drops of about 20 yalm between a higher way in the north and a lower one in the south. I did not see whether players use them as a way down.",
+   "applies_to": {
+    "box": [
+     854,
+     866,
+     1026,
+     1164
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "covered-ways",
+   "text": "All tunnels between the plains, the chasm and the exits are covered ways (E-08), as the game map shows only mountains there. Mountains must leave the dashed lines clear.",
+   "applies_to": {
+    "box": [
+     768,
+     764,
+     1122,
+     1312
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exit-z074-drop",
+   "text": "The tunnel from exit z074 ends at (1072,982) at a shelf 5 to 7 yalm over the next tunnel: a drop from north to south with no way back, so reach calls the exit cut off. It needs a red arrow pointing down (E-09).",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     996,
+     850,
+     1084,
+     990
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel-wall-919",
+   "text": "The dashed line at (919,1167) parts two tunnels that lie side by side, about 0 and -19 yalm high. They join only by the loop in the south.",
+   "applies_to": {
+    "box": [
+     908,
+     1158,
+     930,
+     1178
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doors-in-the-open",
+   "text": "The 22 doors of the brief stand in the open plains with no wall or room at them, so nothing is drawn. I take them for the game's movable obstacles.",
+   "applies_to": {
+    "box": [
+     590,
+     925,
+     1460,
+     1265
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tor-cracks",
+   "text": "The dark star on top of Parradamo Tor is five deep cracks in the hilltop, drawn as pits. The broken lines round the hill are its cliffs; the gaps between them are the slopes people can climb.",
+   "applies_to": {
+    "box": [
+     1244,
+     1020,
+     1380,
+     1180
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mounds",
+   "text": "The thin arches in the plains are mounds of about 5 yalm. They stand where the heights have them, not where the game map prints its arcs. Steep strips on their flanks too short to matter have no line.",
+   "applies_to": {
+    "box": [
+     560,
+     780,
+     1520,
+     1325
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   },
+   "outputs": {
+    "drawing.svg": "69fd785d8e1d3862635bab1f6a6faad27d1f95ab"
+   }
+  }
+ ]
+}
