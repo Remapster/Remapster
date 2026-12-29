@@ -1,0 +1,168 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.999; all floor 0.997); marked not floor, in none of these shares: 807 m.u.² of reached floor: halls.ops[1] 807 (ceilings, ledges and tops of walls, door lintels, canopies on columns and tops of the teleporter posts: all people walk on lies under 6 yalm); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ddd84108b9ce7c3cff131baa4f9f73429ea20e67",
+    "frame.json": "89b2cb42c8811bc89410adc825b6abb8bb2fbb43",
+    "walkable.geojson": "6b880fae8c4ef590fa3d96a772a3521fcbe97d96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The map is one storey with two heights: the north and south halls and their side chambers lie at 0 yalm, the west and east halls, the middle chamber (256,240) and the chambers joined to them at 4 yalm. No walkway crosses over another. The pieces the brief lists as L1 and L2 (P1 to P690, 'crosses the floor') are ceilings, wall ledges, door lintels and canopies on columns. The trim marks them as not floor: draw no bridge, no floor-L1 and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     192,
+     176,
+     320,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-north",
+   "text": "Stairs in the corridor from the north hall (0 yalm) up to the middle chamber (4 yalm).",
+   "applies_to": {
+    "box": [
+     252,
+     217,
+     260,
+     231
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-south",
+   "text": "Stairs in the corridor from the south hall (0 yalm) up to the middle chamber (4 yalm).",
+   "applies_to": {
+    "box": [
+     252,
+     249,
+     260,
+     263
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "blind-doors",
+   "text": "The chambers and halls have door shapes on sides where nothing lies behind: short stubs past the wall in the picture. They are wall decoration or closed doors, and the game map draws none of them. Close the wall there. Openings are only where a corridor joins, as wide as the door there, not as wide as the corridor as on the game map.",
+   "applies_to": {
+    "box": [
+     192,
+     176,
+     320,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "centre-columns",
+   "text": "One free-standing column, about 3.5 yalm (6 px) thick, stands in the middle of each of the four halls, at (256,192), (208,256), (304,256) and (256,288), and of the chambers at (208,208), (304,208), (208,320) and (304,320). The trim cuts it at 3 yalm, so the picture shows floor there; the tiny closed line in the preview is its foot. The middle chamber (256,240) has five thinner ones in a cross, which have no line. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     192,
+     176,
+     320,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporters",
+   "text": "The blue discs in six chambers, at (224,224), (288,224), (208,288), (304,288), (240,320) and (272,320), are teleporter platforms about 1 yalm high with four posts, not water. The markers map_to_b to map_to_e and teleporter_f and teleporter_g stand on them. The posts are cut at the top.",
+   "applies_to": {
+    "box": [
+     200,
+     216,
+     312,
+     328
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The game map draws only the outlines of halls, chambers and corridors, and the trim removes none of them. Removed: ceilings, upper walls, and columns above 3 yalm with their canopies.",
+   "applies_to": {
+    "box": [
+     192,
+     176,
+     320,
+     328
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ddd84108b9ce7c3cff131baa4f9f73429ea20e67",
+    "frame.json": "89b2cb42c8811bc89410adc825b6abb8bb2fbb43",
+    "walkable.geojson": "6b880fae8c4ef590fa3d96a772a3521fcbe97d96"
+   },
+   "outputs": {
+    "trim.json": "f569419e6783c5bc3e716dddda9de0344b6c2321"
+   }
+  }
+ ]
+}
