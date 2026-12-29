@@ -1,0 +1,60 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/6",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:57Z",
+   "reviewed": {
+    "decor.svg": "5296e40e969538fd6ddd659597e86b169aaf7c16",
+    "drawing.svg": "069173e59231aed7e638ac2cf276fe930fbc65f8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b87d7b47d83e907867478ac418419eb1d051103a"
+   },
+   "coverage": {
+    "G-7": "the passage to 86/1 is open and fades out; nothing else in the cell",
+    "G-8": "both walls follow the rock and the game map; the way to 86/8 is open and fades out. The drops flagged at (898, 979), (921, 965) and (938, 1012) are short rock faces of 1.1 to 1.2 yalm at the wall's foot and need no line",
+    "H-8": "the wall closes the northeast side hole (raised). The floor rightly runs through the dark patch: the game map shows plain ground, so no water. The west hole is rightly out: a step of about 4 yalm, which is the 3.2 yalm drop flagged at (970, 1010). The other flagged drops are short faces at the wall, boulder and low rocks, which people walk round",
+    "I-8": "the passage to 86/7 is open and fades out; nothing else in the cell",
+    "H-9": "the passage to 86/8 is open and fades out; nothing else in the cell"
+   },
+   "summary": "The cave is clear and true to the data and the game map: one way through, four open passages, walls that join. One thing is missing: the side hole northeast of the low ground, whose floor lies level with it, is walled off."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-8/b1",
+   "box": [
+    987,
+    987,
+    1011,
+    1003
+   ],
+   "ids": [
+    "floor-1",
+    "wall-tb4042",
+    "wall-t66fe9"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The northeast side hole is walled off, though its floor is level with the cave's",
+   "text": "wall-tb4042 and wall-t66fe9 meet at (990, 996) and run across the mouth of a side hole. The height map has no step there: from (984, 1004) through the mouth to the end at about (1007, 995) the ground stays between -2.5 and -1.4 yalm. The texture and the 3D view show sand running in, about 5 yalm wide and over 10 yalm long, closed by rock at the end. The walkable floor is missing there for the same reason as in the dark patch beside it, the water flag, and that patch is drawn as floor. The game map leaves the hole out, but the map is to show floor the game map leaves out (M-01, F-02), and the hole is too deep for a nook that can go (W-07). Right would be: floor-1 goes on into the hole, and the wall follows the rock round it, roughly (988, 995), (989, 992), (995, 988), (1002, 988), (1010, 993), (1005, 998), (1001, 996), (997, 996), (995, 999), (997, 1002), then on along wall-t66fe9. It is a dead end: closed, with no passage. Leave the west hole at (964, 1008) out: it lies above a step of about 4 yalm. If you find something that keeps people out of the northeast hole, say what it is and refuse this.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
