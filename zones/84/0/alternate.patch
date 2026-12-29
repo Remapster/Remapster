@@ -1,6 +1,6 @@
 alternate 84/0 of 105/0, layout 1
 drawing.svg   from 39bb955001a404c8a487e179d195f5c972fb76c5 gives 3e6ebf1aa7ebae49876fbcba92f7927e57b7c292
-decor.svg     from c1cb5534cb49ac3579095edbb71b148a5a1ceae6 gives 0a4d71de54f5e116a7c78e992e0d49c124c7ed0e
+decor.svg     from c1cb5534cb49ac3579095edbb71b148a5a1ceae6 gives 7368c1115efca82f3d00c7b3e790eaca3e34d2da
 labels.json   from b5d2bf27012bc3275f35b1f38dd45768d09e815a
 --- 105/0/drawing.svg
 +++ 84/0/drawing.svg
@@ -1121,3 +1121,125 @@ labels.json   from b5d2bf27012bc3275f35b1f38dd45768d09e815a
 -"/>
 -</g>
  </svg>
+--- 105/0/decor.svg
++++ 84/0/decor.svg
+@@ -241,20 +241,6 @@ <path id="road.downs" data-layer="decorations" class="rm-f-road" fill-rule="even
+ L1325,1022
+ L1331,1035.5
+ L1332.5,1037
+-L1347.5,1045.5
+-L1356,1057
+-L1365,1070
+-L1367,1071.5
+-L1381,1075.5
+-L1383.5,1075
+-L1395.5,1070
+-L1392.5,1064
+-L1382,1068.5
+-L1370,1065
+-L1362,1053
+-L1362,1053
+-L1353,1041
+-L1351.5,1040
+ L1336.5,1031.5
+ L1331,1018.5
+ L1330.5,1018
+@@ -308,13 +294,13 @@ <use id="hill.11" data-layer="decorations" height="31.6" href="#rm-hill" width="
+ <use id="hill.11" data-layer="decorations" height="31.6" href="#rm-hill" width="33.5" x="1203.3" y="1104.2" transform="translate(2440,0) scale(-1,1)"/>
+ <use id="hill.12" data-layer="decorations" height="32.3" href="#rm-hill" width="34.2" x="1266.9" y="1099.6"/>
+ <use id="hill.13" data-layer="decorations" height="34" href="#rm-hill" width="36" x="1233" y="1106"/>
+-<use id="tree.1" data-layer="decorations" height="56.2" href="#rm-tree" width="47.5" x="768.2" y="618"/>
++<use id="tree.1" data-layer="decorations" height="56.2" href="#rm-tree" width="47.5" x="822.2" y="638"/>
+ <use id="tree.2" data-layer="decorations" height="47.8" href="#rm-tree" width="40.5" x="891.8" y="630" transform="translate(1824,0) scale(-1,1)"/>
+-<use id="tree.3" data-layer="decorations" height="47.8" href="#rm-tree" width="40.5" x="708.8" y="700"/>
++<use id="tree.3" data-layer="decorations" height="47.8" href="#rm-tree" width="40.5" x="692.8" y="686"/>
+ <use id="tree.4" data-layer="decorations" height="54.6" href="#rm-tree" width="46.2" x="798.9" y="905.5" transform="translate(1644,0) scale(-1,1)"/>
+ <use id="tree.5" data-layer="decorations" height="47.8" href="#rm-tree" width="40.5" x="741.8" y="911"/>
+ <use id="tree.6" data-layer="decorations" height="49.4" href="#rm-tree" width="41.8" x="1026.1" y="744.5" transform="translate(2094,0) scale(-1,1)"/>
+-<use id="tree.7" data-layer="decorations" height="56.2" href="#rm-tree" width="47.5" x="1192.2" y="770"/>
++<use id="tree.7" data-layer="decorations" height="56.2" href="#rm-tree" width="47.5" x="1195.2" y="766"/>
+ <use id="tree.8" data-layer="decorations" height="49.4" href="#rm-tree" width="41.8" x="1270.1" y="821.5" transform="translate(2582,0) scale(-1,1)"/>
+ <use id="tree.9" data-layer="decorations" height="56.2" href="#rm-tree" width="47.5" x="972.2" y="841"/>
+ <use id="tree.10" data-layer="decorations" height="49.4" href="#rm-tree" width="41.8" x="1023.1" y="887.5" transform="translate(2088,0) scale(-1,1)"/>
+@@ -359,20 +345,20 @@ <path id="arbor.branches" data-layer="landmarks" class="rm-s-decoration" d="
+ M588,664
+ L594,673
+ "/>
+-<path id="arrow.z2xa.shaft" data-layer="decorations" class="rm-s-leader" d="M926,866 L934.5,874.5"/>
+-<path id="arrow.z2xa.head" data-layer="decorations" class="rm-f-label" d="
+-M944.4,884.4
+-L924.2,874.8
+-L933.8,873.8
+-L934.8,864.2
+-Z
+-"/>
+-<path id="arrow.z2xe.shaft" data-layer="decorations" class="rm-s-leader" d="M966,983 L957.5,991.5"/>
+-<path id="arrow.z2xe.head" data-layer="decorations" class="rm-f-label" d="
+-M947.6,1001.4
+-L957.2,981.2
+-L958.2,990.8
+-L967.8,991.8
++<path id="arrow.z2cc.shaft" data-layer="decorations" class="rm-s-leader" d="M995,957 L986.5,965.5"/>
++<path id="arrow.z2cc.head" data-layer="decorations" class="rm-f-label" d="
++M976.6,975.4
++L986.2,955.2
++L987.2,964.8
++L996.8,965.8
++Z
++"/>
++<path id="arrow.z2c8.shaft" data-layer="decorations" class="rm-s-leader" d="M1187,1449 L1173,1443.3"/>
++<path id="arrow.z2c8.head" data-layer="decorations" class="rm-f-label" d="
++M1160,1438
++L1182.3,1439
++L1173.9,1443.7
++L1176.6,1452.9
+ Z
+ "/>
+ </g>
+@@ -397,20 +383,6 @@ <path id="gatehouse.bolieevre.east" data-layer="landmarks" class="rm-f-paper rm-
+ "/>
+ </g>
+ <g id="jeuno-road" data-name="Jeuno Road">
+-<path id="gatehouse.artisan.north" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+-M1536.65,1084.58
+-L1544.42,1092.35
+-L1546.55,1090.23
+-L1538.77,1082.45
+-Z
+-"/>
+-<path id="gatehouse.artisan.south" data-layer="landmarks" class="rm-f-paper rm-s-building" d="
+-M1527.45,1093.77
+-L1535.23,1101.55
+-L1537.35,1099.42
+-L1529.58,1091.65
+-Z
+-"/>
+ </g>
+ <g id="beaucedine-tunnel" data-name="Beaucedine Tunnel">
+ </g>
+@@ -425,6 +397,13 @@ <g id="ledges" data-name="Ledges">
+ <g id="ledges" data-name="Ledges">
+ </g>
+ <g id="ruins" data-name="Ruins">
++<path id="tower.j7" data-layer="landmarks" class="rm-f-paper" d="
++M1258.5,931.5
++L1278.5,931.5
++L1278.5,950.5
++L1258.5,950.5
++Z
++"/>
+ </g>
+ <g id="coast" data-name="Coast">
+ <path id="water.sea" data-layer="water" class="rm-f-water" fill-rule="evenodd" d="
+@@ -481,7 +460,10 @@ <path id="water.sea" data-layer="water" class="rm-f-water" fill-rule="evenodd" d
+ L1536,1010
+ L1556,1024
+ L1552,1043
+-L1545,1096
++L1553,1049
++L1552,1057
++L1554,1069
++L1550,1095
+ L1543,1102
+ L1533,1106
+ L1524,1111

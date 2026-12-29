@@ -1,0 +1,190 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3e6ebf1aa7ebae49876fbcba92f7927e57b7c292",
+    "edges.geojson": "72992067415f1b476f820f0e8f5189a4a0d6a126",
+    "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+    "frame.json": "91e9db3c5d4b58b76d2147d92dc69fb6d3f53d34",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "bbf2483d301c05d81eab291fd9083bcaa1fa92b6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "artisan-bridge-gone",
+   "text": "Row 2: the name Artisan Bridge, its two gatehouse blocks and the arrow to Upper Jeuno are taken out, though the game map still prints the name: the way is closed in this zone (E-11).",
+   "applies_to": {
+    "box": [
+     1504,
+     1040,
+     1840,
+     1215
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "eldieme-labels",
+   "text": "Eleven exits lead out, eight of them (seven mounds and the island) to The Eldieme Necropolis [S], with six labels for these eight. z2cg and z2cc share one, z2c6 and z2c8 share one; z2cc and z2c8 point to theirs with a short arrow in decor.svg. z2ce is 167 px from z2cc and compose draws its label from exits.json, so it has its own, to the north. The long leaders of z2ci, z2ce and z2ca are there because no label fits on the downs. The leader of z2ca goes through the gate _2c4, so it crosses only one wall, and runs over the road there.",
+   "applies_to": {
+    "box": [
+     360,
+     330,
+     1580,
+     1465
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-moved",
+   "text": "Three trees of the original stood on or against the new walls and are moved clear of them: tree.1 from (792,672) to (846,692), between the two trees the game map draws there, tree.3 by (-16,-14), tree.7 by (3,-4). The rest stand as on the original.",
+   "applies_to": {
+    "box": [
+     690,
+     620,
+     1245,
+     825
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "road-ends-at-fort",
+   "text": "Row 4: the road ends at about (1335,1037), before the new fort wall, as the texture shows. On the original it runs on to (1395,1070).",
+   "applies_to": {
+    "box": [
+     1320,
+     1025,
+     1400,
+     1080
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "j7-tower-paper",
+   "text": "The closed fort in J-7 is filled with the paper colour, so that it does not read as floor. It has no name: neither the game map nor the data names it, only a marker for the campaign fort stands there.",
+   "applies_to": {
+    "box": [
+     1256,
+     929,
+     1281,
+     953
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sea-follows-coast",
+   "text": "The water follows the new coast line where the bridge began, x 1543 to 1554.",
+   "applies_to": {
+    "box": [
+     1543,
+     1043,
+     1555,
+     1102
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "coveffe-close",
+   "text": "Coveffe Barrows stands 0.7 px from the road and 1.2 px from the wall, as on the original, where nothing under it changed. Left as approved.",
+   "applies_to": {
+    "box": [
+     757,
+     963,
+     865,
+     1031
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-ruins-left-out",
+   "text": "The bits of brick wall on some mounds, the bridges and stones of rows 10 to 18 and the ramps in F-5, F-6, K-8 and K-9 get no decor: the first are too small to draw, and the ramps show no steps.",
+   "applies_to": {
+    "box": [
+     640,
+     560,
+     1440,
+     1300
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3e6ebf1aa7ebae49876fbcba92f7927e57b7c292",
+    "edges.geojson": "72992067415f1b476f820f0e8f5189a4a0d6a126",
+    "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+    "frame.json": "91e9db3c5d4b58b76d2147d92dc69fb6d3f53d34",
+    "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+    "walkable.geojson": "bbf2483d301c05d81eab291fd9083bcaa1fa92b6"
+   },
+   "outputs": {
+    "decor.svg": "7368c1115efca82f3d00c7b3e790eaca3e34d2da",
+    "labels.json": "a89584c91d48bb5d93cf9a9b28ad136d7ac8d3f0"
+   }
+  }
+ ]
+}
