@@ -1,10 +1,14 @@
-# Outer Ra'Kaznar [U1], map 275/7, round r0
+# Outer Ra'Kaznar [U1], map 275/7, round r1
 
-There were no remarks and no findings. The whole map is drawn: the great hall, three round chambers, the corridors between them and two passages.
+## Findings
+
+- **F001** (corridors too narrow, chambers too small): fixed. The corridors went from 12 to 18 px, and the chambers from about 46 to 54 px across.
+
+There were no remarks. The whole map is drawn: the great hall, three round chambers, the corridors between them and two passages.
 
 ## Moved or left out on purpose
 
-- **Walls** stand at the foot of the wall, seen in 3D. Corridors and doorways are 12 px wide; the floor slabs in the texture map run on behind the walls. The stepped slab edges at the hall's sides are one diagonal wall each.
+- **Corridors** are 18 px wide and the round chambers full octagons, on the edge of the walkable floor, as on the other maps of the zone. The visible walls stand about 3 px further in. Doorways keep 12 px. The stepped slab edges at the hall's sides are one diagonal wall each.
 - **Benches** that stick out through the hall's walls are left out, as the surveyor suggested.
 - **Ornaments** on the floor and the slope, and the corbels on the walls, have no line.
 - **Passages** to 275/4 (north) and 275/8 (east) are open, by E-01. The game map draws both closed.

@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "54895ef60ba7df4356e3dc62ecf0d4908402f15b",
+    "features.geojson": "c3ffc36307805e2b50718d8fc836f540e638efe7",
+    "frame.json": "85bcb85335a0eec64903807156b4ce909d3de5f0",
+    "trim.json": "fa5244399c1b98c2ab6debbe6d94768518fe7d4b",
+    "walkable.geojson": "97bafb520d1c13ac97b7185ab6607351acfa799f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -79,24 +96,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "wall-foot",
-   "text": "The walls stand at the foot of the wall, up to 4 px inside the edge of the floor slabs in the texture map: corridors and doorways are 12 px (7.5 yalm) wide, not 18. The slab runs on behind the wall. The hall's stepped slab edges are one diagonal wall each. The game map draws the corridors wider.",
-   "applies_to": {
-    "box": [
-     832,
-     760,
-     1244,
-     1184
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
    "id": "passages-open",
    "text": "Both passages are open by E-01, north to 275/4 at (992,795) and east to 275/8 at (1207,1024); the game map draws both closed. Their way past is marked as not covered, as only their own ceiling lies over them.",
    "applies_to": {
@@ -105,6 +104,25 @@
      756,
      1244,
      1034
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-width",
+   "text": "Since r1 the corridors are 18 px wide, on the edge of the walkable floor, and the round chambers are full octagons 54 px across, as on the other maps of the zone. The short stubs at the mouths leave each doorway its 12 px. In 3D the walls people see stand about 3 px further in.",
+   "applies_to": {
+    "box": [
+     832,
+     760,
+     1248,
+     1184
     ]
    },
    "for": [
@@ -130,6 +148,21 @@
    },
    "outputs": {
     "drawing.svg": "18ddf765bc53fa22ac4e008abcbb311ddcf6745a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "54895ef60ba7df4356e3dc62ecf0d4908402f15b",
+    "features.geojson": "c3ffc36307805e2b50718d8fc836f540e638efe7",
+    "frame.json": "85bcb85335a0eec64903807156b4ce909d3de5f0",
+    "trim.json": "fa5244399c1b98c2ab6debbe6d94768518fe7d4b",
+    "walkable.geojson": "97bafb520d1c13ac97b7185ab6607351acfa799f"
+   },
+   "outputs": {
+    "drawing.svg": "3d4d5e9a075aa54326f4a38e394f7d9e3cccd414"
    }
   }
  ]
