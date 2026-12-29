@@ -1,17 +1,22 @@
 # Decorator, map 152/0, r0
 
-No remarks and no findings were open.
+## Remark
 
-- **Altar**: the red crystals as one landmark, a smaller cluster east of it, and the dark ground round them as a flat tone. It is solid ground, not water.
-- **Tube**: paper colour behind the honeycomb plate in the east half, and four broken pieces at the gap.
-- **Rock step in the north tunnel**: the one-way arrow, pointing north and down.
-- **Labels**: the two exits to Castle Oztroja, moved closer so that each arrow starts just past the end of its tunnel. The game map prints no other name but the title.
-- No water, stairs or woods: the brief lists no water, and I saw no treads in the pictures.
-- Left out: the woven banners (about 2 px each) and the smallest crystals and pieces.
+- **tube-west-like-east**: done. The west half of the tube is filled with paper up to the new line at x 912, like the east half. There is no one-way arrow at either half. The old handoff tube-halves-differ is gone.
+
+## Findings
+
+- **F003**: fixed. The paper in the tube reaches under the wall ink on all sides.
+- **F004**: fixed. The three patches of dark ground have soft outlines, traced from the texture map.
+
+## Also changed
+
+- The one-way arrow in the north tunnel has 65 % of its size, by the new part of L-06, as its head was wider than the tunnel.
+
+The crystals, the broken pieces and the two exit labels are as they were.
 
 ## Unsure
 
-- Whether the rock step really cannot be climbed.
-- Whether people get into the west half of the tube. There is a gap under its plate; I left it as open floor.
-- The arrow's head is a little wider than the tunnel and touches its walls.
-- The crystals and pieces are drawn larger than true size, to be readable.
+- Whether the rock step in the north tunnel really cannot be climbed: it is read from the data, not tried in the game.
+- decor-check still names both tube fills as lying on walls. They go only about half a px under the ink. If the tube's walls change, they must be traced again.
+- F002 is for compose and still open: two of the four broken tube ends are blunt. In a trial without the dark ground, the end of wall-5 tapered.

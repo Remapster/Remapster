@@ -120,6 +120,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The paper now follows the inner edge of the wall ink on all four sides and goes about half a px under it, so no floor shows between. It does not go to the middle of the walls, because decorations are painted over them and would thin the ink. The new fill of the west half is made the same way.",
+     "changed": [
+      "tube-east-inside",
+      "tube-west-inside"
+     ]
     }
    ]
   },
@@ -152,6 +163,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "All three patches are traced again from the texture map with curved outlines, in the same places and about the same sizes, flat and without an edge line.",
+     "changed": [
+      "dark-ground",
+      "dark-ground-west",
+      "dark-ground-east"
+     ]
     }
    ]
   }
