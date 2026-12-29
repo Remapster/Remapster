@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -118,7 +118,23 @@
    "at": "2026-12-28",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "782be6d442adf3bc1f744f5fb291e665f7b5e12d",
+      "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+      "labels.json": "ae9f01180d216f9389f351caad29c4e699fc12bb",
+      "map.svg": "f0236cde4142cd19b5df0ec81b4fe51a981fb625"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:pond-green-water": "94848a94f735"
+     }
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -131,7 +147,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:pond-green-water"
+    ],
+    "remarks": {
+     "decorator:pond-green-water": "94848a94f735"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+      "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+      "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+     },
+     "cartographer": {
+      "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+      "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+      "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+      "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+      "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+     },
+     "decorator": {
+      "decorator.feedback.json": "638b9bb9b9246c3298421fbc63c03c71fa4f19f3",
+      "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+      "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+      "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+      "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+      "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+      "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -159,6 +208,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-28",
    "what": "loop 2 started: zone review r0; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

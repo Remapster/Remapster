@@ -112,6 +112,36 @@
     "D-11": "unchanged, south house whole"
    },
    "summary": "All three findings are fixed: the way up to the deck of the two-storey house is open, the leader of Federal Magic Reserve runs clear of the jetty, and the south-west house has a straight west side. Nothing new was found in the changed cells and those next to them."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:19Z",
+   "reviewed": {
+    "decor.svg": "782be6d442adf3bc1f744f5fb291e665f7b5e12d",
+    "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+    "labels.json": "ae9f01180d216f9389f351caad29c4e699fc12bb",
+    "map.svg": "f0236cde4142cd19b5df0ec81b4fe51a981fb625"
+   },
+   "coverage": {
+    "H-5": "arrow north starts just past the faded end of the way and touches no line or grid line",
+    "G-6": "unchanged, name and leader clean",
+    "H-6": "unchanged, shore and way joined",
+    "I-5": "unchanged but for the arrow beside it, which stays clear of the cell",
+    "I-6": "unchanged, way north open",
+    "I-7": "unchanged, walkway and islet clean",
+    "I-8": "unchanged, way to the island open",
+    "J-8": "north hall with cut corners as on the game map, corridor joined, leader's dot well inside",
+    "K-7": "unchanged, shore closed",
+    "K-8": "unchanged, walkway to the round deck open",
+    "I-9": "unchanged, shores closed",
+    "J-9": "south hall with cut corners, stairs' edge meets its corner, ledge and steps as before",
+    "I-10": "unchanged, lake corner closed",
+    "J-10": "unchanged, south shore closed",
+    "K-9": "unchanged, island corner and shore closed",
+    "K-10": "unchanged, shore closed"
+   },
+   "summary": "Both findings of the zone review are fixed: the passage north has its arrow, and the halls of the Rhinostery have cut corners as on the game map. Nothing new was found in the changed cells and those next to them."
   }
  ],
  "findings": [
@@ -286,6 +316,13 @@
       "north.arrow",
       "north.arrow-head"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one arrow points north from (1074, 672) to (1074, 590), just past the faded end of the way, with no name or number; it touches no line"
     }
    ],
    "role": "decorator",
@@ -303,7 +340,7 @@
    "category": "missing",
    "title": "The passage north has no arrow",
    "text": "The way north from the walkways is the passage to map 238/1. It fades out at about (1074, 690) with nothing to say that it leads on. The game map prints an arrow there, pointing north, from about (1080, 638) to (1080, 554). On 238/1 the other side of this passage has its arrow (south.arrow and south.arrow-head in decor.svg), so the two sides do not match, and on this map the way reads as a dead end. Right: one arrow in the group north-way, drawn as on 238/1 (rm-s-leader for the shaft, rm-f-label for the head, about 82 px long), pointing north from just past the end of the drawn way, for example from (1074, 672) to a tip at (1074, 590). No name and no map number beside it (E-04).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -331,6 +368,13 @@
      "changed": [
       "rhinostery.building"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both halls end in cut corners as the game map draws them; place, size, corridor and stairs' edge are as before, and the outline is closed"
     }
    ],
    "role": "decorator",
@@ -348,7 +392,7 @@
    "category": "design",
    "title": "The Rhinostery has round ends, its sister buildings on 238/1 cut corners",
    "text": "The Rhinostery is the same kind of building as the Optistery and the Aurastery on 238/1: two halls joined by a corridor. The game map draws all three with cut corners. 238/1 follows it; here both halls end in smooth half circles. Right: cut corners at the ends of both halls, as optistery and aurastery.building have them on 238/1, with the place, the size, the corridor and the stairs' edge as they are.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
