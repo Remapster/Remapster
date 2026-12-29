@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/14",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -36,5 +36,43 @@
    "summary": "The map shows the two diamond halls, the middle hall and their corridors with true shapes, and it reads as the game map does. Every wall joins, every way and passage is open, and no landmark, water or name of the game map is missing. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F029",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-8",
+   "box": [
+    688,
+    720,
+    1221,
+    1304
+   ],
+   "ids": [
+    "floor-3",
+    "floor-6",
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "Ways past the passages are dashed, on the maps they lead to solid",
+   "text": "These ways past a passage have dashed sides. Seen from the other side, on 275/12, 275/13 and 275/15, the same passages have solid ones, and so do most maps of the zone. All are the same door with a corridor or hall behind it, so they need one style (Z-01, E-02). Right: data-covered=\"no\" on these context floors, as 275/1, 275/6 and 275/12 have it.",
+   "status": "open"
+  }
+ ]
 }
