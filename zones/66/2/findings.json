@@ -119,6 +119,16 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-pit is off. wall-6 is now an open line: only the rock wall behind the pond. Its near side has no line, as the decorator draws the pond and its edge there (F003); the handoff gives the points. The floor keeps its opening for the water.",
+     "changed": [
+      "wall-6"
+     ]
     }
    ],
    "role": "cartographer",
@@ -221,6 +231,25 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The bridges had a floor on floor-L1 (floor-5 to floor-14), but in the colour of the ground, so they did not show. It is now rm-f-floor_built and reads as ten light bridges under the lines, which stay as they are. Their outer edges are pulled in about 1 px so that no light corner shows outside the rim wall.",
+     "changed": [
+      "floor-5",
+      "floor-6",
+      "floor-7",
+      "floor-8",
+      "floor-9",
+      "floor-10",
+      "floor-11",
+      "floor-12",
+      "floor-13",
+      "floor-14"
+     ]
     }
    ],
    "role": "cartographer",
@@ -274,6 +303,18 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-covered=\"yes\" is on the floors of all three ways out; their sides are dashed in the preview.",
+     "changed": [
+      "floor-2",
+      "floor-3",
+      "floor-4"
      ]
     }
    ],
