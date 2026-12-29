@@ -26,6 +26,28 @@
     "I-10": "Pit wall-6 fits the hole, wall-12 and wall-13 are the game map's cracks, south passage open and fading. The low rock at (1131,1214) is rightly left out."
    },
    "summary": "The map is clear and true to the data: one winding cave with three chambers, all six passages open, and four pits that read as drops with no way on. The cracks and the overall shape are those of the game map. No faults found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:18Z",
+   "reviewed": {
+    "decor.svg": "d3037d2f9731ffd202fdb67aeef194c53703afee",
+    "drawing.svg": "bb2675209b291efa35584f7c04c9f1724cc086cb",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "e3b86afe44f17dfad40e93a1f3d1aa109255b7b2"
+   },
+   "coverage": {
+    "H-7": "The rock outline at (990,926) is gone, the floor is plain and even there. Tunnels, dead end and both ways south as before.",
+    "I-7": "Unchanged: the tunnel bends south-east, both walls join, nothing across the way.",
+    "H-8": "Unchanged: the two passages run on open and fade out.",
+    "I-8": "Both rock outlines are gone, the chamber floor is plain. Pit wall-4 is one closed shape that runs to a point in the crevice, no loose lines.",
+    "H-9": "Unchanged: west passage of the big chamber is open and fades, the bend of the climb joins.",
+    "I-9": "The loose lines are gone. Pits wall-5 and wall-7 are closed, filled up to their line and run on into the crevices as the heights show. Both shelves still join the pits' rims; the way between them is as wide as before.",
+    "H-10": "Unchanged: west chamber and tunnel follow the data, south door open.",
+    "I-10": "Pit wall-6 is closed and runs to a point in the crevice, no loose lines. South passage open."
+   },
+   "summary": "Both open findings are fixed: the pits are closed shapes without loose lines, and the three small rocks are plain floor. The rest of the map is as before, clear and true to the data, with all six passages open. No new faults."
   }
  ],
  "findings": [
@@ -66,6 +88,13 @@
       "wall-14",
       "wall-15"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-8 to wall-15 are gone. The four pits are each one closed, filled outline that runs on into its crevice, inside the hole of the data, and the chamber walls still meet them."
     }
    ],
    "role": "cartographer",
@@ -94,7 +123,7 @@
    "category": "design",
    "title": "The pits are cut short and end in pairs of loose lines",
    "text": "The four chasms (wall-4 to wall-7) are filled only near the floor; behind the fill two loose lines run on over bare paper (wall-8 to wall-15). Every other map with filled chasms closes the outline and draws no such lines, so here one chasm is drawn in two ways at once (Z-01). Right: no loose lines; let each closed outline run on into the chasm where it should look longer, as on maps 9 and 17. Also in: I-8.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -125,6 +154,13 @@
       "wall-17",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three outlines at (1157,1032), (1150,1014) and (990,926) are gone and the floor runs on under them without a hole or a patch of another tone. The drops the check now lists there are those rocks."
     }
    ],
    "role": "cartographer",
@@ -144,7 +180,7 @@
    "category": "design",
    "title": "Small rocks are outlined here and left out on the other maps",
    "text": "The outlines at (1157,1032), (1150,1014) and (990,926) go round small standing rocks. The same rocks stand on nearly every map, for example at (986,863) on map 5, (1000,1057) on map 7, (906,1046) on map 10 and (1018,1022) on map 18, and only maps 2, 4 and 15 outline a few of them. Level of detail is to be the same on all maps (Z-01), and small free-standing things are left out (style guide, Walls). Right: take these outlines out and leave plain floor.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
