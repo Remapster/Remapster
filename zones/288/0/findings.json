@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "288/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -56,6 +56,57 @@
     "K-13": "corner of the south end, wall joined, clean"
    },
    "summary": "The walls, the ways, the pits and the two covered tunnels match the data and the game map, and every way is open. What is missing are the bare tree trunks that the game map draws all along the ways: only the trees with a crown and three trunks in closed rings have a symbol."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T04:30Z",
+   "reviewed": {
+    "decor.svg": "012bfa4f663f812e4186822ef04514a3f4c7b08a",
+    "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "94b135ce0d1eb5b940f6a969564ad056b8c27b42"
+   },
+   "coverage": {
+    "E-6": "unchanged beside the new trunks, clean",
+    "F-6": "unchanged, clean",
+    "D-7": "unchanged, west edge clean",
+    "E-7": "trunk-1 right, its foot in the bite and the way west of it open",
+    "F-7": "unchanged, clean",
+    "H-7": "unchanged, tunnel-north clean",
+    "D-8": "unchanged, clean",
+    "E-8": "trunk-2 reaches the other bank and covers the whole way (F002)",
+    "F-8": "trunk-4 right, the gully's mouth west of it stays open; trunk-6 covers the way below it (F002)",
+    "G-8": "trunk-3 right; trunk-5 covers the whole way up to trunk-3 (F002)",
+    "H-8": "unchanged, clean",
+    "E-9": "trunk-12 right; the way south of it is covered by trunk-15 (F002)",
+    "F-9": "trunk-9 reaches wall-25 across the way (F002); foot of trunk-6 right",
+    "G-9": "trunks 10 and 14 right, the way between them open",
+    "H-9": "trunks 7, 8, 11 and 13 stand at the game map's places, ways open; F001 fixed",
+    "I-9": "unchanged, clean",
+    "J-9": "unchanged, clean",
+    "K-9": "unchanged, clean",
+    "E-10": "foot of trunk-15 right, its tip closes the way in E-9 (F002)",
+    "F-10": "unchanged, tunnel-southwest clean",
+    "G-10": "trunks 16 and 22 right; trunk-18 pokes in between the halves of the south pit (F002)",
+    "H-10": "unchanged, clean",
+    "I-10": "trunk-19 right, clean",
+    "J-10": "trunks 17 and 20 right, the way between them open",
+    "K-10": "unchanged, clean",
+    "L-10": "unchanged, clean",
+    "E-11": "unchanged, clean",
+    "F-11": "unchanged, clean",
+    "G-11": "trunks 23, 24 and 25 right; trunk-26 covers the way up to trunk-24 (F002)",
+    "H-11": "trunk-27 right; trunk-28 reaches wall-23 across the way (F002)",
+    "I-11": "unchanged, clean",
+    "J-11": "trunk-21 right, clean",
+    "K-11": "trunk-29 right, the way beside it open",
+    "J-12": "trunks 33 and 35 right; trunk-36 covers the way (F002)",
+    "K-12": "trunks 29 to 32 overlap over the bank as on the game map, the way east of them open; trunk-34 covers the way (F002)",
+    "J-13": "trunk-37 covers the way up to trunk-35 (F002)",
+    "K-13": "unchanged, clean"
+   },
+   "summary": "All 37 bare trunks of the game map now stand in their bites, in one plain drawing. Ten of them are so tall that they cover the whole width of a narrow way and make it look shut. Walls, floors, pits and tunnels are unchanged and right."
   }
  ],
  "findings": [
@@ -71,7 +122,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "37 bare tree trunks of the game map are not drawn",
@@ -129,6 +180,53 @@
       "trunk-36",
       "trunk-37"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 37 trunks are there, at the places of the game map and with the foot in the bite. That some are too tall for a narrow way is F002."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    834,
+    1034,
+    856,
+    1080
+   ],
+   "ids": [
+    "trunk-2",
+    "trunk-5",
+    "trunk-6",
+    "trunk-9",
+    "trunk-15",
+    "trunk-18",
+    "trunk-26",
+    "trunk-28",
+    "trunk-34",
+    "trunk-36",
+    "trunk-37"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Ten trunks close the narrow way they stand beside",
+   "text": "The trunks stand in the right places, but where the way is only some 13 to 26 px wide, one on its south bank reaches right across it to the opposite wall or trunk. No floor shows between, so the way looks shut: trunk-2 at (589, 963), trunk-5 at (845, 1053), trunk-6 at (721, 1085), trunk-9 at (812, 1145), trunk-15 at (685, 1213), trunk-26 at (850, 1438), trunk-28 at (1036, 1433), trunk-34 at (1357, 1563), trunk-36 at (1293, 1572) and trunk-37 at (1325, 1596). The height of 35 to 40 px that F001 asked for is too much there. The game map draws the lower trunk shorter and leaves a clear gap, as at (845, 1048) and (721, 1077). Right would be: the same drawing, shorter at these ten, foot kept where it is, the tip no farther than about the middle of the way, so that a clear band of floor runs past it; about 20 to 28 px high does it. trunk-18 closes no way, but its tip lies between the two halves of the south pit, on the root people cross: make it shorter as well, so that it ends below y 1274. The other 26 trunks are right as they are. Also in: E-8, F-8, E-9, F-9, E-10, G-10, G-11, H-11, J-12, K-12, J-13.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

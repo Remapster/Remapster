@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -39,6 +39,33 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "012bfa4f663f812e4186822ef04514a3f4c7b08a",
+      "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "94b135ce0d1eb5b940f6a969564ad056b8c27b42"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "G-8",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Ten trunks close the narrow way they stand beside"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ]
   }
@@ -53,6 +80,11 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
