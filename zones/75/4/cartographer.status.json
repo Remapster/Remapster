@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9f6380403bc85d8582a7cf2b2c0cc9ff3f2a6e4e",
+    "features.geojson": "790f92b7d929df8004c22ceb4d1f19345e258f31",
+    "frame.json": "8577c6a8b81aa7ca79c7ebe7e75bd22debc26e39",
+    "trim.json": "1ee48f1ddc05144f783d123b354bf55cfdda98ad",
+    "walkable.geojson": "fc8cd88ae09c827e1ee2995af1e70694f1b0beb8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -171,13 +188,13 @@
   },
   {
    "id": "one-line-joints",
-   "text": "At x 864 and x 1184 the two corridor pieces stand only 4 px apart. I moved both end walls 2 px to one shared line with the opening in it, as two lines there would run together.",
+   "text": "F002: every doorway is one wall with an 8 px gap. The data has two walls there, 4 to 6 px apart with a short neck between. The corridors run on up to 6 px to the chamber's wall. Between the chambers side by side the shared wall is at x 864 and x 1184, 3 px from each chamber's own edge; between corridor pieces the cross walls are at x 864 and 1184, y 960 and 1088.",
    "applies_to": {
     "box": [
-     860,
-     850,
-     1188,
-     878
+     800,
+     832,
+     1248,
+     1280
     ]
    },
    "for": [
@@ -223,6 +240,24 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "middle-doors",
+   "text": "The gaps for the doors _23t and _23u are in the middle chamber's walls at x 995 and x 1053, 3 px from the doors themselves, because of F002. svgq.py doors therefore reports 'no line' at both; they are open.",
+   "applies_to": {
+    "box": [
+     988,
+     920,
+     1060,
+     936
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -239,6 +274,21 @@
    },
    "outputs": {
     "drawing.svg": "0051365cae6fa830c75ad87b96ef451434f008a6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9f6380403bc85d8582a7cf2b2c0cc9ff3f2a6e4e",
+    "features.geojson": "790f92b7d929df8004c22ceb4d1f19345e258f31",
+    "frame.json": "8577c6a8b81aa7ca79c7ebe7e75bd22debc26e39",
+    "trim.json": "1ee48f1ddc05144f783d123b354bf55cfdda98ad",
+    "walkable.geojson": "fc8cd88ae09c827e1ee2995af1e70694f1b0beb8"
+   },
+   "outputs": {
+    "drawing.svg": "05736881ca457eacfe2141523ba4d15c98be82ac"
    }
   }
  ]
