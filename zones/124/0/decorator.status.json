@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "536e307c08ecac02b53e6920733849a88e4bc193",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "shared-exit-arrows",
-   "text": "Three pairs of exits to one zone share a label (E-05), and a label holds one arrow only: a second one given as 'arrows' in labels.json is not drawn by compose. So the roads that end at (608, 912), (1030, 1432) and (1336, 1126) have no arrow of their own; the game map has one at the first.",
+   "text": "Three pairs of exits to one zone share a label (E-05), and a label holds one arrow only: a second one given as 'arrows' in labels.json is not drawn by compose. So the roads that end at (608, 912), (1030, 1432) and (1336, 1126) have no arrow of their own; the game map has one at the first. This is F002, for compose; the labels stay as they are.",
    "applies_to": {
     "box": [
      596,
@@ -121,6 +139,23 @@
    },
    "outputs": {
     "decor.svg": "791b36640c8f2c634ead8a7ff9ca91859c873419",
+    "labels.json": "c002964bd72a872a0b3260b5ccae3e0d8f7d9fb2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "536e307c08ecac02b53e6920733849a88e4bc193",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   },
+   "outputs": {
+    "decor.svg": "b115a68180df8bca60c7d4b4764bdcd299ea2ae6",
     "labels.json": "c002964bd72a872a0b3260b5ccae3e0d8f7d9fb2"
    }
   }

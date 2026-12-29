@@ -11,5 +11,10 @@ No remarks and no findings were open.
 ## Unsure
 
 - Exits that share a label show one arrow; compose draws no second one.
-- The middle flight of the eastern temple was read from the texture and the brief; it is dark there.
 - The leader report says that both springs' dots end on no floor. They end on the water they name, as they should.
+
+## Round r1
+
+- The new floorplan has the six pits at the dead ends and a cleaner wall in the eastern temple. No label or tree stands on them.
+- All stair lines of the three temples now lie on the flights as measured in the height maps; they were up to 2 px off. The middle flight of the eastern temple is sure now: it climbs from x 1244 to 1254 in the lower trim.
+- The missing second arrows (F002) are for compose.
