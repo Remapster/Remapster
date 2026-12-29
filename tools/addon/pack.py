@@ -292,7 +292,7 @@ def build(atlas, folder):
         line = title_line(home)
         numbers[m.key] = int(said[1]) if (said := NUMBER.match(line)) else None
         zone['maps'][m.id] = {'file': name, 'name': own or (None if numbers[m.key] else line or None), 'scale': home.frame.scale, 'off_x': home.frame.off_x, 'off_y': home.frame.off_y,
-                              'box': drawn_part(home, data), **({'route': True} if route_file(name) in files else {})}
+                              'box': drawn_part(home, data), **({'route': True} if route(atlas.repo, name) else {})}
     if not drawn:
         raise Stop('no composed map, so no pack')
     for zone, about in zones.items():
@@ -308,18 +308,14 @@ def build(atlas, folder):
     return files
 
 
-def route_file(name):
-    """The name in the pack of the hand-drawn way of a map."""
-    return f'route-{name}.png'
-
-
 def route(repo, name):
-    """{its name in the pack: its bytes} for a map that has one, else {}."""
-    path = os.path.join(repo, ROUTES, f'{name}.png')
-    if not os.path.exists(path):
-        return {}
-    with open(path, 'rb') as fh:
-        return {route_file(name): fh.read()}
+    """{its name in the pack: its bytes} for a map that has a hand-drawn way, else {}. The drawing goes before the picture."""
+    for ending in ('svg', 'png'):
+        path = os.path.join(repo, ROUTES, f'{name}.{ending}')
+        if os.path.exists(path):
+            with open(path, 'rb') as fh:
+                return {f'route-{name}.{ending}': fh.read()}
+    return {}
 
 
 def names(atlas, drawn):

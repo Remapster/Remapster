@@ -6,7 +6,7 @@ use resvg::{
         roxmltree::{Document, Node, NodeId, ParsingOptions},
     },
 };
-use rm_core::{draw::Pixels, read::Mistake, theme::Theme};
+use rm_core::{draw::Pixels, read::Mistake, theme::Theme, work::TILE_MAP};
 use simplecss::{DeclarationTokenizer, StyleSheet};
 use std::collections::HashMap;
 
@@ -696,17 +696,40 @@ fn weigh(document: &Document) -> Result<usize, String> {
     if style > STYLE { Err("too many style rules".into()) } else { Ok(weight) }
 }
 
+/// The scale of a drawing of a whole map, which is square, and the pixel where one of its tiles begins, with the border.
+pub fn place(tree: &Tree, [level, x, y]: [u8; 3]) -> ([f32; 2], [i32; 2]) {
+    let scale = (TILE_MAP << level) as f32 / tree.size().width();
+    ([scale; 2], [x, y].map(|n| i32::from(n) * TILE_MAP as i32 - 1))
+}
+
 /// A picture of `w` by `h` pixels: the document `scale` times its size, with its pixel `from` in the top left corner.
 pub fn draw(tree: &Tree, scale: [f32; 2], from: [i32; 2], w: u32, h: u32, mut data: Vec<u8>) -> Pixels {
     data.clear();
     data.resize((w * h * 4) as usize, 0);
-    let mut picture = PixmapMut::from_bytes(&mut data, w, h).expect("a picture has a size");
+    let mut picture = Pixels { w, h, data };
+    render(tree, scale, from, &mut picture);
+    swap(&mut picture);
+    picture
+}
+
+/// The same over a picture that is there.
+pub fn draw_over(tree: &Tree, scale: [f32; 2], from: [i32; 2], picture: &mut Pixels) {
+    swap(picture);
+    render(tree, scale, from, picture);
+    swap(picture);
+}
+
+fn render(tree: &Tree, scale: [f32; 2], from: [i32; 2], Pixels { w, h, data }: &mut Pixels) {
+    let mut picture = PixmapMut::from_bytes(data, *w, *h).expect("a picture has a size");
     let place = Transform::from_row(scale[0], 0.0, 0.0, scale[1], -from[0] as f32, -from[1] as f32);
     resvg::render(tree, place, &mut picture);
-    for pixel in data.as_chunks_mut::<4>().0 {
+}
+
+/// From red first to blue first, and back.
+fn swap(picture: &mut Pixels) {
+    for pixel in picture.data.as_chunks_mut::<4>().0 {
         pixel.swap(0, 2);
     }
-    Pixels { w, h, data }
 }
 
 #[cfg(test)]
