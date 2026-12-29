@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -126,7 +126,23 @@
    "new_remarks": [
     "decorator:no-drop-arrows"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-29",
+     "reviewed": {
+      "decor.svg": "0952e01c5f0af76049be999c8d9f5f499415917a",
+      "drawing.svg": "dec47d59faf59ccf3bcbf03d2c7a8f1ea8f7f82b",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "fe1fff72495bd73fafe4f8226a4c83d20ba87379"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:no-drop-arrows": "bf72e4286251"
+     }
+    }
+   ],
    "redo": [
     "decorator",
     "compose"
@@ -134,7 +150,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-29",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:no-drop-arrows"
+    ],
+    "remarks": {
+     "decorator:no-drop-arrows": "bf72e4286251"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+      "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+      "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+     },
+     "cartographer": {
+      "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+      "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+      "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+      "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+      "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+     },
+     "decorator": {
+      "decorator.feedback.json": "00341bc02f722a17c53fd145e4647d80410f77ae",
+      "drawing.svg": "dec47d59faf59ccf3bcbf03d2c7a8f1ea8f7f82b",
+      "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+      "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+      "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+      "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+      "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -172,6 +221,16 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "loop 3 started: feedback changed since the last loop; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
