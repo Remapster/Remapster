@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "96/2",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -72,6 +72,76 @@
     "H-12": "Terrace corner follows the data; people cannot get up there, its lines are as strong as the others"
    },
    "summary": "The map is the game map with true shapes: courts, terraces, ramps, gold towers, turrets and names are all there and in place, and every way is open. The tunnels the game map leaves out are added and readable. What is left is the cartographer's: the paved platforms have the colour of natural ground, and two small points at the towers and at the terrace corners nobody can reach."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T01:22Z",
+   "reviewed": {
+    "decor.svg": "46faecfacd6771eaa2b65ea3ec2d815293517214",
+    "drawing.svg": "9dab5a7bd478ac93b3b1666adedbcdb5a897a345",
+    "labels.json": "d8b697e195c62b425304e9711c00e3aeea463891",
+    "map.svg": "ec096545f00309c639f50c4c6b61d64d457b02a3"
+   },
+   "coverage": {
+    "F-4": "Unchanged; label, passage and terrace corner are fine",
+    "G-4": "The tower meets the laid floor's end; the unreached terrace's outer wall is paler and meets the tower",
+    "F-5": "Unchanged but for the paved platform, now laid floor up to its dashed edge",
+    "G-5": "Court floor now runs through the gap up to the tower; both platforms laid",
+    "H-4": "Terrace nobody can reach: outer wall paler, floor as it was",
+    "H-5": "Paler stretch ends at the vault, full strength south of it; platform laid",
+    "I-5": "Unchanged; tunnel dashed and open",
+    "J-5": "Paler stretch starts at the vault; passage north unchanged",
+    "K-5": "Outer wall of the terrace nobody can reach is paler",
+    "D-7": "Unchanged; terrace corner and turret as in the data",
+    "E-7": "Unchanged; turret, ramp edge and tunnel mouth fine",
+    "F-6": "The laid corner platform keeps a square corner that sticks out past its dashed edge; the paving is cut off slantwise there",
+    "G-6": "Tunnels and terrace unchanged; laid platforms lighter than the terrace, as they are paved",
+    "F-7": "Unchanged; tunnel mouth and turret fine",
+    "G-7": "Unchanged; leader crosses the outer wall as on the game map",
+    "H-6": "Half-round platform laid up to its dashed edge; the rest unchanged",
+    "I-6": "Unchanged but for Spiderleg's laid platforms beside it",
+    "H-7": "North platform laid, its shadow on the court; ramps unchanged",
+    "I-7": "Unchanged beside the laid platform; arch and ramp edges fine",
+    "J-6": "Court floor runs up to the tower through the gap; laid platforms",
+    "K-6": "Tower still two gold circles on the wall's ends; the paler wall meets it",
+    "J-7": "Laid platform; ramp and terrace wall unchanged",
+    "K-7": "Unchanged; tunnel and passage east open",
+    "C-8": "Unchanged; label and passage west fine",
+    "D-8": "Tower circle moved a little to the door, still two gold circles as on the game map",
+    "C-9": "Unchanged; passage fades out at its open end",
+    "D-9": "Unchanged; terrace corner and passage fine",
+    "E-8": "Half-round platform laid; court floor runs through the gap to the tower",
+    "F-8": "Both platforms laid up to their dashed edges; tunnel between them unchanged",
+    "E-9": "Unchanged; ramp, turret and tunnel mouth fine",
+    "F-9": "Unchanged; tunnel and turret fine",
+    "G-8": "West platform laid; ramp to the centre unchanged and open at its foot",
+    "H-8": "Unchanged; Spiritwell and the four arches fine",
+    "G-9": "Unchanged; terrace, arch and ramp edge fine",
+    "H-9": "South platform laid; ramps unchanged",
+    "I-8": "East platform laid; ramp unchanged",
+    "J-8": "Platform laid up to its dashed edge; chambers and turret unchanged",
+    "I-9": "Tigermaw's north platform shows a pale square corner outside its dashed edge",
+    "J-9": "As I-9: the pale corner north of the dashed edge; tunnels unchanged",
+    "K-8": "Unchanged; both passages east open",
+    "K-9": "Unchanged; tunnel mouth and passage fine",
+    "F-10": "Laid platform shows a small pale corner outside its dashed edge; tunnel unchanged",
+    "G-10": "Platforms laid; terrace open at both tunnels",
+    "F-11": "Unchanged beside the laid platform; passage west fine",
+    "G-11": "Court floor runs through the gap to the tower",
+    "H-10": "South platform laid; tunnels and turret unchanged",
+    "I-10": "Unchanged beside Tigermaw's laid platforms",
+    "H-11": "Paler stretch starts at the vault, wall north of it at full strength",
+    "I-11": "Unchanged; tunnel and passage south fine",
+    "J-10": "Court floor runs through the gap to the tower; platforms laid",
+    "K-10": "Tower and paler terrace wall meet; label clear",
+    "J-11": "Paler stretch starts at the vault; passage south unchanged",
+    "K-11": "Outer wall of the terrace nobody can reach is paler",
+    "F-12": "Unchanged; label and passage west fine",
+    "G-12": "Tower circle moved a little north, still as on the game map; the paler wall meets it",
+    "H-12": "Outer wall of the terrace nobody can reach is paler, floor as it was"
+   },
+   "summary": "All three findings of the last review are fixed: the platforms are laid floor, the court runs up to the tower doors, and the terrace corners nobody can reach step back. Every way is open and all landmarks and names stand where the game map has them. One blemish came with the lighter platforms: square back corners where the paving is cut off slantwise."
   }
  ],
  "findings": [
@@ -102,7 +172,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The paved half-round and corner platforms are drawn as natural ground",
@@ -136,6 +206,13 @@
       "floor-38",
       "floor-43"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 13 platforms are laid floor and lighter than the earth terraces, as the texture has them. The shape of the back corners is a finding of its own."
     }
    ]
   },
@@ -158,7 +235,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Pale strip and missing court floor in front of the five tower doors",
@@ -189,6 +266,13 @@
       "floor-36",
       "floor-42"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At all five towers the court's floor runs through the gap up to the tower and into the corners inside the curved wall; the pale strip is gone."
     }
    ]
   },
@@ -210,7 +294,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Four terrace corners nobody can reach have lines at full strength",
@@ -239,6 +323,46 @@
       "wall-121",
       "wall-122"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The four outer walls are paler from the vault to the tower and meet both; the ledges to the court keep their strength."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "I-9/d4",
+   "box": [
+    1202,
+    1202,
+    1222,
+    1224
+   ],
+   "ids": [
+    "floor-19",
+    "floor-26",
+    "floor-31",
+    "floor-37"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Four laid corner platforms have a square back corner that the paving does not have",
+   "text": "Now that the platforms are lighter, their back corners show as sharp pale squares, in part outside the dashed covered edge. In the upper texture the paving is cut off slantwise there and the earth of the terrace begins. Replace the corner point by two points, about: floor-31 the corner 1204,1204 by 1204,1220 and 1218,1204 (the box); floor-26 the corner 1204,844 by 1204,828 and 1218,844; floor-19 the corner 820,716 by 820,702 and 834,716; floor-37 the corner 820,1332 by 820,1346 and 834,1332. The terrace's natural floor lies below and fills the rest. The dashed lines are the walls under the platform and stay. Also in: J-9, I-10, I-7, J-7, F-6, G-6, F-10, G-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

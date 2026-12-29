@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -57,8 +57,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "46faecfacd6771eaa2b65ea3ec2d815293517214",
+      "drawing.svg": "9dab5a7bd478ac93b3b1666adedbcdb5a897a345",
+      "labels.json": "d8b697e195c62b425304e9711c00e3aeea463891",
+      "map.svg": "ec096545f00309c639f50c4c6b61d64d457b02a3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "I-9/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Four laid corner platforms have a square back corner that the paving does not have"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7991e04b4dffb28f193ab3c44fad8d226646cfd8",
+      "frame.json": "2994eca7a28b7d5d7739f263a995d37b922ec487",
+      "walkable.geojson": "de22798a62d1264d8fc257db3d3f0972c68a5161"
+     },
+     "cartographer": {
+      "edges.geojson": "89214146f2e93083229f64fe594fcccd5da5bbcd",
+      "features.geojson": "7991e04b4dffb28f193ab3c44fad8d226646cfd8",
+      "frame.json": "2994eca7a28b7d5d7739f263a995d37b922ec487",
+      "trim.json": "b7f79583e3fe747c1c88fabbb9e68cfe2542af20",
+      "walkable.geojson": "de22798a62d1264d8fc257db3d3f0972c68a5161"
+     },
+     "decorator": {
+      "drawing.svg": "9dab5a7bd478ac93b3b1666adedbcdb5a897a345",
+      "edges.geojson": "89214146f2e93083229f64fe594fcccd5da5bbcd",
+      "features.geojson": "7991e04b4dffb28f193ab3c44fad8d226646cfd8",
+      "frame.json": "2994eca7a28b7d5d7739f263a995d37b922ec487",
+      "trim.json": "b7f79583e3fe747c1c88fabbb9e68cfe2542af20",
+      "walkable.geojson": "de22798a62d1264d8fc257db3d3f0972c68a5161"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -71,6 +121,16 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
