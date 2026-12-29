@@ -1,6 +1,6 @@
-# Review r0 of map 74/6, Arrapago Remnants
+# Review r0 of map 74/6 after the zone review, Arrapago Remnants
 
-No finding. All 7 drawn cells were looked at against heights, texture and game map; lint, reach, doors, labels, leaders and decor-check are clean. The drops check lists 36 spots, see below.
+No new finding, and F001 is fixed: the north platform has its four corner posts, and both discs have the lighter line. The slim posts of the platform at (1024, 928) are rightly left out, so the two platforms now look different on purpose. All 7 cells were looked at again; lint, reach, doors and decor-check are clean, and labels.json is still empty. The drops check lists the same 36 spots, see below.
 
 ## Unsure of
 
