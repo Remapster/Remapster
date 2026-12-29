@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "3a264305d4a4d826d56c5b1d18cf5c4f702b2abf",
+    "edges.geojson": "f0ac4dc9f7f4399f2527cfec1d706919840c8661",
+    "features.geojson": "cc514b374c5b3dd54ed09f35275b9b95bddb9e15",
+    "frame.json": "f28315af6372e17d005bd38beafa2ad956aec658",
+    "trim.json": "c6f2e644ad9bc8efbce203e3bd6604c5f9d91a13",
+    "walkable.geojson": "ca9a8d6061ba6783a9ec9df11546dd25c03a5cb0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. Inside the cave the game map draws only the outline and the rock island, and prints no name but the title. The map has no water, no room and no exit to another zone; its six ways out are passages, which get no label (E-04).",
+   "applies_to": {
+    "box": [
+     928,
+     860,
+     1190,
+     1222
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-slope-no-stairs",
+   "text": "The way to the west passage climbs about 10 yalms. The texture shows no lines across the climb, so it is a ramp and has no stair lines (F-08).",
+   "applies_to": {
+    "box": [
+     960,
+     1108,
+     1040,
+     1136
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rocks-and-plants-left-out",
+   "text": "The five boulders at the wall, the loose rock at (1124, 920), the low banks and the small ground plants show in the texture only. The game map draws none of them, so they are left out.",
+   "applies_to": {
+    "box": [
+     1000,
+     868,
+     1152,
+     1204
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-ends-kinked",
+   "text": "Two walls past a passage end in a sharp little hook on the finished map: the south side of the south-east way at (1168, 1199), and the east side of the north way at (1134, 881). They come from the corners of floor-5 and floor-6 in context. A rounder bend there would read better. Minor.",
+   "applies_to": {
+    "box": [
+     1110,
+     862,
+     1190,
+     1222
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "3a264305d4a4d826d56c5b1d18cf5c4f702b2abf",
+    "edges.geojson": "f0ac4dc9f7f4399f2527cfec1d706919840c8661",
+    "features.geojson": "cc514b374c5b3dd54ed09f35275b9b95bddb9e15",
+    "frame.json": "f28315af6372e17d005bd38beafa2ad956aec658",
+    "trim.json": "c6f2e644ad9bc8efbce203e3bd6604c5f9d91a13",
+    "walkable.geojson": "ca9a8d6061ba6783a9ec9df11546dd25c03a5cb0"
+   },
+   "outputs": {
+    "decor.svg": "1ead44584f17a5db02ad37d1e6a3151e73d3dc17",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
