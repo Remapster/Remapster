@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "259/10",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -51,5 +51,38 @@
    "summary": "The map shows the game map's halls, chambers and walkways in the true places of the data, with every way and all three passages open. Walls join, the space under the decks is water as the game map has it, and nothing is missing. No findings."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F010",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-5",
+   "box": [
+    910,
+    590,
+    1010,
+    690
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The gates to the other maps have no bars",
+   "text": "The game map draws a bar across each gate to another map, and the maps on the other side of these gates have it. This map has none, at: (960, 640), (1344, 768), (1344, 1280). The sides of the way past the gate are plain lines here and dashed on the other maps, because a gate lies over the way; look whether they are dashed once the bars stand. The target for the whole zone is the drawing that maps 3, 6, 7, 9, 11 and 12 have: rm-f-paper rm-s-building on landmarks, one bar on each side of the way, about 39 px long and 8 px thick, the way between them open. (L-01, Z-01)",
+   "status": "open"
+  }
+ ]
 }
