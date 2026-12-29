@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f408333cff3f7ffcbb5d672cad0debd2411523cb",
+    "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+    "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+    "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+    "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+    "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-valley-towers-drawn",
+   "meant": true,
+   "text": "Three round towers and their two wall walks are drawn as landmarks from the pictures and the 3D view. The game map does not show them. The outer two stand on the valley's walls, so decor-check lists them as fills on a wall.",
+   "applies_to": {
+    "box": [
+     610,
+     1072,
+     640,
+     1136
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "headland-towers-left-out",
+   "text": "Three more towers of the same kind stand on the headland west of the bay, at about (560,1060), (547,1082) and (523,1089), and two on the rock at (697,1084) and (655,1152). They are left out: nobody gets there and the game map shows none.",
+   "applies_to": {
+    "box": [
+     515,
+     1052,
+     705,
+     1160
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gatehouse-east-canyon",
+   "meant": true,
+   "text": "The stone doorway with two round towers in the rock, drawn as a landmark without a name. It covers a short piece of the canyon wall on purpose. The data has no door in it.",
+   "applies_to": {
+    "box": [
+     1328,
+     994,
+     1343,
+     1016
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "eastern-exits-labels",
+   "text": "The game map prints Meriphataud Mountains once for the three eastern exits. They are 163 and 168 px apart, just over the 160 px within which exits share a label, so each has its own. The fourth, z2o2, is not on the game map.",
+   "applies_to": {
+    "box": [
+     1070,
+     450,
+     1510,
+     960
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sea-ends",
+   "text": "The coast line stops at (702,470) and (212,1533), as on the game map. The sea goes on past both ends without a line and fades out.",
+   "applies_to": {
+    "box": [
+     64,
+     64,
+     760,
+     1660
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f408333cff3f7ffcbb5d672cad0debd2411523cb",
+    "edges.geojson": "f3796d87ccd5a8b908361c017669b17ef2bfbebf",
+    "features.geojson": "f875bedfc0f593e4174815c9837fb192e96bb82f",
+    "frame.json": "d6a77192eb7b6dc3a4fef76fdba675fcb8d9c9a5",
+    "trim.json": "3bcb293499b2b76d505c5abcbd1a7df947e89360",
+    "walkable.geojson": "8f496f1eef426e7d5410d6098c780373b5a7aeaa"
+   },
+   "outputs": {
+    "decor.svg": "109142d86449dde4f979ad265baa3393588594e0",
+    "labels.json": "745e4918af7078bcf6ca3b5689f48e0ca57f05da"
+   }
+  }
+ ]
+}
