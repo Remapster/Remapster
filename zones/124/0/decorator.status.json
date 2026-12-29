@@ -1,0 +1,163 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b0e29eae53b98975f27315785083d953f7a3f7d4",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "536e307c08ecac02b53e6920733849a88e4bc193",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "shared-exit-arrows",
+   "text": "Three pairs of exits to one zone share a label (E-05), and a label holds one arrow only: a second one given as 'arrows' in labels.json is not drawn by compose. So the roads that end at (608, 912), (1030, 1432) and (1336, 1126) have no arrow of their own; the game map has one at the first. This is F002, for compose; the labels stay as they are.",
+   "applies_to": {
+    "box": [
+     596,
+     900,
+     650,
+     950
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "outpost-spot",
+   "text": "The dot of Outpost stands at the outpost marker of the data, (1184, 1056), within a few px of the red dot of the game map. The name stands 50 px above the printed place, as the leader would run through the eastern temple there. A small palisade stands north of the marker in the 3D view; neither the game map nor the drawing has it, so I left it out.",
+   "applies_to": {
+    "box": [
+     1170,
+     1030,
+     1200,
+     1070
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mount-yuhtunga-place",
+   "text": "Mount Yuhtunga follows the game map's shape, raised 24 px so that its foot clears the two ways to Ifrit's Cauldron, which are longer in the data than on the game map. It is drawn by hand, as the mountain stencil has only a small size.",
+   "applies_to": {
+    "box": [
+     715,
+     455,
+     1220,
+     680
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-moved",
+   "text": "Lone trees and palms stand as near to the game map's places as the true floor allows: the data's floors and temples lie where the game map has some of them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "temple-lower-stairs",
+   "text": "The short steps at the entrances (1231, 1131) and (1034, 1327) lie under the terraces, so they have no lines (F-08).",
+   "applies_to": {
+    "box": [
+     1226,
+     1126,
+     1238,
+     1137
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b0e29eae53b98975f27315785083d953f7a3f7d4",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   },
+   "outputs": {
+    "decor.svg": "791b36640c8f2c634ead8a7ff9ca91859c873419",
+    "labels.json": "c002964bd72a872a0b3260b5ccae3e0d8f7d9fb2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "536e307c08ecac02b53e6920733849a88e4bc193",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   },
+   "outputs": {
+    "decor.svg": "b115a68180df8bca60c7d4b4764bdcd299ea2ae6",
+    "labels.json": "c002964bd72a872a0b3260b5ccae3e0d8f7d9fb2"
+   }
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "caves-trail",
+   "text": "Two caves (8 to 14 yalms down) run under the clearings and are not on the game map. They are drawn as covered ways: paper floor, dashed sides. The clearing above them is on floor-L0 as one piece, not split into floor-L1. Each has an open trench as its mouth, at (1200, 1072) and (1328, 1360). The south-eastern cave runs on past the clearing's wall.",
+   "applies_to": {
+    "box": [
+     1130,
+     1062,
+     1208,
+     1122
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-shafts",
+   "text": "Four small holes at (1166, 1096), (1170, 1108), (1326, 1384) and (1330, 1396) are open from the clearing down to the cave floor, 12 to 14 yalms below; marked data-hole.",
+   "applies_to": {
+    "box": [
+     1160,
+     1090,
+     1176,
+     1114
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-east-reach",
+   "meant": true,
+   "text": "The rings of the two holes stand in the narrow cave below, so reach calls the cave cut off. On the cave's own level the way is free.",
+   "applies_to": {
+    "box": [
+     1130,
+     1064,
+     1180,
+     1122
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-south-east-reach",
+   "meant": true,
+   "text": "As in the eastern cave; here the clearing's wall also crosses above the cave.",
+   "applies_to": {
+    "box": [
+     1312,
+     1380,
+     1398,
+     1410
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond-bank",
+   "meant": true,
+   "text": "A low strip of ground between the pond, the rock and the temple. Nobody reaches it; it is floor.",
+   "applies_to": {
+    "box": [
+     1240,
+     1408,
+     1260,
+     1428
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "temple-levels",
+   "text": "In all three temples the terrace at 18 yalms (floor-L1) lies over a corridor at 4 yalms. The gap in the front wall is the entrance to the lower corridor, at (1229, 1131), (1034, 1325) and (1264, 1388). The terrace edge is also left open where a lower way passes under it to the middle stairs or a lower chamber, so that the way reads.",
+   "applies_to": {
+    "box": [
+     1226,
+     1104,
+     1258,
+     1168
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "temple-chambers",
+   "text": "The small chambers are 8 px wide and their doors about 2 px, less than a wall line. They are drawn as alcoves open to the corridor.",
+   "applies_to": {
+    "box": [
+     1010,
+     1332,
+     1090,
+     1396
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-seen",
+   "text": "Stairs seen: eastern temple, three flights between x 1238 and 1254 at y 1110, 1142 and 1162; southern temple, three between y 1334 and 1350 at x 1015, 1047 and 1065; south-eastern temple, (1271-1277, 1397-1421), (1299-1306, 1430-1447) and (1318-1324, 1430-1447); short steps at the entrances (1231, 1131) and (1034, 1327).",
+   "applies_to": {
+    "box": [
+     1226,
+     1104,
+     1330,
+     1460
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platform-under-stairs",
+   "text": "The small platform over the pond is reached from the bridge by a way under the stairs at x 1271 to 1277.",
+   "applies_to": {
+    "box": [
+     1268,
+     1402,
+     1288,
+     1416
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "springs",
+   "text": "Bloodlet Spring at (1199, 944) and Teardrop Spring at (1457, 1328) and the two temple ponds are cut out of the floor, each with a water edge line; the water is yours to fill.",
+   "applies_to": {
+    "box": [
+     1188,
+     934,
+     1210,
+     954
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-ends",
+   "text": "The ways to (758, 1006), (626, 1142), (974, 1163), (1110, 1455), (1354, 1298) and (1458, 1270) end in two small open shafts each, about 17 yalms down, with no floor in the data below. Each pair is one pit outline (data-pit) on the end wall (F001).",
+   "applies_to": {
+    "box": [
+     750,
+     998,
+     766,
+     1014
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "swamp-bowls",
+   "text": "The ledges in the two swamps end in the open where the bowl slopes up to the ground: lint calls those ends loose. A fallen trunk crosses the northern bowl on floor-L1. Tunnels come into both bowls under the bank and are dashed there.",
+   "applies_to": {
+    "box": [
+     884,
+     930,
+     948,
+     976
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-wing",
+   "text": "The corridor of the south-eastern temple that ends at (1235, 1509) looks like the ones that lead out, but the data has no zone line there. It is drawn closed.",
+   "applies_to": {
+    "box": [
+     1230,
+     1480,
+     1240,
+     1512
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   },
+   "outputs": {
+    "drawing.svg": "b0e29eae53b98975f27315785083d953f7a3f7d4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   },
+   "outputs": {
+    "drawing.svg": "536e307c08ecac02b53e6920733849a88e4bc193"
+   }
+  }
+ ]
+}
