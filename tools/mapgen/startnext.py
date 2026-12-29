@@ -8,6 +8,8 @@ computers do this at one time (mapqueue.claim).
 It stays until every run has ended or stopped, and can be stopped itself at any time: `mapgen wait <map>` in the map's checkout goes on.
 A run that could not start at all, before any role's session, gives its ticket back.
 
+A compose-only ticket gets no run: it is left out, and said so.
+
 A ticket opened by hand may ask for a drawing from nothing (regen.py): then `mapgen fresh` comes first, in the map's checkout.
 
 An alternate gets the changes of its original first (`bring_over`, SPEC 46). When both maps changed a piece, somebody decides: the run waits for
@@ -192,11 +194,14 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
     def tell(text):
         with lock:
             say(text, **({'flush': True} if say is print else {}))
-    mine = []
+    mine, composed = [], []
     for key, ticket in gh.tickets().items():
-        if len(mine) == count:
-            break
         try:
+            if Q.kind_of([ticket, *(gh.comments(ticket['number']) if ticket.get('comments') else [])]) == 'compose-only':
+                composed.append(key)                  # all are counted, also past the last one claimed
+                continue
+            if len(mine) == count:
+                continue
             held, lines = Q.claim(gh, key, by, repo, ticket)
         except Q.GhError as e:
             tell(f'{key}: not claimed: {e}')
@@ -204,6 +209,8 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
         for line in lines:
             tell(line if held else f'{line}: skipped')
         mine += [key] * held
+    if composed:
+        tell(f'left {len(composed)} compose-only tickets, which need no run: `./mg q compose` does them ({", ".join(composed)})')
     if len(mine) < count:
         tell(f'{len(mine)} of the {count} asked for: no more tickets are free' if mine else 'no regeneration ticket is free')
 
