@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+    "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+    "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+    "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+    "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,8 +79,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "corridor-width",
-   "text": "Corridors are 12 px wide, chambers 44 px. The texture map shows floor about 3 px further out on each side of a corridor and up to 6 px round a chamber: that floor runs on behind the walls. Seen from inside in 3D the walls stand on the drawn lines. The game map draws the corridors wider.",
+   "id": "corridor-mouths",
+   "text": "Corridors are 18 px wide and chambers 54 px across, on the edge of the walkable floor (F001). In 3D a door frame stands at every mouth of a corridor, also where the data lists no door, so short wall ends of 2 to 3 px stick out on both sides there. The clear opening is 9 to 11 px in ink, for a door of about 12 px.",
    "applies_to": {
     "box": [
      704,
@@ -81,7 +98,7 @@
   },
   {
    "id": "hall-diagonals",
-   "text": "The big hall's stepped floor edges are drawn as diagonals, as on the game map: seen in 3D the walls run roughly diagonally there and the steps are floor behind them. The plinth ends outside the hall are left out.",
+   "text": "The big hall's stepped floor edges are drawn as diagonals, as on the game map. Seen in 3D from just over the floor, the foot of the wall runs close to them, about (815,873), (828,879), (835,885) in the north. The floor in the pictures runs on behind the wall there. The plinth ends outside the hall are left out.",
    "applies_to": {
     "box": [
      770,
@@ -150,6 +167,21 @@
    },
    "outputs": {
     "drawing.svg": "49d5f6e6820cca60671239464ac2db40f91b297a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6b429bb516b7370b4d6643e59e980a54cbcd64e6",
+    "features.geojson": "9eaa04eed473bff88eb40d32e3f362f22953f189",
+    "frame.json": "d33c8fa928d21b2619cae51a07366f93ba5c2f00",
+    "trim.json": "87e5c49679bbd951290fa86beef0eb8dc0793d4f",
+    "walkable.geojson": "c112cfa9b376864d200dd2d2525ae6c63a5775a5"
+   },
+   "outputs": {
+    "drawing.svg": "d8a9aeed323a1393acc723cc503e4fcc68a096d4"
    }
   }
  ]
