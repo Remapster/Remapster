@@ -51,6 +51,34 @@
     "H-9": "the south side of the loop is open and as before"
    },
    "summary": "The map fits the data and the game map: every way, passage and cell door is open, the pit is right, and nothing is missing. The two slopes of the cavern now lie between their banks as in the data. Nothing is open."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:23Z",
+   "reviewed": {
+    "decor.svg": "926270e2c8e64629d20fc572b31f9b3a732bfe8d",
+    "drawing.svg": "19d47d9feaf8df9709d74258d70a58503698f88d",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "160e52bf8c8c76748cc0e7a270cb1c45dc3529af"
+   },
+   "coverage": {
+    "F-7": "the four bridges now show as light floor over their gully lines; rim, ledges and terraces are as before",
+    "G-7": "chamber unchanged; the passage north has dashed sides and fades",
+    "F-8": "the red arrow is gone, both slopes stay open; the west conifer stands at its trunk, clear of every line; two bridges show as floor",
+    "G-8": "four bridges show as floor; the east conifer stands south of its trunk but on the same low ground and clear of the ledges; the tunnel is as before",
+    "I-7": "chamber as before; the passage west has dashed sides and fades",
+    "J-7": "both cells, the cage and the way east are as before",
+    "I-8": "tunnels, doors and ledge-9 are as before",
+    "J-8": "the pond is green up to the rock wall, with its thin edge along the floor; no brown is left; ledge-11 and ledge-12 are as before",
+    "K-7": "the passage east has dashed sides and fades to nothing",
+    "H-8": "the loop is open, only the fine run of the wall lines changed; ledge-13 as before",
+    "G-9": "door _ju0 and the dead end west are open; no change of substance",
+    "H-9": "the south side of the loop is open; no change of substance",
+    "I-9": "the cell with its cage, door _ju5 and ledge-10 are as before",
+    "J-9": "both cells, the cage and doors _ju6 and _ju7 are as before"
+   },
+   "summary": "The map fits the data and the game map, and every way, passage and cell door is open. The six findings of the zone review are fixed: the pond is water, the bridges show as floor, the passages are dashed, the big trees stand and the red arrow is gone. Nothing is open."
   }
  ],
  "findings": [
@@ -129,6 +157,13 @@
      "changed": [
       "wall-6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The pit mark is off and wall-6 is only the rock wall behind the pond, joined to wall-5 at both ends. From above and from the floor, the 3D view shows a flat dark surface with a level edge, so it is still water; I was wrong to pass it as a pit in the first review."
     }
    ],
    "role": "cartographer",
@@ -146,7 +181,7 @@
    "category": "wrong",
    "title": "wall-6 marks a pond as a pit",
    "text": "wall-6 has data-pit, so the pond at the end of the cave is filled brown as an empty shaft. It is the same dark water in the same kind of cave as the ponds of 66/3 at (1190, 918) and 66/9 at (1130, 668), which are green. In 3D the three look alike. Take data-pit off. The rock wall behind the pond stays a wall; its near side, where the floor meets the water, is a pond edge and no pit line (W-12, Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -175,6 +210,13 @@
       "water-pond",
       "water-pond-edge"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "water-pond fills the shape in the pond colour up to the rock wall, and water-pond-edge runs along the floor's side from wall to wall, with no gap."
     }
    ],
    "role": "decorator",
@@ -189,7 +231,7 @@
    "category": "missing",
    "title": "The pond at the end of the cave has no water",
    "text": "The game shows still water here, as at 66/3 (1190, 918) and 66/9 (1130, 668), but the map shows a brown pit. Draw it as on 66/3: an rm-f-pond shape on water, with an rm-s-water_edge line where the floor meets it. The cartographer takes the pit mark off wall-6 in a finding of its own.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -217,6 +259,13 @@
      "changed": [
       "drop-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop-south is out; nothing red is left on the map, and the slope beside it is open."
     }
    ],
    "role": "decorator",
@@ -234,7 +283,7 @@
    "category": "wrong",
    "title": "The red arrow stands beside a ramp people walk both ways",
    "text": "drop-south says that the way from the south ledge down to the cavern floor works one way only. Right beside it, in the gap between the two ledge lines at about (806, 1048), the ground slopes evenly from the ledge to the floor, and the walkable floor runs through without a break. The west ledge of this cavern has the same ramp at (748, 996) and no arrow, and neither has any such ledge on the other maps, e.g. 66/6 at (866, 1110). Take the arrow out. The arrows of 66/8 and 66/10 stand at real drops across a tunnel and stay.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F005",
@@ -271,6 +320,13 @@
       "floor-13",
       "floor-14"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All ten bridges are laid floor now and read as short light bridges from the ledge to the rim, with the gully lines on them as before."
     }
    ],
    "role": "cartographer",
@@ -307,7 +363,7 @@
    "category": "readability",
    "title": "The small wooden bridges have their gully lines but no floor",
    "text": "wall-7 to wall-26 are the gully's sides under the ten short wooden bridges at the corners of the cavern. The bridges themselves are missing, so the faint lines read as stray marks or stairs on plain ground. Add an rm-f-floor_built floor over each pair, across the ledge, as on 66/4 and 66/9; the lines stay as they are (F-07, Z-01).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F006",
@@ -337,6 +393,13 @@
       "floor-3",
       "floor-4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All three ways past the passages (G-7, I-7, K-7) have dashed sides that take up the solid walls at the map's edge and fade out."
     }
    ],
    "role": "cartographer",
@@ -356,7 +419,7 @@
    "category": "design",
    "title": "The ways past the passages have solid sides, other maps have them dashed",
    "text": "Solid here: all three ways out, to 66/4 (two) and 66/5. 66/6, 66/7 and 66/9 draw the same kind of way dashed, so one tunnel changes its look from map to map. Each passage of this zone is a tunnel through rock with a door in it, and rock over the way means dashed sides (E-02, Z-01). Set data-covered=\"yes\" on these floors.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -385,6 +448,13 @@
       "tree-west",
       "tree-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both big trunks have a conifer. The west one stands at its trunk. The east one stands 18 px south of its own, on the same low ground, as its top would cross the ledge lines at the true place; that is what the finding asked for."
     }
    ],
    "role": "decorator",
@@ -399,7 +469,7 @@
    "category": "design",
    "title": "The big trees of the halls are drawn on 66/9 only",
    "text": "66/9 has a conifer at each of the big trunks that stand on the floor of its yards (tree-1 to tree-6). The same trees stand here and are not drawn, so the two maps look like different places. Trees that grow in the dungeon itself are drawn (L-09, Z-01). The height map shows trunks as small rings at about (764, 1014), (826, 1024). Check each in 3D and draw it as on 66/9, clear of the lines round it.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
