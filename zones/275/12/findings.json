@@ -62,6 +62,41 @@
     "J-9": "F001: this corridor measures 8.1 yalm between the walls in 3D, drawn 12 px. Clean."
    },
    "summary": "The map has not changed and is still clean. The one open finding, F001, asks for corridors 18 px wide; measured in 3D they are 8 yalm wide between the walls, which is the 12 to 13 px drawn, so the cartographer is right to refuse it."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-29T05:55Z",
+   "reviewed": {
+    "decor.svg": "13584051131429801b0697f499eb572c18cd0388",
+    "drawing.svg": "0c09211e13fa95aeb62ef64c161165e14172691e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "75380696535e7c645e8f54df797ff4d070ae4b5b"
+   },
+   "coverage": {
+    "F-6": "Empty but for the top line of the chamber at its south edge. Clean.",
+    "G-6": "Empty but for the top lines of two chambers at its south edge. Clean.",
+    "F-7": "Chamber is an octagon 54 px across, corridor and west passage 18 px and fading out; all join. Clean.",
+    "G-7": "F001: corridors 18 px, inner block's corners closed. Clean.",
+    "H-6": "Empty but for the top line of the chamber at its south edge. Clean.",
+    "H-7": "Corridor 18 px, the doorway into the hall 12 px, its two stubs joined to the hall wall. Clean.",
+    "I-7": "Hall unchanged, only its doorway's surroundings changed next door. Clean.",
+    "F-8": "Chamber and ramp south both widened, 54 and 18 px, corners closed. Clean.",
+    "G-8": "Corridor 18 px, corners of block and chambers closed. Clean.",
+    "F-9": "Doorways of the hall 12 px, corridor and west passage 18 px behind them; wall-3 and wall-4 join the hall wall and the fading sides. Door _7mr has no line because it is an open passage. Clean.",
+    "G-9": "Dividing wall and door _7m0 unchanged, the south passage joins with wall-1. The drops named here are lamps and the door sill. Clean.",
+    "H-8": "The bent corridor is 18 px along both arms, its corners closed; the chamber matches the others. Clean.",
+    "I-8": "Chambers, ramp and inner block 54 and 18 px, all closed. Clean.",
+    "H-9": "Doorway from the hall 12 px, the bent corridor 18 px behind it; wall-2 joins the hall wall. Clean.",
+    "I-9": "Corridors 18 px on all sides of the block, corners closed. Clean.",
+    "J-8": "East half of the chamber, a true octagon now, joins the corridor south. Clean.",
+    "J-9": "Corridor side, chamber and the passage south join without a gap. Clean.",
+    "G-10": "Only the west side of the south passage, 18 px wide, fading out. Clean.",
+    "H-10": "Only the east side of the south passage, fading out. Clean.",
+    "I-10": "Only the west side of the southeast passage, 18 px wide, fading out. Clean.",
+    "J-10": "Only the east side of the southeast passage, fading out. Clean."
+   },
+   "summary": "The corridors are now 18 px wide and the chambers 54 px across, so that this map agrees with the others of the zone. The walls join, the doorways in the hall walls keep their 12 px, and every way is open. No new fault found."
   }
  ],
  "findings": [
@@ -133,6 +168,13 @@
       "wall-3",
       "wall-4"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Every corridor is 18 px wide, the bent one and the ways past all four passages too, and all eight chambers are octagons 54 px across. The five doorways in the hall walls and door _7m0 are 12 px. All new corners and joints are closed. The mouths between chambers and corridors are not narrowed, as the finding asks for 12 px only at the doorways, and the walkable floor and the game map show no narrowing there."
     }
    ],
    "role": "cartographer",
@@ -156,7 +198,7 @@
    "category": "correctness",
    "title": "The corridors are narrower than on the other maps",
    "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. Right: the corridor walls on the edge of the walkable floor, about 18 px apart. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
