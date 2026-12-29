@@ -1,0 +1,275 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "7b852fc05a42284e1eed6e54242d8b2f58e222bc",
+    "features.geojson": "6f95982262d3fa44d7654479f9e703f48b3706e2",
+    "frame.json": "b3303a675753c1781963dd56b371a458ce578f3e",
+    "trim.json": "87871f235c008108b135c8b8574c42cf25355c08",
+    "walkable.geojson": "0f7fe5f0a99af718e4f7cee9c39fd6f52e848c26"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passage-shaft",
+   "text": "The corridor's west end is the passage to map 276/0: open wall at x 1156, and 32 px of its floor past it on context. The middle of the way is y 1064; the brief's two points at y 1052 and 1056 are on the sill beside it, so reach misses them by a few px.",
+   "applies_to": {
+    "box": [
+     1120,
+     1050,
+     1164,
+     1078
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "centre-island",
+   "text": "These corridors join no other part of this map: people come in by the passage to 276/0. svgq reach lists them as an island only because its passage points lie beside the way.",
+   "applies_to": {
+    "box": [
+     1120,
+     970,
+     1496,
+     1220
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "central-square",
+   "text": "The game map draws a large thin square, about (1012, 996) to (1160, 1140), for the great central shaft. It is no floor of this map, so the floorplan has nothing there. A thin outline would be the decorator's to add; the passage ends at its east side.",
+   "applies_to": {
+    "box": [
+     1008,
+     992,
+     1164,
+     1144
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-7oc",
+   "text": "Door _7oc stands across a corridor narrower than the door's box (12 against 19 px). The corridor runs through it open; svgq doors calls its two side walls 'wall through'.",
+   "applies_to": {
+    "box": [
+     1356,
+     988,
+     1376,
+     1012
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-bars",
+   "text": "The thin bars across the map at the five doors are the slots for the door leaves. They are left out on purpose; at the four double chambers the doorway is the narrow waist, 20 px wide.",
+   "applies_to": {
+    "box": [
+     716,
+     692,
+     1452,
+     1432
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "separate-part-north",
+   "text": "One of the six parts of this map. This map's data has no walked way from it to the others, and the game map draws it apart too. It has full-strength lines, as nothing says players cannot reach it.",
+   "applies_to": {
+    "box": [
+     480,
+     456,
+     1692,
+     1156
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "separate-part-west",
+   "text": "One of the six parts of this map. This map's data has no walked way from it to the others, and the game map draws it apart too. It has full-strength lines, as nothing says players cannot reach it.",
+   "applies_to": {
+    "box": [
+     422,
+     978,
+     664,
+     1334
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "separate-part-southwest",
+   "text": "One of the six parts of this map. This map's data has no walked way from it to the others, and the game map draws it apart too. It has full-strength lines, as nothing says players cannot reach it.",
+   "applies_to": {
+    "box": [
+     604,
+     1226,
+     1112,
+     1668
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "separate-part-south",
+   "text": "One of the six parts of this map. This map's data has no walked way from it to the others, and the game map draws it apart too. It has full-strength lines, as nothing says players cannot reach it.",
+   "applies_to": {
+    "box": [
+     1120,
+     1298,
+     1240,
+     1604
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "separate-part-southeast",
+   "text": "One of the six parts of this map. This map's data has no walked way from it to the others, and the game map draws it apart too. It has full-strength lines, as nothing says players cannot reach it.",
+   "applies_to": {
+    "box": [
+     1244,
+     1226,
+     1692,
+     1672
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-ends",
+   "text": "Four corridors end in a small flared head, at (528, 936), (444, 1300), (636, 1492) and (1448, 1320). A stone gate frame stands there. The brief lists no exit or passage at them, so they are closed, as on the game map.",
+   "applies_to": {
+    "box": [
+     426,
+     916,
+     1456,
+     1500
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "red-plates",
+   "text": "The dark red diamonds in the six small end chambers are level plates, drawn as plain floor: no pit and no hole.",
+   "applies_to": {
+    "box": [
+     480,
+     584,
+     1688,
+     1544
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "7b852fc05a42284e1eed6e54242d8b2f58e222bc",
+    "features.geojson": "6f95982262d3fa44d7654479f9e703f48b3706e2",
+    "frame.json": "b3303a675753c1781963dd56b371a458ce578f3e",
+    "trim.json": "87871f235c008108b135c8b8574c42cf25355c08",
+    "walkable.geojson": "0f7fe5f0a99af718e4f7cee9c39fd6f52e848c26"
+   },
+   "outputs": {
+    "drawing.svg": "eae0b16c8b84299637748f9054536382207e279c"
+   }
+  }
+ ]
+}

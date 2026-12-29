@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "surveyor",
+ "remarks": [
+  {
+   "id": "east-hall-in-data",
+   "by": "Bev",
+   "at": "2026-12-28",
+   "kind": "draw",
+   "text": "The platform at map units (341, 222), the corridor east of it and the square hall at x 365 to 413, y 198 to 246 now belong to this map's data; before, they had been given to no map. Trim again so that the platform and the corridor (height about 460) show from above. The hall has walls, a roof and a doorway in the data, but no floor: take its roof off so that its walls show, and expect no floor in it. The handoff missing-east-way no longer holds. Leave the rest of the trim as it is.",
+   "why": "asked for by Bev after looking at #41: the first drawing lacked what the game map draws here",
+   "applies_to": {
+    "box": [
+     335.0,
+     196.0,
+     415.0,
+     248.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
