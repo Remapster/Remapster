@@ -1,0 +1,218 @@
+{
+ "format": "remapster-findings/2",
+ "map": "124/0",
+ "next_id": 6,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:21Z",
+   "reviewed": {
+    "decor.svg": "791b36640c8f2c634ead8a7ff9ca91859c873419",
+    "drawing.svg": "b0e29eae53b98975f27315785083d953f7a3f7d4",
+    "labels.json": "c002964bd72a872a0b3260b5ccae3e0d8f7d9fb2",
+    "map.svg": "3bb4fa6f4d26a079ae98b2f70ebf4c2f605831c4"
+   },
+   "coverage": {
+    "G-5": "foot of Mount Yuhtunga clear of the way to Ifrit's Cauldron, which fades out open",
+    "G-6": "way to Ifrit's Cauldron joins on both sides, open at its end",
+    "H-6": "wood between the two ways, walls closed",
+    "I-5": "way to Ifrit's Cauldron bends east and fades out open, arrow beside its end",
+    "I-6": "wood thick beside the way, clear of the walls",
+    "H-7": "both ways run through, wood between them clear",
+    "G-7": "the northern way enters the swamp bowl as a tunnel under the bank, dashed; the trunk over it is a plain bar",
+    "E-7": "both western roads fade out under the wood; the lower one, ending at (608, 912), has no arrow of its own",
+    "F-7": "swamp outline and the ways into it follow the data; palm and wood clear of the walls",
+    "E-8": "wood only, no wall or way touched",
+    "F-8": "the neck to (758, 1006) is true to the data, but its shaft is not marked",
+    "I-7": "clearing of Bloodlet Spring as in the data, spring filled and edged, ways join it",
+    "J-7": "way to Den of Rancor goes under the wood, dashed; the spring's leader crosses one wall only",
+    "I-8": "Outpost dot on open floor; cave mouth at (1200, 1072) reads as a trench",
+    "J-8": "way south from the spring runs through, leader of Outpost crosses one wall",
+    "K-7": "way to Den of Rancor fades out open, its arrow starts at the end",
+    "D-9": "western road fades out under the wood, arrow at its end",
+    "E-9": "swamp outline follows the data, tree trunks as small rings; shaft at (626, 1142) not marked",
+    "G-8": "bowl ledges taper out where the ground slopes up; ways join the swamp",
+    "H-8": "tunnel under the swamp ground dashed, both mouths open; ledges hold the bowl",
+    "G-9": "ways run through, wood between them clear",
+    "H-9": "way south from the swamp opens into the clearing; shaft at (974, 1163) not marked",
+    "F-9": "clearing and its ways as in the data, walls join",
+    "E-10": "south arm of the swamp ends closed as in the data, way east opens",
+    "F-10": "two ways and the clearing's west side join, wood clear",
+    "I-9": "cave dashed as a covered way with its two open holes, clearing's edge joins",
+    "I-10": "ways round the wood run through, walls join",
+    "J-10": "way south from the big clearing opens into the next, lone trees clear of walls",
+    "J-9": "eastern temple's corridors, chambers and exits as in the data; two lines run together at (1242, 1138), the upper road has no arrow",
+    "E-11": "south-western road fades out open, arrow in line with it",
+    "F-11": "way in joins the clearing, trees stand clear",
+    "G-10": "two ways and the clearing round the wood join, as in the data",
+    "H-10": "clearing open to the temple's entrance, front wall meets the bank on both sides",
+    "G-11": "clearing's south side closed, wood and lone trees off the walls",
+    "H-11": "southern temple true to the data, both roads out open and fading; the left one has no arrow",
+    "K-10": "clearing of Teardrop Spring as in the data, wood round it; shafts at (1354, 1298) and (1458, 1270) not marked",
+    "L-10": "way north from the spring loops back to its dead end, leader crosses one wall",
+    "K-11": "way to the spring runs through; the cave goes on under the clearing's wall, dashed",
+    "L-11": "wood only beside the clearing's corner, clear",
+    "I-11": "way to (1110, 1455) runs clear of the clearing's wall; its shaft is not marked",
+    "J-11": "south-eastern temple, ponds and cave true to the data; the bridge's sides end uneven at the entrance",
+    "J-12": "road out of the temple fades open with its arrow, west wing closed as its handoff explains"
+   },
+   "summary": "The ways, clearings, swamps and the three temples follow the data, and nothing blocks a way. What is missing is the mark of the shafts at six dead ends, and an arrow for each road where two exits share a label. The rest are small blemishes at the temples."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-8/c2",
+   "box": [
+    750,
+    998,
+    766,
+    1014
+   ],
+   "ids": [
+    "wall-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The shafts at the six dead ends are not drawn",
+   "text": "The way to (758, 1006) ends in open shafts: texture and height show black holes of 4 to 6 px, down to -17 yalms from a floor at -9, each against the end wall. The map shows a plain closed end. W-08 and W-11 say a place where people can fall is drawn and filled however small it is, and W-12 gives it the pit fill where no floor lies below, as here. The four holes of the caves, of about the same size, are drawn. Right: at each end one closed outline with data-pit round the holes there, its outer side on the end wall and the floor in front left free; two holes side by side may be one outline, so that the fill stays visible between the lines. The ends are at (758, 1006), (626, 1142), (974, 1163), (1110, 1455), (1354, 1298) and (1458, 1270). Also in: E-9, H-9, I-11, K-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "E-7/b3",
+   "box": [
+    560,
+    896,
+    625,
+    928
+   ],
+   "ids": [
+    "exit.zone_line:z3g0"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A label two exits share gets only one arrow",
+   "text": "The road that ends at (608, 912) leads to Yuhtunga Jungle, as the one at (672, 848) does. They share one label, as E-05 wants, but only the upper road has an arrow; the style guide's picture of E-05 shows one arrow from each road to the shared name, and the game map draws an arrow at both. The decorator tells that compose draws one arrow for a label only and skips a second one given in labels.json. Right: compose draws an arrow for each road of a shared label. The same is missing at (1030, 1432) and (1336, 1126), both to Temple of Uggalepih. Also in: H-11, J-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "J-9/a2",
+   "box": [
+    1236,
+    1134,
+    1256,
+    1142
+   ],
+   "ids": [
+    "wall-38",
+    "wall-40",
+    "wall-41"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two walls run together into a thick bar",
+   "text": "In the eastern temple the south side of the chamber, wall-40 at y 1137, and the end of wall-38 at y 1139 lie 2 px apart, less than a line's width, so x 1238 to 1247 shows a black bar of 5 px, unlike every other wall there. The rock between them is thinner than a line in the data too. Right: one line for both, for instance wall-38 ending at (1247, 1139) on wall-40 with the chamber's south side on y 1139 and wall-41 left out, the chamber still open to the west.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "J-11/b2",
+   "box": [
+    1268,
+    1386,
+    1274,
+    1399
+   ],
+   "ids": [
+    "wall-t99bfd.1"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The bridge's east side ends in a small hook",
+   "text": "wall-t99bfd.1 runs up x 1271 and then turns 1 px west at its end, from (1271, 1388) to (1270, 1388). On the map that is a crooked knob at the entrance of the south-eastern temple. Right: the line ends straight at (1271, 1388), level with the west side at (1258, 1388).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "J-11/b2",
+   "box": [
+    1255,
+    1386,
+    1274,
+    1417
+   ],
+   "ids": [
+    "wall-52",
+    "wall-t99bfd.1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The bridge's sides taper at the temple entrance",
+   "text": "The west side of the bridge, wall-52, thins to a hairline over its last 28 px from y 1416 to 1388, while the east side stays thick nearly to its end. The gap between them is the entrance of a built wall, where W-10 keeps the full width on both sides to the end. Right: both ends keep 3 px to y 1388.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

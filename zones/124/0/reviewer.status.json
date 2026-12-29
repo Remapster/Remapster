@@ -1,0 +1,88 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "791b36640c8f2c634ead8a7ff9ca91859c873419",
+      "drawing.svg": "b0e29eae53b98975f27315785083d953f7a3f7d4",
+      "labels.json": "c002964bd72a872a0b3260b5ccae3e0d8f7d9fb2",
+      "map.svg": "3bb4fa6f4d26a079ae98b2f70ebf4c2f605831c4"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "F-8/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The shafts at the six dead ends are not drawn"
+      },
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "E-7/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "A label two exits share gets only one arrow"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-9/a2",
+       "severity": "low",
+       "category": "readability",
+       "title": "Two walls run together into a thick bar"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "J-11/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The bridge's east side ends in a small hook"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "J-11/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The bridge's sides taper at the temple entrance"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  }
+ ]
+}
