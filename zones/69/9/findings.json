@@ -1,0 +1,100 @@
+{
+ "format": "remapster-findings/2",
+ "map": "69/9",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:41Z",
+   "reviewed": {
+    "decor.svg": "b4c72983fccc70658416f9b55f01f589fcab2817",
+    "drawing.svg": "d84cbc8718329dc9f1dbe832c0c193160bc1dc91",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c968e613f4440ebc54d23420f1d079fd6bd45ab0"
+   },
+   "coverage": {
+    "F-7": "North tunnel ends closed in rock, as in the data and on the game map; the west chamber follows the data.",
+    "G-7": "Dead-end tunnel and chamber follow the data and the game map; walls whole, way south open.",
+    "F-8": "Chamber, junction and tunnel join well; the way west to map 8 is open and fades. _jxd has no line across and none is needed: the ice ring is as wide as the tunnel.",
+    "G-8": "Junctions open, the rock blocks closed all round, matching data and game map.",
+    "H-7": "Tapering dead-end tunnel, closed at its north tip as in the data and on the game map.",
+    "H-8": "Hall, corner and the wide passage to the north-east follow the data; _jxg and _jxi are open. No wall across a way.",
+    "I-8": "The way north to map 10 at (1088,1024) is open and fades; the pocket beside it follows the data. The start of the second way north shows at d4, open too.",
+    "H-9": "Crossing, _jxh and the big bend are open and follow the data and the game map.",
+    "I-9": "Tunnel with _jxj open into the east chamber. _1xs is flagged only because its box is wider than the tunnel; wall-t4fe1d is the side wall and closes nothing.",
+    "J-8": "Only the way north to map 10 at (1217,1082), open and fading.",
+    "K-9": "The way east to map 10 is open and fades; walls meet the chamber.",
+    "F-9": "The way west to map 5 at (800,1184) is open and bends south as it fades. _1xp is flagged only because its box is wider than the tunnel; no wall lies across.",
+    "G-9": "Straight tunnel with three junctions, _jxf open, walls whole.",
+    "F-10": "Only the last faded px of the way past from F-9, else empty as in the data.",
+    "J-10": "The way south to map 6 is open and bends as it fades. _1xk is flagged only because its box is wider than the tunnel; the lines there are its side walls.",
+    "J-9": "The tall rock west of the spur is missing at c2/d2 (new finding). Rock pillar and ice pillar are right with outlines and no fill; the frozen pool is rightly plain floor, and the low rock at (1303,1166) is too small for a line."
+   },
+   "summary": "The tunnels and chambers follow the data and the game map, all six ways to other maps are open, and no wall closes a way. One tall rock in the east chamber is left out, so the map shows floor where people meet rock. No labels are needed: the game map prints only the title."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-9/c2",
+   "box": [
+    1303,
+    1139,
+    1320,
+    1150
+   ],
+   "ids": [
+    "wall-t74f35",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tall rock joined to the east spur is drawn as floor",
+   "text": "The handoff frozen-pool-floor leaves out two low rocks. The northern one is not low: it stands on floor at about 3 yalm, its foot rises steeply 2 to 3 yalm, and its peak is at 14.5 yalm (1312,1145). measure.py contour at 4.2 yalm gives it 31.5 square yalms, box (1305,1140) to (1319,1149), over the 9 of W-08. It joins the rock spur that wall-t74f35 draws: the saddle between them, at x 1316, is still about 5 yalm high, 2 over the floor, so nobody walks between. mg view from (1311,1160) yaw 0 and (1311,1133) yaw 180 shows one mass of rock. The walkable data and the game map do not show it, but the drop has no line (W-05), and the smaller rock pillar wall-1 is drawn. Right would be: wall-t74f35 runs on round the rock instead of turning at (1318,1145), roughly (1320,1151), (1315,1149), (1310,1149), (1304,1145), (1306,1140), (1314,1141), (1321,1140), with floor-1 cut along the same line. No hole or pit mark. The southern rock at (1303,1166) is small and can stay out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "F-9/c4",
+   "box": [
+    764,
+    1180,
+    790,
+    1218
+   ],
+   "ids": [
+    "floor-3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The two sides of the way past to map 5 fade unevenly",
+   "text": "Where the way past bends south, its outer west side is already pale at the corner (768,1184) and gone at about y 1205, while the inner east side is still full ink beside it and runs to about y 1217. The way seems to lose one wall before its end. Right would be both sides fading together towards the open end at y 1218 (E-02).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
