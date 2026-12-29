@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -45,7 +62,7 @@
   },
   {
    "id": "no-line-at-data-end",
-   "text": "Where the ground only stops because the data ends, there is no wall: the floor fades to paper, as in the middle of the map, on Zfech Rise and in the southwest. The land between that edge and the coast is paper on purpose.",
+   "text": "Where the ground only stops because the data ends, there is no wall: the floor ends there in a loose bend, up to about 20 px past the data's edge, as in the middle of the map, on Zfech Rise and in the southwest. The land between that edge and the coast is paper on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -56,7 +73,7 @@
   },
   {
    "id": "coast",
-   "text": "The coast comes from the game map. Where the data's ground reaches past it, it was moved out to the edge of that ground. The far shores in the west, northwest, northeast and southwest are drawn by hand from the game map and end where its sea fades out. The sea goes on their water side.",
+   "text": "The coast comes from the game map. Where the data's ground reaches past it, the line swings round that ground in loose bends, so Hazklah Islet is wider in the west than on the game map. The far shores in the west, northwest, northeast and southwest are drawn by hand from the game map and end where its sea fades out. The sea goes on their water side.",
    "for": [
     "decorator",
     "reviewer"
@@ -162,6 +179,64 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "coast-moved",
+   "text": "New in round r1: wall-6, wall-7 and wall-8 have moved, most round Hazklah Islet, the Giwahb headland and the southeast shore. The edges of water.sicklemoon and water.niuhe have to follow them.",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tone",
+   "text": "The heights of the tone are set: main floor 14, highest 44 yalms, so that the sunken ways are darker than the ground beside them. This is lower than the height with half of the ground above it, on purpose (F012).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "knoll",
+   "text": "The top of this knoll has ledges all round it; compose closes the small gap at its northeast corner, which is right.",
+   "applies_to": {
+    "box": [
+     788,
+     1138,
+     815,
+     1230
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shore-rocks",
+   "text": "Between these cliffs and the shore nobody walks. compose joins the ends of wall-230 and wall-279, which is right.",
+   "applies_to": {
+    "box": [
+     1330,
+     1195,
+     1380,
+     1245
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -178,6 +253,21 @@
    },
    "outputs": {
     "drawing.svg": "aab3e70bf9ee06ee7d6c83db19a86f70fc5b9666"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "drawing.svg": "ccb2a7d5a050caf37eb1516ecdb4fe95bdb72dad"
    }
   }
  ]
