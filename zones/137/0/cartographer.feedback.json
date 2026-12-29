@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "far-cliffs-whole",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "F-8, F-9 and G-9, on the high land south-west of the field: wall-82 and wall-83 are only the lower curves of two cliffs that the game map draws in full. Draw both whole, as the same pale lines as now (natural wall, data-unreached), with no floor inside. Wall-82 becomes one closed outline, about: (753,1021), (755,1015), (761,1011), (774,1016), (779,1022), (782,1036), (775,1046), (760,1048), (757,1066), (745,1075), (736,1079), (726,1077), (717,1066), (713,1058), (714,1050), (724,1042), (741,1045), (750,1036). Wall-83 becomes two open lines. The upper one, about: (809,1087), (811,1080), (822,1075), (844,1077), and it ends on the dark wall of the field at about (853,1076). The lower one, about: (849,1095), (858,1109), (866,1110), (875,1120), (872,1132), (878,1141), (875,1150), (878,1163), (871,1174), (848,1172), (830,1175), (811,1162), (809,1153). Apart from that one join, keep both a few px clear of the dark wall.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the game map draws the closed height and the whole cliff. The trim cuts them, so the height map and the ground picture do not show them there. The two loose curves cannot be read as anything.",
+   "applies_to": {
+    "box": [
+     176.25,
+     251.25,
+     221.25,
+     295.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "southeast-crevice",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "E-8, px (693, 1043) to (690, 1072), at the south-east corner of the terraces: a deep crevice lies between the edge of the floor (wall-23) and the rock, and it is not drawn. Draw it as a pit like wall-60 at the north edge: one closed natural wall with data-pit, its west side exactly on wall-23, about (693,1043), (699,1052), (699,1062), (696,1071), (687,1072), (688,1061), (692,1053), (688,1044). The floor stays as it is.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the ground picture shows the crevice, as deep and dark as the others, and the height map has no floor there. All its neighbours are filled as pits (W-12), so this edge now reads as a rock wall. It is the same place as finding F003.",
+   "applies_to": {
+    "box": [
+     170.0,
+     259.0,
+     176.5,
+     270.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

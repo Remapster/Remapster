@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "ravine-as-pit",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "J-9, the ravine at px (1166, 1065) to (1297, 1138): draw it as a pit. One closed wall line round the whole ravine, along the valley's edge (now wall-20) too, with data-pit=\"1\", and take out the floor in it (floor-19). Tell the decorator in a handoff that the hand-made fill ravine-ground has to go, since it would hide the brown, and that the broken rope bridge stays on top as it is.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the ground drops about 29 yalms at the valley's edge and nobody can walk at the bottom, so it is a pit (W-12). In its pale colour it looks like more valley floor.",
+   "applies_to": {
+    "box": [
+     290.0,
+     265.0,
+     326.0,
+     286.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "coast-hook-e11",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "E-11, the north side of the headland at px (684, 1348) to (712, 1366): leave out the small jog in the coast (wall-62). Let the line run on evenly from about (720, 1356) west and round the tip of the headland. Tell the decorator in a handoff that the edge of the sea follows the new line.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the line jumps up 6 px and doubles back, which reads as a slip of the pen; the shore has no notch there, and small jogs are left out (W-07).",
+   "applies_to": {
+    "box": [
+     169.0,
+     335.0,
+     181.0,
+     343.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

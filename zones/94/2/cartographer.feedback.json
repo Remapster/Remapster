@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "islet-paler-line",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "H-7 and I-7, the islet in the pond, px x 1075 to 1134, y 864 to 936. Put data-unreached=\"1\" on its outline, wall-t28aa7, so that the line gets half its strength. Its shape, its class and its floor stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: nobody can reach the islet. In the data its floor is a piece of its own with water all round, and no bridge or walkway leads to it. F-03 and S-02 give the lines of such a part half their opacity; S-04 only says that a coast has a line.",
+   "applies_to": {
+    "box": [
+     266.5,
+     214.0,
+     286.0,
+     236.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "grove-yard-paler-lines",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "E-6 and E-7, the yard round the gold house of Gingerberry Grove, px x 576 to 654, y 736 to 929. Put data-unreached=\"1\" on its wall, wall-t8715a, and on the floor of its open end, floor-2, so that these lines get half their strength. Shape and floor stay as they are, and so does the road farther south (y 1008 to 1082).",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the data has no walkable floor in this yard at all (the walkable floor and the height map are empty from px x 576 to 704, y 736 to 990), so players cannot get there. F-03 gives the lines of such a part half their opacity. At full strength it reads as a place to walk to.",
+   "applies_to": {
+    "box": [
+     136.5,
+     174.0,
+     167.0,
+     235.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
