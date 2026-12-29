@@ -36,12 +36,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "e5af7b3481fe1fa2324e5916fef78b3a24ebc6e4",
+    "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+    "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+    "trim.json": "8ec1119a38fa6b0beebd9ac66062ed2c5d6f02cd",
+    "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "gates-to-map-17",
-   "text": "Behind the three gates lie three separate tunnels of map 93/17. The game map draws one wide hall there, which the data does not have, so the drawing shows three short ways on instead.",
+   "text": "Behind the three gates lie three separate tunnels of map 93/17. The game map draws one wide hall there, which the data does not have, so the drawing shows three short ways on instead. Their sides are dashed because the deck of 93/6 lies over them (F004).",
    "applies_to": {
     "box": [
      928,
@@ -60,7 +77,7 @@
   },
   {
    "id": "mounds",
-   "text": "The four outlines between the gates are mounds of earth about 5 yalm high with steep sides. Nobody gets up there, so they are no floor and the bare paper shows inside (F001). People walk round them on the three ways to the gates. The game map leaves them out.",
+   "text": "The four outlines between the gates are mounds of earth about 5 yalm high with steep sides and flat tops. They are floor, as on 93/3 and 93/5 (F003), but nobody climbs them from the hall: the three ways to the gates run between them. The game map leaves them out.",
    "applies_to": {
     "box": [
      934,
@@ -71,25 +88,6 @@
    },
    "for": [
     "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "west-bank",
-   "meant": true,
-   "text": "A steep earth bank between the cave wall and the west deck. The deck's edge, with its railing, is drawn along it as on the game map, though the step down is only about 1 yalm.",
-   "applies_to": {
-    "box": [
-     934,
-     1030,
-     948,
-     1057
-    ]
-   },
-   "for": [
     "reviewer"
    ],
    "units": "px",
@@ -169,6 +167,101 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "mound-1",
+   "meant": true,
+   "text": "The top of a mound of earth: floor, as on 93/3 and 93/5 (F003), cut off from the hall by its steep sides.",
+   "applies_to": {
+    "box": [
+     932,
+     936,
+     949,
+     977
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-2",
+   "meant": true,
+   "text": "The top of a mound of earth: floor, as on 93/3 and 93/5 (F003), cut off from the hall by its steep sides.",
+   "applies_to": {
+    "box": [
+     958,
+     939,
+     987,
+     983
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-3",
+   "meant": true,
+   "text": "The top of a mound of earth: floor, as on 93/3 and 93/5 (F003), cut off from the hall by its steep sides.",
+   "applies_to": {
+    "box": [
+     998,
+     939,
+     1026,
+     983
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-4",
+   "meant": true,
+   "text": "The top of a mound of earth: floor, as on 93/3 and 93/5 (F003), cut off from the hall by its steep sides.",
+   "applies_to": {
+    "box": [
+     1036,
+     936,
+     1053,
+     978
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-bank",
+   "text": "Steep rock between the cave wall and the railed west deck. It is no floor, so the bare paper shows inside its lines (F002).",
+   "applies_to": {
+    "box": [
+     934,
+     1030,
+     948,
+     1057
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -200,6 +293,21 @@
    },
    "outputs": {
     "drawing.svg": "ebeab0c68e3654e3050e66ae2e13060f23fe1f1f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "e5af7b3481fe1fa2324e5916fef78b3a24ebc6e4",
+    "features.geojson": "4bae230ada8a1377184fd5a73bd33431eb1cc6a3",
+    "frame.json": "d6fc6285f5cbe28025c5e00bbb24b56c21c98d74",
+    "trim.json": "8ec1119a38fa6b0beebd9ac66062ed2c5d6f02cd",
+    "walkable.geojson": "6883fd7df4f4ebe56d5d5f58c7b7d78ed3f9f0f1"
+   },
+   "outputs": {
+    "drawing.svg": "76600ce3e1651c700d6274066aab35cd11e12fb0"
    }
   }
  ]
