@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "73/7",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -27,5 +27,81 @@
    "summary": "The map has the outline of the game map in its true shape, and adds the drop in the north hall, the round machine with its pit, the stairs and the low platforms. All ways between the rooms are open and the walls join. No fault found; whether players can drop at y 868 is not known from the data."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1012,
+    1044,
+    1036,
+    1068
+   ],
+   "ids": [
+    "platform-nw",
+    "platform-ne",
+    "platform-west",
+    "platform-east",
+    "platform-south"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "title": "The teleporter platforms are a bare ring, unlike on the other maps",
+   "text": "One landmark has one drawing in a zone (Z-01). The five platforms with a blue disc here are a ring alone, without their square base. The common form is that of maps 73/2, 73/3 and 73/6: a square outline round a ring, both rm-s-decoration and with no fill (20 by 20 px, ring r=6). Add the square round each of the five rings, at (981, 885), (1066, 885), (960, 992), (1088, 992) and (1024, 1056). The two in the arched hall stand near the red arrow one-way-hall: keep the squares clear of it, and move the arrow a little along the ledge if they touch. Also in: H-7, I-8.",
+   "status": "open"
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F011",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1012,
+    979,
+    1036,
+    1005
+   ],
+   "ids": [
+    "stair-1",
+    "stair-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
+   "text": "The flight is 12 px wide in the texture, between two raised borders, and maps 73/2 and 73/3 draw it so. Here its lines are 20 px long, nearly from wall to wall. Shorten each line to the 12 px of the flight, centred in the corridor, so that the same stairs look the same on all maps. All lines of the one flight.",
+   "status": "open"
+  }
+ ]
 }
