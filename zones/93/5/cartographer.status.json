@@ -1,0 +1,239 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "c19b15faf2ba6d238b5699ec1d8b347aa1badf81",
+    "features.geojson": "f0c80ec6ac183cf365d3564b7dab86d032ddd562",
+    "frame.json": "0bf68e68ffa8a2792a7424e0253affc38bef3476",
+    "trim.json": "6d276d66764c8df58e89c3cec64be686ba4f3baf",
+    "walkable.geojson": "d49f00eb3224f7a3f9bd2a95e00fc336c79f8741"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "west-gates",
+   "text": "Three gates (_kl7, _kl8, _kl9) in the foot of the wall under the west deck (floor 0) lead to maps 93/13 and 93/17. The deck (height 20) lies over the ways behind them, so its edge stays one solid line above the gates, and each way is shown by two dashed sides under the deck, as far as the tunnels of those maps run there. They have no context floor: compose lays that over the deck, which people walk on. svgq doors calls the three doors shut for this reason. Their links belong at the gates, on the hall side of the edge.",
+   "applies_to": {
+    "box": [
+     904,
+     938,
+     942,
+     1046
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-1",
+   "text": "Mound 5 yalm over the hall floor with banks too steep to climb: people can only drop from the deck onto it and from it into the hall. The game map does not show the mounds.",
+   "applies_to": {
+    "box": [
+     938,
+     930,
+     978,
+     949
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-2",
+   "text": "As mound-1.",
+   "applies_to": {
+    "box": [
+     938,
+     959,
+     984,
+     988
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-3",
+   "text": "As mound-1.",
+   "applies_to": {
+    "box": [
+     938,
+     996,
+     984,
+     1026
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound-4",
+   "text": "As mound-1.",
+   "applies_to": {
+    "box": [
+     938,
+     1035,
+     979,
+     1055
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-tunnel",
+   "text": "Covered way (floor 14) that joins the two lower east terraces under the upper one (height 20): two dashed sides. The solid lines across its mouths are the edges of the upper terrace, a drop of 6 yalm.",
+   "applies_to": {
+    "box": [
+     1040,
+     983,
+     1051,
+     1004
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-east-bank",
+   "text": "Steep earth bank between the south terrace and the hall floor. Nobody climbs it. The line on its north side is the terrace's edge as the game map draws it.",
+   "applies_to": {
+    "box": [
+     1030,
+     1036,
+     1057,
+     1051
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-east",
+   "text": "Four flights of log steps, all running north-south, plain floor in the drawing. From the hall: x 1010-1014, y 995-1007, up to the north, to the landing at 5; x 1015-1020, y 992-1008, up to the south, to the landing at 8; x 1022-1028, y 984-1000, up to the north, to the landing at 16; x 1029-1035, y 985-996, up to the south, to the upper terrace at 20. The lines beside them are the drops between the flights. The game map leaves the flights out.",
+   "applies_to": {
+    "box": [
+     1004,
+     972,
+     1037,
+     1016
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "landing-16",
+   "text": "The landing at 16 lies 2 yalm over the north terrace, so there is a ledge between them; people can only drop down there.",
+   "applies_to": {
+    "box": [
+     1020,
+     972,
+     1038,
+     985
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cave-pillar",
+   "text": "Rock pillar from floor to ceiling, no hole. The game map does not show it.",
+   "applies_to": {
+    "box": [
+     843,
+     1133,
+     856,
+     1144
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "c19b15faf2ba6d238b5699ec1d8b347aa1badf81",
+    "features.geojson": "f0c80ec6ac183cf365d3564b7dab86d032ddd562",
+    "frame.json": "0bf68e68ffa8a2792a7424e0253affc38bef3476",
+    "trim.json": "6d276d66764c8df58e89c3cec64be686ba4f3baf",
+    "walkable.geojson": "d49f00eb3224f7a3f9bd2a95e00fc336c79f8741"
+   },
+   "outputs": {
+    "drawing.svg": "916c79b83e2cc540fc7e3e4d3ff13428ef6eacfd"
+   }
+  }
+ ]
+}
