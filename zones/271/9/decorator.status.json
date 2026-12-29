@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a6cacf1a6a7d7a87b3b5192fff1ae3e523181d69",
+    "edges.geojson": "990ac36eaa862ec2ae57440f9d85e776cf262dd4",
+    "features.geojson": "f6ae5ebc4cc6e3965ae911860b7cf2274e5fe811",
+    "frame.json": "8968f390a189b744e82108997f4fb0bf9a5787a9",
+    "trim.json": "4136cbaa640f85bdae212210475cff224f183927",
+    "walkable.geojson": "b5c237f927dd6ad7cafde24323ffa125cfc810ad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg has no shapes and labels.json no labels on purpose. The game map draws only the cave: no water, landmark or name but the title, which mapgen adds. The brief lists no exits, and the four openings are passages to other maps of the zone, which get no label (E-04). Roots along the walls, small mushrooms and the grey hollows in the floor are left out (L-09, T-06).",
+   "applies_to": {
+    "box": [
+     890,
+     788,
+     1124,
+     1254
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-no-arrow",
+   "text": "ledge-1 has no red one-way arrow on purpose. The shelf slopes down to the same cave floor at both ends, so people walk round the drop both ways, and it leads nowhere else. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1026,
+     994,
+     1046,
+     1031
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a6cacf1a6a7d7a87b3b5192fff1ae3e523181d69",
+    "edges.geojson": "990ac36eaa862ec2ae57440f9d85e776cf262dd4",
+    "features.geojson": "f6ae5ebc4cc6e3965ae911860b7cf2274e5fe811",
+    "frame.json": "8968f390a189b744e82108997f4fb0bf9a5787a9",
+    "trim.json": "4136cbaa640f85bdae212210475cff224f183927",
+    "walkable.geojson": "b5c237f927dd6ad7cafde24323ffa125cfc810ad"
+   },
+   "outputs": {
+    "decor.svg": "656627a92112305d0dbab45bda601642094c2da6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
