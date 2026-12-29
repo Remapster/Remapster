@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f7b23cb81637af87622816e1547d530b3f569ece",
+    "features.geojson": "88e18b10456f0b0e94d685e7cf34a420db68d779",
+    "frame.json": "6d36277df2e683b0948f3a60c5c21cd0fa99d987",
+    "trim.json": "1c1a83eb12aa425d7922b5af11a473dcaf15ea74",
+    "walkable.geojson": "1ab2834e14e55f82e4b9fe96b2176852dd844415"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hollow-water",
+   "text": "The hollow in the west of the cave is a real drop of 5 to 8 yalms. The game map tints it green and the data flags water there, but the 3D views show bare dark rock. It is drawn as the game map has it: its floor is left out and lines close it all round, for the decorator to fill as a pond. If it is judged to be dry, it is a pit instead: one closed line with data-pit.",
+   "applies_to": {
+    "box": [
+     860,
+     992,
+     892,
+     1052
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-west-end",
+   "text": "The hollow's west side is closed by a line across the cleft at x 862. The cleft falls to 2 yalms, nobody reaches it and the game map leaves it out, so nothing is drawn west of the line.",
+   "applies_to": {
+    "box": [
+     800,
+     996,
+     872,
+     1048
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-passages",
+   "text": "The four tunnel ends are open and run on 30 to 40 px, although the game map draws them round and closed: the brief lists passages there to maps 3 and 18. The ways past them follow the zone's own tunnels. Doors of fallen rock lie across them, and whether these open in play is not known. All four are marked as covered by hand, as compose did not see the rock over the south one.",
+   "applies_to": {
+    "box": [
+     1020,
+     910,
+     1140,
+     1318
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: the ledges and the hole high in the north-west rock face, which look out of reach though the data counts them as walked floor.",
+   "applies_to": {
+    "box": [
+     860,
+     980,
+     880,
+     1016
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulder",
+   "text": "The traced closed line here is a boulder on the cave floor, not a wall; it is left out and the floor runs on under it.",
+   "applies_to": {
+    "box": [
+     888,
+     1024,
+     908,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f7b23cb81637af87622816e1547d530b3f569ece",
+    "features.geojson": "88e18b10456f0b0e94d685e7cf34a420db68d779",
+    "frame.json": "6d36277df2e683b0948f3a60c5c21cd0fa99d987",
+    "trim.json": "1c1a83eb12aa425d7922b5af11a473dcaf15ea74",
+    "walkable.geojson": "1ab2834e14e55f82e4b9fe96b2176852dd844415"
+   },
+   "outputs": {
+    "drawing.svg": "c5ece43c023e898fed11231d146a359787da7f60"
+   }
+  }
+ ]
+}
