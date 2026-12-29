@@ -27,6 +27,31 @@
     "whole": "Compared with the original, the game map and the texture: only the listed places differ. Exit names, arrows, four towers and Nashron's Fist are gone; no exits here. Coast, bridges, lake, springs and their three names are as on the game map. The lighthouse stands as in the original. Beyond the finding at K-5 nothing is left over."
    },
    "summary": "The map follows its original well: four closed exits end at their lids, the four camp towers and Nashron's Fist are gone, and the new ramp in I-11 is open. One thing is left: the way behind the closed gate in K-5 is still drawn."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:27Z",
+   "reviewed": {
+    "decor.svg": "7baf5f27fd40cdc047448996ae628d0e35e952fb",
+    "drawing.svg": "bf25a80868c0774cdc57b01b8275aa5a568455a6",
+    "labels.json": "de6bc28b9445e3360897ee4ff88c8f5cb3565853",
+    "map.svg": "019e0f2c9fbb0f47b4363af3eb14065330303d72"
+   },
+   "coverage": {
+    "K-5": "Bare paper north of the gate wall; wall-ta0cec is whole and joins the cliff at both ends. The coast is as before.",
+    "K-6": "The fort's floor ends at the gate wall with no strip beyond it; the east cliff and the coast are unchanged.",
+    "L-5": "Unchanged: causeway, shore and lighthouse as in the original.",
+    "L-6": "Unchanged: the island in the sea, its outline closed.",
+    "I-5": "Unchanged: both coasts run on without a gap.",
+    "J-5": "The cliff wall-t3d59c runs into the gate wall without poking past it; ledge-107 still hangs on the cliff. The coast is unchanged.",
+    "I-6": "Unchanged: the gate is open, coast and cliffs join.",
+    "J-6": "Unchanged: the covered way is open at both mouths, the ledges in the fort leave the way open.",
+    "J-7": "Unchanged: the dead end of the fort is closed, cliffs and coast join.",
+    "K-7": "Unchanged: the coast runs on from K-6, the far shore fades out to the east as in the original.",
+    "L-4": "Unchanged: the northern islet is closed and lies in the sea as in the original."
+   },
+   "summary": "The way behind the closed gate in K-5 is gone and the map ends at the gate wall. The other changed cells are as before."
   }
  ],
  "findings": [
@@ -51,7 +76,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A way is still drawn behind the closed gate in K-5",
@@ -82,6 +107,13 @@
       "wall-t3d59c",
       "wall-t2844d"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 8: floor, pale lines and dashes behind the gate are gone, floor-23 ends at wall-ta0cec, and the wall meets the cliff at (1342, 694) and (1378, 694) with nothing poking out. Reach finds no island any more."
     }
    ]
   }
