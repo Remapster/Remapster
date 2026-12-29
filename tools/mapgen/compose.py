@@ -174,6 +174,7 @@ WAY_ON = 8.0              # map units: a wall that goes on for longer than this 
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
 TONE_GRID = 1024         # px: the grid of the smooth tone in the open
 TONE_EVEN = 2.0          # yalm: over this the heights of a town or dungeon are evened out before they are parted in steps
+SOFT_STEPS = 10          # shapes: the light of the first step comes up in so many along a slope
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
 PREVIEW_PX = 4096         # px: a preview's picture, and the most its shading is worked out at (a large field's is 8192)
 HIDDEN_OPACITY = '0.8'     # of the walls under a bridge
@@ -793,9 +794,10 @@ def tone_colour(tokens, band, bands, fills=FILLS[True], darker=1.0):
     return f'#{r:02x}{g:02x}{b:02x}'
 
 
-def light_grey(band, bands):
-    """The light mask's grey for a step: black on the main floor and below, white at bands-1."""
-    v = int(round(255 * max(band, 0) / (bands - 1))) if bands > 1 else 0
+def light_grey(band, bands, first):
+    """The light mask's grey for a step: black on the main floor and below, white at bands-1. The step above the main floor
+    has the share `first` of that (`light_first` in the tokens), and the others lie evenly between."""
+    v = int(round(255 * (first + (1 - first) * (band - 1) / (bands - 2) if bands > 2 else 1))) if band > 0 else 0
     return f'#{v:02x}{v:02x}{v:02x}'
 
 
@@ -1120,18 +1122,44 @@ def evened(a, apart, soft):
     return nearest(a, free) if free.any() else a
 
 
+def soft_edge(dark, region, bars, soft):
+    """[(share of the first step's light, shape)] across the edge between `dark`, the part of a region on or under the main
+    floor, and its lighter rest, each to be drawn over the one before: the light comes up evenly over `soft` map units.
+    None where the edge runs along `bars`, the drawn walls and the cliffs no wall follows: there it stays clear."""
+    if dark.geom_type == 'GeometryCollection':           # it has no boundary; mostly it is empty (245)
+        dark = shapely.union_all(polygons(dark))
+    if dark.is_empty:
+        return []
+    free = region.difference(bars)
+    edge = dark.boundary.intersection(region.buffer(-0.1)).difference(bars.buffer(0.5))
+    edge = shapely.union_all([ln for ln in getattr(edge, 'geoms', [edge]) if ln.geom_type == 'LineString' and ln.length > 0.5])
+    if edge.is_empty:
+        return []
+    out = []
+    for side, area in ((1, free.difference(dark)), (-1, free.intersection(dark))):
+        for i in range(SOFT_STEPS // 2):                 # from far to near
+            far = 1 - 2 * i / SOFT_STEPS
+            near = edge.buffer(far * soft / 2).intersection(area)
+            near = [p for p in polygons(near) if p.dwithin(edge, 0.1)]      # not what lies behind a wall
+            if near:
+                out.append((0.5 + side * (far / 2 - 0.5 / SOFT_STEPS), shapely.union_all(near)))
+    return out
+
+
 def tone(drawing, walls_by_level, heights, frame, tokens):
     """SPEC 10.1, 23: (paths, light, info). `paths` darken floor under the main floor (multiplied), `light` is
-    the mask that lightens floor over it (grey per step, the same shapes). One path per level and step: the lighter
+    the mask that lightens floor over it (grey per step, the same shapes, and `soft_edge` where a slope passes the first). One path per level and step: the lighter
     steps first, each darker one on top of them, and level by level so an upper floor's tone covers the floor under
     it. In the open `light` is one picture with no steps (`lighten`)."""
     Y = frame['s']
     town = frame['params']['theme_kind'] in ('town', 'dungeon')
-    bands, size = heights.bands, heights.size
+    bands, size, first = heights.bands, heights.size, tokens['shading']['height']['light_first']
     climb = frame['params'].get('climb', 1.0)
     level_flat = min(LEVEL_FLAT, heights.step() / 3)
     every = [ln for k in drawing.levels for ln in walls_by_level.get(k, [])]      # a ledge may be filed one floor up
     darker = tokens['shading']['height'].get('darker', {}).get(frame['params']['theme_kind'], 1.0)
+    soft = tokens['shading']['height']['first_soft_px'] / tokens['units']['px_per_map_unit']
+    drawn = shapely.union_all(every).buffer(0.5) if every else Polygon()
     paths, light, info = [], [], {'regions': 0, 'isoband_regions': 0, 'level_regions': 0}
     smooth = None if town else np.full((TONE_GRID, TONE_GRID), np.nan, np.float32)      # in the open: the light, 0 to 1
     for k in drawing.levels:
@@ -1185,12 +1213,12 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                 if split or levels:
                     raw[win][inside] = steps[inside]
             mask |= m
-            regions.append((grown, m, b, split or levels, levels))
+            regions.append((grown, m, b, split or levels, levels, (win, cliff)))
         raw = level_low_raises(raw, h, mask)
         if not town:
             lighten(smooth, heights, floor.difference(drawing.rooms) if k == drawing.levels[0] else floor, h, raw, at, every, tokens['shading']['height']['soft_px'])
-        flat, shapes = [], {}
-        for grown, m, b, split, levels in regions:
+        flat, shapes, slopes = [], {}, []
+        for grown, m, b, split, levels, (win, cliff) in regions:
             steps = np.unique(raw[m])
             if split:
                 b = int(steps.max())             # the whole region in its lightest step, the darker ones on top
@@ -1201,6 +1229,9 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                     tracer = Tracer(m, grown, Y, size, at)
                     for b2, g in zip(below, each(lambda b2: tracer.trace(raw <= b2), below)):
                         shapes.setdefault(b2, []).append(g)
+                        if town and b > 0 and b2 == max((s for s in below if s <= 0), default=None):       # from no light to some
+                            steep = mask_polygons(cliff, size, (at[0] + win[0].start, at[1] + win[1].start)).buffer(0.5) if cliff.any() else Polygon()
+                            slopes += soft_edge(g, grown, drawn.union(steep), soft)
             else:
                 b = int(np.median(raw[m]))
             shapes.setdefault(b, []).append(grown)
@@ -1224,7 +1255,11 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                     if not shape.is_empty:
                         fill = tone_colour(tokens, b, bands, FILLS[wild], darker)
                         paths.append(f'<path id="tone.L{k}.b{b}{end}" fill="{fill}" d="{D.poly_d(shape)}"/>')
-                light.append(f'<path fill="{light_grey(b, bands)}" d="{d}"/>')
+                light.append(f'<path fill="{light_grey(b, bands, first)}" d="{d}"/>')
+        for share, g in slopes:
+            g = g.difference(drawing.rooms) if k == drawing.levels[0] else g
+            if not g.is_empty:
+                light.append(f'<path fill="{light_grey(1, bands, first * share)}" d="{D.poly_d(g)}"/>')
     info['shapes'] = len(paths)
     if not town and np.nanmax(np.where(np.isfinite(smooth), smooth, 0)) > 0:
         on = np.isfinite(smooth)
@@ -1773,6 +1808,15 @@ def fade_unreached(root, tokens):
                 own = next((tokens['strokes'][c[5:]].get('opacity', 1) for c in cls_of(sub) if c[5:] in tokens['strokes']), 1)
                 sub.set('style', f'stroke-opacity:{own * share:g}')
     return n
+
+
+def fade_landings(root, tokens):
+    """The shore where people walk into the water, `data-landing` on its line, at `landing.opacity` of a wall's ink (style
+    guide S-04), so that the crossing does not look shut. What nobody can reach stays as `fade_unreached` left it. How many."""
+    lines = [e for e in root.iter() if isinstance(e.tag, str) and e.get('data-landing') is not None and e.get('data-unreached') is None]
+    for el in lines:
+        el.set('opacity', f"{tokens['landing']['opacity']:g}")
+    return len(lines)
 
 
 def roads_of(elements, field):
@@ -3033,7 +3077,7 @@ def place_wall(root, el, k, lines, tokens):
     dest = by_id(root, f'walls.gen.L{k}')
     names = ''.join(f' {a}={quoteattr(v)}' for a, v in el.attrib.items() if a.startswith('data-'))
     if lines and all(ln.uneven is not None for ln in lines):
-        names = ''.join(f' {a}={quoteattr(el.get(a))}' for a in ('data-name', 'data-area', 'data-unreached') if el.get(a) is not None)
+        names = ''.join(f' {a}={quoteattr(el.get(a))}' for a in ('data-name', 'data-area', 'data-unreached', 'data-landing') if el.get(a) is not None)
         new = D.band(el.get('id'), ' '.join(D.outline_d(ln.middle, ln.half, ln.closed, ln.taper) for ln in lines), names)
     elif any(ln.moved or any(ln.taper) or 'round' in ln.cap for ln in lines):
         d, style, fill, bends = straight([ln for ln in lines if ln.uneven is None], tokens)
@@ -3370,6 +3414,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         lowest.insert(n, el)
     place_decor(root, decor)
     unreached = fade_unreached(root, tokens)
+    fade_landings(root, tokens)
     roads = place_roads(root, tokens, frame['params']['theme_kind'] == 'field')
     dashed = fit_dashes(root, tokens, water_of(decor))
     (holes, pits), bad_holes = place_holes(root, drawing, lines, tokens), hole_problems(drawing)

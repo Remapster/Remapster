@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "surveyor",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "surveyor",
@@ -17,12 +17,38 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (field 0.994, inside 1.000; all floor 1.000); marked not floor, in none of these shares: 2767 m.u.² of reached floor: note south-ground-1 1659.2 (decided by Akaden on 2026-12-27, asked about the ground south of the long field wall: \"Leave it out\"); note south-ground-2 629.6 (decided by Akaden on 2026-12-27, asked about the ground south of the long field wall: \"Leave it out\"); note south-ground-3 327 (decided by Akaden on 2026-12-27, asked about the ground south of the long field wall: \"Leave it out\"); note south-ground-4 151.2 (decided by Akaden on 2026-12-27, asked about the ground south of the long field wall: \"Leave it out\"); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+    "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "trees-removed",
-   "text": "Both trims remove all trees and the dead branches in and round the pond (meshes _ron_w01 to _ron_w11b), since the crowns hid 40% of the floor. The game map draws tree stencils: take their places from the game map, or from `mg extract view 100/0 --trim none`. The bushes and undergrowth (_ron_k*) are left and show as dark specks: no walls.",
+   "id": "ridges-walked-over",
+   "applies_to": {
+    "box": [
+     242,
+     274,
+     286,
+     333
+    ]
+   },
+   "text": "The three ridges under the arches, settled for the ticket (#84), by the map's data and not in the game. North ridge, arch at (248.5, 276.8): people can walk onto it. Its low point is a grass saddle at (252.3, 280), height 31 over ground at 21; the easiest way up, from north or south, is about 42 degrees (floor ends at 50). East ridge, arch at (279.8, 284.8): the same, saddle at (275.5, 288), height 31. Rock banks about 2 yalms high and 60 to 65 degrees steep lie across both slopes, but they are short and people walk round their ends. The flanks beside the rocks, u 246 to 251 and u 277 to 283, are steeper than 50; people get to those crests along the ridge. South ridge, arch at (258.8, 324.8): the data counts it as walked floor too, crest 26 to 30 over ground at 11, but only just: its easiest way up is about 49 degrees, and the upper 8 to 10 yalms are 45 to 59 nearly everywhere. So H-03 asks for no closed outline at the north and east ridges: arches and open saddles stay. The south ridge stays too by the data, and is the one to change if an editor finds in the game that it cannot be climbed: then hill (240 to 248, 320 to 328), ridge and rock (264, 328) become one closed outline with no floor inside.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
    "applies_to": {
     "box": [
      160,
@@ -31,6 +57,8 @@
      408
     ]
    },
+   "id": "trees-removed",
+   "text": "Both trims remove all trees and the dead branches in and round the pond (meshes _ron_w01 to _ron_w11b), since the crowns hid 40% of the floor. The game map draws tree stencils: take their places from the game map, or from `mg extract view 100/0 --trim none`. The bushes and undergrowth (_ron_k*) are left and show as dark specks: no walls.",
    "for": [
     "cartographer",
     "decorator",
@@ -40,8 +68,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "knightwell-is-water",
-   "text": "The dark shape in the field trim is the pond Knightwell, height about 6.7 to 8.5. The game map draws it green with that name. brief.md says 'no water: plain ground' for two of its parts: that is wrong, all of it is one pond.",
    "applies_to": {
     "box": [
      225,
@@ -50,6 +76,8 @@
      343
     ]
    },
+   "id": "knightwell-is-water",
+   "text": "The dark shape in the field trim is the pond Knightwell, height about 6.7 to 8.5. The game map draws it green with that name. brief.md says 'no water: plain ground' for two of its parts: that is wrong, all of it is one pond.",
    "for": [
     "cartographer",
     "decorator",
@@ -59,8 +87,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "wall-arm-inside",
-   "text": "The wall arm of San d'Oria is hollow. A stepped hall (height 65 to 72) lies in it, with doors at its east end; the data says players reach it, and exit z2sa to Northern San d'Oria is at that end (276.5, 164). The game map shows only a closed wall. The field trim shows the wall from above, the trim inside shows the hall.",
    "applies_to": {
     "box": [
      257,
@@ -69,6 +95,8 @@
      167
     ]
    },
+   "id": "wall-arm-inside",
+   "text": "The wall arm of San d'Oria is hollow. A stepped hall (height 65 to 72) lies in it, with doors at its east end; the data says players reach it, and exit z2sa to Northern San d'Oria is at that end (276.5, 164). The game map shows only a closed wall. The field trim shows the wall from above, the trim inside shows the hall.",
    "for": [
     "cartographer",
     "reviewer"
@@ -77,8 +105,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "city-gates",
-   "text": "Two ways to San d'Oria (west gate: Northern, z2s2; south gate: Southern, z2s0) run on under the gates at height 62: west gate to (287.6, 172), south gate to (296, 191). In field their roofs lie over them; the trim inside shows the floor. Both are exits, so the wall is open there.",
    "applies_to": {
     "box": [
      272,
@@ -87,6 +113,8 @@
      199
     ]
    },
+   "id": "city-gates",
+   "text": "Two ways to San d'Oria (west gate: Northern, z2s2; south gate: Southern, z2s0) run on under the gates at height 62: west gate to (287.6, 172), south gate to (296, 191). In field their roofs lie over them; the trim inside shows the floor. Both are exits, so the wall is open there.",
    "for": [
     "cartographer",
     "reviewer"
@@ -95,8 +123,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-arch",
-   "text": "An open arch goes through the south arm of the city wall at about (308, 220), height 50. It leads to the ground east of the wall and the exit to East Ronfaure at (310, 220). Field shows the wall top over it, inside shows the way.",
    "applies_to": {
     "box": [
      305,
@@ -105,6 +131,8 @@
      224
     ]
    },
+   "id": "south-arch",
+   "text": "An open arch goes through the south arm of the city wall at about (308, 220), height 50. It leads to the ground east of the wall and the exit to East Ronfaure at (310, 220). Field shows the wall top over it, inside shows the way.",
    "for": [
     "cartographer",
     "reviewer"
@@ -133,8 +161,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "outpost-house",
-   "text": "The Outpost is one house (guard_house) at (220, 292) with a plank fence and a wooden watchtower. The house has no floor people reach: a building, no room. Its roof hides no walkable floor.",
    "applies_to": {
     "box": [
      217,
@@ -143,6 +169,8 @@
      296
     ]
    },
+   "id": "outpost-house",
+   "text": "The Outpost is one house (guard_house) at (220, 292) with a plank fence and a wooden watchtower. The house has no floor people reach: a building, no room. Its roof hides no walkable floor.",
    "for": [
     "cartographer",
     "reviewer"
@@ -151,8 +179,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stone-walls",
-   "text": "The thin brown lines in the south and at (364, 309) and (381, 309) are ruined field walls of rough stone, about 8 yalms high (kabe_*). They block the way, with gaps between the pieces. The game map draws the long one at y 356 only.",
    "applies_to": {
     "box": [
      200,
@@ -161,6 +187,8 @@
      382
     ]
    },
+   "id": "stone-walls",
+   "text": "The thin brown lines in the south and at (364, 309) and (381, 309) are ruined field walls of rough stone, about 8 yalms high (kabe_*). They block the way, with gaps between the pieces. The game map draws the long one at y 356 only.",
    "for": [
     "cartographer",
     "reviewer"
@@ -170,17 +198,15 @@
   },
   {
    "id": "south-beyond-game-map",
-   "text": "The data has reached floor south of the game map's south edge (x 205 to 328, y 362 to 408), and east of the city wall (x 312 to 352, y 200 to 245). The game map leaves both out or only hints at them. Both trims show them; where the terrain ends in straight steps, the data ends.",
+   "text": "The data has reached floor south of the game map's south edge (x 205 to 328, y 362 to 408), and east of the city wall (x 312 to 352, y 200 to 245). The game map leaves both out or only hints at them. Both trims show them; where the terrain ends in straight steps, the data ends. The editors have decided since: the ground in the south is left out (remarks south-ground to south-ground-4).",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "by": "surveyor",
-   "at": "2026-12-27"
+   "at": "2026-12-28"
   },
   {
-   "id": "behind-city-wall",
-   "text": "The grass at x 288 to 302, y 160 to 184 with a wall along its east side lies inside the city, beyond the gates. Nobody reaches it from this map; the game map draws only the city wall there.",
    "applies_to": {
     "box": [
      287,
@@ -189,6 +215,8 @@
      185
     ]
    },
+   "id": "behind-city-wall",
+   "text": "The grass at x 288 to 302, y 160 to 184 with a wall along its east side lies inside the city, beyond the gates. Nobody reaches it from this map; the game map draws only the city wall there.",
    "for": [
     "cartographer",
     "reviewer"

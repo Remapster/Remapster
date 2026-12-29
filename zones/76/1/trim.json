@@ -1,0 +1,183 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the whole map: every chamber and corridor shows at once, none lies over another",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, door lintels and the upper part of the walls over the chambers and corridors"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      184,
+      183,
+      328,
+      336
+     ],
+     "h": [
+      3,
+      30
+     ],
+     "why": "whole map, whose highest floor is at 1: cornices, ribs of the ceiling, tops of columns and of the four posts at the pool; decoration, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      184,
+      183,
+      328,
+      232
+     ],
+     "h": [
+      -9,
+      30
+     ],
+     "why": "north part, floor at -16 to -12: cornices of the walls, ribs of the ceiling and tops of door frames, 4 yalms and more over the floor: decoration, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      184,
+      232,
+      247,
+      248
+     ],
+     "h": [
+      -9,
+      30
+     ],
+     "why": "corridors in the west, floor at -16 to -12: cornices of the walls, ribs of the ceiling and tops of door frames, 4 yalms and more over the floor: decoration, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265,
+      232,
+      328,
+      248
+     ],
+     "h": [
+      -9,
+      30
+     ],
+     "why": "corridors in the east, floor at -16 to -12: cornices of the walls, ribs of the ceiling and tops of door frames, 4 yalms and more over the floor: decoration, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      184,
+      248,
+      240,
+      281
+     ],
+     "h": [
+      -7,
+      30
+     ],
+     "why": "chambers and corridors in the west, floor at -16 to -8: cornices of the walls, ribs of the ceiling and tops of door frames, 4 yalms and more over the floor: decoration, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272,
+      248,
+      328,
+      281
+     ],
+     "h": [
+      -7,
+      30
+     ],
+     "why": "chambers and corridors in the east, floor at -16 to -8: cornices of the walls, ribs of the ceiling and tops of door frames, 4 yalms and more over the floor: decoration, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      216,
+      281,
+      232,
+      297
+     ],
+     "h": [
+      -9,
+      30
+     ],
+     "why": "dead-end chamber in the west, floor at -16: cornices of the walls, ribs of the ceiling and tops of door frames, 4 yalms and more over the floor: decoration, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280,
+      281,
+      296,
+      297
+     ],
+     "h": [
+      -9,
+      30
+     ],
+     "why": "dead-end chamber in the east, floor at -16: cornices of the walls, ribs of the ceiling and tops of door frames, 4 yalms and more over the floor: decoration, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      281,
+      240,
+      336
+     ],
+     "h": [
+      0,
+      30
+     ],
+     "why": "south-west, floor at -8 to -4 (a dead-end chamber at -16): cornices of the walls, ribs of the ceiling, tops of door frames and of the screens, 4 yalms and more over the floor: decoration, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272,
+      281,
+      312,
+      336
+     ],
+     "h": [
+      0,
+      30
+     ],
+     "why": "south-east, floor at -8 to -4 (a dead-end chamber at -16): cornices of the walls, ribs of the ceiling, tops of door frames and of the screens, 4 yalms and more over the floor: decoration, no stairs lead up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      309,
+      272,
+      336
+     ],
+     "h": [
+      0,
+      30
+     ],
+     "why": "south chamber, floor at -4: cornices of the walls, ribs of the ceiling, tops of door frames and of the screens, 4 yalms and more over the floor: decoration, no stairs lead up"
+    },
+    {
+     "op": "keep",
+     "names": [
+      "ar_rm_pate01"
+     ],
+     "why": "cross-shaped screens in the three southern chambers: walls people walk round, 0.2 map units thick, they hide no floor"
+    }
+   ]
+  }
+ ]
+}

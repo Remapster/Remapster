@@ -1,0 +1,184 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.999; all floor 0.995); marked not floor, in none of these shares: 707.6 m.u.² of reached floor: halls.ops[1] 107.2 (great hall, its corridors and the teleporter chamber (floor -4 to 2): cornices, capitals and post tops; nobody can get up there); halls.ops[2] 123.9 (north row (floor -4): cornices, corridor ceilings and lintels; nobody can get up there); halls.ops[3] 34.4 (north-west chamber and ramp (floor -8 to -4): cornices and ramp ceiling; nobody can get up there); halls.ops[4] 34.1 (north-east chamber and ramp (floor -8 to -4): cornices and ramp ceiling; nobody can get up there); halls.ops[5] 25.8 (west dead-end chamber (floor -16): cornices and lintels; nobody can get up there); halls.ops[6] 25.7 (east dead-end chamber (floor -16): cornices and lintels; nobody can get up there); halls.ops[7] 99.2 (west row of chambers, its ramps and corridors (floor -16 to -8): cornices and ceilings; nobody can get up there); halls.ops[8] 98.6 (east row of chambers, its ramps and corridors (floor -16 to -8): cornices and ceilings; nobody can get up there); halls.ops[9] 158.6 (south chambers and entry ramp (floor -20 to -16): cornices, ceilings and lintels; nobody can get up there); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "b6b2a867f193823bc48e329bbd126b80aa66aae0",
+    "frame.json": "dfa15eea2e7aae567300384e56d25ef5723c6d98",
+    "walkable.geojson": "02758e374481b99fbdbd78e638d03ab8a08c03b7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "cross-wall-north",
+   "text": "In the north chamber a cross of two walls, 5 yalms high or more, between columns, stands on the floor round (256, 224): one from x 252.8 to 259.2 at y 224, one from y 220.8 to 227.2 at x 256. People walk round it. The picture hardly shows it and the wall preview shows no line for it; the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     252.5,
+     220.5,
+     259.5,
+     227.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cross-wall-north-west",
+   "text": "In the north-west chamber a cross of two walls, 5 yalms high or more, between columns, stands on the floor round (208, 240): one from x 204.8 to 211.2 at y 240, one from y 236.8 to 243.2 at x 208. People walk round it. The picture hardly shows it and the wall preview shows no line for it; the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     204.5,
+     236.5,
+     211.5,
+     243.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cross-wall-north-east",
+   "text": "In the north-east chamber a cross of two walls, 5 yalms high or more, between columns, stands on the floor round (304, 240): one from x 300.8 to 307.2 at y 240, one from y 236.8 to 243.2 at x 304. People walk round it. The picture hardly shows it and the wall preview shows no line for it; the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     300.5,
+     236.5,
+     307.5,
+     243.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sealed-doors",
+   "text": "Five false doors (mesh ar_dr_dummy_h) with nothing behind them on this map, at (256, 312), (216, 320), (296, 320), (224, 248) and (288, 248). The game map has a closed wall there: draw no opening.",
+   "applies_to": {
+    "box": [
+     215,
+     247,
+     297,
+     321
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "The small loops in the preview at (192, 288), (224, 288), (288, 288), (320, 288), (232, 219.6), (232, 228.4), (280, 219.6), (280, 228.4) and (256, 272) are single round pillars about 1.4 map units wide.",
+   "applies_to": {
+    "box": [
+     191,
+     218,
+     321,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-platforms",
+   "text": "The four rounded shapes in the great hall are low plinths, 0.5 to 1.5 yalms high, with columns on them. The game map leaves them out.",
+   "applies_to": {
+    "box": [
+     248,
+     264,
+     264,
+     280
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "teleporter",
+   "text": "The teal disc is the teleporter on a base 1 yalm high; four posts, 4 yalms high, stand round it at its corners.",
+   "applies_to": {
+    "box": [
+     252,
+     300,
+     260,
+     308
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ceilings-removed",
+   "text": "The trim removes only ceilings and the upper parts of walls and columns over 3 yalms above the floor. No shape the game map draws is removed. The pieces P1 to P34 and the rest of L1 and L2 in the brief are wall cornices, capitals, corridor ceilings and lintels, not bridges: draw nothing for them.",
+   "applies_to": {
+    "box": [
+     184,
+     208,
+     328,
+     361
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "b6b2a867f193823bc48e329bbd126b80aa66aae0",
+    "frame.json": "dfa15eea2e7aae567300384e56d25ef5723c6d98",
+    "walkable.geojson": "02758e374481b99fbdbd78e638d03ab8a08c03b7"
+   },
+   "outputs": {
+    "trim.json": "6582f8633e1633baab00dd9e5ce4c749f3d39dad"
+   }
+  }
+ ]
+}

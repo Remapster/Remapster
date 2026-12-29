@@ -1,0 +1,116 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "the only storey: two halls, two rings of four chambers and the corridors between them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, upper walls, cornices, brackets and door lintels over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      144.5,
+      249,
+      173.5,
+      277
+     ],
+     "h": [
+      -66,
+      -40
+     ],
+     "why": "west hall, floor at -70: cornice at -44 and slivers of wall ornament over 4 yalms up; no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256.5,
+      249,
+      301.5,
+      277
+     ],
+     "h": [
+      -66,
+      -40
+     ],
+     "why": "middle hall, floor at -70: cornice at -44 and slivers of wall ornament over 4 yalms up; no way up"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      264,
+      238.2,
+      278
+     ],
+     "h": [
+      -79,
+      -60
+     ],
+     "why": "west ring, south chambers, floor at -80: tops of the wall brackets and door lintels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      192,
+      232,
+      238.2,
+      246
+     ],
+     "h": [
+      -89,
+      -70
+     ],
+     "why": "west ring, north chambers, floor at -90: tops of the wall brackets and door lintels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      320,
+      280,
+      366.2,
+      294
+     ],
+     "h": [
+      -79,
+      -60
+     ],
+     "why": "east ring, south chambers, floor at -80: tops of the wall brackets and door lintels"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      320,
+      248,
+      366.2,
+      262
+     ],
+     "h": [
+      -89,
+      -70
+     ],
+     "why": "east ring, north chambers, floor at -90: tops of the wall brackets and door lintels"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:4792",
+      "0:4793",
+      "0:4816",
+      "0:4817"
+     ],
+     "why": "spurs"
+    }
+   ]
+  }
+ ]
+}

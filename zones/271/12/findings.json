@@ -1,0 +1,105 @@
+{
+ "format": "remapster-findings/2",
+ "map": "271/12",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T04:49Z",
+   "reviewed": {
+    "decor.svg": "190802b0549a742d480cb808144e8bad8e9d4f32",
+    "drawing.svg": "b53a38ae76c49c01e297251f3a7b66316edaecce",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f9d3b67bbcb85614ccb9cae4dca5553d31caf135"
+   },
+   "coverage": {
+    "G-6": "mouth of the northern passage to 271/0 open at its true place, the way past goes on without a seam and bends as the real tunnel does",
+    "H-6": "the way past to 271/0 turns east and fades, as the tunnel of the next map does; walls join the cave",
+    "G-7": "north-west cave clean, passage to 271/7 open; the way past floor-103 flares like floor-102",
+    "H-7": "north-west cave and the tunnel to the east cave, joined and open; the traced line across the tunnel at door _pig is rightly left out",
+    "I-6": "only the faded end of the way past to 271/8, turning west like the real tunnel",
+    "J-6": "bare land, the outer wall of the way past just touches the corner",
+    "I-7": "east cave's north part and the passage to 271/8: walls on the rock's edge, mouth open",
+    "J-7": "east wall of the passage to 271/8, joined to the way past; the rest is bare land",
+    "F-7": "passage to 271/11 open; the way past floor-102 flares into a pale patch, its outer wall fades long before its inner one",
+    "F-8": "only the rounded tip of the west pocket, closed as in the data",
+    "G-8": "ledge-101 stands at the 10 yalm drop from wall to wall, shadow on the low west side, sign points west; a rope hangs down the face, so one-way is in doubt",
+    "I-8": "east cave true to the data and open to both tunnels; the small height marks drops lists near (1160, 1010) and (1193, 988) are mushrooms on the floor",
+    "J-8": "passage to 271/13 open, its way past runs on straight and fades evenly",
+    "H-8": "door _pih stands in an open tunnel; what doors reports for _pio and _pip are small things at the same spot and the tunnel's two side walls, no wall crosses the way",
+    "G-9": "ledge-102 stands at the drop, sign points south to the low floor, but a rope hangs here too; the 8.8 yalm drop listed at (954, 1140) is a root with mushrooms, not floor",
+    "H-9": "south cave and its tunnel to the west follow the data, all joined and open",
+    "G-10": "only the faded tip of the way past to the southern 271/11, the rest is bare land",
+    "H-10": "southern passage to 271/11 open, its walls run on and fade evenly",
+    "I-9": "tunnel to the south-east passage, walls joined; no floor missing",
+    "I-10": "passage to 271/16 open, the traced scrap across its mouth is rightly left out; the way past fades evenly"
+   },
+   "summary": "The three caves, their tunnels, the seven passages and the two drops are all there, open where people walk, and follow the data. Open question for the editors: a rope hangs down each drop, so the two red one-way arrows may be wrong. One blemish: two of the ways past flare out instead of fading as a tunnel."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-7/d2",
+   "box": [
+    779,
+    815,
+    904,
+    928
+   ],
+   "ids": [
+    "floor-102",
+    "floor-103"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two ways past flare into a pale patch",
+   "text": "Past the passages to 271/11 (floor-102) and 271/7 (floor-103) the tunnel turns west and gets wider; that is its true shape. But the floor stops on a slant across the wide part: the outer wall fades out just at the bend, near (831, 889) and (895, 825), while the inner wall runs on west to about (790, 917) and (853, 853). So each reads as a mouth into open land, not as a tunnel going on (E-02: the sides are the walls going on, and both fade at the open end). Right would be an open end straight across the way with both walls about equally long, as on floor-101 and floor-104: for instance end floor-102 on a line from (803, 883) to (803, 917), and floor-103 on one from (867, 819) to (867, 853). At least 32 px of way past stay. The bends themselves are fine. Also in: G-6, G-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "G-8/b3",
+   "box": [
+    863,
+    1005,
+    975,
+    1125
+   ],
+   "ids": [
+    "drop.west-pocket",
+    "drop.south"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "A rope hangs down both drops: are they one-way?",
+   "text": "Both drops have the red one-way arrow, on the ground that nobody can get back up. In 3D the same thing stands at the edge of each: a stump with a long rope or root that hangs down the rock face nearly to the lower floor, at about (892, 1024) and (957, 1088). See ./mg view 271/12 --at 880,1024 --yaw 90 --pitch 25 --gamma 1.8 and --at 957,1112 --yaw 0 --pitch 20. It looks like a place to climb, and the west pocket has no other way out. No handoff mentions it. The data here does not say whether players can use it, or in which direction. For the editors: can people climb up here? If so, drop.west-pocket and drop.south are wrong (E-09 is for drops that work one way only) and go; ledge-101 and ledge-102 stay either way. If people can only go down, all stays as it is. Also in: G-9, H-8, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

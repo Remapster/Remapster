@@ -1,0 +1,44 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "marsh",
+   "why": "the open marsh: all floor of the map in one picture",
+   "target": [
+    {
+     "source": "main"
+    },
+    {
+     "source": "sub"
+    }
+   ],
+   "ops": [
+    {
+     "op": "drop",
+     "ids": [
+      "0:512",
+      "0:513"
+     ],
+     "why": "backdrop hill (0:513 or_fld_2_m, 0:512 or_fld_3_m) set askew beyond the terrain edge southeast of Hexmarsh; the game map does not draw it. The bank tile over its foot, 0:8091, stays"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:512",
+      "0:513"
+     ],
+     "why": "the same hill, up to 12.5 yalms: a hilltop outside the bank round Hexmarsh, a piece of its own in the floor data, its foot about 3 yalms under the bank. The data's reach flag counts it as reached, as it does the bank tops"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_or_w42_h",
+      "_or_w43_h",
+      "_or_w48_h"
+     ],
+     "why": "the three broad-crowned kinds of tree and bush (_or_w42_h, _or_w43_h, _or_w48_h): their crowns lie over the banks and ways, and the game map draws no trees"
+    }
+   ]
+  }
+ ]
+}

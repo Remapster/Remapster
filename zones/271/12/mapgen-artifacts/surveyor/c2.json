@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caverns",
+   "why": "the cave floor of the whole map: three caves, their tunnels and the dead end in the west",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "r"
+    }
+   ]
+  }
+ ]
+}

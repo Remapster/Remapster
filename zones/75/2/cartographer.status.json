@@ -1,0 +1,280 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4bec4b67ed357cbfc4423717f419146f1e17fb0b",
+    "features.geojson": "4d4fb596a412e27994cc15ae4e2848472c9f0ab2",
+    "frame.json": "304519760d00ad50f747a01165cc4c87bc462364",
+    "trim.json": "e8dd5328e1557e105cec48e982e0398c9ff58214",
+    "walkable.geojson": "b1ac6d3a68b498e9ce6bed6b40ed0a54573bed96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4bec4b67ed357cbfc4423717f419146f1e17fb0b",
+    "features.geojson": "4d4fb596a412e27994cc15ae4e2848472c9f0ab2",
+    "frame.json": "304519760d00ad50f747a01165cc4c87bc462364",
+    "trim.json": "e8dd5328e1557e105cec48e982e0398c9ff58214",
+    "walkable.geojson": "b1ac6d3a68b498e9ce6bed6b40ed0a54573bed96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-exits",
+   "text": "The map has no exits and no ways to other maps: people come and go by teleporter. The closed outline and the one large island that reach reports are no mistake.",
+   "applies_to": {
+    "box": [
+     734,
+     836,
+     1314,
+     1442
+    ]
+   },
+   "meant": true,
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-terrace",
+   "text": "The floor at the windows lies about 4.5 yalms below the hall and its round balcony, with no stairs or ramp. The ledge is drawn along the edge of the hall. The game map draws hall and terrace as one floor, without it. That nobody gets down there is likely, not proven, so the walls round it are not marked as unreached.",
+   "applies_to": {
+    "box": [
+     832,
+     771,
+     960,
+     838
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-terrace",
+   "text": "The floor at the windows lies about 4.5 yalms below the hall and its round balcony, with no stairs or ramp. The ledge is drawn along the edge of the hall. The game map draws hall and terrace as one floor, without it. That nobody gets down there is likely, not proven, so the walls round it are not marked as unreached.",
+   "applies_to": {
+    "box": [
+     1088,
+     771,
+     1216,
+     838
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-west",
+   "text": "A flight of stairs about 4 yalms high lies in the middle of this corridor, up to the south. Plain floor is drawn there.",
+   "applies_to": {
+    "box": [
+     756,
+     936,
+     780,
+     984
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-ring-west",
+   "text": "A flight of stairs about 4 yalms high lies in the middle of this corridor, up to the east. Plain floor is drawn there.",
+   "applies_to": {
+    "box": [
+     872,
+     1076,
+     920,
+     1100
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-ring-east",
+   "text": "A flight of stairs about 4 yalms high lies in the middle of this corridor, up to the west. Plain floor is drawn there.",
+   "applies_to": {
+    "box": [
+     1128,
+     1076,
+     1176,
+     1100
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-east",
+   "text": "A flight of stairs about 4 yalms high lies in the middle of this corridor, up to the south. Plain floor is drawn there.",
+   "applies_to": {
+    "box": [
+     1268,
+     936,
+     1292,
+     984
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stairs-south",
+   "text": "A flight of stairs about 4 yalms high lies in the middle of this corridor, up to the north. Plain floor is drawn there.",
+   "applies_to": {
+    "box": [
+     1012,
+     1196,
+     1036,
+     1236
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "narrow-doorways",
+   "text": "Every doorway has its true width of 5 yalms (8 px), also the arches without a door, as at (800, 896) and (768, 928). The game map draws them as wide as the corridors (R-06).",
+   "applies_to": {
+    "box": [
+     734,
+     836,
+     1314,
+     1442
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-wall-at-doorways",
+   "text": "Between a chamber and a corridor the data has two wall faces about 4 to 5 px apart. One line stands for both, on the face of the chamber, so the corridor runs on to it and the opening lies about 3 px from the middle of the door. That is why svgq.py doors says 'no line' at eight doors: each has its opening, 8 px wide. The blind niches in the chamber walls, up to 2 px deep, are left out.",
+   "applies_to": {
+    "box": [
+     734,
+     990,
+     1314,
+     1442
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "posts-left-out",
+   "text": "Pillars, pillar feet, the raised floor ornaments of the four halls, the small marks in the chambers at (832, 1088) and (1216, 1088) and the posts of the teleporters have no line. They cause the short drops of 1 to 1.6 yalms the drops report still lists.",
+   "applies_to": {
+    "box": [
+     734,
+     771,
+     1314,
+     1442
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4bec4b67ed357cbfc4423717f419146f1e17fb0b",
+    "features.geojson": "4d4fb596a412e27994cc15ae4e2848472c9f0ab2",
+    "frame.json": "304519760d00ad50f747a01165cc4c87bc462364",
+    "trim.json": "e8dd5328e1557e105cec48e982e0398c9ff58214",
+    "walkable.geojson": "b1ac6d3a68b498e9ce6bed6b40ed0a54573bed96"
+   },
+   "outputs": {
+    "drawing.svg": "cd6154d6f13272a212ba464b2e95150ffb4297ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4bec4b67ed357cbfc4423717f419146f1e17fb0b",
+    "features.geojson": "4d4fb596a412e27994cc15ae4e2848472c9f0ab2",
+    "frame.json": "304519760d00ad50f747a01165cc4c87bc462364",
+    "trim.json": "e8dd5328e1557e105cec48e982e0398c9ff58214",
+    "walkable.geojson": "b1ac6d3a68b498e9ce6bed6b40ed0a54573bed96"
+   },
+   "outputs": {
+    "drawing.svg": "79c25c6929dd90ef2e4646d1f3b3d7be622fbe80"
+   }
+  }
+ ]
+}

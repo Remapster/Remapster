@@ -1,0 +1,199 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (halls 0.996; all floor 0.990); marked not floor, in none of these shares: 509.3 m.u.² of reached floor: halls.ops[1] 337.9 (the flat ring round the square hall 26 yalms up and the wall tops under it: nothing is drawn at the ring, and no way leads up); halls.ops[2] 71.9 (tops of the door frames and wall brackets in the two west chambers, 8 and 13 yalms over the floor at -90); halls.ops[3] 74.3 (tops of the door frames and wall brackets in the two east chambers, 8 and 13 yalms over the floor at -80); halls.ops[4] 11.2 (the end of the corner plinth that pokes out behind the solid wall of the square hall; nobody gets there and the game map does not draw it); halls.ops[5] 11.2 (the end of the corner plinth that pokes out behind the solid wall of the square hall; nobody gets there and the game map does not draw it); halls.ops[6] 1.4 (the end of the corner plinth that pokes out behind the solid wall of the square hall; nobody gets there and the game map does not draw it); halls.ops[7] 1.4 (the end of the corner plinth that pokes out behind the solid wall of the square hall; nobody gets there and the game map does not draw it); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "c42bb5b6b03cad88554b12b915971c6fda58a91a",
+    "frame.json": "49457e28a2560d28659317f38f2179e2b38c9701",
+    "walkable.geojson": "c0fdc65fd79ebe113e84f9fe5e9abe6ec1b1ead4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hall-ring",
+   "text": "Do not draw P1 (level 1, height -44, over the square hall). The brief lists it as a piece that crosses the floor, but it is a flat ring 26 yalms over the hall floor with nothing drawn on it, and I saw no way up to it. The data calls it reached only because reach is switched off for this map (frame.json). It is marked as not floor. The hall is one open square, as on the game map; it needs no dashed walls.",
+   "applies_to": {
+    "box": [
+     249,
+     274,
+     277,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "frames-and-brackets",
+   "text": "All other level 1 pieces (P29 to P39 and the small triangles) are tops of door frames and wall brackets, 8 to 13 yalms over the floor. They are no floor and are cut away. The map has no upper level to draw.",
+   "applies_to": {
+    "box": [
+     230,
+     207,
+     279,
+     257
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plinth-ends",
+   "text": "walkable.geojson has two thin strips that leave the square hall at its north-east and south-west corners, and two stubs at the other two corners. They are plinths that poke out behind the solid wall. Do not draw them, and leave no opening there. I removed the two long plinths whole; inside the hall they were steps under 1 yalm high. The two stubs still show in the pictures.",
+   "applies_to": {
+    "box": [
+     241,
+     274,
+     285,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-wall-bulges",
+   "text": "The short lines inside the hall, at the middle of its sides, are the feet of wall parts that lean in, cut 3 yalms up. The slanted tips outside the hall belong to the wall too. The game map draws a plain square.",
+   "applies_to": {
+    "box": [
+     249,
+     274,
+     277,
+     303
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chamber-corner-strokes",
+   "text": "The short strokes at the slanted sides of the four chambers come from what is left of the wall brackets, not from walls. Each chamber is an octagon.",
+   "applies_to": {
+    "box": [
+     232,
+     209,
+     278,
+     255
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-west",
+   "text": "Passage to 275/14 through door _pma at the west side of the north-west chamber. The previewed wall line runs across it: it must be open. The game map draws a closed wall there.",
+   "applies_to": {
+    "box": [
+     230,
+     213,
+     234,
+     219
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-north",
+   "text": "Passage to 275/0 through door _7mp at the north side of the north-east chamber; the way goes on north there. It must be open. The game map draws a closed wall there.",
+   "applies_to": {
+    "box": [
+     268,
+     207,
+     274,
+     212
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "Three heights: the west chambers at -90, the east chambers at -80, the square hall at -70. The two corridors from west to east and the one down to the hall are ramps; the other two corridors are level.",
+   "applies_to": {
+    "box": [
+     232,
+     209,
+     278,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ruined-chamber",
+   "text": "The dark spots on the floor of the north-west chamber are loose rubble under a hole in the ceiling with roots hanging through. They are no walls. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     234,
+     211,
+     244,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "c42bb5b6b03cad88554b12b915971c6fda58a91a",
+    "frame.json": "49457e28a2560d28659317f38f2179e2b38c9701",
+    "walkable.geojson": "c0fdc65fd79ebe113e84f9fe5e9abe6ec1b1ead4"
+   },
+   "outputs": {
+    "trim.json": "35092d1379a40249b057a3661b85e7c0bd6833d2"
+   }
+  }
+ ]
+}

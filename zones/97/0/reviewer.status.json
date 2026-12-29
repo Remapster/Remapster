@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "880edd790aaf8a6539a1ac340aa1dc80dd32b9d5",
+      "drawing.svg": "c02078656dd3a49692fd8b33f023fbadfbe4c537",
+      "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc",
+      "map.svg": "0d320c17fca441dca3cb1dc0e1b50ee53a9bd86d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "G-8/c2",
+       "severity": "medium",
+       "category": "design",
+       "title": "The lines of the eight ramps are built walls with ends cut off square"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-8/b2",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Drogaroga's Spine hides the way to the ramp at I-8"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "9e76d1d11ec99cc28164d9bdbed274bf21376b99",
+      "drawing.svg": "89bc40017d6d89b3bdf1478f9143134cd999cb5e",
+      "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc",
+      "map.svg": "75a40e70af881c6a8a9653fd369e6bee51db7b6f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Two dashes of the way under the Spine lie in the open"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+      "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+      "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+     },
+     "cartographer": {
+      "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+      "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+      "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+      "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+      "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+     },
+     "decorator": {
+      "drawing.svg": "89bc40017d6d89b3bdf1478f9143134cd999cb5e",
+      "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+      "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+      "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+      "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+      "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
+  }
+ ]
+}

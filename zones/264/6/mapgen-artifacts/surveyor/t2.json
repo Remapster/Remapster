@@ -1,0 +1,67 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "ground",
+   "why": "the forest paths and clearings between the rock banks, under the canopy",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "h": 12,
+     "why": "the canopy and the upper trunks; the banks end below 12 and stay, so that the pictures show what the paths run between"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_yok_rof01",
+      "_yok_rof03",
+      "_yok_rof_coi01",
+      "_yok_rof_coo1",
+      "_yok_rof_st00",
+      "_yok_rof_st01",
+      "_yok_rof_st05",
+      "_yok_tr_leaf1",
+      "_yok_leaf3"
+     ],
+     "why": "the leaf roof and its hanging edges, also where they come down below 12"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yok_stb_tre2",
+      "yok_stb_tre3",
+      "yok_stb_tre4",
+      "yok_stb_tre5",
+      "yok_stb_tre6",
+      "yok_tree00",
+      "yok_tree01",
+      "yok_touboku00",
+      "yok_ki_ana",
+      "yok_ne01",
+      "yok_ne02"
+     ],
+     "why": "trunks and arched roots that stand or lie over the paths"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      205,
+      195,
+      320,
+      355
+     ],
+     "h": [
+      4.6,
+      45
+     ],
+     "why": "the tops of the rock banks, about 8 yalms over the paths, behind steep rock faces, and the trunks and roots on them: hilltops, no way leads up"
+    }
+   ]
+  }
+ ]
+}

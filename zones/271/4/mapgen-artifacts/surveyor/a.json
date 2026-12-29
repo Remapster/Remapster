@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "x",
+   "target": [{"source": "main", "level": 0}],
+   "ops": [{"op": "notfloor", "names": ["root_*"], "why": "roots"},{"op": "drop", "names": ["root_*"], "why": "roots"},
+           {"op": "cut", "above": 2, "why": "roof"}]}]}

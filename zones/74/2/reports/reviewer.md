@@ -1,10 +1,11 @@
-# Review of 74/2 after the zone review
+# Review of 74/2 after the remark no-drop-arrows
 
-F001 to F004 are fixed. No new findings. All 14 cells were looked at.
+The remark is followed: all four red one-way arrows are out, the ledge lines are closed as before, and the handoff one-way-terraces is corrected. `drawing.svg` is the same file as in the last review. No new findings. All 14 cells were looked at.
 
 Unsure of:
 
-- **The one-way arrows (G-9, G-10, I-9, I-10).** There are now four. The data shows a drop of 5 yalms and no way back up, but not whether players can really drop there. If they cannot, or can get back up, all four should go, and 74/7, which has the same ledge, should be looked at too. Somebody who knows the zone in the game can settle it.
-- **Size of the hall platforms.** They are drawn 20 px wide, as F001 asks. In the texture the outermost step is about 28 px wide; the 20 px are about its raised middle. I left it, as the zone's maps are to share one drawing.
-- **The other maps.** I see only 74/2 here, so I judged "as on 74/5" and "as on 74/7" by the sizes and places in the findings, not by those maps.
-- **Drops.** The check still names five steps of 1 yalm with no line. They are at the pillar feet of the arcades and need no ledge.
+- **The two southern terraces (G-10, I-10): full or half strength lines.** Nobody can get to them, so F-03 (a part players cannot reach has lines of half opacity) may now hold for them. I raised nothing, as the remark says that the ledge lines stay as they are and nothing else changes in this correction. An editor can decide whether the outer lines should step back.
+- **74/7.** An earlier review noted the same ledge with arrows there. The test in the game was on 74/2 only, so somebody should try 74/7 too.
+- **Two old handoffs.** The cartographer's terrace-west and terrace-east still say that players can drop down. The decorator's one-way-terraces says that this no longer holds.
+- **Size of the hall platforms.** They are 20 px wide, as F001 asks; the last review measured the outermost step in the texture at about 28 px. Left as it is, so that the zone's maps share one drawing.
+- **Drops.** The check still names five steps of 1 yalm with no line, at the pillar feet of the arcades. They need no ledge.

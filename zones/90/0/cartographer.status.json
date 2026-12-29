@@ -1,0 +1,193 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "40026dbfb1206446995bb1ebe8eba740c4f36a1b",
+    "features.geojson": "df8c975e41f45e5de1fd4d0253f62bcb78ecc9d9",
+    "frame.json": "535f471f1ff80f44a3d28f58aeb8ec0468383b41",
+    "trim.json": "d2a722cc63bbd6ca3edf4b890fab05e14d0fdecf",
+    "walkable.geojson": "25c59ec31de44bf790d4d360baed4f542ab54535"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "palisade-e12",
+   "text": "The exit at E-12 is gone. A palisade stands across the way from bank to bank at y 1502 to 1505; mg view from 624,1495 and 624,1512 shows it without a gap. The map ends at it, by E-11. The game map still draws the way on to about 590,1570, and the floor data goes on past the palisade; the surveyor (closed-exit-e12) read the fences as pieces with gaps. Only the northern fence, at y 1492, has gaps. It is left out as small. Draw no exit, name or arrow here.",
+   "applies_to": {
+    "box": [
+     576,
+     1484,
+     640,
+     1612
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-area",
+   "text": "The area at H-4 and H-5, with its way in from G-5, is new and is not on the game map. The way is walked, so it is drawn.",
+   "applies_to": {
+    "box": [
+     928,
+     480,
+     1184,
+     704
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulders-h5",
+   "text": "Door _2i4 is a row of boulders about 2 yalms high across the way in to the north area. The game has it as a door, so the way is drawn open. A mark for the boulders would help; when they open is not known from the data.",
+   "applies_to": {
+    "box": [
+     990,
+     645,
+     1006,
+     670
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-to-grauberg",
+   "text": "The two ways south to Grauberg [S] are new and are not on the game map. The zone line lies just before a bend in each, so the short way past it follows the real bend, west at 851,1451 and east at 1069,1483, while the exit arrows point south.",
+   "applies_to": {
+    "box": [
+     804,
+     1320,
+     1128,
+     1536
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gates",
+   "text": "Four gates stand across ways: stone at 1425,545, and brown spiked ones at 849,1405, 1072,1434 and 1456,1340. Each is a wall some 25 to 35 px long, mostly over the banks, with a door 4 px wide in a way 10 to 15 px wide. The wall left on the floor would be stubs of 2 to 4 px, so no line is drawn and the ways are open at the doors. svgq doors reports \"no line\" there for that reason. The gates suit landmarks; the game map draws none.",
+   "applies_to": {
+    "box": [
+     820,
+     532,
+     1480,
+     1448
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tower-k6",
+   "text": "The guard house of the original at 1406,729 is gone and its floor is plain now. In the same group, outpost, the outline at 1381,745 is the broad round tower that is new here; nobody can enter it. Anything of the original at the old house, its fill and the leader of its label, has to move or go. The short spiked fences round the tower are left out as small.",
+   "applies_to": {
+    "box": [
+     1328,
+     716,
+     1436,
+     796
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-places",
+   "text": "Rows 9 to 16 of the table of differences change no line. The texture map shows a hut, fences and towers there, on the banks or past the terrain edge; at row 16 it shows nothing on the floor. Row 17 is one small object gone.",
+   "applies_to": {
+    "box": [
+     560,
+     600,
+     1560,
+     1380
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-hexmarsh",
+   "text": "The hill southeast of Hexmarsh, piece P2 and the tile seam at x 1120 have no floor and no line, as the surveyor says.",
+   "applies_to": {
+    "box": [
+     1112,
+     1400,
+     1364,
+     1489
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "40026dbfb1206446995bb1ebe8eba740c4f36a1b",
+    "features.geojson": "df8c975e41f45e5de1fd4d0253f62bcb78ecc9d9",
+    "frame.json": "535f471f1ff80f44a3d28f58aeb8ec0468383b41",
+    "trim.json": "d2a722cc63bbd6ca3edf4b890fab05e14d0fdecf",
+    "walkable.geojson": "25c59ec31de44bf790d4d360baed4f542ab54535"
+   },
+   "outputs": {
+    "drawing.svg": "0f868092cae8a200134658821672497e40d8c66c"
+   }
+  }
+ ]
+}

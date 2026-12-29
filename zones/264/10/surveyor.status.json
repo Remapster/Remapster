@@ -1,0 +1,165 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (woods 0.993; all floor 0.993); marked not floor, in none of these shares: 5279.6 m.u.² of reached floor: woods.ops[4] 5279.6 (the green tops of the banks, 3 to 14 yalms over the sunken ways and behind steep rock and root sides, and the tops of stumps, logs and trees: hilltops and things nobody walks on. The ways lie between -5 and 2.7. The data did not test whether players get up (reach is off in frame.json)); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "45e0482dcbddb8c7b872545430e40d638a3fcd9a",
+    "frame.json": "32397c7f1c1ce99b0f07ec3ce1c85e2d9942a2de",
+    "walkable.geojson": "f883bd56418106abec95cc998c547cb3b340ace8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bank-tops-no-floor",
+   "text": "The map is a set of sunken ways between steep banks. The data counts the green tops of the banks as floor too, so walkable.geojson fills whole squares; everything from 3 yalms up is marked as not floor (about 5280 of 7690 square map units). Why: the ways are edged by steps of rock and roots, and the thickets that open and close stand only in the ways. The data did not test whether players get up there (reach is off in frame.json, slopes up to 50 degrees count), so 'players reach it' in the cover is no proof. Not tested in the game. Draw the floor of the ways, up to the foot of the banks, and not the straight edges of the squares.",
+   "applies_to": {
+    "box": [
+     182,
+     214,
+     328,
+     346
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-ways",
+   "text": "Five ways go on to other maps of the zone and stay open where the data is cut: west at (199,223) to 264/8, north at (255,247) and (287,263) to 264/9, east at (295,271) and west at (231,287) to 264/0. The preview's wall lines close the one at (231,287) with a point: open it. The other passages in brief.md at about 8 yalms height are bank tops cut by the edge of the data, no ways.",
+   "applies_to": {
+    "box": [
+     198,
+     221,
+     296,
+     290
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bank-without-line",
+   "text": "The wall lines miss the west bank of the way from about (217,238) to (217,252), and part of the south edge of the hollow at (224,271). Both banks show in the texture and height maps: draw them from there.",
+   "applies_to": {
+    "box": [
+     214,
+     236,
+     232,
+     277
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-tree-and-log",
+   "text": "Two removed things have the way going through them: a hollow tree stump at (221,238), about 6 by 7 map units, and a hollow fallen log at (292,303), about 5 by 3. The floor runs on through both. P127 in brief.md is the top of that log, not a bridge.",
+   "applies_to": {
+    "box": [
+     218,
+     234,
+     295,
+     305
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-trees",
+   "text": "The game map draws the crowns of the wood over the whole area. The trim removes them, with the leaf roof, the trunks, arching roots, stumps, fallen logs and plants, because they hide the ways. The upper pieces in brief.md (P7, P11, P17, P19 and the rest) are tops of these things and of roots, no bridges or upper floor. Large trees stand on the banks at about (191,287), (207,238), (224,223), (271,303), (272,271), (304,336) and (319,319), and one beside the way at (253,253). Large stumps: (189,270), (243,273), (319,302).",
+   "applies_to": {
+    "box": [
+     182,
+     214,
+     328,
+     346
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator",
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "thickets-in-the-ways",
+   "text": "Thickets that work as doors were removed with the plants: at (199,223), (231,255), (231,287), (255,247) and (287,263). The ways are floor there.",
+   "applies_to": {
+    "box": [
+     198,
+     221,
+     290,
+     289
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-hollow",
+   "text": "The hollow at (224,271) goes down to about -5 yalms, the lowest floor of the map; the other ways lie near 0, and the junction at (286,272) near 2.6. No water surface was looked for or seen there.",
+   "applies_to": {
+    "box": [
+     216,
+     265,
+     236,
+     277
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "45e0482dcbddb8c7b872545430e40d638a3fcd9a",
+    "frame.json": "32397c7f1c1ce99b0f07ec3ce1c85e2d9942a2de",
+    "walkable.geojson": "f883bd56418106abec95cc998c547cb3b340ace8"
+   },
+   "outputs": {
+    "trim.json": "00346f9e685b4459997cce5066bff644016d94b4"
+   }
+  }
+ ]
+}

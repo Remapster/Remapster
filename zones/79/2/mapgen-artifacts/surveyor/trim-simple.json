@@ -1,0 +1,7 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "mire", "why": "the open mire and the tunnels between its basins",
+   "target": [{"source": "main"}],
+   "ops": [
+    {"op": "notfloor", "box": [247.8, 247.8, 256.2, 256.2], "h": [13.5, 20.5], "why": "H-8: hilltop over the tunnel, joined to no other floor"},
+    {"op": "cut", "above": 3, "why": "tree crowns over the mire, and the hills and tunnel ceilings over the tunnels"}
+   ]}]}

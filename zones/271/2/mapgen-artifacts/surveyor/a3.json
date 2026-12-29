@@ -1,0 +1,5 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "caves", "why": "the caves and tunnels, all on one level, without their ceilings",
+   "target": [{"source": "main"}],
+   "ops": [{"op": "cut", "above": 3, "why": "cave ceilings, hanging roots and the overhanging upper part of the rock walls; the floor lies at about -31 to -28 everywhere, so one height serves the whole map"},
+           {"op": "notfloor", "box": [210, 175, 332, 306], "h": [-26, -15], "why": "ledges high on the rock walls and the tops of roots, 2 yalms and more over the floor beside them; no way leads up"}]}]}

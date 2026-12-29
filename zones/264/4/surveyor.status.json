@@ -1,0 +1,108 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (weald 0.983; all floor 0.983); marked not floor, in none of these shares: 4650.8 m.u.² of reached floor: weald.ops[2] 4650.8 (tops and ledges of the banks, roots, trunks and logs: hilltops nobody can reach, behind steep rock sides. The ways lie at about 0, two mounds on them reach 2.8; the doors stand at about 0); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "0d95fee4cdfb6684e494e4f0c2a07a1a23b3cc73",
+    "frame.json": "c39c7c0cb1e0f93a55272390d3a6fb5c39518433",
+    "walkable.geojson": "581b92976f82a806b7c1f2be9e4ad04c2e869fc0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bank-tops",
+   "text": "The floor is only the ways between the banks, at about 0 yalm. walkable.geojson and the brief also count the bank tops, at about 8 yalm, as reached floor, all in one piece with the ways. The trim marks everything over 3 yalm as not floor: the bank sides are steep rock walls, and all 7 doors stand down on the ways. This is a judgement from the 3D views, not from the data. Draw no floor on the banks. The upper-level pieces of the brief are roots, trunks and logs, no bridges.",
+   "applies_to": {
+    "box": [
+     186,
+     205,
+     333,
+     319
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "true-passages",
+   "text": "Only four passages of the brief lie on the ways, each at a door at -0.3 yalm: px 912,1272 to 264/0; 784,1144 to 264/3; 944,1176 and 1104,1144 to 264/6. Leave these open. Those the brief calls stairs or floor, at 7 to 10 yalm, are the bank tops cut by the data: no way, no stairs.",
+   "for": [
+    "cartographer",
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trunk-mounds",
+   "text": "Two mounds of earth stand in the ways, each under a big tree cut away by the trim, at 258,247 and 245,275 (map units). They rise to 4.6 yalm; the part over 3 is not floor. People walk round them. The two low mounds at 242,262 and 260,263, up to 2.8 yalm, are floor.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "The traced lines have gaps though the bank goes on: the north side at about 241-248,241 and 268-281,256; the south side at about 201-208,315; the bank corners at about 214,303 and 229,306. Close them along the bank foot in the texture. The short straight line at 268,225 to 268,235 is the edge of the data, no wall. The thin straight lines and tufts outside the banks are the lower rim of the leaf roof, also no wall.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "white-holes",
+   "text": "The white holes in the green banks are bank tops higher than the cut at 9 yalm. No floor is missing there.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-wood",
+   "text": "The game map draws only a wood seen from above, with no ways. The trim removes that leaf roof, the big trunks and the high roots, because they hide all of the floor.",
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "0d95fee4cdfb6684e494e4f0c2a07a1a23b3cc73",
+    "frame.json": "c39c7c0cb1e0f93a55272390d3a6fb5c39518433",
+    "walkable.geojson": "581b92976f82a806b7c1f2be9e4ad04c2e869fc0"
+   },
+   "outputs": {
+    "trim.json": "b3d32d0b70dc59fcbce951936a37802accf921e7"
+   }
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (desert 0.999, tunnels 0.989; all floor 0.999); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "118bf9234379abe85af5d145e6542cbc30bec3fb",
+    "frame.json": "cbadfefb20d59103ce5fca144e59ba8fe7c4d67a",
+    "walkable.geojson": "189e22f35c880d91b165c5458c3c24e333f94b15"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ruins-filled",
+   "text": "The ruin trenches and the covered ruin ways of the original are gone in this map: sand slabs (de_fl_*) and sand-covered pieces (ga_co3, ga_up1) lie there, with only a few ruin tips and hollows a few yalms deep. The data has no floor under them. This holds for rows 1 to 6 and 10 of the brief's table. Take out the trench walls, the laid floor and the dashed covered ways there, and draw open sand.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "exits-closed",
+   "text": "At rows 7, 8, 9, 11 and 12 of the brief's table (H-4, M-8, L-5, K-7, H-10) the cave pieces de_tua_* of the original are gone and plain cliff pieces stand there. Close the wall and draw no cave behind it.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "two-caves",
+   "text": "The trim tunnels now shows only the two natural caves left. This one is a covered way from a mouth at (115, 358) round to a mouth at (114, 379), map units, under the desert. The trim desert shows the ground over it. The piece at (108, 370) lies past the edge of the desert ground, so it shows in both trims.",
+   "applies_to": {
+    "box": [
+     106,
+     356,
+     116,
+     379.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-end-cave",
+   "text": "A short cave: its mouth is at the east, (195, 374), and its south end at (188, 379) is closed by rock in the data. The end past y 376 lies beyond the desert ground and shows in both trims.",
+   "applies_to": {
+    "box": [
+     186.5,
+     372,
+     195.5,
+     379.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "buried-slab",
+   "text": "The cover lists 30.6 square map units of floor no picture shows here. It is a flat sand slab (de_fl_2_m) at height 11 to 12 under two cliff pieces that are 13 to 24 high. I found no opening to it in the 3D views. Draw no floor or way for it.",
+   "applies_to": {
+    "box": [
+     248,
+     330,
+     254.5,
+     336
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "buried-ground",
+   "text": "The cover lists 24 square map units of floor no picture shows here. It is the low part of one desert piece (de_mobhi_jo3_m, down to -17) with another desert piece (de_mob_st1_m) lying over it. I found no cave mouth to it. Draw the upper ground only.",
+   "applies_to": {
+    "box": [
+     144,
+     240,
+     152,
+     248
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim desert removes nothing, so every shape the game map draws is in it. The trim tunnels leaves out the desert land and the filled ruins, which desert shows. Some small plants still stand as specks in tunnels: they are no walls.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "straight-edges",
+   "text": "Some traced lines of desert are straight and square, for instance near (179, 300), (116, 245) and (175, 385), map units. Judge them against the ground; several follow the edges of the terrain blocks and not a cliff.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "118bf9234379abe85af5d145e6542cbc30bec3fb",
+    "frame.json": "cbadfefb20d59103ce5fca144e59ba8fe7c4d67a",
+    "walkable.geojson": "189e22f35c880d91b165c5458c3c24e333f94b15"
+   },
+   "outputs": {
+    "trim.json": "d09c80c7fceb3b8f7c784cb3e6f812e044940587"
+   }
+  }
+ ]
+}

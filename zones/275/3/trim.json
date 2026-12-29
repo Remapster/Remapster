@@ -1,0 +1,197 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "halls",
+   "why": "all halls, rooms and corridors of the map; nothing walkable lies over other floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, vaults, beams and door heads over the corridors, halls and terraces"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "me1_enter01",
+      "me1_enter02"
+     ],
+     "why": "flat tops of the door heads and of the wall brackets, about 8 yalm or more over the floor of the round rooms and halls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      160,
+      304.5,
+      175,
+      319
+     ],
+     "h": [
+      156,
+      167
+     ],
+     "why": "door heads and wall brackets in the round room, 7 yalm or more over the floor at 150; the op on their names leaves the slanted rims"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      240,
+      257,
+      254,
+      303
+     ],
+     "h": [
+      166,
+      177
+     ],
+     "why": "door heads and wall brackets in the round rooms, 7 yalm or more over the floor at 160; the op on their names leaves the slanted rims"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      272,
+      257,
+      286,
+      303
+     ],
+     "h": [
+      176,
+      187
+     ],
+     "why": "door heads and wall brackets in the round rooms, 7 yalm or more over the floor at 170; the op on their names leaves the slanted rims"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      288,
+      241,
+      302,
+      255
+     ],
+     "h": [
+      186,
+      197
+     ],
+     "why": "door heads and wall brackets in the round room, 7 yalm or more over the floor at 180; the op on their names leaves the slanted rims"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      304,
+      161,
+      318,
+      175
+     ],
+     "h": [
+      206,
+      217
+     ],
+     "why": "door heads and wall brackets in the round room, 7 yalm or more over the floor at 200; the op on their names leaves the slanted rims"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      224,
+      193,
+      238,
+      207
+     ],
+     "h": [
+      176,
+      187
+     ],
+     "why": "door heads and wall brackets in the round room, 7 yalm or more over the floor at 170; the op on their names leaves the slanted rims"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      306,
+      207.4,
+      313.6
+     ],
+     "h": [
+      170,
+      173
+     ],
+     "why": "thin rim on the wall behind the low terrace of the west hall, 6 yalm over the terrace (166), which stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      200,
+      326.4,
+      207.4,
+      334
+     ],
+     "h": [
+      170,
+      173
+     ],
+     "why": "thin rim on the wall behind the low terrace of the west hall, 6 yalm over the terrace (166), which stays"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      210,
+      306,
+      218,
+      313.8
+     ],
+     "h": [
+      171,
+      180
+     ],
+     "why": "ledge on the wall block at the north side of the west hall, 5 to 10 yalm over the floor there; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      210,
+      326.2,
+      218,
+      334
+     ],
+     "h": [
+      171,
+      180
+     ],
+     "why": "ledge on the wall block at the south side of the west hall, 5 to 10 yalm over the floor there; nobody gets up there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      256.5,
+      179,
+      261,
+      192.5
+     ],
+     "h": [
+      215,
+      217
+     ],
+     "why": "top of the hall's shell over the west side of the north-east hall, 26 yalm up; collision only, nothing is drawn there"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      286.5,
+      218,
+      300.2,
+      222.3
+     ],
+     "h": [
+      215,
+      217
+     ],
+     "why": "the same shell top over the south side of the north-east hall"
+    }
+   ]
+  }
+ ]
+}

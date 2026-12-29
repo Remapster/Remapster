@@ -1,0 +1,231 @@
+{
+ "format": "remapster-findings/2",
+ "map": "264/11",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:55Z",
+   "reviewed": {
+    "decor.svg": "bb2b936e0a2f9a9b901845150c1c364b9ca981aa",
+    "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "54a489c5c3a2736297b6600d493284adf7ecaf37"
+   },
+   "coverage": {
+    "G-7": "only wood outside the floor, looser toward its edge; the data has no way here; clean",
+    "H-7": "the bend and the narrow way at door _peg are open, walls follow the foot of the banks; clean",
+    "G-8": "west wall of the long clearing follows the foot of the bank, wood keeps clear of it; clean",
+    "H-8": "way south to the round basin is open and the basin closed as in the height map; clean",
+    "I-7": "the clearing and the narrow way east are open, walls on the foot of the banks; clean",
+    "J-7": "the north passage is open past door _7b7 and fades out as it should; clean",
+    "I-8": "the ways join as in the data; the two root legs at 1166,985 are in place but hard to read, see the finding",
+    "J-8": "the hollow is open to the west, closed at the back, and the root round it matches the 3D view; clean",
+    "G-9": "west basin, clearing and the way at door _peh are open and joined as in the data; clean",
+    "G-10": "the south-west clearing and its outer wall follow the foot of the bank; clean",
+    "H-10": "the way round the south bank is open, wood keeps clear; clean",
+    "H-9": "the east basin is closed and the ways round the banks are open; the grassy ramp at 960,1108 is walled off, see the finding for data",
+    "I-9": "the loop round the east bank is open and the south passage has no line across it; clean",
+    "I-10": "the south passage goes on past door _7br and fades out; clean"
+   },
+   "summary": "The ways, clearings and basins are all there, join as in the data, and both passages are open. The wood follows the game map. One spot is hard to read, the root legs of the great tree in I-8, and one question about the bank tops needs a look in the game."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T05:57Z",
+   "reviewed": {
+    "decor.svg": "8a528055005ed467df97509f6905764b64378acf",
+    "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "afd2580598380143504ad200011337204dcc0410"
+   },
+   "coverage": {
+    "H-7": "unchanged; the bend and the narrow way at door _peg are open; clean",
+    "I-7": "unchanged; the clearing leads on south between the root legs; clean",
+    "H-8": "unchanged; the round basin and its way are clean",
+    "I-8": "the root legs are smooth, brown and thinner than the wall, with grain lines and no strip of floor; the way between is open",
+    "J-7": "unchanged; the north passage is open and fades out; clean",
+    "J-8": "unchanged; the hollow is open to the west and the root round it is whole; clean",
+    "G-9": "unchanged; the ways and the west basin are clean, the foot of the ramp near 955,1106 is walled off as F002 says",
+    "H-9": "unchanged; the ways and the east basin are clean, the bank top stays without floor until F002 is settled",
+    "I-9": "unchanged; the loop round the east bank and the south passage are open; clean"
+   },
+   "summary": "The root legs in I-8 now read as roots and the way between them is clearly open. Nothing else on the map changed. Only the question whether people can walk up onto the bank tops is left, for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T06:02Z",
+   "reviewed": {
+    "decor.svg": "ebc6c5ba90f1c1fcbbf5ce1387a9d7036c02ba2e",
+    "drawing.svg": "92ed071df9cb4381c22ab0e4770fc1c27c9ac0f8",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "0534b5962fd8a0c85d4bba436900eb08925792b6"
+   },
+   "coverage": {
+    "I-7": "unchanged; the clearing and the ways out of it are open; clean",
+    "J-7": "unchanged; the north passage is open and fades out; clean",
+    "I-8": "unchanged; the root legs read as roots and the way between them is open; clean",
+    "J-8": "the grain lines are gone, the outline of the hollow tree is whole and still explains the dead end; clean",
+    "G-9": "unchanged; the ways and the west basin are clean, the foot of the ramp near 955,1106 stays walled off until F002 is settled",
+    "H-9": "unchanged; the ways and the east basin are clean, the bank top stays without floor until F002 is settled",
+    "I-9": "unchanged; the loop round the east bank and the south passage are open; clean"
+   },
+   "summary": "The hollow tree in J-8 is now a plain outline with its paper fill, and nothing else on the map changed. Only the question whether people can walk up onto the bank tops is left, for the editors."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "I-8/c1",
+   "box": [
+    1150,
+    968,
+    1184,
+    1000
+   ],
+   "ids": [
+    "root-tree.west",
+    "root-tree.west-fill",
+    "root-tree.east",
+    "root-tree.east-fill"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The root legs of the great tree read as a scribble across the way",
+   "text": "The two legs stand where the height map (trim ways) has them, and the gap of about 8 px between them is right: keep both. But at the map's own size nobody can tell that they are roots. They look like two loose loops of wall that nearly close the way between I-7 and I-8. Three things cause it. Each leg is an open, sharp-cornered line leaning on the wall, in nearly the wall's weight. Nothing inside says root, while root-hollow has its grain lines. The fills stop short of the walls, so a thin strip of floor colour shows inside both legs, along wall-3 at about 1157,985 and along wall-2 at about 1176,979. Also, the north end of root-tree.east pokes out past wall-2 at 1173,973. Right looks like this: two smooth, rounded root shapes, paper colour right up to the wall, line ends that stop on the wall, and a short rm-s-detail grain line in each if it fits, as on root-hollow. The way between them stays as wide as it is now.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both legs are redrawn as smooth, rounded root shapes in the same places. Their outline is now rm-s-decoration, brown and thinner than the wall, so that they no longer read as wall. The paper colour reaches the wall on both sides, all four line ends stop on the wall, and root-tree.east no longer pokes out past wall-2. Each leg has a grain line, a short one in the west leg. The gap between the legs is 8.3 px between the middles of their lines, the same as before; the lines are thinner now, so slightly more of the way shows. decor-check still lists the two fills on wall-2 and wall-3 for about 17 px each: they reach just under the near edge of the drawn wall on purpose, so that no strip of floor shows.",
+     "changed": [
+      "root-tree.west",
+      "root-tree.west-fill",
+      "root-tree.east",
+      "root-tree.east-fill",
+      "root-tree.grain"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 2 and 12: both legs are rounded shapes in a lighter brown line than the wall, each with a grain line. The paper colour reaches the wall, the line ends stop on it, and nothing pokes out past wall-2. The gap is as wide as before and reads as open."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "data",
+   "cell": "H-9/a2",
+   "box": [
+    944,
+    1100,
+    984,
+    1136
+   ],
+   "ids": [
+    "wall-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "To check in the game: can people walk up onto the grassy bank tops?",
+   "text": "The map leaves the bank tops out, and wall-3 runs across the foot of a ramp here. The data has the tops as walkable floor that players reach. Measured in trim banks from 950,1100 to 985,1140, the ground climbs from 0.2 to 9.0 yalm with no step over 1 yalm, and the 3D view shows a grassy strip going up between the rocks. The game map draws trees and hills there, so the drawing may well be right; no tool here shows unseen barriers. Somebody should try to walk up at this spot in the game. If it works, the tops are floor, the walls open at the ramps, and the ways the brief lists at about 8 yalm at the data's edge count as passages. If not, nothing changes. The surveyor names more ramps in bank-tops-open-question.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The drawing here is unchanged and nobody has checked it in the game yet. The data still has the ramp and the tops as walkable, so the question stays with the editors."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The drawing here is unchanged and nobody has checked it in the game yet. The question stays with the editors."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three grain lines are taken out. The hollow tree is now the plain outline with its paper fill; its shape and place are unchanged. The grain lines in the two legs of the great tree (root-tree.grain) stay, as F001 asked for them.",
+     "changed": [
+      "root-hollow.grain"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three brown lines are gone. The outline and its paper fill are as before, whole, and meet the walls on both sides of the mouth."
+    }
+   ],
+   "role": "decorator",
+   "cell": "J-8",
+   "box": [
+    1206,
+    1020,
+    1264,
+    1077
+   ],
+   "ids": [
+    "root-hollow.grain"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The hollow tree at the dead end has grain lines only here",
+   "text": "The hollow tree round the dead end stands on 264/2 at (970, 1175) and 264/6 at (1080, 840) as well, as a plain outline. Only here it has three brown lines inside. Right: the plain outline, as on the two others (Z-01).",
+   "status": "fixed"
+  }
+ ]
+}

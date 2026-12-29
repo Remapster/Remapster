@@ -1,0 +1,57 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "arena",
+   "why": "the whole map in one picture: south chamber, two side chambers, corridor and north hall; only the ramp to the round platform lies over other floor, and it shows too",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      253.5,
+      243,
+      257.6,
+      249
+     ],
+     "h": [
+      4.5,
+      6.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "notfloor",
+     "box": [
+      230,
+      230,
+      282,
+      306
+     ],
+     "h": [
+      6.6,
+      23
+     ],
+     "why": "tops of wall trim, pillar capitals, door heads and arches; the highest floor people stand on is the platform at 6"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "ar_ts_pole01_h"
+     ],
+     "why": "tops of the low posts at the corners of the pads"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, arches and upper wall trim over the floor"
+    }
+   ]
+  }
+ ]
+}

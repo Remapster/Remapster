@@ -1,0 +1,189 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (forest 0.995; all floor 0.995); marked not floor, in none of these shares: 3246.5 m.u.² of reached floor: forest.ops[1] 3205.4 (the grass tops of the banks, about 8 yalm up behind rock faces, with the roots, trunks and branches above them: hilltops nobody can reach. The ground of the ways is at most 2.8 yalm high (humps at 255,252 239,268 271,267 285,268)); forest.ops[2] 1086.6 (the stepped rock banks round the big eastern clearing: its ground is at most about 0.5 yalm high, the narrow grass ledges above are behind rock faces); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "ea891dc9e8238ae736add666ee8b1fa3b68d2a40",
+    "frame.json": "851f57a5dd309b8df162518ac6ec573e822e91e6",
+    "walkable.geojson": "08d4443ca5a16aa0b0dc2e54ed80f321f642d2bf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hilltops-not-floor",
+   "text": "The data counts the grass tops of the banks (about 8 yalm up) as floor and joins them to the ground over the rock faces, so walkable.geojson and floor-L0 are one block with straight sides. The floor to draw is only the brown and grey ground between the banks, -5 to 3 yalm. The rest is marked notfloor in the trim: hilltops nobody can reach. The straight outer sides of the block are where the data was cut, not walls.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "real-passages",
+   "text": "Of the passages in brief.md only the two at ground height are on the way people walk: door _7bm at 860,944 px, west, to map 264/3, and door _7bn at 1084,1168 px, south, to map 264/8. All the others listed are at 5 to 11 yalm: they are the hilltops running on into the next map, so no opening there. In the untrimmed scene both ways are filled with bushes (the door objects), and the west one runs under a rock arch at the edge of the map; keep the wall open at both.",
+   "applies_to": {
+    "box": [
+     213,
+     232,
+     275,
+     294
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arena-gate",
+   "text": "Door _7bz at 1116,1072 px stands in the way to the big eastern clearing, and is filled with bushes. It stays on this map: leave the way open.",
+   "applies_to": {
+    "box": [
+     274,
+     262,
+     290,
+     273
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hollow-trunk",
+   "text": "The two long brown strips at 1012 to 1030 px, 968 to 1000 px are the sides of a hollow fallen trunk (0:744). People walk through it, north to south, on the ground between them. Its upper part is cut away. The level 1 piece P18 in brief.md is the top of this trunk, no bridge.",
+   "applies_to": {
+    "box": [
+     252,
+     241,
+     258,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "level-pieces",
+   "text": "No level 1, 2 or 3 piece in brief.md is a bridge or an upper floor, P196 included: they are roots, trunks, branches and rocks. Nothing goes in floor-L1 or walls-hidden for them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "humps",
+   "text": "The ground rises to about 2.8 yalm in four places where ways meet: 1020,1008 px, 956,1072 px, 1084,1068 px and 1140,1072 px. They are plain floor, walked over, without a line across.",
+   "applies_to": {
+    "box": [
+     236,
+     249,
+     290,
+     272
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-on-floor",
+   "text": "Large trees stand with their roots on the ground at 836,1012 px and 964,1012 px (the same tree twice), 916,972 px, 1060,1080 px and 828,1084 px. After the cut only rings and pale arms are left of them. The wall lines run round the first two on one side only. The pink dots are tall palm-like plants, the grey rosettes leafy plants: neither is a wall.",
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "clearing-bank",
+   "text": "The bank round the big eastern clearing rises in narrow rock steps with grass on them. The line to draw is the lowest one, at the edge of the brown ground. The giant roots at the north-east reach down onto the floor; the preview line runs across them.",
+   "applies_to": {
+    "box": [
+     286,
+     250,
+     322,
+     286
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "stray-geometry",
+   "text": "The dark strips and the ring south-east of the map are remains of scenery beyond its edge: nothing to draw.",
+   "applies_to": {
+    "box": [
+     308,
+     291,
+     330,
+     312
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-differs",
+   "text": "The game map shows a drawing of a wood that does not match the ways in the data, and no offset was found. My trim removes the tree crowns and the upper parts of trunks, because they hide nearly all of the floor. I could match no single shape of the game map to an object that was removed.",
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "ea891dc9e8238ae736add666ee8b1fa3b68d2a40",
+    "frame.json": "851f57a5dd309b8df162518ac6ec573e822e91e6",
+    "walkable.geojson": "08d4443ca5a16aa0b0dc2e54ed80f321f642d2bf"
+   },
+   "outputs": {
+    "trim.json": "65248be6a7fb86951411912a0b0469dff6d66a42"
+   }
+  }
+ ]
+}

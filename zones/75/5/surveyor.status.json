@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (arena 0.984; all floor 0.983); marked not floor, in none of these shares: 185.9 m.u.² of reached floor: arena.ops[0] 174.8 (tops of wall trim, pillar capitals, door heads and arches; the highest floor people stand on is the platform at 6); arena.ops[1] 15.5 (tops of the low posts at the corners of the pads); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "f2d37f5c9eb54b638a97a0a5fcc8327be431dcec",
+    "frame.json": "d258b4d7bbe65b191c66a0c60c903fe6874aa020",
+    "walkable.geojson": "1c9c1e081253a36d1366fde1d08e8e55a39cb8c9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "balcony",
+   "text": "North of the arcade the pictures show a curved balcony and its outer band. The data has no walkable floor there and the game map does not draw it: the rim of the hall is the arc of the arcade, at the edge of the walkable floor. The traced lines along the balcony (two arcs and their ends) are not the rim, and the arcade itself has only scraps of line round its piers.",
+   "applies_to": {
+    "box": [
+     233,
+     226,
+     279,
+     243
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-step",
+   "text": "The north hall has two heights: about 4 yalms south of v 249 and about 0 (-0.5) north of it. The straight edge at v 249 is a drop of about 4.5 yalms. The game map does not draw it. I found no stair or ramp down to the low part.",
+   "applies_to": {
+    "box": [
+     240,
+     233,
+     272,
+     264
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "platform",
+   "text": "A round platform, a ring at 6 yalms, stands in the low part of the hall. A ramp leads up to it from the south part, over the drop. Inside the ring is a pit down to -6. The great machine hanging above it is cut away. The game map draws neither platform nor ramp. The white specks at its edge are holes in the picture, not floor.",
+   "applies_to": {
+    "box": [
+     251,
+     237,
+     262,
+     251
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pads",
+   "text": "The blue discs in the three southern chambers and in the hall are low raised pads, with a post at each corner, not water. The brief has teleporter markers near the two side ones.",
+   "applies_to": {
+    "box": [
+     232,
+     250,
+     280,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "debris",
+   "text": "Broken column pieces and curved metal arms lie on the low floor of the hall, left in the picture. They are clutter, not walls.",
+   "applies_to": {
+    "box": [
+     244,
+     235,
+     268,
+     247
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-frames",
+   "text": "Between chambers and corridors, bits of door frame stay in the picture and hide a little floor at the sides. The ways go through at (256,288), (240,288), (272,288), (248,296), (264,296) and (256,272). The recesses at (240,272), (272,272), (256,304) and on the outer sides of the side chambers are wall niches or closed doors with no floor behind in this map's data.",
+   "applies_to": {
+    "box": [
+     232,
+     271,
+     280,
+     304
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes ceilings, arches, the upper wall trim and the upper parts of piers and pillars. The game map draws none of them, only the outline of the floor, so no shape of it is lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "f2d37f5c9eb54b638a97a0a5fcc8327be431dcec",
+    "frame.json": "d258b4d7bbe65b191c66a0c60c903fe6874aa020",
+    "walkable.geojson": "1c9c1e081253a36d1366fde1d08e8e55a39cb8c9"
+   },
+   "outputs": {
+    "trim.json": "157d873671687ce1649766f55526384ab4b4a12c"
+   }
+  }
+ ]
+}

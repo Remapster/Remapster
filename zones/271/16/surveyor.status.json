@@ -1,0 +1,128 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.983; all floor 0.983); marked not floor, in none of these shares: 311.6 m.u.² of reached floor: cave.ops[1] 286.3 (tops of rock bulges and roots on the cave walls, well over the floor (-30, at most -27.2 in the middle of the way); nobody can stand there); cave.ops[2] 10.3 (the same in the west chamber, south of the ramp); cave.ops[3] 9.4 (the same on the walls of the west ramp's lower half, whose floor falls from -24 to -29 here); cave.ops[4] 5.6 (the same on the walls at the top of the west ramp, whose floor is at -20 to -24 here); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "1dbaa00105a255383793bb1ff8fd728401a4a2c9",
+    "frame.json": "04d0d39e86ef4113568121bca565c155c9703c67",
+    "walkable.geojson": "d56a345762247d3e92a2c1cc894cba0c9bd04f17"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The map has one floor only and one trim, cave. The pieces on level 1 and 2 in the brief are tops of rock bulges and roots on the cave walls, some 3 to 6 yalm up, that hang over the floor's edge. They are no bridges and no upper floor: draw nothing for them, and no dashed walls under them. In the picture the floor's edge is the foot of the rock, where the yellow roots begin.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-rock-panel",
+   "text": "In the doorway of the passage to 271/15 (door _7ih) the data has a panel of rock, sil_wall01, that closes the way to the eye. The trim removes it: the brief has a passage there and the game map draws the way open. Draw it open, like the other three passages.",
+   "applies_to": {
+    "box": [
+     214,
+     221,
+     217,
+     227
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-ramp",
+   "text": "From the west passage the floor falls from -20 to about -29 yalm within some 8 map units: a ramp without steps. All other floor is nearly level, about -30. A hole of about one map unit in the picture at 220.5, 224.4 is the foot of the wall beside the ramp, not a gap in the way.",
+   "applies_to": {
+    "box": [
+     215,
+     221,
+     226,
+     232
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-line-gaps",
+   "text": "The preview of the wall lines leaves gaps where the wall goes on: the south side of the way between the two southern chambers (near 263, 259), the east side at 240, 248, the west sides near 251, 277 and 284, 280, and the south side of the dead end near 262, 291. Only the four passages are open.",
+   "applies_to": {
+    "box": [
+     236,
+     244,
+     294,
+     294
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-patches",
+   "text": "The round dark patches on the floor (near 224, 238; 239, 238; 239, 242; 254, 284; 261, 288; 266, 288 and in the north way) are flat ground of a darker colour at the height of the floor. They are no pits and no water.",
+   "applies_to": {
+    "box": [
+     220,
+     220,
+     270,
+     291
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape that the game map draws: only the ceiling, the overhanging rock and roots, and the rock panel in the west doorway.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "1dbaa00105a255383793bb1ff8fd728401a4a2c9",
+    "frame.json": "04d0d39e86ef4113568121bca565c155c9703c67",
+    "walkable.geojson": "d56a345762247d3e92a2c1cc894cba0c9bd04f17"
+   },
+   "outputs": {
+    "trim.json": "68fa7309cab4346e821a4136bb55df5dcdb024ad"
+   }
+  }
+ ]
+}

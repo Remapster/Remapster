@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "waterways", "why": "all chambers, walkways and stairs of the map: one level of floor, 1 to 7.5 yalms high",
+   "target": [{"source": "main"}],
+   "ops": [
+    {"op": "cut", "above": 3, "why": "ceilings, roof beams and upper walls over the chambers and walkways"},
+    {"op": "notfloor", "box": [270, 176, 448, 354], "h": [8, 40], "why": "tops of the roof beams, posts and leaning timbers, and a fleck on the vault: the highest real floor is the stone platforms at 7.5"},
+    {"op": "notfloor", "names": ["takadai01", "takadai02", "box*", "taru*", "hukuro*", "hasigo*", "roap", "sizai01", "mokuzai02", "obj01"], "why": "racks, low stands and the crates, barrels, sacks, coils and timber stored on them: goods nobody walks on"},
+    {"op": "drop", "names": ["takadai01", "takadai02", "box*", "taru*", "hukuro*", "hasigo*", "roap", "sizai01", "mokuzai02", "obj01"], "why": "the same stored goods: they hide the edge of the wooden decks, and the game map draws none"}
+   ]}]}

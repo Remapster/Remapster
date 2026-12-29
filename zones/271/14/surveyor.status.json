@@ -1,0 +1,127 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 1.000; all floor 1.000); marked not floor, in none of these shares: 363.1 m.u.² of reached floor: cave.ops[1] 363.1 (tops of wall roots and rock shelves in the cave walls, 2 to 14 yalm over the floor beside them: no tunnel or chamber floor is this high); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "590b5fdf63629c915ea3aef617095edc83f57731",
+    "frame.json": "1ea38657bf23bb4347feebcc922945f3cf48e4fe",
+    "walkable.geojson": "27af128d831719dfc91b4f721861f70560084564"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-storey",
+   "text": "The cave has one storey, floor at -31 to -28 yalm. The upper-level pieces in the brief (P126, P59 and the rest) are tops of roots and rock shelves in the walls, not bridges or ledges: draw no floor-L1 or floor-L2 and nothing on walls-hidden.",
+   "applies_to": {
+    "box": [
+     222,
+     202,
+     300,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "natural-walls",
+   "text": "All walls are cave rock with roots. The traced lines carry the class wall_built, but the ground is natural everywhere: draw them as natural walls.",
+   "applies_to": {
+    "box": [
+     222,
+     202,
+     300,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-line-gaps",
+   "text": "The traced wall lines have gaps where the rock wall in fact goes on. In px: north side of the north-west passage, (956, 822) to (980, 824); the rock between the west chamber's tunnel and the tunnel south, (974, 898) to (995, 895); west side of the north-east spur, (1036, 904) to (1043, 934); a short one at (1117, 1202) to (1123, 1203). Close them along the edge of the floor.",
+   "applies_to": {
+    "box": [
+     238,
+     204,
+     282,
+     302
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-doors",
+   "text": "Rock doors plug the tunnel at door _pib, px (988, 1056), and at the north-west passage to 271/10, px (956, 832). The trim removes both, so the floor runs through: leave the tunnel open there, as the game map does. The east passage to 271/15, px (1084, 1024), is open in the trim too; its rock door belongs to the next map's data.",
+   "applies_to": {
+    "box": [
+     238,
+     204,
+     272,
+     266
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes no shape the game map draws: only the cave ceiling, overhanging rock, roots and the two rock doors.",
+   "applies_to": {
+    "box": [
+     222,
+     202,
+     300,
+     310
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "590b5fdf63629c915ea3aef617095edc83f57731",
+    "frame.json": "1ea38657bf23bb4347feebcc922945f3cf48e4fe",
+    "walkable.geojson": "27af128d831719dfc91b4f721861f70560084564"
+   },
+   "outputs": {
+    "trim.json": "e27a769902c9a71c3d6741af52559af7b59c0be1"
+   }
+  }
+ ]
+}

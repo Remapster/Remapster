@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "423af07751fda330a33716af40cb4cf2ea5f3ce2",
+    "features.geojson": "84aa73d37c30d3d060adff3cec61872c89b49256",
+    "frame.json": "88d73d2e2486039d3109bafe32953fec1c1102ab",
+    "trim.json": "c73dc4a7b8d725822bc635eb5624deb086b44cc3",
+    "walkable.geojson": "b06ca01dce5875325b165935a4e93441be2747dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ways-end-early",
+   "text": "Beyond _7i0 the way turns north into a wide hall of map 271/0 from about x 1066, and beyond _7i1 it turns south into a wide hall of map 271/2 from about x 1126. The floor past both doors is drawn as a straight stub of about 33 px, so in its fading part one side (north at _7i0, south at _7i1) stands where the data has open floor. A piece that follows the turn was tried: compose draws its cut end as a wall and the way looks closed.",
+   "applies_to": {
+    "box": [
+     1050,
+     844,
+     1152,
+     940
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-pocket",
+   "text": "The south-west corner of the west chamber is a slope up to about 2 yalm over the floor, without a step. It is floor, with no ledge.",
+   "applies_to": {
+    "box": [
+     896,
+     956,
+     916,
+     982
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-bend",
+   "text": "The bend before _7i4 is a hump about 2 yalm higher than the tunnel on both sides. It is walked over and has no ledge.",
+   "applies_to": {
+    "box": [
+     944,
+     1158,
+     990,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "game-map-offset",
+   "text": "The game map lies off the data here, by up to about 10 px east and south, and not evenly. The drawing follows the data. Door _pi4 at (1020, 1020) is open tunnel, as on the game map.",
+   "applies_to": {
+    "box": [
+     860,
+     840,
+     1124,
+     1196
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "423af07751fda330a33716af40cb4cf2ea5f3ce2",
+    "features.geojson": "84aa73d37c30d3d060adff3cec61872c89b49256",
+    "frame.json": "88d73d2e2486039d3109bafe32953fec1c1102ab",
+    "trim.json": "c73dc4a7b8d725822bc635eb5624deb086b44cc3",
+    "walkable.geojson": "b06ca01dce5875325b165935a4e93441be2747dc"
+   },
+   "outputs": {
+    "drawing.svg": "fc677c93ad73b3d0b47e9e642d609a993b08e9b1"
+   }
+  }
+ ]
+}

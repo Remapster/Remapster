@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a21d20b3657871116d9175c1601fc168b8d74a84",
+    "edges.geojson": "2b9dbb1878417dfbcc77af3518d741c95714d665",
+    "features.geojson": "82a24ca929a4b1197f24d0898ad175f81dda1c6a",
+    "frame.json": "3bcd5288727fabe67f2e574e389016078250e9c2",
+    "trim.json": "183e274705cdabf063683eab4fac3f0c66a1d4e4",
+    "walkable.geojson": "854752f1513008bdb80e4caa712fa9a6e0142142"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-bars-in-two-parts",
+   "text": "The game map draws each round gate as one thick bar across the end of the walkway. Here each is a bar on both sides of the way, open in the middle, because the way is a passage to another map and stays open (E-01). The inner side of each bar lies on the end wall of the basin on purpose; decor-check lists these eight places. The west and south bars lie 8 to 12 px farther out than on the game map, because the drawn walkway and basin run on to there.",
+   "applies_to": {
+    "box": [
+     590,
+     960,
+     1424,
+     1408
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "water-without-data",
+   "text": "water.webp is empty: the data has no water surface here. The basins are coloured because the game map colours them, within the drawn basin walls. They have the colour of rivers, not of ponds, as they are the channels of the waterways.",
+   "applies_to": {
+    "box": [
+     600,
+     696,
+     1408,
+     1400
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-stairs",
+   "text": "The walkways climb by plank ramps without steps, seen in 3D, so no stairs are drawn.",
+   "applies_to": {
+    "box": [
+     824,
+     848,
+     1152,
+     1176
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "The game map prints no name but the title, and the map has no exits to other zones, so labels.json is empty on purpose.",
+   "applies_to": {
+    "box": [
+     590,
+     690,
+     1424,
+     1430
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a21d20b3657871116d9175c1601fc168b8d74a84",
+    "edges.geojson": "2b9dbb1878417dfbcc77af3518d741c95714d665",
+    "features.geojson": "82a24ca929a4b1197f24d0898ad175f81dda1c6a",
+    "frame.json": "3bcd5288727fabe67f2e574e389016078250e9c2",
+    "trim.json": "183e274705cdabf063683eab4fac3f0c66a1d4e4",
+    "walkable.geojson": "854752f1513008bdb80e4caa712fa9a6e0142142"
+   },
+   "outputs": {
+    "decor.svg": "63539bc850de5838ca035c2b44b85b87fb9fa491",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2d19ac31c7d9751df606010d61b80d80757334df",
+    "features.geojson": "033ccbfdcffde070f271498fd92acc5803bb72ca",
+    "frame.json": "2d2fbad71a39c7a29b9f070afff837ebfe508f42",
+    "trim.json": "6c281c6d057087b5e3b8b834390c24b1fe94db07",
+    "walkable.geojson": "b16b131cb3f3b26d96b1a82eaa30b88e8a620152"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "smooth-bulges",
+   "text": "Three bulges of rock in the walls, at about (813,1038), (904,1032) and (1097,1071), are drawn as shallow bends on purpose. The traced lines reach 4 to 5 px further in; the game map draws these walls smooth.",
+   "applies_to": {
+    "box": [
+     806,
+     1020,
+     1108,
+     1080
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "slopes-no-ledge",
+   "text": "No ledges inside the cave. The 22 drops of 1.0 to 2.1 yalm that measure.py lists beside walked floor are the sloping foot of the rock walls, a few px long each, and thin pieces of the closed door at _pie. The low middles of the two large chambers, about 1.5 yalm down, are reached by slopes.",
+   "applies_to": {
+    "box": [
+     796,
+     880,
+     1248,
+     1144
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "middle-door",
+   "text": "Door _pie at (1052,1020) is an opening in one cave: no line across, no room. That it opens in play is not checked in the data.",
+   "applies_to": {
+    "box": [
+     1040,
+     1004,
+     1064,
+     1036
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "The ways to 271/2 (west) and 271/4 (east) run on 32 px past the cut. Both bend south there, as the geometry of the zone does; the game map draws them straight and shorter.",
+   "applies_to": {
+    "box": [
+     760,
+     1070,
+     1280,
+     1106
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2d19ac31c7d9751df606010d61b80d80757334df",
+    "features.geojson": "033ccbfdcffde070f271498fd92acc5803bb72ca",
+    "frame.json": "2d2fbad71a39c7a29b9f070afff837ebfe508f42",
+    "trim.json": "6c281c6d057087b5e3b8b834390c24b1fe94db07",
+    "walkable.geojson": "b16b131cb3f3b26d96b1a82eaa30b88e8a620152"
+   },
+   "outputs": {
+    "drawing.svg": "4e77d9cb7056493d1f2291031b78ba5c959ceb50"
+   }
+  }
+ ]
+}

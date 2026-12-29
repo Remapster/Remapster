@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "26193f022cb4adf70ec65d712a2853e5c07534e0",
+    "features.geojson": "62f2bf6a295ab0cff27efb5988c68cf7ed2635d5",
+    "frame.json": "b63dbcd27de4018c821b406c937e13b77f529c14",
+    "trim.json": "ba09af5d7a6a808dd36235d0f4878a864eeab309",
+    "walkable.geojson": "b28eedded088fa3978f747b896dbfa0becbe8c80"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basins",
+   "text": "The ground between the walkway edges and the outer basin walls lies at -5 yalm, 6 to 12 yalm under the walkways, and nobody walks there. The game map fills all of it green. It has no floor in the drawing on purpose, and the outline is ready to be filled as the game map does. It runs on through the narrow gaps beside the walkways at the gateways.",
+   "applies_to": {
+    "box": [
+     668,
+     728,
+     1364,
+     1424
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "four-openings",
+   "text": "The four L-shaped openings in the south-west hall look down on the same low ground, and the game map fills them with the same green. So they carry no hole or pit mark: they want the same fill as the basins.",
+   "applies_to": {
+    "box": [
+     738,
+     1182,
+     838,
+     1282
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "end-gates",
+   "text": "Each of the two passages ends at a great round gate, which the game map draws as a thick bar across the end: about x 1352, y 990 to 1090 in the east, and y 1416, x 932 to 1026 in the south. The way is open there, so no wall crosses it. The way past is dashed at both, as the gate lies over it.",
+   "applies_to": {
+    "box": [
+     930,
+     990,
+     1396,
+     1456
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-gaps",
+   "text": "At the doors _p70 and _p71 the pictures show a gap in the walkway. The data has floor there and the game map draws the way through, so the floor goes on.",
+   "applies_to": {
+    "box": [
+     832,
+     888,
+     1060,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: the pillars at the hall corners, the stone blocks along the basin walls, the small notches at the gateways, and the stands, shelves and broken racks in the halls. The game map draws none of them. The drops still reported inside the halls are this furniture.",
+   "applies_to": {
+    "box": [
+     668,
+     728,
+     1364,
+     1424
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "I saw no stairs in the pictures. The height changes are ramps: beside the three stone platforms, and on the bent walkways to the north-east and south-west halls.",
+   "applies_to": {
+    "box": [
+     668,
+     728,
+     1364,
+     1424
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "26193f022cb4adf70ec65d712a2853e5c07534e0",
+    "features.geojson": "62f2bf6a295ab0cff27efb5988c68cf7ed2635d5",
+    "frame.json": "b63dbcd27de4018c821b406c937e13b77f529c14",
+    "trim.json": "ba09af5d7a6a808dd36235d0f4878a864eeab309",
+    "walkable.geojson": "b28eedded088fa3978f747b896dbfa0becbe8c80"
+   },
+   "outputs": {
+    "drawing.svg": "699ba4e1a5a842f379f246b0ce07175f69e24bed"
+   }
+  }
+ ]
+}

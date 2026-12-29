@@ -1,0 +1,120 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "main",
+   "why": "the four round chambers and the corridors between them, the great hall to the east and the corridors to the two other maps: one floor, nothing to walk on over it",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "ceilings, arches and door lintels over the corridors, chambers and hall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      198,
+      223,
+      248,
+      240
+     ],
+     "h": [
+      -78.5,
+      -55
+     ],
+     "why": "stepped brackets, wall lamps and lintels on the walls of the two northern chambers, 2 to 18 yalms over their floor at -80"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      198,
+      256,
+      248,
+      272.5
+     ],
+     "h": [
+      -88.5,
+      -60
+     ],
+     "why": "the same brackets, lamps and lintels in the two southern chambers, floor at -90"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      262,
+      238,
+      312,
+      274
+     ],
+     "h": [
+      -68.7,
+      -40
+     ],
+     "why": "brackets, lamps and wall ornaments of the great hall (floor -70, steps at its walls -69), and the top side of its ceiling at -44"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.5,
+      233,
+      269.5,
+      243.1
+     ],
+     "h": [
+      -69.5,
+      -68
+     ],
+     "why": "the end of the doorstep 0:4814 that sticks out through the north wall of the hall; no way or wall goes with it, and the game map does not draw it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      304.5,
+      268.9,
+      308.5,
+      278
+     ],
+     "h": [
+      -69.5,
+      -68
+     ],
+     "why": "the same doorstep end, 0:4815, through the south wall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      265.5,
+      268.9,
+      269.5,
+      271
+     ],
+     "h": [
+      -69.5,
+      -68
+     ],
+     "why": "the short end of the doorstep 0:3982 behind the south wall"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      304.5,
+      241,
+      308.5,
+      243.1
+     ],
+     "h": [
+      -69.5,
+      -68
+     ],
+     "why": "the short end of the doorstep 0:3979 behind the north wall"
+    }
+   ]
+  }
+ ]
+}
