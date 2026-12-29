@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "74/6",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -25,5 +25,43 @@
    "summary": "A small, closed set of halls that matches the data and the game map: one great hall, three square halls behind narrow doorways and two dead-end corridors. All ways are open, the walls join and the floor is even. No finding."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    1014,
+    790,
+    1034,
+    938
+   ],
+   "ids": [
+    "platform-north",
+    "platform-north-disc",
+    "platform-great-disc"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "North platform lacks its posts, and both discs have the dark line",
+   "text": "In the 3D view the platform at (1024, 800) has a thick round post at each corner, like the one in the middle of 74/5 (centre-hall.pillar-1 to -4) and two on 74/4; here it looks the same as platform-great, which has none. Add four dots of r 3, rm-f-ink, at (1016, 792), (1032, 792), (1032, 808) and (1016, 808). Both discs are rm-s-building with r 6; on 74/5 they are rm-f-paper rm-s-decoration with r 5. Also in: H-7.",
+   "status": "open"
+  }
+ ]
 }
