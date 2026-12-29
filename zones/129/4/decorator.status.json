@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c1e06ce0bfe200baa879fa6323291a309bda11e2",
+    "edges.geojson": "43cb6bb8d95e8ab581b7c2e523185016cbefa0ac",
+    "features.geojson": "a511657fdb3b4a8da8871889778f74cac41eb8cc",
+    "frame.json": "d10082845c00deeeead3136aa54916d5dc26774b",
+    "trim.json": "d52734368a58e82fdc543ec93f5b8790a3e1024b",
+    "walkable.geojson": "70feed08a3f33d2c1fd67dda977f6e41eaf4cb09"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's walls and crack lines, and prints no name but the title. The data has no water, no rooms and no exit to another zone. The six passages lead to other maps of the zone and get no label.",
+   "applies_to": {
+    "box": [
+     850,
+     850,
+     1230,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "slopes-no-stairs",
+   "text": "The two climbs, from about -30 to 0 yalm in the west and from about -30 to -20 in the north-east, are smooth earth in the texture, with no lines across them. They are ramps, so no stair lines are drawn (F-08).",
+   "applies_to": {
+    "box": [
+     892,
+     1170,
+     1005,
+     1262
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelves-no-arrow",
+   "text": "The two shelves at the crevice mouths are one-way drops, but have no red arrow. They are the broken rim of a pit, which gets none (E-09), and are only about 7 to 15 px deep: even the small arrow, 47 px long, would have its head in the pit and point players into it. If you see them as ledges in their own right, tell me and I add the arrows.",
+   "applies_to": {
+    "box": [
+     1126,
+     1164,
+     1184,
+     1204
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shrubs-left-out",
+   "text": "Small shrubs and grass grow in the chambers. The game map leaves them out, they mark no way, and a dungeon has no stencils of the open land (L-09), so they are not drawn.",
+   "applies_to": {
+    "box": [
+     968,
+     868,
+     1182,
+     1050
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c1e06ce0bfe200baa879fa6323291a309bda11e2",
+    "edges.geojson": "43cb6bb8d95e8ab581b7c2e523185016cbefa0ac",
+    "features.geojson": "a511657fdb3b4a8da8871889778f74cac41eb8cc",
+    "frame.json": "d10082845c00deeeead3136aa54916d5dc26774b",
+    "trim.json": "d52734368a58e82fdc543ec93f5b8790a3e1024b",
+    "walkable.geojson": "70feed08a3f33d2c1fd67dda977f6e41eaf4cb09"
+   },
+   "outputs": {
+    "decor.svg": "94d466dfcf6c583f06740647f910c8a3962ec579",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
