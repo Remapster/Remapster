@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "10faefbc0e498f6b09972deed0d33cb26ba061ab",
+    "edges.geojson": "af2f75a5341bbff180241359618a6738a42a63e7",
+    "features.geojson": "26ee55adb65dd9c0599bb0e7ecaaa626e6349872",
+    "frame.json": "6177a846571df3996b310e29d7e616dae4d671d1",
+    "trim.json": "1be89680c292d72fe7a3dbb2f4e898e2140faf12",
+    "walkable.geojson": "651b5f47b285438d98cb19625032b3d8b895c5ab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -61,7 +79,7 @@
   },
   {
    "id": "teleporters-added",
-   "text": "The four teleporters at (832, 960), (1088, 960), (832, 1216) and (1088, 1216) are drawn though the game map leaves them out, as people find their way by them. All four have one simplified drawing. They have no paper fill because people walk on them, and the blue round is no water.",
+   "text": "The four teleporters at (832, 960), (1088, 960), (832, 1216) and (1088, 1216) are drawn though the game map leaves them out, in the drawing F002 asks for: square, disc and four posts. The blue round is no water.",
    "applies_to": {
     "box": [
      800,
@@ -78,8 +96,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "column-bases",
-   "text": "The columns on low round bases in the middle of eight halls are left out, as on the game map: (896, 896), (896, 1024), (1024, 1024), (1152, 1024), (768, 1152), (896, 1152), (1024, 1152) and (1024, 1280).",
+   "id": "columns-added",
+   "text": "The columns in the middle of twelve halls are drawn as F003 asks, though the game map leaves them out: r 6 for the eight on a wide round base, r 4 for the four plain ones. The four halls without a circle, at (768, 896), (1152, 896), (768, 1280) and (1152, 1280), have no column in the middle.",
    "applies_to": {
     "box": [
      736,
@@ -111,6 +129,23 @@
    },
    "outputs": {
     "decor.svg": "88531f60960d6cbb59c7c35001d29692f52967ce",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "10faefbc0e498f6b09972deed0d33cb26ba061ab",
+    "edges.geojson": "af2f75a5341bbff180241359618a6738a42a63e7",
+    "features.geojson": "26ee55adb65dd9c0599bb0e7ecaaa626e6349872",
+    "frame.json": "6177a846571df3996b310e29d7e616dae4d671d1",
+    "trim.json": "1be89680c292d72fe7a3dbb2f4e898e2140faf12",
+    "walkable.geojson": "651b5f47b285438d98cb19625032b3d8b895c5ab"
+   },
+   "outputs": {
+    "decor.svg": "602dd0df33e3d41446e10d5f80528fc5e58f5350",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
