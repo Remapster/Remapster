@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "441bac17a0f175c59c6375e418a3b8c7785d5f79",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "0b077d0cde0353e071671aae9af3a0012540248e",
+    "trim.json": "1429cc647a929a86b1bfa2d66424dfe9aa3a93f1",
+    "walkable.geojson": "a8c47ba92e3a884a7161ac6684a58498d42439ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "south-door-open",
+   "text": "The brief lists no exit, but the game map has an arrow south to Aht Urhgan Whitegate here, and the double door stands in this wall. The wall is open across the door, x 1048 to 1064, with a short way past it in context, x 1048 to 1064, y 1065 to 1097. The data has no floor there. exits.json is empty, so the decorator has to add the exit label and arrow.",
+   "applies_to": {
+    "box": [
+     1040,
+     1048,
+     1072,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-exit-in-data",
+   "meant": true,
+   "text": "svgq reach calls the whole building an island because the data lists no exit. It is one connected floor, and the south door leads out.",
+   "applies_to": {
+    "box": [
+     988,
+     928,
+     1166,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "counter-left-out",
+   "text": "The counter in the hall, 1 yalm high, has no wall line on purpose (W-05): the floor runs on under and behind it. The two drops svgq finish reports are its sides. The game map draws it, so the decorator should draw it as a counter (R-05). Its outline, read from the texture map: 1034,1005 1034,1018 1037,1021 1075,1021 1079,1016 1107,1016 1107,1013 1076,1013 1073,1018 1038,1018 1037,1016 1037,1005.",
+   "applies_to": {
+    "box": [
+     1032,
+     1004,
+     1108,
+     1024
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dais-plain-floor",
+   "text": "The stepped dais in the north-west bay, 0.2 to 0.4 yalm high, is plain floor. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     996,
+     972,
+     1026,
+     1000
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-walls-ruled",
+   "text": "The door frames at both ends of the passage are left out: the passage walls run straight to the hall and to the north-east room, so its openings are 12 px wide and the doorways themselves about 8 px. Trophy cabinet, pillars and shuttered windows are left out too, as small nooks.",
+   "applies_to": {
+    "box": [
+     1048,
+     936,
+     1168,
+     1032
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "441bac17a0f175c59c6375e418a3b8c7785d5f79",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "0b077d0cde0353e071671aae9af3a0012540248e",
+    "trim.json": "1429cc647a929a86b1bfa2d66424dfe9aa3a93f1",
+    "walkable.geojson": "a8c47ba92e3a884a7161ac6684a58498d42439ce"
+   },
+   "outputs": {
+    "drawing.svg": "8ef4635569842f6beb9f8ad171d70e2526463491"
+   }
+  }
+ ]
+}
