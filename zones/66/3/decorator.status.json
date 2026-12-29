@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "4cff26fa1efc05da958f34b4753772fed3f0c21b",
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -80,8 +98,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "east-cave-pit-kept",
-   "text": "No water is drawn in the east cave. The data has a water flag there, but the 3D view shows a dark hollow with no clear surface, and the game map a closed shape in the colour of the land. The cartographer's pit stays.",
+   "id": "east-cave-pool-drawn",
+   "text": "The hollow in the east cave is drawn as a pond (F002), over the whole space between wall-20 and the edge of floor-10. Towards the floor it has only the thin water edge; the rock side has the wall. It has no name, as the game map prints none.",
    "applies_to": {
     "box": [
      1173,
@@ -150,6 +168,23 @@
    },
    "outputs": {
     "decor.svg": "fa75feaee23f6ab3af8242b3f023b084e75a5469",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "4cff26fa1efc05da958f34b4753772fed3f0c21b",
+    "edges.geojson": "8daa1a837c2ba3851fa01e4c63e5247680ae4a7c",
+    "features.geojson": "784980b99cbb0c4321cd906be3d3f3f90fd9d988",
+    "frame.json": "629ba64bc87f76d6869082b0740910a3b1e31d8b",
+    "trim.json": "ce97d0c23fd1600886b30275e0fc5b096bfb9ecf",
+    "walkable.geojson": "8a289b5cf6bab6af39975beb491df4fdc5fdb833"
+   },
+   "outputs": {
+    "decor.svg": "06fd4ceafafc4049ebe05d06fc803054237fc8ec",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
