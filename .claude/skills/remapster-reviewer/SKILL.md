@@ -10,7 +10,7 @@ You look at the finished map as a player would, find what is wrong, and say so c
 ## You make, in `out/`
 
 - `review-delta.json`: what this review adds and changes.
-- `report.md`: your report, for people to read: what you are unsure of.
+- `report.md`: your report, for people to read: the routes you walked ("The walk") and what you are unsure of.
 
 ## You get
 
@@ -51,6 +51,7 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
      - Read the pages of the style guide in full, but only the sheets you need to judge a change.
 4. Write each fault down as you see it, and a few words on every cell.
 5. Run reach, doors, labels, leaders and drops (`svgq.py finish` runs lint, drops, reach and doors at once). Raise each door, leader or label they flag, or say in that cell's words why it is fine. "A door in the open" is no such reason: it may be a moving obstacle, such as gas or a gate that opens and shuts. Its way stays open (E-01), and the cartographer's handoff names it for a marker; if it does not, raise that. A problem reach lists as meant has a handoff that says why: judge the reason.
+6. Walk the map ("The walk"), then finish the findings.
 
 | to | command |
 |---|---|
@@ -69,6 +70,29 @@ Use `mg view` when the pictures disagree: is it a cart, a roof or a kerb, and ho
 In a zone with several maps your data and pictures show your map only. `--of zone` on `mg view` shows the whole zone, `--of 3` map 3.
 
 `--filter dark` on `xi crop` (texture and game map) and `mg view` shows what is in dark water, banks and ground; `--filter detail` brings out ledges, terraces and paving of one colour. Single values such as `--gamma 2.5` work too (`./xi crop -h`). Use them where they help; the colours are then not the real ones.
+
+## The walk
+
+The cells show whether a line is right. The walk shows whether the map can be read. Take the finished picture as somebody who has only this map and has never been there; put away what the data and the handoffs told you until something is doubtful.
+
+1. Open the whole map at zoom 1, then its drawn part at zoom 2 in up to four pictures of about 5 by 5 cells, `--maps map` only.
+2. Start at an exit and follow the drawn ways to the other exits and to every named place. The table of exits and drops in `brief.md` says where to start; while there is none, its list of exits does, with the names on the map. It ends when every exit was a start or an end, and every opening, side way and loose line you passed has an answer:
+   - At each opening: would a player think they can go through here? At each line across the way: would they think they cannot?
+   - At each end: would they know why it ends?
+   - At each mark: would they know what it is?
+3. Where you doubt, and only there, crop the spot with `--maps map,height,walkable` at zoom 4, and `./mgpy measure.py line` across it. Raise a finding only when the data says otherwise than the picture, or the picture cannot be understood. Give the px, the cell and what the data says there. A doubt the data clears up is none.
+
+What to look for:
+
+- an opening that is none: a gap in a cliff, or short strokes and specks on open floor that are the rest of a longer cliff
+- a closed line where people can walk, such as a cliff drawn on in front of a tunnel's mouth
+- a way or dead end without a reason; floor nobody can reach that looks like floor
+- an exit without an arrow or name of its own, a one-way drop without its red arrow
+- a tunnel that looks like an open way, or an open way that looks like a tunnel
+- a landmark nobody can recognise, or of another kind than on the game map: a bush as a mountain, a wood as bare hills
+- a pointer line that reads as a wall, runs along a tunnel or misses its thing
+
+These are findings like all others, with the same severities. In `report.md`, under "Routes", write one line for each: from where to where, by which cells, and what you raised or cleared up. A later review walks only the routes near what changed, and keeps the other lines.
 
 ## What to look for
 

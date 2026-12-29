@@ -1136,6 +1136,8 @@ After the decorator the map is composed and the reviewer looks at it, cell by ce
 - A review that is sent back is still the same review: one number, one of the 8, one entry in the findings' history. Its cells add up over its parts, its findings are merged once, after the count, and its time and cost are the sum, shown per part.
 - The reviewer writes a few words on each cell (`coverage` in its delta, kept in `findings.json`, not sent to the roles).
 
+**The walk** (Akaden, 2026-12-29). Going cell by cell finds bad lines, but not a picture that misleads: a cliff that looks like an opening, a tunnel drawn as an open way, a way that ends in nothing. So after the cells the reviewer goes over the finished picture once more, as somebody who knows only the map: from exit to exit and to every named place, until every exit was a start or an end. It looks at the heights and the walkable floor only where the picture leaves a doubt. What it finds are findings like all others. It notes one line per route in its report, and a later review walks only the routes near what changed. mg does not count or ask for the walk, and nothing is sent back for want of it.
+
 **`findings.json`**, in the map's folder, holds every finding ever raised on the map with its history. The module's docstring has the format.
 - Ids are `F001`, `F002`, ... per map, never reused. A problem that comes back reopens its id.
 - `status` is `open`, `fixed`, `withdrawn` or `accepted`. Only the reviewer or an editor sets it, and what an editor settled stays.
