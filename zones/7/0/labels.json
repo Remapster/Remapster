@@ -1,0 +1,162 @@
+{
+  "labels": [
+    {
+      "anchor": {
+        "map": [
+          937,
+          849
+        ]
+      },
+      "arrow": {
+        "angle": 315.0,
+        "gap": 8,
+        "length": 38
+      },
+      "id": "exit.zone_line:z072",
+      "label": {
+        "align": "center",
+        "offset": [
+          172,
+          -79
+        ],
+        "text": "Boneyard Gully",
+        "valign": "middle",
+        "wrap": 320
+      },
+      "link": {
+        "zone": 8
+      },
+      "note": "exits.json: the exit label compose generates (rid:z072>z081, z074>z083). Between the ends of its two ways, z072 and z074; the arrow starts at the end of z072",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "anchor": {
+        "map": [
+          902,
+          1317
+        ]
+      },
+      "arrow": {
+        "angle": 180.0,
+        "gap": 10,
+        "length": 56
+      },
+      "id": "exit.zone_line:z070",
+      "label": {
+        "align": "right",
+        "offset": [
+          -90,
+          0
+        ],
+        "text": "Maze of Shakhrami",
+        "valign": "middle",
+        "wrap": 480
+      },
+      "link": {
+        "zone": 198
+      },
+      "note": "exits.json: the exit label compose generates (rid:z070>z5i5). One line, beside the drawn end of the way",
+      "style": "label.exit",
+      "type": "exit"
+    },
+    {
+      "id": "relief.parradamo-tor",
+      "type": "relief_name",
+      "anchor": {
+        "map": [
+          1353,
+          1083
+        ]
+      },
+      "label": {
+        "text": "Parradamo\nTor",
+        "offset": [
+          225,
+          -174
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            51,
+            0
+          ],
+          [
+            208,
+            -157
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1650, 909). The leader leaves the hill in the east, between its cliffs and clear of the standing rocks"
+    },
+    {
+      "id": "relief.kabhukkas-claws",
+      "type": "relief_name",
+      "anchor": {
+        "map": [
+          655,
+          1086
+        ]
+      },
+      "label": {
+        "text": "Kabhukka's\nClaws",
+        "offset": [
+          -408,
+          90
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [
+          [
+            -90,
+            90
+          ],
+          [
+            -225,
+            90
+          ]
+        ],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (321, 1220). Moved up, so that the grid line at 1216 does not run through it"
+    },
+    {
+      "id": "exit.zone_line:z074",
+      "type": "exit",
+      "style": "label.exit",
+      "anchor": {
+        "map": [
+          1008,
+          856
+        ]
+      },
+      "arrow": {
+        "angle": 270.0,
+        "gap": 6,
+        "length": 36
+      },
+      "label": {
+        "text": "",
+        "offset": [
+          0,
+          -79
+        ],
+        "align": "center",
+        "valign": "middle"
+      },
+      "link": {
+        "zone": 8
+      },
+      "note": "exits: second arrow of Boneyard Gully, whose name stands once for z072 and z074 (E-05)"
+    }
+  ],
+  "units": "px"
+}

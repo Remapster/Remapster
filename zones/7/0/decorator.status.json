@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "69fd785d8e1d3862635bab1f6a6faad27d1f95ab",
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "second-arrow-z074",
+   "text": "Exits z072 and z074 both lead to Boneyard Gully and share one name (E-05). The generated label has one arrow, so the label exit.zone_line:z074 has an empty text and only carries the second arrow. The check says it overlaps the label of z072: it has no text, so nothing shows there.",
+   "applies_to": {
+    "box": [
+     930,
+     740,
+     1260,
+     860
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mountains-moved",
+   "text": "The mountains follow the peaks of the game map, each moved up to 44 px to keep clear of the dashed ways, walls, chasm and arrows. Ten of the 65 peaks I listed found no room between the dashed ways and are left out, most of them beside the southern half of the chasm.",
+   "applies_to": {
+    "box": [
+     760,
+     710,
+     1250,
+     1260
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-drops-no-arrow",
+   "text": "The three short lines across the ledge ways at (861,871), (1002,1160) and (1020,1159) have no red arrow. They are drops of about 20 yalm, and neither the data nor the two 3D views I took shows that players use them as a way down. If they do, each needs the small rm-one-way, pointing down.",
+   "applies_to": {
+    "box": [
+     854,
+     866,
+     1026,
+     1164
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tor-no-symbol",
+   "text": "The game map draws Parradamo Tor as one shaded hill. Its slopes and top are floor people walk on, and the floorplan shows its cliffs and cracks, so I put no hill symbol over it.",
+   "applies_to": {
+    "box": [
+     1244,
+     1020,
+     1380,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "69fd785d8e1d3862635bab1f6a6faad27d1f95ab",
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   },
+   "outputs": {
+    "decor.svg": "9dfadd6fe98b9e650027fb1ce2c4cb2441762b54",
+    "labels.json": "8a44ff251c880efb8589235ddbc1b9729353e55e"
+   }
+  }
+ ]
+}
