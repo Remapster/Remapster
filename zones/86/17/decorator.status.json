@@ -1,0 +1,154 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "946843b09d7380526411dbb4478ad05ce343596c",
+    "edges.geojson": "19836b20a023eee988a172c10c3484ef1e210d05",
+    "features.geojson": "e80ac6f590626fb76fd4c40988a650dde93a34c7",
+    "frame.json": "dfbdedc8540635763f73c2a2252ecbf9c09f7a45",
+    "trim.json": "20db92c7bc3399b6ff26bc038525217639b75a04",
+    "walkable.geojson": "fa8e2320ec683b5a0bb871d90611c7e40541cf32"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "basin-north-west-shape",
+   "text": "The north-west basin is drawn in the data's outline of the water, with the rock spur that stands in it left open. The game map has only a pale green patch without an outline. The free-standing pillar at (981, 859) is left out: the game map does not show it, nobody gets there, and it reads as clutter at this size.",
+   "applies_to": {
+    "box": [
+     964,
+     842,
+     1022,
+     894
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ponds-colour",
+   "text": "Both waters have the greener pond colour, as the game map tints them green. The pond's shore in the rock and that of the basin are paler, as nobody can reach them.",
+   "applies_to": {
+    "box": [
+     964,
+     842,
+     1122,
+     894
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wet-hollows-left-dry",
+   "text": "No water is drawn in the three hollows at (1176, 1044), (920, 1064) and (856, 1112): the data marks water, but no surface was found, people walk through, and the game map shows plain floor.",
+   "applies_to": {
+    "box": [
+     844,
+     1032,
+     1200,
+     1120
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "slopes-no-stairs",
+   "text": "No stairs on the two slopes at (994, 938) and (1180, 1000): the lines across them are broken natural rock, and the game map draws none.",
+   "applies_to": {
+    "box": [
+     976,
+     924,
+     1196,
+     1016
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "There are no labels on purpose: the game map prints no name but the title, and the map has no exits to other zones. The passages to 86/12, 86/16 and 86/18 get no label (E-04).",
+   "applies_to": {
+    "box": [
+     790,
+     790,
+     1210,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond-shores-angular",
+   "text": "The floor's edge at both waters, (999, 891) to (1018, 869) and (1099, 868) to (1114, 888), stays angular in the preview while the walls come out smooth. A few more points there would make the shore rounder. The decorator's edge follows the floor's points and would then be redrawn to match.",
+   "applies_to": {
+    "box": [
+     996,
+     866,
+     1116,
+     894
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "946843b09d7380526411dbb4478ad05ce343596c",
+    "edges.geojson": "19836b20a023eee988a172c10c3484ef1e210d05",
+    "features.geojson": "e80ac6f590626fb76fd4c40988a650dde93a34c7",
+    "frame.json": "dfbdedc8540635763f73c2a2252ecbf9c09f7a45",
+    "trim.json": "20db92c7bc3399b6ff26bc038525217639b75a04",
+    "walkable.geojson": "fa8e2320ec683b5a0bb871d90611c7e40541cf32"
+   },
+   "outputs": {
+    "decor.svg": "4dcec205ae9463c55b8cc38cb51b36aa5de4bf7f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
