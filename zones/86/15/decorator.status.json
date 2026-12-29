@@ -20,28 +20,27 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "bfd21ca9154a39483e1708975f3ad14b718c0246",
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "id": "pits-or-water",
-   "text": "Please check whether the three side caves should be pits or ponds. For ponds: the game map puts a green patch on each, the data flags them as water, and leaves of water plants hang flat over the drop at about -20.5 yalm, beside hollows at about -21.2 yalm. For pits: no water surface shows in the 3D view, and the bottom lies 6 to 10 yalm below the cave floor. The decor has nothing there, as a pit gets its fill from compose. If they should be ponds, the pit mark (data-pit) has to go first; the decorator then draws the water.",
-   "applies_to": {
-    "box": [
-     926,
-     832,
-     1282,
-     1152
-    ]
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
   {
    "id": "rock-steps",
    "text": "The stair lines on the six slopes are meant. The texture and the 3D view show low rock steps across each climb, with sand between. They are natural and uneven, so the lines are fanned and simplified. The game map does not draw them.",
@@ -77,6 +76,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "angular-shores",
+   "text": "Optional: the shores of the three ponds look a little ruled beside the hand-drawn walls, as the edge of floor-1 has only three to five points there. The water edge follows floor-1 exactly, because the floor covers whatever lies outside its line, so it cannot be rounded in the decor alone. If a softer shore is wanted, floor-1 needs a rounder edge there first; the decorator then follows it.",
+   "applies_to": {
+    "box": [
+     926,
+     832,
+     1282,
+     1152
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -94,6 +112,23 @@
    },
    "outputs": {
     "decor.svg": "085e0dacd6139fd2d7f9fc9a5dee84cdeedfd1ed",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "bfd21ca9154a39483e1708975f3ad14b718c0246",
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   },
+   "outputs": {
+    "decor.svg": "738318a9f2d3b9714eec6138593fb6f20c5875b9",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
