@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+    "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+    "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "north-exit",
+   "text": "The wall is open at the double door in the north alcove, with a short way past it. The brief lists no exit, but the game map puts the name Windurst Woods and an arrow to the north right above this door. Decorator: place that name and arrow here; the way leads north.",
+   "applies_to": {
+    "box": [
+     1024,
+     928,
+     1050,
+     976
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-listed-exit",
+   "text": "reach has no exit in its data for this map, so it reports the whole hall as an island. It is open at the north door.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     972,
+     930,
+     1146,
+     1106
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "counter-line",
+   "text": "The reception counter is about 1 yalm high. It has a wall line because the game map draws it as strongly as the walls, and people walk round it. Only its front is drawn. The strip behind it is staff floor that nobody can reach from the hall; it stays plain floor as on the game map.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1012,
+     1012,
+     1090,
+     1032
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "staff-door",
+   "text": "There is a door in the hall's south wall behind the counter, at about 1075,1031. The game map shows no way there and the brief lists none, so the wall is closed.",
+   "applies_to": {
+    "box": [
+     1068,
+     1026,
+     1082,
+     1036
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wide-doorways",
+   "text": "The doorways from the hall to the corridor and from the corridor to the east room are drawn as wide as the corridor. In the data their frames stand in by about 0.8 yalm on each side, too little to draw at this scale; the game map leaves them out as well.",
+   "applies_to": {
+    "box": [
+     1084,
+     1002,
+     1126,
+     1043
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "octagon-platform",
+   "text": "The low stepped octagon in the south-west alcove, up to 0.4 yalm high, is plain floor: people can step onto it and the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     979,
+     1038,
+     1005,
+     1062
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "6273c0e7be5f817ca9f246604978648036b62132",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8f1e54414a2b72aad30d560e256127d2e8c5da52",
+    "trim.json": "84a813baf539a85e19451863304bcdfb54a58617",
+    "walkable.geojson": "e502ef54f3829a10a3ca6b46b47afbb0af32d0ef"
+   },
+   "outputs": {
+    "drawing.svg": "a92b419193217190b5aae8c73c023140321a846f"
+   }
+  }
+ ]
+}
