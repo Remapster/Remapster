@@ -1,0 +1,417 @@
+{
+ "format": "remapster-findings/2",
+ "map": "73",
+ "next_id": 12,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:27Z",
+   "reviewed": {
+    "73/1": "56bd58ba9fa68b0dfd45f86cd088e4366b9e22b0",
+    "73/2": "553aa817e7c9b6969630aa3ae1cd17fc0ba86099",
+    "73/3": "c8a0ed56e13a7b78bb6259a9032f17f4d249f55f",
+    "73/4": "8d5a0dc887b40bfccfef1455b4a2d92e597cd1ee",
+    "73/5": "21900dbba2ca08ee97474a319ceb1c7af308c813",
+    "73/6": "328e62098e229969204f56dcf109826126368166",
+    "73/7": "a3eb9d865c5aae2e8ee2d6d13403c62d335d79ee"
+   },
+   "summary": "The seven maps are separate places with no way on foot between them; shapes, floor and titles fit together, and no floor is on two maps. What does not fit is the hand: the teleporter platforms are drawn in four ways and are missing on map 73/5, map 73/4 alone draws columns, and the one-way drops of map 73/2 lack the arrow that map 73/7 has.",
+   "taken": 1
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "73/5",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1012,
+    1012,
+    1036,
+    1036
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The three teleporter platforms are not drawn",
+   "text": "The texture has three platforms with a blue disc, at (1088, 896), (1024, 1024) and (960, 1152), and the map shows plain floor there. On all six other maps of the zone each such platform is drawn, and a player looks for them, as no way on foot leads from one map to the next. The common form is that of maps 73/2, 73/3 and 73/6: a square outline round a ring, both rm-s-decoration and with no fill (20 by 20 px, ring r=6). Draw that at the three places. The two big halls, at (896, 1024) and (1152, 1024), have only a flat ornament without a blue disc: nothing belongs there. Also in: I-7, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "73/1",
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    820,
+    948,
+    844,
+    972
+   ],
+   "ids": [
+    "teleporter-a",
+    "teleporter-b",
+    "teleporter-c",
+    "teleporter-d"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The teleporter platforms are a bare ring, unlike on the other maps",
+   "text": "One landmark has one drawing in a zone (Z-01). The four platforms here are the same thing in the game as on the other maps: a square stepped base with a blue disc. Here each is a ring alone. The common form is that of maps 73/2, 73/3 and 73/6: a square outline round a ring, both rm-s-decoration and with no fill (20 by 20 px, ring r=6). Give each of the four its square base and the same ring, at (832, 960), (1088, 960), (832, 1216) and (1088, 1216). Also in: I-8, G-10, I-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "73/7",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1012,
+    1044,
+    1036,
+    1068
+   ],
+   "ids": [
+    "platform-nw",
+    "platform-ne",
+    "platform-west",
+    "platform-east",
+    "platform-south"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The teleporter platforms are a bare ring, unlike on the other maps",
+   "text": "One landmark has one drawing in a zone (Z-01). The five platforms with a blue disc here are a ring alone, without their square base. The common form is that of maps 73/2, 73/3 and 73/6: a square outline round a ring, both rm-s-decoration and with no fill (20 by 20 px, ring r=6). Add the square round each of the five rings, at (981, 885), (1066, 885), (960, 992), (1088, 992) and (1024, 1056). The two in the arched hall stand near the red arrow one-way-hall: keep the squares clear of it, and move the arrow a little along the ledge if they touch. Also in: H-7, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "73/4",
+   "role": "decorator",
+   "cell": "I-7",
+   "box": [
+    1074,
+    882,
+    1102,
+    910
+   ],
+   "ids": [
+    "platform-north",
+    "platform-north-disc",
+    "platform-south",
+    "platform-south-disc",
+    "teleporter-north-east",
+    "teleporter-north-east-disc",
+    "teleporter-north-east-pole-1",
+    "teleporter-north-east-pole-2",
+    "teleporter-north-east-pole-3",
+    "teleporter-north-east-pole-4",
+    "teleporter-south-west",
+    "teleporter-south-west-disc",
+    "teleporter-south-west-pole-1",
+    "teleporter-south-west-pole-2",
+    "teleporter-south-west-pole-3",
+    "teleporter-south-west-pole-4"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The teleporter platforms are drawn in two ways, both unlike the other maps",
+   "text": "One landmark has one drawing in a zone (Z-01). Here two platforms are a heavy dark square and two a heavy dark circle with four black dots. In 3D all four are the same kind of thing as on the other maps: a square stepped base, a blue disc and four pillars; two are about half a yalm higher, a difference the other maps do not show either. The common form is that of maps 73/2, 73/3 and 73/6: a square outline round a ring, both rm-s-decoration and with no fill (20 by 20 px, ring r=6). Draw all four so, at (1024, 960), (1024, 1088), (1088, 896) and (960, 1152), without the dots. Also in: H-8, H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "map": "73/4",
+   "role": "decorator",
+   "cell": "H-6",
+   "box": [
+    984,
+    792,
+    1064,
+    808
+   ],
+   "ids": [
+    "column-north-hall-1",
+    "column-north-hall-2",
+    "column-south-hall-1",
+    "column-south-hall-2",
+    "column-west-hall-1",
+    "column-west-hall-2",
+    "column-east-hall-1",
+    "column-east-hall-2",
+    "column-west-chamber-1",
+    "column-east-chamber-1"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Columns are drawn on this map only, and look like teleporters",
+   "text": "Ten columns are small brown rings here. The same columns stand on other maps, such as in the long halls of map 73/3 (864, 928) and in a chamber of map 73/1 (896, 1024), and are not drawn there. The ring is nearly that of a teleporter disc (r=5 beside r=6), so a player coming from another map takes the columns for teleporters. Take these ten rings out, so that the level of detail is that of the other maps. Also in: H-10, G-8, H-8, I-8.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "map": "73/2",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    843,
+    805,
+    949,
+    860
+   ],
+   "ids": [
+    "ledge-t4abaa",
+    "ledge-t7ff53"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The one-way drops of the two arched halls have no red arrow",
+   "text": "Both arched halls have a lower floor behind the ledge, 4.5 yalms down (0 to -4.5), with a sheer wall and no stairs or ramp back up. Map 73/7 has the same hall with the same 4.5 yalm drop, and a red one-way arrow (one-way-hall) across its ledge. Draw one arrow on each hall here in the same way (E-09): the tail on the hall floor in the south, the head on the lower floor in the north, across ledge-t4abaa at about (860, 836) and across ledge-t7ff53 at about (1116, 836). Also in: I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "map": "73/4",
+   "role": "cartographer",
+   "cell": "H-7",
+   "box": [
+    1008,
+    857,
+    1040,
+    870
+   ],
+   "ids": [
+    "wall-t62722",
+    "wall-tc7041",
+    "wall-t0c306"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Doorways have a short neck here and a single line on the other maps",
+   "text": "At every doorway of this map the wall is drawn double, with a neck about 5 px long between the two sides. The doorways of the other six maps are the same in the game and are one line with a gap in it. Walls are to look as if one hand drew them. Draw each doorway of this map as one line with the gap as wide as it is now. Example: the doorway at (1024, 864); compare (1024, 928) on map 73/2. The other doorways on this map are the same: (1024, 928), (992, 960), (1056, 960), (960, 992), (1088, 928), (928, 1024), (1120, 1024), (1088, 1056), (992, 1088), (1056, 1088), (960, 1120), (1024, 1120), (1024, 1184). Also in: H-8, I-8, G-8, H-9, I-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "map": "73/1",
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    820,
+    884,
+    844,
+    908
+   ],
+   "ids": [
+    "stair-832-896-1",
+    "stair-832-896-2",
+    "stair-832-896-3",
+    "stair-832-896-4",
+    "stair-832-896-5"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
+   "text": "The flight is 12 px wide in the texture, between two raised borders, and maps 73/2 and 73/3 draw it so. Here its lines are 20 px long, nearly from wall to wall. Shorten each line to the 12 px of the flight, centred in the corridor, so that the same stairs look the same on all maps. The ids are those of the flight at (832, 896); the other flights of this map have the same length of line. Also in: H-8, I-7, F-8, G-8, F-10, G-10, I-9, I-10, H-10.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "map": "73/4",
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1012,
+    883,
+    1036,
+    909
+   ],
+   "ids": [
+    "stair-north-1",
+    "stair-north-2",
+    "stair-south-1",
+    "stair-south-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
+   "text": "The flight is 12 px wide in the texture, between two raised borders, and maps 73/2 and 73/3 draw it so. Here its lines are 20 px long, nearly from wall to wall. Shorten each line to the 12 px of the flight, centred in the corridor, so that the same stairs look the same on all maps. Both flights, stair-north and stair-south, all their lines. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "map": "73/5",
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    1012,
+    883,
+    1036,
+    909
+   ],
+   "ids": [
+    "stair-north-1",
+    "stair-north-2",
+    "stair-south-1",
+    "stair-south-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
+   "text": "The flight is 12 px wide in the texture, between two raised borders, and maps 73/2 and 73/3 draw it so. Here its lines are 20 px long, nearly from wall to wall. Shorten each line to the 12 px of the flight, centred in the corridor, so that the same stairs look the same on all maps. Both flights, stair-north and stair-south, all their lines. Also in: H-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "map": "73/7",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1012,
+    979,
+    1036,
+    1005
+   ],
+   "ids": [
+    "stair-1",
+    "stair-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
+   "text": "The flight is 12 px wide in the texture, between two raised borders, and maps 73/2 and 73/3 draw it so. Here its lines are 20 px long, nearly from wall to wall. Shorten each line to the 12 px of the flight, centred in the corridor, so that the same stairs look the same on all maps. All lines of the one flight.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "73/1",
+  "73/2",
+  "73/3",
+  "73/4",
+  "73/5",
+  "73/6",
+  "73/7"
+ ]
+}
