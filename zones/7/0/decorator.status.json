@@ -95,6 +95,25 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9898dd4971de661a60be69ddb4a19a95d29ca428",
+    "drawing.svg": "7e286f12aa629b920afcb2500884be0129f35be1",
+    "edges.geojson": "ca3fa162ba407508f33e71662ce2b1509d9f50c1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f5edb36adf4c5ddc9669b78066161f2137858cb5",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "26d30bd3616dd3d2b77dee58309ca3569ebcfa92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -153,8 +172,44 @@
    "at": "2026-12-28"
   },
   {
+   "applies_to": {
+    "box": [
+     1338,
+     920,
+     1576,
+     1068
+    ]
+   },
+   "id": "tor-leader-crosses-cliffs",
+   "text": "The leader of Parradamo Tor has to cross the cliffs, two hills and the plain's edge to reach the top. It is steeper than before, as the old one ran over the gas mark at (1400,1000). It now runs beside wall-525 and wall-707 for about 20 px each; a search over starts and bends found nothing clearly better. The leader of Kabhukka's Claws ends inside a hill, where the game map's ends, so the check finds no floor under it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     560,
+     780,
+     1520,
+     1325
+    ]
+   },
+   "id": "gas-marks",
+   "text": "Remark gas-blocked: gas-1 to gas-16 are one small dark cloud, the same at all 16 places, each with a pale edge (gas-<n>-edge) that parts it from the wall lines. The gaps are only about 2 to 8 px clear and the mark is about 12 px wide with its edge, so it lies over the ends of the walls beside it on purpose. The marks stand in the middle of the drawn way, up to 2.1 px from the px of the remark.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
    "id": "tor-cliff-lines-drawn",
-   "text": "Remark tor-cliff-lines: the cliffs are cliff-1 to cliff-7, lines 0.5 px wide against 3 px for a wall, taken anew from this round's floor pieces, without smoothing. They lie inside the bare gaps, so no ledge gets narrower. They are filled shapes in rm-f-ink, not strokes: the thinnest solid line class that shows here is 1.5 px and would cover most of the ledges.",
+   "text": "Remarks tor-cliff-lines and tor-fine-lines: the cliffs are cliff-1 to cliff-6, drawn anew from the edges of this run's floor: one width, 0.5 px, against 3 px for a wall. Where a cliff is about 1.2 px wide or more, a line runs inside it along each edge; where it is narrower, one line runs down its middle and lies up to about 0.2 px over the floor on either side (19 of 11207 square px in all). They are filled shapes in rm-f-ink, not strokes, as the thinnest solid line class that shows here is 1.5 px. The floor's edges stand on quarter px; the lines beside them lie half their own width further in, so their points have two decimals.",
    "applies_to": {
     "box": [
      1246,
@@ -172,7 +227,7 @@
   },
   {
    "id": "tor-foot-open",
-   "text": "Where a ledge or slope of the Tor touches the ground of the plain, its edge has no line, on purpose, as at the two tested ways up of remark tor-lowest-ledge. The darker ground alone parts them. The longest such stretches I saw elsewhere are near (1319,1035) and (1262,1044); I did not check in the game's 3D view whether people can walk up there.",
+   "text": "No line stands where a ledge touches the ground of the plain, as the cartographer's handoff tor-cliffs-to-draw asks: (1371,1097), (1367,1107), (1257,1139), (1325,1175), (1335,1179). Only the darker ground parts them there. The first two are the ways up tested in the game; I do not know whether people can walk up at the others.",
    "applies_to": {
     "box": [
      1246,
@@ -189,26 +244,8 @@
    "at": "2026-12-29"
   },
   {
-   "id": "tor-leader-crosses-cliffs",
-   "text": "The leader of Parradamo Tor has to cross the cliffs, two hills and the plain's edge to reach the top. It is steeper than before, as the old one ran over the gas mark at (1400,1000). It now runs beside wall-525 and wall-707 for about 20 px each; a search over starts and bends found nothing clearly better. The leader of Kabhukka's Claws ends inside a hill, where the game map's ends, so the check finds no floor under it.",
-   "applies_to": {
-    "box": [
-     1338,
-     920,
-     1576,
-     1068
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-29"
-  },
-  {
    "id": "tor-bare-chips",
-   "text": "Finding F006: gaps in the Tor's floor under 5 square px get no cliff line and no tone, so that no loose chips of ink appear. They show as faint specks at high zoom only, such as near (1271,1157), (1349,1047) and (1351,1113).",
+   "text": "Finding F006: two slits in the top's floor, at (1349,1047) and (1271,1157), under 1 px wide, get no line and no rock tone. The height map shows a slope there and no clear cliff. They show as faint pale marks at high zoom only.",
    "applies_to": {
     "box": [
      1246,
@@ -226,7 +263,7 @@
   },
   {
    "id": "tor-cliff-faces",
-   "text": "Remark tor-cliff-tone: cliff-faces keeps its pale rock tone, rm-f-rock, cut anew to the new gaps.",
+   "text": "Remark tor-cliff-tone: cliff-faces keeps its pale rock tone, rm-f-rock, cut anew to the new gaps. It stops at the wall lines of the hills and rocks that touch the Tor.",
    "applies_to": {
     "box": [
      1246,
@@ -244,7 +281,7 @@
   },
   {
    "id": "ways-darker-fill",
-   "text": "Remark ways-darker: ways-west and ways-east lay rm-f-canopy over the ground of floor-100 and floor-200, up to the wall lines as compose draws them, under half a px into their edge. decor-check lists them on many walls for that; the lines keep their width in the preview. The shapes are made from this drawing: if the plains' walls or floors change, they must be made again (scratch/wash.py, after a compose). The height tone of the plains does not show through them.",
+   "text": "Remark ways-darker: ways-west and ways-east lay rm-f-canopy over the ground of floor-100 and floor-200, up to the wall lines as compose draws them, under half a px into their edge. decor-check lists them on many walls for that. In this run they were made again only round the Tor and round the rock at (638,1025), where the floorplan changed. If the plains' walls or floors change again, they must follow (scratch/wash2.py, after a compose). The height tone of the plains does not show through them.",
    "applies_to": {
     "box": [
      560,
@@ -261,17 +298,37 @@
    "at": "2026-12-29"
   },
   {
-   "id": "gas-marks",
-   "text": "Remark gas-blocked: gas-1 to gas-16 are one small dark cloud, the same at all 16 places, each with a pale edge (gas-<n>-edge) that parts it from the wall lines. The gaps are only about 2 to 8 px clear and the mark is about 12 px wide with its edge, so it lies over the ends of the walls beside it on purpose. The marks stand in the middle of the drawn way, up to 2.1 px from the px of the remark.",
+   "id": "tor-touches-hills",
+   "text": "In the new floorplan the hole of floor-200 round the Tor reaches the hill at (1373,1055) and the rock at (1283,1179), so no ground is drawn between them and the Tor, and the way round its foot is closed at both. The height map shows a low saddle at each, so this may be right; walkable.geojson has floor there, but marks it as barrier. I drew it as the floorplan has it: rock tone up to the hill's own wall line. Please check whether people can pass.",
    "applies_to": {
     "box": [
-     560,
-     780,
-     1520,
-     1325
+     1276,
+     1050,
+     1380,
+     1184
     ]
    },
    "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "tor-hook",
+   "text": "At (1262,1025) the hole of floor-200 has a small hook, about 5 px long, off the Tor's north-west corner. It got its cliff line like every other edge and reads as a stray curl from zoom 4 on. If it is no rock, the floor should run on there, and the line goes with it.",
+   "applies_to": {
+    "box": [
+     1258,
+     1022,
+     1268,
+     1030
+    ]
+   },
+   "for": [
+    "cartographer",
     "reviewer"
    ],
    "units": "px",
@@ -367,6 +424,24 @@
    "outputs": {
     "decor.svg": "d2fb5c38f9d722a1c638900b0a0f0b94c50a2065",
     "labels.json": "86f1ab47a243c8d0877de9aa18d5560a47b939b5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9898dd4971de661a60be69ddb4a19a95d29ca428",
+    "drawing.svg": "7e286f12aa629b920afcb2500884be0129f35be1",
+    "edges.geojson": "ca3fa162ba407508f33e71662ce2b1509d9f50c1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f5edb36adf4c5ddc9669b78066161f2137858cb5",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "26d30bd3616dd3d2b77dee58309ca3569ebcfa92"
+   },
+   "outputs": {
+    "decor.svg": "f5154ddbe16946d086da605c72e5a17028c51cc0",
+    "labels.json": "6fdc2247a05b90c9227583f1822887541675fb7b"
    }
   }
  ]
