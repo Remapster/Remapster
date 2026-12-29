@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2741ba30cf5511309dad9b4912077dab7b01e8cc",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "fa0ca738dc2e595168228f8d0499427f2a818c79",
+    "trim.json": "3c87b1f8354aaf79537664f62eecfd30f766fd46",
+    "walkable.geojson": "458cc75dc66298526eb163f0ad9d2b1f4d2be0f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "pending": [
@@ -36,6 +53,61 @@
    "outputs": {
     "drawing.svg": "c77667170aac5f6116bf6a8d56eea8a516a358cd"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2741ba30cf5511309dad9b4912077dab7b01e8cc",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "fa0ca738dc2e595168228f8d0499427f2a818c79",
+    "trim.json": "3c87b1f8354aaf79537664f62eecfd30f766fd46",
+    "walkable.geojson": "458cc75dc66298526eb163f0ad9d2b1f4d2be0f7"
+   },
+   "outputs": {
+    "drawing.svg": "090683197b779c55b64d8594971ae6c99c96d0e8"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "east-tunnel-closed",
+   "text": "The original 197/17 has an open tunnel to the east here. In this zone rock closes its mouth, so the ring's wall runs on across it (F001, E-01, E-11). Nothing belongs behind it: no name, no arrow, no link. The walkable floor and the traced lines still run on under the rock to x 1280; that is no gap in the drawing.",
+   "applies_to": {
+    "box": [
+     1250,
+     1044,
+     1316,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "new-boulder-g9",
+   "text": "The new boulder (mk_p_iwa2, row 1 of the brief's table) is left out on purpose: people walk round it on both sides, the game map does not show it, and the nest's other boulders are not drawn either.",
+   "applies_to": {
+    "box": [
+     860,
+     1108,
+     878,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ]
 }
