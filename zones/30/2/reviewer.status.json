@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -248,7 +248,32 @@
    "new_remarks": [
     "cartographer:central-land-unreached"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-29",
+     "reviewed": {
+      "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
+      "drawing.svg": "1504e86f953a74f4b00e7b44eac5cb1444810095",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "349bb25416b4198e6ca1aeed7d89551584ac9a41"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "L-8/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Dark dots where pale lines meet"
+      }
+     ],
+     "remarks": {
+      "cartographer:central-land-unreached": "490f1dbcf849"
+     }
+    }
+   ],
    "redo": [
     "cartographer",
     "decorator",
@@ -258,7 +283,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-29",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:central-land-unreached"
+    ],
+    "remarks": {
+     "cartographer:central-land-unreached": "490f1dbcf849"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+      "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+      "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "dc7828d361eee2d08f95ee2fc3ba154c245e075b",
+      "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+      "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+      "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+      "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+      "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+     },
+     "decorator": {
+      "drawing.svg": "1504e86f953a74f4b00e7b44eac5cb1444810095",
+      "edges.geojson": "ab383cc1b934139762ef454c8bc569bbdae31c35",
+      "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+      "frame.json": "ad14c24ff33bae980926ada5de006700dccd9fb6",
+      "trim.json": "f264e91a9841591d8d1811122c8d48db859875b0",
+      "walkable.geojson": "af55d00fb2e59fafaf5adbb31c62646de1ed7e2d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -306,6 +364,16 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "loop 3 started: feedback changed since the last loop; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

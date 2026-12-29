@@ -1,21 +1,14 @@
-# Review r0 after the zone review, Riverne - Site #A01 (30/2)
+# Review r0 after the remark on the central land, Riverne - Site #A01 (30/2)
 
-The finished map has not changed. All 26 cells of this review looked at.
+All 44 cells looked at. Nothing is left for a role to fix.
 
-- **F007, accepted as it is**: the cartographer refused it, and I agree. The central land is in the 3D of 30/2 and not in that of 30/1, which has a land of nearly the same shape farther north.
-- **New, medium, for data**: the walkable data has no floor on this land but one square. Somebody has to settle whether people walk there.
-- **F005, open, low, for compose**: dark dots where see-through pale lines meet.
+- **central-land-unreached, followed; F007, fixed**: the five floors are out, the eight walls are pale, the pit fill of wall-6 is gone.
+- **F005, open, low, for compose**: dark dots where see-through pale lines meet. More joins show them now, as more lines are pale.
+- **New findings**: none.
 
-## How sure I am about the central land
+## Unsure
 
-Sure: which map the land belongs to, and that the walkable data covers 0 % of it.
-
-Not sure: that people walk on it. For it speak home point 1, the light fill on the game map and the one square of floor whose heights are those of the ground. But the home point was entered by hand, and I could not check from here whether it stands on this land or on that of 30/1. Of six spots I measured on the game map in these floors, five are as light as the islands; the one at (1210, 1250) is as dark as the land left unfilled, perhaps because it lies at a line.
-
-If nobody gets there, the floor goes and the walls turn pale, as F007 asks.
-
-## Unsure, as before
-
-- **two-valleys-closed**: the game map draws a walkway through (1055, 1047) and (1190, 1120), the heights show a rise there. Accepted as closed.
-- **zone-markers-without-exit**: two markers name the zones 31 and 25, but the brief lists no exit.
-- **Rims of the islands**: the outermost strip of some islands is probably too steep to walk on.
+- **F-10, a sliver of floor**: between the mound (wall-25) and the island's edge (wall-24), near (716, 1298), a strip of floor about 2 px wide is left. The heights show a rock face there, so the two lines could meet. It looks like a very narrow way, but the island is open round the other side of the mound. Not raised, as the remark says to leave the shapes of the islands as they are. An editor may decide otherwise.
+- **Outlines of the central land**: this sandbox has no older drawing to compare with. That they did not move rests on the traced edges, the game map and the positions named in older findings.
+- **Drops**: the tool lists 817 beside walked floor with no line. I measured 12 of the tallest: gaps and rocks in the rims of the islands, which the outlines pass over in a simple line. I did not go through the rest one by one.
+- **zone-markers-without-exit**, as before: two markers name the zones 31 and 25, but the brief lists no exit.
