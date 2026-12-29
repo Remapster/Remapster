@@ -1,0 +1,193 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "hollow-shape",
+   "text": "The hollow follows the banks in the height map, not the game map's line: the two lie up to about 40 px apart in places. The shelf in the south-east (x 1031 to 1086, y 985 to 1054) is wider than on the game map because the data has floor there. Its outer wall stands on nearly flat ground: the game map draws a wall there and the data's floor ends there.",
+   "applies_to": {
+    "box": [
+     930,
+     836,
+     1090,
+     1084
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-ledges",
+   "text": "The lines inside the floor are ledges of about 1.1 to 2.5 yalm that the game map does not draw. Their open ends are real gaps where people walk through: at (1053, 907), (983, 1025), (1020, 1033), (1156, 971) and the ramp at (1161, 1002).",
+   "applies_to": {
+    "box": [
+     936,
+     900,
+     1190,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "extra-basins",
+   "text": "The basins in the north and the east are not on the game map, which draws hills there. The data has floor in both, and a marker lies in the east one at (1164, 945). Hills of the game map must stay off this floor.",
+   "applies_to": {
+    "box": [
+     1064,
+     744,
+     1196,
+     1026
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-basin-open-ends",
+   "text": "The floor of the east basin ends open at y 924 and at y 1024, without a wall: the data's floor ends there while the ground goes on (E-01, F-04). It is no exit and gets no arrow.",
+   "applies_to": {
+    "box": [
+     1138,
+     910,
+     1192,
+     1040
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-piece-left-out",
+   "text": "The floor piece in the south (960 to 1056, 1120 to 1152) is left out on purpose: it is the top of the hillside over the tunnel, 22 to 32 yalm high, cut by the data's grid, and no floor joins it (F-05).",
+   "applies_to": {
+    "box": [
+     960,
+     1120,
+     1056,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond",
+   "text": "The floor has a gap for the pond at (1040, 850), against the north wall. Its water and its edge on the floor side are still to be drawn.",
+   "applies_to": {
+    "box": [
+     1028,
+     840,
+     1052,
+     862
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "coasts",
+   "text": "The coasts of Hediva Isle and Azouph Isle come from the game map alone, as the data has none. The small lines at the west edge (x 64 to 140, y 588 to 884) are inlets of Azouph Isle, faint on the game map; which side is water there is read from its colour.",
+   "applies_to": {
+    "box": [
+     60,
+     580,
+     1244,
+     1740
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel",
+   "text": "The tunnel is a covered way (E-08) from its mouth at (1008, 1082). The exit lies in it at (993, 1104); the floor west of that is the way past. The exit's label and arrow start off across the coast and need another place.",
+   "applies_to": {
+    "box": [
+     940,
+     1080,
+     1012,
+     1122
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f28a323f9f241d1f571d036472ddd0cc2667619b",
+    "features.geojson": "64a21582627520b7c6b0b9cc391ac9a13e752439",
+    "frame.json": "3731fe646a59cbf9d2647c2b41f0b71b6465e280",
+    "trim.json": "2131ff0a59cc9f5105fa3ab9d15fce7f0ccc6f0c",
+    "walkable.geojson": "e4df056d60f56be230a89cedd595bee429c1e661"
+   },
+   "outputs": {
+    "drawing.svg": "9fc2b0e3528e21d864239407a71c573e802d14c9"
+   }
+  }
+ ]
+}
