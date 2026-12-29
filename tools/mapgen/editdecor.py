@@ -38,7 +38,8 @@ STENCILS = {'tree': 'Broadleaf tree', 'conifer': 'Conifer', 'palm': 'Palm', 'can
             'tree-jungle': 'Jungle tree of Elshimo', 'tree-adoulin': 'Tree of Ulbuka', 'tree-giant': 'Giant fir', 'bush-1': 'Bushes, large clump',
             'bush-2': 'Bushes, two heads', 'bush-3': 'Bush, small', 'high-hill-1': 'High hill, one back', 'high-hill-2': 'High hills, two backs',
             'high-hill-3': 'High hill with a dip', 'crystal-cluster': 'Crystals, dark blades', 'tower-aht-urhgan': 'Signal tower',
-            'tower-horutoto': 'Tower of the Horutoto Ruins', 'burrow-hill': 'Hill of a burrow', 'burrow-door-left': 'Burrow entrance, to the left', 'burrow-door-right': 'Burrow entrance, to the right', 'burrow-door-up': 'Burrow entrance, facing away', 'burrow-door-down': 'Burrow entrance, to the front', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
+            'tower-horutoto': 'Tower of the Horutoto Ruins', 'burrow-hill': 'Hill of a burrow', 'burrow-door-south-west': 'Burrow entrance, south-west', 'burrow-door-south-east': 'Burrow entrance, south-east', 'burrow-door-north-west': 'Burrow entrance, north-west', 'burrow-door-north-east': 'Burrow entrance, north-east',
+            'watchtower-aht-urhgan': 'Watchtower of Aht Urhgan', 'watchtower-whitegate': 'Watchtower with the way to Whitegate', 'crag': 'Crag', 'bamboo-1': 'Bamboo, large', 'bamboo-2': 'Bamboo, small', 'bamboo-3': 'Bamboo leaves', 'crystal-chain-1': 'Crystal chain, large link', 'crystal-chain-2': 'Crystal chain, small link', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
             'ship-manaclipper': 'Manaclipper', 'banner-sandoria': "Banner of San d'Oria", 'banner-bastok': 'Banner of Bastok',
             'banner-windurst': 'Banner of Windurst'}
 # name, layer, class, closed, more attributes
@@ -56,6 +57,8 @@ KINDS = {
     'wood-tree-jungle': ('Jungle of Elshimo', 'decorations', 'rm-s-wood', True, {'data-tree': 'tree-jungle'}),
     'wood-tree-adoulin': ('Wood of Ulbuka', 'decorations', 'rm-s-wood', True, {'data-tree': 'tree-adoulin'}),
     'wood-bush': ('Bushes', 'decorations', 'rm-s-wood', True, {'data-tree': 'bush'}),
+    'wood-bamboo': ('Bamboo thicket', 'decorations', 'rm-s-wood', True, {'data-tree': 'bamboo'}),
+    'crystal-chain': ('Crystal chain', 'decorations', 'rm-s-detail', False, {'data-chain': 'crystal-chain'}),
     'vegetation': ('Grass or farmland', 'decorations', 'rm-f-vegetation', True),
     'rock': ('Rock', 'decorations', 'rm-f-rock rm-s-decoration', True),
     'road': ('Road or trail', 'decorations', 'rm-f-road', True),
@@ -72,7 +75,7 @@ KINDS = {
 FILLS = {f'rm-f-{n}' for n in ('paper', 'building', 'water', 'water_city', 'pond', 'vegetation', 'tree', 'palm', 'canopy', 'rock', 'crystal', 'road',
                                'ink', 'ink_deco', 'label', 'sand', 'snow', 'lava')}
 LINES = {f'rm-s-{n}' for n in ('building', 'detail', 'decoration', 'water_edge', 'stair', 'wood', 'trail', 'slope', 'leader')}
-COMMON = {'id', 'class', 'fill-rule', 'data-layer', 'data-name', 'data-tree', 'data-unreached', 'data-sub-area', BY_HAND}
+COMMON = {'id', 'class', 'fill-rule', 'data-layer', 'data-name', 'data-tree', 'data-chain', 'data-unreached', 'data-sub-area', BY_HAND}
 LIVE = 'data-live'              # on a stencil that the addon shows live: compose.LIVE
 GEOMETRY = {**{t: set(names) for t, names in LY.LENGTHS.items()}, 'path': {'d'}, 'polygon': {'points'}, 'polyline': {'points'}, 'g': set()}
 MORE = {'use': {'href', 'transform', LIVE}, 'g': {'transform'}}
@@ -413,6 +416,8 @@ def check(item):
             out.append('the treads of stairs, and only they, are on the layer stairs.')
         if 'rm-s-wood' in cls and (item['layer'] != 'decorations' or s.get('data-tree') not in LY.TREES):
             out.append('a wood is on the layer decorations and names its tree.')
+        if s.get('data-chain') and (tag not in ('path', 'polyline') or item['layer'] != 'decorations' or s.get('data-chain') not in LY.CHAINS):
+            out.append('a crystal chain is a line on the layer decorations.')
         if s.get('fill-rule') not in (None, 'evenodd', 'nonzero'):
             out.append('its fill-rule is none.')
     return out

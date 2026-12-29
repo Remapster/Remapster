@@ -15,7 +15,7 @@ from xml.sax.saxutils import escape
 from PIL import Image, PngImagePlugin
 
 FOLDER = 'assets/style'
-PAGES = (('trees and plants', 'hills, rocks and crystals'), ('water', 'buildings', 'marks and arrows'))
+PAGES = (('trees and plants', 'marks and arrows'), ('hills, rocks and crystals', 'water', 'buildings'))
 MARKS = 'common', 'specialized', 'none'
 NOTE = 'Not shown: specialized stencils. Search the folder style/stencils for more.'
 WIDE, COLUMNS, MARGIN, GAP = 1500, 5, 24, 16                # px of the picture; a role's viewer shows 1500 without making it smaller

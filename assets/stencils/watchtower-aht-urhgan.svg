@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Use: opens north: foot 7 px up from that of burrow-hill, so behind it, and moved left or right (L-06) -->
+<!-- Use: the watchtowers Giwahb and Ghuluf (51) and Ahmibi (52/1); the eastern ones are watchtower-whitegate -->
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster"
-     width="100" height="80" viewBox="0 0 25 20">
+     width="184" height="204" viewBox="0 0 46 51">
   <style id="rm-tokens">
 /* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
@@ -147,12 +147,12 @@
 #shading{mix-blend-mode:multiply}
 #grid{mix-blend-mode:multiply}
   </style>
-  <symbol id="rm-burrow-door-up" viewBox="0 0 25 20" rm:anchor="12.5 18.5" style="overflow:visible">
-    <title>Entrance of a burrow that opens away from the viewer.</title>
-    <path class="rm-f-floor_built" d="M4 19 L3.6 10.4 L1.4 3.6 Q1.4 1.8 3.2 1.6 L5.4 1.6 L7.4 8 L17.6 8 L19.6 1.6 L21.8 1.6 Q23.6 1.8 23.6 3.6 L21.4 10.4 L21 19 Z"/>
-    <path class="rm-f-ink_deco" d="M5.6 2.4 Q12.5 4 19.4 2.4 L17.4 9.8 Q16 7 12.5 6.8 Q9 7 7.6 9.8 Z"/>
-    <path class="rm-s-step" d="M4 19 L3.6 10.4 L1.4 3.6 Q1.4 1.8 3.2 1.6 L5.4 1.6 L7.6 9.8 Q9 7 12.5 6.8 Q16 7 17.4 9.8 L19.6 1.6 L21.8 1.6 Q23.6 1.8 23.6 3.6 L21.4 10.4 L21 19"/>
-    <path class="rm-s-detail" d="M7.2 15 Q8.6 11 12.5 10.8 Q16.4 11 17.8 15"/>
+  <symbol id="rm-watchtower-aht-urhgan" viewBox="0 0 46 51" rm:anchor="23 49" style="overflow:visible">
+    <title>Watchtower of the Near East: an arch between two stepped bases, over it a platform with a beacon, as on Wajaom Woodlands.</title>
+    <path class="rm-f-floor_built" d="M23 2.667 L17 3 Q17 6.167 20.5 7.333 L20.5 13.75 L13.42 13.75 L13.42 15.17 L7.333 15.17 L7.333 20.67 L18.42 20.67 L18.42 23.5 Q14.67 25.58 14 32.5 L19.17 33.5 Q19.67 28.17 23 28 Q26.33 28.17 26.83 33.5 L32 32.5 Q31.33 25.58 27.58 23.5 L27.58 20.67 L38.67 20.67 L38.67 15.17 L32.58 15.17 L32.58 13.75 L25.5 13.75 L25.5 7.333 Q29 6.167 29 3 L23 2.667 Z M6 32.5 L16.75 32.5 L16.75 40.58 L21.33 45.17 L21.33 49 L1.75 49 L1.75 45.17 L6.5 40.58 Z M40 32.5 L29.25 32.5 L29.25 40.58 L24.67 45.17 L24.67 49 L44.25 49 L44.25 45.17 L39.5 40.58 Z"/>
+    <path class="rm-s-detail" d="M6.667 37 L16.33 37 M39.33 37 L29.67 37 M5.083 43.92 L19.67 43.92 M40.92 43.92 L26.33 43.92 M19.17 39.83 L19.17 33.5 Q19.67 28.17 23 28 Q26.33 28.17 26.83 33.5 L26.83 39.83"/>
+    <path class="rm-s-step" d="M22 2.667 L17 3 Q17 6.167 20.5 7.333 L20.5 13.75 L13.42 13.75 L13.42 15.17 L7.333 15.17 L7.333 20.67 L23 20.67 M24 2.667 L29 3 Q29 6.167 25.5 7.333 L25.5 13.75 L32.58 13.75 L32.58 15.17 L38.67 15.17 L38.67 20.67 L23 20.67 M18.42 20.67 L18.42 23.5 M27.58 20.67 L27.58 23.5 M14 32 Q15 23.67 23 23.33 Q31 23.67 32 32"/>
+    <path class="rm-s-step" d="M6 32.5 L16.75 32.5 L16.75 40.58 L21.33 45.17 L21.33 49 L1.75 49 L1.75 45.17 L6.5 40.58 Z M40 32.5 L29.25 32.5 L29.25 40.58 L24.67 45.17 L24.67 49 L44.25 49 L44.25 45.17 L39.5 40.58 Z"/>
   </symbol>
-  <use href="#rm-burrow-door-up" xlink:href="#rm-burrow-door-up" width="25" height="20"/>
+  <use href="#rm-watchtower-aht-urhgan" xlink:href="#rm-watchtower-aht-urhgan" width="46" height="51"/>
 </svg>
