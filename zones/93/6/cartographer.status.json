@@ -1,0 +1,131 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "b4d3d18d640fd09bd67355cf970945020508719f",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "d6006161aefd96d9476a702f2f26e84913677dca",
+    "trim.json": "05de10bc0762f39f134ef990f9a7065401b43199",
+    "walkable.geojson": "6c82f77aa54a5b8d95fa33461b873fff06cb9246"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "arena-north-wall",
+   "text": "The arena's north wall is rock, but stands on a plank deck, so it is drawn built and straight, by the ground beside it. Two rock ribs at about x 1048 and 1064, 2 to 3 px deep, and the shallow niches between are left out on purpose. The game map draws this edge ragged.",
+   "applies_to": {
+    "box": [
+     996,
+     1026,
+     1116,
+     1046
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "arena-south-edge",
+   "text": "The arena's south edge is a ledge (ledge-1): a fence of posts and rails stands on it and the deck drops to the cavern floor, which is on another map. The land south of it stays empty for that reason. It is no way down that the data shows.",
+   "applies_to": {
+    "box": [
+     996,
+     1060,
+     1116,
+     1072
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cavern-sides",
+   "text": "The two lines that run south from the arena's corners and end in the open (wall-5, wall-6) are meant: the game map draws them. They are the side walls of the cavern below. Their shape is from the game map, not from this map's data.",
+   "applies_to": {
+    "box": [
+     990,
+     1064,
+     1122,
+     1100
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The ways to 93/4 (west) and 93/5 (north) are open and run on 34 px. The game map closes both to a tip, and a boulder stands in each in the 3D data; the brief lists both as doors, so they are openings.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hut-and-watchtower",
+   "text": "A shut wooden hut stands at the east wall of the west cave, px 933 to 941 by 1017 to 1031, and a small watchtower at px 917 to 929 by 1057 to 1068. The game map draws neither, and the brief wants no outline for them: the floor runs on there. The traced line wall-t5c083 is the hut and is left out on purpose.",
+   "applies_to": {
+    "box": [
+     915,
+     1016,
+     942,
+     1069
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "b4d3d18d640fd09bd67355cf970945020508719f",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "d6006161aefd96d9476a702f2f26e84913677dca",
+    "trim.json": "05de10bc0762f39f134ef990f9a7065401b43199",
+    "walkable.geojson": "6c82f77aa54a5b8d95fa33461b873fff06cb9246"
+   },
+   "outputs": {
+    "drawing.svg": "470ce73fd11cbce7a57219c63a3afc5d33b8aaaf"
+   }
+  }
+ ]
+}
