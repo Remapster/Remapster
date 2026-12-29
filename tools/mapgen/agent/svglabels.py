@@ -39,6 +39,9 @@ ARROW_BESIDE, ARROW_GAP = 8.0, 60.0          # an exit arrow starts this far bes
 ARROW_HEAD, ARROW_TIP, ARROW_HOME = (28.0, 20.0, 8.0), 8.0, 48.0   # px: its head's length, width and notch, how far the tip
                                              # lies past its `length`, and its most to the Residential Area (draw.py)
 EDGE_PX = 6.0                                # a line crossed this near drawn water is its shore; near a building, its wall
+DOT_PX, DOT_TOUCHES = 7.0, 4.0               # a leader's dot this near a line is worth a look when a better place is near; touching a wall, always
+DOT_GAIN, DOT_ROUND = 3.5, 28.0              # px: how much more room the better place has, and how far off it may lie
+SHAPE_PX = 12.0                              # a dot that misses the building of its label's name by less than this
 STROKE_PX = 2.0                              # a point this near a line sits on its stroke
 FRAME = (64, 1984)                           # the grid frame in px: a label box must lie inside it
 SHIP = re.compile(r'#rm-ship-')                # the stencils the addon shows live: `live` in assets/style/tokens.json
@@ -461,6 +464,47 @@ class Scene:
         return out
 
 
+def dot_room(lab, p, scene):
+    """What is wrong with where a leader's dot sits, None or {id, px, better: (x, y, px) or None}: it touches a wall, or lies close to a
+    line while the same open ground has more room near by. A small house has none, and the dot of an exit or a lift sits where that is."""
+    if lab['leader'].get('start') != 'dot' or lab.get('type') == 'exit' or re.match(r'exit\.|(\w+\.)?(lift|elevator)', str(lab.get('id'))):
+        return None
+    near = [(g.distance(p), n, layer) for n, (layer, g) in scene.lines.items() if g.distance(p) < DOT_PX + 2 * DOT_ROUND]
+    d, n, layer = min(near, default=(math.inf, None, None))
+    if not STROKE_PX < d < DOT_PX:                   # on the stroke itself is a note of its own
+        return None
+    ink = shapely.union_all([scene.lines[k][1] for _, k, _ in near])
+    a = np.arange(-DOT_ROUND, DOT_ROUND + 1, 2)
+    x, y = (v.ravel() for v in np.meshgrid(a, a))
+    off = np.hypot(x, y)
+    x, y, off = (v[off <= DOT_ROUND] for v in (x + p.x, y + p.y, off))
+    spots = shapely.points(x, y)
+    ok = ~shapely.intersects(shapely.linestrings([[(p.x, p.y), q] for q in zip(x, y)]), ink)
+    if scene.drawn.covers(p):
+        ok &= shapely.covers(scene.drawn, spots)
+    free = np.where(ok, shapely.distance(spots, ink), -1)
+    k = int(np.argmax(np.minimum(free, 2 * DOT_PX) - .15 * off))      # rather near than freer still
+    better = (round(float(x[k])), round(float(y[k])), round(float(free[k]))) if free[k] >= d + DOT_GAIN else None
+    return {'id': n, 'px': round(d, 1), 'better': better} if better or d <= DOT_TOUCHES and layer.startswith('walls') else None
+
+
+def misses(lab, p, scene):
+    """(name, px) of the drawn building that shares a word with the label's id, when the leader ends just outside it."""
+    if lab.get('type') != 'building':
+        return None
+    words = lambda s: set(re.findall(r'[a-z]{4,}', str(s).lower())) - {'building', 'house', 'shop', 'tower', 'place', 'landmark', 'lines', 'door', 'room',
+                                                                      'north', 'south', 'east', 'west', 'name', 'guild'}
+    mine, near = words(lab.get('id')), []
+    for d in scene.ds:
+        for it in d.items:
+            if it.layer in ('landmarks', 'buildings') and mine & words(it.parent or it.name):
+                g = ring_polygon(it)
+                if not g.is_empty:
+                    near.append((g.distance(p), it.parent or it.name))
+    d, n = min(near, default=(0, None))
+    return (n, round(d, 1)) if STROKE_PX < d <= SHAPE_PX else None
+
+
 def leader_report(lab, scene):
     """A label's leader: where it ends (the anchor), what it crosses, what it runs along or beside."""
     lid = lab.get('id')
@@ -500,6 +544,8 @@ def leader_report(lab, scene):
         did, dg = min(scene.data.doors, key=lambda t: t[1].distance(p))
         end['door'] = {'id': did, 'px': round(dg.distance(p), 1)}
     end['on_stroke'] = sorted({n for n, (lay_, g) in scene.lines.items() if g.distance(p) <= STROKE_PX})
+    end['tight'] = dot_room(lab, p, scene)
+    end['misses'] = misses(lab, p, scene) if room is None else None
     cross = scene.crossings(line, me=lid, skip_at=(x, y))
     own = set(end.get('room_outline', []))
     home, shore = scene.free_lines(p, line, own)       # its own building's lines, and the edges of water
@@ -522,7 +568,8 @@ def leader_report(lab, scene):
     r = {'id': lid, 'text': ' / '.join(lay['lines']), 'leader': {'points': coords, 'shape': lab['leader'].get(
         'shape', 'straight'), 'length': round(line.length, 1), 'bends': max(len(coords) - 2, 0)},
          'end': end, 'crossings': cross, 'lines_crossed': lines_crossed,
-         'own_outline_crossed': sorted(own & set(lines_crossed)), **{k: sorted(v) for k, v in free.items()}, 'along': runs, 'beside': beside, 'kinks': Q.kinks(line)}
+         'own_outline_crossed': sorted(own & set(lines_crossed)), **{k: sorted(v) for k, v in free.items()}, 'along': runs, 'beside': beside, 'kinks': Q.kinks(line),
+         'own_label': line.distance(bx) < lay['size'] * 0.1}
     r['notes'] = leader_notes(r)
     return r
 
@@ -542,11 +589,19 @@ def leader_notes(r):
         else:
             out.append(f'ends {e["room_floor_px"]:g} px off room {e["room"]}\'s data floor{guess}'
                        + (f' (on room {", ".join(map(str, e["sub_areas"]))})' if e['sub_areas'] else '')
+                       + (f', at the door {e["door"]["id"]}' if (e.get('door') or {}).get('px', 99) <= DOT_PX else '')
                        + ': `svgq room` gives a point on it')
     if not e['floor']:
         out.append('ends on no drawn floor')
     if e['on_stroke']:
         out.append(f'ends on the stroke of {", ".join(e["on_stroke"])}')
+    if e.get('tight'):
+        x = e['tight']
+        out.append(f'has its dot {x["px"]:g} px from {x["id"]}' + (': {0},{1} has {2} px free'.format(*x['better']) if x['better'] else ''))
+    if e.get('misses'):
+        out.append('ends {1:g} px outside {0}'.format(*e['misses']))
+    if r.get('own_label'):
+        out.append('touches its own label, or hooks round into it')
     n = len(r['lines_crossed'])
     if n:
         out.append(f'crosses {n} line{"s" if n > 1 else ""}: {", ".join(r["lines_crossed"])}'
