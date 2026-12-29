@@ -310,6 +310,21 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "West of the drawn end there is no room for arrow and name, so I took your second way. The arrow starts at 1010,955 and goes on to the name. That is right once the cartographer ends floor-12 straight north at y 959, before the bend; I asked for it in handoff.json (z27a-way-end). Until then the drawn way still turns west and the arrow starts 18 px above the bend. The names of z27c and z27g moved up to make room.",
+     "changed": [
+      "exit.zone_line:z27a",
+      "exit.zone_line:z27c",
+      "exit.zone_line:z27g",
+      "hill-7",
+      "hill-8",
+      "hill-12"
+     ]
     }
    ]
   },
@@ -340,6 +355,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "hill-19 stands 9 px farther east and 10 px farther north, clear of the dashes. hill-20 made way for it.",
+     "changed": [
+      "hill-19",
+      "hill-20"
+     ]
     }
    ]
   },
@@ -389,6 +415,16 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The stencil rm-hut stands on the floor of the hollow at 1188,1118, in its own size, as camp-tent, clear of the walls.",
+     "changed": [
+      "camp-tent"
      ]
     }
    ],
@@ -540,6 +576,16 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The Arrapago Islands is a region label now; its position is the same.",
+     "changed": [
+      "arrapago-islands"
+     ]
     }
    ],
    "role": "decorator",
@@ -574,6 +620,23 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "One rm-mountain stands in place of hill-16 to hill-18 and one in place of hill-44 to hill-46, clear of floor and tunnels. mountain-1 has the stencil's own size, 120 by 80 px; mountain-2 is 8 % smaller, because at full size it touches the coast or the floor's wall. I cannot see 79/1 here, so please check the size there. To stay clear, the first stands about 30 px lower than on the game map, the second about 20 px farther west.",
+     "changed": [
+      "mountain-1",
+      "mountain-2",
+      "hill-16",
+      "hill-17",
+      "hill-18",
+      "hill-44",
+      "hill-45",
+      "hill-46"
      ]
     }
    ],
