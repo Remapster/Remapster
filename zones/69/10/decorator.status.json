@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "267b73ffa1615f0f4dc0ac147c712d0439a4ea78",
+    "edges.geojson": "f83a91d4fd91ee536350455d914d45e6437a82be",
+    "features.geojson": "03c5f4a7ef3a302c8b27a9476a637b95988bde9a",
+    "frame.json": "c51026e7a3d490c243044d1bfb2abdecfcb23263",
+    "trim.json": "e88453d16ee3e6f375bf291ccacfbca5769adbce",
+    "walkable.geojson": "d5e53c3575ab9787dd4f3e15de0647654586169a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -87,6 +105,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "waterfall-on-wall",
+   "text": "decor-check reports the fill of frozen-waterfall on wall-teafcc for 16.5 px. This is meant: the ice stands against the cave wall there and the two share one line (F001). The wall is not hidden.",
+   "applies_to": {
+    "box": [
+     784,
+     882,
+     814,
+     910
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -104,6 +140,23 @@
    },
    "outputs": {
     "decor.svg": "dcd96427104179ace39b3e24ed7a612d8787eb2b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "267b73ffa1615f0f4dc0ac147c712d0439a4ea78",
+    "edges.geojson": "f83a91d4fd91ee536350455d914d45e6437a82be",
+    "features.geojson": "03c5f4a7ef3a302c8b27a9476a637b95988bde9a",
+    "frame.json": "c51026e7a3d490c243044d1bfb2abdecfcb23263",
+    "trim.json": "e88453d16ee3e6f375bf291ccacfbca5769adbce",
+    "walkable.geojson": "d5e53c3575ab9787dd4f3e15de0647654586169a"
+   },
+   "outputs": {
+    "decor.svg": "5273e8d338906e78160103993c6dd480cce16ca2",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
