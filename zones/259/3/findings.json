@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "259/3",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -68,6 +68,77 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F003",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "G-7",
+   "box": [
+    704,
+    836,
+    964,
+    970
+   ],
+   "ids": [
+    "floor-19",
+    "wall-20",
+    "wall-21",
+    "wall-22",
+    "wall-23"
+   ],
+   "severity": "high",
+   "category": "missing",
+   "title": "The north chamber and its corridor are on no map",
+   "text": "The game map of this map draws a chamber north of the walk, round (768, 896), with a corridor east to x 960 that ends in stairs. Here the way only fades out at y 915, and no other map has the chamber. It is in the game: mg view with --of zone from (768, 990) north and from (780, 896) east shows the chamber, the corridor and the stairs. The walkable floor lacks it only because the cut gives it to no map. Map 5 had the same case with its south room at (1088, 1184) and draws it. Right: draw it as map 5 does: the chamber floor about x 735 to 801 and y 863 to 929, the walk joined to its south side, the corridor about y 887 to 905 to x 960, the outer wall about x 712 to 824 and y 840 to 952, narrow at the doorway near y 960. The way is then no passage, so floor-19 leaves context. Check the edges in mg view and on the game map.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-7",
+   "box": [
+    704,
+    836,
+    964,
+    970
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "Water and stairs of the north chamber",
+   "text": "Goes with the cartographer's finding on the north chamber. The game map draws water round that chamber as round every other, and stairs at the east end of its corridor, about x 928 to 960. Right: fill the water between the chamber floor and its outer wall, and draw the stairs like stair.south-room-1 to -6 on map 5. The water beside the walk now ends open at y 951; it should end at its wall.",
+   "status": "open"
   }
  ]
 }
