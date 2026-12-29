@@ -2620,8 +2620,8 @@ def way_walls(drawing, found, sides, covered, frame, field):
         bridge = field and any('rm-f-floor_built' in cls_of(el) for el in found[n][1])
         across = lambda r: [g.distance(Point(start)) for way, g in r[6] if way == n]      # to the other side of a narrow way (104)
         on = lambda r: nearest_points(LineString(r[1]), Point(start))[0].coords[0]
-        gone = lambda to: math.dist(to, start) > PAST_GRID / 4 and any(math.dist(to, p) <= PAST_GRID / 4 for p in begun[n])      # the other side began there
-        other = lambda r: any(PAST_GRID / 4 < d <= LineString(r[1]).distance(Point(start)) + 1e-6 for d in across(r)) or gone(on(r))
+        gone = lambda to: not paper and math.dist(to, start) > PAST_GRID / 4 and any(math.dist(to, p) <= PAST_GRID / 4 for p in begun[n])      # the other side began there
+        other = lambda r: not paper and (any(PAST_GRID / 4 < d <= LineString(r[1]).distance(Point(start)) + 1e-6 for d in across(r)) or gone(on(r)))       # a covered way's trails lie close, in any order (61)
         near_ends = [(math.dist(r[1][-e], start), i, e) for i, r in enumerate(lines) if r[2] in want and not r[4] and not other(r) for e in (0, 1) if not gone(r[1][-e])]
         far, i, e = min(near_ends, default=(9e9, None, None))
         if far > WAY_SNAP:
@@ -2640,7 +2640,7 @@ def way_walls(drawing, found, sides, covered, frame, field):
         begun[n].append(pts[0])
         if far <= WAY_SNAP:
             pale = lines[i][5]
-        else:                                     # nobody reaches the side across a narrow way: nor this one (61)
+        else:                                     # nobody reaches the side across a narrow way: nor this one
             pale = min(((LineString(r[1]).distance(Point(start)), r[5]) for r in lines if r[2] in want), default=(9e9, False))
             pale = pale[0] <= WAY_SNAP and pale[1]
         shut = pale or any(unreached(el) for el in found[n][1])
