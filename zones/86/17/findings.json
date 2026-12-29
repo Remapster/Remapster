@@ -1,0 +1,64 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/17",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:06Z",
+   "reviewed": {
+    "decor.svg": "4dcec205ae9463c55b8cc38cb51b36aa5de4bf7f",
+    "drawing.svg": "946843b09d7380526411dbb4478ad05ce343596c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5d9f871757e5975e97e4df7169d27e1ce97e31f0"
+   },
+   "coverage": {
+    "H-6": "only the way past the north passage to 86/12; open and fading, clean",
+    "H-7": "cave hall and north passage follow data and game map; the basin sits in the open wall, its edge towards the floor is angular; the two flagged wall ends at (986, 877) and (1013, 862) meet the shore line and are meant",
+    "I-7": "north-east arm and pond at the right place; the pond's edge towards the floor is angular; the two flagged wall ends at (1104, 864) and (1120, 877) meet the shore line and are meant",
+    "G-7": "both passages to 86/12 are open and fade out, walls follow the data; clean",
+    "G-8": "west cave and its forks follow data and game map; the hollow at (920, 1064) is floor with walls joined past it",
+    "H-8": "the way south and the passage to 86/18 are open, walls follow the data; the drops listed on the slope at (994, 938) are broken rock steps on unbroken walkable floor, no ledge needed",
+    "F-9": "only the way past the west passage to 86/16; open and fading, clean",
+    "G-9": "the hollow at (856, 1112) is floor and its walls are joined past it; both ways run on, side holes left out rightly",
+    "I-8": "the slope and the passage to 86/18 are open; the wet hollow at (1176, 1044) is floor as on the game map, the side holes are left out; the steps on the slope are broken rock on unbroken walkable floor",
+    "H-9": "the junction and the passage south to 86/18 are open; the 1.9 yalm drop listed at (994, 1088) is the rock frame of door _ken in the trim, the 3D view shows flat floor there",
+    "I-9": "only the way past the passage to 86/18; open and fading, clean"
+   },
+   "summary": "A clean cave map: every way is open, all eight passages run on and fade, and the walls follow the data and the game map. Only the shore of the two ponds towards the floor is angular beside the smooth walls."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "H-7/b2",
+   "box": [
+    996,
+    866,
+    1116,
+    895
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ponds' shore towards the floor is angular",
+   "text": "The edge of floor-1 at the two ponds, (999, 891) to (1018, 869) and (1099, 868) to (1114, 888), runs in straight pieces with hard corners, while the walls beside it come out smooth (M-02). The texture shows a rounded shore at both. Add a few points so that each stretch bends softly, and keep the end points on the walls. The decorator's water.basin-north-west, water.basin-north-west-edge, water.pond-north-east and water.pond-north-east-edge follow the same points and must then be redrawn to match. Also in: I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
