@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/15",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -201,6 +201,42 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F004",
+   "zone_finding": "F009",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "cartographer",
+   "cell": "J-7/b1",
+   "box": [
+    1220,
+    832,
+    1281,
+    894
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The two flooded caves have full wall lines, not pale ones",
+   "text": "People cannot walk into the flooded cave behind the pool, so its lines step back to half opacity (F-03). 86/14 does this with data-unreached=\"1\" on the cave's wall; 86/10 and 86/11 have a pale edge there too. Here the lines round pond-northeast (wall-1) and pond-south (wall-2, at about (1056,1125)) have their full strength. Right: mark the parts round the two caves as unreached. The small nook of pond-northwest keeps its full wall. Also in: H-9.",
+   "status": "open"
   }
  ]
 }
