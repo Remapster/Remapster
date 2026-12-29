@@ -1,0 +1,74 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "north-hill-meets-edge",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "H-8, the northern hill (wall-4): draw its line at the foot of the slope on the north side and let it meet the island's outer edge (wall-1), so that no floor runs round the hill. The foot goes from about px (966, 992) up to the edge at about (972, 977); it meets the edge again at about (978, 968), runs over (991, 966) to the edge at (1008, 968), then from the edge at about (1015, 980) over (1022, 996) to the edge at about (1044, 1008), and on to (1050, 1018). That leaves two small shelves outside the hill, round (992, 956) and (1027, 988). Keep their floor, cut off from the main floor, and make their outer edges lines of their own with data-unreached=\"1\". The south side of the hill stays as it is.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: in the height map the foot of this hill is a cliff of about 5 yalms (0.3 to 5.3) that reaches the outer edge at these places. The two shelves are not joined to the main ground, and the game map draws them cut off as well. Now a player reads a way round the hill that is not there (W-05, F-03).",
+   "applies_to": {
+    "box": [
+     235.0,
+     234.5,
+     266.5,
+     256.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "hills-meet-edge",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Three hills have to meet the island's outer edge (wall-1), so that no floor lies between hill and edge at these spots. 1) J-8, the hill at px (1330, 1022) (wall-6): its foot comes from (1291, 1030) over (1286, 1022) to the edge at about (1288, 1010) and leaves the edge again at about (1303, 998). 2) K-8, the hill at (1420, 1105) (wall-7): its foot and the rim of the bay are one line from about (1418, 1063) to (1433, 1075); from there the foot goes on to about (1437, 1090). 3) K-9 and L-9, the hill at (1454, 1184) (wall-8): its foot and the edge are one line from about (1484, 1157) to (1495, 1168); from there the foot goes on over about (1498, 1182). The other sides of the three hills stay open as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: in the height map the foot of each of these hills is a cliff of about 5 yalms that reaches the outer edge there, and no ground lies between. The ways drawn now do not exist (W-05); the game map lets the lines touch.",
+   "applies_to": {
+    "box": [
+     318.0,
+     246.0,
+     378.0,
+     296.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "coast-notches",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The outer edge of the main island (wall-1 and its floor): let the edge go in round the places where the ground has broken away, as small rounded notches, and take the floor out there. The loose rocks in them stay out. The places, as ranges of px (x, y): J-8 (1315-1334, 966-983), (1354-1371, 962-983), (1260-1275, 1009-1019); I-8 (1195-1207, 994-1009); K-8 (1386-1405, 1026-1047), (1452-1467, 977-987), (1455-1467, 1028-1044); L-8 (1482-1493, 994-1009), (1513-1532, 1029-1046), (1513-1531, 1066-1085); L-9 (1516-1533, 1166-1179), (1552-1566, 1195-1207); L-10 (1540-1556, 1222-1233), (1513-1531, 1226-1244); G-8 (933-951, 996-1014); G-9 (901-919, 1162-1179), (939-950, 1199-1214); G-10 (943-955, 1222-1236).",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: in the height map the ground drops 6 to 11 yalms at each of these places, 12 to 20 px across, and only loose rocks stand in the gap. Such a drop needs a line (W-05), and it is too big for a nook to leave out (W-07). The game map has these bends in the coast.",
+   "applies_to": {
+    "box": [
+     223.75,
+     240.0,
+     392.5,
+     312.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "two-islands-size",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Two pale islands need a smaller outline, with data-unreached=\"1\" as now. J-6 (wall-26): from about px (1262, 718) to (1331, 788), nearly square with soft corners. K-7 (wall-30): from about (1389, 876) to (1427, 913), a narrow slanting shape from the upper left to the lower right.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the lines drawn now reach from (1253, 709) to (1339, 800) and from (1382, 866) to (1426, 913), up to a quarter too large; the game map has both islands at the size given here (Z-01).",
+   "applies_to": {
+    "box": [
+     311.5,
+     175.0,
+     358.5,
+     230.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
