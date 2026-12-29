@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "76/4",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -34,6 +34,38 @@
     "J-10": "corridor turns west cleanly, mirror of F-10"
    },
    "summary": "The map is complete and clean: every hall and corridor of the game map is there at its place in the data, all doorways are open, and the two halves mirror each other. The five flights of stairs and the three platforms lie where the data has them. One very small blemish is raised: two wall lines overlap in the north wall of the centre hall."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:54Z",
+   "reviewed": {
+    "decor.svg": "2ea4f3827e0b4380e5532a3a29958bc7067c6840",
+    "drawing.svg": "2d704c221fe7028b72d6e479f3861b8eda189408",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "124cadb9bc7a0d16dc565d4ff0716f6f89646f4a"
+   },
+   "coverage": {
+    "F-7": "unchanged: west hall with its platform, walls closed",
+    "G-7": "four new necks to the halls and the stair corridor join on both sides, all open",
+    "G-8": "necks at x 928 and y 1024 join, the way through to the large hall is open",
+    "H-7": "necks at both ends of the two stair corridors join and are open",
+    "H-8": "the outline of the centre hall is one even line now, its south neck open",
+    "I-7": "mirror of G-7, the new necks join and are open",
+    "J-7": "unchanged: east hall with its platform, walls closed",
+    "I-8": "mirror of G-8, necks at x 1120 and y 1024 join and are open",
+    "F-9": "south-west hall, its south neck joins and is open",
+    "G-9": "necks at y 1152 and x 864 join, both open",
+    "F-10": "corridor turns east cleanly below its neck",
+    "G-10": "stair corridor has its own end walls and a neck at each end, stairs clear of them",
+    "H-9": "both ends of the stair corridor and the doors _24t and _24u are open necks now, joined on both sides",
+    "H-10": "the two south halls are unchanged but for their north necks, which join",
+    "I-9": "mirror of G-9, necks at y 1152 and x 1184 open",
+    "I-10": "mirror of G-10, stair corridor with its own end walls and a neck at each end",
+    "J-9": "south-east hall, its south neck joins and is open",
+    "J-10": "corridor turns west cleanly below its neck"
+   },
+   "summary": "Every doorway is now a short neck with the true shape of the data, and the corridors have their own end walls. All halls can still be reached, the floor follows the walls, and the two halves mirror each other. One low blemish is left: the corners of the necks look slightly heavier than the other corners."
   }
  ],
  "findings": [
@@ -53,7 +85,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north wall of the centre hall looks thicker where two lines overlap",
@@ -76,6 +108,13 @@
       "wall-t03769",
       "wall-tae9c4"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-t03769 is the whole outline of the centre hall. At normal size its north wall has the same tone at x 1024 as beside it."
     }
    ]
   },
@@ -197,6 +236,13 @@
       "wall-17",
       "wall-tc1bd7"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 30 doorways are necks 6 px long, with a side wall on each side that joins the hall and the corridor. At (1024, 1088) the hall ends at y 1085, the corridor begins at y 1091, and only x 1020 to 1028 is floor between them, as in the texture and the heights. Both doors, _24t and _24u, are open. The other maps of the zone are not in this folder, so the likeness to them is for the zone review."
     }
    ],
    "role": "cartographer",
@@ -224,7 +270,96 @@
    "category": "correctness",
    "title": "Doorways are a gap in one line, on 76/2, 76/3 and 76/5 a short neck",
    "text": "On 76/2, 76/3 and 76/5 the same doorway is a short neck: the wall of the room, a gap in the land of about 6 px, then the wall of the corridor, with the two sides of the opening drawn between them. That is the shape of the data, texture and walkable floor: at (1024,1088) the room ends at y 1085, the corridor begins at y 1091, and only x 1020 to 1028 is floor between them. Here the corridor's walls run on to the room and one line with a gap stands for the doorway, so the same place looks different from map to map (Z-01, R-06 of the dungeon page). Between two rooms side by side this map has the neck already (wall-1 and wall-2). Right: every doorway as those, and as wall-27 of 76/2 or wall-te0d6d of 76/3. It holds for each doorway between a corridor and a room and between two corridors; the ids are examples, wall-4, wall-5 and wall-6 at the ones between two corridors. The floor goes with the walls. Also in: G-7, G-8, G-9, G-10, H-7, H-8, H-9, H-10, I-7, I-8, I-9, I-10, J-9, J-10.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-9/c1",
+   "box": [
+    1012,
+    1082,
+    1036,
+    1094
+   ],
+   "ids": [
+    "wall-1",
+    "wall-2",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-10",
+    "wall-11",
+    "wall-13",
+    "wall-14",
+    "wall-15",
+    "wall-16",
+    "wall-18",
+    "wall-19",
+    "wall-20",
+    "wall-21",
+    "wall-22",
+    "wall-23",
+    "wall-24",
+    "wall-25",
+    "wall-26",
+    "wall-27",
+    "wall-28",
+    "wall-29",
+    "wall-30",
+    "wall-31",
+    "wall-32",
+    "wall-33",
+    "wall-34",
+    "wall-35",
+    "wall-36",
+    "wall-37",
+    "wall-38",
+    "wall-39",
+    "wall-40",
+    "wall-41",
+    "wall-42",
+    "wall-43",
+    "wall-44",
+    "wall-45",
+    "wall-46",
+    "wall-47",
+    "wall-48",
+    "wall-49",
+    "wall-50",
+    "wall-51",
+    "wall-52",
+    "wall-53",
+    "wall-54",
+    "wall-55",
+    "wall-56",
+    "wall-57",
+    "wall-58",
+    "wall-59",
+    "wall-60",
+    "wall-61",
+    "wall-62",
+    "wall-63",
+    "wall-64",
+    "wall-t8c1fe",
+    "wall-t6e9f3"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The corners of the necks look heavier than other corners",
+   "text": "Each side of a neck is a line of its own, 6 px long, and its square ends lie over the ends of the hall's and the corridor's wall. Where they overlap, the soft edge of the line is drawn twice, so at normal size each corner of a neck has a small dark thickening about 3 px long, the same cause as in F001. At (1020, 1085) and (1028, 1085) it shows beside the even wall of the hall. Right is one line that runs on round the corners: let the wall of the corridor or the hall take in the points of the neck's side and end on, or run on into, the wall at its other end, and take the separate short line out. The shape and the 8 px between the sides stay as they are. Also in: G-7, H-7, I-7, G-8, H-8, I-8, F-9, G-9, I-9, J-9, F-10, G-10, H-10, I-10, J-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
