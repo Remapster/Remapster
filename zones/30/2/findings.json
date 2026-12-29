@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "30/2",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -60,6 +60,50 @@
     "M-11": "wall-31 follows the outer grass edge of its island, clean"
    },
    "summary": "The islands and the floor of the central land fit the heights, the texture and the game map, and every closed join checked is right. What is wrong lies on the cliffs of the central land: at I-9 and at L-7 and L-8 the pale cliff lines break off in the open, where the game map and the heights carry them on. Two small blemishes besides."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:19Z",
+   "reviewed": {
+    "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
+    "drawing.svg": "6887d47294623c20d289aa905c51d4acb906cb44",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "61c1921fde7a423de299d7ac6b18d1b76e2ea6a8"
+   },
+   "coverage": {
+    "H-7": "wall-9 unchanged, clean",
+    "I-7": "only the tapered end of wall-12, unchanged",
+    "H-8": "floor-3's finger and its terrace lines as before, clean",
+    "I-8": "wall-7 runs on round the south-west of the plateau, floor-4 as before; clean",
+    "K-7": "wall-10 unchanged, clean",
+    "L-7": "the cliff top now runs north beside wall-14 and tapers out, as on the game map; dark dots where pale lines meet: finding for compose",
+    "K-8": "wall-7 has taken in the old wall-8 at the same place; floor-5 as before",
+    "L-8": "wall-7 and the foot wall-42 fit the heights; dark dots at the joins: finding for compose",
+    "F-8": "west arm of floor-2 unchanged, clean",
+    "G-8": "floor-2 and its terrace line unchanged, clean",
+    "F-9": "three islands unchanged, clean",
+    "G-9": "wall-43 stands round the knoll like wall-11 round its rock, no double line",
+    "J-8": "floor-4 and the terrace lines as before, clean",
+    "I-9": "wall-7 closes round the plateau and wall-41 is the foot, both on the heights; two dark dots at the joins: finding for compose",
+    "J-9": "wall-7 in place of wall-8 on the same line, pit-k9 as before; clean",
+    "L-9": "island L-9 unchanged, clean",
+    "M-9": "east side of island L-9 unchanged, clean",
+    "F-10": "the island and wall-25 are right, but the mound inside wall-25 is filled as floor: finding",
+    "G-10": "east arm of island F-10 and south tip of floor-3 unchanged, clean",
+    "H-9": "floor-3 and wall-7 as before, clean",
+    "H-10": "wall-30 unchanged, clean",
+    "I-10": "floor-5's south-west side as before, wall-7 on the terrace; clean",
+    "K-9": "pit-k9, floor-5 and the top of wall-15 as before, clean",
+    "J-10": "wall-15 and floor-5's south tip as before, clean",
+    "K-10": "wall-15 and wall-16 share one line now; two dark dots where they meet: finding for compose",
+    "I-11": "wall-29 unchanged, clean",
+    "J-11": "wall-39 and wall-40 unchanged, clean",
+    "K-11": "wall-27 and the south of wall-34 unchanged, clean",
+    "L-10": "islands K-10 and L-10 unchanged, clean",
+    "L-11": "wall-34 and the west side of wall-31 unchanged, clean"
+   },
+   "summary": "F001 to F004 are put right: the pale cliff lines run on as in the heights and on the game map, the knoll is drawn like its neighbour, and wall-15 and wall-16 share one line. One fault the last review missed is left: the mound on the island at F-10 has floor on it. Small dark dots show where pale lines meet."
   }
  ],
  "findings": [
@@ -79,7 +123,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The cliff between wall-7 and wall-8 is not drawn",
@@ -103,6 +147,13 @@
       "wall-8",
       "wall-41"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-7 now runs on as one line round the plateau, and wall-41 stands at the foot of the cliff; both follow the heights, and the pocket beside wall-21 stays without floor."
     }
    ]
   },
@@ -121,7 +172,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-8 breaks off, the cliff north of it has no lines",
@@ -145,6 +196,13 @@
       "wall-8",
       "wall-42"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the top goes on north and tapers out at (1516, 889) beside wall-14, as on the game map, and wall-42 is the foot. x 1516 instead of 1512 is right, as it keeps to one height along the line."
     }
    ]
   },
@@ -164,7 +222,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The knoll at G-9 is drawn otherwise than the round rock beside it",
@@ -186,6 +244,13 @@
      "changed": [
       "wall-43"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-43 is a closed pale wall like wall-11, and knoll-g9 is gone from the decor, so it shows once."
     }
    ]
   },
@@ -205,7 +270,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-15 and wall-16 lie on each other",
@@ -227,6 +292,75 @@
      "changed": [
       "wall-16"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-16 starts and ends on wall-15, and the two share one line between; the dark streak is gone."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "compose",
+   "cell": "L-8/a1",
+   "box": [
+    1493,
+    938,
+    1527,
+    978
+   ],
+   "ids": [
+    "wall-14",
+    "wall-23",
+    "wall-42"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Dark dots where pale lines meet",
+   "text": "Lines with data-unreached are see-through, so where one ends on another the overlap shows as a dark dot as wide as the line: at (1497, 974), (1521, 951) and (1523, 943) here. The drawing is right, as each line ends on the other. Right would be one even tone at the join, for example with all pale lines laid down solid as one group and the opacity set on the group. Also in: L-7, I-9 (wall-41 on wall-21), K-10 (wall-16 on wall-15).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "F-10/b2",
+   "box": [
+    709,
+    1252,
+    795,
+    1309
+   ],
+   "ids": [
+    "floor-6"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The mound on the island at F-10 is filled as floor",
+   "text": "Inside wall-25 the finished map has the same floor colour (#eac883) as the island round it, so the mound reads as a place to walk on. Nobody gets up there: a step of 3 to 6 yalm runs along its foot where I measured it (north, east and south), the handoff mound-f10 says so too, and the game map leaves the oval unfilled. floor-6 has the oval as a second closed part, but both parts run in the same direction, so it is filled and not cut out. In floor-5 the part round pit-k9 runs the other way, and there it works. Right would be: turn round the order of the points of the second part of floor-6, so that the mound shows bare paper inside wall-25. The wall stays as it is. It was so in review r0 already, which passed it by mistake.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

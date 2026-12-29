@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -65,6 +65,42 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "75fd60a1ba23ac28a699fd31c49fd6040851ebad",
+      "drawing.svg": "6887d47294623c20d289aa905c51d4acb906cb44",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "61c1921fde7a423de299d7ac6b18d1b76e2ea6a8"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "L-8/a1",
+       "severity": "low",
+       "category": "readability",
+       "title": "Dark dots where pale lines meet"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "F-10/b2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The mound on the island at F-10 is filled as floor"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ]
   }
@@ -79,6 +115,11 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
