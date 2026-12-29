@@ -1,0 +1,68 @@
+{
+ "format": "remapster-findings/2",
+ "map": "66/2",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:54Z",
+   "reviewed": {
+    "decor.svg": "d2ebee4193a63363d081db234eaa4d7bf5552ddd",
+    "drawing.svg": "aa1d2a7fb7eb0397ffe131701db94138daf9fe03",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7ac8668e9e8ad0bebda16fe8c15a5278e03ea76f"
+   },
+   "coverage": {
+    "F-7": "rim, ledges, corner terraces and four footbridges fit the heights; the way round is open",
+    "G-7": "chamber and passage north are open and fade as they should; the bank along the south wall is low and has a gentle side, so it is fine without a line",
+    "F-8": "both slopes are open; at the west one the ledge stops short on both sides; the red arrow crosses the ledge beside the south slope, on a real drop",
+    "G-8": "terraces, three footbridges and the tunnel south-east fit the heights",
+    "I-7": "chamber and passage west are open and fade; the bank along the east wall is about 1.4 yalm and gentle in places, fine without a line",
+    "J-7": "the north cell with its cage has clear floor all round; door _jun is the cage's own and needs no line; the north-east chamber is right",
+    "I-8": "tunnels and doors _ju1, _ju2, _1u5 are open; ledge-9 stands on a real step of 1.5 to 3 yalm with the way open east of it",
+    "J-8": "the pit is closed, filled and where the game map has it; ledge-11 and ledge-12 stand on real steps, open to the east",
+    "K-7": "the passage east runs on and fades to nothing, both walls with it",
+    "H-8": "the loop is open all round and as on the game map; ledge-13 stands on a real step of 1.5 to 2.5 yalm beside the clay stove, open to the north",
+    "G-9": "door _ju0 and the dead end west are right, the way is open",
+    "H-9": "the south side of the loop is open and fits the game map",
+    "I-9": "the cell with its cage and door _ju5 are right; ledge-10 stands on a real step of about 2 yalm, open to the west; door _jul is the cage's own; the bank along the west wall can be walked onto at its south end, so it needs no line",
+    "J-9": "both cells and doors _ju6, _ju7 are right; the south-east cage stands 3 px west of its true place to keep off the wall, which is fine; door _jum is the cage's own"
+   },
+   "summary": "The map fits the data and the game map: every way, passage and cell door is open, the pit is right, and nothing is missing. One fault counts: at the west slope of the cavern the ledge stops short on both sides, so the slope seems to run the wrong way."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "F-8/b2",
+   "box": [
+    736,
+    985,
+    756,
+    1006
+   ],
+   "ids": [
+    "ledge-1",
+    "ledge-2"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The ledge stops short on both sides of the west slope",
+   "text": "The west slope climbs from north to south between two banks: its foot is near (750,987), its top near (742,1004). The drawing leaves the ledge open from (743,993) to (748,1003), so the slope seems to go straight east from the walkway. There the ground is a bank people cannot walk up. West bank: at y 994 the ground falls from -4.4 at x 739 to -8.1 at x 742, and at y 997 from -5.1 to -7.1. East bank: at y 997 it falls from -7.6 at x 748 to -10.5 at x 751, and at y 1000 from -6.5 at x 745 to -11.7 at x 751. The 3D view from (775,985) shows both banks, and the texture shows their two lines. Right: ledge-1 goes on along the west bank to about (739,1000), and ledge-2 along the east bank to about (752,994), each tapering out. The slope stays open between them, with its mouth to the north, as the south slope at (804,1046) is drawn with overlapping ends.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
