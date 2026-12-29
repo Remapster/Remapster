@@ -202,7 +202,8 @@ class Map:
                 continue                          # has one already, or an editor hid it
             geom, colour = self.shape(el)
             if geom.intersects(areas[0]):
-                key = (colour, self.opacity(el), *(() if lines else (el,)))
+                pale = next((a for a in el.iterancestors() if a.get('opacity')), None)      # a group that fades what is in it (passage.one_tone)
+                key = (colour, self.opacity(el), pale, *(() if lines else (el,)))
                 sets.setdefault(key, []).append((el, geom))
         for (colour, opacity, *_), found in sets.items():
             geom, body = shapely.union_all([g for _, g in found]), ''
@@ -265,6 +266,8 @@ def add(root, shades, tokens):
         doc.cut([e for e in faded if e.get('mask') == 'url(#rm-halo)'], soft, False)
     if ways:
         doc.cut(drawn(doc.ids['walls.gen']), ways, True)
+        if (stairs := doc.ids.get('steps.gen.stairs')) is not None and stairs.get('mask'):
+            doc.cut(drawn(stairs), ways, True)
         doc.cut(drawn(doc.ids['terrain.gen.context']), ways, False)
     for name, colours in shades.get('ways', {}).items():
         carry_on(doc, doc.ids[name], colours, ways)
