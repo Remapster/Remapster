@@ -32,6 +32,35 @@
     "whole": "Compared with the original, the game map and the texture: no way, water or building is missing. There are no exits, so no arrows. Only the south end of ledge-ta6d48 has no counterpart in this zone. The narrow mouth at K-9/d2 (1465,1137) that reach flags, the leader of Thousandfall Ridge and the door notes are as on the approved original. The drops listed beside the fields lie at cliffs that wall lines already show."
    },
    "summary": "The tunnels, holes and exits that this zone lacks are gone and their ways are closed; the fields read well. One piece of the original is left that this zone does not have: the gully running on from J-10 into J-11. The height tone on Thousandfall Ridge has hard seams on flat floor, a matter for compose."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T05:40Z",
+   "reviewed": {
+    "decor.svg": "b50f345dc7134cf72dcda0ed6729b103270823f7",
+    "drawing.svg": "3c3d04fd5fb9ba666e4243409d0192e34bc97f7f",
+    "labels.json": "7a81e4815dbaaed8c48f68608b86e87e776a58e6",
+    "map.svg": "2fb01eccc596f637f5bbb016b0eeb5050a16331c"
+   },
+   "coverage": {
+    "J-10": "The gully now ends in a rounded foot at y=1323, on the drop of the height map; the line joins cleanly on both sides.",
+    "J-11": "Open even field where the gully ran on; no line, shadow or tone patch is left of it.",
+    "K-10": "ledge-ta6d48 still ends on wall-5 as before; the field's wall is unchanged.",
+    "K-11": "Unchanged, wall-5 closed round the south-east end of the field.",
+    "I-10": "Unchanged; the two ledges of the gully still run out to points where the drop fades.",
+    "I-11": "Unchanged; the way south stays open and leads into the tunnel with its dashed sides.",
+    "J-9": "Unchanged; wall-4 closed, mountain-middle-3 clear of it.",
+    "K-9": "Unchanged; the mouth at K-9/d2 that reach flags is narrow but open, as on the approved original.",
+    "L-9": "Unchanged; the tunnel bends down from L-8 and joins the mouth at K-9/d2 without a line across.",
+    "F-8": "The walls and tunnels are unchanged; the dark strip at (787,1070) on the flat ridge top is still there (F002).",
+    "G-8": "Unchanged; wall-12 is closed round the saddle and its three hills are clear of it.",
+    "F-9": "The seams at x=757 and y=1172 still show (F002); walls, tunnels and the leader are unchanged.",
+    "G-9": "The south slope still differs in tone from the part beside it (F002); no line of the gone tunnel is left.",
+    "F-10": "Unchanged; the lowest tunnel's mouth at F-10/c1 is open and ledge-t63980 closes the ridge above it.",
+    "G-10": "Unchanged; the one-way arrow crosses ledge-t63980 onto the low field, and the small closed outlines wall-28 to wall-31 are whole, as on the original."
+   },
+   "summary": "The leftover gully in J-10 and J-11 is gone, and nothing else in the drawing changed. The map now matches this zone at every place where it differs from the original. Only the tone seams on Thousandfall Ridge are left, which are for compose."
   }
  ],
  "findings": [
@@ -50,7 +79,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The gully runs on into J-11, where this zone has flat ground",
@@ -72,6 +101,13 @@
      "changed": [
       "ledge-ta6d48"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-ta6d48 closes the gully at y=1323 in J-10/c4, where the height map, the texture and the game map end it; the part in J-11 is gone and its floor stayed."
     }
    ]
   },
@@ -102,6 +138,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The picture is the same as in r0: the dark strip at (787,1070) on flat floor and the straight seams at x=757 and y=1172 are still there. The floor of the ridge was not changed, and it is for compose and the editors."
     }
    ]
   }

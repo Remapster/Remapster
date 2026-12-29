@@ -1,9 +1,8 @@
-# Review r0 of 253/0, Abyssea - Uleguerand
+# Review r1 of 253/0, Abyssea - Uleguerand
 
-The map follows its original except where this zone differs. The gone tunnels, holes and exits are out and their ways are closed. Two findings, both medium:
-
-- `cartographer`: the gully drawn from J-10/c4 into J-11/d1 is a leftover of the original. This zone has flat ground there.
-- `compose`: hard tone seams on the flat top of Thousandfall Ridge. This one goes to the editors.
+- F001 (`cartographer`) is fixed: the gully ends in J-10, and the field in J-11 is open. No other line of the drawing changed.
+- F002 (`compose`) is still open: hard tone seams on the flat top of Thousandfall Ridge. This one goes to the editors.
+- No new findings.
 
 ## Unsure of
 

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -49,8 +49,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "b50f345dc7134cf72dcda0ed6729b103270823f7",
+      "drawing.svg": "3c3d04fd5fb9ba666e4243409d0192e34bc97f7f",
+      "labels.json": "7a81e4815dbaaed8c48f68608b86e87e776a58e6",
+      "map.svg": "2fb01eccc596f637f5bbb016b0eeb5050a16331c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "compose",
+       "cell": "F-9/d1",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "Hard tone seams on the flat top of Thousandfall Ridge"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+      "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+      "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+     },
+     "cartographer": {
+      "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+      "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+      "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+      "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+      "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+     },
+     "decorator": {
+      "drawing.svg": "3c3d04fd5fb9ba666e4243409d0192e34bc97f7f",
+      "edges.geojson": "504ee41a5f39a8c7165e8453d03116fabe44696e",
+      "features.geojson": "edb3871123e7bd89012fbdcd361945fd9fe0b4a5",
+      "frame.json": "b6bceeca32f006c54ca79e25c225947fe6b15c32",
+      "trim.json": "ee8e3d40c2a8f1af6d63a96fa46812a49d9c055c",
+      "walkable.geojson": "aeb4e08064a2f6a6359a34cd92c5d20ef3c85b79"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -63,6 +113,16 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }
