@@ -25,6 +25,29 @@
     "H-10": "passage to 86/11 open, its walls run on and fade"
    },
    "summary": "The cave has the shape of the data and the composition of the game map. All ways are open, the three passages run on and fade, and the three pools lie where the data has them. No finding."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:27Z",
+   "reviewed": {
+    "decor.svg": "77a8d7a3991036ac4ef229d0d3136c4dc2a832e1",
+    "drawing.svg": "484bfa8e77d1351ba4772680e48812fc9db5c7a6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5e164a24bbdbeba861a7f33bef329036bdec5471"
+   },
+   "coverage": {
+    "G-7": "the pond is gone, the way to 86/4 is plain floor from wall to wall with no gap or patch left; the lighter floor from b2 on is the height step on the climb",
+    "H-7": "unchanged; walls and the north flight are clean",
+    "G-8": "wall-1 round the flooded cave is pale and closed; the full walls meet it at both ends of the pool's edge. The passage to 86/4 is open",
+    "H-8": "wall-t6a56a now ends at the pool with no gap; the two middle flights are as before",
+    "I-8": "unchanged; the east pool keeps its full wall and thin edge, the flight is clean",
+    "H-9": "wall-t5c2c8 runs down the west side without a break; both flights as before",
+    "I-9": "unchanged; outer wall and flight are clean",
+    "G-9": "wall-t5c2c8 starts at the pool and runs on without a gap",
+    "H-10": "passage to 86/11 open; both walls join those of H-9 and fade out"
+   },
+   "summary": "Both findings of the zone review are fixed: the way to 86/4 is plain floor at full width, and the line round the flooded cave is pale."
   }
  ],
  "findings": [
@@ -55,6 +78,13 @@
       "pond-north-west",
       "pond-north-west-edge"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "pond-north-west and its edge are gone, and the floor runs through at the full width of the way, as on the game map; the west and east pools stay"
     }
    ],
    "role": "decorator",
@@ -73,7 +103,7 @@
    "category": "wrong",
    "title": "A pond lies in the way to 86/4 that no other map has",
    "text": "pond-north-west fills most of the narrow way between the hall and the northern passage to 86/4 (864,896), so the way looks blocked by water. The game map shows no green here; its green spots are pond-west and pond-east only. The brown pool on the floor in the texture is the same one that lies in the ways of 86/2, 86/6, 86/9, 86/10, 86/11, 86/12, 86/14, 86/15, 86/16, 86/17 and 86/18, and none of those maps draws it, nor does their game map. Right (S-01, Z-01): plain floor here, without this pond and its edge. The other two ponds stay.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -103,6 +133,13 @@
       "wall-1",
       "wall-t5c2c8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the line round the flooded cave, wall-1, is pale; wall-t6a56a and wall-t5c2c8 beside the floor keep full strength and meet it without a gap"
     }
    ],
    "role": "cartographer",
@@ -120,7 +157,7 @@
    "category": "design",
    "title": "The flooded cave has full wall lines, not pale ones",
    "text": "People cannot walk into the flooded cave behind the pool, so its lines step back to half opacity (F-03). 86/14 does this with data-unreached=\"1\" on the cave's wall; 86/10 and 86/11 have a pale edge there too. Here the line round the cave of pond-west has its full strength. Right: split wall-t6a56a where the floor's edge meets the pond and mark only the part round the cave as unreached. The small nook of pond-east keeps its full wall, as on 86/14.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
