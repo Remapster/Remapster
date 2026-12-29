@@ -24,3 +24,9 @@ No findings were open. Four remarks were new.
 - Whether players drop down at the three short lines on the chasm's ledge ways. They have no arrows.
 - What exactly Kabhukka's Claws names.
 - The second arrow of Boneyard Gully is a label with an empty text. It draws well in the preview.
+
+# r1
+
+- **F006:** fixed. The eight loose chips of ink on the Tor are gone, and four more of the same kind with them (cliff-8, cliff-17 to cliff-19). The small holes in the floor under them stay as faint paper specks.
+- **Parradamo Tor's leader:** unchanged. In the new floorplan it runs beside the joined hills' wall for 31 px and crosses the small rock wall-526. I tried a start farther west, but it hid twice as much of the cliffs.
+- Nothing else changed. The points under "Unsure" still hold.

@@ -52,6 +52,25 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0f5f42e96f0bed518ed5c78a863c1d908ea1042d",
+    "drawing.svg": "bbfab76f6f8d837b89404a817b337e05bb924c69",
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -111,7 +130,7 @@
   },
   {
    "id": "tor-cliff-lines-drawn",
-   "text": "Remark tor-cliff-lines: the cliffs are cliff-1 to cliff-19, lines 0.5 px wide against 3 px for a wall. They follow the edges of the floor pieces without smoothing and lie inside the bare gaps, so no ledge gets narrower. They are filled shapes in rm-f-ink, not strokes: the thinnest solid line class that shows here is 1.5 px, and laid on the edges it would cover about four fifths of the ledges' floor. A line class of its own for such cliffs would be cleaner (M-05).",
+   "text": "Remark tor-cliff-lines: the cliffs are cliff-1 to cliff-7, lines 0.5 px wide against 3 px for a wall. They follow the edges of the floor pieces without smoothing and lie inside the bare gaps, so no ledge gets narrower. They are filled shapes in rm-f-ink, not strokes: the thinnest solid line class that shows here is 1.5 px, and laid on the edges it would cover about four fifths of the ledges' floor. A line class of its own for such cliffs would be cleaner (M-05).",
    "applies_to": {
     "box": [
      1246,
@@ -165,7 +184,7 @@
   },
   {
    "id": "tor-leader-crosses-cliffs",
-   "text": "The leader of Parradamo Tor has to cross the cliffs, one hill and the plain's edge to reach the top. It runs to the north-east as on the game map. The leader of Kabhukka's Claws ends inside a hill, where the game map's ends, so the check finds no floor under it.",
+   "text": "The leader of Parradamo Tor has to cross the cliffs, one hill and the plain's edge to reach the top. It runs to the north-east as on the game map. The leader of Kabhukka's Claws ends inside a hill, where the game map's ends, so the check finds no floor under it. Since the hills were joined it also runs beside wall-525 for 31 px and over the small rock wall-526; a start farther west hid twice as much of the cliffs.",
    "applies_to": {
     "box": [
      1338,
@@ -176,6 +195,25 @@
    },
    "for": [
     "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tor-bare-chips",
+   "text": "Finding F006: with the loose chips of ink gone, the small holes in the floor under them stay, at 12 places such as (1271,1157), (1349,1047), (1351,1113) and (1269,1025). They show as faint paper specks, up to 5 px long, only at high zoom. If they disturb, the floor is the cartographer's to close.",
+   "applies_to": {
+    "box": [
+     1248,
+     1024,
+     1355,
+     1164
+    ]
+   },
+   "for": [
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -215,6 +253,24 @@
    },
    "outputs": {
     "decor.svg": "89fd5e866a1112c9a04bdc53a2fa3a9203b57a20",
+    "labels.json": "a55343a6edf9e93e42a5bbc53695c760546ca133"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0f5f42e96f0bed518ed5c78a863c1d908ea1042d",
+    "drawing.svg": "bbfab76f6f8d837b89404a817b337e05bb924c69",
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   },
+   "outputs": {
+    "decor.svg": "be4bf1d18312e77f43af87029df77c56ae4c6120",
     "labels.json": "a55343a6edf9e93e42a5bbc53695c760546ca133"
    }
   }
