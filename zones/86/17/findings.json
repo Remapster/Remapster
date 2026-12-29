@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/17",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -59,6 +59,74 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F005",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/b4",
+   "box": [
+    982,
+    926,
+    1010,
+    952
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The two stepped slopes have no steps",
+   "text": "Each is the same slope as on 86/5, 86/9, 86/10, 86/14 and 86/15: about 10 yalm down in bands of rock that run across the way in the texture. Those five maps draw the bands as steps (five or six rm-s-stair lines, F-08); here the slope is bare, so one kind of thing has two looks (Z-01). Right: the same thin lines across the climb, along the rock bands. They are at about (996,940), south-west of the north hall, and at about (1180,1002), on the way down its east side. The box is round the first.",
+   "status": "open"
+  },
+  {
+   "id": "F003",
+   "zone_finding": "F012",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-7/b2",
+   "box": [
+    964,
+    842,
+    1022,
+    892
+   ],
+   "ids": [
+    "water.basin-north-west",
+    "water.basin-north-west-shore"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The flooded cave has a hole in its water and a fainter edge than the others",
+   "text": "water.basin-north-west leaves an oval of bare paper at about (1007,866) that reads as an island. The game map shows plain green there, and the caves of 86/5, 86/10, 86/11, 86/14 and 86/15 are plain water. Its shore is also fainter than on any other map: rm-s-water_edge is pale already, and data-unreached halves it again. Right (Z-01): water without the oval, and a shore as strong as on 86/10 and 86/11, without data-unreached. The same goes for the shore of the pond in the north-east, water.pond-north-east-shore.",
+   "status": "open"
   }
  ]
 }
