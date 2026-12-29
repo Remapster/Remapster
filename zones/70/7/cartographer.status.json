@@ -1,0 +1,251 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "28f24f21a800abd8e943a305eea2f8cfb4886314",
+    "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+    "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+    "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819",
+    "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "reach",
+   "text": "The map has no exits, and no way leads between its four floors: the circuit, the grandstand's terrace, its five boxes and the bridge. The game keeps them apart. The two small strips at the lake, at 409,882 and 597,790, are steep banks below a ledge. All of these islands are meant.",
+   "applies_to": {
+    "box": [
+     300,
+     650,
+     1720,
+     1475
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "track",
+   "text": "The race track is the map's main feature and is not in my drawing: only its ground is. The game map draws it as a pale band with thin brown edges, about 36 px wide, right round the circuit. Its line and edges show in texture:track. Draw it under the bridge and up to both tunnel mouths, at 1249,898 and 1551,969. The game map also has a short line across it at 886,1280.",
+   "applies_to": {
+    "box": [
+     430,
+     860,
+     1640,
+     1300
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel",
+   "text": "Covered way through the rock, on purpose: the track runs on here in the data. The game map draws nothing between the two mouths and rounds them off.",
+   "applies_to": {
+    "box": [
+     1245,
+     870,
+     1565,
+     985
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gold-building",
+   "text": "The wall on the south side is the front of the gold building as seen from above (v 1232, towers and end blocks to 1242). The foot of the building stands about 4 yalm further back, under the eaves. The outline of the gold shape should run along this wall: box 736 1184 to 1024 1242, round towers at u 832 and 928.",
+   "applies_to": {
+    "box": [
+     732,
+     1172,
+     1028,
+     1244
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "grandstand",
+   "text": "Terrace at 4.5 yalm, and five boxes at 11.5 to 14.5 that hang over its back. The way from box to box is at v 1397 to 1405 between boxes 1 and 2 and boxes 3 and 4, and at v 1385 to 1393 between 2 and 3 and between 4 and 5. Each box has stairs along both sides, at v 1353 to 1362 and 1372 to 1381, with a ramp in the middle. The five short ways south are in the data but not on the game map. The back wall of the terrace under the boxes (at most 12 px in) is left out.",
+   "applies_to": {
+    "box": [
+     728,
+     1304,
+     1032,
+     1472
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "bridge",
+   "text": "The bridge ends at a large shut door in the rock at each end, so its ends are closed lines. The two dashed lines under it are the faces of its piers; the track passes between them. The game map colours it gold.",
+   "applies_to": {
+    "box": [
+     684,
+     1215,
+     712,
+     1342
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pits",
+   "text": "Two deep pits with steep sides, floor about 13 yalm under the track and nearly black in the game. They are marked as holes because walkable.geojson has floor at the bottom; no way leads on from there, so the pit mark (W-12) would also fit. The game map paints both green. The data has no water in them.",
+   "applies_to": {
+    "box": [
+     1430,
+     1110,
+     1710,
+     1392
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "lake",
+   "text": "The lake is shown on the game map, though the brief says it is not: pale blue, from about u 320 to 600 and v 570 to 990, fading out to the west and north. The land west of it (u 47 to 290) is not on the game map and is left out, so the shore line ends in the open at 287,1021 and 482,595. Let the water fade out there. A second small island at 458,537 is also left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     270,
+     510,
+     740,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "island",
+   "text": "Nobody reaches this island; the game map draws it.",
+   "applies_to": {
+    "box": [
+     395,
+     605,
+     448,
+     650
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rocks",
+   "text": "The boulders in the two wide fields and beside the track are not drawn as walls. The game map draws them as rocks, around 960,830, 860,950, 550,1310, 1195,1225 and 1345,1330.",
+   "applies_to": {
+    "box": [
+     500,
+     760,
+     1360,
+     1340
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-west",
+   "text": "The game map leaves the ground open to the south at 460 to 500, 1350 to 1390. In the data rock closes it all the way round (seen in 3D), and the brief lists no exit, so the wall is closed.",
+   "applies_to": {
+    "box": [
+     430,
+     1310,
+     600,
+     1425
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "28f24f21a800abd8e943a305eea2f8cfb4886314",
+    "features.geojson": "96c7980160ee044eaea1eea3c66e2001c4cdf3b2",
+    "frame.json": "760b8ba450542c5cc4f51de4b9c61bf7054b89d8",
+    "trim.json": "9fc2f22ab4865326d6fe5051d5ecbaee936fb819",
+    "walkable.geojson": "312e28dd02ed14a433696b15bbef0bbfc4289480"
+   },
+   "outputs": {
+    "drawing.svg": "99915e56706d48d17f7635f164189cced9458287"
+   }
+  }
+ ]
+}
