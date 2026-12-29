@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "93",
- "next_id": 21,
+ "next_id": 25,
  "rounds": [
   {
    "loop": 1,
@@ -46,6 +46,33 @@
     "93/16": 2,
     "93/18": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:01Z",
+   "reviewed": {
+    "93/1": "b6155ab7a8a3f228ee30a64d9e76c53408758c12",
+    "93/10": "6fd7480272392ed496dcb2a68248e5b76b17e5d7",
+    "93/11": "f95cf30a6b046d727f5932d0cb90cff648f3b91d",
+    "93/12": "83fca868db31f533c35cb0b7ac3fb703ebe91a83",
+    "93/13": "f3e3182c4e829bf48e75cfeb7fb57828f4bd3f18",
+    "93/14": "284d82c1703c1b79128d20598a21e00d9725f933",
+    "93/15": "71f6d2331489fc759a48e1556b1a0565799fbda2",
+    "93/16": "719765c624055c7820296139860cd3937d05064a",
+    "93/17": "2a3dcee14e4e68a3f211aa57da92ff1cfd95f0f1",
+    "93/18": "cd20ed77495782239e95ae348f48e0439e3ed9f6",
+    "93/2": "7f1b108e9b9e6d1d5589319385b5f2c908d98f23",
+    "93/3": "e26f5e013bf66508a9401c06237bf3a2caa1da6c",
+    "93/4": "06fc78e24d86d991f826eb9820f945ec9e509ea9",
+    "93/5": "27ef3de22ba330f9f18d00aa07e0b21d8df74155",
+    "93/6": "4f88955d9d105d8590b79dbbf084c86bf27457ef",
+    "93/7": "6e085299dd8179746c9a84cdf9b216b814c3747a",
+    "93/8": "bbad5f68792d6509997f4b63d645d5369951f44b",
+    "93/9": "ff471bc50f393529da54c1640484a06d124e32a5"
+   },
+   "summary": "The 18 maps now read as one hand: the terraces have the same ledge in every hall, the three great halls have the same floor and dashes, and the passages end alike. All lifts are drawn and named. What is left is low: the lifts differ in outline, fill and size of label, 93/14 shows two sheds that the other halls leave out, and the level sign of 93/3 differs from those of its two sister halls.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -66,7 +93,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The two lifts have no \"Elevator\" label",
@@ -78,6 +105,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both lifts have the label Elevator, type building, with a leader to the middle of the platform, and the cross lines are gone. The thinner outline is a finding of its own."
     }
    ]
   },
@@ -94,7 +128,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lift in the north-east of the hall is not drawn",
@@ -106,6 +140,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lift is drawn on its platform with both ramps, and named. Its label type and fill, which differ from 93/2, are a finding of their own."
     }
    ]
   },
@@ -122,7 +163,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lift in the north of the hall is not drawn",
@@ -134,6 +175,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lift is drawn on its platform, and named. Its label type, fill and missing ramps are a finding of their own."
     }
    ]
   },
@@ -154,7 +202,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The lift and its label are in another style than on 93/2",
@@ -166,6 +214,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The outline is rm-s-building and the label of type building, as on 93/2."
     }
    ]
   },
@@ -182,7 +237,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The terraces along the hall have no ledge",
@@ -194,6 +249,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The terraces in the north, east and west each have one ledge from wall to wall, as on 93/18. The lower step in front has no line on any of the maps, so it stays without one here."
     }
    ]
   },
@@ -210,7 +272,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The terraces along the hall have no ledge",
@@ -222,6 +284,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The terraces in the north and south each have one ledge from wall to wall, as on 93/18."
     }
    ]
   },
@@ -238,7 +307,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The terrace at the east of the hall has no ledge",
@@ -250,6 +319,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The east terrace has one ledge from wall to wall. Its line has the same shape as the east one on 93/18; the upper edge is the right one."
     }
    ]
   },
@@ -276,7 +352,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledges of the terraces are open in the middle",
@@ -288,6 +364,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four terraces have one closed ledge from wall to wall, as on 93/18."
     }
    ]
   },
@@ -310,7 +393,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledges of the terraces are loose pieces",
@@ -322,6 +405,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both ledges meet the wall at both ends, and the loose pieces of the lower step are gone, as on 93/18."
     }
    ]
   },
@@ -341,7 +431,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The ledge of the terrace stops short of the wall",
@@ -353,6 +443,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ledge meets the wall at both ends, as on 93/18."
     }
    ]
   },
@@ -372,7 +469,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A loose piece of the lower step in front of the terrace",
@@ -384,6 +481,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The loose piece is gone and ledge-1 stands alone, as on 93/14 and 93/18."
     }
    ]
   },
@@ -403,7 +507,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The four earth mounds in the hall have no floor",
@@ -415,6 +519,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four mounds have floor inside their ledges, as on 93/3 and 93/5."
     }
    ]
   },
@@ -436,7 +547,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The three ways under the deck of 93/6 are solid",
@@ -448,6 +559,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The three ways under the deck of 93/6 have dashed sides, as on 93/3."
     }
    ]
   },
@@ -470,7 +588,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "All four passages are dashed, on the other side solid",
@@ -482,6 +600,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four passages are solid and fade out, as 93/3 and 93/18 draw them from their side."
     }
    ]
   },
@@ -504,7 +629,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "All four passages are dashed, on the other side solid",
@@ -516,6 +641,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four passages are solid and fade out, as 93/13 and 93/17 draw them from their side."
     }
    ]
   },
@@ -536,7 +668,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Both passages are dashed, on the other side solid",
@@ -548,6 +680,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both passages are solid and fade out, as 93/10 and 93/14 draw them from their side."
     }
    ]
   },
@@ -567,7 +706,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The south passage is dashed, the other two solid",
@@ -579,6 +718,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The south passage is solid like the other two, and like 93/10 draws it from its side."
     }
    ]
   },
@@ -600,7 +746,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The way under the upper deck is in another style than on 93/3 and 93/7",
@@ -612,6 +758,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The sides of the way under the upper deck are dark dashed walls, as on 93/3 and 93/7."
     }
    ]
   },
@@ -631,7 +784,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The rock wall behind the deck is straight",
@@ -643,6 +796,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The wall behind the deck is uneven, as on 93/4 and 93/5, and the edge of the deck is still straight."
     }
    ]
   },
@@ -671,6 +831,140 @@
     {
      "loop": 1,
      "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "93/3 has not changed: its level sign still shows the middle level, those of 93/5 and 93/7 the top one. It is one for the editors."
+    }
+   ]
+  },
+  {
+   "id": "F021",
+   "map": "93/10",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1058,
+    945,
+    1114,
+    986
+   ],
+   "ids": [
+    "elevator",
+    "lift"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The lift's label and fill are in another style than on 93/1 and 93/2",
+   "text": "The label is of type door, small, pale and italic; on 93/1, 93/2 and 93/14 it is of type building. The platform is filled with rm-f-paper, on those three it has no fill and shows the floor, as people walk on it. Z-01: one style for one kind of thing. Right: label type building, outside the hall with a leader to the middle of the platform where it does not fit inside, as on 93/2, and no fill. The outline, rm-s-building with both ramps, is right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F022",
+   "map": "93/18",
+   "role": "decorator",
+   "cell": "H-7",
+   "box": [
+    950,
+    954,
+    1024,
+    995
+   ],
+   "ids": [
+    "elevator"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The lift is in another style than on 93/2 and 93/10",
+   "text": "The label is of type door, small, pale and italic; on 93/1, 93/2 and 93/14 it is of type building. The platform is filled with rm-f-paper, on those three it has no fill. And it is a bare rectangle, while 93/2 and 93/10 draw the same platform with its ramp at each end, here at about 973-978 and 1008-1013, 957-968 in the texture. Z-01: one style for one kind of thing. Right: label type building, outside the hall with a leader to the middle of the platform where it does not fit inside, as on 93/2; no fill; one outline, rm-s-building, with both ramps.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F023",
+   "map": "93/14",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1062,
+    949,
+    1111,
+    1027
+   ],
+   "ids": [
+    "lift-north",
+    "lift-south"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The outlines of the two lifts are thinner and paler than on the other maps",
+   "text": "lift-north and lift-south are rm-s-decoration here; the lifts of 93/1, 93/2, 93/10 and 93/18 are rm-s-building on landmarks. Z-01: one style for one kind of thing. Right: rm-s-building on landmarks for these two. Their shape and labels are right.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F024",
+   "map": "93/14",
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1025,
+    936,
+    1091,
+    1045
+   ],
+   "ids": [
+    "shed",
+    "shelter"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "Two small sheds are drawn that the other halls leave out",
+   "text": "shed and shelter are wooden mine sheds. The same ones stand in the halls of 93/2, 93/12, 93/16 and 93/18, and none of those maps draws them; the game map shows none either. shelter has three sides now and reads as a loose bracket. Z-01: the same level of detail on all maps. Right: these two shapes left out.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
