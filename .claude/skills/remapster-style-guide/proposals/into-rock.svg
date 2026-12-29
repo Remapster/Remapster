@@ -2,11 +2,17 @@
 <title>Right: Runs out into the rock; Wrong: Closed with a straight line; Right: A Crag: from the front, on every map</title>
 <style>
 .back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-step{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-building{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
 .rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
 .rm-f-floor_field{fill:#eac883}
 .rm-f-ink{fill:#432206}
 </style>
+<defs class="stencils">
+<symbol id="rm-crag" viewBox="0 0 146 139" style="overflow:visible"><path class="rm-f-floor_built rm-s-wall" d="M73 3.5 L66 12.33 L65 34.33 Q62.67 34.33 61.67 32.17 Q60 30.83 59.67 29 Q55.5 29.5 51.17 38.83 Q58.67 40.83 60.5 47.17 Q57.67 50.83 51.33 53.5 Q43 58.17 41 66 Q34.33 64.5 32.17 62.67 L28 54.33 L23.33 42.67 Q21.83 38.83 19.83 42.67 Q15.83 54.33 16.33 72.67 Q23.67 74.5 25.5 76.83 L25.5 93.5 Q23.67 98.83 19.33 101.2 Q17.17 99.33 13.67 89.83 Q12.17 86.83 10.33 89.83 Q7 97.17 6.667 110.2 Q6 113.8 3 119.3 Q3.667 126.2 10.5 127 Q15.5 127.5 21.33 121.2 Q24.33 118.5 28.33 118.5 Q48 120.8 65 119.3 Q64.67 127.7 68 132.2 Q70.67 135.8 73 136 Q75.33 135.8 78 132.2 Q81.33 127.7 81 119.3 Q98 120.8 117.7 118.5 Q121.7 118.5 124.7 121.2 Q130.5 127.5 135.5 127 Q142.3 126.2 143 119.3 Q140 113.8 139.3 110.2 Q139 97.17 135.7 89.83 Q133.8 86.83 132.3 89.83 Q128.8 99.33 126.7 101.2 Q122.3 98.83 120.5 93.5 L120.5 76.83 Q122.3 74.5 129.7 72.67 Q130.2 54.33 126.2 42.67 Q124.2 38.83 122.7 42.67 L118 54.33 L113.8 62.67 Q111.7 64.5 105 66 Q103 58.17 94.67 53.5 Q88.33 50.83 85.5 47.17 Q87.33 40.83 94.83 38.83 Q90.5 29.5 86.33 29 Q86 30.83 84.33 32.17 Q83.33 34.33 81 34.33 L80 12.33 L73 3.5 Z"/><path class="rm-s-step" d="M41 66 Q40.33 78.5 40 84.33 Q38 95.5 32 101.8 M105 66 Q105.7 78.5 106 84.33 Q108 95.5 114 101.8"/></symbol>
+</defs>
 <rect class="back" width="100%" height="100%"/>
 <svg x="0" width="180" height="112" viewBox="0 0 180 112">
 <rect class="rm-f-paper" x="0" y="0" width="180" height="112"/><rect class="rm-f-floor_field" x="0" y="0" width="180" height="112"/><rect class="rm-f-paper" x="104" y="0" width="76" height="112"/><path class="rm-f-paper" d="M10 74L46 52L96 56L150 40L160 44L98 74L50 70Z"/><path class="rm-s-building" d="M10 74L46 52L96 56L128 47"/><path class="rm-s-building" d="M12 76L50 70L98 74L132 60"/><path class="rm-f-ink" d="M128 45.8L158 38L128 48.2ZM132 58.8L160 48L132 61.2Z"/>
@@ -21,7 +27,7 @@
 <text class="cap" x="209" y="130">Closed with a</text>
 <text class="cap" x="209" y="148">straight line</text>
 <svg x="380" width="140" height="112" viewBox="0 0 140 112">
-<rect class="rm-f-paper" x="0" y="0" width="140" height="112"/><rect class="rm-f-floor_field" x="0" y="0" width="140" height="112"/><path class="rm-f-paper" d="M30 92L36 74L30 56L38 40L46 60L52 66L62 44L70 14L78 44L88 66L94 60L102 40L110 56L104 74L110 92Z"/><path class="rm-s-building" d="M30 92L36 74L30 56L38 40L46 60L52 66L62 44L70 14L78 44L88 66L94 60L102 40L110 56L104 74L110 92Z"/>
+<rect class="rm-f-paper" x="0" y="0" width="140" height="112"/><rect class="rm-f-floor_field" x="0" y="0" width="140" height="112"/><use href="#rm-crag" x="17.44" y="8.08" width="105.12" height="100.08"/>
 </svg>
 <path class="right" d="M382 125l4.5 5 8-11"/>
 <text class="cap" x="399" y="130">A Crag: from</text>
