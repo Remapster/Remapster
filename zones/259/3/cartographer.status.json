@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "58282305319877111d106ec2448afc210e48bb43",
+    "features.geojson": "ac3fadc02b8283fd5261afbfae34f18622e03b71",
+    "frame.json": "92cdfec9c9c9afcbb018a612eb5d143df0a36958",
+    "trim.json": "756a9d8f8f6f723b3a0ab0ac1ff7f888fac36941",
+    "walkable.geojson": "7b86b7ab0761addb949ef01d4915d0e0204486ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -31,25 +48,6 @@
      896,
      1792,
      1152
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "north-passage",
-   "text": "The game map draws a chamber and a corridor north of this door. They are floor of map 259/0 (Z-02), so only a short way towards them is drawn. The two outer canal walls stop at v 951 on purpose: the canal runs on there in 259/0 and the data of this map ends, so no wall closes it. The water ends at v 951 too.",
-   "applies_to": {
-    "box": [
-     736,
-     910,
-     800,
-     970
     ]
    },
    "for": [
@@ -114,6 +112,26 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "north-chamber-drawn",
+   "meant": true,
+   "text": "The chamber north of the walk and its corridor are floor of this map now (F002), though the walkable data and the brief lack them and the brief still calls the door at (768, 953) a passage. The shapes come from the 3D view of the whole zone and the game map. The canal runs round the chamber, between its floor and the outer wall (712, 840) to (824, 952), and passes under the corridor from x 801 to 824; it joins the canal of the walk through the neck at y 952 to 968. Stairs go up east in the corridor from about x 928 to its end at x 960. No exit is listed there, and the game map closes the end with a line, so a wall stands there.",
+   "applies_to": {
+    "box": [
+     704,
+     832,
+     968,
+     970
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -130,6 +148,21 @@
    },
    "outputs": {
     "drawing.svg": "280e2f1807a5ef6b4b4bcac13e073570b33c9710"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "58282305319877111d106ec2448afc210e48bb43",
+    "features.geojson": "ac3fadc02b8283fd5261afbfae34f18622e03b71",
+    "frame.json": "92cdfec9c9c9afcbb018a612eb5d143df0a36958",
+    "trim.json": "756a9d8f8f6f723b3a0ab0ac1ff7f888fac36941",
+    "walkable.geojson": "7b86b7ab0761addb949ef01d4915d0e0204486ca"
+   },
+   "outputs": {
+    "drawing.svg": "ea89c2b202e642b59a0fc7204b3288e5029927ce"
    }
   }
  ]
