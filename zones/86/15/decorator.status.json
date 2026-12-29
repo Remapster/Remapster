@@ -1,0 +1,101 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "04170942df8fd7d77a5cdbded12e7adde6f8dc07",
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pits-or-water",
+   "text": "Please check whether the three side caves should be pits or ponds. For ponds: the game map puts a green patch on each, the data flags them as water, and leaves of water plants hang flat over the drop at about -20.5 yalm, beside hollows at about -21.2 yalm. For pits: no water surface shows in the 3D view, and the bottom lies 6 to 10 yalm below the cave floor. The decor has nothing there, as a pit gets its fill from compose. If they should be ponds, the pit mark (data-pit) has to go first; the decorator then draws the water.",
+   "applies_to": {
+    "box": [
+     926,
+     832,
+     1282,
+     1152
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-steps",
+   "text": "The stair lines on the six slopes are meant. The texture and the 3D view show low rock steps across each climb, with sand between. They are natural and uneven, so the lines are fanned and simplified. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     967,
+     858,
+     1275,
+     1128
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints only its title, and the brief lists no exits to other zones.",
+   "applies_to": {
+    "box": [
+     862,
+     798,
+     1378,
+     1272
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "04170942df8fd7d77a5cdbded12e7adde6f8dc07",
+    "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+    "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+    "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+    "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+    "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+   },
+   "outputs": {
+    "decor.svg": "085e0dacd6139fd2d7f9fc9a5dee84cdeedfd1ed",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
