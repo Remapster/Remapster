@@ -86,6 +86,34 @@
     "N-11": "way to map 15 runs on past door _77s with dashed sides and fades, floor without a seam"
    },
    "summary": "The way at door _77s is now open and runs on to map 15, and the gate bars stand at the ways to 259/2 and 259/8. One small thing is left: the sides of those two ways are plain lines where the gate lies over them, while the way to map 15 has dashed ones."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-29T04:40Z",
+   "reviewed": {
+    "decor.svg": "10d8e8192bb955f564a2ac687c92efebd3c90d0d",
+    "drawing.svg": "67e43a9f385e222058ab78a4fd80aa70a2c52323",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8988cc9deaf7ca85300ae6b151c4359f3707190b"
+   },
+   "coverage": {
+    "K-5": "sides of the way to 259/2 are dashed past the gate now and fade out, way open",
+    "J-6": "channel wall and walkway edge unchanged, clean",
+    "K-6": "gate bars whole, the walkway sides stay solid up to the gate and are dashed only past it",
+    "J-7": "walkway bend and neck unchanged, clean",
+    "K-7": "south half of the platform unchanged, clean",
+    "L-6": "walkway round the square of water unchanged, clean",
+    "L-7": "west side of the north-east deck unchanged, clean",
+    "M-7": "east edge of the north-east deck unchanged, clean",
+    "M-8": "north half of the east platform unchanged, clean",
+    "N-8": "gate bar whole, the upper side of the way past it is dashed now",
+    "M-9": "south half of the east platform unchanged, clean",
+    "N-9": "sides of the way to 259/8 dashed past the gate and fading, way open",
+    "M-10": "north half of the south-east chamber unchanged, clean",
+    "N-10": "only the dashed upper side of the way to map 15 on its south edge, unchanged"
+   },
+   "summary": "All three ways to other maps are open and run on with dashed sides that fade out, and the gate bars stand at the two gates. Nothing else in the drawing changed, and nothing is left to correct."
   }
  ],
  "findings": [
@@ -211,7 +239,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The sides of the ways past the two gates are plain, not dashed",
@@ -234,6 +262,13 @@
       "floor-2",
       "floor-3"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Past both gates, at (1400, 712) and (1784, 1096), the sides are dashed now and fade out. The floor shapes are the same as before and the ways are open."
     }
    ]
   },
@@ -264,6 +299,13 @@
       "floor-2",
       "floor-3"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The same fault as F003, seen at both gates: the sides are dashed past the bars, like those of the way to map 15."
     }
    ],
    "role": "cartographer",
@@ -282,7 +324,7 @@
    "category": "design",
    "title": "The sides of the way past the gates are not dashed",
    "text": "Past the gates at (1400, 712) and (1784, 1096) the sides go on as plain lines. On all other maps they are dashed there, because the gate lies over the way, and the other side of each of these gates shows it so. The bars alone did not change it. Right: data-covered=\"yes\" on floor-2, floor-3 (E-02, Z-01). If this map's own reviewer has raised the same, one fix answers both.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
