@@ -1,0 +1,152 @@
+{
+ "format": "remapster-findings/2",
+ "map": "253/0",
+ "next_id": 3,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T05:25Z",
+   "reviewed": {
+    "decor.svg": "b50f345dc7134cf72dcda0ed6729b103270823f7",
+    "drawing.svg": "cabc10711668cd8d2a0de60595ee3c9038690fff",
+    "labels.json": "7a81e4815dbaaed8c48f68608b86e87e776a58e6",
+    "map.svg": "ad2155097d41ce08e082fcea8fc084c82419952c"
+   },
+   "coverage": {
+    "S1": "The tunnels under the field and their holes are gone; heights and texture show even, closed snow there. wall-6 and wall-7 are closed and follow the cliff foot.",
+    "S2": "Open field without holes or dashes; the way east in J-5 stays open and leads on into the tunnel, as the data has it.",
+    "S3": "The tunnel J-5 to K-6 is still in the tunnel trim and is drawn; the loop is gone and the short arm at K-5/a4 is closed at its end, as in the texture.",
+    "S4": "No floor, dashes or exits left; the height map shows only high rock and no tunnel. Bearclaw Pinnacle stands on bare paper.",
+    "S5": "wall-12 closes the south side where the way began; the height map has high rock behind it and nothing is drawn there.",
+    "S6": "wall-13 closes the frozen waterfall; in 3D rock stands behind the gaps in the ice, and no trim has a tunnel there. The name stands about where the game map prints it, clear of walls.",
+    "S7": "Tunnels, three holes and the way out in K-7 are gone; the surface is one even slope in the height map. The field's walls are the original's.",
+    "S8": "wall-1 follows the cliff foot unbroken; behind it only bare land and mountain-east-3, as the data shows.",
+    "S9": "No dashes left; wall-2 stands on the cliff foot, slightly west of the traced line in K-7/d2 as on the original.",
+    "S10": "The side way behind the south-east corner is gone and wall-2 and wall-3 close the corner; height map has unbroken high land there. The way south stays open.",
+    "S11": "The tunnel to the old way out in G-9 is gone; what is left matches the three ridge trims, with closed ends where they end. The ridge top shows hard tone seams on flat floor, raised for compose.",
+    "S12": "The new range stands where the game map draws one, south of the name Bearclaw Pinnacle; the original has exit names in that place. Reason accepted, clear of walls and names.",
+    "S13": "Tunnels, holes and the way out in J-9 are gone; wall-4 is closed and on the cliff foot. mountain-middle-3 belongs to the range of the game map and keeps clear of the wall.",
+    "S14": "The tunnel is gone, but the gully that led to it still runs from J-10/c4 to J-11/d1 between the lines of ledge-ta6d48; the data has flat ground there. Raised.",
+    "S15": "The way south-west and its dashes, exit arrow and name are gone; wall-10 and wall-11 meet and close the field as the texture and the game map have it.",
+    "whole": "Compared with the original, the game map and the texture: no way, water or building is missing. There are no exits, so no arrows. Only the south end of ledge-ta6d48 has no counterpart in this zone. The narrow mouth at K-9/d2 (1465,1137) that reach flags, the leader of Thousandfall Ridge and the door notes are as on the approved original. The drops listed beside the fields lie at cliffs that wall lines already show."
+   },
+   "summary": "The tunnels, holes and exits that this zone lacks are gone and their ways are closed; the fields read well. One piece of the original is left that this zone does not have: the gully running on from J-10 into J-11. The height tone on Thousandfall Ridge has hard seams on flat floor, a matter for compose."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T05:40Z",
+   "reviewed": {
+    "decor.svg": "b50f345dc7134cf72dcda0ed6729b103270823f7",
+    "drawing.svg": "3c3d04fd5fb9ba666e4243409d0192e34bc97f7f",
+    "labels.json": "7a81e4815dbaaed8c48f68608b86e87e776a58e6",
+    "map.svg": "2fb01eccc596f637f5bbb016b0eeb5050a16331c"
+   },
+   "coverage": {
+    "J-10": "The gully now ends in a rounded foot at y=1323, on the drop of the height map; the line joins cleanly on both sides.",
+    "J-11": "Open even field where the gully ran on; no line, shadow or tone patch is left of it.",
+    "K-10": "ledge-ta6d48 still ends on wall-5 as before; the field's wall is unchanged.",
+    "K-11": "Unchanged, wall-5 closed round the south-east end of the field.",
+    "I-10": "Unchanged; the two ledges of the gully still run out to points where the drop fades.",
+    "I-11": "Unchanged; the way south stays open and leads into the tunnel with its dashed sides.",
+    "J-9": "Unchanged; wall-4 closed, mountain-middle-3 clear of it.",
+    "K-9": "Unchanged; the mouth at K-9/d2 that reach flags is narrow but open, as on the approved original.",
+    "L-9": "Unchanged; the tunnel bends down from L-8 and joins the mouth at K-9/d2 without a line across.",
+    "F-8": "The walls and tunnels are unchanged; the dark strip at (787,1070) on the flat ridge top is still there (F002).",
+    "G-8": "Unchanged; wall-12 is closed round the saddle and its three hills are clear of it.",
+    "F-9": "The seams at x=757 and y=1172 still show (F002); walls, tunnels and the leader are unchanged.",
+    "G-9": "The south slope still differs in tone from the part beside it (F002); no line of the gone tunnel is left.",
+    "F-10": "Unchanged; the lowest tunnel's mouth at F-10/c1 is open and ledge-t63980 closes the ridge above it.",
+    "G-10": "Unchanged; the one-way arrow crosses ledge-t63980 onto the low field, and the small closed outlines wall-28 to wall-31 are whole, as on the original."
+   },
+   "summary": "The leftover gully in J-10 and J-11 is gone, and nothing else in the drawing changed. The map now matches this zone at every place where it differs from the original. Only the tone seams on Thousandfall Ridge are left, which are for compose."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-10/c4",
+   "box": [
+    1272,
+    1312,
+    1330,
+    1370
+   ],
+   "ids": [
+    "ledge-ta6d48"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The gully runs on into J-11, where this zone has flat ground",
+   "text": "ledge-ta6d48 draws the gully south from about y=1321 through (1297,1345) to a closed end at (1328,1360). On the original it led to the tunnel at J-11, which is gone here. This map's surface height is an even -0.5 yalm inside that part, at (1297,1345), (1312,1358) and (1322,1360), and the same outside it, at (1280,1340) and (1310,1375); there is no drop. The texture, the traced lines and the game map all close the gully with a rounded end in J-10/c4, at about y=1321. As drawn, players see a walled way across a field they can cross freely. Right: end the gully there, the line running from its west side at about (1273,1319) round the foot at y=1321 and up its east side at about (1289,1314) to the rest of ledge-ta6d48, as wall-t81bd8 and wall-t7ff8c show it, and drop the part south of it. The floor there stays. Also in: J-11.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right: the ground is even at -0.5 yalm on both sides south of y=1324. ledge-ta6d48 now runs from the gully's west side round a foot at y=1321 to 1323 and up the east side at (1290,1317) into the rest of the line. The part south of it is gone; the floor there stays. I compared the other ledges with the surface heights too: each stands on a drop along its whole length.",
+     "changed": [
+      "ledge-ta6d48"
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-ta6d48 closes the gully at y=1323 in J-10/c4, where the height map, the texture and the game map end it; the part in J-11 is gone and its floor stayed."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "compose",
+   "cell": "F-9/d1",
+   "box": [
+    704,
+    1040,
+    876,
+    1236
+   ],
+   "ids": [
+    "floor-4"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Hard tone seams on the flat top of Thousandfall Ridge",
+   "text": "The ridge top has blocks of tone with straight edges that no height explains. The dark strip at (787,1070) to (813,1078) lies on floor that is an even 175.6 yalm from y=1060 to 1086. South of y=1172 the west part (x=805) is dark and the east part (x=860) light, though both fall alike, from 175.6 at y=1164 to about 113 at y=1200. The edge at about x=757 is a hard line too, where the ground rises steadily from 134 yalm at x=730 to 176 at x=755. The cartographer's handoff ridge-tone gives the cause: the data has the ridge top partly on level 0, together with the tunnels under it, and partly on level 1. Right: one tone from the surface height, even on the flat top and falling smoothly along both slopes. Also in: F-8, G-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The picture is the same as in r0: the dark strip at (787,1070) on flat floor and the straight seams at x=757 and y=1172 are still there. The floor of the ridge was not changed, and it is for compose and the editors."
+    }
+   ]
+  }
+ ]
+}

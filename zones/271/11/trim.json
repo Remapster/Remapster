@@ -1,0 +1,87 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cavern",
+   "why": "the whole cavern: one floor, seen under its rock ceiling",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2.5,
+     "why": "the rock ceiling and the roots over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      225,
+      198,
+      316,
+      298
+     ],
+     "h": [
+      -16.7,
+      -5
+     ],
+     "why": "roots, ledges high on the walls and the back of the rock shell: the walked floor lies at about -20 and ends at -16.8 at the foot of the walls"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      276.5,
+      243.5,
+      280.5
+     ],
+     "h": [
+      -25.2,
+      -16.7
+     ],
+     "why": "the back of the rock roof and a root over the foot of the ramp to map 10; the ramp is at -30 to -25.4 here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      236,
+      270,
+      242,
+      276.5
+     ],
+     "h": [
+      -22.9,
+      -16.7
+     ],
+     "why": "the back of the rock roof over the middle of the ramp; the ramp is at -26.5 to -23 here"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      242,
+      270,
+      244,
+      275.5
+     ],
+     "h": [
+      -21,
+      -16.7
+     ],
+     "why": "the back of the rock roof over the top of the ramp; the ramp is at -24.5 to -21 here"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "sil_wall01"
+     ],
+     "why": "the doors _7i6, _7i7, _7i8 and _7ig in the mouths of four tunnels: a door is an opening, and these drew a wall line across the way"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.6
+   }
+  }
+ ]
+}

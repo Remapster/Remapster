@@ -1,0 +1,109 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cavern 0.981; all floor 0.981); marked not floor, in none of these shares: 286.3 m.u.² of reached floor: cavern.ops[3] 286.3 (tops of the wall roots and small ledges high on the cave walls, 4 yalm and more over the floor, which nobody can reach); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "84aa73d37c30d3d060adff3cec61872c89b49256",
+    "frame.json": "88d73d2e2486039d3109bafe32953fec1c1102ab",
+    "walkable.geojson": "b06ca01dce5875325b165935a4e93441be2747dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "door-walls-removed",
+   "text": "The trim removes three rock walls (mesh sil_wall01) that close the tunnel at the doors _7i0, _7i1 and _pi4. The game map draws the ways open there. Draw _pi4 as open tunnel with no line across, and leave the passages at _7i0 and _7i1 open. At _7i4 the data has no such wall.",
+   "applies_to": {
+    "box": [
+     252,
+     212,
+     280,
+     256
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-storey",
+   "text": "The cave has one storey. The level 1 and level 2 pieces in the brief are tops of roots that hang on the walls and small ledges high on the walls. They are no bridges and no upper floor: draw nothing for them, and no walls-hidden.",
+   "applies_to": {
+    "box": [
+     215,
+     210,
+     281,
+     299
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gaps-in-tunnel-walls",
+   "text": "The traced wall lines have gaps, mostly along the tunnels, though the cave wall runs on there: the floor bends up into the wall without a clear foot. Close them along the edge of the floor in the texture picture. The only open ends are the three passages, _7i0, _7i1 and _7i4.",
+   "applies_to": {
+    "box": [
+     215,
+     210,
+     281,
+     299
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes the cave's roof, the walls above -26 yalm, the roots and the three door walls. The game map draws none of these. Its outline is a little larger than the data's and up to about 8 map units off in the north-east: positions come from the data.",
+   "applies_to": {
+    "box": [
+     215,
+     210,
+     281,
+     299
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "84aa73d37c30d3d060adff3cec61872c89b49256",
+    "frame.json": "88d73d2e2486039d3109bafe32953fec1c1102ab",
+    "walkable.geojson": "b06ca01dce5875325b165935a4e93441be2747dc"
+   },
+   "outputs": {
+    "trim.json": "c73dc4a7b8d725822bc635eb5624deb086b44cc3"
+   }
+  }
+ ]
+}

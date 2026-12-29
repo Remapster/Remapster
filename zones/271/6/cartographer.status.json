@@ -1,0 +1,155 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "80df92e1f7a5a2a7c1b996b571d7d07be436d1ce",
+    "features.geojson": "80e7eb4629296c5b84799c3b315b46eb75295f7c",
+    "frame.json": "c53554027caa2a5e23f28cc9561932171907e7a6",
+    "trim.json": "b9fbe894466a708c8d013f49b91581e5735b2b83",
+    "walkable.geojson": "16445871fcf671bca55bd2b0201ad6db26ca5b26"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gamemap-offset",
+   "text": "The game map sits off the data by several px, up to about 8 px to the south-east in the eastern and southern parts. The drawing follows the data (texture and height maps), so the red lines of gamemap-overlay do not lie on the game map's lines. Meant.",
+   "applies_to": {
+    "box": [
+     790,
+     730,
+     1190,
+     1270
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "way-west-straight",
+   "text": "Past the passage to 271/1 the real tunnel turns north about 25 px beyond the cut. The way past it is drawn as a short straight piece, as on the game map, because the fading end does not follow the bend.",
+   "applies_to": {
+    "box": [
+     794,
+     850,
+     830,
+     878
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chamber-cage",
+   "text": "The end chamber holds a cage of branches about 13 yalms high, open to the south. The game map does not draw it and the drawing has no line for it: the chamber's wall is the outer rock wall. The floor behind the cage is floor.",
+   "applies_to": {
+    "box": [
+     964,
+     1092,
+     1014,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-line",
+   "text": "Three bends are ramps without steps, near (996, 1044), (1104, 1236) and (1000, 1176). They have no ledge and need no stairs. I saw no stairs on this map.",
+   "applies_to": {
+    "box": [
+     976,
+     1020,
+     1126,
+     1258
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-drops",
+   "text": "The drops that svgq finish still lists, 1.7 yalm at most and under 4 yalm long, are the foot of the cage and mushrooms in the south, and in the north low, broken banks of the cave floor beside the walls, about 1 to 1.5 yalm. The banks slope off between the pieces, people walk up beside them and the game map draws none, so they have no line.",
+   "applies_to": {
+    "box": [
+     958,
+     768,
+     1140,
+     1194
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nook-h7",
+   "text": "The small nook in the rock at (989, 878) is walkable floor about 5 yalms wide and deep. The game map leaves it out; it is kept as real floor.",
+   "applies_to": {
+    "box": [
+     980,
+     870,
+     996,
+     890
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "80df92e1f7a5a2a7c1b996b571d7d07be436d1ce",
+    "features.geojson": "80e7eb4629296c5b84799c3b315b46eb75295f7c",
+    "frame.json": "c53554027caa2a5e23f28cc9561932171907e7a6",
+    "trim.json": "b9fbe894466a708c8d013f49b91581e5735b2b83",
+    "walkable.geojson": "16445871fcf671bca55bd2b0201ad6db26ca5b26"
+   },
+   "outputs": {
+    "drawing.svg": "26d10349dd3c9a7d3d37bafe8daf6c1c6631fa99"
+   }
+  }
+ ]
+}

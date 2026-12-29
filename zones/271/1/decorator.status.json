@@ -1,0 +1,83 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fc677c93ad73b3d0b47e9e642d609a993b08e9b1",
+    "edges.geojson": "423af07751fda330a33716af40cb4cf2ea5f3ce2",
+    "features.geojson": "84aa73d37c30d3d060adff3cec61872c89b49256",
+    "frame.json": "88d73d2e2486039d3109bafe32953fec1c1102ab",
+    "trim.json": "c73dc4a7b8d725822bc635eb5624deb086b44cc3",
+    "walkable.geojson": "b06ca01dce5875325b165935a4e93441be2747dc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty-on-purpose",
+   "applies_to": {
+    "box": [
+     860,
+     840,
+     1152,
+     1204
+    ]
+   },
+   "meant": true,
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave's outline and prints no name but the title; the brief has no water, no rooms and no exits to other zones. The three open ways are passages to maps 271/0, 271/2 and 271/6, which get no label (E-04). Roots on the walls, small mushrooms and low rock humps are in the data but not on the game map, and are left out (L-09, T-06).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dark-spots-south-bend",
+   "applies_to": {
+    "box": [
+     942,
+     1154,
+     990,
+     1190
+    ]
+   },
+   "text": "The texture has two dark patches on the floor, at about (951, 1163) and (980, 1180), each some 7 px wide. In 3D they are flat patches in small hollows, either dark ground or shallow puddles. The brief lists no water and the game map shows nothing there, so they are not drawn.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fc677c93ad73b3d0b47e9e642d609a993b08e9b1",
+    "edges.geojson": "423af07751fda330a33716af40cb4cf2ea5f3ce2",
+    "features.geojson": "84aa73d37c30d3d060adff3cec61872c89b49256",
+    "frame.json": "88d73d2e2486039d3109bafe32953fec1c1102ab",
+    "trim.json": "c73dc4a7b8d725822bc635eb5624deb086b44cc3",
+    "walkable.geojson": "b06ca01dce5875325b165935a4e93441be2747dc"
+   },
+   "outputs": {
+    "decor.svg": "0f04f5e6a811b13831bfdc8e5a909c1c305c1324",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

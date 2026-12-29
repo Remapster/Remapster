@@ -1,0 +1,9 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cavern", "why": "the one cave floor of the map, with its rock roof and hanging roots taken off",
+   "target": [{"source": "main"}],
+   "ops": [
+     {"op": "cut", "above": 2, "why": "the cave's rock roof, the bulges of its walls and the roots that hang over the floor"},
+     {"op": "notfloor", "names": ["root_*"], "why": "tree roots along the cave walls and across the roof: nobody walks on them"},
+     {"op": "notfloor", "box": [205, 212, 263.9, 313], "h": [-17, 10], "why": "flanks and ledges of the rock wall, 3 yalms and more over the cave floor at -20 (west of the cliff)"},
+     {"op": "notfloor", "box": [263.9, 212, 310, 264], "h": [-17, 10], "why": "flanks and ledges of the rock wall, 3 yalms and more over the cave floor at -20 (the north-east caves)"},
+     {"op": "notfloor", "box": [263.9, 264, 310, 313], "h": [-7, 10], "why": "flanks and ledges of the rock wall, 3 yalms and more over the upper cave floor at -10 (east of the cliff)"}]}]}

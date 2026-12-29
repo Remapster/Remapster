@@ -1,0 +1,160 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (caverns 0.989; all floor 0.989); marked not floor, in none of these shares: 464.9 m.u.² of reached floor: caverns.ops[1] 147.6 (upper hall and its tunnels: ceiling shells, root tops and wall shoulders; people walk at -19.4 to -20.8); caverns.ops[2] 41.9 (middle tunnel: ceiling and wall shoulders; people walk at -19.4 to -21); caverns.ops[3] 4.5 (west ramp, upper half: tunnel ceiling at -16 over the ramp at -21); caverns.ops[4] 7 (west ramp, lower half: tunnel ceiling at -20 over the ramp at -26); caverns.ops[5] 3.9 (east ramp, upper half: tunnel ceiling at -16 over the ramp at -21); caverns.ops[6] 5.3 (east ramp, lower half: tunnel ceiling at -20 over the ramp at -26); caverns.ops[7] 40.3 (east tunnel: ceiling and wall shoulders; people walk at -29 to -31); caverns.ops[8] 214.6 (lower halls, tunnels and the west end: ceiling shells, root tops and wall shoulders; people walk at -28.4 to -31); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "0217fbd9f228f53077686724c655c8299102669e",
+    "frame.json": "df506c1bf49a1cb87777bc3cec11e465e1a8d63b",
+    "walkable.geojson": "982862f5acfad70d5f3e79692c00140fe0852f96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The map has one walked floor. The level 1 and 2 pieces in the brief (P12 to P178), also those marked as crossing the floor, are tunnel ceilings, root tops and wall shoulders, not bridges. Draw no floor-L1 and no walls-hidden for them.",
+   "applies_to": {
+    "box": [
+     222,
+     195,
+     288,
+     324
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-west-line",
+   "text": "The wall lines run across the open end of the passage to 271/10. Leave it open there: the data was cut, there is no wall.",
+   "applies_to": {
+    "box": [
+     228,
+     243,
+     236,
+     249
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-southwest-line",
+   "text": "The wall lines run across the open end of the passage to 271/14. Leave it open there: the data was cut, there is no wall.",
+   "applies_to": {
+    "box": [
+     222,
+     315,
+     227,
+     323
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "The wall lines have gaps where the rock goes on: the south-west side of the east ramp, from px 1047,986 to 1072,1020, the north side at px 1088,1010 to 1112,1012, and the east side of the middle tunnel at px 1010,1042 to 1010,1062. No way leads off there. Join the wall.",
+   "applies_to": {
+    "box": [
+     250,
+     245,
+     280,
+     267
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "natural-rock",
+   "text": "The previewed wall lines have the class for built walls, but this is a cave: the sides seen in 3D are rock and roots, with no laid stone.",
+   "applies_to": {
+    "box": [
+     222,
+     195,
+     288,
+     324
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps",
+   "text": "Two slopes without steps join the upper hall (about -20 yalm) to the lower parts (about -30): one in the west tunnel, box 229 267 241 278, and one in the east tunnel, box 260 247 272 258. They are plain floor.",
+   "applies_to": {
+    "box": [
+     229,
+     247,
+     272,
+     278
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-shelf",
+   "text": "The cover lists 22.1 square map units at px 1136,1054 as floor no picture shows. It is the shelf of rock along the outer wall of the east tunnel, 2 to 8 yalm over the way, marked as not floor. The data says it can be reached; it leads nowhere and the tunnel beside it shows in full.",
+   "applies_to": {
+    "box": [
+     274,
+     251,
+     286,
+     280
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "0217fbd9f228f53077686724c655c8299102669e",
+    "frame.json": "df506c1bf49a1cb87777bc3cec11e465e1a8d63b",
+    "walkable.geojson": "982862f5acfad70d5f3e79692c00140fe0852f96"
+   },
+   "outputs": {
+    "trim.json": "dc9948ab5ecae7c0c71e17a63e4e90ce1e15c497"
+   }
+  }
+ ]
+}

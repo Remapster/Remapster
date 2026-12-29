@@ -1,0 +1,130 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "caves",
+   "why": "the cave floor and its tunnels, seen without the ceiling",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the cave ceiling and the overhanging walls: 2, not 3, since 3 leaves the overhangs on the edges of the floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "root_*",
+      "tree_*",
+      "u_tre_*",
+      "_utr_*"
+     ],
+     "why": "roots along the cave walls and ceiling: nobody walks on them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      215,
+      224,
+      295,
+      321
+     ],
+     "h": [
+      -15.5,
+      -5
+     ],
+     "why": "back of the cave ceiling, 5 to 6 yalms over the floor of -17 to -20, round the two chambers and in the south"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      218.6,
+      231.8,
+      225.1,
+      238.9
+     ],
+     "h": [
+      -19,
+      -14.5
+     ],
+     "why": "back of the ceiling over the west tunnel, going down to map 2"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      264.1,
+      227.7,
+      271.2,
+      234
+     ],
+     "h": [
+      -19,
+      -14.5
+     ],
+     "why": "back of the ceiling over the north-east tunnel"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280.1,
+      259.7,
+      287.2,
+      266
+     ],
+     "h": [
+      -19,
+      -14.5
+     ],
+     "why": "back of the ceiling over the east tunnel, going down to map 9"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      231.5,
+      213.7,
+      239.2,
+      220.3
+     ],
+     "h": [
+      -9,
+      -4.5
+     ],
+     "why": "back of the ceiling over the north-west tunnel"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      266,
+      208,
+      296,
+      224.5
+     ],
+     "h": [
+      -24.7,
+      -14
+     ],
+     "why": "back of the cave ceiling over the north-east cavern, whose floor is at -30 to -26"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      216.5,
+      210,
+      231.5,
+      221.5
+     ],
+     "h": [
+      -6,
+      5
+     ],
+     "why": "back of the cave ceiling over the north-west cavern, whose floor is at -10 to -7, and a hanging plant"
+    }
+   ]
+  }
+ ]
+}

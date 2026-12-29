@@ -1,0 +1,138 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f0421a95a312a04338cdaee35d9f743b0f2958f8",
+    "features.geojson": "0217fbd9f228f53077686724c655c8299102669e",
+    "frame.json": "df506c1bf49a1cb87777bc3cec11e465e1a8d63b",
+    "trim.json": "dc9948ab5ecae7c0c71e17a63e4e90ce1e15c497",
+    "walkable.geojson": "982862f5acfad70d5f3e79692c00140fe0852f96"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor-drawn",
+   "text": "The map has one walked floor. The level 1 pieces of the brief are ceilings, root tops and wall shoulders, so there is no floor-L1 and there are no hidden walls.",
+   "applies_to": {
+    "box": [
+     888,
+     780,
+     1152,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramps-no-ledge",
+   "text": "In the west tunnel (935,1112) and the east tunnel (1083,1015) the height map steps by 5.8 yalm. In 3D these are roots hanging over the way; the floor is one slope without steps. So no ledge, no stairs and no one-way arrow.",
+   "applies_to": {
+    "box": [
+     916,
+     988,
+     1100,
+     1125
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ways-beyond",
+   "text": "The four ways to the maps 271/10, 271/11, 271/16 and 271/14 are open. Past the cut they follow the real bends of the tunnels, as seen in 3D with the whole zone: 271/10 turns west, 271/11 goes on north, 271/16 turns south, 271/14 goes on west.",
+   "applies_to": {
+    "box": [
+     860,
+     760,
+     1130,
+     1290
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "inner-doors",
+   "text": "The doors _pic (992,988) and _pid (1056,988) stand across tunnels that people walk on through. They are plain openings as wide as the tunnel.",
+   "applies_to": {
+    "box": [
+     978,
+     978,
+     1070,
+     998
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gamemap-offset",
+   "text": "The game map lies a few px off the data, mostly to the south-east. The drawing follows the data. The shapes agree.",
+   "applies_to": {
+    "box": [
+     888,
+     780,
+     1152,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f0421a95a312a04338cdaee35d9f743b0f2958f8",
+    "features.geojson": "0217fbd9f228f53077686724c655c8299102669e",
+    "frame.json": "df506c1bf49a1cb87777bc3cec11e465e1a8d63b",
+    "trim.json": "dc9948ab5ecae7c0c71e17a63e4e90ce1e15c497",
+    "walkable.geojson": "982862f5acfad70d5f3e79692c00140fe0852f96"
+   },
+   "outputs": {
+    "drawing.svg": "c258140c69bbe26285396338cd4416c8df9848c5"
+   }
+  }
+ ]
+}

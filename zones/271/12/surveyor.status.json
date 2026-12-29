@@ -1,0 +1,142 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (caverns 0.992; all floor 0.981); marked not floor, in none of these shares: 619.4 m.u.² of reached floor: caverns.ops[1] 558.7 (roots, vines and small plants on the walls and under the roof: nobody walks on them. The cave floor is in the stc_* objects and stays); caverns.ops[2] 94.2 (edges of the same roots and wall ledges, over 4 yalms above the flat floor at -10 of the north-west cave and its tunnels); caverns.ops[3] 116.6 (the same over the floor at -20 of the east cave and its tunnels); caverns.ops[4] 36.1 (the same over the floor at -20 of the south cave); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "e8e2078630ecf43714cf7ea29644a95e7c3931ee",
+    "frame.json": "9ad74b616ba54ee55ab24990cbdee9d6dfa7258b",
+    "walkable.geojson": "a997db73c8e215f4bf60688b6ebc380f79f5731e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "two-drops",
+   "text": "Two drops of 10 yalms cross the way from wall to wall, floor at -10 above and -20 below: one at y 272 (x 235 to 243, map units; px about 940 to 972 at y 1088), low side south; one at x 223 (y 252 to 260; px x 892, y 1008 to 1040), low side west. Each is a sheer rock face. The wall lines have no line there and no tracing setting gives one, so the ledges are to be drawn by hand. In the texture they are a thin white seam: that is the cut face, not a gap in the floor. The game map does not draw them. People can only go down, so they look like one-way drops.",
+   "applies_to": {
+    "box": [
+     215,
+     250,
+     245,
+     275
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-pocket",
+   "text": "The dead end in the west lies at -20 below its drop. The data shows no way back up and no door. It is floor on the game map too, so it is drawn as such.",
+   "applies_to": {
+    "box": [
+     204,
+     251,
+     223,
+     262
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "open-mouths",
+   "text": "The wall lines run straight across the ends of six of the seven passages (all but the east one, 271/13). Those lines are where the data stops, not walls: leave them open.",
+   "applies_to": {
+    "feature": "passages"
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "inner-doors",
+   "text": "Doors _pig (271, 232) and _pih (271, 264) stand inside the tunnels to the east cave, not at a passage. The floor runs on through both: draw openings. The short line across the tunnel near (270, 233) is no wall.",
+   "applies_to": {
+    "box": [
+     266,
+     228,
+     276,
+     268
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "roots-not-bridges",
+   "text": "The upper-level pieces in the brief, also those marked as crossing the floor (P4 to P10, P71), are tree roots and vines on the walls and under the roof, and bits of rock ledge, not bridges. Draw none as floor and no dashed walls under them. The yellow strips left along the walls in the texture are the feet of such roots.",
+   "applies_to": {
+    "box": [
+     204,
+     199,
+     312,
+     313
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-shapes",
+   "text": "The trim removes the roof and the roots over 2.5 yalms above the floor. The game map draws none of these; every cave, tunnel and mouth it draws is still there.",
+   "applies_to": {
+    "box": [
+     204,
+     199,
+     312,
+     313
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "e8e2078630ecf43714cf7ea29644a95e7c3931ee",
+    "frame.json": "9ad74b616ba54ee55ab24990cbdee9d6dfa7258b",
+    "walkable.geojson": "a997db73c8e215f4bf60688b6ebc380f79f5731e"
+   },
+   "outputs": {
+    "trim.json": "7f91248560f15b0555889ae61533266075343467"
+   }
+  }
+ ]
+}
