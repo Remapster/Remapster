@@ -1,0 +1,359 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "undercrofts",
+   "why": "the side chambers level with the floors of the four sunken halls, under the rim that runs round them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      14,
+      125,
+      186,
+      330
+     ],
+     "h": [
+      -5.2,
+      -2.8
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      326,
+      125,
+      498,
+      330
+     ],
+     "h": [
+      -5.2,
+      -2.8
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rim walks and galleries over the side chambers"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_sh_w04_h"
+     ],
+     "why": "most of the trees outside the map; no floor of the map lies near them"
+    }
+   ]
+  },
+  {
+   "name": "grounds",
+   "why": "the open ground: causeway, ruins and ways between them, and the sunken halls with their main floors",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    },
+    {
+     "source": "sub",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs, arches, galleries and tree crowns over the lowest floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2800",
+      "0:2801"
+     ],
+     "why": "the door leaves' flat stand-ins in the two ways out of the halls: they lie over the way's floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_sh_w04_h"
+     ],
+     "why": "most of the trees outside the map; no floor of the map lies near them"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      0,
+      110,
+      135,
+      262
+     ],
+     "h": [
+      17.9,
+      48
+     ],
+     "why": "the top of the rock wall in the north-west, 6 yalms and more over the terraces with a sheer side all along; the game map draws only the line of its foot"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      14,
+      125,
+      186,
+      330
+     ],
+     "h": [
+      -5.2,
+      -2.8
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      326,
+      125,
+      498,
+      330
+     ],
+     "h": [
+      -5.2,
+      -2.8
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      14,
+      125,
+      186,
+      330
+     ],
+     "h": [
+      3.0,
+      5.1
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      326,
+      125,
+      498,
+      330
+     ],
+     "h": [
+      3.0,
+      5.1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "galleries",
+   "why": "the halls' walk half way up with the alcoves behind it and the ways out under the plazas; outside, the bridges and ledges over the lowest floor",
+   "target": [
+    {
+     "source": "main",
+     "level": 1
+    },
+    {
+     "source": "sub",
+     "level": 1
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      14,
+      125,
+      186,
+      330
+     ],
+     "h": [
+      3.0,
+      5.1
+     ]
+    },
+    {
+     "source": "main",
+     "level": 0,
+     "box": [
+      326,
+      125,
+      498,
+      330
+     ],
+     "h": [
+      3.0,
+      5.1
+     ]
+    },
+    {
+     "source": "sa522",
+     "level": 0,
+     "h": [
+      3.0,
+      6.5
+     ]
+    },
+    {
+     "source": "sa523",
+     "level": 0,
+     "h": [
+      3.0,
+      6.5
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "roofs and upper galleries over the first upper floor"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:2800",
+      "0:2801"
+     ],
+     "why": "the door leaves' flat stand-ins in the two ways out of the halls: they lie over the way's floor"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_sh_w04_h"
+     ],
+     "why": "most of the trees outside the map; no floor of the map lies near them"
+    }
+   ],
+   "exclude": [
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      14,
+      125,
+      186,
+      330
+     ],
+     "h": [
+      11.5,
+      18.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      326,
+      125,
+      498,
+      330
+     ],
+     "h": [
+      11.5,
+      18.2
+     ]
+    },
+    {
+     "source": "sa522",
+     "level": 1,
+     "h": [
+      7.5,
+      18
+     ]
+    },
+    {
+     "source": "sa523",
+     "level": 1,
+     "h": [
+      7.5,
+      18
+     ]
+    }
+   ]
+  },
+  {
+   "name": "top",
+   "why": "the terraces over the halls' alcoves",
+   "target": [
+    {
+     "source": "main",
+     "level": 2
+    },
+    {
+     "source": "sub",
+     "level": 2
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      14,
+      125,
+      186,
+      330
+     ],
+     "h": [
+      11.5,
+      18.2
+     ]
+    },
+    {
+     "source": "main",
+     "level": 1,
+     "box": [
+      326,
+      125,
+      498,
+      330
+     ],
+     "h": [
+      11.5,
+      18.2
+     ]
+    },
+    {
+     "source": "sa522",
+     "level": 1,
+     "h": [
+      7.5,
+      18
+     ]
+    },
+    {
+     "source": "sa523",
+     "level": 1,
+     "h": [
+      7.5,
+      18
+     ]
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "what stands over the highest galleries"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "_sh_w04_h"
+     ],
+     "why": "most of the trees outside the map; no floor of the map lies near them"
+    }
+   ]
+  }
+ ]
+}
