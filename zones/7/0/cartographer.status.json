@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ef1a611fcbb7ee3a927e1edc9502a02b1d681d60",
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -161,7 +179,7 @@
   },
   {
    "id": "hill-maze",
-   "text": "Remark hill-maze: every hill of the two plains is a closed outline with no floor inside, at about 1.7 yalm above the ground round it. No thin arches stand on them any more. Small closed outlines are standing rocks and boulders. Gaps between two hills are at least about 5 px between the lines, a little wider than in the data where the data has less, so that they read as open.",
+   "text": "Remark hill-maze: every hill of the two plains is a closed outline with no floor inside, at about 1.7 yalm above the ground round it. No thin arches stand on them any more. Small closed outlines are standing rocks. Gaps between two hills are at least about 5 px between the lines, a little wider than in the data where the data has less, so that they read as open.",
    "applies_to": {
     "box": [
      560,
@@ -176,7 +194,7 @@
   },
   {
    "id": "rock-arches",
-   "text": "At 35 places a natural rock arch spans the way between two hills, and people walk under it. The height and texture pictures show only its top, so there the hills look joined. Each was looked at in 3D. The drawing leaves the way open and does not show the arch. Wide arches: (723,938), (598,947), (1363,1002), (714,1005), (1450,1011), (694,1043), (717,1046), (662,1075), (1453,1078), (1398,1107), (723,1162), (1203,1162), (1235,1258). Arches with a pillar in the way, drawn as a small rock: (684,912), (684,975), (652,976), (1268,977), (1391,1004), (1423,1100), (812,1136), (785,1172), (1424,1172), (780,1200), (1292,1232). Holes through the end of a hill: (722,871), (1305,942), (754,953), (1223,1042), (729,1134), (750,1191), (1266,1209), (1337,1266), (1465,1266), (1390,1273), (850,1094).",
+   "text": "At 34 places a natural rock arch spans the way between two hills, and people walk under it. The height and texture pictures show only its top, so there the hills look joined. Each was looked at in 3D. The drawing leaves the way open and does not show the arch. Wide arches: (723,938), (598,947), (1363,1002), (714,1005), (1450,1011), (694,1043), (717,1046), (662,1075), (1453,1078), (1398,1107), (723,1162), (1203,1162), (1235,1258). Arches with a pillar in the way, drawn as a small rock: (684,912), (684,975), (652,976), (1268,977), (1391,1004), (1423,1100), (812,1136), (785,1172), (1424,1172), (780,1200), (1292,1232). Holes through the end of a hill: (722,871), (1305,942), (754,953), (729,1134), (750,1191), (1266,1209), (1337,1266), (1465,1266), (1390,1273), (850,1094).",
    "applies_to": {
     "box": [
      560,
@@ -256,6 +274,21 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "blocked-gaps",
+   "text": "At 14 gaps between hills the walkable floor has a hole right across the way, though nothing visible stands there in 3D. The map follows the data and closes them: (1386,998), (1220,1042), (695,888), (696,983), (699,1050), (808,1129), (808,1159), (776,1194), (1315,974), (1400,1000), (1429,1160), (1234,1219), (1323,1224), (1225,1255). At (1223,1042) the hole through the end of the hill is therefore a dead end from the east.",
+   "applies_to": {
+    "box": [
+     560,
+     780,
+     1520,
+     1325
+    ]
+   },
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -303,6 +336,22 @@
    },
    "outputs": {
     "drawing.svg": "37f283b96dbe1844040452e98111efbe16ec9490"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ef1a611fcbb7ee3a927e1edc9502a02b1d681d60",
+    "edges.geojson": "cc246bee63b31d2af0ade8d9803522c4e9e171e1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f1eb0b4de1cf7485d358c606786bdc2c3dcbf076",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "fab46d67f9462cd812db2051d3bed20a10468788"
+   },
+   "outputs": {
+    "drawing.svg": "bbfab76f6f8d837b89404a817b337e05bb924c69"
    }
   }
  ]
