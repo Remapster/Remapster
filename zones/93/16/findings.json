@@ -141,6 +141,19 @@
       1,
       0
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "ledge-1 and ledge-2 run on to the wall at both ends; ledge-3 and ledge-4 are gone. Two things to know. This reverses F001, which the brief lists as settled: the fronts of the lower step do drop about 2.2 yalms, so they are left out for the zone's sake, not because they are low. And the ends of the upper edges are less steep than the middle, about 48 degrees near (1056,991) and (1120,1055), so the walkable floor counts them as walked; I could not check that in the game. I have not seen 93/14 or 93/18 and went by your words.",
+     "changed": [
+      "ledge-1",
+      "ledge-2",
+      "ledge-3",
+      "ledge-4"
+     ]
     }
    ],
    "role": "cartographer",
@@ -178,6 +191,19 @@
      "zone": [
       1,
       0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "data-covered is \"no\" on all four; their sides are solid and fade out. I had set \"yes\" because a gate stands across each way.",
+     "changed": [
+      "floor-2",
+      "floor-3",
+      "floor-4",
+      "floor-5"
      ]
     }
    ],

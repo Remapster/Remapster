@@ -36,17 +36,55 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "17be69f20e1b36c8b2118d5297d23fcd47f33ecf",
+    "features.geojson": "cd201f87780d4ad85741ab6cc8e587aa880b7059",
+    "frame.json": "15cbc3a2e8b33c5d67906a78762144ce341a66f7",
+    "trim.json": "af0dc2218a83433b21d0dcdc0476b266c55f5a5b",
+    "walkable.geojson": "ba985ea803dc0d3dda194ff0949b66df33ea14aa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "terrace-ledges",
-   "text": "ledge-1 and ledge-2 are the edges of the upper rock terraces, about 2 yalms high. ledge-3 and ledge-4 are the steep fronts of the lower terraces under them, about 2.2 yalms high. Their free ends are meant: there the edge becomes a gentler slope, which the walkable floor counts as walked. The game map does not draw them. The north end of ledge-4 stays blunt, as the pillar and ledge-2 are too near for compose to taper it.",
+   "id": "terrace-north",
+   "meant": true,
+   "text": "The upper rock terrace in the north bulge of the wall. ledge-1 is its edge and runs from wall to wall, as on 93/14 and 93/18 (F003), so the drawing shows no way up. The game map does not draw it.",
    "applies_to": {
     "box": [
      1030,
-     980,
-     1130,
+     982,
+     1064,
+     997
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terrace-east",
+   "meant": true,
+   "text": "The upper rock terrace in the east bulge of the wall. ledge-2 is its edge and runs from wall to wall, as on 93/14 and 93/18 (F003), so the drawing shows no way up. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     1115,
+     1037,
+     1131,
      1072
     ]
    },
@@ -59,17 +97,36 @@
    "at": "2026-12-28"
   },
   {
-   "id": "terrace-foot",
-   "text": "Drops left without a line on purpose: the gentler flanks of the lower terraces beside ledge-3 and ledge-4, the last steep 4 px at the east end of the upper north terrace, near (1061,989), and a strip about 2 px wide along the east wall, near (1123,1064), where a line would merge with the wall.",
+   "id": "lower-step",
+   "text": "The lower step in front of each terrace has no line, for the sake of the zone's other halls (F003). Its fronts, near (1050,1002) and (1110,1050), do drop about 2.2 yalms; F001 had asked for ledges there, and F003 takes them out again.",
    "applies_to": {
     "box": [
-     1030,
-     980,
-     1130,
-     1076
+     1036,
+     994,
+     1118,
+     1058
     ]
    },
    "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-solid",
+   "text": "The sides of all four ways past the map are solid and fade out, set by hand with data-covered=\"no\" on floor-2 to floor-5, as on the zone's other maps (F004). A gate stands across each. The game map draws these ends closed.",
+   "applies_to": {
+    "box": [
+     820,
+     980,
+     1192,
+     1190
+    ]
+   },
+   "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
@@ -104,25 +161,6 @@
      994,
      1118,
      1112
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "gates",
-   "text": "All four ways on are open but have a gate across: rock gates at the south ways and in the north-east, a wooden gate in the west. So their sides past the map are dashed, set by hand with data-covered on floor-2 to floor-5. The game map draws these ends closed.",
-   "applies_to": {
-    "box": [
-     820,
-     980,
-     1192,
-     1190
     ]
    },
    "for": [
@@ -182,6 +220,21 @@
    },
    "outputs": {
     "drawing.svg": "4aa3c081c2742f8d68d11661d1dc34c8ebba899a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "17be69f20e1b36c8b2118d5297d23fcd47f33ecf",
+    "features.geojson": "cd201f87780d4ad85741ab6cc8e587aa880b7059",
+    "frame.json": "15cbc3a2e8b33c5d67906a78762144ce341a66f7",
+    "trim.json": "af0dc2218a83433b21d0dcdc0476b266c55f5a5b",
+    "walkable.geojson": "ba985ea803dc0d3dda194ff0949b66df33ea14aa"
+   },
+   "outputs": {
+    "drawing.svg": "02da317853553e4b291921177fccc606a1388453"
    }
   }
  ]
