@@ -13,3 +13,7 @@ Unsure of:
 ## r1
 
 Only the brief changed: the cartographer notes that the 12 px corridors are meant (F001, still with the reviewer). The floorplan is the same and no finding is for the decorator, so the decor and labels stay as they were. If the corridors are widened later, nothing of the decorator's is in the way.
+
+## r2
+
+The cartographer widened the corridors to 18 px and the chambers with them (F001). The drawing's changes touch nothing of the decorator's. The corridors are still ramps, so there is still nothing to draw or name. Only the boxes in `handoff.json` were fitted to the new walls. Preview looked at beside the game map.
