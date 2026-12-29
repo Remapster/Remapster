@@ -43,6 +43,40 @@
    "kind": "draw",
    "text": "The whole map: use the stencil tree-bare in place of the leafy tree (rm-tree) for all six trees, tree-1 to tree-6, each with its foot where it stands today, at about px (967, 674), (1001, 668), (802, 892), (1318, 840), (1354, 878) and (1344, 919), and about 60 to 70 px high.",
    "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29: the leafy trees are a problem, this zone needs the leafless tree. The game map draws bare trees at these places."
+  },
+  {
+   "id": "crystal-ridges-as-chains",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The long white crystal ridges are chains of links. Draw each as one open line on decorations with class=\"rm-s-detail\" and data-chain=\"crystal-chain\", through the points given (px, the middle of the ridge); compose lays the links of the stencil crystal-chain on it. L-5 to K-6: (1502,660) (1487,687) (1468,708) (1447,749), in place of crystal-ridge. J-7: (1280,882) (1324,880), in place of crag-ridge. The Crag ends where the chain in J-7 begins (remark crag-front-view). The low hump of crystal in K-7 at (1411,848) is only 15 px long and stays away.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29, on these ridges: \"Maybe a stamp for those long white structures that are wavy. In game, they're almost like a chain that melts together with a wider base between vertical hills.\" The game map does not draw them, but the game's 3D data has them, and Akaden said yes on 2026-12-29 to chains there too.",
+   "applies_to": {
+    "box": [
+     316.0,
+     161.0,
+     379.5,
+     224.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "crag-front-view",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "I-6 to J-7, the Crag of Dem: draw it with the stencil crag, from the front, upright and in its own size (146 by 139 px, the size of the game map), with the middle of its foot at px (1200, 954). It takes the place of crag-of-dem, crag-line-w and crag-line-e. The ridge to the east becomes a chain of crystal (remark crystal-ridges-as-chains). The leader still ends inside the Crag.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the three Crags are one building in the game, and Akaden said on 2026-12-29: \"They're the same shape, just 1 specialized stamp\". A landmark is drawn as the game map draws it (L-01), and the game map shows the Crag from the front.",
+   "applies_to": {
+    "box": [
+     276.8,
+     199.5,
+     323.2,
+     244.2
+    ]
+   },
+   "units": "map"
   }
  ]
 }

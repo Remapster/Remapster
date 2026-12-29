@@ -7,14 +7,14 @@
    "by": "Bev",
    "at": "2026-12-29",
    "kind": "draw",
-   "text": "Draw the Crag of Holla as the game map draws it, from the front, in the full size of the real Crag, and leave out the outline from above and the small picture inside it. The shape has the paper colour and the bold outline of a landmark, with the game map's inner lines, from about x 1290 to 1430 and down to about y 1112. It covers the wall lines of the closed middle and of the four corner feet: let the two side towers reach up to about y 968, so that they hide the northern feet at (1301,981) and (1419,981), and keep the tip of the spire at about y 952, clear of the road. The arm to the east and the fallen piece stay. The three round stands and the six posts go, as the game map has none. Name and leader keep their place.",
-   "why": "Bev's check of 2026-12-29; an editor's word counts more: a landmark is drawn as the game map draws it, outline and inner shapes (L-01). Now the largest thing people see is a square with four points, and the shape they know from the game map is only about 90 px wide, in thin lines.",
+   "text": "J-8 to K-9, the Crag of Holla: draw it with the stencil crag, from the front, upright and in its own size (146 by 139 px, the size of the game map), with the middle of its foot at px (1360, 1112). It takes the place of crag.body, crag.icon and its lines. The three round stands (telepoint.north, telepoint.west and telepoint.south, each with its .way) and the six posts (crag.post-1 to crag.post-6) go, as the game map has none. The arm to the east and the fallen piece become chains of crystal (remark crystal-ridges-as-chains). The name and its leader keep their place.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the three Crags are one building in the game, and Akaden said on 2026-12-29: \"They're the same shape, just 1 specialized stamp\". A landmark is drawn as the game map draws it (L-01), and the game map shows the Crag from the front.",
    "applies_to": {
     "box": [
-     321.0,
-     237.5,
-     372.5,
-     280.5
+     316.8,
+     239.0,
+     363.2,
+     283.8
     ]
    },
    "units": "map"
@@ -32,6 +32,23 @@
      225.0,
      231.25,
      336.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "crystal-ridges-as-chains",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The long white crystal ridges are chains of links. Draw each as one open line on decorations with class=\"rm-s-detail\" and data-chain=\"crystal-chain\", through the points given (px, the middle of the ridge); compose lays the links of the stencil crystal-chain on it. L-8 to L-9: (1519,1053) (1572,1096), in place of crag.shard and crag.shard.lines. K-8 to L-8: (1440,1040) (1483,1040), in place of the arm of crag.body to the east. The Crag ends where the chain in K-8 begins (remark crag-front-view).",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29, on these ridges: \"Maybe a stamp for those long white structures that are wavy. In game, they're almost like a chain that melts together with a wider base between vertical hills.\" The game map does not draw them, but the game's 3D data has them, and Akaden said yes on 2026-12-29 to chains there too.",
+   "applies_to": {
+    "box": [
+     356.0,
+     256.0,
+     397.0,
+     278.0
     ]
    },
    "units": "map"
