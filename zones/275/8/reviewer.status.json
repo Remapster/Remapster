@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -68,7 +68,38 @@
    "at": "2026-12-28",
    "why": "zone review r0",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "73e88b90c8cb18ee35fe389e8ed9b57a2b0ecdca",
+      "drawing.svg": "8a6fc0e6f00f5d59172df020344f789cca3f42d9",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "bb52455d835c73b71e4451cc529ac12d0a279d89"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "G-6/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "the free ends of the two ramp ledges are cut off square"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "G-6/b1",
+       "severity": "low",
+       "category": "readability",
+       "title": "drop-north runs along its ledge instead of across it"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "reviews": 1,
    "zone": [
     1,
@@ -83,7 +114,35 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+      "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+      "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+     },
+     "cartographer": {
+      "edges.geojson": "f3cab54aed11e51f7a72df4968e93cca3d6fcc3a",
+      "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+      "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+      "trim.json": "9fd3e6e80b930f47aacf431d16f0dabc660a52d6",
+      "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+     },
+     "decorator": {
+      "drawing.svg": "8a6fc0e6f00f5d59172df020344f789cca3f42d9",
+      "edges.geojson": "f3cab54aed11e51f7a72df4968e93cca3d6fcc3a",
+      "features.geojson": "81c0c4bd49dc72ecfee5575bcf4d0b55b0b5da37",
+      "frame.json": "62e09c67909f5ec14be89f954710a0f8f88fd1ee",
+      "trim.json": "9fd3e6e80b930f47aacf431d16f0dabc660a52d6",
+      "walkable.geojson": "754383f45c524bed9cd2d759e5f6cfa44624d218"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -106,6 +165,16 @@
    "by": "zone-reviewer",
    "at": "2026-12-28",
    "what": "loop 2 started: zone review r0; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

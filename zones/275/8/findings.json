@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "275/8",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -38,6 +38,42 @@
     "J-10": "door to 275/6 open with a dashed way, south-east wall joins; clean"
    },
    "summary": "The map reads clearly and follows both the game map and the data: three halls, five round chambers and their corridors, every way to another map open. The two ramps and the pillars, which the game map leaves out, stand as measured. One low blemish: two free ledge ends are cut off square."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:50Z",
+   "reviewed": {
+    "decor.svg": "73e88b90c8cb18ee35fe389e8ed9b57a2b0ecdca",
+    "drawing.svg": "8a6fc0e6f00f5d59172df020344f789cca3f42d9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "bb52455d835c73b71e4451cc529ac12d0a279d89"
+   },
+   "coverage": {
+    "F-5": "the way past the door to 275/4 now has solid sides that fade; clean",
+    "G-5": "north side of the hall and ramp, walls unchanged; the top of the hall is clean",
+    "F-6": "corridor now 18 px wide, 12 px at its doorways, joined and open to 275/4; clean",
+    "G-6": "both arrows start on the raised side and end on the ramp; drop-north runs along its ledge, see new; the free ledge ends are still square (F001)",
+    "H-5": "way past the door to 275/5, now with solid sides that fade; clean",
+    "H-6": "wider corridor and round chamber, both doorways 12 px and open, walls close at every step; clean",
+    "F-7": "south wall of the wider corridor, stepping in to the door width at the passage to 275/4; clean",
+    "G-8": "round chamber now an even octagon on the edge of the floor, both doorways open; the roots stand clear of its walls",
+    "H-7": "middle hall unchanged, both corridors reach it through 12 px doorways; clean",
+    "I-7": "way past the door to 275/9 now with solid sides that fade; clean",
+    "H-8": "round chamber an even octagon, the wider corridor bend joins, all doorways open; clean",
+    "I-8": "long corridor 18 px wide with its doorway at the hall; clean",
+    "F-9": "corridor steps in to the door width at the passage to 275/7, open and fading; clean",
+    "G-9": "round chamber an even octagon with three open doorways, corridors 18 px wide; clean",
+    "F-10": "south wall of the way to 275/7, fading; clean",
+    "G-10": "corner of the wider corridor to 275/7, closed; clean",
+    "H-9": "round chamber an even octagon, its three doorways open; clean",
+    "I-9": "arrow across the west ledge from the raised side to the ramp, clear of wall and pillar; solid way past the door to 275/9; clean",
+    "H-10": "wider corridor bend joins; clean",
+    "I-10": "doorway from the corridor 12 px and open; pillar and niche as before; clean",
+    "J-9": "arrow across the east ledge from the raised side to the ramp, clear of wall and pillar; clean",
+    "J-10": "way past the door to 275/6 now with solid sides that fade; clean"
+   },
+   "summary": "The corridors now have their true width with narrow doorways, the round chambers are even octagons, and the ways past the passages are solid as on the other maps. All ways are open and all walls join. Only two low blemishes are left, both at the ledges of the north-west hall."
   }
  ],
  "findings": [
@@ -69,6 +105,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: in map.svg ledge-tbb82f and ledge-t2e697 still end square, at full width, at 858,714 and 858,758. It is for compose."
     }
    ]
   },
@@ -120,6 +163,13 @@
       "floor-20",
       "floor-21"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All corridors are 18 px wide on the edge of the walkable floor, their doorways 12 px over a depth of 5 px. The walls close at every step, the chambers fit, and reach finds every way open."
     }
    ],
    "role": "cartographer",
@@ -143,7 +193,7 @@
    "category": "correctness",
    "title": "The corridors are narrower than on the other maps",
    "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. Right: the corridor walls on the edge of the walkable floor, about 18 px apart. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -174,6 +224,13 @@
       "drop-north",
       "drop-south"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All four ledges have a small arrow from the raised side to the ramp, and those in the south hall are clear. How drop-north lies on its ledge is a new, low finding of its own."
     }
    ],
    "role": "decorator",
@@ -192,7 +249,7 @@
    "category": "missing",
    "title": "The ledges of the south hall have no one-way arrows",
    "text": "The raised sides of the south hall end in ledges that people can drop down and not climb. 275/4 has the same kind of ledge in its great hall, with a red arrow across each (948, 942 and 948, 1034). Here there is none (Z-01, E-09). Right: one rm-one-way across each ledge, from the raised side to the ramp, small if the full one does not fit. The same goes for ledge-tbb82f and ledge-t2e697 in the north-west hall (G-6).",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F004",
@@ -226,6 +283,13 @@
       "floor-25",
       "floor-26"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All seven ways past the passages have solid sides that fade out."
     }
    ],
    "role": "cartographer",
@@ -247,7 +311,37 @@
    "category": "design",
    "title": "Ways past the passages are dashed, on the maps they lead to solid",
    "text": "These ways past a passage have dashed sides. Seen from the other side, on 275/4, 275/6 and 275/9, the same passages have solid ones, and so do most maps of the zone. All are the same door with a corridor or hall behind it, so they need one style (Z-01, E-02). Right: data-covered=\"no\" on these context floors, as 275/1, 275/6 and 275/12 have it.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "G-6/b1",
+   "box": [
+    850,
+    704,
+    914,
+    734
+   ],
+   "ids": [
+    "drop-north"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "drop-north runs along its ledge instead of across it",
+   "text": "The shaft of drop-north lies on ledge-tbb82f from about x 868 to 882 and hides its corner, so the arrow reads as pointing down the ramp, which people walk both ways. Its tail starts at 853,708, west of the ledge's free end at 858. drop-south crosses its own ledge clearly, with its tail on the raised strip. Right: drop-north as the mirror picture of drop-south about y 736, bowed the other way: the tail near 857,704, the tip near 916,724. The strip is too shallow for a steeper arrow, so the flat angle itself is fine.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

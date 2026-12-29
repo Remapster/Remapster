@@ -1,11 +1,13 @@
-# Review r0 of 275/8
+# Review r0 of 275/8, after the zone review
 
-All 22 cells looked at. One new finding, low, for `compose`: the free west ends of the two ledges in the north-west hall (858,714 and 858,758) are cut off square instead of tapering (W-10). Nothing for the surveyor, cartographer or decorator.
+All 22 cells looked at again. F002, F003 and F004 are fixed. F001 (`compose`, low) is unchanged: the two free ledge ends in the north-west hall are still cut off square.
 
-The two loose ends lint lists are those same ledge ends; they are in the right place. The drops with no line are the hole the roots fill, thin posts, and low benches and plinths along walls.
+One new finding, low, for the decorator: `drop-north` runs along its ledge and hides its corner; it would read better as the mirror picture of `drop-south`.
+
+The loose ends lint lists are the ledge ends of F001. The drops with no line are the hole the roots fill, thin posts, and low benches and plinths along walls, as in the last review.
 
 What I am unsure of:
 
-- **The roots at 864,1028.** The game map does not draw them. In 3D they stand on the floor and people walk round them, so I let them stand (L-03). The sheet of L-09 shows roots that hang in as not drawn; an editor may read it as covering these too.
-- **The corridors are 12 px wide**, the game map has about 20. The traced walls agree with 12, and M-03 puts the data first.
+- **The arrows in the north-west hall.** The raised strips are only 16 px deep, so even a well placed arrow lies flat and points much the same way as the ramp, which people walk both ways. An editor may prefer none there.
+- **The roots at 864,1028.** The game map does not draw them. They stand on the floor and people walk round them, so I let them stand (L-03), but L-09 could be read as leaving them out.
 - **The title** reads "[U1]", the game map's "[U]". mapgen sets it, so I raised nothing.
