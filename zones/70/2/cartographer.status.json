@@ -1,0 +1,137 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "2c987ebef99910dbabc94f4fe618f068839ecd22",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8e279d1389a335be317d971a4513867b9f5c3e8e",
+    "trim.json": "c6ab1985afb6c134cde2952a0d9fe51ec489f3bb",
+    "walkable.geojson": "a7877e0c2ada178a8157e61b7c3f1627f463c45e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "counter",
+   "text": "The counter of the large hall has no wall line, as it is only 1 yalm high (W-05, R-05). The game map draws it, so please draw it as a counter: rm-f-paper with the outline rm-s-decoration, no shading. Its shape in px: 1014,1037 1027,1037 1030,1040 1030,1078 1027,1081 1026,1081 1026,1110 1022,1110 1022,1078 1027,1078 1027,1040 1014,1040. It runs from wall to wall with no gap. The strip west of it is for staff and stays plain floor (F-02).",
+   "applies_to": {
+    "box": [
+     1012,
+     1034,
+     1032,
+     1112
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-door",
+   "text": "The wall of the east side room is open here, and a short way goes on past it, although exits.json lists no exit and the game map draws the wall closed. A double door stands here, and the game map has its arrow to Southern San d'Oria beside it. The door is about 5 px wide; the opening is the whole 10 px of the short wall it stands in, as a gap of 5 px would nearly close between two lines of 3 px. The exit needs its label.",
+   "applies_to": {
+    "box": [
+     1070,
+     1044,
+     1114,
+     1074
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "corridor-mouths",
+   "text": "The corridor is open over its whole width at both ends, as on the game map. The real doorways are about 7 px wide; the door posts of about 3 px on each side are left out (W-07).",
+   "applies_to": {
+    "box": [
+     1000,
+     1106,
+     1044,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-platform",
+   "text": "The eight-sided platform in the west side room is 0.2 to 0.4 yalm high and has no line. People can step on it, and the game map does not draw it.",
+   "applies_to": {
+    "box": [
+     980,
+     1000,
+     1008,
+     1028
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-exit-in-data",
+   "meant": true,
+   "text": "svgq reach calls the halls an island only because the data lists no exit. Both halls, the corridor and the east door are joined.",
+   "applies_to": {
+    "box": [
+     936,
+     990,
+     1116,
+     1170
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "2c987ebef99910dbabc94f4fe618f068839ecd22",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "8e279d1389a335be317d971a4513867b9f5c3e8e",
+    "trim.json": "c6ab1985afb6c134cde2952a0d9fe51ec489f3bb",
+    "walkable.geojson": "a7877e0c2ada178a8157e61b7c3f1627f463c45e"
+   },
+   "outputs": {
+    "drawing.svg": "5665538c8df9230827de1b12c316f6322e243bf3"
+   }
+  }
+ ]
+}
