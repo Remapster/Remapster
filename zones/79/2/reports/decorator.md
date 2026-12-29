@@ -1,18 +1,13 @@
-# Decorator, map 79/2, r1
+# Decorator, map 79/2, r0
 
-Five findings, no remarks.
+One remark, one finding. One shape changed.
 
-- **F006**, fixed: a tent marks the camp in I-9.
-- **F003**, partly: the arrow of z27a leaves from the top of its tunnel. It fits fully once the cartographer ends the way straight, before the bend (handoff z27a-way-end).
-- **F004**, fixed: hill-19 is clear of the covered way.
-- **F008**, fixed: The Arrapago Islands is a region name.
-- **F009**, fixed: two large mountains in place of six hills.
-- **Sea**: it leaves out the new islet wall-98 and follows the new outlines of wall-59 and wall-61.
+- **g9-drop-arrow**, done: one-way-3 in G-9 stands 7 px farther west, its middle at px x 928. Height, size and direction are the same. The preview before and after differs only round this arrow.
+- **F010**, refused: the remark says to change nothing else on the map, and it goes before a finding. The arrow of z27c still ends about 95 px below its name. A suggestion is in the reply, not tried.
 
 ## Unsure
 
-- F003 depends on the cartographer.
-- The size of the tent and the mountains on 79/1: this folder does not show that map. The tent and the mountain in H-8 have the stencil's own size here, the one in G-10 is 8 % smaller to clear the coast and the wall.
-- Whether the three drops really work one way only. It is judged from the heights.
-- z27c and z27e share a name; the second arrow is drawn by hand in decor.svg.
-- Both Alzadaal Undersea Ruins names stand on the sea, with long arrows.
+- Whether "change nothing else" was meant to hold back F010 too. I took it as written.
+- The drops in F-6 and F-7 are judged from the heights; I know of no test of them in the game.
+- Whether people can walk back up at any of the three drops.
+- The arrow of z27a still starts 18 px above the bend of floor-12 (F011, the cartographer's).
