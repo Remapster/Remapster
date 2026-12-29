@@ -1,14 +1,11 @@
-# Zone review r0 of zone 129
+# Zone review r1 of zone 129
 
-All 46 passages in passages.json lie at the same place on both maps and are open on both; titles agree, there are no labels or exits, and no floor is missing or drawn twice. The maps differ in how they draw the same things: map 18 leaves its four chasms unfilled where twelve other maps fill them, and small holes, spirals, a shell, small rocks and one red arrow are not treated alike.
-
-11 findings: one medium (map 18, the chasms), the rest low.
+All 11 findings are fixed, and nothing new came up. Pits, spirals, terraces and small rocks are now drawn alike on all 18 maps, and all 46 passages are still in line and open on both sides.
 
 ## What I am unsure of
 
-- **Chasms.** The game map draws them as pairs of open lines, as map 18 does. Twelve maps fill them brown as pits (W-12), so I took map 18 as the one to change. If the editors prefer the lines of the game map, the other twelve would have to change instead.
-- **How much of a chasm to draw.** Its shape behind the cave wall is cut short by different amounts, also among the filled ones (maps 1, 13 and 14 short, maps 9 and 17 nearly whole). I raised only map 4, where loose lines are added.
-- **Spirals.** They are 2 to 4 yalms high, measured in the height map. I did not test where they can be walked up.
-- **Shells and small rocks.** Taking out the few that are drawn is the smaller change. Drawing them on all maps would be as consistent.
-- **The arrow on map 5.** Read strictly, E-09 could ask for an arrow at every ledge of a terrace. I followed what the other three maps do.
-- **Floor tone at passages.** It can differ a little between two maps (11 and 12, 17 and 18), since each map has its own main floor. The style guide has it so; no finding.
+- **Chasms.** The game map draws them as pairs of open lines. All 13 maps that have them now fill them brown as pits (W-12). It is for the editors to say if they want the lines of the game map instead.
+- **How much of a chasm is drawn.** Behind the cave wall some are cut short (maps 1, 4, 13 and 14) and some are nearly whole (maps 9, 17 and 18). It misleads nobody, so I raised no finding.
+- **Rim of the chasms.** Most maps draw a small ledge round the worn edge in front of the larger chasms. Map 18 lets the fill reach to that edge instead. I left it at that.
+- **Shells and small rocks.** They are now left out on every map. Drawing them everywhere would be as consistent.
+- **Terraces.** None has a red arrow now, as each has ramps. A strict reading of E-09 could ask for one at every ledge.
