@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "280e2f1807a5ef6b4b4bcac13e073570b33c9710",
+    "edges.geojson": "58282305319877111d106ec2448afc210e48bb43",
+    "features.geojson": "ac3fadc02b8283fd5261afbfae34f18622e03b71",
+    "frame.json": "92cdfec9c9c9afcbb018a612eb5d143df0a36958",
+    "trim.json": "756a9d8f8f6f723b3a0ab0ac1ff7f888fac36941",
+    "walkable.geojson": "7b86b7ab0761addb949ef01d4915d0e0204486ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "gate-bars",
+   "text": "The game map draws each of the six great gates as one thick bar across the way. Here each bar is a paper-filled landmark in two halves, with the walkway open between them, as each gate is a passage (E-01). The outer edge of each bar lies on the canal's end wall on purpose, so decor-check reports the fills on those walls: 24 entries, all meant.",
+   "applies_to": {
+    "box": [
+     250,
+     890,
+     1798,
+     1158
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief has no zone exits, and passages to other maps of the zone get no label (E-04).",
+   "applies_to": {
+    "box": [
+     216,
+     856,
+     1832,
+     1192
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs",
+   "text": "The ways up to the two stone crossings are smooth plank ramps in the height map and in 3D, so no stairs are drawn (F-08). The crates in the great hall are clutter the game map leaves out, so they are left out too.",
+   "applies_to": {
+    "box": [
+     576,
+     960,
+     1472,
+     1088
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-water-end",
+   "text": "The water beside the north walkway stops at v 951 without a line, where this map's data ends. The canal and the chamber the game map draws beyond belong to map 259/0.",
+   "applies_to": {
+    "box": [
+     736,
+     910,
+     800,
+     970
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "280e2f1807a5ef6b4b4bcac13e073570b33c9710",
+    "edges.geojson": "58282305319877111d106ec2448afc210e48bb43",
+    "features.geojson": "ac3fadc02b8283fd5261afbfae34f18622e03b71",
+    "frame.json": "92cdfec9c9c9afcbb018a612eb5d143df0a36958",
+    "trim.json": "756a9d8f8f6f723b3a0ab0ac1ff7f888fac36941",
+    "walkable.geojson": "7b86b7ab0761addb949ef01d4915d0e0204486ca"
+   },
+   "outputs": {
+    "decor.svg": "6c6508102536dff5edffe95dc65faf4cedb5a62a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
