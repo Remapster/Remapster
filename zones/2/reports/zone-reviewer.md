@@ -1,13 +1,10 @@
-# Zone 2, review r0
+# Zone 2, review r1
 
-Looked at 2/1 and 2/2 whole beside the game map, at the river passage from both sides, at the three landing piers, the banks and the names.
-
-The passage lines up: 2/1 y 608 is 2/2 y 1184, and both shores meet within about 2 px. All positions in `passages.json` are on the river's banks and the rock beside them. The piers, the water's colour and the ground look like one hand. No floor is missing or drawn on both, apart from the strip at the passage.
-
-Four findings: three medium (light and dark banks on 2/2, two water names on 2/1), one low (the river's end on 2/2).
+Looked again at 2/1 and 2/2 whole beside the game map, at the river passage from both sides and at the spots of the four findings. All four are fixed, and I found nothing new.
 
 ## Unsure
 
-- The two water names stand where `water-names.json` put them, says `labels.json`. I raise them all the same, as the game map joins both to the water with a leader. N-08 wants such names without a leader; for Newtpool there may be no room without one. The editors may want to say which goes first.
+- Newtpool's leader ends in the north of the pool, at (1000, 1024); the game map's ends farther south-west, near the islets. On its way it passes the narrow neck of land at about (945, 975) with only some 6 px to the shore. It reads clearly, so I raised nothing.
+- N-08 wants the names of waters without a leader. Newtpool has one, as on the game map, because the name does not fit in the pool. The editors may want to say whether that is right.
 - That nobody reaches the west and east banks comes from the walkable floor. Whether the barge ever lets people off there, the data here does not show.
 - 2/2 has no name for the river. The game map of 2/2 has none either, so I did not raise it.

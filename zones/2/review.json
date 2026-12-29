@@ -17,6 +17,17 @@
     "2/1": 2,
     "2/2": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T01:07Z",
+   "reviewed": {
+    "2/1": "c1b03a7422a719f59e1ebf84e9c309808d6ebddc",
+    "2/2": "76731b0f3f8421e60b92ed8751758c0573febb60"
+   },
+   "summary": "All four findings are fixed. The two maps meet on the river with the same shores, the same light lines on the banks nobody can reach and water past the passage on both, and each water's name can now be matched to its water. Nothing new.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -38,7 +49,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The banks nobody can reach have dark lines here and light ones on 2/1",
@@ -50,6 +61,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The west and the east bank have light lines all round, shore and back, as on 2/1; the outer shore of the river stays dark on both maps, and the lines join."
     }
    ]
   },
@@ -69,7 +87,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Emfea Waterway stands over 200 px from the river",
@@ -81,6 +99,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The name stands right beside the river's east shore, about 20 px from it, clear of every line and between two grid lines."
     }
    ]
   },
@@ -100,7 +125,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Newtpool stands over 200 px from its pool",
@@ -112,6 +137,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "A leader now joins the name to the pool and ends in a dot on open water, clear of the shores and islets. It crosses the landing's west edge and the shore only."
     }
    ]
   },
@@ -131,7 +163,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The river fades out before the passage to 2/1",
@@ -143,6 +175,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The river goes on past y 1184 over its whole width with a level fade, gone near y 1215, and the east shore goes on beside it to about y 1220, straight down as on 2/1."
     }
    ]
   }
