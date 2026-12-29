@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "afb5d78a215f13f978c3d5c1c912e10f4a1c251c",
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -68,24 +86,6 @@
      1300,
      1345,
      1560
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "water-names-no-leader",
-   "text": "Newtpool and Emfea Waterway stand where water-names.json puts them, without a leader (N-08). The game map has a leader on both; they lie some 250 px from their water, so Newtpool could be taken for the name of the landing beside it. Newtpool is the pool round (944, 1054), Emfea Waterway the river arm round (1190, 1020).",
-   "applies_to": {
-    "box": [
-     590,
-     850,
-     1660,
-     1060
     ]
    },
    "for": [
@@ -167,6 +167,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "water-names-moved",
+   "text": "Emfea Waterway and Newtpool no longer stand quite where water-names.json puts them (F005, F006). Newtpool has a leader, though N-08 names water without one, as the name does not fit in its pool. svgq.py leaders reports that it ends on no drawn floor: it ends on the water it names.",
+   "applies_to": {
+    "box": [
+     590,
+     870,
+     1450,
+     1030
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -202,6 +220,23 @@
    "outputs": {
     "decor.svg": "b32b9388e5ac6961329514f0394b2c3f4f1b8e29",
     "labels.json": "17e95b1f0bf820013dbf221bef31567e6c2c4c76"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "afb5d78a215f13f978c3d5c1c912e10f4a1c251c",
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   },
+   "outputs": {
+    "decor.svg": "b32b9388e5ac6961329514f0394b2c3f4f1b8e29",
+    "labels.json": "64f6817ca42f13130712fdf8a8f55b443b7386e6"
    }
   }
  ]

@@ -63,8 +63,8 @@
     {
       "anchor": {
         "map": [
-          1560,
-          865
+          1350,
+          885
         ]
       },
       "id": "water.emfea-waterway",
@@ -74,23 +74,38 @@
         "valign": "middle"
       },
       "type": "water_name",
-      "note": "gamemap: Emfea Waterway; place from water-names.json"
+      "note": "gamemap: printed at (1560, 865), with a leader to the river. Moved from the place in water-names.json to the paper beside the river, for F005 (N-08)"
     },
     {
       "anchor": {
         "map": [
-          648,
-          930
+          1000,
+          1024
         ]
       },
       "id": "water.newtpool",
       "label": {
         "align": "center",
         "text": "Newtpool",
-        "valign": "middle"
+        "valign": "middle",
+        "offset": [
+          -352,
+          -102
+        ]
       },
       "type": "water_name",
-      "note": "gamemap: Newtpool; place from water-names.json"
+      "note": "gamemap: printed at (648, 930), with a leader into the pool. Position from water-names.json, moved 8 px up so that the leader passes clear above the knoll, for F006 (N-03, N-11)",
+      "leader": {
+        "points": [
+          [
+            -114,
+            -102
+          ]
+        ],
+        "shape": "straight",
+        "attach": "right",
+        "start": "dot"
+      }
     },
     {
       "id": "place.central-landing",

@@ -11,7 +11,6 @@ There were no remarks and no findings.
 
 - Jugner Forest stands twice; the game map prints it once for both exits.
 - South Landing stands south of its landing, not east of the river as on the game map.
-- Newtpool and Emfea Waterway have no leader (N-08), though they stand far from their water and the game map gives them one.
 - The river's end at (1440, 1344) is an edge of the data; what lies beyond is not known.
 
 ## Round r1
@@ -20,3 +19,9 @@ There were no remarks and no findings.
 - F003, left bare: the rock in its own size is about twice as wide as an islet and would hide its outline.
 - The new rounded tip of the south island (F002) is taken over in the water's edge.
 - Unsure: the two new shore lines have the class rm-s-building, not rm-s-decoration as in S-04, because the preview did not turn the latter into a wall.
+
+## Round r2
+
+- F005, fixed: Emfea Waterway stands right beside the river, at (1350, 885).
+- F006, fixed: Newtpool has the game map's leader, over the landing into the pool. The name went up 8 px.
+- Unsure: Newtpool's leader ends in the north east of the pool, not beside the islets as on the game map, to cross fewer lines. It runs over the landing for about 130 px.
