@@ -28,3 +28,8 @@ There was no feedback and there were no findings.
 
 ## Round r2
 - F006: the mound at F-10 is cut out of the floor and shows bare paper. In the earlier rounds it was filled as floor by mistake.
+
+## Round r3
+- F007: refused, the drawing is unchanged. The finding takes the central land for floor of 30/1. The 3D shows that it belongs to 30/2; 30/1 has a land of nearly the same shape farther north. The brief calls the missing floor a data gap and puts home point 1 on this land.
+- Still open: whether people get to this land at all. The surveyor can settle it with the game's floor data and the place of home point 1. If they do not, the change F007 asks for is right.
+- The handoff on the knoll at G-9 is gone, as the decorator has done it.
