@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -20,13 +20,23 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a143c0350617735c042a0da0ade2e90debd837fe",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "water-work-parapet",
-   "meant": true,
-   "text": "The closed strip along the south of the water work is a raised brick parapet, up to 2 yalm above the platform. No player reaches it, so the island that reach reports there is no mistake.",
    "applies_to": {
     "box": [
      978,
@@ -35,6 +45,9 @@
      817
     ]
    },
+   "id": "water-work-parapet",
+   "meant": true,
+   "text": "The closed strip along the south of the water work is a raised brick parapet, up to 2 yalm above the platform. No player reaches it, so the island that reach reports there is no mistake.",
    "for": [
     "reviewer"
    ],
@@ -43,8 +56,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "water-work-wheels-left-out",
-   "text": "The two wheels in the slots of the water work and the two long beams north of it are left out: the game map draws neither, and a wheel is only 6 px wide between 3 px lines.",
    "applies_to": {
     "box": [
      976,
@@ -53,6 +64,8 @@
      797
     ]
    },
+   "id": "water-work-wheels-left-out",
+   "text": "The two wheels in the slots of the water work and the two long beams north of it are left out: the game map draws neither, and a wheel is only 6 px wide between 3 px lines.",
    "for": [
     "reviewer"
    ],
@@ -61,8 +74,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "southwest-pool-green",
-   "text": "The hollow at the west end of the southwest tunnel is drawn as a pond. The game map fills it green; the water data is unsure there.",
    "applies_to": {
     "box": [
      985,
@@ -71,6 +82,8 @@
      1452
     ]
    },
+   "id": "southwest-pool-green",
+   "text": "The hollow at the west end of the southwest tunnel is drawn as a pond. The game map fills it green; the water data is unsure there.",
    "for": [
     "reviewer"
    ],
@@ -79,8 +92,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-stairs",
-   "text": "No stairs on this map: the tunnels climb on bare rock with no lines across the texture, so all slopes are ramps.",
    "applies_to": {
     "box": [
      714,
@@ -89,12 +100,32 @@
      980
     ]
    },
+   "id": "no-stairs",
+   "text": "No stairs on this map: the tunnels climb on bare rock with no lines across the texture, so all slopes are ramps.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "small-loop-no-decor",
+   "applies_to": {
+    "box": [
+     1040,
+     1322,
+     1070,
+     1350
+    ]
+   },
+   "text": "The gap in the west way of the small loop is meant, by the remark small-loop-rocks-closed; the game map draws the way open. No rock is drawn in it: the gap is only about 8 px high, and the two closed ends show that the way is shut.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [

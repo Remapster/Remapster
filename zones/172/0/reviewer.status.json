@@ -69,6 +69,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "regeneration ticket #7",
+   "new_remarks": [
+    "cartographer:small-loop-rocks-closed"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "16dcf98dfc9ca4e8a4dfe28d908719dcc21105fb",
+      "drawing.svg": "a143c0350617735c042a0da0ade2e90debd837fe",
+      "labels.json": "55e235aa6d4687a5fba83466e43f427d945e70db",
+      "map.svg": "5f06e2b02d1b3aa5ae6086c03335acff58d61c7e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-4/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The canal's four lines end blunt while its water fades"
+      }
+     ],
+     "remarks": {
+      "cartographer:small-loop-rocks-closed": "377d33c12ade"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:small-loop-rocks-closed"
+    ],
+    "remarks": {
+     "cartographer:small-loop-rocks-closed": "377d33c12ade"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+      "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+      "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "d037e3278cc1a16adf0abcb286537ccb85989eef",
+      "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+      "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+      "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+      "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+      "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+     },
+     "decorator": {
+      "drawing.svg": "a143c0350617735c042a0da0ade2e90debd837fe",
+      "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+      "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+      "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+      "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+      "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +165,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 2 started: regeneration ticket #7; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
