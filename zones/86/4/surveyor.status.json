@@ -1,0 +1,182 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.995; all floor 0.995); marked not floor, in none of these shares: 0.7 m.u.² of reached floor: cave.ops[1] 0.7 (the top of a loose rock (0:506 co2_iwa2) standing 1 to 2 yalms over the cave floor; it is no storey, and the rock stays in the picture); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "cc514b374c5b3dd54ed09f35275b9b95bddb9e15",
+    "frame.json": "f28315af6372e17d005bd38beafa2ad956aec658",
+    "walkable.geojson": "ca9a8d6061ba6783a9ec9df11546dd25c03a5cb0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "one-floor",
+   "text": "The map is one cave floor on one level, shown whole by the one trim, cave. There are no rooms, water, bridges or storeys. The way to the west passage climbs about 10 yalms, from about -10 to 0, with no steps.",
+   "applies_to": {
+    "box": [
+     240,
+     217,
+     288,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The game map draws a closed line round the whole cave, but the brief measures six passages, each a straight end of the floor where the data was cut: (240, 280) and (256, 232) to 86/3, (256, 296) to 86/10, (288, 296) to 86/11, (280, 224) and (288, 248) to 86/5. The wall lines are open there.",
+   "applies_to": {
+    "box": [
+     240,
+     217,
+     288,
+     301
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-holes-north",
+   "text": "Two small dark holes high in the rock at the north dead end, at (262, 218) and (266, 218). They are short stubs that lead nowhere, 5 to 10 yalms over the cave floor. The data counts them as floor and the wall lines have a spike there; the game map draws only a rounded end. They are no passages.",
+   "applies_to": {
+    "box": [
+     260,
+     217,
+     268,
+     221
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-holes-west",
+   "text": "The same two holes at the west dead end, at (250, 262) and (250, 265.5): spikes in the wall lines, a rounded end on the game map, no passages.",
+   "applies_to": {
+    "box": [
+     249,
+     260,
+     253,
+     267
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulders",
+   "text": "Large boulders lean on the cave wall at (267, 235), (283, 235), (277, 251), (267, 299) and (277, 299). The wall lines cut a notch round two of them, at (277, 251) and (277, 299), and have a gap at (267, 299), where the wall goes on behind the boulder. The game map draws none of the five.",
+   "applies_to": {
+    "box": [
+     264,
+     232,
+     286,
+     302
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "loose-rock",
+   "text": "A loose rock at (281, 230), about 6 square yalms on top and 1 to 2 yalms high. The data had its top as level 1; the trim marks it as no floor, so that it is no storey. The rock itself is still in the picture. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     280,
+     229,
+     282.5,
+     232
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "low-banks",
+   "text": "Low banks of rock run along both sides of the cave's middle way, between the lower middle and a slightly higher strip at the wall. The wall lines do not trace them and the game map does not draw them. The texture and the heights show them.",
+   "applies_to": {
+    "box": [
+     250,
+     217,
+     288,
+     301
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed",
+   "text": "The trim removes only the cave's ceiling and rock more than 3 yalms over the floor. No shape the game map draws is removed.",
+   "applies_to": {
+    "box": [
+     240,
+     217,
+     288,
+     301
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "cc514b374c5b3dd54ed09f35275b9b95bddb9e15",
+    "frame.json": "f28315af6372e17d005bd38beafa2ad956aec658",
+    "walkable.geojson": "ca9a8d6061ba6783a9ec9df11546dd25c03a5cb0"
+   },
+   "outputs": {
+    "trim.json": "c6f2e644ad9bc8efbce203e3bd6604c5f9d91a13"
+   }
+  }
+ ]
+}

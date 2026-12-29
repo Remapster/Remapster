@@ -1,0 +1,38 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: one floor, no storeys",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's ceiling and the rock over its floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      280.7,
+      229.5,
+      281.7,
+      231.3
+     ],
+     "h": [
+      -8.23,
+      -6.73
+     ],
+     "why": "the top of a loose rock (0:506 co2_iwa2) standing 1 to 2 yalms over the cave floor; it is no storey, and the rock stays in the picture"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.5
+   }
+  }
+ ]
+}
