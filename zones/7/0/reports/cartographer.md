@@ -29,3 +29,10 @@
 - reach: OK, what it lists is meant.
 - doors: none shut since the last round. The 20 it lists are miasmas.
 - drops: about 2250 places with no line, as before. I did not go through them one by one.
+
+# Round r1
+
+- F010: fixed. The tall rock at the Tor's north-west corner is no ground any more, and belongs to the Tor's foot.
+- F011: fixed. The stub at (765,971) is gone, and a smaller one like it at (759,973), which the finding did not name.
+- Nothing else changed. lint, reach, doors and drops read as in r0.
+- Unsure: nothing new.

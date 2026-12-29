@@ -108,6 +108,24 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "e19fb75578d85f26a9dfa48509ca108928a781f6",
+    "edges.geojson": "ca3fa162ba407508f33e71662ce2b1509d9f50c1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f5edb36adf4c5ddc9669b78066161f2137858cb5",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "26d30bd3616dd3d2b77dee58309ca3569ebcfa92"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -481,6 +499,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-29"
+  },
+  {
+   "id": "tor-nw-rock",
+   "applies_to": {
+    "box": [
+     1257,
+     1021,
+     1270,
+     1036
+    ]
+   },
+   "text": "Finding F010: the hole of floor-200 takes in the whole tall rock at the Tor's north-west corner now, from (1259.5,1026) to (1266,1028), joined to the Tor's foot. Take the cliff line, the rock tone and the dark ground anew from this edge; the curl is gone. In the height picture the rock's middle looks like ground only because the rock is cut off there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
   }
  ],
  "pending": [
@@ -576,6 +613,22 @@
    },
    "outputs": {
     "drawing.svg": "7e286f12aa629b920afcb2500884be0129f35be1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e19fb75578d85f26a9dfa48509ca108928a781f6",
+    "edges.geojson": "ca3fa162ba407508f33e71662ce2b1509d9f50c1",
+    "features.geojson": "43f9151bed9f70bb40a5a3362e2033bc117c6f90",
+    "frame.json": "f5edb36adf4c5ddc9669b78066161f2137858cb5",
+    "trim.json": "1fb7a693eb7b453793155fd2af49c5ecbd6e8145",
+    "walkable.geojson": "26d30bd3616dd3d2b77dee58309ca3569ebcfa92"
+   },
+   "outputs": {
+    "drawing.svg": "152249408b7beb043dd86e789084a523c77c7dbc"
    }
   }
  ]
