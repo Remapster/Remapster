@@ -1,0 +1,139 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.986; all floor 0.985); marked not floor, in none of these shares: 43.6 m.u.² of reached floor: cave.ops[1] 27.8 (rock shelves in the wall of the east chamber, tops 5 to 8 yalm over the floor with no way up; their backs stick out behind the rock); cave.ops[3] 15.5 (stones piled up as pillars, tops nobody can reach); cave.ops[4] 0.3 (top of the hanging rock eli_iwa02 under the roof); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "a6ad64e59f3d04db94e7a12d81d08a2298b0c08f",
+    "frame.json": "660a825e14a560e12d045d9d7be5a25bf8bfdd9a",
+    "walkable.geojson": "d48a7c0863cf051971349423dc2937ca9805f06d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "plateau",
+   "text": "The middle of the main chamber is a rock plateau, top about 3 to 4.5 yalm over the floor round it. All of it is floor, and the game map does not draw it. People get up by two ramps: from the west (px x 972 to 994, y 1031 to 1042) and from the south (px x 1029 to 1039, y 1066 to 1081). Everywhere else its edge is a drop. The traced lines give only parts of that edge. Read from the height map, about 1 px of doubt: north and east side 974,1031 992,1027 1026,1027 1032,1030 1038,1030 1040,1027 1052,1027 1060,1033 1066,1038 1065,1044 1059,1047 1053,1059 1053,1068; south-west side 1020,1081 1008,1070 1003,1065 998,1064 990,1057 980,1056; short south-east side 1049,1072 1040,1081. Leave the feet of both ramps open.",
+   "applies_to": {
+    "box": [
+     242,
+     256,
+     268,
+     271
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "east-wall-gap",
+   "text": "The wall lines have no line for the south side of the way to the east chamber and the chamber's south-west side, and no tracing setting I tried brings it. The wall is there. Its edge in the texture, px: 1128,1004 1136,1002 1158,1000 1162,1001 1165,1002 1168,1005 1168,1008 1171,1011 1173,1014 1174,1016 1175,1018 1175,1024. The last point is the passage to 129/10, which stays open.",
+   "applies_to": {
+    "box": [
+     281,
+     249,
+     295,
+     256
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelves",
+   "text": "Rock shelves (kai_w04_h, kai_w04b_h) stick out of the wall of the east chamber, 5 to 8 yalm up. Nobody can climb to them, so they are marked as not floor and removed, although the walkable data counts them as reached floor. Do not draw piece P2 of the brief (px 1188,980 to 1200,997) as a bridge: it is the top of one of them. walkable.geojson still has the shelves, with square corners outside the chamber: take the chamber's round edge from the texture, as on the game map.",
+   "applies_to": {
+    "box": [
+     294,
+     241,
+     303.5,
+     251.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillars",
+   "text": "Three natural rock pillars stand on the floor: 241,255, 294,247 and 297,249 (map units), about 2 to 3 map units wide. The cut leaves their feet, the upper stones are gone, and their tops are not floor. The game map does not draw them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plateau-rocks",
+   "text": "Two small round shapes on the plateau, at 264,260 and 250,264 (map units), are rock columns about 1.5 map units wide, cut off by the trim, so that one looks into them. They are solid rock: not holes and not rooms. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     249,
+     259,
+     265,
+     265
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages",
+   "text": "All five ways end at a door to another map of the zone. The game map draws their ends closed and rounded; the data ends straight at the door.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trim-removes",
+   "text": "The trim removes no shape the game map draws: only the roof, the upper stones of the pillars and the shelves in the east chamber.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "a6ad64e59f3d04db94e7a12d81d08a2298b0c08f",
+    "frame.json": "660a825e14a560e12d045d9d7be5a25bf8bfdd9a",
+    "walkable.geojson": "d48a7c0863cf051971349423dc2937ca9805f06d"
+   },
+   "outputs": {
+    "trim.json": "d2b582cf37026048b1fcdd52b9f17824755434d0"
+   }
+  }
+ ]
+}

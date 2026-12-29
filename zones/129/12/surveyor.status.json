@@ -1,0 +1,96 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.990; all floor 0.990); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "71cd4f5d46c57d58b48a1bdf9ad1d44cc2b0ce55",
+    "frame.json": "a5023415c23d080eea97303e8e9e4a6ec08927cf",
+    "walkable.geojson": "25f81102b0fc8a5c6eacd02c8a1db683702c7d7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-open",
+   "text": "The wall lines run fully or partly across the four passages: west (896, 1047-1064 px), north (1048-1065, 896 px), east (1088, 983-1002 px) and south-east (1111-1130, 1151 px). These are where the data is cut, not walls: open all four and let the way run on. The game map draws them as closed, rounded ends. The brief lists a passage to another map at each.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "inner-doors",
+   "text": "Doors _3lu (992, 960 px) and _lle (992, 1152 px) stand inside the tunnels, not at the edge of the map. The tunnel runs on through both, and the game map draws no break there. The thin strips across the floor at these spots and the small spikes beside them are the frames (eli_t_ed2) that the cut leaves, not walls.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-chamber-rock",
+   "text": "The small knob at the south-east side of the west chamber (about 944, 1078 px) is rock at the foot of the wall (kai_w06c_h, kai_w06e_h). It is no way out. The game map does not draw it.",
+   "applies_to": {
+    "box": [
+     234,
+     267,
+     238,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-level-long-climb",
+   "text": "All floor is one level and nothing lies over other floor. The west chamber is at about 0 yalm, the east half at about -30. Both tunnels between them are long slopes without a drop, so no ledge belongs across them.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "nothing-drawn-removed",
+   "text": "The trim removes only the rock ceiling and the upper part of the walls and door frames. No shape the game map draws is lost.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "71cd4f5d46c57d58b48a1bdf9ad1d44cc2b0ce55",
+    "frame.json": "a5023415c23d080eea97303e8e9e4a6ec08927cf",
+    "walkable.geojson": "25f81102b0fc8a5c6eacd02c8a1db683702c7d7b"
+   },
+   "outputs": {
+    "trim.json": "228319a6b7320c93c6710eeeb513de4f5246d63e"
+   }
+  }
+ ]
+}

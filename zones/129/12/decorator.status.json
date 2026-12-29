@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8ea425288cdb43b1f1f546848edbd0f5b16d988a",
+    "edges.geojson": "5fbbdc0356771297c4b4bb46e16902001a204756",
+    "features.geojson": "71cd4f5d46c57d58b48a1bdf9ad1d44cc2b0ce55",
+    "frame.json": "a5023415c23d080eea97303e8e9e4a6ec08927cf",
+    "trim.json": "228319a6b7320c93c6710eeeb513de4f5246d63e",
+    "walkable.geojson": "25f81102b0fc8a5c6eacd02c8a1db683702c7d7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg has no shapes and labels.json no labels, on purpose. The game map draws only the tunnel walls: no landmark, no water, no name but the title. The data has no exit to another zone, and the four passages get no label (E-04).",
+   "applies_to": {
+    "box": [
+     860,
+     860,
+     1140,
+     1194
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "scenery-left-out",
+   "text": "The texture shows small cacti, bushes, grass, two pale flat stones (about 1062, 929 and 1041, 986 px) and grey stone slabs in the large chamber. They are low scenery on or beside the floor, which the walkable data does not cut out, and the game map leaves them out. The tunnels are about 18 px wide and the plant and rock stencils 24 to 48 px, so they would hide the way.",
+   "applies_to": {
+    "box": [
+     900,
+     896,
+     1132,
+     1194
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "white-strip-texture",
+   "text": "The thin white strip across the tunnel at y 1024 in the texture map is a gap in the picture. The height map and the 3D view show unbroken ground there, so nothing is drawn.",
+   "applies_to": {
+    "box": [
+     916,
+     1018,
+     940,
+     1030
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8ea425288cdb43b1f1f546848edbd0f5b16d988a",
+    "edges.geojson": "5fbbdc0356771297c4b4bb46e16902001a204756",
+    "features.geojson": "71cd4f5d46c57d58b48a1bdf9ad1d44cc2b0ce55",
+    "frame.json": "a5023415c23d080eea97303e8e9e4a6ec08927cf",
+    "trim.json": "228319a6b7320c93c6710eeeb513de4f5246d63e",
+    "walkable.geojson": "25f81102b0fc8a5c6eacd02c8a1db683702c7d7b"
+   },
+   "outputs": {
+    "decor.svg": "68b9b30f835278078833241f6dffa9bba571588f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

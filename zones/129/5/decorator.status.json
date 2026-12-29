@@ -1,0 +1,127 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c18f0f306c7d49b9c2cfd2d96d5626ceeac9ddcc",
+    "edges.geojson": "0590ff2d160bfda705a184a74597fe37fbecba03",
+    "features.geojson": "3049255ae990378b3ddbb92a6198f3bea7d4c98e",
+    "frame.json": "86d3040a9946f1c64122ef98da98ee872e1e1d6e",
+    "trim.json": "a7409620fc0b08f5a0fafd147dd3fc775164be88",
+    "walkable.geojson": "5ec778eacb0b9deb35009867547e83e6dcd965fe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "c18f0f306c7d49b9c2cfd2d96d5626ceeac9ddcc",
+    "edges.geojson": "0590ff2d160bfda705a184a74597fe37fbecba03",
+    "features.geojson": "3049255ae990378b3ddbb92a6198f3bea7d4c98e",
+    "frame.json": "86d3040a9946f1c64122ef98da98ee872e1e1d6e",
+    "trim.json": "a7409620fc0b08f5a0fafd147dd3fc775164be88",
+    "walkable.geojson": "5ec778eacb0b9deb35009867547e83e6dcd965fe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose. The game map prints only its title, which mapgen adds; the map has no exits to other zones, and passages to maps of the same zone get no name (E-04).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-one-way-arrows",
+   "text": "decor.svg is empty on purpose, and no ledge has a one-way arrow. The raised middle of the hall has two ramps, so people walk up and down (F001). The two sunken ledges at the west rim of the chasm (1.7 and 4 yalms under the hall) are only about 10 px wide, too small for an arrow, and nothing leads on from them.",
+   "applies_to": {
+    "box": [
+     964,
+     1032,
+     1048,
+     1132
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs-no-rocks",
+   "text": "Both ramps to the raised middle are slopes without steps, so no stairs are drawn. The standing rocks, boulders and small plants on the floor are left out: the game map draws none of them.",
+   "applies_to": {
+    "box": [
+     942,
+     860,
+     1098,
+     1150
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c18f0f306c7d49b9c2cfd2d96d5626ceeac9ddcc",
+    "edges.geojson": "0590ff2d160bfda705a184a74597fe37fbecba03",
+    "features.geojson": "3049255ae990378b3ddbb92a6198f3bea7d4c98e",
+    "frame.json": "86d3040a9946f1c64122ef98da98ee872e1e1d6e",
+    "trim.json": "a7409620fc0b08f5a0fafd147dd3fc775164be88",
+    "walkable.geojson": "5ec778eacb0b9deb35009867547e83e6dcd965fe"
+   },
+   "outputs": {
+    "decor.svg": "ca54feb17de0b0d6c2e6598927a6c7f3b5b36489",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "c18f0f306c7d49b9c2cfd2d96d5626ceeac9ddcc",
+    "edges.geojson": "0590ff2d160bfda705a184a74597fe37fbecba03",
+    "features.geojson": "3049255ae990378b3ddbb92a6198f3bea7d4c98e",
+    "frame.json": "86d3040a9946f1c64122ef98da98ee872e1e1d6e",
+    "trim.json": "a7409620fc0b08f5a0fafd147dd3fc775164be88",
+    "walkable.geojson": "5ec778eacb0b9deb35009867547e83e6dcd965fe"
+   },
+   "outputs": {
+    "decor.svg": "68b9b30f835278078833241f6dffa9bba571588f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

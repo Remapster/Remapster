@@ -1,0 +1,106 @@
+{
+ "format": "remapster-findings/2",
+ "map": "129/13",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:57Z",
+   "reviewed": {
+    "decor.svg": "43e95437b7e013c1f35513fe9e255c03bb0ce05a",
+    "drawing.svg": "a8a031fe4bcbe614877393fdf607bc2e353130a5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b43efb3a3142c81197da09c025ce37b0b5803767"
+   },
+   "coverage": {
+    "G-6": "the north tunnel is open at the cut and fades out over 36 px, as a passage should; clean",
+    "F-7": "the west tunnel is open at the cut and fades out; clean",
+    "G-7": "north-west bay of the chamber and the mouths of two tunnels: the walls follow the edge of the ground in the texture and height maps, no wall crosses a way; the pale discs are small ground dressing and rightly left out",
+    "H-7": "north rift, its shelf (2 to 4 yalms under the chamber), the dead-end tunnel and its pit sit where texture and heights have them; about 5 yalms of floor stay free west of wall-1, so the tunnel stays open; the rift is cut short near where the crack of the game map ends",
+    "G-8": "west wall of the chamber follows the edge of the ground; the tunnel to the north-west is open at the cut and fades out; clean",
+    "F-9": "the south-west tunnel is open at the cut and fades out; clean",
+    "G-9": "small junction of three tunnels: shape and widths as in the texture map and as the game map has them, no wall across a way; clean",
+    "H-8": "mound, east shelf, east and south-east rifts agree with texture, heights and the 3D view. The two free ends of ledge-t031c2 that lint lists are the foot of the spiral ramp and are right. The rifts are cut short on purpose, about as far out as the cracks of the game map; both shelves lack a red arrow for a good reason, as the small one is longer than the shelf is wide. The drops without a line are rock tops and lumps of up to about 1.5 yalms; clean",
+    "H-9": "the tunnel is open at its full width at door _llj: the wall svgq.py doors reports is only the tunnel's two sides, as the game's box is wider than the tunnel. The climb of about 10 yalms to the east is a ramp with no step; it is under one step of tone (15 yalms), so an even tone is right; clean",
+    "I-9": "the east tunnel is open at the cut and fades out; clean"
+   },
+   "summary": "The cave reads at once: one chamber with a spiral mound, three rifts on its east side, a small junction in the south-west and five open passages. Walls, ledges and pits agree with the texture, the heights and the game map, and every way is open. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:18Z",
+   "reviewed": {
+    "decor.svg": "43e95437b7e013c1f35513fe9e255c03bb0ce05a",
+    "drawing.svg": "33c3d4421dae65a4e89c67e66f526510118ad29b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f9fdcec2669e5a8700db9be80d62a3f988bc1501"
+   },
+   "coverage": {
+    "G-7": "unchanged beside H-8: the bay and its two tunnels are open, the walls join; clean",
+    "H-7": "unchanged beside H-8: north rift, its shelf and the tunnel with its pit are as before; clean",
+    "G-8": "unchanged: the west wall of the chamber is clear of the mound's ledge, which just reaches into this cell; clean",
+    "H-8": "ledge-t031c2 now winds in round the raised middle and reads as a spiral ramp; the way up between its turns stays open; the rifts and the east shelf are as before; clean",
+    "G-9": "unchanged: the junction of three tunnels is open every way; clean",
+    "H-9": "unchanged: the tunnel is open at its full width at door _llj, which svgq.py doors reports only because the game's box is wider than the tunnel; clean",
+    "I-9": "unchanged: the east tunnel is open at the cut and fades out; clean"
+   },
+   "summary": "The mound in the chamber now reads as a spiral ramp, and nothing else on the map changed. The cave is clear at once, every way is open, and no finding is left."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F006",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The ledge now winds on inwards from (975,982) along the edge of the raised middle, over its east and south sides, and ends at (972,993), a little over half a turn more. The heights show a step of about 1 to 1.5 yalm there.",
+     "changed": [
+      "ledge-t031c2"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-t031c2 goes on from (975,982) for a little over half a turn, round the east and south of the raised middle to (972,993). The line lies on the step in the height map, and the ramp from the north stays open to the top. It reads as a spiral now. I judged it by this map's data, as map 3 is not in my folder."
+    }
+   ],
+   "role": "cartographer",
+   "cell": "H-8",
+   "box": [
+    955,
+    967,
+    999,
+    1011
+   ],
+   "ids": [
+    "ledge-t031c2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "title": "The spiral is an open ring here, not a spiral as on map 3",
+   "text": "ledge-t031c2 goes once round and stops, so it reads as an unfinished circle. Texture and heights show the same spiral as on map 3, turned: the edge winds on inwards to the raised middle at (977,989). Right: let the line wind in from its inner end for about half a turn more, as ledge-1 of map 3 does.",
+   "status": "fixed"
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "5fbbdc0356771297c4b4bb46e16902001a204756",
+    "features.geojson": "71cd4f5d46c57d58b48a1bdf9ad1d44cc2b0ce55",
+    "frame.json": "a5023415c23d080eea97303e8e9e4a6ec08927cf",
+    "trim.json": "228319a6b7320c93c6710eeeb513de4f5246d63e",
+    "walkable.geojson": "25f81102b0fc8a5c6eacd02c8a1db683702c7d7b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-run-on",
+   "text": "All four passages are open and the way runs on about 32 px past each, in the direction the tunnel takes on the neighbour map. The game map closes them with rounded ends; that is a known difference. West leads to map 11, north to map 4, east and south-east to map 13.",
+   "applies_to": {
+    "box": [
+     860,
+     860,
+     1140,
+     1190
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-3lu-open",
+   "text": "Door _3lu is open. svgq doors calls it 'wall through' because the tunnel crosses the square door box at a slant; both lines are the tunnel's own sides and none lies across the way. The frame spikes beside _3lu and _lle are left out, as on the game map.",
+   "applies_to": {
+    "box": [
+     978,
+     946,
+     1008,
+     974
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-chamber-rock-out",
+   "text": "The rock at the foot of the wall, up to about 3 yalms high, has no line: the chamber's wall runs past it, as on the game map.",
+   "applies_to": {
+    "box": [
+     932,
+     1066,
+     956,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "slopes-no-line",
+   "text": "Both tunnels between the west chamber (about 0 yalm) and the east half (about -30) are long slopes without steps: no ledge and no stairs belong there. The door frames show as thin strips in the height map.",
+   "applies_to": {
+    "box": [
+     910,
+     916,
+     1010,
+     1194
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "5fbbdc0356771297c4b4bb46e16902001a204756",
+    "features.geojson": "71cd4f5d46c57d58b48a1bdf9ad1d44cc2b0ce55",
+    "frame.json": "a5023415c23d080eea97303e8e9e4a6ec08927cf",
+    "trim.json": "228319a6b7320c93c6710eeeb513de4f5246d63e",
+    "walkable.geojson": "25f81102b0fc8a5c6eacd02c8a1db683702c7d7b"
+   },
+   "outputs": {
+    "drawing.svg": "8ea425288cdb43b1f1f546848edbd0f5b16d988a"
+   }
+  }
+ ]
+}

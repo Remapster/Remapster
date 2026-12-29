@@ -1,0 +1,33 @@
+{
+ "format": "remapster-findings/2",
+ "map": "129/11",
+ "next_id": 1,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:53Z",
+   "reviewed": {
+    "decor.svg": "2d13db0424ff5789254b939539d29c87513a1b14",
+    "drawing.svg": "29b36a459bd28147efa71921309f81c722b02083",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b780991dd8e3818b40d8dc9969c9a12389981fde"
+   },
+   "coverage": {
+    "G-6": "the north passage (928, 832) is open and runs on past the edge, fading; its width matches the texture",
+    "G-7": "the north chamber follows the texture and the game map; shelves and the two small pillars are rightly left out, no line crosses a way",
+    "H-7": "the passage east (960, 928) is open and fades; nothing else is here on the game map",
+    "G-8": "the west passage (864, 1024) is open and fades, both tunnels keep the width and the bends of the texture; the small rock at (899, 937) is rightly left out",
+    "G-9": "the small chamber and its bulge to the south sit on the texture; the pillar at (926, 1120) is small and off the game map, no line needed",
+    "H-9": "door _llb (960, 1120) is open at full width: the walls the doors check names are the two sides of the tunnel. The crossing is open four ways, its corners join",
+    "I-9": "the east tunnel sits on the texture and is open at the passage (1152, 1120); the tone gets one shade darker near (1084, 1180), on the ramp down to -30 yalm, as H-02 has it",
+    "I-10": "only the piece past the passage (1088, 1248): open, fading, as wide as the way",
+    "G-10": "only the piece past the passage (960, 1312): open, fading, no seam",
+    "H-10": "the south chamber and its four ways sit on the texture, all open; door _lld (992, 1216) is open, the walls the doors check names are the tunnel's two sides. The pillar at (1020, 1281) may stay out: small, and not on the game map",
+    "H-11": "the tunnel's bend follows the texture and the game map; the passage (1024, 1376) is open and fades"
+   },
+   "summary": "A clean cave map: both chambers, the small chamber and every tunnel follow the data and read like the game map. All eight passages are open, no wall crosses a way, and no label is missing, as the game map names nothing. No findings."
+  }
+ ],
+ "findings": []
+}

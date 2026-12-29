@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ab194c21c426b4f27df4dc358ce5a558e272fffa",
+    "features.geojson": "55824c92c7f764f5e8e13f17d63558c98f9d6b0f",
+    "frame.json": "984fe3041cb35935c9b7e450f6cb234b345c78b4",
+    "trim.json": "f398588dfb646df539b7f5f11236ae1b00ec29d8",
+    "walkable.geojson": "fdfce211d5d2ddf704059e25316e7ce48c8ef17e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "passages-open-on-purpose",
+   "text": "The five passages are open and their floor runs on 32 px, bent as the real tunnels bend beyond. The game map closes these ends with a round line, and in the untrimmed geometry a rock plug stands in each. Known difference from the game map.",
+   "applies_to": {
+    "box": [
+     928,
+     904,
+     1184,
+     1140
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "loose-rocks-left-out",
+   "text": "The standing rock in the crossing, the boulder at (1064, 1131) and the small rocks in the north chamber are left out: each is too small for a wall line, and the game map draws none. svgq drops lists them as drops with no line.",
+   "applies_to": {
+    "box": [
+     1040,
+     978,
+     1072,
+     1138
+    ]
+   },
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-end-dead-end",
+   "text": "The south end is a dead end, closed on purpose; its small nooks are smoothed to one bend, as on the game map.",
+   "applies_to": {
+    "box": [
+     1034,
+     1160,
+     1062,
+     1180
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-arm-slope",
+   "text": "The west arm is one long slope from about 0 yalm at the crossing down to -30 yalm at its passage. No ledge and no stairs on it.",
+   "applies_to": {
+    "box": [
+     960,
+     916,
+     1024,
+     1068
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ab194c21c426b4f27df4dc358ce5a558e272fffa",
+    "features.geojson": "55824c92c7f764f5e8e13f17d63558c98f9d6b0f",
+    "frame.json": "984fe3041cb35935c9b7e450f6cb234b345c78b4",
+    "trim.json": "f398588dfb646df539b7f5f11236ae1b00ec29d8",
+    "walkable.geojson": "fdfce211d5d2ddf704059e25316e7ce48c8ef17e"
+   },
+   "outputs": {
+    "drawing.svg": "1830a0294cc58636de6c97bc29a52a74bb2c920c"
+   }
+  }
+ ]
+}

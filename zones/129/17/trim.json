@@ -1,0 +1,31 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave, its caverns and tunnels",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's rock ceiling over the floor"
+    },
+    {
+     "op": "notfloor",
+     "names": [
+      "eli_iwa02",
+      "eli_iwa03",
+      "eli02_iwa04",
+      "eli02_iwa05"
+     ],
+     "why": "tops of boulders and of the rock pillars in the chasms: nobody can get up there"
+    }
+   ]
+  }
+ ]
+}

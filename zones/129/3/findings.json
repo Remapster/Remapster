@@ -1,0 +1,67 @@
+{
+ "format": "remapster-findings/2",
+ "map": "129/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T01:54Z",
+   "reviewed": {
+    "decor.svg": "064e3bc092c8ecbee9c1a9c0e36078c463dd1dbb",
+    "drawing.svg": "314be0d3e6ff8b46423359b9a9e950ab701f7460",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "55e44cd8920deb9e5e5a16114a651e42990ae1bb"
+   },
+   "coverage": {
+    "H-7": "the dead end in b4 and the tunnel climbing to the north follow the floor and the game map, open all the way; clean",
+    "I-7": "the tunnel, the north-east end chamber and the small pit: a gap is left between the pit and the north wall, so the chamber can be reached; clean",
+    "H-8": "the crossing and the way down into the hall are open and as wide as the floor, the hall's north wall fits the game map",
+    "I-8": "door _3l4 is open at full width, the chamber fits; ledge-2 closes the hall's lip from wall to wall and its arrow points down into the tunnel",
+    "G-8": "the west chamber and the hall's north-west corner follow the floor; clean",
+    "F-9": "the passage to the west runs on and fades out, open at the end; clean",
+    "G-9": "the chasm is a closed pit with its true shape, the two shelves beside it have their ledge, the hall and the way in from the west are clean",
+    "J-8": "the eastern chamber is open to all its ways, the chasm at its north-east side is one closed pit, the passage in d4 runs on and fades; clean",
+    "J-9": "the tunnel bends down to the passage as in the data and on the game map; the chamber in b3 fits; clean",
+    "I-9": "ledge-3 closes the southern lip and its arrow points down into the tunnel; door _3l5: the way is open at full width, the flagged wall-t25ddd is only the tunnel's side inside the door's wide box",
+    "H-10": "the chamber and the passage south are open at door _3lh and fade out; clean",
+    "I-10": "the bend of the tunnel follows the floor and the game map; clean",
+    "J-10": "the passage south runs on and fades out, open at the end; clean",
+    "H-9": "ledge-1 follows the rock spiral in the heights, open at its way up in the north; both free ends that lint names are meant; the walls of the hall fit"
+   },
+   "summary": "The map follows the floor of the data and the outline of the game map, every way is open and reaches its passage, and the ledges, pits and one-way arrows are right. The only blemish is that the deep tunnel to the east passage has the same tone as the main floor."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-9/c1",
+   "box": [
+    1239,
+    1080,
+    1321,
+    1129
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The tunnel down to the east passage has the tone of the main floor",
+   "text": "The tunnel from the eastern chamber falls from about 0 to -20 yalms on its way to the passage at (1312, 1088), but floor-1 has the same colour there as in the chamber (#eac883 at both ends on the finished map). H-01 wants lower floor darker, and H-02 a long ramp that goes from shade to shade. Right would be a tone that gets a step or two darker along the bend. The lowest height in use is -59.89, far under the map's floor: a higher one, set with mg tone, could do it. The chambers and the hall, all near 0, should stay plain.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

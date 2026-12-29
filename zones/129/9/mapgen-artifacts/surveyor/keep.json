@@ -1,0 +1,120 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: halls, tunnels and the north chamber, all on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave ceiling and the rock high over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      212.0,
+      262.6,
+      214.5,
+      265.5
+     ],
+     "h": [
+      6.8,
+      8.3
+     ],
+     "why": "top of a rock pillar standing in a chasm; nobody can reach it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      260.0,
+      262.6,
+      262.5,
+      265.5
+     ],
+     "h": [
+      6.8,
+      8.3
+     ],
+     "why": "top of a rock pillar standing in a chasm; nobody can reach it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      230.2,
+      270.1,
+      232.1,
+      271.7
+     ],
+     "h": [
+      -4.5,
+      -3.1
+     ],
+     "why": "top of a rock pillar standing in a chasm; nobody can reach it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      208.4,
+      246.2,
+      209.9,
+      248.1
+     ],
+     "h": [
+      -4.5,
+      -3.1
+     ],
+     "why": "top of a rock pillar standing in a chasm; nobody can reach it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      237.2,
+      241.5,
+      238.8,
+      242.8
+     ],
+     "h": [
+      -8.4,
+      -7.2
+     ],
+     "why": "top of a rock pillar standing in a chasm; nobody can reach it"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      231.2,
+      251.0,
+      233.1,
+      252.2
+     ],
+     "h": [
+      2.95,
+      4.45
+     ],
+     "why": "top of a boulder (eli_iwa03) beside the chasm"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      219.9,
+      246.3,
+      221.7,
+      247.3
+     ],
+     "h": [
+      0.45,
+      1.95
+     ],
+     "why": "top of a boulder (eli_iwa03) at the edge of the west chasm"
+    }
+   ]
+  }
+ ]
+}

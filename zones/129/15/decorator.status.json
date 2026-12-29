@@ -1,0 +1,111 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "06bf40e129c7e3ebb7eb5e37abc368b28d0a918e",
+    "edges.geojson": "25a62ab9a27764d8393dcaa319c675cec07c0529",
+    "features.geojson": "2831c5ee4cd292a773a8912326fa22f615dcc653",
+    "frame.json": "72e340e7d5179e22109f59e6517a3610693a5a5a",
+    "trim.json": "bf0c333376e4f6d233b9722ed0d3c2e5702910b8",
+    "walkable.geojson": "7f83b2c2f7d6c866710fda9ce883783b74c81797"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "5097b3ee4b4c4ffe367f354b66d78d4e590c4c68",
+    "edges.geojson": "25a62ab9a27764d8393dcaa319c675cec07c0529",
+    "features.geojson": "2831c5ee4cd292a773a8912326fa22f615dcc653",
+    "frame.json": "72e340e7d5179e22109f59e6517a3610693a5a5a",
+    "trim.json": "bf0c333376e4f6d233b9722ed0d3c2e5702910b8",
+    "walkable.geojson": "7f83b2c2f7d6c866710fda9ce883783b74c81797"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "no-decor",
+   "text": "decor.svg has no shapes on purpose: the game map draws no landmark, the data has no water, and the fossil and the shell were taken out for F003 and F004.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-labels",
+   "text": "There are no labels on purpose: the game map prints only the title, the brief names no place, and the map has passages but no exits.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-stairs-no-arrows",
+   "text": "The slopes up to the three terraces have no tread lines in the texture, so they are ramps and stay plain floor. The terrace edges have no one-way arrows: slopes join each terrace to the cavern, and whether players can jump down the edges is not known.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "06bf40e129c7e3ebb7eb5e37abc368b28d0a918e",
+    "edges.geojson": "25a62ab9a27764d8393dcaa319c675cec07c0529",
+    "features.geojson": "2831c5ee4cd292a773a8912326fa22f615dcc653",
+    "frame.json": "72e340e7d5179e22109f59e6517a3610693a5a5a",
+    "trim.json": "bf0c333376e4f6d233b9722ed0d3c2e5702910b8",
+    "walkable.geojson": "7f83b2c2f7d6c866710fda9ce883783b74c81797"
+   },
+   "outputs": {
+    "decor.svg": "6bf3cc6da95049c603225e580372550ae604ac6c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "5097b3ee4b4c4ffe367f354b66d78d4e590c4c68",
+    "edges.geojson": "25a62ab9a27764d8393dcaa319c675cec07c0529",
+    "features.geojson": "2831c5ee4cd292a773a8912326fa22f615dcc653",
+    "frame.json": "72e340e7d5179e22109f59e6517a3610693a5a5a",
+    "trim.json": "bf0c333376e4f6d233b9722ed0d3c2e5702910b8",
+    "walkable.geojson": "7f83b2c2f7d6c866710fda9ce883783b74c81797"
+   },
+   "outputs": {
+    "decor.svg": "ae1375ed5730c070a1de41e6dd7f7feaf675afda",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

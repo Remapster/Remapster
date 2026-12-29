@@ -1,0 +1,77 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cavern",
+   "why": "the whole cavern and its tunnels: one floor with terraces, no storey over it",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the rock ceiling of the cavern and its tunnels"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:1992",
+      "0:1994"
+     ],
+     "why": "two thin rock shelves 7 to 10 yalms up the north-west wall, over the floor"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      279.5,
+      199.9,
+      286.6,
+      210.0
+     ],
+     "h": [
+      6.4,
+      11.8
+     ],
+     "why": "tops of those two shelves, which nobody can reach"
+    },
+    {
+     "op": "notfloor",
+     "box": [
+      268.6,
+      242.6,
+      275.4,
+      250.6
+     ],
+     "h": [
+      -1.2,
+      0.8
+     ],
+     "why": "ground sealed inside the rock mound 0:2503, a closed shell; people walk on the mound's top, which shows"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:421",
+      "0:423",
+      "0:537",
+      "0:539"
+     ],
+     "why": "tops of the four rock pillars that stand in the chasms, out of reach"
+    },
+    {
+     "op": "keep",
+     "ids": [
+      "0:421",
+      "0:423",
+      "0:537",
+      "0:539"
+     ],
+     "why": "the four rock pillars in the chasms stay whole, so that all four chasms look alike"
+    }
+   ]
+  }
+ ]
+}

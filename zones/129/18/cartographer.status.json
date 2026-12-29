@@ -1,0 +1,169 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "529fa4f8373ea86eb8159f870d31935a17c483c9",
+    "features.geojson": "586dac4feec2d8055d2a478a255d95ee80e64a41",
+    "frame.json": "62f4ab7093c7edf084fe659e5e467de1ef2d229b",
+    "trim.json": "595df8952f8e5b75dbd24298baffed0c045ed571",
+    "walkable.geojson": "7df453d1d56550cd5482d105b847e9d129a772cf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "529fa4f8373ea86eb8159f870d31935a17c483c9",
+    "features.geojson": "586dac4feec2d8055d2a478a255d95ee80e64a41",
+    "frame.json": "62f4ab7093c7edf084fe659e5e467de1ef2d229b",
+    "trim.json": "595df8952f8e5b75dbd24298baffed0c045ed571",
+    "walkable.geojson": "7df453d1d56550cd5482d105b847e9d129a772cf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crevice-pits",
+   "text": "The four crevices in the arena rim are pits: one closed line each, with their whole shape from the data. The game map draws only short cracks there. The tips of the rocks standing in them are left out.",
+   "applies_to": {
+    "box": [
+     1029,
+     845,
+     1203,
+     1091
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pit-shelf",
+   "text": "At the north and the east crevice the pit begins at the upper edge of the drop. The rock shelf 3.5 to 4 yalms lower, up to 10 px wide, lies inside the pit's fill on purpose. Drawn as floor with its own ledge, it read as four small rings along the rim (F001).",
+   "applies_to": {
+    "box": [
+     1036,
+     930,
+     1118,
+     1012
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "The game map closes the ends of the three ways west at 960,800, 832,928 and 960,1184. The brief lists them as passages to 129/13 and 129/17, so they are open, each with a short piece of floor beyond. In 3D a rock face stands across each, even with the whole zone loaded; it is taken to be the door the brief names.",
+   "applies_to": {
+    "box": [
+     790,
+     785,
+     964,
+     1196
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-lll",
+   "text": "The door _lll at 960,992 crosses the tunnel, which is open there at its full width of about 18 px. The door's box is 24 px long and reaches into the rock on both sides, so svgq.py doors reports a wall through it; no wall crosses the way.",
+   "applies_to": {
+    "box": [
+     954,
+     978,
+     966,
+     1006
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulders",
+   "text": "The boulders and low rock pillars on the floor of the arena and of the two chambers have no outline and the floor runs on under them. The game map shows none.",
+   "applies_to": {
+    "box": [
+     992,
+     776,
+     1120,
+     1178
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "529fa4f8373ea86eb8159f870d31935a17c483c9",
+    "features.geojson": "586dac4feec2d8055d2a478a255d95ee80e64a41",
+    "frame.json": "62f4ab7093c7edf084fe659e5e467de1ef2d229b",
+    "trim.json": "595df8952f8e5b75dbd24298baffed0c045ed571",
+    "walkable.geojson": "7df453d1d56550cd5482d105b847e9d129a772cf"
+   },
+   "outputs": {
+    "drawing.svg": "fe4c3d6b62f9a3f45d027ad5a75645049cfc3b29"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "529fa4f8373ea86eb8159f870d31935a17c483c9",
+    "features.geojson": "586dac4feec2d8055d2a478a255d95ee80e64a41",
+    "frame.json": "62f4ab7093c7edf084fe659e5e467de1ef2d229b",
+    "trim.json": "595df8952f8e5b75dbd24298baffed0c045ed571",
+    "walkable.geojson": "7df453d1d56550cd5482d105b847e9d129a772cf"
+   },
+   "outputs": {
+    "drawing.svg": "32f0206d1bf477be175ded06b1841bddf949b85f"
+   }
+  }
+ ]
+}

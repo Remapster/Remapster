@@ -1,0 +1,156 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cavern 0.984; all floor 0.984); marked not floor, in none of these shares: 89.9 m.u.² of reached floor: cavern.ops[2] 32.2 (tops of those two shelves, which nobody can reach); cavern.ops[3] 47 (ground sealed inside the rock mound 0:2503, a closed shell; people walk on the mound's top, which shows); cavern.ops[4] 10.7 (tops of the four rock pillars that stand in the chasms, out of reach); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "2831c5ee4cd292a773a8912326fa22f615dcc653",
+    "frame.json": "72e340e7d5179e22109f59e6517a3610693a5a5a",
+    "walkable.geojson": "7f83b2c2f7d6c866710fda9ce883783b74c81797"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "chasms",
+   "text": "The four black shapes are chasms: cracks in the cavern floor that run on behind the wall into dark shafts, 16 yalms deep (west and south-east) or 24 (east and south). Each has a rock pillar in it whose top is marked as not floor. The game map draws only small hooks at the cracks' mouths, not the shafts. In the preview the wall lines cross the chasms and follow the shafts in part. The data counts some of the bed near the mouths as floor; whether players can get down there is not known.",
+   "applies_to": {
+    "box": [
+     241,
+     242,
+     310,
+     310
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "chasm-boxes",
+   "text": "Boxes of the chasms, map units: east [292, 242, 310, 258], west [241, 271, 254, 287], south [258, 292, 274, 310], south-east [273, 289, 288, 305].",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "mound",
+   "text": "A round, stepped rock mound, up to 5 yalms high, whose top is floor (piece P2). The preview gives its edge no line. The ground under it (h -1 to 0.5) is sealed inside a closed shell, so most of it is marked as not floor: draw no hidden walls for it.",
+   "applies_to": {
+    "box": [
+     266,
+     240,
+     279,
+     253
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "terraces",
+   "text": "Three broad terraces about 4 yalms over the cavern floor, open to it by slopes at some sides. The lines inside the cavern are their edges, in pieces: north [277, 225, 301, 240], middle [259, 256, 283, 271], south-west [241, 290, 256, 316].",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-line-gaps",
+   "text": "Walls with no line, or only part of one, in the preview: the west side of the north tunnel near (294, 197), the east side of the tunnel near (250, 237), and the south-east side of the east tunnel and its chamber, (311, 277) to (320, 266). The walls are there.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelves-removed",
+   "text": "Piece P9 and the small pieces beside it are thin rock shelves 7 to 10 yalms up the cavern wall, out of reach. The trim removes them, and the brief's 'crosses the floor' does not hold: draw no bar there. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     279,
+     199,
+     287,
+     211
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rocks",
+   "text": "P17, P20, P22 and P23 are the tops of low grey boulders, up to 2 yalms high. The upper pieces under 20 square yalms are the tops of taller rocks and rock columns on the floor; the cut may have taken their tips. None is a bridge or a way.",
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dead-end",
+   "text": "The south-west tunnel ends here in the data and on the game map; the brief has no passage at it. Its wall is closed.",
+   "applies_to": {
+    "box": [
+     217,
+     322,
+     226,
+     331
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "removed-from-game-map",
+   "text": "The trim removes no shape that the game map draws: only the cavern ceiling and the shelves of 'shelves-removed'.",
+   "for": [
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "2831c5ee4cd292a773a8912326fa22f615dcc653",
+    "frame.json": "72e340e7d5179e22109f59e6517a3610693a5a5a",
+    "walkable.geojson": "7f83b2c2f7d6c866710fda9ce883783b74c81797"
+   },
+   "outputs": {
+    "trim.json": "bf0c333376e4f6d233b9722ed0d3c2e5702910b8"
+   }
+  }
+ ]
+}

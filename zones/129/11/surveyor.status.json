@@ -1,0 +1,112 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.994; all floor 0.994); marked not floor, in none of these shares: 76.5 m.u.² of reached floor: cave.ops[1] 74 (rock shelves (kai_w04*) in the wall of the north chamber, about 3 to 10 yalm up, no way up to them); cave.ops[3] 2.5 (tops of the free-standing rock pillars (eli_iwa*), nobody can climb them); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6f54b86af2fd374dfff742a94c5ae87b8d6fd528",
+    "frame.json": "1ecd771933debec9a0182e6d47eb3b57771e2337",
+    "walkable.geojson": "b4464f76792c93f99918c34eaac17adb86451bec"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-shelves",
+   "text": "The level 1 pieces along the walls of the north chamber (P1, P7 and P8 in the brief) are rock shelves in the wall, about 3 to 10 yalm up, with no way up to them. They are not bridges, although the brief says P1 and P7 cross the floor. The trim marks them as no floor and removes them. Draw no floor-L1 and no walls-hidden for them; the chamber's wall is the edge of the ground floor. Parts of the shelves lie behind the wall and also count as level 0 in walkable.geojson: the square bulges there at x 213 to 217 and x 231 to 232 (map units) are no floor. The game map draws none of this.",
+   "applies_to": {
+    "box": [
+     213,
+     216,
+     233,
+     239
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "Free-standing rock pillars, about 2 map units wide, stand on the floor at (222.6, 224.7), (219.6, 235.7), (231.4, 279.9) and (255, 320.2). They show as rings, cut through by the trim. Their tops are marked as no floor, and the wall lines leave them out as small things. The game map does not draw them.",
+   "applies_to": {
+    "box": [
+     213,
+     216,
+     264,
+     327
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "The wall lines miss one side of the tunnel in six places, though a wall is there; no tracing setting tried brought them in. Follow the floor's edge. In px: (913,864) to (920,832); (922,905) to (960,919); (915,996) to (917,1049); (1014,1193) to (1005,1245); (1085,1194) to (1152,1129); (991,1297) to (960,1303).",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     288,
+     347
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "one-level",
+   "text": "The cave is one level and no way crosses over another. The floor is at about 0 yalm in the north and south chambers, goes down to about -10 at the small chamber (232, 280) and up again to the crossing (248, 296); the tunnel east goes down to -30 at the passage to 129/13 (288, 280).",
+   "applies_to": {
+    "box": [
+     208,
+     208,
+     288,
+     347
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6f54b86af2fd374dfff742a94c5ae87b8d6fd528",
+    "frame.json": "1ecd771933debec9a0182e6d47eb3b57771e2337",
+    "walkable.geojson": "b4464f76792c93f99918c34eaac17adb86451bec"
+   },
+   "outputs": {
+    "trim.json": "de1aa6c1c14cdd2edd1493cdbe18d00c00f5482c"
+   }
+  }
+ ]
+}

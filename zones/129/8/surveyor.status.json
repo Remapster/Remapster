@@ -1,0 +1,127 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (cave 0.991; all floor 0.991); marked not floor, in none of these shares: 5.4 m.u.² of reached floor: cave.ops[1] 4.3 (top of a rock pillar standing in the west fissure, a hilltop nobody can reach); cave.ops[2] 1.1 (top of a rock pillar standing in the south fissure, a hilltop nobody can reach); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "6c246597e4d95dafe082ab0f0bb700f90ceed97e",
+    "frame.json": "9072b55466ebbc2ce4070fe4213d78c4ad9f4a9f",
+    "walkable.geojson": "cdc88da4948be717802273fafcaa86db512c3675"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "fissures",
+   "text": "Two deep fissures open in the floor at the south-west of the big chamber: one runs west from about (237, 291), its bottom at -16 yalm, the other south-west from about (249, 291), its bottom at -24. They are black in the picture. The game map draws their rims as crack lines. The floor data also has floor at their bottoms, joined on to the chamber's floor in walkable.geojson: that is the bottom of a pit, not a way on. The traced lines there are broken and jagged; take the rims from the picture and the game map.",
+   "applies_to": {
+    "box": [
+     223,
+     289,
+     252,
+     307
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-pillars",
+   "text": "Two rock pillars stand in the fissures, at (229, 296) and (242, 302). Their tops are marked as no floor: nobody can reach them and the game map does not draw them. walkable.geojson still has them, as pieces 5 and 10. Draw no floor there.",
+   "applies_to": {
+    "box": [
+     227,
+     294,
+     244,
+     303
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "boulder-level-1",
+   "text": "The only piece on level 1 (P6 in the brief) is the top of a group of boulders about 2 yalm high, in grass. It is no bridge and no storey: the chamber's floor goes on round it, and nothing needs a dashed line.",
+   "applies_to": {
+    "box": [
+     268,
+     269,
+     272,
+     272
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-stub",
+   "text": "The small traced loop beside the eastern fissure is a rock stub about 4 yalm high with plants round it, standing on the chamber's floor. The game map does not draw it as a shape of its own.",
+   "applies_to": {
+    "box": [
+     250,
+     292,
+     254,
+     300
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-gaps",
+   "text": "The traced walls have gaps along some tunnels where there is a wall in the picture: the tunnels between (280, 260) and (315, 266), the north side of the south-west tunnel by (244, 309), and the inner bend at (314, 253). These are not openings.",
+   "applies_to": {
+    "box": [
+     240,
+     245,
+     325,
+     315
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "6c246597e4d95dafe082ab0f0bb700f90ceed97e",
+    "frame.json": "9072b55466ebbc2ce4070fe4213d78c4ad9f4a9f",
+    "walkable.geojson": "cdc88da4948be717802273fafcaa86db512c3675"
+   },
+   "outputs": {
+    "trim.json": "d76eec737cb3665b847d4fdaa716a83454123cf8"
+   }
+  }
+ ]
+}

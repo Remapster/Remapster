@@ -1,0 +1,168 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9166b80f75530774bba5a19fca9705c497486730",
+    "features.geojson": "981f2ab621c4115d74b6f58feb960681a1c95e4a",
+    "frame.json": "087f9944a3aa919f95b38c42b2f31ce0ec3f8a70",
+    "trim.json": "c89ff9fe242be3c79d2d22d77d0f98de5cc807de",
+    "walkable.geojson": "d6b322b8d64c57ce217f16bc422eb464fe71cac7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "9166b80f75530774bba5a19fca9705c497486730",
+    "features.geojson": "981f2ab621c4115d74b6f58feb960681a1c95e4a",
+    "frame.json": "087f9944a3aa919f95b38c42b2f31ce0ec3f8a70",
+    "trim.json": "c89ff9fe242be3c79d2d22d77d0f98de5cc807de",
+    "walkable.geojson": "d6b322b8d64c57ce217f16bc422eb464fe71cac7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "open-ends",
+   "text": "The game map closes the walls at all five passages (129/1, 129/3, 129/6, 129/7, 129/8). They are open here on purpose, with a 32 px way past each (E-01, E-02).",
+   "applies_to": {
+    "box": [
+     850,
+     925,
+     1200,
+     1186
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "door-3l2",
+   "text": "svgq doors says 'wall through' at _3l2. No wall crosses the way: the game's box for the door is wider (24 px) than the way (about 17 px), so the two side walls of the way run through the ends of the box. The way is open at its true width.",
+   "applies_to": {
+    "box": [
+     1040,
+     1014,
+     1072,
+     1034
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rock-column",
+   "text": "A free-standing rock column people walk round, about 4 yalm across, stands here. It is left out on purpose, as on the other maps of the zone (F002): plain floor.",
+   "applies_to": {
+    "box": [
+     920,
+     1117,
+     932,
+     1128
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-shells",
+   "text": "The hall's east wall runs across the giant shell at (1096-1118, 1070-1098), not round its rim. A second shell lies flat at (1032-1056, 1076-1096). Two thin ridges at (1062-1083, 1077-1090) and (1017-1028, 1074-1085) in the texturemap look like shells standing upright in the ground, the larger up to about 1.6 yalm high: things, so they have no ledge. The game map draws none of them.",
+   "applies_to": {
+    "box": [
+     996,
+     1060,
+     1120,
+     1100
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "side-slab",
+   "text": "The ragged spur west of the northwest chamber is a slab of rock in the wall. The wall runs past it, as on the game map.",
+   "applies_to": {
+    "box": [
+     898,
+     1000,
+     914,
+     1012
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9166b80f75530774bba5a19fca9705c497486730",
+    "features.geojson": "981f2ab621c4115d74b6f58feb960681a1c95e4a",
+    "frame.json": "087f9944a3aa919f95b38c42b2f31ce0ec3f8a70",
+    "trim.json": "c89ff9fe242be3c79d2d22d77d0f98de5cc807de",
+    "walkable.geojson": "d6b322b8d64c57ce217f16bc422eb464fe71cac7"
+   },
+   "outputs": {
+    "drawing.svg": "a4a97c176f646d3d08a3e10a92787ad6261419ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "9166b80f75530774bba5a19fca9705c497486730",
+    "features.geojson": "981f2ab621c4115d74b6f58feb960681a1c95e4a",
+    "frame.json": "087f9944a3aa919f95b38c42b2f31ce0ec3f8a70",
+    "trim.json": "c89ff9fe242be3c79d2d22d77d0f98de5cc807de",
+    "walkable.geojson": "d6b322b8d64c57ce217f16bc422eb464fe71cac7"
+   },
+   "outputs": {
+    "drawing.svg": "140abce31178148e55dee5e88e540dc25aebe4f2"
+   }
+  }
+ ]
+}

@@ -1,0 +1,95 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "review",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fe4c3d6b62f9a3f45d027ad5a75645049cfc3b29",
+    "edges.geojson": "529fa4f8373ea86eb8159f870d31935a17c483c9",
+    "features.geojson": "586dac4feec2d8055d2a478a255d95ee80e64a41",
+    "frame.json": "62f4ab7093c7edf084fe659e5e467de1ef2d229b",
+    "trim.json": "595df8952f8e5b75dbd24298baffed0c045ed571",
+    "walkable.geojson": "7df453d1d56550cd5482d105b847e9d129a772cf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "32f0206d1bf477be175ded06b1841bddf949b85f",
+    "edges.geojson": "529fa4f8373ea86eb8159f870d31935a17c483c9",
+    "features.geojson": "586dac4feec2d8055d2a478a255d95ee80e64a41",
+    "frame.json": "62f4ab7093c7edf084fe659e5e467de1ef2d229b",
+    "trim.json": "595df8952f8e5b75dbd24298baffed0c045ed571",
+    "walkable.geojson": "7df453d1d56550cd5482d105b847e9d129a772cf"
+   }
+  }
+ ],
+ "handoff": [
+  {
+   "id": "decor-empty",
+   "text": "decor.svg and labels.json are empty on purpose. Inside the map the game map draws only the walls and the cracks in the arena rim. The floorplan has both, the cracks as four pits, which compose fills. The game map prints no name but the title, which mapgen adds. The brief lists no exits and no water. Boulders, grass and plants on the floor are in the 3D data only and are left out (T-06).",
+   "applies_to": {
+    "box": [
+     780,
+     720,
+     1210,
+     1210
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "slopes-no-stairs",
+   "text": "The tunnels climb from about -20 yalms at the arena and the north chamber to about -10 at the junction and about 0 at the west end. The texture and the 3D views I took of the slopes by the arena and the north chamber show bare rock with no treads, so they are ramps and have no stair lines (F-08).",
+   "applies_to": {
+    "box": [
+     830,
+     840,
+     1000,
+     1004
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fe4c3d6b62f9a3f45d027ad5a75645049cfc3b29",
+    "edges.geojson": "529fa4f8373ea86eb8159f870d31935a17c483c9",
+    "features.geojson": "586dac4feec2d8055d2a478a255d95ee80e64a41",
+    "frame.json": "62f4ab7093c7edf084fe659e5e467de1ef2d229b",
+    "trim.json": "595df8952f8e5b75dbd24298baffed0c045ed571",
+    "walkable.geojson": "7df453d1d56550cd5482d105b847e9d129a772cf"
+   },
+   "outputs": {
+    "decor.svg": "48096a7570c0ff14c4924e30c9e48e8896799c22",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

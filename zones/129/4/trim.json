@@ -1,0 +1,64 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave, its roof taken off; no walkable floor lies over other floor",
+   "target": [
+    {
+     "source": "main"
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the cave's roof and the walls that lean in over the floor's edge; at 3 yalms the walls still hide 3% of the floor"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:3298",
+      "0:3299",
+      "0:3300"
+     ],
+     "why": "narrow rock shelves in the north-west wall of the big chamber, up to 10 yalms over its floor; nobody can reach them"
+    },
+    {
+     "op": "drop",
+     "ids": [
+      "0:3298",
+      "0:3299",
+      "0:3300"
+     ],
+     "why": "the same shelves: they hide the chamber's floor below and reach out behind its wall"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:2927",
+      "0:2928",
+      "0:2929",
+      "0:2930",
+      "0:2931",
+      "0:4484"
+     ],
+     "why": "stacked rocks that make one column from floor to roof in the north-east chamber; the flat faces between them are no floor"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:447",
+      "0:449",
+      "0:485",
+      "0:565"
+     ],
+     "why": "tops of the four rock pillars that stand in the deep crevices; nobody can reach them"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4
+   }
+  }
+ ]
+}

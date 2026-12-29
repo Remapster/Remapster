@@ -1,0 +1,12 @@
+{"format": "remapster-trim/2", "trims": [
+  {"name": "cave", "why": "the whole cave, with the rock mound people walk on in the main chamber",
+   "target": [{"source": "main"}],
+   "exclude": [{"box": [239.0, 242.5, 249.8, 252.5], "h": [-31.5, -28.1]}],
+   "ops": [{"op": "cut", "above": 3, "why": "the cave's ceiling, rock over the floor"},
+           {"op": "notfloor", "box": [262.5, 265.4, 265.6, 268.1], "h": [-23.3, -21.6], "why": "top of a rock spire in the south-east rift, nobody can reach it"},
+           {"op": "notfloor", "box": [270.0, 247.8, 271.7, 249.9], "h": [-34.6, -33.0], "why": "top of a rock spire in the east rift, nobody can reach it"},
+           {"op": "notfloor", "box": [253.0, 225.6, 254.5, 227.2], "h": [-38.5, -37.1], "why": "top of a rock spire in the north rift, nobody can reach it"}]},
+  {"name": "under-mound", "why": "only the ground the data has under the rock mound; the mound is closed all round, so take the drawing from the cave trim",
+   "target": [{"source": "main", "box": [239.0, 242.5, 249.8, 252.5], "h": [-31.5, -28.1]}],
+   "ops": [{"op": "cut", "above": 3, "why": "the cave's ceiling, rock over the floor"},
+           {"op": "drop", "ids": ["0:2504"], "why": "the rock mound that lies over this ground"}]}]}

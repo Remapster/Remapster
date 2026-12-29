@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "1998661145558cabcab2370994ba3d1910126c29",
+    "edges.geojson": "394ff0f41d9c48dd756550b016e4e6ea128be6af",
+    "features.geojson": "8b45a515004cb4506a05921e94c7ede8374c8c9f",
+    "frame.json": "83a764082856ca7103733a6415730d194438fadc",
+    "trim.json": "46482f6b23585f052af3f32ac687ac175e8584ad",
+    "walkable.geojson": "3bbc1f1a3ef35487ce05c6446f8756d3618ba7ce"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "empty-decor",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the walls and the short cracks, and prints no name but the title; there is no water, exit, room or stair in the data, and T-06 says nothing is invented. The four tunnel ends are passages to other maps of the zone and get no label (E-04).",
+   "applies_to": {
+    "box": [
+     780,
+     880,
+     1160,
+     1350
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "no-one-way-arrows",
+   "text": "The three shelves beside the chasms are drops people may not climb back from (about 2 to 4 yalm), but they have no red arrow (E-09). They are only some 6 to 12 px deep, and the small arrow is 73 x 26 px: its head would lie in the pit, which gets no arrow, and hide the shelf. The shelves lead nowhere. Whether E-09 wants an arrow here all the same is yours to decide.",
+   "applies_to": {
+    "box": [
+     998,
+     1162,
+     1078,
+     1250
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "plants-and-rocks",
+   "text": "The texture and the 3D view show small plants, pale stones and a few standing rocks on the chamber floors, one of them a rock column on the west shelf at (1009, 1182). The game map draws none of them, so they are left out (T-06, L-09).",
+   "applies_to": {
+    "box": [
+     868,
+     980,
+     1115,
+     1245
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "1998661145558cabcab2370994ba3d1910126c29",
+    "edges.geojson": "394ff0f41d9c48dd756550b016e4e6ea128be6af",
+    "features.geojson": "8b45a515004cb4506a05921e94c7ede8374c8c9f",
+    "frame.json": "83a764082856ca7103733a6415730d194438fadc",
+    "trim.json": "46482f6b23585f052af3f32ac687ac175e8584ad",
+    "walkable.geojson": "3bbc1f1a3ef35487ce05c6446f8756d3618ba7ce"
+   },
+   "outputs": {
+    "decor.svg": "811b7bc06ae444d187cbeaddc6c9f8b8c0dbf4c3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}

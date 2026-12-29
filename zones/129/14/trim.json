@@ -1,0 +1,49 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: its tunnels and chambers, one storey",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave's ceiling over its tunnels and chambers"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:417",
+      "0:419",
+      "0:461",
+      "0:533",
+      "0:535"
+     ],
+     "why": "tops of five free-standing rock pillars in the chasms; nobody can reach them"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:2440",
+      "0:2441",
+      "0:2442",
+      "0:2443",
+      "0:2444",
+      "0:2445",
+      "0:1371"
+     ],
+     "why": "tops of two standing rocks on the chamber floors (the balanced rock at 254.8 256.6, the rock at 257.6 302)"
+    }
+   ],
+   "tracing": {
+    "waist_yalm": 0.4
+   }
+  }
+ ]
+}

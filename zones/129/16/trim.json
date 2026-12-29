@@ -1,0 +1,32 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave, one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "why": "the cave roof, one closed shell over the whole floor"
+    },
+    {
+     "op": "notfloor",
+     "ids": [
+      "0:425",
+      "0:464",
+      "0:541",
+      "0:543"
+     ],
+     "why": "tops of four rock pillars that stand alone in the chasms; nobody can reach them and the game map draws none"
+    }
+   ]
+  }
+ ]
+}

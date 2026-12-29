@@ -1,0 +1,171 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "43cb6bb8d95e8ab581b7c2e523185016cbefa0ac",
+    "features.geojson": "a511657fdb3b4a8da8871889778f74cac41eb8cc",
+    "frame.json": "d10082845c00deeeead3136aa54916d5dc26774b",
+    "trim.json": "d52734368a58e82fdc543ec93f5b8790a3e1024b",
+    "walkable.geojson": "70feed08a3f33d2c1fd67dda977f6e41eaf4cb09"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "43cb6bb8d95e8ab581b7c2e523185016cbefa0ac",
+    "features.geojson": "a511657fdb3b4a8da8871889778f74cac41eb8cc",
+    "frame.json": "d10082845c00deeeead3136aa54916d5dc26774b",
+    "trim.json": "d52734368a58e82fdc543ec93f5b8790a3e1024b",
+    "walkable.geojson": "70feed08a3f33d2c1fd67dda977f6e41eaf4cb09"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "crevice-pits",
+   "text": "The four closed shapes with data-pit are deep crevices in the cave wall, 16 to 24 yalm below the chamber floor. The game map leaves them out as rock and draws only cracks there; they are drawn because the chamber floor really ends there. They are no passages. Each runs a little way into the crevice and closes there, three in a point and the north-west one with a short blunt end; the crevices go on further in the rock, which is left out. No crack lines are drawn (F001).",
+   "applies_to": {
+    "box": [
+     1092,
+     982,
+     1208,
+     1264
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "crevice-shelves",
+   "text": "The ledges beside the east and the north-west pit are real: shelves about 2 to 4.5 yalm below the chamber floor, at the pit's edge. The game map does not draw them. The north-west ledge is two shelves drawn as one. People can drop onto them from the chamber but not walk back up.",
+   "applies_to": {
+    "box": [
+     1126,
+     1164,
+     1184,
+     1204
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-dead-end",
+   "text": "The way north at (1004,874) ends in rock, as on the game map. It is no passage.",
+   "applies_to": {
+    "box": [
+     980,
+     868,
+     1014,
+     914
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passage-ends",
+   "text": "The game map closes the six passages with a round end; they are open here because each leads to another map of the zone. The door at (1184,1088) stands inside this map, so the way runs on there without a line.",
+   "applies_to": {
+    "box": [
+     860,
+     924,
+     1200,
+     1316
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rocks-left-out",
+   "text": "Standing rocks at (1157,1032), (1150,1014) and (990,926) are left out on purpose, as on the other maps of the zone (F002). The floor runs on under them.",
+   "applies_to": {
+    "box": [
+     984,
+     920,
+     1165,
+     1039
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "43cb6bb8d95e8ab581b7c2e523185016cbefa0ac",
+    "features.geojson": "a511657fdb3b4a8da8871889778f74cac41eb8cc",
+    "frame.json": "d10082845c00deeeead3136aa54916d5dc26774b",
+    "trim.json": "d52734368a58e82fdc543ec93f5b8790a3e1024b",
+    "walkable.geojson": "70feed08a3f33d2c1fd67dda977f6e41eaf4cb09"
+   },
+   "outputs": {
+    "drawing.svg": "c1e06ce0bfe200baa879fa6323291a309bda11e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "43cb6bb8d95e8ab581b7c2e523185016cbefa0ac",
+    "features.geojson": "a511657fdb3b4a8da8871889778f74cac41eb8cc",
+    "frame.json": "d10082845c00deeeead3136aa54916d5dc26774b",
+    "trim.json": "d52734368a58e82fdc543ec93f5b8790a3e1024b",
+    "walkable.geojson": "70feed08a3f33d2c1fd67dda977f6e41eaf4cb09"
+   },
+   "outputs": {
+    "drawing.svg": "bb2675209b291efa35584f7c04c9f1724cc086cb"
+   }
+  }
+ ]
+}
