@@ -12,3 +12,7 @@ There were no remarks and no findings.
 
 - Whether the ice pillar should be on the map at all, as the game map leaves it out.
 - Where its outline belongs: the ice slopes out softly, and the data counts the slope as floor. The line follows the foot.
+
+# Round r1
+
+The floorplan changed in one place: the wall now runs round the tall rock at the east spur, beside the ice pillar. Nothing of the decor touches it, so `decor.svg` and `labels.json` are unchanged. The way between the pillar and the rock is still open. There were no findings for the decorator.
