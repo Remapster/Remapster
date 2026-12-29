@@ -1,10 +1,17 @@
-# Decorator report, 83/0 Vunkerl Inlet [S], r0
+# Decorator report, 83/0 Vunkerl Inlet [S], r1
 
-No remarks or findings were open.
+## Round r1
+
+- F001 fixed: the three ramps are open.
+- F002 fixed: the tower at Ludiwa Spring is lower and a little smaller, clear of the wall.
+- F004 fixed: every tree stands clear of lines; ten are taken out where the floor is too narrow.
+- F005 partly: trees added west of Lake Jaroia and north-west of Memjar Spring; no room at the other three spots.
+
+## The map
 
 - Water: the inlet with its rivers and the open sea, Ludiwa Spring, Lake Jaroia, Memjar Spring. Pale banks beside the two western bridges, as on the game map.
 - Landmarks: the tower at Nashron's Fist, three more towers and the lighthouse, seen in the 3D view.
-- Decorations: trees near where the game map draws them, but fewer, since the narrow ways have no room for all; three one-way arrows.
+- Decorations: trees near where the game map draws them, but fewer, since the narrow ways have no room for all; none on the south bank (H-8) or in the hollow at E-10; three one-way arrows.
 - Labels: four exits, the three waters and Nashron's Fist.
 
 ## Unsure

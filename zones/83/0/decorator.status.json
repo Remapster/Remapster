@@ -20,6 +20,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "19ca3f4cb144d07166151fef955703fdfc18d4d1",
+    "edges.geojson": "83eb1429c7907705cb9d56cb9799e66b8d33216b",
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+    "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -98,7 +116,7 @@
   },
   {
    "id": "extra-towers",
-   "text": "The game map marks only the tower at Nashron's Fist. The towers at (1368,752), (838,608) and (554,1419) and the lighthouse at (1574,655) are real buildings in the 3D view, added as landmarks. Two of them are moved 4 to 6 px off the wall line.",
+   "text": "The game map marks only the tower at Nashron's Fist. The towers at (1368,752), (835,605) and (554,1411) and the lighthouse at (1574,655) are real buildings in the 3D view, added as landmarks. The one at (835,605) stands about 10 px south-east of its true foot and at 90 % size, to clear the wall and the ledge.",
    "applies_to": {
     "box": [
      540,
@@ -131,6 +149,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "fewer-trees",
+   "text": "The map has fewer trees than the game map on purpose: a tree stands only where its whole shape is clear of walls, ledges, ramps and shores. The south bank (H-8) and the hollow at E-10 have none for that reason.",
+   "applies_to": {
+    "box": [
+     650,
+     970,
+     1130,
+     1360
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
   }
  ],
  "pending": [
@@ -148,6 +184,23 @@
    },
    "outputs": {
     "decor.svg": "ea7d0b62b7943e2bc87cfe784bf79b407a3c90c6",
+    "labels.json": "23873626a202d5beab10b6ff26e9eaa4d4f02e23"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "19ca3f4cb144d07166151fef955703fdfc18d4d1",
+    "edges.geojson": "83eb1429c7907705cb9d56cb9799e66b8d33216b",
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "275c948953baa04bb07021f2292e0d63ce80979b",
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+    "walkable.geojson": "e8aa502a9a4f49083bb36a5af624c798bf6cff16"
+   },
+   "outputs": {
+    "decor.svg": "ce8deddc3114860e1b263c142794d00d7d6ef14c",
     "labels.json": "23873626a202d5beab10b6ff26e9eaa4d4f02e23"
    }
   }
