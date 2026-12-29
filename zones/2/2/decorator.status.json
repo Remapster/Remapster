@@ -1,0 +1,118 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "44a2a2f3471731e90e86f675ffbbe912043f18e9",
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "ferry-not-drawn",
+   "text": "The data has the decks of a ferry at the North Landing dock, but the feedback names no ship here, so none is drawn. If the editors want it, they need to say which ship and which way it lies.",
+   "applies_to": {
+    "box": [
+     1028,
+     1008,
+     1067,
+     1046
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "logs-not-drawn",
+   "text": "Four logs and a few posts float beside the dock. The game map does not show them, and at about 12 by 1 px each they would run together into one blot, so they are left out on purpose.",
+   "applies_to": {
+    "box": [
+     1008,
+     1024,
+     1026,
+     1040
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "river-ends-fade",
+   "text": "The river fades out at both ends, as on the game map, with no line across. South of y 1184 there is no measured water here; that strip only carries the fade.",
+   "applies_to": {
+    "box": [
+     1100,
+     732,
+     1340,
+     1224
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "landing-leader",
+   "text": "North Landing stands where the game map prints it, with a leader as there. The dot is in the middle of the landing's floor, not at the foot of the dock as on the game map, so that it keeps clear of the lines (N-11).",
+   "applies_to": {
+    "box": [
+     660,
+     1030,
+     1000,
+     1215
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "44a2a2f3471731e90e86f675ffbbe912043f18e9",
+    "edges.geojson": "816967bdc7a06030b256aaf0b94a8679c1d252e9",
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   },
+   "outputs": {
+    "decor.svg": "16d9a00d898084916d69ad7dfcced8237f3f6ca5",
+    "labels.json": "8630cb738f12f65318b5f1e4ace911bfe9452acf"
+   }
+  }
+ ]
+}
