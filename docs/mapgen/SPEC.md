@@ -287,7 +287,7 @@ The agent works in a sandbox folder, `agent-in/` in the map's run folder (`<work
 | `heightmap.*` | the floor height per level; where it has no value there is no floor on that level |
 | `features.geojson` | boxes and points: doors, exits, sub-areas, markers |
 | `gallery/` | the style examples of 9.5, from other zones |
-| `style/` (copies of ~~`docs/style/style-sheet.md`,~~ `assets/style/tokens.json` and `assets/style/tokens.css`, and of `assets/stencils/` from the repository root, but for the door, stairs and ladder stencils, which the map does not draw, here and in `stencils.svg`: 2026-12-20; since 2026-12-29 also but for art whose `zones` in the tokens do not name the map's zone; the decorator and the reviewer get `stencil-gallery-*.png`, every stencil with its id and use, made by `build.py` from the tokens) | the drawing vocabulary |
+| `style/` (copies of ~~`docs/style/style-sheet.md`,~~ `assets/style/tokens.json` and `assets/style/tokens.css`, and of `assets/stencils/` from the repository root, but for the door, stairs and ladder stencils, which the map does not draw, here and in `stencils.svg`: 2026-12-20; since 2026-12-29 the decorator and the reviewer get `stencil-gallery-*.png`, the common stencils with id and use, made by `build.py` from the tokens; the specialized ones are in the folder only, each with its use in its first lines) | the drawing vocabulary |
 | `exits.json` | the generated exit and passage-stub ornaments only, taken from `zones/<zone>/<id>/ornaments.json`, plus `docs/ornaments/format.md` |
 | `drawing.svg`, `labels.json` | its previous work, if any |
 

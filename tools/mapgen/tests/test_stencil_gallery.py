@@ -1,4 +1,4 @@
-"""The stencil gallery (tools/style/gallery.py): of the stencils and tokens as they are now, every stencil in it once."""
+"""The stencil gallery (tools/style/gallery.py): of the stencils and tokens as they are now, every common stencil in it once."""
 import copy
 import json
 import os
@@ -36,12 +36,16 @@ class StencilGalleryTests(unittest.TestCase):
                 self.assertLessEqual(max(im.size), 1500, 'a role would see it smaller: split it (PAGES)')
         self.assertEqual([os.path.basename(p) for p in sandbox.STENCIL_GALLERY], [f'{n}.png' for n in SG.names()])
 
-    def test_every_stencil_a_role_may_use_is_in_it_and_no_other(self):
+    def test_it_has_the_common_stencils_and_says_where_the_others_are(self):
         ids = re.findall(r'class="id"[^>]*>rm-([\w-]+)<', ''.join(read(SG.FOLDER, f'{n}.svg') for n in SG.names()))
-        self.assertEqual(sorted(ids), sorted(set(self.names) - {*sandbox.NO_STENCILS, 'compass'}))
+        self.assertEqual(sorted(ids), sorted(n for n in self.names if self.tokens['stencils'][n]['gallery'] == 'common'))
+        self.assertEqual({n for n in self.names if self.tokens['stencils'][n]['gallery'] == 'none'}, {*sandbox.NO_STENCILS, 'compass'})
+        self.assertNotIn('banner-', ''.join(ids))
+        for n in SG.names():
+            self.assertIn(SG.NOTE, read(SG.FOLDER, f'{n}.svg'))
 
-    def test_a_stencil_without_its_use_stops_the_build(self):
-        for key in ('use', 'group'):
+    def test_a_stencil_without_its_mark_use_or_group_stops_the_build(self):
+        for key in ('gallery', 'use', 'group'):
             t = copy.deepcopy(self.tokens)
             del t['stencils']['tree'][key]
             with self.assertRaisesRegex(SystemExit, 'stencils.tree'):

@@ -20,7 +20,7 @@ canvas of 2048 x 2048 px, so every position in their sandboxes is in px (SPEC 25
 converted from map units, and so is a drawing from before that. Their sandboxes also hold:
 - ximap.py (the viewer, SPEC 26), measure.py and svgedit.py (svgq's path editing) from tools/mapgen/agent/, style/
   (assets/stencils/), pinned like the skill,
-  tokens.css with the px classes only, and stencils.json, each stencil's size and anchor, and `live` for a ship; none that is another zone's own (`zones`); for the decorator and the reviewer stencil-gallery-*.png, all of them with ids;
+  tokens.css with the px classes only, and stencils.json, each stencil's size and anchor, and `live` for a ship; for the decorator and the reviewer stencil-gallery-*.png, the common ones with their ids;
 - exits.json (the ornament file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent
   labels; each anchor in px) and brief.md, which agent-in regenerates in the run folder;
 - features.geojson (RID boxes and markers) and the texture and height map of each extracted layer
@@ -118,7 +118,7 @@ START = 'START.md'                          # the round message, placed (session
 LEGACY = tuple(f'{c}{x}' for c in ('drawcheck', 'decorcheck') for x in ('.json', '.md', '-details.md', '.log')) + \
     ('preview.log',)
 STENCILS = 'assets/stencils'
-STENCIL_GALLERY = [f'assets/style/stencil-gallery-{i}.png' for i in (1, 2, 3)]     # all a role may use, with id and use
+STENCIL_GALLERY = [f'assets/style/stencil-gallery-{i}.png' for i in (1, 2)]     # the common ones, with id and use
 NO_STENCILS = ('door', 'stairs', 'ladder')     # not among a role's stencils: no door symbols, and stairs are lines (F-08)
 SVGEDIT = ('svgedit.py', 'tools/mapgen/agent/svgedit.py')   # svgq's path editing: not the surveyor's, who draws no SVG
 SVGQ = [('svgq.py', 'tools/mapgen/agent/svgq.py'),      # every role's: the SVGs by element (SPEC 28), and the
@@ -1429,7 +1429,7 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
     stencils = os.path.join(repo, STENCILS)
     with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
         sizes = {k: v for k, v in json.load(fh)['stencils'].items() if k != 'note'}
-    out = {*NO_STENCILS, *(k for k, v in sizes.items() if bundle.frame()['zone'] not in v.get('zones', [bundle.frame()['zone']]))}      # another zone's own
+    out = set(NO_STENCILS)
     for name in sorted(os.listdir(stencils)):
         if name == 'stencils.svg':          # all of them in one file: without the symbols the map draws none of,
             with open(os.path.join(stencils, name), encoding='utf-8') as fh:     # and without the authors' titles
@@ -1443,7 +1443,7 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         had = os.path.join(bundle.zone, 'decor.svg')              # a drawn map's decor may have a class no role uses now
         place('style/tokens.css', LY.role_css(fh.read(), LY.without_styles(_read(had)) if os.path.exists(had) else ''))
-    place('style/stencils.json', json_text({k: {n: v[n] for n in ('size_px', 'anchor_px', 'live') if n in v}
+    place('style/stencils.json', json_text({k: {n: v[n] for n in ('size_px', 'anchor_px', 'live', 'use') if n in v}
                                             for k, v in sizes.items() if k not in out}))
     for src in STENCIL_GALLERY if R.name in ('decorator', REVIEWER) else ():
         rel = f'style/{os.path.basename(src)}'

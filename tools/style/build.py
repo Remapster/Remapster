@@ -4,13 +4,13 @@ Run from the repo root:  python3 -I tools/style/build.py [--png]
 
 Writes:
   assets/style/tokens.css            CSS classes for every palette colour, stroke and label (see style-sheet.md)
-  assets/stencils/<name>.svg         only the <style id="rm-tokens"> block, refreshed from the tokens; of the red arrows
+  assets/stencils/<name>.svg         only the <style id="rm-tokens"> block and the line on its use, from the tokens; of the red arrows
                                      (one-way, two-way) the drawing too, from `red_arrow.tail` (arrows.py; --tail sets it)
   assets/stencils/patterns.svg       the same block
   assets/ornaments/*.svg             the same block
   assets/stencils/stencils.svg       every symbol, pattern and filter in one file, with a catalogue to look at
   assets/examples/style/*.jpg        reference crops of the hand-drawn maps
-  assets/style/stencil-gallery-*.svg the stencils a role may use, with their ids and when to use each (gallery.py); .png with --png
+  assets/style/stencil-gallery-*.svg the common stencils, with their ids and when to use each (gallery.py); .png with --png
   assets/style/preview.svg           the review sheet
   assets/style/preview.png           with --png, rendered by rsvg-convert
 
@@ -174,6 +174,17 @@ def filters(t):
 
 # ---------------------------------------------------------------- stencils
 
+def say_use(path, text, use):
+    """The words on when to use a stencil, from the tokens, in its file too: a role that searches the folder finds them there."""
+    new = re.sub(r'<!-- Use: .*? -->\n', '', text)
+    if use:
+        new = new.replace('<svg ', '<!-- Use: %s -->\n<svg ' % use.replace('--', '-'), 1)
+    if new != text:
+        with open(path, 'w') as f:
+            f.write(new)
+    return new
+
+
 def read_stencils(t, css):
     specs = t['stencils']
     files = sorted(f[:-4] for f in os.listdir(STENCILS)
@@ -191,6 +202,7 @@ def read_stencils(t, css):
             text = arrows.redraw(n, text, t['red_arrow']['tail'])
             with open(path, 'w') as f:
                 f.write(text)
+        text = say_use(path, text, specs[n].get('use'))
         found = SYMBOL_RE.findall(text)
         if len(found) != 1:
             sys.exit('%s: expected one <symbol>, found %d' % (path, len(found)))

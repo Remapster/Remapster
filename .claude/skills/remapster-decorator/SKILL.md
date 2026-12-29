@@ -27,7 +27,7 @@ The cartographer drew the walls and floors. You add what makes them read as a re
 - `gamemap.webp`: the game map. `xi` shows it lined up, as `gamemap`.
 - `texturemap.<trim>.webp`, `heightmap.<trim>.webp`, and `water.webp` if the map has water.
 - `rooms.geojson`: the floor of each room.
-- `style/tokens.css`: the classes you may use. `style/stencils.json`: the stencils. `style/stencil-gallery-1.png` to `-3.png` show them all, each with its id and when to use it.
+- `style/tokens.css`: the classes you may use. `style/stencils.json`: the stencils. `style/stencil-gallery-1.png` and `-2.png` show the common ones, each with its id and when to use it. Specialized ones, made for one map or a few, are not shown: search `style/stencils/`, where the first lines of each file say what it is for.
 - `gallery/`: spots in other zones, each as texture, heights and drawn map side by side, with a caption in `gallery.json`. Look through it before you draw, for the style and how plain the shapes are. It is not a source for this map, and the style guide goes before it.
 - `findings.json`: every finding, with what was said on it. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 - `changed.svg`, when there: shapes that somebody changed on master in the finished map, in px and with their ids. Your message says which are yours to take over into your files.
