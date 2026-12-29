@@ -1,0 +1,194 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "bfc5fa6ad41039bbd2b709baeee84955285afbb4",
+    "features.geojson": "51b73ba9fa38a2cead8a83edd069e258e7e18057",
+    "frame.json": "f66b0d419f907ddde8d89bf27cf8f003e829164b",
+    "trim.json": "f50768b916055d7c9186b6886b58e694103f96de",
+    "walkable.geojson": "70da274c6eebe5c0508424d2995914489aeef0c3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "coast-from-gamemap",
+   "text": "All coasts (walls wall-101 and up) follow the game map: Sharug Isle, Dvucca Isle, the east shore and every islet. The 3D data has no shore, only square blocks of terrain. They are wall lines with bare paper on the land side; the sea and the inlets on their other side are the decorator's to fill. Where the game map lets a coast fade out near the frame, the line ends open there: O-6 to O-15, I-15, J-15, M-15, N-15. The water has to be closed off by the frame.",
+   "applies_to": {
+    "box": [
+     840,
+     470,
+     1975,
+     1980
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "floor-island",
+   "text": "The only floor of this map. It has no exit in the data, so svgq reach calls it an island. That is no mistake.",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     958,
+     893,
+     1090,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "floor-edge",
+   "text": "The outer edge of the two squares is drawn uneven along the limit of the walkable data. No bank stands there; the game map closes its floor with a line too, up to 15 px further in. The larger floor is on purpose.",
+   "applies_to": {
+    "box": [
+     958,
+     893,
+     1090,
+     1090
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "way-shoulders",
+   "text": "The sides of the way between the squares stand on the banks, 3 to 5 yalms high, not on the data's floor edge 3 to 6 px outside them: that strip is the top of the banks. The west edge of the north square south of y 919 stands on its bank of 2 yalms in the same way.",
+   "applies_to": {
+    "box": [
+     1024,
+     918,
+     1052,
+     1002
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-bank-left-out",
+   "text": "The high ground west of the pond, x 960 to 970, y 1017 to 1064, is walkable in the data but left out: steps of 1.6 yalms and more close it off on every side (climb is 1). The game map leaves it out too. The corner south of it, y 1066 to 1086, stays: a slope without a step leads up at about 968,1080.",
+   "applies_to": {
+    "box": [
+     958,
+     1014,
+     974,
+     1088
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "basin-ledges",
+   "text": "The short lines inside the squares are ledges of about 2 yalms at the rim of the two hollows. They end open where the slope can be walked. The game map does not draw them inside the floor.",
+   "applies_to": {
+    "box": [
+     1012,
+     918,
+     1090,
+     1050
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pond",
+   "text": "The bay in the floor at the west edge is the pond: fill it with water. Its north and south banks are ledges and its west side is the high bank; its flat east side has no line yet and needs the pond's edge from 985,1031 by 989,1040 to 983,1050.",
+   "applies_to": {
+    "box": [
+     968,
+     1030,
+     990,
+     1052
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "doors-no-opening",
+   "text": "Door _27b lies at the small rock in the north square, about 1 yalm wide: no wall, so no opening. The rock is too small for an outline (W-08). Door _275 lies on Dvucca Isle, which has no floor on this map: nothing is drawn for it.",
+   "applies_to": {
+    "box": [
+     1050,
+     914,
+     1063,
+     928
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "bfc5fa6ad41039bbd2b709baeee84955285afbb4",
+    "features.geojson": "51b73ba9fa38a2cead8a83edd069e258e7e18057",
+    "frame.json": "f66b0d419f907ddde8d89bf27cf8f003e829164b",
+    "trim.json": "f50768b916055d7c9186b6886b58e694103f96de",
+    "walkable.geojson": "70da274c6eebe5c0508424d2995914489aeef0c3"
+   },
+   "outputs": {
+    "drawing.svg": "b67dbc8541d26bf55aad4fff3957651c940e11de"
+   }
+  }
+ ]
+}
