@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -191,7 +191,34 @@
     "cartographer:east-bank-strips",
     "decorator:river-course-water"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "d81d8658d534191dd75c3831e19e550e6443e853",
+      "drawing.svg": "75929a9373926aa3a2544d44db03674f5abb77da",
+      "labels.json": "82dde2975991f6815356ccff23584204f6444ffd",
+      "map.svg": "b1010142afdf0b57613d53b058549a67e24b01a7"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "I-9/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "A tiny loop where the river's shore meets the landing"
+      }
+     ],
+     "remarks": {
+      "cartographer:east-bank-strips": "f09156919652",
+      "cartographer:river-course": "89f274d44cc4",
+      "decorator:river-course-water": "a6a220555662"
+     }
+    }
+   ],
    "redo": [
     "cartographer",
     "decorator",
@@ -201,7 +228,45 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:river-course",
+     "cartographer:east-bank-strips",
+     "decorator:river-course-water"
+    ],
+    "remarks": {
+     "cartographer:river-course": "89f274d44cc4",
+     "cartographer:east-bank-strips": "f09156919652",
+     "decorator:river-course-water": "a6a220555662"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+      "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+      "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "a94114bf4618563c0c7779f9e0b9aebd29717bef",
+      "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+      "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+      "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+      "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+      "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+     },
+     "decorator": {
+      "decorator.feedback.json": "16ceba2080671c5eb0d5d98effac4ca8d8d23fc4",
+      "drawing.svg": "75929a9373926aa3a2544d44db03674f5abb77da",
+      "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+      "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+      "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+      "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+      "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -244,6 +309,16 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "loop 3 started: feedback changed since the last loop; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "2/1",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -142,6 +142,65 @@
     "I-9": "unchanged"
    },
    "summary": "Both water names now belong clearly to their water: Emfea Waterway stands beside the river, Newtpool has a leader into its pool. Nothing else on the map moved, nothing new was found, and no finding is left open."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-29T05:52Z",
+   "reviewed": {
+    "decor.svg": "d81d8658d534191dd75c3831e19e550e6443e853",
+    "drawing.svg": "75929a9373926aa3a2544d44db03674f5abb77da",
+    "labels.json": "82dde2975991f6815356ccff23584204f6444ffd",
+    "map.svg": "b1010142afdf0b57613d53b058549a67e24b01a7"
+   },
+   "coverage": {
+    "G-4": "the river fades out north-west where the game map ends it; wall-2 tapers with it, no line across",
+    "H-4": "wall-9 follows the game map's east shore, no steps",
+    "G-5": "west shore wall-2 smooth, as on the game map; no floor on the cliff slopes at the cut, rightly",
+    "H-5": "both shores and the islet wall-36 as on the game map, water stops at every line",
+    "I-5": "east shore wall-9 smooth, bare paper beyond it, as on the game map",
+    "I-6": "both shores as on the game map; no light strip along the east bank any more",
+    "G-6": "landing closed to the rock, tunnel mouth open at b4, landing shore joins wall-2 at d2; leader of Central Landing clear",
+    "H-6": "inlet as on the game map; pier laid floor, its door belongs to the barge, no opening needed",
+    "G-7": "landing's rock walls join, knoll with its rock, both leaders clear of it",
+    "H-7": "landing's shore and wall-20 meet the game map's shore at a2 and b4 without a gap; the bare land between is the game map's",
+    "F-7": "west bay of the landing closed; Newtpool's leader crosses its edge cleanly",
+    "F-8": "covered ways dashed, side chamber ends closed as on the game map",
+    "I-7": "channels and island shores as on the game map, all closed; full lines are right for coast (S-04)",
+    "J-7": "east shore as on the game map, no strip; Emfea Waterway stands beside its river, clear of the shore",
+    "I-8": "the hooked channels run through as on the game map, island outlines closed",
+    "J-8": "east shore and island wall-35 as on the game map, no strip on the bank",
+    "G-8": "tunnel mouth at a1 open, landing strip closed, its shore joins wall-1; tunnel chambers dashed",
+    "H-8": "Newtpool's leader ends on open water in the pool, nearer the islets than before; islet and island outlines closed",
+    "G-9": "tunnel mouths at b2 and c4 open, landing edges join the shore at d3, islet bare as accepted in F003",
+    "H-9": "neck of the landing open, wall-3 and wall-23 join at a3, island tip as on the game map",
+    "F-9": "covered ways run through, west end closed: no exit is in the data there",
+    "F-10": "way to exit z022 open all along, both sides dashed",
+    "I-9": "landing shore meets the game map's shore; small loop where wall-8 meets the landing at b4, raised as low",
+    "J-9": "landing arm closed, joins the shore at c3; wall-35 closed",
+    "I-10": "landing closed to the rock, inner rock wall-26 bare as on the game map, knoll with its rock",
+    "J-10": "pier laid floor, its door belongs to the barge; landing and wall-12 join at c4; leader ends on the landing",
+    "K-9": "east arm runs on round the island as on the game map",
+    "L-9": "bare paper beyond wall-9, no light strip",
+    "K-10": "both arms open, island wall-32 follows the game map, its flat cut is gone",
+    "L-10": "east shore as on the game map, no light strip",
+    "G-10": "landing's rock edge closed, foot of the bay at d4 as in the data, ledge tapers where the slope is walked",
+    "H-10": "knoll and ledge as before; wall-6 joins the landing at b3, south arm as on the game map",
+    "H-11": "south arm fades out between its tapering shores, as on the game map",
+    "I-11": "tunnel mouth at d1 open; the dark end at c1 stops short of the landing, as the surveyor found",
+    "J-11": "south shore wall-12 as on the game map; the leader of South Landing runs clear",
+    "I-12": "way to exit z020 open, both sides dashed, chamber closed; South Landing clear of it",
+    "K-11": "the two arms join south of the island as river-course asks; island tip closed",
+    "L-11": "east shore as on the game map, no steps",
+    "K-12": "joined river, south shore smooth and as on the game map",
+    "L-12": "the river goes on and fades out where the game map ends it, both shores taper"
+   },
+   "remarks": {
+    "cartographer:river-course": "followed",
+    "cartographer:east-bank-strips": "followed",
+    "decorator:river-course-water": "followed"
+   },
+   "summary": "The river now follows the game map from H-5 to L-12: its two arms join at K-11 and it runs on to L-12, with no steps in the shores and no strips on the east bank. The landings keep the data's shapes and join the new shores without a gap. Only a tiny loop where two lines meet at I-9 is left, a blemish."
   }
  ],
  "findings": [
@@ -432,6 +491,38 @@
    "title": "Newtpool stands over 200 px from its pool",
    "text": "The pool is the water round the two islets at (945, 1105) and (976, 1071). The name stands on bare paper at (648, 930), with the west tunnels and the landing between, and no leader, so it seems to name the land or the tunnels. The game map draws a leader from the name to about (943, 1080), in the pool. Right: the name in or right beside the pool (N-08); if it does not fit there clear of the shores and islets, a leader as on the game map, ending on open water, over as few lines as can be (N-03, N-11).",
    "status": "fixed"
+  },
+  {
+   "id": "F007",
+   "role": "cartographer",
+   "cell": "I-9/b4",
+   "box": [
+    1130,
+    1180,
+    1144,
+    1200
+   ],
+   "ids": [
+    "wall-8",
+    "wall-26",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "A tiny loop where the river's shore meets the landing",
+   "text": "At (1135,1184) wall-8 ends on wall-26, which turns back there in a narrow hook: (1137,1193), (1134,1190), (1135,1184), (1139,1187), (1139,1192). The two sides lie only about 4 px apart, so on the finished map they close to a small eyelet with a sliver of floor in it. The game map has a plain corner there (W-07, M-02). Right: wall-26 comes up to one simple corner at about (1138,1193) and goes on from there to (1148,1200), and wall-8 ends on that corner, with floor-5 and the water following the lines. Only this corner changes; the rest of both lines is right.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
