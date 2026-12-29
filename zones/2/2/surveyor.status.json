@@ -1,0 +1,157 @@
+{
+ "format": "remapster-status/2",
+ "role": "surveyor",
+ "state": "pending",
+ "history": [
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (landing 0.995; all floor 0.995); marked not floor, in none of these shares: 1134.4 m.u.² of reached floor: landing.ops[1] 1090 (cliff shelves and hilltops round the valley and the river; the ground people use lies under about 15 yalms, the shelves start at about 23, and steep rock slopes lie between); landing.ops[2] 14.1 (west part of the ferry at the dock: the data has its decks, but nothing is drawn there; a ship at a quay is no floor); landing.ops[3] 28.5 (east part of the same ferry); landing.ops[4] 1.9 (upper deck of the same ferry where it reaches over the dock; the dock itself, at 2 yalms, stays); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-tunnel",
+   "text": "A rock tunnel joins the San d'Oria valley to the landing: from about (227,235) east, round a bend, to (235,245). The trim cuts its roof and the hillside above, so it shows as an open path with blank ground on both sides. The blank is the cut, not a hole in the land. In the game the way is covered, and the game map leaves it out: it shows the valley and the landing apart. Its floor is 6 to 12 yalms high.",
+   "applies_to": {
+    "box": [
+     226,
+     232.8,
+     238,
+     246
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gate-sandoria",
+   "text": "The gatehouse to Northern San d'Oria and the hill over its passage are cut away, so the passage floor (8 yalms) shows as a dark strip from y 212 to 221. It is the exit z024: open at its north end. The blank beside it is the cut.",
+   "applies_to": {
+    "box": [
+     221.4,
+     211,
+     226.6,
+     221.2
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ferry-at-dock",
+   "text": "The walkable data has a ferry at the North Landing dock, decks at 2 and 7.5 yalms, over open water. No picture shows it, because the data draws no shape for it here. It is marked as no floor: draw no floor there. The pieces P37, P396 and P262 of the levels are this ferry, and the door _02u lies inside its box, so it is probably the ferry's too and needs no opening in a wall.",
+   "applies_to": {
+    "box": [
+     257,
+     252,
+     266.7,
+     261.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "decorator",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "dock",
+   "text": "The wooden dock of the North Landing is real floor, 2 yalms high, about (256.4,261.9) to (260.2,258.2). The frame and shelf over its end are cut away.",
+   "applies_to": {
+    "box": [
+     256,
+     257.8,
+     260.6,
+     262.5
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cliff-tops",
+   "text": "The walkable floor of the data also covers the cliff shelves and hilltops from 20 yalms up, to the straight ends of the terrain. They are marked as no floor. The floor ends at the foot of the cliffs, as on the game map. P16, P17, P39, P40 and the small pieces at 21 to 26 yalms are such hillsides. The passages to 2/1 in the brief at 20.9, 30, 41.6 and 43 yalms are on these cliffs and are no ways; the ways people use on the south edge are the low bank, and the river.",
+   "applies_to": {
+    "box": [
+     215,
+     183,
+     337,
+     297
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "river-ledges",
+   "text": "Along both sides of the northern river arm the data has only a chain of small ledges at the foot of the cliff, under 20 yalms. The wall lines there are short and broken. Draw one shore line, not each piece.",
+   "applies_to": {
+    "box": [
+     264,
+     184,
+     304,
+     230
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "trees-removed",
+   "text": "Trees and bushes that hang over the banks are removed; the game map draws none of them. On the east bank the thin dark strokes are standing trees or trunks that hide almost nothing, not walls.",
+   "for": [
+    "reviewer",
+    "decorator"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "baeac605e1dd8787b32e3141f2bfd195f2523869",
+    "frame.json": "b968ac0d1134d95660d5ca701c8ea5e415b5ec72",
+    "walkable.geojson": "0d4caebc751f92f7a8c1af7c935f91d6a82d0aca"
+   },
+   "outputs": {
+    "trim.json": "d1ec335366d1956a4abe0d0f77a372ff81cf5b6c"
+   }
+  }
+ ]
+}
