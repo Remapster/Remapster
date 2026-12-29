@@ -1,0 +1,120 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "4d420fbc2c194ee6dd4f7cc9c356bd311ce72b6e",
+    "features.geojson": "58146e35252ddc31773150de5236747804539a88",
+    "frame.json": "0ff905645cefdc6165799f0779223b3d9a702e74",
+    "trim.json": "6ec0654d0ae4367f18f5e5ffb061fabed8af3e63",
+    "walkable.geojson": "05b8ff75cb1fdddbe70593a1f04428e36aa90d6b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "bay-ledge",
+   "text": "The short line in the south bay of the hall (ledge-tfc332) is a rock step of about 1.3 yalms. The game map does not draw it. Its west end is free on purpose: the ground climbs there without a step and people walk up into the bay.",
+   "applies_to": {
+    "box": [
+     990,
+     1048,
+     1016,
+     1066
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pillar",
+   "text": "The small closed outline (wall-2) is a rock pillar from floor to ceiling. The game map does not draw it. It is solid, so it has no hole or pit mark.",
+   "applies_to": {
+    "box": [
+     1000,
+     1031,
+     1014,
+     1044
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-objects",
+   "text": "Left out on purpose: two sheds at (1012,1004) and (968,1044), a wooden tower at (940,1024) and loose boulders. The game map draws none of them; the floor runs on under them. The drops still listed there are the south shed and two rocks.",
+   "applies_to": {
+    "box": [
+     932,
+     996,
+     1044,
+     1056
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-gates",
+   "text": "The two western tunnels narrow a little at (792,1081) and (792,1120): a wooden gate stands at each, the passages to 93/3. All four passages are open and run on about 32 px; the game map ends them closed.",
+   "applies_to": {
+    "box": [
+     758,
+     1070,
+     800,
+     1130
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "4d420fbc2c194ee6dd4f7cc9c356bd311ce72b6e",
+    "features.geojson": "58146e35252ddc31773150de5236747804539a88",
+    "frame.json": "0ff905645cefdc6165799f0779223b3d9a702e74",
+    "trim.json": "6ec0654d0ae4367f18f5e5ffb061fabed8af3e63",
+    "walkable.geojson": "05b8ff75cb1fdddbe70593a1f04428e36aa90d6b"
+   },
+   "outputs": {
+    "drawing.svg": "55936691ae1c9e2c8d623b0a66fd38683a418ed0"
+   }
+  }
+ ]
+}
