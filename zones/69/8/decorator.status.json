@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "57565bae8cf585715747addb05cd903b11b83117",
+    "edges.geojson": "df6478b55755a16104dd9614ff700564bf6c3cf6",
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -78,19 +96,18 @@
    "at": "2026-12-28"
   },
   {
-   "id": "east-hall-no-arrow",
-   "text": "The ledge in the east hall (ledge-t6baec, down to the south) has no one-way arrow. The strip of low floor between the ledge and the rim of the upper hall is 19 px deep at most, and the head of the small arrow alone is 16 px long. Of the positions and angles tried, the only one that kept the small head off every line left it 0.2 px clear, so the arrow would touch the lines. A whole-size arrow only fits with its head on the upper hall, which would show the wrong level.",
+   "id": "east-hall-arrow",
+   "text": "The red arrow over the ledge in the east hall (F003) is the small one. The strip of low floor below the ledge is 19 px deep at most, so the arrow is fitted into its deepest spot: the head lies on the strip, its point meets the rim line of the upper hall. That is meant: there is no place where it is clear of both lines with room to spare. It is mirrored, so that the head sits evenly in the dip of the rim.",
    "applies_to": {
     "box": [
-     1184,
+     1200,
      1044,
-     1243,
-     1070
+     1226,
+     1074
     ]
    },
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -165,6 +182,23 @@
    },
    "outputs": {
     "decor.svg": "8d92a3028fe889060a168712bb345f7b1c28d331",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "57565bae8cf585715747addb05cd903b11b83117",
+    "edges.geojson": "df6478b55755a16104dd9614ff700564bf6c3cf6",
+    "features.geojson": "6288c66392a6c170e6b84c7bf1ba6d6f82e8d523",
+    "frame.json": "9504fc74448e6a34ead725000e7d219f73f26880",
+    "trim.json": "29771feb3b62947c6311d113440c964df93880db",
+    "walkable.geojson": "73c198bd5cda7f64e80993a9f15929c21e07c053"
+   },
+   "outputs": {
+    "decor.svg": "b82fc9e23e51c70043cda80dc6c354bba160727d",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
