@@ -1,0 +1,56 @@
+trim: out/trim.json
+Floor no picture shows: none of 20 m.u.² or more
+
+trim | target m.u.² | bare m.u.² | visible | hidden | empty | outside | unreached floor visible m.u.²
+---|---|---|---|---|---|---|---
+bridge | 1345.2 | 2.7 | 0.9945 | 0.0052 | 0.0002 | 0.0000 | 50.4
+ground | 1352.6 | 2.6 | 0.9924 | 0.0074 | 0.0003 | 0.0000 | 50.4
+bare (grey): floor with nothing drawn over it even untrimmed, which no trim can show; the shares leave it out
+all reached floor: 1468.2 m.u.² (bare 2.7 left out), visible in a layer 0.9823, in no trim's target 0.0104; by bake {'main': 0.9823}; unreached floor visible in a trim 0.9510
+
+bridge: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:10 entrance03 0.6 [262.1, 279.4, 267.6, 285.6] floor [1.1, 16.3] surface [3.8, 18.6]
+  0:26 entrance01b 0.6 [254.1, 264.1, 256.9, 272.6] floor [0.0, 13.8] surface [12.0, 17.4]
+  0:318 entrance03 0.6 [262.1, 242.3, 267.6, 248.6] floor [1.1, 16.3] surface [3.8, 18.6]
+  0:12 ent_miti02 0.5 [245.1, 262.9, 247.8, 265.2] floor [20.0, 22.4] surface [23.8, 25.8]
+  0:27 entrance02b 0.5 [253.6, 252.2, 255.1, 263.9] floor [0.6, 13.3] surface [12.4, 19.7]
+  0:13 ent_miti01 0.4 [242.8, 270.9, 247.8, 280.8] floor [13.9, 23.9] surface [17.0, 26.3]
+  0:14 ent_miti01 0.4 [244.6, 248.8, 247.8, 257.1] floor [13.9, 22.2] surface [16.8, 24.5]
+  0:8 entrance01a 0.3 [254.3, 268.4, 256.9, 276.8] floor [0.0, 6.1] surface [5.1, 11.9]
+  0:9 entrance02a 0.3 [253.3, 250.8, 259.4, 263.1] floor [0.0, 8.4] surface [2.6, 11.1]
+  0:287 ti_roatua_ed__an 0.3 [226.6, 259.4, 235.3, 266.8] floor [24.1, 24.8] surface [26.7, 27.3]
+  0:1601 maruta_dan2_h 0.3 [258.8, 261.9, 259.4, 262.4] floor [-0.1, 1.3] surface [2.6, 3.6]
+  0:17 entrance06 0.2 [258.4, 276.1, 265.6, 278.2] floor [0.4, 3.8] surface [3.4, 10.3]
+  0:26 entrance01b 0.2 [256.2, 266.2, 256.9, 268.6] floor [0.9, 9.9] surface [16.0, 16.1]
+  0:27 entrance02b 0.2 [248.1, 254.1, 255.3, 263.9] floor [9.8, 14.4] surface [14.1, 17.9]
+  0:1600 maruta_dan2_h 0.2 [258.8, 262.6, 259.4, 262.9] floor [0.1, 1.4] surface [4.0, 4.6]
+
+ground: largest hiders (id, mesh, hidden m.u.², hidden box u0 v0 u1 v1, floor h, surface h)
+  0:18 entrance07 1.4 [260.9, 249.8, 266.1, 251.8] floor [-0.3, 5.5] surface [12.1, 12.1]
+  0:12 ent_miti02 0.7 [245.1, 262.9, 247.8, 265.2] floor [19.9, 22.4] surface [23.8, 26.0]
+  0:10 entrance03 0.6 [262.1, 279.4, 267.6, 285.6] floor [1.1, 16.3] surface [3.8, 18.6]
+  0:18 entrance07 0.6 [261.1, 250.2, 265.6, 252.1] floor [-0.3, 0.2] surface [11.7, 11.9]
+  0:318 entrance03 0.6 [262.1, 242.3, 267.6, 248.6] floor [1.1, 16.3] surface [3.8, 18.6]
+  0:1825 kn_hasi_c 0.6 [262.1, 250.4, 264.4, 251.7] floor [-0.2, 5.0] surface [12.1, 12.5]
+  0:18 entrance07 0.5 [262.1, 251.2, 264.4, 252.1] floor [-0.3, 1.1] surface [4.2, 9.0]
+  0:13 ent_miti01 0.4 [242.8, 270.9, 247.8, 280.8] floor [13.9, 23.9] surface [17.0, 26.3]
+  0:26 entrance01b 0.4 [254.1, 264.1, 256.9, 272.6] floor [0.0, 11.5] surface [12.0, 17.4]
+  0:27 entrance02b 0.4 [253.6, 252.2, 255.1, 263.9] floor [0.6, 11.5] surface [12.4, 19.7]
+  0:8 entrance01a 0.3 [254.3, 268.4, 256.9, 276.8] floor [0.0, 6.1] surface [5.1, 11.9]
+  0:9 entrance02a 0.3 [253.3, 250.8, 259.4, 263.1] floor [0.0, 8.4] surface [2.6, 11.1]
+  0:14 ent_miti01 0.3 [244.6, 248.8, 247.8, 257.1] floor [13.9, 22.2] surface [16.8, 24.5]
+  0:287 ti_roatua_ed__an 0.3 [226.6, 259.4, 235.3, 266.8] floor [24.1, 24.8] surface [26.7, 27.3]
+  0:1601 maruta_dan2_h 0.3 [258.8, 261.9, 259.4, 262.4] floor [-0.1, 1.3] surface [2.6, 3.6]
+not floor (notfloor ops and exclude remarks; left out of every figure above): by | keys | reached floor taken out m.u.² | why
+  bridge.ops[1] | box [224, 227, 256, 269] h [27, 32.5] | 22.1 | upper side of the rock roof, timber props, the hut's roof and the watchtower's top; the floor there is at 23 to 26
+  bridge.ops[2] | box [246, 286, 267, 304.2] h [19.5, 23] | 14.0 | upper side of the rock roof and props of the south tunnels; the floor there is at 15 to 19
+  bridge.ops[3] | box [276.6, 252, 278.8, 276] h [3.8, 11.5] | 12.6 | tops of the three great gates and the lamps on them; the floor there is at 0
+  bridge.ops[4] | ids ["0:1599"] | 4.4 | lookout on posts on the north-west deck, no way up
+passed (each layer and all floor at least 0.98): True
+cover run 4 kept in scratch/cover-history (`--diff` compares, `mg trim <map> restore 4` brings it back); this text is in scratch/cover-history/004/cover.txt: read or grep it there rather than run cover again
+change since cover run 3 (now - then)
+trim | visible | hidden | empty | target m.u.²
+bridge | +0.0000 | +0.0000 | +0.0000 | +0.0
+ground | +0.0019 | -0.0019 | +0.0001 | -2.7
+all floor | +0.0006 | untargeted +0.0010
+no room changed by 0.5% or more
