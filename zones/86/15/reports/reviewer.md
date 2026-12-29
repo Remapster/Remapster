@@ -1,16 +1,16 @@
-# Review r0 of map 86/15
+# Review r1 of map 86/15
 
-The cave matches the data and the game map. All four passages are open and every spot can be reached.
+F001 and F002 are fixed: the three side caves are ponds now, open to the cavern, with a thin edge on the shore. Nothing else on the map changed.
 
-Two findings, both medium, on one matter: the three side caves are drawn as pits and should be ponds.
+One new finding, low: the shores of the ponds have hard corners. It needs softer points on floor-1 first, then the same points in the ponds. The map can be used without it.
 
 ## Unsure
 
-- The water surface itself does not show in the 3D view, and the ground falls 6 to 10 yalm there. That it is water rests on the data's water flag, the green patches of the game map, water plants that lie level with the brim, and the walkable floor, which stops at the edge of the hollow. A look in the game would settle it.
-- The data flags water in the shallow hollows elsewhere in the cave too. They stay plain floor because the game map shows floor there, and some of them lie across a tunnel people walk.
+- That the side caves hold water rests on the data's water flag, the green patches of the game map, the water plants level with the brim and the edge of the walkable floor. The 3D view shows no water surface. A look in the game would settle it.
+- The shallow hollows elsewhere in the cave carry the water flag too, but stay plain floor, as on the game map.
 
 ## Looked at and fine
 
 - lint: the four loose ends are the boulder's ledges, open where sand ramps lead up.
-- drops: the listed ones are rock steps on the slopes (shown by stair lines), the rough foot of the walls, and burrows outside the walls. The tallest, 3 yalm at (946, 1143), is such a burrow.
-- No labels: the game map prints only its title, and there are no exits to other zones.
+- drops: the same list as in r0: rock steps on the slopes, the rough foot of the walls, and burrows outside the walls.
+- reach and doors: all four passages and both doors are open.

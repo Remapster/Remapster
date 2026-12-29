@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -49,8 +49,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "738318a9f2d3b9714eec6138593fb6f20c5875b9",
+      "drawing.svg": "bfd21ca9154a39483e1708975f3ad14b718c0246",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6313761a2a12d404df1edf5524ade5031efad5a8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-7/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The shores of the three ponds have hard corners"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+      "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+      "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+     },
+     "cartographer": {
+      "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+      "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+      "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+      "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+      "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+     },
+     "decorator": {
+      "drawing.svg": "bfd21ca9154a39483e1708975f3ad14b718c0246",
+      "edges.geojson": "805ba9157f79765750965e313bed3d37d66cfd7b",
+      "features.geojson": "f5a453b8c74e9e1ef8e7e55a614e6bf28e64b739",
+      "frame.json": "61a792d95bc7623a8cacf3f80212233038051fd3",
+      "trim.json": "3314bfd4d1ed71166b3057434d604dd39854dd67",
+      "walkable.geojson": "60e5a794306524bfea09c265d2ac9080079da444"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -63,6 +113,16 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 r0: open for the roles: 2 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

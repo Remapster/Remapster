@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "86/15",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -32,6 +32,36 @@
     "H-10": "The southern dead end is closed all round and has the shape of the game map; the burrows are rightly left out."
    },
    "summary": "The cave is complete and easy to follow: all four passages are open, walls join, stair lines and boulder ledges lie on what the ground shows. One thing is wrong: the three side caves are drawn as dry pits, while the data and the game map have water there."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T02:09Z",
+   "reviewed": {
+    "decor.svg": "738318a9f2d3b9714eec6138593fb6f20c5875b9",
+    "drawing.svg": "bfd21ca9154a39483e1708975f3ad14b718c0246",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6313761a2a12d404df1edf5524ade5031efad5a8"
+   },
+   "coverage": {
+    "H-6": "Unchanged: the passage to 86/9 is open and fades out.",
+    "G-7": "wall-3 now holds a green pond with a thin edge on the shore, no brown fill and no wall across the mouth.",
+    "H-7": "Unchanged: tunnel walls and stair lines are fine, the wall runs on to the pond without a gap.",
+    "I-6": "Unchanged: the passage to 86/11 is open and fades out.",
+    "J-6": "Nothing but the top of the wall line of the pond in J-7; nothing is missing.",
+    "I-7": "Unchanged: walls and both groups of stair lines are fine.",
+    "J-7": "wall-1 now holds a green pond out to the shore in its mouth, open to the cavern as on the game map; only its shore has hard corners.",
+    "G-8": "Unchanged: the west wall runs clean.",
+    "H-8": "Unchanged in what shows: walls join, and the free ends of the boulder ledges are meant.",
+    "G-9": "Unchanged: the passage to 86/14 is open and fades out.",
+    "H-9": "wall-2 now holds a green pond out to the shore, open to the cavern; its shore has the same hard corners as in J-7.",
+    "I-8": "Unchanged: hall walls and stair lines are fine.",
+    "J-8": "Unchanged: the dead end is closed and the east tunnel runs on.",
+    "I-9": "Nothing drawn and nothing missing; the pond of H-9 ends just west of it.",
+    "K-8": "Unchanged: the passage to 86/11 is open and fades out.",
+    "H-10": "Unchanged: the southern dead end is closed all round."
+   },
+   "summary": "The three side caves are now green ponds, open to the cavern as on the game map, and the rest of the cave is as it was: complete, with open passages and joined walls. Only a blemish is left: the shores of the ponds have hard corners."
   }
  ],
  "findings": [
@@ -53,7 +83,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The three side caves are marked as pits but are ponds",
@@ -78,6 +108,13 @@
       "wall-3",
       "floor-1"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "data-pit is off wall-1, wall-2 and wall-3, their rock walls stay, the mouths are open, and floor-1 ends at the shore in all three."
     }
    ]
   },
@@ -98,7 +135,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The water of the three side caves is not drawn",
@@ -125,6 +162,43 @@
       "pond-northwest",
       "pond-northwest-edge"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each side cave has one pond in the pond colour, up to its rock wall and out to the shore, with the thin edge along the shore only; no gap shows to floor or wall, and the other hollows have no water."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "J-7/a2",
+   "box": [
+    1219,
+    869,
+    1243,
+    894
+   ],
+   "ids": [
+    "floor-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 1,
+   "title": "The shores of the three ponds have hard corners",
+   "text": "In the mouths of the side caves floor-1 has only three to five points, so each shore reads as a few ruled strokes beside the uneven walls (M-02: drawn by hand). Right: a soft bend along the same shore, with a few more points on floor-1 between the same two ends on the walls, no more than about 2 px off the present line. The decorator's pond-northeast, pond-south and pond-northwest and their edges then have to follow the new points. Also in: H-9, G-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
