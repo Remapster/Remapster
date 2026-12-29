@@ -1,4 +1,12 @@
-# Review r0 of map 275/12
+# Review r0 of map 275/12, after the zone review
+
+The map has not changed. F001 (corridors narrower than on the other maps) is accepted as it is: the cartographer refused it with good reason.
+
+- In 3D the walls stand 8 yalm (about 12.8 px) apart, in four places on this map. The 18 px in walkable.geojson and the texture include floor behind the walls.
+- Just past the four passages, on 275/11, 275/10, 275/14 and 275/0, the corridors measure 8 yalm too.
+- **For the zone review or the editors:** by the zone review, 275/2, 275/10, 275/11, 275/13 and 275/14 draw their corridors 18 px wide. By the data those are the ones to correct. If 18 px is wanted for the whole zone, as on the game map, this map has to be widened instead.
+
+## The first look
 
 No findings. All 18 cells were looked at, and the halls, the dividing wall, the bent corridor and the four passages also in 3D.
 
@@ -18,4 +26,4 @@ No findings. All 18 cells were looked at, and the halls, the dividing wall, the 
 
 - The title says [U1], the game map's title says [U]. mapgen writes the title, so I raised nothing. The editors may want to look.
 - The south hall lies 10 yalm below the main floor and has the same tone, as one step of tone is 15 yalm. By the style guide this is right for a map with little height; the northeast hall, 20 yalm up, is lighter.
-- I did not look at the neighbouring maps, so I cannot say whether they are open at the same four passages.
+- I have the 3D model of the neighbouring maps, but not their drawings. I take their 18 px from the text of F001, and I cannot say whether they are drawn open at the same four passages. I did not measure 275/2 and 275/13.

@@ -34,6 +34,34 @@
     "J-10": "Only the southeast passage's east side, fading out as it should. Clean."
    },
    "summary": "The map shows two rings of four chambers, two big halls and their corridors, simply drawn and true to the data. Every way is open, the four passages to other maps are open, and the walls join. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T05:49Z",
+   "reviewed": {
+    "decor.svg": "13584051131429801b0697f499eb572c18cd0388",
+    "drawing.svg": "241facce08732b905c8c940a7f980f7b44225e9e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "9e6bff7190ef3d19c06a8e3419c3ec37c2e827e2"
+   },
+   "coverage": {
+    "F-7": "West passage 12 px wide; past it, on 275/11, the walls also stand 8 yalm apart in 3D. Clean.",
+    "G-7": "F001: corridor walls stand 8 yalm (12.8 px) apart in 3D, drawn 12 px. Clean.",
+    "F-8": "Ramp south: measured 8 yalm between the walls one corridor up, same width here. Clean.",
+    "G-8": "Corridor on the traced walls, 12 px, as the others. Clean.",
+    "H-7": "Corridor to the hall on the traced walls, 12 px, as the others. Clean.",
+    "I-7": "Hall only, no corridor; unchanged and clean.",
+    "H-8": "F001: the bent corridor's walls also stand 8 yalm apart in 3D, as drawn. Clean.",
+    "I-8": "Ramp on the traced walls, 12 px. Clean.",
+    "F-9": "West passage 12 px wide; past it, on 275/10, the walls also stand 8 yalm apart in 3D. Clean.",
+    "G-9": "Hall and its dividing wall unchanged and clean; the south passage has the same 12 px as the corridors.",
+    "H-9": "F001: both arms of the bent corridor measure 8 yalm between the walls in 3D, as drawn. Clean.",
+    "I-9": "Corridors on the traced walls, 12 px, as the others. Clean.",
+    "J-8": "Chamber unchanged and clean; the corridor south starts at its true width.",
+    "J-9": "F001: this corridor measures 8.1 yalm between the walls in 3D, drawn 12 px. Clean."
+   },
+   "summary": "The map has not changed and is still clean. The one open finding, F001, asks for corridors 18 px wide; measured in 3D they are 8 yalm wide between the walls, which is the 12 to 13 px drawn, so the cartographer is right to refuse it."
   }
  ],
  "findings": [
@@ -60,6 +88,13 @@
      "by": "cartographer",
      "reply": "refused",
      "text": "The difference between the maps is real, but the 12 px here are the true width. The 18 px in walkable.geojson and the texturemap include floor that runs on behind the solid wall. Evidence: (1) mg view 275 12 --at 880,860 --yaw 0 --pitch -90 --height -70 looks straight down into a corridor: the feet of the two walls are about 12.7 px (8 yalms) apart, at y 853.5 and 866, and no floor shows past them. (2) --yaw 0 --pitch -45 --height -76.25 from the same spot has the foot of the wall close to the middle of the picture, so it stands about 6 px from the centre line and not 9. (3) walkable.geojson has the wall too: at x 870 its floor is cut at y 853.2 to 853.6 and 866.0 to 866.4, and the heightmap has the wall top there, 4.4 yalms up; the strips of about 3 px outside are behind it. (4) The traced wall lines are 12 px apart in every corridor but the bent one, whose outer lines follow the floor's edge. The corridor of 275/11 past the west passage (--at 770,860 --yaw 0 --pitch -90 --height -70 --of 11) measures about 13 px between its walls as well, so there the wide drawing is the one that is off; I have not looked at the corridors of the other four maps. The style guide takes shape and position from the data. The game map does draw the corridors wider. If you prefer one width of 18 px for the whole zone, to match the game map and the maps already drawn, that is your decision: send it back and I widen all corridors here and keep the doorways at 12 px."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The reply is right; I measured it again. Looking straight down in 3D, the feet of the walls stand 7.9 to 8.1 yalm (about 12.8 px) apart at (880, 860), (1216, 1116) and in both arms of the bent corridor, (1024, 1085) and (1005, 1116). The height map has the walls themselves there, about 13 px apart; the floor in walkable.geojson and the texture runs on about 3 px behind each. Position and shape come from the data (M-03), so 12 px stays. The corridors past the four passages, on 275/11, 275/10, 275/14 and 275/0, measure the same 8 yalm in 3D. So the difference between the maps is real, but where a map of this zone draws 18 px, it is that map that is too wide. Whether to have one width for the zone, and which, is for the zone review or the editors."
     }
    ],
    "role": "cartographer",
@@ -83,7 +118,7 @@
    "category": "correctness",
    "title": "The corridors are narrower than on the other maps",
    "text": "The corridors of this zone are all of one kind. Their floor is about 18 px (11.5 yalms) wide in walkable.geojson and in the texturemap, and 275/2, 275/10, 275/11, 275/13 and 275/14 draw it so, as does the game map in its proportions. Here they are 12 px wide, so a corridor changes its width where a player goes from one map to the next. Right: the corridor walls on the edge of the walkable floor, about 18 px apart. Only the doorways keep the door's width of about 12 px (7.7 yalms). The box is the whole map, as every corridor is meant.",
-   "status": "open"
+   "status": "accepted"
   }
  ]
 }
