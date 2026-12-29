@@ -1,0 +1,147 @@
+"""The nation's banner (style guide N-16): `svgq.py banner`, and what compose, the title's step, the map editor and the addon do with it."""
+import json
+import os
+import re
+import unittest
+
+from shapely.geometry import box
+
+from tools.mapgen import addon, compose, editdecor, title as T, ximap_repo
+from tools.mapgen.tests.test_addon import DRAWING, LABELS, SEA, SVG, THINGS
+from tools.mapgen.tests.test_compose import HAVE_RSVG, REPO, TempRepo, by_id, decor, parse, street
+from tools.mapgen.tests.test_svgq import Folder, Q
+
+B = Q.helper('svgbanner')
+BANNER = '<use {id}href="#rm-banner-bastok" x="330" y="125" width="86" height="96.25"/>'
+GUIDE = os.path.join(REPO, '.claude', 'skills', 'remapster-style-guide', 'labels.html')
+EMPTY = '<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">{}</svg>'
+
+
+def read(*path):
+    with open(os.path.join(REPO, *path), encoding='utf-8') as fh:
+        return fh.read()
+
+
+class OneTruthTests(unittest.TestCase):
+    """What svgbanner.py repeats, since a sandbox has neither tokens.json nor the other zones."""
+
+    def test_the_sizes_are_the_stencils(self):
+        tokens = json.loads(read('assets', 'style', 'tokens.json'))['stencils']
+        self.assertEqual({f'banner-{n}': list(s) for n, s in B.SIZE.items()},
+                         {n: s['size_px'] for n, s in tokens.items() if n.startswith('banner-')})
+
+    def test_the_maps_are_those_of_the_style_guide(self):
+        rule = re.search(r'<article id="N-16">.*?</article>', read(GUIDE), re.S)[0]
+        guide = {name.strip(): nation.replace("San d'Oria", 'sandoria').lower() for nation, names in re.findall(r"<br>([\w' ]+): ([^;.]+)[;.]", rule)
+                 for name in names.split(',')}
+        zones = {z: json.loads(read('zones', str(z), 'zone.json')) for z in B.MAPS}
+        self.assertEqual(guide, {zones[z]['name']: nation for z, nation in B.MAPS.items()})
+        self.assertEqual({z['type'] for z in zones.values()}, {'world'})
+
+    def test_the_editor_and_ximap_know_it(self):
+        self.assertLessEqual({f'banner-{n}' for n in B.SIZE}, set(editdecor.STENCILS))
+        self.assertIn(compose.BANNER_GROUP, editdecor.BARE)
+        self.assertEqual(ximap_repo.maker_of(compose.BANNER_GROUP), 'decorator')
+
+
+class PlaceTests(Folder):
+    def banner(self, drawing, *args, labels=(), decor=''):
+        for name, text in (('drawing.svg', EMPTY.format(drawing)), ('decor.svg', EMPTY.format(decor)),
+                           ('labels.json', json.dumps({'units': 'px', 'labels': list(labels)}))):
+            with open(self.path(name), 'w', encoding='utf-8') as fh:
+                fh.write(text)
+        return self.run_q('banner', *args)
+
+    def floor(self, x0, y0, x1, y1):
+        return f'<g id="a"><path id="floor-1" class="rm-f-floor_field" d="M{x0},{y0} L{x1},{y0} L{x1},{y1} L{x0},{y1} Z"/></g>'
+
+    def places(self, text):
+        return [tuple(float(v) for v in m) for m in re.findall(r'<use [^>]*x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/>', text)]
+
+    def test_only_the_nine_maps_get_one(self):
+        self.assertIn('this map gets none', self.banner(self.floor(900, 900, 1100, 1100), '--zone', 104))
+        self.assertIn('#rm-banner-bastok', self.banner(self.floor(900, 900, 1100, 1100), '--zone', 106))
+
+    def test_it_is_near_the_gate_covers_nothing_and_its_words_keep_off_the_grid(self):
+        got = self.places(self.banner(self.floor(80, 900, 1968, 1968), 'bastok', '--at', 1700, 900))
+        self.assertTrue(got)
+        x, y, w, h = got[0]
+        self.assertEqual((w, h), B.SIZE['bastok'])
+        self.assertLess(abs(x + w / 2 - 1700), 200)
+        for x, y, w, h in got:
+            self.assertFalse(box(x, y, x + w, y + h).intersects(box(80, 900, 1968, 1968).buffer(15)))
+            self.assertFalse(any(y < line < y + B.WORDS for line in range(64, 1985, 128)))
+
+    def test_a_name_has_more_room_than_a_line(self):
+        """Nearer, the two would read as one text (115 and 116, on the tries of 2026-12-29)."""
+        name = {'id': 'way', 'type': 'exit', 'anchor': {'map': [1700, 860]}, 'label': {'text': 'Way Out'}, 'note': 'exits: x'}
+        got = self.places(self.banner(self.floor(80, 900, 1968, 1968), 'bastok', '--at', 1700, 900, labels=[name]))
+        self.assertTrue(got)
+        for x, y, w, h in got:
+            self.assertGreater(box(x, y, x + w, y + B.WORDS).distance(box(1660, 845, 1740, 875)), 28)
+
+    def test_it_gets_smaller_and_then_is_left_out(self):
+        got = self.places(self.banner(self.floor(80, 440, 1968, 1968), 'bastok'))
+        self.assertEqual({w for _, _, w, _ in got}, {round(344 * .8, 1)})
+        text = self.banner(self.floor(80, 300, 1968, 1968), 'bastok')
+        self.assertIn('leave it out', text)
+        self.assertEqual(self.places(text), [])
+
+    def test_one_that_is_there_is_looked_at(self):
+        use = '<g id="a"><use id="banner" data-layer="decorations" href="#rm-banner-bastok" x="{}" y="200" width="344" height="385"/></g>'
+        self.assertIn('OK: banner covers nothing', self.banner(self.floor(900, 900, 1100, 1100), 'bastok', decor=use.format(400)))
+        text = self.banner(self.floor(700, 300, 1100, 1100), 'bastok', decor=use.format(400))
+        self.assertIn('NOT OK', text)
+        self.assertIn('floor-1', text)
+
+    def test_the_small_name_makes_way(self):
+        small = {'id': 'nation', 'type': 'region', 'anchor': {'map': [1000, 500]}, 'label': {'text': 'The Republic\nof Bastok'}, 'note': 'gamemap: x'}
+        self.assertIn('take out the label nation', self.banner(self.floor(900, 900, 1100, 1100), 'bastok', labels=[small]))
+
+
+@unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+class ComposeTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.repo = cls.enterClassContext(TempRepo())
+        cls.without, cls.report = cls.made('')
+        cls.shapes_without = T.obstacles(cls.b, cls.repo.root)
+        cls.with_banner, cls.banner_report = cls.made(BANNER.format(id=''))
+        cls.shapes_with = T.obstacles(cls.b, cls.repo.root)
+
+    @classmethod
+    def made(cls, banner):
+        things = decor('', SEA).replace('<g id="decorations"/>', f'<g id="decorations">{THINGS}{banner}</g>')
+        cls.b = cls.repo.bundle(DRAWING, {0: street(lambda x, y: (x - 20) / 20)}, things, theme='field', labels=LABELS)
+        path = compose.build(cls.b, cls.repo.root)
+        with open(path, encoding='utf-8') as fh:
+            return fh.read(), cls.b.read_json('compose', 'compose.json')
+
+    def file(self, text):
+        path = os.path.join(self.repo.root, 'map.svg')
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(text)
+        return path
+
+    def test_it_is_an_ornament_on_the_map(self):
+        root = parse(self.file(self.with_banner))
+        group = by_id(root, compose.BANNER_GROUP)
+        self.assertEqual([e.get('id') for e in group], ['banner.0'])
+        self.assertEqual(group.getparent().get('id'), 'ornaments.gen')
+        self.assertEqual(len([e for e in root.iter(f'{SVG}use') if e.get('href') == '#rm-banner-bastok']), 1)
+        self.assertIsNotNone(by_id(root, 'rm-banner-bastok'))
+        self.assertEqual((self.report['banner'], self.banner_report['banner']), (0, 1))
+        self.assertNotIn('banner', self.without)
+
+    def test_the_addon_gets_the_same_files_as_without_it(self):
+        self.assertEqual(addon.build(self.file(self.with_banner)), addon.build(self.file(self.without)))
+
+    def test_title_and_compass_keep_off_it(self):
+        middle = box(332, 127, 414, 219)
+        self.assertFalse(self.shapes_without.intersects(middle))
+        self.assertTrue(self.shapes_with.contains(middle))
+        self.assertFalse(self.shapes_with.intersects(box(425, 127, 440, 219)))      # its own box, no wider
+
+
+if __name__ == '__main__':
+    unittest.main()

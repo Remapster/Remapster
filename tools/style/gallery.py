@@ -6,6 +6,7 @@ heading. A stencil that no role draws has "gallery": false and stays out. The PN
 """
 import hashlib
 import io
+import math
 import os
 import subprocess
 from xml.sax.saxutils import escape
@@ -14,7 +15,8 @@ from PIL import Image, PngImagePlugin
 
 FOLDER = 'assets/style'
 PAGES = (('trees and plants', 'hills, rocks and crystals'),
-         ('water', 'buildings', 'marks and arrows', 'ships', 'art for one zone'))
+         ('water', 'buildings', 'marks and arrows', 'art for one zone'),
+         ('ships', 'banners of the nations'))
 WIDE, COLUMNS, MARGIN, GAP = 1500, 5, 24, 16                # px of the picture; a role's viewer shows 1500 without making it smaller
 CELL = (WIDE - 2 * MARGIN) / COLUMNS
 LARGER, HIGH = 2, 170                                       # the second drawing: this much larger, but no higher than this
@@ -43,6 +45,24 @@ def sizes(spec):
     return [(w, h)] + ([(w * k, h * k)] if k >= 1.25 else [])
 
 
+def columns(spec):
+    """How many columns a stencil takes: more than one if it is wider than a cell."""
+    return math.ceil((spec['size_px'][0] + GAP) / CELL)
+
+
+def rows(tokens, names):
+    """The names, as many to a row as its columns hold."""
+    out, left = [], 0
+    for n in names:
+        need = columns(tokens['stencils'][n])
+        if need > left:
+            out.append([])
+            left = COLUMNS
+        out[-1].append(n)
+        left -= need
+    return out
+
+
 def lines(text, most):
     out = ['']
     for word in text.split():
@@ -64,18 +84,20 @@ def pictures(tokens, symbols, rules):
             y += 34
             body.append(f'<text class="head" x="{MARGIN}" y="{y}">{escape(group[0].upper() + group[1:])}</text>')
             y += GAP
-            for row in (names[i:i + COLUMNS] for i in range(0, len(names), COLUMNS)):
+            for row in rows(tokens, names):
                 drawn = [sizes(tokens['stencils'][n]) for n in row]
                 foot = y + max(h for both in drawn for _, h in both)
                 deep = 0
-                for i, (name, both) in enumerate(zip(row, drawn)):
-                    s, x = tokens['stencils'][name], MARGIN + i * CELL
-                    at = x
+                at = MARGIN
+                for name, both in zip(row, drawn):
+                    s, x = tokens['stencils'][name], at
+                    wide = columns(s) * CELL
                     for w, h in both:
                         body.append(f'<use href="#rm-{name}" x="{at:.1f}" y="{foot - h:.1f}" width="{w:.1f}" height="{h:.1f}"/>')
                         at += w + GAP
+                    at = x + wide
                     zones = s.get('zones')
-                    says = lines(s['use'] + (f'; only in zone {" and ".join(map(str, zones))}' if zones else ''), int((CELL - GAP) / (USE * .43)))
+                    says = lines(s['use'] + (f'; only in zone {" and ".join(map(str, zones))}' if zones else ''), int((wide - GAP) / (USE * .43)))
                     body.append(f'<text class="id" x="{x:.1f}" y="{foot + 26:.1f}">rm-{name}</text>')
                     body += [f'<text class="use" x="{x:.1f}" y="{foot + 26 + LINE * (j + 1):.1f}">{escape(t)}</text>' for j, t in enumerate(says)]
                     deep = max(deep, len(says))

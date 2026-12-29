@@ -118,13 +118,13 @@ START = 'START.md'                          # the round message, placed (session
 LEGACY = tuple(f'{c}{x}' for c in ('drawcheck', 'decorcheck') for x in ('.json', '.md', '-details.md', '.log')) + \
     ('preview.log',)
 STENCILS = 'assets/stencils'
-STENCIL_GALLERY = 'assets/style/stencil-gallery-1.png', 'assets/style/stencil-gallery-2.png'     # all a role may use, with id and use
+STENCIL_GALLERY = [f'assets/style/stencil-gallery-{i}.png' for i in (1, 2, 3)]     # all a role may use, with id and use
 NO_STENCILS = ('door', 'stairs', 'ladder')     # not among a role's stencils: no door symbols, and stairs are lines (F-08)
 SVGEDIT = ('svgedit.py', 'tools/mapgen/agent/svgedit.py')   # svgq's path editing: not the surveyor's, who draws no SVG
 SVGQ = [('svgq.py', 'tools/mapgen/agent/svgq.py'),      # every role's: the SVGs by element (SPEC 28), and the
         ('svgreach.py', 'tools/mapgen/agent/svgreach.py')]  # module of its reach, doors and diff --cells
 SVGQ_PARTS = [('svglabels.py', 'tools/mapgen/agent/svglabels.py'),   # svgq's commands in their own files, beside it
-              ('svgtraced.py', 'tools/mapgen/agent/svgtraced.py')]
+              ('svgtraced.py', 'tools/mapgen/agent/svgtraced.py'), ('svgbanner.py', 'tools/mapgen/agent/svgbanner.py')]
 COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'), *SVGQ,
                *SVGQ_PARTS, SVGEDIT]
 TERMS = ('terms.md', '.claude/skills/remapster-terminology/roles.md')    # every role's: the words mapgen uses
