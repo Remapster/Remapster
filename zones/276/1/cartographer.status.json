@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "f0c588a20728bbd3528ea7585c8497dcc87d91e5",
+    "edges.geojson": "85b85306171d77bd487b2811ade44f0e6f9cc0a9",
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+    "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4",
+    "walkable.geojson": "7515d855b7aab6e62ed1bdb98e68ee4e2f671382"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "east-hall-missing",
-   "text": "The game map draws a platform, a corridor and a large square hall here. The floor data of this map has none of it: the surveyor found the platform and corridor given to map 276/0. Left out on purpose (F-04, no floor without data). If the division of the zone is corrected, this place is to be drawn.",
    "applies_to": {
     "box": [
      1340,
@@ -33,6 +49,8 @@
      992
     ]
    },
+   "id": "east-hall",
+   "text": "Drawn as the remark east-hall-draw asks: platform, corridor and a plain square hall, x 1460 to 1652, y 792 to 984, the outer face of its walls in the data and the square of the game map. The data has no walkable floor in the hall, so F-04 does not count here. The hall is open to the corridor at y 882 to 894. Its floor (floor-10) is on floor-L1 only to get an even tone: on floor-L0 compose, having no heights there, laid a false dark triangle over it. It is no upper level, and its height is not known; the corridor, at 460.5, is one tone darker.",
    "for": [
     "reviewer",
     "decorator"
@@ -42,8 +60,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "west-square",
-   "text": "The game map draws a thin, unfilled square here. In 3D it is a tall open shaft with no floor. It is not drawn. If it is to show, it is a landmark, not floor.",
    "applies_to": {
     "box": [
      968,
@@ -52,6 +68,8 @@
      964
     ]
    },
+   "id": "west-square",
+   "text": "The game map draws a thin, unfilled square here. In 3D it is a tall open shaft with no floor. It is not drawn. If it is to show, it is a landmark, not floor.",
    "for": [
     "reviewer",
     "decorator"
@@ -61,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "west-way",
-   "text": "The corridor is open at x 1140, where the data ends, and runs on, fading, to x 1106 as on the game map. A zone marker lies at (1118, 888), but no exit is listed, so its target is unknown.",
    "applies_to": {
     "box": [
      1100,
@@ -71,6 +87,8 @@
      900
     ]
    },
+   "id": "west-way",
+   "text": "The corridor is open at x 1140, where the data ends, and runs on, fading, to x 1106 as on the game map. A zone marker lies at (1118, 888), but no exit is listed, so its target is unknown.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,9 +98,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "broken-bridges",
-   "meant": true,
-   "text": "Piece of a broken bridge nobody reaches, kept as on the game map, with pale lines (F-03, F-06).",
    "applies_to": {
     "box": [
      1018,
@@ -91,6 +106,9 @@
      1094
     ]
    },
+   "id": "broken-bridges",
+   "meant": true,
+   "text": "Piece of a broken bridge nobody reaches, kept as on the game map, with pale lines (F-03, F-06).",
    "for": [
     "decorator",
     "reviewer"
@@ -100,9 +118,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "broken-bridge-north",
-   "meant": true,
-   "text": "Piece of a broken bridge nobody reaches, kept as on the game map.",
    "applies_to": {
     "box": [
      1222,
@@ -111,6 +126,9 @@
      952
     ]
    },
+   "id": "broken-bridge-north",
+   "meant": true,
+   "text": "Piece of a broken bridge nobody reaches, kept as on the game map.",
    "for": [
     "decorator",
     "reviewer"
@@ -120,17 +138,17 @@
    "at": "2026-12-28"
   },
   {
-   "id": "broken-bridge-south",
-   "meant": true,
-   "text": "Piece of a broken bridge nobody reaches, kept as on the game map. The game map's second piece at (1192, 1408) is not in this map's data and is left out. Two more pieces, at (1124, 1064) and (1236, 1432), are in the data but not on the game map and are left out.",
    "applies_to": {
     "box": [
      1158,
-     1366,
-     1186,
-     1398
+     1364,
+     1212,
+     1422
     ]
    },
+   "id": "broken-bridge-south",
+   "meant": true,
+   "text": "Two pieces of a broken bridge nobody reaches, at (1172, 1382) and (1192, 1407), with pale lines. The second is drawn as the remark bridge-piece-i11 asks, in the data's shape, which is longer than the small ring on the game map. The stub north of them ends at y 1362, 8 px short of the game map's, to leave a gap to the first piece (F002). Two more pieces, at (1124, 1064) and (1236, 1432), are in the data but not on the game map and are left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -140,8 +158,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "passages-in-table",
-   "text": "The 45 passages to 276/0 in the brief lie at height 338.9, about 90 yalms or more under this map's floor. They are taken as places where the two maps only cross seen from above, so the walls are closed there, except at the west way (1140, 888). Put no links there on the strength of that table.",
    "applies_to": {
     "box": [
      376,
@@ -150,6 +166,8 @@
      1556
     ]
    },
+   "id": "passages-in-table",
+   "text": "The 48 passages to 276/0 in the brief lie at height 338.9, about 90 yalms or more under this map's floor. They are taken as places where the two maps only cross seen from above, so the walls are closed there, except at the west way (1140, 888). Three of them, round the platform at (1364, 888), are new since that platform is in the data. Put no links there on the strength of that table.",
    "for": [
     "decorator",
     "reviewer"
@@ -159,8 +177,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "shaft-platforms",
-   "text": "Platforms with a funnel in the middle, at (468,440), (1364,440), (1620,504), (724,1336), (1556,1336) and (1428,1016). Drawn as plain floor, as on the game map and as the surveyor asks. Whether they are lifts, teleporters or holes to drop through (W-11) is not confirmed.",
    "applies_to": {
     "box": [
      446,
@@ -169,6 +185,8 @@
      462
     ]
    },
+   "id": "shaft-platforms",
+   "text": "Platforms with a funnel in the middle, at (468,440), (1364,440), (1620,504), (724,1336), (1556,1336) and (1428,1016). Drawn as plain floor, as on the game map and as the surveyor asks. Whether they are lifts, teleporters or holes to drop through (W-11) is not confirmed.",
    "for": [
     "decorator",
     "reviewer"
@@ -178,8 +196,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "door-corridors",
-   "text": "The four door boxes are wider (19 px) than the corridors they stand in (12 px). The corridor walls run on past the door and the way is open; svgq doors reports them as wall through.",
    "applies_to": {
     "box": [
      810,
@@ -188,6 +204,8 @@
      260
     ]
    },
+   "id": "door-corridors",
+   "text": "The four door boxes are wider (19 px) than the corridors they stand in (12 px). The corridor walls run on past the door and the way is open; svgq doors reports them as wall through.",
    "for": [
     "reviewer"
    ],
@@ -210,6 +228,22 @@
    },
    "outputs": {
     "drawing.svg": "f3ad19ffaa697dee5281715f1bf61ef12c5a5cb9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "f0c588a20728bbd3528ea7585c8497dcc87d91e5",
+    "edges.geojson": "85b85306171d77bd487b2811ade44f0e6f9cc0a9",
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+    "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4",
+    "walkable.geojson": "7515d855b7aab6e62ed1bdb98e68ee4e2f671382"
+   },
+   "outputs": {
+    "drawing.svg": "5d3c0d46e60c93168bdc66fae2e9f7b6d8b55c5c"
    }
   }
  ]
