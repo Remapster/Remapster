@@ -1,0 +1,100 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f080bd56ead2eb1f43a7303e810e13bd2f1b02f0",
+    "edges.geojson": "d5f147dfbf1bcc5ccbd5bd1c769de03c6606ed05",
+    "features.geojson": "ef5dcf84ef6f68ee5871b96e991e1336b8c594b8",
+    "frame.json": "bb16b061af1856f65414edd59740ab38843a4174",
+    "trim.json": "9d71c979c13c29cda6ececedbdb497758d5f5487",
+    "walkable.geojson": "ed788e6b0bc65eef6836cfb459be5f4ade626a0c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "nothing-to-add",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the cave walls here: no name but the title, no water, no landmark. The brief lists no exit and no water. The roots, mushrooms and plants in the cave get no stencil (L-09).",
+   "applies_to": {
+    "box": [
+     820,
+     848,
+     1268,
+     1264
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "ramp-not-stairs",
+   "text": "The floor falls from -20 to -30 yalms towards the passage to 271/2. The texture and the 3D view show bare earth with no treads, so it is a ramp and stays plain floor (F-08).",
+   "applies_to": {
+    "box": [
+     852,
+     924,
+     892,
+     972
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "cliff-no-arrow",
+   "text": "The cliff ledge-1 has no red arrow. A climbing ivy hangs down its face at (1056, 1088), fixed at the top edge and reaching nearly to the foot. The data does not say whether people use it up, down or both ways, so a one-way drop (E-09) is not proven. If an editor knows that it works one way only, the arrow belongs at (1056, 1088).",
+   "applies_to": {
+    "box": [
+     1032,
+     1064,
+     1080,
+     1112
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f080bd56ead2eb1f43a7303e810e13bd2f1b02f0",
+    "edges.geojson": "d5f147dfbf1bcc5ccbd5bd1c769de03c6606ed05",
+    "features.geojson": "ef5dcf84ef6f68ee5871b96e991e1336b8c594b8",
+    "frame.json": "bb16b061af1856f65414edd59740ab38843a4174",
+    "trim.json": "9d71c979c13c29cda6ececedbdb497758d5f5487",
+    "walkable.geojson": "ed788e6b0bc65eef6836cfb459be5f4ade626a0c"
+   },
+   "outputs": {
+    "decor.svg": "815bc4f2ce908f26a0d23f4b915a4c16ba407f16",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
