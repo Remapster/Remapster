@@ -1,0 +1,333 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "dba82d57db5380ee1659fe98eeefe398807b5840",
+      "drawing.svg": "aab3e70bf9ee06ee7d6c83db19a86f70fc5b9666",
+      "labels.json": "160e13d6ddc9485cfd85bd41ac48e0c03080e6a3",
+      "map.svg": "e43877c1ad2da414a8caf57494ceb04578412fc5"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "K-5/a4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The arrow to Bhaflau Thickets starts behind a closed ledge, not at the road's end"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "C-8/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader of Ghuluf Watchtower runs along a ledge"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "C-8/a3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two tunnels run out over the sea as pale strips"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "K-9/a4",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The leader of an Aydeewa Subterrane exit ends on bare ground, not at its tunnel"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "F-10/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The shared Aydeewa Subterrane name lies across ledges and a grid line and points to none of its five tunnels"
+      },
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "F-10/b3",
+       "severity": "medium",
+       "category": "design",
+       "title": "The floor ends in the middle of the land with straight, square edges"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "J-12/b3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The coast follows the square end of the data"
+      },
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "H-11/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The ponds leave a pale ring to the floor"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "E-12/b3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The leader of an exit to Mamook ends on bare ground beside the tunnel"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "G-7/a1",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The leader of a northern Aydeewa Subterrane exit crosses two ledges and stops short of its tunnel"
+      },
+      {
+       "id": "F011",
+       "role": "decorator",
+       "cell": "F-5/c1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The three watchtowers do not look as the game map draws them"
+      },
+      {
+       "id": "F012",
+       "role": "cartographer",
+       "cell": "I-8/c3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The sunken ways hardly differ in tone from the high ground"
+      },
+      {
+       "id": "F013",
+       "role": "cartographer",
+       "cell": "A-1/a1",
+       "severity": "low",
+       "category": "wrong",
+       "title": "Three leftover lines on the edge of the picture"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "ec46da72975bd09ed36041717431a92eb12eb1e4",
+      "drawing.svg": "ccb2a7d5a050caf37eb1516ecdb4fe95bdb72dad",
+      "labels.json": "89391ebf564b1bef9d84196713482e60ce523168",
+      "map.svg": "073d9773d788f947afb61cb233c4f0c6db272248"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F014",
+       "role": "cartographer",
+       "cell": "L-7/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "A square strip of paper is cut out of the high ground south of the Al Zahbi road"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     },
+     "cartographer": {
+      "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     },
+     "decorator": {
+      "drawing.svg": "ccb2a7d5a050caf37eb1516ecdb4fe95bdb72dad",
+      "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     }
+    }
+   }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "feedback changed since the last loop",
+   "new_remarks": [
+    "cartographer:broad-ways"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-29",
+     "reviewed": {
+      "decor.svg": "77d59bcb95b1c91d40ab348fdef182ed275fdc9f",
+      "drawing.svg": "6b6206d4188d3b842f1e4dcfa2f6637ad02bce33",
+      "labels.json": "6fe84aad8f01c1efbe8c1468e4fc74e44f003795",
+      "map.svg": "2e75e6c5516f64fa5685142ded0d2fee29f35786"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F015",
+       "role": "decorator",
+       "cell": "E-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader to the tunnel at (616, 1297) runs lengthwise between its dashes"
+      },
+      {
+       "id": "F016",
+       "role": "decorator",
+       "cell": "G-10/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader to the tunnel at (917, 1328) runs past the name and ends in a hook"
+      },
+      {
+       "id": "F017",
+       "role": "decorator",
+       "cell": "I-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader to the tunnel at (1136, 1237) runs down beside the hollow's west wall"
+      },
+      {
+       "id": "F018",
+       "role": "cartographer",
+       "cell": "H-11/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The walls leave a thin rim of floor behind the ponds"
+      }
+     ],
+     "remarks": {
+      "cartographer:broad-ways": "a10f0f01b7c5"
+     }
+    }
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-29",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:broad-ways"
+    ],
+    "remarks": {
+     "cartographer:broad-ways": "a10f0f01b7c5"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e24698ca4112ed1496601646a917faa8f6b4a740",
+      "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     },
+     "decorator": {
+      "drawing.svg": "6b6206d4188d3b842f1e4dcfa2f6637ad02bce33",
+      "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+      "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+      "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+      "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+      "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 10 medium, 3 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 2 started: feedback changed since the last loop; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 r0: open for the roles: 4 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 2 completed: r0: no open medium+"
+  }
+ ]
+}
