@@ -1,6 +1,6 @@
-# Ruhotz Silvermines, map 93/15, round r0
+# Ruhotz Silvermines, map 93/15, round r1
 
-There were no remarks and no findings.
+There were no remarks. F002 is fixed: the ways past the four passages had dashed sides and now have solid ones.
 
 ## Drawn
 - The tunnels and the cave as one natural floor with natural walls, from the traced lines, with fewer points.
@@ -10,7 +10,7 @@ There were no remarks and no findings.
 ## Moved or left out on purpose
 - Left out: the cleft west of the hollow, the ledges high in the north-west rock face, the boulder on the cave floor and the roof timbers.
 - The wall behind the hollow is drawn by hand from the texture map, and a line closes it at the cleft.
-- All four ways past the passages are marked as covered, as rock lies over them; compose did not see it over the south one.
+- All four ways past the passages are marked as not covered, so their sides are solid and fade out, as on maps 3 and 18 (F002).
 
 ## Unsure
 - `hollow-water`: the game map and the data's flag say water, the 3D views show dry rock. It is left for the decorator to fill as a pond; if dry, it should be a pit.

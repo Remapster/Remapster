@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "f7b23cb81637af87622816e1547d530b3f569ece",
+    "features.geojson": "88e18b10456f0b0e94d685e7cf34a420db68d779",
+    "frame.json": "6d36277df2e683b0948f3a60c5c21cd0fa99d987",
+    "trim.json": "1c1a83eb12aa425d7922b5af11a473dcaf15ea74",
+    "walkable.geojson": "1ab2834e14e55f82e4b9fe96b2176852dd844415"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -62,7 +79,7 @@
   },
   {
    "id": "open-passages",
-   "text": "The four tunnel ends are open and run on 30 to 40 px, although the game map draws them round and closed: the brief lists passages there to maps 3 and 18. The ways past them follow the zone's own tunnels. Doors of fallen rock lie across them, and whether these open in play is not known. All four are marked as covered by hand, as compose did not see the rock over the south one.",
+   "text": "The four tunnel ends are open and run on 30 to 40 px, although the game map draws them round and closed: the brief lists passages there to maps 3 and 18. The ways past them follow the zone's own tunnels. Doors of fallen rock lie across them, and whether these open in play is not known. All four are marked as not covered (F002): only the cave itself lies over them, and maps 3 and 18 draw the same tunnels with solid sides.",
    "applies_to": {
     "box": [
      1020,
@@ -131,6 +148,21 @@
    },
    "outputs": {
     "drawing.svg": "c5ece43c023e898fed11231d146a359787da7f60"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "f7b23cb81637af87622816e1547d530b3f569ece",
+    "features.geojson": "88e18b10456f0b0e94d685e7cf34a420db68d779",
+    "frame.json": "6d36277df2e683b0948f3a60c5c21cd0fa99d987",
+    "trim.json": "1c1a83eb12aa425d7922b5af11a473dcaf15ea74",
+    "walkable.geojson": "1ab2834e14e55f82e4b9fe96b2176852dd844415"
+   },
+   "outputs": {
+    "drawing.svg": "f9d97b6d75b29c0dffb94d376410caa729687c91"
    }
   }
  ]
