@@ -57,6 +57,59 @@
     "M-11": "south island 5, whole; clean"
    },
    "summary": "The map follows the game map well: every island, both valleys, the hills, the pit and the tunnel are there, and the lines are calm. The north valley is wrong in two places: a way is drawn between its two halves where there is none, and its south-west side has floor over open air. The exits need a decision by the editors, as the map names none."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:20Z",
+   "reviewed": {
+    "decor.svg": "478ddae42c81ead6c1a5557a67d4ae9cde286d9b",
+    "drawing.svg": "4f687f0eaf73110989dbc912ac3f9e692dddf9f6",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f6733c8085c31031a360216f2f53765dee831ba4"
+   },
+   "coverage": {
+    "G-7": "the two halves of the north valley are parted by a cliff now, the west edge lies on the data's; the hill lines join at the mouth; clean",
+    "H-7": "wall-17 and wall-19 run to a point beside the tunnel, its north mouth is still open; clean",
+    "G-8": "west valley's edge a little truer at (850, 978); clean",
+    "H-8": "tunnel's south mouth open, wall-18 and wall-19 join in points; clean",
+    "G-5": "north end open where the data stops, as before; clean",
+    "G-6": "upper floor of the north valley, its cliff now turns south at (917, 823) on the data's edge; clean",
+    "H-6": "wall-17 and the floor's east side as before; clean",
+    "E-7": "bare paper over loose rocks; the zone marker at (636, 940) still has no exit, F005 waits for the editors",
+    "E-8": "leaf island as before; clean",
+    "F-8": "west valley's spur, notch at its north side now on the data's edge; clean",
+    "I-7": "only wall-23's tapered end, as before; clean",
+    "I-8": "hill's foot and upper edge as before, tiny shifts of the line's wobble only; clean",
+    "J-8": "as before; clean",
+    "K-7": "wall-24 as before; clean",
+    "L-7": "north-east floor as before; clean",
+    "K-8": "bay at (1455, 1030) truer at its south corner, a few px of overlap left on ragged rock at (1459, 1022), too little to matter",
+    "L-8": "east tip follows the notched cliff at (1484, 1075); clean",
+    "E-9": "hook island and the west island's end as before; clean",
+    "F-9": "knoll island and hook island as before; clean",
+    "F-10": "mound island as before; clean",
+    "G-9": "west valley's end and wall-10 as before; clean",
+    "H-9": "bay's west side now leaves out the rock-filled notch at (1065, 1140), as the data has it; clean",
+    "G-10": "as before; clean",
+    "H-10": "square island and the coast above it; clean",
+    "I-9": "narrow pass still open, coast at (1130, 1200) a little truer; clean",
+    "J-9": "pit's west side and the bay's corners lie on the data's edge now; clean",
+    "I-10": "south coast as before; clean",
+    "J-10": "coast and sunken land; clean",
+    "K-9": "pit is an even ring now, filled to its line; east coast follows the notches of the cliff; clean",
+    "L-9": "east island and the big island's tip; clean",
+    "K-10": "sunken land and corner island as before; clean",
+    "L-10": "as before; clean",
+    "M-9": "east island's side as before; clean",
+    "M-10": "far east island as before; clean",
+    "G-11": "south island 1 as before; clean",
+    "I-11": "south island 2 as before; clean",
+    "J-11": "diamond island and south island 3 as before; clean",
+    "K-11": "south island 4 as before; clean",
+    "L-11": "corner island's foot and south island 5 as before; clean"
+   },
+   "summary": "The north valley is right now: its two halves are parted by a cliff and its west edge lies where the ground ends. The pit is an even ring, the coast keeps closer to the data, and the hill lines join in points beside the tunnel. Nothing is left for the roles; only the exits wait for the editors."
   }
  ],
  "findings": [
@@ -77,7 +130,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "floor-3 joins the two halves of the north valley where no way is",
@@ -103,6 +156,13 @@
       "wall-5",
       "wall-51"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3 ends at (914, 841) and floor-23 starts at (905, 857), with wall-5 as the cliff between them, as in the height map and on the game map"
     }
    ]
   },
@@ -122,7 +182,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The north valley's south-west side has floor over open air",
@@ -145,6 +205,13 @@
       "floor-23",
       "wall-51"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-51 follows the real edge by (861, 910) and (880, 910) and south along x 881; no floor lies over the gap any more"
     }
    ]
   },
@@ -164,7 +231,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The pit's south-west corner is cut off",
@@ -192,6 +259,13 @@
       "wall-51",
       "floor-23"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-2 is a ring with four corners on the edge of the drop, and the bay's corner has moved back; the few px left at ragged corners such as (1459, 1022) do not show"
     }
    ]
   },
@@ -212,7 +286,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The hills' upper edges stop blunt beside the tunnel",
@@ -236,6 +310,13 @@
       "wall-18",
       "wall-19"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-17, wall-18 and wall-19 end in points on the lines beside them, and both tunnel mouths stay open"
     }
    ]
   },
@@ -263,6 +344,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "exits.json is still empty and the two zone markers are still off the floor; the editors have to decide"
     }
    ]
   }
