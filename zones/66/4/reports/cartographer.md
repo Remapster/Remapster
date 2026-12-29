@@ -16,3 +16,12 @@ No remarks and no findings this round.
 - The three low banks: they are just over the climb, so W-05 may ask for a line.
 - The terraces differ little in tone from the ground. `mg tone` allows no smaller range than 120 yalms, so the ledges carry the heights.
 - The ways past the passages are straight pieces; I did not measure the floor of the other maps.
+
+# Round r1
+
+- F001: the edge lines of all 14 small bridges end on their ledges, not only the four named.
+- F002: one faint line under the west plank bridge. Its north edge (wall-53) is 4 px shorter, so that the terrace stays open.
+- F003: one line where the plank bridge meets the north rock hill; the small lower step north-east of the bridge's end is left out.
+- F004: the sides of all six ways out are dashed.
+- The brief changed only by my own handoff notes; nothing to redraw for it.
+- Still unsure of: the three low banks without a line, as in r0.
