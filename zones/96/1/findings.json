@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "96/1",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -77,6 +77,34 @@
     "D-14": "way past exit z2o0 fades out open and the arrow starts at its end, pointing along the road to its label"
    },
    "summary": "The map is close to the game map and to the data: every way is open at its true width, the seven doors and four named exits are right, and the covered ways, gates and one-way drops read well. The labels are clear of all lines. One blemish: the towers in the unreached western valley are drawn stronger than the valley they stand in."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:37Z",
+   "reviewed": {
+    "decor.svg": "109142d86449dde4f979ad265baa3393588594e0",
+    "drawing.svg": "d116b95821ad7321a57dbe949cfcda1f92b7ca1e",
+    "labels.json": "745e4918af7078bcf6ca3b5689f48e0ca57f05da",
+    "map.svg": "9335cb6ac274cf6b0756ae85acc78f5915efe131"
+   },
+   "coverage": {
+    "D-7": "coast and bay unchanged, line closed",
+    "E-7": "middle bay and yard unchanged and right; ledge and shore side by side, meant (bay-middle)",
+    "D-8": "coast and headland unchanged, clean",
+    "E-8": "wall-64 now in full ink like the other canyons and as strong as the tower on it",
+    "F-7": "unchanged: both ways round the rock open, walls join",
+    "F-8": "unchanged: south edge and the covered way to 96/2 right",
+    "G-8": "unchanged: small yard, covered way and one-way arrow right",
+    "D-9": "unchanged: headland and bay shore closed",
+    "E-9": "both valley walls in full ink now, towers match them; the mouth of the covered way is open",
+    "D-10": "unchanged: coast with the deep notch, closed",
+    "F-9": "covered way to 96/2 has the dashes and paper of the other six; its mouth on the valley is drawn about 8 px too far west",
+    "G-9": "unchanged: only the ends of ways to 96/2, inside of the fort empty on purpose (fort-inside)",
+    "F-10": "unchanged: field's north side and covered way right",
+    "G-10": "unchanged: small yard, ledge and one-way arrow right"
+   },
+   "summary": "The western valley now has full lines like the other canyons, and its covered way is drawn as the other six. The 3D view of the zone shows the way through from map 96/2 open. One blemish is left: the mouth of that covered way is drawn about 8 px west of the real one."
   }
  ],
  "findings": [
@@ -99,7 +127,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 1,
    "raised": 0,
    "title": "Towers in the unreached valley are in full ink",
@@ -118,6 +146,13 @@
      "by": "decorator",
      "reply": "refused",
      "text": "The finding rests on the old drawing. Since F002 the western valley counts as reachable, through the tunnel from map 96/2, and wall-64 and wall-65 are back at full strength in the new drawing.svg. Towers at half opacity would now be paler than the walls they stand on. I tried data-unreached=\"1\" on the five shapes: compose takes it on landmarks. I took it off again, so the shapes are as in r0. If the ruling on F002 makes the valley unreached again, the mark should go on all five."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "It rested on the valley being out of reach. The tunnel from 96/2 is open (F002), so the walls are at full strength and the towers match them."
     }
    ]
   },
@@ -148,6 +183,13 @@
       "wall-64",
       "wall-65"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-64 and wall-65 are in full ink on the map. The 3D view of the zone shows the tunnel open from the valley to the door on 96/2, with no barrier in it."
     }
    ],
    "role": "cartographer",
@@ -166,7 +208,7 @@
    "category": "wrong",
    "title": "The western field is drawn as unreachable, but the fort's tunnel leads into it",
    "text": "wall-64 and wall-65 have data-unreached=\"1\", so the western field has pale lines, which mean that players cannot get there (F-03). 96/2 shows the way to it as an open passage in the usual lines: the tunnel from Falconeye, at (384, 1088) there, which is (736, 1168) here. Its floor on 96/2 is walkable from the tower to the edge of that map, and passages.json has floor of both maps meeting there. In the 3D view of the whole zone the tunnel goes on without a barrier and comes out on the field at about (704, 1155). Its door (_2op on 96/2) looks like those of the other tunnels. The field is an island only as long as 96/1 is looked at alone, which is probably why walkable.geojson lacks it. Right: take data-unreached off wall-64 and wall-65, so that they have full strength like the walls of the other canyons. If you have a reason in the data why nobody gets through, say it in the reply; then 96/2 has to change instead.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F003",
@@ -197,6 +239,13 @@
       "wall-70",
       "wall-71"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The tunnel is paper floor with two thin dashed sides up to x = 736, and the way past goes on from there with the same dashes, as at the other six. The place of its mouth is a finding of its own."
     }
    ],
    "role": "cartographer",
@@ -214,7 +263,42 @@
    "category": "design",
    "title": "The western tunnel has other dashes than the six other tunnels to the fort",
    "text": "The tunnel from the western field to the fort has thicker dashes and a lighter floor than the six others, and than the same tunnel on 96/2 (Z-01, E-08). The whole tunnel is one shape on context, floor-29, so compose makes its sides. The others, such as floor-6 with wall-29 and wall-tc4e6a.1, have the tunnel itself as rm-f-paper on floor-L0 with two rm-s-trail sides, and only the short way past the map's edge on context. Right: draw this one the same way, the tunnel up to x = 736 and the way past from there to 768, with its mouth on the field open.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "F-9/a3",
+   "box": [
+    696,
+    1150,
+    726,
+    1172
+   ],
+   "ids": [
+    "wall-64",
+    "wall-65",
+    "wall-70",
+    "wall-71",
+    "floor-28",
+    "floor-30"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The western covered way opens in the wrong place on the valley",
+   "text": "The mouth is drawn between (699,1154) and (705,1159), with the first bend at (698,1162), by estimate. The 3D view of the zone shows it farther east: seen from (706,1152) at 63 yalm, the tunnel goes off to the south-east (yaw 130), between rock corners at about (712,1155) and (705,1163). A stone tower and rock stand where the drawn mouth is. So the last piece of wall-64, from (711,1152) to (705,1159), lies across the real mouth. The height map agrees: tunnel floor shows through the rock at (712,1157) to (717,1161), and wall-t5c9de has the south side from (714,1165) to (724,1170). Right, to about 1 px: wall-64 ends at (712,1155); wall-70 goes from there by (717,1161) and (724,1165) to (736,1165); wall-65 goes on by (704,1160) and ends at (705,1163); wall-71 goes from there by (714,1165) and (724,1170) to (736,1171). floor-28 and floor-30 follow, and the mouth stays open. Also in: E-9.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
