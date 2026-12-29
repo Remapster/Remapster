@@ -25,6 +25,26 @@
     "I-9": "way to 129/9 runs on open and fading; the tip of the shaft matches the texture"
    },
    "summary": "The cave reads at once and its walls keep to the floor's edge and to the game map's composition. All four passages are open, both ramps to the raised middle are free, and the chasm and the small pit are drawn as pits. No fault found."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:14Z",
+   "reviewed": {
+    "decor.svg": "68b9b30f835278078833241f6dffa9bba571588f",
+    "drawing.svg": "c18f0f306c7d49b9c2cfd2d96d5626ceeac9ddcc",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "426ad94f85c75ab108d5cf8a52904431fa6bd92f"
+   },
+   "coverage": {
+    "G-8": "as before: tunnel on the floor's edge, open through door _3ln",
+    "H-8": "as before: north ramp open, its two loose ledge ends are where the drop runs out; chasm and sunken ledges unchanged",
+    "G-9": "as before: tunnel to 129/9 open and fading",
+    "H-9": "the arrow and its halo are gone, the ledge line below it is whole, the west ramp is open",
+    "I-8": "as before: hall's east end, way to 129/6 open and fading, shaft closed",
+    "I-9": "as before: way to 129/9 open and fading, tip of the shaft"
+   },
+   "summary": "The red arrow on the raised middle is gone and left no trace; ledges, ramps and floor are as before. The map now matches the zone's other terraces as the finding asks, and no new fault was found."
   }
  ],
  "findings": [
@@ -54,6 +74,13 @@
      "changed": [
       "oneway.raised-middle"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "oneway.raised-middle is out of the map, with no halo left; the ledge and both ramps show that people walk up and down"
     }
    ],
    "role": "decorator",
@@ -71,7 +98,7 @@
    "category": "design",
    "title": "The raised middle has a red arrow; the same terraces on maps 7, 10 and 15 have none",
    "text": "The terrace has a ramp at its north end (1011,1040) and one at its west end (970,1097), and the floor goes round it, so people walk up and down. Maps 7, 10 and 15 (three terraces) are built alike, with ledges of the same height and ramps, and have no arrow. All other arrows of the zone stand where a drop across a tunnel lets people through one way only. Right: take this arrow out, so that a red arrow means the same on every map (Z-01, E-09).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
