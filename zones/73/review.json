@@ -25,6 +25,22 @@
     "73/5": 2,
     "73/7": 2
    }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:31Z",
+   "reviewed": {
+    "73/1": "bfa21c823b6ddd1f82bb1bff1bc3b10dce2f37ca",
+    "73/2": "3f671f65e9b87f1abf67dde07fbdaa1aa4717baf",
+    "73/3": "c8a0ed56e13a7b78bb6259a9032f17f4d249f55f",
+    "73/4": "897cb1bf9cde13f52234aa485b5dde8343bee1a3",
+    "73/5": "1805fa98b9e445d1e28ca5ad0259be855e03787f",
+    "73/6": "328e62098e229969204f56dcf109826126368166",
+    "73/7": "a00f3194795c87022c787cf3b9a22aeaa16dc8e1"
+   },
+   "summary": "All eleven findings are fixed. The teleporter platforms, stairs, doorways and one-way arrows are now drawn the same way on all seven maps, and nothing new came up on the five maps that changed.",
+   "taken": 2
   }
  ],
  "findings": [
@@ -41,7 +57,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The three teleporter platforms are not drawn",
@@ -53,6 +69,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All three platforms are drawn, each a square with a ring as on 73/3 and 73/6; the two big halls stay empty."
     }
    ]
   },
@@ -75,7 +98,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The teleporter platforms are a bare ring, unlike on the other maps",
@@ -87,6 +110,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four platforms are now a square with a ring, the same drawing as on the other maps."
     }
    ]
   },
@@ -110,7 +140,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The teleporter platforms are a bare ring, unlike on the other maps",
@@ -122,6 +152,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All five platforms have their square. The arrow was moved and keeps clear of the squares and of the round machine."
     }
    ]
   },
@@ -156,7 +193,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The teleporter platforms are drawn in two ways, both unlike the other maps",
@@ -168,6 +205,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All four platforms are the light square with a ring; the heavy lines and the dots are gone."
     }
    ]
   },
@@ -196,7 +240,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Columns are drawn on this map only, and look like teleporters",
@@ -208,6 +252,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The ten column rings are gone; the level of detail is that of the other maps."
     }
    ]
   },
@@ -228,7 +279,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The one-way drops of the two arched halls have no red arrow",
@@ -240,6 +291,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Each arched hall has a red arrow over its ledge, from the hall floor to the lower floor, in the same size as the one on 73/7."
     }
    ]
   },
@@ -261,7 +319,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Doorways have a short neck here and a single line on the other maps",
@@ -273,6 +331,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "All fourteen doorways are one line with a gap, as on the other maps; the corridors join the chamber walls."
     }
    ]
   },
@@ -296,7 +361,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
@@ -308,6 +373,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The lines of all flights are 12 px long and centred, as on 73/2 and 73/3."
     }
    ]
   },
@@ -330,7 +402,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
@@ -342,6 +414,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both flights are 12 px wide and centred, as on 73/2 and 73/3."
     }
    ]
   },
@@ -364,7 +443,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
@@ -376,6 +455,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "Both flights are 12 px wide and centred, as on 73/2 and 73/3."
     }
    ]
   },
@@ -396,7 +482,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
@@ -408,6 +494,13 @@
      "by": "zone-reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The flight is 12 px wide and centred, as on 73/2 and 73/3."
     }
    ]
   }
