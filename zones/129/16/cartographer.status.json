@@ -19,6 +19,23 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ae904408d24e51b5dd9a868ba907c19dc226d538",
+    "features.geojson": "579f4bb6312d86f5cc3e5bda125ff626e1d0d8f0",
+    "frame.json": "e865d37e88e7c24b9696f594b63dcc166f3af63e",
+    "trim.json": "487c966d6977bcd2efd7031dd3f5e90d3118948b",
+    "walkable.geojson": "8ca360c045dfc37bec7a39e07c2db426defb393b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -200,7 +217,7 @@
   },
   {
    "id": "hollow-northeast",
-   "text": "The dark patch is a hollow about 4 yalm deep that people can walk into from the northwest. It has a ledge on its steep sides only, so the ledge ends open at 1111,1010. The game map does not draw it.",
+   "text": "Hollow about 4 yalm deep in the northeast way, steep on every side, with one closed ledge round it (F001). It keeps its floor and has no pit or hole mark: nothing goes on below. People can only drop into it, and walk past it on the west side. The game map does not draw it.",
    "applies_to": {
     "box": [
      1108,
@@ -209,6 +226,7 @@
      1020
     ]
    },
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
@@ -232,6 +250,21 @@
    },
    "outputs": {
     "drawing.svg": "3e41446561ee93f01aa81bd45b6052ee71dafb36"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ae904408d24e51b5dd9a868ba907c19dc226d538",
+    "features.geojson": "579f4bb6312d86f5cc3e5bda125ff626e1d0d8f0",
+    "frame.json": "e865d37e88e7c24b9696f594b63dcc166f3af63e",
+    "trim.json": "487c966d6977bcd2efd7031dd3f5e90d3118948b",
+    "walkable.geojson": "8ca360c045dfc37bec7a39e07c2db426defb393b"
+   },
+   "outputs": {
+    "drawing.svg": "b9127acefbb569ec8ea7f70ddc597f8517edbc42"
    }
   }
  ]
