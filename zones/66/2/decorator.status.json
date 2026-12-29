@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,6 +33,24 @@
     "trim.json": "a69f4dac879a560397febbf831c1e74e27426667",
     "walkable.geojson": "9325ac0cc6cce2618bf16016aafefa890723c6df"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "19d47d9feaf8df9709d74258d70a58503698f88d",
+    "edges.geojson": "5853d39053f28c68c48cb668c892eb7f61a9e14e",
+    "features.geojson": "ca5b897a5448bbd5ac468e6d7f5ad36ae1339081",
+    "frame.json": "8573c4ff9e0a0cd56a2777e4c5b90209577b9f70",
+    "trim.json": "a69f4dac879a560397febbf831c1e74e27426667",
+    "walkable.geojson": "9325ac0cc6cce2618bf16016aafefa890723c6df"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -45,24 +63,6 @@
      860,
      1378,
      1210
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "no-water",
-   "text": "The map has no water. The brief's one entry is the dry pit, which the cartographer drew and compose fills.",
-   "applies_to": {
-    "box": [
-     1224,
-     1032,
-     1262,
-     1062
     ]
    },
    "for": [
@@ -91,33 +91,10 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cavern-drop",
-   "text": "The ledge round the cavern is a one-way drop nearly all the way. One red arrow, the small one, stands for all of it: elsewhere the walkway is too narrow for the tail. The two slopes, near (746, 1000) and (804, 1046), can be walked both ways.",
+   "id": "east-tree-moved",
+   "text": "The east conifer stands about 18 px south of its trunk, which is at (826, 1024). At its true place its top would cross the ledge lines north of it.",
    "applies_to": {
-    "box": [
-     780,
-     1008,
-     802,
-     1074
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "trees-left-out",
-   "text": "The cavern is open to the sky. Two giant trees stand at (765, 1014) and (826, 1024), with a few small ones round them. They are left out: the game map draws none, and the stencil of the eastern one covered ledge lines and a footbridge.",
-   "applies_to": {
-    "box": [
-     743,
-     964,
-     849,
-     1028
-    ]
+    "feature": "tree-east"
    },
    "for": [
     "reviewer"
@@ -142,6 +119,23 @@
    },
    "outputs": {
     "decor.svg": "d2ebee4193a63363d081db234eaa4d7bf5552ddd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "19d47d9feaf8df9709d74258d70a58503698f88d",
+    "edges.geojson": "5853d39053f28c68c48cb668c892eb7f61a9e14e",
+    "features.geojson": "ca5b897a5448bbd5ac468e6d7f5ad36ae1339081",
+    "frame.json": "8573c4ff9e0a0cd56a2777e4c5b90209577b9f70",
+    "trim.json": "a69f4dac879a560397febbf831c1e74e27426667",
+    "walkable.geojson": "9325ac0cc6cce2618bf16016aafefa890723c6df"
+   },
+   "outputs": {
+    "decor.svg": "926270e2c8e64629d20fc572b31f9b3a732bfe8d",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
