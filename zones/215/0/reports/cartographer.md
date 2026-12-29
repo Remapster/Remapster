@@ -1,4 +1,12 @@
-# Report, 215/0, round r0
+# Report, 215/0, round r1
+
+## This round
+
+- **F002**: fixed. The rock near (1439,1222) stood free, but was drawn as a bulge of the hill wall-515. The hill now ends at its foot, the rock has its own closed outline, wall-715, and the gap of about 4 px between them is floor. Whether the two plants in the gap leave room to walk through is not known from the data.
+
+Nothing else in the drawing changed. What follows is the report of r0, brought up to date.
+
+# Round r0
 
 There were no findings. The drawing began as the new 7/0 and was compared with the heights and the walkable floor of 215/0, both plains and Parradamo Tor.
 
@@ -28,7 +36,7 @@ The west maze, the tunnels, the chasm and the three closed exits are as before.
 - At the four places cut back, the trunks of the plants could still stop people. The data shows open ground and says nothing of the trunks.
 - The small floors at the south-east corner of the Tor, among the boulders, are left from 7/0.
 - The ledges have some very narrow parts, under 1 px. They are in the data and were not widened.
-- `svgq reach` names one narrow way, 4 px wide, near (1420,1196); before this round it named one near (1360,1202). The lines at both were not changed.
+- `svgq reach` names one narrow way, 5 px wide, near (1419,1193). In r0 it named (1420,1196), and before that (1360,1202). The lines at these spots were not changed.
 - `svgq finish` lists 79 drops with no line that it does not find in the original. I checked the larger differences between drawing and data by area, not each of these drops. The cliffs of the Tor have no line here on purpose.
 - The bottom of the shaft in the middle of the Tor's top, listed at (1298,1092)-(1326,1116), was left out: it lies about 14 yalm down.
 - The older open question stays: that people reach the H-7 tunnel by warp is inferred from the marker of Veridical Conflux 8.
