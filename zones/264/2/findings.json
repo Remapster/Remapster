@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "264/2",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -30,5 +30,44 @@
    "summary": "The paths, dens and clearings follow the texture and the heights, every way is open and the three passages at the doors are open and fade out. The wood has the outline of the game map, and the great trees and the hollow tree stand in their places. No fault found."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "zone_finding": "F004",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "G-8",
+   "box": [
+    888,
+    983,
+    914,
+    1006
+   ],
+   "ids": [
+    "great-tree-north",
+    "great-tree-north-trunk",
+    "great-tree-west",
+    "great-tree-west-trunk"
+   ],
+   "severity": "low",
+   "category": "design",
+   "title": "The big tree at the bend is drawn in another way than on 264/8",
+   "text": "Here the big tree is a dark, angular ring with an angular one inside. On 264/8 the same kind of tree at the same kind of bend is a brown, rounded outline with a dot in it, such as big-tree-nw. One kind of thing has one style (Z-01). Right: draw the two trees as on 264/8, rounded, rm-s-decoration with the dot; the wall round them stays. Also in: G-9.",
+   "status": "open"
+  }
+ ]
 }
