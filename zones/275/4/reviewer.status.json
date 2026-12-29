@@ -1,0 +1,72 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "fixing",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "2ba830482df19aacf8277b5fa5f206bd951ce4d9",
+      "drawing.svg": "38302c417202cb85423a84fa9f592bdd16c270e6",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "6ce6ad5ffdc1e618b5d167b5bf8f5d08ad2ddcac"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "F-8/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The low platform reads as a solid block that fills the west hall"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "G-11/d1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two passages are dashed though nothing lies over them"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "G-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Three low steps in the great hall have lines"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ]
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 2 medium, 1 low, sent back from the cartographer"
+  }
+ ]
+}
