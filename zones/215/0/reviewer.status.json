@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -52,6 +52,59 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "Bev",
+   "at": "2026-12-29",
+   "why": "new feedback carried over from 7/0, and the drawing now comes from the new 7/0",
+   "new_remarks": [
+    "cartographer:hill-maze",
+    "cartographer:tor-ledges",
+    "cartographer:tor-cliff-lines",
+    "cartographer:tor-no-route",
+    "cartographer:miasmas",
+    "cartographer:gas-blocked",
+    "cartographer:tor-lowest-ledge",
+    "cartographer:tor-small-steps",
+    "cartographer:boulders",
+    "cartographer:ways-darker",
+    "cartographer:whole-zone",
+    "cartographer:pages-not-to-open",
+    "decorator:tor-cliff-lines",
+    "decorator:tor-no-route",
+    "decorator:tor-no-arrows",
+    "decorator:miasmas",
+    "decorator:gas-blocked",
+    "decorator:tor-lowest-ledge",
+    "decorator:ways-darker",
+    "decorator:tor-ledges-apart",
+    "decorator:tor-cliff-tone",
+    "decorator:whole-zone",
+    "decorator:pages-not-to-open",
+    "reviewer:hill-maze",
+    "reviewer:tor-ledges",
+    "reviewer:tor-cliff-lines",
+    "reviewer:tor-no-route",
+    "reviewer:tor-no-arrows",
+    "reviewer:miasmas",
+    "reviewer:gas-blocked",
+    "reviewer:tor-lowest-ledge",
+    "reviewer:tor-small-steps",
+    "reviewer:boulders",
+    "reviewer:ways-darker",
+    "reviewer:tor-ledges-apart",
+    "reviewer:tor-cliff-tone",
+    "reviewer:whole-zone",
+    "reviewer:pages-not-to-open"
+   ],
+   "rounds": [],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -69,6 +122,11 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "Bev",
+   "at": "2026-12-29",
+   "what": "loop 2 started: new feedback carried over from 7/0, and the drawing now comes from the new 7/0; first the cartographer"
   }
  ]
 }
