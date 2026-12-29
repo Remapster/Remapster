@@ -1,0 +1,122 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "0ec2f08700bc2f68d46fa74c0d54fea4776cbc56",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "230b8758d711cfad2d7d7ead3bba1fb524325684",
+    "trim.json": "8b3162614422541793cb7eddbe0c8d019dd0a8e5",
+    "walkable.geojson": "9d4e1717c8139d17cdc6e8a53032716c4ae2e591"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "pool-water",
+   "text": "The space inside wall-1, wall-2 and wall-3 is the pool the game map draws in green. It is left without floor for the decorator's water. The water runs north between wall-2 and wall-3 as a short tongue and fades out at about y 914, where both lines taper on purpose, as on the game map. The black cleft further north is not drawn.",
+   "applies_to": {
+    "box": [
+     998,
+     912,
+     1056,
+     954
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "rubble-heap-floor",
+   "text": "The rubble heap has no line. The surveyor's note calls it solid with a hole in the floor data, but walkable.geojson and walkable.floor-L0.png run on unbroken over it, and the height map shows a smooth heap with its top about 4.5 yalms over the floor round it. The game map does not draw it. The traced line wall-t69a53 is left out on purpose.",
+   "applies_to": {
+    "box": [
+     1015,
+     1017,
+     1043,
+     1045
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "shelves-left-out",
+   "text": "Two small rock shelves by the pool, 3 to 6 yalms up and cut off from the cavern floor, are in the walkable data but not drawn; the game map has nothing for them. The traced line wall-t2e9ae belongs to one of them.",
+   "applies_to": {
+    "box": [
+     1032,
+     926,
+     1065,
+     938
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "passages-open",
+   "text": "Both tunnels are open at their ends, (928, 1024) to 93/10 and (1056, 1152) to 93/14, though the game map closes them: the 3D view of the zone shows them going on behind boulder doors. The sides past the doors are dashed because the door lies over the way; on the south one this is set by hand, as its door is not in this map's data. The shape of the floor past the west door, a bend to the south-west, is read by eye from the 3D view.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "gamemap-offset",
+   "text": "The game map lies about 6 to 10 px east and south of the data here. The drawing follows the data.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0ec2f08700bc2f68d46fa74c0d54fea4776cbc56",
+    "features.geojson": "8a3789ac2e794f103d9ee63d732c4fd68ff5c8b3",
+    "frame.json": "230b8758d711cfad2d7d7ead3bba1fb524325684",
+    "trim.json": "8b3162614422541793cb7eddbe0c8d019dd0a8e5",
+    "walkable.geojson": "9d4e1717c8139d17cdc6e8a53032716c4ae2e591"
+   },
+   "outputs": {
+    "drawing.svg": "33dad6678b83fb7ca4584e6edce2c1ef9e21743c"
+   }
+  }
+ ]
+}
