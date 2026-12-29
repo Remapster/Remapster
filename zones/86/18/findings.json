@@ -1,0 +1,124 @@
+{
+ "format": "remapster-findings/2",
+ "map": "86/18",
+ "next_id": 4,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T02:05Z",
+   "reviewed": {
+    "decor.svg": "1ead44584f17a5db02ad37d1e6a3151e73d3dc17",
+    "drawing.svg": "01674a5f879da38cf0150e30e91313de8d06c150",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "61778d9848dc6ca01ee2d427b74ff38be344ee92"
+   },
+   "coverage": {
+    "H-7": "North passage open at 1024,864, runs on west and fades cleanly. Both walls follow the rock; no fault.",
+    "I-7": "North hall and its east passage are right; the way past bends north-east as the next map does. The notch at 1110,916 is a boulder about 6 yalm high, seen in the heights and in 3D, so it stays. Its foot spreads a little past the line, a slope of rock with no need of a ledge. The hard corner at 1115,913 is in the finding on corners.",
+    "G-8": "Only the way past the west passage, bending south-west as the cave does on the next map. It fades well.",
+    "H-8": "West passage, pool and both passages to 86/17 are open. Leaving out the pool is right: the game map has plain ground there (S-01) and it is 0.3 yalm deep. The two low arms are rightly closed; the 3 yalm drop at 969,1073 lies in the west arm, outside the wall. Two blemishes where the passages fade.",
+    "I-8": "The way south, the inner door frame at 1088,1056 and the closed east hall are right; the clefts in its end wall are no ways. The small drops listed here are rock shoulders at the foot of the wall. One hard corner at 1165,1068.",
+    "H-9": "South hall and the way east have their true shape, and the end is closed as on the game map. The drop listed at 981,1148 is 1.4 yalm long, a rock shoulder at the wall. One hard corner at 1001,1168."
+   },
+   "summary": "The map shows the whole cave with its true shape: all five passages are open, both dead-end halls are closed, and the inner door frame is an opening. Walls, floor and tone agree with the data and the game map. Only blemishes are left: how two passages fade out, and three hard corners in a natural wall."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "compose",
+   "cell": "H-8/d2",
+   "box": [
+    1060,
+    984,
+    1068,
+    994
+   ],
+   "ids": [
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The south wall of the passage at 1088,992 fades with a hard step",
+   "text": "Past the passage at 1088,992 the south wall changes from full ink to about half strength along a straight level line at y 989, x 1062 to 1065. The north wall of the same way fades softly. The ways past this passage and the one at 1056,1024 (floor-4) lie close together, and the fade picture of one seems to reach over the other: in rm-way-fade the picture at x 261.75, y 238.75 (map units) covers part of both. Right is a soft fade along the whole wall, as on the other passages (E-02).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-8/c2",
+   "box": [
+    1040,
+    994,
+    1062,
+    1004
+   ],
+   "ids": [
+    "floor-4",
+    "floor-5"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Two faded walls hook round into the open end of their way",
+   "text": "The east wall past the passage at 1056,1024 turns level at its tip and runs about 5 px west across the open end (1042 to 1048, 998). The south wall past the passage at 1088,992 does the same, turning north at 1056, 978 to 982. Both hooks are faint. floor-4 and floor-5 end in a level and an upright cut, though the ways run slantwise there. floor-6 ends square to its way, and its walls fade straight out. Right is an end cut square to the way on floor-4 and floor-5 too, still at least 32 px long, so that both walls run straight out (E-02).",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-9/b3",
+   "box": [
+    996,
+    1162,
+    1006,
+    1172
+   ],
+   "ids": [
+    "wall-taaba8",
+    "wall-tccbef",
+    "wall-t45f4a",
+    "wall-t4cde1",
+    "wall-tf5ef7"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Three hard corners where natural wall lines meet",
+   "text": "At 1001,1168 the wall of the south hall has a sharp corner, while every bend round it is rounded. wall-taaba8 ends there on wall-tccbef, and compose rounds bends inside a line, not the joint of two. The same at 1165,1068 (wall-t45f4a and wall-taaba8) and at 1115,913 beside the boulder (wall-t4cde1 and wall-tf5ef7). Right is a rounded natural bend (W-01): let the lines meet on a straight stretch, or make them one line there. Shape and place stay as they are. Also in: I-8, I-7.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}

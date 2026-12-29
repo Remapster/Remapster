@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "1ead44584f17a5db02ad37d1e6a3151e73d3dc17",
+      "drawing.svg": "01674a5f879da38cf0150e30e91313de8d06c150",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "61778d9848dc6ca01ee2d427b74ff38be344ee92"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-8/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "The south wall of the passage at 1088,992 fades with a hard step"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-8/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "Two faded walls hook round into the open end of their way"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "H-9/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Three hard corners where natural wall lines meet"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c76d73ac4af33a200d04cb5df5c06509982ea2bd",
+      "frame.json": "04b3e252a77c7b649677ad5cf95f3d91dcad4c9e",
+      "walkable.geojson": "ea43de5792dbadeefb7ed451b19f5e4ff00cb8ca"
+     },
+     "cartographer": {
+      "edges.geojson": "7378993429335e5363d2091bcb7fb6e8de480cd3",
+      "features.geojson": "c76d73ac4af33a200d04cb5df5c06509982ea2bd",
+      "frame.json": "04b3e252a77c7b649677ad5cf95f3d91dcad4c9e",
+      "trim.json": "17e5467988be6ec7b3219fdb6b6ce96d00655f03",
+      "walkable.geojson": "ea43de5792dbadeefb7ed451b19f5e4ff00cb8ca"
+     },
+     "decorator": {
+      "drawing.svg": "01674a5f879da38cf0150e30e91313de8d06c150",
+      "edges.geojson": "7378993429335e5363d2091bcb7fb6e8de480cd3",
+      "features.geojson": "c76d73ac4af33a200d04cb5df5c06509982ea2bd",
+      "frame.json": "04b3e252a77c7b649677ad5cf95f3d91dcad4c9e",
+      "trim.json": "17e5467988be6ec7b3219fdb6b6ce96d00655f03",
+      "walkable.geojson": "ea43de5792dbadeefb7ed451b19f5e4ff00cb8ca"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
