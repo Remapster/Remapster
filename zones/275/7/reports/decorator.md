@@ -7,3 +7,8 @@
 Unsure of:
 - Nobody has tested in the game that people can go down the ledge and not up. This rests on the height data.
 - The arrow has the small size, as the full one would touch the far wall. L-06 names the small size for narrow ways only.
+
+## Round r1
+
+- The cartographer widened the corridors to 18 px and enlarged the round chambers. The great hall's ledge and the walls round the arrow did not move enough to touch it, so the decor and the empty labels stay as they were.
+- No findings or remarks to answer.
