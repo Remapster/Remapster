@@ -736,13 +736,17 @@ class ComposeTests(unittest.TestCase):
         self.assertTrue(low < stair < high, (low, stair, high))
         self.assertEqual(b.read_json('compose', 'compose.json')['tone']['level_regions'], 1)
 
-    def tones(self, fn, drawing=PLAIN):
-        """The steps of the height tone of a street with the heights fn(x, y), on the scale of the finished maps: {step: its shape}."""
+    def toned(self, fn, drawing=PLAIN):
+        """compose.tone() of a street with the heights fn(x, y)."""
         b = self.repo.bundle(drawing, {0: street(fn)})
         d, fr = compose.Drawing(os.path.join(b.zone, 'drawing.svg'), self.repo.root), b.frame()
         walls = compose.walls_index(d, fr['s'])
-        paths, _, _ = compose.tone(d, walls, compose.heights_of(b, d, walls, fr, TOKENS)[0], fr, TOKENS)
+        return compose.tone(d, walls, compose.heights_of(b, d, walls, fr, TOKENS)[0], fr, TOKENS)
+
+    def tones(self, fn, drawing=PLAIN):
+        """The steps of the height tone of a street with the heights fn(x, y), on the scale of the finished maps: {step: its shape}."""
         from lxml import etree
+        paths = self.toned(fn, drawing)[0]
         return {int(e.get('id').split('.b')[1]): SR.area_of(SR.element_rings(e), True) for e in map(etree.fromstring, paths)}
 
     def test_a_long_ramp_goes_from_shade_to_shade(self):
@@ -753,6 +757,34 @@ class ComposeTests(unittest.TestCase):
         self.assertEqual(at, sorted(at))
         self.assertEqual((at[0] < 0, at[2], at[-1] > 1), (True, 0, True), at)
         self.assertGreater(len(set(at)), 3)
+
+    def test_the_first_light_comes_up_softly_along_a_slope(self):
+        """205/17, 205/18, 208/6: where a way climbs past the main floor with no wall, its light began at a hard edge. At a wall, or a
+        cliff with none, it still does, and it does not come round the end of a wall into the next way."""
+        from shapely.geometry import Point
+        way, dark, none = box(0, 0, 100, 10), box(0, 0, 50, 10), Polygon()
+        got = compose.soft_edge(dark, way, none, 8)
+        shares = []
+        for x in np.arange(45.5, 55):
+            on = [s for s, g in got if g.contains(Point(x, 5))]
+            shares.append(on[-1] if on else float(x > 50))
+        self.assertEqual(shares, sorted(shares))
+        self.assertLess(max(b - a for a, b in zip(shares, shares[1:])), 0.21)
+        self.assertEqual((shares[0], shares[-1]), (0, 1))
+        self.assertEqual(compose.soft_edge(dark, way, LineString([(50, 0), (50, 10)]).buffer(0.5), 8), [])
+        self.assertEqual(compose.soft_edge(shapely.GeometryCollection(), way, none, 8), [])                # 245
+        self.assertEqual(len(compose.soft_edge(shapely.GeometryCollection([dark, Point(60, 5)]), way, none, 8)), len(got))
+        wall = LineString([(40, 5), (60, 5)]).buffer(0.5)                  # two ways side by side, one light all along
+        beside = compose.soft_edge(box(0, 0, 50, 5), way, wall, 8)
+        self.assertTrue(beside)
+        self.assertFalse(any(g.contains(Point(x, 8)) for _, g in beside for x in range(44, 57)))
+
+    def test_a_way_down_from_the_main_floor_gets_no_light(self):
+        """26/1, 42/2: only where a way comes up into the first lighter step is there light to come up softly."""
+        greys = lambda fn: set(re.findall(r'fill="(#\w+)"', ''.join(self.toned(fn)[1])))
+        down, up = greys(lambda x, y: -np.clip((90 - x) * 0.8, 0, 50)), greys(lambda x, y: np.clip((x - 150) * 0.8, 0, 50))
+        self.assertEqual(down, {'#000000'})
+        self.assertGreater(len(up), compose.SOFT_STEPS)
 
     def test_the_edge_of_a_step_runs_straight_across_a_way(self):
         """160/4, 62/3, 274/1: heights that rise toward the walls and waver do not make it run along the way or ragged."""
@@ -980,7 +1012,18 @@ class ComposeTests(unittest.TestCase):
                                                'water_city': {'value': '#000000'}}}, -k, bands, fills))
                 self.assertGreaterEqual(lum[-1], water + sh['over_water'] - 0.5, (fills, bands))
                 self.assertLess(lum[-1], water + sh['over_water'] + 1.5)          # and goes no lighter than it must
-        self.assertEqual((compose.light_grey(-2, 5), compose.light_grey(4, 5)), ('#000000', '#ffffff'))
+        self.assertEqual((compose.light_grey(-2, 5, 0.5), compose.light_grey(0, 5, 0.5), compose.light_grey(4, 5, 0.5)), ('#000000', '#000000', '#ffffff'))
+
+    def test_the_first_step_up_stands_out_from_the_paper(self):
+        """H-02 (Spalose, 2026-12-28): 68/1's high cave had the paper's colour. Each step is still lighter than the one below."""
+        sh, pal = TOKENS['shading']['height'], TOKENS['palette']
+        for fill in ('floor_field', 'floor_built'):
+            lum = []
+            for step in range(sh['bands_town']):
+                share = int(compose.light_grey(step, sh['bands_town'], sh['light_first'])[1:3], 16) / 255 * sh['light_opacity']
+                lum.append(compose.luminance(compose.hex_rgb(pal[fill]['value']) * (1 - share) + 255 * share))
+            self.assertGreater(lum[1], compose.luminance(compose.hex_rgb(pal['paper']['value'])) + 8, fill)
+            self.assertTrue(all(b > a + 3 for a, b in zip(lum, lum[1:])), lum)
 
     def test_walkway_above_the_main_floor_is_lighter(self):
         """SPEC 23: the street keeps the plain floor colour and the walkway over it is lit, not the street darkened."""
