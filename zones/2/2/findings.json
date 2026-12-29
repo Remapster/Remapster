@@ -27,6 +27,30 @@
     "J-9": "the pale cliff line meets the shore at c3, where the bank ends; the shore ends open and the river fades with no line across. The two ways reach lists as meant are river bed and cliff top, no floor"
    },
    "summary": "The map is clean and follows the data and the game map: valley, covered way, North Landing, both river banks and the passage to 2/1 are right, and the exit and the landing are named as on the game map. No findings. The ferry at the dock is an open question for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T01:04Z",
+   "reviewed": {
+    "decor.svg": "d9340ab9de9f2ff42c8bae7dc77cba2f9ef0a165",
+    "drawing.svg": "a4f8d77532c2b46003eb775404c41b379c2feacb",
+    "labels.json": "8630cb738f12f65318b5f1e4ace911bfe9452acf",
+    "map.svg": "76731b0f3f8421e60b92ed8751758c0573febb60"
+   },
+   "coverage": {
+    "I-6": "unchanged: both river shores dark, open at the north, the water fading with no line across",
+    "I-7": "wall-t0e072 is light now like the back of the bank; the dark outer shore wall-tb2429 runs into the two light lines at d3 with no gap",
+    "J-7": "only the light back of the east bank at a4, unchanged",
+    "H-7": "unchanged: cliff and shore of the landing dark, meeting at d3",
+    "H-8": "unchanged: landing and dock dark, as ground people reach. Door _02u belongs to the ferry and is in no wall",
+    "I-8": "the east bank's shore is light, the landing's headland dark: the two now read as cut off and reached; wall-t6fb37 stays dark",
+    "J-8": "shore and back of the east bank equally light; line and floor otherwise unchanged",
+    "I-9": "shore and back of the west bank are light down to the fading end past y 1184, with no break where the measured part stops; dark wall-t6fb37 meets them at b1 without a gap. The cliff tops that reach lists as meant are no ways",
+    "J-9": "the light bank ends at c3, where dark wall-4 takes over; wall-4 now goes on past y 1184 and the water with it, fading level over the whole width. The ways reach lists as meant are river bed and cliff top",
+    "J-10": "only the last few px of the river, faded out by here, and of wall-4, which tapers to a point; no line crosses the water"
+   },
+   "summary": "Both open findings are fixed: the banks nobody can reach have light lines all round, and the river and its east shore go on past the passage to 2/1. The rest of the map is as it was and clean."
   }
  ],
  "findings": [
@@ -58,6 +82,13 @@
       "wall-tdd7a0",
       "wall-t0e072"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tbeb37, wall-tdd7a0 and wall-t0e072 carry data-unreached and are light on the finished map, along their whole length in all the cells named; wall-tb2429, wall-4 and wall-t6fb37 are still dark, and the lines meet without gaps"
     }
    ],
    "role": "cartographer",
@@ -77,7 +108,7 @@
    "category": "design",
    "title": "The banks nobody can reach have dark lines here and light ones on 2/1",
    "text": "The west bank runs on over the passage: on 2/1 it is North Bank, wall-28, with data-unreached and light lines; here wall-tbeb37 (its shore) and wall-tdd7a0 (its back) have the full strength, so the same bank changes at the passage and looks like ground people can walk to. The walkable floor of both maps shows no way onto it: it ends short of North Landing's strip at (1124, 1072) and joins only North Bank, which is cut off too. The east bank is cut off as well, but only its back, wall-t35cf6, is light; its shore wall-t0e072 is dark. 2/1 has both the shore and the back of such banks light (F-03, Z-01). Right: data-unreached=\"1\" on these three walls. The outer shore wall-tb2429 and wall-4, and wall-t6fb37, stay dark, as the outer shore of the river on 2/1 does. Also in: I-7, I-8, J-8, J-9.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F002",
@@ -105,6 +136,13 @@
      "changed": [
       "water.river"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "water.river runs to y 1220 over its whole width, 36 px past y 1184, with a level fade, and wall-4 goes on beside it about straight down, as the 3D view of the zone shows the shore"
     }
    ],
    "role": "decorator",
@@ -122,7 +160,7 @@
    "category": "design",
    "title": "The river fades out before the passage to 2/1",
    "text": "The map's own part ends at y 1184. The west bank goes on to about y 1210, but the lower edge of water.river runs slantwise from (1210, 1216) up to (1328, 1184), so the water begins to fade at about y 1140 and is gone at the passage, and the east shore stops at (1328, 1184). On 2/1 the river goes on for about 130 px past the same place, with both shores. Right: the river goes on at least 32 px past y 1184 over its whole width (E-02), and the east shore with it, about straight down from (1328, 1184), as on 2/1 below (1136, 608).",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
