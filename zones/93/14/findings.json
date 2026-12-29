@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "93/14",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -57,6 +57,42 @@
      "text": "raised"
     }
    ]
+  },
+  {
+   "id": "F002",
+   "zone_finding": "F001",
+   "loop": 1,
+   "raised": 0,
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised",
+     "zone": [
+      1,
+      0
+     ]
+    }
+   ],
+   "role": "decorator",
+   "cell": "H-8",
+   "box": [
+    1062,
+    949,
+    1111,
+    1027
+   ],
+   "ids": [
+    "lift-north",
+    "lift-south"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "title": "The two lifts have no \"Elevator\" label",
+   "text": "It is the same covered lift tower on a plank platform that 93/1 and 93/2 draw and name (seen with mg view). Here both are drawn, but without a name, and with cross lines inside, so they read as carts or crates. E-10 asks for a plain platform with the label \"Elevator\", and Z-01 for one style on all maps. Right: both named as on 93/2 (type building), and the two cross lines inside each of lift-north and lift-south left out.",
+   "status": "open"
   }
  ]
 }
