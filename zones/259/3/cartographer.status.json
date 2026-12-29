@@ -1,0 +1,136 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "58282305319877111d106ec2448afc210e48bb43",
+    "features.geojson": "ac3fadc02b8283fd5261afbfae34f18622e03b71",
+    "frame.json": "92cdfec9c9c9afcbb018a612eb5d143df0a36958",
+    "trim.json": "756a9d8f8f6f723b3a0ab0ac1ff7f888fac36941",
+    "walkable.geojson": "7b86b7ab0761addb949ef01d4915d0e0204486ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "canal-water",
+   "text": "The canal lies between the outer walls and the edges of the walkways and halls, as the game map colours it. No floor is drawn there: it is the canal bed, about 11 yalm below. It runs on through the narrow necks (7 px on each side of the walkway) and under the walkways. The water can fill the outline of the outer walls, below the floor.",
+   "applies_to": {
+    "box": [
+     256,
+     896,
+     1792,
+     1152
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-passage",
+   "text": "The game map draws a chamber and a corridor north of this door. They are floor of map 259/0 (Z-02), so only a short way towards them is drawn. The two outer canal walls stop at v 951 on purpose: the canal runs on there in 259/0 and the data of this map ends, so no wall closes it. The water ends at v 951 too.",
+   "applies_to": {
+    "box": [
+     736,
+     910,
+     800,
+     970
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "great-gates",
+   "text": "At the six outer ends, (256, 1024), (1792, 1024), (640, 896), (640, 1152), (1408, 896) and (1408, 1152), the game map draws a thick bar across the way: a great round gate. Each leads to another map, so the way is open here (E-01) and its sides are dashed beyond the gate (E-02). The end walls of the canal stand at the edge of the data; on the game map the bars lie 5 to 10 px further in.",
+   "applies_to": {
+    "box": [
+     216,
+     856,
+     1832,
+     1192
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "left-out",
+   "text": "Left out on purpose: wall supports in the canal, the slots 6 px deep in the necks, the crates in the great hall, the corners cut off the great hall's canal wall (5 px), and the roof timbers.",
+   "applies_to": {
+    "box": [
+     256,
+     896,
+     1792,
+     1152
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hall-ramps",
+   "text": "The two square halls and the two stone crossings lie about 1.3 yalm above the walkways. The way up is a short plank ramp in the 3D view looked at, so plain floor; no stairs were seen.",
+   "applies_to": {
+    "box": [
+     330,
+     990,
+     1720,
+     1058
+    ]
+   },
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "58282305319877111d106ec2448afc210e48bb43",
+    "features.geojson": "ac3fadc02b8283fd5261afbfae34f18622e03b71",
+    "frame.json": "92cdfec9c9c9afcbb018a612eb5d143df0a36958",
+    "trim.json": "756a9d8f8f6f723b3a0ab0ac1ff7f888fac36941",
+    "walkable.geojson": "7b86b7ab0761addb949ef01d4915d0e0204486ca"
+   },
+   "outputs": {
+    "drawing.svg": "280e2f1807a5ef6b4b4bcac13e073570b33c9710"
+   }
+  }
+ ]
+}
