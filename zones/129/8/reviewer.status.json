@@ -1,0 +1,99 @@
+{
+ "format": "remapster-status/2",
+ "role": "reviewer",
+ "state": "completed",
+ "loops": [
+  {
+   "loop": 1,
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "why": "after the decorator",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "0cc876c4a6368634211a894f30b2d9c157c69562",
+      "drawing.svg": "e6b4ba3322cbb65b8b7f16f29e42c9859cd4ee0e",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7de8dd107a8e34644e184dd7785d4ac3b9df3586"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-9/b4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The south pit covers a shallow shelf at its east point"
+      },
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-9/b3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The hollow beside the south pit has no ledge"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "J-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The tone step in the tunnel lies slanted to the way"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6c246597e4d95dafe082ab0f0bb700f90ceed97e",
+      "frame.json": "9072b55466ebbc2ce4070fe4213d78c4ad9f4a9f",
+      "walkable.geojson": "cdc88da4948be717802273fafcaa86db512c3675"
+     },
+     "cartographer": {
+      "edges.geojson": "374643b13d5e2a18e86903ab77f344a77e25b37a",
+      "features.geojson": "6c246597e4d95dafe082ab0f0bb700f90ceed97e",
+      "frame.json": "9072b55466ebbc2ce4070fe4213d78c4ad9f4a9f",
+      "trim.json": "d76eec737cb3665b847d4fdaa716a83454123cf8",
+      "walkable.geojson": "cdc88da4948be717802273fafcaa86db512c3675"
+     },
+     "decorator": {
+      "drawing.svg": "e6b4ba3322cbb65b8b7f16f29e42c9859cd4ee0e",
+      "edges.geojson": "374643b13d5e2a18e86903ab77f344a77e25b37a",
+      "features.geojson": "6c246597e4d95dafe082ab0f0bb700f90ceed97e",
+      "frame.json": "9072b55466ebbc2ce4070fe4213d78c4ad9f4a9f",
+      "trim.json": "d76eec737cb3665b847d4fdaa716a83454123cf8",
+      "walkable.geojson": "cdc88da4948be717802273fafcaa86db512c3675"
+     }
+    }
+   }
+  }
+ ],
+ "history": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "loop 1 started: after the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r0: no open medium+"
+  }
+ ]
+}
