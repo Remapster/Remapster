@@ -1,0 +1,58 @@
+{
+ "format": "remapster-findings/2",
+ "map": "171/3",
+ "next_id": 2,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T00:23Z",
+   "reviewed": {
+    "decor.svg": "267e537930507ffd0f8de0077df8ba95ea03d745",
+    "drawing.svg": "c77667170aac5f6116bf6a8d56eea8a516a358cd",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "54242dab84f8f3bd31f2f1d57eb34c4f45f21dc1"
+   },
+   "coverage": {
+    "S1": "New boulder mk_p_iwa2, about 16 by 20 px, stands in the small chamber. The 3D view shows it free-standing with floor on both sides, so it closes no way. The game map does not draw it, and the boulders of the ring are left out on the approved original too (W-08). Right to leave it out; walls and floor are clean.",
+    "whole": "Same walls and floor as the original. The game map has one difference that the map lacks: the ring's east wall is closed at J-8, where the map has an open tunnel; raised. The passage to 171/1 at J-7 is open, as on the original. The map has no exits, arrows or labels. Reach, doors, lint, labels, leaders and decor-check are OK. The drops listed are the rocky foot of the cave walls and boulders, on ground the original draws the same way."
+   },
+   "summary": "The map matches its approved original in every wall and floor, and only the title and colours differ. One thing is wrong: the east tunnel at J-8 is drawn open, but in this zone rock closes its mouth. The new boulder at G-9 is rightly left out."
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "J-8/b4",
+   "box": [
+    1250,
+    1044,
+    1316,
+    1068
+   ],
+   "ids": [
+    "wall-tbe9d8",
+    "wall-t9e8ea",
+    "floor-1",
+    "floor-2"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "The east tunnel is drawn open, but rock closes its mouth here",
+   "text": "The ring's east wall is open at (1257, 1048) to (1260, 1064), and a tunnel runs east from there and fades out, as on the original 197/17. In this zone the way is closed: the 3D view shows solid rock across the mouth, from the ring at (1220, 1056) looking east and from the tunnel at (1275, 1056) looking west. The height map has the top of that rock at about x 1254, the game map draws the ring's wall unbroken here, and the brief lists no passage here. The walkable floor runs on under the rock, so it does not show the closing. A player would look for a way out that is not there. Right (E-01, E-11): the ring's natural wall runs on across the mouth, joining wall-t9e8ea at about (1257, 1048) to wall-tbe9d8 at about (1260, 1064), along the rock at about x 1254 to 1257. Behind it nothing is drawn: take the tunnel's two sides east of the mouth out of wall-t9e8ea and wall-tbe9d8, end floor-1 at the new wall line, and take out floor-2. Leave the rest of both walls and of floor-1 as they are.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
+}
