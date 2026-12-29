@@ -1,11 +1,15 @@
-# Review r1, map 7/0 (Attohwa Chasm)
+# Review r0, map 7/0 (Attohwa Chasm)
 
-All 19 cells looked at. F005, F006 and F007 are fixed, and there is no new finding. The checks flag the same as in r0, for the same reasons.
+All 35 cells looked at. Two new findings, both low, for the cartographer: a rock grown onto the plain's edge at (638,1025), and a rock cut off straight at the Tor's south-east corner (1377,1166). The new remarks are followed.
+
+- The checks: the doors flagged are the miasmas, open and unmarked as the remark miasmas asks. The islands and slivers are the Tor's narrow ledges. The drops listed are its cliffs, whose lines the decorator draws, and the feet of the hills. Exit z074 ends in a one-way drop with its red arrow.
+- decor-check lists the dark ground and the gas marks on the walls: both lie so on purpose, and the walls keep their width.
+- The leader of Parradamo Tor crosses two hills and the cliffs, as it must to reach the top. That of Kabhukka's Claws ends in a hill, as on the game map.
 
 ## Unsure
 
-- **Fourteen gaps between hills** are drawn shut because the walkable floor has a hole right across each. In 3D nothing visible stands there, only cracked ground. Somebody who knows the zone should walk one, for instance (695,888) or (1323,1224): if it is open in the game, the others probably are too.
-- **The Tor's cliff lines** follow the data in steps of about a quarter px and look like a staircase when zoomed in very far. The remark tor-cliff-lines asks for no simplifying, so I raised no finding.
-- **The way up the Tor**: the ledges are there, but how people get from the ground to the lower ones is not proven by the data.
+- **The way at (1380,1052)**, east of the Tor: the map draws the hill wall-t0fa01 up to the Tor's foot, which closes the way there. The walkable floor runs over a low saddle between that hill and the rock at (1374,1055), but it is about as steep as the boulder chain at (1470,1124), which the test in the game found closed. I raised no finding. Somebody in the game could try it, as for the like spot at (1300,1272).
+- **The way up the Tor** above the lowest ledge comes from the heights only. The test in the game covers the first ledge and its two ways up.
+- **The foot of the Tor** has no line near (1319,1035) and (1262,1044), where the ground slopes up to it. Whether people can walk up there is not tested.
 - **Ledge ways along the chasm**: the short lines at (861,871), (1002,1160) and (1020,1159) are drops of about 20 yalm. If players use them as a way down, each needs a small red arrow (E-09).
-- **The leader of Parradamo Tor** now runs close beside the joined hill wall-525 for about 31 px. It still reads clearly and points as on the game map, so I let it stand.
+- **The gas marks** have the same ink as the walls. They read as "blocked" at full size, but as gas only when zoomed in.

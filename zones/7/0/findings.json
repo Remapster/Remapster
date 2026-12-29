@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "7/0",
- "next_id": 8,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -198,6 +198,76 @@
     "L-10": "unchanged, border right"
    },
    "summary": "All three findings are fixed: the two blocked ways between hills are closed, the loose chips of ink on the Tor are gone, and the small rock wall-516 stays open. Nothing else changed for the worse, and there is no new finding."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-29T14:05Z",
+   "reviewed": {
+    "decor.svg": "c62419440f1574403bd839eace72d84a60872a64",
+    "drawing.svg": "7f88d963e624667c15e29edb4814fc081535d32b",
+    "labels.json": "86f1ab47a243c8d0877de9aa18d5560a47b939b5",
+    "map.svg": "b49decf4155ad50988bd012176cb3735ebf249dc"
+   },
+   "coverage": {
+    "E-6": "only the plain's north edge in d4, on the data's line; clean",
+    "F-6": "the plain's north end with three rocks, the covered way leaves by an open mouth in c3, the chasm's tip in d2; clean",
+    "G-6": "chasm runs down to its first bridge, five mountains as on the game map, the exit tunnel starts dashed; clean",
+    "D-7": "only the plain's west edge in d4, on the data's line; clean",
+    "D-8": "the plain's west edge in d1 and d2; clean",
+    "E-7": "hills closed and pale, ways dark and open between them; miasmas _071, _072 and _073 unmarked on open floor; clean",
+    "E-8": "hills closed, ways open, miasma _074 unmarked on open floor; the rock at (638,1025) has grown onto the plain's edge (low)",
+    "F-7": "maze closed and readable, the covered way leaves by an open mouth in d4; gas-15 judged with the 16 marks",
+    "F-8": "maze and standing rocks on their data, plain open; clean",
+    "G-7": "chasm with bridge and ledge ways, exit z072's tunnel fades out, tunnels dashed; clean",
+    "G-8": "chasm bends as in the data, mountains keep clear of it; clean",
+    "H-7": "exit z074's tunnel dashed, fading at its end under the arrow; mountains clear of the dashes; clean",
+    "I-7": "mountains only, and the east plain's corner in d4; clean",
+    "H-8": "bridge at (976,1004) and its ledge ways open to the tunnels, the drop of exit z074 has its line and red arrow pointing down; clean",
+    "I-8": "the covered way opens into the east plain in b2 and b3, two standing rocks, the maze starts in d4; clean",
+    "J-7": "plain's north end, the maze's first hills and rocks on their data; clean",
+    "K-7": "plain edge, hills closed; the leader of Parradamo Tor bends over paper outside the plain; clean",
+    "J-8": "hills closed, miasmas _075, _076, _078, _079 unmarked and open; north side of the Tor in thin lines with pale cliff faces",
+    "K-8": "hills closed, miasma _077 unmarked and open; the leader reaches the Tor's top past gas-1 without hiding it",
+    "L-8": "only the plain's east edge and two rocks; clean",
+    "E-9": "the plain's bay in the south-west, hills closed; the leader of Kabhukka's Claws ends in the hill where the game map's ends; clean",
+    "F-9": "gas-4, gas-5 and gas-6 lie across their ways, which run on at both sides; hills and rocks closed, ways open; clean",
+    "F-10": "south end of the plain with its last hill and rocks; Maze of Shakhrami stands clear below; clean",
+    "G-9": "the plain's east side, the tunnels dashed with open mouths, the dashed pair at (919,1167) parts two tunnels as the handoff says; clean",
+    "H-9": "both southern bridges with their ledge ways, the drops ledge-2 and ledge-3 have a line, tunnels open onto them; clean",
+    "G-10": "exit z070's tunnel fades out at its end and the arrow to Maze of Shakhrami starts beside it; clean",
+    "H-10": "the chasm's south tip, the looped tunnel opens into the east plain in d2; clean",
+    "I-9": "the plain's west side, mountains clear of the tunnel, maze starts in d1; clean",
+    "I-10": "only the plain's south-west edge, on the data's line; clean",
+    "J-10": "gas-7, gas-8 and gas-12 lie across their ways, which run on at both sides; miasmas _07f and _07g unmarked and open; clean",
+    "K-10": "hills closed, ways open, the arches of old are gone as the hills cannot be climbed; clean",
+    "L-9": "the plain's east edge with the closed boulder chain at (1470,1124); clean",
+    "L-10": "the plain's east edge in a1 to a3; clean",
+    "J-9": "hills closed, the south foot of the Tor and its cracks as in the heights, miasmas on the ledges unmarked; the way past wall-563 at the foot is narrow and open",
+    "K-9": "the lowest ledge runs on from (1366,1078), round the bay by (1352,1136) and on south, and both tested ways up are open at the ground; gas-10 lies across its way; the rock at the Tor's corner is cut off straight at x 1377 (low)"
+   },
+   "remarks": {
+    "cartographer:miasmas": "followed",
+    "cartographer:gas-blocked": "followed: 16 marks, all alike, each across an open gap; the way shows on both sides of each",
+    "cartographer:tor-lowest-ledge": "followed: the ledge is unbroken in the bay and from (1369,1114) to (1357,1129), and reaches (1366,1078); no line across the two ways up",
+    "cartographer:tor-small-steps": "followed: held against the heights, no cliff line of any length lies on a step under 1 yalm",
+    "cartographer:boulders": "followed",
+    "cartographer:ways-darker": "followed",
+    "decorator:miasmas": "followed",
+    "decorator:gas-blocked": "followed: 16 marks, all alike, each across an open gap; the way shows on both sides of each",
+    "decorator:ways-darker": "followed",
+    "decorator:tor-ledges-apart": "followed",
+    "decorator:tor-cliff-tone": "followed",
+    "decorator:tor-lowest-ledge": "followed: the ledge is unbroken in the bay and from (1369,1114) to (1357,1129), and reaches (1366,1078); no line across the two ways up",
+    "reviewer:miasmas": "followed",
+    "reviewer:gas-blocked": "followed: 16 marks, all alike, each across an open gap; the way shows on both sides of each",
+    "reviewer:tor-lowest-ledge": "followed: the ledge is unbroken in the bay and from (1369,1114) to (1357,1129), and reaches (1366,1078); no line across the two ways up",
+    "reviewer:ways-darker": "followed",
+    "reviewer:tor-ledges-apart": "followed",
+    "reviewer:tor-cliff-tone": "followed",
+    "reviewer:boulders": "followed"
+   },
+   "summary": "The ways of both mazes are now clearly darker than the hills, and the map reads at full size. All 16 gas marks are there and alike, with the way running on at both sides, and the 22 miasmas stay open and unmarked. The lowest ledge of Parradamo Tor runs on as tested, with both ways up open. Only two small blemishes are left."
   }
  ],
  "findings": [
@@ -618,6 +688,69 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The outline is higher and shows paper inside at zoom 12, and the ways to wall-502 and wall-507 beside it are open."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "E-8/c2",
+   "box": [
+    630,
+    1016,
+    643,
+    1034
+   ],
+   "ids": [
+    "wall-682",
+    "wall-t43ee9.1",
+    "wall-t43ee9.2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The rock at (638,1025) is drawn grown onto the plain's edge",
+   "text": "wall-682 runs from the end of wall-t43ee9.1 at (633,1021) round the rock and back to wall-t43ee9.2 at (633,1030), with small spikes at (636,1019) and (636,1032) that make blots of ink. In the data the rock stands free: its outline is about x 636 to 641, y 1022 to 1030, and ground about 2 to 3 px wide runs past its west side, level with the plain and walkable. In 3D, from (634,1040) facing north, one sees that ground go through between rock and cliff. Right looks like this: the plain's edge goes on in one line from (633,1021) to (633,1030), and the rock is a small closed outline of its own beside it, with the gap wide enough to read as open. The wide way east of the rock stays as it is.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "cartographer",
+   "cell": "K-9/a3",
+   "box": [
+    1369,
+    1160,
+    1383,
+    1171
+   ],
+   "ids": [
+    "floor-200",
+    "wall-532"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The rock at the Tor's south-east corner is cut off straight at x 1377",
+   "text": "The hole in floor-200 at the Tor's corner ends in a straight upright edge from (1377.1,1163) to (1377.1,1169), so the cliff line and the rock tone the decorator laid along it make a small square box, and a slit of ground under 1 px wide parts it from wall-532. The heights, the texture and the walkable floor show one natural chain of rock there, from about (1371,1166) on to (1381,1164), with no straight side and no way through at x 1377. Right looks like this: the edge there follows the rock's uneven outline, and wall-532 joins it with no slit between. The decorator's cliff line and rock tone then follow the new edge.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
