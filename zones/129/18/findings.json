@@ -27,6 +27,31 @@
     "H-9": "south chamber, tunnel and the passage west match the texture and the game map; clean"
    },
    "summary": "The map shows the arena, its two side chambers and the tunnels at their true shape, close to the game map, and it looks drawn by hand. Every way is open, no wall crosses one, and the three passages run on and fade out. One blemish: a low rock shelf at two of the crevices is left out."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T02:21Z",
+   "reviewed": {
+    "decor.svg": "48096a7570c0ff14c4924e30c9e48e8896799c22",
+    "drawing.svg": "32f0206d1bf477be175ded06b1841bddf949b85f",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "b406f5557f6637c84457039e6aa0c9ab49261bce"
+   },
+   "coverage": {
+    "G-6": "unchanged: the north passage fades out, clean",
+    "H-6": "unchanged: chamber, dead end and passage are clean",
+    "G-7": "unchanged: junction and west tunnel are clean",
+    "H-7": "the north crevice is now one closed pit, filled up to its line; the arena wall joins it on both sides",
+    "I-7": "the north-east crevice is one closed pit; the walls on both sides meet it, no loose end left",
+    "H-8": "arena, its two ways and door _lll are open as before; the new cut of the south wall at the pit leaves no gap",
+    "I-8": "the east and south-east crevices are closed pits filled up to their lines, the short walls between them join",
+    "G-8": "unchanged: the bend into the arena is clean",
+    "G-9": "south passage fades out; its lower wall only has a new id and wobble, clean",
+    "H-9": "south chamber and tunnel as before, the wall is only renumbered; clean",
+    "I-9": "only the south tip of the south-east pit, closed and in place; clean"
+   },
+   "summary": "The map shows the arena, its two side chambers and the tunnels at their true shape and looks drawn by hand. The four crevices in the arena rim are now closed, filled pits that the arena wall joins on both sides. Every way is open and the three passages fade out; nothing is left to fix."
   }
  ],
  "findings": [
@@ -46,7 +71,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The rock shelf at the north and east crevice is left out",
@@ -65,6 +90,13 @@
      "by": "cartographer",
      "reply": "refused",
      "text": "I drew it as asked, floor out to the shelf's outer edge and the upper edge as a ledge, and looked at the preview. Beside the pits of F002 the two lines, 5 to 10 px apart, read badly: the shelf breaks into four small closed rings of floor along the rim. So the floor still ends at the upper edge of the drop, and the shelf, about 4 yalms down, lies inside the pit. It is in the handoff as pit-shelf."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "The finding itself allowed this if two lines 5 to 10 px apart read badly, and the cartographer drew it, looked and found that they do. The rim stands at the true 4 yalm drop, no way is lost, and the shelf inside the pit's fill reads as part of the drop."
     }
    ]
   },
@@ -103,6 +135,13 @@
       "wall-tb9004.4",
       "floor-1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each of the four crevices is one closed rm-s-wall with data-pit=\"1\", filled brown right up to its line. The outlines follow the crevices in the texture and height map, the arena wall joins each on both sides, and lint finds no loose end."
     }
    ],
    "role": "cartographer",
@@ -128,7 +167,7 @@
    "category": "wrong",
    "title": "The four chasms round the arena are not drawn as pits, as they are on the other maps",
    "text": "At (1055,925), (1105,943), (1112,993) and (1106,1040) the cave wall is split by a chasm whose bottom lies at about -32.5 yalms, 12 below the floor (-20); the texture is black there. Here each is a gap between two loose lines with bare paper inside, so it reads as a way out that fades away. Maps 1, 3, 4, 5, 8, 9, 10, 13, 14, 15, 16 and 17 draw the same chasms as closed outlines with data-pit=\"1\", filled brown (W-12, Z-01). Right: one closed rm-s-wall with data-pit=\"1\" for each chasm, its inner edge where the floor ends, in the manner of map 9 or 17, in place of the loose line pairs; the arena wall joins each outline on both sides. Also in: I-7, I-8, H-8.",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
