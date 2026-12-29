@@ -1,0 +1,82 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "de8e5ca47ce99bb557239a3d5f3e3e288a70740a",
+    "edges.geojson": "3e9eacb4e0e1ab7ddd159a072230b27df91df705",
+    "features.geojson": "ba6b31426547fb32fffa5a536dc2ff9b14138e62",
+    "frame.json": "1d0fff625a8e390437ef79864f35238975941e62",
+    "trim.json": "14b4e99ffddbe9f335da0152feff5e6d4fd41fa2",
+    "walkable.geojson": "fa0c8c1ca8f882e10b52d2921eff909c0ba46473"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "rock-notch",
+   "text": "The game map draws a small bulge in the south wall of the middle chamber, about 1002 to 1014 px in x, reaching north to about y 1067. The data has it too: a tall rock grown together with the wall at (1011, 1069), with its foot at about y 1064. The floorplan runs the wall nearly straight past it, at y 1072. The entry low-rims says this rock has no line on the game map; I see one there. I suggest bending the wall line round it.",
+   "applies_to": {
+    "box": [
+     998,
+     1062,
+     1018,
+     1076
+    ]
+   },
+   "for": [
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "empty-decor",
+   "text": "decor.svg and labels.json are empty on purpose. The game map draws only the outline of the cave, with no water, landmarks or names, and the brief lists no exits. The passages lead to other maps of the zone and get no label (E-04). The low plants and loose boulders on the floor are not on the game map, so they are left out.",
+   "applies_to": {
+    "box": [
+     930,
+     920,
+     1190,
+     1190
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "de8e5ca47ce99bb557239a3d5f3e3e288a70740a",
+    "edges.geojson": "3e9eacb4e0e1ab7ddd159a072230b27df91df705",
+    "features.geojson": "ba6b31426547fb32fffa5a536dc2ff9b14138e62",
+    "frame.json": "1d0fff625a8e390437ef79864f35238975941e62",
+    "trim.json": "14b4e99ffddbe9f335da0152feff5e6d4fd41fa2",
+    "walkable.geojson": "fa0c8c1ca8f882e10b52d2921eff909c0ba46473"
+   },
+   "outputs": {
+    "decor.svg": "5296e40e969538fd6ddd659597e86b169aaf7c16",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  }
+ ]
+}
