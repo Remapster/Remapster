@@ -3,32 +3,38 @@
  "trims": [
   {
    "name": "weald",
-   "why": "the forest paths under the trees, the whole map",
+   "why": "the forest paths and the grass on top of their banks, without the trees",
    "target": [
     {
-     "source": "main",
-     "level": 0
+     "source": "main"
     }
    ],
    "ops": [
     {
      "op": "cut",
      "above": 3,
-     "why": "tree crowns, branches and leaves over the forest paths"
+     "why": "tree crowns, branches and leaves over the ground"
     },
     {
      "op": "notfloor",
-     "box": [
-      205,
-      210,
-      332,
-      325
+     "names": [
+      "yok_tree00",
+      "yok_tree02",
+      "yok_stb_tre5",
+      "yok_stb_tre6",
+      "yok_kirikabu01"
      ],
-     "h": [
-      2,
-      60
+     "why": "trunks, branches and roots of the big trees, and the hollow stump near 235 266: one could stand on them in the data, but they are no ground"
+    },
+    {
+     "op": "drop",
+     "names": [
+      "yok_tree00",
+      "yok_tree02",
+      "yok_stb_tre5",
+      "yok_stb_tre6"
      ],
-     "why": "hilltops on the rock banks (mostly 6 to 10 yalm), their ledges, tree trunks and roots. The paths lie at about -5 to 1.5 yalm; the banks beside them rise 3 to 7 yalm almost upright, and the gates close only the paths. One root near 264 275 is less steep, see handoff hilltops"
+     "why": "the same trees: their branches and roots lie over the paths and the hilltops"
     },
     {
      "op": "drop",

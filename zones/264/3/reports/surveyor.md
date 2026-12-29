@@ -1,16 +1,29 @@
-# Survey of 264/3, Yorcia Weald [U], r0
+# Survey of 264/3, Yorcia Weald [U], r1
 
-One trim, `weald`: the forest paths, seen from above without the trees.
+One trim, `weald`: the forest paths and the grass on top of their banks, seen from above without the trees.
 
 - `cut` above 3 yalm: the tree crowns that cover the whole map.
-- `notfloor` from 2 yalm up: the hilltops on the rock banks, their ledges, trunks and roots.
-- `drop`: the roots of the gates `_7b0` and `_7b3`, which hide the path.
+- `notfloor`: trunks, branches and roots of the big trees, and the hollow stump. No ground is left out any more.
+- `drop`: the same trees, except the stump, and the roots of the gates `_7b0` and `_7b3`.
 
-The cover passes: 99.5% of the target, 99.4% of all floor that counts. The wall lines follow both sides of the paths, with some gaps.
-There were no remarks and no findings.
+The cover passes: 98.2% of the floor, hilltops included.
+
+## F001: fixed
+
+In r0 I left the hilltops out because the banks looked too steep to climb. That was wrong. Two ways up were measured on a fine grid:
+
+- a grass ramp on the middle hill, foot near px 987,1123: about 22 to 25 degrees at its steepest;
+- the grass shelf F001 names, foot near px 1056,1098: about 34 degrees to 5.2 yalm, about 40 degrees on to the hilltops.
+
+The hilltops are floor again, and their passages to the other maps are open.
+
+## For the editors
+
+Please try both ways up in the game. The root gates close only the paths, which would mean little if people can walk over the hills, so an unseen barrier is possible. If there is one, the r0 trim (hilltops out) was the right map.
 
 ## Unsure
 
-- **The hilltops.** They are 64% of what the data calls reached floor, and without this step the cover was 97.3% of the target. I left them out because the banks are nearly upright in seven of eight places I measured and the gates only close the paths. Up one tree root, near 264 275, the slope is only about 40 to 50 degrees. I did not measure every bank, and nobody has tried it in the game. If people can get up there, `ops[1]` must go and the map needs another look.
-- **The passages.** I read only the four at path height as real. The others in the brief lie on the hilltops.
-- **The gates.** I took the roots as gates that open, from the door data at the same spots.
+- Whether the game lets people up, as above.
+- Only these two places were measured closely. That the hilltops elsewhere are reached, some of them perhaps only through the next maps, rests on the walkable data.
+- The traced wall lines along the banks have more gaps than in r0. Other settings did not help.
+- The other maps of this zone may have the same question. I saw only this one.

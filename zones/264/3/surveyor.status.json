@@ -17,12 +17,27 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "surveyor",
+   "at": "2026-12-28",
+   "what": "extract cover passed (weald 0.982; all floor 0.982); marked not floor, in none of these shares: 200.4 m.u.² of reached floor: weald.ops[1] 200.4 (trunks, branches and roots of the big trees, and the hollow stump near 235 266: one could stand on them in the data, but they are no ground); agent-out took trim.json into zones/",
+   "inputs": {
+    "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+    "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+    "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "hilltops",
-   "text": "The grass on top of the rock banks is marked as not floor (2858 of 4449 square map units), so the pictures are blank there. The walkable data counts it as reached; that is overruled by judgement: seven of eight lines measured across the banks rise 3 to 7 yalm almost upright, and gates on the paths alone would close nothing if people could walk over the tops. The eighth, up a tree root from 264 275 to 266 278, rises at about 40 to 50 degrees, so a way up there is not ruled out. Not tested in the game.",
+   "text": "Changed in r1: the grass on top of the rock banks, mostly 6 to 10 yalm up, is floor and shows in the trim. By the floor heights people can walk up to it. Draw it with ledges along the banks. The bank lines of the last drawing still follow the foot of the banks, except where the handoff ways-up says. Many banks have terraces, so a second ledge often lies behind the first. Not tested in the game: an unseen barrier is possible, and the editors are asked to try both ways up.",
    "applies_to": {
     "box": [
      205,
@@ -39,8 +54,26 @@
    "at": "2026-12-28"
   },
   {
+   "id": "ways-up",
+   "text": "Two ways lead from the paths up to the hilltops; no wall may close them. 1: a grass ramp on the middle hill, foot near px 987,1123, then by 978,1118 and 966,1110 to the top near 953,1100, steepest part about 22 to 25 degrees. 2: the grass shelf by the big roots, foot near px 1056,1098, by 1062,1106 to about 6 yalm near 1064,1108 (steepest about 34 degrees to 5.2 yalm, 40 above), then on to the 8 yalm tops. Only these two places were measured closely; there may be more.",
+   "applies_to": {
+    "box": [
+     236,
+     268,
+     274,
+     284
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
    "id": "passages",
-   "text": "Only four passages of the brief are at the height of the paths: px 948,1020 (_7bl) and 1140,892 (_7bj) to 264/2, 1268,956 (_7bi) to 264/4, 916,1244 (_7bm) to 264/5. Leave the wall open there. All others in the brief, also both kinds to 264/0 and 264/1, lie 8 to 10 yalm up on the hilltops, where the data was cut: no openings and no stairs.",
+   "text": "Changed in r1, this replaces the older note that only four passages are open. The four at path height stay as they are: px 948,1020 and 1140,892 to 264/2, 1268,956 to 264/4, 916,1244 to 264/5. The others in the brief, 8 to 10 yalm up, are where the hilltop floor goes on into the next map: leave the floor open there and draw no wall along the cut. The brief calls some of them stairs; the ground there is a grass slope, so draw no stairs.",
    "for": [
     "cartographer",
     "decorator",
@@ -86,16 +119,26 @@
    "at": "2026-12-28"
   },
   {
-   "id": "rocks-and-stump",
-   "text": "The wall lines near 235 266 follow the foot of a hollow stump, those near 243 267 a mossy rock; both stand at the edge of the path. The bits of picture away from the paths (292 to 326 at 207, 293 from 254 to 289, 207 284, 235 270) are remains of trunks and crowns, no ground.",
+   "id": "trees",
+   "text": "The trim removes the big trees with their branches and hanging roots, so the ground under them shows. Not removed: the hollow stump near 235 266 at the edge of the path, the trunk feet near 218 277, 226 283 and 263 232, and the giant root lying across the hill near 246 294, which hides about 26 square map units of floor under it. The floor goes on under that root. The bits of picture outside the straight edges of the ground are remains of trees, no floor.",
    "applies_to": {
     "box": [
      205,
      205,
-     328,
-     300
+     332,
+     325
     ]
    },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "by": "surveyor",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "wall-lines",
+   "text": "The traced lines along the banks have more gaps than in r0, since the ground on both sides of a bank is now floor. Other tracing settings did not help. Use the drawing you have and the height map for the missing parts.",
    "for": [
     "cartographer"
    ],
@@ -125,6 +168,19 @@
    },
    "outputs": {
     "trim.json": "b84542a8a332ac1992f50f9650dd6c3db0f01dbb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "features.geojson": "449f1e47b685e0965a54930fcda2ded7358a2e0f",
+    "frame.json": "6ecc398fbacc8e8da73c36f921a1dd7285e35b7f",
+    "walkable.geojson": "8e8869b25c6c3b1e036511ce4748a71c5040b02b"
+   },
+   "outputs": {
+    "trim.json": "b545aae05cb0cc5b178a485ca1dbe49807095a74"
    }
   }
  ]
