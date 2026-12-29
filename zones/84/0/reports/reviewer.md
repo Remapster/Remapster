@@ -1,10 +1,10 @@
-# Review r0 of 84/0, Batallia Downs [S]
+# Review r1 of 84/0, Batallia Downs [S]
 
-One medium finding (the arrow of exit z2ck), two low ones.
+F001 and F002 are fixed. F003 (low, for compose) stays open. Nothing new.
 
 Unsure of:
 
-- The leader of z2ca runs from the mound through gate _2c4 and over the road to its label on the sea. It breaks no rule, but an editor may find the bend odd. No label fits nearer.
-- The square wall ends near the ramps: compose may take the gaps for openings, where full width is right. Raised as low for compose.
+- F003: compose may take the gaps beside the ramps for openings, where full width is right. That is for the editors to judge.
+- The leader of z2ca runs through gate _2c4 and over the road to its label on the sea. It breaks no rule, but an editor may find the bend odd.
 - The closed fort in J-7 has no name. The data only has a campaign fort marker there.
 - The game map still shows Artisan Bridge and the open east shore. The map follows the data and E-11.

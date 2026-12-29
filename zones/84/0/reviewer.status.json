@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -55,8 +55,58 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-28",
+     "reviewed": {
+      "decor.svg": "7368c1115efca82f3d00c7b3e790eaca3e34d2da",
+      "drawing.svg": "3e6ebf1aa7ebae49876fbcba92f7927e57b7c292",
+      "labels.json": "f84270219d09e7f92c8ba9929ef20e37f894a0e8",
+      "map.svg": "de383f814a1d296a943bea3847a626a7579b6cd7"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "F-6/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "Some short walls end square in the open"
+      }
+     ],
+     "remarks": {}
     }
-   ]
+   ],
+   "end": {
+    "at": "2026-12-28",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+      "frame.json": "91e9db3c5d4b58b76d2147d92dc69fb6d3f53d34",
+      "walkable.geojson": "bbf2483d301c05d81eab291fd9083bcaa1fa92b6"
+     },
+     "cartographer": {
+      "edges.geojson": "72992067415f1b476f820f0e8f5189a4a0d6a126",
+      "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+      "frame.json": "91e9db3c5d4b58b76d2147d92dc69fb6d3f53d34",
+      "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+      "walkable.geojson": "bbf2483d301c05d81eab291fd9083bcaa1fa92b6"
+     },
+     "decorator": {
+      "drawing.svg": "3e6ebf1aa7ebae49876fbcba92f7927e57b7c292",
+      "edges.geojson": "72992067415f1b476f820f0e8f5189a4a0d6a126",
+      "features.geojson": "6fbf00435fc0212280b111cf0a775ed355f8f9f1",
+      "frame.json": "91e9db3c5d4b58b76d2147d92dc69fb6d3f53d34",
+      "trim.json": "d3deffeb0cf721f6c0ee48a1acac0cb7857f409c",
+      "walkable.geojson": "bbf2483d301c05d81eab291fd9083bcaa1fa92b6"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -69,6 +119,16 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-28",
+   "what": "loop 1 completed: r1: no open medium+"
   }
  ]
 }

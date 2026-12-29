@@ -39,6 +39,31 @@
     "whole": "beside the original the fort walls, the closed east shore and the lost bridge are the changes, all with a reason; roads, trees, coast and names otherwise agree. Of the exit arrows, z2ck and z2c0 start too far from their ways: two findings"
    },
    "summary": "The map shows the changes of this zone well: the fort walls with their gates, the four ramps, the closed east shore and the lost Artisan Bridge all match the data. One exit arrow, z2ck in D-7, stands outside the rock wall away from its mound; the rest are blemishes."
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:26Z",
+   "reviewed": {
+    "decor.svg": "7368c1115efca82f3d00c7b3e790eaca3e34d2da",
+    "drawing.svg": "3e6ebf1aa7ebae49876fbcba92f7927e57b7c292",
+    "labels.json": "f84270219d09e7f92c8ba9929ef20e37f894a0e8",
+    "map.svg": "de383f814a1d296a943bea3847a626a7579b6cd7"
+   },
+   "coverage": {
+    "D-6": "closed gatehouse wall and mound arch as before, the new leader passes clear below ledge-15",
+    "D-7": "the leader of z2ck runs from its label into the covered way floor-25, crosses the rock wall once and touches nothing else",
+    "E-6": "unchanged: gate _2c6 open, wall-115 joins the rock, the ramp by ledge-20 is open",
+    "E-7": "unchanged, the rock walls are whole on both sides of the way",
+    "E-8": "unchanged: mound with its closed short way, rock wall whole",
+    "F-8": "unchanged: wall-136, the end of the road and gate _2c9 are as the texture has them",
+    "E-9": "the arrow to Jugner Forest [S] starts about 20 px past the faded road end, its head lies on no line or text",
+    "F-9": "the road to Jugner Forest [S] is open and fades out, in line with its arrow",
+    "F-5": "unchanged: walls, gates and ramps match the data; the lower end of wall-104 is still cut square (F003)",
+    "F-6": "unchanged: ramps open at both ends; walls 105 to 108 still end square (F003)",
+    "F-10": "unchanged: bare land and the coast, one whole line"
+   },
+   "summary": "The decorator joined the label of exit z2ck to its mound with a leader and moved the arrow to Jugner Forest [S] to the end of its road. Both are right now; nothing medium or worse is open."
   }
  ],
  "findings": [
@@ -57,7 +82,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow of exit z2ck starts outside the rock wall, 90 px from its mound",
@@ -79,6 +104,13 @@
      "changed": [
       "exit.zone_line:z2ck"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arrow outside the rock wall is gone; a leader joins the label to the covered way of the mound, crosses only wall-77 and stays clear of ledge-15"
     }
    ]
   },
@@ -97,7 +129,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The arrow to Jugner Forest [S] starts 60 px past the end of the road",
@@ -119,6 +151,13 @@
      "changed": [
       "exit.zone_line:z2c0"
      ]
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arrow now starts at about x 685, close to where the road fades out, and the label moved with it"
     }
    ]
   },
@@ -155,6 +194,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nothing here changed: the ends of walls 104 to 108 are still cut off square; compose did not address it, and the lines themselves are right"
     }
    ]
   }
