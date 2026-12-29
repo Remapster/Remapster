@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "30/1",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -110,6 +110,56 @@
     "L-11": "corner island's foot and south island 5 as before; clean"
    },
    "summary": "The north valley is right now: its two halves are parted by a cliff and its west edge lies where the ground ends. The pit is an even ring, the coast keeps closer to the data, and the hill lines join in points beside the tunnel. Nothing is left for the roles; only the exits wait for the editors."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-29T03:29Z",
+   "reviewed": {
+    "decor.svg": "478ddae42c81ead6c1a5557a67d4ae9cde286d9b",
+    "drawing.svg": "6c60d49eed3809de5024de6e240aff6cc9c39f1b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "dd50dd67cd06c62b37dd66c9a1d9e8416620817f"
+   },
+   "coverage": {
+    "J-8": "as before; clean",
+    "K-8": "as before; clean",
+    "J-9": "rock drawn as a round ring in the pit, brown all round it, paper inside; matches the game map; clean",
+    "K-9": "pit's east half with the rock, coast as before; clean",
+    "E-7": "bare paper over loose rocks; still no exit at the zone marker, F005 waits for the editors",
+    "K-7": "as before; clean",
+    "L-7": "north-east floor as before, it has walkable floor and rightly keeps full lines; clean",
+    "E-8": "leaf island is a pale outline without floor now, as F006 asks; clean",
+    "D-9": "west island likewise, outline unmoved; clean",
+    "E-9": "hook island and west island likewise; clean",
+    "F-8": "as before; clean",
+    "G-8": "as before; clean",
+    "F-9": "hook, knoll and mound islands pale and without floor; clean",
+    "G-9": "as before; clean",
+    "H-8": "as before; clean",
+    "I-8": "as before; clean",
+    "H-9": "as before, no island of map 30/2 here; clean",
+    "I-9": "as before; clean",
+    "L-8": "big island's tip as before, top of the east island pale; clean",
+    "L-9": "east island pale and without floor, outline unmoved; clean",
+    "M-9": "east island's east side likewise; clean",
+    "E-10": "mound island's west arm pale and without floor; clean",
+    "F-10": "mound island and its hill both pale, no floor; clean",
+    "G-10": "mound island's east arm pale, big island as before; clean",
+    "H-10": "square island pale and without floor; clean",
+    "G-11": "south island 1 likewise; clean",
+    "I-10": "as before; clean",
+    "J-10": "coast as before, diamond island pale like wall-44 beside it; clean",
+    "I-11": "south island 2 pale and without floor; clean",
+    "J-11": "south islands 3 and 4 and the diamond island likewise; clean",
+    "K-10": "corner island pale and without floor, like the sunken land beside it; clean",
+    "L-10": "corner island and far east island likewise; clean",
+    "K-11": "south island 4 likewise; clean",
+    "L-11": "corner island's foot and south island 5 likewise; clean",
+    "M-10": "far east island pale and without floor; clean",
+    "M-11": "south island 5 likewise; clean"
+   },
+   "summary": "Only the land people walk on from this map has floor and full lines now; the 15 islands of map 30/2 stand back as pale outlines, and the pit has its rock. One small thing is left: islet-west is drawn in a lighter, thinner line than the other islands. The exits still wait for the editors."
   }
  ],
  "findings": [
@@ -351,6 +401,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "exits.json is still empty and the two zone markers are still off the floor; the editors have to decide"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "exits.json is still empty and the two zone markers are still off the floor; the editors have to decide"
     }
    ]
   },
@@ -410,6 +467,13 @@
       "wall-49",
       "wall-50"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all 15 floor shapes are gone and the 16 walls are at half opacity, with their outlines unmoved. The islet-west the cartographer did not find is the decorator's, in decor.svg"
     }
    ],
    "role": "cartographer",
@@ -457,7 +521,7 @@
    "category": "wrong",
    "title": "The 15 islands of 30/2 are drawn as floor people walk on",
    "text": "walkable.geojson of 30/1 has no floor on any of these islands (0 % of each floor shape); the floor people walk on there is on 30/2. Here they have full wall lines and floor, just like the central land, so a player takes them for part of this map. Floor belongs to one map (Z-02), and where the data has no floor none is drawn. The island at C-8 (islet-west) is already right: an outline at half opacity and no floor. Draw these islands the same way: take out the floor shapes named here and put data-unreached=\"1\" on the walls named here. The outlines stay, as the game map shows them. Also in: E-8, D-9, E-9, F-9, H-10, K-10, L-9, L-10, G-11, I-11, J-10, J-11, K-11, L-11. 30/2 has the same fault the other way round, in its own finding.",
-   "status": "open"
+   "status": "fixed"
   },
   {
    "id": "F007",
@@ -485,6 +549,13 @@
      "changed": [
       "wall-2"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-2 has the rock as a second closed ring, about 28 px across at (1344, 1119), with brown all round it, as on the game map"
     }
    ],
    "role": "cartographer",
@@ -502,7 +573,37 @@
    "category": "missing",
    "title": "The rock in the pit is missing",
    "text": "The game map draws a second ring inside this pit, and 30/2 draws it too (its wall-6). It is the grassy top of a rock that stands free in the shaft, lower than the floor round it; the texturemap and the 3D view show it. On 30/1 the pit is one plain brown fill, so one landmark is drawn in two ways (Z-01). Add the rock as a second closed part of wall-2 (W-12), a round shape of about 28 px across, centred near 1344,1119.",
-   "status": "open"
+   "status": "fixed"
+  },
+  {
+   "id": "F008",
+   "role": "decorator",
+   "cell": "C-7/d4",
+   "box": [
+    408,
+    932,
+    478,
+    1023
+   ],
+   "ids": [
+    "islet-west"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "islet-west has a lighter line than the other islands",
+   "text": "The 15 islands of map 30/2 are now pale outlines in the walls' ink, about 3 px wide at half opacity. islet-west is the same kind of thing beside them, but it is drawn in the lighter brown of rm-s-decoration, 2 px wide at half opacity, so it nearly fades into the paper and reads as something else. One kind of thing has one style (Z-01). Give it the look of wall-34 next to it, for instance with the class rm-s-wall, and keep data-unreached=\"1\" and its shape and place. Also in: C-8, D-7, D-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
