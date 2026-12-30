@@ -52,6 +52,23 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "tower-ledges-in-holes",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "The four round openings of the top floor, radius 24 px, at (896,832) in G-7, (1088,832) in H-7 to I-7, (896,1152) in G-9 and (1088,1152) in H-9 to I-9 (wall-4 to wall-7): draw in each the three ledges that stand out from its wall some way below. First, the dark fill lies only on the open drop between the ledges. Keep data-hole on the four lines and lead each one round its ledges: wall-4: M884,811 A24,24 0 0 1 917,844 L911,838 L902,847 L908,853 A24,24 0 0 1 884,853 L890,847 L881,838 L875,844 A24,24 0 0 1 875,820 L881,826 L890,817 Z; wall-5: M1109,820 A24,24 0 0 1 1109,844 L1103,838 L1094,847 L1100,853 A24,24 0 0 1 1076,853 L1082,847 L1073,838 L1067,844 A24,24 0 0 1 1100,811 L1094,817 L1103,826 Z; wall-6: M884,1131 A24,24 0 0 1 908,1131 L902,1137 L911,1146 L917,1140 A24,24 0 0 1 884,1173 L890,1167 L881,1158 L875,1164 A24,24 0 0 1 875,1140 L881,1146 L890,1137 Z; wall-7: M1076,1131 A24,24 0 0 1 1100,1131 L1094,1137 L1103,1146 L1109,1140 A24,24 0 0 1 1109,1164 L1103,1158 L1094,1167 L1100,1173 A24,24 0 0 1 1067,1140 L1073,1146 L1082,1137 Z. Second, each ledge gets plain floor of its own (rm-f-floor_built) between the circle and its front edge, about 13 px wide and 9 px deep, so that it stands out light against the dark. For the north-west ledge in G-7 that is M875,820 A24,24 0 0 1 884,811 L890,817 L881,826 Z; the other eleven go the same way, from the points of the four lines above. Third, the circle stays whole: where a ledge meets it, draw the piece of the circle behind the ledge as a wall line of its own, for example M875,820 A24,24 0 0 1 884,811. The fourth corner of each circle has no ledge and stays dark: north-east in G-7, north-west in H-7, south-east in G-9, south-west in H-9. Say in the handoff that the twelve small floors are meant to stand alone.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden asked for it on 2026-12-30: the round openings of the top floor can be dropped through, and the goal is to land on the ledge whose path one wants to take, so the ledges are drawn, with one drop arrow for each circle, also on the floor where the ledges lead away. The ledges lie on 161/15 at 8, 4 and 0 yalms, under the rim at 24 and over the room's floor at -4; the points are theirs. A hole is filled dark only where people fall through (W-11), so the ledges stay free of the fill. That they belong to the floor of another map (Z-02) gives way here to Akaden's newer word.",
+   "applies_to": {
+    "box": [
+     217.0,
+     201.0,
+     279.0,
+     295.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }
