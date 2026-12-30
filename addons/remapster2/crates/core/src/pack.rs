@@ -66,16 +66,14 @@ impl Index {
         self.zones.get(&id.zone).and_then(|z| z.maps.get(&id.map)).is_some_and(|map| map.route)
     }
 
-    /// The map that somebody is on. `said`: the game's own number. In a zone with decks it counts when it is that of a map here,
-    /// other than 0: at a step of the ferries it is one that they do not have. Else the place says the map. In no box it is map 0,
-    /// or what the game says in a zone without one.
+    /// The map that somebody is on. `said`: the game's own number. The first box that holds the place counts before it. In no box of
+    /// a zone that has some, a number that is no map here counts as 0 when there is a map 0: at a step of the ferries the game says
+    /// one that they do not have.
     pub fn map_at(&self, zone: u16, said: Option<u8>, at: World) -> Option<u8> {
         let Some(zone) = self.zones.get(&zone).filter(|z| !z.decks.is_empty()) else { return said };
-        if said.is_some_and(|map| map != 0 && zone.maps.contains_key(&map)) {
-            return said;
-        }
         let deck = zone.decks.iter().find(|d| d.holds(at)).map(|d| d.map);
-        deck.or(if zone.maps.contains_key(&0) { Some(0) } else { said })
+        let known = said.filter(|map| zone.maps.contains_key(map));
+        deck.or(known).or(if zone.maps.contains_key(&0) { Some(0) } else { said })
     }
 
     /// All regions, whatever part of the world they are in. A region's place here is its number.
@@ -151,8 +149,8 @@ pub struct Zone {
     pub kind: String,
     /// By the game's number of the map. Only maps that can be drawn are here.
     pub maps: BTreeMap<u8, Map>,
-    /// The floors that the game has no number for, such as the decks of a ship: the first one that holds a place has its map.
-    /// `Index::map_at` says when they count. Empty in most zones, and when the pack has a list that makes no sense.
+    /// The places where the game's number is not right, such as the decks of a ship: the first one that holds a place has its map,
+    /// see `Index::map_at`. Empty in most zones, and when the pack has a list that makes no sense.
     #[serde(default, deserialize_with = "decks")]
     pub decks: Vec<Deck>,
 }
@@ -502,13 +500,15 @@ mod tests {
     }
 
     #[test]
-    fn a_number_of_a_map_that_is_there_counts_before_the_boxes() {
+    fn a_box_counts_before_the_number_of_the_game() {
         let (inside, outside) = ([10.0, 10.0, -45.0], [10.0, 10.0, -30.0]);
-        for at in [inside, outside, [35.0, 10.0, -45.0], [f32::NAN; 3]] {
+        for said in [Some(0), Some(3), Some(4), Some(7), None] {
+            assert_eq!(on(20, said, inside), Some(101), "{said:?}");
+            assert_eq!(on(20, said, [35.0, 10.0, -45.0]), Some(102), "a floor that nobody has drawn yet");
+        }
+        for at in [outside, [f32::NAN; 3]] {
             assert_eq!([3, 4].map(|said| on(20, Some(said), at)), [Some(3), Some(4)], "{at:?}");
         }
-        assert_eq!(on(20, Some(0), inside), Some(101));
-        assert_eq!(on(20, Some(0), [35.0, 10.0, -45.0]), Some(102), "a floor that nobody has drawn yet");
         // Without a map 0 a place in no box has what the game says.
         for said in [Some(0), Some(7), None] {
             assert_eq!(on(20, said, outside), said);
