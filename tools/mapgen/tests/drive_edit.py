@@ -259,7 +259,7 @@ class Drive:
     PARTS = (('move', 'edit', 'look', 'alignment', 'leader', 'add', 'remove', 'tabs', 'save', 'compose', 'behind', 'typed', 'typing_on', 'answers'),
              ('title', 'slowly', 'line', 'exits', 'back', 'under', 'numbers', 'many', 'snapping', 'several', 'arrow', 'fields', 'nameless'),
              ('leaving', 'closed', 'older', 'stopped', 'asked', 'broken', 'sizes'),
-             ('two_people', 'filtered', 'together', 'next_map'),
+             ('two_people', 'filtered', 'together', 'next_map', 'known'),
              ('ten',))
 
     def run(self):
@@ -599,12 +599,17 @@ class Drive:
 
     def two_people(self):
         b, js = self.b, self.js
+        old = os.path.join(self.repo, 'zones/25/0/labels.json')      # saved before the editor kept who it was
+        with open(old, 'a') as fh:
+            fh.write('\n')
         self.nudge()
         b.key('s', CTRL)
         self.wait("!!document.querySelector('dialog[open] h1')?.textContent.startsWith('Who are you')", 'the first save asks who it is')
         self.button('Spalose')
         self.wait('!tab.saving && !tab.dirty', 'saved')
         self.wait("workOf('230/0') === 'saved'", 'it is kept under the name')
+        self.ok('and so is what was not committed before', js("workOf('25/0')") == 'saved')
+        subprocess.run(['git', '-C', self.repo, 'checkout', '-q', '--', 'zones/25/0'], check=True)
         self.open('104_1', '104/0')
         self.nudge()
         b.key('s', CTRL | SHIFT)
@@ -714,6 +719,15 @@ class Drive:
         b.key('g')
         self.ok('and so does the key', js("$('notes').textContent.includes('is the last map of the list')") and js('tab.map') == keys[-1])
         self.shot('end')
+
+    def known(self):
+        b, js = self.b, self.js
+        os.remove(os.path.join(self.repo, 'build/edit/work.json'))     # as in a folder where an older editor saved these
+        b.call('Page.reload')
+        self.wait("typeof tabs !== 'undefined' && !!tab?.state", 'the page again', 30)
+        self.quiet()
+        self.ok('a name the browser knows gets what is not committed, with its state', js("[by, workOf('230/0'), workOf('245/0'), workOf('104/0')]") == ['Spalose', 'saved', 'saved', 'composed'])
+        self.ok('and the other gets nothing', js('Object.keys(START.work)') == ['Spalose'])
 
     def ten(self):
         b, js = self.b, self.js

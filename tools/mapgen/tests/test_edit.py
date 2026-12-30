@@ -223,6 +223,16 @@ class Calls(Served):
                 time.sleep(.01)
         self.assertEqual(work(), {'Spalose': {MAP: 'composed'}})
 
+    def test_the_first_name_gets_the_maps_that_are_not_committed(self):
+        git(self.repo, 'init', '-q')
+        git(self.repo, 'add', 'zones')
+        git(self.repo, '-c', 'user.name=t', '-c', 'user.email=t@example.com', 'commit', '-qm', 'x')
+        self.write('title.json', '{}')
+        self.assertEqual(self.call('POST', '/api/who', {})[0], 400)
+        for who in ('Spalose', 'Akaden'):
+            self.assertEqual(self.call('POST', '/api/who', {'who': who}), (200, {}))
+            self.assertEqual(self.call('GET', '/api/lists')[1]['work'], {'Spalose': {MAP: 'saved'}})
+
     def test_what_a_tool_says_of_a_broken_file_reaches_the_person(self):
         self.write('labels.json', '{"half')
         code, got = self.call('GET', f'/api/map/{MAP}')

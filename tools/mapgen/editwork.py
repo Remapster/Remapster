@@ -2,12 +2,16 @@
 
     before(bundle)                      -> the git blobs of what a save may write, for `saved`
     saved(bundle, who, was)             after a save: what `who` changed
+    claim(repo, who, changed)           the first name: what is not committed yet is theirs
     composed(bundle, since)             after a compose that began at `since` (time.time_ns())
     states(repo, changed)               -> {who: {map: 'saved', 'composed' or 'remarks'}}
 
 Neither the files nor git say who: a label by hand has a mark without a name, and a commit has the name of whoever sent it. So the
 editor writes it down, in build/edit/work.json: {who: {map: {"was", "saved", "svg", "composed", "at"}}}. `was` has the blobs of the files
 that this person's saves wrote, from before the first of them; `saved` those of the last; `svg` that of the map.svg there was then.
+
+What was saved before the editor kept this has no name. The first person who says who they are gets what is not committed yet, unless somebody
+else worked here too; what was sent before that stays unknown.
 
 What counts is still read from the files. A change is there while a file is not as it was before, and also when it is, if git has the saved
 one: then it was sent, and this branch does not have it yet. Without that it was taken back or dropped. A tool, here or before a pull, composed
@@ -111,6 +115,59 @@ def saved(bundle, who, was):
             e |= {'svg': _at(bundle, MAP_SVG), 'composed': False, 'at': at}
         maps[bundle.map] = e
         _write(bundle.repo, doc)
+
+
+def _in_head(repo, maps):
+    """{map: {file: its blob in the last commit}} of these maps."""
+    if not maps:
+        return {}
+    p = subprocess.run(['git', '--no-optional-locks', '-C', repo, 'ls-tree', '-r', '-z', 'HEAD', '--', *(f'zones/{k}' for k in maps)], capture_output=True, encoding='utf-8')
+    out = {k: {} for k in maps}
+    for row in filter(None, p.stdout.split('\0')):
+        about, path = row.split('\t', 1)
+        zone, i, name = path.split('/', 3)[1:]
+        out[f'{zone}/{i}'][name] = about.split()[2]
+    return out
+
+
+def _authors(data):
+    """{id of a remark: who wrote it}"""
+    try:
+        return {r['id']: r.get('by') for r in json.loads(data or b'{}').get('remarks', [])}
+    except (ValueError, TypeError, KeyError, AttributeError):       # a broken file says nothing
+        return {}
+
+
+def _by_others(repo, who, bundle, name, blob):
+    """Whether a file of remarks has a new one of somebody else. `blob`: the file in the last commit."""
+    now = _authors(editdoc.data_of(os.path.join(bundle.zone, name)))
+    old = _authors(subprocess.run(['git', '-C', repo, 'cat-file', 'blob', blob], capture_output=True, env={**os.environ, 'GIT_NO_LAZY_FETCH': '1'}).stdout) if blob else {}
+    return any(by not in (None, who) for i, by in now.items() if i not in old)
+
+
+def _uncommitted(bundle, names, head):
+    """The entry of a map for its files that are not as in the last commit; None when there are none. Which is newer, the change or the picture,
+    only the times of the files say."""
+    e = {'was': {n: head.get(n) for n in names}, 'saved': {n: _at(bundle, n) for n in names}, 'svg': _at(bundle, MAP_SVG), 'composed': False, 'at': 0}
+    names = [n for n in names if e['was'][n] != e['saved'][n]]
+    time_of = lambda n: os.stat(os.path.join(bundle.zone, n)).st_mtime_ns if _at(bundle, n) else 0
+    e['at'] = max([time_of(n) for n in names if not n.endswith(REMARKS)], default=0)
+    e['composed'] = e['svg'] != head.get(MAP_SVG) and time_of(MAP_SVG) >= e['at']
+    return {**e, 'was': {n: e['was'][n] for n in names}, 'saved': {n: e['saved'][n] for n in names}} if names else None
+
+
+def claim(repo, who, changed):
+    """`who` said who they are. The first to do so gets what is not committed, once. `changed`: as in `states`, a function."""
+    with LOCK:
+        doc = _read(repo)
+        if doc:
+            return
+        rows = [(Bundle(c['map'], repo), c['files']) for c in changed() if '/' in c['map']]
+        rows = [(b, [n for n in before(b) if n in files]) for b, files in rows]
+        head = _in_head(repo, [b.map for b, names in rows if names])
+        others = any(_by_others(repo, who, b, n, head[b.map].get(n)) for b, names in rows for n in names if n.endswith(REMARKS))
+        doc[who] = {} if others else {b.map: e for b, names in rows if names for e in [_uncommitted(b, names, head[b.map])] if e}
+        _write(repo, doc)
 
 
 def composed(bundle, since):

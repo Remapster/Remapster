@@ -98,7 +98,9 @@ It says `Already up to date` or lists what came in.
 
 **Find your maps.** `+` beside the tabs, or `Ctrl+O`, opens the list of maps. **Changed by me** shows only the maps you changed. **Only saved** shows those of them that still have to be composed, **Composed** those that are done. If you save a map again after composing it, it is back under Only saved. A map where you only wrote remarks is under Changed by me alone, since remarks need no composing. The small mark on a map says the same: *only saved*, *composed* or *remarks*. The list keeps your choice until you change it.
 
-The editor asks who you are when you save for the first time, and the list shows whose maps it looks for: **I am Spalose**. Click that to change the name. It knows only what you save on this computer from now on. For your earlier work it cannot tell, because neither the files nor git say who changed a label.
+The editor asks who you are when you save for the first time, and the list shows whose maps it looks for: **I am Spalose**. Click that to change the name. It knows what you save on this computer from now on.
+
+*You worked with an older version of the editor?* The first person who says who they are gets the maps that are saved in this folder and not committed yet. If somebody else worked in the folder too, because the editor already knows another name or finds a new remark by somebody else, it leaves these maps out. Work that you committed or sent before stays unknown, because neither the files nor git say who changed a label.
 
 **Several maps at once.** Tick them in the list, with a click on the box, `Ctrl`+click or `Shift+Enter`, then **Open 3 maps**. Each gets a tab, and its number is in front: *(1_1) Phanauet Channel*. You can go from tab to tab without saving. A dot marks a tab with unsaved changes.
 

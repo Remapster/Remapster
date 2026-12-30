@@ -241,6 +241,12 @@ class Editor:
         got = changed(self.repo)
         return {'drafts': editdoc.drafts(self.repo), 'changed': got, 'work': editwork.states(self.repo, got)}
 
+    def who(self, body):
+        if not isinstance(body.get('who'), str) or not body['who']:
+            raise Refused(400, 'No name came with that.')
+        editwork.claim(self.repo, body['who'], lambda: changed(self.repo))
+        return {}
+
     def put_open(self, body):
         got = body.get('open')
         if not isinstance(got, list) or not all(isinstance(k, str) for k in got):
@@ -354,7 +360,7 @@ def signed(body):
 # ---- the server -------------------------------------------------------------------------------------------------------------
 
 CALLS = [(method, re.compile(url), what) for method, url, what in (
-    ('GET', '/api/start', Editor.start), ('GET', '/api/lists', Editor.lists), ('PUT', '/api/open', Editor.put_open),
+    ('GET', '/api/start', Editor.start), ('GET', '/api/lists', Editor.lists), ('POST', '/api/who', Editor.who), ('PUT', '/api/open', Editor.put_open),
     ('GET', f'/api/map/{MAP}', Editor.doc), ('PUT', f'/api/draft/{MAP}', Editor.put_draft), ('DELETE', f'/api/draft/{MAP}', Editor.drop_draft),
     ('POST', f'/api/rebase/{MAP}', Editor.rebase), ('POST', f'/api/draw/{MAP}', Editor.draw), ('POST', f'/api/crossed/{MAP}', Editor.crossed),
     ('POST', f'/api/save/{MAP}', Editor.save), ('POST', f'/api/compose/{MAP}', Editor.compose), ('GET', r'/api/job/(\d+)', Editor.job))]

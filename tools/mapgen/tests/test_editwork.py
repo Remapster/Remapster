@@ -139,6 +139,63 @@ class Work(Repo):
         self.write('decor.svg', 'built')
         self.assertNotIn('decor.svg', W.before(self.b))
 
+    def claim(self, who=ME):
+        W.claim(self.repo, who, lambda: edit.changed(self.repo))
+
+    def later(self, name, seconds):
+        path = os.path.join(self.b.zone, name)
+        at = os.stat(path).st_mtime + seconds
+        os.utime(path, (at, at))
+
+    def test_the_first_name_gets_what_is_not_committed(self):
+        for svg, want in ((None, 'saved'), (-5, 'saved'), (5, 'composed')):       # when it was composed, seen from the save
+            with self.subTest(want, svg=svg):
+                self.save(None)
+                if svg:
+                    self.write('map.svg', f'<svg at="{svg}"/>')
+                    self.later('map.svg', svg)
+                self.claim()
+                self.assertEqual(self.now(), want)
+                self.claim(OTHER)                 # who comes second gets nothing
+                self.assertIsNone(self.now(OTHER))
+                self.commit()
+                self.assertEqual(self.now(), want)
+                os.remove(W._path(self.repo))
+        self.claim()                              # all is committed: nobody can say whose that was
+        self.assertIsNone(self.now())
+        self.save(None)
+        self.claim()                              # and only the first time counts
+        self.assertIsNone(self.now())
+
+    def test_after_the_first_name_a_compose_and_dropping_it_count_as_ever(self):
+        self.save(None)
+        self.claim()
+        self.compose()
+        self.assertEqual(self.now(), 'composed')
+        self.git('restore', f'zones/{MAP}')
+        self.assertIsNone(self.now())
+
+    def test_a_map_that_only_a_tool_composed_is_nobodys(self):
+        self.write('map.svg', '<svg by="a tool"/>')
+        self.claim()
+        self.assertIsNone(self.now())
+
+    def test_the_first_name_gets_nothing_where_somebody_else_wrote_a_remark(self):
+        remarks = lambda *rows: json.dumps({'format': 1, 'role': 'decorator', 'remarks': [{'id': i, 'by': by, 'text': 'x'} for i, by in rows]})
+        self.write('decorator.feedback.json', remarks(('a', OTHER)))
+        self.commit()
+        for rows, want in (([('a', OTHER), ('b', ME)], 'saved'), ([('a', OTHER), ('b', OTHER)], None)):
+            with self.subTest(rows):
+                self.save(None)
+                self.write('decorator.feedback.json', remarks(*rows))
+                self.claim()
+                self.assertEqual(self.now(), want)
+                os.remove(W._path(self.repo))
+        self.git('restore', f'zones/{MAP}')
+        self.write('decorator.feedback.json', remarks(('a', OTHER), ('b', ME)))
+        self.claim()
+        self.assertEqual(self.now(), 'remarks')
+
     def test_a_damaged_file_or_no_git_is_no_error(self):
         os.makedirs(os.path.dirname(W._path(self.repo)), exist_ok=True)
         with open(W._path(self.repo), 'w') as fh:

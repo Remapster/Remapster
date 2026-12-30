@@ -1540,12 +1540,15 @@ function idAfterSave(k, sent, base) {
 const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(v => String(v).padStart(2, '0')).join('-'); };
 const onMap = p => p.map(v => clamp(r2(v), 0, SIDE));
 function newRemarkId(state) { let n = 1; while (remarksOf(state).some(r => r.id === `_${n}`)) n++; return `_${n}`; }
+async function sayWho() {                                // the first name gets what is saved and not committed: before a save has one
+  try { await call('POST', '/api/who', { who: by }); } catch (e) {}
+}
 async function writer(again) {                           // who writes: asked once
   if (EDITORS.includes(by) && !again) return by;
   const asking = ask('Who are you?', ['Your remarks and the maps that you change are kept under this name. The browser remembers it.'], EDITORS.map(n => [n, n, 'line'])), head = document.querySelector('dialog[open] h1');
   head.tabIndex = -1; head.focus();                      // Enter takes neither of the two
   const got = await asking;
-  if (got) { by = got; try { localStorage.setItem('edit.by', by); } catch (e) {} panelSync(); }
+  if (got) { by = got; try { localStorage.setItem('edit.by', by); } catch (e) {} panelSync(); await sayWho(); await lists(); }
   return got;
 }
 async function newRemark(t, p) {
@@ -3079,7 +3082,7 @@ async function takeOver() {
 }
 (async () => {
   await takeOver();
-  try { for (const map of aside.maps()) await bringLeft(map, true); START = await call('GET', '/api/start'); } catch (e) { return failed('The editor could not begin.', e); }
+  try { for (const map of aside.maps()) await bringLeft(map, true); if (EDITORS.includes(by)) await sayWho(); START = await call('GET', '/api/start'); } catch (e) { return failed('The editor could not begin.', e); }
   $('mapcss').textContent = START.css;
   symbols.innerHTML = START.stencils.map(s => s.symbol).join('');
   tabs = START.open.map(newTab);
