@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -119,7 +119,48 @@
     "decorator:sanctorium-exit",
     "decorator:bamboo-between-paths"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "58ef12749147d3068d09488abb3f6bcc6423534e",
+      "drawing.svg": "e9ff4fe26f7bc276c10dbc291a7da097c097a6f3",
+      "labels.json": "44ead946f0d311268ad25ffc525edaa62a771c75",
+      "map.svg": "1a1d370bfc3a0d4ae599409b53f8333dfa9177a5"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "K-9/b1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The mouth of the exit to Reisenjima Sanctorium is drawn almost shut"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "G-6/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Leaves of three large bamboos reach over the walls onto the way"
+      }
+     ],
+     "remarks": {
+      "cartographer:bamboo-walls": "b0459a01209e",
+      "decorator:bamboo-between-paths": "138c22869bd7",
+      "decorator:sanctorium-exit": "13b4083fdc02"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -158,6 +199,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #237; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }

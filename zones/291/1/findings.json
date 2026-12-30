@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "291/1",
- "next_id": 5,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -82,6 +82,61 @@
     "E-13": "unchanged: south dome's edge and the river beside it, clean"
    },
    "summary": "All four findings of the last review are fixed: the collapsed south bridge shows as two stubs with water between, the footpath stops on each, and the way through the shrine's gate is open. I found nothing new in the changed cells or beside them. The map reads well and keeps the game map's composition."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-30T10:15Z",
+   "reviewed": {
+    "decor.svg": "58ef12749147d3068d09488abb3f6bcc6423534e",
+    "drawing.svg": "e9ff4fe26f7bc276c10dbc291a7da097c097a6f3",
+    "labels.json": "44ead946f0d311268ad25ffc525edaa62a771c75",
+    "map.svg": "1a1d370bfc3a0d4ae599409b53f8333dfa9177a5"
+   },
+   "coverage": {
+    "F-5": "north bank strip closed by wall-73 at the bamboo, river and thin wading shores right, small shrine in place",
+    "G-5": "wall-67 closes the north side of the way to the river; bamboo behind it, mountains as on the game map",
+    "H-5": "nook at (1055,645) open to the path and closed by wall-67 all round; footpath clear, bamboo behind the walls",
+    "I-5": "walls on both sides of the northern path follow the remark, path free between them; mountains right",
+    "J-5": "both walls end on the river's banks, floor on both sides of the river to the bamboo; river runs on to the north as on the game map",
+    "E-6": "river's lower end stops at a straight edge as in earlier runs, bamboo west of it, clean",
+    "F-6": "western clearing closed by wall-72 as the remark lists; a leaf of bamboo-4 comes up to its east wall at (804,790)",
+    "F-7": "north dome whole with its dark inner shape, bamboo clear of it",
+    "G-6": "way north along x 860 and the western clearing's thicket right; bamboo-3's leaf tip crosses wall-72 onto the way",
+    "H-6": "path between wall-67 and wall-69 open at its narrowest, small dome whole, bay at (1015,750) closed",
+    "G-7": "clearing, meadow and the red arrow over the retaining wall right, way round its south end open",
+    "H-7": "the ruin's walls close the meadow, bamboo behind; wood and hills right",
+    "I-6": "bamboo wood of the game map fills the land inside the bend, no floor, clean",
+    "J-6": "bridge open, thicket between river and path closed, narrow path east of it free, light shore lines where people step into the river bed",
+    "J-7": "glade open to the path at (1330,870) and to the river, heavy bank only at its south end, leaves at its edge only",
+    "K-6": "bamboo and mountains east of the path, no floor, clean",
+    "K-7": "way to the shrine between wall-76 and wall-68 as the remark lists, footpath whole, small corner at (1419,900) closed",
+    "E-8": "north dome's edge and the outer corner of the western path right",
+    "F-8": "western path between wall-77 and wall-78 clear, open to the bridge and to the bank at the pool",
+    "E-9": "western path's outer side as the remark lists, bamboo behind it",
+    "F-9": "bank at the pool closed by wall-78 onto the shore, light shore where people wade, inner land all bamboo",
+    "G-8": "path from the bridge to the ruin open, walls end on the river bank; bamboo-11's leaf lies on wall-72 at (926,988)",
+    "H-8": "wood and inner hills behind the walls, no floor, clean",
+    "G-9": "pool and river right, wading shore light, bamboo on the land east of it, no floor",
+    "J-8": "river and its heavy lower banks right; a leaf of bamboo-17 hangs over the shore at (1326,960)",
+    "K-8": "ten torii, steps between the retaining wall's ends and the gate's two pillars all open; boulders as in the data",
+    "J-9": "torii symbol whole beside the cleft, rock line stays, river end right",
+    "K-9": "exit label and arrow there and clear; the cleft's mouth is drawn very narrow",
+    "E-10": "bridge whole and open, path between the walls 7 to 8 px and clear, river's far end right",
+    "F-10": "small strip south of the river closed by the wall, open to the path's side as the remark lists; middle dome whole",
+    "E-11": "western bay of the path and the closed thicket in it right",
+    "F-11": "path past the thicket open on both sides, walls as the remark lists, bamboo clear of them",
+    "E-12": "river's west bend right, bamboo behind the path, clean",
+    "F-12": "two stubs of the broken bridge with water between, footpath stops on both; small south bank kept as it was",
+    "E-13": "south dome whole, river ends at it",
+    "G-12": "river's east end and bamboo round it right, no floor"
+   },
+   "remarks": {
+    "cartographer:bamboo-walls": "followed",
+    "decorator:sanctorium-exit": "followed",
+    "decorator:bamboo-between-paths": "followed, but for the leaf tips of three large bamboos over the walls, raised as a finding"
+   },
+   "summary": "The bamboo walls of remark cartographer:bamboo-walls are all there and close the floor to the path and its clearings, with the ways the remark names left open. The wood is bamboo and fills the land behind the walls, and the exit to Reisenjima Sanctorium has its name and arrow. The mouth of that exit is drawn almost shut, and a few bamboo leaves reach over the walls."
   }
  ],
  "findings": [
@@ -284,6 +339,71 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-61 and wall-62 now stop clear of the steps, which show in their full width."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "K-9/b1",
+   "box": [
+    1384,
+    1096,
+    1399,
+    1110
+   ],
+   "ids": [
+    "wall-tf1bd8",
+    "wall-t5f31f"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The mouth of the exit to Reisenjima Sanctorium is drawn almost shut",
+   "text": "The cleft behind the shrine gate is the map's only exit, but its two wall lines run together to a V: at y 1107 only about 2 px stay free between them, from about x 1391 to 1393. At normal size the cleft looks closed, and the exit's arrow seems to start behind a wall. The heights and the texture show the floor of the cleft about 11 px wide at y 1100 (x 1385 to 1396) and still 6 px wide at the door, y 1106 (x 1389 to 1395). Right: the lines stand on the rock beside that floor, so that the opening shows at least the real 6 px free at y 1107, for example with wall-tf1bd8 ending at about x 1387 and wall-t5f31f at about x 1397, both still 3 px wide there (W-10). Remark bamboo-walls asks to keep the rock at the shrine as it is: change only the last 10 to 12 px at the mouth. The arrow, the label and the torii can stay.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "G-6/b1",
+   "box": [
+    850,
+    714,
+    861,
+    735
+   ],
+   "ids": [
+    "bamboo-3",
+    "bamboo-7",
+    "bamboo-11",
+    "bamboo-4",
+    "bamboo-17"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Leaves of three large bamboos reach over the walls onto the way",
+   "text": "The leaf of bamboo-3 crosses wall-72 at about (853,720) and ends 6 px inside the way north, at (860,726). That way is only about 14 px wide there, and the leaf has the colour of the walls, so it looks like a spur of the wall. The same with bamboo-7, whose leaf reaches into the big clearing at (866,895), and bamboo-11, whose leaf lies on wall-72 at (928,992). Rule L-07 and remark bamboo-between-paths want large bamboos clear of paths and walls. The stencil draws past its own box (overflow is visible), so a check of x, y, width and height does not show it. Right: these three stand far enough from the wall that the whole drawing, leaves too, stays on the land behind it, about 10 px farther west; bamboo-4, whose leaf touches the west side of its thicket at (804,780), a few px east; and bamboo-17, whose leaf hangs over the shore line into the river at (1326,960), a few px west. Also in: G-7, G-8, F-6, J-8.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
