@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -356,7 +356,50 @@
     "decorator:oubliette-one-way",
     "decorator:banner-san-doria"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "754f29db719fb00ff2df761004870b3d7bc66b0c",
+      "drawing.svg": "6f265ff6626de2d3ba6adc9faa232c723a09b898",
+      "labels.json": "249910ede07227fc6ad6d0f3df140b2edc52cf8c",
+      "map.svg": "4720e20f9d4f10826579551e7109f7ff38392b66"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "I-10/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "short free walls end square instead of in a point"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "I-5/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "the hall's way out has darker bands along its sides"
+      }
+     ],
+     "remarks": {
+      "cartographer:hillocks-closed": "fa4b814e7c54",
+      "cartographer:oubliette-ledge": "063940b66561",
+      "cartographer:saddles-closed-other": "4e50d2844f61",
+      "cartographer:saddles-rocks-g-6": "cdfb6aefd11d",
+      "cartographer:south-ground": "9f60f1db83f7",
+      "cartographer:south-ground-1": "4915332690a1",
+      "cartographer:south-ground-2": "88804327d7f1",
+      "cartographer:south-ground-3": "163c64291741",
+      "cartographer:south-ground-4": "354480e592f1",
+      "decorator:banner-san-doria": "2203587666ef",
+      "decorator:oubliette-one-way": "291994707b63"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -367,7 +410,61 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:south-ground",
+     "cartographer:south-ground-1",
+     "cartographer:south-ground-2",
+     "cartographer:south-ground-3",
+     "cartographer:south-ground-4",
+     "cartographer:oubliette-ledge",
+     "cartographer:saddles-rocks-g-6",
+     "cartographer:hillocks-closed",
+     "cartographer:saddles-closed-other",
+     "decorator:oubliette-one-way",
+     "decorator:banner-san-doria"
+    ],
+    "remarks": {
+     "cartographer:south-ground": "9f60f1db83f7",
+     "cartographer:south-ground-1": "4915332690a1",
+     "cartographer:south-ground-2": "88804327d7f1",
+     "cartographer:south-ground-3": "163c64291741",
+     "cartographer:south-ground-4": "354480e592f1",
+     "cartographer:oubliette-ledge": "063940b66561",
+     "cartographer:saddles-rocks-g-6": "cdfb6aefd11d",
+     "cartographer:hillocks-closed": "fa4b814e7c54",
+     "cartographer:saddles-closed-other": "4e50d2844f61",
+     "decorator:oubliette-one-way": "291994707b63",
+     "decorator:banner-san-doria": "2203587666ef"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+      "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+      "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "0d549033196fa06baa7f23942ad0e9f5ea18d145",
+      "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+      "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+      "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+      "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+      "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+     },
+     "decorator": {
+      "decorator.feedback.json": "7c65ebe797e436ee403e9f56317abe9c28fa50a3",
+      "drawing.svg": "6f265ff6626de2d3ba6adc9faa232c723a09b898",
+      "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+      "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+      "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+      "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+      "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -425,6 +522,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 4 started: regeneration ticket #275; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
