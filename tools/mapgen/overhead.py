@@ -29,7 +29,7 @@ STEP = 4.0                # yalm: from one point to the next the floor changes n
 POINTS = 80               # about how many points of a way are looked at
 SHARE = 0.6               # of those with any surface have something over them on a covered way: a gate at its start is not enough
 OPEN = 4.0                # map units: a shorter open stretch before a tunnel counts to it
-GATE = 2.0                # map units: a door of the data this near to the way is the gate it goes through
+GATE = 5.0                # map units: a door of the data this near to the way is the gate it goes through
 BEFORE = 10.0             # map units: so far before its mouth the map's own floor tells whether the way is in a cave
 
 
