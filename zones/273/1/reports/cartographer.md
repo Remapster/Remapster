@@ -1,5 +1,16 @@
 # Woh Gates, map 273/1
 
+## Run of 2026-12-30, regeneration ticket, r0
+
+- **outer-rakaznar-opening, done**: the wall of the west chamber is open at the carved front in D-8, from (457,1019) to (470,1036). A short way of about 33 px goes on to the south-west and fades out, with dashed sides, as the front and rock lie over it. The rest of the chamber's wall keeps its course. This settles what F009 had left open.
+- **Ticket, exit to Outer Ra'Kaznar (#177)**: the opening is there; the name and the arrow are the decorator's. The handoff gives the spot.
+- **Ticket, red arrows (#334)**: nothing in the drawing to change.
+- Nothing else changed.
+
+### Unsure
+
+- How far the way goes behind the front: the data has no floor there and the game map draws none, so its length is the short piece of E-02.
+
 ## Run of 2026-12-30, r1
 
 - **F009, fixed**: the west chamber is closed again on its old course, and the short way behind the opening is gone. The stone gateway is probably the way out, but that is not settled, and the exit's name and arrow stand elsewhere. The handoff asks an editor.
@@ -14,7 +25,7 @@
 
 ### Unsure
 
-- Whether the gateway at about (463,1028) is the way to Outer Ra'Kaznar. An editor has to settle it.
+- Whether the gateway at about (463,1028) is the way to Outer Ra'Kaznar. (Settled above.)
 - The game map leaves the south-east tunnel open at its end and gives it the floor colour. An editor may want it that way.
 - The brief's marker for the exit, (429,993), lies some 45 px from the gateway.
 

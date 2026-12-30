@@ -70,6 +70,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "0cfec5173870199f4f06adb1a2bce43edee2f69a",
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -240,8 +258,8 @@
     ]
    },
    "id": "south-east-end",
-   "text": "A palisade of tied logs shuts the way in the south-east at x 1307, from rock to rock (F008): wall-95. It never opens and no exit lies behind it. The tunnel behind goes on to about (1350,1750) and ends there in solid rock, as mg view from (1343,1740) shows, so its sides are pale and closed (F-03, E-01). The game map draws that piece in its floor colour and open at the end; an editor may want it otherwise. It needs no name and no arrow.",
    "meant": true,
+   "text": "A palisade of tied logs shuts the way in the south-east at x 1307, from rock to rock (F008): wall-95. It never opens and no exit lies behind it. The tunnel behind goes on to about (1350,1750) and ends there in solid rock, as mg view from (1343,1740) shows, so its sides are pale and closed (F-03, E-01). The game map draws that piece in its floor colour and open at the end; an editor may want it otherwise. It needs no name and no arrow.",
    "for": [
     "decorator",
     "reviewer",
@@ -270,7 +288,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "outer-rakaznar-gate",
    "applies_to": {
     "box": [
      428,
@@ -279,9 +296,9 @@
      1060
     ]
    },
-   "text": "Not settled: where the way to Outer Ra'Kaznar leaves the west chamber. mg view (--of zone at 482,1008, yaw 225, height -24) shows a gateway in a built stone front on the south-west side, about (463,1028), and it is probably the way out. In the game its panel did nothing and the walks were stopped there, and the game map draws the chamber closed (F009). So the wall is closed for now, and the exit's name and arrow stay where they are. If an editor confirms the gateway, three things move together: the wall opens from (457,1019) to (470,1036), a short covered way of about 33 px goes south-west from it, and name and arrow start there.",
+   "id": "outer-rakaznar-gate",
+   "text": "Settled by the editors' remark outer-rakaznar-opening: the way to Outer Ra'Kaznar leaves the west chamber at the built, carved front in D-8. The wall is open from (457,1019) to (470,1036), and floor-21 on context goes on about 33 px to the south-west, marked as covered, since the front and rock lie over it: its sides are dashed. This replaces F009, which had the chamber closed. The exit has no zone line; its name and arrow (E-04) belong at this opening, about (464,1028), pointing south-west. The unseen wall across it shuts the way only until the player has defeated Kumhau, so the gap is meant. The game map draws the chamber closed there.",
    "for": [
-    "editor",
     "decorator",
     "reviewer"
    ],
@@ -349,6 +366,22 @@
    },
    "outputs": {
     "drawing.svg": "97c89ac261988b61d4b4bbf8195077759e42a322"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "0cfec5173870199f4f06adb1a2bce43edee2f69a",
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   },
+   "outputs": {
+    "drawing.svg": "a1789d71e3cb787979e75c4d38e853a8fdfe9e1d"
    }
   }
  ]

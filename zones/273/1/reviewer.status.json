@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -310,6 +310,25 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "feedback changed since the last loop",
+   "new_remarks": [
+    "cartographer:outer-rakaznar-opening",
+    "decorator:outer-rakaznar-exit-place"
+   ],
+   "rounds": [],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer"
+   ]
   }
  ],
  "history": [
@@ -357,6 +376,11 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 completed: r2: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 3 started: feedback changed since the last loop; first the cartographer"
   }
  ]
 }
