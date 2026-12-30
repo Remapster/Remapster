@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "123/0",
- "next_id": 8,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -180,6 +180,71 @@
     "decorator:woods": "followed"
    },
    "summary": "The woods are now areas of small, crowded jungle trees, looser at their edges, about where the game map has them, and they keep clear of the floor, the covered ways, the water and the labels. No palm is left. The ways, exits and names are right; the only fault still open is F007, the missing shadow below the terrace, for compose."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T07:56Z",
+   "reviewed": {
+    "decor.svg": "be86a60e007fba0ad14ccae176895b7e87bec8c5",
+    "drawing.svg": "156da91866d96e32e9785ae0124e312d98f8afab",
+    "labels.json": "ffb4a496fce8ba41fa0ca392d98fc251624d8a0d",
+    "map.svg": "e5c3f7e7a8bef1fc3fad9dd284716a426e05593e"
+   },
+   "coverage": {
+    "F-5": "only the end of the pale way west of the valley; the wood fills the north-east with jungle trees, crowded, lighter at the edge",
+    "G-5": "valley neck to Kazham is open and fades past the exit, arrow above it; the pale way has its gate line on wall-1, nobody reaches it",
+    "I-5": "the wood stands clear of the covered way, which bends off to the north-east and ends closed",
+    "J-5": "west foot of Mount Yuhtunga, tapering lines; the covered way's dead end is closed by its dashes",
+    "I-6": "glade closed all round, open at both covered ways, north-east and south; wood clear of its wall",
+    "G-6": "valley walls whole, both ways out at its south end open; woods outside, clear of walls",
+    "H-6": "tunnel under the valley's east lobe is dashed, its hole ledge-22 dark right up to the line; ways out at the south open",
+    "G-7": "way from the valley to the maze open at both mouths; three jungle trees between the ways",
+    "H-7": "glade open at its four ways, tunnel under it dashed, both holes filled to their line; two trees east of it, clear",
+    "K-6": "way to Ifrit's Cauldron dashed and clear of the wood; the side way's end at (1452, 786) may be a second exit, raised for data",
+    "J-7": "west lobe of Gemini Falls whole, open to the covered way in the west; ledge-21 has its shadow on the low side",
+    "K-7": "ledge-21 is open between the two dashed sides at the tunnel's lower mouth, the ramp's two short lines are kept; pools and falls edged",
+    "E-7": "maze corner whole; crowded wood to its west keeps clear of the walls",
+    "F-7": "both maze arms open to their covered ways, the two dead ends closed by dashes",
+    "E-8": "way into the west valley open at both mouths; hole ledge-25 filled; tunnel under the valley dashed",
+    "F-8": "wood between maze and valley, clear of the covered way in the north; no palms at the game map's spots, as asked",
+    "I-7": "basin with its root bridge; the way to Gemini Falls leaves its south-east corner, dashed under wall-42, so the cut reach reports is none",
+    "I-8": "two dashed ways east to Yhoator Jungle, open and fading; no tree on them",
+    "J-8": "arrow of the northern exit runs clear between the woods; wood south of Gemini Falls loose at its west edge",
+    "K-8": "terrace pale, as a part nobody reaches; F007 is about the valley's foot along wall-46 here",
+    "L-7": "river fades east between its banks; the short way's end at (1489, 845) may be an exit, raised for data",
+    "L-8": "pool and the way's mouth beside it open; dense jungle wood south-east",
+    "D-8": "dense jungle wood west of the valley; lighter trees at its edge, clear of wall-11",
+    "D-9": "wood along the valley's west side, no gap of note",
+    "E-9": "five holes filled to their lines, ramp ledge-15 and ledge-16 open into its tunnel; no tree on the floor",
+    "G-8": "maze walls join, trunks ringed without fill, the basin's north side open as its slope is",
+    "H-8": "pale maze corner and its short way stay pale, nobody reaches them; two trees north of it, clear of the ways",
+    "G-9": "turns of the maze whole; the way south-east open at its mouth",
+    "H-9": "gully between ledge-8, ledge-9 and ledge-10 open at both ends; tunnel from the west dashed under wall-25",
+    "F-9": "small wood between the west valley and the maze; way from the G-8 basin dashed, its side arm closed",
+    "E-10": "way from the west valley to F-10 open at both mouths; wood north of the stream clear of the water",
+    "F-10": "ledge-19 is open between wall-157 and wall-158, both dashes reach it; ramp lines above kept",
+    "G-10": "way south to the outpost valley open; the wood outline wood.maze-gap east of it holds no tree",
+    "H-10": "wood.maze-gap runs on here, empty too; way to the outpost valley open, wood east of it clear",
+    "G-11": "cave dashes at full strength, ledge-20 whole, red arrow points west and is clear of ledge-36; holes filled, hut south of the floor",
+    "H-11": "way east from the outpost valley dashed under wall-37; the maze part in the east open to it",
+    "I-10": "dashed way to the third exit clear of the woods north and south of it",
+    "I-11": "two dashed ways to Yhoator Jungle, open and fading; wood between them clear of both",
+    "E-11": "both streams stop at the pools' banks and clear of the way to Sea Serpent Grotto; one tree is all that fits between them",
+    "F-11": "Hidden Valley's walls, pools and way mouths clean; leader ends on its floor",
+    "E-12": "looping covered way clear; loose row of trees south of it",
+    "F-12": "closed side way is clean, but the wood round the leader, x 710 to 775, has lost its trees",
+    "H-12": "way into the south-east maze dashed and open; wood below it crowded, clear of the walls",
+    "I-12": "maze's narrow east end closed; jungle wood lighter at its south edge"
+   },
+   "remarks": {
+    "cartographer:f10-tunnel-mouth": "followed",
+    "cartographer:k7-tunnel-mouth": "followed",
+    "cartographer:outpost-cave-full": "followed",
+    "decorator:outpost-cave-arrow": "followed",
+    "decorator:jungle-trees": "followed"
+   },
+   "summary": "All woods that hold trees are of tree-jungle now, crowded and overlapping, with no palm, and the remarks on the two tunnel mouths, the cave and its arrow are all followed. The ways, walls and names read well. Left are blemishes: two spots where the wider new trees no longer fit, the missing shadow of F007, and a question for the editors on two tunnel ends at Gemini Falls."
   }
  ],
  "findings": [
@@ -458,7 +523,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "fixed",
+   "status": "open",
    "loop": 1,
    "raised": 0,
    "title": "The wood south of Hidden Valley is almost bare",
@@ -493,6 +558,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "six more trees stand there, clear of the ways and the leader; the covered ways leave no room for more"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "partly back with the wider new trees: between the Hidden Valley leader (x 735) and the covered way at x 777, and from x 710 to the leader, no tree stands any more, where the game map has the middle of this wood. The strip beside the leader is about 42 px wide and a tree about 45 px. Moving the leader's upright part, or one or two smaller single trees at about (755, 1530), would close the gap; low, as the covered ways leave little room"
     }
    ]
   },
@@ -530,6 +602,74 @@
      "by": "reviewer",
      "status": "open",
      "text": "looked again at zoom 6: north of wall-46, below the terrace, the valley floor still has no shadow at the cliff's foot"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "looked again at zoom 8: north of wall-46, below the terrace, the valley floor still has no shadow at the cliff's foot"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "decorator",
+   "cell": "G-10/d3",
+   "box": [
+    920,
+    1278,
+    1000,
+    1322
+   ],
+   "ids": [
+    "wood.maze-gap"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The wood south of the maze has no tree",
+   "text": "wood.maze-gap is empty in map.svg: between the maze (wall-20) and the outpost valley (wall-36) not one tree stands, though the handoff woods-tree-jungle says all 15 woods are filled. The game map draws two trees of their own there, at about (935, 1297) and (963, 1305). The new trees are about 45 px wide and high, and the strip between the two walls is about 48 px high, so compose finds no room. Right: one or two trees there, for instance as single stencils of tree-jungle in a small size, clear of both walls and of the dashed ways at x 916 and x 1005. If none fits, say so in the handoff and take the empty outline out. Also in: H-10.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "data",
+   "cell": "K-6/d4",
+   "box": [
+    1440,
+    776,
+    1500,
+    856
+   ],
+   "ids": [
+    "wall-108",
+    "wall-109"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Two tunnel ends at Gemini Falls may be exits to Ifrit's Cauldron",
+   "text": "A question for the editors. The brief lists two more exits to Ifrit's Cauldron, set by hand and not exact, at (1464, 787) and (1495, 844), and the markers zone_4 and zone_5 stand there. The map has two short covered ways that end about 12 px and 6 px from them, at (1452, 786) and (1489, 845). Both are drawn as closed dead ends without a name. Against exits: the data has no zone line there, the two points lie just off the floor, and 3D views show plain rock at both ends, like the other dead ends of this map. If they are exits, E-01 and E-04 ask for open ends and a name; all three lie within 160 px of each other, so they would share the one label Ifrit's Cauldron (E-05). If people cannot leave there, the map is right and the two markers are wrong. Also in: L-7.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

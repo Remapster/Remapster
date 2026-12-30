@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -228,7 +228,62 @@
     "decorator:outpost-cave-arrow",
     "decorator:jungle-trees"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "be86a60e007fba0ad14ccae176895b7e87bec8c5",
+      "drawing.svg": "156da91866d96e32e9785ae0124e312d98f8afab",
+      "labels.json": "ffb4a496fce8ba41fa0ca392d98fc251624d8a0d",
+      "map.svg": "e5c3f7e7a8bef1fc3fad9dd284716a426e05593e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "F-12/a2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The wood south of Hidden Valley is almost bare"
+      },
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "K-8/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "No shadow at the foot of the cliff below the new terrace"
+      },
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "G-10/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "The wood south of the maze has no tree"
+      },
+      {
+       "id": "F009",
+       "role": "data",
+       "cell": "K-6/d4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Two tunnel ends at Gemini Falls may be exits to Ifrit's Cauldron"
+      }
+     ],
+     "remarks": {
+      "cartographer:f10-tunnel-mouth": "1dbe5f98c05a",
+      "cartographer:k7-tunnel-mouth": "5e76114d1156",
+      "cartographer:outpost-cave-full": "8a2748752980",
+      "decorator:jungle-trees": "c7dfe1211f3b",
+      "decorator:no-palms": "73ca9818dfa1",
+      "decorator:outpost-cave-arrow": "f4f2b6943264",
+      "decorator:woods": "8b177e95c97d"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -239,7 +294,53 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:f10-tunnel-mouth",
+     "cartographer:k7-tunnel-mouth",
+     "cartographer:outpost-cave-full",
+     "decorator:no-palms",
+     "decorator:woods",
+     "decorator:outpost-cave-arrow",
+     "decorator:jungle-trees"
+    ],
+    "remarks": {
+     "cartographer:f10-tunnel-mouth": "1dbe5f98c05a",
+     "cartographer:k7-tunnel-mouth": "5e76114d1156",
+     "cartographer:outpost-cave-full": "8a2748752980",
+     "decorator:no-palms": "73ca9818dfa1",
+     "decorator:woods": "8b177e95c97d",
+     "decorator:outpost-cave-arrow": "f4f2b6943264",
+     "decorator:jungle-trees": "c7dfe1211f3b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "525ba7933984f8415451530712632c16248a5dba",
+      "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     },
+     "decorator": {
+      "decorator.feedback.json": "5c0fe321f8e4de7de9b2c3da9c9be6c9c4d96809",
+      "drawing.svg": "156da91866d96e32e9785ae0124e312d98f8afab",
+      "edges.geojson": "e1fd294db83b85c35155eaa46671fc7de3a32fae",
+      "features.geojson": "a65301e78cb5b3cf46aea46e5325647c4dfa94ea",
+      "frame.json": "2b717d9fbce42265295f97aebeb4b34fadf97878",
+      "trim.json": "d9829bd17f4663a2036e5b96a35d6ccb35b1336e",
+      "walkable.geojson": "0a05cd91023631f36f455662eb83680fb8b93c06"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -282,6 +383,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 3 started: regeneration ticket #266; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
