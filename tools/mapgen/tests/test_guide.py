@@ -81,10 +81,10 @@ class GuideTests(unittest.TestCase):
 
     def test_a_role_can_read_its_pages_without_a_cut(self):
         """A command's output is cut somewhere past 25,000 characters. Those who draw read in two commands, half of their pages
-        each. The surveyor reads in two, the reviewer and the zone reviewer in three, and their guides say which pages go together."""
+        each. The surveyor reads in two, the reviewer in four, the zone reviewer in three, and their guides say which pages go together."""
         def size(pages):
             return sum(len(G.read(G.GUIDE / f'{p}.html')) for p in pages)
-        parts = {'surveyor': (('index', 'floor'), ('exits',)), 'reviewer': (('index', 'walls', 'floor'), ('exits', 'water'), ('labels',))}
+        parts = {'surveyor': (('index', 'floor'), ('exits',)), 'reviewer': (('index', 'walls'), ('floor', 'water'), ('exits',), ('labels',))}
         for look in ('city', 'world', 'dungeon'):
             for role in ('surveyor', 'cartographer', 'decorator', 'reviewer'):
                 pages = [pathlib.Path(src).stem for _, src in zonefile.guides([('battlefield', look)], role) if src.endswith('.html')]
