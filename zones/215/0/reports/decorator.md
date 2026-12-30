@@ -1,4 +1,10 @@
-# Abyssea - Attohwa, map 215/0, decorator, round r0
+# Abyssea - Attohwa, map 215/0, decorator, round r1
+
+## Round r1
+
+The cartographer cut back the west end of floor-457 (F003). The cliff line there, in `cliff-1`, follows the new edge, and the rock colour in `cliff-faces` lies below it. Nothing else in the drawing changed. What follows is from r0 and still holds.
+
+## Round r0
 
 This run is about Parradamo Tor (remark tor-fine-lines). Changed in `decor.svg`: `cliff-faces`, `cliff-1` to `cliff-6`, and `ways-east` at the foot of the Tor. Everything else, `labels.json` too, is as it was.
 
