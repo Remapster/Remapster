@@ -22,9 +22,14 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #200; first the decorator"
   }
  ],
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -75,6 +80,22 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #200",
+   "new_remarks": [
+    "decorator:maw-marker-place-open-question"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ]
 }
