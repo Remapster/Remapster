@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "215/0",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -121,6 +121,40 @@
     "L-10": "the outer wall is closed, as before"
    },
    "summary": "Both findings of the last review are put right: the red arrow at ledge-4 has the original's size with floor free on both sides, and the rock beside wall-515 stands alone with ground round it. Nothing else in the map changed, and no new fault was found."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T00:38Z",
+   "reviewed": {
+    "decor.svg": "9fb4dfc7acaa1549e348d0f27b57738c125b6b84",
+    "drawing.svg": "2054b4c117b13a55c674c25039a26f93d56adda7",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b",
+    "map.svg": "f7fc1dc5fc38e14f9da0a67f012d3e22535f7218"
+   },
+   "coverage": {
+    "S1": "the ways of the west maze are dark up to their walls and the hills are pale and closed; no strip missing",
+    "S2": "ways-west follows the outer cliff and every hill; gas-2 lies across its gap",
+    "S3": "gas-2, gas-3, gas-13 and gas-15 lie across their gaps with the way running on; the hills are closed",
+    "S4": "gas-4 and gas-5 are in their gaps, the boulder chain at (841,1085) is closed, the ways are dark right up to the walls",
+    "S5": "the tunnels at G-6 and H-7 end closed with nothing drawn behind them, no name and no arrow",
+    "S6": "ways-east fills the open ground to the cliff; gas-11 lies across its gap and the rocks are closed",
+    "S8": "gas-14 and gas-16 lie in their gaps, the ways run on dark round each hill; the leader of Parradamo Tor crosses hills as on 7/0",
+    "S9": "gas-1 and gas-9 are in their gaps with the way running on; ways-east meets the outer cliff",
+    "S10": "wall-715 stands free of wall-515, with dark floor all round it; the boulder chain at (1470,1124) is closed, gas-10 is in its gap",
+    "S11": "gas-6 is in its gap, hills closed, dark ground up to every wall",
+    "S12": "the G-10 tunnel ends closed with nothing behind it, no name and no arrow; the west ways are clean",
+    "S13": "gas-8 and gas-12 are in their gaps, wall-712 takes in the rock at its north tip, the ways are clean to the outer cliff",
+    "S14": "gas-7 is in its gap, every hill and rock is closed, ways-east goes round all of them",
+    "S7": "the Tor's ledges fit the heights and stay apart, but floor-457 takes in the top of a skeleton on the cliff at (1265,1170) to (1271,1172)",
+    "whole": "beside 7/0 only the three exits with their names and arrows are gone, as the game has it; the chasm, bridges, hills and both names are there, and no other way, water or building differs"
+   },
+   "remarks": {
+    "cartographer:tor-fine-lines": "followed but for one ledge: the west end of floor-457 is not the ledge's true width, see the new finding. The other eight floors that changed fit the heights of 215/0",
+    "decorator:tor-fine-lines": "followed: thin, even, smooth lines along the floor, no arrows and no route; the line at the west end of floor-457 has to follow once that floor is put right",
+    "reviewer:tor-fine-lines": "looked at close up and measured against the heights of 215/0: one finding, on floor-457; outside the Tor nothing to raise"
+   },
+   "summary": "The Tor has smooth ledges on quarter px that follow this zone's heights, and the two mazes, the gas marks and the closed tunnels are as they should be. One redrawn ledge of the Tor, floor-457, is wrong: at its west end it takes in the top of a skeleton that hangs on the cliff below it."
   }
  ],
  "findings": [
@@ -219,6 +253,38 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-515 runs along the foot of the hill as in the heights, the rock is the closed outline wall-715 on the ring in the texture, and the darker ground fills the gap between them"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "J-9/b3",
+   "box": [
+    1264,
+    1168,
+    1273,
+    1174
+   ],
+   "ids": [
+    "floor-457",
+    "cliff-1",
+    "cliff-faces"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The west end of floor-457 lies on a skeleton below the ledge, not on the ledge",
+   "text": "In this run floor-457 was made longer to the west, to x 1265, and wider to the south. The part it gained is not the ledge. The texture shows a pale row of bones from about (1265,1170) to (1275,1173), and in 3D (./mg view 215 0 --at 1266,1170 --yaw 100 --pitch -25 --height 0) it is a spine with ribs that hangs on the cliff face, lower than the ledge. The heights show the edge between them: at x 1267 they fall from -0.7 at y 1170 to -3.3 at y 1170.5, at x 1268 from -0.7 at y 1170.5 to -3.3 at y 1171, at x 1269 from -1.2 at y 1171 to -2.9 at y 1171.5, and at x 1270 from -0.3 at y 1171 to -2.4 at y 1171.5. That is a step of 1.7 to 2.6 yalm inside one floor, with no line, so the ledge looks about twice as wide as it is and seems to go on west to 1265. Right: the ledge at about -0.3 to -0.7 ends at that edge, which runs from about (1266.5,1169.5) by (1267.5,1170.5) and (1268.5,1171) to (1270.5,1171.5), nearly as 7/0 has it. What lies south and west of it is cliff, with no floor on the bones, as nothing shows that people can stand there. The decorator then draws the cliff line along that edge again, with the rock colour below it. East of about x 1271 the floor can stay as it is.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

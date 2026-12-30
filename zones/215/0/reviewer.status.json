@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -360,7 +360,78 @@
     "decorator:tor-fine-lines",
     "reviewer:tor-fine-lines"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-29",
+     "reviewed": {
+      "decor.svg": "9fb4dfc7acaa1549e348d0f27b57738c125b6b84",
+      "drawing.svg": "2054b4c117b13a55c674c25039a26f93d56adda7",
+      "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b",
+      "map.svg": "f7fc1dc5fc38e14f9da0a67f012d3e22535f7218"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "J-9/b3",
+       "severity": "medium",
+       "category": "correctness",
+       "title": "The west end of floor-457 lies on a skeleton below the ledge, not on the ledge"
+      }
+     ],
+     "remarks": {
+      "cartographer:boulders": "f518df120528",
+      "cartographer:gas-blocked": "0e6624378a4d",
+      "cartographer:hill-maze": "cbf116de9d63",
+      "cartographer:miasmas": "83ac8b0e4793",
+      "cartographer:pages-not-to-open": "8906525f9ceb",
+      "cartographer:tor-cliff-lines": "1d6a185739ab",
+      "cartographer:tor-fine-lines": "c32ad3c419aa",
+      "cartographer:tor-ledges": "af372e5a54a8",
+      "cartographer:tor-lowest-ledge": "f11a33f4f46d",
+      "cartographer:tor-no-route": "39c5e32b1100",
+      "cartographer:tor-small-steps": "eac4801e09e8",
+      "cartographer:ways-darker": "715e1b055c3e",
+      "cartographer:whole-zone": "cc6359ac1be2",
+      "decorator:gas-blocked": "7d447fca0636",
+      "decorator:miasmas": "83ac8b0e4793",
+      "decorator:pages-not-to-open": "8906525f9ceb",
+      "decorator:tor-cliff-lines": "1064007f6572",
+      "decorator:tor-cliff-tone": "bc5a651f65fd",
+      "decorator:tor-fine-lines": "fa8753dff260",
+      "decorator:tor-ledges-apart": "aef4b221ef7f",
+      "decorator:tor-lowest-ledge": "16bb7912e5da",
+      "decorator:tor-no-arrows": "ffb05f81029f",
+      "decorator:tor-no-route": "39c5e32b1100",
+      "decorator:ways-darker": "90ee2d73c4d3",
+      "decorator:whole-zone": "fdd1a629de10",
+      "reviewer:boulders": "5eb1ae38c85c",
+      "reviewer:gas-blocked": "28aa12c4522b",
+      "reviewer:hill-maze": "a19ea600493f",
+      "reviewer:miasmas": "4992b610e2ec",
+      "reviewer:pages-not-to-open": "8906525f9ceb",
+      "reviewer:tor-cliff-lines": "05ac27e40cf4",
+      "reviewer:tor-cliff-tone": "8440e709e9d5",
+      "reviewer:tor-fine-lines": "ba2b44f3d702",
+      "reviewer:tor-ledges": "f155a4afdd40",
+      "reviewer:tor-ledges-apart": "7d0efdb0e614",
+      "reviewer:tor-lowest-ledge": "b103907c0c0d",
+      "reviewer:tor-no-arrows": "04481c208e01",
+      "reviewer:tor-no-route": "39c5e32b1100",
+      "reviewer:tor-small-steps": "0c108f939f5c",
+      "reviewer:ways-darker": "9cd75b2a8b80",
+      "reviewer:whole-zone": "302e19a4275c"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -414,6 +485,11 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "loop 3 started: regeneration ticket #319; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-29",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
