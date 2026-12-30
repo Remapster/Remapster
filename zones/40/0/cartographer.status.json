@@ -60,6 +60,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "48b64a00ba7838ce225b2b1c08d93a419836ee83",
+    "edges.geojson": "aef1922c8470ec3310430111bc5393414a71fd0f",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -161,21 +179,21 @@
   {
    "applies_to": {
     "box": [
-     1144,
-     1100,
+     1128,
+     1098,
      1198,
      1218
     ]
    },
    "id": "i9-way-closed",
-   "text": "Place 7, remark gone-exit-i9: the way is now ordinary floor with walls, as far as its ground goes, to about (1158,1216), and closed there. The game map draws only its start, to about y 1155. The low fence under the gate at (1151,1105) has no line: the walkable data goes through it and the original has the same. No exit label.",
+   "text": "Place 7, remark gone-exit-i9, finding F003: a plank fence stands under the gate from rock to rock, without a gap, and the simulated walker does not cross it. The way is closed along it by one wall line at y 1104, from (1131,1102) to (1162,1105). Everything south of it, to y 1216, is gone from the drawing: floor and walls, with nothing paler in their place. Nothing else belongs there either: no decoration, name or arrow. The game map still draws the way to about y 1155; the difference is meant. No exit label. The data's marker dynamis_threshold at (1142,1110) now lies about 6 px behind the wall; it is set by hand and not exact. This replaces what earlier handoffs said of the fence.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -259,6 +277,22 @@
    },
    "outputs": {
     "drawing.svg": "9674007f79c10de516eb7c30a6398eca178e3a0a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "48b64a00ba7838ce225b2b1c08d93a419836ee83",
+    "edges.geojson": "aef1922c8470ec3310430111bc5393414a71fd0f",
+    "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+    "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+   },
+   "outputs": {
+    "drawing.svg": "0e418d6a09545e3482ea42dbc080a850ac04b577"
    }
   }
  ]
