@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "114/0",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -131,6 +131,57 @@
     "I-11": "only the tapered cliff end wall-25; clean"
    },
    "summary": "Cliffs, courts, tunnels and exits still follow the data, and every exit has its name. The new second line has not been made room for: the middle Quicksand Caves covers a sand pit, and grid lines run through the other two. Three exits that lie in tunnels under the desert have an arrow on the open sand, where the style guide now asks for a leader to the tunnel's mouth."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T08:26Z",
+   "reviewed": {
+    "decor.svg": "72aac088967d258cfca332130bce0030824cb505",
+    "drawing.svg": "137f79b672b5c9e4ea98cfb0f03dbdce2a7cbef7",
+    "labels.json": "31824dc39e79e773384c3e6fd65c22e6baf48a4e",
+    "map.svg": "3914d06f2ecf57bc867f9042ffa2fe0db8d529a5"
+   },
+   "coverage": {
+    "I-5": "north arrow and cliffs unchanged, clear; clean",
+    "H-6": "cliffs and pit ledge-1 as before; clean",
+    "I-6": "north tunnel's mouth open, cliffs join; clean",
+    "F-6": "cliffs and branches join, as before; clean",
+    "G-6": "boulder, cliff and court as before; clean",
+    "F-7": "cliff as before; clean",
+    "G-7": "court open at both ends; the name's glow is gone from the south edge; clean",
+    "H-7": "pit and dune arch clear, no name touches the grid line below; clean",
+    "I-7": "cliff wall-5 as before; clean",
+    "J-6": "name and number between the grid lines, 17 px over the arrow's tip, no line near; F004 fixed here",
+    "K-6": "name and number clear of the cliff and grid lines; clean",
+    "J-7": "court, gate and dashed tunnel as before; clean",
+    "K-7": "cliffs join, gate open; clean",
+    "E-7": "corner of three cliffs joins; clean",
+    "E-8": "cliff and branches as before; clean",
+    "F-8": "Cloister of Tremors stands well clear of the pit ledge-5; clean",
+    "E-9": "west tunnel, mouth and arrow as before; clean",
+    "F-9": "the pond has soft bends now, water up to its edge all round; F002 fixed",
+    "G-8": "the pit ledge-3 is free; Cloister of Tremors clear, between the grid lines",
+    "H-8": "both leaders end at their mouths and cross one wall each; that of Quicksand Caves runs up past the Q (new, low); name clear of the court",
+    "G-9": "The Oasis of Garidav clear of the name above it; clean",
+    "H-9": "arrow gone, tunnel and dune arch clear; clean",
+    "I-8": "name and number stand clear of the pit ledge-4, the tunnel and both grid lines; F003 fixed",
+    "J-8": "east tunnel's mouth open; clean",
+    "I-9": "Cloister of Tremors is gone from here, sand and arch only; clean",
+    "J-9": "cliff wall-8 now free of names; clean",
+    "K-8": "cliff ends and east tunnel as before; clean",
+    "K-9": "tunnel fades, arrow starts at its end; clean",
+    "E-10": "Outpost and its leader as before; clean",
+    "F-10": "tent and cliffs as before; clean",
+    "G-10": "arrow gone, boulder and tunnel's end clear; clean",
+    "H-10": "the south exit's leader starts at the corner of the mouth, as asked, and swings away from the dashed side; clean",
+    "G-11": "name between the grid lines; clean",
+    "H-11": "leader crosses the cliff once and ends at the name; Map #2 about 4 px over the grid line; F004 fixed",
+    "I-10": "cliffs join as before; clean",
+    "J-10": "cliff ends taper; clean",
+    "I-11": "name between the grid lines, clear of the cliff end wall-25; clean"
+   },
+   "summary": "The ticket's wish is met: each number stands clear of walls, landmarks, names and grid lines, close to its own name. The three exits under the desert have leaders to their mouths instead of arrows, and the pond's outline is soft. One blemish is new: the leader of the middle Quicksand Caves runs up beside its name instead of to it."
   }
  ],
  "findings": [
@@ -197,7 +248,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The pond's outline has hard corners",
@@ -227,6 +278,13 @@
       "pond.garidav",
       "pond.garidav.edge"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at F-9/d3 at zoom 10: the pond has soft bends, its edge covers the rim of the hole in floor-1, and no paper shows between water and sand."
     }
    ]
   },
@@ -245,7 +303,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The middle Quicksand Caves covers a sand pit",
@@ -267,6 +325,13 @@
      "changed": [
       "exit.zone_line:z36a"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The name is wrapped to the right of the court. The pit ledge-3 is free, the letters stand about 11 px from ledge-4, clear of the court and the tunnel, and name and number lie between y 960 and 1088. The box check reports the empty corner under the first line, not letters."
     }
    ]
   },
@@ -286,7 +351,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Grid lines run through two Quicksand Caves labels",
@@ -309,6 +374,13 @@
       "exit.zone_line:z366",
       "exit.zone_line:z368"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "North-east: name and number lie between y 704 and 832, about 17 px over the arrow's tip. South: both lie between y 1344 and 1472, the tail of the p about 4 px over the line."
     }
    ]
   },
@@ -329,7 +401,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Three exits under the desert have an arrow on the sand above",
@@ -353,6 +425,43 @@
       "exit.zone_line:z36c",
       "exit.zone_line:z368"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The three arrows are gone and each name has a leader to its mouth in the sunken court, across one wall. The south leader starts at the corner of the mouth, as I had given it, and swings away from the dashed side. That the middle one runs past its name is a new, low finding."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "H-8/b2",
+   "box": [
+    990,
+    998,
+    1013,
+    1040
+   ],
+   "ids": [
+    "exit.zone_line:z36a"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The leader of the middle Quicksand Caves runs past its name",
+   "text": "From the mouth at 1012,1040 the leader goes up to the left and ends at 990.6,998, about 12 px left of the Q, on open sand. It leans away from its name, so for a moment it seems to point at nothing; the name to its right is still the nearest. Right is an end just under the Q, still slanted and across the one wall wall-39, for example near 1022,1008, about 5 px under the Q's tail. The name and its number stay where they are.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
