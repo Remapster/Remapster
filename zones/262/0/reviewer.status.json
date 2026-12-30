@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -127,7 +127,33 @@
     "decorator:river-ends-open",
     "decorator:river-boat-band"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "72572798824a52c830c111d00286c00be60fe943",
+      "drawing.svg": "916387496c60fae22e1743f30e55867a24929d5f",
+      "labels.json": "faa621da70100adf6d42e21dc4a1e9e336ae0701",
+      "map.svg": "2c404f629bb93b8fe6ab5cc906fac8f914526cb4"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "E-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "the right frond of palm.south-west lies on wall-12"
+      }
+     ],
+     "remarks": {
+      "decorator:river-boat-band": "32465847b928",
+      "decorator:river-ends-open": "5d427d482ee2"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -136,7 +162,42 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:river-ends-open",
+     "decorator:river-boat-band"
+    ],
+    "remarks": {
+     "decorator:river-ends-open": "5d427d482ee2",
+     "decorator:river-boat-band": "32465847b928"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+      "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+      "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+     },
+     "cartographer": {
+      "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+      "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+      "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+      "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+      "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+     },
+     "decorator": {
+      "decorator.feedback.json": "b75789ed829a0034cdc5227f727759231415a3f9",
+      "drawing.svg": "916387496c60fae22e1743f30e55867a24929d5f",
+      "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+      "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+      "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+      "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+      "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -164,6 +225,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #269; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
