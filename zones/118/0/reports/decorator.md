@@ -1,19 +1,16 @@
 # Buburimu Peninsula, map 118/0, r0
 
-Feedback:
-- labels-bibiki-onzozo: done, with the numbers as given. Bibiki Bay stands west of the bay with its long leader and an arrowhead at the mouth of the way. Labyrinth of Onzozo stands about 45 px further left, its dot on the land in front of the way.
-
-Findings:
-- F011: fixed by the move of Bibiki Bay. Khoonta Dunes stays where it was, as the remark asks.
-
 Ticket:
-- Gugru Blue stands at the place of water-names.json, on one line. It keeps its id gugru-blue.
-- The sea already went on under it to the south and east edges. In the southwest it ended in a straight upright side at x 570; it now goes on to the west edge too.
+- The new cliff lines of the floorplan stay as they are. No peak, rock, road or label had to move for them.
+- New: a small red one-way arrow, drop.hill-road, on the cliff that now shuts the hill road in F-6. It points south, the way people can jump down.
 
-Kept: F001, F006 and F007. Peaks, rocks, roads, lighthouse and all other labels are unchanged.
+Feedback:
+- labels-bibiki-onzozo: was done in the last run and still holds. Both labels have the numbers as given, and every other label is where it was.
+
+Findings: none open. Kept: F001, F006 and F007.
 
 Unsure:
-- With the new end of the sea in the southwest, the name Bibiki Bay lies almost wholly on paper; the remark allows its end on the water.
-- The arrowhead of Bibiki Bay covers a little of the shore line and of the lower dashed side of the way. The remark wants it there.
-- The leader of Outpost crosses two cliff lines, one more than N-11 allows. It is as on the game map, and the remark leaves that label where it is.
-- North of (1314, 523) the sea still ends in a soft upright side, as on the game map.
+- The drop in F-6 comes from the simulated walker and the height map; nobody tried it in the game.
+- The banks in J-7, J-8 and E-9 can be jumped down too. They have no arrow, because people walk round both their ends.
+- The small rock at (874, 875) touches the soft north edge of the road by about 2 px. The road does not break off, so both stay.
+- The arrowhead of Bibiki Bay lies on the shore line, as the remark asks. The leader of Outpost crosses two cliff lines, one more than N-11 allows; it is as on the game map, and the remark keeps that label in place.

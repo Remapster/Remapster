@@ -44,6 +44,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "14b412c060c3e84b496ab1a64645cda613e34ddc",
+    "drawing.svg": "1efbb40df47c9244eb12923c5b18d417c81dc66d",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -118,6 +137,43 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "hill-road-drop",
+   "applies_to": {
+    "box": [
+     728,
+     770,
+     778,
+     806
+    ]
+   },
+   "text": "The cliff wall-10 now shuts the hill road in F-6 (bank-f6-whole), so it has a red one-way arrow (E-09), pointing south. stops.geojson has a drop there from about 40 to 33 yalm. Nobody tried this drop in the game: the simulated walker found it. People get back up by the way round the north of the mountain.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "open-banks-no-arrow",
+   "applies_to": {
+    "box": [
+     643,
+     809,
+     1302,
+     1142
+    ]
+   },
+   "text": "No red arrows at the banks wall-6, ledge-t0541c, ledge-tf4a77 and ledge-t7b5a6, though stops.geojson has drops at three of them (not at ledge-tf4a77): people walk round both ends of each, so no way is one-way there. The headland in G-9 has none either, as nobody can stand on it (headland-closed-off).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -171,6 +227,24 @@
    },
    "outputs": {
     "decor.svg": "50b4b7f0b0de82815f0a9d4c18ad96acc340e86a",
+    "labels.json": "83f034b0aaae62a1c584eaa41a24087f26b87d46"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "14b412c060c3e84b496ab1a64645cda613e34ddc",
+    "drawing.svg": "1efbb40df47c9244eb12923c5b18d417c81dc66d",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   },
+   "outputs": {
+    "decor.svg": "b4a8a892ee475e7f234d3b1cfc5ad0e2923d6667",
     "labels.json": "83f034b0aaae62a1c584eaa41a24087f26b87d46"
    }
   }
