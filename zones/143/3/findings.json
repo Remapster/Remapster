@@ -164,6 +164,48 @@
     "E-8": "the canal fades out; its four lines still end blunt at x 640 (F005, compose)"
    },
    "summary": "The red one-way arrow this run is for is on the map: it points into the mines across the step in the south tunnel. The boat to Zeruhn Mines has one too. Only the blunt ends of the canal's lines are left, a low one for compose."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-30T12:31Z",
+   "reviewed": {
+    "decor.svg": "d81b6fb86cbf147fde63a4f0bee16d6d45d054cc",
+    "drawing.svg": "14518f9e07f46451b108d7234368a43ecaefff93",
+    "labels.json": "1f80e4f638c52f6fc54edc22852d6a94f51a20ba",
+    "map.svg": "6f88b632a08c86ca5d81d2a89acd8132c614929b"
+   },
+   "coverage": {
+    "H-6": "only the west side way of the mill chamber; open and fading at its end",
+    "G-7": "tunnels and halls join cleanly; the pale tunnel behind the rockfall is unreached (F-03), closed at the rocks",
+    "H-7": "halls, pillar walls and the change from rock to laid floor are clean, every way open",
+    "I-6": "mill chamber as on the game map: ring, filled hole, mill over its south edge, side ways fade; the way round is open",
+    "J-6": "cave and its tunnel closed and joined, clean",
+    "I-7": "halls and corridors straight and joined, every way open",
+    "J-7": "laid floor turns to rock where the walls bend; both loops open, clean",
+    "F-7": "only the last 1 px of the pale west tunnel, cut at the data's edge; nothing else belongs here",
+    "E-8": "canal and banks start open at the data's edge, the water fades; the lines' ends are still blunt (F005, compose)",
+    "F-8": "canal, banks and shore lines run through cleanly",
+    "G-8": "west cave, banks and canal clean, the way to the halls open",
+    "H-8": "the red arrow on the river is gone, no other red arrow here; platform, gates, bridge and engine clear; name and leader of Zeruhn Mines as the editors want them",
+    "G-9": "four halls and their corridors straight, joined and open",
+    "H-9": "halls clean and open; the leader of Zeruhn Mines runs down over bare paper, clear of the walls",
+    "I-8": "lift box open to the east, the Elevator leader ends on the water above its name as accepted in F003; bridge and banks clean",
+    "J-8": "tunnels, bridge and banks clean, every way open",
+    "I-9": "the red arrow points north, into the mines, across the step's line; clear of both walls. This is what the ticket asks for, and the editor confirms it. No brown arrow, caves clean",
+    "J-9": "cave, its narrow necks and the way west are clean and open",
+    "K-8": "canal and banks run through cleanly",
+    "L-8": "canal fades at the data's edge, the two south lines end blunt (F005, compose); the tunnel stub is open because the data is cut there (E-01)",
+    "G-10": "cave with its raised shelf outlined and left as paper (F-05), open to the tunnel",
+    "H-10": "stairs, bend and cave to Waughroon Shrine clear and open; the name Zeruhn Mines stands clear of all walls",
+    "I-10": "the south way's cave fades out as on the game map, no brown arrow there; the brown arrow of the east way starts past its end and points at the name. The red arrow of this exit stands in I-9",
+    "I-11": "the game map has only a black ink blot here, no ground; right to leave it out",
+    "J-11": "the edge of the same ink blot and its small drop, no ground; right to leave it out"
+   },
+   "remarks": {
+    "decorator:no-river-arrow": "followed"
+   },
+   "summary": "The red one-way arrow of the south way from Waughroon Shrine is on the map, and the red arrow on the river is gone, as the editor asked. Every way is open and the map is easy to follow. Only the blunt ends of the canal's lines are left, a low one for compose."
   }
  ],
  "findings": [
@@ -426,6 +468,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged: the four lines at x 640 still end blunt, and nothing changed at x 1536. It is for compose, so for the editors."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the four lines at x 640 and the two south ones at x 1536 still end blunt. It is for compose, so for the editors."
     }
    ]
   },
@@ -633,7 +682,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "fixed",
+   "status": "withdrawn",
    "loop": 3,
    "raised": 0,
    "title": "The one-way boat to Zeruhn Mines has no red arrow",
@@ -662,6 +711,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "one-way.zeruhn-boat points west along the boat's rail, on the water, clear of the platform, the bridge and the bank. It is no duplicate of F004: that one was about the drawn tubs, which stay out; this one is about the missing arrow."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "The remark no-river-arrow overrules it: nobody can drop there on foot and only the boat goes there. one-way.zeruhn-boat is out, and no red arrow belongs at the river."
     }
    ]
   }
