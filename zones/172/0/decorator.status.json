@@ -64,6 +64,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d7595e95c2f042f7a52fac27b5895b9d51dfd6bb",
+    "drawing.svg": "768f4357aa65cdb28920475381ed9bc912de3d42",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -141,7 +160,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "canal-drops-no-arrow",
    "applies_to": {
     "box": [
      956,
@@ -150,6 +168,7 @@
      1152
     ]
    },
+   "id": "canal-drops-no-arrow",
    "text": "No red arrow stands at the six ledges by the canal, by the remark canal-bank-ledges: nobody has tried in the game whether people can drop there. The drops that stops.geojson lists all lie along the canal banks, on floor that the data calls out of reach, so they get no arrow either.",
    "for": [
     "reviewer"
@@ -159,7 +178,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "palborough-arrival-no-label",
    "applies_to": {
     "box": [
      978,
@@ -168,6 +186,7 @@
      817
     ]
    },
+   "id": "palborough-arrival-no-label",
    "text": "People arrive from Palborough Mines at (987, 787) on the water work. The brief marks it as arrival only, the game map prints no name there and exits.json has no label for it, so it has no name and no arrow.",
    "for": [
     "reviewer"
@@ -177,7 +196,7 @@
    "at": "2026-12-30"
   },
   {
-   "id": "southwest-pit-checked",
+   "id": "southwest-pool-back",
    "applies_to": {
     "box": [
      985,
@@ -186,10 +205,9 @@
      1452
     ]
    },
-   "text": "Answer to southwest-pit and F004: water.pool and water.pool-edge are taken out, and the pit stays. There is no water.webp in the decorator's folder either, so that check could not be made. What speaks for a dry hollow: the brief's list of all water has only the canal, and the 3D view and the texture show plain rock down to the bottom. As F004 says, the 3D view alone is no proof. Only the game map's green tint speaks for water.",
+   "text": "The pool at the west end of the southwest tunnel is drawn again, water.pool and water.pool-edge, by the remark southwest-pool-is-water: it was seen in the game, filled with water. This replaces southwest-pit-checked and overrules F004. The brief's water list lacks this pool, and the texture shows only a dark hollow there. The thin edge toward the tunnel is meant: the wall is open there.",
    "for": [
-    "reviewer",
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -228,6 +246,24 @@
    },
    "outputs": {
     "decor.svg": "60fc780f174695389cd191a516a9d03a76a32999",
+    "labels.json": "55e235aa6d4687a5fba83466e43f427d945e70db"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d7595e95c2f042f7a52fac27b5895b9d51dfd6bb",
+    "drawing.svg": "768f4357aa65cdb28920475381ed9bc912de3d42",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   },
+   "outputs": {
+    "decor.svg": "16dcf98dfc9ca4e8a4dfe28d908719dcc21105fb",
     "labels.json": "55e235aa6d4687a5fba83466e43f427d945e70db"
    }
   }
