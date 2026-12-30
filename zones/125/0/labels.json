@@ -10,14 +10,14 @@
    "arrow": {
     "angle": 90,
     "gap": 0,
-    "length": 84
+    "length": 122
    },
    "id": "exit.zone_line:z3h0",
    "label": {
     "align": "center",
     "offset": [
-     56,
-     130
+     119,
+     161
     ],
     "text": "Eastern Altepa Desert",
     "valign": "middle",
@@ -26,7 +26,7 @@
    "link": {
     "zone": 114
    },
-   "note": "exits.json: the exit label compose generates (rid:z3h0>z363)",
+   "note": "exits.json: the exit label compose generates (rid:z3h0>z363) | moved down and right, clear of the number of z3hk (#92)",
    "style": "label.exit",
    "type": "exit"
   },
@@ -128,16 +128,16 @@
     ]
    },
    "arrow": {
-    "angle": 15,
+    "angle": 28,
     "gap": 0,
-    "length": 40
+    "length": 82
    },
    "id": "exit.zone_line:z3ha",
    "label": {
     "align": "left",
     "offset": [
-     66,
-     22
+     116,
+     70
     ],
     "text": "Quicksand Caves",
     "valign": "middle",
@@ -146,7 +146,7 @@
    "link": {
     "zone": 208
    },
-   "note": "exits.json: the exit label compose generates (rid:z3ha>z5s5)",
+   "note": "exits.json: the exit label compose generates (rid:z3ha>z5s5) | moved so that its second line stands clear (#92)",
    "style": "label.exit",
    "type": "exit"
   },
@@ -167,7 +167,7 @@
     "align": "right",
     "offset": [
      -68,
-     -8
+     -27
     ],
     "text": "Quicksand Caves",
     "valign": "middle",
@@ -176,28 +176,23 @@
    "link": {
     "zone": 208
    },
-   "note": "exits.json: the exit label compose generates (rid:z3hc>z5s7)",
+   "note": "exits.json: the exit label compose generates (rid:z3hc>z5s7) | moved so that its second line stands clear (#92)",
    "style": "label.exit",
    "type": "exit"
   },
   {
    "anchor": {
     "map": [
-     1034,
-     1172
+     1026,
+     1168
     ]
-   },
-   "arrow": {
-    "angle": 45,
-    "gap": 0,
-    "length": 30
    },
    "id": "exit.zone_line:z3hg",
    "label": {
     "align": "left",
     "offset": [
-     30,
-     74
+     38,
+     71
     ],
     "text": "Quicksand Caves",
     "valign": "middle",
@@ -206,28 +201,29 @@
    "link": {
     "zone": 208
    },
-   "note": "exits.json: the exit label compose generates (rid:z3hg>z5sb)",
+   "note": "exits.json: the exit label compose generates (rid:z3hg>z5sb) | people only arrive here (E-09, ruin-drop-arrows), so a leader in place of the brown arrow; moved so that its second line stands clear (#92)",
    "style": "label.exit",
-   "type": "exit"
+   "type": "exit",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "top"
+   }
   },
   {
    "anchor": {
     "map": [
-     840,
-     1062
+     848,
+     1056
     ]
-   },
-   "arrow": {
-    "angle": 180,
-    "gap": 0,
-    "length": 43
    },
    "id": "exit.zone_line:z3hi",
    "label": {
     "align": "right",
     "offset": [
-     -65,
-     -16
+     -98,
+     -10
     ],
     "text": "Quicksand Caves",
     "valign": "middle",
@@ -236,9 +232,15 @@
    "link": {
     "zone": 208
    },
-   "note": "exits.json: the exit label compose generates (rid:z3hi>z5sd)",
+   "note": "exits.json: the exit label compose generates (rid:z3hi>z5sd) | people only arrive here (E-09, ruin-drop-arrows), so a leader in place of the brown arrow; moved so that its second line stands clear (#92)",
    "style": "label.exit",
-   "type": "exit"
+   "type": "exit",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
+   }
   },
   {
    "anchor": {
@@ -247,17 +249,12 @@
      938
     ]
    },
-   "arrow": {
-    "angle": 90,
-    "gap": 0,
-    "length": 30
-   },
    "id": "exit.zone_line:z3hk",
    "label": {
-    "align": "center",
+    "align": "right",
     "offset": [
-     7,
-     101.5
+     93,
+     105
     ],
     "text": "Quicksand Caves",
     "valign": "middle",
@@ -266,9 +263,20 @@
    "link": {
     "zone": 208
    },
-   "note": "exits.json: the exit label compose generates (rid:z3hk>z5sf)",
+   "note": "exits.json: the exit label compose generates (rid:z3hk>z5sf) | people only arrive here (E-09, ruin-drop-arrows), so a leader in place of the brown arrow; moved so that its second line stands clear (#92)",
    "style": "label.exit",
-   "type": "exit"
+   "type": "exit",
+   "leader": {
+    "points": [
+     [
+      14,
+      17
+     ]
+    ],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "top"
+   }
   },
   {
    "anchor": {
@@ -281,19 +289,13 @@
    "label": {
     "align": "right",
     "offset": [
-     -37,
-     -239
+     -36,
+     -206
     ],
     "text": "Quicksand Caves",
     "valign": "middle",
-    "wrap": 320
+    "wrap": 220
    },
-   "link": {
-    "zone": 208
-   },
-   "note": "exits.json: the exit label compose generates (rid:z3hm>z5sh) | no room for the name on the sand beside the road, so it stands on the paper north of the cliffs with a leader",
-   "style": "label.exit",
-   "type": "exit",
    "leader": {
     "points": [
      [
@@ -304,26 +306,27 @@
     "shape": "straight",
     "start": "dot",
     "attach": "bottom"
-   }
+   },
+   "link": {
+    "zone": 208
+   },
+   "note": "exits.json: the exit label compose generates (rid:z3hm>z5sh) | no room for the name on the sand, so it stands on the paper outside the cliffs with a leader; moved so that its second line stands clear (#92); wrapped to stand beside the name of z3he",
+   "style": "label.exit",
+   "type": "exit"
   },
   {
    "anchor": {
     "map": [
-     424,
-     1350
+     431,
+     1339
     ]
-   },
-   "arrow": {
-    "angle": 212,
-    "gap": 0,
-    "length": 52
    },
    "id": "exit.zone_line:z3ho",
    "label": {
     "align": "right",
     "offset": [
-     -74,
-     -70
+     -81,
+     -46
     ],
     "text": "Quicksand Caves",
     "valign": "middle",
@@ -332,9 +335,15 @@
    "link": {
     "zone": 208
    },
-   "note": "exits.json: the exit label compose generates (rid:z3ho>z5sj, z3hq>z5sl)",
+   "note": "exits.json: the exit label compose generates (rid:z3ho>z5sj, z3hq>z5sl) | people only arrive here (E-09, ruin-drop-arrows), so a leader in place of the brown arrow; moved so that its second line stands clear (#92)",
    "style": "label.exit",
-   "type": "exit"
+   "type": "exit",
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
+   }
   },
   {
    "anchor": {
@@ -347,30 +356,30 @@
    "label": {
     "align": "right",
     "offset": [
-     2,
-     -140
+     -98,
+     -154
     ],
     "text": "Quicksand Caves",
     "valign": "middle",
     "wrap": 320
    },
-   "link": {
-    "zone": 208
-   },
-   "note": "exits.json: the exit label compose generates (rid:z3he>z5sx, z3hs>z5sn, z3hu>z5sp) | no room for the name on the sand beside the road, so it stands on the paper north of the cliffs with a leader",
-   "style": "label.exit",
-   "type": "exit",
    "leader": {
     "points": [
      [
-      -38,
-      -26
+      -108,
+      -121
      ]
     ],
     "shape": "straight",
     "start": "dot",
     "attach": "bottom"
-   }
+   },
+   "link": {
+    "zone": 208
+   },
+   "note": "exits.json: the exit label compose generates (rid:z3he>z5sx, z3hs>z5sn, z3hu>z5sp) | no room for the name on the sand, so it stands on the paper outside the cliffs with a leader; moved so that its second line stands clear (#92)",
+   "style": "label.exit",
+   "type": "exit"
   },
   {
    "anchor": {
@@ -405,30 +414,31 @@
   {
    "anchor": {
     "map": [
-     395,
-     1212
+     403,
+     1211
     ]
    },
    "id": "exit.zone_line:z3hq",
    "label": {
-    "text": "",
-    "offset": [
-     0,
-     0
-    ],
     "align": "left",
+    "offset": [
+     -49,
+     34
+    ],
+    "text": "",
     "valign": "middle"
    },
    "link": {
     "zone": 208
    },
-   "note": "exits.json: the name is that of z3ho, which compose lets several exits share | ",
+   "note": "exits.json: the name is that of z3ho, which compose lets several exits share | people only arrive here (E-09, ruin-drop-arrows), so a leader in place of the brown arrow; the name is that of z3ho",
    "style": "label.exit",
    "type": "exit",
-   "arrow": {
-    "angle": 140,
-    "gap": 0,
-    "length": 30
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "right"
    }
   },
   {
@@ -440,31 +450,26 @@
    },
    "id": "exit.zone_line:z3hs",
    "label": {
-    "text": "",
-    "offset": [
-     -39,
-     -211
-    ],
     "align": "left",
+    "offset": [
+     -109,
+     -222
+    ],
+    "text": "",
     "valign": "middle"
+   },
+   "leader": {
+    "points": [],
+    "shape": "straight",
+    "start": "dot",
+    "attach": "bottom"
    },
    "link": {
     "zone": 208
    },
-   "note": "exits.json: the name is that of z3he, which compose lets several exits share | ",
+   "note": "exits.json: the name is that of z3he, which compose lets several exits share | the name is that of z3he",
    "style": "label.exit",
-   "type": "exit",
-   "leader": {
-    "points": [
-     [
-      -39,
-      -34
-     ]
-    ],
-    "shape": "straight",
-    "start": "dot",
-    "attach": "bottom"
-   }
+   "type": "exit"
   },
   {
    "anchor": {
@@ -475,20 +480,14 @@
    },
    "id": "exit.zone_line:z3hu",
    "label": {
-    "text": "Quicksand Caves",
+    "align": "right",
     "offset": [
      -179,
-     34
+     16
     ],
-    "align": "right",
+    "text": "Quicksand Caves",
     "valign": "middle"
    },
-   "link": {
-    "zone": 208
-   },
-   "note": "exits.json: the name is that of z3he, which compose lets several exits share | ",
-   "style": "label.exit",
-   "type": "exit",
    "leader": {
     "points": [
      [
@@ -499,67 +498,73 @@
     "shape": "straight",
     "start": "dot",
     "attach": "right"
-   }
+   },
+   "link": {
+    "zone": 208
+   },
+   "note": "exits.json: the name is that of z3he, which compose lets several exits share | moved so that its second line stands clear (#92)",
+   "style": "label.exit",
+   "type": "exit"
   },
   {
-   "id": "relief.revelation-rock",
-   "type": "relief_name",
    "anchor": {
     "map": [
      978,
      870
     ]
    },
+   "id": "relief.revelation-rock",
    "label": {
-    "text": "Revelation Rock",
+    "align": "center",
     "offset": [
      -10,
      -90
     ],
-    "align": "center",
+    "text": "Revelation Rock",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (978, 782)"
+   "note": "gamemap: printed at (978, 782)",
+   "type": "relief_name"
   },
   {
-   "id": "region.scorchvale",
-   "type": "door",
    "anchor": {
     "map": [
      592,
      1382
     ]
    },
+   "id": "region.scorchvale",
    "label": {
-    "text": "Scorchvale",
+    "align": "center",
     "offset": [
      0,
      0
     ],
-    "align": "center",
+    "text": "Scorchvale",
     "valign": "middle"
    },
-   "note": "gamemap: printed at (638, 1375); one type smaller again than region, as the vale is only some 55 px high there and the cliffs would cross it"
+   "note": "gamemap: printed at (638, 1375); one type smaller again than region, as the vale is only some 55 px high there and the cliffs would cross it",
+   "type": "door"
   },
   {
-   "id": "water.the-oasis-of-hubol",
-   "type": "water_name",
    "anchor": {
     "map": [
      597,
      1173
     ]
    },
+   "id": "water.the-oasis-of-hubol",
    "label": {
-    "text": "The Oasis\nof Hubol",
+    "align": "center",
     "offset": [
      -273,
      -143
     ],
-    "align": "center",
+    "text": "The Oasis\nof Hubol",
     "valign": "middle"
    },
    "leader": {
+    "attach": "right",
     "points": [
      [
       -182,
@@ -567,10 +572,10 @@
      ]
     ],
     "shape": "straight",
-    "start": "dot",
-    "attach": "right"
+    "start": "dot"
    },
-   "note": "gamemap: position and line breaks from water-names.json, printed at (324, 1030); the leader too is the game map's, as the name stands 270 px from the pond"
+   "note": "gamemap: position and line breaks from water-names.json, printed at (324, 1030); the leader too is the game map's, as the name stands 270 px from the pond",
+   "type": "water_name"
   }
  ],
  "units": "px"
