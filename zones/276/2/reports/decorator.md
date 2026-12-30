@@ -1,12 +1,12 @@
 # Report, decorator, map 276/2, round r0
 
-There were no remarks and no findings.
+This run is for the ticket on exits without a name (#177, E-04). There were no remarks. Both findings are done.
 
-- Drawn: the thin square of the central shaft (`shaft.outline`), the one landmark of the game map. It is open on the east side, where the corridor to map 276/0 runs through.
-- No water: the game map and the brief have none.
-- No stairs: the sloping corridors are ramps. Along 33 stretches the height map shows an even climb with no step, and the textures show no treads.
-- No labels: the game map prints no names, and there are no exits.
+- F001: the west way at I-8 has the name Ra'Kaznar Turris and an arrow west from the end of the drawn way. The name stands below the square of the shaft, because it is wider than the square.
+- F002: the small chamber at J-8 has the name Cirdas Caverns above it. It is a teleport, so it has no arrow.
+- `decor.svg` is unchanged: the thin square of the central shaft (`shaft.outline`) is still the only decor. The map has no water and no stairs.
 
 Unsure:
-- The dark red diamonds in the six small end chambers are plain floor here. They stand out in the game, but neither the game map nor the data says what they are.
-- The square is placed from the game map (1 px of it is 4 px here), then moved by 2 px so that the corridor meets its middle. The 3D view shows a squarish shaft there; I did not measure its edges.
+- E-04 names doors, gates and boats, not teleports. I named Cirdas Caverns because the ticket asks for every exit in the zone's list. If teleports are to stay without a name, take out `exit.cirdas-caverns`.
+- The brief also lists the west way as a passage to map 276/0. The 3D view shows a large closed gate there, and the ticket names it as the way to Ra'Kaznar Turris, so I followed the ticket.
+- From the last run: the dark red diamonds in the six small end chambers are plain floor here. Neither the game map nor the data says what they are.
