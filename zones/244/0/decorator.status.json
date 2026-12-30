@@ -20,30 +20,65 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "965839b18f466c75369ae47c2a2a400e3b120cc7",
+    "drawing.svg": "66627aa9b39bd4178dc64421018d4033bffd2267",
+    "edges.geojson": "571cef48c0b2420e54852f67a884f52f86468b7e",
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+    "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402",
+    "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "artisan-bridge-type",
-   "text": "Artisan Bridge is of type door, two sizes under place. Beside the place where the game map prints it, the street between the west shops, the yard and the arch piers is too narrow for the types place and region: they cross a pier. At full size it fits only beside the temple, about 185 px from the printed place.",
    "applies_to": {
     "box": [
-     820,
-     880,
-     940,
-     1035
+     836,
+     904,
+     972,
+     1101
     ]
    },
+   "text": "Artisan Bridge now has the type place at full size, turned 60 degrees along the street, 4 px from where the game map prints it (N-03). svgq labels reports that it crosses wall-ted94b and wall-t14852: that is the corner of its text box, not the letters. Measured on the preview, the nearest letters stay about 2.1 px off the drawn edge of wall-t14852 and 2.4 px off that of wall-ted94b (3.6 and 3.9 px from their middle lines). That is a little under the 3 px of N-06 if it is counted from the drawn edge; no position near the print gives this size clearly more. The next type down, region, has about 4 px of room north of the piers, at (875,957), turned 56 degrees. A slanted name of this length cannot stay between two grid lines.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
-   "id": "stables-leader-two-lines",
-   "text": "The leader of Chocobo Stables ends on the floor of room 443, which lies under the street. It has to cross the dashed outline of its own room and the street's edge; svgq leaders reports that as two lines.",
+   "id": "shields-dot-off-floor",
+   "applies_to": {
+    "box": [
+     1035,
+     1045,
+     1115,
+     1135
+    ]
+   },
+   "text": "The dot of Durable Shields stands at (1080,1110), as remark shields-dot asks. svgq leaders reports it 9.9 px off room 444's data floor: it is in the part behind the counter, which the floor data leaves out. It is inside the gold shop, about 15 px from the nearest wall. N-11 also says that a shop's leader ends on the room's floor; (1071,1077) would be on it, about 20 px from every wall.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
    "applies_to": {
     "box": [
      925,
@@ -52,6 +87,8 @@
      880
     ]
    },
+   "id": "stables-leader-two-lines",
+   "text": "The leader of Chocobo Stables ends on the floor of room 443, which lies under the street. It has to cross the dashed outline of its own room and the street's edge; svgq leaders reports that as two lines.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +97,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "rings-end-open",
-   "text": "The great rings end in the open where they fade out on the game map. The second ring from the north, on the east, is open too. The ring round the Residential Area crosses the shaft of the exit's arrow, as on the game map; the arrow starts a little past the way's end so that its head is clear of the ring.",
    "applies_to": {
     "box": [
      990,
@@ -70,6 +105,8 @@
      1870
     ]
    },
+   "id": "rings-end-open",
+   "text": "The great rings end in the open where they fade out on the game map. The second ring from the north, on the east, is open too. The ring round the Residential Area crosses the shaft of the exit's arrow, as on the game map; the arrow starts a little past the way's end so that its head is clear of the ring.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "yard-fence-stub",
-   "text": "The fence between earth and paving in the stables yard has a second, short piece at (922,899)-(927,907), with the gate between the two. The game map draws it. It is in the decor as yard-fence; it could join wall-tf0b05 in the drawing.",
    "applies_to": {
     "box": [
      915,
@@ -88,6 +123,8 @@
      940
     ]
    },
+   "id": "yard-fence-stub",
+   "text": "The fence between earth and paving in the stables yard has a second, short piece at (922,899)-(927,907), with the gate between the two. The game map draws it. It is in the decor as yard-fence; it could join wall-tf0b05 in the drawing.",
    "for": [
     "cartographer"
    ],
@@ -112,6 +149,24 @@
    "outputs": {
     "decor.svg": "5e7a1c27f87b0a8300c05e369dce12be324e94fa",
     "labels.json": "3a0d660493a45ad313e290827a0276c0bee15624"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "965839b18f466c75369ae47c2a2a400e3b120cc7",
+    "drawing.svg": "66627aa9b39bd4178dc64421018d4033bffd2267",
+    "edges.geojson": "571cef48c0b2420e54852f67a884f52f86468b7e",
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+    "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402",
+    "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
+   },
+   "outputs": {
+    "decor.svg": "161831821a3c35682e850af550826cb7233497a8",
+    "labels.json": "677c6d7ef64f2dc7519745447340f0a08f38db71"
    }
   }
  ]
