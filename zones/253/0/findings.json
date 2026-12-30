@@ -91,6 +91,50 @@
     "whole": "fields, ledges, tunnels and names agree with the original but for the gone tunnels; no road, water or building differs. Left over from the new original: five red arrows and one exit arrow; the range in I-9 is doubled. No exits, so no exit names"
    },
    "summary": "The walls, floors and tunnels match this zone at every place where it differs from the original. The changed original brought marks with it that do not belong here: five small red arrows and one exit arrow of tunnels that are gone or have no step, and a second range over the one in I-9. The tone seams on Thousandfall Ridge are still there, for compose."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T09:25Z",
+   "reviewed": {
+    "decor.svg": "41b1b8207efa4b494e854a5e2d713b03c065bf86",
+    "drawing.svg": "16bacdcf3f4f336c7fe5dcbd438d1a5bf148fd5a",
+    "labels.json": "3dbc3293e4bb356dd9dd3c61f884b172a73b3860",
+    "map.svg": "bdffa9e9766dd63f0eb6aeb58a9b49e95b337322"
+   },
+   "coverage": {
+    "J-5": "field and tunnel mouth clean, the tunnel runs on without a gap",
+    "K-5": "drop-north is gone; the closed arm is empty and its dashes are whole",
+    "J-6": "field edge and mountains as before, clean",
+    "K-6": "the tunnel comes out open into the field; no trace of the arrow",
+    "H-6": "the way south-west is open to its end; clean",
+    "I-6": "the field's south edge and the range below it are clean",
+    "I-7": "exit arrow and red arrow are gone; bare land, as the data has no way here",
+    "J-7": "head of the exit arrow is gone too; the field's west edge is clean",
+    "K-7": "open field with closed edges, unchanged",
+    "L-7": "field corner and mountains clean",
+    "K-8": "field edge follows the cliff foot; mountains clear of it",
+    "L-8": "drop-east is gone, the high land is empty; the way south stays open",
+    "F-8": "ridge top with the seams of F002; lines as on the original",
+    "G-8": "hills on closed land, the way to H-8 is open; clean",
+    "F-9": "seams of F002 at x=757 and y=1172 still there; lines clean",
+    "G-9": "ridge tunnels as on the original; the tone edge near y=1168 belongs to F002",
+    "H-8": "field closed all round; the arrow south-east of it (H-9) is gone",
+    "K-9": "the mouth to the tunnel is narrow but open, lines as in the original's drawing",
+    "L-9": "the tunnel joins both mouths; clean",
+    "F-10": "field edge and the tunnel's end at the cliff are clean",
+    "G-10": "the drop south keeps its large red arrow; small rocks and ledge clean",
+    "I-9": "one range now, bearclaw-pinnacle alone, every peak reads clearly",
+    "J-9": "the doubled range is gone; the field's west edge is clean",
+    "I-10": "field, way south and mountains clean",
+    "J-10": "the gully with its rounded foot and both ledges as the data has them",
+    "H-10": "the mountains stand clear of the way below them, unchanged",
+    "I-11": "the way south joins the tunnel to H-11, open at both mouths",
+    "K-10": "the field's east edge joins the ledge; clean",
+    "J-11": "drop-southeast is gone, the flat field is open right across",
+    "K-11": "field corner clean, nothing left of the arrow"
+   },
+   "summary": "The five red arrows, the exit arrow and the second range in I-9 are gone, and nothing else in the drawing or the decor changed. The map matches this zone at every place where it differs from the original. Only the tone seams on Thousandfall Ridge are left, which are for compose."
   }
  ],
  "findings": [
@@ -182,6 +226,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still there: the dark strip at (787,1070) and the straight edges at about x=757 and y=1172. The surface is an even 175.6 yalm from y=1060 to 1086 at x=787, and falls alike at x=805 and x=860 south of y=1172. The original has one smooth tone there. For compose and the editors."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: the dark strip at (787,1070) on flat floor and the straight edges at about x=757 and y=1172 are still there. It is for compose and the editors."
     }
    ]
   },
@@ -204,7 +255,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Five small red arrows stand where this zone has no drop",
@@ -230,6 +281,13 @@
       "drop-pinnacle-west",
       "drop-north"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All five arrows are gone in J-11, K-5, L-8, I-7 and H-9, and nothing is left at their spots. fall-west and fall-south stayed. The name Bearclaw Pinnacle is clear now."
     }
    ]
   },
@@ -249,7 +307,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "An exit arrow without a way or a name in I-7",
@@ -272,6 +330,13 @@
       "arrow-z05c-shaft",
       "arrow-z05c-head"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Shaft and head are both gone; I-7 and J-7 are bare land there."
     }
    ]
   },
@@ -294,7 +359,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The range in I-9 is drawn twice, one over the other",
@@ -318,6 +383,13 @@
       "mountain-middle-2",
       "mountain-middle-3"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Only bearclaw-pinnacle and its shade are left in I-9, as on the original, and each peak can be made out."
     }
    ]
   }
