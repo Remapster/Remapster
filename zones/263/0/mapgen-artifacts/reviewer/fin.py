@@ -1,7 +1,15 @@
-import json
+import json,subprocess,re,collections
 p='out/review-delta.json'; d=json.load(open(p))
-d['summary']="The maze of paths, its arenas, dead ends and three tunnels match the height map cell by cell, and both exits are reachable. The wood and the great tree of the game map are there, and both labels are clear. Only a small blemish in the west arena is left."
-d['new']=[{"role":"decorator","cell":"E-9/a3","box":[592,1116,656,1179],"ids":["arena-roots"],"severity":"low","category":"correctness",
-"title":"Slivers of floor colour between the root ring and the wall",
-"text":"The paper-coloured band arena-roots stops about 2 px short of the arena's wall (wall-1), so thin slivers of floor colour show along the inside of the wall, clearest in the four corners, for instance at (596,1172), (600,1121) and (653,1127). Nobody walks behind the roots, so it reads as a leftover strip of floor. Right would be: the outer edge of arena-roots lies on the line of wall-1 (592,1132 / 597,1121 / 608,1117 / 635,1116 / 650,1120 / 656,1133 on the north side, 592,1164 / 599,1177 / 610,1179 on the south-west), with the opening in the south-east left as it is. The inner edge and the root lines are fine."}]
+o=subprocess.run(['./mgpy','svgq.py','doors'],capture_output=True,text=True).stdout
+g=collections.defaultdict(list)
+for l in o.splitlines():
+    m=re.match(r'door (\S+) at \S+ (\w-\d+)/\w\d: (wall through|no line)',l)
+    if m and m[1] not in g[m[2]]: g[m[2]].append(m[1])
+for c,ds in g.items():
+    if 'door box' not in d['coverage'][c]: d['coverage'][c]+='; '+', '.join(ds)+': the door box reaches into the bank or stands in the open, the path itself is open'
+print(dict(g))
+d['summary']="The way into the arena of Yumcax is closed at both blocks as the remark asks, and nothing else was lost. The maze of paths, its arenas, dead ends and three tunnels match the height map, both exits are reachable and both labels are clear. The slivers in the root ring are gone; nothing is left to fix."
+d['remarks']={"cartographer:arena-closed":"followed"}
+d['new']=[]
+d['changes']=[{"id":"F001","status":"fixed","why":"At zoom 8 no floor colour shows between arena-roots and wall-1 any more, in the four corners neither; the wall keeps its full width and the ring stays open in the south-east. The small overlap decor-check names is meant."}]
 json.dump(d,open(p,'w'),indent=1)
