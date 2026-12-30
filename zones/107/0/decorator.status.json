@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ce3a9498aafb4ca31306a4d4e68b98483bde40f0",
+    "drawing.svg": "3a05be1128d354b74a56f9901931b30f52418397",
+    "edges.geojson": "a98477bee9b018d507ccdae085e8752d9ae49051",
+    "features.geojson": "c4bb8917be3eeccd59743d55307373b6eac4b24d",
+    "frame.json": "23a6ed0a9678643966d642490967749749236a13",
+    "trim.json": "30019ca8b44b76df644e29dfe1ed7f4407a345ee",
+    "walkable.geojson": "1e8c9b4d41c280e4e82aaa0ba4b6d35279192fa1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "lighthouse-tower",
-   "text": "Morhen Lighthouse is drawn upright, as the game map draws it, with its foot on the closed part of the chamber. It lies over the middle of the chamber's north-east wall, a piece of its south wall and most of wall-11 on purpose; the arch and the east wall stay in sight.",
    "applies_to": {
     "box": [
      1582,
@@ -52,17 +69,17 @@
      1290
     ]
    },
+   "id": "lighthouse-tower",
+   "text": "Morhen Lighthouse is drawn upright on a wider base, as lighthouse-broad-base asks. Tower and base lie over the middle of the chamber's north-east wall, a piece of its south wall and all of wall-11 on purpose; the arch with its steps, the west part and the east wall stay in sight.",
    "for": [
     "reviewer",
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "fumaroles-dry",
-   "text": "No water in the pits of The Fumaroles, though the brief flags some: the texture and the game map show dark holes only.",
    "applies_to": {
     "box": [
      574,
@@ -71,6 +88,8 @@
      1160
     ]
    },
+   "id": "fumaroles-dry",
+   "text": "No water in the pits of The Fumaroles, though the brief flags some: the texture and the game map show dark holes only.",
    "for": [
     "reviewer"
    ],
@@ -79,40 +98,40 @@
    "at": "2026-12-27"
   },
   {
-   "id": "vomp-hill-name",
-   "text": "The game map prints Vomp Hill across the hill. The ledges the game map leaves out would run through it there, so it stands beside the hill, in the door type.",
    "applies_to": {
     "box": [
-     1260,
-     960,
+     1205,
+     922,
      1385,
      1000
     ]
    },
+   "id": "vomp-hill-name",
+   "text": "The game map prints Vomp Hill across the hill, where the ledges would run through it. It stands just north-east of the hill in the region type, as vomp-hill-region-type asks; its middle is at y 940, 1 px above the place given there, to clear the grid line at y 960.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "bastok-header",
-   "text": "The game map's heading The Republic of Bastok with its emblem is left out: P-01 lists the nation header as not built yet.",
    "applies_to": {
     "box": [
-     1170,
-     400,
-     1540,
-     820
+     1409,
+     323,
+     1753,
+     708
     ]
    },
+   "id": "bastok-banner",
+   "text": "The banner of Bastok has its full size and stands at (1409, 323), 17 px from the name Bastok Markets and about 16 px from the sea. svgq.py banner lists only places further north, as it tries every 8 px and this one falls between; it calls this place OK. For it the edge of the sea north of the open end of the coast, taken by eye, lies 10 px further south; on the game map the sea starts lower still.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -148,6 +167,24 @@
    "outputs": {
     "decor.svg": "822932f8bf25e074de8fdf232918a801ed2b3430",
     "labels.json": "1a403db9e6921ff30579d43b2cfeef44d4c36bd7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ce3a9498aafb4ca31306a4d4e68b98483bde40f0",
+    "drawing.svg": "3a05be1128d354b74a56f9901931b30f52418397",
+    "edges.geojson": "a98477bee9b018d507ccdae085e8752d9ae49051",
+    "features.geojson": "c4bb8917be3eeccd59743d55307373b6eac4b24d",
+    "frame.json": "23a6ed0a9678643966d642490967749749236a13",
+    "trim.json": "30019ca8b44b76df644e29dfe1ed7f4407a345ee",
+    "walkable.geojson": "1e8c9b4d41c280e4e82aaa0ba4b6d35279192fa1"
+   },
+   "outputs": {
+    "decor.svg": "949702eabc016ff5767af87b3e4339e482aa1fd6",
+    "labels.json": "57147e269ed64794bad63fb75a1c26e2b813fe01"
    }
   }
  ]
