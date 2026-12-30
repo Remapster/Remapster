@@ -14,7 +14,7 @@ import os
 import re
 import time
 
-from . import barriers, differs, imgio, ways, zonefile
+from . import barriers, differs, imgio, reachable, ways, zonefile
 from .imgio import atomic_write
 from .layout import PX, px_entry, px_text
 
@@ -631,6 +631,7 @@ def text(bundle, repo='.'):
                   f'{"yes" if cross.get(pc["piece"]) else ""} |' for pc in sorted(big, key=lambda pc: -pc['area_u2'])]
 
     lines += barriers.lines(bundle)
+    lines += reachable.lines(bundle)
     exits = ways.exits(bundle, ff, repo)
     lines += ['', '## Exits', '', 'Every exit the data has here. Leave the wall open across each one that leads out. Their labels '
               'are in `exits.json`; the decorator places them (they start in its `labels.json` as labels of type '

@@ -122,6 +122,25 @@ def seeds(bundle, client, ground, part, on_floor):
     return np.unique(np.array(out, np.int64))
 
 
+_kept = {}              # the last map's ground, for the stage after this one: it takes up to a minute to make
+
+
+def ground_of(tris):
+    """(the walker.Ground of the zone outside the rooms, the mask of its triangles)."""
+    tri = np.stack([tris[c] for c in 'abc'], 1)
+    street = (tris['source'] == 0) & near_the_map(tri)    # the rooms are other data, which the tries did not cover
+    return W.Ground(tri[street], tris['normal'][street]), street
+
+
+def take_ground(bundle, client):
+    """The walker.Ground of the zone outside the rooms: the one `find` has just made, or a new one."""
+    ground = _kept.pop(bundle.map, None)
+    _kept.clear()
+    if ground is None:
+        ground, _ = ground_of(zonecut.collision(bundle, client))
+    return ground
+
+
 # ---- the lines -------------------------------------------------------------------------------------------------------------
 
 def pieces(ground, walls, places):
@@ -377,9 +396,8 @@ def find(bundle, client):
     frame = bundle.frame()
     tris = zonecut.collision(bundle, client)
     own = collision.own(tris, frame)
-    tri = np.stack([tris[c] for c in 'abc'], 1)
-    street = (tris['source'] == 0) & near_the_map(tri)    # the rooms are other data, which the tries did not cover
-    ground = W.Ground(tri[street], tris['normal'][street])
+    ground, street = ground_of(tris)
+    _kept[bundle.map] = ground
     placed, _ = zonecut.scene(bundle, client, 'zone')
     seen = np.concatenate([p.xnh[p.tri] for p in placed if p.source == 0] or [np.empty((0, 3, 3))])
     drawn = drawn_faces(seen[near_the_map(seen)])

@@ -9,6 +9,7 @@ A barrier is a `face` (the floor on one side lies more than a step higher) or a 
 between that nobody steps over). What is short, or small and round, is a post, a pillar, a boulder or a hut, and is left out. So is floor too
 narrow to walk on: the shelves of a rock and the tops of walls.
 """
+import importlib
 import math
 import os
 import time
@@ -197,17 +198,16 @@ def build(bundle):
 
 
 def advice(stage, bundle, client=None):
-    """`build` here, the drops' (ways.py) or the stops' (stops.py). All only help the roles: when one fails, the log says so and setup
+    """`build` here, the drops' (ways.py), the stops' (stops.py) or the reachable floor's (reachable.py). All only help the roles: when one fails, the log says so and setup
     goes on without its list."""
     from . import ways
-    t0, name = time.time(), {'barriers': FILE, 'drops': ways.FILE, 'stops': 'stops.geojson'}[stage]
+    t0, name = time.time(), {'barriers': FILE, 'drops': ways.FILE, 'stops': 'stops.geojson', 'reachable': 'reachable.geojson'}[stage]
     try:
         if stage == 'barriers':
             return build(bundle)
         from tools.gatherers.dat import Client
-        if stage == 'stops':
-            from . import stops
-            return stops.build(bundle, client or Client())
+        if stage in ('stops', 'reachable'):       # here, since they need numba
+            return importlib.import_module(f'.{stage}', __package__).build(bundle, client or Client())
         return ways.build(bundle, client or Client())
     except (Exception, SystemExit) as e:          # zonecut ends the program where the game has no records of a zone
         bundle.log(f'{stage}-failed', t0, error=f'{type(e).__name__}:{e}'.replace(' ', '_')[:200])

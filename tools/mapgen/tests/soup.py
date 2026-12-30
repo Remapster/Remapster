@@ -93,6 +93,9 @@ class FakeClient:
     def map_records(self):
         return {}
 
+    def path(self, file_id):
+        return None
+
 
 def make_bundle(root, soup, boxes=(), **params):
     b = Bundle('900', repo=root)
