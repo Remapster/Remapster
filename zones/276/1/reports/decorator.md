@@ -1,19 +1,14 @@
 # Decorator, 276/1 Ra'Kaznar Inner Court, round r0
 
-There were no remarks and no findings for the decorator. The floorplan has changed since the last run, so all parts of the preview were compared with the game map again. `decor.svg` and `labels.json` stay as they were.
+There were no remarks and no findings for the decorator. The regeneration ticket asked for a name at the open west way (I-7).
 
-- **Landmark:** the thin square west of the corridor at I-7 (`west-square`), as on the game map. It still meets the open end of the corridor.
-- **East hall, its corridor and platform (K-7 to M-7):** now in the floorplan. The corridor is level, so it has no stairs. The game map draws nothing inside the hall, so it stays empty.
-- **Second broken bridge piece (I-11):** now in the floorplan. It needs no decor.
-- **Water:** none on the game map or in the data.
-- **Stairs:** none. The sloping corridors are smooth ramps, as measured in the last run, and the halls are level.
-- **Labels:** none. The game map prints no names in the map area, and there are no exits.
-
-The old handoff entry on the missing east hall is taken out, as the hall is drawn now.
+- **New label:** Outer Ra'Kaznar, with its arrow, at the end of the west way (E-04). The text comes from the brief's list of exits. It stands left of the thin square, on two lines, because one line runs into the room at F-7. The label check is clean.
+- **Decor:** `decor.svg` is unchanged. The thin square (`west-square`) stays, and the arrow lies inside it.
+- **Handoff:** the entry that said the map has no names is replaced.
+- **Not checked again:** stairs, water and the other landmarks. The results of the earlier runs stand: none but the square.
 
 ## Unsure
 
-- The west square has the game map's size. The last run found that the shaft in the 3D data has the same middle but is about twice as wide.
-- The six platforms with a funnel in the middle may be lifts, teleporters or holes. They have no mark and no label.
-- The target of the west corridor is unknown: a zone marker lies there, but no exit is listed.
-- The game map draws a short stub at the south corner of the platform at (1236, 888), towards the broken bridge piece. The floorplan has none, and the texture shows none.
+- Moh Gates, Woh Gates, Sih Gates and Dho Gates are in the list of exits too, as teleporters in four end chambers. They have no label, as the ticket does not name them and E-04 speaks of doors, gates and boats. The reviewer is asked to decide.
+- The place of the exit to Outer Ra'Kaznar is set by hand and not exact. The arrow starts where the drawn way ends.
+- The west square has the game map's size; the shaft in the 3D data is about twice as wide.
