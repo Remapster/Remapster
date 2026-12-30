@@ -1,0 +1,31 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "wall-blocks-in-halls",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw the solid piers in the middle of the hall walls as part of the wall line: at each place one shallow point into the hall, about 32 px wide at the wall and 13 px deep, with the floor following it. The tips: square hall in E-8: north (636, 1014), south (636, 1090), west (598, 1052), east (674, 1052); long hall in I-8: west (1047, 1052), east (1186, 1052). Leave all doorways as wide and where they are.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the collision data has a solid pier at each of these places, still wall 3 yalms above the floor and reaching about 8 yalms into the hall, the same as in the halls of 275/8, 275/9, 275/11, 275/12 and 275/16, which are drawn with these points (W-07, Z-01)."
+  },
+  {
+   "id": "door-without-blots",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "At the north doorway of the chamber in G-7, draw one short line on each side, from (915, 929) to (918, 929) and from (933, 929) to (930, 929), and take out the small steps up to y 926. The way past the door starts at that line and keeps its 18 px; the opening stays 12 px wide.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the wall runs round a step only 3 px deep, so the 3 px line fills it to two dark squares.",
+   "applies_to": {
+    "box": [
+     227.0,
+     229.5,
+     235.0,
+     234.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
