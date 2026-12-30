@@ -5,7 +5,7 @@ Run from the repo root:  python3 -I tools/style/build.py [--png]
 Writes:
   assets/style/tokens.css            CSS classes for every palette colour, stroke and label (see style-sheet.md)
   assets/stencils/<name>.svg         only the <style id="rm-tokens"> block and the line on its use, from the tokens; of the red arrows
-                                     (one-way, two-way) the drawing too, from `red_arrow.tail` (arrows.py; --tail sets it)
+                                     (one-way, two-way) the drawing too, from `red_arrow` (arrows.py; --tail, --tail-two-way, --glow-strength)
   assets/stencils/patterns.svg       the same block
   assets/ornaments/*.svg             the same block
   assets/stencils/stencils.svg       every symbol, pattern and filter in one file, with a catalogue to look at
@@ -198,8 +198,8 @@ def read_stencils(t, css):
     for n in names:
         path = os.path.join(STENCILS, n + '.svg')
         text = inject(path, css)
-        if n in arrows.SHAPES:                    # the red arrows are drawn from their tail
-            text = arrows.redraw(n, text, t['red_arrow']['tail'])
+        if n in arrows.SHAPES:                    # the red arrows are drawn from the tokens
+            text = arrows.redraw(n, text, t['red_arrow'])
             with open(path, 'w') as f:
                 f.write(text)
         text = say_use(path, text, specs[n].get('use'))
@@ -459,15 +459,16 @@ def preview(t, css, symbols, patterns):
     return path
 
 
-def set_tail(share):
-    if not 0.15 <= share <= 1:
-        sys.exit('--tail is a share of the first arrow\'s tail, 0.15 to 1')
+def set_arrow(key, value, least):
+    """Writes one value of `red_arrow` into the tokens, whose text stays as it is otherwise."""
+    if not least <= value <= 1:
+        sys.exit('%s of the red arrows is a share, %s to 1' % (key, fmt(least)))
     path = os.path.join(STYLE, 'tokens.json')
     with open(path, encoding='utf-8') as f:
         text = f.read()
-    new, n = re.subn(r'("red_arrow": \{ "tail": )[0-9.]+', lambda m: m[1] + fmt(share), text)
+    new, n = re.subn(r'("red_arrow": \{(?:(?!\n  \}).)*?"%s": )[0-9.]+' % key, lambda m: m[1] + fmt(value), text, flags=re.S)
     if n != 1:
-        sys.exit('%s has no red_arrow.tail' % path)
+        sys.exit('%s has no %s in red_arrow' % (path, key))
     with open(path, 'w', encoding='utf-8') as f:
         f.write(new)
 
@@ -475,10 +476,13 @@ def set_tail(share):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--png', action='store_true', help='render assets/style/preview.png with rsvg-convert')
-    ap.add_argument('--tail', type=float, help='the tail of the red arrows as a share of the first one\'s; written into the tokens')
+    ap.add_argument('--tail', type=float, help='the tail of the red one-way arrow as a share of the first one\'s; written into the tokens')
+    ap.add_argument('--tail-two-way', type=float, help='the same for the two-way arrow')
+    ap.add_argument('--glow-strength', type=float, help='the opacity of the glow at the red arrows, 0 to 1; written into the tokens')
     args = ap.parse_args()
-    if args.tail is not None:
-        set_tail(args.tail)
+    for key, value, least in (('tail', args.tail, 0.15), ('tail_two_way', args.tail_two_way, 0.15), ('strength', args.glow_strength, 0)):
+        if value is not None:
+            set_arrow(key, value, least)
     t = load_tokens()
     css = build_css(t)
     with open(os.path.join(STYLE, 'tokens.css'), 'w') as f:
