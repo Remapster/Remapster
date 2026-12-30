@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "538fa90f88dc13024779b85d68711b82bc99f402",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -192,12 +210,10 @@
     ]
    },
    "id": "ledge-south-west-2",
-   "meant": true,
-   "text": "Ledge at 40 yalms that nobody reaches, between two cliffs. It is now the only unreached high ground on this map that still has floor (floor-5). The remark north-east-terrace-no-floor names only floor-6, so it was left. By F-05 it should be bare paper too: should floor-5 go?",
+   "text": "High ledge at about 40 yalms that nobody reaches, between two cliffs. It is bare paper on purpose, like all other high ground here (F008, F-05); keep it free of floor colour. wall-15 stays at full strength, wall-38 pale.",
    "for": [
     "decorator",
-    "reviewer",
-    "editor"
+    "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
@@ -561,6 +577,22 @@
    },
    "outputs": {
     "drawing.svg": "7ffe86d9dcf7cc071fef1a59a66673554de9e0af"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "538fa90f88dc13024779b85d68711b82bc99f402",
+    "edges.geojson": "09700dfabcd20c1484ba7ef8cb6b735f8b32e920",
+    "features.geojson": "a6975fed4051ab8f84ed7d1aa6677cefb96ea0cf",
+    "frame.json": "bef7bbb39fb353fdc01a010b4d1ad753813c3976",
+    "trim.json": "b11bb991bbbecbab10b32120643b44934223cd46",
+    "walkable.geojson": "35da89c4eadbabbe9044f1895f8103b49914ca2b"
+   },
+   "outputs": {
+    "drawing.svg": "b75de65931de5c3ac6308db53a1aadf161d52671"
    }
   }
  ]

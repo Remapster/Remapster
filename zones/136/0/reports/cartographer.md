@@ -1,8 +1,9 @@
-# Beaucedine Glacier [S], map 136/0, round r0 of the regeneration run
+# Beaucedine Glacier [S], map 136/0, rounds r0 and r1 of the regeneration run
 
-One remark and one finding, both done. Nothing else in the drawing changed.
+One remark and two findings, all done. Nothing else in the drawing changed.
 - north-east-terrace-no-floor: floor-6 is gone; the high terrace in J-7 is bare paper. Every line round it is as it was, and so is the low floor round the pit and to the west and south.
 - F007: the third hole (wall-87) is 5 px wide instead of 6 and half a px farther south-east. A strip of floor of a little over 1 px is now free on both sides.
+- F008 (r1): floor-5, the narrow ledge at (886, 1252) to (951, 1276), is gone too. No high ground that nobody reaches has floor now.
 
 ## Done
 - The land is terraces about 20 yalms apart. Every cliff between them is one simplified line from the height map, and the floor ends exactly on it.
@@ -21,6 +22,5 @@ One remark and one finding, both done. Nothing else in the drawing changed.
 - The snow over the tower flights (level 1 in the brief) has no piece of its own, so that the covered ways show.
 
 ## Unsure
-- floor-5, the narrow ledge at (886, 1252) to (951, 1276), is now the only high ground nobody reaches that still has floor. By F-05 it should be bare paper too. The remark names only floor-6, so I left it: an editor or the reviewer decides.
 - The coast north of y 856 and south of y 1312 is from the game map only.
 - Whether the snow drifts, about 4 yalms high, need ledges.
