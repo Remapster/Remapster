@@ -1,4 +1,9 @@
-# Decorator, map 102/0, r0 of the regeneration
+# Decorator, map 102/0, r1 of the regeneration
+
+## Findings of r1
+
+- **F006**: thirteen red one-way arrows on the long ledges, heads on the low side. At D-5, F-6 and L-10 they stand a little along the ledge from the spot named.
+- **F009**: tree-31, tree-46 and tree-51 are clear of the lines. tree-45 and tree-54 moved a few px to make room.
 
 ## Remarks
 
@@ -13,11 +18,11 @@
 - **Map #3** (H-9): name lower, off the road, in the type place in place of building (N-03). Its short arrow is gone, as it stood against the number.
 - **Jugner Forest**: 47 px higher, as a grid line ran between its two lines.
 
-Water, roads, hills and the other trees are unchanged.
+Water, roads and hills are unchanged.
 
 ## Unsure
 
 - The leader to F-11 is about 415 px long. F-10 would be nearer, but only with a smaller type or a grid line through the name.
 - Map #3 is paler and slanted, unlike the other two. The full size fits nowhere near.
 - The leader of The Ephemere crosses the gorge, as on the game map, and passes about 7 px from the name of Map #1.
-- The data now lists one-way drops along the long ledges. I added no red arrows, as nothing in this run asks for them.
+- The arrows at L-10 and K-11 are very small (about 0.3), as the ground there is narrow.

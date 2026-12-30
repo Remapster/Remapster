@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2e256bcba43f5313a08f497760744bd041d0c332",
+    "drawing.svg": "8f57a3105e00d5b02725a2ffab65cb4aa818c1da",
+    "edges.geojson": "bbe366056df84234c0bc20bd4c5821f063374b1a",
+    "features.geojson": "be7b5651a463dbee6dbbe71238dcd8cfaed5c29b",
+    "frame.json": "12a0a7472694ae0ed4075f25fb2bd05d245428a9",
+    "trim.json": "cf54a1abf04f8184676944e071d2ab071ae6e0c1",
+    "walkable.geojson": "288719da46c5787c240675696cfe3b4cfd6cc4e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -151,8 +170,8 @@
    "at": "2026-12-30"
   },
   {
-   "id": "drops-without-arrows",
-   "text": "stops.geojson now lists long one-way drops along the ledges on open ground, for instance F-6, E-8, J-7, H-8 and G-10, each with a way back round the end. The map has no red arrows there (E-09) and none were added in this run, as neither its reason nor a remark asks for them. Say so if they are wanted.",
+   "id": "drop-arrows",
+   "text": "Thirteen one-way arrows on the ledges of stops.geojson (F006). They are smaller where the ground between ledge and gorge is narrow, down to 0.3 at K-11. At D-5 and L-10 the arrow stands farther along the ledge than the finding's spot, where trees or a narrow strip leave no room.",
    "applies_to": {
     "box": [
      400,
@@ -219,6 +238,24 @@
    },
    "outputs": {
     "decor.svg": "fc607dc18b01fd9befefaf87b4b7f72776ba336d",
+    "labels.json": "83ec20eaf0b5b65c3b419936f4b7b0196857c0b4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2e256bcba43f5313a08f497760744bd041d0c332",
+    "drawing.svg": "8f57a3105e00d5b02725a2ffab65cb4aa818c1da",
+    "edges.geojson": "bbe366056df84234c0bc20bd4c5821f063374b1a",
+    "features.geojson": "be7b5651a463dbee6dbbe71238dcd8cfaed5c29b",
+    "frame.json": "12a0a7472694ae0ed4075f25fb2bd05d245428a9",
+    "trim.json": "cf54a1abf04f8184676944e071d2ab071ae6e0c1",
+    "walkable.geojson": "288719da46c5787c240675696cfe3b4cfd6cc4e4"
+   },
+   "outputs": {
+    "decor.svg": "b9c37d84f1415b64753c3e09e3d98730cf65f717",
     "labels.json": "83ec20eaf0b5b65c3b419936f4b7b0196857c0b4"
    }
   }
