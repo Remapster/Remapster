@@ -1,4 +1,10 @@
-# Decorator, map 16/0, r0
+# Decorator, map 16/0, r1
+
+## Round r1
+
+The cartographer added the iron fences on the South-West Island (wall-34 to wall-84). They touch no decor and no label, so decor.svg and labels.json are as after r0. The preview of the yard was looked at beside the texture map.
+
+## Round r0
 
 There were no remarks and no findings for the decorator. The run is for the remark openings-are-pits, which is the cartographer's: the seven openings are now brown pits. None of the decor lies on them, and the sign in the large one stands on its light platform.
 
@@ -13,3 +19,4 @@ There were no remarks and no findings for the decorator. The run is for the rema
 - The exit label could go back to the right of the Spire, if it should read as the name of the tower rather than of the exit.
 - The three gate end signs can go if the map should show only what the game map shows.
 - The spots of dead plants on the islands are left out, as the game map does not show them.
+- Two things by the fences are left out, as the game map shows neither: the hanging growth over a round dark spot inside the yard, near 889,1113, and the four brick pillars round a low platform near 960,1056, beside a promyvion_exit marker. If the pillars are wanted, the other promyvion_exit places should be looked at too, so that all are treated alike.
