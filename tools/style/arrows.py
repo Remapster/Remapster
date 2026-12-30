@@ -1,10 +1,13 @@
-"""The red arrows, `rm-one-way` and `rm-two-way`: drawn from one value, `red_arrow.tail` in assets/style/tokens.json.
+"""The red arrows, `rm-one-way` and `rm-two-way`: drawn from `red_arrow` in assets/style/tokens.json.
 
-    python3 -I tools/style/build.py --tail 0.33     writes the value and builds the two stencils anew
+    python3 -I tools/style/build.py                        builds the two stencils anew from the values there
+    python3 -I tools/style/build.py --glow-strength 0.9    writes a value first; --tail and --tail-two-way too
 
-`tail` is the length of the tail as a share of the first arrow's (Spalose, 2026-12-23): 69 px behind the head, 41 px
+`tail`, for the two-way arrow `tail_two_way`, is the length of the tail as a share of the first arrow's (Spalose, 2026-12-23): 69 px behind the head, 41 px
 between the two heads. The heads never change. The anchors stay where they were, (44, 21) and (56, 20), so no map's
 decor.svg changes with the tail: a map has the new arrow as soon as it is composed again.
+
+`glow` is the light round the arrow: colour, width_px, softness and strength, as the tokens say.
 """
 import re
 
@@ -13,7 +16,8 @@ BACK = 76.5                       # where the head begins, and the tail that one
 SHAFT = 86.0                      # the shaft runs on into the head up to here
 ONE, TWO = 69.0, 41.0             # px of tail one sees at tail = 1
 EDGE = 70.0                       # one-way: the edge crosses here, a little behind the head
-LIGHT = ((14, 0.05), (12, 0.06), (10, 0.075), (8, 0.09), (6, 0.11), (4, 0.15))       # the soft border: width, opacity
+STEP = 0.5                        # px: the glow fades in rings so wide
+TAILS = {'one-way': 'tail', 'two-way': 'tail_two_way'}            # the value of each in the tokens
 
 
 def num(v):
@@ -57,21 +61,35 @@ def two_way(tail):
             head(-s, fall, mirror=56)]
 
 
-def drawn(paths):
+def rings(glow):
+    """[(stroke width, its opacity)] of the glow, the widest first. The strokes lie over each other: together they have
+    `strength` at the arrow and out to where the glow begins to fade, and nothing at `width_px`."""
+    width, fade, out, before = glow['width_px'], glow['width_px'] * glow['softness'], [], 0
+    n = max(1, round(fade / STEP))
+    for i in range(n):
+        share = (i + 1) / n
+        total = glow['strength'] * share * share * (3 - 2 * share)              # soft at both ends
+        out.append((2 * (width - fade * i / n), 1 - (1 - total) / (1 - before)))
+        before = total
+    return out
+
+
+def drawn(paths, glow):
     d = ' '.join(paths)
-    light = '\n'.join(f'      <path stroke-width="{w}" stroke-opacity="{o}" d="{d}"/>' for w, o in LIGHT)
+    light = '\n'.join(f'      <path stroke-width="{w:.4g}" stroke-opacity="{o:.3g}" d="{d}"/>' for w, o in rings(glow))
     red = '\n'.join(f'    <path class="rm-f-one_way" d="{p}"/>' for p in paths)
-    return (f'    <g class="rm-c-one_way_light" fill="none" stroke-linecap="round" stroke-linejoin="round" '
+    return (f'    <g class="rm-glow rm-c-{glow["colour"]}" fill="none" stroke-linecap="round" stroke-linejoin="round" '
             f'style="mix-blend-mode:screen">\n{light}\n    </g>\n{red}\n  ')
 
 
 SHAPES = {'one-way': one_way, 'two-way': two_way}
 
 
-def redraw(name, text, tail):
-    """The text of assets/stencils/<name>.svg with its symbol drawn anew. The title stays."""
+def redraw(name, text, red_arrow):
+    """The text of assets/stencils/<name>.svg with its symbol drawn anew from `red_arrow` of the tokens. The title stays."""
+    paths = SHAPES[name](red_arrow[TAILS[name]])
     new, n = re.subn(rf'(<symbol id="rm-{name}".*?</title>\n)(.*?)(</symbol>)',
-                     lambda m: m[1] + drawn(SHAPES[name](tail)) + m[3], text, flags=re.S)
+                     lambda m: m[1] + drawn(paths, red_arrow['glow']) + m[3], text, flags=re.S)
     if n != 1:
         raise ValueError(f'{name}.svg has no symbol rm-{name} with a title')
     return new

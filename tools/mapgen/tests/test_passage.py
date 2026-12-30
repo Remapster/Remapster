@@ -67,7 +67,7 @@ class PassageTests(unittest.TestCase):
         line = lambda a, y: a[int(y * 4), 478:482].min()
         for y in (66.5, 73):                      # just beside the shaft
             self.assertLessEqual(abs(line(im, y) - line(bare, y)), 1, y)
-        self.assertGreater((im - bare)[240:320, 420:460].max(), 5)         # the ground beside the red gets the light
+        self.assertGreater((im - bare)[240:320, 420:476].max(), 5)         # the ground beside the red gets the light
 
     def test_a_hidden_arrow_has_no_light(self):
         self.repo.settings(hidden=['arrow'])
