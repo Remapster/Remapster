@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a00328c745a96a73ecec83e6b86242931c870f60",
+    "drawing.svg": "200626a60781cfb662c6f13758d93f27ac987342",
+    "edges.geojson": "7b78f7c3cb5b45848610e41f7e132bc29935f2e7",
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -185,6 +204,43 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "gold-street-letters",
+   "applies_to": {
+    "box": [
+     1336,
+     1126,
+     1504,
+     1168
+    ]
+   },
+   "text": "svgq labels reports Gold Street on wall-17 and wall-18 and close to the shop. Only its box touches them; the letters keep about 4 px from every line (F008). svgq labels also names wall-19 and ledge-7, and svgq leaders says that the leader of Carmelide's Jewelry crosses the name: that too is only the box. The letters stay about 11 px from the leader.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "south-bank-east",
+   "applies_to": {
+    "box": [
+     1846,
+     1568,
+     1944,
+     1580
+    ]
+   },
+   "text": "The line south-bank-east goes on from the corner of wall-25 as on the game map (F010). The data shows no edge there.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -238,6 +294,24 @@
    "outputs": {
     "decor.svg": "a57cec12e1f3ea02b076ece55f9efe0365dc2363",
     "labels.json": "1657fa0fdf2de4effbb7dca27b05eebc18af8106"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a00328c745a96a73ecec83e6b86242931c870f60",
+    "drawing.svg": "200626a60781cfb662c6f13758d93f27ac987342",
+    "edges.geojson": "7b78f7c3cb5b45848610e41f7e132bc29935f2e7",
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   },
+   "outputs": {
+    "decor.svg": "413d38f51ab7ef3bee6b7d4b4b5fa6dd9cbd4224",
+    "labels.json": "c42c8fece9798e54a98cdab0f5e6bbe5da8a27fa"
    }
   }
  ]
