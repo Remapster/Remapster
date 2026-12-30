@@ -1,19 +1,26 @@
-# Bastok Markets 235/0, cartographer, round r0
+# Bastok Markets 235/0, cartographer, round r1 (regeneration ticket)
 
-A new drawing of the whole map: street, squares, bridges, river banks and the cliff at the West Gate.
+I went on from the last drawing and changed only what the new remarks and F053 ask for.
 
-## Remark
-- auction-hall: done. The hall behind the counter is floor joined to the auction house. No counter is drawn.
+## Remarks
+- crossing-gate-north, crossing-gate-south: done. Four built walls beside the two stairs, at the points given (wall-23 to wall-26). The stairs stay open from x 1040 to x 1073, and the floor is as it was.
+- auction-strip-north, auction-strip-south: done. One short wall across each end of the strip (wall-21, wall-22).
+- auction-hall-no-floor: done. The floor inside the house and the line at x 606 (wall-t64e6c) are out. The porch's floor ends at the round front, at x 668 in the middle. The porch, the steps and the walls round the house are as they were.
+- auction-hall (2026-12-16): no longer followed, see Unsure.
+
+## Findings
+- F056 (r1): fixed. ledge-5 closed the head of the sunken stairs from Firewater Circle to the street by the Goldsmiths' Guild. It was my mistake, from the run of 2026-12-23: no drop stands there. The line is out and the way is open.
+- F053 (r0): fixed. wall-tcfad3 runs on the three circles as arcs of radius 27 px.
 
 ## On purpose
-- No room outlines and no door gaps. The game map fills these buildings with gold, and R-06 leaves such a building to the decorator's gold shape. `svgq doors` therefore lists all 14 doors as having no line.
-- Behind the hall (west of x 606) the data has no floor, so none is drawn.
-- Jogs under 1.5 yalm in the Metalworks passage are straightened.
-- Four short walls on Gold Street, the double town wall and two blocks without floor are drawn because the game map draws them.
-- The kept findings about walls, drops and banks were followed while drawing. F010 is met only in part: the road to Port Bastok starts at y 400, because E-02 now ends it where the game map does. F001 is replaced by R-06.
+- The front of the auction house has no wall: the outline of the decorator's gold is its line.
+- `svgq reach` finds the strip behind the auction house cut off. The two strip remarks ask for that; the handoff marks it as meant.
+- `svgq lint` lists the four free ends of the gates at the stairs. They are meant.
+- No room outlines and no door gaps (R-06), so `svgq doors` lists all 14 doors as having no line, as before.
+- The road to Port Bastok starts at y 400 (E-02), so F010 is met only in part, as before.
 
 ## Unsure
-- Whether R-06 also covers the street-level part of the three round shops. The game map has gold only on the round ends. I drew their terraces as an upper level, without the shops below.
-- How the auction house's gold and the visible hall go together: the remark asks for floor where the game map has gold.
-- The land lines behind the West Gate follow the game map more than the data.
-- The drops check still lists places with no line. In the street trim I read every one beside walked floor: by their position they are shop fronts, planters, kerbs just over 1 yalm, lamps, and the cut-away parts of the auction house. In the upper-shops trim I read only the tallest.
+- auction-hall and auction-hall-no-floor disagree, and both stand in the feedback. The first is Akaden's, the second Bev's, and Bev ranks below an editor. I followed the second because it quotes a newer word of Akaden, and R-06 says the same. I have that word only through Bev: an editor may want to confirm it and take the old remark out.
+- The porch's front is read from the game map, to about 1 or 2 px.
+- As before: whether R-06 also covers the street-level part of the three round shops; the land lines behind the West Gate, which follow the game map more than the data.
+- The drops check still lists six short places with no line, the same ones as before this round.
