@@ -193,6 +193,39 @@
     "whole": "Compared with the original, the game map, the texture and the walkable floor: coast, islets, roads, hills, landmarks and names are the same, no exit label or arrow is left. Only the I-9 way behind the fence differs from what people can reach: raised."
    },
    "summary": "The map reads well and follows its original as it is now; what changed there is carried over. One way is drawn too far: at I-9 a fence closes the way south from rock to rock, but the map shows it open and draws the ground behind it to y 1216. The other gone exits stand as drawn."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-30T09:06Z",
+   "reviewed": {
+    "decor.svg": "1db1551572312445eb33e14f6dd4a734acc11baa",
+    "drawing.svg": "0e418d6a09545e3482ea42dbc080a850ac04b577",
+    "labels.json": "3c706d83c0a7f04a505c271e721ee9d12d3b3af7",
+    "map.svg": "b00b275ad68f2bf84c55a4c5405b358e70c3a277"
+   },
+   "coverage": {
+    "H-9": "ledges round the beach and the cliff to the shore as in the original, clean",
+    "I-9": "closed along the fence at y 1104, both walls join, nothing behind; F003 fixed",
+    "H-10": "shore and the pale-backed headland join, clean",
+    "I-10": "the end of the old way is gone, only land; coast clean",
+    "H-7": "hill closed, road, rock and ledge as in the original, clean",
+    "I-7": "road and hillock arch, clean",
+    "H-8": "hill edge, ledge and road, clean",
+    "I-8": "road ends before the closed gate as the texture has it; wall-te83aa clean",
+    "J-7": "ledges, road and hillock arch as in the original, clean",
+    "K-7": "coast and beach ledge join; the sea name keeps clear",
+    "J-8": "ledge, road and wall-te83aa, clean",
+    "K-8": "coast and islet, clean",
+    "J-9": "wall-te83aa meets wall-tac4f2, road clean",
+    "K-9": "road to the lighthouse, coast clean",
+    "J-10": "headland nobody reaches, pale at the back, joins the coast",
+    "K-10": "headland and shore join, clean",
+    "H-11": "shore piece nobody reaches, closed and joined to the coast",
+    "I-11": "coast runs on without a gap, clean",
+    "J-11": "headland and coast join, clean"
+   },
+   "summary": "The map reads well and follows its original. The way at I-9 now ends with a wall along the fence at y 1104, with nothing drawn behind it. No new finding."
   }
  ],
  "findings": [
@@ -313,7 +346,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The I-9 way is open where a fence closes it",
@@ -338,6 +371,13 @@
       "wall-tdef4f",
       "floor-1"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tb7e8e runs along the fence at y 1104 to (1162,1105) and meets wall-te83aa there; floor and walls south of it are gone, with nothing paler left."
     }
    ]
   }
