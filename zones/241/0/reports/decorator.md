@@ -1,4 +1,13 @@
-# Decorator, Windurst Woods, r0
+# Decorator, Windurst Woods, r1
+
+No findings and no new remarks. The floorplan changed in two places; decor.svg and labels.json are as after r0.
+
+- The banks round the Manustery are bare paper now. The gold building covers the stretch where the floor's edge has no line (manustery-bank), and the canal and the slope lines of Bomingo Round still meet the bank.
+- The farm field's bank and rock have paler lines. The water, its edges and the stairs still fit them.
+
+Unsure: the field is drawn as out of reach, and the arrow of farm-stairs-arrow starts there. The remark's tries show that nobody gets down the stairs, but not whether there is another way into the field. An editor can tell; it is in handoff.json (farm-field-tries).
+
+# From r0, still so
 
 Three remarks, no open findings.
 

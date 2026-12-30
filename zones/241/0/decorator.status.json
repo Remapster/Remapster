@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -57,6 +57,20 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "49652ea9b1a6daf539c3b5b8864111717eec25fc",
+    "drawing.svg": "2853ddf88656c2fd5ab99afd343a35b6634d81cb",
+    "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
+   }
   }
  ],
  "handoff": [
@@ -180,6 +194,25 @@
     ]
    },
    "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "farm-field-tries",
+   "text": "To the open question in farm-field: the remark farm-stairs-arrow has tries in the game. From the deck nobody got down to the field, 0 of 17 over the whole width of the stairs; from the field up to the deck it worked 17 of 17 times. So the stairs are no way into the field, which fits the paler lines. The remark does not say whether the field has another way in, or how the tester got there. The arrow stays, as the remark asks, though it starts on ground drawn as out of reach.",
+   "applies_to": {
+    "box": [
+     916,
+     714,
+     1101,
+     976
+    ]
+   },
+   "for": [
+    "cartographer",
     "reviewer"
    ],
    "units": "px",
