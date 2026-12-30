@@ -21,3 +21,6 @@ Not changed. I compared the preview with the game map over the whole town, also 
 - Whether the strip should rather run on unbroken past the doorway, as on the game map. The remark asks for the gap, so there is one.
 - Raimbroy's leader runs about 1 px beside one pale tread of the garden stairs for 21 px, as before.
 - The thin line of the game map at the way to the Residential Area is still left out: it is an arch over an open way.
+
+## Round r1
+No change to the decor or the labels. The floorplan got two walls at the gate to Northern San d'Oria (wall-46, wall-47). Nothing of mine touches them: in the preview the exit's arrow, the Victory Square label and the stairs stand clear of them. The checks report the same as in r0.
