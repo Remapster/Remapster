@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "arena-drawn",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "E-5, the arena of Achuka, north-west of the field. Draw it as the other zones of Adoulin have theirs: its floor (rm-f-floor_field) and its natural wall (rm-s-wall) at full strength, no data-unreached. Its outline, in px, from the west side of its mouth round to the east side: (677,660) (670,654) (666,659) (659,659) (653,655) (644,655) (640,658) (630,659) (617,648) (616,638) (612,632) (602,627) (596,627) (590,621) (585,614) (582,609) (585,602) (590,604) (596,599) (602,599) (606,596) (615,600) (616,595) (613,590) (618,585) (620,577) (630,567) (634,567) (641,576) (645,577) (648,588) (658,598) (668,599) (674,604) (678,602) (682,608) (679,609) (678,620) (675,624) (675,633) (679,638) (678,651) (687,656). The way to it is drawn at full strength too, along the sides that floor-12 has now: west (672,693) (671,687) (673,682) (677,677) (679,670) (678,663) (677,660), east (684,693) (681,686) (682,679) (686,672) (689,663) (687,656). It joins the walls wall-t982e7 and wall-t7ea0c of the field. Nothing fades out here any more: take away the pale ends and make the way ordinary floor. Close the way at both rockfalls with a natural wall line from side to side, with no gap: at (680,692) from (672,693) to (684,693), and at (680,660) from (678,663) to (689,663). No arrow and no exit at either line.",
+   "why": "Akaden's decision of 2026-12-29: draw the arena like the other four in Adoulin, closed off at the rockfalls. The rest is ours. The outline comes from the game's collision data, about 8,000 square yalms. Tried in the game client on 2026-12-29: two rockfalls stop people, at the first 0 of 4 walks got through in each direction, at the second 0 of 4 in and 0 of 3 out. Players enter with a key item, the Magma mitigation set (players' guide), so people do stand in the arena and it does not step back as F-03 has it. The game map shows only the short spur towards it, and the data of the walkable floor leaves the arena out, so neither is a reason to leave it out here.",
+   "applies_to": {
+    "box": [
+     144.0,
+     140.0,
+     174.0,
+     175.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
