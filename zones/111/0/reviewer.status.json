@@ -158,6 +158,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #308",
+   "new_remarks": [
+    "cartographer:dry-hollows-pits",
+    "decorator:dry-hollows-no-water"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "1c75adba11a77ffe6b04be13d76479fe071cc1a7",
+      "drawing.svg": "248b5cd01f4679e6e577760f417f4358c8bbb29f",
+      "labels.json": "4673f864f849bbacb6e6f31c35fa4be909b6b8e3",
+      "map.svg": "a0d931247cf1723d140690864cf2694b97cddda3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "J-4/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past the exit to Fei'Yin is a pale box with a hard end"
+      }
+     ],
+     "remarks": {
+      "cartographer:dry-hollows-pits": "cad160e6ae4f",
+      "decorator:dry-hollows-no-water": "0f44694b2902",
+      "decorator:psoxja-one-arrow": "e4d9ef61a077"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:dry-hollows-pits",
+     "decorator:psoxja-one-arrow",
+     "decorator:dry-hollows-no-water"
+    ],
+    "remarks": {
+     "cartographer:dry-hollows-pits": "cad160e6ae4f",
+     "decorator:psoxja-one-arrow": "e4d9ef61a077",
+     "decorator:dry-hollows-no-water": "0f44694b2902"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "46f99d897b570b701b559cbfb07863f434282972",
+      "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+      "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+     },
+     "decorator": {
+      "decorator.feedback.json": "c4f2b505457e30f92f99e08efae24211ee037e25",
+      "drawing.svg": "248b5cd01f4679e6e577760f417f4358c8bbb29f",
+      "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+      "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+      "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+      "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+      "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -190,6 +277,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 4 started: regeneration ticket #308; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
