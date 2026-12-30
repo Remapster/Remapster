@@ -5,8 +5,8 @@ On a push to master .github/workflows/mapgen-queue.yml runs
     python3 -m tools.mapgen.mapqueue --before SHA --after SHA [--dry-run]
 
 It opens a ticket for each map whose files changed (rendered.py), or comments on the map's open one. It leaves out a map whose
-change came in through a pull request with the label `mapgen-pr` that also remade the map's picture, but for a remark that no run has
-answered. For the coordinator:
+change came in through a pull request with the label `mapgen-pr` that also remade the map's picture, or that is a run of the map with
+the same picture, but for a remark that no run has answered. For the coordinator:
 
     mapgen q [--count N]                  the open tickets in the order of `q next`: map, age, who has claimed it
     mapgen q next N [--by WHO]            take the first N free jobs: the compose-only tickets together, then a run
@@ -285,7 +285,7 @@ def plan(repo, gh, before, after, labelled=()):
             why = sorted((r for r in why if r.path in net), key=lambda r: (r.path, r.original or ''))
             if not why:
                 continue
-            if ours and m in remade:
+            if ours and (m in remade or _ran(repo, c, m)):
                 why = [r for r in why if _asks(repo, c, m, r.path)]
                 for x, more in _meanwhile(repo, c, m):
                     pr = gh.merged(x, repo.git('log', '-1', '--format=%B', x))
@@ -295,6 +295,15 @@ def plan(repo, gh, before, after, labelled=()):
             elif m not in out:
                 left.append((m, key))
     return sorted(out.items(), key=lambda x: RD.key_order(x[0])), sorted(left, key=lambda x: RD.key_order(x[0]))
+
+
+def _ran(repo, commit, key):
+    """Whether what `commit` brings in is a run of the map that ended well, with nothing the map is made of changed after it: its picture
+    can come out as it was (92/15 in #636). A change by hand after the run keeps its ticket."""
+    run = repo.git('log', '-1', '--format=%H', f'{commit}^..{commit}', '--', f'zones/{key}/{RD.RUN}').strip()
+    if not run or (repo.doc(run, f'zones/{key}/{RD.RUN}') or {}).get('outcome') != 'ended':
+        return False
+    return not any(p.startswith(f'zones/{key}/') and RD.is_input(p) and not p.endswith('.feedback.json') for p in repo.changed(run, commit))
 
 
 def _asks(repo, commit, key, path):
