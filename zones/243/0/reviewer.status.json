@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 3,
@@ -206,7 +206,48 @@
    "new_remarks": [
     "cartographer:quadrangle-openings-sky"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "1441fa924bb43cdb5ba4ebf9d71edfcba3bff97a",
+      "drawing.svg": "715ebb3efa40036ff5f452c34882a268661fc6ad",
+      "labels.json": "b73b96ce22a68a4a5793dd9026bf80b7295c8d93",
+      "map.svg": "b41bbf8044148a322e275bf9a80ec2f2096593e9"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "H-11/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The Upper Jeuno arrow touches the exit hall's south wall"
+      },
+      {
+       "id": "F015",
+       "role": "compose",
+       "cell": "G-8/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Three free wall ends are cut off square"
+      },
+      {
+       "id": "F016",
+       "role": "compose",
+       "cell": "H-7/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Shadow beside the hall's south bar falls on one side only"
+      }
+     ],
+     "remarks": {
+      "cartographer:quadrangle-openings-sky": "56d831434635"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -217,7 +258,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:quadrangle-openings-sky"
+    ],
+    "remarks": {
+     "cartographer:quadrangle-openings-sky": "56d831434635"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+      "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+      "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "25f3eba823337202d38f022b0a88aef244688511",
+      "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+      "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+      "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+      "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+      "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+     },
+     "decorator": {
+      "drawing.svg": "715ebb3efa40036ff5f452c34882a268661fc6ad",
+      "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+      "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+      "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+      "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+      "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -260,6 +334,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 5 started: regeneration ticket #409; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
