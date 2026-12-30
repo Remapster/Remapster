@@ -41,7 +41,8 @@ STENCILS = {'tree': 'Broadleaf tree', 'conifer': 'Conifer', 'palm': 'Palm', 'can
             'tower-horutoto': 'Tower of the Horutoto Ruins', 'burrow-hill': 'Hill of a burrow', 'burrow-door-south-west': 'Burrow entrance, south-west', 'burrow-door-south-east': 'Burrow entrance, south-east', 'burrow-door-north-west': 'Burrow entrance, north-west', 'burrow-door-north-east': 'Burrow entrance, north-east',
             'watchtower-aht-urhgan': 'Watchtower of Aht Urhgan', 'watchtower-whitegate': 'Watchtower with the way to Whitegate', 'crag': 'Crag', 'bamboo-1': 'Bamboo, large', 'bamboo-2': 'Bamboo, small', 'bamboo-3': 'Bamboo leaves', 'crystal-chain-1': 'Crystal chain, large link', 'crystal-chain-2': 'Crystal chain, small link', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
             'ship-manaclipper': 'Manaclipper', 'banner-sandoria': "Banner of San d'Oria", 'banner-bastok': 'Banner of Bastok',
-            'banner-windurst': 'Banner of Windurst'}
+            'banner-windurst': 'Banner of Windurst', 'banner-jeuno': 'Banner of Jeuno', 'banner-ahturhgan': 'Banner of Aht Urhgan',
+            'banner-adoulin': 'Banner of Adoulin', 'banner-tavnazia': 'Banner of Tavnazia', 'banner-tavnazia-worn': 'Banner of Tavnazia, weathered'}
 # name, layer, class, closed, more attributes
 KINDS = {
     'water': ('Sea, lake or river', 'water', 'rm-f-water', True),

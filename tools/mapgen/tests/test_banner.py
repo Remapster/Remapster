@@ -32,7 +32,7 @@ class OneTruthTests(unittest.TestCase):
 
     def test_the_maps_are_those_of_the_style_guide(self):
         rule = re.search(r'<article id="N-16">.*?</article>', read(GUIDE), re.S)[0]
-        guide = {name.strip(): nation.replace("San d'Oria", 'sandoria').lower() for nation, names in re.findall(r"<br>([\w' ]+): ([^;.]+)[;.]", rule)
+        guide = {name.partition('(')[0].strip(): nation.replace("San d'Oria", 'sandoria').replace(' ', '').lower() for nation, names in re.findall(r"<br>([\w' ]+): ([^;.]+)[;.]", rule)
                  for name in names.split(',')}
         zones = {z: json.loads(read('zones', str(z), 'zone.json')) for z in B.MAPS}
         self.assertEqual(guide, {zones[z]['name']: nation for z, nation in B.MAPS.items()})
@@ -58,9 +58,15 @@ class PlaceTests(Folder):
     def places(self, text):
         return [tuple(float(v) for v in m) for m in re.findall(r'<use [^>]*x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"/>', text)]
 
-    def test_only_the_nine_maps_get_one(self):
+    def test_only_the_maps_of_the_rule_get_one(self):
         self.assertIn('this map gets none', self.banner(self.floor(900, 900, 1100, 1100), '--zone', 104))
         self.assertIn('#rm-banner-bastok', self.banner(self.floor(900, 900, 1100, 1100), '--zone', 106))
+        self.assertIn('#rm-banner-ahturhgan', self.banner(self.floor(900, 900, 1100, 1100), '--zone', '52/1'))
+        self.assertIn('this map gets none', self.banner(self.floor(900, 900, 1100, 1100), '--zone', '52/2'))
+
+    def test_an_alternate_gives_up_the_one_of_its_original(self):
+        use = '<g id="a"><use id="banner" data-layer="decorations" href="#rm-banner-jeuno" x="200" y="200" width="440" height="386"/></g>'
+        self.assertIn('NOT OK: take out banner', self.banner(self.floor(900, 900, 1100, 1100), '--zone', 84, decor=use))
 
     def test_it_is_near_the_gate_covers_nothing_and_its_words_keep_off_the_grid(self):
         got = self.places(self.banner(self.floor(80, 900, 1968, 1968), 'bastok', '--at', 1700, 900))

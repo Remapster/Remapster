@@ -17,10 +17,17 @@ from shapely.geometry import box
 Q = None                                          # svgq, set by svgq.helper
 # The maps with a banner: {zone: whose}. The style guide has the list too (N-16)
 MAPS = {100: 'sandoria', 101: 'sandoria', 81: 'sandoria', 106: 'bastok', 107: 'bastok', 88: 'bastok',
-        115: 'windurst', 116: 'windurst', 95: 'windurst'}
-CITIES = {'sandoria': (230, 231, 232, 80), 'bastok': (234, 235, 236, 87), 'windurst': (238, 239, 240, 241, 94)}
-SMALL_NAME = {'sandoria': "the kingdom of san d'oria", 'bastok': 'the republic of bastok', 'windurst': 'the federation of windurst'}
-SIZE = {'sandoria': (480, 386), 'bastok': (344, 385), 'windurst': (480, 364)}      # px, as size_px of the stencils
+        115: 'windurst', 116: 'windurst', 95: 'windurst',
+        105: 'jeuno', 110: 'jeuno', 120: 'jeuno', 126: 'jeuno', 51: 'ahturhgan', 52: 'ahturhgan',
+        260: 'adoulin', 261: 'adoulin', 24: 'tavnazia', 25: 'tavnazia'}
+ONLY = {52: 1}                                    # of a zone with several maps, the one with the way into the city
+CITIES = {'sandoria': (230, 231, 232, 80), 'bastok': (234, 235, 236, 87), 'windurst': (238, 239, 240, 241, 94),
+          'jeuno': (243, 244, 245, 246), 'ahturhgan': (48, 50), 'adoulin': (256, 257), 'tavnazia': (26,), 'tavnazia-worn': (26,)}
+SMALL_NAME = {'sandoria': "the kingdom of san d'oria", 'bastok': 'the republic of bastok', 'windurst': 'the federation of windurst',
+              'jeuno': 'the grand duchy of jeuno', 'ahturhgan': 'the empire of aht urhgan', 'adoulin': 'the sacred city of adoulin',
+              'tavnazia': 'the marquisate of tavnazia', 'tavnazia-worn': 'the marquisate of tavnazia'}
+SIZE = {'sandoria': (480, 386), 'bastok': (344, 385), 'windurst': (480, 364),      # px, as size_px of the stencils
+        'jeuno': (440, 386), 'ahturhgan': (560, 386), 'adoulin': (400, 386), 'tavnazia': (424, 386), 'tavnazia-worn': (424, 386)}
 WORDS = 122                                       # px from a banner's top to the foot of the nation's name
 SIZES = 1, 0.8, 0.7                               # as the title's (title.py)
 MARGIN = 16                                       # px round it, as round the title
@@ -91,19 +98,23 @@ def apart(found, n, least=96):
     return out
 
 
-def zone_of():
+def map_of():
+    """(zone, the map's number in it), from frame.json; None for what is not known."""
     path = os.path.join(Q.HERE, 'frame.json')
     if not os.path.exists(path):
-        return None
+        return None, None
     with open(path, encoding='utf-8') as fh:
-        return json.load(fh).get('zone')
+        frame = json.load(fh)
+    return frame.get('zone'), frame.get('map_id')
 
 
 def run(a):
-    zone = a.zone or zone_of()
-    nation = a.nation or MAPS.get(zone)
+    zone, number = a.zone or map_of()
+    nation = a.nation or (MAPS.get(zone) if number is None or ONLY.get(zone, number) == number else None)
     if nation is None:
-        return Q.emit(a, [], [f'banner: this map gets none{f" (zone {zone})" if zone else ""}: only the nine maps of N-16 have one'])
+        text = [f'banner: this map gets none{f" (zone {zone})" if zone else ""}: only the maps that N-16 names have one']
+        there = [it.name for d in Q.docs(a) for it in d.items if is_banner(it)]        # an alternate takes its original's over
+        return Q.emit(a, [], text + [f'banner: NOT OK: take out {name}' for name in there])
     labels = Q.read_labels(Q.labels_file(a))
     known = {lab.get('id') for lab in labels}
     labels += [e for e in Q.exit_labels(a.labels) if e.get('id') not in known]
@@ -132,11 +143,16 @@ def run(a):
     Q.emit(a, found, text)
 
 
+def map_key(text):
+    zone, _, number = text.partition('/')
+    return int(zone), int(number) if number else None
+
+
 def add_parser(sub, common):
     s = sub.add_parser('banner', parents=[common], help="the nation's banner of this map, and where it may stand (N-16)")
     s.add_argument('nation', nargs='?', choices=sorted(SIZE), help='whose (default: by the map)')
     s.add_argument('--at', type=float, nargs=2, metavar=('X', 'Y'), help='near this point (default: the exits into the city of the nation)')
-    s.add_argument('--zone', type=int, help='the zone (default: from frame.json)')
+    s.add_argument('--zone', type=map_key, metavar='ZONE[/MAP]', help='the map (default: from frame.json)')
     s.add_argument('--all', action='store_true', help='also other places for a banner that is there already')
     s.add_argument('-n', type=int, default=4, help='how many places (4)')
     s.add_argument('-l', '--labels', help='the labels.json (default out/labels.json, else labels.json)')
