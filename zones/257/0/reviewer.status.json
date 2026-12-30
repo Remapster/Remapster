@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 2,
@@ -275,7 +275,57 @@
    "new_remarks": [
     "decorator:yahse-exit-red"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "2567b233119039a9595c90e714a5f9a8e6b8a7d7",
+      "drawing.svg": "1404407d68d28194e4ce2da9d43ee84ead0bb781",
+      "labels.json": "798821276840cf582392a1fae1085d76eed5a979",
+      "map.svg": "752c2cbb3ccea79f9172c77fa716406044d449ad"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "J-7/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Tones on the ramp and the aqueducts do not follow the height"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "I-7/b3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The drop shadow beside the ramp lies on the higher side"
+      },
+      {
+       "id": "F014",
+       "role": "compose",
+       "cell": "I-10/b4",
+       "severity": "low",
+       "category": "design",
+       "title": "Half-opacity walls make dark knots where they meet"
+      },
+      {
+       "id": "F018",
+       "role": "data",
+       "cell": "G-4/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Yahse Hunting Grounds still has the dark label of an exit to a city"
+      }
+     ],
+     "remarks": {
+      "decorator:labels-as-before": "1079b7b21c40",
+      "decorator:yahse-exit-red": "33c75277a24e"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -284,7 +334,42 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:labels-as-before",
+     "decorator:yahse-exit-red"
+    ],
+    "remarks": {
+     "decorator:labels-as-before": "1079b7b21c40",
+     "decorator:yahse-exit-red": "33c75277a24e"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+      "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+      "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+     },
+     "cartographer": {
+      "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
+      "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+      "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+      "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+      "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6176b434ea07ae4a1eb8f4c080bf7d9bf5642977",
+      "drawing.svg": "1404407d68d28194e4ce2da9d43ee84ead0bb781",
+      "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
+      "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+      "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+      "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+      "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -327,6 +412,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 4 started: regeneration ticket #190; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
