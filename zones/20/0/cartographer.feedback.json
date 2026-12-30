@@ -7,7 +7,7 @@
    "by": "Bev",
    "at": "2026-12-30",
    "kind": "draw",
-   "text": "Draw the gate at the way to the Spire of Mea (I-6) like the three gates at the round ends: two short built walls (rm-s-wall_built) at y 736, one from the outline at (1171,736) to (1179,736), one from (1189,736) to the outline at (1197,736). About 10 px stay open between them. The outline and the floor of the way stay as they are.",
+   "text": "Draw the gate at the way to the Spire of Mea (I-6) like the three gates at the round ends: two short built walls (rm-s-wall_built) at y 736, one from the outline at (1171,736) to (1179,736), one from (1189,736) to the outline at (1197,736). About 10 px stay open between them. The remark spire-ground-plain-floor says how the outline and the floor of the way go on.",
    "why": "Bev's check of 2026-12-30; an editor's word counts more: the height map has a thin wall on both sides here, as at the gates at 1440,736, 608,1312 and 1504,1376, which are drawn with theirs. A doorway has its true width (R-06).",
    "applies_to": {
     "box": [
@@ -32,6 +32,23 @@
      217.25,
      156.5,
      240.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "spire-ground-plain-floor",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw the way to the Spire of Mea and the ground round it as ordinary floor of the North Island. Take floor-3, the way that fades out, away and let floor-2 run on without a seam through these points: (1171, 736) (1178, 767) (1172, 778) (1172, 790) (1167, 804) (1165, 814) (1158, 827) (1147, 835) (1141, 841) (1124, 846) (1105, 841) (1099, 829) (1091, 818) (1077, 814) (1063, 820) (1058, 833) (1065, 847) (1084, 856) (1102, 865) (1108, 881) (1105, 898) (1108, 915) (1122, 934) (1134, 951) (1147, 961) (1164, 968) (1173, 981) (1169, 995) (1161, 1015) (1166, 1036) (1184, 1042) (1202, 1036) (1207, 1016) (1200, 996) (1195, 981) (1204, 968) (1221, 961) (1234, 951) (1246, 934) (1260, 915) (1263, 898) (1260, 881) (1266, 865) (1284, 856) (1303, 847) (1310, 833) (1305, 820) (1291, 814) (1277, 818) (1269, 829) (1263, 841) (1244, 846) (1227, 841) (1221, 835) (1209, 827) (1203, 814) (1200, 804) (1196, 790) (1191, 782) (1194, 771) (1189, 758) (1197, 736). Draw the same line in full strength as natural wall (rm-s-wall), joined at both ends to wall-tc3e02, which ends at (1171, 736) and (1197, 736) now, so that the island has one closed outline round the way and the Spire. Nothing fades and nothing is pale there. The two short gate walls at y 736 that the remark spire-gate-side-walls asks for are drawn too, with about 10 px open between them. The tower itself is the decorator's.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden asked for it on 2026-12-30, the same as on Promyvion - Holla: the Spire stands on ordinary floor that joins the island, and the way to it is plain floor. The data has no walkable floor round the Spire, because the way there leads to another zone. The floor is Akaden's wish and goes before F-04 and, for the fading way, before E-02 here. The game map colours this ground like the islands.",
+   "applies_to": {
+    "box": [
+     263.75,
+     181.25,
+     328.75,
+     261.25
     ]
    },
    "units": "map"
