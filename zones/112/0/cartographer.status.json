@@ -36,6 +36,23 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -95,7 +112,7 @@
     ]
    },
    "id": "crevasses",
-   "text": "The long brown shapes between x 548 and x 703 are deep cracks, drawn as pits (W-12); the game map leaves them out. Most are only 2 to 8 px wide in the data and are drawn about 12 px wide, so the snow beside them is a few px narrower than it is. People walk between them; the way to the castle passes at (560, 944), 10 px between the two pits' lines. The pits at the field's edge end where the rock begins. No arrow belongs at any of them.",
+   "text": "The long brown shapes between x 548 and x 703 are deep cracks, drawn as pits (W-12); the game map leaves them out. Most are only 2 to 8 px wide in the data and are drawn about 12 px wide, so the snow beside them is a few px narrower than it is. People walk between them, except at (662, 882), where wall-54 is a cliff that joins two pits; the way to the castle passes at (560, 944), 10 px between the two pits' lines. The pits at the field's edge end where the rock begins. No arrow belongs at any of them.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
@@ -236,6 +253,21 @@
    },
    "outputs": {
     "drawing.svg": "0d2f75711e36e443fdc5b65ab7fd57340a4a198e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   },
+   "outputs": {
+    "drawing.svg": "2b29fe62132238b2c322e1c1b9285e40510f32d9"
    }
   }
  ]

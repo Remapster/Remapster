@@ -1,13 +1,14 @@
-# Cartographer's report, Xarcabard (112/0), round r0
+# Cartographer's report, Xarcabard (112/0), round r1
 
-A run for a regeneration ticket. There were no remarks for the cartographer. Four findings were open; all four are fixed.
+A run for a regeneration ticket. There were no remarks for the cartographer. Four findings were open in r0 and one in r1; all are fixed.
 
 ## Findings
 
 - F009: the far cliffs are pale. The field's edge and the mesas keep their full strength.
-- F010: the cracks in the west are closed pits. Those at the field's edge end where the rock begins. Most are widened to about 12 px, and the ways between them stay open.
+- F010: the cracks in the west are closed pits. Those at the field's edge end where the rock begins. Most are widened to about 12 px, and the ways between them stay open, but for the cliff of F011.
 - F007: the line goes round the rock's tip at (681, 883), and the floor with it.
 - F008: the cliff over the east tunnel is one line, from (1367, 959) round to (1344, 983). wall-34 is now part of wall-33.
+- F011 (r1): a short wall line, wall-54, closes the gap between two pits at (662, 882). The snow drops there from about 19 to 11 yalm, and people are stopped from both sides.
 
 ## Beyond the findings
 
