@@ -1,25 +1,23 @@
-# Review r0 of 75/5 (Bhaflau Remnants), for the regeneration ticket (#323)
+# Review r1 of 75/5 (Bhaflau Remnants), for the regeneration ticket (#323)
 
-The ticket is right, and the map does not have it yet. Three new findings, all medium and all for the cartographer, all at the north end of the hall:
+The map now has what the ticket asks for. F002, F003 and F004 are fixed, and there are no new findings:
 
-1. The curved low end is out of reach, but its lines are as strong as those of the walked hall (F-03).
-2. The ring of the round platform looks open from the walkway, though a wall nobody sees stands on both sides.
-3. The shaft inside the ring is marked as a hole (W-11); nobody can get into it, so it is a pit (W-12).
-
-This settles both doubts of my last report. `stops.geojson` has an unseen wall along the whole ledge at y 996 and round the walkway, so players cannot drop down, and the ledge needs no red arrow.
+- The curved low end of the hall has paler lines (F-03), so it reads as a part nobody reaches.
+- The walkway to the round platform is closed along both sides, so the ring no longer looks open.
+- The shaft is a brown pit (W-12), not a hole.
 
 ## Routes
 
 The map has no drawn exits, so the walk starts at the arrival point in the south chamber.
 
-- South chamber (H-9) to the west chamber (G-9), by the opening at (994,1184) and the west passage: clear.
-- South chamber (H-9) to the east chamber (I-9), by the opening at (1054,1184) and the east passage: clear.
-- South chamber (H-9) to the hall (H-8), by the door at (1024,1152), the stairs and the door at (1024,1088): clear.
-- Hall (H-8) onto the walkway: the way in is clear, but the ring looks open on both sides (finding 2) and the shaft looks like a way down (finding 3).
-- Hall (H-8) to the curved end (H-7): the ledge closes it, but nothing shows that no other way leads in (finding 1).
+- South chamber (H-9) to the west chamber (G-9), by the opening at (994,1184) and the west passage: clear (r0).
+- South chamber (H-9) to the east chamber (I-9), by the opening at (1054,1184) and the east passage: clear (r0).
+- South chamber (H-9) to the hall (H-8), by the door at (1024,1152), the stairs and the door at (1024,1088): clear (r0).
+- Hall (H-8) onto the walkway: clear. It ends over the pit, and its sides are closed.
+- Hall (H-8) to the curved end (H-7): closed by the ledge, and the pale lines say that nobody gets there.
 
 ## Unsure, for the editors
 
-- **Floor or not in the curved end.** The ticket says it "is drawn as floor". I ask for paler lines and leave the floor, because F-03 says so and the game map gives that end its floor colour. If the editors want no floor there, a remark has to say it.
-- **The unseen wall** comes from the simulated walker's data. Nobody has tried the ledge in the game, as far as my files say.
-- **The two side teleporters.** The brief lists them as ways to Alzadaal Undersea Ruins, set by hand and not exact. The map has no name there. E-04 asks for one at a door, gate or boat and does not mention teleporters, so I raised nothing.
+- **Floor and pale lines in the curved end.** The ticket says it "is drawn as floor". The floor is still there, with paler lines round it, as F-03 has it for a part nobody reaches. The game map gives this end its floor colour, and for that case F-03 leaves the choice to an editor. If you want full lines, or no floor there, a remark has to say it.
+- **The unseen wall** along the ledge and the walkway comes from the simulated walker's data. Nobody has tried it in the game, as far as my files say. If players can drop down after all, the lines need their full strength again and the ledge a red arrow (E-09).
+- **The two side teleporters.** The brief lists them as ways to Alzadaal Undersea Ruins, set by hand and not exact. They have no name on the map. E-04 names doors, gates and boats, not teleporters, so I raised nothing; the decorator asks the same. The zone's other maps should show how it is done (Z-01).
