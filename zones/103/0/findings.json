@@ -427,6 +427,32 @@
     "K-15": "coast runs on to the map field's south edge as on the game map"
    },
    "summary": "The map reads well: all four exits, the covered ways and the names are there and every way can be followed. What the ticket asks for is not done: three palms still stand on the road south of the outpost, so that it seems to break off. That is the only finding; the other roads are free of stencils."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-30T08:06Z",
+   "reviewed": {
+    "decor.svg": "719c8e0748be7ed1673fa3f173d9c5d151c3eb8b",
+    "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+    "labels.json": "5baaa86b6a9a1ea1baf4de7232ead7d04088d8a9",
+    "map.svg": "29b518db9758e07b90b878b7deb37b42199d0140"
+   },
+   "coverage": {
+    "H-7": "outpost clean, the road leaves it to the east and south without a break",
+    "I-7": "unchanged: oasis palms in the road's loop cover none of it, ledge clean",
+    "H-8": "the three palms stand on open sand east of the road, about 11 px off it, clear of cliff and ledge; the road is seen whole",
+    "I-8": "road loop and ledges clean, the moved palms do not reach in here",
+    "F-7": "unchanged: palm group clear of cliff and ledge",
+    "G-7": "unchanged: cliff, rock and leader clean",
+    "F-8": "unchanged: ledge, cliff and Whitebone palms clean",
+    "G-8": "the road's west stretch and its way down are free now, nothing stands on them; ledge and rock clean",
+    "F-9": "unchanged: beach, shore and cliff joined",
+    "G-9": "unchanged: way to Selbina open and fading, the name as selbina-label asks",
+    "H-9": "unchanged: cliff, shore and wreck clean, the palms keep north of it",
+    "I-9": "unchanged: Siren Sands, shore and blind tunnel clean"
+   },
+   "summary": "The map has what the ticket asks for: the three palms south of the outpost stand on the sand beside the road, which now runs unbroken from the outpost toward Selbina. All four exits, the covered ways and the names are in order, and no finding is open."
   }
  ],
  "findings": [
@@ -687,7 +713,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "three palms cover the road south of the outpost",
@@ -711,6 +737,13 @@
       "palm-selbina-2",
       "palm-selbina-3"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 6: no crown, trunk or frond of the three palms touches the road or its soft edge, and the road runs unbroken from the outpost to its end at about 916,1086. The group stands clear of wall-ta7fc6 and ledge-tb7f36."
     }
    ]
   }
