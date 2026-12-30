@@ -1,0 +1,14 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "channels-run-on-beside-the-ways",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Where a walkway goes through the wall between two basins, the channel runs on along both sides of it, as a strip about 7 px wide and 16 px long. Now the two lines of the wall run right up to the walkway and close the channel there. End both lines 7 px before the edge of the walkway (16 px from its middle) and join them there with a short line across, on both sides of the walkway, so that the channels of the two basins join. Do it at all 15 places, given by the middle of the walkway in px. Walkway from north to south: (704, 832), (832, 960), (960, 960), (1216, 960), (1216, 1088), (832, 1216), (1088, 1216), (1216, 1216), (960, 1344). Walkway from west to east: (768, 768), (1024, 768), (1280, 768), (896, 1280), (1024, 1280), (1280, 1280). The walkway itself stays as it is. The strips are channel, not floor: tell the decorator in your handoff that the water now goes on through them.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the ground of the channel goes on beside the walkway at each of these places in the ground texture, about 2.2 yalms wide and 5 yalms long, more than W-07 lets go, and the twelve maps of this zone without the numbers 5, 7 and 9 draw it (Z-01)."
+  }
+ ]
+}
