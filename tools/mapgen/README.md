@@ -50,8 +50,8 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg advance 246 --done ROLE` | the same step for sessions started by hand |
 | `./mg next 246` | what comes next, and why |
 | `./mg q [--count N]` | the open regeneration tickets, GitHub issues for finished maps whose files, feedback or original changed on master: lowest number first, with map, age and who claimed it (SPEC 48) |
-| `./mg q next N` | claim the N oldest free ones and run them side by side, each in a checkout of its own; in the background. Compose-only tickets get no run and are left out |
-| `./mg q compose [N]` | claim the free compose-only tickets, compose their maps and pictures without any session, and open one pull request that closes them; in the background |
+| `./mg q next N` | take the N oldest free jobs, side by side; in the background. A job is one ticket's run, in a checkout of its own, or all free compose-only tickets together, as `q compose` does them |
+| `./mg q compose [N]` | the composing alone: claim the free compose-only tickets, compose their maps and pictures without any session, and open one pull request that closes them; in the background |
 | `./mg q regen 9/3 76 [--kind K] [--why T] [--fresh] [--alternates]` | open a ticket by hand for each map (a zone: all its maps, also those never drawn), or comment on its open one. `--kind` is the work it needs: `compose-only`, `review-loop` or `full-regeneration`, and the larger one wins (its name on a line of its own in a member's comment, such as `review-loop`, asks for one too). `--why` reaches the roles and without `--kind` means full-regeneration, `--fresh` draws from nothing, but for the places of the labels |
 | `./mg q regen --all`, `--type dungeon,city`, `--event abyssea` `[--except 222,9/3] [--dry-run]` | the same for finished maps, chosen by type and theme. When a change to mapgen needs it: the skill `map-generation-changes` |
 | `./mg q claim 246`, `./mg q release 246` | claim one ticket and start nothing; give it back |

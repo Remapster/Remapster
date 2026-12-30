@@ -229,7 +229,7 @@ class Regen(Queue):
         return Q.kind_of([x, *self.hub.comments(x['number'])])
 
     def test_each_kind_shows_on_a_new_ticket(self):
-        for kind, labels, says in (('compose-only', ['mapgen-compose-only'], 'No role works'),
+        for kind, labels, says in (('compose-only', ['mapgen-queue', 'mapgen-compose-only'], 'No role works'),
                                    ('review-loop', ['mapgen-queue', 'mapgen-review-loop'], 'only when a finding sends the map back'),
                                    ('full-regeneration', ['mapgen-queue', 'mapgen-full-regeneration'], 'generated again')):
             with self.subTest(kind):

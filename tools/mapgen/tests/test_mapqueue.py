@@ -46,7 +46,7 @@ class Pushes(Queue):
         self.gh.pr(12, c)
         self.assertEqual(self.push(self.at, c), {'900/1': 'opened'})
         [x] = self.gh.issues.values()
-        self.assertEqual((x['title'], x['labels']), ('Regeneration ticket: Test Zone (900/1)', ['mapgen-compose-only']))
+        self.assertEqual((x['title'], x['labels']), ('Regeneration ticket: Test Zone (900/1)', ['mapgen-queue', 'mapgen-compose-only']))
         for part in ('Zone: 900, Test Zone', 'Map: 900/1, Floor 1', f'In #12, commit {c}:', '`zones/900/1/decor.svg`', '`zones/900/1/labels.json`'):
             self.assertIn(part, x['body'])
         self.assertNotIn('readme', x['body'])
@@ -273,13 +273,22 @@ class Pushes(Queue):
         c = self.commit('one', {'zones/900/1/decor.svg': '1', 'zones/900/0/decorator.feedback.json': said})
         self.push(self.at, c)
         got = {Q.OF_MAP.search(x['body'])[1]: (x['labels'], re.search(r'Kind of work: (.*)', x['body'])[1]) for x in self.gh.issues.values()}
-        self.assertEqual(got, {'900/1': (['mapgen-compose-only'], 'compose-only'),
+        self.assertEqual(got, {'900/1': (['mapgen-queue', 'mapgen-compose-only'], 'compose-only'),
                                '900/0': (['mapgen-queue', 'mapgen-review-loop'], 'review-loop')})
         d = self.commit('remark', {'zones/900/1/decorator.feedback.json': said, 'zones/900/1/labels.json': '{"labels": []}'})
         self.push(c, d)                                                                                    # the larger of the two
         [x] = [x for x in self.gh.issues.values() if '900/1' in x['title']]
         self.assertEqual(sorted(x['labels']), ['mapgen-queue', 'mapgen-review-loop'])
         self.assertIn('Kind of work: review-loop', x['body'])
+
+    def test_showing_a_kind_never_takes_the_queue_label_off(self):
+        n = self.ticket('900/1', labels=['mapgen-compose-only'])                                           # as they were opened before
+        self.assertEqual(self.hub.tickets()['900/1']['number'], n)
+        for kind in (*Q.KINDS, *reversed(Q.KINDS)):
+            with self.subTest(kind):
+                self.hub.show(self.gh.issues[n], kind)
+                self.assertEqual(sorted(self.gh.issues[n]['labels']), sorted(['mapgen-queue', f'mapgen-{kind}']))
+        self.assertNotIn(('DELETE', f'issues/{n}/labels/mapgen-queue'), self.gh.writes())
 
     def test_a_claimed_ticket_from_before_keeps_its_label(self):
         n = self.ticket('900/1')
