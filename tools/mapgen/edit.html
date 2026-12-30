@@ -784,7 +784,7 @@ function buildStage(t) {
   if (p.edge) s.hold.append(picture(p.edge));
   if (ownShapes(t)) shapeLayers(t, s);
   s.below.onerror = () => note('The picture of this map could not be made. Close the map and open it again.', { bad: true });
-  s.loaded = Promise.all([...s.hold.querySelectorAll('img')].map(came)).then(() => { s.ready = true; paint(); sharper(s, 'below', p.below_large); });
+  s.loaded = Promise.all([...[...s.hold.querySelectorAll('img')].map(came), s.decor?.loaded]).then(() => { s.ready = true; paint(); sharper(s, 'below', p.below_large); });
   return s;
 }
 const came = img => img.decode().then(() => { img.decoding = 'sync'; }, () => {});       // from then on it is there in the same frame as the rest
@@ -2193,7 +2193,7 @@ function shapeLayers(t, s) {
   d.fade.innerHTML = `<rect width="${SIDE}" height="${SIDE}" fill="#fff"/>`;
   d.fills.prepend(d.fade);
   s.below.after(d.water, d.bare, d.fills, d.light, d.lines, d.items);
-  Promise.all([d.bare.decode(), d.lines.decode(), askCrossed(t, d)]).then(() => { d.bare.decoding = d.lines.decoding = 'sync'; d.ready = true; paint(); sharper(d, 'bare', p.bare_large); sharper(d, 'lines', p.lines_large); },
+  d.loaded = Promise.all([d.bare.decode(), d.lines.decode(), askCrossed(t, d)]).then(() => { d.bare.decoding = d.lines.decoding = 'sync'; d.ready = true; paint(); sharper(d, 'bare', p.bare_large); sharper(d, 'lines', p.lines_large); },
     () => note('The land of this map could not be drawn without its shapes. Close the map and open it again.', { bad: true }));
 }
 function paintShapes(t) {
@@ -2235,21 +2235,23 @@ function crossing(t, d, i) {                             // what the server is a
   const a = i.attrs, of = i.tag === 'use' && sizeOf(a.href);
   if (of?.glow !== 'arrow' || !d.pics.line_fade) return null;
   const g = fullGlow(d.pics.glow.arrow, stencilGlow(t, i)), scale = (num(a.width) || of.size[0]) / of.size[0];
-  return g.width_px && g.strength ? { id: of.id, x: num(a.x), y: num(a.y), scale, transform: a.transform || '', reach: g.width_px * scale } : null;
+  return g.width_px && g.strength ? { id: of.id, x: num(a.x), y: num(a.y), scale, transform: a.transform || '', width_px: g.width_px } : null;
 }
 async function askCrossed(t, d) {                        // one question at a time: what has changed meanwhile is the next one
   const want = d.asking ? [] : itemsOf(t.state).map(i => crossing(t, d, i)).filter(w => w && !d.crossed.has(JSON.stringify(w)));
   if (!want.length) return;
   d.asking = true;
+  let again = true;
   try {
-    const { crossed } = await call('POST', `/api/crossed/${t.map}`, { arrows: want });
+    const { crossed } = await call('POST', `/api/crossed/${t.map}`, { stamp: d.pics.stamp, arrows: want });
     if (d.crossed.size > 2000) d.crossed.clear();        // of long moves
     want.forEach((w, n) => d.crossed.set(JSON.stringify(w), crossed[n]));
   } catch (e) {
-    if (e.code) { for (const w of want) d.crossed.set(JSON.stringify(w), ''); failed('The walls under the red arrows are shown without their fade.', e); } else await wait(1500);
+    again = !e.code;                                     // what the server cannot answer is asked again when a shape changes
+    if (again) await wait(1500); else if (!d.said) { d.said = true; failed('The walls under the red arrows are shown without their fade.', e); }
   }
   d.asking = false;
-  if (t.stage?.decor === d) { d.of = null; paint(); }
+  if (again && t.stage?.decor === d) { d.of = null; paint(); }
 }
 function fadeLines(t, d) {
   const was = d.fade.children.length;

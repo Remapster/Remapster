@@ -288,10 +288,13 @@ class Editor:
         return self.drawn(self.bundle(key), body)
 
     def crossed(self, key, body):
-        try:
-            return {'crossed': pic().crossed(self.bundle(key), body['arrows'])}
-        except (KeyError, TypeError, ValueError, StopIteration) as e:
-            raise Refused(400, f'What the page said of the red arrows cannot be read: {type(e).__name__}: {e}') from None
+        stamp, arrows = body.get('stamp'), body.get('arrows')
+        if not isinstance(stamp, str) or not isinstance(arrows, list):
+            raise Refused(400, 'No red arrows came with that.')
+        got = pic().crossed(self.bundle(key), stamp, arrows)
+        if got is None:
+            raise Refused(404, 'There is no such picture.')
+        return {'crossed': got}
 
     def put_draft(self, key, body):
         try:

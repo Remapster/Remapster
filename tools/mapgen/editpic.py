@@ -187,8 +187,11 @@ def _make(bundle, stamp, name):
         if name == SHARP:                        # nobody waits for this one, so the ground for `draw` comes with it
             _tint(bundle, stamp)
         return _png(svg, SMALL if name == BELOW else LARGE)
+    if name in (LINES, LINES_SHARP):
+        with open(_lines_svg(bundle, stamp), 'rb') as fh:
+            return _png(fh.read(), LAND[name])
     if name in LAND:
-        return _png(etree.tostring(_land(bundle, name in (LINES, LINES_SHARP))), LAND[name])
+        return _png(etree.tostring(_land(bundle, False)), LAND[name])
     if name == WHOLE:
         with _rsvgs, open(_map(bundle), 'rb') as fh:
             img = P.render(fh.read(), bundle.repo)
@@ -245,27 +248,45 @@ def _land(bundle, lines):
     return _without(root, (*LIVE, *editdecor.BARE, 'steps.gen.light', 'paper', *ids))
 
 
+def _lines_svg(bundle, stamp):
+    """The file of what the picture `lines` shows, kept with it: the walls that the page has may be older than map.svg."""
+    out = os.path.join(folder(bundle, stamp), 'lines.svg')
+    if not os.path.exists(out) and stamp == stamp_of(bundle):
+        _once(out, lambda: etree.tostring(_land(bundle, True)))
+    return out
+
+
 @functools.lru_cache(KEEP)
-def _lines(key, repo, stamp):
-    bundle = Bundle(key, repo)
-    return AF.Lines(_land(bundle, True), [lid for lid, _ in C.layer_ids(repo)])
+def _lines(path, layers):
+    return AF.Lines(etree.parse(path, etree.XMLParser(huge_tree=True)).getroot(), layers)
 
 
-@functools.lru_cache(None)
-def _outline(name, repo):
-    return next(s['outline'] for s in editdecor.stencils(repo) if s['id'] == name)
+def _outline(path):
+    return editdecor.LIGHT.search(_text(path))[1]
 
 
-def crossed(bundle, arrows):
-    """For each of the red `arrows`, where its glow fades the picture `lines` (arrowfade.Lines), as path data in map units; '' where it
-    crosses no line. An arrow is the `id` of its stencil, `x`, `y`, `scale` and `transform` of its <use> in px, and `reach`, how far its
-    glow goes in px."""
-    out = []
+def crossed(bundle, stamp, arrows):
+    """For each of the red `arrows`, where its glow fades the picture `lines` of `stamp` (arrowfade.Lines), as path data in map units; ''
+    where it crosses no line, and for one that cannot be read. An arrow is the `id` of its stencil, `x`, `y`, `scale` and `transform` of its
+    <use> in px, and `width_px` of its glow. None when the picture is of an older map and no longer there."""
+    path = STAMP.fullmatch(stamp) and _lines_svg(bundle, stamp)
+    if not path or not os.path.exists(path):
+        return None
     with _reading:                                # the first one reads the map, and the others wait for it
-        lines = _lines(bundle.map, bundle.repo, stamp_of(bundle))
-    for a in arrows:
+        lines = _lines(path, tuple(lid for lid, _ in C.layer_ids(bundle.repo)))
+
+    def one(a):
+        if a['id'] not in G.ARROWS:
+            return ''
         m = np.diag([1 / LY.PX, 1 / LY.PX, 1]) @ AF.matrix(a['transform']) @ [[a['scale'], 0, a['x']], [0, a['scale'], a['y']], [0, 0, 1]]
-        out.append(D.poly_d(lines.crossed(_outline(a['id'], bundle.repo), m, a['reach'] / LY.PX)))
+        reach = a['width_px'] * math.sqrt(abs(np.linalg.det(m[:2, :2])))
+        return D.poly_d(lines.crossed(_kept(os.path.join(bundle.repo, D.STENCIL_DIR, f'{a["id"]}.svg'), _outline), m, reach)) if np.isfinite([*m.flat, reach]).all() else ''
+    out = []
+    for a in arrows:
+        try:
+            out.append(one(a))
+        except (KeyError, TypeError, ValueError, OverflowError):
+            out.append('')
     return out
 
 

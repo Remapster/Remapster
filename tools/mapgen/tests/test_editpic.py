@@ -143,8 +143,8 @@ class AnArrow(unittest.TestCase):
         cls.b = cls.repo.bundle(OPEN.replace(SIDES, ledge), FLAT, decor('').replace('<g id="decorations"/>', f'<g id="decorations">{cls.USE.format(x=109)}</g>'), theme='field')
         cls.root = parse(compose.build(cls.b, cls.repo.root))
 
-    def crossed(self, x, **more):
-        return E.crossed(self.b, [{'id': 'one-way', 'x': 4 * x, 'y': 260, 'scale': 1, 'transform': '', 'reach': 4, **more}])[0]
+    def crossed(self, x, stamp=None, **more):
+        return E.crossed(self.b, stamp or E.stamp_of(self.b), [{'id': 'one-way', 'x': 4 * x, 'y': 260, 'scale': 1, 'transform': '', 'width_px': 4, **more}])[0]
 
     def test_the_picture_of_the_lines_has_no_fade(self):
         masks = lambda root: [e for e in root.iter() if (e.get('mask') or '').startswith(f'url(#{AF.MASK}.')]
@@ -168,10 +168,24 @@ class AnArrow(unittest.TestCase):
             was = fh.read()
         self.addCleanup(atomic_write, path, was)
         ledge = by_id(root := etree.fromstring(was.encode()), 'ledge')
-        self.assertTrue(self.crossed(109))
+        old, there = E.stamp_of(self.b), self.crossed(109)
         ledge.getparent().remove(ledge)
         atomic_write(path, etree.tostring(root, encoding='unicode'))
         self.assertEqual(self.crossed(109), '')
+        self.assertTrue(there)
+        self.assertEqual(self.crossed(109, stamp=old), there)                     # a page that still shows the picture from before
+        self.assertIsNone(E.crossed(self.b, '0' * 12, []))
+
+    def test_what_cannot_be_read_spoils_no_other(self):
+        good = {'id': 'one-way', 'x': 436, 'y': 260, 'scale': 1, 'transform': '', 'width_px': 4}
+        bad = [{}, 7, {**good, 'id': 'tree'}, {**good, 'x': float('inf')}, {**good, 'x': 10 ** 400}, {**good, 'y': None}, {**good, 'transform': 'skewX(3)'}, {**good, 'transform': 'rotate(1 2)'}]
+        *none, last = E.crossed(self.b, E.stamp_of(self.b), [*bad, good])
+        self.assertEqual((none, bool(last)), ([''] * len(bad), True))
+
+    def test_a_scale_in_the_transform_widens_the_glow_too(self):
+        once, twice = (self.crossed(**more) for more in ({'x': 98, 'y': 238, 'scale': 2}, {'x': 49, 'y': 119, 'transform': 'scale(2)'}))
+        self.assertTrue(once)
+        self.assertEqual(once, twice)
 
     def test_the_strength_is_that_of_the_tokens(self):
         with open(os.path.join(self.repo.root, compose.TOKENS), encoding='utf-8') as fh:
