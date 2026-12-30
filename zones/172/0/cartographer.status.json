@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a2f688138fe0f8f099309694e117a821d5c4a091",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -182,14 +200,72 @@
     ]
    },
    "id": "chamber-clutter-left-out",
-   "text": "Sheds, crates, the rubble heap and the low rock steps in the great chamber are left out, as on the game map. The traced lines there are not used. The same goes for the shelves in the four cells and the block in the hall at (1059, 792).",
+   "text": "Sheds, crates, the rubble heap and the rock steps along the sides of the great chamber are left out, as on the game map. The upper rock steps are not low: see chamber-upper-steps. The same goes for the shelves in the four cells and the crates in the hall round (1059, 792) and (1050, 803).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
+  },
+  {
+   "id": "canal-bank-ledges-drawn",
+   "applies_to": {
+    "box": [
+     956,
+     780,
+     1030,
+     888
+    ]
+   },
+   "text": "Six short ledges (ledge-1 to ledge-6) stand where the tunnel mouths drop about 2 yalm to the canal banks, by the remark canal-bank-ledges. The ways over the bridge and onto the water work are open between them. No red arrow at any of the six: nobody has tried in the game whether people can drop there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "canal-banks-cut-off",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     960,
+     512,
+     1024,
+     1153
+    ]
+   },
+   "text": "The five pieces of canal bank have no open way to them on purpose: ledge-1 to ledge-6 close them off from the tunnel mouths, by the remark canal-bank-ledges. Their walls keep full strength, as it is not known whether people can drop onto the banks. If somebody finds that they cannot, F-03 asks for paler lines there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "chamber-upper-steps",
+   "applies_to": {
+    "box": [
+     1047,
+     1048,
+     1194,
+     1193
+    ]
+   },
+   "text": "A question, nothing was changed: in the great chamber the upper rock steps stand 2 to 2.5 yalm above the ground before them (about -6.6 up to -4.3), in the west at x 1057, y 1125, in the east at x 1181, y 1112, in the south at x 1124, y 1183, with narrower ones between. The data gives no way up. W-05 would ask for a ledge there; the game map draws none, and the last runs left them out as low steps. The lower steps in front of them are about 0.5 to 1 yalm and need none. Should the upper ones get a line?",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -222,6 +298,22 @@
    },
    "outputs": {
     "drawing.svg": "a143c0350617735c042a0da0ade2e90debd837fe"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a2f688138fe0f8f099309694e117a821d5c4a091",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   },
+   "outputs": {
+    "drawing.svg": "96d3f69b2d787efc3bd790cc4faf8b13b0306ed2"
    }
   }
  ]
