@@ -185,11 +185,10 @@ impl Core {
             // The same button closes it.
             Action::OpenLayers => {
                 let (layers, turns) = (self.behaviour.layers.minimap, self.behaviour.turns);
-                let route = self.home().is_some_and(|id| self.index.has_route(id));
                 let button = self.layout.as_ref().and_then(|l| l.items.iter().find(|i| i.part == Part::Layers));
                 self.menu = button
                     .filter(|_| menu.is_none() && self.behaviour.minimap)
-                    .map(|b| Menu::of_minimap(layers, route, turns, b.area().rect()));
+                    .map(|b| Menu::of_minimap(layers, turns, b.area().rect()));
                 self.opened += 1;
             }
             // Nothing opens for later while everything hides.
@@ -205,6 +204,9 @@ impl Core {
             Action::Back => self.full.back(),
             Action::Go(map) => self.full.go(Some(map).filter(|m| self.can_draw(*m)), self.home()),
             Action::GoZone(zone) => self.full.go(self.first_map(zone), self.home()),
+            Action::ToggleLayer(state::ViewKind::Minimap, Layer::Route) => {
+                self.chat = Some("The route is a layer of the full map. Open that first: rmap full".into());
+            }
             Action::ToggleLayer(view, layer) => {
                 self.change(|own, now| {
                     let mut shown = [now.behaviour.layers.minimap, now.behaviour.layers.full][view as usize];

@@ -119,6 +119,11 @@ class StopsTest(unittest.TestCase):
             (p, _), = lines(ledge(200).floor(30, n, 42, n + 8, 4, h1=0))
             self.assertTrue(p['way_back'])
 
+    def test_an_object_lost_far_away(self):
+        """Zone 261 has one ten million yalms off, with a grid as wide no memory would be enough."""
+        far = np.array([[(0, -1e7, 0), (9, -1e7, 0), (0, -1e7 + 9, 0)], [(0, 0, 0), (9, 0, 0), (0, 9, 0)]])
+        self.assertEqual(stops.near_the_map(far).tolist(), [False, True])
+
     def test_the_side_of_the_map(self):
         self.assertEqual(stops.compass([(0, 0), (10, 0)]), 'S')
         self.assertEqual(stops.compass([(0, 0), (0, 10)]), 'W')

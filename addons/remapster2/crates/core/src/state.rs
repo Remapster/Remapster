@@ -218,7 +218,7 @@ pub enum Layer {
     Party,
     /// What the players put there themselves.
     Pins,
-    /// A hand-drawn way that is hard to find, on the few maps that have one: `pack::Map::route`.
+    /// A hand-drawn way that is hard to find, on the few maps that have one: `pack::Map::route`. Only the full map has this layer.
     Route,
 }
 
