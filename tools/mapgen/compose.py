@@ -573,6 +573,7 @@ def colour_of(tokens, value):
 # ---- tone by height (SPEC 10.1) -------------------------------------------------------------------------------------
 
 UPPER_DH = 2.0          # yalm: a drawn floor's heights this near the floor round it are its own (Heights.under_upper)
+UNREACHED_CORE = 3.0    # yalm: floor nobody reaches is a place, not a strip along a wall, where it is twice as wide as this
 UPPER_RING = 4.0        # yalm: how far round such a patch the floor of its tone region is read
 
 
@@ -597,7 +598,7 @@ class Heights:
         self.fit(self.hi)
 
     def read(self, folder, k):
-        h = imgio.read_height(folder, f'heightmap.L{k}')[0]
+        h = imgio.read_height(folder, f'heightmap.{k if isinstance(k, str) else f"L{k}"}')[0]
         while self.most and h.shape[0] > self.most and h.shape[0] % 2 == 0:
             h = h[::2, ::2]
         return h.copy() if h.base is not None else h
@@ -615,7 +616,10 @@ class Heights:
         split by the drawn walls). Each such patch whose own heights lie more than UPPER_DH from the median of its
         region's floor round it (UPPER_RING yalm wide) takes the heights of the data level whose median in it lies
         nearest that median, and within UPPER_DH of it: the plaza keeps
-        the plaza's tone, and a street through a gate under a rampart nobody drew keeps the street's. Changes self.h;
+        the plaza's tone, and a street through a gate under a rampart nobody drew keeps the street's. In such a patch another
+        level's heights stand in where the chosen one has none, or lies far from the floor round it, and they do not
+        (253's ridge, which is on levels 1 and 2). A patch with neither heights of its own nor floor round it to go by has
+        those of the lowest level over it (two of 130's islands, which the data has a storey up). Changes self.h;
         returns how many pixels took a higher level's heights."""
         data = dict(self.h)
         for p in glob.glob(os.path.join(glob.escape(folder), 'heightmap.L*.json')):
@@ -657,6 +661,10 @@ class Heights:
                     part = lab[sl] == i
                     ring = ndimage.binary_dilation(part, iterations=ring_px) & rest[sl]
                     if not ring.any():
+                        over = next((data[j][win][sl][part] for j in upper if np.isfinite(data[j][win][sl][part]).any()), None)
+                        if over is not None and not np.isfinite(data[k][win][sl][part]).any():
+                            mine[sl][part] = over
+                            changed += int(part.sum())
                         continue
                     ref = float(np.median(own[sl][ring]))
                     meds = {}
@@ -669,11 +677,39 @@ class Heights:
                         continue                         # its own heights join its region: a ramp, a step
                     best = min(meds, key=lambda j: (abs(meds[j] - ref), j != k), default=k)
                     if best != k and abs(meds[best] - ref) <= UPPER_DH:
-                        sub = mine[sl]
-                        sub[part] = data[best][win][sl][part]   # no floor of that level there: filled from beside
+                        sub, take = mine[sl], data[best][win][sl][part]
+                        for j in [k] + upper:
+                            v = data[j][win][sl][part]
+                            take = np.where(~(np.abs(take - ref) <= UPPER_DH) & (np.abs(v - ref) <= UPPER_DH), v, take)
+                        sub[part] = take                 # no floor there of any such level: filled from beside
                         changed += int(part.sum())
             self.h[k] = raster
         return changed
+
+    def beyond(self, folder, drawing, Y):
+        """Drawn floor that nobody reaches from the exits has no height in the level maps: it takes its own from heights.py's map of such
+        floor, where a patch is large enough to be a place (UNREACHED_CORE). Else it would have the height of the nearest other floor:
+        a plateau's in wedges (266/0), a canyon's the same as the ground above it (265/0). Changes self.h; returns how many pixels."""
+        try:
+            own = self.read(folder, 'unreached')
+        except FileNotFoundError:                 # none here, or a map whose setup is older
+            return 0
+        got, yalm = 0, Y * self.size / 512
+        for k, floor in drawing.floors.items():
+            if floor.is_empty or k not in self.h or own.shape != self.h[k].shape:
+                continue
+            win, inside = poly_part(floor, self.size)
+            need = inside & ~np.isfinite(self.h[k][win]) & np.isfinite(own[win])
+            part, n = ndimage.label(need, np.ones((3, 3), bool))
+            if not n:
+                continue
+            core = ndimage.distance_transform_edt(np.pad(need, 1))[1:-1, 1:-1] > UNREACHED_CORE * yalm
+            need = np.isin(part, np.unique(part[core])) & need
+            if need.any():
+                self.h[k] = self.h[k].copy()
+                self.h[k][win][need] = own[win][need]
+                got += int(need.sum())
+        return got
 
     def set_main(self, level, floor, **how):
         """The main floor: the area-weighted median height of the drawn floor of the lowest level (`level`), so the
@@ -767,6 +803,7 @@ def heights_of(bundle, drawing, walls, frame, tokens, most=None):
     upper_px = h.under_upper(bundle.zone, drawing, {
         k: (tone_regions(g, walls.get(k, []), frame['s']) if town else polygons(g))
         for k, g in drawing.floors.items() if not g.is_empty}, frame['s'])
+    h.beyond(bundle.zone, drawing, frame['s'])
     points, bad = drawing.tone
     h.set_main(levels[0], drawing.floors.get(levels[0], Polygon()), points=points,
                min_range=sh.get('min_range', 0), min_side=sh.get('min_side', 0))
@@ -1639,6 +1676,15 @@ def place_decor(root, decor):
                 twin.set('id', f'decor.{gid}.{n}')
             edge = gid == 'water' and cls_of(el) and all(c.startswith('rm-m-') for c in cls_of(el))
             by_id(root, 'water.gen.edge' if edge else DECOR_MAP[gid]).append(twin)
+
+
+def fade_tints(decorations, ways):
+    """The water the decorator laid on the floor as a tint, among the decorations, fades out with the `ways` past the exits it lies
+    on (33/0): the mask of the ways on each such shape."""
+    for el in decorations.iter():
+        if isinstance(el.tag, str) and etree.QName(el).localname in SR.SHAPES and any(c.startswith('rm-f-water') for c in cls_of(el)) and not el.get('mask'):
+            if SR.area_of([r for r in SR.element_rings(el) if r[1]], True).intersection(ways).area > 0:
+                el.set('mask', 'url(#rm-way-fade)')
 
 
 def picture(root, parts, size):
@@ -3361,7 +3407,7 @@ def shading_key(bundle, src, frame, tokens, preview, repo='.'):
              json.dumps(frame, sort_keys=True), f'preview={bool(preview)}', shading_code(),
              np.__version__, shapely.__version__, scipy.__version__, PIL.__version__]
     parts += [f'{n} {file_hash(os.path.join(bundle.zone, n))}' for n in sorted(os.listdir(bundle.zone))
-              if n.startswith('heightmap.L')]
+              if n.startswith('heightmap.')]
     return hashlib.sha256('\n'.join(parts).encode()).hexdigest()[:32]
 
 
@@ -3609,6 +3655,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         on_way = any(ln.intersection(outside).length > ln.length / 2 for _, ln in tread_lines(decor))     # 245's ways to Upper and Port Jeuno
         for gid in ('terrain.gen.context', 'walls.gen', *(['steps.gen.stairs'] if on_way else [])):
             by_id(root, gid).set('mask', 'url(#rm-way-fade)')
+        fade_tints(by_id(root, DECOR_MAP['decorations']), outside)
     if tone_paths:
         add('shading.gen.tone', f'<g id="tone" opacity="{sh["opacity"]}" clip-path="url(#{clip})">'
             + ''.join(tone_paths) + '</g>')

@@ -1558,7 +1558,7 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
                     or (R.name in ('cartographer', REVIEWER) and name == WALLS)):
                 link(os.path.join(extracted, name), name)
     # The level maps of SPEC 7 give way to the extracted layers: the height maps are committed, the texture maps cached.
-    for d, level_maps in ((bundle.zone, 'heightmap.'), (bundle.cache, 'texturemap.')):
+    for d, level_maps in ((bundle.zone, 'heightmap.L'), (bundle.cache, 'texturemap.')):
         for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
             if d == bundle.zone and name == 'features.geojson':
                 with open(os.path.join(d, name), encoding='utf-8') as fh:

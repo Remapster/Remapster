@@ -1190,6 +1190,16 @@ class ComposeTests(unittest.TestCase):
         for i in covered:
             self.assertAlmostEqual(spans(root, i)[0], 250, delta=2)
 
+    def test_a_tint_on_a_way_past_an_exit_fades_with_it(self):
+        """33/0: water laid on the floor as a tint ended in a straight edge where floor and shore had faded out."""
+        for x, faded in ((290, True), (120, False)):
+            b = self.repo.bundle(PLAIN.replace('<g id="walls">', self.WAY.format('built', '') + '<g id="walls">'), {0: street(lambda x, y: 0 * x)},
+                                 decor=HEAD + f'<g id="decorations"><path id="tint" class="rm-f-water" d="M{x - 90},62 L{x},62 L{x},78 L{x - 90},78 Z"/></g></svg>')
+            with mock.patch('tools.mapgen.overhead.shares', return_value=[None]):
+                root = parse(compose.build(b, self.repo.root))
+            self.assertEqual(by_id(root, 'tint').get('mask'), 'url(#rm-way-fade)' if faded else None)
+            self.assertEqual(by_id(root, 'tint.vec') is not None, faded)                     # the addon has no masks
+
     def test_treads_on_a_way_past_an_exit_fade_with_it(self):
         """245: they were left standing on the paper. Without any there the stairs of the map get no mask."""
         for x, faded in ((290, True), (120, False)):
@@ -2595,6 +2605,41 @@ class UnderUpperTests(unittest.TestCase):
         h = self.heights(-9.0, 0.0)
         self.assertEqual(self.run_it(h, {0: box(100, 100, 400, 400), 1: box(200, 200, 260, 260)}), 0)
         self.assertEqual(self.patch(h), -9.0)
+
+    def test_a_floor_whose_heights_lie_on_two_upper_levels(self):
+        """253's ridge: level 1 has a strip of a tunnel, or nothing, where level 2 has the ridge."""
+        h = self.heights(-9.0, 0.0)
+        h.h[1][220:224, 200:260] = -6.0
+        h.h[1][224:230, 200:260] = np.nan
+        l2 = np.full((512, 512), np.nan)
+        l2[218:232, 200:260] = 0.5
+        h.h[2] = l2
+        self.run_it(h, {0: box(100, 100, 400, 400)})
+        self.assertEqual(np.unique(h.h[0][200:260, 200:260]).tolist(), [0.0, 0.5])
+
+    def test_an_island_the_data_has_a_storey_up(self):
+        """130's eastern islands: no height of the level it is drawn on, and no floor of it round about."""
+        h = self.heights(np.nan, 7.0, rest=np.nan)
+        self.run_it(h, {0: box(190, 190, 270, 270)})
+        self.assertEqual(self.patch(h), 7.0)
+        self.assertTrue(np.isnan(h.h[0][195, 195]))
+        h = self.heights(-9.0, 7.0, rest=np.nan)                               # a street under a deck has its own
+        self.run_it(h, {0: box(190, 190, 270, 270)})
+        self.assertEqual(self.patch(h), -9.0)
+
+    def test_drawn_floor_nobody_reaches_has_its_own_height(self):
+        """266's plateau, 265's canyon: heightmap.unreached fills the places the level has no height for, not a strip along a wall."""
+        h = self.heights(np.nan, np.nan)
+        h.h[0][300:303, 100:400] = np.nan
+        h.most, own = None, np.full((512, 512), 20.0, np.float32)
+        d = type('Drawn', (), {'floors': {0: box(100, 100, 400, 400)}})()
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(h.beyond(folder, d, 1.0), 0)                       # a map whose setup is older
+            imgio.write_height(folder, 'heightmap.unreached', own, {'level': None})
+            self.assertEqual(h.beyond(folder, d, 1.0), 60 * 60)
+        self.assertAlmostEqual(self.patch(h), 20.0, delta=0.1)
+        self.assertTrue(np.isnan(h.h[0][301, 200]))
+        self.assertEqual(h.h[0][150, 150], 0.0)
 
     def test_an_upper_level_far_from_the_floor_round_it_is_not_taken(self):
         h = self.heights(-9.0, 6.0)
