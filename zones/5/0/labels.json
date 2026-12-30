@@ -16,19 +16,19 @@
       "label": {
         "align": "center",
         "offset": [
-          -127.1,
-          58.1
+          -50,
+          3.5
         ],
-        "text": "Bearclaw Pinnacle",
+        "text": "",
         "valign": "middle",
         "wrap": 320
       },
       "link": {
         "zone": 6
       },
+      "note": "exits.json: the zone name, left empty on purpose (feedback bearclaw-pinnacle): only the arrow stands here, and the name of z054 above the mountain names both exits",
       "style": "label.exit",
-      "type": "exit",
-      "note": "exits.json: the zone name; below the arrow, clear of the tunnel to the west"
+      "type": "exit"
     },
     {
       "anchor": {
@@ -56,9 +56,9 @@
       "link": {
         "zone": 6
       },
+      "note": "exits.json: the zone name; the mountain south of the field keeps its place",
       "style": "label.exit",
-      "type": "exit",
-      "note": "exits.json: the zone name; the mountain south of the field keeps its place"
+      "type": "exit"
     },
     {
       "anchor": {
@@ -86,9 +86,9 @@
       "link": {
         "zone": 6
       },
+      "note": "exits.json: the zone name; the mountains keep their place, so the name stands south-west of the arrow",
       "style": "label.exit",
-      "type": "exit",
-      "note": "exits.json: the zone name; the mountains keep their place, so the name stands south-west of the arrow"
+      "type": "exit"
     },
     {
       "anchor": {
@@ -116,9 +116,9 @@
       "link": {
         "zone": 6
       },
+      "note": "exits.json: the zone name; anchor at the open end of the way past the exit (880, 1078), so that the arrow starts there",
       "style": "label.exit",
-      "type": "exit",
-      "note": "exits.json: the zone name; anchor at the open end of the way past the exit (880, 1078), so that the arrow starts there"
+      "type": "exit"
     },
     {
       "anchor": {
@@ -146,9 +146,9 @@
       "link": {
         "zone": 6
       },
+      "note": "exits.json: the zone name; anchor at the end of the drawn way (1103, 884), so that the arrow starts there; z05c beside it has its own arrow in decor.svg (feedback z05c-arrow)",
       "style": "label.exit",
-      "type": "exit",
-      "note": "exits.json: the zone name; anchor at the end of the drawn way (1103, 884), so that the arrow starts there; it serves z05c too"
+      "type": "exit"
     },
     {
       "anchor": {
@@ -176,29 +176,29 @@
       "link": {
         "zone": 112
       },
+      "note": "exits.json: the zone name; under the arrow, near where the game map prints it",
       "style": "label.exit",
-      "type": "exit",
-      "note": "exits.json: the zone name; under the arrow, near where the game map prints it"
+      "type": "exit"
     },
     {
-      "id": "relief.thousandfall-ridge",
-      "type": "relief_name",
       "anchor": {
         "map": [
           832,
           1151
         ]
       },
+      "id": "relief.thousandfall-ridge",
       "label": {
-        "text": "Thousandfall Ridge",
+        "align": "right",
         "offset": [
           -302,
           85
         ],
-        "align": "right",
+        "text": "Thousandfall Ridge",
         "valign": "middle"
       },
       "leader": {
+        "attach": "right",
         "points": [
           [
             -123,
@@ -206,10 +206,10 @@
           ]
         ],
         "shape": "elbow",
-        "start": "dot",
-        "attach": "right"
+        "start": "dot"
       },
-      "note": "gamemap: printed at (400, 1225); one line, as the grid line y=1216 runs through the two lines there"
+      "note": "gamemap: printed at (400, 1225); one line, as the grid line y=1216 runs through the two lines there",
+      "type": "relief_name"
     }
   ],
   "units": "px"
