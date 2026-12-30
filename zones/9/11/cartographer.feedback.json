@@ -9,6 +9,23 @@
    "kind": "draw",
    "text": "Draw only the two north rooms and the corridors a player can walk from them, up to the warps. The way south ends at the warp at about (992, 928) px of the 2048 px map. Everything past it goes: the round hall, its arms, the west and south-east wings, the south rooms, the passage to the glacier and the label Beaucedine Glacier. Warps in the rooms' own corridors: (1136, 864) and (1136, 928), both to map 16. Floor on the way to these stays. The hall is in the game's own picture for this map; leaving it out is wanted, do not raise it as a finding.",
    "why": "Warps in the zone's own file move a player on before the central hall, so on 10 and 11 a player reaches only the two north rooms (checked twice in game data; that the server always follows those warps is a guess). Akaden's decision, relayed by Bev."
+  },
+  {
+   "id": "corridors-fade-at-warps",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "H-7 and I-7: let the three corridors fade out at their warps, inside the warps. Make the last 27 px of each corridor's floor a piece of its own on the context layer with data-covered=\"no\": x 979 to 1005, y 901 to 928 for the south one; x 1109 to 1136, y 851 to 877 and y 915 to 941 for the two east ones. End the corridor's ordinary floor and its side walls where that piece begins, at y 901 and at x 1109; compose draws the fading sides. Draw nothing past y 928 or x 1136, and add no name or mark, as remark north-rooms-only asks.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the floor in the data goes on past the warps, and a passage to another map fades out at its open end (style guide E-03). Now six walls and three floors stop in a straight cut, so the ways look unfinished. Map 9/10 shows the same three corridors with this fade.",
+   "applies_to": {
+    "box": [
+     243.5,
+     211.5,
+     285.5,
+     236.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }

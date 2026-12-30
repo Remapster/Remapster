@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "false-doors-closed",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Close these three doorways with the wall line, straight across the gap: (890, 992) and (890, 1056), between the two west rooms and the corridor east of them, and (992, 1157), between the hall south of the shaft and the south-west room. The short necks stay as floor. All other doorways stay open.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: a stone door stands in each that never opens: the game's collision data has a fixed wall there that stops people from both sides, and the zone's list of doors has none at these places, while it has every stone door that opens. A gate that never opens is a wall line (E-01).",
+   "applies_to": {
+    "box": [
+     207.5,
+     241.5,
+     257.5,
+     303.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
