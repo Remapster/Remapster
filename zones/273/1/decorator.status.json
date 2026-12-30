@@ -62,6 +62,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e83891aeae6ba05ff693fb7e2642db3820530423",
+    "drawing.svg": "a1789d71e3cb787979e75c4d38e853a8fdfe9e1d",
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -75,13 +94,13 @@
     ]
    },
    "id": "no-arrow-hall",
-   "text": "No red arrow at the four short ledges beside the rock bridge: the data does not show whether people can jump down to the hall. None at the wall at (957,1375) either: the game has a climbing point there, so it may work both ways.",
+   "text": "No red arrow at the four short ledges beside the rock bridge: the data does not show whether people can jump down to the hall.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -139,7 +158,7 @@
   },
   {
    "id": "outer-rakaznar-label",
-   "text": "New exit label Outer Ra'Kaznar (E-04, the ticket). The game map prints no name there. Its arrow starts at the listed place (429,993), as the remark outer-rakaznar-exit-open-question says not to move the exit. That place lies in rock 25 px west of the chamber's wall, so svgq.py labels notes that the arrow starts beside its road: this is known. The built structure at about (465,1029), in the south-west corner, is probably the real way out; mg view shows it. If the editors settle on it, the arrow belongs there, and the wall would need an opening. Until then nothing is asked of the cartographer.",
+   "text": "For the editors to settle: the drawing now opens the chamber at the built gateway, about (463,1028), and the handoff outer-rakaznar-gate asks for the exit's name and arrow there, pointing south-west. The remark outer-rakaznar-exit-open-question says the way out is not settled and not to move the exit or its label, and it ranks first. So the arrow still starts at the listed place (429,993), west of the closed wall, and the new opening has no arrow. The map now shows two different places for one exit. Either the editors agree to the gateway, and name and arrow move there, or the opening is to be closed again. svgq.py labels notes that the arrow starts beside its road: this is known.",
    "applies_to": {
     "box": [
      330,
@@ -225,6 +244,24 @@
    },
    "outputs": {
     "decor.svg": "f00dd1cc35a4a74657d4cc8d59492340b37f1776",
+    "labels.json": "812303c1d35fc7d21d8bce1bbe146ca24ebc8200"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e83891aeae6ba05ff693fb7e2642db3820530423",
+    "drawing.svg": "a1789d71e3cb787979e75c4d38e853a8fdfe9e1d",
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   },
+   "outputs": {
+    "decor.svg": "53837ca5b59307ba295850ef2c337c133a821565",
     "labels.json": "812303c1d35fc7d21d8bce1bbe146ca24ebc8200"
    }
   }

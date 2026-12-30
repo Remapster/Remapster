@@ -1,17 +1,18 @@
-# Decorator, map 273/1 (Woh Gates), round r0
+# Decorator, map 273/1 (Woh Gates), round r1
 
-## Changed
-- New exit label "Outer Ra'Kaznar" with its arrow, west of the chamber in D-8, as the ticket and E-04 ask. The name is from the list of exits; the game map prints none there.
-- One red arrow (`one-way-w1`, E-7) is smaller (0.4 in place of 0.5 of the stencil), as its wing touched the tunnel wall. It now has 2 px free on both sides.
+## Findings
+- F007, fixed: a red two-way arrow (`two-way-s1`, 0.5 of the stencil) crosses the ledge of the end chamber in G-11, where a vine hangs down the rock face.
 
 ## Remark
-- outer-rakaznar-exit-open-question: kept. The exit stays at its listed place (429, 993), and the arrow of the new label starts there. No opening is drawn or asked for.
+- outer-rakaznar-exit-open-question: kept. The exit's name and arrow stay at the listed place (429, 993).
 
-## Checked, unchanged
-- The new glow of the red arrows comes from the stencil; it shows on all eight. The other seven have at least 2 px free.
-- The map has no two-way arrow.
-- Pool, shaft water and the other five exit labels.
+## Changed earlier in this run (r0)
+- New exit label "Outer Ra'Kaznar" (E-04, the ticket). The name is from the list of exits; the game map prints none there.
+- The red arrow `one-way-w1` (E-7) is smaller, 0.4 of the stencil, so that 2 px stay free on both sides.
+
+## Unchanged
+- The other seven one-way arrows, the pool, the shaft water and the other five exit labels. The way behind the new palisade in the south-east gets no name and no arrow.
 
 ## Unsure
-- Outer Ra'Kaznar: the listed place lies in rock, 25 px past the chamber's closed wall. E-04 leaves out an exit whose place lies on no floor, but the ticket names this one, so it has its label. The way out is probably the built structure in the south-west corner (465, 1029); if so, the arrow should start there.
-- Middle hall and end chamber: no arrows, as the data does not show whether people can drop or climb there.
+- For the editors: the cartographer has opened the west chamber at the built gateway, about (463, 1028), and asks for the name and arrow there. The remark says not to move them, so they stay, and the map now shows an opening without an arrow and an arrow beside a closed wall. Settle on the gateway and the arrow moves there, or the opening is closed again.
+- Middle hall: no arrows, as the data does not show whether people can drop there.
