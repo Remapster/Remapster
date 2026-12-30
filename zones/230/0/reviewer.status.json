@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 4,
@@ -284,7 +284,70 @@
     "cartographer:tavern-front-closed",
     "decorator:tanners-gold-strip"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "77eca28fb20a31fe8c106a37995f68fb34419fee",
+      "drawing.svg": "3ac8230aaef0169d28ef7b175b2d9cd28f656743",
+      "labels.json": "f68d594f66213a756e38097611a83a32f3e3f373",
+      "map.svg": "abd44a97275ccf6e14f48b90450cb82a0720a6de"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F037",
+       "role": "compose",
+       "cell": "D-7/d2",
+       "severity": "low",
+       "category": "design",
+       "title": "Built ledges that end in the open are cut off square"
+      },
+      {
+       "id": "F040",
+       "role": "compose",
+       "cell": "F-10/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The way past the exit to West Ronfaure ends in a small hook"
+      },
+      {
+       "id": "F042",
+       "role": "cartographer",
+       "cell": "I-7/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The gate's walls beside the way to Northern San d'Oria are missing, so two closed wings look open"
+      },
+      {
+       "id": "F043",
+       "role": "compose",
+       "cell": "K-6/d2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The tavern's balcony has no shadow at its foot"
+      }
+     ],
+     "remarks": {
+      "cartographer:keep-arcade-ways": "3dd890722101",
+      "cartographer:keep-victory-openings": "c281898a7974",
+      "cartographer:tanners-one-room": "7ebbbfedd1f0",
+      "cartographer:tanners-walkway-steps": "86a015b5d9cf",
+      "cartographer:tavern-front-closed": "1b51924e5107",
+      "decorator:labels-balanced": "190a28ca49f1",
+      "decorator:no-auction-block": "8c2dd7f5f2ad",
+      "decorator:raimbroy-on-room-333": "3509bd7b2066",
+      "decorator:tanners-gold-strip": "eede33159c24"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -338,6 +401,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 6 started: regeneration ticket #244; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 6 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
