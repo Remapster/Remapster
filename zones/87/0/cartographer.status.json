@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "652f00c4aac1520a9096b01b4b7bf879a5f7b34c",
+    "edges.geojson": "7b78f7c3cb5b45848610e41f7e132bc29935f2e7",
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -129,7 +147,7 @@
    },
    "id": "galkan-gate-shut",
    "meant": true,
-   "text": "The south gate of Galkan Bridge has shut doors in the bank wall. The line across it and the fading way beyond are as on the game map; no zone line is there. The walkable data stops at y 1498; the floor is drawn on to the gate, as on the game map. Nobody gets here: see galkan-bridge-shut. The bank wall and the sides of the way beyond the gate, which compose draws, are still at full strength, as the remark galkan-bridge-barricade names only the two side walls of the bridge.",
+   "text": "The south gate of Galkan Bridge has shut doors in the bank wall. The line across it and the fading way beyond are as on the game map; no zone line is there. The walkable data stops at y 1498; the floor is drawn on to the gate, as on the game map. Nobody gets here: see galkan-bridge-shut. So floor-15, the way beyond, has data-unreached=\"1\", and compose draws its two sides pale (F009). The bank wall, wall-25, keeps full strength: it is the bank of the river.",
    "for": [
     "decorator",
     "reviewer"
@@ -298,6 +316,22 @@
    },
    "outputs": {
     "drawing.svg": "ae36453334ea8d1036e7fd30a36b71742c5b13b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "652f00c4aac1520a9096b01b4b7bf879a5f7b34c",
+    "edges.geojson": "7b78f7c3cb5b45848610e41f7e132bc29935f2e7",
+    "features.geojson": "b6a0ec85fba431eb069b358f5a9753644c961e3e",
+    "frame.json": "a9d1551725e350170614c7f8671a44c282649300",
+    "trim.json": "c51540254fdd03181fed09215a2bd89103cfcc76",
+    "walkable.geojson": "00c62114341e280fab74f14b5aaed59bf9c1c006"
+   },
+   "outputs": {
+    "drawing.svg": "200626a60781cfb662c6f13758d93f27ac987342"
    }
   }
  ]
