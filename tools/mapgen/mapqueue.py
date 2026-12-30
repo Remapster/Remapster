@@ -21,8 +21,7 @@ answered. For the coordinator:
 back) or full-regeneration (all roles). The workflow gives it by what changed (`kind_of_change`), `regen --kind` names it, and a member
 may ask for one with its name on a line of its own in a comment, such as `review-loop` (BY_HAND).
 It is worked out from the ticket and all its comments that count, when it is asked (`kind_of`): the largest wins, whatever the order.
-The label and a line of the text show it. A compose-only ticket has the label `mapgen-compose-only` *instead of* `mapgen-queue`, so
-that an older checkout never sees it.
+A label and a line of the text show it. Every ticket has the label `mapgen-queue` as well, whatever its kind.
 
 **A ticket belongs to a map** by its label and a hidden marker in its text, so its title may be edited. A second marker has what
 changed, for the run (ticket.py), a third what somebody asked for by hand. A claim is a comment with a marker: everybody here uses one GitHub account, so an assignee would
@@ -141,7 +140,7 @@ class GitHub:
 
     def tickets(self):
         """{map: its open ticket}, the lowest number first; of two for one map the older one. A stranger's issue is none, whatever its label."""
-        out = {}
+        out = {}                                  # every ticket has QUEUE; one from before 2026-12-29 may have only COMPOSE
         found = {x['number']: x for label in (QUEUE, COMPOSE) for x in self.all(f'issues?state=open&labels={label}')}
         for x in sorted(found.values(), key=lambda x: x['number']):
             m = OF_MAP.search(x.get('body') or '')
@@ -438,8 +437,8 @@ def has_kind(issue):
 
 
 def labels_of(kind):
-    """The labels of a ticket of this kind. A compose-only one lacks `mapgen-queue`, by which older code finds tickets."""
-    return [COMPOSE] if kind == 'compose-only' else [QUEUE, *([KIND_LABELS[kind]] if kind else [])]
+    """The labels of a ticket of this kind."""
+    return [QUEUE, *([KIND_LABELS[kind]] if kind else [])]
 
 
 def told_changes(text):

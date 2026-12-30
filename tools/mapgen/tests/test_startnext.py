@@ -71,7 +71,7 @@ class Next(Checkouts):
 
     def test_compose_only_tickets_get_no_run(self):
         compose, review = Q.asked_note(None, False, 'compose-only'), Q.asked_note(None, False, 'review-loop')
-        add = lambda key, note: self.gh.issue(f'<!-- mapgen-queue map={key} -->{note}', labels=['mapgen-compose-only'])
+        add = lambda key, note: self.gh.issue(f'<!-- mapgen-queue map={key} -->{note}', labels=['mapgen-queue', 'mapgen-compose-only'])
         add('900/0', compose)
         raised, lowered = add('900/1', compose), add('901/0', review)
         self.gh.comment(raised, 'review-loop')
