@@ -16,7 +16,6 @@ First drawing, no remarks and no findings to answer.
 - The drop between the two floors of each shop, as rooms get no ledges.
 
 ## Unsure
-- Where the southwest way leads: the brief lists no exit there.
 - The passages to 26/2 at 36 yalms look like ledges nobody walks on; I closed them.
 - The ramps still look darker than the low way they lead down to, see F001 below.
 
@@ -28,3 +27,12 @@ First drawing, no remarks and no findings to answer.
 ## Round r2
 - F004, fixed: the seven short ways behind doors are small rooms with a solid outline, open at the door only, as deep as the floor in the data. This replaces the dashed ways of r0 and the laid floor pieces of r1 (F002).
 - Nothing else changed.
+
+# Regeneration run of 2026-12-30, r0
+
+- Remark southwest-gate-shut, done: a straight built wall line (wall-22) from (939,1094) to (954,1108) closes the southwest way at its shut gate. It joins the ring's walls at both ends. The way's two sides are split off there as wall-23 and wall-24 and marked as unreached, so they are pale. Its floor is unchanged.
+- I looked at the gate in 3D: two shut wooden gates across the whole mouth, as the remark says. The game map has a line there too.
+- Nothing else changed. No findings were open.
+
+## Unsure
+- Behind the gate the way still fades out with dashed sides, as its floor was to stay as it is. E-01 would close ground that ends without an exit with a wall line; the game map lets it fade.
