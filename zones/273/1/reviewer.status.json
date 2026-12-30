@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -150,7 +150,54 @@
    "new_remarks": [
     "decorator:outer-rakaznar-exit-open-question"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "f00dd1cc35a4a74657d4cc8d59492340b37f1776",
+      "drawing.svg": "19a16933eae8069d8315385d150b6e164c3da8cb",
+      "labels.json": "812303c1d35fc7d21d8bce1bbe146ca24ebc8200",
+      "map.svg": "ca21c8608258388018f29a0040d5b65c129ed434"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "K-9/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "One side of the way past an exit bends round into the open end"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "G-11/d1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The climb up to the end chamber has no red two-way arrow"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "J-13/c4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The palisade that shuts the way in the south-east is not drawn"
+      }
+     ],
+     "remarks": {
+      "decorator:outer-rakaznar-exit-open-question": "db96b7ea93db"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -187,6 +234,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #492; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 2 medium, sent back from the cartographer"
   }
  ]
 }
