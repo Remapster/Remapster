@@ -1,0 +1,57 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "ponds-at-the-rock",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "F-5, the camp in the north-west, and F-10, the closed bowl: let the wall run along the back of the pond, with no floor behind it. F-5: from about (836,661) by (820,669) to the pond's north edge at (812,670), along its north and west edge by (804,670), (800,673) and (800,682), then by (799,692) and (793,703) to the old wall at (790,714). F-10: from the old wall at about (730,1277) by (738,1293) to the pond's west edge at (734,1298), along its west and south edge by (736,1309) and (745,1312) to (752,1309), then by (758,1313) to the old wall at (776,1321). Take the floor outside these lines away. The ponds keep their place and size, and the bowl keeps its paler lines.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the data has no walkable floor behind either pond, the 3D view shows the rock rising straight from the water there, and the game map has both ponds at the wall (F-04).",
+   "applies_to": {
+    "box": [
+     195.5,
+     163.0,
+     210.0,
+     179.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "river-bank-at-land-bridge",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "F-8, the south bank of the river on both sides of the land bridge: let it run straight on to the bridge. West of it the bank (wall-t0ec44.3) goes from (680,999) to the bridge's side at (730,999), without the dip to (729,1012). East of it the bank (wall-tb2f29) starts at the bridge's side at (744,999) and goes to (764,1000), without the dip to (744,1012). The two sides of the land bridge stay solid and join the walls of the way south of it. Say in your handoff that the water must end at the new bank.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the data has water only down to about y 997 here. The part south of it, down to y 1012, is dry ground beside the bridge, and the game map keeps the river at one width (S-01).",
+   "applies_to": {
+    "box": [
+     175.5,
+     245.0,
+     193.5,
+     254.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "blind-cave-under-fort-tunnel",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "I-8, the blind cave whose mouth is at (1121,1037) to (1132,1037): close its end before it reaches the covered way to Fort Ghelsba. Let its two dashed sides (wall-t35a5d and wall-t35a5d.2) stop at y 1048 and join them there with a dashed end, as the other blind caves have it, and end its floor (floor-24) there too. The covered way to Fort Ghelsba stays as it is.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the cave lies at about 1 yalm and the covered way at about 27 yalms, so nobody gets from one into the other. Now the cave's sides run into the side of the covered way and it reads as a junction.",
+   "applies_to": {
+    "box": [
+     279.0,
+     258.5,
+     284.5,
+     267.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

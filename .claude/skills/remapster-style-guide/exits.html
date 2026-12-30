@@ -71,7 +71,7 @@
 </article>
 <article id="E-08">
 <img src="pics/covered.svg" alt>
-<p><b>A covered way</b>, a tunnel or passage the game map does not show openly, has the colour of the land and two thin, brown, dashed lines as its sides. <i>(Akaden and Spalose, 2026-12-23)</i> Its two mouths are open, with no line across. It counts as floor.
+<p><b>A covered way</b>, a tunnel or passage the game map does not show openly, has the colour of the land and two thin, brown, dashed lines as its sides. <i>(Akaden and Spalose, 2026-12-23)</i> Its two mouths are open, with no line across but a ledge (<a href="walls.html#W-05">W-05</a>). It counts as floor.
 <p class="how">Floor: <code>rm-f-paper: #edd08e</code>. Sides: <code>rm-s-trail: #7e522e, 60 %, 2 px, dashes 5 and gaps 3</code>. Two such lines side by side mean a covered way and nothing else.
 <img src="pics/jungle-tunnel.svg" alt>
 <p>In a jungle or forest, a way that plants close in has plain walls, like one under the open sky. A real tunnel of plants is a covered way, and the cartographer marks its floor with <code>data-covered="yes"</code>. That is right where the 3D pictures show it closed on both sides and above from mouth to mouth, as at G-7 in Bhaflau Thickets; it is wrong where trees only lean over an open cutting, as at F-6 in Windurst Woods. Where a tunnel runs under other floor, its sides are dashed as under a bridge (<a href="floor.html#F-07">F-07</a>). An exit inside such a tunnel is shown at the tunnel's mouth: its name with a leader, and no arrow on the floor above. <i>(Akaden and Spalose, 2026-12-29)</i>
@@ -81,9 +81,15 @@
 <p>A drop or gate that works one way only has a red arrow across its edge. The tail starts on the level people come from; the head lies on the level they get to, with room around it. The arrow is bowed very slightly, as if drawn by hand. <i>(Spalose, 2026-12-23)</i> Its light border is narrow and bright; a line it crosses fades there. <i>(Spalose, 2026-12-29)</i> Its tail is short. In a narrow corridor the arrow is smaller, so that floor stays free on both sides. <i>(Spalose, 2026-12-28)</i>
 <p>A <b>climb</b>, a ledge that players can freely go up and down, such as a rock face with a vine, has the red two-way arrow across its edge, one head on each level, well apart, and no picture of the vine. The ledge keeps its line and its shadow on the lower side. <i>(Spalose, 2026-12-28)</i>
 <p class="how">The stencil <code>rm-one-way</code>, <code>#9c2f2a</code>, on <code>decorations</code>. It points right; <code>transform="rotate(90 X Y)"</code> turns it down. X, Y is where it crosses the edge. A climb has <code>rm-two-way</code> in the same way. These may be turned. Keep about 2 px free on both sides of the arrow; how to make it smaller is at <a href="water.html#L-06">L-06</a>.
-<p>Only ledges and cliffs have a red arrow, and gates that work one way; a hole or pit has none (<a href="walls.html#W-11">W-11</a>, <a href="walls.html#W-12">W-12</a>). <i>(Spalose, 2026-12-25)</i>
+<p>Only ledges and cliffs have a red arrow, and gates that work one way; a hole or pit has none <i>(Spalose, 2026-12-25)</i>, but for a round drop with ledges inside (<a href="walls.html#W-11">W-11</a>).
 <img src="pics/other-drops.svg" alt>
 <p>Three more things are one-way drops and get the red arrow, in the direction people can go: a fence or rock step across a way, with a ramp up on one side and only a jump down on the other; a step of more than 1 yalm in a tunnel; and the mouth of an exit that the data marks for one direction only. Where people only arrive, no brown exit arrow stands. <i>(Spalose, 2026-12-29)</i>
+<img src="pics/drop-both-maps.svg" alt>
+<p>Where a one-way drop leads to another map, the map people leave from has the red arrow too, at the end of its way: Aydeewa Subterrane (68/2, D-8). <i>(Akaden, 2026-12-30)</i>
+<img src="pics/tunnel-drop.svg" alt>
+<p>So has a one-way drop in a tunnel, also where another way leads back round: Mount Zhayolm (61/0, J-8). <i>(Akaden, 2026-12-30)</i>
+<img src="pics/hall-ledge.svg" alt>
+<p>In a hall, a ledge people can drop down has no arrow where stairs or a ramp in the same hall lead back up: Outer Ra'Kaznar [U1] (275/5, H-7). <i>(Akaden and Spalose, 2026-12-30)</i>
 </article>
 <article id="E-10">
 <img src="pics/lift.svg" alt>

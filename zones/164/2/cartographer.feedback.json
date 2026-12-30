@@ -1,0 +1,47 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "gate-ways-covered",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "F-8 and H-10: mark the floors of the two ways past the gates with data-covered=\"yes\", so that their sides are dashed: in the west floor-9 (x 800 to 832, y 986 to 998), in the south floor-13 (x 986 to 998, y 1214 to 1248). Their shapes and open ends stay as they are.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: a gate about 6 yalms wide stands across each way, at about (831, 992) and (992, 1214), and E-02 asks for dashed sides where a gate lies over the way. The same two ways start at gates of maps #1 and #3 and get dashed sides there too."
+  },
+  {
+   "id": "gate-hall-corners",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "H-10 and H-6: cut the corners of two gate halls at a slant. South hall: the west wall runs down x 979 to (979, 1208), then slants to (986, 1214); the east wall runs down x 1005 to (1005, 1208), then slants to (998, 1214). North hall: the west wall runs up x 979 to (979, 776), then slants to (986, 770); the east wall runs up x 1005 to (1005, 776), then slants to (998, 770). The floor follows. The openings at the gates, x 986 to 998, stay as they are, and so does the west gate hall at F-8, which is square in the data.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the height map has no floor in these four corners, and the game map slants or rounds them."
+  },
+  {
+   "id": "two-cells-one-wall",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "H-7 and G-8: let two small cells share the corridor's wall. North-east cell: leave out its own east wall at x 982; its south wall runs along y 955 from x 964 to the corridor wall at x 986, and its floor reaches x 986. South-west cell: leave out its own west wall at x 874; its north wall runs along y 1029 from the corridor wall at x 870 to x 892, and its floor reaches x 870. The other walls and both doorways, x 968 to 976 in the north and x 880 to 888 in the south, stay where they are.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the two lines are 4 px apart and nearly touch; R-01 asks for one shared line, or two at least 8 px apart. The other cells of the map share one line."
+  },
+  {
+   "id": "platform-notch",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "I-8: give the wooden platform its true shape. Its free edge, the ledge, runs (1183, 1043), (1175, 1035), (1166, 1044), (1171, 1049), (1167, 1053), (1169, 1057), with the notch beside the ladder at (1171, 1049). Only the planks are laid floor: these six points, closed over (1179, 1052). The ground behind the planks, up to the cave wall and the short tunnel, is natural floor like the tunnel. The cave wall and the tunnel stay as they are.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the ground picture shows planks only in that shape, and rock between them and the tunnel. The same platform stands on maps #3 and #4, with the notch.",
+   "applies_to": {
+    "box": [
+     289.0,
+     257.5,
+     300.0,
+     268.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

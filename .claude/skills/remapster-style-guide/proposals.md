@@ -1,6 +1,6 @@
-# Rules suggested by the map check of 2026-12-29
+# Rules suggested by the map checks of 2026-12-29 and 2026-12-30
 
-Bev compared 100 zones and collected these. An editor confirms, changes or drops each one; it goes into the guide when it is confirmed. No role gets this file.
+Bev compared the finished zones twice and collected these. An editor confirms, changes or drops each one; it goes into the guide when it is confirmed. No role gets this file.
 
 ## 1. Confirmed, in the guide
 
@@ -17,11 +17,25 @@ By Spalose on 2026-12-29, some with words by Akaden. Each has its picture in `pi
 
 Waiting for a change of compose: W-10 `arc-end`, R-06 `gold-fades`, L-07 `wood-fill`, E-05 `arrow-colour`.
 
+By Akaden and Spalose on 2026-12-30, from the second check:
+
+| page | criterion and picture |
+|---|---|
+| `walls.html` | W-11 `round-drop`, W-05 `low-shelf`, `low-stage` and `tunnel-ledge`, W-07 `burrows`, W-12 `railed-shaft` and `tiny-gap`, E-01 `grille`, E-02 `cave-way` |
+| `exits.html` | E-09 `drop-both-maps`, `tunnel-drop` and `hall-ledge` |
+| `labels.html` | N-02 `teleport-name`, N-15 `tower-nameless` |
+| `dungeon.html` | L-01 `spire`, W-08 `free-rock` |
+| `world.html` | L-01 `glacier-tower` |
+
+Decided on the same day, and in the guide once they are built: the sign and box for many ways into one zone, and the names at Swirling Vortices and Cavernous Maws.
+
 ## 2. Suggested, not in the guide
 
-None is left.
+| near | rule | waits for |
+|---|---|---|
+| E-09 | A door people can pass from one side only stays open and has the red arrow through it, the way they can go. Seen on 9/1 (16 stone doors), 9/2, 9/6, 9/7 and 9/12. | a try in the game: whether the 16 doors of 9/1 work one way, and which way they open |
 
-## 3. Questions for the editors (49)
+## 3. Questions for the editors (53)
 
 Here two rules pull against each other, or none says anything.
 
@@ -33,13 +47,10 @@ Here two rules pull against each other, or none says anything.
 | F-05, H-03 (written for World maps), F-06 | Say whether the outlines of rock heights that nobody can climb, which the game map draws round a town, are drawn (pale lines with no floor inside) or left out. | 249 (F-9, G-7, H-7, I-8, J-9), 111 (many edges) |
 | E-11, F-03 | Say whether a [S] map counts as an alternate for ways behind gates that are shut in that era: leave them out, or draw them pale. | 80 (north, west and south gates) |
 | S-03 | Say which colour a pool has that a channel flows through. | 26 (map 2, F-9, G-9) |
-| W-11, W-12 | Say whether a wide shaft over floor of a lower map, railed or roped off, is filled as a hole, as a pit, or keeps the colour of the land. | 26 (map 1 H-8, map 2 H-9) |
 | H-03, W-07 | Say how a row of steep rocks with walkable saddles is drawn, so that it still reads as a ridge and not as loose rings with short tails. | 100 (H-6, G-8, H-8, I-9) |
-| N-02 | Say whether a place that teleports players to another zone, such as a swirling vortex, gets a name on the map or only its marker; and tell a vortex apart from a zone's only way in, such as the teleports to the Riverne sites. Open: talk with Akaden (Spalose, 2026-12-29). | 103 (I-9); 111 (F-11, the way to Dynamis); 126 (E-6); 24 (K-8); 25 (D-6 Riverne, F-7 Qufim Island); 52/2 (H-11); 61 (K-6); 84 (H-5, a Cavernous Maw); 33 (four teleport places and two vortices); 45 (H-12); 91 (H-6); 216 (K-7); 15 (I-14); 289 (H-11, to Misareaux Coast); 261 (G-11), 265 (H-5) and 263, arrivals of a teleport |
 | E-09 | Say whether a ledge in open ground that people can walk round gets a red arrow when it is not known if they can drop down it. | 103, 102, 105, 115, 52/2 (F-6, Tandjana Islet) |
 | H-03, F-05 | Say when steep mounds whose tops count as floor in the data are drawn as closed outlines. | 109 (28 mounds) |
 | S-04 | Say whether a river's steep stretches between two levels, where the data has the bed as floor and no water, get the lighter shore of a crossing. | 101 (Cheval River: G-7, H-7, I-7, I-8, I-10), 81 (the same places) |
-| L-01, R-01 | Say whether a small tower that people walk through, which the game map shows as an upright picture, is drawn in plan as a room or with the tower stencil. | 111 (the six Pso'Xja towers), 52/1 (J-9: both side by side) |
 | S-03 | Say whether a basin has water when the data has it and the game map shows none. | 130, 289 (basins of all island groups) |
 | E-08, F-07 | Say what goes first where a cliff on the land above runs along a covered way, not across it: leave the cliff open there, or draw it over the dashed sides. | 112 (J-7, J-8) |
 | E-08 | Say whether a cave with chambers that the game map leaves out is a covered way too (land colour, dashed sides), or only a plain tunnel. | 126 (D-5 to F-6) |
@@ -64,15 +75,22 @@ Here two rules pull against each other, or none says anything.
 | N-01 | Say whether a staging point gets its name when neither the game map nor the data has it. | 79/1 (K-9), 79/2 (I-9) |
 | S-02 | Say from what size on an islet is drawn in full and not pale; neighbouring maps differ for the same islet. | 79/3 against 79/1, 79/2, 79/4 |
 | N-15, N-01 | On an alternate, say whether a landmark's name stays when the landmark itself is gone. | 217 (G-10, Nashron's Fist) |
-| E-05, N-02 | Say whether the Cavernous Maw that leads out of an Abyssea zone gets a name. Open: talk with Akaden (Spalose, 2026-12-29). | 216, 217 (F-4), 218 (K-5) |
 | W-05, W-08 | Say whether a short drop at a buried ruin wall, under about 20 px long, gets a line when the game map does not show it. | 218 (ten lines) |
 | dungeon page on doors | Say whether gates that stay shut until a player opens them get a small sign in a dungeon where many of them block the way. | 258 (thirteen gates) |
 | W-04 | Say whether a gate that ends a tunnel for good is drawn as the thick bar of the game map or as a plain wall line. | 258 (sixteen closed ends) |
 | S-03 | Say whether water in built channels that the game map paints green gets the greener colour. | 258 |
 | W-01 | Say whether the outer edge of a channel nobody walks along may be thinner than the edge of the walkway. | 258 |
-| E-08, W-05, E-09 | Say whether a covered way that ends in a drop has the ledge line across its mouth, or only the red arrow at an open mouth. | 267 (eleven cave mouths) |
-| W-05 | Say how the steep strip beside a forest way is drawn: with a second line inside, or with one wall at its outer edge. | 288 against 121 (F-5, the same ground) |
 | W-01 | A stone or brick wall round a lawn is built and straight; only the ground beside it is natural. | 80 (Westgate, Eastgate, south court) against 230, which draws the same walls straight |
 | E-05, P-01 | An exit that lies under a mound in the middle of the floor gets a sign of its own instead of an arrow that points out over open ground. | 105 (seven burrows; at H-8 two arrows point at each other); 61 (H-8 and I-9, two ways to Halvung: long arrows over open floor); 84 (seven mounds; the leader in I-7 runs through a fort gate) |
 | W-05, W-08 | A road in a cutting with sides too steep to walk up has its banks drawn whole on both sides, or, if an editor prefers the look of the game map, not at all; never in pieces. | 119 (the sunken road) |
 | labels page, signs for warps | Show warps that are the only way between parts of a map, for instance with a soft band or a pair of signs; without them the islands read as unreachable. Spalose, 2026-12-29: wants a thick red dashed line, multiplied, 50 % opacity, with a light glow (P-01). A mock-up comes first; no rule yet. | 29/2 (16 islands), 29/1, 30/2 (all islands; also whether a way out by warp gets a name, E-8 and L-9) |
+| L-03, L-09 | Say whether the platforms, receptacles and bare trees of the Promyvion zones get signs, on all four maps alike. | 16 (three gate ends), 18 (16 platforms), 20 and 22 (trees, no signs) |
+| W-05, W-08, H-03 | Say whether low, short banks in open ground, under about 20 px long and with walkable slopes on both sides, are drawn on a World map. | 119 (dozens), 104, 218 |
+| W-01 | Say whether corridor walls stand on the edge of the walkable floor or on the wall a player sees, when the floor runs on behind it. | 275 (18 px wide) against 274 (14 px) |
+| E-01, L-01 | Say how a great gate between two maps of one zone looks: a solid bar as on the game map, or a pale bar on each side with the way open. | 259 (all gates between the maps), 258 |
+| F-07 | Say how two ways that lie exactly one over the other are shown, and whether the dashes of a lower wall may run across the mouth of an upper passage. | 159/2 (I-10, J-10) |
+| R-07 | Say whether a door that needs a key, or is hidden, gets its name in a dungeon when the game map does not name it, and whether a place for a password or levers gets a short label. | 176 (maps 1 to 5), 198/16 (K-9), 151 (five places) |
+| E-09 | Say whether a one-way drop between two maps gets its red arrow also on the map where people land, away from its edge. | 151/2 (H-6, none) against 151/4 (H-5, an arrow) |
+| E-03, Z-02 | Say whether stairs that begin right behind the edge of a map, or a whole cave of another map, are drawn in the short way past the passage. | 162/2 (H-6, H-10), 162/4 (I-7), 143/2, 143/3 |
+| R-06, T-04 | On an alternate, say which goes first for a building the game map still fills with gold but the event's data no longer has. | 188/0 (G-6, I-6) |
+| N-03, N-06, N-11 | When a name fits nowhere without lying on a wall, say what gives way: the name crosses one wall, or its leader crosses more lines. | 270/1 (I-8) |
