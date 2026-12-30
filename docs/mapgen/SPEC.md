@@ -2232,15 +2232,19 @@ Added 2026-12-29, decided by Akaden ("Yes, both limits: 44.9 degrees and half a 
 
 ## 56. The targets: `targets.py`, `assets/targets/`
 
-Added 2026-12-30, decided by Akaden. `mg compose` draws the whole map into `map.svg`. What is made from that for one use of it is a target, and `assets/targets/<name>.json` says what it does without. A target only reads `map.svg`, so a change of one makes no finished map stale and opens no ticket.
+Added 2026-12-30, decided by Akaden. `mg compose` draws the whole map into `map.svg`. What is made from that for one use of it is a target, and `assets/targets/<name>.json` says what is different there. A target is made from `map.svg`, and from the zones' markers when it draws some. It never writes into `zones/`, so a change of one makes no finished map stale and opens no ticket.
+
+- `mg compose --target addon <map>` is the same as `mg compose-addon` (section 41), which the map pack calls.
+- `mg compose --target bg-wiki <map>` makes the picture for BG-Wiki, `targets/bg-wiki/<zone>-<id>.png` in the work root. It is not committed, and nobody is told when one on the wiki is old, after a change of the map or of its markers: whoever uploads makes it first.
 
 | key | what it says |
 |---|---|
 | `format` | 1 |
 | `about` | for people: who uses it, and why it leaves out what it does |
-| `output` | `addon`: the two files of section 41 |
+| `output` | `addon`: the two files of section 41. `png`: one picture of 2048 px with 256 colours, 0.7 to 1.4 MB, transparent outside the torn edge. Another kind is one more function in `targets.OUTPUTS` |
 | `leave_out` | what of the finished map it does without, by the names below |
-| `markers` | the kinds of markers drawn on the map. None for the addon, which draws them itself |
+| `markers` | the kinds of markers drawn on the map, by their names in `markers.json` and the exits' files. None for the addon, which draws them itself |
+| `icons` | pictures for kinds that the addon has none for, with the px that is on the place. The others come from the addon's own table, `addons/remapster2/data/markers.toml` |
 
 | name | in `map.svg` | section |
 |---|---|---|
@@ -2254,7 +2258,9 @@ Added 2026-12-30, decided by Akaden. `mg compose` draws the whole map into `map.
 
 These are all there are (`targets.PARTS`), and a name that nobody knows stops the command. When compose puts something new on the map that the addon should not get, it needs a name here and a place in `addon.json`.
 
-The one target now is `addon`, which `mg compose-addon` makes.
+**The markers** lie over the drawing and under the names, with the paper on top. Their places are those the addon has (`tools/addon/rules.py`). They have twice the px of their icons, since a page of the wiki shows the map at about 800 px. Nothing moves out of the way of a marker: of 469 chests and coffers 9 touch a name, its line or an arrow, on 4 maps, and the name stays readable.
+
+**BG-Wiki** gets the vortices, the Cavernous Maws, and the chests and coffers, also those whose places come from the community mapping effort (Akaden, 2026-12-30). ART-LICENCE.md still says that we do not claim these. The icons of a chest and a coffer are the first addon's, in `assets/markers/`. It is a PNG because the wiki takes no SVG and makes no previews of WebP. Its admins are asked for SVG.
 
 ## Review responses
 
