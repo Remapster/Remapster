@@ -84,6 +84,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The outer edge of arena-roots now runs under the inner side of wall-1 all the way round, so no floor colour shows between them. It is not on the middle line of wall-1, as asked: I tried that, and since compose paints landmarks over walls, it hid the inner half of the wall and left it thin. The edge follows the composed wall and goes about 0.4 px under it, so it has more points than before and tenths of a px. The opening in the south-east, the inner edge and the root lines are as they were. decor-check still names arena-roots on wall-1: that small overlap is meant.",
+     "changed": [
+      "arena-roots"
+     ]
     }
    ]
   }
