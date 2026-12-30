@@ -39,6 +39,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0034f49dacfb62187c5fbbbb79b4474aba0c1e5f",
+    "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+    "edges.geojson": "c977ca7b08465105ad93bd70465b722fec2ea7a8",
+    "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+    "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -97,7 +116,7 @@
    "at": "2026-12-30"
   },
   {
-   "id": "hall-ledges-no-arrows",
+   "id": "hall-ledge-arrows",
    "applies_to": {
     "box": [
      918,
@@ -106,7 +125,7 @@
      1066
     ]
    },
-   "text": "The eight ledges of the great hall, from the raised quarters (4) down into the sunken cross (0), have no arrow. stops.geojson has drops along all of them, with no way back, so E-09 speaks for arrows. The earlier reason against them, their size, no longer holds: at K 0.3 the head reaches about 10 px past the edge, and an arm is 24 px wide. They are left out because balcony-drop-arrows names only the balconies, nobody has reported a try in the game here, and whether 138/3 has arrows there is not known. For the reviewer or the editors to decide.",
+   "text": "Eight red one-way arrows at K 0.3 stand at the ledges of the great hall (4 down to 0), as finding F003 asks, with the ids drop-hall-<arm>-<side>. They rest on E-09, stops.geojson and the 3D view; no try in the game is known here. balcony-drop-arrows does not name them. Whether the alternate 138/3 has arrows at these ledges already, under other ids, cannot be seen from this sandbox: check it, so that none stands there twice.",
    "for": [
     "reviewer"
    ],
@@ -166,6 +185,24 @@
    },
    "outputs": {
     "decor.svg": "f92191d92a47476ab60ba48dd340610c18ebb1fe",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0034f49dacfb62187c5fbbbb79b4474aba0c1e5f",
+    "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+    "edges.geojson": "c977ca7b08465105ad93bd70465b722fec2ea7a8",
+    "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+    "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+   },
+   "outputs": {
+    "decor.svg": "99774ffe090e768295fefada879326db6acf7a75",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
