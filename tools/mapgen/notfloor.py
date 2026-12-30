@@ -180,6 +180,16 @@ def text(rs):
     return '\n'.join(lines)
 
 
+def _joined(i, j):
+    """(a grid of the cells' pieces from 1 on, 0 beside them; its first i and j). Cells of a piece share a side, as in the
+    polygons of their union, so a piece's cells need no search in its polygon: 263 has a million in thousands of pieces."""
+    from scipy import ndimage
+    i0, j0 = int(i.min()), int(j.min())
+    m = np.zeros((int(j.max()) - j0 + 1, int(i.max()) - i0 + 1), bool)
+    m[j - j0, i - i0] = True
+    return ndimage.label(m)[0], i0, j0
+
+
 def parts(bundle, sp, band=None):
     """Each op's floor as pieces: [{by, why, h, geom (map units), area_u2}], op by op, the largest first. With `band`
     (yalm), each piece is cut in height slices that wide, each with its own outline and heights."""
@@ -199,13 +209,17 @@ def parts(bundle, sp, band=None):
                 np.zeros(len(every), int)
             for b in np.unique(slices):
                 sel = every[slices == b]
-                for g in polygons(frames[src].mask_polygon(sp['i'][sel], sp['j'][sel])):
-                    inside = shapely.contains_xy(g.buffer(0.01 * Y), sp['u'][sel], sp['v'][sel])
-                    if not inside.any():
-                        continue
-                    h = sp['h'][sel][inside]
+                i, j, h = sp['i'][sel], sp['j'][sel], sp['h'][sel]
+                pieces = polygons(frames[src].mask_polygon(i, j))
+                lab, i0, j0 = _joined(i, j)
+                of, low, high = lab[j - j0, i - i0], np.full(lab.max() + 1, np.inf), np.full(lab.max() + 1, -np.inf)
+                np.minimum.at(low, of, h)
+                np.maximum.at(high, of, h)
+                at = shapely.point_on_surface(pieces)             # in one of the piece's cells
+                ci, cj = frames[src].cell_of(shapely.get_x(at), shapely.get_y(at))
+                for g, k in zip(pieces, lab[cj - j0, ci - i0]):
                     got.append({'by': op['by'], 'why': op['why'],
-                                'h': [round(float(h.min()), 2), round(float(h.max()), 2)], 'geom': g,
+                                'h': [round(float(low[k]), 2), round(float(high[k]), 2)], 'geom': g,
                                 'area_u2': round(g.area, 1)})
         got.sort(key=lambda p: -p['geom'].area)
         out += [p for k, p in enumerate(got) if k == 0 or p['geom'].area >= PART_YALM2 * Y * Y]
