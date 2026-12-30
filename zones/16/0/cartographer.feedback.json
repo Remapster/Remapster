@@ -35,6 +35,23 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "close-shut-ruin-door",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "In J-9, close the opening in the ruined wall between wall-22 and wall-23: draw one straight built wall from px (1219, 1200) to (1270, 1200). The other ruined walls beside it stay as they are.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the 3D view shows a wooden double door standing shut there, and the data that stops people closes the whole opening from both sides. What moves in the game has a door id in the data and this door has none, so it never opens, and E-01 asks for a wall line. The walkable floor runs on under the door, so it does not show this.",
+   "applies_to": {
+    "box": [
+     303.0,
+     298.0,
+     319.25,
+     302.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }
