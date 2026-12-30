@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -119,7 +119,43 @@
    "at": "2026-12-30",
    "why": "regeneration ticket #289",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "2069be9e155bce09ce50af39b1ca0cb611466d09",
+      "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5078e513f55a0133837a81644f3226f70d7c7eab"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-9",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The big trees are conifers, not tree-giant"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-9",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Bare trunks stand where crystal-cluster belongs"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -159,6 +195,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #289; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 2 medium, sent back from the decorator"
   }
  ]
 }

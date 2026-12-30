@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "288/0",
- "next_id": 3,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -152,6 +152,60 @@
     "J-13": "trunk-37 is short, the way below trunk-35 is open"
    },
    "summary": "The map is ready from my side. The eleven trunks are shorter now and every narrow way shows a clear band of floor. Walls, floors, pits, tunnels and trees match the data and the game map."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-30T08:08Z",
+   "reviewed": {
+    "decor.svg": "2069be9e155bce09ce50af39b1ca0cb611466d09",
+    "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5078e513f55a0133837a81644f3226f70d7c7eab"
+   },
+   "coverage": {
+    "F-4": "the closed north end of the way matches the data, clean",
+    "F-5": "both banks are whole and the way is open; tree-1 is a conifer where tree-giant belongs",
+    "E-6": "banks join, the way is open, clean",
+    "F-6": "way open, walls right; tree-1 and tree-2 are conifers where tree-giant belongs",
+    "E-7": "fork and banks right; tree-3 is a conifer, trunk-1 a bare trunk: old symbols",
+    "F-7": "loop and dead end match the game map; tree-4 is a conifer where tree-giant belongs",
+    "D-7": "west bend of the loop, one clean bank",
+    "D-8": "foot of the west bend, closed and right",
+    "E-8": "pit-west is filled brown with its root free, ways open; trunk-2 and tree-5 are the old symbols",
+    "H-7": "tunnel-north is dashed with an open mouth and a closed end, as its handoff says; tree-9 is a conifer",
+    "G-8": "pit-north and its root are right, the way past both trunks is open; tree-8, trunk-3 and trunk-5 are the old symbols",
+    "H-8": "glade and its closed ring are right; the conifer tree-10 stands where the game map has a trunk without a crown",
+    "F-8": "the narrow way south and the glade are open; tree-6 and trunk-4 are the old symbols",
+    "E-9": "way to the southwest glade open, banks right; tree-7, trunk-12 are the old symbols",
+    "F-9": "way round the hollow tree is open, both banks right; trunk-6 and trunk-9 are bare trunks",
+    "G-9": "narrow way east is open from end to end; trunk-10, trunk-14 are bare trunks",
+    "H-9": "crossing of the ways is wide open, banks right; trunk-7, -8, -11, -13 are bare trunks",
+    "I-9": "central way open between two whole banks; tree-18 is a conifer where tree-giant belongs",
+    "J-9": "way over the top of the island open, banks right; tree-19 is a conifer",
+    "I-10": "pit-east and its root right, way south open; trunk-19 is a bare trunk",
+    "J-10": "closed island with ways round it, right; tree-20, trunk-17, trunk-20 and trunk-21 are the old symbols",
+    "K-9": "north bank of the east clearing whole, clean",
+    "L-9": "clearing closed and right; the great tree's outline stays, its conifer should be tree-giant",
+    "K-10": "narrow way to the east clearing is open, banks whole",
+    "L-10": "closed east end of the clearing, clean; great tree's lower lobe is right",
+    "E-10": "foot of the southwest glade closed; trunk-15 is a bare trunk",
+    "F-10": "tunnel-southwest is dashed, open at its mouth and closed at its end, as its handoff says",
+    "E-11": "west end of the south way, closed and clean",
+    "F-11": "way east open, both banks whole; tree-12 is a conifer where tree-giant belongs",
+    "G-10": "pit-south and its root right, way past trunk-18 open; tree-11, tree-13, tree-14 are conifers, the last two on trunks without a crown",
+    "H-10": "ways above and below the big closed land are whole and open, clean",
+    "G-11": "island and both ways round it are open; trunk-22 to trunk-26 are bare trunks",
+    "H-11": "narrow way and south way open past the hollow tree; tree-15, tree-16, trunk-27, trunk-28 are the old symbols",
+    "I-11": "southeast bend and the narrow way's mouth are open, banks whole; tree-17 is a conifer",
+    "J-11": "bank of the east glade whole; tree-21 is a conifer, trunk-21 a bare trunk",
+    "K-11": "narrow way south is open, its banks right; tree-22 is a conifer, trunk-29 a bare trunk",
+    "J-12": "dead-end arm and the way east are open; tree-23, trunk-33, trunk-35, trunk-36 are the old symbols",
+    "K-12": "way south open past the row of trunks; trunk-30, -31, -32 and -34 are bare trunks",
+    "J-13": "south end of the arm closed and whole; trunk-37 is a bare trunk",
+    "K-13": "small corner of the south bank, clean"
+   },
+   "summary": "The walls, ways, pits and tunnels match the data and the game map, and every way is open. What regeneration ticket #289 asks for is not on the map: the big trees are still conifers and the bare trunks still stand where crystal-cluster belongs."
   }
  ],
  "findings": [
@@ -299,6 +353,125 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "I looked at all eleven up close: the ten end at or before the middle of the way, with floor showing past the tip, and trunk-18 ends below the south pit. The feet are still in the bites."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "H-9",
+   "box": [
+    578,
+    666,
+    1413,
+    1553
+   ],
+   "ids": [
+    "tree-1",
+    "tree-2",
+    "tree-3",
+    "tree-4",
+    "tree-5",
+    "tree-6",
+    "tree-7",
+    "tree-8",
+    "tree-9",
+    "tree-11",
+    "tree-12",
+    "tree-15",
+    "tree-16",
+    "tree-17",
+    "tree-18",
+    "tree-19",
+    "tree-20",
+    "tree-21",
+    "tree-22",
+    "tree-23",
+    "great-tree-crown"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The big trees are conifers, not tree-giant",
+   "text": "The ticket of this run asks for the stencil tree-giant at the big trees, and stencils.json names it for this zone: \"the giant trees of Zi'Tah (121, 288)\". All 20 trees that the game map draws with a crown, and the one in the great tree's outline, are still rm-conifer, 56 px high. The game map's trees are about twice that height. Right would be rm-tree-giant at each of these 21 ids, 54 x 121 px with its anchor (29.8, 119), so x = X - 29.8 and y = Y - 119, where X, Y is the foot of today's conifer. Its foot stays in the same bite of the wall, and in the great tree inside the outline, which stays as it is. Keep some mirrored and some 5 to 10 % larger or smaller (L-06, L-07). The taller crowns will reach over ways, as they do on the game map. Look afterwards at tree-2, tree-15, tree-16, tree-17, tree-21 and tree-22: the narrow way behind each must still be seen to go on at both sides of the crown. If one hides it, mirror the tree or move it a few px onto the land. Also in: F-5, F-6, E-7, F-7, E-8, F-8, G-8, H-7, H-8, E-9, I-9, J-9, L-9, G-10, J-10, F-11, H-11, I-11, J-11, K-11, J-12.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "G-9",
+   "box": [
+    582,
+    915,
+    1397,
+    1622
+   ],
+   "ids": [
+    "trunk-1",
+    "trunk-2",
+    "trunk-3",
+    "trunk-4",
+    "trunk-5",
+    "trunk-6",
+    "trunk-7",
+    "trunk-8",
+    "trunk-9",
+    "trunk-10",
+    "trunk-11",
+    "trunk-12",
+    "trunk-13",
+    "trunk-14",
+    "trunk-15",
+    "trunk-16",
+    "trunk-17",
+    "trunk-18",
+    "trunk-19",
+    "trunk-20",
+    "trunk-21",
+    "trunk-22",
+    "trunk-23",
+    "trunk-24",
+    "trunk-25",
+    "trunk-26",
+    "trunk-27",
+    "trunk-28",
+    "trunk-29",
+    "trunk-30",
+    "trunk-31",
+    "trunk-32",
+    "trunk-33",
+    "trunk-34",
+    "trunk-35",
+    "trunk-36",
+    "trunk-37",
+    "tree-10",
+    "tree-13",
+    "tree-14"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Bare trunks stand where crystal-cluster belongs",
+   "text": "The ticket of this run asks for the stencil crystal-cluster where the trunks with crystals are, in place of the bare trunks. The zone has crystals (L-06): in 3D tall white ones stand on the ground beside the trunks, for instance west of (740, 725) and of (1375, 1500), and the texture map has their small pale spots round the trunks. All 37 bare trunks are still the plain pointed shape made for this map. Right would be rm-crystal-cluster in place of each of trunk-1 to trunk-37, 20 x 45 px with its anchor (9.8, 43), its foot in the bite of the wall. tree-10, tree-13 and tree-14 in the closed rings are conifers now, but the game map draws the same dark trunk without a crown there, so they get crystal-cluster too, the foot in the ring. The stencil keeps its size, 5 to 10 % smaller at most, so it cannot be cut short as the trunks were in F002. At trunk-2, trunk-5, trunk-6, trunk-9, trunk-15, trunk-26, trunk-28, trunk-34, trunk-36 and trunk-37 set its foot farther back on the land instead, so that its tip reaches no higher than the tip of today's trunk and a band of floor stays clear past it. Do the same at trunk-18, whose tip must stay below the south pit (y 1276). At trunk-29, trunk-31 and trunk-32, which stand close together, keep the three apart as far as the bites allow. Also in: E-7, E-8, F-8, G-8, H-8, E-9, F-9, H-9, E-10, G-10, I-10, J-10, G-11, H-11, J-11, K-11, J-12, K-12, J-13.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
