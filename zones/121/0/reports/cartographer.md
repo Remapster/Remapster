@@ -1,29 +1,18 @@
-# The Sanctuary of Zi'Tah (121/0), cartographer, r1
+# The Sanctuary of Zi'Tah (121/0), cartographer, r0
 
-A new drawing from the walkable floor and the traced wall lines. There was no feedback.
+A run for a regeneration ticket. I went on from the finished drawing and changed only what the two new remarks ask for.
 
-**Round r1.** F010 is fixed: ledge-3 is the bank between the junction and the way from Dragon's Aery, which r0 drew as level floor. That exit is now cut off from the rest of the map, as in the data. The pit beside it gives way by about 2 px. Nothing else changed.
+**close-dead-ends: done.** The three dead ends in H-7, J-8 and F-10 are covered ways from their mouths on, with the points of the remark: floor in the colour of the land (floor-7, floor-8, floor-9) and one dashed line round each (wall-8, wall-9, wall-10). The solid walls and the ordinary floor end at the mouths, and no line crosses a mouth. Before the mouths nothing moved, except that the last piece of wall now runs to the mouth's corner, less than 1 px off its old line.
 
-**Drawn.** One floor for the whole forest, its natural walls, two ledges in the northern arm, one at the way from Dragon's Aery, the outline of the guard house, and a short way past each of the five exits. `svgq reach` reaches four exits; the one to Dragon's Aery is cut off by the bank.
+**crystal-pits-filled: done.** The four pits are closed lines with `data-pit="1"` (wall-4 in E-8, wall-5 in G-8, wall-6 in G-10, wall-7 in I-10), and compose fills them brown. The walls end on them on both sides, so no line is drawn twice. The side toward the way keeps its old points, so each way past is as wide as before. The part of the first pit under the fallen trunk is still floor.
 
-**How.** The walls follow the edge of the walkable floor; roots and small nooks are left out. Walls keep the id of the traced line they run along where there is one; a few merge several traced lines under one id.
+**The ticket (#277).** The trees and crystal clusters are the decorator's. Nothing in the drawing had to change for them.
 
-**Kept from earlier runs.**
-- F001: floor shows between ledge-1 and the outer wall.
-- F002: narrow ways are widened to about 10 px, 8 px at the tightest.
-- F003: the crystal pits are bays of the wall, with a clear way past each.
-
-**Moved or left out on purpose.**
-- The walls of narrow ways lie up to 3 px outside the data's floor.
-- The raised banks nobody reaches are land, not floor, as on the game map. The brief suggests drawing them as floor.
-- The three small pools in narrow ways are drawn as floor.
-- The low fences of the outpost are left out.
-- The way past three exits (Dragon's Aery, The Boyahda Tree twice) runs straight; the data turns a corner there.
+**Kept from earlier runs.** F001, F002, F003 and F010: none of those lines moved, apart from the pit sides described above.
 
 **Unsure.**
-- Whether players drop down the bank at ledge-3 in the game, from the Dragon's Aery side.
-- Whether the raised banks should be floor after all.
-- Three ways end open where the data ends, at (1052, 904), (1341, 1032) and (733, 1272). They could be dead ends to close.
-- Whether the two ledges in the northern arm are wanted; the game map has one line on each side.
+- The side of each pit toward the bank. My folder does not have the decorations with the lines pit-1 to pit-4, so I closed each loop there by the texture map and the wall's two ends. It may differ from the old line by a few px.
+- The first pit is drawn smaller than it is in the pictures, because the floor under the trunk stays.
+- Whether players drop down the bank at ledge-3 in the game (open since the last run).
 
-**Checks.** `svgq lint` names seven loose ends: the six at the three open ways and the end of ledge-2. `svgq reach` names the inside of the guard house as an island and the exit to Dragon's Aery as cut off. All are meant. `svgq finish` still lists many drops without a line; the ones I looked at are roots, pit sides and the soft banks beside the walls. I did not check each one.
+**Checks.** `svgq lint` names one loose end, that of ledge-2, which is meant; the six at the dead ends are gone. `svgq reach` is as before: the inside of the guard house is an island, and the exit to Dragon's Aery is cut off by ledge-3. Both are meant. I looked at the preview of all seven places and of the whole map. I did not go through the list of drops again.
