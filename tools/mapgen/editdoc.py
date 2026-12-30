@@ -510,5 +510,6 @@ def _line(doc, m):
     """The line below the zone's name on the map's title, of a zone with several maps."""
     if len(zonefile.to_draw(doc)) < 2:
         return None
+    from .title import map_line
     own = f' - {m["name"]}' if m.get('name') not in (None, doc.get('name')) else ''
-    return (f'Map #{m["remapster"]}' if m.get('remapster') else f'Map {m["id"]} of the game') + own
+    return map_line(doc, m) or f'Map {m["id"]} of the game{own}'

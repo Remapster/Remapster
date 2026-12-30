@@ -2493,7 +2493,7 @@ class LabelTests(unittest.TestCase):
         self.assertEqual((len(one['lines']), len(two['lines'])), (1, 2))
         for k in ('size', 'sub_size', 'line'):
             self.assertAlmostEqual(two[k], 2 * one[k])
-        self.assertAlmostEqual(two['box'][3] - two['box'][1], 3 * 2 * one['line'])
+        self.assertAlmostEqual(two['box'][3] - two['box'][1], 2 * (2 * one['line'] + one['sub_size'] * 1.05))       # the line below is as high as its own size
         self.assertIn('style="font-size:17px;fill-opacity:0.3"', draw(size=2, opacity=0.3))
         self.assertIn(';font-size:21px"', D.label_svg({**o, 'type': 'exit', 'style': 'label.exit.field', 'look': {'size': 2}}, self.fr, TOKENS, lambda z: ''))
         self.assertEqual(D.look_of({'look': {'size': 99, 'opacity': -1, 'glow': 'much'}}), {'size': 4, 'opacity': 0})

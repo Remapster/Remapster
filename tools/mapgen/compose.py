@@ -82,12 +82,14 @@ from shapely.ops import nearest_points, substring
 
 from tools.style import arrows as red_arrows
 
+from . import arrowfade as AF
 from . import draw as D
 from . import glow as G
 from . import imgio
 from . import joints as J
 from . import layout as LY
 from . import made as MADE
+from . import mapnumbers as MN
 from . import osys
 from . import svgread as SR
 from . import tone as TN
@@ -367,7 +369,7 @@ def unreadable(bundle, repo='.'):
 def ornaments(bundle, labels, repo='.', write=False, removed=()):
     """The ornament document with the agent's labels in `generated` (replacing earlier mapgen.agent entries).
     An exit label of labels.json (the generated exit's id) replaces the generated one in the document returned, which
-    is what is drawn; the passage stubs stay. With `write`, saved as the features stage saves it (bundle copy, and the
+    is what is drawn; the passage stubs stay. An exit gets its second line here (mapnumbers.py), and no file keeps it. With `write`, saved as the features stage saves it (bundle copy, and the
     committed file for maps with one). The file keeps the generated exit and not the label that replaces it: exits.json
     and the seeding (`exit_labels`) read the exits from it, and its ids must be unique. An exit in `removed` (removed_labels) stands
     in the file and is not in the document returned."""
@@ -390,7 +392,8 @@ def ornaments(bundle, labels, repo='.', write=False, removed=()):
         stored = kept + [o for o in agent if o['id'] not in exits]
         doc = features.save_ornaments(bundle, bundle.frame(), stored, doc.get('generator', {}).get('client'), repo)
     placed = {o['id'] for o in agent} & exits
-    return {**doc, 'generated': [o for o in kept if o['id'] not in placed and o['id'] not in removed] + agent}
+    drawn = [o for o in kept if o['id'] not in placed and o['id'] not in removed] + agent
+    return {**doc, 'generated': MN.with_lines(bundle.map, drawn, repo, removed)}
 
 
 EXIT_KEYS = ('id', 'type', 'anchor', 'label', 'link', 'arrow', 'style', 'comment')
@@ -408,6 +411,8 @@ def exit_labels(labels_doc, exits_doc):
         if o.get('type') != 'exit' or o['id'] in have:
             continue
         lab = {k: copy.deepcopy(o[k]) for k in EXIT_KEYS if k in o}
+        if o['id'].startswith(MN.EXIT):
+            lab.get('label', {}).pop('sub', None)            # compose works out the second line each time
         lab['note'] = f'exits.json: the exit label compose generates ({o.get("source", {}).get("key", o["id"])})'
         doc['labels'].append(lab)
         added.append(o['id'])
@@ -3662,6 +3667,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows)
     glow_labels(root, tokens, tinted, glows)
     light_under(root, tokens, hidden)
+    AF.fade(root, tokens, hidden)
     place_live(root, live)                        # last: nothing else may know of them
     place_banner(root, banner)
 

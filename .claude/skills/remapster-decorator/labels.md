@@ -14,7 +14,7 @@
 | `id` | short, used once |
 | `type` | see below |
 | `anchor` | `{"map": [x, y]}`: the point it names |
-| `label` | `text`, with capitals as the name has them; `pre` and `sub`, a smaller line above or below, not on an exit; `offset` from the anchor; `align` left, center or right; `valign`; `rotate`, degrees clockwise; `wrap`, the widest a line may be |
+| `label` | `text`, with capitals as the name has them; `pre` and `sub`, a smaller line above or below, not on an exit, where compose writes the number of a map itself (E-04); `offset` from the anchor; `align` left, center or right; `valign`; `rotate`, degrees clockwise; `wrap`, the widest a line may be |
 | `leader` | optional: `points`, its bends from the anchor; `shape` straight, elbow or curve; `attach`, the side of the text it meets; `start` none, dot, square, ring or arrow |
 | `style` | only to differ from the type |
 | `note` | where the text comes from, the source first |

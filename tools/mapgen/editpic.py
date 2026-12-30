@@ -31,6 +31,7 @@ from . import edge as EG
 from . import editdecor
 from . import glow as G
 from . import layout as LY
+from . import mapnumbers as MN
 from . import paper as PR
 from . import picture as P
 from . import title as T
@@ -79,6 +80,11 @@ def _kept(path, read):
 def _json(path):
     with open(path, encoding='utf-8') as fh:
         return json.load(fh)
+
+
+def _text(path):
+    with open(path, encoding='utf-8') as fh:
+        return fh.read()
 
 
 def _sha(path):
@@ -407,6 +413,17 @@ def _compass(bundle):
     return {'svg': _svg(_recoloured(_theme(bundle), [got[0]])[0]), 'box': rose.box_at(at, size), 'at': at, 'size': size}
 
 
+def _numbered(bundle, labels):
+    """The labels with the second lines of the exits. A line may count the exits of several labels, so those of labels.json that are
+    not asked for count too, as they were saved."""
+    path = os.path.join(bundle.zone, 'labels.json')
+    doc = LY.px_labels(_kept(path, _text)) if os.path.exists(path) else {}
+    asked = {lab.get('id') for lab in labels}
+    others = [lab for lab in doc.get('labels', []) if lab.get('id') not in asked]
+    gone = {lab.get('id') for lab in doc.get('removed', [])} - asked
+    return MN.with_lines(bundle.map, [*labels, *others], bundle.repo, gone)[:len(labels)]
+
+
 def draw(bundle, labels=(), title=None, compass=None):
     """Drawn (EDITOR.md) of each of `labels`, entries of labels.json in px, and of the title and the compass with these `by_hand`, as
     the next compose would draw them. One that cannot be drawn has an `error`; a title or compass that the map does not have is None."""
@@ -417,7 +434,7 @@ def draw(bundle, labels=(), title=None, compass=None):
         frame, composed = _kept(os.path.join(bundle.zone, 'frame.json'), _json), _kept(_map(bundle), _composed)
         tint = functools.lru_cache(None)(lambda: _tint(bundle, stamp_of(bundle)))
         out['labels'] = {}
-        for lab in labels:
+        for lab in _numbered(bundle, labels):
             try:
                 out['labels'][lab['id']] = _label(lab, frame, tokens, theme, name, composed, tint)
             except Exception as e:

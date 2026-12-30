@@ -134,7 +134,7 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 ```
 
 - `new` is always there; use `[]` for none.
-- `role` is who must fix it: `surveyor` (hidden or wrong floor in the pictures), `cartographer` (walls, floors, rooms, openings), `decorator` (water, landmarks, labels, exit labels), or `data` and `compose`, which go to the editors.
+- `role` is who must fix it: `surveyor` (hidden or wrong floor in the pictures), `cartographer` (walls, floors, rooms, openings), `decorator` (water, landmarks, labels, exit labels), or `data` and `compose`, which go to the editors. The numbers under the title and under an exit's name (E-04) are `data`: they come from `zone.json`, so they differ from the map's folder name.
 - `severity`: `critical` the map misleads or cannot be used there, `high` a player would go wrong, `medium` clearly wrong or hard to read, `low` a blemish. One `medium` or worse for a role sends the map back, with every open finding; those for `data` and `compose` do not. With only `low` left the loop ends. Do not raise a severity to get a thing fixed.
 - `category`: `missing` not drawn, or only in part; `wrong` the wrong thing is drawn, or one that is not there; `correctness` the right thing, but its position, shape or level is off; `readability` right, but hard to make out; `design` right and readable, but not as the style guide has it.
 - In everything you write, cite a remark by its id, and avoid the word "art": mg refuses or skips the text otherwise.

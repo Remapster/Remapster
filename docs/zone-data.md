@@ -57,7 +57,7 @@ v = -scale / 5 * y - off_y
 | `tooltip` | what a player reads, when that is not the name of the kind |
 | `layer` | the old addon's layer, when that is not the one of the kind |
 | `note` | something worth knowing that the other fields do not say, for us and not for players |
-| `to` | exits only: `zone`, and `map` when the map there is known. `old_floor` stands in its place when no map of the game answers to that floor. With neither, the old file did not say |
+| `to` | exits only: `zone`, and `map` when the map there is known. `old_floor` stands in its place when no map of the game answers to that floor. With neither, the old file did not say. In the generated file it also gives the second line under an exit's name (SPEC 51) |
 | `way` | exits only: how one gets there, as the old addon shows it before the name: `Elevator to`, `Iron Gate (Lamian Fang Key) to` |
 | `color` | exits only: the color the old addon draws the icon in, `#rrggbb` |
 
