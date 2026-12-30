@@ -203,7 +203,8 @@ class Map:
             geom, colour = self.shape(el)
             if geom.intersects(areas[0]):
                 pale = next((a for a in el.iterancestors() if a.get('opacity')), None)      # a group that fades what is in it (passage.one_tone)
-                key = (colour, self.opacity(el), pale, *(() if lines else (el,)))
+                crossed = next((a for a in el.iterancestors() if (a.get('mask') or '').startswith('url(#rm-line-fade')), None)      # by a red arrow (arrowfade.py)
+                key = (colour, self.opacity(el), pale, crossed, *(() if lines else (el,)))
                 sets.setdefault(key, []).append((el, geom))
         for (colour, opacity, *_), found in sets.items():
             geom, body = shapely.union_all([g for _, g in found]), ''

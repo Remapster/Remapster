@@ -26,12 +26,12 @@ def tokens():
 
 
 class ArrowTests(unittest.TestCase):
-    def test_the_stencils_have_the_tail_of_the_tokens(self):
-        tail = tokens()['red_arrow']['tail']
+    def test_the_stencils_have_the_tails_and_the_glow_of_the_tokens(self):
+        values = tokens()['red_arrow']
         for name in A.SHAPES:
             with open(os.path.join(REPO, f'assets/stencils/{name}.svg'), encoding='utf-8') as f:
                 text = f.read()
-            self.assertEqual(text, A.redraw(name, text, tail), f'{name}: run ./mgpy tools/style/build.py')
+            self.assertEqual(text, A.redraw(name, text, values), f'{name}: run ./mgpy tools/style/build.py')
 
     def test_only_the_tail_gets_shorter(self):
         for name, draw in A.SHAPES.items():
@@ -45,6 +45,34 @@ class ArrowTests(unittest.TestCase):
             self.assertLess(min(xs(A.one_way(tail)[:1])), 44)
             two = xs(A.two_way(tail))
             self.assertAlmostEqual(min(two) + max(two), 112, 1)
+
+
+class GlowTests(unittest.TestCase):
+    GLOW = {'colour': 'one_way_light', 'width_px': 4, 'softness': 0.5, 'strength': 0.8}
+
+    def light(self, far, **own):
+        """The opacity of all rings together, so many px from the arrow's edge."""
+        left = 1
+        for width, opacity in A.rings({**self.GLOW, **own}):
+            left *= 1 - opacity * (far < width / 2)
+        return 1 - left
+
+    def test_it_has_its_strength_at_the_arrow_and_ends_at_its_width(self):
+        for far, want in ((0, 0.8), (1.9, 0.8), (4.1, 0)):
+            self.assertAlmostEqual(self.light(far), want, 6)
+        fall = [self.light(d / 4) for d in range(17)]
+        self.assertEqual(fall, sorted(fall, reverse=True))
+
+    def test_softness_is_the_share_of_the_width_that_fades(self):
+        self.assertEqual(A.rings({**self.GLOW, 'softness': 0}), [(8, 0.8)])
+        self.assertLess(self.light(1, softness=1), self.light(1))
+
+    def test_full_strength_works(self):
+        self.assertAlmostEqual(self.light(0, strength=1), 1, 6)
+
+    def test_its_colour_is_one_of_the_palette(self):
+        self.assertIn(tokens()['red_arrow']['glow']['colour'], tokens()['palette'])
+        self.assertIn('class="rm-glow rm-c-paper"', A.drawn(['M0 0'], {**self.GLOW, 'colour': 'paper'}))
 
 
 class FitTests(unittest.TestCase):

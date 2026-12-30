@@ -80,6 +80,7 @@ from scipy.sparse.csgraph import connected_components
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points, substring
 
+from . import arrowfade as AF
 from . import draw as D
 from . import imgio
 from . import joints as J
@@ -186,7 +187,7 @@ COVERED_OPACITY = '0.75'   # of the sides of a covered way past an exit, as the 
 WAY_SNAP = 2.5             # map units (10 px): the side of a way past an exit goes on from the end of a wall this near
 WAY_BLEND = 6.0            # map units: over this length it moves over to where that wall ends
 PAST_GRID = 0.5            # map units: a line that ends no farther than this outside the grid ends at its outer line
-LIGHT_BORDER = 'rm-c-one_way_light'        # the class of the group in a stencil that lightens what is under it
+LIGHT_BORDER = 'rm-glow'   # the class of the group in a stencil that lightens what is under it, whatever its colour
 BARE = 5.0                 # map units (20 px): so much of a coast along the floor may fade with the water at its end
 CURVE = 24                 # pieces of a drawn curve, 4 times as many for a full circle: with 8 a round wall had corners
 HAND_HEAD = 5.0            # map units: a hand-drawn arrowhead is no longer than this
@@ -3552,6 +3553,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows)
     glow_labels(root, tokens, tinted, glows)
     light_under(root, hidden)
+    AF.fade(root, tokens, hidden)
     place_live(root, live)                        # last: nothing else may know of them
     place_banner(root, banner)
 

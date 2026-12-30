@@ -60,6 +60,15 @@ class GuideTests(unittest.TestCase):
         self.change(f, 'pics/front.svg', '#432206', '#432207')
         self.assertEqual(G.stale(f), ['pics/front.svg: not the style of the tokens', 'sheets/city.png is out of date'])
 
+    def test_the_glow_of_a_red_arrow_can_lie_under_the_lines(self):
+        """As compose lays it: a drawing that sets the glow in by itself has an arrow without one."""
+        use = '<svg><title>x</title>\n<use href="#rm-one-way%s"/>%s</svg>'
+        both = G.dressed(use % ('.light', '<path/><use href="#rm-one-way"/>'))
+        light, arrow = re.findall(r'<symbol.*?</symbol>', both)
+        self.assertEqual(('rm-glow' in light, 'rm-f-one_way"' in light), (True, False))
+        self.assertEqual(('rm-glow' in arrow, 'rm-f-one_way"' in arrow), (False, True))
+        self.assertIn('rm-glow', G.dressed(use % ('', '')))
+
     def test_the_sandboxes_get_pages_that_exist_and_every_page_reaches_a_drawing_role(self):
         given = set()
         for role in ('surveyor', 'cartographer', 'decorator', 'reviewer'):

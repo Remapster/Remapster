@@ -9,7 +9,7 @@ An arrow must cross its edge: the line that its axis meets nearest to its anchor
 One whose anchor lies off the line goes back onto it, along its own direction. An arrow that has room is then left
 alone, and none grows. One without gets the largest size that has ROOM px on all sides, moved sideways by at most SIDE
 px and forward by at most a part of its tail, so that it still crosses the edge; at LEAST it stops and says so. It
-measures the arrow as `red_arrow.tail` makes it now, against the lines on the drawing layer walls: not against the floor
+measures the arrow as `red_arrow` in the tokens makes it now, against the lines on the drawing layer walls: not against the floor
 of a way out of the map, whose walls compose adds. A mirrored arrow that has to change becomes a turned one.
 """
 import argparse
@@ -38,11 +38,11 @@ USE = re.compile(r'<use\b[^>]*?href="#(rm-one-way|rm-two-way)"[^>]*>')
 def shapes():
     """{stencil: [polygon]} of the arrows with their anchor at (0, 0)."""
     with open(os.path.join(REPO, 'assets/style/tokens.json'), encoding='utf-8') as f:
-        tail = json.load(f)['red_arrow']['tail']
+        values = json.load(f)['red_arrow']
     out = {}
     for name, draw in arrows.SHAPES.items():
         ax, ay = ANCHOR[f'rm-{name}']
-        parts = [Polygon([(float(x) - ax, float(y) - ay) for x, y in re.findall(r'(-?[\d.]+) (-?[\d.]+)', d)]) for d in draw(tail)]
+        parts = [Polygon([(float(x) - ax, float(y) - ay) for x, y in re.findall(r'(-?[\d.]+) (-?[\d.]+)', d)]) for d in draw(values[arrows.TAILS[name]])]
         out[f'rm-{name}'] = unary_union([p.buffer(0) for p in parts])
     return out
 
