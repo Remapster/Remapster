@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -97,6 +97,33 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "cdd7f7cd8c434e76850b3ab04b55909e276c6f82",
+      "drawing.svg": "eae0b16c8b84299637748f9054536382207e279c",
+      "labels.json": "09fc55db2e0d484e20a85714d0fa14a8cc1bdc24",
+      "map.svg": "cfff1ee7717f4f710bd62ce6db69bfe845e144ae"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "J-7/b4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Cirdas Caverns can be read as the name of the chamber above it"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ],
    "ticket": true,
@@ -133,6 +160,11 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }

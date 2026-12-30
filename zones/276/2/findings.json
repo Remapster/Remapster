@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "276/2",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -198,6 +198,40 @@
     "M-13": "only the tip of the small chamber's niche; clean"
    },
    "summary": "Walls, floors and doors are clean and match the game map; all 84 cells were seen. The label the ticket asks for is missing: the open west way at I-8 has no name and no arrow for Ra'Kaznar Turris. The one-way teleport to Cirdas Caverns at J-8 has no name either."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T07:54Z",
+   "reviewed": {
+    "decor.svg": "cdd7f7cd8c434e76850b3ab04b55909e276c6f82",
+    "drawing.svg": "eae0b16c8b84299637748f9054536382207e279c",
+    "labels.json": "09fc55db2e0d484e20a85714d0fa14a8cc1bdc24",
+    "map.svg": "cfff1ee7717f4f710bd62ce6db69bfe845e144ae"
+   },
+   "coverage": {
+    "I-7": "corridor as before; Cirdas Caverns starts here, clear of the walls",
+    "J-7": "Cirdas Caverns hangs 13 px under this chamber, which it does not name: raised",
+    "I-8": "arrow starts at the way's end and points west into the square, clear of its lines; name right below: F001 fixed",
+    "J-8": "the chamber now has its name above it, but it reads as well for the one in J-7: raised",
+    "H-6": "hall foot unchanged, clean",
+    "I-6": "hall tip unchanged, clean",
+    "H-7": "small chamber and niche unchanged, clean",
+    "J-6": "corridors and chamber unchanged, clean",
+    "K-6": "double chamber unchanged, door _7o0 open",
+    "K-7": "end of the name Cirdas Caverns, clear of the corridor",
+    "L-6": "small chamber and crossing unchanged, clean",
+    "L-7": "corridor and hall side unchanged, clean",
+    "G-8": "small chamber unchanged, clean",
+    "G-9": "empty paper, the name Ra'Kaznar Turris ends right at its east edge; clean",
+    "K-8": "corridors unchanged; door _7oc open, the check sees only the side walls of the narrow corridor",
+    "K-9": "corridor and end chamber unchanged, clean",
+    "G-10": "small chamber unchanged, clean",
+    "I-10": "chamber top unchanged, the name above keeps well clear",
+    "J-10": "small chamber unchanged, no name near it",
+    "K-10": "closed gate end and chamber top unchanged, clean"
+   },
+   "summary": "The open west way at I-8 now has its name, Ra'Kaznar Turris, and an arrow, as the ticket asks. Cirdas Caverns has a name too, but it hangs midway between two chambers and can be read as the name of the wrong one. The walls, floors and doors are unchanged and clean."
   }
  ],
  "findings": [
@@ -213,7 +247,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The way to Ra'Kaznar Turris has no name and no arrow",
@@ -235,6 +269,13 @@
      "changed": [
       "exit.rakaznar-turris"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The name stands below the square, 6 px clear of its outline and between the grid lines; the arrow starts at (1124, 1064), where the drawn way ends, points west and touches no line. The name is the nearest one to the arrow."
     }
    ]
   },
@@ -250,7 +291,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The teleport to Cirdas Caverns has no name",
@@ -272,6 +313,43 @@
      "changed": [
       "exit.cirdas-caverns"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The name is there, without an arrow, and the reason for giving a teleport a name is sound: the ticket asks for every exit in the zone's list. That it can be read as the name of the chamber in J-7 is a new finding."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "J-7/b4",
+   "box": [
+    1145,
+    912,
+    1411,
+    972
+   ],
+   "ids": [
+    "exit.cirdas-caverns"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "Cirdas Caverns can be read as the name of the chamber above it",
+   "text": "The name lies between two small chambers of the same shape, one right above the other: 13 px under the chamber in J-7 and about 16 px over the one in J-8, which is the one with the teleport. Nothing tells which it names, and the two are in parts of the map that no way joins, so a player who guesses wrong goes to the wrong part. N-10 asks that it is clear without guessing what a name belongs to. The place between y 912 and 956 was my own suggestion in F002, and it was not a good one. Right: give the name a leader with a dot in the middle of the chamber in J-8, near (1278, 1001), crossing only that chamber's outline. If you also move the name east, to the free paper between the corridors at y 880 and y 977, it no longer hangs under the chamber in J-7 and the leader can slant. The name stays between the grid lines at y 832 and 960 and keeps clear of the hall in L-7, whose west tip is at x 1574. No arrow, as before.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
