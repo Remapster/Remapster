@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "75/5",
- "next_id": 2,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -40,6 +40,44 @@
     "I-9": "The east platform mirrors the west one, on its pad, clear of the walls. Clean."
    },
    "summary": "The five teleporter platforms are now drawn at their places in the texture, all in one shape. Nothing else changed, and the map is complete and clean. No new findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T08:21Z",
+   "reviewed": {
+    "decor.svg": "6c345c59bdb4d88c119bf0f4cbbb19ccfd21c447",
+    "drawing.svg": "de1e1619fb85cb15f30ce398151e627f060ae2c1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "32bdfeb33eec2f957f361510112cb23bbf92ccfc"
+   },
+   "coverage": {
+    "H-7": "The curved rim follows the edge of the data's floor and the game map; the low hall behind it is out of reach and its lines are not paler.",
+    "H-8": "The low hall, the ring and the shaft are out of reach, and the map does not show it. The ledge at y 996 is right, and needs no red arrow: an unseen wall runs along all of it. The south part of the hall, its two teleporters and the corridor are clean; door _23x is a lid in the floor, so plain floor is right.",
+    "G-9": "West chamber, its teleporter, its door at (960,1150) and the passage are clean.",
+    "H-9": "South chamber with four openings, corridor stairs and both doors are clean and agree with the data.",
+    "I-9": "East chamber, its teleporter, its door at (1088,1150) and the passage are clean, the mirror of the west side."
+   },
+   "summary": "The regeneration ticket is right: the curved north end of the hall lies 4.5 yalms lower and nobody gets into it, yet its lines are as strong as those of the walked hall. The round platform beside it is out of reach too, but looks open from the walkway, and its shaft is marked as a hole people can drop through. The rest of the map is clean."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T08:24Z",
+   "reviewed": {
+    "decor.svg": "6c345c59bdb4d88c119bf0f4cbbb19ccfd21c447",
+    "drawing.svg": "d7eaf7792675e7b72e10197502b493ffa5dd468a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "4b611d540162e8c99ec5a62bd8cf44414b84b7e8"
+   },
+   "coverage": {
+    "H-7": "The curved rim and the ring's outer line are paler, evenly along their length; the floor stays.",
+    "H-8": "Ledge and walkway are one closed line at full strength, with the way from the hall open; the shaft is brown up to its line. The pale side walls end on the ledge. Teleporters and the south part are unchanged.",
+    "G-9": "Unchanged and clean: west chamber, teleporter, door and passage.",
+    "H-9": "Unchanged and clean: south chamber, its four openings, the stairs and both doors.",
+    "I-9": "Unchanged and clean: east chamber, teleporter, door and passage."
+   },
+   "summary": "The map has what the ticket asks for: the curved low end of the hall steps back with paler lines, the walkway is closed along both sides, and the shaft is a brown pit. The rest is as it was, and clean. No new findings."
   }
  ],
  "findings": [
@@ -100,6 +138,158 @@
    "title": "The five teleporter platforms are missing",
    "text": "The texture has the raised square platform with the round blue disc five times: in the south chamber at (1024, 1184), in the west chamber at (960, 1120), in the east chamber at (1088, 1120), and in the north hall at (981, 1013) and (1067, 1013). 75/1, 75/2 and 75/4 draw theirs; here there is none. Right: at each of the five positions a 20 by 20 px square (rm-f-paper rm-s-building) with a circle of radius 6 in its middle, as teleporter.base and teleporter.disc on 75/1 (Z-01). Also in: H-8, I-9.",
    "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-7/c4",
+   "box": [
+    961,
+    934,
+    1087,
+    996
+   ],
+   "ids": [
+    "wall-3",
+    "wall-t78cb2",
+    "wall-t3bd5f",
+    "ledge-tda9db"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The low curved end of the hall looks as reachable as the rest",
+   "text": "North of y 996 the hall's floor lies at about -0.5 yalm, 4.5 to 5 yalms under the south part (4.0 to 4.4). reachable.geojson leaves all of it out (2338 square yalms), and stops.geojson has an unseen wall that stops people both ways along the whole ledge at y 996, from x 974 to 1074, and along both sides of the walkway. So nobody can drop in either, which settles the doubt in the handoffs low-hall and no-one-way-at-ledge. The map draws its lines at full strength, so it reads as one more part of the hall to walk in. Right (F-03): the part stays, its floor as it is, but its lines are paler: data-unreached=\"1\" on wall-3, wall-t78cb2, wall-t3bd5f and ledge-tda9db (the outer line of the round platform, which nobody reaches either). ledge-tff63a and ledge-t64aac keep full strength, as they are the edge of the walked floor. No red arrow at the ledge. Also in: H-8.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The four lines are paler (data-unreached), the floor stays, and the ledge at y 996 keeps its full strength. No arrow; the handoff low-hall says so. One doubt for an editor: the game map gives this part the floor colour of the rest of the hall, and F-03 leaves that case to an editor.",
+     "changed": [
+      "wall-3",
+      "wall-t78cb2",
+      "wall-t3bd5f",
+      "ledge-tda9db"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-3, wall-t78cb2, wall-t3bd5f and ledge-tda9db are drawn at half strength, the floor stays, and the ledge at y 996 keeps its full strength without an arrow. At zoom 1 the low end clearly steps back from the walked hall."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-8/c1",
+   "box": [
+    1014,
+    984,
+    1034,
+    993
+   ],
+   "ids": [
+    "ledge-tff63a",
+    "ledge-t64aac",
+    "wall-4",
+    "floor-2"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The ring of the round platform looks open from the walkway",
+   "text": "Between y 985 and 991 no line stands between the walkway and the ring on either side, so a player would think they can turn off and walk round the shaft. The ring lies at 5.95 yalms, the walkway at 5.0, and an unseen wall stops people both ways there: from (1016.8, 991.2) to (1020.4, 988.8) and on up the walkway's side to y 976, and the same mirrored from (1031.2, 991.2) by (1027.6, 991.2). reachable.geojson has the walkway up to its end at y 976 and nothing of the ring. Right: the walkway is closed off on both sides all the way: carry ledge-tff63a on from (1016,991) to (1020,991) and up to the corner of wall-4 at (1020,985), and ledge-t64aac from (1032,991) to (1028,991) and up to (1028,985), at full strength. The way from the hall onto the walkway stays open.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Both ledges run on to (1020,991) and (1028,991) and up to the corners of the shaft line at y 985, at full strength. The way from the hall onto the walkway is open. I also took out wall-5, the hidden rim of the shaft under the walkway: between the closed sides it showed as a faint bar across the way.",
+     "changed": [
+      "ledge-tff63a",
+      "ledge-t64aac",
+      "wall-5"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both ledges run on by (1020,991) and (1028,991) to the corners of the shaft's line at y 985, with no gap. The walkway is open to the hall and closed to the ring. Taking out wall-5 is right: it would be a bar across the walkway."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "H-8/c1",
+   "box": [
+    1011,
+    960,
+    1037,
+    986
+   ],
+   "ids": [
+    "wall-4"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The shaft in the round platform is a pit, not a hole",
+   "text": "wall-4 has data-hole=\"1\", which tells players they can drop in and walk on below (W-11). They cannot: the unseen wall runs round the walkway's sides and its end at y 976, reachable.geojson has nothing of the bottom at -6 yalms, and no way leads on from there. Looking down with mg view shows a closed shaft of dark metalwork, with no sky; the view of the whole zone lists no walked floor of another map below it. Right (W-12): the same closed outline with data-pit=\"1\" in place of data-hole, so that it gets the browner fill. The line keeps its full strength, because the walkway's edge is part of it.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-4 has data-pit in place of data-hole, with the same outline. Looking down in 3D, also with the whole zone, shows closed metalwork at -6 yalms and no floor of another map. compose fills it brown.",
+     "changed": [
+      "wall-4"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-4 has data-pit, and the shaft is filled with the browner tone right up to its line; the walkway's end stays light."
+    }
+   ]
   }
  ]
 }

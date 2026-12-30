@@ -547,6 +547,24 @@ class AgentInTests(Sandbox):
         self.assertEqual(sandbox.verify(folder, self.repo.root, pin=False), [])
         self.assertFalse(hasattr(sandbox, 'holds_work'))                          # the done signal says it (B.2)
 
+    def test_letters_in_a_picture_are_no_trace(self):
+        """15/0: the code of a mask spelt the word. Beside a picture, in the same line too, a path is still found."""
+        found = lambda s: bool(sandbox.TRACES.search(sandbox.EMBEDDED.sub(r'\1\2,', s)))
+        picture = 'href="data:image/png;base64,iVBOR/pDP/aRT/+zp8&#10;/art/AA=="'
+        for text in (picture, 'url(data:image/png;charset=x;base64,/art/)', 'data:image/svg+xml,%3Csvg/art/%3E'):
+            self.assertFalse(found(text), text)
+        for text in (f'{picture} href="addons/remapster/img/maps/15.png"', f'img/maps/15.png {picture}', 'data:image/png;base64,AA== the art',
+                     'data:image/png;base64,AA,art.png', 'the data: art', "url('data:image/png;base64,AA') url('art.png')"):
+            self.assertTrue(found(text), text)
+        p = self.path('exits.json')
+        for more, problems in ((picture, 0), (picture + ' img/maps/15.png', 1)):
+            os.chmod(p, 0o644)
+            with open(p, 'w', encoding='utf-8') as fh:
+                fh.write(more)
+            man = sandbox.read_manifest(self.folder)
+            man['exits.json'].update(sha=sandbox.sha(p))
+            self.assertEqual(len(sandbox.verify(self.folder, self.repo.root, pin=False, man=man)), problems)
+
     def test_wrappers_work_from_any_folder(self):
         """SPEC 29: mg, mgpy and xi in the sandbox, read and run, in the manifest; each runs from another folder."""
         man = sandbox.read_manifest(self.folder)
@@ -1521,7 +1539,7 @@ class RefreshTests(Sandbox):
         self.assertTrue(os.path.islink(self.path('scratch', 'usr')))
 
     def test_no_file_is_shared(self):
-        """No hardlinks: to an original, to another role's sandbox, or between previous/ and previous/r<k>/."""
+        """No hardlinks: to an original, to another role's sandbox, or between previous/ and previous/r<k>/. But the texture pictures."""
         extracted(self.b, 100)
         with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
             fh.write(PX_DRAWING)
@@ -1533,7 +1551,42 @@ class RefreshTests(Sandbox):
         self.assertTrue(os.path.exists(self.path('previous', 'r1', 'walls.svg')))
         for d, _, files in os.walk(self.b.root):
             for name in files:
-                self.assertEqual(os.stat(os.path.join(d, name)).st_nlink, 1, os.path.join(d, name))
+                if not name.startswith('texturemap.'):
+                    self.assertEqual(os.stat(os.path.join(d, name)).st_nlink, 1, os.path.join(d, name))
+
+    def test_the_texture_pictures_are_one_file(self):
+        """In the sandboxes of a run, not with the cache's; where the disk does not link they are copies."""
+        with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
+            fh.write(PX_DRAWING)
+        name = next(n for n in sorted(os.listdir(self.folder)) if n.startswith('texturemap.') and n.endswith('.webp'))
+        mine = os.stat(self.path(name))
+        self.assertEqual(mine.st_nlink, 1)                                     # no other role has one yet
+        with mock.patch('os.link', side_effect=OSError('no links here')):
+            other = sandbox.build(self.b, self.repo.root, pin=False, role='decorator')
+        self.assertEqual(os.stat(os.path.join(other, name)).st_nlink, 1)
+        with mock.patch.object(sandbox, '_share', side_effect=lambda src, *a: False):
+            sandbox.build(self.b, self.repo.root, pin=False, role='decorator')
+        self.assertEqual(os.stat(os.path.join(other, name)).st_nlink, 1)
+        other = sandbox.build(self.b, self.repo.root, pin=False, role='decorator', force=True)
+        self.assertTrue(os.path.samefile(os.path.join(other, name), self.path(name)))
+        self.assertFalse(os.path.samefile(os.path.join(self.b.cache, name), self.path(name)))
+        for role, d in (('cartographer', self.folder), ('decorator', other)):
+            sandbox.build(self.b, self.repo.root, pin=False, role=role)           # refreshed: as it was
+            self.assertEqual(sandbox.verify(d, self.repo.root, pin=False), [])
+            self.assertFalse(os.access(os.path.join(d, name), os.W_OK))
+        self.assertTrue(os.path.samefile(os.path.join(other, name), self.path(name)))
+        def read(p):
+            with open(p, 'rb') as fh:
+                return fh.read()
+        was = read(self.path('texturemap.L0.webp'))
+        imgio.write_image(self.b.cache, 'texturemap.L0', np.full((TC.SIZE, TC.SIZE, 3), 90, np.uint8), {'level': 0})
+        changed = 'texturemap.L0.webp'
+        sandbox.build(self.b, self.repo.root, pin=False)                       # a new one here leaves the other role's alone
+        self.assertFalse(os.path.samefile(os.path.join(other, changed), self.path(changed)))
+        self.assertEqual(read(os.path.join(other, changed)), was)
+        self.assertNotEqual(read(self.path(changed)), was)
+        sandbox._remove(self.folder)
+        self.assertEqual(read(os.path.join(other, changed)), was)
 
     def test_old_check_files_are_cleared(self):
         for name in ('drawcheck.json', 'drawcheck.log', 'preview.log'):

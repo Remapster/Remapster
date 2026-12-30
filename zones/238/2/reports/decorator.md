@@ -13,7 +13,6 @@
 - Port Windurst and its arrow stand at the end of the drawn way (E-05), about 130 px west of the game map's arrow.
 - The game map's arrow over the passage north is not drawn: the label format has no arrow without a name.
 - The river has no water in this map's data, so only the game map vouches for its shape.
-- Blacktea River stands 10 px above its given position, as a grid line ran through it.
 - Rhinostery stands west of the place the game map prints it, clear of the river.
 - The step at the deck shows planks in the texture; its two stair lines are a reading of the height map.
 - The game map's small spit of land at (1370-1405, 1165-1210) is not in the shore line, so water lies there; handed to the cartographer.
@@ -28,3 +27,10 @@
 - F004: the passage north has its arrow, without a name. This replaces the r0 note that it was not drawn.
 - F005: both halls of the Rhinostery have cut corners.
 - Unsure: the size of the cut, 18 px, is from this map's game map; 238/1 was not at hand to compare.
+
+# Regeneration run of 2026-12-30, round r0
+- `river-name-on-water`: done as written. Blacktea River is on one line on the river, middle at (1518, 755), turned 62 degrees, type unchanged. It replaces the earlier place on the paper south-east of the river.
+- `pond-green-water`: still holds; lake and river are `rm-f-pond`, `rm-f-water` is nowhere.
+- Nothing else changed: the other names, the water and the buildings are as they were.
+- Unsure: the label check reports the grid line x 1472 at the name. In the preview the letters stand just east of it; only the corner of the text's box reaches it. The level grid line y 704 passes through the first letters. Both follow from the place the remark gives, so I left it there.
+- Unsure: 238/1 was not at hand, so whether the two river names match is not checked.

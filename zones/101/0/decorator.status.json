@@ -38,12 +38,48 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0bc0782c928af80e945c5e31e3bcd4007ef2338b",
+    "drawing.svg": "8077572893b23e3119077ad3bac93cac194b723d",
+    "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+    "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+    "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+    "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+    "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0bc0782c928af80e945c5e31e3bcd4007ef2338b",
+    "drawing.svg": "8077572893b23e3119077ad3bac93cac194b723d",
+    "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+    "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+    "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+    "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+    "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "city-outline",
-   "text": "The game map draws the outline of San d'Oria up to y 568. The floorplan has it up to y 634 in the east and only the corner in the west. The decor carries the lines on (city.west-inner, city.west-outer, city.east-inner). There is no data for the west side: it mirrors the east side of the drawn wall. The ends are open, as on the game map.",
    "applies_to": {
     "box": [
      655,
@@ -52,7 +88,9 @@
      780
     ]
    },
+   "id": "city-outline",
    "meant": true,
+   "text": "The game map draws the outline of San d'Oria up to y 568. The floorplan has it up to y 634 in the east and only the corner in the west. The decor carries the lines on (city.west-inner, city.west-outer, city.east-inner). There is no data for the west side: it mirrors the east side of the drawn wall. The ends are open, as on the game map.",
    "for": [
     "reviewer"
    ],
@@ -61,8 +99,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exit-arrows-turned",
-   "text": "The data gives the two exits to West Ronfaure the direction 0 (east) and the ruined arch to King Ranperre's Tomb 270 (north). The ways lead west and south, and the game map has its two arrows to the west, so the arrows are turned to 180 and 90.",
    "applies_to": {
     "box": [
      380,
@@ -71,6 +107,8 @@
      1700
     ]
    },
+   "id": "exit-arrows-turned",
+   "text": "The data gives the two exits to West Ronfaure the direction 0 (east) and the ruined arch to King Ranperre's Tomb 270 (north). The ways lead west and south, and the game map has its two arrows to the west, so the arrows are turned to 180 and 90.",
    "for": [
     "reviewer"
    ],
@@ -79,8 +117,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "arch-arrow-past-the-land",
-   "text": "The arrow of the arch exit at (960, 1428) starts below the pale land at y 1500, not at the arch: the ruined walls of the small yard leave no room for an arrow there.",
    "applies_to": {
     "box": [
      840,
@@ -89,6 +125,8 @@
      1700
     ]
    },
+   "id": "arch-arrow-past-the-land",
+   "text": "The arrow of the arch exit at (960, 1428) starts below the pale land at y 1500, not at the arch: the ruined walls of the small yard leave no room for an arrow there.",
    "for": [
     "reviewer"
    ],
@@ -97,8 +135,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cheval-river-leader",
-   "text": "The name Cheval River stands at the given position (1502, 1168), some 260 px from the water. It has a leader, as on the game map, though N-08 names rivers without one: nothing else would tie the name to the river. The leader crosses the east cliff and a trail.",
    "applies_to": {
     "box": [
      1160,
@@ -107,6 +143,8 @@
      1290
     ]
    },
+   "id": "cheval-river-leader",
+   "text": "The name Cheval River stands at the given position (1502, 1168), some 260 px from the water. It has a leader, as on the game map, though N-08 names rivers without one: nothing else would tie the name to the river. The leader crosses the east cliff and a trail.",
    "for": [
     "reviewer"
    ],
@@ -115,26 +153,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "san-doria-crest",
-   "text": "The game map shows the crest of San d'Oria at (380, 660). It is left out: the nation header is not built yet (P-01). The name with its leader is there.",
-   "applies_to": {
-    "box": [
-     270,
-     550,
-     490,
-     770
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "trees-moved",
-   "text": "The trees stand where the game map draws them. About 18 are moved, mostly by up to 55 px, clear of walls, trails and river; one at (1216, 1125) is left out, as there is no room between the ruined wall and the cliff.",
    "applies_to": {
     "box": [
      900,
@@ -143,12 +161,68 @@
      1400
     ]
    },
+   "id": "trees-moved",
+   "text": "The trees stand where the game map draws them. About 20 are moved, mostly by up to 55 px, clear of walls, trails and river; one at (1216, 1125) is left out, as there is no room between the ruined wall and the cliff.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
+  },
+  {
+   "id": "tomb-tunnel-arrow-place",
+   "applies_to": {
+    "box": [
+     1318,
+     1434,
+     1340,
+     1470
+    ]
+   },
+   "text": "The red arrow oneway.tomb-tunnel (remark tomb-tunnel-one-way) has the size 0.3 as asked, but crosses at (1328, 1450), on ledge-58, not at about (1328, 1454). Tried at 1454, its tip ended near y 1444 and its head lay on the ledge: the stencil's tip is 34 units past its anchor, so 10 px at this size. At 1450 the tip is near y 1440, the head lies on the field and the tail in the tunnel.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "tomb-tunnel-no-brown-arrow",
+   "applies_to": {
+    "box": [
+     1186,
+     1488,
+     1472,
+     1594
+    ]
+   },
+   "text": "Exit z2t8 has its name and no brown arrow, as people only arrive there (E-09, Spalose; finding F006). The remark tomb-tunnel-one-way (Bev) wanted the arrow and the name to stay as they are; the editor's rule goes before it. The name moved up to the tunnel's end, so that it needs no leader.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "san-doria-banner",
+   "applies_to": {
+    "box": [
+     160,
+     451,
+     640,
+     837
+    ]
+   },
+   "text": "The banner of San d'Oria (remark banner-san-doria, N-16) stands in full size at the free place nearest to the city's exits, as svgq.py banner gives it. It lies lower than the paper the remark names (y 220 to 620), and close to where the game map has it. The label place.san-doria and its leader are out.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -184,6 +258,42 @@
    "outputs": {
     "decor.svg": "e691c5d5d0525950963486292447b709e1093e3c",
     "labels.json": "419cd0fb8483bbe5bc1d6635ea54873c6e293cd2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0bc0782c928af80e945c5e31e3bcd4007ef2338b",
+    "drawing.svg": "8077572893b23e3119077ad3bac93cac194b723d",
+    "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+    "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+    "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+    "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+    "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+   },
+   "outputs": {
+    "decor.svg": "1afdcb5e30792b87fdcccc328a6d5e9a72e6658e",
+    "labels.json": "89e52bf114170f5b2881087e3e9719d2bb309fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0bc0782c928af80e945c5e31e3bcd4007ef2338b",
+    "drawing.svg": "8077572893b23e3119077ad3bac93cac194b723d",
+    "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+    "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+    "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+    "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+    "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+   },
+   "outputs": {
+    "decor.svg": "cfcd78e01f35d5919bc8fac6b22ae5739aae7d8b",
+    "labels.json": "d0e69a3ff38d9ccbc640f4340c4eb5d2f33f5892"
    }
   }
  ]

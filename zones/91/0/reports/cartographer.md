@@ -1,41 +1,34 @@
-# Rolanberry Fields [S], map 91/0: cartographer, r1
+# Rolanberry Fields [S], map 91/0: cartographer, r0
 
-The drawing of the last run goes on, with the changes below. There was no feedback.
+The drawing of the last run goes on, with only the changes below.
 
-## Changed in this run
+## Remarks
 
-- F009: the seven missing field walls are drawn. A search of the height map for thin raised lines like them found no other undrawn one.
-- The ticket about the sea: the coast stopped 15 px short of the south edge of the map and had a small hook at the west edge. Both ends now reach the edge, so the sea can follow the coast there. The names of the water and the sea itself are the decorator's.
-- F012: five gaps in the ledges are closed, where the rock runs on. `ledge-9` now takes in 10 and 11, `ledge-12` takes in 13 and 14, and `ledge-18` takes in 19.
-- F013: three field walls (`wall-tbe288`, `wall-t290f6`, `wall-t59286`) have their full length.
+- **partings-ledge-closed**: done. `ledge-4` runs from the west wall to the east wall by the points given. The basin of Fountain of Partings is cut off from the fields, so `svgq.py reach` calls the exit in D-11 not reachable. That is meant.
+- **ledges-to-the-cliff**: done. All 14 ledges run on by the points given and end on the cliff line. The ends and the opening that the remark wants open are open.
+- **crystal-chain-walls**: done, with two things to know.
+  - The ids are `wall-905` to `wall-908`, in the order of the remark. Compose refuses `chain-wall-1` and the like: it takes only `wall-`, `ledge-` or `floor-` and a number.
+  - Four ends meet the rock wall. The second line stops on the wall at (1432, 971) and not at (1436, 979), which lies in the rock behind it. The north end of `wall-908` stays at (1388, 1289), 10 px short of the cliff line: see Unsure.
+  - `ledge-25` to `ledge-33` are gone.
 
-## What is drawn
+## Findings
 
-- The cliffs round the field, the central massif and the three rock islands, from the traced lines, with the hooks and gaps at the joins closed.
-- The rock ledges inside the field (`ledge-1` to `ledge-24`, without the five numbers joined to others). The traced lines had only fragments of them, so they are measured from the height map. They match the lines on the game map, and there are more of them.
-- The seven gates across the ways, six of them between two towers, the long wall with the walk on top, the second wall north of it, the keep in J-7, four pieces of fort wall, the gun platforms and the low field walls.
-- The pale ridges, the coast, and the ways past the six exits.
-- Market Bridge, which only the game map has.
+- F014: the three field walls have their full length.
+- F002 was about the outlines of the ridge in K-7. They are gone by the remark, so nothing can cross there.
+- F004 and F005 stay fixed. `ledge-5` in F-10 now meets the cliff in the north, by the remark; its south end is open, so people still get round it.
 
-## Kept from earlier findings
+## Kept from earlier runs
 
-- F002: the ridge in K-7 is two outlines joined by one line; no side crosses another.
-- F004: the ledge in F-10 is drawn (`ledge-5`), with both ends open.
-- F005: the cliff runs on without a hook at both spots, in F-12 and E-11.
-
-## Left out or changed on purpose
-
-- Traced lines on the straight ends of the terrain, behind the cliffs, and short pieces of a second rock edge beside a cliff already drawn.
-- The ponds have no line: they are holes in the floor for the decorator.
-- The short spurs of the four pieces of fort wall.
-- No room is drawn: the floor behind door _2j1 is the hollow inside of the wall, as the surveyor says.
+- The ponds are holes in the floor with no line, for the decorator.
+- The coast comes from the game map, as the data has no sea. That map is only 512 px wide, so the coast may be a few px off.
+- Market Bridge is on the game map only. The bridge to Sauromugue Champaign follows the angle of the data.
+- No room is drawn: the floor behind door _2j1 is the hollow inside of the fort wall.
+- The short spurs of the four pieces of fort wall are left out.
 
 ## Unsure
 
-- Some other field walls are still 3 to 7 px shorter than in the height map, the most `wall-taae10`, `wall-t57462` and `wall-t31c7b`. No finding names them, so they are as they were.
-- Many ledges can be walked up in places, by the walkable floor. Where the gaps go is a judgement.
-- The last 15 px of the coast in the south carry its line on: the game map's own line fades out there.
-- The coast is read off the game map, which is only 512 px wide, so it may be a few px off.
-- The bridge to Sauromugue Champaign follows the data and leaves at a flatter angle than on the game map. It ends about where the data ends, short of the game map's.
-- `svgq.py doors` says "no line" for nine doors: each gate is an opening between two towers or wall ends, a little wider than its door.
-- `measure.py drops` still lists many short drops: rocks beside the cliffs, the banks of the road, and the feet of trees and walls. I looked at the tallest, not at every one.
+- **The north tip of the ridge in K-10** (`wall-908`). In the height map and in 3D a strip of grass about 3 yalms wide leads round it, at a slope people can walk. Joined to the cliff there, the line would shut off all the ground in K-11 east of the ridge. I left it open; nobody has tried it in the game that I know of.
+- **The south end of `wall-907`** at (1471, 1107) is open too: the ground between it, the cliff and the gate is flat.
+- **ledge-4 as a drop.** The basin lies about 3 yalms above the fields, and by the data people can drop down but not come back. I told the decorator; whether it works in the game is not tested.
+- `svgq.py doors` still says "no line" for nine doors: each gate is an opening between two towers or wall ends.
+- `measure.py drops` still lists many short drops, such as the sides of the gun platforms, the stairs of the fort wall and the sides of the crystal ridges. I did not look at each one again.

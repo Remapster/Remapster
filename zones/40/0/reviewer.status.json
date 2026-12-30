@@ -246,6 +246,112 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #210",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "1db1551572312445eb33e14f6dd4a734acc11baa",
+      "drawing.svg": "9674007f79c10de516eb7c30a6398eca178e3a0a",
+      "labels.json": "3c706d83c0a7f04a505c271e721ee9d12d3b3af7",
+      "map.svg": "c2198842ed271962e571cff2e0c07f178c71a63a"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-9/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The I-9 way is open where a fence closes it"
+      }
+     ],
+     "remarks": {
+      "cartographer:gone-exit-d7": "3fcd8cecdaad",
+      "cartographer:gone-exit-f6": "4195da8c498e",
+      "cartographer:gone-exit-i9": "bb5ef30a2057"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "1db1551572312445eb33e14f6dd4a734acc11baa",
+      "drawing.svg": "0e418d6a09545e3482ea42dbc080a850ac04b577",
+      "labels.json": "3c706d83c0a7f04a505c271e721ee9d12d3b3af7",
+      "map.svg": "b00b275ad68f2bf84c55a4c5405b358e70c3a277"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:gone-exit-d7": "3fcd8cecdaad",
+      "cartographer:gone-exit-f6": "4195da8c498e",
+      "cartographer:gone-exit-i9": "bb5ef30a2057"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:gone-exit-d7",
+     "cartographer:gone-exit-f6",
+     "cartographer:gone-exit-i9"
+    ],
+    "remarks": {
+     "cartographer:gone-exit-d7": "3fcd8cecdaad",
+     "cartographer:gone-exit-f6": "4195da8c498e",
+     "cartographer:gone-exit-i9": "bb5ef30a2057"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+      "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+      "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "48b64a00ba7838ce225b2b1c08d93a419836ee83",
+      "edges.geojson": "aef1922c8470ec3310430111bc5393414a71fd0f",
+      "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+      "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+      "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+      "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+     },
+     "decorator": {
+      "drawing.svg": "0e418d6a09545e3482ea42dbc080a850ac04b577",
+      "edges.geojson": "aef1922c8470ec3310430111bc5393414a71fd0f",
+      "features.geojson": "72d0db7d2a071013d9c84a708e49395a7bb5cd61",
+      "frame.json": "41c7ef2f930f252bd87c091545cb223c41c0b1a7",
+      "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+      "walkable.geojson": "5c7074db02823308195e9a9466eb416b09783b53"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -298,6 +404,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 4 started: regeneration ticket #210; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }

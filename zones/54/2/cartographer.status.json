@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "2bcbf0cf2c17a12ca15591af496d9219de53d1a9",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "cove-mouth",
-   "text": "The Talacca Cove zone line lies across the tunnel at (864, 1380), so the map's floor ends there. The tunnel's bend past it, up to x 880, is in context and fades out; the last piece of the tunnel, to (912, 1408), is left out on purpose. The hand-placed zone marker (853, 1420) lies on the bend.",
    "applies_to": {
     "box": [
      840,
@@ -33,17 +49,17 @@
      1426
     ]
    },
+   "id": "cove-mouth",
+   "text": "The Talacca Cove zone line lies across the tunnel at (864, 1380), so the map's floor ends there. The way past it is in context and ends open on the bend, facing south at about (852, 1414), so that the arrow can carry on from there (F001). The rest of the tunnel, which turns east to (912, 1408) in the data, is left out on purpose. The hand-placed zone marker (853, 1420) lies just past the end.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "caves-floor",
-   "text": "Chambers and tunnels that the game map leaves out. They are floor with walls, not a room: room 578 is only the piece at the door _jia, which people walk through, so its empty group was removed. The way narrows at the door on purpose.",
    "applies_to": {
     "box": [
      964,
@@ -52,6 +68,8 @@
      1142
     ]
    },
+   "id": "caves-floor",
+   "text": "Chambers and tunnels that the game map leaves out. They are floor with walls, not a room: room 578 is only the piece at the door _jia, which people walk through, so its empty group was removed. The way narrows at the door on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "chamber-ledge",
-   "text": "The line inside the west chamber is a ledge round a raised part, about 3 yalms high. Its north end is open on purpose: the ground slopes down there.",
    "applies_to": {
     "box": [
      966,
@@ -71,6 +87,8 @@
      1052
     ]
    },
+   "id": "chamber-ledge",
+   "text": "The line inside the west chamber is a ledge round a raised part, about 3 yalms high. Its north end is open on purpose: the ground slopes down there.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +98,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-lobes",
-   "text": "Two rocks 12 to 15 yalms high at the shore, closed outlines with no floor. They are not holes and get no fill of water.",
    "applies_to": {
     "box": [
      950,
@@ -90,6 +106,8 @@
      774
     ]
    },
+   "id": "rock-lobes",
+   "text": "Two rocks 12 to 15 yalms high at the shore, closed outlines with no floor. They are not holes and get no fill of water.",
    "for": [
     "decorator",
     "reviewer"
@@ -99,8 +117,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-lobe-east",
-   "text": "The same rock as at (965, 756): closed outline, no floor, no hole.",
    "applies_to": {
     "box": [
      1192,
@@ -109,6 +125,8 @@
      1162
     ]
    },
+   "id": "rock-lobe-east",
+   "text": "The same rock as at (965, 756): closed outline, no floor, no hole.",
    "for": [
     "decorator",
     "reviewer"
@@ -118,8 +136,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-loops",
-   "text": "Thin stone loops over the sea, at (955, 930) and (1222, 1088). The game map draws both. Inside them is sea.",
    "applies_to": {
     "box": [
      946,
@@ -128,6 +144,8 @@
      952
     ]
    },
+   "id": "rock-loops",
+   "text": "Thin stone loops over the sea, at (955, 930) and (1222, 1088). The game map draws both. Inside them is sea.",
    "for": [
     "decorator",
     "reviewer"
@@ -137,8 +155,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rock-loop-east",
-   "text": "The second stone loop. Inside it is sea.",
    "applies_to": {
     "box": [
      1208,
@@ -147,6 +163,8 @@
      1108
     ]
    },
+   "id": "rock-loop-east",
+   "text": "The second stone loop. Inside it is sea.",
    "for": [
     "decorator",
     "reviewer"
@@ -156,8 +174,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "planks",
-   "text": "A plank bridge joins the west islet to the path at one level: plain floor in the drawing. More planks lie in the floor at about (1064, 1172) and (995, 1290).",
    "applies_to": {
     "box": [
      1008,
@@ -166,6 +182,8 @@
      778
     ]
    },
+   "id": "planks",
+   "text": "A plank bridge joins the west islet to the path at one level: plain floor in the drawing. More planks lie in the floor at about (1064, 1172) and (995, 1290).",
    "for": [
     "decorator"
    ],
@@ -174,8 +192,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "sea-stacks",
-   "text": "Free rock stacks in the sea, not drawn by the cartographer: (892, 684), 22 yalms high, and (948, 900), 36 yalms high. They could be landmarks.",
    "applies_to": {
     "box": [
      878,
@@ -184,6 +200,8 @@
      914
     ]
    },
+   "id": "sea-stacks",
+   "text": "Free rock stacks in the sea, not drawn by the cartographer: (892, 684), 22 yalms high, and (948, 900), 36 yalms high. They could be landmarks.",
    "for": [
     "decorator"
    ],
@@ -192,8 +210,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-shore",
-   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out.",
    "applies_to": {
     "box": [
      704,
@@ -202,7 +218,9 @@
      1236
     ]
    },
+   "id": "west-shore",
    "meant": true,
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out.",
    "for": [
     "decorator",
     "reviewer"
@@ -212,8 +230,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-tip",
-   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out. It is open where the data ends.",
    "applies_to": {
     "box": [
      704,
@@ -222,7 +238,9 @@
      1108
     ]
    },
+   "id": "west-tip",
    "meant": true,
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out. It is open where the data ends.",
    "for": [
     "decorator",
     "reviewer"
@@ -232,8 +250,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-tip",
-   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out. It is open where the data ends.",
    "applies_to": {
     "box": [
      900,
@@ -242,7 +258,9 @@
      636
     ]
    },
+   "id": "north-tip",
    "meant": true,
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out. It is open where the data ends.",
    "for": [
     "decorator",
     "reviewer"
@@ -252,8 +270,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-tip",
-   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out. It is open where the data ends.",
    "applies_to": {
     "box": [
      1177,
@@ -262,7 +278,9 @@
      858
     ]
    },
+   "id": "east-tip",
    "meant": true,
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out. It is open where the data ends.",
    "for": [
     "decorator",
     "reviewer"
@@ -272,8 +290,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-tip",
-   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out. It is open where the data ends.",
    "applies_to": {
     "box": [
      958,
@@ -282,7 +298,9 @@
      1501
     ]
    },
+   "id": "south-tip",
    "meant": true,
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out. It is open where the data ends.",
    "for": [
     "decorator",
     "reviewer"
@@ -292,8 +310,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "islet-north",
-   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out.",
    "applies_to": {
     "box": [
      968,
@@ -302,7 +318,9 @@
      1242
     ]
    },
+   "id": "islet-north",
    "meant": true,
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out.",
    "for": [
     "decorator",
     "reviewer"
@@ -312,8 +330,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "islet-south",
-   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out.",
    "applies_to": {
     "box": [
      1032,
@@ -322,7 +338,9 @@
      1434
     ]
    },
+   "id": "islet-south",
    "meant": true,
+   "text": "Floor players cannot reach, drawn with paler lines (F-03); the game map leaves it out.",
    "for": [
     "decorator",
     "reviewer"
@@ -330,6 +348,64 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "neck-step-north",
+   "applies_to": {
+    "box": [
+     1046,
+     1176,
+     1070,
+     1188
+    ]
+   },
+   "text": "ledge-14 closes the neck in H-9 from wall to wall on purpose (remark neck-steps). People can only drop here, about 2.2 yalms, from the north (high) to the south (low), and not get back up. It needs a red one-way arrow pointing south (E-09), at about (1056, 1181), small, as the neck is only 19 px wide.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "neck-step-west",
+   "applies_to": {
+    "box": [
+     956,
+     1270,
+     972,
+     1300
+    ]
+   },
+   "text": "ledge-15 closes the neck in H-10 from wall to wall on purpose (remark neck-steps). People can only drop here, about 2.2 yalms, from the east (high) to the west (low), and not get back up. It needs a red one-way arrow pointing west (E-09), at about (964, 1283), small, as the neck is only 24 px wide.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "between-necks",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     960,
+     1178,
+     1084,
+     1308
+    ]
+   },
+   "text": "The ground between ledge-14 and ledge-15 has no open way in or out, and that is right: people drop into it from the north and out of it to the west. It is reached ground, so its walls keep full strength (F-03).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -346,6 +422,22 @@
    },
    "outputs": {
     "drawing.svg": "313b139647e7d4db9f3f40f4af8eeb04de7d8631"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "2bcbf0cf2c17a12ca15591af496d9219de53d1a9",
+    "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+    "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+    "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+    "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+    "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+   },
+   "outputs": {
+    "drawing.svg": "91897c9b3c2a931c0d81df5025d32642f67642d2"
    }
   }
  ]

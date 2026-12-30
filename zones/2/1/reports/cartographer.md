@@ -1,25 +1,22 @@
 # Carpenters' Landing, map 2/1: cartographer
 
-## Round r0, second run
-- river-course: done. The river's course, both arms and the islands are traced from the game map. The arms meet at K-11 and the river leads on to L-12. In the north-west it now runs up to H-4, and the south arm ends at H-11, as on the game map. The floors and shores of the landings keep the data; the new banks start at their corners.
-- east-bank-strips: done. The strips of land along the east bank are gone; one shore line runs from the north to L-12.
-
-## What follows from it
-- The islands and the north bank have lost their floor too and are bare paper, as on the game map. The remarks do not ask for this in words. Their floor in the data does not fit the game map's shapes, and nobody is known to walk there.
-- Their lines are no longer paler: they are coast (S-04).
-- The two small coves in the river at H-7 and H-10 are gone; the game map has other shapes there.
-- A small island at H-5 and the winding channel between the islands at I-7 and I-8 are new, from the game map.
-- Where a label's leader crosses a shore on the game map, the line is carried on by eye: at (1285,925), (1220,985), (1345,1200) and (1428,1123).
+## Round r0, fourth run
+- south-landing-bay: done. The bay north of the South Landing is closed. The landing's wall-26 crosses the neck at full strength from (1249,1234) to (1265,1246). It bends a little south-west there, along the end of the reached floor. The bay keeps its floor, and its own shore line wall-52 is pale (F-03). This settles F009.
+- The regeneration ticket: all three of its spots on this map are now closed. (1025,1176) and (977,933) were closed in the last run, (1282,1209) in this one. Its fourth spot is on map 2.
+- river-course and east-bank-strips: followed in an earlier run, and left as they were.
 
 ## Unchanged
-- The landings with their piers, knolls and the ledge on the southern Newtpool landing, the coves beside them, the tunnels and the two exits.
+- Everything else: the rest of the landings, the piers, knolls, the ledge, the tunnels, the exits, the river and its islands, and the four bays by the western landings.
 - Left out as before: the barges, floating logs, log piles, and slopes over 15 yalms.
 
 ## The checks
-- `svgq.py finish` still lists points. The loose ends are the river's three open ends and the ledge's end. The two doors belong to the barges. I looked at the list of drops only as far as its 40 tallest; the landings are as they were in the last run.
+- `svgq.py finish`: reach is OK, with the five closed bays named in the handoff as meant. The seven loose ends are the river's open ends and the ledge's end. The two doors belong to the barges. It lists 292 drops with no line beside walked floor; I did not go through them again in this run.
+- I looked at the preview of the whole map beside the game map, and at the South Landing close up.
 
 ## Unsure
-- Whether the islands and far banks are really out of reach; the data does not tell. If people can walk there, they need floor again.
-- North of y 608 the river follows this game map alone. It should be compared with map 2/2 once that is drawn.
+- The game map gives the bay north of the South Landing the landing's floor colour, so the pale lines differ from it on purpose.
+- The data has a scrap of reached floor, about 3 by 6 px, behind the new wall at (1263,1238). It is cut off from the rest among the rocks, and I took it for no way in, as the tries in the game found none.
+- The neck at H-9: no unseen wall crosses it. The line stands where the reached floor ends, among steep rock.
+- Whether the islands and far banks are really out of reach; the data does not settle it. If people can walk there, they need floor again.
+- North of y 608 the river follows this game map alone. It should be compared with map 2/2.
 - The closed tunnel ends at (784,1044) and (724,1140). The game map seems to leave them open, but the data has no exit there.
-- The coves at (975,930), (960,990) and (1025,1185) join the landings in the walkable data and stay floor, but are bare on the game map.

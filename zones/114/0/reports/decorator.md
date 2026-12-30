@@ -1,23 +1,20 @@
-# Decorator, map 114/0, round r1
+# Decorator, map 114/0, regeneration run, round r0
 
-No findings for this role and no remarks were open.
+The ticket asks for exit names whose second line, the map's number, stands clear. No remarks were open.
 
-## Changed in r1
-- The cartographer cut the pond out of floor-1 (F001). The pond and its edge now lie on the points of that hole. On the preview water, edge and hole meet, and the palms and the name stand clear of the water.
-- Nothing else changed.
+## Changed
+- F003, the middle Quicksand Caves: wrapped and set to the right of the sunken court. Name and number are clear of the sand pits, the court, the tunnel and the grid lines.
+- F004, the north-east and south Quicksand Caves: each stands between two grid lines, with its number.
+- F005, the exits under the desert: the middle and south Quicksand Caves and Cloister of Tremors have no arrow on the sand any more. A leader takes each name to its tunnel's mouth. Cloister of Tremors moved to the west side of the court.
+- F002, the pond: its edge is a soft curve through the same points, and the water reaches a little under the floor.
 
-## Drawn
-- The pond of the Oasis of Garidav, with its edge, traced from the water data.
-- Four palms round the pond. The texture map has more; the stencil is large beside the pond, so I kept to four.
-- The outpost as a tent, and the two large boulders at 848 750 and 928 1312. The game map shows only a red dot for the outpost, and no boulders.
-- Steps at all ten places in the four sunken courts. The flights are short, so each has two lines.
-
-## Labels
-- All seven exits, the outpost and the oasis. The names are those of the game map, or of exits.json where the game map has none.
-- Outpost stands higher than on the game map, so that its leader crosses the cliff once and does not run along it.
-- The Oasis of Garidav stands beside the pond, wrapped and one type smaller, without the game map's long leader.
+Everything else is as it was: palms, tent, boulders, steps, and the names of the other exits, the outpost and the oasis.
 
 ## Unsure of
-- Cloister of Tremors is tight: `svgq.py labels` reports its box, though the letters are clear.
-- The arrows of the two exits in the middle point away from tunnel ends that lie under the open desert. That may puzzle a reader; I see no better place near them.
+- The leader of the south Quicksand Caves is long, about 155 px. Inside the cliffs I found no place for the name that does not seem to name another tunnel.
+- Its leader starts at the corner of the tunnel's mouth, on the end of the wall. From the middle of the mouth it would cross two lines.
+- The middle of the map is fuller than before: Cloister of Tremors, Quicksand Caves and The Oasis of Garidav stand round one court.
+- `svgq.py labels` and `svgq.py leaders` still report the middle Quicksand Caves. They measure one box round all its lines; the letters are clear.
+
+## From before
 - The small rocks near 1140 720 and the fallen stones at the middle court are left out: the game map does not show them.

@@ -36,6 +36,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "46f99d897b570b701b559cbfb07863f434282972",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -86,14 +104,14 @@
     ]
    },
    "id": "three-pits-holes",
-   "text": "The three closed outlines near (1232,847), (1040,1103) and (944,1327) are pits about 15 yalms deep, holes in the floor on purpose. The game map fills each with a grey-green shape like its water. They have no data-hole or data-pit mark on purpose: the regeneration ticket says to leave them drawn as ponds until #350 is answered.",
+   "text": "The three closed outlines near (1232,847), (1040,1103) and (944,1327) are dry pits about 15 yalms deep that nobody can walk in. Each has data-pit=\"1\", as the remark dry-hollows-pits asks, and compose fills it brown up to its line; the floor has a hole along each. The game map tints them grey-green like its water, but they hold none: draw no water, pond edge or arrow there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -238,6 +256,22 @@
    },
    "outputs": {
     "drawing.svg": "eb62d653e0541578534fa2e937fd401af1cd1ce2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "46f99d897b570b701b559cbfb07863f434282972",
+    "edges.geojson": "72e85e2dbaf500127aabaa7dfc142e75e4b4c618",
+    "features.geojson": "fc1d9b931b2f69d5572f72b178a9cfaadaa83c08",
+    "frame.json": "75147c1e4f8b374fe87a70d0a90f7b0ef7317389",
+    "trim.json": "d95b924f2fa0f62f363f4969c6cb4249e5859242",
+    "walkable.geojson": "01c05746e4cab4e9b744e1e5c648cc0410f1ee7e"
+   },
+   "outputs": {
+    "drawing.svg": "248b5cd01f4679e6e577760f417f4358c8bbb29f"
    }
   }
  ]

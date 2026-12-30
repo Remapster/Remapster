@@ -1,6 +1,15 @@
 # Marjami Ravine
 
-## Run for ticket #84, r0
+## Regeneration run, r0
+- **strip-south-left-out** (J-12, J-13): done as written. The strip south of the round pit is gone, lines and floor. The plateau's edge (wall-t3841e) runs on west through 1320,1588 and 1313,1582 and ends on the pit's rim at 1306,1573; floor-4 follows the same points. The rim (wall-t45409), wall-29 and the pit's floor (floor-12) are as they were.
+- Nothing else in the drawing changed. The handoff has a new entry for the decorator and the reviewer; the rest of it still holds.
+
+### Unsure
+- The west side of the pit (wall-29) is still pale, as a part nobody can reach. The remark says people could drop into the pit from the strip, but that nobody gets onto the strip. Whether one can drop in from the plateau is not said. If so, the pit counts as reached (F-03) and wall-29 should be at full strength.
+
+# Run for ticket #84
+
+## r0
 Each large piece of unreached ground was looked at again, in the heights, the brief, the game map and, for the hills, mg view.
 - **Floor taken out, closed outline kept** (H-03, F-05): the hills in J-9 with its arm in I-9 and J-10, in D-10, in K-11 to K-12, in L-11 to L-12 and in L-9 to M-9. The last one had floor since F004; its lines stay. The two pale lines on the outer sides of the hills in the east are now full.
 - **Stays floor, as people climb up**: D-8 to E-10, E-12 to F-12, the terrace in K-5 to K-7 and the basin in it. A climbing marker stands at each. Their lines are no longer pale.

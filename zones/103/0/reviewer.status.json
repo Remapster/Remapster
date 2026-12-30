@@ -262,6 +262,102 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #503",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "56d13aee202d2a966c7d801ab9ceebffbdb36280",
+      "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+      "labels.json": "9542bcf7b7079876038def223cdc1cc19229bf54",
+      "map.svg": "f136c11231de05b7ffd62d4f7ccf7dca72df1386"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "H-8/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "three palms cover the road south of the outpost"
+      }
+     ],
+     "remarks": {
+      "decorator:selbina-label": "dd3ba88355a6"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "719c8e0748be7ed1673fa3f173d9c5d151c3eb8b",
+      "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+      "labels.json": "5baaa86b6a9a1ea1baf4de7232ead7d04088d8a9",
+      "map.svg": "29b518db9758e07b90b878b7deb37b42199d0140"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:selbina-label": "dd3ba88355a6"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:selbina-label"
+    ],
+    "remarks": {
+     "decorator:selbina-label": "dd3ba88355a6"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+      "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+      "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+     },
+     "cartographer": {
+      "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+      "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+      "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+      "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+      "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+     },
+     "decorator": {
+      "decorator.feedback.json": "a3d736f55dad7edec4cdc0e1ad56f207f5f111cf",
+      "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+      "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+      "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+      "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+      "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+      "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -314,6 +410,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 4 started: regeneration ticket #503; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }

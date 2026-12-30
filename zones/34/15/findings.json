@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "34/15",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -121,6 +121,82 @@
     "K-13": "unchanged, clean"
    },
    "summary": "All five hexagon rooms now have their ring, in the right place and clear of the walls. Nothing else on the map changed, and nothing new needs a change."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T08:16Z",
+   "reviewed": {
+    "decor.svg": "f12ef5a3edff952267a1249145509429b89ab741",
+    "drawing.svg": "384b76691bfa9584163b0a45393c766709bad2e3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "f218ffb29c1a978321fd19e098baad5fcf9210f3"
+   },
+   "coverage": {
+    "G-4": "hexagon room closed and open to its corridor, ring clear of the walls, block corner joins; in 3D people reach the ramp and the ring, the collar round them is behind rails; drawn as one plain room as on the game map",
+    "G-5": "south half of the hexagon and west side of the north block, all joined; the out-of-reach collar is settled by hexagon-floor",
+    "H-4": "north alcove open at its door, light shaft has no floor and the land's colour, all walls join",
+    "I-4": "north-east corner and the stub at the sham door closed, as the data has it; game map's second hexagon has no floor in the data",
+    "H-5": "light shaft wall-10 closed and unfilled, side alcoves open to the bays, corridor south open",
+    "I-5": "south-east corner of the north block joins, clean",
+    "G-6": "north-west hall with its two bays closed, as on the game map",
+    "F-7": "alcove and corridor open to the hall, joins clean",
+    "G-7": "winding corridor from hall to hall open all the way, doors at its ends open",
+    "H-6": "long corridor from the north block open to the middle hall; the slanted jambs at the door 1024,800 make the gap look a little tighter than others, still plainly open",
+    "I-6": "north-east hall with its bays closed, clean",
+    "H-7": "middle hall and its two alcoves, openings to both side halls free",
+    "I-7": "winding corridor from hall to hall open, joins clean",
+    "L-6": "hexagon room open to its corridor, ring clear of the walls; collar out of reach settled by hexagon-floor",
+    "L-7": "corridor from the hexagon to the bay open, alcove open at its door, light shaft unfilled",
+    "M-7": "north-east corner of the east block and top of the east alcove join",
+    "C-7": "west edge of the west block and its alcove, open at the door, joins clean",
+    "C-8": "south-west corner of the west block, clean",
+    "D-7": "bay with the stub at the sham door closed as in the data, north alcove open, light shaft wall-20 unfilled",
+    "E-7": "corridor from the west block to the hall leaves the block open, clean",
+    "D-8": "light shaft closed with the land's colour, south alcove open, corridor to the hexagon open",
+    "E-8": "south side of the corridor and the block corner join",
+    "J-7": "east hall with its alcove open; the wall ends at the door 1312,960 run to sharp points into the doorway, way still open",
+    "K-7": "corridor to the east block runs through, block corner joins",
+    "J-8": "hall and south alcove open, same sharp point at 1312,965",
+    "K-8": "south side of the corridor and south-west corner of the east block join",
+    "F-8": "west hall with its south alcove open, winding corridor starts open; sharp jamb point at the door 736,965",
+    "G-8": "winding corridor runs on into the next hall, no line across",
+    "F-9": "west side of the long hall with two closed bays, as on the game map",
+    "G-9": "both doorways on the hall's east side open, corridors join",
+    "I-8": "winding corridor between the two east halls open end to end, clean",
+    "I-9": "both doorways on the hall's west side open, corridor south runs on",
+    "L-8": "light shaft wall-30 unfilled, south alcove open, stub at the sham door closed as the data has it",
+    "M-8": "east alcove and south-east block corner join, alcove door open",
+    "D-9": "south end of the hexagon room closed, ring clear of the walls; collar out of reach settled by hexagon-floor",
+    "J-9": "east side of the long hall with two closed bays, clean",
+    "J-10": "doorway at 1248,1280 open, with the sharp jamb points; corridor turns south and joins",
+    "F-10": "corridor turns into the hall by the door 800,1280, open but with sharp jamb points",
+    "G-10": "hall with two alcoves and two corridors all open, stairs begin in the west open end; sharp jamb points at 928,1280",
+    "F-11": "corridor south runs into the south-west block without a line across",
+    "G-11": "north-east corner of the south-west block, clean",
+    "H-10": "both open corridor ends fade out with their stairs, no line across, as on the game map",
+    "I-10": "hall open to all its corridors and alcoves; sharp jamb points at the door 1120,1280",
+    "I-11": "north-west corner of the south-east block joins",
+    "E-11": "north-west corner of the south-west block joins",
+    "E-12": "bay with the stub at the sham door closed as the data has it; alcove door starts open",
+    "J-11": "corridor from the hall opens into the south-east block, no line across",
+    "K-11": "north-east corner of the south-east block joins",
+    "J-12": "light shaft wall-50 closed and unfilled, both side alcoves open to the bays",
+    "K-12": "hexagon room drawn like the other four, open to its corridor, ring clear of the walls; collar out of reach settled by hexagon-floor",
+    "F-12": "light shaft wall-40 closed and unfilled, side alcoves open, passages to the ring hall free",
+    "G-12": "hexagon room open to its corridor, ring clear of the walls; collar out of reach settled by hexagon-floor",
+    "F-13": "south alcove open at its door, walls join",
+    "G-13": "south-east corner of the block joins",
+    "I-12": "bay with the stub at the sham door closed as the data has it, alcove door open",
+    "I-13": "south-west corner of the south-east block joins",
+    "E-13": "south-west corner of the south-west block joins",
+    "J-13": "south alcove open at its door, walls join",
+    "K-13": "south-east corner of the block joins"
+   },
+   "remarks": {
+    "cartographer:light-shafts-not-brown": "followed: wall-10, wall-20, wall-30, wall-40 and wall-50 are closed lines without data-pit, floor or fill, and the land's colour shows in them"
+   },
+   "summary": "The map can be read and walked from end to end: all 33 doors are open, walls join, and the five light shafts have the colour of the land outside, as the remark asks. The one finding is a blemish: at seven doorways the ink of the wall corner runs out into a sharp point."
   }
  ],
  "findings": [
@@ -176,6 +252,42 @@
    "title": "The ring in the five hexagon rooms is on map 34/16 only",
    "text": "Map 34/16 draws a ring in the middle of each hexagon room at the end of a tower's side corridor (ring-north-tower and four more). The same rooms on 34/15 are empty, though the texture shows the same round thing in all five and the 3D view from (912,576) to the west is the same on both maps. One landmark has one drawing on all maps (Z-01). Right: the same circle as on 34/16, rm-f-paper rm-s-building with r 6 on landmarks, at the same px: (890,576), (512,1094), (1536,826), (902,1536), (1414,1536). Also in: G-5, D-9, L-6, G-12, K-12.",
    "status": "fixed"
+  },
+  {
+   "id": "F002",
+   "role": "cartographer",
+   "cell": "H-6/c4",
+   "box": [
+    1012,
+    792,
+    1036,
+    806
+   ],
+   "ids": [
+    "wall-51",
+    "wall-52",
+    "wall-53",
+    "wall-54",
+    "wall-55",
+    "wall-56",
+    "wall-57"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Sharp ink points stick into seven doorways",
+   "text": "Where a corridor meets the end wall of a hall, the short slant of 2 to 3 px at the door turns back sharply into the hall's wall (wall-51: 1017,797 to 1019,800 to 1006,800). The corner of the line runs out into a point there, about 2 px into the doorway, so the gap looks about 5 px wide where the other doorways show about 7. The way stays open. The doorways: (1024,800), (736,960), (1312,960), (800,1280), (928,1280), (1120,1280), (1248,1280). Right: a blunt end of full width on both sides of the door (W-10), with the opening as wide as now. A square step in place of the slant does it, such as 1017,797 to 1019,797 to 1019,800. Only these corners change. Also in: F-8, J-7, J-8, F-10, G-10, I-10, J-10.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

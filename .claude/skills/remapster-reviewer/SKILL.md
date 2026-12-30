@@ -69,7 +69,7 @@ Write only in `out/`, `scratch/` and `views/`. The folder is a git repository: c
 | find cut-off spots and shut exits, loose wall ends, closed doors (and those shut since the last review) | `./mgpy svgq.py reach`, `./mgpy svgq.py lint`, `./mgpy svgq.py doors` |
 | check labels, leaders and the decor's edges | `./mgpy svgq.py labels --full`, `./mgpy svgq.py leaders`, `./mgpy svgq.py decor-check` |
 | find drops with no line, the tallest beside walked floor first | `./mgpy measure.py drops 0 0 2048 2048 --trim all --drawing` |
-| see what changed, by cell | `./mgpy svgq.py diff --cells` (needs an earlier review) |
+| see what changed, by cell | `./mgpy svgq.py diff --cells` (from the second review on) |
 | look at the map in 3D | `./mg view 246 0 --at H-8 --yaw 90 --pitch -20` |
 
 Use `mg view` when the pictures disagree: is it a cart, a roof or a kerb, and how do the levels join? A line these tools print is a spot to look at, not a finding.

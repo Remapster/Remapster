@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2b30734f2814b3af7d5212847ef63df516669b6e",
+    "drawing.svg": "7e8746e2a49824152506f6b25a11b57d85287847",
+    "edges.geojson": "1ebf30f4d3f1aa5e70c901f272b1c6f919904236",
+    "features.geojson": "44348d3cd747fa5505f5e8b7a5de996e2a730816",
+    "frame.json": "a75a273b35e41d453081889413d384dd411a1acc",
+    "trim.json": "3907cc9e204f9d67c659565c9355231e53e2f875",
+    "walkable.geojson": "dfa65c67784bb5da29b6301d54b2d9fb47bdce2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "shared-exit-names",
-   "text": "Meant: one Nashmau for the three ways there, as the game map prints the name once between them, and one Arrapago Reef for the two ways to it. The ends of the two reef ways, and of the northern Nashmau way, lie over 160 px apart (E-05), but there is no room for a name at each. The other arrows are exit entries with an empty text.",
    "applies_to": {
     "box": [
      760,
@@ -52,6 +69,8 @@
      1400
     ]
    },
+   "id": "shared-exit-names",
+   "text": "Meant: one Nashmau for the three ways there, as the game map prints the name once between them, and one Arrapago Reef for the two ways to it. The ends of the two reef ways, and of the northern Nashmau way, lie over 160 px apart (E-05), but there is no room for a name at each. The other arrows are exit entries with an empty text.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "exit-names-on-sea",
-   "text": "Meant: Talacca Cove, Hazhalm Testing Grounds and both Alzadaal Undersea Ruins stand on the sea. The land beside their ways is too narrow for a name between coast, basin and tunnels, so two of the arrows are long. The Talacca Cove arrow is the longest, so that its tip lies by its own name and away from the way to Hazhalm Testing Grounds (F001).",
    "applies_to": {
     "box": [
      190,
@@ -70,6 +87,8 @@
      1600
     ]
    },
+   "id": "exit-names-on-sea",
+   "text": "Meant: Talacca Cove, Hazhalm Testing Grounds and both Alzadaal Undersea Ruins stand on the sea. The land beside their ways is too narrow for a name between coast, basin and tunnels, so two of the arrows are long. The Talacca Cove arrow is the longest, so that its tip lies by its own name and away from the way to Hazhalm Testing Grounds (F001).",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "azouph-isle-moved",
-   "text": "Meant: Azouph Isle stands about 170 px north-west of where the game map prints it, as the name of the exit to Arrapago Reef needs that place.",
    "applies_to": {
     "box": [
      1010,
@@ -88,6 +105,8 @@
      660
     ]
    },
+   "id": "azouph-isle-moved",
+   "text": "Meant: Azouph Isle stands about 170 px north-west of where the game map prints it, as the name of the exit to Arrapago Reef needs that place.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "marsh-name",
-   "text": "Meant: Deadmist Marsh stands beside its marsh without a leader (N-08). The game map prints it far south in the sea, with a line to the marsh.",
    "applies_to": {
     "box": [
      1050,
@@ -106,6 +123,8 @@
      1310
     ]
    },
+   "id": "marsh-name",
+   "text": "Meant: Deadmist Marsh stands beside its marsh without a leader (N-08). The game map prints it far south in the sea, with a line to the marsh.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +133,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "small-islets",
-   "text": "The small islets that the floorplan leaves out are drawn in the decor, traced by eye from the game map, with pale lines (S-02).",
    "applies_to": {
     "box": [
      90,
@@ -124,6 +141,8 @@
      1090
     ]
    },
+   "id": "small-islets",
+   "text": "The small islets that the floorplan leaves out are drawn in the decor, traced by eye from the game map, with pale lines (S-02).",
    "for": [
     "reviewer",
     "cartographer"
@@ -133,8 +152,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "camp-and-tree",
-   "text": "One tent stands for the two of the camp, about 12 px south of them so that it stays inside the walls. The tree on the islet is the big tree of the data. The game map shows neither.",
    "applies_to": {
     "box": [
      1080,
@@ -143,12 +160,50 @@
      1290
     ]
    },
+   "id": "camp-and-tree",
+   "text": "One tent stands for the two of the camp, about 12 px south of them so that it stays inside the walls. The tree on the islet is the big tree of the data. The game map shows neither.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "bushes",
+   "applies_to": {
+    "box": [
+     540,
+     560,
+     1540,
+     1460
+    ]
+   },
+   "text": "Meant: 145 bushes in 46 clumps of two to six stand in place of all hills and mountains (remark bushes-not-hills). They follow the clusters of the game map. Five of its clusters have no clump of their own: near 1240,1255 and 840,1223 a name stands there; near 1265,1008, 1308,1115 and 975,1362 there is too little room between walls, arrows and the clumps beside them.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "one-way-arrows-placed",
+   "applies_to": {
+    "box": [
+     1080,
+     690,
+     1400,
+     1190
+    ]
+   },
+   "text": "The three red arrows cross ledge-78, ledge-79 and ledge-80 at the places and sizes of remark one-way-arrows, and point south. stops.geojson has no other drop on the drawn floor.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -184,6 +239,24 @@
    "outputs": {
     "decor.svg": "f5cffee7e171a8d605b0c063f78d18abeb87f499",
     "labels.json": "3d188d2afbe641dab3e9cc7a8a0cbbc908df7fc6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2b30734f2814b3af7d5212847ef63df516669b6e",
+    "drawing.svg": "7e8746e2a49824152506f6b25a11b57d85287847",
+    "edges.geojson": "1ebf30f4d3f1aa5e70c901f272b1c6f919904236",
+    "features.geojson": "44348d3cd747fa5505f5e8b7a5de996e2a730816",
+    "frame.json": "a75a273b35e41d453081889413d384dd411a1acc",
+    "trim.json": "3907cc9e204f9d67c659565c9355231e53e2f875",
+    "walkable.geojson": "dfa65c67784bb5da29b6301d54b2d9fb47bdce2b"
+   },
+   "outputs": {
+    "decor.svg": "23169b69ed25e1d169bc865e059d43119a868154",
+    "labels.json": "d8da1a9b20e72e75c13c80df3fed0acc19fb7a2c"
    }
   }
  ]

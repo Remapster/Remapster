@@ -53,6 +53,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "4e3f1b1b71e85f4371fc89c8f8fc00ccf75ee849",
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -238,109 +256,14 @@
     ]
    },
    "id": "ledges",
-   "text": "The rock ledges inside the field, ledge-1 to ledge-24 (10, 11, 13, 14 and 19 are gone: they are now part of ledge-9, ledge-12 and ledge-18). They follow the bare rock faces in the height map, 1.3 to 2.6 yalm high. Between ledge-7 and ledge-8, near (1100, 1313), rock and fence stop and people can walk up (F012). The other ends are left open where the rock runs out in the pictures.",
+   "text": "The rock ledges inside the field, ledge-1 to ledge-24 (10, 11, 13, 14 and 19 are gone: they are part of ledge-9, ledge-12 and ledge-18). By the remark ledges-to-the-cliff, 14 of them now run on at one end to the cliff and end on it: 2, 3, 5, 6, 7, 8, 12, 15, 17, 18, 20, 21, 23 and 24. Please check that no tree or label stands on the new pieces. Their other ends, both ends of ledge-1, 9, 16 and 22, and the opening between ledge-7 and ledge-8 near (1103, 1313) are open: people walk round there.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1344,
-     786,
-     1484,
-     1358
-    ]
-   },
-   "id": "pale-ridges",
-   "text": "ledge-25 to ledge-33 are the pale ridges; where a ridge is too narrow for two sides it is one line. The game map does not draw them. Nobody gets on top.",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1344,
-     786,
-     1384,
-     886
-    ]
-   },
-   "id": "ridge-top-1",
-   "meant": true,
-   "text": "The top of a pale ridge, which nobody reaches.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1342,
-     1286,
-     1392,
-     1358
-    ]
-   },
-   "id": "ridge-top-2",
-   "meant": true,
-   "text": "The top of a pale ridge, which nobody reaches.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1414,
-     942,
-     1438,
-     976
-    ]
-   },
-   "id": "ridge-top-3",
-   "meant": true,
-   "text": "The top of a pale ridge, which nobody reaches.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
-  },
-  {
-   "applies_to": {
-    "box": [
-     1464,
-     1070,
-     1483,
-     1109
-    ]
-   },
-   "id": "ridge-top-4",
-   "meant": true,
-   "text": "The top of a pale ridge, which nobody reaches.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -457,7 +380,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "field-walls-added",
    "applies_to": {
     "box": [
      836,
@@ -466,6 +388,7 @@
      1564
     ]
    },
+   "id": "field-walls-added",
    "text": "Seven low field walls are new, for F009: (839, 1062) to (847, 1077); (982, 825) to (995, 814); (968, 1227) to (980, 1240); (964, 1469) to (981, 1469); (1001, 1478) to (1011, 1493); (1041, 1551) to (1056, 1561); (857, 1351) to (870, 1363). By F009, tree.25 and tree.32 stand on or at the last two: please move those trees a few px, and look at the trees near the other five.",
    "for": [
     "decorator",
@@ -476,7 +399,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lines-longer",
    "applies_to": {
     "box": [
      802,
@@ -485,6 +407,7 @@
      1524
     ]
    },
+   "id": "lines-longer",
    "text": "Five ledge gaps are closed for F012: at (1105, 1211), (1149, 1264), (1163, 1175), (1195, 1207) and (887, 1516). Three field walls are longer for F013: (806, 932) to (806, 950), (806, 960) to (806, 977) and (811, 986) to (829, 986). Please check that no tree or label stands on these spots.",
    "for": [
     "decorator",
@@ -493,6 +416,101 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "crystal-chains",
+   "applies_to": {
+    "box": [
+     1340,
+     780,
+     1490,
+     1365
+    ]
+   },
+   "text": "By the remark crystal-chain-walls, each crystal ridge is now one natural wall on its middle line, for the decorator's chain of crystals to lie over. The remark's ids chain-wall-1 to chain-wall-4 are refused by compose, so they are, in that order: wall-905 (K-7), wall-906 (K-8), wall-907 (L-8, L-9), wall-908 (K-10, K-11). ledge-25 to ledge-33 are gone. Four ends meet the rock wall: (1350, 787), (1432, 971), (1483, 1062) and (1344, 1361).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "crystal-way-round",
+   "applies_to": {
+    "box": [
+     1383,
+     1276,
+     1402,
+     1296
+    ]
+   },
+   "text": "The north end of wall-908 stays open at (1388, 1289), 10 px short of the cliff line. A strip of grass about 3 yalms wide leads round the tip there, and it is the only way into the ground in K-11 east of the ridge. Let the chain of crystals end at (1388, 1289) and not close it.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "partings-basin",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     480,
+     1278,
+     626,
+     1470
+    ]
+   },
+   "text": "By the remark partings-ledge-closed, ledge-4 runs from wall to wall, so the basin of Fountain of Partings is cut off from the fields and reach calls exit z2j8 not reachable. That is meant: people come in by that exit in D-11.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "partings-drop",
+   "applies_to": {
+    "box": [
+     558,
+     1284,
+     620,
+     1328
+    ]
+   },
+   "text": "The basin lies about 3 yalms higher than the fields north of ledge-4. By the data people can drop from the basin to the fields, but not get back up. Nobody tried it in the game as far as I know. If the feedback for you says nothing else, it is a drop for a red arrow (E-09), from the basin to the fields, for instance at (592, 1313).",
+   "for": [
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "field-walls-longer",
+   "applies_to": {
+    "box": [
+     874,
+     1164,
+     1010,
+     1550
+    ]
+   },
+   "text": "Three field walls are longer for F014: (950, 1165) to (963, 1178); (998, 1548) to (1008, 1534); (875, 1367) to (886, 1381). Please keep trees and labels off them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -539,6 +557,22 @@
    },
    "outputs": {
     "drawing.svg": "4f0fb9a1987acd7b45b639f1a6c3e6f87f17670f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "4e3f1b1b71e85f4371fc89c8f8fc00ccf75ee849",
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   },
+   "outputs": {
+    "drawing.svg": "fc904859d91bcfb01db0b42c8425d33c2f306702"
    }
   }
  ]

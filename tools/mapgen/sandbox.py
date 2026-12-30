@@ -73,7 +73,8 @@ agent worked: nothing is copied, and the message names both files. One an editor
 sandbox with no such record takes zones/.
 
 Every placed file is a read-only copy (the wrappers read and run), never a hardlink: a mode set here reaches no other
-sandbox and no original. out/, scratch/, views/, preview/ and previous/ are the agent's;
+sandbox and no original. Only the texture pictures, the largest files of a run, are one file for all roles where the disk
+can link (`_share`): read-only in each, and never the one in the cache. out/, scratch/, views/, preview/ and previous/ are the agent's;
 out/ starts with a writable copy of each output the role starts from (`# seeded:` in MANIFEST.txt), which the agent
 edits in place. MANIFEST.txt names the role and lists each placed file with its hash; `verify` rechecks the hashes
 and the pins, looks for art files and greps every generated text file for the art's traces. Tracing is allowed
@@ -89,6 +90,8 @@ Besides its main outputs a role leaves, in out/ (tooling plan C.3):
 A sandbox made anew starts with the last two from the map's last run.
 Roles never write feedback files: those are the editors' (SPEC 21).
 """
+import contextlib
+import filecmp
 import glob
 import hashlib
 import json
@@ -142,6 +145,7 @@ STOPS = 'stops.geojson'                     # the unseen walls and the drops (SP
 REACHABLE = 'reachable.geojson'             # the part of the floor that people reach (SPEC 54)
 ROOMS = 'rooms.geojson'                     # the rooms' floors from walkable.geojson, no street floor (SPEC 22.8)
 GALLERY = 'assets/examples/gallery'
+SHARED = 'texturemap.'                      # the placed files that the sandboxes of a run have as one file (`_share`)
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
 CHECK_PARAMS = ('art_style', 'client_style')
 FINDINGS = 'findings.json'                  # the map's findings, placed
@@ -223,6 +227,8 @@ ROLES[ZONE_REVIEWER] = Role(ZONE_REVIEWER, 'review-in', None, ('review-delta.jso
 # What a sandbox may not hold: the paths and files of the hand-drawn maps, and the word itself. An editor's name is no
 # trace (Spalose gives remarks and runs mapgen from a folder of that name).
 TRACES = re.compile(r'mapgen\.agent|img/maps|assets/examples|remapster2/routes|art\.png|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
+# The contents of a data: URI, such as a mask in map.svg: letters of a picture's code are no trace, though they can spell one.
+EMBEDDED = re.compile(r'(\bdata:[\w.+-]+/[\w.+-]+(?:;(?!base64,)[\w.+=-]+)*)(?:(;base64),(?:[A-Za-z0-9+/=]|&#(?:1[03]|x0?[ad]);)*|,[^\s"\'()<>]*)', re.I)
 TEXT = ('.md', '.json', '.geojson', '.txt', '.svg')
 # The folders of the hand-drawn maps (addons/remapster/img/maps: refs.ART_DIR), of their crops and of the addon's
 # hand-drawn routes (addons/remapster2/routes), wherever they stand
@@ -286,8 +292,8 @@ def role_of(folder):
 def _unlock(folder, skip=()):
     """Make a sandbox writable again so its files can be replaced or removed (Windows refuses to delete a read-only
     file), leaving out the top folders in `skip` (a refresh: the agent's own, whose modes are its business). Links are
-    not followed, and a file with a second hardlink (a sandbox from before 2026-12-19) keeps its mode: the other name
-    is an original or another role's."""
+    not followed, and a file with a second hardlink (`_share`, or a sandbox from before 2026-12-19) keeps its mode: the
+    other name is another role's or an original."""
     for d, dirs, files in os.walk(folder):
         os.chmod(d, 0o755)
         if d == folder:
@@ -780,7 +786,8 @@ def _fill(bundle, repo, R, folder, css, home):
     placed = {}                                   # relative path -> pinned source (repo path) or None
 
     def link(src, rel):
-        shutil.copyfile(src, os.path.join(folder, rel))
+        if not (rel.startswith(SHARED) and _share(src, bundle, folder, home, rel)):
+            shutil.copyfile(src, os.path.join(folder, rel))
         placed[rel] = None
 
     frame = bundle.frame()
@@ -864,6 +871,20 @@ def _fill(bundle, repo, R, folder, css, home):
         placed[ticket.PLACED] = None
     _wrappers(folder, R, repo, placed, home)
     return placed
+
+
+def _share(src, bundle, folder, home, rel):
+    """Place `rel` in `folder` as a hard link to the same file in another role's sandbox of the run, never to `src`, which setup may
+    write anew. False where there is none with the bytes of `src`, or where links do not work (another disk, some file systems)."""
+    for R in ROLES.values():
+        other = os.path.join(folder_of(bundle, R.name), rel)
+        if os.path.abspath(home) == os.path.abspath(folder_of(bundle, R.name)) or os.path.islink(other) or not os.path.isfile(other):
+            continue
+        with contextlib.suppress(OSError):
+            if filecmp.cmp(src, other, shallow=False):
+                os.link(other, os.path.join(folder, rel))
+                return True
+    return False
 
 
 def _kept(rel, pinned):
@@ -1041,7 +1062,7 @@ def _sync(bundle, R, folder, staging, placed, base, last, css, repo, zones, st, 
         if rel not in placed:
             if os.path.exists(cur):
                 osys.remove(cur)
-        elif not os.path.exists(cur) or sha(cur) != sha(new) or os.stat(cur).st_nlink > 1:
+        elif not os.path.exists(cur) or sha(cur) != sha(new) or os.stat(cur).st_nlink > 1 and not rel.startswith(SHARED):
             if rel == 'walls.svg' and os.path.exists(cur) and rel not in yours and sha(cur) != sha(new):
                 old_walls = prev if os.path.exists(prev) and sha(prev) == sha(cur) else os.path.join(staging, 'walls.old.svg')
                 if old_walls != prev:             # the ids in out/ are of this trace, not the last run's
@@ -1558,7 +1579,7 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
                     or (R.name in ('cartographer', REVIEWER) and name == WALLS)):
                 link(os.path.join(extracted, name), name)
     # The level maps of SPEC 7 give way to the extracted layers: the height maps are committed, the texture maps cached.
-    for d, level_maps in ((bundle.zone, 'heightmap.'), (bundle.cache, 'texturemap.')):
+    for d, level_maps in ((bundle.zone, 'heightmap.L'), (bundle.cache, 'texturemap.')):
         for name in sorted(os.listdir(d)) if os.path.isdir(d) else []:
             if d == bundle.zone and name == 'features.geojson':
                 with open(os.path.join(d, name), encoding='utf-8') as fh:
@@ -1714,7 +1735,7 @@ def verify(folder, repo='.', pin=True, man=None, role=None):
             continue
         with open(os.path.join(folder, rel), encoding='utf-8', errors='replace') as fh:
             for n, line in enumerate(fh, 1):
-                m = TRACES.search(line)
+                m = TRACES.search(line) and TRACES.search(EMBEDDED.sub(r'\1\2,', line))
                 if m:
                     problems.append(f'{rel}:{n}: "{m.group(0)}" ({line.strip()[:80]})')
     return problems

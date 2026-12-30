@@ -141,6 +141,137 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #224",
+   "new_remarks": [
+    "decorator:ruin-drop-arrows"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "9607fa1ae6e94214439e402c99afba56099344f0",
+      "drawing.svg": "7c3facd2d25b9751f1ef9bf21192f25a64c8b490",
+      "labels.json": "5725487cd4dab095d486221251b2ff2fab50b9ec",
+      "map.svg": "fb23828178cc22e267f2fdb4d289bb43b4742092"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "D-11/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The open end of the plateau ruin is cut off square"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "D-12/c1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "ledge-12 shuts the mouth of exit z3hc, though people can walk up there"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "C-10/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The leader of z3ho touches the end of ledge-4"
+      }
+     ],
+     "remarks": {
+      "decorator:ruin-drop-arrows": "ba122319b8e0"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "78e045daaaf09ed42b4ece8ecb2100abb3a8ed97",
+      "drawing.svg": "8e0e52285227b6230bc940207ddf1cbf59ae2e3f",
+      "labels.json": "1944ea8588321cbef4734b2dcf471e968aa07fd9",
+      "map.svg": "ee43dc474d59209adc81315cdc91f1ee23cb45d7"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "D-11/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The open end of the plateau ruin is cut off square"
+      }
+     ],
+     "remarks": {
+      "decorator:ruin-drop-arrows": "ba122319b8e0"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "surveyor",
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:ruin-drop-arrows"
+    ],
+    "remarks": {
+     "decorator:ruin-drop-arrows": "ba122319b8e0"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+      "frame.json": "0f573c9905e03610635f508527399b723b1525fd",
+      "walkable.geojson": "03f62130ffe1c9e446bede23fcc7f102f1e82bb1"
+     },
+     "cartographer": {
+      "edges.geojson": "120368ec923e9be2b2b65db7e057e1b7981d4185",
+      "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+      "frame.json": "0f573c9905e03610635f508527399b723b1525fd",
+      "trim.json": "81bee10b20cca39c736fe9e845f68a60ebdd7b68",
+      "walkable.geojson": "03f62130ffe1c9e446bede23fcc7f102f1e82bb1"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6e967187fe2d802873562e3bc414ea1fcd10763e",
+      "drawing.svg": "8e0e52285227b6230bc940207ddf1cbf59ae2e3f",
+      "edges.geojson": "120368ec923e9be2b2b65db7e057e1b7981d4185",
+      "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+      "frame.json": "0f573c9905e03610635f508527399b723b1525fd",
+      "trim.json": "81bee10b20cca39c736fe9e845f68a60ebdd7b68",
+      "walkable.geojson": "03f62130ffe1c9e446bede23fcc7f102f1e82bb1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -163,6 +294,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #224; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

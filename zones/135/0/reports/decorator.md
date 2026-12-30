@@ -1,14 +1,12 @@
 # Decorator, 135/0 (Dynamis - Xarcabard), round r0
 
-This map is an alternate of 112/0. The run is for the ticket on closed ways (E-11, N-15, #350). There were no remarks and no findings.
+This map is an alternate of 112/0. The run is for a regeneration ticket: the original changed. There were no remarks and one finding.
 
-- **The blocked road (J-9 / K-9), places 1 and 5:** the rock stencil `road-rocks` is taken out. The cartographer took out the road behind the rocks and closed the wall, so the stencil stood behind the closing and hid the wall's end.
-- **The castle gate, places 2 and 3, and the way to Uleguerand, place 4:** nothing of the decor stood behind them, so there was nothing to take out.
-- **Stairs and names behind a closing:** there were none. `labels.json` stays empty: the game map prints only its title, and the zone has no exits.
-- **Water:** none in the brief.
-
-The decor is now empty, on purpose.
+- **F002, the name Outpost (H-9): fixed.** The label and its leader came over from the original and are taken out. This zone's markers have no outpost, and the game map prints no name there.
+- **The decor:** unchanged, empty on purpose. The game map draws no landmark or water beyond the walls.
+- **The closed ways (castle gate, tunnel to Uleguerand, east road):** no stairs, name or arrow stands behind them.
 
 ## Unsure of
 
-- Without the stencil nothing says that it is rocks that block the road; the map shows a plain closed wall. The game map does not draw the rocks either.
+- About 40 px north-east of the former name, near 1050,1090, stands a dark, spired wall between rocks. I take it for one of the zone's ruins, not an outpost. The game map does not draw it, so the map does not either.
+- Nothing says that it is rocks that block the east road; the map shows a plain closed wall. The game map does not draw the rocks either.

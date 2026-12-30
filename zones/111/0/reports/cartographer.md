@@ -2,8 +2,9 @@
 
 ## This round
 
-- F010, fixed: the ground behind the gate of Fei'Yin now reaches both sides of the corridor and the end of the way. The pale box is gone; only the way itself is pale. Nothing else in the drawing changed.
-- The regeneration ticket's label for the Sea of Shumeyo is the decorator's. The three pits stay as they are, without a mark for a hole or pit, as the ticket asks.
+- dry-hollows-pits, done: the three hollows at J-7, H-9 and G-10 are marked as pits, and the preview fills them brown up to their lines. Their lines and the holes in the floor are as they were.
+- Regeneration ticket: I looked at the map as compose now draws it, beside the game map. Nothing else in the drawing needed a change for it.
+- Unseen walls and drops: a script measured each line of that data against the drawing. All but four lie within 5 px of a drawn line. Those four are unseen walls under 3 px long, too small to draw.
 
 The rest of this report describes the drawing as the last run left it.
 
@@ -11,7 +12,7 @@ The rest of this report describes the drawing as the last run left it.
 
 - The floor of the glacier as one piece, from the walkable floor. Cliff faces between terraces are filled, and nooks under about 1.5 yalms are smoothed away.
 - One line for each cliff between the terraces, from the traced lines, joined and cleaned. The ramps between terraces are open at both ends.
-- The three pits, as closed lines round holes in the floor.
+- The three pits, as closed lines round holes in the floor, marked as pits.
 - Six towers, each a round room open at its porch and at its stairs. The stairs' way under the ground is a covered way up to the zone line.
 - The tunnels to Ranguemont Pass and Batallia Downs as covered ways.
 - The gate of Fei'Yin as a straight built wall, with its two great legs. The ground round it that nobody reaches has lighter lines.
@@ -27,7 +28,7 @@ The rest of this report describes the drawing as the last run left it.
 
 ## Unsure
 
-- Whether the editors want those outlines of high ground. The game map has many of them, and the map looks emptier without them. Their true shape would have to come from the surveyor.
+- Whether the editors want those outlines of high ground. The game map has many of them, and the map looks emptier without them. Their true shape would have to come from the surveyor. W-06 now says that far cliffs nobody gets to are drawn pale, so this is worth a decision.
 - The coast north of y 864 and south of y 1344 follows the game map, which is coarse.
 - The block round the corridor of Fei'Yin is filled as ground, though the data has none there.
 - The way to Fei'Yin ends in the preview with a straight pale edge at y 532 and no side lines, where E-02 asks for a fade. Two changes in the drawing did not help; it looks like a matter for compose.

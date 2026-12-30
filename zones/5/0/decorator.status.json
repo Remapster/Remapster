@@ -38,12 +38,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6bf28987725a228c6428034596a2303414e69f0d",
+    "drawing.svg": "e0da914598f9ecfb07e0d893fb85d0b070035173",
+    "edges.geojson": "25a47df10c8074eb633078b0b74690b668a41010",
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "2385bad8cb95a99151a99f2d161472ec81b1a1b0",
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+    "walkable.geojson": "01a40210304efc8c908bb50f451a9741166fc9e1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-anchors-moved",
-   "text": "The anchors of the exit labels z058 and z05a are not at the zone lines but at the ends of the drawn ways past them, (1103, 884) and (880, 1078), so that their arrows start where the way ends (E-05). Ids and links are unchanged. The label of z058 serves z05c too; its arrow is at z058 only (F003).",
    "applies_to": {
     "box": [
      864,
@@ -52,16 +74,16 @@
      1110
     ]
    },
+   "id": "exit-anchors-moved",
+   "text": "The anchors of the exit labels z058 and z05a are not at the zone lines but at the ends of the drawn ways past them, (1103, 884) and (880, 1078), so that their arrows start where the way ends (E-05). Ids and links are unchanged. z05c has an arrow of its own, drawn by hand in decor.svg (feedback z05c-arrow).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "z056-label-tight",
-   "text": "svgq labels reports that the Bearclaw Pinnacle label of z056 touches wall-87 and is too near wall-8 and wall-90. Its box is an estimate, wider than the letters: in the preview the letters touch no line, but the room is only a few px on each side. No wider place is free near the arrow.",
    "applies_to": {
     "box": [
      900,
@@ -70,6 +92,8 @@
      932
     ]
    },
+   "id": "z056-label-tight",
+   "text": "svgq labels reports that the Bearclaw Pinnacle label of z056 touches wall-87 and is too near wall-8 and wall-90. Its box is an estimate, wider than the letters: in the preview the letters touch no line, but the room is only a few px on each side. No wider place is free near the arrow.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +102,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ridge-leader",
-   "text": "The leader of Thousandfall Ridge crosses three lines, not one: the edge of the ridge and both sides of the covered way west of it. That way runs from field to field round this side of the ridge, so a leader from the place where the game map prints the name has to cross it. Inside the ridge it also crosses the pale dashed sides of the tunnels there on its way to the middle (F008).",
    "applies_to": {
     "box": [
      530,
@@ -88,16 +110,64 @@
      1240
     ]
    },
+   "id": "ridge-leader",
+   "text": "The leader of Thousandfall Ridge crosses three solid lines, not one: the edge of the ridge and both sides of the covered way west of it. That way runs from field to field round this side of the ridge, so a leader from the place where the game map prints the name has to cross it. Inside the ridge it also crosses two dashed tunnel sides on its way to the middle (F008); these have full strength since feedback ridge-tunnels-full.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
+  },
+  {
+   "id": "z052-name-empty",
+   "text": "The label of exit z052 has an empty text on purpose: feedback bearclaw-pinnacle takes its name away and keeps its arrow. The entry stays, so that arrow, id and link stay. The name of z054 above the mountain names both exits.",
+   "applies_to": {
+    "box": [
+     1220,
+     1090,
+     1290,
+     1125
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "pinnacle-drawn",
+   "text": "Bearclaw Pinnacle is drawn by hand as six joined peaks, about (1093-1231, 1085-1204), as feedback bearclaw-pinnacle asks; it is no stencil, as a stencil may not be scaled so far (L-06). It is narrower than on the game map, about (1040-1280), because the name of z05a and the arrow of z052 stand beside it. Its shaded sides are rm-f-rock, a little paler than those of the mountain stencil, whose wash class is not in tokens.css.",
+   "applies_to": {
+    "box": [
+     1090,
+     1080,
+     1235,
+     1208
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "tunnel-drop-size",
+   "text": "The five red arrows in the tunnels have 0.3 of the stencil's size, the smallest allowed, at the places feedback tunnel-drops gives. The ways are 8 px wide, so the heads touch or nearly touch a dashed side; the 2 px of free floor of E-09 is not possible there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   },
   {
    "id": "ranges-moved",
-   "text": "Between the fields the exit names and tunnels leave less room than on the game map. The northeast range is north of the tunnels. The small range east of Thousandfall Ridge stands about 65 px south of its place. The big range at about (1040-1280, 1052-1197) is left out: the names of z05a, z052 and z054 and the tunnels fill its place.",
+   "text": "Between the fields the exit names and tunnels leave less room than on the game map. The northeast range is north of the tunnels. The small range east of Thousandfall Ridge stands about 65 px south of its place.",
    "applies_to": {
     "box": [
      890,
@@ -111,36 +181,18 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "no-region-name",
-   "text": "The game map prints Bearclaw Pinnacle once, in the middle, at about (1070-1245, 945-1010). Tunnels are drawn there now, and five exit labels round it carry the same name, so there is no sixth one.",
-   "applies_to": {
-    "box": [
-     1070,
-     940,
-     1250,
-     1015
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
    "id": "other-ledges",
-   "text": "Red arrows stand only at the two snow falls of Thousandfall Ridge. The ledges inside the other fields have none: a ramp leads round each, and the data does not say whether people can drop over them.",
+   "text": "Red arrows stand at the two snow falls of Thousandfall Ridge and at the five drops of feedback tunnel-drops. The ledges inside the other fields have none: a ramp leads round each. The drops inside the ridge, where its tunnels open onto the falls, about (752, 1050-1132) to the west and (792-872, 1167-1207) to the south in stops.geojson, have no arrow of their own, nor has the chute from _052: the two large arrows show the way down, and no remark asks for more.",
    "for": [
     "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -176,6 +228,42 @@
    "outputs": {
     "decor.svg": "8fcaeb1607db069f106a8ef03057e8b14a21a1b0",
     "labels.json": "3d2f532a500bfa96e0fb024266bc4a1661d9ce7d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6bf28987725a228c6428034596a2303414e69f0d",
+    "drawing.svg": "54771d98428b8b2a836368221b4180311efb293e",
+    "edges.geojson": "25a47df10c8074eb633078b0b74690b668a41010",
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "2385bad8cb95a99151a99f2d161472ec81b1a1b0",
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+    "walkable.geojson": "01a40210304efc8c908bb50f451a9741166fc9e1"
+   },
+   "outputs": {
+    "decor.svg": "b7fea05a0bc322b852c4cd32e8b14c462a5bfcb9",
+    "labels.json": "3d2f532a500bfa96e0fb024266bc4a1661d9ce7d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6bf28987725a228c6428034596a2303414e69f0d",
+    "drawing.svg": "e0da914598f9ecfb07e0d893fb85d0b070035173",
+    "edges.geojson": "25a47df10c8074eb633078b0b74690b668a41010",
+    "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+    "frame.json": "2385bad8cb95a99151a99f2d161472ec81b1a1b0",
+    "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+    "walkable.geojson": "01a40210304efc8c908bb50f451a9741166fc9e1"
+   },
+   "outputs": {
+    "decor.svg": "7f9bff0d48c3b5b974d8a87c01a78f4a6ef71103",
+    "labels.json": "7caf3bcb38304f952330e27b6ceafe3d6c656096"
    }
   }
  ]

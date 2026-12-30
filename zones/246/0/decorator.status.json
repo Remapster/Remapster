@@ -69,6 +69,25 @@
    "by": "remy",
    "at": "2026-12-28",
    "what": "pending: Remark ships (Akaden): looked at the finished map at full size on 2026-12-28. The four airships lie at their docks as the remark places them, and all four names are wholly on the decks with no line across a letter. It was carried out by hand in AkadenTK/Remapster#681, so no role has to draw it again."
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "734d56f3c543ea6960b0bd062f6299bea9d46c46",
+    "drawing.svg": "29b229dd0ada06e4ae229d2a8a1fd16672e232a0",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -154,13 +173,13 @@
     ]
    },
    "id": "shop-leaders",
-   "text": "The leaders of Duty-Free Shop and Chocobo Stables cross the outline of their room and the south side of the bridge, which is a double line there. Every way south crosses both lines.",
+   "text": "The dots of Duty-Free Shop (1012, 1037) and Chocobo Stables (1206, 1018) stand in the middle of their shops, as F025 asks (N-11). Both names and the leaders outside the rooms are where they were. The leader of the stables runs level to (1228, 1018) before it slants, so that it keeps clear of the room's corner (F022). Both leaders cross the dashed outline of their room (wall-31, wall-30) and the south side of the bridge, which is a double line there. Every way south crosses both lines.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -199,7 +218,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "dock-names",
    "applies_to": {
     "box": [
      960,
@@ -208,17 +226,16 @@
      1515
     ]
    },
-   "text": "labels-larger-again: San d'Oria, Kazham, Bastok and Windurst have the type of a place, not of a water name. The remark says that this is meant and goes before N-06 and N-08. Their places are those of remark ships, on the decks of the airships. Kazham stands left of the grid line at x 1216 (F016).",
+   "id": "dock-names",
+   "text": "labels-larger-again: San d'Oria, Kazham, Bastok and Windurst have the type of a place, not of a water name. The remark says that this is meant and goes before N-06 and N-08. Their places are those of remark ships, on the decks of the airships. Kazham stands left of the grid line at x 1216 (F016). The S of San d'Oria and the W of Windurst touch the thin inner line of the deck in the preview. They stay, as remark ships gives the places; the stern line crosses no letter.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "ships",
-   "text": "Remark ships: the airships at the docks are there on purpose, though the game map draws none. The place, the size and the direction are those of the game. Each stencil carries data-live=\"ship\", so the addon's map has none. The names of the docks lie on the decks, as Akaden wants, and the stern crosses none.",
    "applies_to": {
     "box": [
      890,
@@ -227,6 +244,8 @@
      1501
     ]
    },
+   "id": "ships",
+   "text": "Remark ships: the airships at the docks are there on purpose, though the game map draws none. The place, the size and the direction are those of the game. Each stencil carries data-live=\"ship\", so the addon's map has none. The names of the docks lie on the decks, as Akaden wants, and the stern crosses none.",
    "for": [
     "reviewer"
    ],
@@ -324,6 +343,24 @@
    "outputs": {
     "decor.svg": "772398455aba08e1e4da843b1a9d5cdfa8323763",
     "labels.json": "8d96098afcc566f716d847ae609dedc3c9efac69"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "734d56f3c543ea6960b0bd062f6299bea9d46c46",
+    "drawing.svg": "29b229dd0ada06e4ae229d2a8a1fd16672e232a0",
+    "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+    "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+    "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+    "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+    "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+   },
+   "outputs": {
+    "decor.svg": "772398455aba08e1e4da843b1a9d5cdfa8323763",
+    "labels.json": "9c29bf09c6bde134d07327731d1e0aecda35c03f"
    }
   }
  ]

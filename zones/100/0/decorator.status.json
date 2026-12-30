@@ -79,6 +79,25 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "7c65ebe797e436ee403e9f56317abe9c28fa50a3",
+    "drawing.svg": "6f265ff6626de2d3ba6adc9faa232c723a09b898",
+    "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -155,7 +174,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tree-31-moved",
    "applies_to": {
     "box": [
      1052,
@@ -164,6 +182,7 @@
      1345
     ]
    },
+   "id": "tree-31-moved",
    "text": "tree.31 stood over the ruined wall wall-t6740a, new in the floorplan (F009). Its foot is now at (1072, 1275), north of the wall wall-tcf844. The game map draws this tree at about (1084, 1300), where the ruined walls leave no room for the stencil.",
    "for": [
     "reviewer"
@@ -173,22 +192,40 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ridges-seen",
+   "id": "oubliette-no-brown-arrow",
    "applies_to": {
     "box": [
-     968,
-     1096,
-     1144,
-     1332
+     205,
+     955,
+     745,
+     1020
     ]
    },
-   "text": "The three ridges of the ticket (#84), seen with mg view from the south only: at the north and east ridges grass runs up between low rock banks to the saddles, which agrees with the cartographer's arches. At the south ridge, arch at (1035, 1299), rock bands lie across most of the slope, and the view does not settle whether people can climb it. The decor has nothing on the ridges, so it fits either way.",
+   "text": "The red one-way arrow of oubliette-one-way is drawn at 0.4 of its size. One part of that remark is not followed: it says the brown arrow and the name stay as they are. E-09 (Spalose, 2026-12-29) says that no brown exit arrow stands where people only arrive, and an editor's word counts more than Bev's; the cartographer's oubliette-ledge-line asks the same. So the brown arrow is out, and the name moved 64 px east, to about 40 px from the end of the dashed way, so that it is clear without a leader. To undo it: arrow angle 180, gap 41, length 80, and label offset x -134.5 on exit.zone_line:z2se.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
+  },
+  {
+   "id": "banner-place",
+   "applies_to": {
+    "box": [
+     1424,
+     195,
+     1904,
+     581
+    ]
+   },
+   "text": "The banner stands at x 1424, full size, inside the columns that banner-san-doria names. svgq banner also has free places farther west, nearer the gates (the first at x 1072); they lie outside L-3 to N-5 and away from where the game map has the banner. Its top is at y 195, above the remark's y 280: one row lower, at full size, it would meet the name Northern San d'Oria. The small label kingdom-san-doria and its line are gone.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -275,6 +312,24 @@
    "outputs": {
     "decor.svg": "6516325c8eed38597eb014aed123ac72f934745b",
     "labels.json": "3bfba8b43280251bd7e2ca0c580f14e48723edc0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "7c65ebe797e436ee403e9f56317abe9c28fa50a3",
+    "drawing.svg": "6f265ff6626de2d3ba6adc9faa232c723a09b898",
+    "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+   },
+   "outputs": {
+    "decor.svg": "754f29db719fb00ff2df761004870b3d7bc66b0c",
+    "labels.json": "249910ede07227fc6ad6d0f3df140b2edc52cf8c"
    }
   }
  ]

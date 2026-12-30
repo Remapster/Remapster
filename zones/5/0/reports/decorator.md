@@ -1,15 +1,17 @@
-# Decorator, map 5/0 Uleguerand Range, round r1
+# Decorator, map 5/0 Uleguerand Range, round r0
 
-## Findings
-- F005, fixed: the arrow of exit z05a starts at the open end of its own way, and its name stands by the tip.
-- F009, fixed: two mountains stand north of the south tunnel, as on the game map, and the three hills are gone.
-- F008, fixed: the dot of Thousandfall Ridge is in the middle of the ridge, at (832, 1151). The point the finding gives lies about 7 px from the ridge's edge.
+## Feedback
+- tunnel-drops, done: five small red arrows (0.3 of the stencil) at K-5, L-8, I-7, K-11 and H-9, at the places and in the directions given. The drops in stops.geojson run the same ways. No line was drawn across the ways.
+- z05c-arrow, done: the arrow of exit z05c is drawn by hand from (1196, 944) to (1234, 944), as given. Names and other arrows stay.
+- bearclaw-pinnacle, done: Bearclaw Pinnacle is drawn as six joined peaks with shaded sides, about x 1093 to 1231 and y 1085 to 1204, the highest at (1160, 1085). The name of z052 is gone and its arrow stays; the names of z054 and z05a stay.
 
-The cartographer's changes touch nothing of mine that had to move.
+Nothing else on the map was changed. There were no open findings.
 
 ## Unsure
-- The big range the game map shows in the middle, at about (1040-1280, 1052-1197), is not drawn: three exit names and the tunnels fill its place. The small range west of it stands about 65 px too far south. Fewer exit names would give both their places back; that is for the editors.
-- The names of z05a and z052 stand side by side, about 15 px apart.
+- The label of z052 is kept with an empty text, so that its arrow, id and link stay. The preview draws it well; whether the later steps accept an empty name I could not try.
+- The shaded sides of Bearclaw Pinnacle are a little paler than those of the other mountains: the wash of the mountain stencil has no class in tokens.css.
+- The heads of the red arrows in the tunnels touch or nearly touch a dashed side. The ways are only 8 px wide.
+- stops.geojson says of all five tunnel drops that there is a way back up somewhere (a long way round counts too). The arrows are right for the step itself.
 - The label of z056 is in a gap only a few px wider than its letters; `svgq labels` still reports it (1 of 7).
 - The leader of Thousandfall Ridge crosses more lines than the rule allows; `svgq leaders` reports it. A tunnel lies between the name and the ridge.
-- Whether people can drop over the ledges inside the fields. If so, they need red arrows too.
+- Whether the drops inside Thousandfall Ridge, now that its tunnels count as reached, need small arrows of their own, and whether people can drop over the ledges inside the fields.

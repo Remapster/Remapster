@@ -1,31 +1,23 @@
 alternate 138/3 of 161/15, layout 1
 drawing.svg   from 091615497468e908d9b7308af9494bac97cd4090 gives 1dc0330fe91151e44631847b3c4a09c67a11ff8a
-decor.svg     from a18dd5f5fcf74dc71f46de3b63cb071b82dd5392 gives 948928c05ee8b112dd5f1300f90b18c5fce9c078
+decor.svg     from 99774ffe090e768295fefada879326db6acf7a75 gives b2889a7d3154d037ebf4e0d4618dcecde2bf5d64
 labels.json   from 64561634fbf1149cbf37aca89803e2878f37d55c
 --- 161/15/decor.svg
 +++ 138/3/decor.svg
-@@ -94,12 +94,24 @@ <g id="hall-sw" data-name="South-west hall">
- <g id="hall-sw" data-name="South-west hall">
- </g>
- <g id="rotunda-nw" data-name="North-west rotunda">
-+<use id="drop-nw-nw" data-layer="decorations" height="11.21" href="#rm-one-way" width="31.4" x="873.17" y="815.6" transform="rotate(45,885.51,821.49)"/>
-+<use id="drop-nw-sw" data-layer="decorations" height="11.21" href="#rm-one-way" width="31.4" x="873.16" y="836.6" transform="rotate(-45,885.49,842.49)"/>
-+<use id="drop-nw-se" data-layer="decorations" height="11.21" href="#rm-one-way" width="31.4" x="894.16" y="836.62" transform="rotate(-135,906.49,842.51)"/>
- </g>
- <g id="rotunda-ne" data-name="North-east rotunda">
-+<use id="drop-ne-ne" data-layer="decorations" height="11.21" href="#rm-one-way" width="31.4" x="1086.17" y="815.62" transform="rotate(135,1098.51,821.51)"/>
-+<use id="drop-ne-se" data-layer="decorations" height="11.21" href="#rm-one-way" width="31.4" x="1086.16" y="836.62" transform="rotate(-135,1098.49,842.51)"/>
-+<use id="drop-ne-sw" data-layer="decorations" height="11.21" href="#rm-one-way" width="31.4" x="1065.16" y="836.6" transform="rotate(-45,1077.49,842.49)"/>
+@@ -104,13 +104,13 @@ <use id="drop-ne-sw" data-layer="decorations" height="12" href="#rm-one-way" wid
+ <use id="drop-ne-sw" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="1063.8" y="836.7" transform="rotate(-45,1077,843)"/>
  </g>
  <g id="rotunda-se" data-name="South-east rotunda">
-+<use id="drop-se-se" data-layer="decorations" height="11.21" href="#rm-one-way" width="31.4" x="1086.16" y="1156.62" transform="rotate(-135,1098.49,1162.51)"/>
-+<use id="drop-se-ne" data-layer="decorations" height="11.21" href="#rm-one-way" width="31.4" x="1086.17" y="1135.62" transform="rotate(135,1098.51,1141.51)"/>
-+<use id="drop-se-nw" data-layer="decorations" height="11.21" href="#rm-one-way" width="31.4" x="1065.17" y="1135.6" transform="rotate(45,1077.51,1141.49)"/>
++<use id="drop-se-se" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="1085.8" y="1156.7" transform="rotate(-135,1099,1163)"/>
++<use id="drop-se-ne" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="1085.8" y="1134.7" transform="rotate(135,1099,1141)"/>
+ <use id="drop-se-nw" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="1063.8" y="1134.7" transform="rotate(45,1077,1141)"/>
+-<use id="drop-se-ne" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="1085.8" y="1134.7" transform="rotate(135,1099,1141)"/>
+-<use id="drop-se-se" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="1085.8" y="1156.7" transform="rotate(-135,1099,1163)"/>
  </g>
  <g id="rotunda-sw" data-name="South-west rotunda">
-+<use id="drop-sw-sw" data-layer="decorations" height="11.21" href="#rm-one-way" width="31.4" x="873.16" y="1156.6" transform="rotate(-45,885.49,1162.49)"/>
-+<use id="drop-sw-nw" data-layer="decorations" height="11.21" href="#rm-one-way" width="31.4" x="873.17" y="1135.6" transform="rotate(45,885.51,1141.49)"/>
-+<use id="drop-sw-ne" data-layer="decorations" height="11.21" href="#rm-one-way" width="31.4" x="894.17" y="1135.62" transform="rotate(135,906.51,1141.51)"/>
++<use id="drop-sw-sw" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="871.8" y="1156.7" transform="rotate(-45,885,1163)"/>
+ <use id="drop-sw-nw" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="871.8" y="1134.7" transform="rotate(45,885,1141)"/>
+-<use id="drop-sw-sw" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="871.8" y="1156.7" transform="rotate(-45,885,1163)"/>
+ <use id="drop-sw-ne" data-layer="decorations" height="12" href="#rm-one-way" width="33.6" x="893.8" y="1134.7" transform="rotate(135,907,1141)"/>
  </g>
  <g id="north-way" data-name="North way">
- <path id="stair-north-1" data-layer="stairs" class="rm-s-stair" d="M986,754 L998,754"/>

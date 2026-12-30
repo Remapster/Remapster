@@ -1,8 +1,23 @@
 # Review r0 of 218/0, Abyssea - Altepa
 
-No findings. All 16 spots and the whole map were compared with the original, the data and the game map.
+One finding, low. All 15 spots and the whole map were compared with the original, the data and the game map.
 
-Unsure of:
+## Remark desert-edge-from-125
 
-- **The ten short ledges in the open sand** (ledge-t16a86, ledge-t1098b, ledge-t36183, ledge-t91b79, ledge-t6c6f1, ledge-t80ee6, ledge-te9f78, ledge-t2e411, ledge-tbada6, ledge-t221bd). They are about 17 px long and look like stray ticks at full size, and the game map does not show them. W-05 asks for a line at every drop outside rooms, W-08 leaves out small free-standing walls. The one seen in 3D (F-6) is a brick wall 2 to 3 yalm high, and the height map shows the same hollow at the other nine, so I let them stand. An editor may prefer the sand empty.
-- **What is left of the ruin entrances** at E-6, I-7, J-9, G-9 and C-10: small paving, low walls and leaning pillars. The I-7 and J-9 ones were seen in 3D. The game map shows none of them, so leaving them out is right by the guide, though a player will see them.
+This map's own heights and texture show the wider desert at all three places, so the lines from 125/0 are right: D-10 (wall-140), E-12 (wall-134), F-9 (wall-133). floor-1 follows them.
+
+## Routes
+
+- The maw (L-5) west to Revelation Rock: K-5, K-6, J-6, I-7. Clear, no line across.
+- The maw south to M-8: L-6, M-7. Clear; the bays at K-7, M-7 and M-8 end at closed cliff.
+- Revelation Rock to H-4, J-9 and H-10: closed bays, no way on. The short ledges on the way are real drops that people walk round.
+- Revelation Rock to Scorchvale: G-9, F-10, F-11, E-11. Clear.
+- Scorchvale to the Oasis of Hubol: by D-10 on the west and E-10 on the east of the big hill. Clear.
+- Scorchvale to the high plateau: only by the covered way at C-11 and C-12; back down by the red arrow at D-11.
+- F-12: the short covered way ends at rock, as in the original.
+
+## Unsure of
+
+- **The four ledges of the finding** (E-6, I-7, G-9, C-10). The last review let them stay out, as the game map does not show them. The original has them and the platforms still stand here, so I raised it, as low: the edges are only 1 to 2.3 yalm high.
+- **The ten short ledges in the open sand.** They look like stray ticks at full size and the game map does not show them. Each stands at a hollow 4 to 5 yalm deep, more than the 2 yalm in the cartographer's handoff, so W-05 asks for them. An editor may prefer the sand empty.
+- **The paved entrances at J-9 and D-11** have drops of about 2 yalm too. The original has no line there, so I did not raise them.

@@ -253,6 +253,117 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #197",
+   "new_remarks": [
+    "decorator:banner-bastok"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "2d019c03109ec10af70066ac7c8abf6ea8cd5856",
+      "drawing.svg": "a5a04ade6110cb983f0b6a66c9c1ab4b4f712357",
+      "labels.json": "5be1aa0c793b294ba506c1e05aaae9d6589fa86d",
+      "map.svg": "ee0a7624a3aaeb034ffd9d4f81f169fdb39a1010"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "J-3/c4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "A palisade shuts the way at J-3, but the map draws it open up to K-3"
+      }
+     ],
+     "remarks": {
+      "cartographer:gone-exit-k3": "4ee9f7539bdb",
+      "cartographer:gone-exits-k6": "e1ae870d1cfe",
+      "decorator:banner-bastok": "4b37419f9ad2"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "2d019c03109ec10af70066ac7c8abf6ea8cd5856",
+      "drawing.svg": "37e3fa8f79e31864de7fb66ab2686e9c19986730",
+      "labels.json": "5be1aa0c793b294ba506c1e05aaae9d6589fa86d",
+      "map.svg": "c5f55a1941b3a46f78b3a6ab5a67bc2cc2ef25d6"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:gone-exit-k3": "4ee9f7539bdb",
+      "cartographer:gone-exits-k6": "e1ae870d1cfe",
+      "decorator:banner-bastok": "4b37419f9ad2"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:gone-exit-k3",
+     "cartographer:gone-exits-k6",
+     "decorator:banner-bastok"
+    ],
+    "remarks": {
+     "cartographer:gone-exit-k3": "4ee9f7539bdb",
+     "cartographer:gone-exits-k6": "e1ae870d1cfe",
+     "decorator:banner-bastok": "4b37419f9ad2"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+      "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+      "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "a2c06625bbc5e2a44f30dee5d2956e132f6b0860",
+      "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+      "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+      "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+      "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+      "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+     },
+     "decorator": {
+      "decorator.feedback.json": "7603e4d6baac45de8a9df1c3dc70f0a3ce7c63ce",
+      "drawing.svg": "37e3fa8f79e31864de7fb66ab2686e9c19986730",
+      "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+      "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+      "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+      "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+      "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -305,6 +416,26 @@
    "by": "reviewer",
    "at": "2026-12-26",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 4 started: regeneration ticket #197; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }

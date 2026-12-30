@@ -1,4 +1,15 @@
-# Cartographer's report, 106/0 North Gustaberg, rounds r0 and r1
+# Cartographer's report, 106/0 North Gustaberg
+
+## Run of 2026-12-30, round r0 (regeneration ticket)
+
+- zegham-hilltop-step: done. The ledge line (ledge-1) runs along the rock step at the points the remark gives, with both ends open. The height map agrees: about 60 yalms on the hilltop, 64 to 67 on the neck. The floor is as it was. The decorator is told to move the name Zegham Hill to the west.
+- Moved with it, which the remark does not ask: one corner each of ledge-tbb4c1, (1268,882) to (1270,881), and ledge-t25933, (1268,910) to (1270,911). The strips where people walk round the step are only 3 to 4 px wide there, and the lines nearly touched.
+- Nothing else changed. I looked at the whole preview once and at Zegham Hill's top closely; I did not go over the other areas again.
+- `svgq reach` lists the same 23 problems with and without this change. Three of them are the exits z2y4, z2y6 and z2ya: the low west and the high east are apart on this map, with the cliff between them. So "every exit is reached" under Checks below no longer matches what the tool says.
+
+Unsure: whether people really get through the two strips. The heights allow it and the remark says so, but nobody tried it in the game for this run.
+
+The rest of this report is from the run of 2026-12-23, rounds r0 and r1.
 
 ## Round r1
 

@@ -267,6 +267,94 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #271",
+   "new_remarks": [
+    "decorator:bushes-not-hills"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "39775658fc434ad659579e045497cd9d6dd6fc7f",
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "labels.json": "11a11f0325f0f9ce00fbe4e35fca35be2f816821",
+      "map.svg": "7871e3539da2186d15396dde9ea8bb1d4202778a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "O-1/c3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The coast wall-2 fades away with the water"
+      },
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "H-8/b1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The way of z27a turns west, away from its arrow"
+      }
+     ],
+     "remarks": {
+      "decorator:bushes-not-hills": "755ac1f444a7",
+      "decorator:g9-drop-arrow": "deea6347c938"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:g9-drop-arrow",
+     "decorator:bushes-not-hills"
+    ],
+    "remarks": {
+     "decorator:g9-drop-arrow": "deea6347c938",
+     "decorator:bushes-not-hills": "755ac1f444a7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+     },
+     "cartographer": {
+      "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+      "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "57118f287a7a01bf70237a1afa819fc1bdd6654f",
+      "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+      "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+      "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+      "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+      "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+      "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -314,6 +402,21 @@
    "by": "reviewer",
    "at": "2026-12-29",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 4 started: regeneration ticket #271; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

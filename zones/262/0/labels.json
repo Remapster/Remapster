@@ -40,13 +40,13 @@
       "arrow": {
         "angle": 292,
         "gap": 24,
-        "length": 60
+        "length": 48
       },
       "id": "exit.zone_line:z7a2",
       "label": {
         "align": "left",
         "offset": [
-          92,
+          103,
           -61
         ],
         "text": "Sih\nGates",
@@ -56,7 +56,7 @@
       "link": {
         "zone": 268
       },
-      "note": "exits: wrapped, and on the wide river: no land near the exit is wide enough between the paths and shores; the anchor is the end of the drawn tunnel",
+      "note": "exits: wrapped, and on the wide river: no land near the exit is wide enough between the paths and shores; the anchor is the end of the drawn tunnel; moved 11 px east and its arrow shortened to 48 px to let the boat band pass (river-boat-band)",
       "style": "label.exit",
       "type": "exit"
     },
@@ -121,21 +121,20 @@
       "type": "exit"
     },
     {
-      "id": "water.zoldeff-river",
-      "type": "water_name",
       "anchor": {
         "map": [
           1455,
           1100
         ]
       },
+      "id": "water.zoldeff-river",
       "label": {
-        "text": "Zoldeff River",
+        "align": "center",
         "offset": [
           353,
           185
         ],
-        "align": "center",
+        "text": "Zoldeff River",
         "valign": "middle"
       },
       "leader": {
@@ -148,7 +147,8 @@
         "shape": "straight",
         "start": "dot"
       },
-      "note": "gamemap: printed at (1808, 1285); place from water-names.json, with the leader the game map draws"
+      "note": "gamemap: printed at (1808, 1285); place from water-names.json, with the leader the game map draws",
+      "type": "water_name"
     }
   ],
   "units": "px"

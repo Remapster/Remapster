@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -59,6 +59,39 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5178451db4ce6df0e95d6cee6ccdd847961da8a3",
+    "drawing.svg": "3ac8230aaef0169d28ef7b175b2d9cd28f656743",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "5178451db4ce6df0e95d6cee6ccdd847961da8a3",
+    "drawing.svg": "aa01de1149530d48b052c8b8b11509c715a4d318",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   }
   }
  ],
  "handoff": [
@@ -83,20 +116,20 @@
   {
    "applies_to": {
     "box": [
-     512,
-     957,
-     605,
-     1050
+     518,
+     964,
+     601,
+     1047
     ]
    },
    "id": "tanners-gold-strip",
-   "text": "The game map tints a narrow strip along the back of the walkway at the Tanners' Guild almost like its gold. It is not drawn: the texture shows walkable planks there, and remark tanners-one-room asks for one simple shape with one edge line.",
+   "text": "Remark tanners-gold-strip: the gold strip is drawn as tanners.strip-nw, tanners.strip-mid and tanners.strip-se, laid on the guild's wall as the floorplan has it, which is 2 to 5 px nearer the street than on the game map. The doorway, from (547,1001) to (563,1017) on that wall, is left open over the whole depth. It takes nearly all of the middle piece's north-west half, so that piece starts at the doorway's south-east side and the north-west piece stands apart. The strip ends at (591,1045), not at about (603,1054): the walkway itself ends at (597,1051). The pieces are about 11, 14 and 11 px deep, so that 8 to 13 px of walkway stay free in front. People can walk on these planks in the game; the gold is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -135,8 +168,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "raimbroy-leader-crossings",
-   "text": "Remarks labels-balanced and raimbroy-on-room-333: the dot is inside room 333 and the leader goes straight up, as given. It crosses the room's outline and six walls, which the remark means. Between y 885 and 906 it also runs about 1 px beside a pale tread of the garden stairs.",
    "applies_to": {
     "box": [
      607,
@@ -145,6 +176,8 @@
      1007
     ]
    },
+   "id": "raimbroy-leader-crossings",
+   "text": "Remarks labels-balanced and raimbroy-on-room-333: the dot is inside room 333 and the leader goes straight up, as given. It crosses the room's outline and six walls, which the remark means. Between y 885 and 906 it also runs about 1 px beside a pale tread of the garden stairs.",
    "for": [
     "reviewer"
    ],
@@ -153,8 +186,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tavern-leader",
-   "text": "Remark labels-balanced: the leader of Lion Springs Tavern crosses the room's outline and both walls of the way to the Residential Area. That is meant.",
    "applies_to": {
     "box": [
      1435,
@@ -163,6 +194,8 @@
      711
     ]
    },
+   "id": "tavern-leader",
+   "text": "Remark labels-balanced: the leader of Lion Springs Tavern crosses the room's outline and both walls of the way to the Residential Area. That is meant.",
    "for": [
     "reviewer"
    ],
@@ -171,8 +204,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "auction-leader",
-   "text": "Remarks labels-balanced and no-auction-block: no filled block. The dot is at (1064,1255) inside the hall, which is plain paper, so svgq reports no drawn floor under it. The leader crosses the hall's outline and the ramp's outer wall, which is meant.",
    "applies_to": {
     "box": [
      775,
@@ -181,6 +212,8 @@
      1552
     ]
    },
+   "id": "auction-leader",
+   "text": "Remarks labels-balanced and no-auction-block: no filled block. The dot is at (1064,1255) inside the hall, which is plain paper, so svgq reports no drawn floor under it. The leader crosses the hall's outline and the ramp's outer wall, which is meant.",
    "for": [
     "reviewer"
    ],
@@ -189,8 +222,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "turned-street-names",
-   "text": "Remark labels-balanced: Pikeman's Way, Cavalry Way, Westgate and Eastgate are turned along their streets and squares at the given positions. Each crosses a horizontal grid line, which is meant, and lies over pale treads. Westgate is 2.5 px from the lawn's edge (under 3); it crosses no wall.",
    "applies_to": {
     "box": [
      772,
@@ -199,6 +230,8 @@
      1289
     ]
    },
+   "id": "turned-street-names",
+   "text": "Remark labels-balanced: Pikeman's Way, Cavalry Way, Westgate and Eastgate are turned along their streets and squares at the given positions. Each crosses a horizontal grid line, which is meant, and lies over pale treads. Westgate is 2.5 px from the lawn's edge (under 3); it crosses no wall.",
    "for": [
     "reviewer"
    ],
@@ -259,6 +292,24 @@
    },
    "outputs": {
     "decor.svg": "69c6e5b54701de502c4c65d973b95cd7e81f6dea",
+    "labels.json": "f68d594f66213a756e38097611a83a32f3e3f373"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "5178451db4ce6df0e95d6cee6ccdd847961da8a3",
+    "drawing.svg": "3ac8230aaef0169d28ef7b175b2d9cd28f656743",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   },
+   "outputs": {
+    "decor.svg": "77eca28fb20a31fe8c106a37995f68fb34419fee",
     "labels.json": "f68d594f66213a756e38097611a83a32f3e3f373"
    }
   }

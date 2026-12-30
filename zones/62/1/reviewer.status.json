@@ -183,6 +183,122 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #530",
+   "new_remarks": [
+    "cartographer:tunnel-steps",
+    "cartographer:tunnel-steps-m6-g12",
+    "decorator:tunnel-step-arrows",
+    "decorator:tunnel-step-arrows-m6-g12"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "bf21066c8a60e84ede805c6324edf8a9eab72300",
+      "drawing.svg": "e915ca9eb7651bb6d4cfef5da590a9e49b6f0cee",
+      "labels.json": "bcc5aa2a925a48391726ccf587f10171d0274ecf",
+      "map.svg": "b7848cba094ac793786edeebc40ce7bb932bad9f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-6/a4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A darker patch lies on the floor where the tunnel meets the upper walk"
+      },
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "J-6/d4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The south end of the west walk is darker, though it is level"
+      },
+      {
+       "id": "F011",
+       "role": "decorator",
+       "cell": "G-12/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "The tail of one-way-g12 touches the tunnel's north wall"
+      },
+      {
+       "id": "F012",
+       "role": "compose",
+       "cell": "I-5/c2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The height tone changes in ragged little patches on the ramps"
+      }
+     ],
+     "remarks": {
+      "cartographer:tunnel-steps": "13f2bbece36a",
+      "cartographer:tunnel-steps-m6-g12": "23ba5ecdac22",
+      "decorator:tunnel-step-arrows": "b6b31a01846e",
+      "decorator:tunnel-step-arrows-m6-g12": "0e02f73b180f"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:tunnel-steps",
+     "cartographer:tunnel-steps-m6-g12",
+     "decorator:tunnel-step-arrows",
+     "decorator:tunnel-step-arrows-m6-g12"
+    ],
+    "remarks": {
+     "cartographer:tunnel-steps": "13f2bbece36a",
+     "cartographer:tunnel-steps-m6-g12": "23ba5ecdac22",
+     "decorator:tunnel-step-arrows": "b6b31a01846e",
+     "decorator:tunnel-step-arrows-m6-g12": "0e02f73b180f"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+      "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+      "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "31a0abbdfc555ebc063b127552848a2368b200ae",
+      "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+      "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+      "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+      "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+      "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+     },
+     "decorator": {
+      "decorator.feedback.json": "2927d835a30fc031d3ad3fbe9dfbf105d788c4f7",
+      "drawing.svg": "e915ca9eb7651bb6d4cfef5da590a9e49b6f0cee",
+      "edges.geojson": "8e2773a2b2088c1e54d0f710f90a5f9b3a307e32",
+      "features.geojson": "e18ef477b9795bba7121be3ce2728f30e5aea5c9",
+      "frame.json": "88685015ef6f6d4746ee216bc443c75bed39cba7",
+      "trim.json": "5c00876434983b0392d868b6cd24427520e4fa3b",
+      "walkable.geojson": "a46a2882f9129cc44fd7981b136b32eb02e9d847"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -215,6 +331,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 3 started: regeneration ticket #530; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

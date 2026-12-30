@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 from shapely.geometry import shape
 
@@ -382,6 +383,16 @@ class TestMadeUp(unittest.TestCase):
         for line in ('  elements with no id: 0 removed, 1 added', "  groups added ['yard'], removed []"):
             self.assertIn(line, plain)
             self.assertIn(line, cells)
+
+    def test_diff_in_the_first_review_of_a_run(self):
+        """previous/ is empty then: that is said, and no error."""
+        self.write('drawing.svg', '')
+        with mock.patch.object(Q, 'HERE', self.tmp):
+            self.assertNotEqual(run_q('diff', '--cells')[0], 0)                 # no sandbox: OLD NEW is asked for
+            os.mkdir(os.path.join(self.tmp, 'previous'))
+            code, out = run_q('diff', '--cells')
+            self.assertEqual((code, 'all drawn cells count as changed' in out), (0, True))
+            self.assertEqual(run_q('diff', '--cells', '--json')[1].strip(), '[]')
 
     def test_grid_names(self):
         self.assertEqual(R.cell_at(705, 737), 'F-6/a2')

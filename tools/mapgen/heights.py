@@ -5,7 +5,9 @@ surface wins inside a level. heights/L<k>.png previews it. These stay in the map
 
 The data of record is zones/<zone>/<id>/heightmap.L<k>.webp (SPEC v2 sections 5 and 6): 8-bit, on the height grid
 G_d, one per level that has floor in walkable.geojson (so without what is marked as not floor, notfloor.py); files of
-other levels are removed. They are compose's tone source, committed for every map, so a clean checkout shades the same
+other levels are removed. heightmap.unreached.webp beside them, where there is any, has the large floors that nobody reaches from the
+exits (walkable.geojson's `unreached`), where no walkable floor lies and no room over them: some are drawn all the same, as people climb
+or drop there, and compose would know no height of theirs. They are compose's tone source, committed for every map, so a clean checkout shades the same
 as one with the cache (SPEC 23). A map with an extraction (trim.json, SPEC 16) also has its layer height maps, rebuilt from trim.json in the map's cache folder
 (Bundle.extract); the agents get those instead.
 """
@@ -50,6 +52,29 @@ def preview(h, lo, hi):
     return rgba
 
 
+UNREACHED = 'heightmap.unreached'
+
+
+def beyond(bundle, frame, tri2d, h, rasters):
+    """UNREACHED in the map's folder from the unreached triangles, on the height grid; an old one goes when there is nothing for it."""
+    from .compose import poly_part
+    g = grids(frame['s'])['height']
+    r = level_raster(tri2d, h, g) if len(h) else np.full((g, g), np.nan, np.float32)
+    for x in rasters.values() if len(h) else ():
+        r[np.isfinite(x() if callable(x) else x)] = np.nan
+    for f in bundle.read_features('geometry', 'walkable.geojson') if len(h) else ():
+        if f['properties']['kind'] == 'interior':                        # a flat sheet under a building (130/0) is not what shows
+            win, inside = poly_part(f['geometry'], g)
+            r[win][inside & (r[win] < f['properties']['h'][0])] = np.nan
+    if not np.isfinite(r).any():
+        imgio.remove_image(bundle.zone, UNREACHED)
+        return 0
+    imgio.write_height(bundle.zone, UNREACHED, r, {
+        'frame': 'frame.json', 'grid': g, 'px_per_yalm': round(frame['s'] * g / 512, 4), 'level': None, 'cut': None,
+        'source': {'tiers': frame['tiers'], 'tool': 'tools/mapgen heights'}})
+    return int(np.isfinite(r).sum())
+
+
 def floor_levels(bundle):
     """Levels with a walkable piece in walkable.geojson."""
     return sorted({f['properties']['level'] for f in bundle.read_features('geometry', 'walkable.geojson')
@@ -84,7 +109,7 @@ def build(bundle):
     grid = frame['grid']
     tris = collision.load(bundle.path('collision.npz'))
     with np.load(bundle.path('geometry', 'kept.npz')) as z:
-        kept, level = z['tri'], z['level']
+        kept, level, far = z['tri'], z['level'], z['unreached'] if 'unreached' in z else np.zeros(0, int)
     from .walkable import projected
     tri2d = projected(tris, frame, kept)
     h = np.stack([tris[k][kept, 2] for k in ('a', 'b', 'c')], axis=1)
@@ -105,5 +130,7 @@ def build(bundle):
             os.remove(p)                        # a level that has no floor any more (notfloor.py)
     published = publish(bundle, frame, rasters)
     out['published'] = ','.join(f'L{k}' for k in published) or None
+    out['unreached_px'] = beyond(bundle, frame, projected(tris, frame, far), np.stack([tris[k][far, 2] for k in ('a', 'b', 'c')], axis=1),
+                                 {k: x for k, x in rasters.items() if k in published})
     bundle.log('heights', t0, levels=len(levels), **out)
     return out

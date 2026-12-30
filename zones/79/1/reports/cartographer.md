@@ -1,30 +1,27 @@
-# Report, 79/1 Caedarva Mire, r0
+# Report, 79/1 Caedarva Mire, r0 of the regeneration run
 
-First drawing. There were no remarks and no findings.
+The drawing is the last one, with three ledges added. Nothing else in it changed.
 
-## Drawn
-- The floor follows the low ways of the game map: the hollow in the north-west, the main ground with the marsh, and the western part. Walls stand on the crest of the banks as measured in the surface trim; where the ground is level, on the rows of trees and the game map's line.
-- Ten covered ways, six of them to exits, from the tunnels trim.
-- The three ways to Nashmau are open and go on past the zone line.
-- The larger walls of the ruin in the western part.
-- The floor is left out where the marsh and seven ponds lie.
+## Remarks
+- ledge-i9-above-marsh: done, ledge-78, on the points of the remark, from wall-6 to wall-10.
+- ledge-k6-below-reef-way: done, ledge-79, on the points of the remark, from wall-4 to wall-12.
+- ledge-j6-way-south: done, ledge-80, on the points of the remark, from wall-4 to wall-12.
 
-- The coast of the whole land, by eye from the game map, as the data has no sea.
+I checked all three on the height map before drawing. It falls sharply along each line, by about 1.5 to 4 yalms within 2 px, and shows no smooth slope that would need a gap (W-05). The simulated walker's drops (stops.geojson) lie on the same lines. No other drop in that file crosses the drawn floor without a line.
 
-## Left out or moved on purpose
-- Hilltops. The data counts them as floor; the game map does not show them.
-- Traced lines are not copied: they are broken pieces along the same banks. One line per bank is drawn instead, so the traced ids are gone.
-- The drops the checks still list lie on the hills, or are slopes and trees beside the ways.
+## What follows from the ledges
+- People coming from Arrapago Reef by z278 drop down twice on the way south and cannot walk back up to that exit. The ground between ledge-79 and ledge-80 can only be entered from the north. The handoff marks both as meant.
+- In I-9 there is a way back to the high side, round by the covered way in J-9.
+- The three drops need one-way arrows (E-09), which are the decorator's. The handoff names the places.
+
+## The ticket
+The change from scrub to bush, and the signal tower on other maps, concern no line of this drawing.
+
+## Left out or moved on purpose, as before
+- Hilltops: the data counts them as floor, the game map does not show them.
+- Traced lines are not copied: one line per bank is drawn in place of the broken pieces.
 - The low ground east of the marsh (1200-1240, 1256-1318), and the pillars and two short straight walls of the ruin.
 
 ## Unsure
-- The coast under the printed name of the Arrapago Islands, and which of the smallest islets to add.
-- Whether players can get onto the hilltops. The data does not settle it.
-- The wall across the spur in I-9 (1128-1149, 1094-1165) and the south-west wall of the middle basin (1174-1234, 1064-1118): the game map's line crosses ground that has no bank there.
-- What the way behind door _272 at the camp leads to.
-- Whether the ruin walls help at this scale or are better as a landmark.
-
-## Round r1
-- F004: seven small islets now have pale lines, like the decorator's.
-- F005: the two angled ruin walls are drawn (wall-76, wall-77); wall-77 is squared by 1 px.
-- brief.md changed only by my own handoff notes; nothing in the drawing had to follow it.
+- The remarks say the same ground was tried in the game in F-7 of map 2. This folder has only map 1, so I could not check that. The heights here are enough for the ledges by themselves.
+- Still open from the last run: the coast under the printed name of the Arrapago Islands; whether players get onto the hilltops; the wall across the spur in I-9 (1128-1149, 1094-1165) and the south-west wall of the middle basin (1174-1234, 1064-1118); what the way behind door _272 leads to.

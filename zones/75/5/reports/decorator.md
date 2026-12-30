@@ -1,13 +1,17 @@
-# Decorator, map 75/5 (Bhaflau Remnants), r1
+# Decorator, map 75/5 (Bhaflau Remnants), r0
 
-No remarks. Finding F001 is fixed: the five teleporter platforms are drawn, as on the zone's other maps.
+Regeneration ticket #323, the low curved end of the hall. No remarks and no open findings for me.
 
-- **Stairs**: the flight in the corridor, y 1110 to 1129, four lines from wall to wall. Height map and texture both show it.
-- **Landmarks**: five teleporter platforms, each a square with a round disc: one in each southern chamber, two in the north hall. The texture shows them; the game map does not.
-- **Water, woods, gold buildings**: none. The game map draws only the outline of the halls.
-- **Labels**: none. The game map prints only the title, and there are no exits.
+**Nothing changed in `decor.svg` and `labels.json`.** The ticket concerns the floorplan: the cartographer has made the lines of the low end paler. I looked at the whole finished map beside the game map, and at the decor over the texture. The decor still fits, and none of it lies in the low end.
+
+- **Red arrow at the ledge, y 996**: none, and this is no longer a doubt. An unseen wall there stops people both ways.
+- **Stairs**: the four lines in the corridor stay. The heights there still go from 0 to 4 yalms.
+- **Teleporter platforms**: all five stay as F001 asked. The two in the north hall lie on the part people walk on.
+- **Low end**: left empty. The broken columns there are clutter, and the game map draws none.
+- **Handoff**: corrected. It said the brief lists no exits, but the brief lists two.
 
 Unsure of:
 
-- The ledge at y 996 has no one-way arrow, as nothing says whether players can go down there.
-- The walkway onto the round platform is plain floor: it is nearly level, and the lines in its texture are ornament.
+- The brief lists the teleporters of the west and east chambers as ways to Alzadaal Undersea Ruins, set by hand and without an exit id. They have no label, as E-04 speaks only of doors, gates and boats. The reviewer or an editor should say whether teleporters count.
+
+`svgq.py reach` still reports the walked part as an island. The map has no zone line to start from, so I take that for no mistake.

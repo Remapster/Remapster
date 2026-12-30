@@ -1,9 +1,20 @@
-# Review r0, Zeruhn Mines (172/0), regeneration ticket #7
+# Review r0, Zeruhn Mines (172/0), regeneration run for the pool
 
-All 22 cells looked at. The remark small-loop-rocks-closed is followed: the west way of the small loop ends closed at y 1332 and y 1340, with bare paper between. F002 is fixed. No new finding; F001 (low, for `compose`) stays open. Nothing goes back to a role.
+All 22 cells looked at. The remark southwest-pool-is-water is followed by both roles: the wall, the water and its thin edge have the very paths the remark gives, and wall-11 and the pit mark are gone. F004, which had asked for the pit, is withdrawn. The earlier remarks canal-bank-ledges and small-loop-rocks-closed still hold. No new finding. F001 (`low`, `compose`) stays open: the four bank lines of the canal end blunt. Nothing goes back to a role.
+
+## Routes
+
+- Bastok Mines to Korroloka Tunnel: I-7, H-7, over the bridge, G-7, F-7, E-7. Open all the way; the ledges at the bridge do not look like walls across it.
+- Crossroads to the water work and the four cells: H-7, H-6, I-6. Open; the closed strip south of the platform is its parapet.
+- Crossroads to the great chamber: H-7, H-8, I-8, with the dead end in I-8. Open. The three shelves in the chamber are closed off and read as rock.
+- Great chamber to the round chamber in the northeast: I-8, J-8, J-9. Open, ends closed.
+- Great chamber to the eastern tunnels: I-9, I-10, J-10, J-9, K-9, K-10. Open, every dead end closed.
+- Great chamber to the southwest pool: H-9, H-10, I-10, I-11, H-11. Open by the east side of the small loop; the west side ends closed twice, as the editors asked. The way ends at the pool, which reads as water. The data stops people along the line of its edge (stops.geojson), so nobody walks on into it.
 
 ## Unsure
 
-- **Canal ends (y 512 and y 1152, F001)**: the lines end blunt while the water fades. I read W-10 as asking for a taper there; the style guide does not name a canal at the data's edge.
-- **Way past the Bastok Mines exit**: its sides are dashed, as E-02 asks for under rock. The game map draws this piece with solid sides. I raised no finding.
-- **Drops with no line**: the check lists 29 beside walked floor, up to 3 yalm. I read the listed ones as the block in the hall, sheds and low rock steps, which the game map does not draw. I did not measure each one in this review.
+- **The pool in the data**: the brief's list of water still lacks it. Only the remark and the game map say it is water, so a later run could take it for a dry hollow again.
+- **The shelves**: that nobody can get up comes from the data; nobody has tried it in the game. The game map draws no line there. A mining point is listed at (1134, 1193), on the wall behind the south shelf; I do not know from where people use it.
+- **Canal banks**: if somebody finds in the game that people cannot drop onto them, F-03 asks for paler lines there.
+- **29 drops without a line** in the list of `svgq.py finish`: each is at most 3 yalm long. By their places I read them as crates in the hall, sheds, rubble and short rock steps. I did not look at each one up close.
+- **`walls.svg`** is named in the skill but was not in the folder.

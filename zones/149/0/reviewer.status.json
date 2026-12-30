@@ -109,6 +109,90 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #235",
+   "new_remarks": [
+    "cartographer:abbey-trench-pit",
+    "decorator:broken-bridge-drops"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "dcf3f0e7e585873c129853074d4a935af1fdf385",
+      "drawing.svg": "60a36cfd3d86f6ed904ae1a6075708ea88e90c67",
+      "labels.json": "5fb25629aa3b16cd2ed1e2b14b801f7d094f53b5",
+      "map.svg": "17f4404abde8edb23d316aab281b0ef4a5e6c798"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "I-6/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "The north pool is green, the three pools like it are gold"
+      }
+     ],
+     "remarks": {
+      "cartographer:abbey-trench-pit": "e9ee12d7fef6",
+      "decorator:broken-bridge-drops": "d542063aaea7"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:abbey-trench-pit",
+     "decorator:broken-bridge-drops"
+    ],
+    "remarks": {
+     "cartographer:abbey-trench-pit": "e9ee12d7fef6",
+     "decorator:broken-bridge-drops": "d542063aaea7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+      "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+      "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "dd2ec0f99a67dcc2a8a5b3a21fe49c2c8941bcc2",
+      "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+      "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+      "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+      "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+      "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+     },
+     "decorator": {
+      "decorator.feedback.json": "98e0a597bc3b8ccb0547e093147f36f41d7c8601",
+      "drawing.svg": "60a36cfd3d86f6ed904ae1a6075708ea88e90c67",
+      "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+      "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+      "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+      "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+      "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -131,6 +215,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #235; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

@@ -84,6 +84,94 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #496",
+   "new_remarks": [
+    "cartographer:depot-lane-upper-end",
+    "decorator:auction-gold-to-wall",
+    "decorator:auction-dot-inside"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "c0a7c24e645a771ae9a25a821cf04536860c7f59",
+      "drawing.svg": "6eaac96db3900dab05db48c7a5a25d8abd9134e3",
+      "labels.json": "68e60e2ed9ca82c5a8f0da088397dfcbbbf4b695",
+      "map.svg": "1ceac87e1ecfa22e966318daa42a14a92bfe1fca"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F016",
+       "role": "compose",
+       "cell": "F-5/b2",
+       "severity": "low",
+       "category": "wrong",
+       "title": "A tone edge crosses flat floor before the exit to Bastok Markets"
+      }
+     ],
+     "remarks": {
+      "cartographer:depot-lane-upper-end": "a4b1e79bcb69",
+      "decorator:auction-dot-inside": "d2c72df41473",
+      "decorator:auction-gold-to-wall": "02acaa8457aa"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:depot-lane-upper-end",
+     "decorator:auction-gold-to-wall",
+     "decorator:auction-dot-inside"
+    ],
+    "remarks": {
+     "cartographer:depot-lane-upper-end": "a4b1e79bcb69",
+     "decorator:auction-gold-to-wall": "02acaa8457aa",
+     "decorator:auction-dot-inside": "d2c72df41473"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+      "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+      "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "130ffcbf120112e6713d6879df2beef81080e74d",
+      "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
+      "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+      "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+      "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+      "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
+     },
+     "decorator": {
+      "decorator.feedback.json": "92c0adf3318d41253dcf6cefe531ecfc3ee74cdf",
+      "drawing.svg": "6eaac96db3900dab05db48c7a5a25d8abd9134e3",
+      "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
+      "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+      "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+      "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+      "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -106,6 +194,21 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 3 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 4 started: regeneration ticket #496; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

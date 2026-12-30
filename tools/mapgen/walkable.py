@@ -687,8 +687,10 @@ def build(bundle):
                             'dropped': int((piece_of < 0).sum()), 'off_frame': off_frame}
     kept = piece_of >= 0
     piece_levels = level_of_piece(rc, reached_dry)
+    un = rc['main_unreached']                         # the floor nobody reaches, in large pieces: heights.py keeps its height
+    beyond = (assign(main, zt3, un, un >= 0, climb, cols=cols)[0] >= 0) & ~kept if (un >= 0).any() else np.zeros(len(zsel), bool)
     np.savez_compressed(bundle.path('geometry', 'kept.npz'), tri=idx[zsel][kept], piece=piece_of[kept],
-                        level=piece_levels[piece_of[kept]])
+                        level=piece_levels[piece_of[kept]], unreached=idx[zsel][beyond])
     edge_recs, (wi, wj) = inner_edges(main, reached_dry, rc['main_level'], params, cols)
     walls = wall_polygon(cf, wi, wj, params['min_wall'])
     pieces = np.where(off_main, -1, rc['main_piece'])
@@ -756,7 +758,6 @@ def build(bundle):
             feats.append(feature(fid, 'interior', part, level=0, sub_area=int(sa), h=hs))
 
     # unreached components (candidates in step 4)
-    un = rc['main_unreached']
     for c in range(int(un.max(initial=-1)) + 1):
         cells = un == c
         poly = cf.mask_polygon(main['i'][cells], main['j'][cells]).simplify(cf.mu)

@@ -52,6 +52,131 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #499",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "cdd7f7cd8c434e76850b3ab04b55909e276c6f82",
+      "drawing.svg": "eae0b16c8b84299637748f9054536382207e279c",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "3be5dd79f28e60a4f12813feff8c3b67d2fb9a4e"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "I-8/b4",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The way to Ra'Kaznar Turris has no name and no arrow"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "J-8/b2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The teleport to Cirdas Caverns has no name"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "cdd7f7cd8c434e76850b3ab04b55909e276c6f82",
+      "drawing.svg": "eae0b16c8b84299637748f9054536382207e279c",
+      "labels.json": "09fc55db2e0d484e20a85714d0fa14a8cc1bdc24",
+      "map.svg": "cfff1ee7717f4f710bd62ce6db69bfe845e144ae"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "J-7/b4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Cirdas Caverns can be read as the name of the chamber above it"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "cdd7f7cd8c434e76850b3ab04b55909e276c6f82",
+      "drawing.svg": "eae0b16c8b84299637748f9054536382207e279c",
+      "labels.json": "2f36e6717948fc410d79d45c9ae38a27d80f3d7f",
+      "map.svg": "3e12ba09d1f912a7294645a5875ac8c74cf7cbe8"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r2: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6f95982262d3fa44d7654479f9e703f48b3706e2",
+      "frame.json": "b3303a675753c1781963dd56b371a458ce578f3e",
+      "walkable.geojson": "0f7fe5f0a99af718e4f7cee9c39fd6f52e848c26"
+     },
+     "cartographer": {
+      "edges.geojson": "7b852fc05a42284e1eed6e54242d8b2f58e222bc",
+      "features.geojson": "6f95982262d3fa44d7654479f9e703f48b3706e2",
+      "frame.json": "b3303a675753c1781963dd56b371a458ce578f3e",
+      "trim.json": "87871f235c008108b135c8b8574c42cf25355c08",
+      "walkable.geojson": "0f7fe5f0a99af718e4f7cee9c39fd6f52e848c26"
+     },
+     "decorator": {
+      "drawing.svg": "eae0b16c8b84299637748f9054536382207e279c",
+      "edges.geojson": "7b852fc05a42284e1eed6e54242d8b2f58e222bc",
+      "features.geojson": "6f95982262d3fa44d7654479f9e703f48b3706e2",
+      "frame.json": "b3303a675753c1781963dd56b371a458ce578f3e",
+      "trim.json": "87871f235c008108b135c8b8574c42cf25355c08",
+      "walkable.geojson": "0f7fe5f0a99af718e4f7cee9c39fd6f52e848c26"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -69,6 +194,31 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #499; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r2: no open medium+"
   }
  ]
 }

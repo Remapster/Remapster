@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "95/0",
- "next_id": 1,
+ "next_id": 2,
  "rounds": [
   {
    "loop": 1,
@@ -33,7 +33,85 @@
     "whole": "coast, water, road and landmarks as on the original and the game map; four closed ways end at walls; both exit arrows start at their road's end and each name is the nearest to its tip; no uncovered difference in the texture"
    },
    "summary": "The map matches its original wherever the game does, and shows each real change: the new way to Fort Karugo-Narugo [S], the closed ways, the solid towers and the stone tower in place of the outpost. Both exits can be reached and nothing is drawn behind a closing. No findings."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-30T09:55Z",
+   "reviewed": {
+    "decor.svg": "aa74f0d2dbad7ae893d59f97301e32e988dd1456",
+    "drawing.svg": "f9df03b6a947154746a019e895f628779c4aa579",
+    "labels.json": "b8346af07e276351658f61884ee1bc4a937400ba",
+    "map.svg": "24aaaf96861c69d07a8e0e237b0596ed01d08c49"
+   },
+   "coverage": {
+    "S1": "Horutoto tower drawing on its true place as on the original, no ring, room, exit name or arrow; nobody can go in. Its top covers the field's wall behind it, as on the original.",
+    "S2": "New way to Fort Karugo-Narugo [S]: open dashed covered way, gate and open cutting fit heights and texture; arrow in line with the way. The mouth at (1095, 602) looks narrow, but follows the floor.",
+    "S3": "Closed at the Yagudo gate, x 1328, nothing drawn behind; the small tower circle is clear of the wall.",
+    "S4": "Yagudo tower circle beside the road is fine; row 11 stands on rock out of reach, row 18 is a tree. Ledge fits the heights.",
+    "S5": "Stone tower closed and at its place, outpost and its name gone. Craters and short barricades rightly left out (W-08), the road runs on.",
+    "S6": "Only craters and short barricades differ, walked through or past, not on the game map; right to leave out.",
+    "S7": "Way to Giddeus closed at y 925, nothing drawn behind; tower circle clear.",
+    "S8": "One crater place, nothing to draw; wall as the original.",
+    "S9": "Craters only, row 31 shows nothing to draw; road and walls clean.",
+    "S10": "Horutoto tower drawing on its true place as on the original, no ring, room, exit name or arrow; nobody can go in. Craters left out rightly. Way to Windurst Waters [S] open; its brown arrow stands 8 px east of the tunnel's end, raised.",
+    "S11": "Closed at the Yagudo gate, x 1404, tower circle clear; craters in J-7 rightly left out.",
+    "S12": "The way behind the closed gate is gone, bare paper (E-11).",
+    "S13": "Tunnel mouth closed by ledge-101 from wall to wall at x 860, no red arrow, both as the remarks ask; west end closed. The reach island is meant.",
+    "S14": "Way to Port Windurst closed after the short nook people can walk; craters left out rightly; road and big gate as the original.",
+    "S15": "Banner words at full size on bare paper, clear of the grid lines.",
+    "S16": "Bare paper beside the crest, clean.",
+    "S17": "Banner words clean, between grid lines.",
+    "S18": "Crest whole and clean.",
+    "S19": "End of the banner words, inside the frame.",
+    "S20": "Right side of the crest, inside the frame, clean.",
+    "S21": "Horutoto tower drawing on its true place as on the original, no ring, room, exit name or arrow; nobody can go in. Hill south of it and the shore as the original.",
+    "S22": "Craters only, rightly left out; road, hills and walls as the original.",
+    "whole": "Same land, water, roads, hills and names as the original but for the closed ways, the fort way, the outpost and the banner size. No other difference found in game map, texture or floor. Both exit names are nearest to their arrows."
+   },
+   "remarks": {
+    "cartographer:balga-tunnel-ledge": "followed",
+    "cartographer:horutoto-towers-as-115": "followed",
+    "decorator:balga-tunnel-no-arrow": "followed",
+    "decorator:banner-windurst": "followed",
+    "decorator:horutoto-towers-as-115": "followed",
+    "decorator:one-way-arrows-from-115": "followed",
+    "reviewer:horutoto-towers-as-115": "followed",
+    "reviewer:one-way-arrows-from-115": "followed"
+   },
+   "summary": "The map matches its original wherever the game does and shows each real change. The new remarks are followed: the tunnel in G-9 is closed by a ledge without an arrow, the three towers are only the tower drawing, the banner has its full size, and the four red arrows stand at real drops. One low finding: the arrow to Windurst Waters [S] is 8 px off its tunnel."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "decorator",
+   "cell": "J-9/c3",
+   "box": [
+    1264,
+    1116,
+    1290,
+    1214
+   ],
+   "ids": [
+    "exit.zone_line:z2n0"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The arrow to Windurst Waters [S] stands beside the end of its tunnel",
+   "text": "The drawn way ends at about (1272, 1128), but the arrow of exit.zone_line:z2n0 starts at x 1280, 8 px east of it. E-05 has the arrow start where the drawn road ends, and on the original it stands at x 1272, in line with the tunnel. Right: the arrow at x 1272, the name staying clear below it.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  }
+ ]
 }

@@ -61,6 +61,101 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #501",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "84b8ec1cf603be0730633e473110be78c878411e",
+      "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+      "labels.json": "c76e6dc6b9ba5ec42ac32e1f3c6375b31c3177e8",
+      "map.svg": "8cbbc3f38f7358f0a6f171f048b09848c69b0b9a"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "L-8/b2",
+       "severity": "high",
+       "category": "wrong",
+       "title": "The exit where people only arrive has a brown arrow out and no red one-way arrow"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "M-8/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The exit where people only leave has no red one-way arrow"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "a354d283bc60e96dc7a14465a8b7041a1e76e398",
+      "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+      "labels.json": "c3a549fc557af770b02d1c1aab5897f364285e07",
+      "map.svg": "ccb11d2f56289b193387f0704e426c2737fa794e"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+      "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+      "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+     },
+     "cartographer": {
+      "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+      "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+      "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+      "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+      "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+     },
+     "decorator": {
+      "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+      "edges.geojson": "b1dcce3c668ea78ac33bbd6a8dc9405412ef180e",
+      "features.geojson": "49499b43a2273e336f2735d612e2e18ba43b1234",
+      "frame.json": "a4ea023c2b7a182b322bc88789034e1889aaf7be",
+      "trim.json": "1f37c06f2b136c20f4d2b97fa148d495e626e67e",
+      "walkable.geojson": "dddedb0eaca7e134f36bf866b7f12e676d095902"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -78,6 +173,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #501; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 high, 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

@@ -1,0 +1,84 @@
+finish: NOT OK, 4 of 4 checks to look at
+  lint: NOT OK, 3 loose ends
+  reach: NOT OK, 6 problems: island 915.4 yalm² at H-5/a1; island 212.7 yalm² at I-6/b4; island 185.7 yalm² at G-6/c4; island 101.2 yalm² at G-6/b4; island 100.8 yalm² at I-6/c4; wall-tbef10 cuts data floor 0.e5053550 at G-10/c1
+  doors: NOT OK, 5 doors to look at: _6re no line at H-4/b4; _6rd no line at H-5/c1; _6rc shut at H-5/c2; _6ra shut at G-6/d4; _6rb shut at I-6/a4
+  drops: NOT OK, 11 beside walked floor with no drawn line, the tallest 2.6 yalm (12 more with a line just off, 0 elsewhere)
+
+== lint ==
+loose end: wall-t234f1: a free end at 855,1066, no other wall within 26 px and no exit, door or walkway join near it  at 855,1066
+loose end: wall-t6ae7c: a free end at 886,1085, no other wall within 26 px and no exit, door or walkway join near it  at 886,1085
+loose end: wall-tb0e7e: a free end at 1165,1098, no other wall within 26 px and no exit, door or walkway join near it  at 1165,1098
+out/drawing.svg: 3 loose ends
+
+== reach ==
+reach: NOT OK, 6 problems: island 915.4 yalm² at H-5/a1; island 212.7 yalm² at I-6/b4; island 185.7 yalm² at G-6/c4; island 101.2 yalm² at G-6/b4; island 100.8 yalm² at I-6/c4; wall-tbef10 cuts data floor 0.e5053550 at G-10/c1
+out/drawing.svg: reach from the exits (openings under 3.2 px count as shut)
+  island 915.4 yalm² at H-5/a1, box 949 552 1099.5 615.5, cells G-4 H-4 I-4 G-5 H-5 I-5; walls round it: wall-t5933a, wall-tdff2c, wall-te61ef
+  island 212.7 yalm² at I-6/b4, box 1103 790.5 1146 842, cells I-6 I-7; walls round it: wall-t8bd69
+  island 185.7 yalm² at G-6/c4, box 902.5 800.5 946 845, cells G-6 G-7; walls round it: wall-t5be8d
+  island 101.2 yalm² at G-6/b4, box 867 715.5 980 949, cells G-6 H-6 G-7 H-7; walls round it: wall-9, wall-t3dd5f, wall-t465dd, wall-t5be8d, wall-tc1bc6, wall-tc2fe0, wall-tfb98f
+  island 100.8 yalm² at I-6/c4, box 1068.5 716 1182 948.5, cells H-6 I-6 H-7 I-7; walls round it: wall-11, wall-t28f67, wall-t501fa, wall-t792f4, wall-t84381, wall-t8bd69, wall-tc4aa4
+  wall-tbef10 cuts data floor 0.e5053550 at G-10/c1 (907,1245): 2 parts, 1 without it
+  exit zmrm to zone 243: reachable  at 1180.8,1280 I-10/c2
+  exit z6r0 to zone 244: reachable  at 1024,1375.1 H-11/b1
+  ink: judged by ../preview/map.svg
+  not a split: wall-te3e02, the edge of an upper floor drawn over lower floor
+  not a split: wall-8, the edge of an upper floor drawn over lower floor
+  not a split: wall-10, the edge of an upper floor drawn over lower floor
+  not a split: wall-t4b9cd, the edge of an upper floor drawn over lower floor
+  not a split: wall-t3147d, the edge of an upper floor drawn over lower floor
+  not a split: wall-td5bfe, the edge of an upper floor drawn over lower floor
+  not a split: wall-t2c99e, the edge of an upper floor drawn over lower floor
+  not a split: wall-td8250, the edge of an upper floor drawn over lower floor
+  not a split: wall-t9334a, the edge of an upper floor drawn over lower floor
+  not a split: wall-td7e3b, the edge of an upper floor drawn over lower floor
+  not a split: wall-td693a, the edge of an upper floor drawn over lower floor
+  2 exits, 0 not reachable; 5 islands; 1 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder); 11 lines of another level split nothing
+
+== doors ==
+doors: NOT OK, 5 doors to look at: _6re no line at H-4/b4; _6rd no line at H-5/c1; _6rc shut at H-5/c2; _6ra shut at G-6/d4; _6rb shut at I-6/a4
+door _6re at 1003.3,569.6 H-4/b4: no line, opening 14.1 of 7.7 px; -
+door _6rd at 1047.9,595.2 H-5/c1: no line, opening 14.1 of 7.7 px; -
+door _6rc at 1024,613.1 H-5/c2: shut, opening 0.0 of 7.7 px; wall-t5933a (walls, along)
+door _6ra at 944.1,819.2 G-6/d4: shut, opening 0.0 of 7.7 px; wall-t5be8d (walls, along)
+door _6rb at 1104,819.2 I-6/a4: shut, opening 0.0 of 7.7 px; wall-t8bd69 (walls, along)
+door _6r9 at 1024,796.8 H-6/c3: open, opening 12.0 of 11.5 px; wall-t5ede4 (walls, along), wall-t8b76d (walls, along)
+door _6r8 at 1126.8,1091 I-9/b1: open, opening 8.0 of 7.7 px; wall-22 (walls-hidden, along)
+door _6r7 at 1139.6,1107.4 I-9/b1: open, opening 8.0 of 7.7 px; wall-21 (walls-hidden, along)
+door _6r6 at 1105.2,1139.2 I-9/a2: open, opening 16.0 of 9.6 px; wall-21 (walls-hidden, across), wall-teaed4 (walls-hidden, across), wall-t9551b (walls-hidden, across)
+door _6r3 at 946,1184 G-9/d4: open, opening 16.0 of 9.6 px; wall-t9e786 (walls-hidden, across), wall-19 (walls-hidden, across), wall-t10e87 (walls-hidden, across)
+door _6r4 at 911.7,1215.8 G-9/c4: open, opening 8.0 of 7.7 px; wall-19 (walls-hidden, along)
+door _6r5 at 924.5,1232.2 G-10/c1: open, opening 8.0 of 7.7 px; wall-20 (walls-hidden, along)
+door _6r0 at 1036.8,1242.8 H-10/c1: open, opening 16.0 of 9.6 px; wall-tb12b5 (walls-hidden, across), wall-tfd42d (walls-hidden, across), wall-17 (walls-hidden, across)
+door _6r2 at 1085,1264.4 H-10/d2: open, opening 8.0 of 7.7 px; wall-18 (walls-hidden, along)
+door _6r1 at 1068.6,1277.2 H-10/d2: open, opening 8.0 of 7.7 px; wall-17 (walls-hidden, along)
+out/drawing.svg: 15 doors: 2 no line, 10 open, 3 shut
+
+== drops ==
+layers L0, L1, L2, box 0 0 2048 2048: 23 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 23, 12 of them with a line just off, the tallest other 2.6 yalm
+beside walked floor, tallest first:
+    2.6 yalm down (0.6 to -2.0), 1.2 long  (1008, 584) -> (1006, 586)  L0
+    1.5 yalm down (-4.5 to -6.0), 2.8 long  (774, 990) -> (774, 998)  L0
+    1.5 yalm down (-4.5 to -6.0), 2.8 long  (774, 1102) -> (774, 1110)  L0
+    1.5 yalm down (-1.5 to -3.0), 1.9 long  (1012, 1054) -> (1012, 1060)  L0
+    1.5 yalm down (-1.5 to -3.0), 1.9 long  (1036, 1054) -> (1036, 1060)  L0
+    1.2 yalm down (-6.8 to -8.0), 8.1 long  (896, 1072) -> (896, 1098)  L0
+    1.1 yalm down (-1.2 to -2.3), 1.6 long  (1068, 670) -> (1072, 670)  L0
+    1.1 yalm down (-1.2 to -2.3), 1.4 long  (1074, 638) -> (1072, 640)  L0
+    1.0 yalm down (-1.9 to -2.9), 2.2 long  (1056, 662) -> (1050, 662)  L0
+    1.0 yalm down (-1.9 to -2.9), 1.9 long  (1042, 662) -> (1048, 662)  L0
+    1.0 yalm down (-2.0 to -3.0), 1.3 long  (1040, 622) -> (1040, 624)  L0
+beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
+   10.5 yalm down (1.5 to -9.0), 2.5 long  (1054, 1302) -> (1060, 1302)  L0  a drawn line 2 yalm off
+   10.0 yalm down (1.0 to -9.0), 2.7 long  (1064, 1294) -> (1070, 1298)  L0  a drawn line 2.2 yalm off
+    8.9 yalm down (-0.0 to -9.0), 4.3 long  (1036, 1294) -> (1028, 1302)  L0  a drawn line 2.6 yalm off
+    8.9 yalm down (-0.0 to -9.0), 1.9 long  (890, 1216) -> (896, 1216)  L0  a drawn line 2.8 yalm off
+    8.9 yalm down (-0.0 to -9.0), 1.6 long  (1076, 1268) -> (1078, 1270)  L0  a drawn line 2.3 yalm off
+    8.9 yalm down (-0.0 to -9.0), 1.2 long  (1156, 1106) -> (1158, 1108)  L0  a drawn line 2 yalm off
+    7.0 yalm down (5.0 to -2.0), 5.6 long  (1016, 806) -> (1032, 806)  L0  a drawn line 2.2 yalm off
+    7.0 yalm down (5.0 to -2.0), 5.2 long  (1010, 808) -> (1000, 818)  L0  a drawn line 2.5 yalm off
+    7.0 yalm down (5.0 to -2.0), 5.2 long  (1038, 808) -> (1048, 818)  L0  a drawn line 2.5 yalm off
+    1.6 yalm down (-10.4 to -12.0), 2.2 long  (806, 1128) -> (806, 1134)  L0  a drawn line 2.3 yalm off
+    1.1 yalm down (-4.9 to -6.0), 1.0 long  (804, 1114) -> (806, 1116)  L0  a drawn line 2.2 yalm off
+    1.0 yalm down (-2.0 to -3.0), 1.0 long  (1040, 678) -> (1042, 678)  L0  a drawn line 2 yalm off
+  61.5 yalm in all

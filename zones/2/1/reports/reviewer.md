@@ -1,19 +1,32 @@
-# Review r0 of map 2/1, after the feedback on the river
+# Review r0 of map 2/1, after the remark south-landing-bay
 
-All 40 cells looked at. The remarks river-course, east-bank-strips and river-course-water are followed. One new finding, low: a tiny loop in the shore at I-9/b4.
+All 40 cells looked at. The bay at J-9 is closed as the remark asks, so F009 is fixed. The map has all three spots of the regeneration ticket: (1025,1176), (1282,1209) and (977,933). Nothing new was found.
+
+## Routes
+
+- Jugner Forest (F-10) to the southern Newtpool landing: F-10, F-9, G-9, G-10, H-10. Clear. The way north to H-9 ends at a wall; the red arrow on ledge-1 points down to the east, and the way round the ledge's west end is open.
+- Jugner Forest (F-10) to the west landing of Newtpool: F-10, F-9, G-9, G-8. Clear. The landing ends at a wall at G-9/c2.
+- Jugner Forest (F-10) to the Central Landing and its pier: F-10, F-9, F-8, G-8, G-7, G-6, H-6. Clear. The bays at H-7 and H-8 are closed off.
+- Jugner Forest (I-12) to the South Landing and its pier: I-12, I-11, I-10, J-10. Clear. The bay at J-9 is closed off at (1249,1234) to (1265,1246), on the rocks the height map shows there.
+- River from 2/2 (G-4) to L-12 and to its south end (H-11): both arms join at K-11, all three ends fade out. Clear.
+- Dead ends of the tunnels, F-8, F-9 and I-11: drawn closed, no exit is in the data (tunnel-ends).
 
 ## Unsure of
 
-- **The river lies off the data.** Outside the landings its course is the game map's, as river-course asks, so it does not fit the texture and height maps. Not raised.
-- **Islands and far banks** are bare paper with full shore lines, read as coast (S-04). If the editors see them as parts nobody can reach (S-02, F-03), their lines should have half the opacity. The data does not prove that they are out of reach.
-- **Newtpool's leader** goes against the letter of N-08, as in the last run. Its dot now lies nearer the islets, in open water.
-- **South Landing** stands south of its landing, not east of the river as on the game map. A leader from there would cross the river and its banks.
-- **Closed tunnel ends** at (784,1044) and (724,1140): the game map leaves them open, no exit is in the data.
+- **How the closed bays look.** They keep their floor with pale lines, as F-03 and the remark south-landing-bay have it. The ticket complains of bays "drawn as floor"; the remark is the later word, so this is not raised.
+- **The neck at H-9** has no unseen wall across it. That it is closed rests on the simulated walker, the steep ground and the game map's missing colour. The files here tell of no try in the game at this one.
+- **Newtpool's leader** crosses the landing's edge twice and the shore once, more than N-11 allows. The landing lies between the name and the pool (water-names-moved). Not raised.
+- **The red arrow on ledge-1:** people can walk back up round the west end. The edge itself only goes down, so the arrow is right by E-09.
+
+## Large ground out of reach
+
+- Islands and far banks: bare paper, as on the game map and for river-course and east-bank-strips.
+- The bays at H-7, H-8, G-9, H-9 and J-9: closed at the neck, pale lines, floor kept.
 
 ## Tool warnings
 
-- lint: six of the seven loose ends are the river's three open ends, which fade out; the seventh is ledge-1, which ends where the slope can be walked.
-- reach: the ways it lists are meant. The South Landing is reached by barge only, and the ways to 2/2 are cliff slopes, a bare bank and the river.
-- doors: _02s and _02t belong to the barges at the piers, no wall needs an opening.
-- drops: the tallest are at the piers and barges; the rest are short pieces along shores, rock and tunnels. None looked like a missing ledge.
-- leaders: "ends on no drawn floor" for Newtpool is right, it ends on the water it names.
+- lint: seven loose ends, six at the river's open ends and one at ledge-1, which ends where the slope can be walked.
+- reach: nothing but places meant by a handoff; the reasons hold.
+- doors: _02s and _02t belong to the barges at the piers.
+- drops: judged from the list and the pictures, not each one on the height map. The tallest are at the piers and barges.
+- leaders: Newtpool, see above. labels and decor-check are clean.

@@ -1,25 +1,22 @@
-# Decorator report, 119/0 Meriphataud Mountains, r1
+# Decorator report, 119/0 Meriphataud Mountains, r0 of the regeneration
 
-No remarks and no findings for the decorator came with r0 or r1.
+## Remarks
+- **crystal-ridges-as-chains**: done. Drogaroga's Spine (`spine.chain`) and the second ridge in D-6 (`chain.west`) are now one open line each, through the points given, and compose lays the links on them. The outlines and joint lines of both are taken out. The label Drogaroga's Spine is unchanged. It has no leader and had none before, so there was none to keep; see Unsure.
 
-## Round r1
-The cartographer moved two ledges under Drogaroga's Spine and took out the road bank it crosses (F001, F003). In the preview the outline of the Spine is now one clean line, and the dark patch north of it (F002) no longer shows. Decor and labels did not need a change and are as in r0; the two handoffs about these ledges are taken out.
+## Checked against the changed floorplan
+- The links lie over the walls on the middle lines. The road and its two banks at (819, 950) run under the chain, with no end poking out.
+- The new road banks follow the road; the road itself is unchanged and shows between them.
+- All 7 labels are clear. Labels, road, peaks and outpost are as in the last run.
 
-## Drawn
-- **Drogaroga's Spine**: one landmark from (596, 939) to (1425, 1010), traced from the texture, with a line at each joint, as the game map draws it as a chain. The road passes under it.
-- **The second bone** in the west, in the same style.
-- **Outpost**: the house filled with the paper colour. The game map marks it in red, not gold.
-- **Road**: from the way to Sauromugue Champaign past the outpost to the fork, then west and south, and east. It starts and ends where the texture does.
-- **Peaks** on the rocks inside the floor, where the game map draws them; fewer than there, so that they do not crowd.
-- No water: neither the brief nor the game map has any. No stairs found.
-
-## Names
-- Galesmouth, Drogaroga's Spine and Outpost come from the game map; the four exits from exits.json.
-- Galesmouth stands about 100 px west of the middle of its print, clear of the ledges. The game map spaces its letters over the whole canyon; one label cannot do that.
-- Drogaroga's Spine stands east of the rock, as on the game map, a little higher to leave room for Castle Oztroja.
-- The exit arrows start at the ends of the drawn ways, and the names stand beside them as printed.
+## Kept from the last run
+- Road traced from the texture, drawn a little wider than in the data so that it can be seen.
+- Peaks on the rocks inside the floor, fewer than on the game map, so that they do not crowd.
+- Outpost house in the paper colour; the game map marks it in red, not gold.
+- No water and no stairs: none found.
+- Galesmouth stands about 100 px west of the middle of its print, clear of the ledges.
 
 ## Unsure
-- Drogaroga's Spine has no leader, as on the game map. With Castle Oztroja just below it, a leader may be clearer.
-- The road is drawn wider than in the data, so that it can be seen.
-- The three castle towers are left out.
+- The remark speaks of a leader on Drogaroga's Spine, but there is none in the files or on the game map. None was added. One could end on the last link, near (1405, 1008).
+- From about x 1350 to 1424 the given line runs up to about 4 px north of the middle of the ridge in the texture. The points were kept as given, as the wall lies on the same line.
+- The Outpost leader crosses the road as well as the street wall, one line more than the rule allows. The game map's leader does the same, so it was left.
+- The three castle towers are left out, as on the game map.

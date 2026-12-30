@@ -1,0 +1,5 @@
+s=open('scratch/ink.py').read()
+s=s.replace("a,b=A0,B0","a,b=A0,B0\nhard=hard+[q for q in soft if q[0]!='wall-443']",1)
+s=s.replace("range(850,935)","np.arange(850,935,1.0)").replace("range(910,1050)","np.arange(910,1050,1.0)")
+s=s.replace("r.sort(reverse=True);print(len(r)","r.sort(reverse=True);print('>=3 near print',sorted([q for q in r if q[0]>=2.5],key=lambda q:math.hypot(q[2]-902,q[3]-1003))[:6]);print(len(r)")
+exec(s)
