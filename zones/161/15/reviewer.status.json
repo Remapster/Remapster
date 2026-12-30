@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -78,7 +78,37 @@
    "new_remarks": [
     "decorator:balcony-drop-arrows"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "f92191d92a47476ab60ba48dd340610c18ebb1fe",
+      "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8aa97a2adc17acccdaf09ff478f95dd19ca13046"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-8/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The ledges of the great hall have no red one-way arrows"
+      }
+     ],
+     "remarks": {
+      "decorator:balcony-drop-arrows": "477a21332ef7"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -110,6 +140,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #532; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
