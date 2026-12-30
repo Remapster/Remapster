@@ -100,6 +100,25 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "a3d736f55dad7edec4cdc0e1ad56f207f5f111cf",
+    "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -113,13 +132,13 @@
     ]
    },
    "id": "roads-at-data-place",
-   "text": "The three roads follow the texture, not the game map, so they lie a little off its bright lines, and the dunes road runs about 25 px further east. They end in the sand, as in the game. South of the outpost the road runs west along y 1040 and then down towards Selbina, where the game map hides it under palms.",
+   "text": "The three roads follow the texture, not the game map, so they lie a little off its bright lines, and the dunes road runs about 25 px further east. They end in the sand, as in the game. South of the outpost the road runs west along y 1040 and then down towards Selbina, where the game map hides it under palms. Our palm group stands east of the road instead, so that the road is seen whole: L-07 goes before the game map there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -335,6 +354,24 @@
    "outputs": {
     "decor.svg": "56d13aee202d2a966c7d801ab9ceebffbdb36280",
     "labels.json": "9542bcf7b7079876038def223cdc1cc19229bf54"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "a3d736f55dad7edec4cdc0e1ad56f207f5f111cf",
+    "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+    "edges.geojson": "27e269281b0b3cd6384a4b53d4c2a9f0df89216b",
+    "features.geojson": "6d96913ee60737ff298cb9f6716dc059019ee0c8",
+    "frame.json": "83c1fae9f2fadd3a8f9346d24d6e1d23a017225b",
+    "trim.json": "11ca8af1c40124c9d100cf4dc813f755c01e892a",
+    "walkable.geojson": "32a23169a94ee70098be5988f75c4743f9feb234"
+   },
+   "outputs": {
+    "decor.svg": "719c8e0748be7ed1673fa3f173d9c5d151c3eb8b",
+    "labels.json": "5baaa86b6a9a1ea1baf4de7232ead7d04088d8a9"
    }
   }
  ]
