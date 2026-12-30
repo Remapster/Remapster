@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -166,6 +166,54 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "0e902be7604a2ad96e2a4f517380ecec78df2a28",
+      "drawing.svg": "a8fda5087e039836ac9f149c8c3b80cf4aca4ee3",
+      "labels.json": "dff3bf531d8ec30d4463d04876572d83b977504a",
+      "map.svg": "8d3874a363f16e70762438f514f84d9fb62d9cc1"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-4/b1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The tint of the way to Temenos ends in a hard, straight edge"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-11/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The causeway changes tone in a step at y 1441"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "H-4/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Slivers of pale floor between the water tint and the shore line"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "D-10/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The side lines of the ramps end cut off square"
+      }
+     ],
+     "remarks": {
+      "cartographer:closed-basin-pale-shore": "d4a1fb4bd1ff"
+     }
     }
    ],
    "ticket": true,
@@ -178,7 +226,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:closed-basin-pale-shore"
+    ],
+    "remarks": {
+     "cartographer:closed-basin-pale-shore": "d4a1fb4bd1ff"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+      "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+      "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "69bd77c7c2b5a1ed0d60c63a991c17a58a5f321d",
+      "edges.geojson": "2d06eab67228333a3e1a923d938663e0fa43f73a",
+      "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+      "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+      "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc",
+      "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+     },
+     "decorator": {
+      "drawing.svg": "a8fda5087e039836ac9f149c8c3b80cf4aca4ee3",
+      "edges.geojson": "2d06eab67228333a3e1a923d938663e0fa43f73a",
+      "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+      "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+      "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc",
+      "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -206,6 +287,16 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

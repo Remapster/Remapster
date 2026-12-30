@@ -185,6 +185,35 @@
     "cartographer:closed-basin-pale-shore": "followed"
    },
    "summary": "The remark on the closed basin is followed: wall-30 to wall-34 are pale, the five mouths are open and the shores of the four walked waters keep their full strength. Shores, islets, shrines and the causeway agree with the data and the game map. One thing is missing: the two ways to Apollyon, the only exits of the west and the east water, have no name. The rest are the known blemishes of compose."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T09:37Z",
+   "reviewed": {
+    "decor.svg": "0e902be7604a2ad96e2a4f517380ecec78df2a28",
+    "drawing.svg": "a8fda5087e039836ac9f149c8c3b80cf4aca4ee3",
+    "labels.json": "dff3bf531d8ec30d4463d04876572d83b977504a",
+    "map.svg": "8d3874a363f16e70762438f514f84d9fb62d9cc1"
+   },
+   "coverage": {
+    "H-3": "Arrow to Temenos unchanged and clear; the tint below it still ends in a hard edge (F001).",
+    "H-4": "Neck open; tint still cut square at y 447 (F001), small pale corners along the shore (F004).",
+    "D-6": "Apollyon now named on the paper, its leader crosses the shore once and ends in a dot well inside the bay.",
+    "E-5": "Shrine and shores as before; clean.",
+    "E-6": "Nothing of the new label here, ways and islet wall-3 as before; clean.",
+    "K-5": "Shrine wall-39 and shores as before; its line ends stay square (F005).",
+    "L-5": "Shore wall-20 and shelf edge as before, the new label stands clear below; clean.",
+    "K-6": "Listed Apollyon point (1461,730) is close to the shore, the dot stands 23 px east of it in the same water; shores clean.",
+    "L-6": "Apollyon named at the right of the bay, leader crosses wall-20 once and clears shelf-59, dot in open water; clean.",
+    "D-7": "Unchanged, winding way open round wall-4, name well clear above; clean.",
+    "E-7": "Unchanged, shores and shelf edges whole; clean.",
+    "K-7": "Unchanged, the narrow way at shelf-45 open, shores closed; clean.",
+    "L-7": "Unchanged, shore wall-20 whole, rock wall-24 closed; clean.",
+    "D-10": "Shrine unchanged, its two ramp lines still end square at the foot (F005); shores clean.",
+    "H-11": "Causeway and south mouth unchanged, tone step at the gate still there (F003)."
+   },
+   "summary": "Apollyon now has its name at both ways in, each with a leader that ends in the right water, so no medium finding is left for a role. Nothing else on the map changed. What stays open are four blemishes for compose."
   }
  ],
  "findings": [
@@ -223,6 +252,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked again at x 984 to 1064, y 430 to 520: the shores and the floor fade, the tint still stops at y 447 in a straight, full edge under the arrow."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: the tint on the way to Temenos still stops at y 447 in a straight, full edge."
     }
    ]
   },
@@ -303,6 +339,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked again at (1024,1441): the light gate floor still meets the darker, half-faded floor-7 in a straight step."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: the light gate floor still meets the half-faded floor-7 in a straight step at y 1441."
     }
    ]
   },
@@ -342,6 +385,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Small pale corners still show between tint and shore line, for example at (1015,494) and (1241,795). Only seen when zoomed in."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: small pale corners between tint and shore line still show when zoomed in, for example along the neck in H-4."
     }
    ]
   },
@@ -385,6 +435,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The ramp lines at (508,1256) still end square at full width, and so do those of the other shrines and the causeway."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Not changed: the ramp lines at (508,1256) still end square at full width."
     }
    ]
   },
@@ -403,7 +460,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The two ways to Apollyon have no name",
@@ -426,6 +483,13 @@
       "exit.vortex:apollyon-west",
       "exit.vortex:apollyon-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both names stand on the paper beside their bays, clear of shores and grid lines, with the dot well inside the water and no arrow. The east dot is 23 px east of the listed point, in the same water; the point is not exact and lies close to the shore, so that is fine. The second line svgq leaders counts on each is the edge of the water wash under the shore, which N-11 allows."
     }
    ]
   }
