@@ -230,6 +230,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "One natural ledge now runs along the edge of each shelf, both ends on the outer wall, and the floor behind it is taken out. The course is taken from the height map, so it differs from the listed points by a few px in places. The east one starts further north, at (1189, 1099), and ends at (1189, 1134); the west one ends at (1051, 1141). The outer wall is unchanged. The lower steps and the strips 2 to 3 px wide have no line.",
+     "changed": [
+      "ledge-7",
+      "ledge-8",
+      "ledge-9",
+      "floor-9"
+     ]
     }
    ]
   },
@@ -263,6 +276,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The hollow is now one closed outline with data-pit=\"1\", with its edge towards the tunnel closed. Reason: the brief lists all the water in the data and has only the canal, which it finds although the 3D view shows no surface there; the hollow is dark in the pictures and people are stopped at its edge. I have no water.webp, so the last check is the decorator's: the handoff southwest-pit asks for it, and for water.pool and water.pool-edge to be taken out. If water.webp shows water there, the outline has to go back to a pond.",
+     "changed": [
+      "wall-11",
+      "wall-t60681"
+     ]
     }
    ]
   }
