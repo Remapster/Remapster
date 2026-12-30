@@ -57,27 +57,28 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6262c1db49b2b09fb965d837dd86883b3a32e839",
+    "drawing.svg": "7d9323d6f8e87aed9c1996024c5624499497ad87",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "applies_to": {
-    "box": [
-     935,
-     1225,
-     1195,
-     1300
-    ]
-   },
-   "id": "dragons-aery-short-arrow",
-   "text": "The land beside the exit to Dragon's Aery is only just wide enough for the name on one line, and wrapped it does not fit. The arrow is short so that its head stays clear of the wall and the text.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
   {
    "applies_to": {
     "box": [
@@ -99,20 +100,20 @@
   {
    "applies_to": {
     "box": [
-     1168,
+     1110,
      1205,
      1202,
      1242
     ]
    },
    "id": "one-way-small",
-   "text": "one-way-1 at the drop from Dragon's Aery (F011) is the stencil at 36 % of its own size, as the junction is only about 20 px wide. At its own size it would cross the walls.",
+   "text": "one-way-1 at the drop from Dragon's Aery (F011) is the stencil at 36 % of its own size, and one-way-2 at the mouth of that exit (F015) at 30 %, as the ways there are only about 10 to 20 px wide. The name Dragon's Aery has no brown arrow on purpose: people only arrive there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
    "id": "boyahda-one-label",
@@ -134,11 +135,11 @@
   },
   {
    "id": "trees-moved",
-   "text": "giant-trees: five trees moved from where they stood, so that they hide less of the ways: tree-11 by 6 px, tree-12 by 20, tree-15 by 18, tree-16 by 13, tree-17 by 5. The other 15 feet have not moved.",
+   "text": "giant-trees: six trees moved from where they stood, so that they hide less of the ways: tree-2 by 12 px (F014), tree-11 by 6, tree-12 by 20, tree-15 by 18, tree-16 by 13, tree-17 by 5. The other 14 feet have not moved.",
    "applies_to": {
     "box": [
-     970,
-     1110,
+     720,
+     715,
      1380,
      1425
     ]
@@ -256,6 +257,24 @@
    "outputs": {
     "decor.svg": "2189b4c5fd76595ac6c5df3c34dcb70fd2fb11c2",
     "labels.json": "d34b5252cb95e0acc31554b898bb76101339af22"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6262c1db49b2b09fb965d837dd86883b3a32e839",
+    "drawing.svg": "7d9323d6f8e87aed9c1996024c5624499497ad87",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   },
+   "outputs": {
+    "decor.svg": "fe0a6f53d8405aa2253783368201b62dd3bebb01",
+    "labels.json": "f4f591aa9849d68fa31a84b57446db3a23362248"
    }
   }
  ]

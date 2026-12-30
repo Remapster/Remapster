@@ -18,4 +18,13 @@ Unsure:
 - crystal-1 is so small that it hardly shows at normal size.
 - I looked at the crystals in 3D at one place only, (976, 1045); the other places come from the remark.
 - one-way-1 is 36 % of the stencil's own size, for lack of room, and I have not seen in the game that players drop down there.
-- The arrow to Dragon's Aery is short, for lack of room.
+
+# Round r1
+
+- F014: tree-2 moved 12 px east. The way south from Ro'Maeve is open beside it. So six trees have moved in all, and 14 feet have not.
+- F015: the name Dragon's Aery has no brown arrow any more, as people only arrive there. The red arrow one-way-2 at the mouth points east, into the zone.
+- The changes to brief.md and tokens.css touch nothing of mine.
+
+Unsure:
+
+- one-way-2 is at the smallest size the style guide allows, so it is small at normal size.
