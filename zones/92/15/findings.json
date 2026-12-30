@@ -58,6 +58,28 @@
     "whole": "same walls and ways as the original but for the three gone exits and the new east ways; no exit names or brown arrows, right as there are no exits; nothing else differs in game map, texture or walkable floor. Only the two red arrows are wrong"
    },
    "summary": "The drawing is sound and follows this zone's own doors and passages. Two red one-way arrows came over from the original with its last change. There they stand at exits to Qulun Dome; those exits are gone here, and the ground under both arrows has no drop."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T10:41Z",
+   "reviewed": {
+    "decor.svg": "bd333b31416c153a15e34e8eff7eb7f41858d279",
+    "drawing.svg": "5166ecb2c60b535fbe10ee28bf0b49b2d98386e7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8b937f96b9256c5c3318b2e5242aaaf0ee4ab82c"
+   },
+   "coverage": {
+    "K-7": "hall and its two tunnels closed and joined, unchanged",
+    "L-7": "the two ways to 92/0 fade out past their doors, right",
+    "M-7": "crossing with its four doors open, chambers clean",
+    "N-7": "chamber and the tunnel's bend clean",
+    "K-8": "chamber clean; the stairs way to 92/1 rises and fades out, right",
+    "L-8": "the red arrow is gone, plain tunnel floor up to door _2k6; chamber and door _2k5 open",
+    "M-8": "the red arrow is gone, plain tunnel floor to door _2k4, which is open",
+    "N-8": "the tunnel's bend is clean"
+   },
+   "summary": "Both red arrows are gone and both tunnels are plain floor. The map follows this zone's own doors and passages, and nothing is left to fix."
   }
  ],
  "findings": [
@@ -128,7 +150,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Two red one-way arrows stand where this zone has no exit and no drop",
@@ -151,6 +173,13 @@
       "one-way-z434",
       "one-way-z432"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-z434 and one-way-z432 are out of decor.svg and map.svg; L-8 and M-8 show plain floor there, and nothing else changed. No data shows that door _2k4 or _2k6 opens from one side only, so no arrow belongs at them."
     }
    ]
   }
