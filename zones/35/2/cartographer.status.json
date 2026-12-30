@@ -36,13 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "165558e82924e3617f46efd7af682cb781a190fa",
+    "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+    "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+    "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+    "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+    "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "north-tower",
-   "meant": true,
-   "text": "An island on purpose: this tower joins the main building by teleport only, no floor leads there. The game map draws it the same way, as halls and corridors, so it is floor with walls and no room.",
    "applies_to": {
     "box": [
      873,
@@ -51,14 +66,14 @@
      671
     ]
    },
+   "id": "north-tower",
+   "meant": true,
+   "text": "An island on purpose: this tower joins the main building by teleport only, no floor leads there. The game map draws it the same way, as halls and corridors, so it is floor with walls and no room.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
   },
   {
-   "id": "west-tower",
-   "meant": true,
-   "text": "An island on purpose: this tower joins the main building by teleport only, no floor leads there. The game map draws it the same way, as halls and corridors, so it is floor with walls and no room.",
    "applies_to": {
     "box": [
      417,
@@ -67,14 +82,14 @@
      1111
     ]
    },
+   "id": "west-tower",
+   "meant": true,
+   "text": "An island on purpose: this tower joins the main building by teleport only, no floor leads there. The game map draws it the same way, as halls and corridors, so it is floor with walls and no room.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
   },
   {
-   "id": "east-tower",
-   "meant": true,
-   "text": "An island on purpose: this tower joins the main building by teleport only, no floor leads there. The game map draws it the same way, as halls and corridors, so it is floor with walls and no room.",
    "applies_to": {
     "box": [
      1441,
@@ -83,14 +98,14 @@
      1111
     ]
    },
+   "id": "east-tower",
+   "meant": true,
+   "text": "An island on purpose: this tower joins the main building by teleport only, no floor leads there. The game map draws it the same way, as halls and corridors, so it is floor with walls and no room.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
   },
   {
-   "id": "southwest-tower",
-   "meant": true,
-   "text": "An island on purpose: this tower joins the main building by teleport only, no floor leads there. The game map draws it the same way, as halls and corridors, so it is floor with walls and no room.",
    "applies_to": {
     "box": [
      617,
@@ -99,14 +114,14 @@
      1631
     ]
    },
+   "id": "southwest-tower",
+   "meant": true,
+   "text": "An island on purpose: this tower joins the main building by teleport only, no floor leads there. The game map draws it the same way, as halls and corridors, so it is floor with walls and no room.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
   },
   {
-   "id": "southeast-tower",
-   "meant": true,
-   "text": "An island on purpose: this tower joins the main building by teleport only, no floor leads there. The game map draws it the same way, as halls and corridors, so it is floor with walls and no room.",
    "applies_to": {
     "box": [
      1129,
@@ -115,19 +130,41 @@
      1631
     ]
    },
+   "id": "southeast-tower",
+   "meant": true,
+   "text": "An island on purpose: this tower joins the main building by teleport only, no floor leads there. The game map draws it the same way, as halls and corridors, so it is floor with walls and no room.",
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
   },
   {
-   "id": "open-shafts",
-   "text": "The brown shapes in the two long halls and in the six ring rooms (one in each tower, one in the main building) are open shafts, marked as pits. The ground lies 16 yalms down and the views of maps 0, 1 and 3 show no floor there. In the shaft of the main building a ramp leads from the south rim up to a round platform; both are floor.",
    "applies_to": {
     "box": [
-     996,
-     864,
-     1052,
-     1312
+     1015,
+     879,
+     1033,
+     1297
+    ]
+   },
+   "id": "open-shafts",
+   "text": "The two long brown shapes in the long halls (wall-146 at H-7, wall-147 at H-10) are open shafts, marked as pits. The ground lies 16 yalms down and the views of maps 0, 1 and 3 show no floor there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "light-shafts",
+   "text": "The six openings in the middle of the round halls (wall-9, wall-18, wall-27, wall-36, wall-45, wall-148) are light shafts and have the colour of the land outside on purpose, by the remark light-shafts-not-brown. They have an outline, no floor and no fill, and are no pits. In the one of the main building (wall-148) a ramp leads from the south rim up to a round platform; both are floor.",
+   "applies_to": {
+    "box": [
+     494,
+     558,
+     1554,
+     1554
     ]
    },
    "for": [
@@ -136,11 +173,9 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "central-structure",
-   "text": "A tall structure stands on the round platform at (1024, 1088), with three legs over the shaft. The platform is floor, 1.75 yalms up, and people reach it by the ramp from the south, about x 1020 to 1028. A ring drawn there needs to be open at its south side.",
    "applies_to": {
     "box": [
      1006,
@@ -149,6 +184,8 @@
      1106
     ]
    },
+   "id": "central-structure",
+   "text": "A tall structure stands on the round platform at (1024, 1088), with three legs over the shaft. The platform is floor, 1.75 yalms up, and people reach it by the ramp from the south, about x 1020 to 1028. A ring drawn there needs to be open at its south side.",
    "for": [
     "decorator"
    ],
@@ -157,8 +194,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "middle-hall-columns",
-   "text": "Four thick columns stand at the side walls of this hall, at about (1010, 1013), (1038, 1013), (1010, 1035) and (1038, 1035), on bases 1 yalm high. They are left out of the walls and the floor runs on under them.",
    "applies_to": {
     "box": [
      1003,
@@ -167,6 +202,8 @@
      1056
     ]
    },
+   "id": "middle-hall-columns",
+   "text": "Four thick columns stand at the side walls of this hall, at about (1010, 1013), (1038, 1013), (1010, 1035) and (1038, 1035), on bases 1 yalm high. They are left out of the walls and the floor runs on under them.",
    "for": [
     "decorator",
     "reviewer"
@@ -176,8 +213,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "two-bridges",
-   "text": "Two footbridges 6 yalms up cross the octagon rooms from west to east; the way below runs north to south. The short faint lines are the octagon's side walls under the bridge ends.",
    "applies_to": {
     "box": [
      940,
@@ -186,6 +221,8 @@
      1162
     ]
    },
+   "id": "two-bridges",
+   "text": "Two footbridges 6 yalms up cross the octagon rooms from west to east; the way below runs north to south. The short faint lines are the octagon's side walls under the bridge ends.",
    "for": [
     "decorator",
     "reviewer"
@@ -195,8 +232,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "split-halls",
-   "text": "Three halls on two storeys, centres (896, 1152), (1024, 1152) and (1152, 1152). The lines inside are ledges: floor at 0 at the north and south doors, a landing at 3 in the middle, floor at 6 at the west and east doors. Two ramps join them, one along each side of the landing, and stay open at their ends.",
    "applies_to": {
     "box": [
      868,
@@ -205,6 +240,8 @@
      1183
     ]
    },
+   "id": "split-halls",
+   "text": "Three halls on two storeys, centres (896, 1152), (1024, 1152) and (1152, 1152). The lines inside are ledges: floor at 0 at the north and south doors, a landing at 3 in the middle, floor at 6 at the west and east doors. Two ramps join them, one along each side of the landing, and stay open at their ends.",
    "for": [
     "decorator",
     "reviewer"
@@ -214,16 +251,16 @@
    "at": "2026-12-27"
   },
   {
+   "applies_to": {
+    "box": [
+     800,
+     1056,
+     1248,
+     1312
+    ]
+   },
    "id": "gallery-platforms",
    "text": "The line round the platform in each of the six outer rooms is a drop of 6 yalms from the gallery to the room. It follows the true rim, which hangs over the wall below it. People can drop here and not climb back.",
-   "applies_to": {
-    "box": [
-     800,
-     1056,
-     1248,
-     1312
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -233,8 +270,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shared-walls",
-   "text": "The small gallery rooms next to the six outer rooms share one line with their neighbours, where the data has two walls 2 to 3 px apart. Two lines would run together at this scale.",
    "applies_to": {
     "box": [
      800,
@@ -243,6 +278,8 @@
      1312
     ]
    },
+   "id": "shared-walls",
+   "text": "The small gallery rooms next to the six outer rooms share one line with their neighbours, where the data has two walls 2 to 3 px apart. Two lines would run together at this scale.",
    "for": [
     "reviewer"
    ],
@@ -251,8 +288,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ramps",
-   "text": "Ramps lie in the corner rooms, the corner plazas, the ramp halls and the split halls, between the ledges that end free. The drawing has plain floor there.",
    "applies_to": {
     "box": [
      800,
@@ -261,6 +296,8 @@
      1312
     ]
    },
+   "id": "ramps",
+   "text": "Ramps lie in the corner rooms, the corner plazas, the ramp halls and the split halls, between the ledges that end free. The drawing has plain floor there.",
    "for": [
     "decorator"
    ],
@@ -269,8 +306,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hexagon-ramps",
-   "text": "In each of the ten hexagons at the tower ends a ramp rises from the corridor to a ring platform at 2.7 yalms, while the floor beside it falls to about -1.8. The two short lines are the drops at the sides of the ramp. They begin about 5 px further in than the drop itself, because compose joins a line to a wall within 6 px, and that would shut the way to the floor beside the ramp. The edge of the platform is a drop too; it has no line of mine, as the ring stands on it.",
    "applies_to": {
     "box": [
      873,
@@ -279,6 +314,8 @@
      596
     ]
    },
+   "id": "hexagon-ramps",
+   "text": "In each of the ten hexagons at the tower ends a ramp rises from the corridor to a ring platform at 2.7 yalms, while the floor beside it falls to about -1.8. The two short lines are the drops at the sides of the ramp. They begin about 5 px further in than the drop itself, because compose joins a line to a wall within 6 px, and that would shut the way to the floor beside the ramp. The edge of the platform is a drop too; it has no line of mine, as the ring stands on it.",
    "for": [
     "decorator",
     "reviewer"
@@ -317,6 +354,22 @@
    },
    "outputs": {
     "drawing.svg": "151fa743cb0ea897bcac4a022ae5dca72de5f08b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "165558e82924e3617f46efd7af682cb781a190fa",
+    "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+    "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+    "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+    "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+    "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+   },
+   "outputs": {
+    "drawing.svg": "478e4641553b889602e3bae9806c1d056e8bbabf"
    }
   }
  ]
