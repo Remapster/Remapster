@@ -1,41 +1,39 @@
-# Western Altepa Desert, map 125/0, round r1
+# Western Altepa Desert, map 125/0, regeneration of 2026-12-30, round r0
 
-There was no feedback. Three findings were open, and all three are done:
+There was no feedback for the cartographer. One finding was open:
 
-- **F001:** both ponds have a hole in the floor. I traced the outlines from the texture, because the decorator's were not in my folder, so the shore may be a pixel or two off the water.
-- **F002:** at Korroloka Tunnel, Eastern Altepa Desert (K-7) and Kuftal Tunnel the cliff line runs on to where the dashes begin.
-- **F005:** the spike at J-6 is gone; the three lines meet in one point.
+- **F007:** fixed. At the mouth to Korroloka Tunnel the floor's edge now follows the cliff line.
 
-The rest of the drawing is as it was in round r0, described below.
+## The whole desert (#283)
 
-## What I drew
+I compared the floor people can reach with the drawing. Nearly all of the desert was there already, with full lines. Three places were cut off by a cliff line that ran across the sand; it now follows the cliff in the texture:
 
-- **Cliffs.** The traced lines are broken there, as the surveyor said. I made the outline from the height data instead and compared it with the game map: every bay and hill agrees.
-- **Revelation Rock.** The slopes are floor. The sheer top is left as paper, with the larger ledges round it as short strokes.
-- **Ruins.** The open trenches are laid floor with built walls. The ways under the sand are dashed covered ways. The court of the central ruin has a pit in the middle.
-- **High plateau, south-west (D-11, D-12).** It is not on the game map. It holds a ruin and an exit to Quicksand Caves, and a cave leads up to it from Scorchvale.
-- **Exits.** All 16 have their way drawn. The caves are shortened past the exit.
-- **Outer desert.** Five fading strips past the ledges, about as deep as on the game map.
+- D-10, west side of the big hill
+- E-12, south end of Scorchvale
+- F-9, south-west corner of the bay
 
-## Moved or left out on purpose
+## Drops at the trenches
 
-- Traced lines are not used, except the pit's. The ruin walls are drawn anew with straight lines, close to the traced ones.
-- Small ledges under the cliffs, rocks and the thin lines at tile edges are left out.
-- Eight of the nine listed doors are pillars or blocks, so they have no opening.
+- **Mouths of covered ways.** Eight open about 2.8 yalm up in a trench wall. Each has a ledge across it now, and needs a red arrow from the decorator.
+- **Stone slabs at four trench ends.** Their outer edge is a drop of about 1.7 yalm, so it has a short ledge. The trench ends stay open.
+
+## Exit caves
+
+They are in the data now. The way to Kuftal Tunnel has its loop to the south. The ways to Korroloka Tunnel and Rabao stay about 10 and 6 px beside their true place, because they really run under the cliff line.
+
+## Left as it was
+
+- The low desert outside the cliffs: five fading strips, as on the game map. The data gives no way to it.
+- Revelation Rock, the high plateau, the ponds and the other ruin walls.
+- Names and their second lines (#92) are the decorator's. My handoff names three that lie on lines in my preview.
 
 ## Unsure
 
-- **Cave mouths.** The data has a gap of about 25 px between each mouth and its cave (Kuftal Tunnel, Rabao, Korroloka Tunnel, both to Eastern Altepa Desert, and the two in Scorchvale). I joined them by eye. For Kuftal Tunnel I left out a bend to the south that would have crossed the cliff line.
-- **High plateau.** Its south and west edge comes from the texture. In the pictures the ground also runs on a little at the tile edges near (434, 1430) and (550, 1517); I closed the edge there.
-- **Hole in a trench wall at (1030, 1103).** It is a low, dark opening. I could not see where it leads, so the wall is closed there.
-- **Blind cave at (752, 1510).** It has no exit in the data.
-- **Pit in the central court.** I found no floor below it in this map's data. I did not check Quicksand Caves; if people can drop through to it, it should be a hole.
+- **Ledge or open mouth.** The style guide wants a line at every drop, but no line across the mouth of a covered way. I chose the line, since people cannot get back up. An editor may see it the other way.
+- **Exits by these mouths.** If nobody can climb up to them, people only arrive there, and the brown exit arrows would be wrong. For z3ho the data says there is a way back up. I could not try it in the game.
+- **Stone slabs.** That people get in round the slab is my reading of the heights and the 3D view.
+- Still open from the last run: the hole in the trench wall at (1030, 1103), the blind cave at (752, 1510), whether the pit in the central court leads down to Quicksand Caves, and the south and west edge of the high plateau.
 
 ## Checks
 
-`svgq finish` still reports problems. I read them as follows:
-
-- Loose ends: the ledge strokes on the rock, and the fading ends of ways and strips.
-- Not reachable: it counts the dashed covered ways as walls.
-- Doors: the pillars and blocks above.
-- Drops: the tall ones beside walked floor are where covered ways open into the trenches. I did not go through the roughly 2,400 far from walked floor one by one.
+`svgq finish` still lists loose ends, doors and drops. The loose ends are ledge strokes and fading ends, and the doors are pillars and blocks, apart from _3h0, which has its opening. I did not go through the list of about 3,500 drops one by one; I went through the lines in `stops.geojson` that have no drawn line near them.
