@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 168" width="490" height="168">
+<title>Right: The ground ends, no exit: closed; Wrong: Open, as if it went on; Right: A gate that never opens: a line</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-floor_field{fill:#eac883}
+.rm-t-door{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:26px;fill:#6e4523;fill-opacity:0.5;font-weight:500;font-style:italic}
+</style>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="170" height="104" viewBox="0 0 170 104">
+<rect class="rm-f-paper" x="0" y="0" width="170" height="104"/><path class="rm-f-floor_field" d="M-4 28H118Q128 52 118 76H-4Z"/><path class="rm-s-wall" d="M-4 28L16 29L37 27L57 27L77 30L98 26L118 28"/><path class="rm-s-wall" d="M-4 76L16 76L37 74L57 78L77 75L98 75L118 76"/><path class="rm-s-wall" d="M118 28L124 40L121 54L125 66L118 76"/>
+</svg>
+<path class="right" d="M2 117l4.5 5 8-11"/>
+<text class="cap" x="19" y="122">The ground ends,</text>
+<text class="cap" x="19" y="140">no exit: closed</text>
+<svg x="180" width="170" height="104" viewBox="0 0 170 104">
+<rect class="rm-f-paper" x="0" y="0" width="170" height="104"/><defs><linearGradient id="shut1g" gradientUnits="userSpaceOnUse" x1="100" y1="0" x2="150" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="shut1" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="200"><rect width="300" height="200" fill="url(#shut1g)"/></mask></defs><g mask="url(#shut1)"><rect class="rm-f-floor_field" x="0" y="28" width="160" height="48"/><path class="rm-s-wall" d="M-4 28L15 29L34 27L54 27L73 30L92 26L112 28L131 30L150 28"/><path class="rm-s-wall" d="M-4 76L15 76L34 74L54 78L73 75L92 75L112 77L131 76L150 76"/></g>
+</svg>
+<path class="wrong" d="M183 112l10 10M193 112l-10 10"/>
+<text class="cap" x="199" y="122">Open, as if it</text>
+<text class="cap" x="199" y="140">went on</text>
+<svg x="360" width="130" height="104" viewBox="0 0 130 104">
+<rect class="rm-f-paper" x="0" y="0" width="130" height="104"/><rect class="rm-f-floor_built" x="32" y="48" width="66" height="60"/><path class="rm-s-wall_built" d="M32 108V48H98V108"/><text class="rm-t-door" x="65" y="38" text-anchor="middle" style="font-size:20px">gate</text>
+</svg>
+<path class="right" d="M362 117l4.5 5 8-11"/>
+<text class="cap" x="379" y="122">A gate that</text>
+<text class="cap" x="379" y="140">never opens:</text>
+<text class="cap" x="379" y="158">a line</text>
+</svg>

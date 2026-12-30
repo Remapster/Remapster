@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 158" width="530" height="158">
+<title>Right: One line for both rooms; Right: Or a gap, 8 px or more; Wrong: Two lines that touch</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-room{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+</style>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="170" height="112" viewBox="0 0 170 112">
+<rect class="rm-f-paper" x="0" y="0" width="170" height="112"/><rect class="rm-f-floor_built" x="24" y="24" width="122" height="64"/><path class="rm-s-room" d="M44 88H24V24H146V88H126M64 88H106M85 24V88"/>
+</svg>
+<path class="right" d="M2 125l4.5 5 8-11"/>
+<text class="cap" x="19" y="130">One line for both</text>
+<text class="cap" x="19" y="148">rooms</text>
+<svg x="180" width="170" height="112" viewBox="0 0 170 112">
+<rect class="rm-f-paper" x="0" y="0" width="170" height="112"/><rect class="rm-f-floor_built" x="24" y="24" width="57" height="64"/><rect class="rm-f-floor_built" x="89" y="24" width="57" height="64"/><path class="rm-s-room" d="M44 88H24V24H81V88H64"/><path class="rm-s-room" d="M106 88H89V24H146V88H126"/>
+</svg>
+<path class="right" d="M182 125l4.5 5 8-11"/>
+<text class="cap" x="199" y="130">Or a gap, 8 px or</text>
+<text class="cap" x="199" y="148">more</text>
+<svg x="360" width="170" height="112" viewBox="0 0 170 112">
+<rect class="rm-f-paper" x="0" y="0" width="170" height="112"/><rect class="rm-f-floor_built" x="24" y="24" width="59.5" height="64"/><rect class="rm-f-floor_built" x="86.5" y="24" width="59.5" height="64"/><path class="rm-s-room" d="M44 88H24V24H83.5V88H64"/><path class="rm-s-room" d="M106 88H86.5V24H146V88H126"/>
+</svg>
+<path class="wrong" d="M363 120l10 10M373 120l-10 10"/>
+<text class="cap" x="379" y="130">Two lines that</text>
+<text class="cap" x="379" y="148">touch</text>
+</svg>

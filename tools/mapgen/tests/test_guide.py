@@ -10,6 +10,7 @@ import unittest
 from tools.mapgen import zonefile
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+REPO_PATH = pathlib.Path(REPO)
 sys.path.insert(0, os.path.join(REPO, 'tools', 'style'))
 import guide as G  # noqa: E402
 
@@ -79,14 +80,33 @@ class GuideTests(unittest.TestCase):
         self.assertEqual(given, set(G.PAGES) - {'classes'})
 
     def test_a_role_can_read_its_pages_without_a_cut(self):
-        """A command's output is cut somewhere past 25,000 characters. Those who draw and the reviewer read in two commands."""
-        for role, commands in (('surveyor', 1), ('cartographer', 2), ('decorator', 2), ('reviewer', 2)):
-            for look in ('city', 'world', 'dungeon'):
-                pages = [src for _, src in zonefile.guides([('battlefield', look)], role) if src.endswith('.html')]
-                self.assertLess(sum(len(G.read(pathlib.Path(REPO, p))) for p in pages), commands * 24000, (role, look))
+        """A command's output is cut somewhere past 25,000 characters. Those who draw read in two commands, half of their pages
+        each. The surveyor reads in two, the reviewer and the zone reviewer in three, and their guides say which pages go together."""
+        def size(pages):
+            return sum(len(G.read(G.GUIDE / f'{p}.html')) for p in pages)
+        parts = {'surveyor': (('index', 'floor'), ('exits',)), 'reviewer': (('index', 'walls', 'floor'), ('exits', 'water'), ('labels',))}
+        for look in ('city', 'world', 'dungeon'):
+            for role in ('surveyor', 'cartographer', 'decorator', 'reviewer'):
+                pages = [pathlib.Path(src).stem for _, src in zonefile.guides([('battlefield', look)], role) if src.endswith('.html')]
+                if role not in parts:
+                    self.assertLess(size(pages), 2 * 24000, (role, look))
+                    continue
+                commands = [*parts[role][:-1], (*parts[role][-1], look, 'battlefield')]    # the pages of the type go with the last
+                self.assertEqual(sorted(pages), sorted(p for c in commands for p in c))
+                for c in commands:
+                    self.assertLess(size(c), 24000, (role, c))
+        parts['zone-reviewer'] = (('index', 'exits'), ('labels',))      # a zone can have maps of every type
+        self.assertLess(size(parts['zone-reviewer'][0]), 24000)
+        self.assertLess(size(parts['zone-reviewer'][1]), 24000)
+        self.assertLess(size(zonefile.TYPES), 24000)                    # its third command
+        for role, commands in parts.items():
+            said = G.read(REPO_PATH / f'.claude/skills/remapster-{role}/SKILL.md')
+            line = next(x for x in said.splitlines() if x.startswith('- `style-guide/`'))
+            told = re.findall(r'`(\w+)\.html`', line[line.index('is cut: '):])
+            self.assertEqual(told, [p for c in commands for p in c], role)
 
     def test_what_is_under_discussion(self):
-        self.assertEqual([c for p in G.PAGES for c, a in G.articles(G.read(G.GUIDE / f'{p}.html')) if 'under discussion' in a], ['W-06'])
+        self.assertEqual([c for p in G.PAGES for c, a in G.articles(G.read(G.GUIDE / f'{p}.html')) if 'under discussion' in a], [])
 
     def test_one_file(self):
         """Everything inside, every link lands, no id twice."""

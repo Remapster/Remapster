@@ -21,6 +21,9 @@
 <article id="S-03">
 <img src="pics/water.svg" alt>
 <p>Sea, lakes and rivers have one colour, in a city too. Ponds and springs have a greener one. There is no third. <i>(Spalose, 2026-12-23)</i> A plain wash, an even see-through colour, with no ripples.
+<img src="pics/field-water.svg" alt>
+<p>In the fields round Windurst, lakes and rivers keep the grey-green, though in the city they are greener: in East Sarutabaruta the lake in F-9. <i>(Spalose, 2026-12-29)</i>
+<p class="check">Is the water of the fields the colour of the sea?
 <p class="how">Sea, lakes, rivers: <code>rm-f-water: #8f8c62, 50 %</code>. Ponds, springs: <code>rm-f-pond: #879a52, 50 %</code>.
 </article>
 <article id="S-04">
@@ -33,6 +36,8 @@
 <p>The whole sea is coloured, out to the square edge of the map. <i>(Spalose, 2026-12-23)</i> It has its full colour along the coast and fades out away from it, until only paper is left in the open sea. <i>(Spalose, 2026-12-25)</i> How far out it goes differs from place to place, so its outer edge does not follow the coast like a glow. <i>(Spalose, 2026-12-26)</i> Coast is every shore, also one nobody walks on, and islets have it too. A name on the open sea has water of its own: it reaches under the name and past it, in one soft shape with the water of the coast. A bay with coast nearly all round keeps its full colour, such as the harbour of Port Windurst. <i>(Spalose, 2026-12-26)</i> Off Buburimu Peninsula the water goes out under GUGRU BLUE, and a little farther on there is only paper. Near the edge of the map it fades softly as well. Lakes, rivers and a narrow strait keep their colour, a river also where it reaches the edge of the map, and a lake that a river joins to that edge.
 <p class="check">Is the water strongest right at the land, and is there no hard edge where it ends? Does every name on the sea stand on coloured water?
 <p class="how">Draw it out to the edge of the map; compose adds the fades, the uneven edge and the water round the names: full up to 40 px from the coast, gone at about 380 px; round a name full for 30 px, gone at about 260 px. Water that is nowhere 300 px from land is a river to it, and stays full, and so does a bay from which nowhere more than a third of the horizon is open. No paper-coloured shape lies over it.
+<img src="pics/river-end.svg" alt>
+<p>Where the game map lets a river run on beyond the end of the data, its two banks stop apart and the water fades out between them, with no point and no line across. Where the game map closes the end of a river, ours is closed too. <i>(Spalose, 2026-12-29)</i>
 </article>
 
 <h2>Landmarks, decorations and roads</h2>
@@ -41,11 +46,17 @@
 <img src="pics/landmark.svg" alt>
 <p>Every landmark of the game map is there, drawn as the game map draws it: outline and inner shapes, and gold only where it fills. <i>(Akaden, 2026-12-20)</i> Where it is not gold, or that is unclear, it has the paper colour inside, so that it does not read as floor. <i>(Spalose, 2026-12-23)</i> A ship or airship that comes and goes is drawn at its dock, in its true size, with the stencil of its sort and the mark <code>data-live="ship"</code>: the addon leaves it out of its map and shows it live. <i>(Akaden, 2026-12-27)</i> Only a gold building hides floor (<a href="exits.html#R-06">R-06</a>).
 <p class="how">Outline: <code>rm-s-building: #432206, 2.5 px</code>. Gold: <code>rm-f-building: #e8c058</code>. Paper: <code>rm-f-paper: #edd08e</code>.
+<img src="pics/into-rock.svg" alt>
+<p>A cliff, ridge or other landmark that runs on into rock ends as on the game map, narrowing or open. A straight line closes it only where the game map has that line. The Crags (Holla, Dem, Mea) are drawn from the front on every map, in the shape and size of the game map; the floor people walk on round them stays. <i>(Spalose, 2026-12-29)</i>
+<img src="pics/one-fill.svg" alt>
+<p>Things of one kind that the game map also draws in one shape, such as the pools of a hall, have one fill on a map, also those that it leaves without colour. Things that only look alike, such as a pillar and a hut, are not meant. <i>(Spalose, 2026-12-29)</i>
 </article>
 <article id="F-08">
 <img src="pics/stairs.svg" alt>
-<p>Stairs are thin lines across the climb, at a quarter of the opacity of the walls. The decorator finds them in the texture and the height map and draws them. A slope without lines across it in the texture is a ramp, and stays plain floor. No stairs are drawn wholly inside a room or building. <i>(Spalose, 2026-12-23)</i>
+<p>Stairs are thin lines across the climb, at a quarter of the opacity of the walls. The decorator finds them in the texture and the height map and draws them. A slope without lines across it in the texture is a ramp, and stays plain floor. No stairs are drawn wholly inside a room or building, except as below. <i>(Spalose, 2026-12-23)</i>
 <p class="how">One <code>rm-s-stair: #432206, 25 %, 1.5 px</code> per line, on <code>stairs</code>, 4 to 6 px apart, so a long flight has fewer than steps.
+<img src="pics/hall-stairs.svg" alt>
+<p>A flight of stairs on a way that people walk, between two levels of a hall, yard or passage, is drawn, also when it lies wholly inside a building. A ramp, a door step and the stairs in a shop or another room (<a href="exits.html#R-01">R-01</a>) are not meant. <i>(Spalose, 2026-12-29)</i>
 </article>
 <article id="L-02">
 <img src="pics/whole.svg" alt>
@@ -64,17 +75,21 @@
 <p>Dashes mean one thing: something else covers the line: a bridge or upper floor (<a href="floor.html#F-07">F-07</a>), an upper room (<a href="exits.html#R-04">R-04</a>), or land (<a href="exits.html#E-08">E-08</a>). <i>(Spalose, 2026-12-23)</i> Nothing else is dashed. <i>(Akaden, 2026-12-17)</i> A covered edge with no class of its own is <code>rm-s-trail</code>. compose fits the dashes, so that a short line shows two. <i>(Spalose, 2026-12-23)</i> One too short for two is not dashed (<a href="floor.html#F-07">F-07</a>).
 <p>A road in the open is a soft, solid, light band, the lightest shade of the map, without outline or dashes. Its edges are a little soft, about 5 px. It gets lighter with the ground and is as wide as in the game. <i>(Spalose, 2026-12-23)</i>
 <p class="how">Road: a filled shape on <code>decorations</code>, <code>rm-f-road: #f5e1b1</code>; compose makes its edge soft and lightens it with the ground. Roads that the community asks for come later; a map without them is complete.
+<img src="pics/road-light.svg" alt>
+<p>A road, the painted pale track, is lighter than the ground beside it on low and high ground alike, so that the eye can follow it on the whole map. Where high ground is nearly as light as the road, the ground beside the road is toned down in a soft strip, not the whole level and not the road. compose does it. <i>(Akaden and Spalose, 2026-12-29)</i>
 </article>
 <article id="L-06">
 <img src="pics/kinds.svg" alt>
 <img src="pics/burrow.svg" alt>
 <img src="pics/stencil.svg" alt>
 <img src="pics/halo.svg" alt>
-<p><code>style/stencil-gallery-1.png</code> and <code>-2.png</code> show the common stencils with id and use; the others, such as watchtowers and the Crag, are in <code>style/stencils</code>. Trees of a leafless zone are <code>tree-bare</code>; scrub is <code>bush</code>, high round hills <code>high-hill</code>. <code>crystal-cluster</code> stands only where the zone has crystals. On Batallia Downs each <code>burrow-hill</code> has a <code>burrow-door</code> where its way opens. A long white crystal ridge is a <code>crystal-chain</code>, laid by compose along a line. <i>(proposed, 2026-12-29, after Akaden)</i>
+<p><code>style/stencil-gallery-1.png</code> and <code>-2.png</code> show the common stencils with id and use; the others, such as watchtowers and the Crag, are in <code>style/stencils</code>. Trees of a leafless zone are <code>tree-bare</code>; scrub is <code>bush</code>, high round hills <code>high-hill</code>. <code>crystal-cluster</code> stands only where the zone has crystals. On Batallia Downs each <code>burrow-hill</code> has a <code>burrow-door</code> where its way opens. <i>(proposed, 2026-12-29, after Akaden)</i>
 <p>A stencil stands upright, in its own size. It may be mirrored left to right, and in a group be 5 to 10 % larger or smaller (<a href="world.html#L-07">L-07</a>). The red arrows (<a href="exits.html#E-09">E-09</a>) are smaller in a narrow corridor, so that floor stays free on both sides. <i>(Spalose, 2026-12-28)</i> Spalose is to replace the stencils with their own drawings, some in variants. <i>(Spalose, 2026-12-23)</i>
 <p>Round every symbol the paper shows through, softly: a halo takes away up to half of every fill, but no line. <i>(Spalose, 2026-12-23)</i>
 <p class="how">compose does it.
 <p class="how">A smaller red arrow, where X, Y is the spot on the edge and K the size, 0.65 in many tunnels and never under 0.3: <code>width</code> = 112 K, <code>height</code> = 40 K, <code>x</code> = X - 44 K, <code>y</code> = Y - 21 K; for <code>rm-two-way</code> <code>x</code> = X - 56 K, <code>y</code> = Y - 20 K. The head is 21 K px wide.
 <p class="how"><code>transform="translate(400 0) scale(-1 1)"</code> mirrors a stencil that stands at X = 200: the first number is twice X.
+<img src="pics/crystal-chain.svg" alt>
+<p>A long white crystal chain, a row of smooth white humps joined by low necks, such as on Qufim Island at G-6, is drawn with the <code>crystal-chain</code> stencil: one line along its middle, and a new one after a gap people can walk through. It is never one smooth outline, single crystals or a bare wall. The data tells it for sure: its meshes are called <code>cry_line</code>. A chain that is in the data is drawn also where the game map leaves it out, as in Jugner Forest at L-7. Blades that stand upright are <code>crystal</code> or <code>crystal-cluster</code>; a straight block without humps beside a Crag is a fallen piece of the Crag. A chain that begins at a Crag, as in Tahrongi Canyon at I-5, is drawn whole, and the Crag ends where it begins. A band that the game map draws wide and in one piece, as on Batallia Downs at I-10, stays a band. With floor on both sides, the cartographer draws one thin wall (<a href="walls.html#W-08">W-08</a>) exactly on the middle line, with no outline, and the links hide it; a ledge or land's edge that already runs there is that wall. In the sea and in rock there are only the links, and also where people walk under the chain, as under Drogaroga's Spine on Meriphataud Mountains from px 671 to 1226. <i>(Akaden and Spalose, 2026-12-29)</i>
 </article>
 </main>
