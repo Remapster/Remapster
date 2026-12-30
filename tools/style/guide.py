@@ -22,9 +22,13 @@ import re
 import subprocess
 import sys
 
+from lxml import etree
 from PIL import Image, PngImagePlugin
 
 REPO = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO))
+from tools.mapgen import arrowfade  # noqa: E402
+
 GUIDE = REPO / '.claude/skills/remapster-style-guide'
 PAGES = ('index', 'walls', 'floor', 'exits', 'water', 'labels', 'city', 'world', 'dungeon', 'battlefield', 'classes')
 TOK = json.loads((REPO / 'assets/style/tokens.json').read_text(encoding='utf-8'))
@@ -66,11 +70,16 @@ def rules():
 
 def symbol(name, split):
     """The symbol of a stencil, without what a drawing has no use for. A red arrow may be set in as `rm-<name>.light`, its
-    glow alone, under the lines, as compose lays it (light_under); where a drawing does that, its arrow has no glow."""
-    own, light = re.fullmatch(r'(.*?)(\.light)?', name).groups()
+    glow alone, under the lines, as compose lays it (light_under); where a drawing does that, its arrow has no glow. As
+    `rm-<name>.fade` it is for the mask of the line that the arrow crosses (arrowfade.py)."""
+    own, light = re.fullmatch(r'(.*?)(\.light|\.fade)?', name).groups()
     text = re.sub(r'\srm:anchor="[^"]*"|<title>.*?</title>|\n\s*', '', re.search(
         r'<symbol\b.*?</symbol>', read(REPO / f'assets/stencils/{own}.svg'), re.S)[0])
     glow = re.search(r'<g class="rm-glow .*?</g>', text)
+    if light == '.fade':
+        dark = arrowfade.fade_symbol(etree.fromstring(f'<symbol xmlns="{arrowfade.SVG[1:-1]}" viewBox="{re.search('viewBox="(.*?)"', text)[1]}" '
+                                                      f'style="overflow:visible">{glow[0]}</symbol>'), f'rm-{name}', TOK['red_arrow']['glow']['line_fade'])
+        return re.sub(r' xmlns="[^"]*"', '', etree.tostring(dark, encoding='unicode'))
     if light:
         return re.match('<symbol[^>]*>', text)[0].replace(f'id="rm-{own}"', f'id="rm-{name}"') + glow[0] + '</symbol>'
     return text.replace(glow[0], '') if split else text

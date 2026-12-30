@@ -80,6 +80,7 @@ from scipy.sparse.csgraph import connected_components
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points, substring
 
+from . import arrowfade as AF
 from . import draw as D
 from . import imgio
 from . import joints as J
@@ -3553,6 +3554,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows)
     glow_labels(root, tokens, tinted, glows)
     light_under(root, hidden)
+    AF.fade(root, tokens, hidden)
     place_live(root, live)                        # last: nothing else may know of them
     place_banner(root, banner)
 
