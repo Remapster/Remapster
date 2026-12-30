@@ -20,12 +20,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a8fda5087e039836ac9f149c8c3b80cf4aca4ee3",
+    "edges.geojson": "2d06eab67228333a3e1a923d938663e0fa43f73a",
+    "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+    "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+    "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc",
+    "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a8fda5087e039836ac9f149c8c3b80cf4aca4ee3",
+    "edges.geojson": "2d06eab67228333a3e1a923d938663e0fa43f73a",
+    "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+    "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+    "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc",
+    "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tint-over-floor",
-   "text": "The walked shallows have their water wash (water.shallows, rm-f-water) on the drawing layer decorations, not water: compose lays the floor over the water layer, which hid the tint on all walked water. It carries on through the closed central basin, so that no seam shows at the five open mouths; only the ring round the Celestial Capital is on the water layer (water.sea). decor-check lists it on every shore wall: that is meant, as it ends 1 px inside the shore, under the line.",
    "applies_to": {
     "box": [
      420,
@@ -34,16 +68,16 @@
      1724
     ]
    },
+   "id": "tint-over-floor",
+   "text": "The walked shallows have their water wash (water.shallows, rm-f-water) on the drawing layer decorations, not water: compose lays the floor over the water layer, which hid the tint on all walked water. The closed basin has no floor, so its water (water.sea) is on the water layer and runs under its pale shore line and 2 px under the floor at the five open mouths. decor-check lists water.shallows on the shore walls: that is meant, as it ends 1 px inside the shore, under the line.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "neck-tint-end",
-   "text": "The way to Temenos is water too and is tinted to its end at y 446. compose fades its floor and sides there but not the tint, so the tint ends in a straight edge.",
    "applies_to": {
     "box": [
      990,
@@ -52,6 +86,8 @@
      512
     ]
    },
+   "id": "neck-tint-end",
+   "text": "The way to Temenos is water too and is tinted to its end at y 446. compose fades its floor and sides there but not the tint, so the tint ends in a straight edge.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "causeway-drawn-on",
-   "text": "The game map draws the causeway on to the Celestial Capital; the floorplan ends it at y 1372. The rest, y 1240 to 1372, is drawn as a landmark, and the arrow to the Grand Palace of Hu'Xzoi starts at its end, inside the disc. svgq labels reports that arrow as 136 px past its road: that is meant.",
    "applies_to": {
     "box": [
      1012,
@@ -70,6 +104,8 @@
      1445
     ]
    },
+   "id": "causeway-drawn-on",
+   "text": "The game map draws the causeway on to the Celestial Capital; the floorplan ends it at y 1372. The rest, y 1240 to 1372, is drawn as a landmark, and the arrow to the Grand Palace of Hu'Xzoi starts at its end, inside the disc. svgq labels reports that arrow as 136 px past its road: that is meant.",
    "for": [
     "cartographer",
     "reviewer"
@@ -79,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "capital-outline-from-data",
-   "text": "The scalloped edge round the Celestial Capital follows the texture, so it lies up to about 25 px off the game map's in places. Ring and disc agree with both.",
    "applies_to": {
     "box": [
      740,
@@ -89,6 +123,8 @@
      1370
     ]
    },
+   "id": "capital-outline-from-data",
+   "text": "The scalloped edge round the Celestial Capital follows the texture, so it lies up to about 25 px off the game map's in places. Ring and disc agree with both.",
    "for": [
     "reviewer"
    ],
@@ -97,8 +133,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shelf-edges-drawn",
-   "text": "The thin lines in the shallows are the edges of the shelves, as the game map has them. People walk over them: no walls.",
    "applies_to": {
     "box": [
      420,
@@ -107,12 +141,60 @@
      1724
     ]
    },
+   "id": "shelf-edges-drawn",
+   "text": "The thin lines in the shallows are the edges of the shelves, as the game map has them. People walk over them: no walls.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "basin-water-same-colour",
+   "applies_to": {
+    "box": [
+     678,
+     735,
+     1362,
+     1450
+    ]
+   },
+   "text": "The remark closed-basin-pale-shore says the same water colour makes the closed basin look like a way across. S-03 allows one colour for all such water and the game map tints the basin too, so it keeps rm-f-water. What sets it apart is the pale shore and a slightly lighter tone, as no floor lies under it; the soft step at the five mouths is where people are stopped. It is a small difference. data-unreached on water.sea was tried and compose does nothing with it on a fill. If the basin is to be clearly paler, compose has to learn that; water.sea is now a shape of its own for it. The reviewer accepted the step at the mouths (F002). Whether the basin should be clearly paler is open, for an editor.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "apollyon-vortexes",
+   "applies_to": {
+    "box": [
+     360,
+     700,
+     1728,
+     760
+    ]
+   },
+   "text": "Apollyon has a name and a leader at each of its two vortexes (F006), no arrow, as no road leads out. The brief calls the points set by hand, not exact: the west dot is at (568,731), the east one at (1484,731), 23 px east of the listed point, which is only 11 px from the shore. svgq leaders counts two lines crossed on each: the shore and the edge of the water wash right under it, which N-11 allows.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "listed-exits-off-the-map",
+   "text": "The brief's other exits without an id have no name, as they lie on no floor, door or boat (E-04): La Theine Plateau (1377,478), Tahrongi Canyon (1656,938), Sealion's Den (757,1740), Konschtat Highlands (362,921), Grand Palace of Hu'Xzoi (1277,1757).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -131,6 +213,40 @@
    "outputs": {
     "decor.svg": "3c77cb5bc2e8b6915a26f8045a63f5b1eb6459a6",
     "labels.json": "58e82e3ebd4fc70f397597cf228a7ca6cd226830"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a8fda5087e039836ac9f149c8c3b80cf4aca4ee3",
+    "edges.geojson": "2d06eab67228333a3e1a923d938663e0fa43f73a",
+    "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+    "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+    "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc",
+    "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+   },
+   "outputs": {
+    "decor.svg": "0e902be7604a2ad96e2a4f517380ecec78df2a28",
+    "labels.json": "6d2f7a476e32f837571abc0cf2c7f15e234ed488"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a8fda5087e039836ac9f149c8c3b80cf4aca4ee3",
+    "edges.geojson": "2d06eab67228333a3e1a923d938663e0fa43f73a",
+    "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+    "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+    "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc",
+    "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+   },
+   "outputs": {
+    "decor.svg": "0e902be7604a2ad96e2a4f517380ecec78df2a28",
+    "labels.json": "dff3bf531d8ec30d4463d04876572d83b977504a"
    }
   }
  ]

@@ -24,12 +24,33 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "207877ae4845c06db690605ef039cd2cdd00283a",
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "e1b5db030e3ab8542b8b4a88f00b97e13c822d40",
+    "frame.json": "ab9767163f17e07a3fe27e878591bdbd74143764",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-exits",
-   "text": "The zone has no exits, so svgq reach counts the whole walkable map as one island. That is no mistake.",
    "applies_to": {
     "box": [
      740,
@@ -38,7 +59,9 @@
      1370
     ]
    },
+   "id": "no-exits",
    "meant": true,
+   "text": "The zone has no exits, so svgq reach counts the whole walkable map as one island. That is no mistake.",
    "for": [
     "reviewer"
    ],
@@ -47,8 +70,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "palace-gold",
-   "text": "Place 1: only the rooms inside the palace are gone. The building still stands and the game map fills it with gold, so its plain floor stays, with no outline and no rooms (R-06). It shows as an island on purpose.",
    "applies_to": {
     "box": [
      945,
@@ -57,7 +78,9 @@
      617
     ]
    },
+   "id": "palace-gold",
    "meant": true,
+   "text": "Place 1: only the rooms inside the palace are gone. The building still stands and the game map fills it with gold, so its plain floor stays, with no outline and no rooms (R-06). It shows as an island on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -67,8 +90,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "ring-unreached",
-   "text": "The ring round the hall is reached by nobody, as on the original.",
    "applies_to": {
     "box": [
      862,
@@ -77,7 +98,9 @@
      953
     ]
    },
+   "id": "ring-unreached",
    "meant": true,
+   "text": "The ring round the hall is reached by nobody, as on the original.",
    "for": [
     "reviewer"
    ],
@@ -86,8 +109,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "embassies-gone",
-   "text": "Places 2, 3 and 4: the embassy rooms under the plaza and the back passages between them do not exist here, so their outlines are gone. The three doors in the lower court still stand but are shut: the dashed line under each balcony is closed at the door. Please put no label or room decoration there.",
    "applies_to": {
     "box": [
      890,
@@ -96,6 +117,8 @@
      1300
     ]
    },
+   "id": "embassies-gone",
+   "text": "Places 2, 3 and 4: the embassy rooms under the plaza and the back passages between them do not exist here, so their outlines are gone. The three doors in the lower court still stand but are shut: the dashed line under each balcony is closed at the door. Please put no label or room decoration there.",
    "for": [
     "decorator",
     "reviewer"
@@ -105,8 +128,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "reception-gone",
-   "text": "Places 7 and 8: the room over the north corridor is gone; its door on the gallery is shut with nothing behind it. The gallery now ends in a wall at y 798, and the lower corridor to the palace garden, dashed on the original, lies open with solid walls. The ring's ends were drawn on by 6 px to meet it. The game map still draws the old room, wider than the corridor: a known difference.",
    "applies_to": {
     "box": [
      970,
@@ -115,6 +136,8 @@
      810
     ]
    },
+   "id": "reception-gone",
+   "text": "Places 7 and 8: the room over the north corridor is gone; its door on the gallery is shut with nothing behind it. The gallery now ends in a wall at y 798, and the lower corridor to the palace garden, dashed on the original, lies open with solid walls. The ring's ends were drawn on by 6 px to meet it. The game map still draws the old room, wider than the corridor: a known difference.",
    "for": [
     "decorator",
     "reviewer"
@@ -124,8 +147,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "hall-side-rooms-gone",
-   "text": "Places 5 and 6: the two rooms beside the hall do not exist here; the 3D view shows open sky behind their shut doors. Their floor is taken out (T-04, F-04). The game map still fills both spots with gold (R-06), so whether gold belongs there is for the reviewer to decide; as drawn, the map suggests none.",
    "applies_to": {
     "box": [
      898,
@@ -134,6 +155,8 @@
      848
     ]
    },
+   "id": "hall-side-rooms-gone",
+   "text": "Places 5 and 6: the two rooms beside the hall do not exist here; the 3D view shows open sky behind their shut doors. Their floor is taken out (T-04, F-04). The game map still fills both spots with gold (R-06), so whether gold belongs there is for the reviewer to decide; as drawn, the map suggests none.",
    "for": [
     "decorator",
     "reviewer"
@@ -143,8 +166,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "south-gate-closed",
-   "text": "Place 9: the exit is gone. The walkable floor ends at y 1362, so the wall closes there, although the pictures show the paving running on behind it. The gate building's outline stays, as the game map draws it. No exit label or arrow.",
    "applies_to": {
     "box": [
      988,
@@ -153,6 +174,8 @@
      1428
     ]
    },
+   "id": "south-gate-closed",
+   "text": "Place 9: the exit is gone. The walkable floor ends at y 1362, so the wall closes there, although the pictures show the paving running on behind it. The gate building's outline stays, as the game map draws it. No exit label or arrow.",
    "for": [
     "decorator",
     "reviewer"
@@ -162,8 +185,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "lifts-closed",
-   "text": "Place 10: the exit is gone, but people can still step into the two lift cages, so their floor is map floor now, with a wall round its end. The narrow pillar between the cages is left out. The game map has gold over this spot. No exit label or arrow.",
    "applies_to": {
     "box": [
      1153,
@@ -172,6 +193,8 @@
      1292
     ]
    },
+   "id": "lifts-closed",
+   "text": "Place 10: the exit is gone, but people can still step into the two lift cages, so their floor is map floor now, with a wall round its end. The narrow pillar between the cages is left out. The game map has gold over this spot. No exit label or arrow.",
    "for": [
     "decorator",
     "reviewer"
@@ -179,6 +202,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-25"
+  },
+  {
+   "id": "quadrangle-pits",
+   "applies_to": {
+    "box": [
+     950,
+     1066,
+     1101,
+     1238
+    ]
+   },
+   "text": "The five openings round the Quadrangle (wall-td8cb5, wall-t2fd3c, wall-tdad63, wall-t100de, wall-tb3fdd) are pits here and filled brown, as the remark quadrangle-pits-brown asks. The original 243/0 leaves them in the colour of the land on purpose: keep this difference. compose fills them, so add no fill or tone by hand. Please keep labels and decorations off the brown.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -202,6 +244,37 @@
    "at": "2026-12-27",
    "what": "mapgen run",
    "inputs": {
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "e1b5db030e3ab8542b8b4a88f00b97e13c822d40",
+    "frame.json": "ab9767163f17e07a3fe27e878591bdbd74143764",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   },
+   "outputs": {
+    "drawing.svg": "01ef9df042e74858794afcc39b5a4d6b55b34641"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "e1b5db030e3ab8542b8b4a88f00b97e13c822d40",
+    "frame.json": "ab9767163f17e07a3fe27e878591bdbd74143764",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   },
+   "outputs": {
+    "drawing.svg": "6d7c41398b035699cfa74a1023d9955b8bf62bb2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "207877ae4845c06db690605ef039cd2cdd00283a",
     "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
     "features.geojson": "e1b5db030e3ab8542b8b4a88f00b97e13c822d40",
     "frame.json": "ab9767163f17e07a3fe27e878591bdbd74143764",

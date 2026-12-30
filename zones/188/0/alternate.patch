@@ -1,6 +1,6 @@
 alternate 188/0 of 243/0, layout 1
-drawing.svg   from 74234a9b3ea2321f48ce07904a1097f0891ca005 gives 01ef9df042e74858794afcc39b5a4d6b55b34641
-decor.svg     from be9e50e65cf7458776c717a771ed1742f3a4e942 gives b62715d2bfc6a350d43f07c1457938791698fa9c
+drawing.svg   from 715ebb3efa40036ff5f452c34882a268661fc6ad gives 01ef9df042e74858794afcc39b5a4d6b55b34641
+decor.svg     from 1441fa924bb43cdb5ba4ebf9d71edfcba3bff97a gives 4b52fb3b88f00b636232cc4b87e487c3cafd1738
 labels.json   from b73b96ce22a68a4a5793dd9026bf80b7295c8d93
 --- 243/0/drawing.svg
 +++ 188/0/drawing.svg
@@ -179,7 +179,52 @@ labels.json   from b73b96ce22a68a4a5793dd9026bf80b7295c8d93
  L1016,1362
  L1011,1356
  L1002,1356
-@@ -821,11 +814,23 @@ <path id="wall-tb3fdd" data-layer="walls" class="rm-s-wall_built" data-pit="1" d
+@@ -738,7 +731,7 @@ <path id="wall-te651e" data-layer="walls" class="rm-s-wall_built" d="
+ L1008,1296
+ L1008,1338
+ "/>
+-<path id="wall-td8cb5" data-layer="walls" class="rm-s-wall_built" d="
++<path id="wall-td8cb5" data-layer="walls" class="rm-s-wall_built" data-pit="1" d="
+ M950,1158
+ L950,1088
+ L973,1088
+@@ -751,7 +744,7 @@ <path id="wall-td8cb5" data-layer="walls" class="rm-s-wall_built" d="
+ L962,1165
+ Z
+ "/>
+-<path id="wall-t2fd3c" data-layer="walls" class="rm-s-wall_built" d="
++<path id="wall-t2fd3c" data-layer="walls" class="rm-s-wall_built" data-pit="1" d="
+ M1101,1121
+ L1101,1066
+ L1037,1066
+@@ -786,7 +779,7 @@ <path id="wall-tb0e7e" data-layer="walls" class="rm-s-wall_built" d="
+ "/>
+ </g>
+ <g id="lower-court" data-name="Lower court">
+-<path id="wall-tdad63" data-layer="walls" class="rm-s-wall_built" d="
++<path id="wall-tdad63" data-layer="walls" class="rm-s-wall_built" data-pit="1" d="
+ M1062,1150
+ L1074,1150
+ L1082,1156
+@@ -795,7 +788,7 @@ <path id="wall-tdad63" data-layer="walls" class="rm-s-wall_built" d="
+ L1062,1171
+ Z
+ "/>
+-<path id="wall-t100de" data-layer="walls" class="rm-s-wall_built" d="
++<path id="wall-t100de" data-layer="walls" class="rm-s-wall_built" data-pit="1" d="
+ M962,1203
+ L973,1197
+ L986,1197
+@@ -808,7 +801,7 @@ <path id="wall-t100de" data-layer="walls" class="rm-s-wall_built" d="
+ L950,1210
+ Z
+ "/>
+-<path id="wall-tb3fdd" data-layer="walls" class="rm-s-wall_built" d="
++<path id="wall-tb3fdd" data-layer="walls" class="rm-s-wall_built" data-pit="1" d="
+ M1101,1206
+ L1075,1206
+ L1075,1200
+@@ -821,11 +814,23 @@ <path id="wall-tb3fdd" data-layer="walls" class="rm-s-wall_built" d="
  "/>
  <path id="wall-tbe609" data-layer="walls-hidden" class="rm-s-wall_built" d="M1101,1178 L1142,1178"/>
  <path id="wall-t5dd03" data-layer="walls-hidden" class="rm-s-wall_built" d="M1101,1206 L1142,1206"/>
@@ -396,10 +441,10 @@ labels.json   from b73b96ce22a68a4a5793dd9026bf80b7295c8d93
 +<path id="stair.corridor-1" data-layer="stairs" class="rm-s-stair" d="M1010,707 L1038,707"/>
 +<path id="stair.corridor-2" data-layer="stairs" class="rm-s-stair" d="M1010,711 L1038,711"/>
 +<path id="stair.corridor-3" data-layer="stairs" class="rm-s-stair" d="M1010,715 L1038,715"/>
- </g>
- <g id="auction-house" data-name="Upper Auction House">
- <path id="auction.counter" data-layer="landmarks" class="rm-f-building rm-s-building" d="
-@@ -395,22 +384,4 @@ <path id="stair.platform-3" data-layer="stairs" class="rm-s-stair" d="M1164,1228
+ <path id="stair.hall-1" data-layer="stairs" class="rm-s-stair" d="M1013,829 L1035,829"/>
+ <path id="stair.hall-2" data-layer="stairs" class="rm-s-stair" d="M1013,834 L1035,834"/>
+ <path id="stair.hall-3" data-layer="stairs" class="rm-s-stair" d="M1013,839 L1035,839"/>
+@@ -404,22 +393,4 @@ <path id="stair.platform-3" data-layer="stairs" class="rm-s-stair" d="M1164,1228
  </g>
  <g id="south-gate" data-name="South gate">
  </g>
