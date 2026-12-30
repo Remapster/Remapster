@@ -7,8 +7,8 @@ People arrive at the zone lines, at the lifts and at the seeds of settings.json.
 is part of the way out. Where nothing leads to a teleporter, a home point or an exit set by hand, it is a place where people arrive too. A
 climb, a warp inside the zone and a pair of doors far apart join what lies at their ends.
 
-A wall stops people from both sides, though the floor data has only one, and a drop is one only over an edge of some length: else the walker
-gets into closed wood through the back of a wall or a crack, and runs all through it.
+A wall stops people only from the side it looks to, as in the game: from behind they pass it. That, and a drop, counts only over an edge of
+some length: else the walker gets into closed wood through a crack, and runs all through it.
 
 What the data cannot tell is `doubtful`, with the reason: a large ground past an exit, ground behind a door that nobody comes to, or past a
 block that the server carries people over. A map nobody is known to arrive on is doubtful as a whole. It only informs."""
@@ -32,7 +32,7 @@ FOOT, DROP, DOUBT, OUT = 1, 2, 3, 4
 PAST, DOOR, NOWHERE, BLOCK = 1, 2, 3, 4   # why ground is doubtful
 WHY = {PAST: 'past an exit', DOOR: 'door', NOWHERE: 'no start known', BLOCK: 'past a block'}
 FALL = 1.0                                        # yalm: a lower place half a yalm on is a drop
-LEDGE = 2.0                                       # yalms: along less of an edge people do not drop, a crack in the floor data lets the walker through
+LEDGE = 2.0                                       # yalms: along less of an edge people neither drop nor pass a wall from behind: it is a crack
 NEAR = 5.0                                        # yalm round a marker within which its floor is looked for
 CLIMB = 12.0                                      # yalm round the marker of a climb within which its two ends are
 SOME = 40                                         # places, 10 yalm²: a smaller ground is the top of a crate
@@ -46,6 +46,8 @@ PIECE = 60.0                                      # yalm²: a smaller piece out 
 WARPS = ('homepoint', 'survival_guide', 'unity_arrival', 'voidwatch_arrival', 'verdical_conflux', 'waypoint', 'protowaypoint', 'eschan_portal',
          'undulating_confluence', 'telepoint', 'teleporter', 'translocator', 'maw', 'geomagnetic_fount', 'outpost', 'swirling_vortex')   # people arrive at these
 STOPS = ('kei_stop', 'col_la_en_re')              # objects of 261 and 267 at the mouth of an arena: nobody walks past them, but people get in
+PLACES = {263: [(-420, -81.2, (0, 1)), (-438.8, -100, (1, 0))],     # the same where no object's name or turn tells it: x, north, the way through:
+          265: [(-420, 420, (0, 1)), (-420, 460, (0, 1))]}          # two boxes of 263 without a name, and the rockfalls of 265
 BESIDE = 8.0                                      # yalms from the middle of such an object to the ground on its two sides
 ENTRIES = ('zone', 'map', 'land')                 # and at these, when nothing else leads there: exits, ways from other maps, the foot of a drop
 
@@ -57,7 +59,10 @@ class Flood:
         from scipy.spatial import cKDTree
         from .walker import DIRS, SPACING
         self.tree = cKDTree(np.stack([ground.x, ground.n], 1))
-        ground.to = np.where(ground.backs(), -1, ground.to)      # nobody comes out of a wood through the back of its wall
+        falls = ground.h[:, None] - ground.h[np.maximum(ground.to, 0)] > FALL
+        p, k = np.nonzero(ground.backs() & ~falls)
+        self.behind = p, ground.to[p, k]              # the ways past a wall from behind: from where, to where
+        ground.to[p, k] = -1
         # A kerb stops the walker's ball, but no player: up it where the wall ends KERB over the feet and the ground on is no higher.
         p, k = np.nonzero(ground.hit >= 0)
         f, top = ground.hit[p, k], ground.faces.tri[:, :, 2].max(1)
@@ -79,6 +84,7 @@ class Flood:
         self.size = np.bincount(self.part)
         self.kind, self.why = np.zeros(len(ground.x), np.int8), np.zeros(len(ground.x), np.int8)
         self.shut = np.zeros(len(ground.x), bool)     # in a zone line that leads out
+        self.wood = np.zeros(len(ground.x), bool)     # got to only by a guess that may lie inside something: no way out through its walls
         self.ways = []                                # places that a door, a lift or a climb joins
 
     def near(self, x, n, r):
@@ -118,7 +124,7 @@ class Flood:
         return at[(self.kind[at] == 0) | (self.kind[at] > kind)]
 
     def ledge(self, frm, to):
-        """Those of the places `to` one falls to over an edge of LEDGE or longer; `frm`: from where, one for one."""
+        """Those of the places `to` one gets to over an edge of LEDGE or longer; `frm`: from where, one for one."""
         from scipy.sparse import coo_matrix
         from scipy.sparse.csgraph import connected_components
         from scipy.spatial import cKDTree
@@ -133,10 +139,11 @@ class Flood:
         np.maximum.at(hi, edge, xnh[:, :2])
         return np.unique(to[(np.hypot(*(hi - lo).T) >= LEDGE)[edge][back]])
 
-    def go(self, at, kind, why=0):
-        """From the places `at`, as `kind`: on foot, then down the drops; doubtful ground gives only doubtful ground."""
+    def go(self, at, kind, why=0, guess=False):
+        """From the places `at`, as `kind`: on foot, past the walls from behind, then down the drops; doubtful ground gives only doubtful
+        ground. `guess`: the places may lie inside something, so that nobody passes a wall from behind there."""
         at = self.worse(at, kind)
-        self.kind[at], self.why[at] = kind, why
+        self.kind[at], self.why[at], self.wood[at] = kind, why, guess
         g, edge = self.g, []
         while True:
             while len(at):
@@ -147,12 +154,17 @@ class Flood:
                     edge.append(np.stack([np.repeat(at, to.shape[1]).reshape(to.shape)[fall], to[fall]]))
                 at = np.unique(to[on & ~fall] if kind == FOOT else to[on])
                 at = self.worse(at, kind)
-                self.kind[at], self.why[at] = kind, why
+                self.kind[at], self.why[at], self.wood[at] = kind, why, guess
                 at = at[~self.shut[at]]
             for way in self.ways:                     # through the doors, as sure as the best side of them
                 got = self.kind[way]
                 if ((got == kind) & (self.why[way] == why)).any():
                     at = np.append(at, self.worse(way, kind))
+            if not len(at):
+                frm, to = self.behind
+                on = (self.kind[frm] == kind) & (self.why[frm] == why) & ~self.shut[frm] & ~self.wood[frm]
+                on &= (self.kind[to] == 0) | (self.kind[to] > kind)
+                at = self.ledge(frm[on], to[on])
             if not len(at) and kind == FOOT:
                 frm, to = np.concatenate(edge or [np.zeros((2, 0), int)], 1)
                 new = self.kind[to] == 0
@@ -162,7 +174,7 @@ class Flood:
                     return
             elif not len(at):
                 return
-            self.kind[at], self.why[at] = kind, why
+            self.kind[at], self.why[at], self.wood[at] = kind, why, guess
 
 
 def twins(doors):
@@ -235,7 +247,8 @@ def flood(fl, boxes, markers, off, blocks=()):
         if b.kind == '_':
             at, got = fl.inside(b, 1.5), fl.kind[fl.inside(b, DOORSTEP, 3)]
             if len(at) and not (fl.kind[at] > 0).any() and (got > 0).any():
-                fl.go(at, FOOT if (got == FOOT).any() else DROP)
+                alone = seen[np.unique(fl.part[at])].max() < 2         # nothing else is on that ground: it may be the inside of the thing
+                fl.go(at, FOOT if (got == FOOT).any() else DROP, guess=alone)
     seen = np.zeros(len(fl.kind), bool)
     out = [fl.inside(b, .25, 3) for b, role in boxes if role in ('departure', 'residential')]
     fl.shut[:] = False
@@ -251,10 +264,10 @@ def flood(fl, boxes, markers, off, blocks=()):
     for x, n, (dx, dn) in blocks:
         for k in (-BESIDE, BESIDE):
             at = fl.largest(fl.near(x + k * dx, n + k * dn, 2))
-            fl.go(at[fl.kind[at] == 0], DOUBT, BLOCK)
+            fl.go(at[fl.kind[at] == 0], DOUBT, BLOCK, guess=True)
     for b, _ in boxes:
         if b.kind in ('_', 'm'):
-            fl.go(fl.inside(b, 1.5), DOUBT, DOOR)
+            fl.go(fl.inside(b, 1.5), DOUBT, DOOR, guess=True)
     fl.kind[fl.kind == 0] = OUT
     return names
 
@@ -281,17 +294,17 @@ def arrivals(bundle, client):
 
 
 def stops_of(client, zone):
-    """[(x, north, the way through it)] of the zone's objects named in STOPS. mmb.parse_placements leaves out what is never drawn."""
+    """[(x, north, the way through it)] of the zone's PLACES and its objects named in STOPS. mmb.parse_placements leaves out what is never
+    drawn."""
     from . import collision as C, mmb as M, zonecut
-    path = client.path(zonecut.zone_model_file(zone))
+    out, path = list(PLACES.get(zone, ())), client.path(zonecut.zone_model_file(zone))
     if not path:
-        return []
+        return out
     with open(path, 'rb') as fh:
         d = C.zonedef_payload(fh.read())
     count = struct.unpack_from('<I', d, 4)[0] & 0xFFFFFF
     C.decrypt(d, C.key_table1(client.root))
     M.unmask_names(d, count)
-    out = []
     for b in range(0x20, 0x20 + count * M.object_stride(d, count), M.object_stride(d, count)):
         if b + 0x34 <= len(d) and M._cstr(d[b:b + 16]).strip() in STOPS:
             x, _, n, _, turn = struct.unpack_from('<5f', d, b + 0x10)
