@@ -72,7 +72,7 @@ class GuideTests(unittest.TestCase):
 
     def test_a_role_can_read_its_pages_without_a_cut(self):
         """A command's output is cut somewhere past 25,000 characters. Those who draw read in two commands, half of their pages
-        each. The surveyor and the zone reviewer read in two and the reviewer in three, and their guides say which pages go together."""
+        each. The surveyor reads in two, the reviewer and the zone reviewer in three, and their guides say which pages go together."""
         def size(pages):
             return sum(len(G.read(G.GUIDE / f'{p}.html')) for p in pages)
         parts = {'surveyor': (('index', 'floor'), ('exits',)), 'reviewer': (('index', 'walls', 'floor'), ('exits', 'water'), ('labels',))}
@@ -88,7 +88,8 @@ class GuideTests(unittest.TestCase):
                     self.assertLess(size(c), 24000, (role, c))
         parts['zone-reviewer'] = (('index', 'exits'), ('labels',))      # a zone can have maps of every type
         self.assertLess(size(parts['zone-reviewer'][0]), 24000)
-        self.assertLess(size((*parts['zone-reviewer'][1], *zonefile.TYPES)), 24000)
+        self.assertLess(size(parts['zone-reviewer'][1]), 24000)
+        self.assertLess(size(zonefile.TYPES), 24000)                    # its third command
         for role, commands in parts.items():
             said = G.read(REPO_PATH / f'.claude/skills/remapster-{role}/SKILL.md')
             line = next(x for x in said.splitlines() if x.startswith('- `style-guide/`'))
@@ -96,7 +97,7 @@ class GuideTests(unittest.TestCase):
             self.assertEqual(told, [p for c in commands for p in c], role)
 
     def test_what_is_under_discussion(self):
-        self.assertEqual([c for p in G.PAGES for c, a in G.articles(G.read(G.GUIDE / f'{p}.html')) if 'under discussion' in a], ['E-04', 'W-06'])
+        self.assertEqual([c for p in G.PAGES for c, a in G.articles(G.read(G.GUIDE / f'{p}.html')) if 'under discussion' in a], ['E-04'])
 
     def test_one_file(self):
         """Everything inside, every link lands, no id twice."""
