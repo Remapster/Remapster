@@ -1,23 +1,18 @@
-# Decorator, map 291/1 (Reisenjima), round r1
+# Decorator, map 291/1 (Reisenjima), round r0 of the regeneration
 
-## Findings
-- **F002**, fixed: the footpath stops on both stubs of the collapsed south bridge, with water between.
-- **F003**, fixed: the stone gate is two pillars, and the way between them is open.
+## Remarks
+- **bamboo-between-paths**, done: the wood is bamboo and fills the land behind the new walls on both sides of the path. The 20 large bamboos of the game map are bamboo-1 or bamboo-2 on that land. All palms and tufts are gone. The path is free, and two of the clearings have one bamboo-3 each.
+- **sanctorium-exit**, done: the label "Reisenjima Sanctorium" stands south-east of the cleft, and its arrow starts at the cleft's open end. The torii is whole and moved 40 px west.
 
-Nothing else was changed. There are no remarks.
+## Also changed
+- **Footpath**: drawn anew on the cartographer's new centre line, 6 px wide (it was 8), because the old one ran over the new walls.
+- **Retaining wall** by the ruin: a red one-way arrow pointing west, as the cartographer's handoff asks.
 
-## Drawn
-- **Water**: the four rivers, from bank to bank, as wide as the game map has them. The water of the data is only the narrow middle of each channel.
-- **Footpath**: the light road band, 8 px wide, along the cartographer's centre line, from the south dome to the shrine steps, broken at the collapsed south bridge.
-- **Domes**: the three of the data, and the fourth, small blot of the game map.
-- **Shrine**: steps, the ten torii over the path, the stone gate, four boulders, and the game map's torii symbol.
-- **Small shrine** at (732, 666), and the ruin's remaining low walls.
-- **Bamboo**: large bamboos and sprigs on the floor where the game map has them (moved off lines and path, a few left out for room); the wood round it as one outline.
-- **Mountains**: stencils for each range of the game map.
+Rivers, domes, ruin, shrine and mountains are unchanged. There were no open findings.
 
 ## Unsure of
-- The small dome near (1054, 807): nothing in the data stands there.
-- Bamboo as palms and tufts: there is no bamboo stencil.
-- The domes' look: paper with a dark inner shape is my reading of L-01; the game map has plain dark blots.
-- The mountain ranges have the game map's places, but the stencil is smaller than its mountains, so several stand for one.
-- No labels: the game map prints none.
+- In the narrow ways the footpath fills nearly the whole width and touches the wall lines.
+- Large bamboos that stood on floor had to move, one of them 82 px, across the river from the glade at (1300, 900).
+- The exit's place is set by hand in the brief and not exact.
+- A small drop into the river at E-10, near (715, 1235), has no arrow, as there is no room for one.
+- As before: the small dome at (1054, 807) is on the game map only, and the look of the domes is my reading of L-01.
