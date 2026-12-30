@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "north-gate-closed",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "In I-7, close the north tunnel at its gate: draw one straight built wall from px (1104, 877) to (1124, 877), joined to the wall ends on both sides. Take out everything north of it: the floor from y 877 up to y 819 and its walls wall-4, wall-5 and wall-7. The floor and walls south of the gate stay as they are.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: a wooden gate stands shut across the whole tunnel, with a bar laid over it. In Tavnazian Safehold its two leaves are a door in the data; here they have no door id and are part of the fixed data that stops people, from both sides, so the gate never opens in this zone. E-01 asks for a wall line at such a gate, and E-11 for nothing behind it on an alternate. The game map has a line there too.",
+   "applies_to": {
+    "box": [
+     271.0,
+     203.0,
+     286.0,
+     223.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
