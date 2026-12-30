@@ -53,6 +53,23 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "120368ec923e9be2b2b65db7e057e1b7981d4185",
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "0f573c9905e03610635f508527399b723b1525fd",
+    "trim.json": "81bee10b20cca39c736fe9e845f68a60ebdd7b68",
+    "walkable.geojson": "03f62130ffe1c9e446bede23fcc7f102f1e82bb1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -202,13 +219,13 @@
     ]
    },
    "id": "steps-in-ruins",
-   "text": "The trenches have short low flights across them, for example at (1104, 899), (1140, 975), (1244, 925) and (497, 1346), and rubble ramps at their open ends.",
+   "text": "The trenches have short low flights across them, for example at (1104, 899), (1140, 975), (1244, 925) and (497, 1346), and rubble ramps at their open ends. At the plateau ruin a short flight climbs east along the south wall, from about (522, 1492) to (527, 1492).",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -259,7 +276,27 @@
      1500
     ]
    },
-   "text": "Eight covered ways open about 2.8 yalm up in a trench wall, so people drop from them into the trench and cannot climb back. A ledge (ledge-5 to ledge-12) crosses each mouth; without a red one-way arrow the way would look shut. Each needs one (E-09), pointing into the trench: z3hu (717, 821) north; z3hs (790, 784) west; z3hg (981, 1198) west; z3hi (880, 1130) south; z3hk (1269, 911) west; z3hq (459, 1263) east; z3ho (491, 1360) east; z3hc (528, 1493) north. For all but z3ho the data finds no way back up; at z3ho the drop is as tall, but the data says there is a way back. If people only arrive by these exits, E-09 wants no brown exit arrow there: please weigh that against F004, which asked for an arrow or leader on each way.",
+   "text": "Seven covered ways open about 2.8 yalm up in a trench wall. A ledge (ledge-5 to ledge-11) crosses each mouth; without a red one-way arrow the way would look shut. Each needs one (E-09), pointing into the trench: z3hu (717, 821) north; z3hs (790, 784) west; z3hg (981, 1198) west; z3hi (880, 1130) south; z3hk (1269, 911) west; z3hq (459, 1263) east; z3ho (491, 1360) east. The data finds no way back up, except at z3ho. In doubt: beside each of the mouths whose heights I read there is a small landing in the corner, level with the sill, with a slope of about 43 degrees up to it. It ends about 1.5 yalm short of the opening. Whether people can step across could only be tried in the game; if they can, the ledges and red arrows go, and the mouths are open as at z3hc.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "plateau-mouth-open",
+   "applies_to": {
+    "box": [
+     518,
+     1484,
+     536,
+     1497
+    ]
+   },
+   "text": "The mouth of the way to z3hc is open: steps climb along the wall from about (522, 1492) to a landing at (527, 1492), level with the covered way. It is no one-way drop and needs no red arrow. The 2.8 yalm drop at the landing's north side, y 1490, has no line, as it would cross the mouth.",
    "for": [
     "decorator",
     "reviewer"
@@ -369,6 +406,21 @@
    },
    "outputs": {
     "drawing.svg": "7c3facd2d25b9751f1ef9bf21192f25a64c8b490"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "120368ec923e9be2b2b65db7e057e1b7981d4185",
+    "features.geojson": "9fa5d3fc4d3fa94b7b3d9307137e5de56c9200f5",
+    "frame.json": "0f573c9905e03610635f508527399b723b1525fd",
+    "trim.json": "81bee10b20cca39c736fe9e845f68a60ebdd7b68",
+    "walkable.geojson": "03f62130ffe1c9e446bede23fcc7f102f1e82bb1"
+   },
+   "outputs": {
+    "drawing.svg": "8e0e52285227b6230bc940207ddf1cbf59ae2e3f"
    }
   }
  ]
