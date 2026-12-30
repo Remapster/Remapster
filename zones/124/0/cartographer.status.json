@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "12319572d978d2903d22f160298b4888c3a17487",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "caves-trail",
-   "text": "Two caves (8 to 14 yalms down) run under the clearings and are not on the game map. They are drawn as covered ways: paper floor, dashed sides. The clearing above them is on floor-L0 as one piece, not split into floor-L1. Each has an open trench as its mouth, at (1200, 1072) and (1328, 1360). The south-eastern cave runs on past the clearing's wall.",
    "applies_to": {
     "box": [
      1130,
@@ -50,6 +66,8 @@
      1122
     ]
    },
+   "id": "caves-trail",
+   "text": "Two caves (8 to 14 yalms down) run under the clearings and are not on the game map. They are drawn as covered ways: paper floor, dashed sides. The clearing above them is on floor-L0 as one piece, not split into floor-L1. Each has an open trench as its mouth, at (1200, 1072) and (1328, 1360). The south-eastern cave runs on past the clearing's wall.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +77,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cave-shafts",
-   "text": "Four small holes at (1166, 1096), (1170, 1108), (1326, 1384) and (1330, 1396) are open from the clearing down to the cave floor, 12 to 14 yalms below; marked data-hole.",
    "applies_to": {
     "box": [
      1160,
@@ -69,6 +85,8 @@
      1114
     ]
    },
+   "id": "cave-shafts",
+   "text": "Four small holes at (1166, 1096), (1170, 1108), (1326, 1384) and (1330, 1396) are open from the clearing down to the cave floor, 12 to 14 yalms below; marked data-hole.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,9 +96,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cave-east-reach",
-   "meant": true,
-   "text": "The rings of the two holes stand in the narrow cave below, so reach calls the cave cut off. On the cave's own level the way is free.",
    "applies_to": {
     "box": [
      1130,
@@ -89,6 +104,9 @@
      1122
     ]
    },
+   "id": "cave-east-reach",
+   "meant": true,
+   "text": "The rings of the two holes stand in the narrow cave below, so reach calls the cave cut off. On the cave's own level the way is free.",
    "for": [
     "reviewer"
    ],
@@ -97,9 +115,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "cave-south-east-reach",
-   "meant": true,
-   "text": "As in the eastern cave; here the clearing's wall also crosses above the cave.",
    "applies_to": {
     "box": [
      1312,
@@ -108,6 +123,9 @@
      1410
     ]
    },
+   "id": "cave-south-east-reach",
+   "meant": true,
+   "text": "As in the eastern cave; here the clearing's wall also crosses above the cave.",
    "for": [
     "reviewer"
    ],
@@ -116,9 +134,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "pond-bank",
-   "meant": true,
-   "text": "A low strip of ground between the pond, the rock and the temple. Nobody reaches it; it is floor.",
    "applies_to": {
     "box": [
      1240,
@@ -127,6 +142,9 @@
      1428
     ]
    },
+   "id": "pond-bank",
+   "meant": true,
+   "text": "A low strip of ground between the pond, the rock and the temple. Nobody reaches it; it is floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -136,8 +154,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "temple-levels",
-   "text": "In all three temples the terrace at 18 yalms (floor-L1) lies over a corridor at 4 yalms. The gap in the front wall is the entrance to the lower corridor, at (1229, 1131), (1034, 1325) and (1264, 1388). The terrace edge is also left open where a lower way passes under it to the middle stairs or a lower chamber, so that the way reads.",
    "applies_to": {
     "box": [
      1226,
@@ -146,17 +162,17 @@
      1168
     ]
    },
+   "id": "temple-levels",
+   "text": "In all three temples the terrace at 18 yalms (floor-L1) lies over a corridor at 4 yalms. The front walls of the eastern temple, at (1229, 1131), and the southern one, at (1034, 1325), are closed by a ledge: the stairs there are broken off about 2 yalms above the ground (temple-broken-stairs). The way in at (1264, 1388) in the south-eastern temple stays open. The terrace edge inside is left open where a lower way passes under it to the middle stairs or a lower chamber, so that the way reads.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "temple-chambers",
-   "text": "The small chambers are 8 px wide and their doors about 2 px, less than a wall line. They are drawn as alcoves open to the corridor.",
    "applies_to": {
     "box": [
      1010,
@@ -165,6 +181,8 @@
      1396
     ]
    },
+   "id": "temple-chambers",
+   "text": "The small chambers are 8 px wide and their doors about 2 px, less than a wall line. They are drawn as alcoves open to the corridor.",
    "for": [
     "reviewer"
    ],
@@ -173,8 +191,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "stairs-seen",
-   "text": "Stairs seen: eastern temple, three flights between x 1238 and 1254 at y 1110, 1142 and 1162; southern temple, three between y 1334 and 1350 at x 1015, 1047 and 1065; south-eastern temple, (1271-1277, 1397-1421), (1299-1306, 1430-1447) and (1318-1324, 1430-1447); short steps at the entrances (1231, 1131) and (1034, 1327).",
    "applies_to": {
     "box": [
      1226,
@@ -183,16 +199,16 @@
      1460
     ]
    },
+   "id": "stairs-seen",
+   "text": "Stairs seen: eastern temple, three flights between x 1238 and 1254 at y 1110, 1142 and 1162; southern temple, three between y 1334 and 1350 at x 1015, 1047 and 1065; south-eastern temple, (1271-1277, 1397-1421), (1299-1306, 1430-1447) and (1318-1324, 1430-1447). The short steps at the front of the eastern and southern temples, (1231, 1131) and (1034, 1327), are broken off: draw no stairs that lead across the ledge there.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "platform-under-stairs",
-   "text": "The small platform over the pond is reached from the bridge by a way under the stairs at x 1271 to 1277.",
    "applies_to": {
     "box": [
      1268,
@@ -201,6 +217,8 @@
      1416
     ]
    },
+   "id": "platform-under-stairs",
+   "text": "The small platform over the pond is reached from the bridge by a way under the stairs at x 1271 to 1277.",
    "for": [
     "decorator",
     "reviewer"
@@ -210,8 +228,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "springs",
-   "text": "Bloodlet Spring at (1199, 944) and Teardrop Spring at (1457, 1328) and the two temple ponds are cut out of the floor, each with a water edge line; the water is yours to fill.",
    "applies_to": {
     "box": [
      1188,
@@ -220,6 +236,8 @@
      954
     ]
    },
+   "id": "springs",
+   "text": "Bloodlet Spring at (1199, 944) and Teardrop Spring at (1457, 1328) and the two temple ponds are cut out of the floor, each with a water edge line; the water is yours to fill.",
    "for": [
     "decorator"
    ],
@@ -228,8 +246,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "dead-ends",
-   "text": "The ways to (758, 1006), (626, 1142), (974, 1163), (1110, 1455), (1354, 1298) and (1458, 1270) end in two small open shafts each, about 17 yalms down, with no floor in the data below. Each pair is one pit outline (data-pit) on the end wall (F001).",
    "applies_to": {
     "box": [
      750,
@@ -238,6 +254,8 @@
      1014
     ]
    },
+   "id": "dead-ends",
+   "text": "The ways to (758, 1006), (626, 1142), (974, 1163), (1110, 1455), (1354, 1298) and (1458, 1270) end in two small open shafts each, about 17 yalms down, with no floor in the data below. Each pair is one pit outline (data-pit) on the end wall (F001).",
    "for": [
     "decorator",
     "reviewer"
@@ -247,8 +265,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "swamp-bowls",
-   "text": "The ledges in the two swamps end in the open where the bowl slopes up to the ground: lint calls those ends loose. A fallen trunk crosses the northern bowl on floor-L1. Tunnels come into both bowls under the bank and are dashed there.",
    "applies_to": {
     "box": [
      884,
@@ -257,16 +273,16 @@
      976
     ]
    },
+   "id": "swamp-bowls",
+   "text": "The ledges in the two swamps end in the open where the bowl slopes up to the ground: lint calls those ends loose. A fallen trunk crosses the northern bowl on floor-L1. Tunnels come into both bowls under the bank and are dashed there, on from the dashed tunnels outside.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "west-wing",
-   "text": "The corridor of the south-eastern temple that ends at (1235, 1509) looks like the ones that lead out, but the data has no zone line there. It is drawn closed.",
    "applies_to": {
     "box": [
      1230,
@@ -275,12 +291,89 @@
      1512
     ]
    },
+   "id": "west-wing",
+   "text": "The corridor of the south-eastern temple that ends at (1235, 1509) looks like the ones that lead out, but the data has no zone line there. It is drawn closed.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "tunnels-dashed-done",
+   "applies_to": {
+    "box": [
+     552,
+     840,
+     1500,
+     1460
+    ]
+   },
+   "text": "The 35 tunnels of the remark tunnels-dashed are covered ways: paper floor, dashed rm-s-trail sides, mouths open. Each mouth lies 3 to 8 px inside the point the remark gives, where the way narrows under the bank. Keep trees and other stencils off the dashed ways. The five ways out to Yuhtunga Jungle and the Den of Rancor go on dashed past the exit (data-covered).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "short-tunnels",
+   "applies_to": {
+    "box": [
+     946,
+     1000,
+     1004,
+     1082
+    ]
+   },
+   "text": "Two tunnels are very short, so each side shows only one to three dashes: (984, 1008) to (1000, 1007), and (950, 1073) to (958, 1071), which goes on as the dashed piece under the swamp ground.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "temple-front-ledges",
+   "applies_to": {
+    "box": [
+     1226,
+     1122,
+     1234,
+     1140
+    ]
+   },
+   "text": "New ledges across the front gaps: x 1229, y 1127 to 1135 (high side east) and y 1325, x 1030 to 1038 (high side south). stops.geojson has a drop of 2.1 yalms at both, with no way back. People inside the temples come from the Temple of Uggalepih and can drop out here, but not climb back in, by the step of about 2 yalms. If you draw the one-way arrow (E-09), it points west in the eastern temple and north in the southern one.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "temple-front-ledge-south",
+   "applies_to": {
+    "box": [
+     1026,
+     1320,
+     1042,
+     1330
+    ]
+   },
+   "text": "The southern temple's new ledge, y 1325, x 1030 to 1038: see temple-front-ledges. A one-way arrow (E-09) would point north.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -312,6 +405,22 @@
    },
    "outputs": {
     "drawing.svg": "536e307c08ecac02b53e6920733849a88e4bc193"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "12319572d978d2903d22f160298b4888c3a17487",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   },
+   "outputs": {
+    "drawing.svg": "af50503b5130e1d109a972880145bbc936850728"
    }
   }
  ]
