@@ -53,6 +53,7 @@ The owner's policy (2026-12-14) is to depend on neither LandSandBoat (LSB) nor G
 | `own` | `dat_rid` | RID boxes of the zone model DAT (`100 + zone`, `83891 + zone - 256`): position, id, linked id | zonelines |
 | `own` | `dat_name` | entity names and ids (`6720 + zone`, `86235 + zone`). No positions. | travel |
 | `own` | client map records | `FFXiMain.dll` map table: scale and offsets per (zone, map id) | projection |
+| `own` | maps of our own | `zones/<zone>/geometry_patch.json`: the same numbers for a map that the game does not have, such as 9/105. A place is on one only by a box of `floors.json` | projection |
 | `own` | `live_capture` | entity positions captured in game (format below) | travel |
 | `fallback_2` | `lsb_npc_at` | LSB `data/zones/*/npcs.yaml` `at`, joined to the DAT by name within the zone | travel, only with `--allow-lsb` |
 
