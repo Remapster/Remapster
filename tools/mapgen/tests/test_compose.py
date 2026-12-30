@@ -1143,7 +1143,9 @@ class ComposeTests(unittest.TestCase):
         """E-04: what the models say, unless the cartographer says otherwise; without either, what the map had. The walls
         drawn along it are dashed too. The answer stays on the floor of the way."""
         side = '<path id="side" class="rm-m-wall_built" d="M150,60 L300,60"/>'
-        for under, share, want in (('', 0.9, True), ('', 0.3, False), (' data-covered="no"', 0.9, False), (' data-covered="yes"', 0.0, True)):
+        cave, gate = [0.9, 0.0, 0.9], [0.9, 0.0, 0.2]                             # E-02: in a cave the floor before the exit is covered as well
+        for under, share, want in (('', 0.9, True), ('', 0.3, False), (' data-covered="no"', 0.9, False), (' data-covered="yes"', 0.0, True),
+                                   ('', cave, False), ('', gate, True), (' data-covered="yes"', cave, True)):
             root = self.exit_of(under, side, share=[share])
             covered = [e for e in by_id(root, 'walls.gen.hidden') if e.get('id', '').startswith('context.covered')]
             self.assertEqual(len(covered), 2 if want else 0, (under, share))
