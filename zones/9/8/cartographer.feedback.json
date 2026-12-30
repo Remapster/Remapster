@@ -9,6 +9,23 @@
    "kind": "draw",
    "text": "Where a corridor or the hall meets a room and the geometry narrows to a doorway about 10 px wide, draw the walls beside the opening, so the doorway shows at its measured width. This holds although the game's map draws it open at full width. Maps 11 and 16 already do this. Only doorways the data really has. The parts of this map drawn from the game's map alone (the three loops) have no measured geometry; leave those as they are, but their three measured doorways are narrow too. Pillars, pilasters and all else stay as drawn. No other change.",
    "why": "Akaden's decision, relayed by Bev. Maps 9/11 and 9/16 already draw measured doorways at their width."
+  },
+  {
+   "id": "corridors-fade-behind-portals",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Leave off the three groups of rooms behind the coloured portals, with their loops: north rooms and north-east loop, east rooms and south-east loop, west rooms and north-west loop. The round hall, the south rooms and the way to Beaucedine Glacier with its stairs stay as they are. Draw each corridor in full up to its portal, floor and both side walls; there the walls end. Behind it lay a piece of floor on the context layer with data-covered=\"no\", as wide as the corridor and 48 px long, so that compose fades it out (E-02): north (H-7), portal at y 928, fade x 979 to 1005, y 880 to 928; east (I-8), portal at x 1120, fade x 1120 to 1168, y 979 to 1005; west (G-8), portal at x 928, fade x 880 to 928, y 1043 to 1069.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden, 2026-12-30, about the coloured portals: \"Colored waves. Stencil + color.\", and about the floor behind them that nobody can reach: \"Leave it off, the corridor fades out behind the portal\". All 20 portals of the zone were tried in the game on 2026-12-30, and the floor data says the same: on this map players reach only the hall, the south rooms and the way to the glacier; the red, green and blue portals move them on to map 9/9. This takes the place of what remark narrow-doorways says of the three loops and their doorways, by the newer word of the same editor; for the south rooms that remark holds.",
+   "applies_to": {
+    "box": [
+     206.5,
+     206.5,
+     305.5,
+     305.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }
