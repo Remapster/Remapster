@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "2/2",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -109,6 +109,31 @@
     "cartographer:west-bank-strip": "followed"
    },
    "summary": "The light strip on the west bank is gone: only the dark shore stays, on the game map's line, with bare paper behind it. The landing, the ways, the names and the east shore are right. No findings. Whether the river meets map 2/1 has to be checked with both maps side by side."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2026-12-30T07:24Z",
+   "reviewed": {
+    "decor.svg": "8d8fbfd51b451bed76d38b576a32cb966f77eb04",
+    "drawing.svg": "74214ab9ab5ec41bf9f2ae0527f9c8e519e8ea20",
+    "labels.json": "2a88d42948d6226649de465d90bddb22d77c0e6f",
+    "map.svg": "deb5f55dfd00d5dd36d8bc95866c7fb5e11f453a"
+   },
+   "coverage": {
+    "I-6": "Both shores of the river end apart and the water fades between them; no floor here. Clean.",
+    "I-7": "River between its two dark shores, bare paper behind both, no floor. Clean.",
+    "G-7": "Valley closed all round but for the dashed gate passage and the mouth of the covered way, both open. The strips out of reach along its walls are the steep foot of the cliffs, a few px wide. Clean.",
+    "H-7": "Landing's north arm follows the data. Its thin tip, about (1042,914) to (1060,913), is out of reach too, but the game map draws the landing's colour into most of it and it is only a few px of cliff foot: no finding.",
+    "G-8": "West end of the landing closed, covered way opens into it. Out of reach here is only the foot of the cliffs along the lines. The leader crosses one wall, as allowed. Clean.",
+    "H-8": "The floor runs on past the landing's east side at about (1042,1066), along the shelf to the headland, out of reach: see the finding. Dock closed at its end; _02u belongs to the ferry, not to a wall. The gap in the reached floor at (1003,995) is a wooden frame.",
+    "I-8": "East half of the headland, drawn as floor up to (1124,1072), is out of reach: see the finding. The east shore is a dark line with bare paper behind it, as the feedback asks.",
+    "J-8": "Only the east shore's line with bare paper behind it; the bank out of reach is left out as remark river-course asks. Clean.",
+    "I-9": "West shore is one dark line, no strip of land behind it, as remark west-bank-strip asks. Clean.",
+    "J-9": "Both shores and the river, which starts to fade towards the passage to 2/1; no floor. Clean.",
+    "J-10": "Shores end apart at y 1240, the water fades out between them with no line across. Clean."
+   },
+   "summary": "The bay the ticket names, the headland round (1088,1057), is still drawn as floor joined to the North Landing, though nobody gets there and the game map leaves it without floor colour. That is the one finding, for the cartographer. The valley, the covered way, the rest of the landing, the river and the names are right."
   }
  ],
  "findings": [
@@ -219,6 +244,38 @@
    "title": "The river fades out before the passage to 2/1",
    "text": "The map's own part ends at y 1184. The west bank goes on to about y 1210, but the lower edge of water.river runs slantwise from (1210, 1216) up to (1328, 1184), so the water begins to fade at about y 1140 and is gone at the passage, and the east shore stops at (1328, 1184). On 2/1 the river goes on for about 130 px past the same place, with both shores. Right: the river goes on at least 32 px past y 1184 over its whole width (E-02), and the east shore with it, about straight down from (1328, 1184), as on 2/1 below (1136, 608).",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-8/d4",
+   "box": [
+    1040,
+    1038,
+    1126,
+    1079
+   ],
+   "ids": [
+    "floor-4",
+    "wall-t03c99",
+    "wall-t653f3"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 5,
+   "raised": 0,
+   "title": "The headland east of the North Landing is drawn as floor, but nobody gets there",
+   "text": "floor-4 runs on from the landing at about (1042,1066) along a narrow shelf and fills the headland round (1088,1057), so a player would think they can walk there. This is the bay the regeneration ticket names. reachable.geojson ends at about (1041,1067) and has nothing of the shelf or the headland; the brief lists it out of reach (H-8, 2185 square yalms). barriers.geojson has a rock face along the whole shelf, up to 6.5 yalms high. The height map shows only loose scraps of ground there at 4.7 to 5.8 yalms under a cliff of 17, no continuous way, and the 3D view shows a steep bank with bushes. The game map ends the landing's colour at about (1046,1072) and leaves the headland as pale as the land outside. So the handoff narrow-shelf, which calls the shelf walkable, no longer holds. Right: the landing closes on its east side. floor-4 ends there, and wall-t03c99 comes from about (1030,1073) and ends on wall-t653f3 at about (1046,1066). East of that the floor and the rest of wall-t03c99 (the line from there to (1124,1072)) go. The river's shore, wall-t653f3, stays as one dark line round the headland to wall-tbeb37 at (1124,1072), with bare paper behind it, as remarks river-course and west-bank-strip have it on the other banks nobody can reach. As nobody can walk there, river-course also asks for this part of the shore to follow the game map: compare it, and if it moves, say so in a handoff to the decorator, because water.river has the same points. The dock and the shore west of (1046,1066) stay as they are. Also in: I-8.",
+   "history": [
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

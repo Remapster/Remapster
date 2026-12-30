@@ -1,18 +1,28 @@
-# Review r0 of map 2/2, Carpenters' Landing (after the remark on the west bank)
+# Review r0 of map 2/2, Carpenters' Landing (regeneration ticket, bays of closed ground)
 
-No new findings, and none were open. I looked at all 11 cells this review needed. The remark west-bank-strip is followed: the light strip, its back line and its floor are gone, and one dark shore stays.
+The map does not have what the ticket asks for yet. The bay at (1088,1057), the headland east of the North Landing, is still drawn as floor. I raised one finding for the cartographer (medium). No findings were open. I looked at all 11 cells.
+
+## Routes
+
+- Northern San d'Oria to the North Landing: G-7, covered way, G-8, H-8. Clear; both mouths of the covered way are open.
+- North Landing to its north arm: H-8, H-7. Clear; it ends in a point between cliff and river.
+- North Landing to the dock: H-8. Clear; the end of the dock is closed.
+- North Landing to the headland: H-8, I-8. It looks open and is not: raised.
+- The river, north end to the passage to 2/1: I-6 to J-10. No way on foot; both ends fade.
 
 ## Unsure, for the editors
 
-- **The match with map 2/1.** My folder has no drawing of 2/1, so I could not check that both maps fit. Please look at them side by side, at two things:
-  - The west shore ends at (1264, 1240), as on the game map. In the 3D view of the zone it lies near x 1295 there, about 30 px farther east, read by eye. If 2/1 follows the data at that place, the lines do not meet. The east shore (x 1329) agrees with the 3D view.
-  - The cartographer says 2/1 drew the west bank as light land in the last run. If it still does, that land now stops at the passage, and 2/1 would need the change.
-- **The bends of the east shore.** Between about (1138, 1003) and (1262, 1114) it still goes down in bends that look like steps. They are the game map's own, so I raise nothing.
-- **The ferry at the North Landing dock.** Still open: the data has its decks and L-01 wants such ships drawn, but no feedback says which ship or how it lies. It is left out.
+- **The headland.** The walker of the data is simulated; nobody has tried the shelf in the game as far as this folder shows. The game map agrees with it, so I raised it. The shelf is overgrown, and the height map has gaps there.
+- **How the headland should look.** F-03 would keep it with pale lines. I asked for the bare shore instead, because the remarks on this map want that for the other banks nobody can reach. Remark west-bank-strip also says that everything else stays as it is; I read the ticket as the newer wish.
+- **The tip of the landing's north arm**, about (1042,914) to (1060,913), is out of reach as well. The game map colours most of it and it is a few px wide, so I left it.
+- **The match with map 2/1.** My folder has no drawing of 2/1. The west shore ends at (1264,1240), as on the game map; an earlier session read it near x 1295 in the 3D view. Please look at both maps side by side.
+- **The ferry at the dock** is still left out: no feedback says which ship or how it lies.
+
+The ticket's three places on map 1 are not in this folder; I did not check them.
 
 ## The tools' remarks, judged
 
 - Door _02u, called narrow, belongs to the ferry and is in no wall.
 - The four loose ends are the river's shores, open where the river goes on.
-- The 8 places without floor at the way to 2/1 are cliff tops and the bank that the remark takes out.
-- The 53 drops: I read the list and looked at the landing beside texture and heights. There they are things standing on the ground (such as a wooden frame at (1003, 995)), the slope at the foot of the cliffs, or the ferry. I did not go through them one by one.
+- The 8 places without floor at the way to 2/1 are cliff tops and the bank the remark takes out.
+- The 53 drops: I read the whole list and compared it with the heights of the landing and the valley, but did not crop each one. They are short pieces at the foot of the cliffs, the wooden frame at (1003,995), the dock and the ferry, or small spots on open ground such as (915,989) that look like things standing there. None reads as a ledge across a way.
