@@ -1,8 +1,11 @@
-# Decorator, map 26/1, regeneration run of 2026-12-30, round r0
+# Decorator, map 26/1, regeneration run of 2026-12-30, round r1
 
 There were no remarks and no open findings for the decorator. The decor and labels are those of the last run, unchanged.
 
-## Checked
+## Round r1
+The cartographer drew the stone pier beside the south ramp (F006). Nothing of the decor touches it, so the decor and labels stayed as they were. The pier is a wall outline of the floorplan and needs nothing from me.
+
+## Checked in r0
 - The cartographer closed the southwest way with a shut gate (remark southwest-gate-shut). No decor or label of mine lies there. It needs no name and no arrow: the gate never opens and the brief lists no exit behind it.
 - The preview of the whole drawn area beside the game map, and the shaft and the south hall beside the texture: stairs and washing place still fit the walls.
 - `stops.geojson` has no drops, so there is no red arrow.
