@@ -140,6 +140,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both arrows are taken out and nothing stands in their place; decor.svg has no shapes again, and the preview shows plain floor in both tunnels. I checked the reason first: the exits z434 and z432 are gone here (brief, rows 6 and 7), the height map shows a ramp at one arrow and level floor at the other, and stops.geojson is empty. I also looked at doors _2k4 and _2k6 from both sides in mg view: the same grille on each side, no step, no lever in view. So I know of no sign that either opens from one side only, but the data here does not settle it; only the game can. No arrow is added at the doors.",
+     "changed": [
+      "one-way-z434",
+      "one-way-z432"
+     ]
     }
    ]
   }
