@@ -142,6 +142,46 @@
     "I-11": "unchanged: way back of the loop and dead end whole"
    },
    "summary": "The map is clean and readable, and both findings for the cartographer are fixed: the three raised shelves in the great chamber are closed off by ledges, and the hollow in the southwest is a pit. One low finding stays open for compose, the blunt ends of the canal's four bank lines."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-30T10:07Z",
+   "reviewed": {
+    "decor.svg": "16dcf98dfc9ca4e8a4dfe28d908719dcc21105fb",
+    "drawing.svg": "768f4357aa65cdb28920475381ed9bc912de3d42",
+    "labels.json": "55e235aa6d4687a5fba83466e43f427d945e70db",
+    "map.svg": "8245728510bb056e5a4f49fe2bccdbdf26897e62"
+   },
+   "coverage": {
+    "H-4": "canal open at y 512, water fades; outer walls taper, the two bank lines end blunt (F001)",
+    "H-5": "both walls and both bank lines run through whole, water even, nothing else here",
+    "E-7": "way past the Korroloka exit dashed under rock and fading; the arrow starts clear of it and points west",
+    "F-7": "tunnel open from end to end, uneven walls on both sides, solid up to the zone line",
+    "G-7": "tunnel with its wide spot whole and open from the bend to the canal",
+    "H-6": "water work open to the hall, ledge-5 and ledge-6 close the banks and meet their walls; south strip is its parapet",
+    "H-7": "bridge open on both sides, water passes under it, ledge-1 to ledge-4 stand as the remark asks; crossroads and way south open",
+    "I-6": "four cells, each open to the corridor by its own doorway; corridor closed at its east end",
+    "I-7": "built way to the Bastok exit open, dashed and fading past the zone line",
+    "H-8": "canal whole on both sides; tunnel to the chamber open; chamber wall closed",
+    "I-8": "way down to the chamber open, dead end closed, way to the northeast open",
+    "H-9": "canal open at y 1152, bank lines end blunt there as in H-4 (F001); west shelf closed by ledge-7",
+    "I-9": "shelves behind ledge-8 and ledge-9 closed and bare paper, rock pillar closed, both ways south open",
+    "J-8": "bend of the way to the round chamber open, walls whole",
+    "J-9": "round chamber closed but for its way in; the eastern tunnel and its branch north are open",
+    "K-9": "north dead end closed, wide way south open, walls whole",
+    "J-10": "fork open three ways, south chamber closed but for its way in",
+    "K-10": "end of the wide way closed, as on the game map",
+    "H-10": "west way of the small loop closed at y 1332 and y 1340 as the remark asks; the rest open, dead end closed",
+    "H-11": "pool is back as the remark asks: pond fill up to the wall, thin edge toward the tunnel, no pit; walls join round it",
+    "I-10": "east side of the small loop and the way to the eastern tunnels open",
+    "I-11": "way back of the loop open, dead end closed"
+   },
+   "remarks": {
+    "cartographer:southwest-pool-is-water": "followed",
+    "decorator:southwest-pool-is-water": "followed"
+   },
+   "summary": "The map is clean and readable: every way, chamber, dead end and exit of the game map is at its true place. The hole in the southwest is a pool again, exactly as both remarks ask, and the pit is gone. One low finding stays open for compose, the blunt ends of the canal's four bank lines."
   }
  ],
  "findings": [
@@ -196,6 +236,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Nothing changed here since the last review: at y 512 and y 1152 the four lighter bank lines still stop at full width with a round cap while the water fades. The outer walls taper."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked at zoom 8 at both ends: at y 512 and y 1152 the four lighter bank lines still stop at full width with a round cap while the water fades. The outer walls taper."
     }
    ]
   },
@@ -304,7 +351,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "fixed",
+   "status": "withdrawn",
    "loop": 3,
    "raised": 0,
    "title": "The green pool in the southwest looks like a dry hollow",
@@ -334,6 +381,13 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "The hollow is one closed outline with the brown fill of a pit right up to its line, and the pond with its edge is gone. The data's list of water has only the canal, so W-12 applies. Nobody could check water.webp, as the decorator has none either; if an editor knows of water there, it goes back to a pond."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong: the hole was seen in the game, filled with water from wall to wall (remark southwest-pool-is-water). It is drawn as a pond again, which is right; it must not go back to a pit."
     }
    ]
   }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -291,7 +291,35 @@
     "cartographer:southwest-pool-is-water",
     "decorator:southwest-pool-is-water"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "16dcf98dfc9ca4e8a4dfe28d908719dcc21105fb",
+      "drawing.svg": "768f4357aa65cdb28920475381ed9bc912de3d42",
+      "labels.json": "55e235aa6d4687a5fba83466e43f427d945e70db",
+      "map.svg": "8245728510bb056e5a4f49fe2bccdbdf26897e62"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-4/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The canal's four lines end blunt while its water fades"
+      }
+     ],
+     "remarks": {
+      "cartographer:canal-bank-ledges": "057630009c2f",
+      "cartographer:small-loop-rocks-closed": "377d33c12ade",
+      "cartographer:southwest-pool-is-water": "bc9190eb59ad",
+      "decorator:southwest-pool-is-water": "cbe42b66f9b7"
+     }
+    }
+   ],
    "redo": [
     "cartographer",
     "decorator",
@@ -301,7 +329,47 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:small-loop-rocks-closed",
+     "cartographer:canal-bank-ledges",
+     "cartographer:southwest-pool-is-water",
+     "decorator:southwest-pool-is-water"
+    ],
+    "remarks": {
+     "cartographer:small-loop-rocks-closed": "377d33c12ade",
+     "cartographer:canal-bank-ledges": "057630009c2f",
+     "cartographer:southwest-pool-is-water": "bc9190eb59ad",
+     "decorator:southwest-pool-is-water": "cbe42b66f9b7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+      "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+      "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e02b01ca17042eaeb275d5858ed2da95ba7dd612",
+      "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+      "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+      "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+      "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+      "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+     },
+     "decorator": {
+      "decorator.feedback.json": "d7595e95c2f042f7a52fac27b5895b9d51dfd6bb",
+      "drawing.svg": "768f4357aa65cdb28920475381ed9bc912de3d42",
+      "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+      "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+      "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+      "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+      "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -359,6 +427,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 4 started: feedback changed since the last loop; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
