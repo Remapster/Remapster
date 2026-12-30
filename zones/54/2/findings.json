@@ -485,6 +485,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "coast.reef-west now ends at (668, 1088), and the edge of water.sea leaves it to the north-west by (656, 1064) and (668, 1024). In the preview the water is gone before it reaches that edge, with no upright line. The edge moved east, not west, so it is farther from the tunnel of 54/9. In exchange the water right at the west tip of the reef, at about x 700, is paler than before.",
+     "changed": [
+      "coast.reef-west",
+      "water.sea"
+     ]
     }
    ]
   },
@@ -516,6 +527,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "coast.headland now ends at (342, 986), and the open edge of water.sea goes north-west from there, away from the cove. The corner has more colour, but is not full: at about (444, 1052) it lacks about two fifths of its colour, before about three fifths; by y 1080 it is nearly full. Tries with that edge farther west, with the edge at the reef farther east, and with a longer line for the headland did not make it full. Ending the coast at (326, 996) made the cove's own line fade, so I left that out. The rest seems to need a change in how compose fades the sea. The cove's line has not moved.",
+     "changed": [
+      "coast.headland",
+      "water.sea"
+     ]
     }
    ]
   }
