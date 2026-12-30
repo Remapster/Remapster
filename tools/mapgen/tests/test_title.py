@@ -335,6 +335,8 @@ class Map(unittest.TestCase):
         self.assertEqual(line(), 'Map #0')                                     # without the title's step
         self.build(line='By hand')
         self.assertEqual(line(), 'By hand')
+        self.build(line='')                                                   # an editor took it off
+        self.assertIsNone(by_id(self.drawn(), 'title.line'))
 
     def test_a_fault_in_the_title_stops_no_run(self):
         with mock.patch.object(T, 'step', side_effect=ValueError('x')):

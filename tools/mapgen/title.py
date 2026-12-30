@@ -524,7 +524,7 @@ def standing(bundle, repo='.'):
     if said.get('hidden') or not said.get('title'):
         return None
     zone, mid = zonefile.resolve(bundle.map, repo)
-    said['line'] = doc['by_hand'].get('line') or _line_now(bundle.map, repo)
+    said['line'] = doc['by_hand']['line'] if 'line' in doc['by_hand'] else _line_now(bundle.map, repo)      # '' by hand: none
     title = Title(said, Shape(repo), said.get('size') or 1, LV.of(zonefile.load(zone, repo) or {'maps': []}, mid))
     at, align = by_hand_at(title, doc['by_hand']) or (said.get('at'), said.get('align') or 'center')
     return (title, at, align) if at else None
