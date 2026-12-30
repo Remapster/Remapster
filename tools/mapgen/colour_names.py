@@ -28,6 +28,8 @@ PALETTE = {'paper': 'paper', 'floor_built': 'floor', 'floor_field': 'ground', 'f
            'water': 'water', 'water_city': 'water', 'water_line': 'water_line', 'pond': 'pond', 'vegetation': 'grass', 'tree': 'tree', 'palm': 'palm',
            'canopy': 'canopy', 'rock': 'rock', 'mountain_wash': 'mountain', 'crystal': 'crystal', 'one_way': 'one_way', 'one_way_light': 'one_way_edge',
            'label': 'way_out', 'label_residential': 'way_home', 'grid_shade': 'grid'}
+# The waves of the portals (L-06) have no name: their colour says which portal it is, so a theme leaves it as it is.
+KEPT = {'wave_red', 'wave_green', 'wave_blue', 'wave_purple'}
 # Of the classes for lines, whose names are not those of their colours.
 LINES = {'wall': 'wall', 'wall_built': 'wall', 'building': 'wall', 'room': 'wall', 'room_below': 'wall', 'step': 'wall', 'stair': 'stairs',
          'slope': 'stairs', 'water_edge': 'water_edge', 'decoration': 'drawing', 'detail': 'drawing', 'trail': 'trail', 'ripple': 'water_line',
@@ -138,7 +140,7 @@ def name(root, tokens, theme):
             found = LINES.get(kind) if key == 'stroke' and not of.startswith('rm-c-') else PALETTE.get(kind)
             if 'steps.gen' in layers and found == 'wall':
                 found = 'stairs'
-            if found is None:
+            if found is None and kind not in KEPT:
                 without.add((layers[-1], of))
             return found
         value = (said[1] if said else el.get(key) or '').strip()

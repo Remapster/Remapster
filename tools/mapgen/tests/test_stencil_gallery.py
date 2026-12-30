@@ -51,6 +51,13 @@ class StencilGalleryTests(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, 'stencils.tree'):
                 SG.shown(t)
 
+    def test_the_waves_of_the_portals_are_one_shape(self):
+        """L-06: the five differ in their colours alone."""
+        waves = [n for n in self.names if n.startswith('wave-')]
+        self.assertEqual(len(waves), 5)
+        self.assertEqual(len({tuple(re.findall(r' d="([^"]*)"', read('assets/stencils', f'{n}.svg'))) for n in waves}), 1)
+        self.assertEqual(len({tuple(re.findall(r'<path class="([^"]*)"', read('assets/stencils', f'{n}.svg'))) for n in waves}), 5)
+
 
 if __name__ == '__main__':
     unittest.main()

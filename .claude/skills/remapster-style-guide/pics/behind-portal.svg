@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 118" width="350" height="118">
+<title>Right: It fades out behind the portal; Wrong: Rooms nobody can reach</title>
+<style>
+.back{fill:#17130f}.cap{fill:#f0e5d0;font:17px "Crimson Pro",Constantia,Georgia,serif}.right,.wrong{fill:none;stroke-width:2.5}.right{stroke:#e8c058}.wrong{stroke:#e08a78}
+.rm-s-wall_built{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:square;stroke-linejoin:miter;stroke-miterlimit:4}
+.rm-f-paper{fill:#edd08e}
+.rm-f-floor_built{fill:#f1daa4}
+.rm-f-ink{fill:#432206}
+.rm-f-wave_green{fill:#86c06c}
+</style>
+<defs class="stencils">
+<symbol id="rm-wave-green" viewBox="0 0 26 20" style="overflow:visible"><path class="rm-f-ink" d="M1.4 1 C1.93 0.8 2.47 0.7 3 0.7 C4.67 0.7 6.33 1.84 8 3.1 C9.67 4.36 11.33 5.5 13 5.5 C14.67 5.5 16.33 4.36 18 3.1 C19.67 1.84 21.33 0.7 23 0.7 C23.53 0.7 24.07 0.8 24.6 1 L24.6 14.8 C24.07 14.6 23.53 14.5 23 14.5 C21.33 14.5 19.67 15.64 18 16.9 C16.33 18.16 14.67 19.3 13 19.3 C11.33 19.3 9.67 18.16 8 16.9 C6.33 15.64 4.67 14.5 3 14.5 C2.47 14.5 1.93 14.6 1.4 14.8 Z"/><path class="rm-f-wave_green" d="M1.4 2.8 C1.93 2.6 2.47 2.5 3 2.5 C4.67 2.5 6.33 3.64 8 4.9 C9.67 6.16 11.33 7.3 13 7.3 C14.67 7.3 16.33 6.16 18 4.9 C19.67 3.64 21.33 2.5 23 2.5 C23.53 2.5 24.07 2.6 24.6 2.8 L24.6 7 C24.07 6.8 23.53 6.7 23 6.7 C21.33 6.7 19.67 7.84 18 9.1 C16.33 10.36 14.67 11.5 13 11.5 C11.33 11.5 9.67 10.36 8 9.1 C6.33 7.84 4.67 6.7 3 6.7 C2.47 6.7 1.93 6.8 1.4 7 Z M1.4 8.8 C1.93 8.6 2.47 8.5 3 8.5 C4.67 8.5 6.33 9.64 8 10.9 C9.67 12.16 11.33 13.3 13 13.3 C14.67 13.3 16.33 12.16 18 10.9 C19.67 9.64 21.33 8.5 23 8.5 C23.53 8.5 24.07 8.6 24.6 8.8 L24.6 13 C24.07 12.8 23.53 12.7 23 12.7 C21.33 12.7 19.67 13.84 18 15.1 C16.33 16.36 14.67 17.5 13 17.5 C11.33 17.5 9.67 16.36 8 15.1 C6.33 13.84 4.67 12.7 3 12.7 C2.47 12.7 1.93 12.8 1.4 13 Z"/></symbol>
+</defs>
+<defs>
+<linearGradient id="portalg" gradientUnits="userSpaceOnUse" x1="112" y1="0" x2="136" y2="0"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<mask id="portalm" maskUnits="userSpaceOnUse" x="0" y="0" width="170" height="78"><rect width="112" height="78" fill="#fff"/><rect x="112" width="24" height="78" fill="url(#portalg)"/></mask>
+</defs>
+<rect class="back" width="100%" height="100%"/>
+<svg x="0" width="170" height="78" viewBox="0 0 170 78">
+<rect class="rm-f-paper" width="170" height="78"/>
+<rect class="rm-f-floor_built" y="26" width="88" height="26"/>
+<g mask="url(#portalm)">
+<rect class="rm-f-floor_built" x="88" y="26" width="48" height="26" opacity=".45"/>
+<path class="rm-s-wall_built" d="M-4 26H136M-4 52H136"/>
+</g>
+<use href="#rm-wave-green" x="75" y="29" width="26" height="20" transform="rotate(90 88 39)"/>
+</svg>
+<path class="right" d="M2 91l4.5 5 8-11"/>
+<text class="cap" x="19" y="96">It fades out behind</text>
+<text class="cap" x="19" y="114">the portal</text>
+<svg x="180" width="170" height="78" viewBox="0 0 170 78">
+<rect class="rm-f-paper" width="170" height="78"/>
+<path class="rm-f-floor_built" d="M0 26H128V8H160V70H128V52H0Z"/>
+<path class="rm-s-wall_built" d="M-4 26H128V8H160V70H128V52H-4"/>
+<use href="#rm-wave-green" x="75" y="29" width="26" height="20" transform="rotate(90 88 39)"/>
+</svg>
+<path class="wrong" d="M183 86l10 10M193 86l-10 10"/>
+<text class="cap" x="199" y="96">Rooms nobody can</text>
+<text class="cap" x="199" y="114">reach</text>
+</svg>
