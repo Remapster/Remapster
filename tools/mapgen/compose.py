@@ -574,6 +574,7 @@ def colour_of(tokens, value):
 
 UPPER_DH = 2.0          # yalm: a drawn floor's heights this near the floor round it are its own (Heights.under_upper)
 UNREACHED_CORE = 3.0    # yalm: floor nobody reaches is a place, not a strip along a wall, where it is twice as wide as this
+UNREACHED_PART = 2 / 3  # and it takes its own heights where they cover more than this part of that wide floor
 UPPER_RING = 4.0        # yalm: how far round such a patch the floor of its tone region is read
 
 
@@ -688,8 +689,9 @@ class Heights:
 
     def beyond(self, folder, drawing, Y):
         """Drawn floor that nobody reaches from the exits has no height in the level maps: it takes its own from heights.py's map of such
-        floor, where a patch is large enough to be a place (UNREACHED_CORE). Else it would have the height of the nearest other floor:
-        a plateau's in wedges (266/0), a canyon's the same as the ground above it (265/0). Changes self.h; returns how many pixels."""
+        floor, where a patch is large enough to be a place (UNREACHED_CORE) and that map knows most of it (UNREACHED_PART: heights for a
+        piece of a street end in a wedge on it, 257/0). Else it would have the height of the nearest other floor: a plateau's in wedges
+        (266/0), a canyon's the same as the ground above it (265/0). Changes self.h; returns how many pixels."""
         try:
             own = self.read(folder, 'unreached')
         except FileNotFoundError:                 # none here, or a map whose setup is older
@@ -699,12 +701,13 @@ class Heights:
             if floor.is_empty or k not in self.h or own.shape != self.h[k].shape:
                 continue
             win, inside = poly_part(floor, self.size)
-            need = inside & ~np.isfinite(self.h[k][win]) & np.isfinite(own[win])
-            part, n = ndimage.label(need, np.ones((3, 3), bool))
+            missing, known = inside & ~np.isfinite(self.h[k][win]), np.isfinite(own[win])
+            part, n = ndimage.label(missing, np.ones((3, 3), bool))
             if not n:
                 continue
-            core = ndimage.distance_transform_edt(np.pad(need, 1))[1:-1, 1:-1] > UNREACHED_CORE * yalm
-            need = np.isin(part, np.unique(part[core])) & need
+            core = ndimage.distance_transform_edt(np.pad(missing, 1))[1:-1, 1:-1] > UNREACHED_CORE * yalm
+            wide, has = (np.bincount(part[core & also], minlength=n + 1) for also in (True, known))
+            need = missing & known & ((has > UNREACHED_PART * wide) & (wide > 0))[part]
             if need.any():
                 self.h[k] = self.h[k].copy()
                 self.h[k][win][need] = own[win][need]

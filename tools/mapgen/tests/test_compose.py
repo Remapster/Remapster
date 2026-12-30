@@ -2635,6 +2635,10 @@ class UnderUpperTests(unittest.TestCase):
         d = type('Drawn', (), {'floors': {0: box(100, 100, 400, 400)}})()
         with tempfile.TemporaryDirectory() as folder:
             self.assertEqual(h.beyond(folder, d, 1.0), 0)                       # a map whose setup is older
+            half = own.copy()
+            half[:, 230:] = np.nan                                              # knows half the place: that would end in an edge (257/0)
+            imgio.write_height(folder, 'heightmap.unreached', half, {'level': None})
+            self.assertEqual(h.beyond(folder, d, 1.0), 0)
             imgio.write_height(folder, 'heightmap.unreached', own, {'level': None})
             self.assertEqual(h.beyond(folder, d, 1.0), 60 * 60)
         self.assertAlmostEqual(self.patch(h), 20.0, delta=0.1)
