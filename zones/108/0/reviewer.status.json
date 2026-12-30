@@ -69,6 +69,110 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #254",
+   "new_remarks": [
+    "cartographer:tone-highest-southwest",
+    "cartographer:crystal-chain-walls",
+    "decorator:rock-off-road",
+    "decorator:crag-leader-crossing",
+    "decorator:trees-bare",
+    "decorator:crystal-ridges-as-chains",
+    "decorator:crag-front-view"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "db9b51a0c178f5595182f10e970ade7ccc8ecb12",
+      "drawing.svg": "7449af929e2d8a498ff458165312d20bcae65c7d",
+      "labels.json": "a31f32ca9ded2dcd0dd1208f27863e13036195b4",
+      "map.svg": "aea9d43e91a799e14559e2aec2a25b41ff04e95e"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "F-6/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The sails of three windmills lie over the road"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "6e6be97f11fe",
+      "cartographer:tone-highest-southwest": "4837337fe310",
+      "decorator:crag-front-view": "c745d141bc94",
+      "decorator:crag-leader-crossing": "8843c48bf9f5",
+      "decorator:crystal-ridges-as-chains": "59608e0cdb45",
+      "decorator:rock-off-road": "a60c6ca20c20",
+      "decorator:trees-bare": "44b54126094d"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:tone-highest-southwest",
+     "cartographer:crystal-chain-walls",
+     "decorator:rock-off-road",
+     "decorator:crag-leader-crossing",
+     "decorator:trees-bare",
+     "decorator:crystal-ridges-as-chains",
+     "decorator:crag-front-view"
+    ],
+    "remarks": {
+     "cartographer:tone-highest-southwest": "4837337fe310",
+     "cartographer:crystal-chain-walls": "6e6be97f11fe",
+     "decorator:rock-off-road": "a60c6ca20c20",
+     "decorator:crag-leader-crossing": "8843c48bf9f5",
+     "decorator:trees-bare": "44b54126094d",
+     "decorator:crystal-ridges-as-chains": "59608e0cdb45",
+     "decorator:crag-front-view": "c745d141bc94"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "828f24b5ace0a94fa053c1641094e09e12d60105",
+      "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+      "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c035f465e5f879dca7a3cf6dee16f83e13c9c11c",
+      "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+      "features.geojson": "828f24b5ace0a94fa053c1641094e09e12d60105",
+      "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+      "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+      "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+     },
+     "decorator": {
+      "decorator.feedback.json": "8475cea6716f6a97899cc823ab1bf5c1215c5bb2",
+      "drawing.svg": "7449af929e2d8a498ff458165312d20bcae65c7d",
+      "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+      "features.geojson": "828f24b5ace0a94fa053c1641094e09e12d60105",
+      "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+      "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+      "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +190,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #254; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
