@@ -8,6 +8,7 @@ the maps they change:
   are for setup, and a map that is drawn keeps what it was drawn as. A map line by hand in title.json stays, whatever the number is.
   It also counts for the maps of other zones whose exits show a number it changes (`at_exits`), and so do a zone's
   exits.generated.json for its own maps.
+- zones/<zone>/jumps.json: the finished maps of the zone with an end of a jump that is new, gone or another (jumps.py).
 - zones/world.json: the finished maps of a zone whose `theme` changed. Its names are for the tools; the labels have theirs as text.
 - an original's drawing, decor, labels and feedback: its alternates too (SPEC 46), by the marks `alternate_of` in the zone.json files.
 
@@ -37,9 +38,11 @@ FROM_ORIGINAL = ('drawing.svg', 'decor.svg', 'labels.json', FEEDBACK)
 PICTURE = 'renders/map.webp'
 RUN = 'mapgen-artifacts/run.json'           # each run of a map writes it anew, and nothing else does (artifacts.py)
 WORLD = 'zones/world.json'
+JUMPS = 'jumps.json'                        # of a zone (jumps.py)
 MAP_FILE = re.compile(r'zones/(\d+)/(\d+)/(.+)')
 ZONE_FILE = re.compile(r'zones/(\d+)/zone\.json')
 EXITS_FILE = re.compile(rf'zones/(\d+)/{re.escape(MN.EXITS)}')
+JUMPS_FILE = re.compile(rf'zones/(\d+)/{re.escape(JUMPS)}')
 ORIGINAL = re.compile(r'(\d+)(?:/(\d+))?')
 NOT_DRAWN = ('same_as', 'part_of', 'empty')      # zonefile.MARKS, which needs numpy
 
@@ -57,7 +60,7 @@ def _is(name, patterns):
 def is_input(path):
     """Whether a path is one that `touched` can name."""
     m = MAP_FILE.fullmatch(path)
-    return bool(m and _is(m[3], (*FILES, FEEDBACK)) or ZONE_FILE.fullmatch(path) or EXITS_FILE.fullmatch(path) or path == WORLD)
+    return bool(m and _is(m[3], (*FILES, FEEDBACK)) or ZONE_FILE.fullmatch(path) or EXITS_FILE.fullmatch(path) or JUMPS_FILE.fullmatch(path) or path == WORLD)
 
 
 def key_order(key):
@@ -165,6 +168,17 @@ def numbers(doc):
     return {m['id']: MN.of(doc, m['id']) for m in (doc or {}).get('maps', [])}
 
 
+def jumps(doc, mid):
+    """What a map shows of a jumps.json: each jump with an end on it. Their order and other fields, such as a note, draw nothing."""
+    out = []
+    for j in (doc or {}).get('jumps') or ():
+        ends = j.get('ends') if isinstance(j, dict) else None
+        if isinstance(ends, list) and any(isinstance(e, dict) and str(e.get('map')) == mid for e in ends):
+            out.append(json.dumps([[isinstance(e, dict) and (e.get('map'), e.get('at'), str(e.get('map')) == mid and e.get('key') is True) for e in ends],
+                                   j.get('bend')]))
+    return sorted(out)
+
+
 def remarks(doc):
     """{id: what it says} of a feedback file: who wrote a remark, and when, changes no map."""
     return {str(x.get('id')): {k: v for k, v in x.items() if k not in ('by', 'at')} for x in (doc or {}).get('remarks', []) if isinstance(x, dict)}
@@ -210,6 +224,12 @@ def touched(repo, a, b):
                     continue
                 title = repo.doc(b, f'zones/{key}/title.json') or {}
                 if not (title.get('by_hand') or {}).get('line') or in_title(was, mid, True) != in_title(now, mid, True):
+                    add(key, path)
+        elif j := JUMPS_FILE.fullmatch(path):
+            was, now = repo.doc(a, path), repo.doc(b, path)
+            for key in finished:
+                zone, mid = key.split('/')
+                if zone == j[1] and jumps(was, mid) != jumps(now, mid):
                     add(key, path)
         elif path == WORLD:
             was, now = themes(repo.doc(a, WORLD)), themes(repo.doc(b, WORLD))

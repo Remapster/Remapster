@@ -20,6 +20,7 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
   (`drawn_lines`, joints.py, SPEC 40);
 - a line between treads that lie farther apart than the style guide says (`close_treads`), and the outline of the land as
   a natural wall (`draw_coast`, `land_edges`);
+- the red dashed lines of the zone's jumps, with a key where one needs an item (jumps.py, SPEC 57);
 - the title and the compass, by title.json and compass.json alone (title.py, SPEC 43; compass.py, SPEC 45), in `ornaments.gen`; not in
   a preview, and no map without the file has one;
 - the grid, on top of everything and multiplied, and the labels with leaders and line breaks: the exit ornaments of zones/<zone>/<id>/ornaments.json plus the
@@ -87,6 +88,7 @@ from . import draw as D
 from . import glow as G
 from . import imgio
 from . import joints as J
+from . import jumps as JP
 from . import layout as LY
 from . import made as MADE
 from . import mapnumbers as MN
@@ -1666,6 +1668,18 @@ def place_live(root, live):
 def place_banner(root, banner):
     if banner:
         etree.SubElement(by_id(root, 'ornaments.gen'), f'{SVG}g', id=BANNER_GROUP).extend(banner)
+
+
+def place_jumps(root, bundle, tokens, repo):
+    """The lines and keys of the jumps (jumps.py, style guide E-12, E-13), over the decorations and under the names. (How many jumps the
+    map shows, what of the file is not drawn.)"""
+    jumps, bad = JP.read(os.path.dirname(bundle.zone))        # zones/<zone>/, and the map's own folder in it
+    n, text = JP.drawn(jumps, int(os.path.basename(bundle.zone)), tokens)
+    if n:
+        by_id(root, 'decorations.gen').extend(fragment(text))
+        if JP.KEY_USED in text and by_id(root, f'rm-{JP.KEY}') is None:
+            root.find('svg:defs', NS).extend(fragment(D.symbol(JP.KEY, repo)))
+    return n, bad
 
 
 def place_decor(root, decor):
@@ -3717,6 +3731,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     glow_labels(root, tokens, tinted, glows)
     light_under(root, tokens, hidden)
     AF.fade(root, tokens, hidden)
+    jumps, bad_jumps = place_jumps(root, bundle, tokens, repo) if with_labels and not (preview and role == 'cartographer') else (0, [])
     place_live(root, live)                        # last: nothing else may know of them
     place_banner(root, banner)
 
@@ -3765,7 +3780,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'ways_covered': sum(c is not None for c in exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'chains': laid, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'live': len(live), 'banner': len(banner), 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(bool(e) for v in tapers.values() for e in v),
+            'ways': len(way_fade), 'ways_covered': sum(c is not None for c in exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'chains': laid, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'live': len(live), 'banner': len(banner), 'jumps': jumps, 'jump_problems': bad_jumps, 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(bool(e) for v in tapers.values() for e in v),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

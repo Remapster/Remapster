@@ -1973,6 +1973,7 @@ Added 2026-12-24. When something that a finished map is composed from changes on
 |---|---|
 | `zones/<zone>/zone.json` | the finished maps of the zone whose title or floor indicator it changes: the zone's name, a map's name, its `visual_id` or level. Also the finished maps of other zones with an exit that shows a number it changes (section 51). A map whose `title.json` has a map line by hand does not count for a new number. Types, marks and pictures change no finished map |
 | `zones/<zone>/exits.generated.json` | the finished maps of the zone with another number at an exit |
+| `zones/<zone>/jumps.json` | the finished maps of the zone that show a jump which is new, gone or another (section 57) |
 | `zones/world.json` | the finished maps of the zones whose `theme` changed |
 | an original's `drawing.svg`, `decor.svg`, `labels.json`, feedback | also its finished alternates (section 46) |
 | `assets/`, the code | nobody. Whoever changes them opens the tickets by hand (`mg q regen`, below) |
@@ -2261,6 +2262,17 @@ These are all there are (`targets.PARTS`), and a name that nobody knows stops th
 **The markers** lie over the drawing and under the names, with the paper on top. Their places are those the addon has (`tools/addon/rules.py`). They have twice the px of their icons, since a page of the wiki shows the map at about 800 px. Nothing moves out of the way of a marker: of 469 chests and coffers 9 touch a name, its line or an arrow, on 4 maps, and the name stays readable.
 
 **BG-Wiki** gets the vortices, the Cavernous Maws, and the chests and coffers, also those whose places come from the community mapping effort (Akaden, 2026-12-30). ART-LICENCE.md still says that we do not claim these. The icons of a chest and a coffer are the first addon's, in `assets/markers/`. It is a PNG because the wiki takes no SVG and makes no previews of WebP. Its admins are asked for SVG.
+
+## 57. The jumps: `jumps.py`, `zones/<zone>/jumps.json`
+
+Added 2026-12-30, chosen by Spalose for the two Riverne sites (29, 30; style guide E-12, E-13). There players get from island to island only by displacements, and the maps did not say which island each leads to.
+
+- **Data of the zone, not a drawing.** `jumps.json` has each jump once, with its two ends: the map and the px of each, `key` at an end where one needs an item, and `bend` where a line has to lie another way. compose draws both maps from it, so the lines are the same on both, survive a run from nothing, and no role traces them. `jumps.py` says what each field means. Whoever wants another line edits the file and composes the maps again; the workflow counts the file for the maps it changes (section 48).
+- **Where it is drawn:** `decorations.gen.jumps`, over all decorations and under the names, once everything else on the map is made. So nothing moves out of the way of a line, no paper goes round it, and a map of a zone without the file comes out as before. The decorator's previews have the lines, the cartographer's do not.
+- **The line** is the stroke `jump`, multiplied; its dashes are fitted, so that it begins and ends on a dash. **The glow** (`jumps` in the tokens) is made of 8 areas one inside the other, cut out where the dashes of any line lie: the red would sink into the light if it lay on it. They are shapes and no blur, so the addon draws the same ones and there is no vector version (section 41).
+- **The key** is the common stencil `key`, its middle on the end of the line.
+- **An end on another map** is drawn at the same px, where the pale island of that map lies. That is right only for a zone whose game maps lie over one another px for px.
+- **Nothing blocks.** `compose.json` has how many jumps the map shows (`jumps`) and what of the file could not be drawn (`jump_problems`).
 
 ## Review responses
 

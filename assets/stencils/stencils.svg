@@ -15,6 +15,7 @@
 .rm-s-detail{fill:none;stroke:#7e522e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .rm-s-slope{fill:none;stroke:#432206;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-s-wood{fill:none;stroke:#7e522e;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-s-jump{fill:none;stroke:#9c2f2a;stroke-width:6;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:12.6 6.9}
 .rm-s-room_below{fill:none;stroke:#432206;stroke-width:2.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:5 3}
 .rm-s-grid{fill:none;stroke:#d9d0bb;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-s-ruler{fill:none;stroke:#b0888a;stroke-width:2;stroke-linecap:butt;stroke-linejoin:miter}
@@ -34,6 +35,7 @@
 .rm-m-detail{fill:none;stroke:#7e522e;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round}
 .rm-m-slope{fill:none;stroke:#432206;stroke-width:0.5;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.4}
 .rm-m-wood{fill:none;stroke:#7e522e;stroke-width:0.375;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:0.5}
+.rm-m-jump{fill:none;stroke:#9c2f2a;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.5;stroke-dasharray:3.15 1.725}
 .rm-m-room_below{fill:none;stroke:#432206;stroke-width:0.625;stroke-linecap:butt;stroke-linejoin:round;stroke-opacity:0.75;stroke-dasharray:1.25 0.75}
 .rm-m-grid{fill:none;stroke:#d9d0bb;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
 .rm-m-ruler{fill:none;stroke:#b0888a;stroke-width:0.5;stroke-linecap:butt;stroke-linejoin:miter}
@@ -595,6 +597,18 @@
     <path class="rm-f-water rm-s-step" d="M13.6 31.5 C14 25 13.8 19 12.4 15.6 C10.6 18.4 7.6 19.2 5.6 17.4 C3 15 4.4 10.8 8 10.6 C8 6 12 3.4 16 3.4 C20 3.4 24 6 24 10.6 C27.6 10.8 29 15 26.4 17.4 C24.4 19.2 21.4 18.4 19.6 15.6 C18.2 19 18 25 18.4 31.5 Z"/>
     <path class="rm-s-step" style="stroke-width:1.2" d="M16 28 V13 M12.4 15.6 C12.2 13 11 11.4 8 10.6 M19.6 15.6 C19.8 13 21 11.4 24 10.6"/>
   </symbol>
+<symbol id="rm-key" viewBox="0 0 48 48" rm:anchor="24 24" style="overflow:visible">
+    <title>Key: a round bow and two teeth, in the red of the jump line, slanted, with a light glow.</title>
+    <g class="rm-c-one_way_light" fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <path stroke-width="18.4" stroke-opacity="0.1" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/>
+      <path stroke-width="14.4" stroke-opacity="0.14" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/>
+      <path stroke-width="10.8" stroke-opacity="0.2" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/>
+      <path stroke-width="7.2" stroke-opacity="0.3" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/>
+      <path stroke-width="4" stroke-opacity="0.45" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/>
+    </g>
+    <path class="rm-f-one_way" fill-rule="evenodd" d="M24.57 10.99 A9.6 9.6 0 1 1 10.99 24.57 A9.6 9.6 0 1 1 24.57 10.99 Z M20.75 14.81 A4.2 4.2 0 1 1 14.81 20.75 A4.2 4.2 0 1 1 20.75 14.81 Z"/>
+    <path class="rm-f-one_way" d="M25.56 21.88 L21.88 25.56 L26.12 29.8 L20.89 35.03 L24.28 38.42 L29.52 33.19 L31.5 35.17 L27.39 39.27 L30.79 42.67 L38.57 34.89 Z"/>
+  </symbol>
 <symbol id="rm-one-way" viewBox="0 0 112 40" rm:anchor="44 21" style="overflow:visible">
     <title>One-way arrow. Its tail lies where people come from, its head where they get to. It points right; turn it with rotate.</title>
     <g class="rm-glow rm-c-one_way_light" fill="none" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode:screen">
@@ -831,20 +845,22 @@
 <text x="900.0" y="2185" class="rm-t-door" style="font-size:20px;text-anchor:middle">two-way</text>
 <use href="#rm-geyser" xlink:href="#rm-geyser" x="1068" y="2049" width="64" height="72"/>
 <text x="1100.0" y="2185" class="rm-t-door" style="font-size:20px;text-anchor:middle">geyser</text>
-<use href="#rm-one-way" xlink:href="#rm-one-way" x="25" y="2258.2143" width="150" height="53.5714"/>
-<text x="100.0" y="2385" class="rm-t-door" style="font-size:20px;text-anchor:middle">one-way</text>
-<use href="#rm-ship-airship" xlink:href="#rm-ship-airship" x="225" y="2210" width="150" height="150"/>
-<text x="300.0" y="2385" class="rm-t-door" style="font-size:20px;text-anchor:middle">ship-airship</text>
-<use href="#rm-ship-ferry" xlink:href="#rm-ship-ferry" x="425" y="2210" width="150" height="150"/>
-<text x="500.0" y="2385" class="rm-t-door" style="font-size:20px;text-anchor:middle">ship-ferry</text>
-<use href="#rm-ship-manaclipper" xlink:href="#rm-ship-manaclipper" x="661.6" y="2246.6" width="76.8" height="76.8"/>
-<text x="700.0" y="2385" class="rm-t-door" style="font-size:20px;text-anchor:middle">ship-manaclipper</text>
-<use href="#rm-banner-sandoria" xlink:href="#rm-banner-sandoria" x="825" y="2224.6875" width="150" height="120.625"/>
-<text x="900.0" y="2385" class="rm-t-door" style="font-size:20px;text-anchor:middle">banner-sandoria</text>
-<use href="#rm-banner-bastok" xlink:href="#rm-banner-bastok" x="1032.987" y="2210" width="134.026" height="150"/>
-<text x="1100.0" y="2385" class="rm-t-door" style="font-size:20px;text-anchor:middle">banner-bastok</text>
-<use href="#rm-banner-windurst" xlink:href="#rm-banner-windurst" x="25" y="2428.125" width="150" height="113.75"/>
-<text x="100.0" y="2585" class="rm-t-door" style="font-size:20px;text-anchor:middle">banner-windurst</text>
-<use href="#rm-compass" xlink:href="#rm-compass" x="233.7209" y="2410" width="132.5581" height="150"/>
-<text x="300.0" y="2585" class="rm-t-door" style="font-size:20px;text-anchor:middle">compass</text>
+<use href="#rm-key" xlink:href="#rm-key" x="52" y="2237" width="96" height="96"/>
+<text x="100.0" y="2385" class="rm-t-door" style="font-size:20px;text-anchor:middle">key</text>
+<use href="#rm-one-way" xlink:href="#rm-one-way" x="225" y="2258.2143" width="150" height="53.5714"/>
+<text x="300.0" y="2385" class="rm-t-door" style="font-size:20px;text-anchor:middle">one-way</text>
+<use href="#rm-ship-airship" xlink:href="#rm-ship-airship" x="425" y="2210" width="150" height="150"/>
+<text x="500.0" y="2385" class="rm-t-door" style="font-size:20px;text-anchor:middle">ship-airship</text>
+<use href="#rm-ship-ferry" xlink:href="#rm-ship-ferry" x="625" y="2210" width="150" height="150"/>
+<text x="700.0" y="2385" class="rm-t-door" style="font-size:20px;text-anchor:middle">ship-ferry</text>
+<use href="#rm-ship-manaclipper" xlink:href="#rm-ship-manaclipper" x="861.6" y="2246.6" width="76.8" height="76.8"/>
+<text x="900.0" y="2385" class="rm-t-door" style="font-size:20px;text-anchor:middle">ship-manaclipper</text>
+<use href="#rm-banner-sandoria" xlink:href="#rm-banner-sandoria" x="1025" y="2224.6875" width="150" height="120.625"/>
+<text x="1100.0" y="2385" class="rm-t-door" style="font-size:20px;text-anchor:middle">banner-sandoria</text>
+<use href="#rm-banner-bastok" xlink:href="#rm-banner-bastok" x="32.987" y="2410" width="134.026" height="150"/>
+<text x="100.0" y="2585" class="rm-t-door" style="font-size:20px;text-anchor:middle">banner-bastok</text>
+<use href="#rm-banner-windurst" xlink:href="#rm-banner-windurst" x="225" y="2428.125" width="150" height="113.75"/>
+<text x="300.0" y="2585" class="rm-t-door" style="font-size:20px;text-anchor:middle">banner-windurst</text>
+<use href="#rm-compass" xlink:href="#rm-compass" x="433.7209" y="2410" width="132.5581" height="150"/>
+<text x="500.0" y="2585" class="rm-t-door" style="font-size:20px;text-anchor:middle">compass</text>
 </svg>
