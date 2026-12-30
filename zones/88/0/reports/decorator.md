@@ -1,14 +1,20 @@
-# North Gustaberg [S], 88/0, round r0
+# North Gustaberg [S], 88/0, round r1
+
+## Round r1
+
+The floorplan now ends at the palisade at J-3, and the two caves at K-6 are gone. Nothing of the decor or the labels lay there, so `decor.svg` and `labels.json` are unchanged. I looked at the new preview of the whole map: the banner still stands free, and the closed walls have plain paper behind them. In `handoff.json` I brought three notes up to date with these closings. There was no open finding and no new remark.
+
+## Round r0
 
 This run takes over the changes of the original, 106/0, and has one remark, banner-bastok. I made two changes in `decor.svg`. `labels.json` is unchanged. There was no open finding.
 
-## The remark
+### The remark
 
 - **banner-bastok:** done. The banner of the Republic of Bastok was already in the files, taken over from the original, but it touched the label Bastok Markets [S], which only this map has there. I moved it from (1472, 1347) to (1520, 1091), L-9 to N-12, in its full size. `svgq.py banner` gives this as the free place nearest to the exit into Bastok, and now reports the banner as OK. Its words lie between two grid lines. The map had no small label with the nation's name to take out.
 
-## Also changed
+### Also changed
 
-- **Arrow at K-6:** the original's brown exit arrow beside the cave at (1362, 724) is taken out. That exit is gone in this zone and the cave is closed at its end (E-11).
+- **Arrow at K-6:** the original's brown exit arrow beside the cave at (1362, 724) is taken out. That exit is gone in this zone, and since r1 the cave is too (E-11).
 
 ## Unsure
 
