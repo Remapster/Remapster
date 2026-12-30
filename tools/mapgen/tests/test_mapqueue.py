@@ -126,6 +126,27 @@ class Pushes(Queue):
                 self.gh.pr(20 + n, c, ['mapgen-pr'], branch=branch)
                 self.assertEqual(self.push(a, c).get('900/1'), got)
 
+    def test_a_run_whose_picture_came_out_the_same(self):
+        """92/15 in #636. A run that failed, a change by hand after the run, and a pull request without the label keep their tickets."""
+        svg, run = 'zones/900/1/map.svg', f'zones/900/1/{RD.RUN}'
+        for n, (what, outcome, after, labels, got) in enumerate((
+                ('ended', 'ended', {}, ['mapgen-pr'], None), ('failed', 'failed', {}, ['mapgen-pr'], 'opened'),
+                ('by hand after it', 'ended', {'zones/900/1/decor.svg': 'by hand'}, ['mapgen-pr'], 'opened'),
+                ('other files after it', 'ended', {'zones/900/1/findings.json': '{}'}, ['mapgen-pr'], None), ('no label', 'ended', {}, [], 'opened'))):
+            with self.subTest(what):
+                self.gh.issues.clear()
+                a = self.git('rev-parse', 'HEAD')
+                self.git('checkout', '-q', '-b', f'run{n}')
+                self.commit('compose', {svg: MAP + ' ' * (n + 1)})
+                self.commit('debrief', {run: json.dumps({'outcome': outcome, 'run': n})})
+                if after:
+                    self.commit('after it', after)
+                self.git('checkout', '-q', 'master')
+                self.git('merge', '-q', '--no-ff', '-m', what, f'run{n}')
+                c = self.git('rev-parse', 'HEAD')
+                self.gh.pr(30 + n, c, labels, branch=f'mapgen/900-1-{n}')
+                self.assertEqual(self.push(a, c).get('900/1'), got)
+
     def test_the_label_covers_only_its_own_pull_request(self):
         a = self.commit('a run', {'zones/900/0/map.svg': MAP + ' ', f'zones/900/0/{RD.PICTURE}': 'new'})
         self.gh.pr(12, a, ['mapgen-pr'])
