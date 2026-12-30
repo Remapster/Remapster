@@ -48,48 +48,65 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d679f70e89e9f83ababe50365a7cf86794540b9c",
+    "drawing.svg": "276d3c52a0a8234e44fb6b2cbc9ac24f172be3d2",
+    "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+    "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "applies_to": {
+    "box": [
+     732,
+     484,
+     1238,
+     1372
+    ]
+   },
    "id": "tower-landmarks",
-   "text": "The three Horutoto towers are drawn as the game map draws them, forked at the top and wide at the foot, at a smaller size so that the round floor and its door stay clear. The northwest and east ones stand right behind their round floor. The door of the southwest one opens north, and west of it a tower would block the way to F-11, so its landmark stands 26 px east and 32 px south of the round floor. The northwest one stands over the cliff line, as on the game map.",
-   "applies_to": {
-    "box": [
-     714,
-     470,
-     1240,
-     1400
-    ]
-   },
+   "text": "The three Horutoto towers are the stencil tower-horutoto, in its own size, with the middle of the foot at (816, 536), (752, 1368) and (1216, 1032), as remark horutoto-towers-on-their-place asks. The northwest one stands over the cliff line behind it, as on the game map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "exit-names-moved",
-   "text": "Three names could not stand by the way their stairs lead. Outer Horutoto Ruins (northwest) stands north of the tower with its arrow pointing up, though the stairs lead west: the coast is too close there. Outer Horutoto Ruins (southwest) stands on the bay, as no land near it has room, and Inner Horutoto Ruins stands east of the cliff; both have a leader to the round floor in place of an arrow.",
    "applies_to": {
     "box": [
-     450,
-     350,
+     424,
+     320,
      1770,
-     1590
+     1600
     ]
    },
+   "id": "tower-leaders",
+   "text": "The names of the three towers have a leader each and no arrow: its dot is in the middle of the tower's foot. Outer Horutoto Ruins (southwest) stands on the bay, as no land near it has room. It moved 9 px up and 11 px east, because compose adds a line Map #4 under it and that ran over the grid line at y 1600. The leader of Inner Horutoto Ruins crosses a road and the cliff.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "outpost-leader",
-   "text": "The leader of Outpost follows the one on the game map. It crosses the cliff line, a road and the edge of the outpost's own building.",
    "applies_to": {
     "box": [
      990,
@@ -98,6 +115,8 @@
      812
     ]
    },
+   "id": "outpost-leader",
+   "text": "The leader of Outpost follows the one on the game map. It crosses the cliff line, a road and the edge of the outpost's own building.",
    "for": [
     "reviewer"
    ],
@@ -106,26 +125,24 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-rocks",
-   "text": "The game map has a small peak at most rocks of the field. Where the floorplan already has the rock's outline, that stands for it; only the peaks without an outline are hill stencils.",
    "applies_to": {
     "box": [
-     680,
-     530,
-     1330,
-     1410
+     805,
+     542,
+     1312,
+     1412
     ]
    },
+   "id": "hills-taken-away",
+   "text": "The game map has small peaks on the open field. 14 of them are left out on purpose (remark no-hills-on-open-ground). hill.c3 in G-10 is gone too: the outline of the rock, wall-91, is about 15 px wide and the sign about 34. The hill signs that remain stand inside wall-20 and the other two outlined rocks.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "ledges-one-way",
-   "text": "The ledges in the field are up to about 15 yalms high. Nothing in the data here says whether people can jump down them, so they have no one-way arrows.",
    "applies_to": {
     "box": [
      688,
@@ -134,31 +151,50 @@
      1172
     ]
    },
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "windurst-crest",
-   "text": "The crest of Windurst at about (1545, 1370) on the game map is taken as an ornament and left out. The name The Federation of Windurst is there.",
-   "applies_to": {
-    "box": [
-     1435,
-     1265,
-     1655,
-     1480
-    ]
-   },
+   "id": "ledges-one-way",
+   "text": "In stops.geojson the simulated walker gets down the ledges of the field (falls of about 6 to 8 yalms, F-5 to I-9) and finds a way back up by a longer way. No remark asks for arrows there and nobody has tried these ledges in the game, so they have none, as on the finished map. By E-09 they could get the red one-way arrow: for the reviewer to decide. Only the mouth of the Balga's Dais tunnel, where the walker finds no way back, has one.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     540,
+     1168,
+     860,
+     1212
+    ]
+   },
+   "id": "balga-name-hidden",
+   "text": "The exit label of Balga's Dais is in labels.json with hidden set, as it was in the finished map: nobody gets into the tunnel from the plain. Only the red arrow stands there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1584,
+     1095,
+     1968,
+     1387
+    ]
+   },
+   "id": "windurst-banner",
+   "text": "The banner of Windurst has 80 % of its size: the full size is free nowhere. svgq.py banner lists a place in the northeast, (1344, 603), as about 56 px nearer to the gates. The southeast was taken because remark banner-windurst names it and the game map has the crest there. Port Windurst and its arrow moved 4 px to make room.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -230,6 +266,24 @@
    "outputs": {
     "decor.svg": "099308afc5cc04c7e1397b053d8bd7cfbe14ceda",
     "labels.json": "b005a9f69050caedef754803c90f14f25a9b5c89"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d679f70e89e9f83ababe50365a7cf86794540b9c",
+    "drawing.svg": "276d3c52a0a8234e44fb6b2cbc9ac24f172be3d2",
+    "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+    "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+   },
+   "outputs": {
+    "decor.svg": "235fc29db33b0bff708236b4561eb3d2525aa55b",
+    "labels.json": "6c030dc8220bb0874ed65c6b85a5ee059856958b"
    }
   }
  ]
