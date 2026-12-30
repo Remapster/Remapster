@@ -19,12 +19,27 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "ae526abfa0fdec6bee93c4134640304a61866844",
+    "features.geojson": "f2d37f5c9eb54b638a97a0a5fcc8327be431dcec",
+    "frame.json": "d258b4d7bbe65b191c66a0c60c903fe6874aa020",
+    "trim.json": "157d873671687ce1649766f55526384ab4b4a12c",
+    "walkable.geojson": "1c9c1e081253a36d1366fde1d08e8e55a39cb8c9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "low-hall",
-   "text": "The north part of the hall lies about 4.5 yalms under the south part. The ledge at y 996 and the line round the platform are real drops the game map leaves out. No stair or ramp leads down or back up, so svgq reach reports the low part as an island. Whether players ever get down there is not known; if they do, it is a one-way drop.",
    "applies_to": {
     "box": [
      962,
@@ -33,18 +48,19 @@
      996
     ]
    },
+   "id": "low-hall",
    "meant": true,
+   "text": "The curved north part of the hall lies about 4.5 yalms under the south part, and nobody gets there: an unseen wall stops people both ways along the ledge at y 996 and along the walkway, and no stair or ramp leads down. Its floor stays and its lines are paler on purpose (F-03, F002): wall-3, wall-t78cb2, wall-t3bd5f, ledge-tda9db. No red arrow at the ledge. For the editor: the game map gives this part the same floor colour as the rest of the hall, and for that case F-03 leaves the choice between pale and full lines to an editor. It is pale because the ticket (#323) and F002 ask for it.",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "main-floor",
-   "text": "The rest of the map is one connected floor. The map has no exits, so svgq reach calls it an island too.",
    "applies_to": {
     "box": [
      931,
@@ -53,7 +69,9 @@
      1213
     ]
    },
+   "id": "main-floor",
    "meant": true,
+   "text": "The rest of the map is one connected floor. The map has no exits, so svgq reach calls it an island too.",
    "for": [
     "reviewer"
    ],
@@ -62,8 +80,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "platform-hole",
-   "text": "A round platform at 6 yalms, reached by the ramp from the south, with a shaft down to -6 inside. The ramp ends in the middle of the shaft. It is marked as a hole because the walkable data has floor at its bottom; I found no way on from there, so it could also be read as a pit (W-11, W-12). The ring is drawn about 1 px wider than it is, to stay readable, and the bulges at its four corners are left out.",
    "applies_to": {
     "box": [
      1004,
@@ -72,17 +88,17 @@
      996
     ]
    },
+   "id": "platform-pit",
+   "text": "A round platform, a ring at 6 yalms, with a shaft down to -6 inside. The walkway from the south, at 5 yalms, ends over the shaft at about y 976. People get to its end and no further: unseen walls close its sides and its end, so its lines join the ledge and the shaft with no gap, at full strength (F003). Nobody gets onto the ring; its outer line is pale. The shaft is a pit, with no way on (W-12, F004): no red arrow. Its rim under the walkway is left out, as a line there looked like a bar across the way. The ring is drawn about 1 px wider than it is, to stay readable, and the bulges at its four corners are left out.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "door-walls",
-   "text": "Between chambers and corridors the data has two wall faces about 5 px apart, with a short doorway between. Each pair is drawn as one line with an 8 px opening, so walls there stand up to 3 px off the data. The game map draws no narrowing at these places; the doorways are real (R-06 of the dungeon page).",
    "applies_to": {
     "box": [
      931,
@@ -91,6 +107,8 @@
      1196
     ]
    },
+   "id": "door-walls",
+   "text": "Between chambers and corridors the data has two wall faces about 5 px apart, with a short doorway between. Each pair is drawn as one line with an 8 px opening, so walls there stand up to 3 px off the data. The game map draws no narrowing at these places; the doorways are real (R-06 of the dungeon page).",
    "for": [
     "reviewer"
    ],
@@ -99,8 +117,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "niches",
-   "text": "Shallow recesses with closed doors, about 2 yalms deep, are left out as on the game map: at (960,1088), (1088,1088), (1024,1215) and on both sides of the two side chambers.",
    "applies_to": {
     "box": [
      928,
@@ -109,6 +125,8 @@
      1216
     ]
    },
+   "id": "niches",
+   "text": "Shallow recesses with closed doors, about 2 yalms deep, are left out as on the game map: at (960,1088), (1088,1088), (1024,1215) and on both sides of the two side chambers.",
    "for": [
     "decorator",
     "reviewer"
@@ -118,8 +136,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "corridor-stairs",
-   "text": "Stairs in the corridor, from about y 1112 to 1128 across its whole width, going up to the north from 0 to 4 yalms. Left as plain floor. The way onto the platform further north is a ramp.",
    "applies_to": {
     "box": [
      1012,
@@ -128,16 +144,16 @@
      1130
     ]
    },
+   "id": "corridor-stairs",
+   "text": "Stairs in the corridor, from about y 1112 to 1128 across its whole width, going up to the north from 0 to 4 yalms. Left as plain floor. The walkway to the round platform further north has no stairs to draw.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "pads",
-   "text": "Raised pads about 1 yalm high with a blue disc, not water: centres near (960,1120), (1088,1120), (1024,1184), (982,1013) and (1066,1013). No lines drawn; the game map shows none.",
    "applies_to": {
     "box": [
      960,
@@ -146,6 +162,8 @@
      1196
     ]
    },
+   "id": "pads",
+   "text": "Raised pads about 1 yalm high with a blue disc, not water: centres near (960,1120), (1088,1120), (1024,1184), (982,1013) and (1066,1013). No lines drawn; the game map shows none.",
    "for": [
     "decorator"
    ],
@@ -168,6 +186,21 @@
    },
    "outputs": {
     "drawing.svg": "de1e1619fb85cb15f30ce398151e627f060ae2c1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "ae526abfa0fdec6bee93c4134640304a61866844",
+    "features.geojson": "f2d37f5c9eb54b638a97a0a5fcc8327be431dcec",
+    "frame.json": "d258b4d7bbe65b191c66a0c60c903fe6874aa020",
+    "trim.json": "157d873671687ce1649766f55526384ab4b4a12c",
+    "walkable.geojson": "1c9c1e081253a36d1366fde1d08e8e55a39cb8c9"
+   },
+   "outputs": {
+    "drawing.svg": "d7eaf7792675e7b72e10197502b493ffa5dd468a"
    }
   }
  ]
