@@ -69,6 +69,106 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #532",
+   "new_remarks": [
+    "decorator:balcony-drop-arrows"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "f92191d92a47476ab60ba48dd340610c18ebb1fe",
+      "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "8aa97a2adc17acccdaf09ff478f95dd19ca13046"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-8/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The ledges of the great hall have no red one-way arrows"
+      }
+     ],
+     "remarks": {
+      "decorator:balcony-drop-arrows": "477a21332ef7"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "99774ffe090e768295fefada879326db6acf7a75",
+      "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "ceb0af5780de7059544eb5c42106513807a763a4"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:balcony-drop-arrows": "477a21332ef7"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [
+     "decorator:balcony-drop-arrows"
+    ],
+    "remarks": {
+     "decorator:balcony-drop-arrows": "477a21332ef7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+      "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+      "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+     },
+     "cartographer": {
+      "edges.geojson": "c977ca7b08465105ad93bd70465b722fec2ea7a8",
+      "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+      "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+      "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+      "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+     },
+     "decorator": {
+      "decorator.feedback.json": "0034f49dacfb62187c5fbbbb79b4474aba0c1e5f",
+      "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+      "edges.geojson": "c977ca7b08465105ad93bd70465b722fec2ea7a8",
+      "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+      "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+      "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+      "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +186,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #532; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }
