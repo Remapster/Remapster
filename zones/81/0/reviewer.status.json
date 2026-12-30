@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -128,7 +128,34 @@
     "decorator:trees-off-the-roads",
     "decorator:banner-san-doria"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "ef2242a1f74b1dbc176d2df2ae37c62a6c2b2ab8",
+      "drawing.svg": "c30d61b71c8c358fdbc2e75cbfca7b88e8bc6752",
+      "labels.json": "8c6952e03146d187db4e928238e9610c46983273",
+      "map.svg": "8793330a26a12d819546025f869c0c1f298d86a9"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "I-8/c4",
+       "severity": "low",
+       "category": "readability",
+       "title": "Three more tree crowns cover a part of a road"
+      }
+     ],
+     "remarks": {
+      "decorator:banner-san-doria": "26267d66904c",
+      "decorator:no-hills-on-open-ground": "30670cbd8297",
+      "decorator:trees-off-the-roads": "9d2ccfe94fd5"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -137,7 +164,44 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:no-hills-on-open-ground",
+     "decorator:trees-off-the-roads",
+     "decorator:banner-san-doria"
+    ],
+    "remarks": {
+     "decorator:no-hills-on-open-ground": "30670cbd8297",
+     "decorator:trees-off-the-roads": "9d2ccfe94fd5",
+     "decorator:banner-san-doria": "26267d66904c"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "d421d12655c8935d1230b939f668e468b1272d6e",
+      "frame.json": "2046b26108babade7d67a2d796f31fb0b5105403",
+      "walkable.geojson": "c65c89a8be6745f74690d296e9d8aae1b6b2fc70"
+     },
+     "cartographer": {
+      "edges.geojson": "8d4cf866e1cfbe97a7616fa828e6ef208ef69d85",
+      "features.geojson": "d421d12655c8935d1230b939f668e468b1272d6e",
+      "frame.json": "2046b26108babade7d67a2d796f31fb0b5105403",
+      "trim.json": "1d8c59d086ed9bc1c5db89ff88dd5568251b608f",
+      "walkable.geojson": "c65c89a8be6745f74690d296e9d8aae1b6b2fc70"
+     },
+     "decorator": {
+      "decorator.feedback.json": "ea4a84151dc5c54e9f3a665a7d5b358d6bd969ef",
+      "drawing.svg": "c30d61b71c8c358fdbc2e75cbfca7b88e8bc6752",
+      "edges.geojson": "8d4cf866e1cfbe97a7616fa828e6ef208ef69d85",
+      "features.geojson": "d421d12655c8935d1230b939f668e468b1272d6e",
+      "frame.json": "2046b26108babade7d67a2d796f31fb0b5105403",
+      "trim.json": "1d8c59d086ed9bc1c5db89ff88dd5568251b608f",
+      "walkable.geojson": "c65c89a8be6745f74690d296e9d8aae1b6b2fc70"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -165,6 +229,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #218; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
