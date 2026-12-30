@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -253,7 +253,40 @@
    "at": "2026-12-30",
    "why": "regeneration ticket #210",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "1db1551572312445eb33e14f6dd4a734acc11baa",
+      "drawing.svg": "9674007f79c10de516eb7c30a6398eca178e3a0a",
+      "labels.json": "3c706d83c0a7f04a505c271e721ee9d12d3b3af7",
+      "map.svg": "c2198842ed271962e571cff2e0c07f178c71a63a"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-9/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The I-9 way is open where a fence closes it"
+      }
+     ],
+     "remarks": {
+      "cartographer:gone-exit-d7": "3fcd8cecdaad",
+      "cartographer:gone-exit-f6": "4195da8c498e",
+      "cartographer:gone-exit-i9": "bb5ef30a2057"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -318,6 +351,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 4 started: regeneration ticket #210; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
