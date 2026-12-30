@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "149/0",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -115,6 +115,68 @@
     "J-11": "unchanged, south end of the river and its pool closed"
    },
    "summary": "The palisade west of the crossing now closes the way, with a red arrow over it to the east, and the huts stand in all three camps. Walls, ways, exits and names are right. What is left is one blemish for compose: the light border of the red arrow pales the lines it touches."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-30T08:13Z",
+   "reviewed": {
+    "decor.svg": "dcf3f0e7e585873c129853074d4a935af1fdf385",
+    "drawing.svg": "60a36cfd3d86f6ed904ae1a6075708ea88e90c67",
+    "labels.json": "5fb25629aa3b16cd2ed1e2b14b801f7d094f53b5",
+    "map.svg": "17f4404abde8edb23d316aab281b0ef4a5e6c798"
+   },
+   "coverage": {
+    "G-8": "river, its gravel banks and the way north of it are closed and joined; the tunnel to z456 is dashed and fades",
+    "H-8": "the trench is three brown pits filled to their lines, hilltop closed between them; lift, abbey and terrace clean",
+    "G-9": "south camp and tents clean, Elevator stands clear on paper",
+    "H-9": "south pit filled; two small red arrows at the broken bridge, tails on floor, heads on the river, walls closed",
+    "I-8": "both arrows of the north bridge stand on their wall lines with heads on the river; bridge and cave mouth read right",
+    "J-8": "pond, platform and its gangway over the ledge are right",
+    "I-9": "river and gravel banks clean; dashed way of z45a with its dot clear",
+    "J-9": "way south to z454 open into its dashed tunnel; one tent in the camp corner",
+    "E-7": "way and its fork clean, both walls joined",
+    "F-7": "camp wall and five tents clean, nothing touches",
+    "E-8": "gold pool closed off by its ledge, river banks as in the data",
+    "F-8": "way comes down to the footbridge, open at both ends over the river",
+    "E-9": "ways west and the blind way south clean",
+    "F-9": "palisade runs from wall to wall, dark again under the now smaller red arrow; tent clean",
+    "E-10": "blind end closed, camp edge clean",
+    "F-10": "four tents apart from each other and the walls; loop round the rock clean",
+    "G-6": "ring of ways round two rocks clean",
+    "H-6": "river closed by the barrier's thin line in the north; way to the pool joins the bank",
+    "G-7": "way south opens into the dashed tunnel of z456; its leader crosses two walls, as the handoff says",
+    "H-7": "footbridge open at both ends, bank walls joined",
+    "I-6": "north pool is green, its three like are gold (new finding); walls and way clean",
+    "J-6": "Jugner Forest way fades out, arrow starts at its end",
+    "I-7": "fork and blind end closed and joined",
+    "J-7": "way in from Jugner Forest open to the camp ground",
+    "D-7": "west end of the river closed by the barrier's thin line, name beside it",
+    "D-8": "river bends, banks and the way that leaves it south are joined",
+    "K-7": "tunnel of z452 dashed and fading, arrow starts at its end, name beside",
+    "L-7": "way down the east side joined all along",
+    "K-8": "Devil's Finger's leader crosses the camp wall, as on the game map; walls clean",
+    "L-8": "loop and fork clean",
+    "K-9": "east camp, its tents and walls clean, nothing touches",
+    "L-9": "gold pool closed off by its ledge, way to it clean",
+    "K-10": "camp opens south, tents clear of the walls",
+    "L-10": "loop round the rock closed and clean",
+    "G-10": "camp's south side and the way east clean",
+    "H-10": "gold pool behind its ledge, ways meet without gaps",
+    "H-11": "tunnel of z458 dashed and fading, arrow and name clear",
+    "I-10": "footbridge open at both ends; the two leaders cross the way slantwise and read as leaders",
+    "J-10": "ways round the rock clean, tunnel z454 fades before the way south of it",
+    "J-11": "south end of the river, its banks and the pool are closed; J-11 has no way over land, as in the data",
+    "F-5": "bend of the northern way clean",
+    "E-6": "ways and forks clean",
+    "F-6": "north camp, three tents and its mouth to the west clean",
+    "D-9": "Maison de Beaulaurand closed all round, its leader's dot in the middle of the ground"
+   },
+   "remarks": {
+    "cartographer:abbey-trench-pit": "followed: ledge-972, ledge-t65edc.1 and ledge-971 are closed lines with data-pit on the asked courses, filled brown to the line; floor-29, floor-30 and floor-31 are gone and no ledge is there twice",
+    "decorator:broken-bridge-drops": "followed: four rm-one-way at 0.3 size with their anchors at (1115,998), (1098,1006), (988,1121) and (1012,1105), in the asked directions, tails on the floor and heads on the river; the walls stay closed and the bridges undrawn"
+   },
+   "summary": "Both changed remarks are followed: the trench round the abbey hilltop is three brown pits with no floor in them, and four small red arrows stand at the ends of the two broken bridges. Walls, ways, exits, river and names are right, and nothing of the last map is gone. One blemish is left: the north pool is green while the three pools like it are gold."
   }
  ],
  "findings": [
@@ -295,7 +357,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 1,
    "title": "The light border of the red arrow pales the palisade and the walls",
@@ -304,6 +366,43 @@
     {
      "loop": 1,
      "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the arrow is smaller and its light border narrow; wall-51086 and the walls beside it are dark, and the palisade fades only where the arrow crosses it, as E-09 has it"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "I-6/b2",
+   "box": [
+    1121,
+    722,
+    1138,
+    752
+   ],
+   "ids": [
+    "water.north-pool"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "The north pool is green, the three pools like it are gold",
+   "text": "water.north-pool at (1130,741) has the pond's green. well.west, well.south and well.east are gold. In the texture and the heights all four are the same thing: a dark round shaft behind a ledge at the end of a way, and the data has the same 4 x 4 yalm door box at each (_45g, _45h, _45i, _45j). L-01 gives things of one kind one fill on a map, also those the game map leaves without colour. A player would take the green one for something else. Right: the same outline and gold fill as well.west, on landmarks, in place of the pond fill. water.south-pool at (1252,1448) is not meant: it lies in the river bed and has no such box. The game map does not draw this north pool or its way at all, so if you read L-01 as leaving it out, say so and I will judge it.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
      "by": "reviewer",
      "status": "open",
      "text": "raised"
