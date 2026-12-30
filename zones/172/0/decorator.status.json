@@ -33,6 +33,19 @@
     "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
     "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "96d3f69b2d787efc3bd790cc4faf8b13b0306ed2",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   }
   }
  ],
  "handoff": [
@@ -110,7 +123,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-loop-no-decor",
    "applies_to": {
     "box": [
      1040,
@@ -119,6 +131,7 @@
      1350
     ]
    },
+   "id": "small-loop-no-decor",
    "text": "The gap in the west way of the small loop is meant, by the remark small-loop-rocks-closed; the game map draws the way open. No rock is drawn in it: the gap is only about 8 px high, and the two closed ends show that the way is shut.",
    "for": [
     "reviewer"
@@ -126,6 +139,61 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "canal-drops-no-arrow",
+   "applies_to": {
+    "box": [
+     956,
+     512,
+     1030,
+     1152
+    ]
+   },
+   "text": "No red arrow stands at the six ledges by the canal, by the remark canal-bank-ledges: nobody has tried in the game whether people can drop there. The drops that stops.geojson lists all lie along the canal banks, on floor that the data calls out of reach, so they get no arrow either.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "chamber-upper-steps-missing",
+   "applies_to": {
+    "box": [
+     1044,
+     1048,
+     1196,
+     1196
+    ]
+   },
+   "text": "The cartographer's entry chamber-clutter-left-out points to an entry chamber-upper-steps, which is not in the decorator's brief. The brief lists rock faces of about 1.5 yalm on the west, east and south sides of the great chamber, with floor out of reach behind them, and the drawing has no line there. Please check whether that is meant. The decorator drew nothing over it.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "palborough-arrival-no-label",
+   "applies_to": {
+    "box": [
+     978,
+     779,
+     1010,
+     817
+    ]
+   },
+   "text": "People arrive from Palborough Mines at (987, 787) on the water work. The brief marks it as arrival only, the game map prints no name there and exits.json has no label for it, so it has no name and no arrow.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
