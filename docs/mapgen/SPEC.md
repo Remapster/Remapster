@@ -1951,7 +1951,7 @@ A veil over the [U] maps, when it is built, should take the token `paper` like e
 
 ## 48. Regeneration tickets: `rendered.py`, `mapqueue.py`, `regen.py`, `ticket.py`, `startnext.py`, `composenext.py`, `compare.py`
 
-Added 2026-12-24. When something that a finished map is composed from changes on master, a GitHub issue says so: the map's **regeneration ticket** (Akaden's term). A coordinator takes the oldest ones with `mg q next N`. Nothing starts a run by itself, and no ticket blocks a run or a merge.
+Added 2026-12-24. When something that a finished map is composed from changes on master, a GitHub issue says so: the map's **regeneration ticket** (Akaden's term). A coordinator takes some with `mg q next N`. Nothing starts a run by itself, and no ticket blocks a run or a merge.
 
 **The kind of work** (Akaden, 2026-12-28). Each ticket says how much work its map needs:
 
@@ -2021,11 +2021,11 @@ With changed files as well, the earlier of the two first steps counts. A compose
 - The workflow never mutes: it runs as `github-actions`. A ticket it opened is muted when somebody claims it. `mg q` alone mutes nothing: it would have to ask GitHub each time which tickets are muted already.
 - A checkout of `mg q next` gets a copy of this checkout's settings. Any git worktree whose file does not have the key takes the main checkout's.
 
-**`mg q next N`** takes the N oldest free jobs, of all three kinds (Akaden, 2026-12-29), whatever others claim meanwhile, and says so when there are fewer. A review-loop or full-regeneration ticket is one job, a run. The compose-only tickets together are one job: when the oldest free ticket is one of them, the command claims all free ones at once and composes them beside the runs, as `mg q compose` does (below). So `mg q next 4` can be three runs and the composing. After the claims it says which runs start and how many maps are composed, and its last line says which jobs did not end well; then it returns 1.
+**`mg q next N`** takes the first N free jobs, of all three kinds (Akaden, 2026-12-29), whatever others claim meanwhile, and says so when there are fewer. The composing is the first job, whatever the age of its tickets (Akaden, 2026-12-29): the command claims all free compose-only tickets at once and composes them beside the runs, as `mg q compose` does (below). Each other job is the run of a review-loop or full-regeneration ticket, the oldest first. So `mg q next 4` is the composing and three runs, `mg q next 1` the composing alone, and with no compose-only ticket free all N are runs. `mg q` lists the tickets in the same order. After the claims it says how many maps are composed and which runs start, and its last line says which jobs did not end well; then it returns 1.
 
 - A side that fails does not stop the other. When the composing breaks off, its tickets are given back.
 - The composing takes the heavy lock for one map at a time, so a run's heavy step gets in between two maps.
-- When another computer claims some of the compose-only tickets at the same moment, this one composes the rest. While another composing is at work on this computer, the compose-only tickets are left to it.
+- When another computer claims some of the compose-only tickets at the same moment, this one composes the rest. While another composing is at work on this computer, the compose-only tickets are left to it, and all N jobs are runs.
 
 Each map of a run gets a checkout beside this one, `../mapgen-<zone>-<id>-<n>`, on the branch `mapgen/<zone>-<id>-<n>` from `origin/master`, with this checkout's settings and work root. There `mg wait` runs it, so `maxAgents` and the heavy lock hold as for any run. The command stays until the runs end. When a run cannot start, before any session, its ticket is given back, its checkout is removed, and the command says why. A run that stops later keeps its ticket.
 

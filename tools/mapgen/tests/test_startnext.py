@@ -400,32 +400,37 @@ class AllKinds(Composed):
     def runs(self):
         return sorted(x[0] for x in self.ran)
 
-    def test_compose_only_is_one_job_at_the_turn_of_its_oldest(self):
-        first, a = self.add('901/0', 'review-loop'), self.add('900/1')
+    def test_the_composing_is_the_first_job_whatever_its_age(self):
+        self.add('901/0', 'review-loop')
         self.add('902/0', 'full-regeneration')
-        b, last = self.add('900/0'), self.add('903/0', 'review-loop')                # 900/0 is past the third job, and goes with 900/1
-        self.assertEqual(self.gh.issues[a]['labels'], ['mapgen-queue', 'mapgen-compose-only'])
+        last = self.add('903/0', 'review-loop')
+        a, b = self.add('900/1'), self.add('900/0')
         self.differs = {'900/0', '900/1'}
         code, text = self.next(3)
         self.assertEqual((code, self.runs(), self.done), (0, ['901/0', '902/0'], ['900/0', '900/1']), text)
-        self.assertIn('2 runs start: 901/0, 902/0\n2 maps are composed again', text)
+        self.assertIn('2 maps are composed again, in one pull request and with no session\n2 runs start: 901/0, 902/0', text)
         self.assertIn(f'Closes #{a}, closes #{b}.', self.body())
-        self.assertEqual((self.state(first)[1], self.state(last)[1]), (True, False))
+        self.assertEqual(self.state(last), ('open', False))
         self.assertEqual(text.splitlines()[-1], '3 of 3 jobs ended well')
 
-    def test_older_runs_come_first(self):
-        self.add('901/0', 'review-loop')
-        a = self.add('900/0')
-        self.assertEqual((self.next(1)[0], self.runs(), self.done, self.state(a)), (0, ['901/0'], [], ('open', False)))
+    def test_one_job_is_the_composing_alone(self):
+        old = self.add('901/0', 'review-loop')
+        self.add('900/0')
+        self.assertEqual((self.next(1)[0], self.runs(), self.done, self.state(old)), (0, [], ['900/0'], ('open', False)))
 
-    def test_one_that_is_claimed_gives_the_others_no_earlier_turn(self):
-        a = self.add('900/0')
-        Q.claim(self.hub, '900/0', 'remy', self.root, composing=True)
-        T.drop('900/0', self.root)                                                   # on another computer
-        self.add('901/0', 'review-loop')
-        self.add('900/1')
-        self.assertEqual((self.next(1)[0], self.runs(), self.done), (0, ['901/0'], []))
-        self.assertEqual((self.next(1)[0], self.done, self.state(a)), (0, ['900/1'], ('open', True)))       # the rest
+    def test_with_none_free_all_are_runs(self):
+        for key in ('900/0', '900/1'):
+            self.add(key)
+            Q.claim(self.hub, key, 'remy', self.root, composing=True)
+            T.drop(key, self.root)                                                   # on another computer
+        for key in ('901/0', '903/0'):
+            self.add(key, 'review-loop')
+        code, text = self.next(2)
+        self.assertEqual((code, self.runs(), self.done), (0, ['901/0', '903/0'], []), text)
+        self.assertEqual(text.count('skipped'), 1, text)
+        self.assertIn('2 compose-only tickets are claimed already: skipped', text)
+        self.add('902/0')
+        self.assertEqual((self.next(1)[0], self.done), (0, ['902/0']))               # the rest
 
     def test_only_compose_only(self):
         self.add('900/0')
@@ -488,9 +493,11 @@ class AllKinds(Composed):
 
     def test_github_fails_between_the_claims(self):
         a, b = self.add('900/0'), self.add('900/1')
+        self.add('901/0', 'review-loop')
         self.gh.before = lambda method, path: self.gh.fail.append((500, 'broken')) if (method, path) == ('POST', f'issues/{b}/comments') else None
-        code, text = self.next(1)
-        self.assertEqual((code, self.done, self.state(a)), (1, [], ('open', False)), text)
+        code, text = self.next(2)
+        self.assertEqual((code, self.done, self.state(a), self.runs()), (1, [], ('open', False), ['901/0']), text)
+        self.assertEqual(text.splitlines()[-1], '1 of 2 jobs ended well; not the composing: see above')
         self.gh.before = lambda *x: None
         self.assertEqual((self.next(1)[0], self.done), (0, ['900/0', '900/1']))       # the lock is free too
 
@@ -534,10 +541,11 @@ class AllKinds(Composed):
 
     def test_another_composing_on_this_computer(self):
         self.add('900/0')
-        self.add('901/0', 'review-loop')
+        for key in ('901/0', '902/0'):
+            self.add(key, 'review-loop')
         with C.alone(self.root):
             code, text = self.next(2)
-        self.assertEqual((code, self.runs(), self.done), (1, ['901/0'], []))
+        self.assertEqual((code, self.runs(), self.done), (0, ['901/0', '902/0'], []))
         self.assertIn('left to the composing that is at work on this computer', text)
 
     def test_what_broke_off_is_taken_up(self):

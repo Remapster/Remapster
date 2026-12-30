@@ -1,8 +1,8 @@
-"""`mapgen q next N`: take the N oldest free jobs of the regeneration tickets (SPEC 48). Our own code.
+"""`mapgen q next N`: take the first N free jobs of the regeneration tickets (SPEC 48). Our own code.
 
-A review-loop or full-regeneration ticket is a job: a run. The free compose-only tickets together are one job, at the turn of the
-oldest of them: all are claimed at once and composed beside the runs, into one pull request, as `mapgen q compose` does (composenext.py).
-When that fails, its tickets are given back and the runs go on; a run that fails does not stop it either.
+The free compose-only tickets together are the first job, whatever their age: all are claimed at once and composed beside the runs, into
+one pull request, as `mapgen q compose` does (composenext.py). Each other job is the run of a ticket, the oldest first.
+When the composing fails, its tickets are given back and the runs go on; a run that fails does not stop it either.
 
 Each map gets a checkout and a branch of its own beside this one, `../mapgen-9-3-1` on `mapgen/9-3-1`, from origin/master: a map's pull
 request holds that map alone. It uses this checkout's work root and settings. There `mapgen wait` runs the map to its end, as it does for
@@ -201,10 +201,10 @@ def go(gh, count, by=None, repo='.', start=start, say=print, compose=None):
     def tell(text):
         with lock:
             say(text, **({'flush': True} if say is print else {}))
-    mine, taken, alone = [], None, contextlib.ExitStack()       # taken: {map: its ticket} to compose, None before their turn
+    mine, alone = [], contextlib.ExitStack()
 
     def take():
-        """Claim the compose-only tickets, under the lock that the composing then keeps."""
+        """{map: its ticket} to compose: claim the compose-only tickets, under the lock that the composing then keeps."""
         try:
             alone.enter_context(C.alone(repo))
         except osys.Held:
@@ -213,9 +213,10 @@ def go(gh, count, by=None, repo='.', start=start, say=print, compose=None):
         got = {}
         try:
             got = C.take(gh, None, by, repo, tell)
-        except Q.GhError:
+        except Q.GhError as e:                    # the runs go on
+            codes[COMPOSING] = 1
+            tell(f'the compose-only tickets were not claimed: {e}')
             give_back()
-            raise
         finally:
             if not got:
                 alone.close()
@@ -227,14 +228,14 @@ def go(gh, count, by=None, repo='.', start=start, say=print, compose=None):
         except Q.GhError as e:
             tell(f'the compose-only tickets could not be given back: {e}. `mapgen q compose` takes them up again')
 
+    taken = take()
+    first = bool(taken or codes)                  # the composing is a job, also when its claims failed
     for key, ticket in gh.tickets().items():
-        if len(mine) + bool(taken) == count:
+        if len(mine) + first == count:
             break
         try:
             said = gh.comments(ticket['number']) if ticket.get('comments') else []
             if Q.kind_of([ticket, *said]) == 'compose-only':
-                if taken is None and (not Q.holder(said) or C.claimed(key, ticket, gh, repo)):
-                    taken = take()
                 continue
             held, lines = Q.claim(gh, key, by, repo, ticket)
         except Q.GhError as e:
@@ -244,11 +245,11 @@ def go(gh, count, by=None, repo='.', start=start, say=print, compose=None):
             tell(line if held else f'{line}: skipped')
         mine += [key] * held
     mine.sort(key=RD.key_order)
-    jobs = len(mine) + bool(taken)
-    if mine:
-        tell(f'{len(mine)} runs start: {", ".join(mine)}')
+    jobs = len(mine) + first
     if taken:
         tell(f'{len(taken)} maps are composed again, in one pull request and with no session')
+    if mine:
+        tell(f'{len(mine)} runs start: {", ".join(mine)}')
     if jobs < count:
         tell(f'{jobs} of the {count} asked for: no more tickets are free' if jobs else 'no regeneration ticket is free')
 
@@ -311,7 +312,7 @@ def go(gh, count, by=None, repo='.', start=start, say=print, compose=None):
     Q.mute(gh, repo, tell)                        # the runs do not wait for it
     for t in threads:
         t.join()
-    bad = [job for job in (*mine, COMPOSING) if codes.get(job)]
+    bad = [job for job in (COMPOSING, *mine) if codes.get(job)]
     if jobs:
         tell(f'{jobs - len(bad)} of {jobs} jobs ended well' + (f'; not {", ".join(bad)}: see above' if bad else ''))
     return int(jobs < count or bool(bad))

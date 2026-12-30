@@ -8,9 +8,9 @@ It opens a ticket for each map whose files changed (rendered.py), or comments on
 change came in through a pull request with the label `mapgen-pr` that also remade the map's picture, but for a remark that no run has
 answered. For the coordinator:
 
-    mapgen q [--count N]                  the open tickets, lowest number first: map, age, who has claimed it
-    mapgen q next N [--by WHO]            take the N oldest free jobs: a run for a ticket, the compose-only ones
-                                          together as one job (startnext.py)
+    mapgen q [--count N]                  the open tickets in the order of `q next`: map, age, who has claimed it
+    mapgen q next N [--by WHO]            take the first N free jobs: the compose-only tickets together, then a run
+                                          for each other ticket, the oldest first (startnext.py)
     mapgen q compose [N] [--by WHO]       claim the free compose-only tickets and compose their maps, in one pull request
                                           (composenext.py)
     mapgen q claim <map> [--by WHO]       claim one ticket, and start nothing
@@ -588,10 +588,11 @@ def age(stamp, now=None):
 
 
 def listed(gh, count=None, repo='.'):
-    """The lines of `mapgen q`."""
+    """The lines of `mapgen q`, in the order of `q next`: compose-only first, then the lowest number. `count` cuts by the labels, since
+    the kind itself takes a request for each ticket."""
     from . import zonefile
-    tickets = list(gh.tickets().items())
-    out = []
+    tickets = sorted(gh.tickets().items(), key=lambda x: COMPOSE not in labels_on(x[1]))
+    rows = []
     for key, x in tickets[:count]:
         zone, mid = key.split('/')
         doc = zonefile.load(zone, repo) or {}
@@ -599,9 +600,11 @@ def listed(gh, count=None, repo='.'):
         name = doc.get('name') or f'Zone {zone}'
         said = gh.comments(x['number']) if x.get('comments') else []
         held, kind = holder(said), kind_of([x, *said])
-        out.append(f'#{x["number"]}  {key}  {name}' + (f', {own}' if own and own != name else '') + (f'  {kind}' if kind else '')
-                   + f'  open for {age(x["created_at"])}  '
-                   + (f'claimed by {who(held["claim"])}, {age(held["created_at"])} ago' if held else 'free'))
+        rows.append((kind != 'compose-only', x['number'],
+                     f'#{x["number"]}  {key}  {name}' + (f', {own}' if own and own != name else '') + (f'  {kind}' if kind else '')
+                     + f'  open for {age(x["created_at"])}  '
+                     + (f'claimed by {who(held["claim"])}, {age(held["created_at"])} ago' if held else 'free')))
+    out = [line for *_, line in sorted(rows)]
     if len(tickets) > len(out):
         out.append(f'{len(out)} of {len(tickets)} open')
     return out or ['no regeneration ticket is open']
@@ -707,12 +710,12 @@ def main(argv, gh=None, repo='.', start=None):
     p = argparse.ArgumentParser(prog='mapgen q', description='Regeneration tickets: GitHub issues with the label '
                                 f'{QUEUE}, opened when a map\'s files change on master, or by hand.')
     p.add_argument('what', nargs='?', default='list', choices=['list', 'next', 'compose', 'claim', 'release', 'regen', 'tag'],
-                   help='list (default); next: take the N oldest free jobs and stay until they end. A job is the run of one ticket, in a checkout of its '
-                   'own, or all free compose-only tickets together, composed into one pull request; compose: that composing alone; claim or release the ticket of one map, starting nothing; '
+                   help='list (default); next: take the first N free jobs and stay until they end. All free compose-only tickets together are the first job, '
+                   'composed into one pull request; each other job is the run of one ticket, the oldest first, in a checkout of its own; compose: that composing alone; claim or release the ticket of one map, starting nothing; '
                    'regen: open tickets by hand, see `q regen -h`; '
                    f'tag: put the label {PR} on a pull request')
     p.add_argument('key', nargs='?', help='next: how many (default 1); compose: at most how many (default all); claim, release: the map (246, 9/3); tag: the pull request\'s number')
-    p.add_argument('--count', type=int, metavar='N', help='list: only the N oldest')
+    p.add_argument('--count', type=int, metavar='N', help='list: only the first N')
     p.add_argument('--by', metavar='WHO', help='next, compose, claim, release: who does it (default: "bot" in local.settings.json, else "editor")')
     a = p.parse_args(argv)
     gh = gh or GitHub()

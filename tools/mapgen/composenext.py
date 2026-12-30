@@ -75,15 +75,18 @@ def now(gh, number):
 
 def take(gh, count, by, repo, say):
     """{map: its ticket} of the compose-only tickets this command has claimed, at most `count` of them (None: all)."""
-    out = {}
+    out, others = {}, 0
     for key, ticket in gh.tickets().items():
-        mine = claimed(key, ticket, gh, repo)
-        if Q.kind_of([ticket, *(gh.comments(ticket['number']) if ticket.get('comments') else [])]) != 'compose-only':
+        mine, said = claimed(key, ticket, gh, repo), gh.comments(ticket['number']) if ticket.get('comments') else []
+        if Q.kind_of([ticket, *said]) != 'compose-only':
             if mine:                              # claimed before it was raised: else nobody would get it
                 for line in Q.release(gh, key, by, repo, 'it asks for a larger kind of work now'):
                     say(line)
             continue
         if count and len(out) == count:
+            continue
+        if Q.holder(said) and not mine:           # many, while a pull request of this command waits for its merge
+            others += 1
             continue
         running = S.open_run(key, repo)
         if running:
@@ -97,6 +100,8 @@ def take(gh, count, by, repo, say):
             out[key] = ticket
         for line in lines:
             say(line if held else f'{line}: skipped')
+    if others:
+        say(f'{others} compose-only tickets are claimed already: skipped')
     return out
 
 

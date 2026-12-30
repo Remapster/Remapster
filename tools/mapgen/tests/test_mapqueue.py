@@ -350,6 +350,14 @@ class Claims(Queue):
         self.assertTrue(lines[0].endswith('free'))
         self.assertEqual(self.main('--count', '2')[1].splitlines(), [*lines[:2], '2 of 3 open'])
 
+    def test_the_list_has_compose_only_first(self):
+        compose = Q.asked_note(None, False, 'compose-only')
+        for key, labels in (('901/0', Q.labels_of('review-loop')), ('900/1', Q.labels_of('compose-only')), ('900/0', Q.labels_of('compose-only'))):
+            n = self.gh.issue(f'<!-- mapgen-queue map={key} -->{compose if key != "901/0" else ""}', labels=labels)
+            if key == '900/1':
+                self.gh.comment(n, 'review-loop')                                              # raised by hand: its label is behind
+        self.assertEqual([x.split()[1] for x in Q.listed(self.hub, repo=self.root)], ['900/0', '901/0', '900/1'])
+
     def test_a_claim_is_kept_for_the_run(self):
         c = self.commit('one', {'zones/900/1/decor.svg': '1'})
         self.push(self.at, c)
