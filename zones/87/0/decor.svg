@@ -106,12 +106,14 @@
 <path id="stairs-crossing-south" data-layer="stairs" class="rm-s-stair" d="M1043,897 L1070,897 M1042,902 L1071,902 M1041,907 L1072,907"/>
 </g>
 <g id="metalworks" data-name="Metalworks">
-<path id="inner-wall-nw" data-layer="landmarks" class="rm-s-building" d="M1018,793 L1018,780 L1005,768 L953,768 L927,760 L880,755 L622,755 L599,762 L593,785"/>
-<path id="inner-wall-sw" data-layer="landmarks" class="rm-s-building" d="M1018,871 L1018,884 L1005,896 L953,896 L927,903 L880,909 L622,909 L598,901 L592,868"/>
-<path id="inner-wall-east" data-layer="landmarks" class="rm-s-building" d="M1094,793 L1094,781 L1107,768 L1491,768 L1504,781 L1504,883 L1491,896 L1107,896 L1094,883 L1094,871"/>
+<path id="inner-wall-nw" data-layer="landmarks" class="rm-s-building" d="M1031,793 L1018,793 L1018,780 L1005,768 L953,768 L927,760 L880,755 L622,755 L599,762 L593,785"/>
+<path id="inner-wall-sw" data-layer="landmarks" class="rm-s-building" d="M1031,871 L1018,871 L1018,884 L1005,896 L953,896 L927,903 L880,909 L622,909 L598,901 L592,868"/>
+<path id="inner-wall-east" data-layer="landmarks" class="rm-s-building" d="M1081,793 L1094,793 L1094,781 L1107,768 L1491,768 L1504,781 L1504,883 L1491,896 L1107,896 L1094,883 L1094,871 L1081,871"/>
 <path id="trestle-north" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M502,561 L679,738 L654,768 L484,598 Z"/>
 <path id="trestle-west" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M357,1062 L566,853 L601,872 L369,1103 L354,1088 Z"/>
 <path id="trestle-west-deck" data-layer="landmarks" class="rm-s-building" d="M373,1046 L399,1073"/>
+<path id="trestle-west-block-north" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M363,1048 L373,1058 L338,1093 L328,1083 Z"/>
+<path id="trestle-west-block-south" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M387,1073 L397,1083 L363,1117 L353,1107 Z"/>
 <path id="nave" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M815,782 L969,782 L988,800 L998,826 L988,852 L969,870 L815,870 Z"/>
 <path id="nave-roof" data-layer="landmarks" class="rm-s-building" d="M830,802 L920,802 C934,802 940,812 940,826 C940,840 934,850 920,850 L830,850"/>
 <path id="metalworks-tower" data-layer="landmarks" class="rm-f-paper rm-s-building" d="M567,826 L572,796 L591,776 L621,768 L677,769 L711,773 L787,773 L815,782 L831,800 L838,826 L831,852 L815,870 L787,879 L711,879 L677,883 L621,884 L591,876 L572,856 Z"/>
@@ -136,7 +138,7 @@
 </g>
 <g id="firewater-circle" data-name="Firewater Circle">
 <path id="auction-house" data-layer="landmarks" class="rm-f-building rm-s-building" d="M597,967 A37,37 0 0 1 671,967 L671,1105 A37,37 0 0 1 597,1105 Z M597,967 L671,967 M597,1105 L671,1105"/>
-<path id="firewater-basin" data-layer="landmarks" class="rm-f-vegetation rm-s-building" d="M808,1025 Q826,1000 844,1025 L851,1015 L874,1037 L863,1044 Q888,1062 863,1080 L874,1087 L851,1109 L844,1099 Q826,1124 808,1099 L801,1109 L778,1087 L789,1080 Q764,1062 789,1044 L778,1037 L801,1015 Z"/>
+<circle id="firewater-basin" data-layer="landmarks" class="rm-f-vegetation rm-s-building" cx="826" cy="1062" r="56"/>
 <circle id="firewater-tower" data-layer="landmarks" class="rm-f-paper rm-s-building" cx="826" cy="1062" r="10"/>
 <path id="stairs-firewater-east" data-layer="stairs" class="rm-s-stair" d="M916,1025 L927,1025 M916,1030 L927,1030 M916,1035 L927,1035 M916,1040 L927,1040 M916,1046 L927,1046 M916,1051 L927,1051 M916,1056 L927,1056 M916,1061 L927,1061"/>
 <path id="stairs-firewater-south" data-layer="stairs" class="rm-s-stair" d="M780,1146 L786,1146 M780,1152 L786,1152 M780,1158 L786,1158 M813,1146 L820,1146 M813,1152 L820,1152 M813,1158 L820,1158"/>

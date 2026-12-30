@@ -1,12 +1,14 @@
-# Decorator, map 87/0, round r1
+# Decorator, map 87/0, run of 2026-12-30, round r0
 
-No remarks. All seven findings (F001 to F007) are fixed; `replies.json` says how.
+No findings. Three new remarks, all drawn as asked; the rest of the decor is as it was.
 
-## Done
-- Water: the river, the pool under the cliff, and the two channels of Gold Street.
-- Landmarks: the Metalworks with tower, tanks, chimneys, round towers and trestles; the auction house, the gatehouses, the West Gate towers, the shops of Gold Street and Kulatz Bridge, the tents, and the basin of Firewater Circle.
-- Stairs: every flight the cartographer listed.
-- Labels: all names of the game map, and the three exits.
+## Remarks
+- inner-wall-ends: the four loose ends of the inner wall line now run level to the wall of the crossing and end on it.
+- trestle-west-blocks: the two blocks at the west end of the long trestle are there, in outline and paper colour, over the trestle's ends and the cliff line.
+- firewater-basin-round: the green basin is a plain circle of 56 px radius; the small pillar stays. The name Firewater Circle went up 3 px, as the wider basin came too close to it.
+
+## Looked at, not changed
+- Galkan Bridge, now shut by a barricade: its stairs and its name stay. They fit the changed floorplan.
 
 ## Unsure
 - The houses of the game map that are tents in the data are drawn as tents, in gold.
@@ -16,3 +18,5 @@ No remarks. All seven findings (F001 to F007) are fixed; `replies.json` says how
 - Gold Street has the smallest type, as the street is only 34 px wide where it stands.
 - Both exits to the Residential Area have a label; the game map prints one for the two. They are 193 px apart, over the 160 px for a shared one.
 - Left out, as the game map does not show them: the cranes, single trees, and the tower in the water north-east of the north gate.
+- The texture shows only a short thin plank at each block of the trestle; the size of the blocks comes from the remark and the game map.
+- The basin is about 6 px larger all round than in the data, as the remark asks.
