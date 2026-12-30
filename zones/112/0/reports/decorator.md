@@ -1,4 +1,4 @@
-# Decorator report, map 112/0 (Xarcabard), r1
+# Decorator report, map 112/0 (Xarcabard), r2
 
 - outpost-name: done. "Outpost", type building, anchor (1023, 1128), on one line to the right at x 1055 to 1174, y 1113 to 1148, with a straight leader of 27 px and a dot. No building drawn. The label and leader checks pass.
 - Open findings: none. The three exit labels and decor.svg are unchanged.
@@ -13,6 +13,10 @@
 
 - The floorplan changed (crevasses as pits, pale far cliffs). None of it touches a label, leader or arrow, so labels.json and decor.svg stay as in r0.
 - The far cliffs are pale now, so the handoff entry far-cliffs-pale is gone.
+
+## Round r2
+
+- The floorplan has one new short wall between two crevasses at (662, 882). It touches nothing of mine; labels.json, decor.svg and handoff.json stay as they were.
 
 ## Unsure
 
