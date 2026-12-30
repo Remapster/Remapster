@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "130/0",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -138,6 +138,61 @@
     "H-12": "hall whole, way in fades out, arrow and Hall of the Gods clear below"
    },
    "summary": "The ways, islands, basins and exits are as good as in the last review. What this ticket asks for is not done yet: the number under The Shrine of Ru'Avitau, the only name on this map that has one, runs through the edge of the ring. Two outer islands are still too dark (for compose), and three blemishes are left."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T09:56Z",
+   "reviewed": {
+    "decor.svg": "ba958a4f5a0d7e0fac5c1eb272b90198d16ad9b2",
+    "drawing.svg": "e448fdd4e7aa6de52d025f350b0952a8f357e123",
+    "labels.json": "ea283e1f3062830d49bf5662a6c00912c33869d5",
+    "map.svg": "f20ad14eccfbd1933894b1830bd2224d2add67d7"
+   },
+   "coverage": {
+    "H-4": "unchanged: tower, way in and arrow right",
+    "H-5": "the shrine's name is gone from the gap; terraces on both sides whole and closed",
+    "I-4": "name clear; outer island still dark (F001)",
+    "J-4": "outer island still dark (F001)",
+    "I-5": "unchanged: terrace, basins and arrow right",
+    "J-5": "outer island still dark (F001); middle island and walkway right",
+    "F-5": "unchanged: outer island and broken walkway as in the data",
+    "G-5": "unchanged: terrace, basins and arrow right",
+    "F-6": "unchanged: courts, stairs and walkways right",
+    "G-6": "ring's edge free now that the name is gone; spoke and arrow right",
+    "H-6": "ring's edge and its bump stand free, number gone from here (F005)",
+    "I-6": "spoke, ring and arrow right, nothing left of the number",
+    "H-7": "ribs now two lines each, starting at the ends of the spokes (F002)",
+    "I-7": "rib meets the spoke at the dome's edge; ring and arrow right",
+    "J-6": "wall-130 is one straight faint line now (F004); the rest as it was",
+    "K-6": "unchanged: arrow tip on free paper, tower whole",
+    "J-7": "unchanged: stairs, plinth and terrace foot right",
+    "K-7": "unchanged: landing opens into the tower, name clear",
+    "F-7": "unchanged: stairs and plinths right",
+    "G-7": "ring, spoke and arrow right; rib starts at the dome's edge where the spoke ends",
+    "F-8": "unchanged: walkway, spoke and stairs right",
+    "G-8": "west rib is a narrow band of two lines from the spoke's end (F002)",
+    "H-8": "ribs end on the middle circle (F002); leader's dot in clear space of the dome, both arrows where they were",
+    "H-9": "unchanged: bridge's gate, basins and way in right",
+    "I-8": "leader passes south of the ring's end and crosses only the dome; east rib a band of two lines (F002)",
+    "I-9": "leader runs 4 px beside the forecourt's corner, wall-346, with 18 px free on the ring's side: new low finding; z3m4's arrow as before",
+    "J-8": "unchanged: spoke, walkway and arrow right",
+    "J-9": "unchanged: terrace, stairs and basins right",
+    "F-9": "unchanged: terrace, basins and stairs right",
+    "G-9": "unchanged: tunnel mouth, stairs and plinths right",
+    "F-10": "unchanged: terrace's end and tower's landing right",
+    "G-10": "smaller plinth stands free of the ledge, its inner circle still readable (F003)",
+    "F-11": "unchanged: tower head, way in and arrow right",
+    "G-11": "unchanged but for the smaller plinth above it; arrow and name right",
+    "H-10": "unchanged: bridge's gate and stairs right",
+    "H-11": "unchanged: south front and name right",
+    "I-10": "smaller plinth free of the ledge (F003); leader passes well clear of the terrace",
+    "I-11": "leader clear of Ve'Lugannon Palace and its arrow",
+    "J-10": "unchanged: terrace's end and tower's landing right",
+    "J-11": "leader passes west of the tower and stops above the shrine's name",
+    "H-12": "unchanged: hall and way in right; the shrine's name stands clear to the east of it"
+   },
+   "summary": "The map now has what the ticket asks for: The Shrine of Ru'Avitau with its number stands clear south of the ring, with a leader to the dome, and every other name is clear too. The ribs, the two plinths and the covered line are put right. Left are the tone of two outer islands, for compose, and one low blemish on the new leader."
   }
  ],
  "findings": [
@@ -178,6 +233,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged. In the finished map floor-297 is #ebca86 and floor-294 #e7c47d at their middles, floor-300 and floor-303 are both #f1d9a9, though all four lie at 68 to 71 yalm."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: floor-297 is #ebca86 and floor-294 #e7c47d at their middles, floor-300 and floor-303 are #f1d9a9, at the same height."
     }
    ]
   },
@@ -200,7 +262,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The dome's ribs stop short of its middle circle",
@@ -232,6 +294,13 @@
       "dome-rib-w",
       "dome-rib-e"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Each rib is a narrow band of two lines from the spoke's end at the dome's edge, opens, and ends on dome-top, as on the game map."
     }
    ]
   },
@@ -251,7 +320,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Two plinths on the south terrace lie on the ledge",
@@ -283,6 +352,13 @@
       "plinth-south-terrace-w-in",
       "plinth-south-terrace-e-in"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both outer circles are smaller and stand free of the ledge, with a little floor showing all round."
     }
    ]
   },
@@ -301,7 +377,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "wall-130 shows a small hook under the outer walkway",
@@ -330,6 +406,13 @@
      "changed": [
       "wall-130"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-130 is one straight faint line from wall to wall; the hook is gone."
     }
    ]
   },
@@ -349,7 +432,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Map #1, #2 under The Shrine of Ru'Avitau crosses the ring's edge",
@@ -372,6 +455,44 @@
       "exit.zone_line:z3m4",
       "exit.zone_line:z3m0"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Name and number stand together at 1120,1475, clear of every line and name; the ring's edge is free. The leader crosses only the dome, and the arrows of z3m0 and z3m4 are where they were."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "I-9/c1",
+   "box": [
+    1140,
+    1098,
+    1170,
+    1124
+   ],
+   "ids": [
+    "exit.zone_line:z3m4",
+    "wall-346"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The shrine's leader grazes the corner of the forecourt",
+   "text": "Between its bends 1107,1080 and 1166,1122 the leader of exit.zone_line:z3m4 passes 3.8 px from the middle of wall-346 at its corner 1145,1111, so that hardly any paper shows between the two lines, while 18 px are free on the other side, to the ring's end wall-325 (N-11). Right looks like: the leader about midway between the two. With the bends at 1112,1075 and 1171,1118 it measures 10 px to wall-346, 12 px to wall-325 and 20 px to this exit's own arrow. Keep the dot, the name and the arrow where they are.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
