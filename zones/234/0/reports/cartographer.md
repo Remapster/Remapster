@@ -37,3 +37,14 @@ There were no remarks and no open findings. I drew the map anew from the traced 
 
 - F015: fixed. The bank beside the ramp to the Zeruhn Mines has a natural line, wall-43, from 534,903 to the cliff at 554,934. The ground north of it stays open, as people walk round there.
 - brief.md changed only by my own handoff notes; nothing else in the drawing changed.
+
+# Run of 2026-12-30, round r0
+
+- depot-lane-upper-end: done. The closed corner south of the lane west of the Depot is laid floor now (floor-31), marked as out of reach, as is wall-35 on its south side. wall-35 got one more point, at 782,1140, on its old line, so that the floor ends on it. The wall at y 1093 from x 728 to 755 and the wall at x 728 are as they were. No wall stands at the gold edge of the Depot.
+- The ticket's stair in Ore Street (R-06, I-6): nothing to change in the drawing. The stair, its landing, the deck to it and the dashed passage are there and open. The gold over them is the decorator's; the handoff ore-street-stair-notch gives the outline to leave free, x 1179 to 1214 and y 742 to 794.
+- Nothing else in the drawing changed, so F001 to F007 and F015 stay as they were.
+
+## Unsure
+- How far the notch should go. R-06 speaks of the stair; I ask for the landing and the deck too, as people reach the stair only over them. In the game one roof covers all of it.
+- The game map has a short line at x 753, from y 1093 to about 1116, in the new corner. In the 3D view it is a low wall. The remark does not ask for it, so I left it out.
+- Until the gold is drawn, the new floor has an open edge at x 782.
