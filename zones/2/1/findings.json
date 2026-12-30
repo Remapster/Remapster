@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "2/1",
- "next_id": 8,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -201,6 +201,60 @@
     "decorator:river-course-water": "followed"
    },
    "summary": "The river now follows the game map from H-5 to L-12: its two arms join at K-11 and it runs on to L-12, with no steps in the shores and no strips on the east bank. The landings keep the data's shapes and join the new shores without a gap. Only a tiny loop where two lines meet at I-9 is left, a blemish."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-30T07:26Z",
+   "reviewed": {
+    "decor.svg": "d81d8658d534191dd75c3831e19e550e6443e853",
+    "drawing.svg": "75929a9373926aa3a2544d44db03674f5abb77da",
+    "labels.json": "82dde2975991f6815356ccff23584204f6444ffd",
+    "map.svg": "5d5a8126e9d637e797dcb9943d2d47f086cc9162"
+   },
+   "coverage": {
+    "G-4": "river end fades between two open shores, tapered lines; as the game map",
+    "H-4": "east shore of the river's end, clean, fades out",
+    "G-5": "west shore only, clean",
+    "H-5": "both shores and islet wall-36 clean, water up to the lines; no floor at the ways to 2/2, as bank-north-ways explains",
+    "I-5": "east shore wall-9 in one smooth line, paper beyond, no strips of land",
+    "I-6": "both shores and the tongue between the arms clean; out of reach in the data and bare paper, as on the game map",
+    "G-6": "landing, tunnel mouth and leader clean",
+    "H-6": "pier and shore clean; door _02t belongs to the barge, nothing to open",
+    "G-7": "landing clean; at d4 the floor runs on open into the closed bay of H-7, raised",
+    "H-7": "bay (946..1008, 914..946) is plain floor open to the landing, but out of reach and pale on the game map: raised",
+    "F-7": "west end of the landing and the Newtpool leader, clean",
+    "F-8": "dashed tunnels clean; the end at (784,1044) is closed, no exit is in the data",
+    "I-7": "islands closed all round, paper inside, as the game map",
+    "J-7": "east shore clean; Emfea Waterway clear of it",
+    "I-8": "islands closed, paper inside, out of reach; water between them fills to the lines",
+    "J-8": "east bank is bare paper with its shore line, no strips; clean",
+    "G-8": "tunnels and west landing clean; at d1 the floor runs on open into a closed bay, raised",
+    "H-8": "bay (944..976, 976..1013) is out of reach and pale on the game map, drawn as open floor: raised; islet wall-t92dc1 bare as settled (F003)",
+    "G-9": "bay (912..949, 1126..1168) lies behind an unseen wall at (911,1122), drawn as open floor: raised; tunnels and islet clean",
+    "H-9": "arm (972..1040, 1136..1202) is out of reach and pale on the game map, drawn as open floor: raised",
+    "F-9": "dashed tunnels join up; the end at (724,1140) closed, no exit in the data",
+    "F-10": "tunnel to Jugner Forest runs through, open at its end",
+    "I-9": "the tiny loop at (1135,1184) is still there (F007); the rest of the landing's shore is clean",
+    "J-9": "bay (1262..1302, 1168..1232) is out of reach in the data, drawn as open floor: raised",
+    "I-10": "landing, knoll and walls clean",
+    "J-10": "pier clean, door _02s belongs to the barge; at b1 the floor runs on open into the bay of J-9, raised",
+    "K-9": "both shores clean, the south island begins closed",
+    "L-9": "east shore only, no strip of land; clean",
+    "K-10": "south island closed, paper inside, out of reach; as the game map",
+    "L-10": "east shore only, no strip of land; clean",
+    "G-10": "landing and tunnel clean; ledge-1 tapers where the slope can be walked",
+    "H-10": "ledge-1, knoll and shores clean; people walk round the west end of the ledge, so it needs no red arrow",
+    "H-11": "river's south end fades between two open shores",
+    "I-11": "tunnel mouth at (1196,1356) open; the dead end at (1166,1361) stops short of the landing, as handed on",
+    "J-11": "shore wall-12 clean; the leader of South Landing crosses paper only",
+    "I-12": "tunnel to Jugner Forest and its cave clean",
+    "K-11": "the two arms join south of the island, both shores clean",
+    "L-11": "east shore clean, no strip of land",
+    "K-12": "river goes on to L-12, clean",
+    "L-12": "river's end fades between two open shores that taper"
+   },
+   "summary": "The river, tunnels, exits and names are right and unchanged. Bays of ground nobody can reach beside the landings are still drawn as plain floor, open to the landing, so the map does not have what the regeneration ticket asks for. Four of them are for the cartographer; the one at J-9 needs an editor, as the game map colours it as land."
   }
  ],
  "findings": [
@@ -517,6 +571,79 @@
    "history": [
     {
      "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The drawing has not changed: at (1135,1184) wall-26 still turns back in the narrow hook, and the finished map shows the eyelet at zoom 8."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "H-9/b3",
+   "box": [
+    906,
+    912,
+    1042,
+    1206
+   ],
+   "ids": [
+    "floor-1",
+    "floor-3",
+    "floor-4",
+    "wall-20",
+    "wall-21",
+    "wall-23"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Four closed bays beside the landings read as floor people can walk to",
+   "text": "Four bays run on from the landings as plain floor, with no line at their neck and with walls at full strength, so a player would think they can walk in. reachable.geojson has all four out of reach, and the game map leaves them without its floor colour while it colours the landings beside them. Both conditions of F-03 hold, so each is a part nobody can reach. They lie at the landings' own height, so they are not raised ground (F-05): the floor stays.\nThe bays, and about where people stop: (1) H-7, x 944 to 1008, y 914 to 950; unseen walls at (935,950) and (943,958) to (943,963). (2) H-8, x 944 to 976, y 976 to 1013; unseen wall (946,970) to (959,977), stops both ways. (3) G-9, x 906 to 949, y 1126 to 1168; unseen wall (912,1120) to (908,1123), stops both ways. (4) H-9, x 972 to 1040, y 1136 to 1208; no unseen wall crosses this neck, but the reached floor ends at about x 1002 on steep ground, with a drop at (1010,1215) to (1016,1208).\nRight: a natural wall line at full strength across each neck, from the rock to the shore, about (936,946) to (944,958); (946,984) to (956,976); (906,1138) to (913,1126); (1000,1201) to (1009,1209). Check each against the heights. Behind it the bay keeps its floor, and its own lines get data-unreached=\"1\". For that, split wall-20, wall-21 and wall-23 at the necks; their parts round the landings keep full strength. Also in: G-7, G-8, H-7, H-8, G-9.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "data",
+   "cell": "J-9/c4",
+   "box": [
+    1250,
+    1166,
+    1304,
+    1246
+   ],
+   "ids": [
+    "floor-5",
+    "wall-26"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "For the editors: is the bay north of the South Landing's pier closed?",
+   "text": "The regeneration ticket names this bay, (1282,1209), as closed ground drawn as floor. It is still plain floor, open to the landing at about (1260,1238). The two sources disagree. The data has it out of reach: the reached floor ends at about x 1256, among rocks with steps of about 2 yalms at (1253,1237) to (1264,1244), and no unseen wall crosses the neck. The game map gives the bay the same floor colour as the landing, unlike the four bays by the western landings. F-03 leaves such a case to an editor. If it is closed: a wall line at full strength across the neck, about (1249,1234) to (1264,1246), and data-unreached=\"1\" on the bay's own lines behind it, with the floor kept. If people can get in, it stays as it is. Also in: J-10.",
+   "history": [
+    {
+     "loop": 4,
      "round": 0,
      "by": "reviewer",
      "status": "open",
