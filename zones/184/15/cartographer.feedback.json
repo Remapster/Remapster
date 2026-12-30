@@ -35,6 +35,23 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "west-corridor-barrier",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "J-8: draw one built wall straight across the corridor between the great hall and the spiral stairs, at x 1216 px, from the north wall at y 1009 to the south wall at y 1039. No opening and no door symbol. The floor on both sides, the corridor west of it and the spiral stairs stay.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: a shut door stands there. In the collision data it is closed over the full width, from the east and from the west, and no door is listed there. A door that never opens has a wall line (E-01). The proof that it never opens: a door that moves has a door number and is not in the fixed collision, while this one has no number and is part of it. The door _4e1 at the same spot in Upper Delkfutt's Tower does open, but it belongs to that zone's own copy of the corridor.",
+   "applies_to": {
+    "box": [
+     300.0,
+     250.0,
+     308.0,
+     262.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }
