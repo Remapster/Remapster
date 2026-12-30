@@ -1,16 +1,16 @@
-# Review r0 of 99/6, regeneration ticket #441
+# Review r1 of 99/6, regeneration ticket #441
 
-One new finding, medium, for the decorator: the three spurs of the round deck lack their red one-way arrows. The remark no-gallery-arrow is followed: the arrow is gone and the ledge stays.
+F005 is fixed: the three spurs of the round deck have their red one-way arrows. Nothing new was found and nothing is open. The south gallery has no arrow, as the remark no-gallery-arrow asks.
 
 ## The ticket's arrow change (#334)
 
-The map has no red arrow now, so there is nothing on it that could show the new glow, the faded wall line or the longer two-way tail. If the spurs get their arrows, check it on those.
+The three new arrows have the narrow, bright glow, and the lines they cross fade in it. The map has no two-way arrow, so the longer tail does not apply here.
 
 ## Routes
 
 - Passage to 99/1 and 99/2 (I-8/c4) to the gallery, round by I-8, I-7 and H-7 to H-8: clear.
 - Gallery (H-8/a2) by the west walkway to the chamber (G-8): clear, the chamber is a plain dead end.
-- Gallery (I-8/b2) over the bridge to the round deck (H-8): clear. The three spurs end without a reason: raised.
+- Gallery (I-8/b2) over the bridge to the round deck (H-8): clear. The three spurs end in one-way drops to the garden, now with arrows (F005).
 - Passage (I-8/c4) by the dashed way under the gallery to the garden (I-8/a3): clear.
 - Garden to the low way west (H-7/a4) and the low way north (I-7/b3): both end at a wall, as the zone has nothing beyond.
 

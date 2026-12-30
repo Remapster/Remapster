@@ -96,6 +96,27 @@
     "decorator:no-gallery-arrow": "followed: drop.gallery is gone, nothing takes its place, and ledge-tfb2bf runs on unbroken"
    },
    "summary": "The red gallery arrow is out as the editors asked, its ledge stays, and the zone's own changes (west walkway, tower deck with bridge, closed low ways) are drawn as the last run left them. One thing is missing: the three spurs of the round deck are open jump-off points and have no red arrow."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-30T09:46Z",
+   "reviewed": {
+    "decor.svg": "9d06fa5755c56c88ef83d4b47305020a0a196aa3",
+    "drawing.svg": "aabebdf4c13f44f51290fd6ec39a24eaafdc25d1",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7e0388303ebe32d057605daad83ff6715ba7045a"
+   },
+   "coverage": {
+    "G-7": "Empty paper, nothing changed; the gone way west is left out.",
+    "G-8": "Walkway and chamber unchanged, open to the gallery.",
+    "H-7": "drop.spur-north crosses the end of the north spur, its head on the garden's shore, clear of the gallery's edge and the palms. The low way west is unchanged.",
+    "H-8": "drop.spur-west and drop.spur-south cross the ends of their spurs, tails on the deck, heads on the lower level with room round them. The end lines fade in the glow. The rest is unchanged, no arrow at the south gallery.",
+    "I-7": "Unchanged: the low way north is closed at y 896, its dashed sides run to the garden.",
+    "I-8": "Unchanged: the bridge, the gallery's edge and the way east are clean.",
+    "I-9": "Unchanged: the corner tower is closed and the way to 99/1 and 99/2 fades out."
+   },
+   "summary": "The three spurs of the round deck now have small red one-way arrows, with the narrow bright glow and the faded line of the ticket. The south gallery stays without an arrow, as the editors asked. Nothing new was found."
   }
  ],
  "findings": [
@@ -327,7 +348,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The three spurs of the round deck lack their red one-way arrows",
@@ -351,6 +372,13 @@
       "drop.spur-north",
       "drop.spur-south"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop.spur-west, drop.spur-north and drop.spur-south stand across the three end lines and point outwards. At size 0.3 each tail fits its spur and each head is clear of the gallery's edge. The handoff says that nobody has tried the drops in the game."
     }
    ]
   }
