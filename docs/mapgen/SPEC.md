@@ -1711,7 +1711,7 @@ Added 2026-12-24. Akaden wants the addon to draw the maps from their SVG on the 
 3. **Fades.** Water that fades out, and the paper round symbols on the ground, are bands of paper on top. Walls, coasts and fills that fade are cut into 16 steps (`FADE`) themselves, because something else may lie under them. These shapes go on past the grid, where the line in `map.svg` ends (section 44).
 4. **What an editor hid** gets no shapes, and what an editor drew in `.art` is never cut or marked.
 
-`mg compose-addon <map or map.svg> [--out DIR]` makes the addon's two files, by default in `addon/` of the work root. It needs only `map.svg`: no game data, cache or run. Nothing of it is committed.
+`mg compose-addon <map or map.svg> [--out DIR]` makes the addon's two files, by default in `addon/` of the work root. It needs only `map.svg`: no game data, cache or run. Nothing of it is committed. What it leaves out because the addon draws it itself, such as the title and the paper, is in `assets/targets/addon.json` (section 56).
 
 - **`<zone>-<id>.svg`**: the map with the shapes in place of the pictures, without its labels, leaders, metadata, and whatever nothing uses. The arrows of the exits stay, as they show a direction on the map, and so does all `.art`.
 - **`<zone>-<id>.json`**: what the addon draws itself, upright however the map is turned.
@@ -1726,7 +1726,7 @@ It stops with a message, and makes the other maps, when a map was composed befor
 **What the addon shows live** (2026-12-27, asked for by Akaden). A ship that comes and goes lies at its dock on the finished map, and the addon draws it where it is in the game. So it has a mark, `data-live="ship"`, on its `<use>` in `decor.svg`.
 - The stencils `ship-airship`, `ship-ferry` and `ship-manaclipper` have `live` in `tokens.json`, and `yalms`, the side of their picture in the game. `size_px` is that size on the maps they are for: 3.2 px a yalm in the cities, 0.8 in Bibiki Bay. The middle of the picture is the point that the game gives for the ship, the bow is up.
 - compose makes the map as if they were not there (`take_live`), and then lays them over all else that the decorator drew, in `decorations.gen.live`. So the fade of the sea, the paper round what stands in the water and the coast are the same with and without a ship, and the addon's map has no gap where one was.
-- `compose-addon` leaves out whatever has the mark, in every theme (`addon.without_live`). Its two files are the same as those of a map without the ship, to the byte (`test_live.py`). An addon that knows no ships shows none.
+- `compose-addon` leaves out whatever has the mark, in every theme (`ships` in section 56, `addon.without_live`). Its two files are the same as those of a map without the ship, to the byte (`test_live.py`). An addon that knows no ships shows none.
 - The map editor lists the three as stencils, gives a new one its mark and refuses a ship without it. `svgq.py decor-check` names one without it to the decorator and the reviewer. `reach` does not take a ship for a wall.
 - The addon's own pictures of them are made from the same stencils: `python -m tools.addon.ships` ([`tools/addon/README.md`](../../tools/addon/README.md)). So Spalose draws each ship once.
 
@@ -1734,7 +1734,7 @@ It stops with a message, and makes the other maps, when a map was composed befor
 - The stencils `banner-sandoria`, `banner-bastok` and `banner-windurst` hold the words too, in the classes `rm-t-nation_of` and `rm-t-nation`, so that Spalose draws each banner in one file. Their crests are redrawn as vectors after the hand-drawn ones.
 - The decorator puts it in `decor.svg` as a `<use>`. `svgq.py banner` (`agent/svgbanner.py`) knows the nine maps and says where it fits, at 100, 80 or 70 % of its size, and whether one that is there covers something. Nothing asks for a banner: a map without one is complete.
 - compose takes it out of the decor (`take_banner`), makes the map as if it were not there, and lays it on last, in `ornaments.gen.banner`. `compose.json` counts it as `banner`. The title and the compass look for their places round it (`title.obstacles`).
-- `compose-addon` leaves `ornaments.gen` out, so its files are the same with and without the banner (`test_banner.py`).
+- `compose-addon` leaves the banner out (`banner` in section 56), so its files are the same with and without the banner (`test_banner.py`).
 
 **compose checks it at once** (2026-12-24, asked for by Akaden). After each `map.svg` that is not a preview, `compose` runs the same code (`addon.build`) on it and saves none of what it makes. A problem is a warning: a line under compose's own in `mg compose` and `mg run`, and `addon_problem` in `compose.json` (null for a good map). `map.svg` is written and compose succeeds, as with `contract_missing`: a failed compose sends the roles round again (section 22.7), and none of them can take a picture out of an `.art` layer. `mg compose-addon` still checks for itself, because `map.svg` can be edited by hand after compose.
 
@@ -1797,7 +1797,7 @@ To correct one: `mg levels 9/2 9/6 --set 2`, then `mg title` and `mg compose` fo
 
 **Finished maps** get a title with `mg title <map>` (or `--finished`) and `mg compose <map>`, then `mg picture <map>`; commit `title.json`, `map.svg` and the picture. The title alone does not make them out of date, the letters of section 44 do.
 
-**The addon** shows the zone's name in its header, so `compose-addon` leaves `ornaments.gen` out. `gone` does not compare that layer.
+**The addon** shows the zone's name in its header, so `compose-addon` leaves the title out. `gone` does not compare that layer.
 
 ## 44. The letters of the grid: `draw.grid_letters`
 
@@ -1844,7 +1844,7 @@ Then there is no compass, and `compass.json` says why.
 
 **Finished maps** get one with `mg compass <map>`, then `mg compose <map>` and `mg picture <map>`; commit `compass.json`, `map.svg` and the picture.
 
-**The addon** has a north mark of its own and can turn the map, so `compose-addon` leaves the compass out with the rest of `ornaments.gen`.
+**The addon** has a north mark of its own and can turn the map, so `compose-addon` leaves the compass out.
 
 ## 46. Alternates: `alternate.py`, `svgpatch.py`, `differs.py`, `late.py`, `merge.py`
 
@@ -2229,6 +2229,32 @@ Added 2026-12-29, decided by Akaden ("Yes, both limits: 44.9 degrees and half a 
 **Start points.** The new limits can cut off the place where the flood starts. On 40/0 the only exit's marker stands on a path behind a barricade, and 99 % of the ground went. Where the floor at the marker of such an exit is not a tenth of another one within 16 px, the error of a marker, the flood starts on both (`reach.entrances`).
 
 **Ground that people get to and the data now leaves out.** The floor is joined by what the collision shows, so a closed gate or a stretch that people cross in another way cuts it. The map then needs a start in its `settings.json`. Known, for their next full run: the pier of 232/0 (1,127 yalm², too little for the warning), the fields in the north-east of 267/0 and its way to Outer Ra'Kaznar (47,300), places at the edge of 39/0 (13,400), the glade of 261/0 past its block and the ends of its ways north (8,100), and two yards on 241/0 (1,200). The walker does not put such ground back by itself: it needs the finished floor first, so setup would have to make the floor twice, and its own code would become one more reason for the data of a map to be out of date.
+
+## 56. The targets: `targets.py`, `assets/targets/`
+
+Added 2026-12-30, decided by Akaden. `mg compose` draws the whole map into `map.svg`. What is made from that for one use of it is a target, and `assets/targets/<name>.json` says what it does without. A target only reads `map.svg`, so a change of one makes no finished map stale and opens no ticket.
+
+| key | what it says |
+|---|---|
+| `format` | 1 |
+| `about` | for people: who uses it, and why it leaves out what it does |
+| `output` | `addon`: the two files of section 41 |
+| `leave_out` | what of the finished map it does without, by the names below |
+| `markers` | the kinds of markers drawn on the map. None for the addon, which draws them itself |
+
+| name | in `map.svg` | section |
+|---|---|---|
+| `title` | `title` | 43 |
+| `compass` | `compass` | 45 |
+| `banner` | `ornaments.gen.banner` | 41 |
+| `grid-letters` | `grid.letters` | 44 |
+| `paper` | `texture` | 47 |
+| `torn-edge` | the clip and all else that `edge.off` takes away | 49 |
+| `ships` | whatever has `data-live` | 41 |
+
+These are all there are (`targets.PARTS`), and a name that nobody knows stops the command. When compose puts something new on the map that the addon should not get, it needs a name here and a place in `addon.json`.
+
+The one target now is `addon`, which `mg compose-addon` makes.
 
 ## Review responses
 

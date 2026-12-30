@@ -6,8 +6,9 @@
 | `ornaments/` | `title.svg`, the shape of a map's title: scroll, map line and levels. Edit it in Inkscape and keep the ids; the file says what each is for (docs/mapgen/SPEC.md, section 43). `compass.svg`, the compass, in the same way (section 45). |
 | `edge/` | `torn.svg`, the outline of the torn edge, one path traced from Spalose's margins. `mg compose` ends every map there but the towns' (docs/mapgen/SPEC.md, section 49). |
 | `paper/` | `sheet.webp`, the paper sheet: Spalose's old paper without its grid, and what `map.svg` links to, two pictures of it for each theme, made with `./mgpy tools/style/paper.py` (docs/mapgen/SPEC.md, section 47). |
+| `targets/` | What a finished map is made into for one use of it, one file for each, such as `addon.json`: what the addon does without (docs/mapgen/SPEC.md, section 56). |
 | `style/` | The map style as data: `tokens.json` is the one to edit; `tokens.css` and the preview sheet are built from it with `./mgpy tools/style/build.py --png`. `measured.json` is what `tools/style/measure.py` read off the art. The rules in words: [`docs/style/`](../docs/style/README.md). |
 | `examples/style/`, `examples/ornaments/` | Crops of the hand-drawn maps, for people. mapgen's agents never get them: its guards name `assets/examples`. |
 | `examples/gallery/` | Pairs of measured heights and hand-drawn map (`mg gallery`). An agent gets those of other zones than its own. |
 
-`paper/` is under [the licence of the art](../ART-LICENCE.md). `stencils/`, `ornaments/`, `edge/`, `examples/` and `style/` are under the licence of the code, the last two also where they show parts of the hand-drawn maps. So are the pictures of ships in the theme `paper`, as they are made from the stencils.
+`paper/` is under [the licence of the art](../ART-LICENCE.md). `stencils/`, `ornaments/`, `edge/`, `targets/`, `examples/` and `style/` are under the licence of the code, the last two also where they show parts of the hand-drawn maps. So are the pictures of ships in the theme `paper`, as they are made from the stencils.
