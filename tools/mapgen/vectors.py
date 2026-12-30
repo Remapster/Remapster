@@ -275,6 +275,7 @@ def add(root, shades, tokens):
         if (stairs := doc.ids.get('steps.gen.stairs')) is not None and stairs.get('mask'):
             doc.cut(drawn(stairs), ways, True)
         doc.cut(drawn(doc.ids['terrain.gen.context']), ways, False)
+        doc.cut([e for e in drawn(doc.ids['decorations.gen.decor']) if e.get('mask') == 'url(#rm-way-fade)'], ways, False)      # the tints on them
     for name, colours in shades.get('ways', {}).items():
         carry_on(doc, doc.ids[name], colours, ways)
     roads(doc)
