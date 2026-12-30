@@ -1,28 +1,26 @@
 # North Gustaberg [S], map 88/0: cartographer, round r0
 
-The regeneration ticket (#350) and one finding. Only the closed ways are changed.
-
-## Ticket: nothing behind a closing (E-11)
-
-- **E-7**, palisade: the map ends at the line from (571, 845) to (587, 845). The floor and the paler walls north of it are out.
-- **E-11**, stone gate: the map ends at the line from (563, 1456) to (585, 1463). The whole way behind it, to the former exit at E-12, is out.
-- **H-11**, stone gate: the map ends at the line from (970, 1338) to (969, 1353). The way behind it is out.
-
-The closing lines were there already and did not move. The walls beside them end on them.
+One finding, and the same fault in two more places. The rest of the drawing is unchanged.
 
 ## Finding
 
-- **F004**, C-8: fixed, in another way than proposed. The south side tunnel was the way to the lost exit and nobody can reach it, so it is out whole (E-11). The bank's line closes the place where it began.
+- **F005**, J-3: fixed. The map ends at the palisade, from (1298, 411) to (1303, 418), and at the west foot of the large rock down to (1303, 424). The land behind it is out, with the cave at K-3.
 
 ## Remarks
 
-- **gone-exit-k3**, **gone-exits-k6**: already done in the last run, and unchanged. People can walk into the three caves, so they stay, closed where their ground ends.
+- **gone-exit-k3**: the way is closed, now at the palisade, because nobody gets as far as the cave.
+- **gone-exits-k6**: both ways are closed, now at the mouths. Until now the two caves were drawn as short covered ways with a line across the far end. Rocks that are new in this zone lie across both mouths, and the reached floor stops at them, so the caves are out (E-11). No finding asked for this.
 
 ## Left as it was, on purpose
 
-- The foot of the gorge, with its banks, low bridge, cave and north tunnel, keeps its paler lines (F-03). Nobody can reach it, but no gate, wall or palisade shuts it off.
-- The loose ends of the ramp at F-9, the door at F-7, the drops and the small island at J-7, which the final checks list, have nothing to do with the closings.
+- The closings at E-7, E-11 and H-11, and the foot of the gorge with its paler lines (F-03).
+- The terraces of Zegham Hill: people reach them; what the brief lists as out of reach there is nearly all steep faces.
+- `ledge-1`, whose place in the drawing order the original changed: the line itself is here, beside a drop of about 5 yalms. The sandbox does not show the original's order, and the order changes nothing in how the line looks.
+- What the final checks still list: three loose ends of the ramp at F-9, the door at F-7 (it stands open between the gate's halves), and small drops with no line. None is at a place changed now.
 
 ## Unsure
 
-- Whether the editors count the gorge as land behind a closing, because its exit at C-8 is lost. Then its banks, low bridge, cave and north tunnel would go too, and the creek would stay.
+- K-6: whether the editors want the two caves gone or kept as short closed ways. That nobody gets over the rocks comes from the height map, the 3D pictures and the simulated walker; nobody has tried it in the game.
+- The ridge east of the summit of Zegham Hill, near (1303, 896), is out of reach in the data but is floor here, as in the approved original.
+- The gorge: whether it counts as land behind a closing, because its exit at C-8 is lost.
+- The brief speaks of the trims `land` and `gorge`, but the sandbox has only one, `L0`. Its texture shows the creek, the low bridge and the ends of the side tunnels, but its height map has nothing at the foot of the gorge. The banks and the cave behind the waterfall could not be checked again in this round.

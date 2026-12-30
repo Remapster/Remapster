@@ -60,6 +60,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a2c06625bbc5e2a44f30dee5d2956e132f6b0860",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -217,15 +235,62 @@
    "at": "2026-12-26"
   },
   {
-   "id": "caves-covered",
-   "text": "The three caves at K-3 (1394, 372), K-6 (1362, 724) and K-6 (1458, 756) can be walked into but are no exits here. They are drawn as covered ways (E-08) with their mouths open to the field. The short line across the far end of each is on purpose: the ground ends there and the way is closed (gone-exit-k3, gone-exits-k6; E-01). No exit labels. The game map does not show them.",
+   "applies_to": {
+    "box": [
+     1298,
+     350,
+     1408,
+     426
+    ]
+   },
+   "id": "closed-palisade-j3",
+   "text": "A palisade (saku_00, saku_01) shuts the way at J-3 from the north rock at (1298, 411) to (1303, 418); a large rock fills the rest to the south edge at (1303, 424). The map ends there as a closed wall. All land behind it is left out on purpose (E-11, F005), and the cave at K-3 went with it: gone-exit-k3 asks for that way to be closed, and it now is closed earlier, at the palisade. The texture, and the game map where it shows that land, are no reason to draw it: no floor, trees, landmark, name or arrow there. That includes the beastmen's hut at (1335, 409).",
    "for": [
     "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1344,
+     712,
+     1480,
+     768
+    ]
+   },
+   "id": "closed-caves-k6",
+   "text": "Changed without a finding: the two caves at K-6 are taken out, and the wall runs past where their mouths were, (1350, 730) and (1445, 764). Rocks that are new in this zone (gu_i04_h, gu_i01_h; places 38 and 71) lie across both mouths, 3 to 5 yalms above the field in the height map with no gap seen, and reachable.geojson stops at them. So nobody gets in, as at J-3, and E-11 leaves out what lies behind. Earlier rounds, and the surveyor's note caves-no-exit, took the caves for ones that people can walk into. gone-exits-k6 asks to draw their ends where the ground ends; I read that as the ground people reach. If the editors want the short closed caves back, or somebody gets over the rocks in the game, they are floor-25, floor-26, wall-88 to wall-91, wall-93 and wall-94 of the last drawing. No arrow, name or landmark for them.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1040,
+     700,
+     1345,
+     1080
+    ]
+   },
+   "id": "zegham-terraces",
+   "text": "The brief lists large pieces of Zegham Hill as out of reach. In stops.png these are nearly all the steep faces between the terraces, and the terraces themselves are reached, so they stay floor with ledges, as in the approved original. One larger piece is the ridge east of the summit, near (1303, 896), which stands about 5 yalms above the ground at ledge-1. It is floor in the original too and is left as it was.",
+   "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -285,25 +350,25 @@
   },
   {
    "id": "watchtowers",
-   "text": "New round stone watchtowers, about 10 yalm wide, at (513, 1074), (731, 1119), (799, 1129), (838, 970), (945, 1272), (1022, 1182), (1125, 923), (1154, 771), (1182, 1054) and (1258, 1118). They are not drawn: the floor runs on under them, and they would make landmarks. A beastmen's hut stands at (1335, 409).",
+   "text": "New round stone watchtowers, about 10 yalm wide, at (513, 1074), (731, 1119), (799, 1129), (838, 970), (945, 1272), (1022, 1182), (1125, 923), (1154, 771), (1182, 1054) and (1258, 1118). They are not drawn: the floor runs on under them, and they would make landmarks.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-26"
+   "at": "2026-12-30"
   },
   {
    "id": "small-things-left-out",
-   "text": "Listed places with only small things, new or gone, stay as they were: the wooden barricades (ts_barri), lanterns, the palisade pieces at J-3 that people walk past, the gone gu_w plants and rocks. The twin towers at E-9 (644, 1088) stand up in the rock, off the floor. The broken stone walls of the eastern field, near (1435, 933), (1468, 990), (1522, 896) and (1555, 992), are each under 30 px long and thin; no line is drawn for them, as in the original.",
+   "text": "Listed places with only small things, new or gone, stay as they were: the wooden barricades (ts_barri), lanterns, the short palisade pieces at J-3 west of the closing line, which people walk round, the gone gu_w plants and rocks. The twin towers at E-9 (644, 1088) stand up in the rock, off the floor. The broken stone walls of the eastern field, near (1435, 933), (1468, 990), (1522, 896) and (1555, 992), are each under 30 px long and thin; no line is drawn for them, as in the original.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-24"
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -368,6 +433,22 @@
    },
    "outputs": {
     "drawing.svg": "a5a04ade6110cb983f0b6a66c9c1ab4b4f712357"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a2c06625bbc5e2a44f30dee5d2956e132f6b0860",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   },
+   "outputs": {
+    "drawing.svg": "37e3fa8f79e31864de7fb66ab2686e9c19986730"
    }
   }
  ]
