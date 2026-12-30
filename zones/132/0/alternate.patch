@@ -1,6 +1,6 @@
 alternate 132/0 of 102/0, layout 1
-drawing.svg   from 8f57a3105e00d5b02725a2ffab65cb4aa818c1da gives 1fb5a3c711d61605afcc56cb85f5d846e33b6cb9
-decor.svg     from b9c37d84f1415b64753c3e09e3d98730cf65f717 gives a12ba9fa1c1fc433199715034a44aac411bbe6b7
+drawing.svg   from 8f57a3105e00d5b02725a2ffab65cb4aa818c1da gives 5b17aed28ce18084e55ff61929bbfc0b619e6d23
+decor.svg     from b9c37d84f1415b64753c3e09e3d98730cf65f717 gives 2e031e27823b39625f607670590aadef1c694d34
 labels.json   from 83ec20eaf0b5b65c3b419936f4b7b0196857c0b4
 --- 102/0/drawing.svg
 +++ 132/0/drawing.svg
@@ -916,7 +916,7 @@ labels.json   from 83ec20eaf0b5b65c3b419936f4b7b0196857c0b4
  L1062,1270
  L1048,1273
  L1045,1285
-@@ -2872,7 +2399,7 @@ <path id="ledge-t7953d" data-layer="walls" class="rm-s-wall" d="
+@@ -2872,12 +2399,10 @@ <path id="ledge-t7953d" data-layer="walls" class="rm-s-wall" d="
  M925,1364
  L920,1368
  L920,1376
@@ -925,7 +925,12 @@ labels.json   from 83ec20eaf0b5b65c3b419936f4b7b0196857c0b4
  "/>
  </g>
  <g id="crag-of-holla" data-name="Crag of Holla">
-@@ -3026,9 +2553,8 @@ <path id="ledge-t2b204" data-layer="walls" class="rm-s-wall" d="
+-<path id="wall-101" data-layer="walls" class="rm-s-wall" d="M1440,1040 L1483,1040"/>
+-<path id="wall-102" data-layer="walls" class="rm-s-wall" d="M1519,1053 L1572,1096"/>
+ </g>
+ <g id="ledges" data-name="Ledges">
+ <path id="ledge-30" data-layer="walls" class="rm-s-wall" d="
+@@ -3026,9 +2551,8 @@ <path id="ledge-t2b204" data-layer="walls" class="rm-s-wall" d="
  <path id="ledge-t2b204" data-layer="walls" class="rm-s-wall" d="
  M784,910
  L793,918
@@ -937,7 +942,7 @@ labels.json   from 83ec20eaf0b5b65c3b419936f4b7b0196857c0b4
  L812,934
  "/>
  <path id="ledge-t0b31e" data-layer="walls" class="rm-s-wall" d="
-@@ -3330,4 +2856,24 @@ <path id="ledge-t3fbb9" data-layer="walls" class="rm-s-wall" d="
+@@ -3330,4 +2854,24 @@ <path id="ledge-t3fbb9" data-layer="walls" class="rm-s-wall" d="
  L1431,1421
  "/>
  </g>
@@ -1067,3 +1072,13 @@ labels.json   from 83ec20eaf0b5b65c3b419936f4b7b0196857c0b4
  <use id="tree-29" data-layer="decorations" height="51.5" href="#rm-conifer" width="29.4" x="741.3" y="941.3" transform="translate(1512,0) scale(-1,1)"/>
  <use id="tree-30" data-layer="decorations" height="53.2" href="#rm-conifer" width="30.4" x="1148.8" y="959.7" transform="translate(2328,0) scale(-1,1)"/>
  <use id="tree-31" data-layer="decorations" height="59.9" href="#rm-conifer" width="34.2" x="1122.9" y="974.2" transform="translate(2280,0) scale(-1,1)"/>
+@@ -568,9 +544,6 @@ <g id="gorge-h10" data-name="Gorge at H-10">
+ <g id="gorge-h10" data-name="Gorge at H-10">
+ </g>
+ <g id="crag-of-holla" data-name="Crag of Holla">
+-<use id="crag" data-layer="landmarks" height="139" href="#rm-crag" width="146" x="1287" y="976"/>
+-<polyline id="crystal-chain-k8" data-layer="decorations" class="rm-s-detail" data-chain="crystal-chain" points="1440,1040 1483,1040"/>
+-<polyline id="crystal-chain-l8" data-layer="decorations" class="rm-s-detail" data-chain="crystal-chain" points="1519,1053 1572,1096"/>
+ </g>
+ <g id="ledges" data-name="Ledges">
+ <use id="one-way-d5" data-layer="decorations" height="18" href="#rm-one-way" width="50.4" x="528.2" y="693.55" transform="rotate(180,548,703)"/>
