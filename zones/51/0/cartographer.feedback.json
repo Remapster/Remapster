@@ -17,6 +17,23 @@
    "kind": "draw",
    "text": "At 13 places the wall line runs behind the dense wood instead of along its edge, so closed wood is drawn as open floor. At each, draw a natural wall along the edge of the wood, joined at both ends to the wall line that is there, and take away the floor behind it. The way beside it stays open everywhere. The data of the walkable floor runs through these thin walls, so do not follow it here. Points in px: (1) I-6: (1133,774) (1147,783) (1158,784) (1168,790) (1169,806) (1173,816) (1187,816); (2) I-10: (1145,1259) (1146,1264) (1136,1278) (1137,1286) (1141,1296) (1158,1297) (1162,1293) (1187,1296) (1190,1290) (1200,1283) (1194,1256); (3) H-10: (942,1338) (958,1328) (966,1330) (970,1327) (979,1325) (995,1328) (1002,1338) (1008,1341) (1007,1349) (999,1352) (998,1361) (982,1360); (4) D-12: (473,1557) (474,1552) (465,1541) (464,1533) (474,1526) (477,1520) (499,1517) (515,1520) (520,1529) (529,1530) (530,1540); (5) G-11: (812,1433) (816,1434) (830,1424) (838,1425) (848,1429) (849,1446) (845,1450) (848,1474) (842,1486); (6) J-13: (1290,1638) (1297,1645) (1295,1658) (1297,1674) (1303,1672) (1323,1672); (7) I-8: (1135,921) (1136,934) (1142,944) (1155,944) (1168,957) (1165,982) (1169,986) (1165,1007); (8) K-7: (1461,878) (1456,894) (1459,918) (1455,922) (1456,939) (1466,943) (1474,944) (1489,938); (9) E-9: (647,1161) (645,1171) (656,1181) (656,1195) (674,1200) (689,1190); (10) E-13: (659,1673) (655,1678) (657,1690) (657,1702) (653,1706) (656,1725) (654,1733), and at the tunnel (622,1734) (635,1743) (644,1743); (11) K-9: (1400,1148) (1398,1139) (1405,1136) (1411,1136) (1418,1146) (1424,1149) (1423,1157) (1414,1168) (1415,1173); (12) G-9: (892,1080) (883,1078) (880,1085) (886,1094) (893,1104) (909,1107) (930,1104) (949,1098); (13) G-6: (854,744) (848,771) (857,776) (858,785) (864,784).",
    "why": "Bev's check of 2026-12-29; an editor's word counts more: the game's collision data has thin upright walls, about 4 yalms high, along the edge of the wood at these places, and nobody can walk through them (W-08)."
+  },
+  {
+   "id": "hollow-g9",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "G-9, the hollow north of the pocket at px (840,1220). People get into it, so draw it: field floor at full strength (no data-unreached), closed by a natural wall (rm-s-wall), about along (830,1178) (820,1174) (825,1148) (820,1127) (808,1127) (809,1110) (818,1105) (821,1097) (838,1094) (840,1082) (848,1077) (867,1080) (873,1099) (883,1108) (880,1123) (869,1132) (871,1156) (839,1164) (840,1175). Two stretches of its edge are drops, each one line that both sides share, the ledge. South: the top of wall-418, from (830,1178) to (840,1175), between the pocket, which is the high side, and the hollow. North-east: wall-415 from (867,1082) to (883,1108), between the hollow, which is the high side, and the way below. Everywhere else its edge is closed. The way north-east of the hollow stays open past it, also where the remark wood-edge-walls, point 12, draws its east edge.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: tried in the game client on 2026-12-29. From the pocket people walk north at px x 829 to 830, y 1176, and fall from about 31.0 to 28.9 into the hollow (3 of 3). They get out only in the north-east, about px (878,1093), where they fall from about 23.5 to 20.1 onto the way (3 of 4 lines). Nobody gets back up at either (0 of 3 and 0 of 4). An earlier answer, that nobody crosses this bank, holds only from the north. A drop nobody can walk up has a line (W-05).",
+   "applies_to": {
+    "box": [
+     201.0,
+     268.0,
+     222.0,
+     296.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }
