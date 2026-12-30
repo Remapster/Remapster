@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -56,6 +56,25 @@
     "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
     "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9a783a5c783321ca15bbd8204fe760fa78eaf634",
+    "drawing.svg": "fc904859d91bcfb01db0b42c8425d33c2f306702",
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -88,13 +107,13 @@
     ]
    },
    "id": "trees-fewer",
-   "text": "The game map draws 36 narrow trees along the road; 21 stand here. The stencil is about four times as wide, and at the other 15 spots it would touch a field wall, a ledge or another tree. Some of the 21 stand up to about 40 px from their place; a few crowns lean over the soft edge of the road, no trunk does. tree.25, tree.30 and tree.32 made way for the new field walls (field-walls-added).",
+   "text": "The game map draws 36 narrow trees along the road; 21 stand here. The stencil is about four times as wide, and at the other 15 spots it would touch a field wall, a ledge or another tree. Most of the 21 stand up to about 40 px from their place. No crown lies on the road any more (L-07): tree.3, tree.5, tree.6 and tree.34 moved 4 to 7 px. tree.14 had no room between road and cliff in G-8 and moved 52 px north-east, to (932, 924).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -151,7 +170,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "fountain-labels",
    "applies_to": {
     "box": [
      225,
@@ -160,6 +178,7 @@
      1400
     ]
    },
+   "id": "fountain-labels",
    "text": "Fountain of Promises and Fountain of Partings stand where water-names.json has them, with its line breaks. Fountain of Partings is 14 px further south, as the grid line at y 1216 ran through it (N-05). Both keep a leader, though N-08 names ponds without one: they stand over 200 px from their ponds and the game map draws the leaders too. The leaders end on water, so svgq.py leaders reports no floor there.",
    "for": [
     "reviewer"
@@ -167,6 +186,43 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "partings-arrow",
+   "applies_to": {
+    "box": [
+     556,
+     1268,
+     602,
+     1326
+    ]
+   },
+   "text": "The red arrow across ledge-4 follows the remark partings-drop-arrow: at (576, 1297), pointing north, 0.4 of its size. It stands on the vertical grid line at x 576, because the remark gives that spot. Nobody tried the drop in the game as far as I know.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "crystal-chains-laid",
+   "applies_to": {
+    "box": [
+     1328,
+     775,
+     1496,
+     1370
+    ]
+   },
+   "text": "chain.1 to chain.5 have the points of the remark crystal-ridges-as-chains; compose lays the links. Short bits of the walls under them show past the links where the walls run on to the cliff, by up to 10 px. The way round the north tip of chain.5 at (1388, 1289) is open on purpose (crystal-way-round). chain.4 in K-9 has no wall under it.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -219,6 +275,24 @@
    "outputs": {
     "decor.svg": "6fef83876e8809fc867c1079cab4eb38cc73987a",
     "labels.json": "2d029d8efb46ba3832bdbf21d39323d15a96d43d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9a783a5c783321ca15bbd8204fe760fa78eaf634",
+    "drawing.svg": "fc904859d91bcfb01db0b42c8425d33c2f306702",
+    "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+    "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+    "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+    "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+    "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+   },
+   "outputs": {
+    "decor.svg": "704da002df1520faaed1980117ebae82d7af5b86",
+    "labels.json": "959bc7148641a4f9a758522a95aefd52477280fc"
    }
   }
  ]
