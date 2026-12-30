@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "12319572d978d2903d22f160298b4888c3a17487",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -67,14 +85,14 @@
     ]
    },
    "id": "caves-trail",
-   "text": "Two caves (8 to 14 yalms down) run under the clearings and are not on the game map. They are drawn as covered ways: paper floor, dashed sides. The clearing above them is on floor-L0 as one piece, not split into floor-L1. Each has an open trench as its mouth, at (1200, 1072) and (1328, 1360). The south-eastern cave runs on past the clearing's wall.",
+   "text": "Two caves (8 to 14 yalms down) run under the clearings and are not on the game map. They are drawn as covered ways: paper floor, dashed sides. The clearing above them is on floor-L0 as one piece, not split into floor-L1. Each has an open trench as its mouth, at (1200, 1072) and (1328, 1360). The south-eastern cave runs on past the clearing's wall. Each ends in a pit (cave-pits).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -255,14 +273,14 @@
     ]
    },
    "id": "dead-ends",
-   "text": "The ways to (758, 1006), (626, 1142), (974, 1163), (1110, 1455), (1354, 1298) and (1458, 1270) end in two small open shafts each, about 17 yalms down, with no floor in the data below. Each pair is one pit outline (data-pit) on the end wall (F001).",
+   "text": "The ways to (758, 1006), (626, 1142), (974, 1163), (1110, 1455), (1354, 1298) and (1458, 1270) end in two small open shafts each, about 17 yalms down, with no floor in the data below. Each pair is one pit outline (data-pit) on the end wall (F001). The far ends of the two caves have the same: see cave-pits.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -374,6 +392,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "id": "cave-pits",
+   "applies_to": {
+    "box": [
+     1130,
+     1072,
+     1146,
+     1087
+    ]
+   },
+   "text": "Each of the two caves ends in two open shafts at about 13 yalms down, drawn as one pit outline (data-pit), wall-240 at (1392, 1386) and wall-242 at (1138, 1079) (F006). The eastern pit lies in the cave, under the clearing's ground, which people walk over; it is no hole in the clearing. It is drawn 1 to 3 px larger than the shafts, so that the fill shows.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "cave-pit-south-east",
+   "applies_to": {
+    "box": [
+     1383,
+     1379,
+     1400,
+     1395
+    ]
+   },
+   "text": "The pit at the end of the south-eastern cave: see cave-pits. The solid line just west of it is the clearing's wall, above the cave; the cave runs on under it to the pit.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -421,6 +477,22 @@
    },
    "outputs": {
     "drawing.svg": "af50503b5130e1d109a972880145bbc936850728"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "12319572d978d2903d22f160298b4888c3a17487",
+    "edges.geojson": "9c3e0d5f32620401da693913044e1b3db56b1b2d",
+    "features.geojson": "fbe7c2149233a4416b122123eea4c39ec216d500",
+    "frame.json": "a07a73dcacf4f2f7f384e9be4ed3dabbf60163ef",
+    "trim.json": "51563cfd08576f57e182492359038fcd4836a3ee",
+    "walkable.geojson": "e5a00de6034109cdd59f7d75a9da9e5376471807"
+   },
+   "outputs": {
+    "drawing.svg": "9da382568262b4aac0343f1088f4eb604b8fc461"
    }
   }
  ]
