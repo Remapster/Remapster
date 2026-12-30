@@ -1,6 +1,6 @@
-# Review r0 of map 230/0, Southern San d'Oria
+# Review r1 of map 230/0, Southern San d'Oria
 
-All 58 cells were looked at. The five new remarks are followed, and the 13 labels of remark labels-balanced still have its values. Two new findings: one medium for the `cartographer` (the gate north of Victory Square), one low for `compose` (no shadow under the tavern's balcony). F037 and F040, both low and for `compose`, stay open.
+The 19 cells this review needs were looked at; r0 covered all 58. F042 is fixed: the gate's walls north of Victory Square are drawn. No new finding. F037, F040 and F043, all low and for `compose`, stay open.
 
 ## The walk
 
@@ -8,7 +8,7 @@ All 58 cells were looked at. The five new remarks are followed, and the 13 label
 
 - **West Ronfaure to Victory Square:** F-10, G-10, G-9, H-9. Three ways lead under the arcade. The dashed sides past the exit are right: the way there has a roof.
 - **East Ronfaure to Victory Square:** L-10, K-10, K-9, J-9. As on the west side.
-- **Victory Square to Northern San d'Oria:** I-9, I-8, I-7. The way is open. The two wings beside the gate look open but are closed: raised.
+- **Victory Square to Northern San d'Oria:** I-9, I-8, I-7. The way is open. The two wings beside the gate were drawn open in r0 (F042); walls close them now.
 - **Victory Square to the auction platform:** I-9. The data calls it out of reach; the height map shows stairs at both ends, as drawn.
 - **Victory Square to the Chocobo Stables:** H-9 or J-9, H-10 or J-10, I-11. Both ramps are open. The hall between them is bare paper by remark.
 - **Victory Square to Count Caffaule's Manor by Pikeman's Way:** G-9, F-8, E-8, D-8, D-7, D-6, C-6, B-6. Passes Taumila's Sundries, Raimbroy's Grocery and the Tanners' Guild; each opens at its door.
@@ -20,8 +20,7 @@ All 58 cells were looked at. The five new remarks are followed, and the 13 label
 
 ## What I am unsure of
 
-- **The gate's wings (I-7):** earlier reviews passed them. The walkable floor, the game map and the 3D view agree that a wall stands there. The corner points in the finding are those of the height map.
-- **START.md says no finding is open**, but `findings.json` has F037 and F040 open, so each has its word.
+- **The gate's wings (I-7)** keep floor and full lines though nobody gets in, as the game map draws them (handoffs gate-wing-west and gate-wing-east). The soft shadow on the terraces below them is fainter since they are closed; I did not raise it.
 - **The gold strip:** the north-west piece stands apart from the other two, because the doorway the remark leaves open takes the place between them. I count the remark as followed.
 - **The tavern reads as a room without a door.** The remark wants it so.
 - **Islands that `reach` names** in D-6, E-8 and M-8 are bare land in the notches outside room outlines, no floor.

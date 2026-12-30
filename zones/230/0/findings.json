@@ -592,6 +592,39 @@
     "cartographer:keep-arcade-ways": "followed: both arcades are one bar with solid edges, and three open ways run under each, between the dashed lines wall-21 to wall-26 and wall-27 to wall-32"
    },
    "summary": "The five new remarks are followed: the tavern front is closed, the Tanners' walkway has its steps and gold strip, and the arcades and the openings on Victory Square are kept. All exits are open and all names are there. One place misleads: beside the gate to Northern San d'Oria two wings behind the gate's walls are drawn open to the way. The rest is small and for compose."
+  },
+  {
+   "loop": 6,
+   "round": 1,
+   "at": "2026-12-30T07:59Z",
+   "reviewed": {
+    "decor.svg": "77eca28fb20a31fe8c106a37995f68fb34419fee",
+    "drawing.svg": "aa01de1149530d48b052c8b8b11509c715a4d318",
+    "labels.json": "f68d594f66213a756e38097611a83a32f3e3f373",
+    "map.svg": "e6b8a5a5ca89a4758314da0033188ff1c7ca89ae"
+   },
+   "coverage": {
+    "I-7": "wall-46 and wall-47 close the two wings of the gate from corner to corner; the way north in the middle stays open",
+    "J-7": "the tip of the east wing is closed; the armour shop's leader is clean",
+    "I-8": "the new walls end on the corners of both ledges; the openings from y 990 to 1026 are kept",
+    "J-8": "the east terrace is closed outside with its steps round the lawn; only the soft shadow under the wing is fainter than before, which suits a building's foot",
+    "D-7": "unchanged: ledge-t74739 ends in a point beside the stairs, so this part of F037 is done; room 341 is open at its doors",
+    "K-6": "unchanged: the tavern front is closed as tavern-front-closed wants; the balcony still has no shadow at its foot (F043)",
+    "L-6": "unchanged and clean but for the balcony's east end, which has no shadow either (F043)",
+    "K-7": "unchanged: rooms 331 and 332 open onto the raised walkway, whose ledge has its shadow",
+    "G-7": "unchanged: room 343 is open onto its walkway and the street runs on under the stairs",
+    "H-7": "the outer tip of the gate's west wing is closed; Watchdog Alley's name stands clear",
+    "G-8": "unchanged: Pikeman's Way is open under its stairs and the name crosses no wall",
+    "H-8": "the west terrace is closed outside with its steps round the lawn; only the soft shadow under the wing is fainter than before",
+    "G-9": "unchanged: three ways under the arcade, each between two dashed lines",
+    "H-9": "unchanged: the lane ends on its closed balcony, and the square runs on to the ramp",
+    "I-9": "unchanged: the auction platform keeps its ledge, counter and the stairs at both ends",
+    "K-8": "unchanged: room 332 is open at its doors and Cavalry Way runs on under its stairs",
+    "J-9": "unchanged: the balcony is closed and the ramp's mouth open",
+    "K-9": "unchanged: three ways under the arcade, each between two dashed lines",
+    "F-10": "unchanged: the exit to West Ronfaure is open between its posts; the faint hook at the end of the way is still there (F040)"
+   },
+   "summary": "The gate's walls beside the way to Northern San d'Oria are drawn now, so the two wings read as closed and the way between them as open. Nothing else changed, and the five remarks are still followed. Three low points for compose stay open."
   }
  ],
  "findings": [
@@ -2487,6 +2520,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "partly done: ledge-t74739 now ends in a point at 551,871, and the ledge ends at the openings of Victory Square (y 990 and 1026) are right as they are, since W-10 keeps ends at an opening wide. Still square is the same kind of end on the east side: ledge-t2cfc3 at 1600,845 in M-7/a1, where the ledge only runs beside the walkway's stairs"
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: ledge-t2cfc3 still ends square at 1600,845, where it only runs beside the walkway's stairs"
     }
    ]
   },
@@ -2633,6 +2673,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the hook is still there, very faint: two pale dashes turn the corner at about 744,1271 to 1280, and the same past the exit to East Ronfaure at about 1560,1271 to 1281"
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: two pale dashes still turn the corner at about 744,1271 to 1280, and at about 1560,1271 to 1281 past the exit to East Ronfaure"
     }
    ]
   },
@@ -2714,7 +2761,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 6,
    "raised": 0,
    "title": "The gate's walls beside the way to Northern San d'Oria are missing, so two closed wings look open",
@@ -2737,6 +2784,13 @@
       "wall-46",
       "wall-47"
      ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-46 and wall-47 run along the edge of the height map's floor from the way's walls to the corners of ledge-1 and ledge-2; both wings are closed, the middle way is 26 px wide at its narrowest and open, and the openings at y 990 to 1026 are kept"
     }
    ]
   },
@@ -2767,6 +2821,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: the street along ledge-t66308 has the plain floor colour right up to the line"
     }
    ]
   }
