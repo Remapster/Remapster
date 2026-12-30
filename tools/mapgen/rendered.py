@@ -5,7 +5,9 @@ COMPOSED and BESIDE are the one list of the files in a map's folder that compose
 the maps they change:
 
 - zones/<zone>/zone.json: the finished maps whose title or floor indicator it changes (`in_title`). Its other fields, such as the type,
-  are for setup, and a map that is drawn keeps what it was drawn as.
+  are for setup, and a map that is drawn keeps what it was drawn as. A map line by hand in title.json stays, whatever the number is.
+  It also counts for the maps of other zones whose exits show a number it changes (`at_exits`), and so do a zone's
+  exits.generated.json for its own maps.
 - zones/world.json: the finished maps of a zone whose `theme` changed. Its names are for the tools; the labels have theirs as text.
 - an original's drawing, decor, labels and feedback: its alternates too (SPEC 46), by the marks `alternate_of` in the zone.json files.
 
@@ -21,6 +23,8 @@ import re
 import subprocess
 from typing import NamedTuple
 
+from . import mapnumbers as MN
+
 COMPOSED = ('drawing.svg', 'decor.svg', 'labels.json', 'title.json', 'compass.json', 'heightmap.L*.webp', 'heightmap.L*.json')
 # also read: the map itself (what an editor drew in it stays), an alternate's drawing, the frame, the exits and names, what is hidden
 BESIDE = ('map.svg', 'alternate.patch', 'frame.json', 'ornaments.json', 'settings.json')
@@ -34,6 +38,7 @@ RUN = 'mapgen-artifacts/run.json'           # each run of a map writes it anew, 
 WORLD = 'zones/world.json'
 MAP_FILE = re.compile(r'zones/(\d+)/(\d+)/(.+)')
 ZONE_FILE = re.compile(r'zones/(\d+)/zone\.json')
+EXITS_FILE = re.compile(rf'zones/(\d+)/{re.escape(MN.EXITS)}')
 ORIGINAL = re.compile(r'(\d+)(?:/(\d+))?')
 NOT_DRAWN = ('same_as', 'part_of', 'empty')      # zonefile.MARKS, which needs numpy
 
@@ -51,7 +56,7 @@ def _is(name, patterns):
 def is_input(path):
     """Whether a path is one that `touched` can name."""
     m = MAP_FILE.fullmatch(path)
-    return bool(m and _is(m[3], (*FILES, FEEDBACK)) or ZONE_FILE.fullmatch(path) or path == WORLD)
+    return bool(m and _is(m[3], (*FILES, FEEDBACK)) or ZONE_FILE.fullmatch(path) or EXITS_FILE.fullmatch(path) or path == WORLD)
 
 
 def key_order(key):
@@ -133,16 +138,30 @@ class Repo:
         return out
 
 
-def in_title(doc, mid):
-    """What the title of a map takes from its zone.json: the names, Remapster's number and the levels (title.texts, levels.of)."""
+def in_title(doc, mid, by_hand=False):
+    """What the title of a map takes from its zone.json: the names, the map's number and the levels (title.texts, levels.of).
+    A zone.json from before the numbers players see (2026-12-28) had Remapster's in the title. `by_hand`: the map line is an
+    editor's, so the number and the map's own name are not in it."""
     maps = [m for m in (doc or {}).get('maps', []) if not any(m.get(k) for k in NOT_DRAWN)]
     own = next((m for m in maps if str(m.get('id')) == mid), None)
     if own is None:
         return None
     levels = [m.get('level') for m in maps]
     several = len(maps) > 1
-    return (doc.get('name'), several and (own.get('remapster'), own.get('name')),
+    return (doc.get('name'), several and not by_hand and (own.get(MN.FIELD, own.get('remapster')), own.get('name')),
             (own.get('level'), max(levels)) if all(type(x) is int for x in levels) and max(levels) else None)
+
+
+def at_exits(repo, at, key):
+    """{zone line: the number at the exit} of a map at a commit (mapnumbers.targets)."""
+    zone, mid = key.split('/')
+    exits = (repo.doc(at, f'zones/{zone}/{MN.EXITS}') or {}).get('exits', [])
+    return {line: n for lines, _, n, _ in MN.targets(int(mid), exits, lambda z: repo.zone(at, z)) for line in lines}
+
+
+def numbers(doc):
+    """{map: its number} of a zone.json."""
+    return {m['id']: MN.of(doc, m['id']) for m in (doc or {}).get('maps', [])}
 
 
 def remarks(doc):
@@ -186,12 +205,26 @@ def touched(repo, a, b):
             was, now = repo.zone(a, z[1]), repo.zone(b, z[1])
             for key in finished:
                 zone, mid = key.split('/')
-                if zone == z[1] and in_title(was, mid) != in_title(now, mid):
+                if zone != z[1] or in_title(was, mid) == in_title(now, mid):
+                    continue
+                title = repo.doc(b, f'zones/{key}/title.json') or {}
+                if not (title.get('by_hand') or {}).get('line') or in_title(was, mid, True) != in_title(now, mid, True):
                     add(key, path)
         elif path == WORLD:
             was, now = themes(repo.doc(a, WORLD)), themes(repo.doc(b, WORLD))
             for key in finished:
                 if was.get(key.split('/')[0]) != now.get(key.split('/')[0]):
+                    add(key, path)
+    # the second lines at the exits: of the zones whose exits changed, and of those with an exit to a zone whose numbers did
+    exits = {m[1]: p for p in changed if (m := EXITS_FILE.fullmatch(p))}
+    news = {m[1]: p for p in changed if (m := ZONE_FILE.fullmatch(p)) and numbers(repo.zone(a, m[1])) != numbers(repo.zone(b, m[1]))}
+    for zone in sorted({key.split('/')[0] for key in finished}) if exits or news else ():
+        doc = repo.doc(b, f'zones/{zone}/{MN.EXITS}') or {}
+        why = [exits[zone]] if zone in exits else []
+        why += [news[z] for z in sorted({str((e.get('to') or {}).get('zone')) for e in doc.get('exits', [])} & set(news))]
+        for key in (k for k in finished if why and k.split('/')[0] == zone):
+            if at_exits(repo, a, key) != at_exits(repo, b, key):
+                for path in why:
                     add(key, path)
     for key, of in repo.originals(b).items() if parents else ():
         for path in parents.get(of, ()) if key in finished else ():

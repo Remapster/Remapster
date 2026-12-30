@@ -163,7 +163,7 @@ DECOR_DROPPED = ('doors',)                        # older decor files: the map d
 AREA_LAYERS = ('interiors', 'context', 'water')   # closed shapes there are areas, whatever their class
 # The labels as compose draws them (tools/mapgen/draw.py and assets/style/tokens.json, which the tests compare with):
 # the class of each type or style, its font size and sub-line size in px, and the average glyph width in font sizes.
-LABEL_SIZE = {'zone_title': (38, None), 'nation': (82, None), 'nation_of': (52, None), 'exit': (42, 28), 'exit_city': (48, None),
+LABEL_SIZE = {'zone_title': (38, None), 'nation': (82, None), 'nation_of': (52, None), 'exit': (42, 32), 'exit_city': (48, 32),
               'area': (36, None), 'building': (34, None), 'region': (32, None), 'door': (26, None),
               'water': (28, None), 'sea': (36, None), 'grid': (42, None)}
 STYLE_CLASS = {'label.exit': 'exit', 'label.exit.city': 'exit_city', 'label.exit.field': 'exit',
@@ -1321,7 +1321,9 @@ def read_labels(path):
                 for key in keys:
                     if isinstance(lab.get(part), dict) and lab[part].get(key) is not None:
                         lab[part][key] = times(lab[part][key])
-    return labels
+    lines = {e['id']: e['label']['sub'] for e in exit_labels(path) if e['label'].get('sub')}
+    return [{**lab, 'label': {**lab['label'], 'sub': lines[lab['id']]}}          # compose writes it under the name (E-04)
+            if lab.get('id') in lines and (lab.get('label') or {}).get('text') else lab for lab in labels]
 
 
 ZONES = 'addons/remapster/metadata/zones'
@@ -1436,14 +1438,16 @@ def label_layout(lab):
     cx, cy = x + dx, y + dy
     lines = wrap(text, lb.get('wrap'), size, line_wide('x' * 99, cls, size) / 99 / size)
     anchor = {'left': 'start', 'right': 'end'}.get(lb.get('align'), 'middle')
-    total = len(lines) + (1 if sub else 0)
-    top = {'top': cy + size * 0.8, 'bottom': cy - step * (total - 1) - size * 0.2}.get(
-        lb.get('valign'), cy - step * (total - 1) / 2 + size * 0.35)
+    below = sub_size * 1.05 if sub else 0
+    grow = 1 if dy < -size / 2 else 0 if dy > size / 2 else 0.5        # draw.py's sub_share
+    more = step * (len(lines) - 1)
+    top = {'top': cy + size * 0.8, 'bottom': cy - more - below - size * 0.2}.get(
+        lb.get('valign'), cy - more / 2 - below * grow + size * 0.35)
     w = max([line_wide(t, cls, size) for t in lines] + [len(sub) * GLYPH_EM * sub_size if sub else 0])
     x0 = {'start': cx, 'end': cx - w}.get(anchor, cx - w / 2)
     y0 = top - size * 0.8
     return {'x': x, 'y': y, 'cx': cx, 'cy': cy, 'size': size, 'lines': lines, 'rotate': lb.get('rotate'),
-            'box': (x0, y0, x0 + w, y0 + (total - 1) * line + size * 1.05), 'align': anchor, 'cls': cls, 'line': line,
+            'box': (x0, y0, x0 + w, y0 + (len(lines) - 1) * line + size * 1.05 + below), 'align': anchor, 'cls': cls, 'line': line,
             'sub': sub, 'sub_size': sub_size}
 
 
