@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -188,7 +188,84 @@
    "at": "2026-12-30",
    "why": "regeneration ticket #303",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "3f17bc4076f60882dcf8fffa498b5392bb0db981",
+      "drawing.svg": "78dff9037ffc2ac5bcf2fc4a5ada07f1f31cde09",
+      "labels.json": "75f1f5ff345138e2483872d02b786fd3ad4d44b8",
+      "map.svg": "b0cedceb2f28dee4ad6cd11ca1bf10d83383849c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "J-4/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Wall lines that end in the open are cut off square"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "G-6/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The shadow in the lane covers only the middle of the drop"
+      },
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "M-8/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Big Bridge fades out before the end of its floor"
+      },
+      {
+       "id": "F011",
+       "role": "decorator",
+       "cell": "H-8/b2",
+       "severity": "medium",
+       "category": "design",
+       "title": "Platea Triumphus still has the type of a door"
+      },
+      {
+       "id": "F012",
+       "role": "cartographer",
+       "cell": "H-4/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The avenue is open at a gate that never opens"
+      },
+      {
+       "id": "F013",
+       "role": "decorator",
+       "cell": "J-10/a1",
+       "severity": "low",
+       "category": "missing",
+       "title": "The coalition halls have lost their porches"
+      },
+      {
+       "id": "F014",
+       "role": "decorator",
+       "cell": "B-7/d1",
+       "severity": "low",
+       "category": "design",
+       "title": "The end of the city wall is a wavy line with dark knots"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -223,6 +300,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #303; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
   }
  ]
 }
