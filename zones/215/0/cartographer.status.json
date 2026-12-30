@@ -65,11 +65,28 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6e1f984427aa0de4d86e84f912b774541fa68a80",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tor-floors",
    "applies_to": {
     "box": [
      1250,
@@ -78,8 +95,9 @@
      1182
     ]
    },
+   "id": "tor-floors",
    "meant": true,
-   "text": "Parradamo Tor now follows the heights of 215/0. Added: ledge strips and wider parts of ledges that this zone's data has and the drawing of 7/0 lacked (29 floors changed, six small new ones, floor-440 to floor-445). Taken out: a few strips where the data has cliff. The cracks in the top stay open, also at their bottoms. One floor piece can hold ledges of different heights, and two pieces can meet at the same height: draw a cliff line where the heights of 215/0 step by more than 1 yalm, not at every edge of a piece. The cliff lines of 7/0 do not fit everywhere now. The ledges are separate from the ground, so reach reports islands here; that is meant.",
+   "text": "The floor of Parradamo Tor is the new one of 7/0, on quarter px, compared with the heights of 215/0. It fits them nearly everywhere and was kept there. Nine places changed, all from this zone's heights. Longer or wider: floor-405 (1269,1027)-(1282,1031), at -16; floor-407, now one ledge at -8 from (1294,1033) to (1318,1037), down to -11 at its east end; floor-402, its east end to 1314; floor-456, now on south from (1258,1085) to (1262,1095), from -8 down to -11; floor-401, its south end to 1090; floor-314, its upper strip on west from 1351 to 1341, at -3 to 0; floor-410, on north to (1361,1113), at 0; floor-457, on west to 1265, at -1 to -4. New: floor-460, the bottom of the shaft in the middle of the top, see tor-shaft. Cliff lines that follow the edges of these nine floors have to be drawn again. Draw a cliff line where the heights of 215/0 step by more than 1 yalm, not at every edge of a piece: one piece can hold several heights, and two pieces can meet at one height. The ledges are separate from the ground, so reach reports islands here; that is meant. Lines on quarter px here are meant too.",
    "for": [
     "decorator",
     "reviewer"
@@ -89,7 +107,35 @@
    "at": "2026-12-29"
   },
   {
-   "id": "tor-lowest-ledge-compared",
+   "id": "tor-shaft",
+   "applies_to": {
+    "box": [
+     1304,
+     1098,
+     1319,
+     1109
+    ]
+   },
+   "text": "floor-460 is flat ground at about 11.5 yalm at the bottom of the shaft in the middle of the Tor's top, some 14 yalm under the top. The remark tor-fine-lines names it as floor of this zone. The narrow bottoms of the other cracks stay undrawn. It is a deep place inside the top and not part of it, so it needs its cliff line all round. No way out on foot shows in the data, and it was not tested in the game.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
+   "id": "ground-faults-left",
+   "text": "Two small faults in the ground, floor-200, at the foot of the Tor, seen and left, as tor-fine-lines says to change nothing outside it. A sliver of ground lies over the rock at (1371,1052)-(1373,1056). A narrow strip of ground runs between the Tor and the rock wall-563 at (1278,1178)-(1285,1182), where the heights show the rock joined to the Tor, so nobody walks through there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-29"
+  },
+  {
    "applies_to": {
     "box": [
      1350,
@@ -98,6 +144,7 @@
      1146
     ]
    },
+   "id": "tor-lowest-ledge-compared",
    "text": "The places of the remark tor-lowest-ledge, compared with the heights of 215/0: none is otherwise here. Both ways up, at (1374,1098) to (1369,1089) and at (1371,1103) to (1365,1109), and the way north to (1366,1078) rise with no step over 1 yalm. The ledge lies at about -16 to -17 from (1369,1114) to (1357,1129) and round the bay to (1355,1142). In the bay the height map shows it broken by up to 6 of its pixels (about 2 yalm), where a higher ledge lies over it; the height is the same on both sides, so it was taken as one ledge with no cliff across. That is read from the data, not walked.",
    "for": [
     "decorator",
@@ -108,16 +155,16 @@
    "at": "2026-12-29"
   },
   {
-   "id": "tor-corner-boulders",
    "applies_to": {
     "box": [
-     1367,
-     1158,
-     1383,
-     1171
+     1258,
+     1024,
+     1386,
+     1184
     ]
    },
-   "text": "Boulders lie against the south-east corner of the Tor. Floor in the data there is ground under them or their tops, so nothing was added. The small floors floor-409, floor-432 and floor-340 there are from 7/0 and were left; nobody has checked whether people can stand on them.",
+   "id": "tor-corner-boulders",
+   "text": "Rocks of the maze stand against the foot of the Tor, and stay closed with no floor on them: (1370,1050)-(1382,1059), (1369,1159)-(1377,1170), (1277,1177)-(1286,1182) and (1260,1027)-(1266,1034). The remark tor-fine-lines lists the first three as floor of this zone, the first two at the height of the ground. The heights show rock tops there: about -14 to -9, with the ground at -20, and in 3D their sides are sheer. hill-maze wants such rocks closed. Not known: whether somebody on the lowest ledge near (1371,1054), at -17, can step over onto the rock, at -14. The small patch of ground at (1267,1030)-(1268,1033) lies shut in between a rock and the Tor, so it was left out. The small floors floor-340 and floor-432 at the south-east corner are from 7/0; nobody has checked whether people can stand on them.",
    "for": [
     "decorator",
     "reviewer"
@@ -128,7 +175,7 @@
   },
   {
    "id": "maze-changes",
-   "text": "Changed in the east maze: four bulges of hills were taken back to the hill's foot, as the data has flat ground with only plants there: wall-571 near (1247,1109) and (1252,1212), wall-518 near (1404,1180), wall-568 near (1208,1145). The fifth, wall-515 near (1436,1223), was a rock standing free (F002): the hill now ends at its foot, x 1428 to 1433, the rock is wall-715, and the gap between them is floor, with two plants in it, so ways-east has to run through the gap and round the rock. wall-712 near (1228,1222) now takes in the rock at the north tip of its hill. Floor was taken out inside the rocks wall-570 (1262,976) and wall-524 (1402,1019). Fills that follow the ways, such as the darker colour, have to follow these edges. The west maze is unchanged.",
+   "text": "From the last run, unchanged in this one. Changed in the east maze: four bulges of hills were taken back to the hill's foot, as the data has flat ground with only plants there: wall-571 near (1247,1109) and (1252,1212), wall-518 near (1404,1180), wall-568 near (1208,1145). The fifth, wall-515 near (1436,1223), was a rock standing free (F002): the hill now ends at its foot, x 1428 to 1433, the rock is wall-715, and the gap between them is floor, with two plants in it, so ways-east has to run through the gap and round the rock. wall-712 near (1228,1222) now takes in the rock at the north tip of its hill. Floor was taken out inside the rocks wall-570 (1262,976) and wall-524 (1402,1019). Fills that follow the ways, such as the darker colour, have to follow these edges. The west maze is unchanged.",
    "for": [
     "decorator",
     "reviewer"
@@ -139,7 +186,7 @@
   },
   {
    "id": "listed-places",
-   "text": "The places listed in the remark whole-zone. At the Tor ledges were added in eight of the nine boxes. The ninth, (1298,1092)-(1326,1116), was left: it is the bottom of the shaft in the middle of the top, about 14 yalm down, and it stays open as a crack. (1361,1145)-(1378,1171) changed only as far as the ledges go, the rest is boulders; (1261,1027)-(1319,1041) without the boulder tops near (1261,1031). The rock formation near (1340,1030) is the north-east shoulder of the Tor: steep sides with ledges at about -17, -8 and -1; the ledges are drawn, the cliffs are not floor. Left in the west: (696,904)-(717,920) and (664,968)-(678,984) are hilltops nobody can climb; (594,1148)-(616,1165) and (721,1235)-(730,1251) are ledges in the outer cliff, behind the wall. Left in the east: (1169,1267)-(1178,1288) is outer cliff; (1218,1251)-(1227,1267), (1424,1155)-(1437,1165) and (1298,1275)-(1306,1287) are tops of rocks or of an arch, and the ways beside them are drawn. (1225,1213)-(1236,1227) is the top of a rock: its outline was made larger, see maze-changes.",
+   "text": "The places listed in the remarks whole-zone and tor-fine-lines. Drawn at the Tor from this zone's heights: (1257,1081)-(1264,1095), (1299,1036)-(1314,1039), (1341,1034)-(1352,1037), (1359,1112)-(1364,1123) and, in the cracks, (1307,1100)-(1316,1107). Drawn already and fitting: (1260,1067)-(1267,1090) and (1360,1145)-(1367,1154). Kept, though this zone's height map shows them only in part, because a higher ledge lies over them: (1253,1053)-(1265,1075), (1274,1166)-(1288,1175), (1288,1157)-(1297,1163) and (1350,1130)-(1354,1143). Left out as rock: see tor-corner-boulders. The rock formation near (1340,1030) is the north-east shoulder of the Tor: its ledges are drawn, its cliffs are not floor. Left in the west: (696,904)-(717,920) and (664,968)-(678,984) are hilltops nobody can climb; (594,1148)-(616,1165) and (721,1235)-(730,1251) are ledges in the outer cliff, behind the wall. Left in the east: (1169,1267)-(1178,1288) is outer cliff; (1218,1251)-(1227,1267), (1424,1155)-(1437,1165) and (1298,1275)-(1306,1287) are tops of rocks or of an arch, and the ways beside them are drawn. (1225,1213)-(1236,1227) is the top of a rock, drawn at its full size, see maze-changes.",
    "for": [
     "reviewer"
    ],
@@ -160,7 +207,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "narrow-ways",
    "applies_to": {
     "box": [
      1350,
@@ -169,6 +215,7 @@
      1210
     ]
    },
+   "id": "narrow-ways",
    "text": "svgq reach says that the lines close a narrow way of 4 to 5 px here. The spot it names moves from round to round: (1360,1202), (1420,1196), now (1419,1193). The lines at these spots were not changed. The way is open in the floor at each.",
    "for": [
     "reviewer"
@@ -306,6 +353,22 @@
    },
    "outputs": {
     "drawing.svg": "8fa6f78dcb4de28c80ebfcde7229db8ba6ef8ee9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6e1f984427aa0de4d86e84f912b774541fa68a80",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "drawing.svg": "2054b4c117b13a55c674c25039a26f93d56adda7"
    }
   }
  ]

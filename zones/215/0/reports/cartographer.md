@@ -1,42 +1,39 @@
-# Report, 215/0, round r1
+# Report, 215/0, round r0
 
-## This round
-
-- **F002**: fixed. The rock near (1439,1222) stood free, but was drawn as a bulge of the hill wall-515. The hill now ends at its foot, the rock has its own closed outline, wall-715, and the gap of about 4 px between them is floor. Whether the two plants in the gap leave room to walk through is not known from the data.
-
-Nothing else in the drawing changed. What follows is the report of r0, brought up to date.
-
-# Round r0
-
-There were no findings. The drawing began as the new 7/0 and was compared with the heights and the walkable floor of 215/0, both plains and Parradamo Tor.
-
-## The remarks
-
-- **whole-zone**: done. What changed and what was left is below; the handoff goes through the listed places.
-- **tor-ledges**: the ledges now follow this zone's heights. 29 floors changed and six small ones are new. Edges that already fitted were kept as they were.
-- **tor-lowest-ledge**: every place of the remark is the same here as on 7/0, by the heights. Undrawn bits of the ledge in the bay and at the second way up were filled.
-- **tor-cliff-lines, tor-small-steps, tor-no-route**: no cliff lines and no route in this drawing. The handoff tells the decorator to put cliffs only where the heights step by more than 1 yalm.
-- **hill-maze**: the hills stay closed, with no floor inside and no arches. Four outlines in the east were too large and one too small; see below.
-- **gas-blocked**: all 16 gaps have floor through them and no wall across.
-- **miasmas**: nothing drawn, the ways are open.
-- **boulders**: both chains stay closed.
-- **ways-darker**: the ground of the plains and the ledges of the Tor are separate floors.
-- **pages-not-to-open**: none of them was opened.
+There were no findings. The new remark was **tor-fine-lines**. The drawing came with the new floor of Parradamo Tor from 7/0. I compared it with the heights of this zone and changed it where they differ.
 
 ## Changed
 
-- **The Tor**: ledge strips added on all four sides, a few strips taken out where the data has cliff.
-- **East maze**: hills cut back at (1247,1109), (1252,1212), (1404,1180) and (1208,1145), where only plants stand on flat ground. The rock at (1228,1222) is drawn at its full size. Two small rocks, at (1262,976) and (1402,1019), no longer have floor inside.
+All of it is on the Tor, on quarter px. The nine floors, with places in px:
 
-The west maze, the tunnels, the chasm and the three closed exits are as before.
+- floor-405: the lowest ledge in the north-west goes on west to (1269,1028).
+- floor-407: only a sliver was drawn. It is now one ledge from (1294,1033) to (1318,1037).
+- floor-402: a little longer in the east, to 1314.
+- floor-456: goes on south to (1262,1095).
+- floor-401: a little longer in the south, to 1090.
+- floor-314: its upper strip goes on west to (1341,1036).
+- floor-410: goes on north to (1361,1113).
+- floor-457: goes on west to (1265,1170), and a small notch in it is filled.
+- floor-460, new: the flat bottom of the shaft in the middle of the top.
+
+The parts at floor-405, floor-407 and floor-457 are not in the remark's list, or only in part. The heights show them clearly.
+
+## The remarks
+
+- **tor-fine-lines**: done as above. The rest of the floor from 7/0 fits this zone's heights and was kept. Three of the listed places were left out, because rocks with sheer sides stand there: (1370,1050)-(1382,1059), (1369,1159)-(1377,1170) and (1277,1177)-(1286,1182). A fourth, (1264,1028)-(1268,1033), is a rock and a patch of ground shut in behind it.
+- **tor-ledges, tor-small-steps, tor-lowest-ledge**: the tested places of the lowest ledge are as on 7/0. Both ways up rise with no step over 1 yalm here.
+- **tor-cliff-lines, tor-no-route**: no cliff lines and no route in this drawing.
+- **whole-zone**: outside the Tor nothing changed in this run. The changes of the last run in the east maze are still there.
+- **hill-maze, boulders, gas-blocked, miasmas, ways-darker**: as before. All 16 gaps have floor through them, and both chains of boulders are closed.
+- **pages-not-to-open**: none of them was opened.
 
 ## Unsure
 
-- Nothing on the Tor was walked in 215/0. In the bay near (1352,1134) a higher ledge hides parts of the lowest one in the height map; that it goes on there is read from the equal heights on both sides.
-- At the four places cut back, the trunks of the plants could still stop people. The data shows open ground and says nothing of the trunks.
-- The small floors at the south-east corner of the Tor, among the boulders, are left from 7/0.
-- The ledges have some very narrow parts, under 1 px. They are in the data and were not widened.
-- `svgq reach` names one narrow way, 5 px wide, near (1419,1193). In r0 it named (1420,1196), and before that (1360,1202). The lines at these spots were not changed.
-- `svgq finish` lists 79 drops with no line that it does not find in the original. I checked the larger differences between drawing and data by area, not each of these drops. The cliffs of the Tor have no line here on purpose.
-- The bottom of the shaft in the middle of the Tor's top, listed at (1298,1092)-(1326,1116), was left out: it lies about 14 yalm down.
+- Nothing on the Tor was walked in 215/0. The height map has steps of 0.43 yalm, so an edge can be off by about a quarter px.
+- Whether people can step from the lowest ledge near (1371,1054) onto the rock beside it is not known.
+- Whether people get out of the shaft at floor-460 is not known.
+- Parts of some ledges are under 1 px wide. They are so in the data and were not widened.
+- Where a higher ledge hides a lower one, the lower one was kept from 7/0.
+- Two small faults in the ground at the foot of the Tor were left and are named in the handoff.
+- `svgq finish` ends "NOT OK" on two checks. reach names a narrow way, 5 px wide, near (1419,1193), as in the last run; those lines did not change. drops lists 659 drops beside walked floor with no line. I read only the tallest: they are cliffs of the Tor, which have no line here on purpose, and spots in the chasm and the tunnels, where nothing changed.
 - The older open question stays: that people reach the H-7 tunnel by warp is inferred from the marker of Veridical Conflux 8.
