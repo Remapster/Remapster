@@ -1,16 +1,16 @@
-# Zeruhn Mines, map 172/0, decorator, r0
+# Zeruhn Mines, map 172/0, decorator, r1
 
 A run for a regeneration ticket. There were no remarks and no findings for the decorator.
 
 ## This run
-- The floorplan has six new ledges where the tunnel mouths drop to the canal banks (H-6, H-7), by the cartographer's remark canal-bank-ledges. They stay as they are.
-- `decor.svg` and `labels.json` are unchanged. The canal still has every point of its shore lines, the pool still meets its walls, and the checks of decor, labels and leaders report nothing.
+- r1: the pool at the west end of the southwest tunnel (H-11) is taken out, with its edge. The cartographer has made the hollow a pit, by F004, and asked for a check. The brief's list of all water has only the canal, and the 3D view and the texture show bare rock at the bottom. `water.webp`, which would settle it, is not in the decorator's folder.
+- r1: the great chamber now has three closed rock shelves (F003). Nothing of the decor lies there. This settles the question of r0.
+- r0: six new ledges stand where the tunnel mouths drop to the canal banks (H-6, H-7), by the cartographer's remark canal-bank-ledges. The canal still has every point of its shore lines.
 - No red arrow at the six ledges: the remark asks for none. The drops in the data all lie along the canal banks, which nobody reaches, so they get none either.
-- The handoff has three new entries: canal-drops-no-arrow, chamber-upper-steps-missing and palborough-arrival-no-label.
+- `labels.json` is unchanged in both rounds. The checks of decor, labels and leaders report nothing.
 
 ## On the map, from the earlier runs
 - The canal, in the river colour, between its two shore lines, on under the bridge and round the water work. compose fades it at both open ends, as the game map does.
-- The pool at the west end of the southwest tunnel, in the pond colour, with a thin edge towards the tunnel.
 - The two exit names, the only names the game map prints besides the title. "Korroloka Tunnel" is on one line instead of two, so that it keeps clear of the grid line.
 
 ## Left out
@@ -19,8 +19,7 @@ A run for a regeneration ticket. There were no remarks and no findings for the d
 - A rock in the closed gap of the small loop (H-10): the gap is only about 8 px high, and the closed ends say enough.
 
 ## Unsure
-- The great chamber: the brief has rock faces of about 1.5 yalm along three sides, with floor out of reach behind them, and no line is drawn there. The cartographer's note on it, chamber-upper-steps, did not reach the decorator.
 - The arrival from Palborough Mines on the water work has no name, as the game map prints none.
-- The pool: the game map fills it green, the water data is unsure there.
+- The southwest hollow: no water data was there to prove it dry, and the game map tints it green. If there is water after all, the pond has to come back.
 - The wheels: a possible landmark, but only 6 px wide each. They would crowd the slots.
-- The canal and the pool have no name in the files here, so they have no label.
+- The canal has no name in the files here, so it has no label.

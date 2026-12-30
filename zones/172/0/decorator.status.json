@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -46,6 +46,24 @@
     "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
     "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "9104c90750e60f94f01afb1a4e63d2276783a396",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -79,24 +97,6 @@
    },
    "id": "water-work-wheels-left-out",
    "text": "The two wheels in the slots of the water work and the two long beams north of it are left out: the game map draws neither, and a wheel is only 6 px wide between 3 px lines.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "applies_to": {
-    "box": [
-     985,
-     1428,
-     1011,
-     1452
-    ]
-   },
-   "id": "southwest-pool-green",
-   "text": "The hollow at the west end of the southwest tunnel is drawn as a pond. The game map fills it green; the water data is unsure there.",
    "for": [
     "reviewer"
    ],
@@ -159,25 +159,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "chamber-upper-steps-missing",
-   "applies_to": {
-    "box": [
-     1044,
-     1048,
-     1196,
-     1196
-    ]
-   },
-   "text": "The cartographer's entry chamber-clutter-left-out points to an entry chamber-upper-steps, which is not in the decorator's brief. The brief lists rock faces of about 1.5 yalm on the west, east and south sides of the great chamber, with floor out of reach behind them, and the drawing has no line there. Please check whether that is meant. The decorator drew nothing over it.",
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-30"
-  },
-  {
    "id": "palborough-arrival-no-label",
    "applies_to": {
     "box": [
@@ -190,6 +171,25 @@
    "text": "People arrive from Palborough Mines at (987, 787) on the water work. The brief marks it as arrival only, the game map prints no name there and exits.json has no label for it, so it has no name and no arrow.",
    "for": [
     "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "southwest-pit-checked",
+   "applies_to": {
+    "box": [
+     985,
+     1428,
+     1010,
+     1452
+    ]
+   },
+   "text": "Answer to southwest-pit and F004: water.pool and water.pool-edge are taken out, and the pit stays. There is no water.webp in the decorator's folder either, so that check could not be made. What speaks for a dry hollow: the brief's list of all water has only the canal, and the 3D view and the texture show plain rock down to the bottom. As F004 says, the 3D view alone is no proof. Only the game map's green tint speaks for water.",
+   "for": [
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
@@ -211,6 +211,23 @@
    },
    "outputs": {
     "decor.svg": "16dcf98dfc9ca4e8a4dfe28d908719dcc21105fb",
+    "labels.json": "55e235aa6d4687a5fba83466e43f427d945e70db"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "9104c90750e60f94f01afb1a4e63d2276783a396",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   },
+   "outputs": {
+    "decor.svg": "60fc780f174695389cd191a516a9d03a76a32999",
     "labels.json": "55e235aa6d4687a5fba83466e43f427d945e70db"
    }
   }
