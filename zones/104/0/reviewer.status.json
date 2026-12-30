@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 2,
@@ -92,6 +92,32 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #213",
+   "new_remarks": [
+    "cartographer:spring-cave-covered",
+    "cartographer:la-theine-road-open",
+    "cartographer:outpost-plateau-ledge",
+    "cartographer:west-shelf-ledge",
+    "cartographer:south-plateau-ledge",
+    "cartographer:west-terrace-ledge",
+    "cartographer:ridge-strip-unreached",
+    "cartographer:southeast-bank-ledge",
+    "cartographer:crystal-chain-walls",
+    "decorator:crystal-ridges-as-chains"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -114,6 +140,11 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 2 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 3 started: regeneration ticket #213; first the cartographer"
   }
  ]
 }
