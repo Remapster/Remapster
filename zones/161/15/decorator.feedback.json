@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "balcony-drop-arrows",
+   "by": "Remy",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The four round rooms (G-7, H-7 to I-7, G-9, H-9 to I-9): a small red one-way arrow across the ledge of each of the twelve balconies, from the corridor down into the room, K 0.3. North-west room: (885,821) pointing south-east, (885,843) north-east, (907,843) north-west. North-east room: (1099,821) south-west, (1099,843) north-west, (1077,843) north-east. South-west room: (885,1141) south-east, (885,1163) north-east, (907,1141) south-west. South-east room: (1077,1141) south-east, (1099,1141) south-west, (1099,1163) north-west. Give them the ids of the alternate 138/3, which already has these twelve (drop-nw-nw, drop-nw-sw and so on), so that none stands there twice.",
+   "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: the balconies lie 4, 8 and 12 yalms above the room's floor. In the north-west room the tester dropped down 10 of 11 times and got up in none of 11 straight walks and 72 more. The other three rooms were not walked, they are the same piece. The first run left the arrows out because they were too large then. Smaller ones are allowed now (E-09, L-06).",
+   "applies_to": {
+    "box": [
+     215.0,
+     200.0,
+     281.25,
+     296.25
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
