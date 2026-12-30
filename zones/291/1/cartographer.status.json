@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "8cae38559a586ea7b08b156e449e8ba10e9ea04c",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -180,7 +198,7 @@
     ]
    },
    "id": "shrine",
-   "text": "The path climbs a flight of steps (x 1389 to 1395, y 1052 to 1062) through a stone gate at (1392, 1062) into a cleft in the rock, which ends at a carved stone door at (1392, 1107). The cleft is left open at the door, since the brief lists an exit to Reisenjima Sanctorium there, set by hand and not exact. No floor is drawn past the door. Ten torii stand over the path from y 987 to 1040 and big boulders at (1403, 1057), (1408, 1072), (1374, 1073) and (1380, 1057): the floor runs on under them. The two short lines at y 1055 are the retaining wall on both sides of the steps; they now reach the bamboo walls, and only the steps are open.",
+   "text": "The path climbs a flight of steps (x 1389 to 1395, y 1052 to 1062) through a stone gate at (1392, 1062) into a cleft in the rock, which ends at a carved stone door at (1392, 1107). The cleft is left open at the door, since the brief lists an exit to Reisenjima Sanctorium there, set by hand and not exact. No floor is drawn past the door. The mouth is 10 px wide between its two lines, x 1387 to 1397 at y 1107, a little more than the real 6 px, so that it reads as open. compose tapers the two line ends there. Ten torii stand over the path from y 987 to 1040 and big boulders at (1403, 1057), (1408, 1072), (1374, 1073) and (1380, 1057): the floor runs on under them. The two short lines at y 1055 are the retaining wall on both sides of the steps; they now reach the bamboo walls, and only the steps are open.",
    "for": [
     "decorator",
     "reviewer"
@@ -386,6 +404,22 @@
    },
    "outputs": {
     "drawing.svg": "e9ff4fe26f7bc276c10dbc291a7da097c097a6f3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "8cae38559a586ea7b08b156e449e8ba10e9ea04c",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   },
+   "outputs": {
+    "drawing.svg": "f7be271a9948ec4eea5673c0ed2551d4b7be4a86"
    }
   }
  ]

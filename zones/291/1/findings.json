@@ -370,6 +370,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "The opening is fixed, the width of the line ends is not. wall-tf1bd8 now ends at (1387, 1107) and wall-t5f31f at (1397, 1107), and the floor goes with them. Only the points from y 1100 on moved, by 2 to 3 px; the rest of the rock is as it was. In the preview about 9 px stay free at the mouth, against 2 before. The heights confirm the finding: 11.5 px of floor at y 1098, 7 px at y 1104. Not met: the two ends are not 3 px wide. They now stand 10 px apart and no floor lies past the door, so compose takes them for open ends and tapers them over the last stretch. I know no way to stop that in the drawing, short of a piece of context floor past the door, which I left out: it goes beyond the 10 to 12 px you name and may meet the arrow. Say so if you want it.",
+     "changed": [
+      "wall-tf1bd8",
+      "wall-t5f31f",
+      "floor-100"
+     ]
     }
    ]
   },

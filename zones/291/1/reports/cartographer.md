@@ -1,6 +1,9 @@
-# Reisenjima (291/1), cartographer, round r0 of the regeneration
+# Reisenjima (291/1), cartographer, round r1 of the regeneration
 
 ## This round
+- F005, partly: the mouth of the cleft at the shrine is open. Its two lines now end at (1387, 1107) and (1397, 1107), and about 9 px stay free, against 2 before. Only the last points moved, by 2 to 3 px. The line ends still run thin there, as compose tapers them; the finding asked for full width.
+
+## Round r0
 - **bamboo-walls**, done: the forest is no longer one open floor. Sixteen natural walls follow the remark's ten lines, and the floor is only the path, its clearings, the ruin's meadow, the glade and the strip north of the river. The three thickets have no floor inside, and there is none on the far side of the rivers.
 - Sixteen short retaining walls beside the path became part of the new walls. The arc of the hill at (886, 950) is gone.
 - Unchanged: the rivers and the weight of their shore lines, the bridges, the broken bridge with the floor south of it, the ruin's walls, the long retaining wall and the rock at the shrine.
