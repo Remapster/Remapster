@@ -1,21 +1,19 @@
-# Report, map 16/0, round r2 of the regeneration
+# Report, map 16/0, round r0 of the regeneration for remark yard-fences-missing
 
-**Finding F005: fixed**
-- The gap near 834,1077, the only way to the north-west of the South-West Island, now has about 10 px of free floor: wall-34 ends at 834,1070 and wall-65 at 832,1083.
+**Remark yard-fences-missing: done**
+- Pieces 1 to 14 are drawn as built walls, wall-91 to wall-106, at the measured places. Pieces 11 and 13 are two lines each.
+- Piece 1 ends at 973,1096, on the line of the island's edge, and not at 974, so that it does not poke out.
+- Piece 4 starts on wall-79 at 962,1211, so that it joins piece 10 and the fence there.
+- Piece 15 and the two places without a fence: nothing added. No drawn fence was moved or taken out, and no floor changed.
 
-**From round r1: finding F003, fixed**
-- The iron fences on the South-West Island are drawn as built walls, wall-34 to wall-84: the yard at G-9, the small group at H-9, and more of the same south of it, down to 977,1317.
-- Runs under about 13 px, gravestones and single posts are left out.
-- The scan of the other islands' texture and height maps found no fences there.
+**Remark openings-are-pits: was done, checked again**
+- The seven openings have data-pit="1" and their lines are as they were. The way and the round platform in the large one are floor.
 
-**Moved on purpose**
-- Narrow gaps between fences are drawn a little wider, as compose closes gaps of up to 6 px. The main one, near 858,1154, is the only way into the part with the well.
-
-**From round r0, unchanged**
-- Remark openings-are-pits: the seven openings have data-pit="1" and are brown.
-- Finding F002: wall-32 and wall-33.
+**Looked at**
+- Every part of the island is still connected. Some ways in the yard are now narrow, about 5 to 7 px from line to line: near 872,1083, 865,1157, 919,1138, 941,1093 and 945,1316. They are open in the preview and keep the measured width.
 
 **Unsure**
-- wall-64 to wall-84 are in the texture map and the 3D view, but not in the height map or the barriers. Whether they stop people has to be tried in the game. The way to the north-west depends on two of them, wall-64 and wall-65.
-- About a dozen free-standing ruins of 12 to 13 px are not drawn, though wall-33 is as short.
+- Whether wall-64 to wall-84, drawn before the remark, were each tried in the game. The way to the north-west of the island depends on wall-64 and wall-65.
+- Whether people really fit through the narrow ways named above. The pictures show no fence across them.
+- About a dozen free-standing ruins of 12 to 13 px on the other islands are not drawn, though wall-33 is as short.
 - The game map shows neither fences nor ruins, and could not be lined up exactly with the data. Positions follow the data.
