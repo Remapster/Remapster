@@ -21,7 +21,7 @@
 | `room` | the room's id, for a label on a room |
 | `link` | on exits: the zone it leads to. Keep it |
 | `by_hand` | an editor placed this label: leave it as it is. Never set it yourself |
-| `look` | an editor's too: `size`, `opacity` and `glow` where they differ from the type's |
+| `look` | an editor's too: `size`, `opacity` and `glow` where they differ from the type's. `glow` beside `labels` is an editor's as well, for all of a kind |
 
 `removed`, beside `labels`, has the labels that an editor took off the map. Leave the list as it is, and give no label the name of one in it.
 

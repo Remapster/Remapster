@@ -28,6 +28,7 @@ import shapely
 from . import alternate as AL
 from . import byhand
 from . import differs as D
+from . import glow as G
 from . import merge
 from . import notes as N
 from . import rendered as RD
@@ -161,13 +162,30 @@ def _dropped(n, i, what, where, why):
     return {'file': n, 'id': i, 'what': what, 'cell': at and grid_ref(at.x / PX, at.y / PX), 'at': at and [round(at.x), round(at.y)], 'why': why}
 
 
+def _kinds(old, new, mine):
+    """The glow of all of a kind (glow.py) in the alternate, with what the original changed of it: ({kind: glow}, {kind: (what, whether it
+    went in)}). The alternate's own stays where both changed one."""
+    out, changes = dict(mine), {}
+    for k in dict.fromkeys([*new, *old]):
+        x, y = old.get(k), new.get(k)
+        if x == y or mine.get(k) == y:
+            continue
+        went = mine.get(k) == x
+        changes[k] = 'new' if x is None else 'gone' if y is None else 'changed', went
+        if went:
+            out.pop(k, None)
+            out.update({k: y} if y is not None else {})
+    return out, changes
+
+
 # ---- the three versions ----------------------------------------------------------------------------------------------------
 
-def plan(bundle, patch, files, labels):
+def plan(bundle, patch, files, names):
     """What the original changed since the alternate's `patch` (alternate.parse), whose built files' texts are `files` and whose
-    list of labels is `labels`: None when nothing, else (what --json prints, {file: the merged text}, the merged labels). merge.Unclear
-    when a version cannot be taken apart, SystemExit when git lacks one."""
+    labels.json is `names`: None when nothing, else (what --json prints, {file: the merged text}, the merged labels, the merged glow of
+    the kinds). merge.Unclear when a version cannot be taken apart, SystemExit when git lacks one."""
     from .criteria import grid_ref
+    labels, kinds = names['labels'], names.get(G.KEY) or {}
     key, head, _, _ = patch
     of = Bundle(key, bundle.repo)
     if not os.path.isdir(of.zone):
@@ -193,7 +211,13 @@ def plan(bundle, patch, files, labels):
             has = {**{i: x for g in got for i, x in g[2].items()}, **{g[0]: g[1] for g in got if g[1]}, 'svg': heads}
             wanted = {**{i: x[0][0] for i, x in b[1].items()}, **b[0]}
         else:
-            a, b = (byhand.unmarked(json.loads(x)['labels']) for x in (old, new))       # the alternate has them without
+            docs = [json.loads(x) for x in (old, new)]
+            kinds, changes = _kinds(*(x.get(G.KEY) or {} for x in docs), kinds)
+            theirs.update({(n, f'{G.KEY}.{k}'): (what, 'glow', shapely.Point()) for k, (what, _) in changes.items()})
+            other = 'the alternate has another one'
+            dropped += [_dropped(n, f'{G.KEY}.{k}', what, shapely.Point(), other) for k, (what, went) in changes.items() if not went]
+            decide += [{'file': n, 'id': f'{G.KEY}.{k}', 'why': other} for k, (_, went) in changes.items() if not went]
+            a, b = (byhand.unmarked(x['labels']) for x in docs)       # the alternate has them without
             dropped += _exits(a, labels, b)
             b, new_ids = _ids_apart(n, b, _named(a), _named(labels), _named(b))
             merged[n], told = merge.labels(a, labels, b)
@@ -227,7 +251,7 @@ def plan(bundle, patch, files, labels):
                        'goes': 'both' if (n, i) in both else 'look' if beside or where.is_empty else 'in', **({'beside': beside} if beside else {}),
                        **({'was': ids[n, i]} if (n, i) in ids else {})})
     return ({'map': bundle.map, 'original': key, 'from': {n: head[n][0] for n in head}, 'to': {n: have[n] for n in head},
-             'changed_by': _changed_by(of, head), 'pieces': pieces, 'decide': decide, 'dropped': dropped}, merged, merged.pop('labels.json', labels))
+             'changed_by': _changed_by(of, head), 'pieces': pieces, 'decide': decide, 'dropped': dropped}, merged, merged.pop('labels.json', labels), kinds)
 
 
 def _changed_by(of, head):
@@ -360,7 +384,7 @@ def update(bundle):
         files = {n: AL._read(path(n)) for n in AL.FILES}
         kept = sorted(f for f in os.listdir(bundle.root) if re.match(r'update-.*\.md$', f)) if os.path.isdir(bundle.root) else []
         try:
-            got = plan(bundle, patch, {n: x.decode('utf-8') for n, x in files.items()}, labels['labels'])
+            got = plan(bundle, patch, {n: x.decode('utf-8') for n, x in files.items()}, labels)
         except merge.Unclear as e:
             raise SystemExit(f'{bundle.map}: the change of {patch[0]} cannot be merged: {e}. Nothing was changed') from None
         if not got:
@@ -369,8 +393,9 @@ def update(bundle):
                 _keep(bundle, rows)
             return out + rows + [f'{bundle.map}: nothing {"else " if names else ""}in {patch[0]} has changed since'
                           + (f'. The list of the last update is in {os.path.join(bundle.root, kept[-1])}' if kept else '')]
-        doc, merged, new = got
-        put, back = byhand.keep(labels, {**labels, 'labels': new})
+        doc, merged, new, kinds = got
+        with_kinds = {**{k: v for k, v in labels.items() if k != G.KEY}, **({G.KEY: kinds} if kinds else {})}
+        put, back = byhand.keep(with_kinds, {**with_kinds, 'labels': new})
         doc['dropped'] += (gone := _by_hand(doc, new, put['labels']))
         back = [x for x in back if x.split('`')[1] not in {d['id'] for d in gone}]
         new = put['labels']
@@ -379,8 +404,8 @@ def update(bundle):
             AL._build(bundle, AL.parse(now.encode('utf-8')), n)         # it gives the files, or nothing is written
         said = text(doc) + [f'  - {x}' for x in back]
         kept = _keep(bundle, said)
-        if new != labels['labels']:                                      # first: stopped after it, the same command goes on
-            AL._put(path('labels.json'), json_text({**labels, 'labels': new}), names)
+        if {**with_kinds, 'labels': new} != labels:                      # first: stopped after it, the same command goes on
+            AL._put(path('labels.json'), json_text({**with_kinds, 'labels': new}), names)
         for n in AL.FILES:
             if AL._read(path(n)) != files[n]:
                 raise SystemExit(f'{path(n)} was saved while mapgen read it: run the command again')
@@ -395,7 +420,7 @@ def is_late(bundle):
     path = lambda n: os.path.join(bundle.zone, n)
     try:
         patch = AL.parse(AL._read(path(AL.PATCH)), path(AL.PATCH))
-        return plan(bundle, patch, {n: AL._build(bundle, patch, n) for n in AL.FILES}, json.loads(AL._read(path('labels.json')))['labels']) is not None
+        return plan(bundle, patch, {n: AL._build(bundle, patch, n) for n in AL.FILES}, json.loads(AL._read(path('labels.json')))) is not None
     except (merge.Unclear, SystemExit, TypeError, subprocess.CalledProcessError):
         return True
 
@@ -406,7 +431,7 @@ def late(bundle, draw):
     try:
         patch = AL.parse(_show(bundle, N.MAIN, AL.PATCH), f'{bundle.map}/{AL.PATCH}')
         files = {n: AL._build(bundle, patch, n) for n in AL.FILES}
-        got = plan(bundle, patch, files, json.loads(_show(bundle, N.MAIN, 'labels.json'))['labels'])
+        got = plan(bundle, patch, files, json.loads(_show(bundle, N.MAIN, 'labels.json')))
     except (merge.Unclear, SystemExit) as e:
         return {'map': bundle.map, 'original': patch and patch[0], 'cannot': str(e)}
     except subprocess.CalledProcessError as e:

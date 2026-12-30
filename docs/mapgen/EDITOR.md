@@ -18,14 +18,16 @@ Positions and sizes are px of the 2048 px map everywhere between server and page
 
 ```json
 {"id": "shop.gems", "type": "building", "by_hand": true,
- "look": {"size": 1.2, "opacity": 0.6, "glow": 0.5}, "...": "..."}
+ "look": {"size": 1.2, "opacity": 0.6, "glow": {"width_px": 3, "strength": 0.9}}, "...": "..."}
 ```
 
 - `look.size`: a share of the style's size, 0.3 to 4. The smaller line below grows with it, and so does the distance from line to line. `label.wrap` stays in px.
 - `look.opacity`: the opacity of the letters, 0 to 1, in place of the style's.
-- `look.glow`: a share of the style's glow, 0 (none) to 3. On darker ground, where paper shows round a label in place of the glow, it is the share of that paper, at most 1. A glow is as strong as it can be at about 1.9, so more than 2 changes nothing.
+- `look.glow`: what its glow has of its own, any of `width_px` (0 to 20), `softness` (0, a hard edge, to 1.5: the share of the width over which it fades), `strength` (0 to 1) and `colour` (`#rrggbb`). On darker ground it is the paper round the label. A plain number, as older files have it, is a share of the usual strength (0 to 3).
 
-What is out of range or no number stops nothing: compose takes the nearest that is allowed, or the style's, and `compose.label_problems` names it. For code: `draw.LOOK` has the ranges, `draw.look_of(entry)` what counts of an entry, `compose.removed_labels(path)` the removed ids, `compose.ornaments(..., removed=ids)` the document without them, and `compose.halo` and `compose.glow_labels` take `glows` (`{ornament id: share}`).
+**The glow** (`glow.py`) of one stencil is in `data-glow` on its `<use>` in `decor.svg`: `width_px:9;strength:1`. That of all of a kind on the map is one value beside `labels`: `"glow": {"red-arrow": {"width_px": 6}, "place": {"strength": 0.8}}`. The kind of a label is its style or type, that of a stencil its name without the number at its end; both red arrows are `red-arrow`. Each value counts in this order: the thing's own, its kind's, the usual one of the tokens (`shading.label_glow`, `halo`, `red_arrow.glow`). `glow.merged`, `glow.full` and `glow.usual` do this, and `overKind` and `fullGlow` in the page.
+
+What is out of range or no number stops nothing: compose takes the nearest that is allowed, or the style's, and `compose.label_problems` names it. For code: `draw.LOOK` and `glow.LIMITS` have the ranges, `draw.look_of(entry)` what counts of an entry, `compose.removed_labels(path)` the removed ids, `compose.ornaments(..., removed=ids)` the document without them, and `compose.halo` and `compose.glow_labels` take `glows` (`{ornament id: glow}`).
 
 What a person removed is beside `labels`, whole, so that it can come back:
 
@@ -71,6 +73,7 @@ Every call needs the header `X-Edit-Token`. The server writes the token into the
 | `DELETE /api/draft/230/0` | | `{}`: moved to `drafts/old/`, not deleted |
 | `POST /api/rebase/230/0` | `{"state": State, "base": Base}` | `{"doc": Doc, "state": State, "both": ["shop.gems"]}`: the person's changes on the files as they are now. `both`: what both changed; the person's stays. A remark is `<role>:<id>` there |
 | `POST /api/draw/230/0` | `{"labels": [entry], "title": {}, "compass": {}}`, each optional | `{"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn}` |
+| `POST /api/crossed/230/0` | `{"stamp": "<of its pictures>", "arrows": [{"id": "one-way", "x": 856, "y": 998, "scale": 1, "transform": "rotate(265 900 1019)", "width_px": 4}]}` | `{"crossed": ["<path data in map units>"]}`: where the walls of that picture fade under each, `""` for none. 404 when the picture is no longer there |
 | `POST /api/save/230/0` | `{"state": State, "base": Base, "compose": true}` | `{"doc": Doc, "job": "7"}`; 409 with `{"error": ..., "files": ["labels.json"]}` when a file is not as in `base.files` |
 | `POST /api/compose/230/0` | | `{"job": "8"}` |
 | `GET /api/job/7` | | `{"map": "230/0", "state": "waits" or "runs" or "done" or "failed", "seconds": 5.1, "said": "<lines>", "before": "<url>", "after": "<url>"}` |
@@ -99,7 +102,7 @@ The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` 
  "drawn": {"labels": {"<id>": Drawn}, "title": Drawn, "compass": Drawn},
  "generated": {"title": {"at": [1024, 80], "size": 1, "title": "..."}, "compass": {"at": [1728, 1728], "size": 1}},
  "pics": {"stamp": "ab12", "size": 4096, "below": "<url>", "below_large": "<url>", "grid": "<url>", "edge": "<url>" or null,
-          "paper": {"dark": "<url>", "light": "<url>"} or null, "whole": "<url>", "css": "<tokens.css of the map's theme>", "defs": "<filter .../>..."},
+          "paper": {"dark": "<url>", "light": "<url>"} or null, "whole": "<url>", "css": "<tokens.css of the map's theme>", "glow": {"label": Glow, "paper": Glow, "arrow": Glow}, "line_fade": 0.5},
  "problems": ["<a sentence>"]}
 ```
 
@@ -109,11 +112,11 @@ The page's Content-Security-Policy runs its own `<script>` alone: no `onclick=` 
 
 ```json
 {"text": "<text ...>", "leader": "<g ...>" or "", "arrow": "<g ...>" or "", "says": "Gems by Kshama",
- "box": [x0, y0, x1, y1], "turn": 45 or 0, "at": [x, y], "anchor": [x, y], "size": 34, "glow": 0.52, "on_tint": false,
+ "box": [x0, y0, x1, y1], "turn": 45 or 0, "at": [x, y], "anchor": [x, y], "size": 34, "on_tint": false,
  "arrow_ends": [[x, y], [x, y]] or null}
 ```
 
-`box` is the text block before it is turned, `at` the point that it turns about (anchor plus offset), both in px. `glow` is the opacity of the glow or of the paper round it. For a title or compass there are only `svg`, `box`, `at` and `size`; it is null when the map has none or it is hidden. What cannot be drawn is `{"error": "<why>"}`. `arrow_ends` are its tail and its tip.
+`box` is the text block before it is turned, `at` the point that it turns about (anchor plus offset), both in px. For a title or compass there are only `svg`, `box`, `at` and `size`; it is null when the map has none or it is hidden. What cannot be drawn is `{"error": "<why>"}`. `arrow_ends` are its tail and its tip.
 
 ## The layers of the page
 
@@ -121,7 +124,7 @@ From below: `below` (all under the labels), the glow, leaders and texts (one inl
 
 - **The pictures** are made when they are asked for: `editpic.pics` names them at once, and `GET /pic/...` answers with `editpic.path(bundle, stamp, name)`, which makes the picture first where it is missing. So the page asks for all it needs and shows each as it comes: `below` (2048 px, 0.1 to 1 s), and then `below_large` (`size` px, 0.5 to 2.5 s) over it or in its place. `whole` takes 2 to 3 s and is asked for only to compare. The server asks for the old map's `whole` before a compose, since a picture of an older map is no longer made after it. `editpic` gives the paper as a file of the repository (`assets/paper/default-dark.jpg`), for `/asset/`.
 - **Colours**: a map with a theme ([S], Dynamis, Abyssea) has its own. `pics.css` is tokens.css in them, and Drawn's SVG has them too. The page takes the css of the tab that is shown, in place of the one of `/api/start`.
-- **The glow**: `pics.defs` goes into the `<defs>` of the inline SVG. A label with `on_tint` false: `<g filter="url(#rm-label-glow)" opacity="<glow>" style="mix-blend-mode:screen">` round a copy of `text`. With `on_tint` true: the same with `url(#rm-label-paper)` and no blend mode, the copy with `fill-opacity:1` (a faint label has as much paper). The order as compose has it: paper, leaders and arrows, texts with `on_tint`, glows, the other texts. The paper is an approximation: compose takes it from the ground only, and here it lightens lines under it as well.
+- **The glow**: `pics.glow` has the three usual ones, all four values, in the theme's colours. The page makes a filter for each label (`drawGlow`) over a copy of `text`: `glow` blends with `screen`, for a label with `on_tint` it is `paper` without a blend mode, the copy with `fill-opacity:1` (a faint label has as much paper), and one with a colour of its own lies in `tints`, without a blend mode too. The usual glow of a label grows by `feMorphology`, any other by a line round the letters, as in compose: that is round at the corners. The order as compose has it: paper, leaders and arrows, texts with `on_tint`, glows, the other texts. The paper is an approximation: compose takes it from the ground only, and here it lightens lines under it as well.
 - **The torn edge**: outside it `edge` is opaque, `#1b1b1d`, which is therefore the ground of the page round the map.
 
 ## Files outside git
@@ -164,10 +167,11 @@ A new remark's `id` starts with `_` (`_1`, `_2`, ...) until the save gives it on
 ```
 
 - `items` in the order of the file: a later one lies over an earlier one of its layer. `layer`: water, stairs, landmarks or decorations. `tag`: use, path, polygon, polyline, line, rect, circle, ellipse, or g, whose `inside` is its content as text. A `g` moves only as a whole, by the `transform` of its attrs.
-- A stencil is a `use` with `href`, `x`, `y`, `width`, `height` and `transform`. `GET /api/start` has `"stencils": [{"id": "tower", "name": "Tower", "size": [w, h], "anchor": [ax, ay], "attrs": {}, "symbol": "<symbol ...>"}]`: those that a decor may use. `attrs` is what a new one has besides: a ship has `{"data-live": "ship"}`, since the addon shows it live (SPEC 41). It keeps this however it is moved or turned, and `editdecor.check` refuses a ship without it and anything else with it. `zones`, when there, is a list of zone numbers: the page offers that stencil on their maps only.
+- A stencil is a `use` with `href`, `x`, `y`, `width`, `height` and `transform`. `GET /api/start` has `"stencils": [{"id": "tower", "name": "Tower", "size": [w, h], "anchor": [ax, ay], "attrs": {}, "symbol": "<symbol ...>", "glow": "paper", "kind": "tower", "kind_name": "Tower"}]`: those that a decor may use. One without a glow lacks the last three. The `symbol` of a red arrow is without its light, and `outline` is the path that this goes round. `gives_way`, beside it, lists the classes of the fills that paper takes from. `attrs` is what a new one has besides: a ship has `{"data-live": "ship"}`, since the addon shows it live (SPEC 41). It keeps this however it is moved or turned, and `editdecor.check` refuses a ship without it and anything else with it. `zones`, when there, is a list of zone numbers: the page offers that stencil on their maps only.
 - `"kinds"`, also from `/api/start`: the shapes that a person can add, each with a name, layer, class, whether it is closed, and more attributes such as `data-tree`.
 - Unchanged items keep their text in the file as it is. A changed or new one has `data-by-hand="1"`, and so has one that was moved to another place in the order or to another area; those that it passed have not. One that is again as it was committed, its place too, has no mark and the line of git. After a run of an agent a marked one stands where the person put it, beside a neighbour that is still there.
-- `pics.bare` (2048 px) and `pics.bare_large` (4096 px) are the land alone: `below` without all that comes from decor.svg, and without the paper, so they are see-through. While shapes are edited the page shows, from below: a rect of the paper (`rm-f-paper`), the items of the layer water, `bare`, then those of stairs, landmarks and decorations, with the css and the symbols. It is plainer than what compose makes of them (soft edges, fading water, woods full of trees, coasts as walls, paper round symbols), and right again after Save and compose.
+- `pics.bare` and `pics.lines` (2048 px, and `_large` 4096 px) are the land alone: `below` without all that comes from decor.svg, and without the paper, so they are see-through. `bare` is the ground, with the shades of the ways past the exits (`steps.gen.ways`), `lines` what lies over it, from the walls on, without the fades under the red arrows. While shapes are edited the page shows, from below: a rect of the paper (`rm-f-paper`), the items of the layer water, `bare`, the fills that give way to paper with the paper and colours round them, the light of the red arrows, `lines`, then the items of stairs, landmarks and decorations, with the css and the symbols. It is plainer than what compose makes of them (soft edges, fading water, woods full of trees, coasts as walls), and right again after Save and compose.
+- **The walls that a red arrow crosses** fade in its glow (SPEC 39, `arrowfade.py`). They are in the picture `lines`, so the page gives that a mask (`fadeLines`): white, with the glow of each arrow in black, `pics.line_fade` strong, cut to the walls it crosses. Where those are the server says (`POST /api/crossed`, `arrowfade.Lines`), by the code that compose has for it, in about a millisecond for an arrow. The server keeps `lines.svg` beside the picture, so an answer is right for a page that still shows an older map. The page keeps the answers, so an undo needs none. While an arrow moves the last answer counts, which reaches 16 px further than the glow. An arrow without strength or width fades nothing.
 - compose still decides what may be drawn. `editdecor.check(item)` refuses anything else: another class, an inline style, a script, a picture.
 - `inside` is null for all but a `g`. A moved `g` gets `transform="translate(x y)"`, and nothing else; the save puts the way into its shapes, so the new Doc has no transform. A shape has none either: move its points. A `use` may have translate, rotate and scale; `translate(2X 0) scale(-1 1)` mirrors one whose middle is at X. A wood is its outline, with `data-tree`; a crystal chain is its middle line, with `data-chain`.
 - The page gives a new or pasted item its id (letters, digits, `. _ - :`), one that no item, removed item or label has. The save refuses one of drawing.svg, and one that the change makes double, also inside a `g`: a copy of a `g` needs new ids for its parts. A file that had such before can still be saved.

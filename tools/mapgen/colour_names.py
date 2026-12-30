@@ -17,6 +17,7 @@ import shapely
 from shapely import affinity
 from shapely.geometry import Polygon, box
 
+from . import glow as G
 from . import paper as P
 from . import vectors as V
 
@@ -111,7 +112,7 @@ def name(root, tokens, theme):
             return
         i = el.get('id') or ''
         layers = (*layers, i) if i else layers
-        own = own or i.endswith('.art')
+        own = own or i.endswith('.art') or bool(G.CHOSEN.search(i))
         classes = (el.get('class') or '').split()
         more = [f'{key}-{of}' for key in ('fill', 'stroke') if (of := colour(el, key, classes, layers, own))]
         if i in SHADES:
@@ -202,9 +203,10 @@ def hideable(el, classes, layers):
 
 
 def halo(root):
-    """The paper round a symbol goes with it. Pieces that touch stay together, with the kinds of all symbols in them."""
-    top = next((g for g in root.iter(f'{SVG}g') if g.get('id') == HALO), None)
-    if top is None:
+    """The paper round a symbol, or a colour in its place, goes with it. Pieces that touch stay together, with the kinds of all symbols in
+    them."""
+    tops = [g for g in root.iter(f'{SVG}g') if (i := g.get('id') or '') == HALO or G.CHOSEN.search(i)]
+    if not tops:
         return
     around = []
     for el in root.iter(f'{SVG}use'):
@@ -214,7 +216,7 @@ def halo(root):
             continue
         around.append((box(x, y, x + w, y + h).buffer(HALO_REACH), SYMBOLS.get(symbol(el))))
     # what is drawn without a symbol and can be hidden has its paper too, but no box: its pieces stay
-    for path in list(top.iter(f'{SVG}path')):
+    for path in [path for top in tops for path in top.iter(f'{SVG}path')]:
         by_kinds = {}
         for rings, area in pieces(path.get('d')):
             kinds = {kind for place, kind in around if place.intersects(area)}

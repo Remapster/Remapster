@@ -258,6 +258,24 @@ class Late(Changed):
         L.update(self.b)
         self.assertEqual(L.last_dropped(self.b)[1], ['- `mill` (labels.json): an editor removed this label here. New in the original, B-12, px 310,1500'])
 
+    def test_the_glow_of_a_kind(self):
+        """Each kind for itself: the original's change comes over, unless the alternate has another value; that is told."""
+        glow = lambda b, **kinds: self.write(b, 'labels.json', json_text({**LABELS, 'glow': {k: {'width_px': v} for k, v in kinds.items()}}))
+        glow(self.of, place=1, tree=1, bush=1)
+        glow(self.b, place=1, tree=7, bush=1)
+        self.change()
+        L.update(self.b)
+        glow(self.of, place=2, tree=2, exit=2)
+        self.change()
+        said = '\n'.join(L.update(self.b))
+        self.assertEqual(json.loads(self.read('labels.json'))['glow'], {'place': {'width_px': 2}, 'tree': {'width_px': 7}, 'exit': {'width_px': 2}})
+        self.assertIn('`glow.tree` (labels.json): the alternate has another one', said)
+        self.assertFalse(L.is_late(self.b))
+        glow(self.of)
+        self.change()
+        L.update(self.b)
+        self.assertEqual(json.loads(self.read('labels.json'))['glow'], {'tree': {'width_px': 7}})
+
     def test_two_updates_before_a_role_reads(self):
         """The second list has the first one's places too; not once a brief was made in between."""
         self.change(drawing=DRAWING.replace('L880,272', 'L880,300'))
