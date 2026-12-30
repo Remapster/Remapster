@@ -134,6 +134,29 @@
     "J-10": "Shores end apart at y 1240, the water fades out between them with no line across. Clean."
    },
    "summary": "The bay the ticket names, the headland round (1088,1057), is still drawn as floor joined to the North Landing, though nobody gets there and the game map leaves it without floor colour. That is the one finding, for the cartographer. The valley, the covered way, the rest of the landing, the river and the names are right."
+  },
+  {
+   "loop": 5,
+   "round": 1,
+   "at": "2026-12-30T07:29Z",
+   "reviewed": {
+    "decor.svg": "9c4a07be2bbf6ae4c7d5e371fde5ebce2f227cd6",
+    "drawing.svg": "1f06f0d98757d507aaf136a8182910f1caebb6ca",
+    "labels.json": "2a88d42948d6226649de465d90bddb22d77c0e6f",
+    "map.svg": "78353be070201df2ff3a56a79ca482f522fb5d59"
+   },
+   "coverage": {
+    "G-7": "Unchanged: valley closed but for the dashed gate passage and the mouth of the covered way. Clean.",
+    "H-7": "Unchanged: north arm of the landing between cliff and river, its lines meet at the tip. Clean.",
+    "G-8": "Unchanged: west end of the landing, covered way opens into it; the leader crosses one wall, as allowed. Clean.",
+    "H-8": "wall-t03c99 now ends on wall-t653f3 at (1046,1066) without a gap, the floor stops there and nothing is left of the shelf. Dock and its shore have not moved.",
+    "I-7": "Unchanged: river between its two dark shores, bare paper behind. Clean.",
+    "I-8": "The headland's shore is one dark line that joins wall-tbeb37 at (1124,1072); water up to it, bare paper behind it, no floor left. East shore unchanged.",
+    "J-8": "Unchanged: only the east shore's line, bare paper behind it. Clean.",
+    "I-9": "Unchanged: west shore is one dark line, no strip of land behind it. Clean.",
+    "J-9": "Unchanged: both shores, and the river fading towards the passage to 2/1. Clean."
+   },
+   "summary": "The bay the ticket names is gone: the North Landing closes on its east side at (1046,1066), and the headland round (1088,1057) is bare paper behind one dark shore on the game map's line. The rest of the map is as it was and right. No new findings."
   }
  ],
  "findings": [
@@ -262,7 +285,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 5,
    "raised": 0,
    "title": "The headland east of the North Landing is drawn as floor, but nobody gets there",
@@ -286,6 +309,13 @@
       "wall-t03c99",
       "wall-t653f3"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The landing closes at (1046,1066), the two walls meet without a gap or an end poking out, and the floor and the back line east of it are gone. The shore runs on as one dark line round the headland to (1124,1072), on the game map's line, and the water follows it with bare paper behind."
     }
    ]
   }
