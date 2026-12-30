@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -51,12 +51,23 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "44b0a008f8c4111d3f33606f76068932840e4774",
+    "edges.geojson": "b88c8a8a573f9b0094ae64a128da8470f8af1916",
+    "features.geojson": "4457990420ebe0bd15a6aa7fa281ee1c796e98d6",
+    "frame.json": "32a6b5fc1a94be90a4235c05c7154c0adf338f68",
+    "trim.json": "1bc19518eb4c6154e4393062790c6498a1443152",
+    "walkable.geojson": "8cfc0b9c2671afebbcffdfc0a3b82e2a9a420cce"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints no names apart from its title, the brief lists no exits, and no file here names a place on this map (N-01, E-04). The way at the foot of the shaft stairs has no label for the same reason, although passage-foot asks for one; the marker map_b stands there.",
    "applies_to": {
     "box": [
      880,
@@ -65,16 +76,16 @@
      1360
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no names apart from its title, the brief lists no exit to another zone, and no file here names a place on this map (N-01). The way at the foot of the shaft stairs, for which passage-foot asks a label, is a passage to 26/2 and 26/3, and passages get none (E-04); the marker map_b stands there. The southwest way is shut by a gate with no exit behind it, so it has no name and no arrow.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-30"
   },
   {
-   "id": "shaft-treads",
-   "text": "The two wooden flights in the shaft have treads; the rock between and below them is a plain slope. The ramps in the north and south halls are bare rock without steps in the texture, so they stay plain (F-08).",
    "applies_to": {
     "box": [
      1050,
@@ -83,6 +94,8 @@
      1070
     ]
    },
+   "id": "shaft-treads",
+   "text": "The two wooden flights in the shaft have treads; the rock between and below them is a plain slope. The ramps in the north and south halls are bare rock without steps in the texture, so they stay plain (F-08).",
    "for": [
     "reviewer"
    ],
@@ -91,8 +104,6 @@
    "at": "2026-12-24"
   },
   {
-   "id": "washing-place",
-   "text": "Not on the game map: the paved washing place with its pump in the south hall, built in and useful to tell the two mirrored halls apart. People can walk on the paving, so it has an outline and no fill.",
    "applies_to": {
     "box": [
      1276,
@@ -101,6 +112,8 @@
      1269
     ]
    },
+   "id": "washing-place",
+   "text": "Not on the game map: the paved washing place with its pump in the south hall, built in and useful to tell the two mirrored halls apart. People can walk on the paving, so it has an outline and no fill.",
    "for": [
     "reviewer"
    ],

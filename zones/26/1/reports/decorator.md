@@ -1,12 +1,12 @@
-# Decorator, map 26/1, round r2
+# Decorator, map 26/1, regeneration run of 2026-12-30, round r0
 
-There were no remarks.
+There were no remarks and no open findings for the decorator. The decor and labels are those of the last run, unchanged.
 
-## Round r2
-- F005, fixed: the two tables in the north hall are removed, as on 26/2.
-
-## Round r1
-The cartographer redrew the four plank ways behind the hall doors and set the heights of the tone. Nothing of the decor touches these changes, so the decor and labels stayed as in r0.
+## Checked
+- The cartographer closed the southwest way with a shut gate (remark southwest-gate-shut). No decor or label of mine lies there. It needs no name and no arrow: the gate never opens and the brief lists no exit behind it.
+- The preview of the whole drawn area beside the game map, and the shaft and the south hall beside the texture: stairs and washing place still fit the walls.
+- `stops.geojson` has no drops, so there is no red arrow.
+- `decor-check`, `labels` and `leaders` report nothing.
 
 ## Drawn
 - Stairs: the two wooden flights in the shaft, 7 and 8 treads, fanned with the bend.
@@ -14,11 +14,9 @@ The cartographer redrew the four plank ways behind the hall doors and set the he
 
 ## Left out
 - Water and gold buildings: the game map and the brief show none.
-- Labels: the game map prints no names apart from its title, and the brief lists no exits.
+- Labels: the game map prints no names apart from its title, and the brief lists no exit to another zone. The way at the foot of the shaft stairs is a passage, and passages get no label (E-04).
 - The boulders are already in the floorplan. Stairs inside the shops are not drawn (F-08).
 - Tables, crates, shelves and the shops' furniture: small, and they do not help to find the way.
 
 ## Unsure of
-- The way on at the foot of the shaft stairs has no label. The cartographer asked for a label or marker there, but no file here gives a name.
-- The southwest way fades out unnamed. The brief does not say where it leads.
 - The washing place and pump are not on the game map. They can go if the editors want only what it shows.
