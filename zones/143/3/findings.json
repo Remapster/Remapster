@@ -519,6 +519,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "one-way.waughroon-south points north, K 0.3, in the middle of the tunnel. It stands about 11 px farther north than you gave: the stencil's arrow fills only part of its box, so at K 0.3 it is about 15 px long, not 33. At (1120, 1195) it would run from y 1200 to y 1185 and stop short of the step. Its anchor is now on ledge-27 at (1119.5, 1184): the tail starts at y 1189 on the side of the exit, the head ends at y 1174, so it crosses the step and one arrow serves both. No brown arrow; the name and the arrow of the east way are unchanged.",
+     "changed": [
+      "one-way.waughroon-south"
+     ]
     }
    ]
   },
@@ -586,6 +596,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "one-way.zeruhn-boat points west along the southern rail, on the water, with the numbers you gave. It runs from x 1035 to x 1020, as the arrow is shorter than its box. At normal size it is clear of the platform, the bridge and the south bank. The name and its leader are untouched.",
+     "changed": [
+      "one-way.zeruhn-boat"
+     ]
     }
    ]
   }
