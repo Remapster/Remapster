@@ -2315,7 +2315,7 @@ const endPen = t => { if (t?.pen) addShape(t, t.pen, false, false); };        //
 function lastNode(t) { t.pen = t.pen.length > 1 ? t.pen.slice(0, -1) : null; paint(); cursor(); }
 // The sizes that compose needs: water fades out from its edge (tokens.json, fills.water.fade_px; compose.water_fade), and a tree stands only where
 // all of it is clear (woods; woods.fill). drive_parts holds them against the file
-const FADE = 64, TREES = { size: { canopy: .56, tree: .62, conifer: .62, palm: .62, 'tree-bare': .62, 'tree-jungle': 1, 'tree-adoulin': 1, bush: .8 }, vary: .08, clear: 4 };
+const FADE = 64, TREES = { size: { canopy: .56, tree: .62, conifer: .62, palm: .62, 'tree-bare': .62, 'tree-jungle': 1, 'tree-adoulin': 1, bush: .8, bamboo: .7 }, vary: .08, clear: 4 };
 function roomIn(i) {                                     // how far its middle is from its edge, in px
   const f = formOf(i), b = f.box, ps = f.segs.flatMap((s, n) => n ? curve(f.segs[n - 1].p, s) : [s.p]), N = 24;
   let most = 0;
