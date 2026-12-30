@@ -20,12 +20,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "ceae140cad4ee4eb691d89ce8bfa2a460dd8bc45",
+    "edges.geojson": "56a7f22427d59e727c8784fa8f47f95d79456f3e",
+    "features.geojson": "c2edff6b5a75f2a45c3e6474a810292683112244",
+    "frame.json": "674f22a63b74d139a97da8421c5c5896a689c267",
+    "trim.json": "1cc9f4ac49328df2249d6f2f651a1cfd02ddf051",
+    "walkable.geojson": "6b3d6b083658e7000b5b5ab59bae3ec1c0677742"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "south-exit-label",
-   "text": "exits.json has no exit to Northern San d'Oria. The label exit.northern-san-doria and its arrow are added by hand: name and arrow from the game map, zone 231 from the zone marker in features.geojson.",
    "applies_to": {
     "box": [
      880,
@@ -34,6 +50,8 @@
      1440
     ]
    },
+   "id": "south-exit-label",
+   "text": "exits.json has no exit to Northern San d'Oria. The label exit.northern-san-doria and its arrow are added by hand: name and arrow from the game map, zone 231 from the zone marker in features.geojson.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +60,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "oubliette-label",
-   "text": "The game map does not name the way to Bostaunieux Oubliette. The name stands above the way, and the arrow lies on the way itself, head at its open end. West of that end is the Audience Chamber, so an arrow past it would cross the chamber's wall.",
    "applies_to": {
     "box": [
      1120,
@@ -52,6 +68,8 @@
      1090
     ]
    },
+   "id": "oubliette-label",
+   "text": "The game map does not name the way to Bostaunieux Oubliette. The name stands above the way, and the arrow lies on the way itself, head at its open end. West of that end is the Audience Chamber, so an arrow past it would cross the chamber's wall.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "great-hall-label",
-   "text": "Great Hall stands south of the hall, not at (1395, 998) where the game map prints it. From there its leader would cross both arms of the way to the Oubliette and the hall's walls (N-11).",
    "applies_to": {
     "box": [
      1095,
@@ -70,6 +86,8 @@
      1300
     ]
    },
+   "id": "great-hall-label",
+   "text": "Great Hall stands south of the hall, not at (1395, 998) where the game map prints it. From there its leader would cross both arms of the way to the Oubliette and the hall's walls (N-11).",
    "for": [
     "reviewer"
    ],
@@ -78,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "great-hall-galleries",
-   "text": "The game map draws a line down each side of the Great Hall. They match the edges of the two galleries 5.6 yalms up, at x 1058 and 1118, though the surveyor's note says the game map does not mark them. They are thin decoration lines, left open from y 1153 to 1177, where people walk under them to the side doors.",
    "applies_to": {
     "box": [
      1047,
@@ -88,6 +104,8 @@
      1203
     ]
    },
+   "id": "great-hall-galleries",
+   "text": "The game map draws a line down each side of the Great Hall. They match the edges of the two galleries 5.6 yalms up, at x 1058 and 1118, though the surveyor's note says the game map does not mark them. They are thin decoration lines, left open from y 1153 to 1177, where people walk under them to the side doors.",
    "for": [
     "reviewer",
     "cartographer"
@@ -97,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "northeast-room-left-out",
-   "text": "The game map's faint square room at the north-east is not drawn here either: the data has no floor there and the corridor ends at a closed door. If the game map's composition should win, it needs an outline from the cartographer.",
    "applies_to": {
     "box": [
      1050,
@@ -107,6 +123,8 @@
      936
     ]
    },
+   "id": "northeast-room-left-out",
+   "text": "The game map's faint square room at the north-east is not drawn here either: the data has no floor there and the corridor ends at a closed door. If the game map's composition should win, it needs an outline from the cartographer.",
    "for": [
     "reviewer",
     "cartographer"
@@ -116,8 +134,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "leader-ends",
-   "text": "svgq leaders says the leaders of rooms 371, 374 and 375 end off the data floor. The data marks only small parts of these rooms as room floor (room-shares in the brief); the dots stand on the drawn floor, inside the outlines. The leaders of the Knights' Quarters also cross the thin gallery edge, as on the game map.",
    "applies_to": {
     "box": [
      933,
@@ -126,12 +142,32 @@
      1203
     ]
    },
+   "id": "leader-ends",
+   "text": "svgq leaders says the leaders of rooms 371, 374 and 375 end off the data floor. The data marks only small parts of these rooms as room floor (room-shares in the brief); the dots stand on the drawn floor, inside the outlines. The leaders of the Knights' Quarters also cross the thin gallery edge, as on the game map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "quarters-drops",
+   "applies_to": {
+    "box": [
+     960,
+     1125,
+     1216,
+     1203
+    ]
+   },
+   "text": "stops.geojson has drops of 3.8 yalms at the gallery edges of both Knights' Quarters (x 979 and x 1197). They get no red arrow: the 3D view of both rooms shows a railing along the edge and a stair down to the floor. The other drops there and at the princes' rooms start at 6 yalms or more, on ceilings and wall tops.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -150,6 +186,23 @@
    "outputs": {
     "decor.svg": "4adc3d75e8352f564f4660e966105932051ff6b0",
     "labels.json": "409904a5d117b7622be5836451a2ab5bb4bed05d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "ceae140cad4ee4eb691d89ce8bfa2a460dd8bc45",
+    "edges.geojson": "56a7f22427d59e727c8784fa8f47f95d79456f3e",
+    "features.geojson": "c2edff6b5a75f2a45c3e6474a810292683112244",
+    "frame.json": "674f22a63b74d139a97da8421c5c5896a689c267",
+    "trim.json": "1cc9f4ac49328df2249d6f2f651a1cfd02ddf051",
+    "walkable.geojson": "6b3d6b083658e7000b5b5ab59bae3ec1c0677742"
+   },
+   "outputs": {
+    "decor.svg": "5c266cb770a25618d49d1a0c9e344fe996805c4a",
+    "labels.json": "e310d60426c4205a67d99adecfe3be66506bbd74"
    }
   }
  ]
