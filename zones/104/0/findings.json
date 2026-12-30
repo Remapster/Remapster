@@ -273,6 +273,73 @@
     "decorator:crystal-ridges-as-chains": "followed"
    },
    "summary": "All ten changed remarks are in the finished map: the new ledges reach their walls, both exits read right and the three crystal chains stand in place of the single crystals. The map can be used and every exit is open and named. Two things are clearly wrong: a gap drawn through the ridge south of Spore Hollow, and the missing ledges along the sunken trail; one small ledge at Vadout Brook is missing too."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T07:39Z",
+   "reviewed": {
+    "decor.svg": "9aecaceab02b830cfec29ff43625ededf60df2d0",
+    "drawing.svg": "de49f2105392900d395df8e7e3ee5ec5bb635633",
+    "labels.json": "c06448a9786e938e865b95bbfe17fa2115e8e592",
+    "map.svg": "37d0558a31d6cd6108c1ed1b38999f940134a86f"
+   },
+   "coverage": {
+    "I-5": "unchanged: rock-4 and ledge-t20ba5 close the north shore",
+    "J-4": "unchanged: bay wall joined, lake name clear",
+    "J-5": "trail passes on into K-5 clear of tree-14, walls joined",
+    "K-4": "unchanged, tree clear of the trail",
+    "L-4": "way to Batallia Downs open",
+    "K-5": "ledge-302 and ledge-303 line the trail on both sides, open at both ends, clear of the road",
+    "L-5": "exit unchanged and open",
+    "E-6": "unchanged, cave mouth still free of any line",
+    "F-6": "unchanged, passage open",
+    "F-7": "ledge-322 follows the measured step and ends where it runs out at x 816; the way from the spring to the trail goes round its open end by the trees",
+    "G-6": "unchanged, valley closed by the rocks",
+    "H-6": "unchanged, shore and log fine",
+    "G-7": "tree-5 and tree-50 moved clear of ledge-322 and the trail; ledge-308 and ledge-309 line the trail",
+    "H-7": "both banks end open, trail and tree-8 clear",
+    "I-6": "unchanged, clean",
+    "J-6": "ledge-304 and ledge-305 line the trail's bend, road free between them, tree-13 just clear",
+    "I-7": "tree-20 moved a little, rest unchanged",
+    "J-7": "ledge-306 and ledge-307 line the cut, fork south of them open",
+    "K-6": "unchanged, name and mushrooms fine",
+    "L-6": "unchanged, clean",
+    "K-7": "the hill now runs on round the rock with no floor inside; way round its east end open beside tree-16",
+    "L-7": "unchanged: crystal chain and pale strip behind it",
+    "E-8": "unchanged, clean",
+    "F-8": "ledge-310 and ledge-311 line the trail; tree-51 moved, clear of both ledges; terrace still closed",
+    "E-9": "unchanged, clean",
+    "F-9": "shelf ledges unchanged, ramp gap at 784,1172 open",
+    "G-8": "ledge-316 and ledge-317 start open by the trail, hill unchanged",
+    "H-8": "ledge-312 and ledge-313 follow the trail's bend, clear of the road; ledge-2 unchanged",
+    "G-9": "four ledges line the trail with an open stretch at y 1145 to 1160; trees clear; ramp gap at 948,1168 free",
+    "H-9": "unchanged, plateau closed, ramp gaps open",
+    "I-8": "ledge-314 and ledge-315 line the trail west of the log, tree-20 just clear of them; outpost side reached by the open gap at x 1111 to 1130",
+    "J-8": "unchanged, tunnel mouth open",
+    "I-9": "unchanged, clean",
+    "J-9": "unchanged, clean",
+    "K-8": "unchanged, clean",
+    "K-9": "unchanged, clean",
+    "L-9": "unchanged, clean",
+    "E-10": "unchanged, clean",
+    "F-10": "ledge-320 and ledge-321 follow both banks of the cut, open at both ends, clear of the road",
+    "E-11": "unchanged, road and exit open",
+    "F-11": "trail free, tree-34 beside it",
+    "G-10": "unchanged, clean",
+    "H-10": "unchanged, clean",
+    "H-11": "tree-41 moved off the rock step, river and logs fine",
+    "I-10": "unchanged, clean",
+    "J-10": "unchanged, crystal link and trees fine",
+    "I-11": "unchanged, clean",
+    "J-11": "unchanged, ledge-300 joined at both ends",
+    "G-11": "ledge-324 lies on the rock seam at y 1385 to 1392; the way to Davoi stays open west of it, past tree-40",
+    "K-10": "ledge-325 lies on the rock seam and ends open at 1391,1325",
+    "K-11": "unchanged, outer wall joined",
+    "G-12": "unchanged, way to Davoi open",
+    "H-12": "ledge-323 runs along the measured step from the wall to 1010,1485; tree-41 is clear of it"
+   },
+   "summary": "All three findings of r0 are fixed: the ridge south of Spore Hollow is closed, the sunken trail has its banks, and the rock step at Vadout Brook has its ledge. The ten changed remarks are still followed, every exit is open and named, and nothing new is wrong."
   }
  ],
  "findings": [
@@ -505,7 +572,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "An open gap is drawn through the ridge south of Spore Hollow",
@@ -529,6 +596,13 @@
       "wall-tfe06f",
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hill's outline runs on round the rock at K-7 with no floor inside, and the way round its east end is open."
     }
    ]
   },
@@ -547,7 +621,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The banks of the sunken trail have no ledge",
@@ -589,6 +663,13 @@
       "ledge-321",
       "ledge-322"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both banks have a ledge at every place the finding lists, and ledge-322 is the bank at F-7. The lines lie on the seams of the height map, end open and keep clear of the trail."
     }
    ]
   },
@@ -608,7 +689,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "A rock step west of Vadout Brook has no ledge",
@@ -632,6 +713,13 @@
       "ledge-324",
       "ledge-325"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-323 follows the rock step from wall-tb1474 to 1010,1485, and tree-41 has moved off it. The two like it, ledge-324 and ledge-325, lie on real steps of about 2.5 yalms too."
     }
    ]
   }
