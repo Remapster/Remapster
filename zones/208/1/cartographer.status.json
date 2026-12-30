@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "63bf55ddbf91ae73a64a030e7793be10f84c4b81",
+    "edges.geojson": "d817c9d314550b095fb0f44ec9b74ea2b7270e4b",
+    "features.geojson": "f69cead419ca20317d075889650c00f9ff112fc0",
+    "frame.json": "5ffbf0a1153e0a5995b4fd9a8741f66d240900d8",
+    "trim.json": "fb410f629db97ac256f9a67eb6eedd4afedcae20",
+    "walkable.geojson": "9fa3662e415841feb83fc1b057c99f74cfb2a1b7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "great-hall-slab-tops",
-   "text": "The four small light pieces at the south end of the great hall are tops of broken slabs, about 3 to 7 yalm over the sand. People can only drop off them; they are drawn as floor with a ledge.",
    "applies_to": {
     "box": [
      1136,
@@ -50,7 +66,9 @@
      916
     ]
    },
+   "id": "great-hall-slab-tops",
    "meant": true,
+   "text": "The four small light pieces at the south end of the great hall are tops of broken slabs, about 3 to 7 yalm over the sand. People can only drop off them; they are drawn as floor with a ledge.",
    "for": [
     "decorator",
     "reviewer"
@@ -60,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "square-hall-slab-tops",
-   "text": "As in the great hall: four tops of broken slabs at the south end of the square hall, floor with a ledge round each.",
    "applies_to": {
     "box": [
      624,
@@ -70,7 +86,9 @@
      1300
     ]
    },
+   "id": "square-hall-slab-tops",
    "meant": true,
+   "text": "As in the great hall: four tops of broken slabs at the south end of the square hall, floor with a ledge round each.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,14 +98,15 @@
    "at": "2026-12-27"
   },
   {
-   "id": "broken-floor-way-down",
-   "text": "The ledge along the broken floor is open in the middle on purpose. The slabs tilt down to the sand there, steep but without a sheer drop in the height map, and it is the only way between the hall and its two tunnels. The same gap is in the square hall at about (694 to 721, 1248 to 1262).",
+   "id": "great-hall-one-way-drop",
+   "meant": true,
+   "text": "By the remark hall-south-edges-whole the south edge of the great hall is one ledge without a gap. People can drop from the hall to the sand, about 5 to 7 yalm down, and not get back up: a one-way drop (E-09), from north to south. The open sand between the slabs, south of about (1206, 877), is where the tester went down. So the exit z5s0 in the north-east cannot be reached on foot from the rest of the map; that is meant.",
    "applies_to": {
     "box": [
-     1190,
-     858,
-     1234,
-     886
+     1139,
+     845,
+     1296,
+     912
     ]
    },
    "for": [
@@ -96,11 +115,43 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "great-hall-pillars",
-   "text": "Two solid brick pillars, 36 by 36 px (the brief's text says 9 by 36; the pictures and the 3D view show 36 square). No floor inside. The game map does not draw them.",
+   "id": "exit-z5s0-one-way",
+   "meant": true,
+   "text": "Exit z5s0 to Eastern Altepa Desert is walled off from the other exits on purpose: the only way between them is the one-way drop at the south end of the great hall.",
+   "applies_to": {
+    "feature": "z5s0"
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "square-hall-one-way-drop",
+   "meant": true,
+   "text": "As in the great hall, by the same remark: the south edge of the square hall is one ledge without a gap, and a one-way drop (E-09) from north to south, down to the tunnel to Cloister of Tremors and the passage to 208/2. The open sand lies south of about (694, 1261).",
+   "applies_to": {
+    "box": [
+     627,
+     1230,
+     785,
+     1296
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
    "applies_to": {
     "box": [
      1196,
@@ -109,6 +160,8 @@
      833
     ]
    },
+   "id": "great-hall-pillars",
+   "text": "Two solid brick pillars, 36 by 36 px (the brief's text says 9 by 36; the pictures and the 3D view show 36 square). No floor inside. The game map does not draw them.",
    "for": [
     "decorator",
     "reviewer"
@@ -118,8 +171,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "boulders",
-   "text": "The small closed outlines in the great cave and the two eastern chambers are boulders, no holes. Drawn: free-standing ones of about 9 square yalms or more, over 1 yalm high. Those that lean on a wall are part of the wall line, as bumps. Smaller or lower ones are left out. The game map draws none.",
    "applies_to": {
     "box": [
      884,
@@ -128,6 +179,8 @@
      1300
     ]
    },
+   "id": "boulders",
+   "text": "The small closed outlines in the great cave and the two eastern chambers are boulders, no holes. Drawn: free-standing ones of about 9 square yalms or more, over 1 yalm high. Those that lean on a wall are part of the wall line, as bumps. Smaller or lower ones are left out. The game map draws none.",
    "for": [
     "decorator",
     "reviewer"
@@ -137,8 +190,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exits-end-early",
-   "text": "The floor ends a short way past each zone line, near where the game map ends the two desert corridors. The data goes on round a corner at all three exits; that part lies behind the zone line and is left out, so three traced lines there (wall-t14b51, wall-t27cac, wall-t38bea) are not used.",
    "applies_to": {
     "box": [
      320,
@@ -147,6 +198,8 @@
      1010
     ]
    },
+   "id": "exits-end-early",
+   "text": "The floor ends a short way past each zone line, near where the game map ends the two desert corridors. The data goes on round a corner at all three exits; that part lies behind the zone line and is left out, so three traced lines there (wall-t14b51, wall-t27cac, wall-t38bea) are not used.",
    "for": [
     "decorator",
     "reviewer"
@@ -156,8 +209,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ways-not-on-game-map",
-   "text": "Drawn from the data, not on the game map: the tunnel to Cloister of Tremors, the passage to 208/2 south of the square hall, and the dead end south of the south hall.",
    "applies_to": {
     "box": [
      320,
@@ -166,6 +217,8 @@
      1822
     ]
    },
+   "id": "ways-not-on-game-map",
+   "text": "Drawn from the data, not on the game map: the tunnel to Cloister of Tremors, the passage to 208/2 south of the square hall, and the dead end south of the south hall.",
    "for": [
     "decorator",
     "reviewer"
@@ -175,8 +228,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "passage-end-guessed",
-   "text": "The floor past the passage to 208/2 (below y 1344) goes straight on in the tunnel's direction. Its shape there is not measured; compare it with map 208/2.",
    "applies_to": {
     "box": [
      744,
@@ -185,6 +236,8 @@
      1384
     ]
    },
+   "id": "passage-end-guessed",
+   "text": "The floor past the passage to 208/2 (below y 1344) goes straight on in the tunnel's direction. Its shape there is not measured; compare it with map 208/2.",
    "for": [
     "reviewer"
    ],
@@ -193,8 +246,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "corridor-caps",
-   "text": "The rounded ends of four corridors are fallen in: sand and rock, so natural ground and an uneven line at the end of a built corridor.",
    "applies_to": {
     "box": [
      534,
@@ -203,6 +254,8 @@
      1334
     ]
    },
+   "id": "corridor-caps",
+   "text": "The rounded ends of four corridors are fallen in: sand and rock, so natural ground and an uneven line at the end of a built corridor.",
    "for": [
     "decorator",
     "reviewer"
@@ -212,8 +265,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "egg-racks",
-   "text": "The middle chamber on the east side holds six rows of posts with eggs in slings between them, two running east to west and four north to south. No walls are drawn for them; they may serve as a landmark.",
    "applies_to": {
     "box": [
      1262,
@@ -222,6 +273,8 @@
      1562
     ]
    },
+   "id": "egg-racks",
+   "text": "The middle chamber on the east side holds six rows of posts with eggs in slings between them, two running east to west and four north to south. No walls are drawn for them; they may serve as a landmark.",
    "for": [
     "decorator"
    ],
@@ -259,6 +312,22 @@
    },
    "outputs": {
     "drawing.svg": "b2291e60c620678392ac1fc6f50a213786bde80d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "63bf55ddbf91ae73a64a030e7793be10f84c4b81",
+    "edges.geojson": "d817c9d314550b095fb0f44ec9b74ea2b7270e4b",
+    "features.geojson": "f69cead419ca20317d075889650c00f9ff112fc0",
+    "frame.json": "5ffbf0a1153e0a5995b4fd9a8741f66d240900d8",
+    "trim.json": "fb410f629db97ac256f9a67eb6eedd4afedcae20",
+    "walkable.geojson": "9fa3662e415841feb83fc1b057c99f74cfb2a1b7"
+   },
+   "outputs": {
+    "drawing.svg": "9f119827187eb5e8cb5ae6e8b4683cc5daa17f18"
    }
   }
  ]
