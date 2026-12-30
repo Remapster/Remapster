@@ -1,6 +1,8 @@
-# Decorator, map 235/0, round r0
+# Decorator, map 235/0, round r1
 
-Changed in this run: the West Auction House, the dot of its leader, and the ends of four stair lines. The rest is as it was.
+Round r1: the cartographer took out ledge-5, which closed the head of the sunken stairs east of Firewater Circle. The stair lines there now run over the whole flight, from y 1024 to 1059, as in the texture map. Nothing else changed in this round.
+
+Changed in round r0: the West Auction House, the dot of its leader, and the ends of four stair lines. The rest is as it was.
 
 ## Remarks
 - auction-house-gold: done. The house is one gold building: a middle block with a round front that reaches x 668, and a rounded wing at each end. The counter and the open hall are gone. The porch, its pillars and its steps stay. The leader's dot stands at (620, 1050), in the middle of the gold.
