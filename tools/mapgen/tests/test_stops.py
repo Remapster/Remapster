@@ -7,9 +7,10 @@ from unittest import mock
 import numpy as np
 from shapely.geometry import box
 
-from tools.mapgen import stops, walker
+from tools.mapgen import reachable, stops, walker
 from tools.mapgen.bundle import feature
-from tools.mapgen.tests.soup import Soup, make_bundle
+from tools.mapgen.reach import Box
+from tools.mapgen.tests.soup import FakeClient, Soup, make_bundle
 
 
 def ground(soup):
@@ -17,9 +18,14 @@ def ground(soup):
     return walker.Ground(np.stack([t[c] for c in 'abc'], 1), t['normal'])
 
 
-def lines(solid, drawn=None, seeds=((2, 2),)):
+def here(x, n, h=0):
+    """Where people arrive."""
+    return Box('s', 's', x, n, h, (2, 2, 2)), None
+
+
+def lines(solid, drawn=None, seeds=((2, 2),), boxes=()):
     """The properties of the lines of stops.geojson for the collision `solid` where the game draws `drawn` (the same without
-    it), for people who start at `seeds`; and their geometry."""
+    it), for people who start at `seeds`; and their geometry. boxes: those of the zone, by which it is known where people arrive."""
     drawn = solid if drawn is None else drawn
     t = drawn.arrays()
     placed = [SimpleNamespace(source=0, xnh=np.stack([t[c] for c in 'abc'], 1).reshape(-1, 3), tri=np.arange(3 * len(t['a'])).reshape(-1, 3))]
@@ -31,7 +37,7 @@ def lines(solid, drawn=None, seeds=((2, 2),)):
             return np.array([np.argmin(np.hypot(g.x - x, g.n - n)) for x, n in seeds])
         with mock.patch.object(stops.zonecut, 'collision', lambda *a: solid.arrays()), \
                 mock.patch.object(stops.zonecut, 'scene', lambda *a: (placed, None)), \
-                mock.patch.object(stops, 'seeds', start):
+                mock.patch.object(stops, 'seeds', start), mock.patch.object(reachable, 'arrivals', lambda *a: (list(boxes), [])):
             stops.build(b, client)
         feats = b.read_features('geometry', 'stops.geojson')
     return [(f['properties'], f['geometry']) for f in feats]
@@ -118,6 +124,43 @@ class StopsTest(unittest.TestCase):
         for n in (0, 192):
             (p, _), = lines(ledge(200).floor(30, n, 42, n + 8, 4, h1=0))
             self.assertTrue(p['way_back'])
+
+    def test_a_top_nobody_gets_to(self):
+        """A drop from a roof is left out, one from large ground is marked. Where nobody knows how people arrive, both stay."""
+        roof = Soup().floor(0, 0, 60, 60, 0).block(20, 20, 32, 40, 0, 4)
+        both = [(2, 2), (26, 30)]
+        self.assertEqual(lines(roof, seeds=both, boxes=[here(2, 2)]), [])
+        self.assertEqual({(p['kind'], 'top' in p) for p, _ in lines(roof, seeds=both)}, {('drop', False)})
+        self.assertEqual({(p['kind'], 'top' in p) for p, _ in lines(roof, seeds=both, boxes=[here(26, 30, 4)])}, {('drop', False)})
+        door = Box('_1', '_', 26, 30, 5, (2, 2, 2)), None                                                       # that nobody comes to: doubtful
+        self.assertEqual({(p['kind'], p.get('top')) for p, _ in lines(roof, seeds=both, boxes=[here(2, 2), door])}, {('drop', 'not reached')})
+        land = Soup().floor(0, 0, 30, 60, 4).wall(30, 0, 30, 60, 0, 4).floor(30, 0, 60, 60, 0)                 # 1,800 square yalms
+        for at, top in ((here(50, 30), 'not reached'), (here(5, 30, 4), None)):
+            (p, _), = lines(land, seeds=[(2, 2), (50, 30)], boxes=[at])
+            self.assertEqual((p['kind'], p.get('top')), ('drop', top))
+
+    def test_a_drop_in_a_door(self):
+        """A door or a lift that lies flat is floor to the walker, and its edge no drop. A door beside a long ledge says nothing of it,
+        nor does a region of the zone (51 has one 1,400 yalms wide)."""
+        ledge = Soup().floor(0, 0, 30, 12, 4).wall(30, 0, 30, 12, 0, 4).floor(30, 0, 60, 12, 0)
+        box = lambda kind, h, n=6, wide=12: (Box(kind + '1', kind, 30, n, h, (4, 4, wide)), None)
+        for b, left in ((box('_', 2), 0), (box('@', 40), 0), (box('_', 40), 1), (box('_', 2, 1, 2), 1), (box('m', 2), 1), (box('z', 2), 1)):
+            self.assertEqual(len(lines(ledge, boxes=[here(2, 2, 4), b])), left, b[0])
+
+    def test_the_flood_is_made_once(self):
+        """For the stage after this one too, and the ground keeps its links, by which the drops are found."""
+        with tempfile.TemporaryDirectory() as root:
+            solid = Soup().floor(0, 0, 40, 40, 0).wall(20, 40, 20, 0, 0, .3).floor(20, 0, 40, 40, .3)
+            (b, _), g, client = make_bundle(root, solid), ground(solid), FakeClient([])
+            before = g.to.copy()
+            with mock.patch.object(reachable, 'arrivals', lambda *a: ([here(2, 2)], [])), mock.patch.object(stops, 'take_ground', return_value=g) as made:
+                fl = reachable.flooded(b, client, g)[0]
+                self.assertTrue((g.to == before).all())
+                self.assertFalse((fl.g.to == before).all())
+                self.assertIs(reachable.flooded(b, client)[0], fl)
+                made.assert_not_called()
+                self.assertIsNot(reachable.flooded(b, client)[0], fl)
+                made.assert_called_once()
 
     def test_an_object_lost_far_away(self):
         """Zone 261 has one ten million yalms off, with a grid as wide no memory would be enough."""

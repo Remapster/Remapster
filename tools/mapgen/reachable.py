@@ -12,6 +12,7 @@ some length: else the walker gets into closed wood through a crack, and runs all
 
 What the data cannot tell is `doubtful`, with the reason: a large ground past an exit, ground behind a door that nobody comes to, or past a
 block that the server carries people over. A map nobody is known to arrive on is doubtful as a whole. It only informs."""
+import copy
 import dataclasses
 import json
 import math
@@ -53,11 +54,14 @@ ENTRIES = ('zone', 'map', 'land')                 # and at these, when nothing e
 
 
 class Flood:
-    """What people reach over a walker.Ground, place by place: `kind` and, of the doubtful, `why`."""
+    """What people reach over a walker.Ground, place by place: `kind` and, of the doubtful, `why`. The ground stays as it is: `g` has
+    links of its own."""
 
     def __init__(self, ground):
         from scipy.spatial import cKDTree
         from .walker import DIRS, SPACING
+        ground = copy.copy(ground)
+        ground.to = ground.to.copy()
         self.tree = cKDTree(np.stack([ground.x, ground.n], 1))
         falls = ground.h[:, None] - ground.h[np.maximum(ground.to, 0)] > FALL
         p, k = np.nonzero(ground.backs() & ~falls)
@@ -315,6 +319,24 @@ def stops_of(client, zone):
     return out
 
 
+_kept = {}                                        # the last map's flood: `stops` needs it, and the stage after it as well
+
+
+def flooded(bundle, client, ground=None):
+    """(the Flood of the map from where people arrive, the zone's boxes with their roles, the names of the places they arrive at). With the
+    `ground` of the stage before, it is kept for the next call, which then makes none."""
+    from . import stops
+    got = _kept.pop(bundle.map, None) if ground is None else None
+    _kept.clear()
+    if got is None:
+        fl = Flood(stops.take_ground(bundle, client) if ground is None else ground)
+        frame, (boxes, markers) = bundle.frame(), arrivals(bundle, client)
+        got = fl, boxes, flood(fl, boxes, markers, 4 / frame['s'], stops_of(client, frame['zone']))       # 16 px
+        if ground is not None:
+            _kept[bundle.map] = got
+    return got
+
+
 # ---- the file --------------------------------------------------------------------------------------------------------------
 
 def of_spans(s, on, fl):
@@ -400,16 +422,13 @@ def shapes(bundle, s, code, on, level):
 def build(bundle, client):
     """reachable.geojson: the parts of walkable.geojson's floor that people reach (`reachable`, `by` foot or drop) and those nobody can be
     sure of (`doubtful`, `why`). What is in walkable.geojson and not here is out of reach. `start` in its head: known or unknown."""
-    from . import stops
     from .bundle import feature, stable_id
     t0, frame = time.time(), bundle.frame()
     s, rc = B.load_spans(bundle.path('nav', 'main.spans.npz')), R.load(bundle, ('reached', 'level'))
     on, off = rc['main_reached'] & R.passable(s, frame['params']), NF.by_bake(bundle)[0].get('main')
     if off is not None:
         on &= ~off
-    fl = Flood(stops.take_ground(bundle, client))
-    boxes, markers = arrivals(bundle, client)
-    names = flood(fl, boxes, markers, 4 / frame['s'], stops_of(client, frame['zone']))       # 16 px
+    fl, boxes, names = flooded(bundle, client)
     code = of_spans(s, on, fl)
     known = bool(np.isin(code % 8, (FOOT, DROP)).any())
     if not known:                                    # nobody is known to come to this map

@@ -2152,6 +2152,8 @@ Added 2026-12-29, approved by Akaden after an investigation with tries in the ga
 
 **What is left out**, so that the lists can be read:
 - a drop from whose foot people walk back to its top within 100 yalms, all along it, and one under 2 yalms wide beside a longer one or with any way back;
+- a drop from ground of less than 1,000 yalm² that nobody gets to by section 54, such as a roof or a wall top. One from larger ground, or from ground that is `doubtful` there, stays with `top`: `not reached`, since the walker may have missed the way up. A drop with 2 yalms or more of its top, or half of it, on ground people reach stays without the mark. So do all drops where nobody knows how people arrive on the map;
+- a drop of which at least three of five points lie in the box of a door or a lift, or within a yalm of it, at the height of the door: the walker takes a door that lies flat for floor;
 - an unseen wall under 6 yalms across, when something upright is drawn within 3 yalms behind all of it (people see what stops them), or when people walk round it within 100 yalms;
 - a wall under 12 yalms across round less than 25 yalm² (a post, a tree), when nothing lies past it or the ground past it is not far on foot either.
 
@@ -2168,7 +2170,7 @@ Pieces of one wall up to 3 yalms apart, and of one drop up to 5, are one line, u
 | 83/0 | 174 | 93 | 230 | 23 |
 | 118/0 | 256 | 129 | 264 | 14 |
 
-**The file.** GeoJSON lines in map units, in `zones/`. The points run so that people who come from the right are stopped, on the map as one looks at it; the right of a drop is its low side. Properties: `kind`; `stops`, `both ways` or `from the right`; `from` (a wall) or `down_to` (a drop), that side of the map, absent where the line bends too much; `beyond` (a wall), `ground` people reach or `unreached`; `fall` and `way_back` (a drop), whether the walker finds any way up again, however long; `h`, the lowest and highest height, and `length`, in yalms.
+**The file.** GeoJSON lines in map units, in `zones/`. The points run so that people who come from the right are stopped, on the map as one looks at it; the right of a drop is its low side. Properties: `kind`; `stops`, `both ways` or `from the right`; `from` (a wall) or `down_to` (a drop), that side of the map, absent where the line bends too much; `beyond` (a wall), `ground` people reach or `unreached`; `fall` and `way_back` (a drop), whether the walker finds any way up again, however long; `top` (a drop), `not reached` or absent; `h`, the lowest and highest height, and `length`, in yalms.
 
 **In the sandboxes** of the roles that work in px it is `stops.geojson`, with `stops.png`, all lines over the floor; the zone reviewer has the file for each map. A map set up before has none, and all works without it.
 
@@ -2204,7 +2206,7 @@ The first version called 7 % of that floor reached by a drop, nearly all of it w
 
 Known faults: some raised plates of the teleporters on 73 and 75 are out of reach; the middle of the Tor on 215 is doubtful, since the floor data has no way up to it.
 
-**No finished map is out of date for it.** As with `stops.geojson`, neither the file nor its code is in `made.DATA` or `made.CODE`. When the stage fails, for example without numba, the log says so, there is no file, and the brief says that it is not known. `notfloor` makes it anew with the floor. The stage takes the walker's ground over from `stops`.
+**No finished map is out of date for it.** As with `stops.geojson`, neither the file nor its code is in `made.DATA` or `made.CODE`. When the stage fails, for example without numba, the log says so, there is no file, and the brief says that it is not known. `notfloor` makes it anew with the floor. `stops` needs to know where people get to as well (section 53), so it makes the flood and this stage takes it over: `reachable.flooded`.
 
 ## 55. How steep and how high people climb: `params.LIMITS`, `loss.py`
 
