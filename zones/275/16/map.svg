@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
-<metadata><rm:mapgen map="275/16" zone="275" map_id="16" file_id="53652" off_x="89" off_y="-160" scale="2" vectors="1" tool="tools/mapgen compose" drawing="3ddf97f45bdf49b7" tokens="52169f35a75ce689" level="none"/></metadata>
+<metadata><rm:mapgen map="275/16" zone="275" map_id="16" file_id="53652" off_x="89" off_y="-160" scale="2" vectors="1" tool="tools/mapgen compose" drawing="3ddf97f45bdf49b7" tokens="30c7104faafd18bf" level="none"/></metadata>
 <defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -117,7 +117,8 @@
 .rm-c-one_way_light{stroke:#fff3cf}
 /* Labels in px at 2048: rm-t-NAME */
 .rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
-.rm-t-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:52px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-t-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:82px;fill:#6e4523;font-weight:500;font-style:normal;text-transform:uppercase}
+.rm-t-nation_of{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:52px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-t-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-t-exit_city{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:48px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-t-area{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:36px;fill:#6e4523;fill-opacity:0.75;font-weight:500;font-style:italic}
@@ -129,7 +130,8 @@
 .rm-t-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#541f07;font-weight:500;font-style:normal}
 /* The same labels in map units (512 viewBox), for generated maps: rm-mt-NAME */
 .rm-mt-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:9.5px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
-.rm-mt-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:13px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-mt-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:20.5px;fill:#6e4523;font-weight:500;font-style:normal;text-transform:uppercase}
+.rm-mt-nation_of{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:13px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-mt-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:10.5px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-mt-exit_city{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:12px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-mt-area{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:9px;fill:#6e4523;fill-opacity:0.75;font-weight:500;font-style:italic}
@@ -267,7 +269,7 @@
       <path style="stroke-linecap:butt" d="M230,12 H154 C139,12 120,22 120,34 V139 C121,125 136,117 152,117 H230"/>
     </g>
   </g>
-  </g></g><text id="title.name" x="560.75" y="83" class="rm-t-zone_title" style="font-size:62px;letter-spacing:1.5px;font-weight:400" text-anchor="middle">OUTER RA’KAZNAR [U1]</text></g><g id="compass" transform="matrix(0.25 0 0 0.25 384 372)"><g>
+  </g></g><text id="title.name" x="560.75" y="83" class="rm-t-zone_title" style="font-size:62px;letter-spacing:1.5px;font-weight:400" text-anchor="middle">OUTER RA’KAZNAR [U1]</text><text id="title.line" x="560.25" y="157" class="rm-t-area" style="font-size:40px;letter-spacing:0.5px;fill-opacity:0.9" text-anchor="middle">Map #16</text></g><g id="compass" transform="matrix(0.25 0 0 0.25 384 372)"><g>
     <g class="rm-s-wall rm-c-compass" style="stroke-linecap:butt">
       <circle cx="192" cy="240" r="126"/>
       <path d="M195.9,139.1 A101,101 0 0 1 261.1,166.3 M265.7,170.9 A101,101 0 0 1 292.9,236.1 M292.9,243.9 A101,101 0 0 1 265.7,309.1 M261.1,313.7 A101,101 0 0 1 195.9,340.9 M188.1,340.9 A101,101 0 0 1 122.9,313.7 M118.3,309.1 A101,101 0 0 1 91.1,243.9 M91.1,236.1 A101,101 0 0 1 118.3,170.9 M122.9,166.3 A101,101 0 0 1 188.1,139.1"/>
