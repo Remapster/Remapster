@@ -1,9 +1,9 @@
 """`mg compose-addon`: what the addon draws a map from (SPEC 41): the map as plain shapes, and its labels as data.
 
 map.svg holds each picture, mask and blur twice, once as it is and once as shapes (vectors.py). This keeps the shapes,
-takes the labels and their leaders out, which the addon draws upright whichever way the map is turned, and drops the title,
-the compass and the letters of the grid, which the addon has in its own way, the paper sheet (SPEC 47), the torn edge (SPEC 49), what the addon shows live (`data-live`, a ship at its dock), and what no
-renderer reads. It needs nothing but the map.svg, and its output is not committed."""
+takes the labels and their leaders out, which the addon draws upright whichever way the map is turned, and drops what the
+target `addon` leaves out (assets/targets/addon.json, SPEC 56) and what no renderer reads. It needs nothing but the map.svg, and
+its output is not committed."""
 import argparse
 import json
 import os
@@ -11,7 +11,7 @@ import re
 
 from lxml import etree
 
-from . import colour_names, edge, paper
+from . import colour_names, edge, paper, targets
 from . import vectors as V
 from .imgio import atomic_write
 
@@ -124,6 +124,17 @@ def without_live(root):
             drop(e)
 
 
+def leave_out(root, names):
+    """Takes out of a map.svg what a target does without (targets.PARTS)."""
+    for name in names:
+        if name == 'torn-edge':
+            edge.off(root)
+        elif name == 'ships':
+            without_live(root)
+        elif (el := by_id(root, targets.PARTS[name])) is not None:
+            drop(el)
+
+
 def one_version(root):
     """The shapes in place of what they stand for, and nothing an editor hid."""
     for e in elements(root):
@@ -195,12 +206,9 @@ def build(path):
 
 def built(path):
     """The same, and {(layer, colour)} of what has no name for the addon's themes."""
-    root = edge.off(etree.parse(path, etree.XMLParser(huge_tree=True, remove_comments=True)).getroot())
+    root = etree.parse(path, etree.XMLParser(huge_tree=True, remove_comments=True)).getroot()
     data = {'format': FORMAT, **projection(root, path)}
-    for i in ('ornaments.gen', 'grid.letters', 'texture'):       # the addon has the name in its header, letters of its own at the window's edges, and draws no pictures
-        if (el := by_id(root, i)) is not None:
-            drop(el)
-    without_live(root)
+    leave_out(root, targets.load('addon')['leave_out'])
     whole_lines(root)
     one_version(root)
     data['labels'] = labels(root)
