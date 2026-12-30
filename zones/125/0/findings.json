@@ -251,6 +251,30 @@
     "decorator:ruin-drop-arrows": "followed: all seven arrows stand at the given spots at size 0.3, each points from the covered way into the trench, and the mouth at D-12 and the other mouths have none"
    },
    "summary": "The whole desert is drawn as reached floor with full lines, and every number line stands clear, close to its own name. The seven red arrows of ruin-drop-arrows are there and point into the trenches. One way is shut by mistake: a ledge crosses the mouth of exit z3hc, where steps lead up to the doorway."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T08:09Z",
+   "reviewed": {
+    "decor.svg": "78e045daaaf09ed42b4ece8ecb2100abb3a8ed97",
+    "drawing.svg": "8e0e52285227b6230bc940207ddf1cbf59ae2e3f",
+    "labels.json": "1944ea8588321cbef4734b2dcf471e968aa07fd9",
+    "map.svg": "ee43dc474d59209adc81315cdc91f1ee23cb45d7"
+   },
+   "coverage": {
+    "C-9": "unchanged: leader of z3hq starts at the end of its dashed way",
+    "D-9": "unchanged: cliff clean, oasis leader crosses it once",
+    "C-10": "leader of z3ho now passes below ledge-4 with clear sand between; Map #5, #6 clear",
+    "D-10": "unchanged: red arrow of z3hq points into the trench",
+    "C-11": "dot of z3ho stands in the open mouth of its dashed way; cliff and cave unchanged",
+    "D-11": "unchanged: plateau drop arrow and red arrow of z3ho fine; the ruin's square ends are F006",
+    "C-12": "unchanged: name and Map #5 clear",
+    "D-12": "mouth of z3hc is open now between its dashed sides; two short treads show the steps up",
+    "E-11": "unchanged: Scorchvale name clear, cliffs clean",
+    "E-12": "unchanged: bay closed by one line"
+   },
+   "summary": "Both findings of the last review are fixed: the way from the plateau ruin to exit z3hc is open, and the leader of z3ho stands clear of the ledge. The whole desert and the clear map numbers are still as the ticket asks. Only one low finding for compose is left, on how trench ends are cut."
   }
  ],
  "findings": [
@@ -551,6 +575,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the two ends at (491, 1430) and (501, 1430) are still square at full width. The comparison has changed: the open ends at (692, 779), (436, 1322) and (883, 1162) are now square too, while those at (1237, 1098) and (1237, 1109) narrow to half their width. The same kind of trench end is drawn in two ways; W-10 has to say which holds"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "compose did not change: the ends at (491, 1430) and (501, 1430) are still square at full width, while those of the ruin at (1237, 1098) narrow to half"
     }
    ]
   },
@@ -619,7 +650,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "ledge-12 shuts the mouth of exit z3hc, though people can walk up there",
@@ -642,6 +673,13 @@
       "ledge-12",
       "wall-175"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-12 is gone; the mouth is open from x 524 to 532 between the dashed sides, wall-175 and wall-177 end at its two sides, and two short treads show the steps"
     }
    ]
   },
@@ -660,7 +698,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The leader of z3ho touches the end of ledge-4",
@@ -682,6 +720,13 @@
      "changed": [
       "exit.zone_line:z3ho"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the leader passes about 4 px below the end of ledge-4 and its dot stands in the open mouth of its dashed way, clear of the dashes"
     }
    ]
   }
