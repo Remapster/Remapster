@@ -94,6 +94,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "16ceba2080671c5eb0d5d98effac4ca8d8d23fc4",
+    "drawing.svg": "0b64ed7247c2b19071cf25507e89c2dea66441b7",
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -206,8 +225,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "ledge-arrow",
-   "text": "New: a one-way arrow over ledge-1, at 0.4 of its size, as the ground below is only about 30 px wide (E-09, L-06). The height map has about 11 yalms above and 7 below there, and stops.geojson a drop to the north-east. People can walk back up round the open west end of the ledge; the arrow is about the edge itself.",
    "applies_to": {
     "box": [
      956,
@@ -216,6 +233,8 @@
      1292
     ]
    },
+   "id": "ledge-arrow",
+   "text": "A one-way arrow over ledge-1, at 0.4 of its size, as the ground below is only about 30 px wide (E-09, L-06). The height map has about 11 yalms above and 7 below there, and stops.geojson a drop to the north-east. People can walk back up round the open west end of the ledge; the arrow is about the edge itself.",
    "for": [
     "reviewer"
    ],
@@ -224,8 +243,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "shore-drops",
-   "text": "The other drops of stops.geojson lie along the river's shores at the South Landing (H-10, I-9, J-10) and lead down to the river bed or the barge's collision, not to drawn floor. They have no arrow, as one would send people into the water.",
    "applies_to": {
     "box": [
      1004,
@@ -234,6 +251,8 @@
      1330
     ]
    },
+   "id": "shore-drops",
+   "text": "The other drops of stops.geojson lie along the river's shores at the South Landing (H-10, I-9, J-10) and lead down to the river bed or the barge's collision, not to drawn floor. They have no arrow, as one would send people into the water.",
    "for": [
     "reviewer"
    ],
@@ -328,6 +347,24 @@
    "outputs": {
     "decor.svg": "99c23ae018fb36289356d1e7d6dd992181324843",
     "labels.json": "fef74321bd7c95388f23f06536947a473443b801"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "16ceba2080671c5eb0d5d98effac4ca8d8d23fc4",
+    "drawing.svg": "0b64ed7247c2b19071cf25507e89c2dea66441b7",
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   },
+   "outputs": {
+    "decor.svg": "73132b593f957abc7b4bb75f431418adccd56692",
+    "labels.json": "215edb2d98fa7879d9a8194333b4dc7e294aa721"
    }
   }
  ]
