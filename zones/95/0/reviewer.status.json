@@ -52,6 +52,114 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #220",
+   "new_remarks": [
+    "cartographer:balga-tunnel-ledge",
+    "cartographer:horutoto-towers-as-115",
+    "decorator:balga-tunnel-no-arrow",
+    "decorator:banner-windurst",
+    "decorator:horutoto-towers-as-115",
+    "decorator:one-way-arrows-from-115",
+    "reviewer:horutoto-towers-as-115",
+    "reviewer:one-way-arrows-from-115"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "aa74f0d2dbad7ae893d59f97301e32e988dd1456",
+      "drawing.svg": "f9df03b6a947154746a019e895f628779c4aa579",
+      "labels.json": "b8346af07e276351658f61884ee1bc4a937400ba",
+      "map.svg": "24aaaf96861c69d07a8e0e237b0596ed01d08c49"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "decorator",
+       "cell": "J-9/c3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The arrow to Windurst Waters [S] stands beside the end of its tunnel"
+      }
+     ],
+     "remarks": {
+      "cartographer:balga-tunnel-ledge": "588657f25acd",
+      "cartographer:horutoto-towers-as-115": "c8cf6fe2088d",
+      "decorator:balga-tunnel-no-arrow": "02100d0ae8b5",
+      "decorator:banner-windurst": "714c94f6604a",
+      "decorator:horutoto-towers-as-115": "c8cf6fe2088d",
+      "decorator:one-way-arrows-from-115": "7cc112aa78ff",
+      "reviewer:horutoto-towers-as-115": "c8cf6fe2088d",
+      "reviewer:one-way-arrows-from-115": "7cc112aa78ff"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:balga-tunnel-ledge",
+     "cartographer:horutoto-towers-as-115",
+     "decorator:balga-tunnel-no-arrow",
+     "decorator:banner-windurst",
+     "decorator:horutoto-towers-as-115",
+     "decorator:one-way-arrows-from-115",
+     "reviewer:horutoto-towers-as-115",
+     "reviewer:one-way-arrows-from-115"
+    ],
+    "remarks": {
+     "cartographer:balga-tunnel-ledge": "588657f25acd",
+     "cartographer:horutoto-towers-as-115": "c8cf6fe2088d",
+     "decorator:balga-tunnel-no-arrow": "02100d0ae8b5",
+     "decorator:banner-windurst": "714c94f6604a",
+     "decorator:horutoto-towers-as-115": "c8cf6fe2088d",
+     "decorator:one-way-arrows-from-115": "7cc112aa78ff",
+     "reviewer:horutoto-towers-as-115": "c8cf6fe2088d",
+     "reviewer:one-way-arrows-from-115": "7cc112aa78ff"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "98323b23f5c388a017393d450620e12d73b9ba32",
+      "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+      "walkable.geojson": "8bad3061a79ec17a474f228e39f273387f81b914"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "63b9eee8b7af5b9f8df508d0198bbbb261570436",
+      "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+      "features.geojson": "98323b23f5c388a017393d450620e12d73b9ba32",
+      "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+      "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+      "walkable.geojson": "8bad3061a79ec17a474f228e39f273387f81b914"
+     },
+     "decorator": {
+      "decorator.feedback.json": "7daf312af8df4784e2ead444c9f655708e7b53b8",
+      "drawing.svg": "f9df03b6a947154746a019e895f628779c4aa579",
+      "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+      "features.geojson": "98323b23f5c388a017393d450620e12d73b9ba32",
+      "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+      "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+      "walkable.geojson": "8bad3061a79ec17a474f228e39f273387f81b914"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -69,6 +177,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #220; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
