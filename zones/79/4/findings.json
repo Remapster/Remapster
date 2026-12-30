@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "79/4",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -203,6 +203,66 @@
     "decorator:hills-stay": "followed"
    },
    "summary": "The remark on the two hills is followed: hill-13 and hill-14 stand exactly where it puts them. The coasts, hollow, both basins, tunnel, exit and names read well, and there is no new finding. Only the low finding F003 for compose stays, for the north end of the east basin."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-30T07:14Z",
+   "reviewed": {
+    "decor.svg": "1f18985ca1d140187c62f15d1db6f7799ef44030",
+    "drawing.svg": "307d8a42461bcf064176396260adfd2afa1ec0c5",
+    "labels.json": "984074d4da67c89407015a32c608f63d257056c4",
+    "map.svg": "02291bd2c6edecd7167bb7cd0aa6e11b0dbc04f4"
+   },
+   "coverage": {
+    "A-5": "both shores of the inlet join at the prong's tip, water fills it; coast clean",
+    "B-5": "coast in one line, the islet wall-17 is paler as it should be",
+    "A-6": "the inlet's south shore runs to the map's edge, land plain",
+    "B-6": "coast goes on south at the east edge, land plain",
+    "C-5": "coast of Azouph Isle in one line, water meets it all along",
+    "C-6": "the narrow bay is filled to its tip, shores join",
+    "D-6": "the slanted bay is filled to its tip, coast clean",
+    "E-6": "north-east cape of Azouph Isle, one clean coast line, water meets it",
+    "H-5": "north cape of Hediva Isle, coast clean",
+    "G-6": "north-west cape, coast clean and closed",
+    "H-6": "clump of scrub-1 to 3 stands clear of coast and basin; west wall of the north basin whole",
+    "I-6": "north basin's walls whole, clump scrub-6 to 9 between basin and coast touches neither; the name lies on the sea beside the coast, as the land there is too narrow. Door _27a is a small thing in the open basin with no wall near, no way is shut by it",
+    "A-7": "small inlet wall-16 is filled to its tip and open to the map's edge, clean",
+    "E-7": "east coast of Azouph Isle in one line, clean",
+    "F-7": "west tip of Hediva Isle, coast clean",
+    "E-8": "coast with its cape, one line, clean",
+    "F-8": "open sea, only the tip of a cape at the east edge",
+    "G-7": "clumps scrub-13 to 15 and 16 to 19 stand on the land clear of coast and wall-1, near the game map's clusters",
+    "H-7": "bushes scrub-20 and 21 inside the closed inner hill, clear of its line; pond with thin edge, ledge-1 and ledge-2 end at a real gap",
+    "G-8": "scrub-39 clear of coast and of the hollow's wall; west side of the hollow whole",
+    "H-8": "bushes scrub-22 to 24 in the inner hill and scrub-35 to 38 east of wall-7 are clear of all lines; ledge-3 is a drop without its red arrow (new finding); ledge-6 has a flat way round its open end; tunnel mouth open",
+    "I-7": "scrub-10 to 12 and 25 to 27 clear of walls and floor; the east basin's floor still stops hard at y 924 (F003)",
+    "J-7": "coast at the west edge, then open sea, clean",
+    "I-8": "ledge-10 shuts the east basin without a gap as the remark asks; scrub-30 to 34 stand where hill-13 and hill-14 were, clear of ledge and coast",
+    "J-8": "east cape, coast in one line, bush tips of scrub-30 clear of it",
+    "A-9": "north shore of the west bay, one line, water meets it",
+    "A-10": "the west bay is filled, its shore runs in one line to the map's edge",
+    "D-9": "head of the east bay of Azouph Isle, shores join, water fills it",
+    "E-9": "coast with its cape, one line, clean",
+    "E-10": "east cape of Azouph Isle, coast clean",
+    "F-9": "south-west cape, coast in one line, clean",
+    "G-9": "clumps scrub-39 to 41 and 45 to 49 clear of the coast and the exit's arrow; the arrow starts at the end of the way past",
+    "G-10": "the exit's name stands on the sea, clear of the coast, as the land has no room for it",
+    "H-9": "dashed tunnel reads as one covered way; clump scrub-42 to 44 beside it touches neither its sides nor the coast",
+    "I-9": "open sea, only the foot of a cape at the north edge",
+    "D-11": "coast only in the south-east corner, clean",
+    "E-11": "coast in one line, water meets it",
+    "D-12": "coast in one line, clean",
+    "A-13": "south coast of Azouph Isle to the map's edge, one line, clean",
+    "B-13": "south coast in one line, clean",
+    "C-13": "south coast with its cape, one line, clean",
+    "D-13": "south-east cape of Azouph Isle, coast clean",
+    "C-14": "tip of the south cape, shores join, water all round"
+   },
+   "remarks": {
+    "decorator:bushes-not-hills": "followed"
+   },
+   "summary": "The hills are gone and 17 clumps of bushes stand in their place, clear of walls, floor, tunnel, coast, name and arrow, near the clusters of the game map. The coasts, hollow, both basins, tunnel and exit read as before. One new finding: ledge-3 can be jumped down but shows no red arrow; the low finding F003 for compose stays."
   }
  ],
  "findings": [
@@ -348,6 +408,43 @@
      "by": "reviewer",
      "status": "open",
      "text": "the floor of the east basin still stops at y 924 (x 1159 to 1190) in a hard straight line; the south edge stays gone"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the floor of the east basin still stops at y 924 (x 1159 to 1190) in a hard straight line; the south edge stays gone"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "H-8/d1",
+   "box": [
+    1032,
+    966,
+    1080,
+    988
+   ],
+   "ids": [
+    "ledge-3"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "ledge-3 has no red arrow, though people can drop down it",
+   "text": "ledge-3 runs across the whole way on the east side of the hollow, from wall-8 to wall-7, so the way looks shut in both directions. It is a drop: the shelf south of it lies about 2 to 2.6 yalm higher (x 1056: 7.2 at y 985 over 4.9 at y 984; x 1064: 6.8 over 4.2). stops.geojson has it as a drop down to the north-west, 1.9 yalm over 46 yalm, with no way back up near there; the way back is the long one round the west side of the inner hill. By E-09 it needs one rm-one-way across the edge, at about (1058, 984), pointing north to the lower floor, small enough to keep floor free round it. The ledge itself stays as it is. ledge-6 needs none: people walk round its open end close by.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
