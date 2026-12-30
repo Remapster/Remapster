@@ -21,3 +21,8 @@ A run for a regeneration ticket. No findings were open. Water, Mount Yuhtunga, s
 - The new trees are larger than the old ones in a wood, so small woods look thin: the one at (900, 1310) shows a single tree. Larger areas would help, but the remark keeps them.
 - One tree stands behind the palm at (815, 1064).
 - The second roads at (1030, 1432) and (1336, 1126) to the Temple of Uggalepih still have no arrow of their own.
+
+## Round r1
+
+- F007: tree-4 stands 6 px farther west and 3 px farther north; its grass strokes are clear of the wall. The other nine single trees touch no wall.
+- The new floorplan has a pit at the far end of each cave. Nothing of mine stands on them, so nothing else changed.
