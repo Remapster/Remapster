@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "112/0",
- "next_id": 9,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -151,6 +151,62 @@
     "G-11": "dead end of the south-west covered way, dashed round, right"
    },
    "summary": "The map is close to finished: ways, crevasses, mesas, ledges and covered ways sit on the data and the game map, all three exits can be reached and the labels are clear. One thing stands out: the way beyond the Uleguerand exit is drawn without sides, so its arrow seems to start from nowhere. Two small cliff faults remain."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T07:26Z",
+   "reviewed": {
+    "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+    "drawing.svg": "608d4e905dd6d131559ac1943092c26a785db421",
+    "labels.json": "0af2315e6c02147c77eda32b4d8c6466bf260575",
+    "map.svg": "839b14fd61159a74e4fffb4eefbafa1b48039731"
+   },
+   "coverage": {
+    "H-5": "far cliff wall-22 as on the game map, but full strength where W-06 wants far cliffs pale",
+    "I-5": "covered way with a closed end, a dead end in the data; far cliff wall-23 over it is dark, W-06",
+    "H-6": "ring and plateau edge as on the game map; the ring wall-24, wall-25 and wall-23 are far cliffs and dark",
+    "I-6": "way north open at its mouth to the plateau and to the covered way, clean but for dark wall-23",
+    "J-5": "end of far cliff wall-23 as on the game map, dark, W-06",
+    "J-6": "open piece of the north-east way and its covered parts follow the data, mouths open, dead end closed; far cliff wall-31 crosses above and is dark",
+    "D-7": "bridge to the castle open with solid then dashed fading sides, arrow leads on from it",
+    "E-6": "short covered dead end at (627, 821), closed round its tip as the data has it, clean",
+    "E-7": "crevasses lie right but are bare paper and read as rocks, they are pits (W-12); the spur of F007 at (681, 883) is still floor; ways between are open",
+    "F-6": "Uleguerand arrow and far cliffs as on the game map; wall-26 and wall-28 are far cliffs and dark",
+    "G-6": "plateau edge clean; far cliff wall-27 as on the game map, dark, W-06",
+    "F-7": "the way past the Uleguerand exit now has sides and a fade; ledge over its mouth right (F-07); ledges on the height map",
+    "G-7": "ramps between the plateau's ledges open at both ends, cliffs on the data, clean",
+    "H-7": "ledges, ramp and the short step wall-21 on the height map, ways open, clean",
+    "I-7": "mesa closed with bare paper inside; the sliver between wall-31 and wall-tee509 at (1152, 855) is where the two cliffs meet, no floor lost",
+    "H-8": "mesa with its upper cliff closed, loose beams on the snow left out as on the game map, clean",
+    "I-8": "mesa and the field's edge on the data; wall-32 behind the edge is a far cliff and dark",
+    "J-7": "both side ways open into the field and into their covered parts; the gap of F008 between wall-33 and wall-34 is still there; far cliff wall-31 dark",
+    "K-7": "end of far cliff wall-33, dark, W-06; its missing link is F008",
+    "J-8": "dead end of the covered way closed as in the data; wall-34 starts at it (F008); far cliff wall-32 dark",
+    "K-8": "empty land but for the tip of wall-34, right as on the game map",
+    "D-8": "south end of the crevasse by the bridge, on the data; the crevasse is a pit left as bare paper (W-12)",
+    "E-8": "crevasses in the right place but bare paper, they are pits (W-12); the ways between them and the covered dead end are open",
+    "E-9": "tip of the covered dead end closed; far cliff wall-42 as on the game map, dark, W-06",
+    "F-8": "ledge wall-t0dc4d and the field's edge on the data; hill wall-t0286c closed with bare paper, clean",
+    "G-8": "mesa closed, field open; the two cliffs meet at (857, 1080) as on the game map, clean",
+    "F-9": "empty land and the end of far cliff wall-t5adc2, dark, W-06",
+    "G-9": "fork to the southern loop open on both sides, covered way starts with an open mouth; wall-t5adc2 behind the edge is a far cliff and dark",
+    "H-9": "label Outpost with a dot at (1023, 1128) and a short straight leader, as outpost-name asks, clear of the wall and grid lines; far cliff wall-37 dark, W-06",
+    "I-9": "end of the Outpost label on open floor; south way open at its mouth; far cliff wall-35 dark",
+    "H-10": "far cliffs wall-37, wall-38 and wall-39 as on the game map, but dark where W-06 names them pale",
+    "I-10": "covered dead end closed as in the data; far cliff wall-35 over it is dark, W-06",
+    "J-9": "the road to Beaucedine Glacier leaves the field open and keeps its width, clean but for the dark far cliffs wall-32, wall-35",
+    "K-9": "way past the exit goes on without a seam and fades at its end, arrow starts there; end of wall-32 dark",
+    "J-10": "far cliffs wall-35 and wall-36 as on the game map, dark, W-06",
+    "K-10": "end of far cliff wall-36, dark, W-06",
+    "F-10": "start of far cliff wall-40 as on the game map, dark, W-06",
+    "G-10": "crossing of the southern ways open on all sides, covered ways follow the data; far cliffs wall-40, wall-41 dark, W-06",
+    "G-11": "dead end of the south-west covered way, closed round its tip, clean"
+   },
+   "remarks": {
+    "decorator:outpost-name": "followed"
+   },
+   "summary": "The ways, ledges and covered ways sit on the data and the game map, all three exits can be reached, and the new Outpost label stands as the feedback asks. The Uleguerand way now has its sides. Two rules of the style guide are not met: the far cliffs are as dark as those of the field, and the crevasses in the west look like rocks because they are not filled as pits. Two small cliff faults remain."
   }
  ],
  "findings": [
@@ -428,7 +484,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The way beyond the Uleguerand exit cannot be seen",
@@ -440,6 +496,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "map.svg now draws dashed sides along floor-13 that fade out at its east end near (787, 850), and the arrow starts there; mg view shows snow and rock over the way, so dashes are right"
     }
    ]
   },
@@ -471,6 +534,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the cartographer has not run since; wall-t7e1b3 still passes behind the spur at (681, 883), and the height map has no floor at that spot, only gaps"
     }
    ]
   },
@@ -498,6 +568,107 @@
    "history": [
     {
      "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the cartographer has not run since; the line still breaks off between (1337, 940) and (1329, 978), where the game map draws one cliff. It is a far cliff, so the new part is to be pale like wall-33 and wall-34 (W-06)"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "cartographer",
+   "cell": "H-10/b1",
+   "box": [
+    809,
+    1192,
+    1367,
+    1344
+   ],
+   "ids": [
+    "wall-35",
+    "wall-36",
+    "wall-37",
+    "wall-38",
+    "wall-39",
+    "wall-40",
+    "wall-41",
+    "wall-32",
+    "wall-31",
+    "wall-33",
+    "wall-34",
+    "wall-t5adc2",
+    "wall-22",
+    "wall-23",
+    "wall-24",
+    "wall-25",
+    "wall-26",
+    "wall-27",
+    "wall-28",
+    "wall-42"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The far cliffs are as dark as the edge of the field",
+   "text": "W-06 wants the far cliffs of high land that nobody gets to pale, and names this map: those south and east of the field, G-10 to J-10. None of them has data-unreached, so all are drawn at full strength, and beside the southern ways they read as more walls to walk along. Right: data-unreached=\"1\" on wall-35 to wall-41 in the south and on wall-31 to wall-34 in the east. By the same check (can people walk up to it, from above or below?) also on wall-t5adc2 (G-9), wall-22 to wall-25 (H-5, H-6, I-5), wall-26 and wall-27 (G-6), wall-28 (F-6) and wall-42 (E-9). Their shapes stay. The lines that bound walked floor keep their strength, and so do the mesas inside the field with their inner lines. Look at the short stretches where wall-26, wall-27, wall-31 and wall-t5adc2 meet the field's edge: that edge stays dark. Also in: E-9, F-6, F-7, F-9, F-10, G-6, G-9, G-10, H-5, H-6, H-9, I-5, I-6, I-7, I-8, I-9, I-10, J-5, J-6, J-7, J-8, J-9, J-10, K-7, K-8, K-9, K-10.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "cartographer",
+   "cell": "E-7/c3",
+   "box": [
+    534,
+    840,
+    702,
+    1040
+   ],
+   "ids": [
+    "wall-t1f216",
+    "wall-ta51dd",
+    "wall-tbc40b",
+    "wall-t1282b",
+    "wall-tefd66",
+    "wall-tb2e1a",
+    "wall-t9b6af",
+    "wall-t7ee2f",
+    "wall-t647e0",
+    "wall-t88482",
+    "wall-t30145",
+    "wall-td00fe",
+    "wall-t8bbeb",
+    "wall-tb30b7",
+    "wall-t7e1b3",
+    "wall-t1d323"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The crevasses look like rocks, not like pits",
+   "text": "The long shapes between x 550 and x 702 are deep cracks: mg view from (662, 945) and (555, 945) shows the snow breaking off into dark chasms, the texture map is black in them, and no walked floor lies below. On the map they have bare paper inside, the same as the mesas, so a player takes them for rocks. W-12 makes a crack that people can neither walk in nor cross a pit, filled brown. Right: data-pit=\"1\" on the seven closed ones, wall-t1f216, wall-ta51dd, wall-tbc40b, wall-t1282b, wall-tefd66, wall-tb2e1a and wall-t9b6af. The others open into the edge of the field and are part of its outline: close each as a pit of its own, along its two sides and across its outer end where the texture map shows the crack stop at the rock. They are the two beside the castle's way, x 550 to 570, north and south of (560, 944); those at (598, 905), (598, 1000), (630, 1010), (662, 865) and (695, 890). A crack narrower than 12 px is drawn 12 px wide (W-12), so most need widening; keep the ways between them open, above all at (560, 944). Also in: D-7, D-8, E-8.",
+   "history": [
+    {
+     "loop": 3,
      "round": 0,
      "by": "reviewer",
      "status": "open",

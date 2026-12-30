@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 2,
@@ -86,7 +86,62 @@
    "new_remarks": [
     "decorator:outpost-name"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+      "drawing.svg": "608d4e905dd6d131559ac1943092c26a785db421",
+      "labels.json": "0af2315e6c02147c77eda32b4d8c6466bf260575",
+      "map.svg": "839b14fd61159a74e4fffb4eefbafa1b48039731"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "E-7/d2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The cliff's spur at (681, 883) is drawn as floor"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "J-7/d4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The cliff breaks off between wall-33 and wall-34"
+      },
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "H-10/b1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The far cliffs are as dark as the edge of the field"
+      },
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "E-7/c3",
+       "severity": "medium",
+       "category": "design",
+       "title": "The crevasses look like rocks, not like pits"
+      }
+     ],
+     "remarks": {
+      "decorator:outpost-name": "c06083adc790"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -118,6 +173,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 3 started: regeneration ticket #201; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
   }
  ]
 }
