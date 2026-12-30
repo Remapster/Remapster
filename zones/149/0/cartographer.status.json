@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "dd2ec0f99a67dcc2a8a5b3a21fe49c2c8941bcc2",
+    "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+    "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "river-water",
-   "text": "The river has no floor: it is the space between its two walls, with water from wall to wall except on the gravel banks (floor with a thin shore line). The west arm ends open at (521,925) and the north arm at (1016,737), where wooden barriers stand in the river.",
    "applies_to": {
     "box": [
      517,
@@ -50,6 +66,8 @@
      1460
     ]
    },
+   "id": "river-water",
+   "text": "The river has no floor: it is the space between its two walls, with water from wall to wall except on the gravel banks (floor with a thin shore line). The west arm ends open at (521,925) and the north arm at (1016,737), where wooden barriers stand in the river.",
    "for": [
     "decorator"
    ],
@@ -58,8 +76,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pond",
-   "text": "Pond at Devil's Finger: the closed ledge is the drop to the water. The plank platform and its gangway stand over it on the upper level.",
    "applies_to": {
     "box": [
      1226,
@@ -68,6 +84,8 @@
      1064
     ]
    },
+   "id": "pond",
+   "text": "Pond at Devil's Finger: the closed ledge is the drop to the water. The plank platform and its gangway stand over it on the upper level.",
    "for": [
     "decorator"
    ],
@@ -76,8 +94,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "wells",
-   "text": "Four pools at the ends of ways, and one at the south end of the river, have a wall round them, a ledge on the side of the floor, and no floor. The data has water about 7 yalm down in them. The game map shows three as small gold shapes, at (606,1001), (995,1240) and (1577,1122); the north one at (1129,740) and the south one at (1252,1448) are not on it.",
    "applies_to": {
     "box": [
      586,
@@ -86,6 +102,8 @@
      1462
     ]
    },
+   "id": "wells",
+   "text": "Four pools at the ends of ways, and one at the south end of the river, have a wall round them, a ledge on the side of the floor, and no floor. The data has water about 7 yalm down in them. The game map shows three as small gold shapes, at (606,1001), (995,1240) and (1577,1122); the north one at (1129,740) and the south one at (1252,1448) are not on it.",
    "for": [
     "decorator"
    ],
@@ -94,8 +112,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "abbey",
-   "text": "Bellenorque Abbey is gold on the game map, so it has no room outline and doors _457 and _458 show no opening (R-06). Its floor is plain, for the gold shape to go on top. Steps lead up to its north door near (1041,1040).",
    "applies_to": {
     "box": [
      1028,
@@ -104,6 +120,8 @@
      1090
     ]
    },
+   "id": "abbey",
+   "text": "Bellenorque Abbey is gold on the game map, so it has no room outline and doors _457 and _458 show no opening (R-06). Its floor is plain, for the gold shape to go on top. Steps lead up to its north door near (1041,1040).",
    "for": [
     "decorator",
     "reviewer"
@@ -113,8 +131,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lift",
-   "text": "The plank bar at the west edge of the hill is the lift and its upper landing, open to the hilltop. The foot is below it on the terrace. It may want the label for a lift.",
    "applies_to": {
     "box": [
      992,
@@ -123,6 +139,8 @@
      1080
     ]
    },
+   "id": "lift",
+   "text": "The plank bar at the west edge of the hill is the lift and its upper landing, open to the hilltop. The foot is below it on the terrace. It may want the label for a lift.",
    "for": [
     "decorator",
     "reviewer"
@@ -132,8 +150,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hilltop",
-   "text": "The hilltop is walled all round on purpose: 5 to 6 yalm above the terrace, and reached by the lift. The double line is a trench; I drew it about 2 px wider than it is so that its two lines stay apart.",
    "applies_to": {
     "box": [
      1008,
@@ -142,17 +158,18 @@
      1110
     ]
    },
+   "id": "hilltop",
    "meant": true,
+   "text": "The hilltop is walled all round on purpose: 5 to 6 yalm above the terrace, and reached by the lift. The trench round it is three pits (ledge-972 north and east, ledge-t65edc.1 west, ledge-971 south), as the remark abbey-trench-pit asks: closed lines with data-pit, no floor in them, brown from compose. Between them the hill has one ledge only (ledge-t65edc.2, ledge-969, ledge-966). The pits are about 2 px wider than the trench is, so that their two sides stay apart; the west one is only about 8 px wide. No red arrow belongs there.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "cave-mouth",
-   "text": "Passage z45a: the way dips into the hill at (1098,1076) and runs south under the terrace. It is drawn as a covered way with dashed sides on top of the terrace floor.",
    "applies_to": {
     "box": [
      1088,
@@ -161,6 +178,8 @@
      1106
     ]
    },
+   "id": "cave-mouth",
+   "text": "Passage z45a: the way dips into the hill at (1098,1076) and runs south under the terrace. It is drawn as a covered way with dashed sides on top of the terrace floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -170,8 +189,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "game-map-extra",
-   "text": "Not on the game map, but walkable in the data: the north pool and its way, and the banks at the south end of the river. The four tunnels to Monastic Cavern are not on it either.",
    "applies_to": {
     "box": [
      1016,
@@ -180,7 +197,9 @@
      762
     ]
    },
+   "id": "game-map-extra",
    "meant": true,
+   "text": "Not on the game map, but walkable in the data: the north pool and its way, and the banks at the south end of the river. The four tunnels to Monastic Cavern are not on it either.",
    "for": [
     "reviewer"
    ],
@@ -189,8 +208,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "broken-bridges",
-   "text": "Two broken bridges, near (1110,1003) and (995,1115), are not drawn: they do not cross the river. The rocks that carried them in the water are left out too.",
    "applies_to": {
     "box": [
      976,
@@ -199,6 +216,8 @@
      1140
     ]
    },
+   "id": "broken-bridges",
+   "text": "Two broken bridges, near (1110,1003) and (995,1115), are not drawn: they do not cross the river. The rocks that carried them in the water are left out too.",
    "for": [
     "decorator",
     "reviewer"
@@ -208,8 +227,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "short-tunnel",
-   "text": "The way past z454 is only 25 px long, as the way south of it would be cut otherwise.",
    "applies_to": {
     "box": [
      1236,
@@ -218,6 +235,8 @@
      1228
     ]
    },
+   "id": "short-tunnel",
+   "text": "The way past z454 is only 25 px long, as the way south of it would be cut otherwise.",
    "for": [
     "reviewer"
    ],
@@ -226,8 +245,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-1",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      1249,
@@ -236,7 +253,9 @@
      1449
     ]
    },
+   "id": "river-bank-1",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -245,8 +264,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-2",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      653,
@@ -255,7 +272,9 @@
      1050
     ]
    },
+   "id": "river-bank-2",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -264,8 +283,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-3",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      717,
@@ -274,7 +291,9 @@
      1050
     ]
    },
+   "id": "river-bank-3",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -283,8 +302,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-4",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      845,
@@ -293,7 +310,9 @@
      1050
     ]
    },
+   "id": "river-bank-4",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -302,8 +321,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-5",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      1031,
@@ -312,7 +329,9 @@
      946
     ]
    },
+   "id": "river-bank-5",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -321,8 +340,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-6",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      519,
@@ -331,7 +348,9 @@
      1010
     ]
    },
+   "id": "river-bank-6",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -340,8 +359,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-7",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      1223,
@@ -350,7 +367,9 @@
      1394
     ]
    },
+   "id": "river-bank-7",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -359,8 +378,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-8",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      1063,
@@ -369,7 +386,9 @@
      818
     ]
    },
+   "id": "river-bank-8",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -378,8 +397,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-9",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      585,
@@ -388,7 +405,9 @@
      1081
     ]
    },
+   "id": "river-bank-9",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -397,8 +416,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-10",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      905,
@@ -407,7 +424,9 @@
      1081
     ]
    },
+   "id": "river-bank-10",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -416,8 +435,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-11",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      1125,
@@ -426,7 +443,9 @@
      1103
     ]
    },
+   "id": "river-bank-11",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -435,8 +454,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-12",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      1070,
@@ -445,7 +462,9 @@
      1133
     ]
    },
+   "id": "river-bank-12",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -454,8 +473,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-13",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      1010,
@@ -464,7 +481,9 @@
      1131
     ]
    },
+   "id": "river-bank-13",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -473,8 +492,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-14",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      1227,
@@ -483,7 +500,9 @@
      1456
     ]
    },
+   "id": "river-bank-14",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -492,8 +511,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-15",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      1177,
@@ -502,7 +519,9 @@
      1324
     ]
    },
+   "id": "river-bank-15",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -511,8 +530,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-16",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      536,
@@ -521,7 +538,9 @@
      942
     ]
    },
+   "id": "river-bank-16",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -530,8 +549,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-17",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      1109,
@@ -540,7 +557,9 @@
      1192
     ]
    },
+   "id": "river-bank-17",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -549,8 +568,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-18",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      1171,
@@ -559,7 +576,9 @@
      1192
     ]
    },
+   "id": "river-bank-18",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -568,8 +587,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-19",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      1080,
@@ -578,7 +595,9 @@
      985
     ]
    },
+   "id": "river-bank-19",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -587,8 +606,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "river-bank-20",
-   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "applies_to": {
     "box": [
      979,
@@ -597,7 +614,9 @@
      1105
     ]
    },
+   "id": "river-bank-20",
    "meant": true,
+   "text": "A gravel bank in the river: walkable in the data, with water on its open side. No way over land leads to it.",
    "for": [
     "reviewer"
    ],
@@ -606,8 +625,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "palisade",
-   "text": "A palisade about 3 yalm high closes the way west of the crossing, from cliff to cliff. All floor west of it is cut off from the crossing on purpose. A plank leads up to it from the west, near (759,1126) to (786,1122), so people can get over it eastwards only.",
    "applies_to": {
     "box": [
      477,
@@ -616,7 +633,9 @@
      1316
     ]
    },
+   "id": "palisade",
    "meant": true,
+   "text": "A palisade about 3 yalm high closes the way west of the crossing, from cliff to cliff. All floor west of it is cut off from the crossing on purpose. A plank leads up to it from the west, near (759,1126) to (786,1122), so people can get over it eastwards only.",
    "for": [
     "decorator",
     "reviewer"
@@ -626,8 +645,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-1",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      704,
@@ -636,7 +653,9 @@
      823
     ]
    },
+   "id": "tent-1",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -645,8 +664,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-2",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      730,
@@ -655,7 +672,9 @@
      859
     ]
    },
+   "id": "tent-2",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -664,8 +683,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-3",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      742,
@@ -674,7 +691,9 @@
      813
     ]
    },
+   "id": "tent-3",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -683,8 +702,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-4",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      747,
@@ -693,7 +710,9 @@
      915
     ]
    },
+   "id": "tent-4",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -702,8 +721,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-5",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      777,
@@ -712,7 +729,9 @@
      789
     ]
    },
+   "id": "tent-5",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -721,8 +740,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-6",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      788,
@@ -731,7 +748,9 @@
      890
     ]
    },
+   "id": "tent-6",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -740,8 +759,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-7",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      811,
@@ -750,7 +767,9 @@
      917
     ]
    },
+   "id": "tent-7",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -759,8 +778,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-8",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      823,
@@ -769,7 +786,9 @@
      894
     ]
    },
+   "id": "tent-8",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -778,8 +797,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-9",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      1322,
@@ -788,7 +805,9 @@
      1219
     ]
    },
+   "id": "tent-9",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -797,8 +816,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-10",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      1330,
@@ -807,7 +824,9 @@
      1240
     ]
    },
+   "id": "tent-10",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -816,8 +835,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-11",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      1372,
@@ -826,7 +843,9 @@
      1243
     ]
    },
+   "id": "tent-11",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -835,8 +854,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-12",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      1382,
@@ -845,7 +862,9 @@
      1196
     ]
    },
+   "id": "tent-12",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -854,8 +873,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-13",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      1413,
@@ -864,7 +881,9 @@
      1192
     ]
    },
+   "id": "tent-13",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -873,8 +892,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-14",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      1429,
@@ -883,7 +900,9 @@
      1180
     ]
    },
+   "id": "tent-14",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -892,8 +911,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-15",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      1469,
@@ -902,7 +919,9 @@
      1154
     ]
    },
+   "id": "tent-15",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -911,8 +930,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-16",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      1421,
@@ -921,7 +938,9 @@
      1240
     ]
    },
+   "id": "tent-16",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -930,8 +949,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-17",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      713,
@@ -940,7 +957,9 @@
      1210
     ]
    },
+   "id": "tent-17",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -949,8 +968,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-18",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      736,
@@ -959,7 +976,9 @@
      1237
     ]
    },
+   "id": "tent-18",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -968,8 +987,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-19",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      772,
@@ -978,7 +995,9 @@
      1224
     ]
    },
+   "id": "tent-19",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -987,8 +1006,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-20",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      796,
@@ -997,7 +1014,9 @@
      1240
     ]
    },
+   "id": "tent-20",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -1006,8 +1025,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-21",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      803,
@@ -1016,7 +1033,9 @@
      1259
     ]
    },
+   "id": "tent-21",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -1025,8 +1044,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-22",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      837,
@@ -1035,7 +1052,9 @@
      1256
     ]
    },
+   "id": "tent-22",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -1044,8 +1063,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-23",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      862,
@@ -1054,7 +1071,9 @@
      1209
     ]
    },
+   "id": "tent-23",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -1063,8 +1082,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-24",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      876,
@@ -1073,7 +1090,9 @@
      1200
     ]
    },
+   "id": "tent-24",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -1082,8 +1101,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-25",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      878,
@@ -1092,7 +1109,9 @@
      1240
     ]
    },
+   "id": "tent-25",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -1101,8 +1120,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tent-26",
-   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "applies_to": {
     "box": [
      900,
@@ -1111,7 +1128,9 @@
      1226
     ]
    },
+   "id": "tent-26",
    "meant": true,
+   "text": "A closed tent that stands on the ground: a plain outline with floor inside, which nobody can enter.",
    "for": [
     "reviewer"
    ],
@@ -1120,8 +1139,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "stone-well",
-   "text": "A round stone well with a winch stands in the south camp at (907,1179). It is under 9 square yalms, so I drew no line for it. It could be a landmark; the game map does not show it.",
    "applies_to": {
     "box": [
      901,
@@ -1130,6 +1147,8 @@
      1185
     ]
    },
+   "id": "stone-well",
+   "text": "A round stone well with a winch stands in the south camp at (907,1179). It is under 9 square yalms, so I drew no line for it. It could be a landmark; the game map does not show it.",
    "for": [
     "decorator"
    ],
@@ -1167,6 +1186,22 @@
    },
    "outputs": {
     "drawing.svg": "4b603bf0a0d0a7e49676f4c388c312aabd197133"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "dd2ec0f99a67dcc2a8a5b3a21fe49c2c8941bcc2",
+    "edges.geojson": "eb2358a61ed4d2d776bca7808f413cf918be7b66",
+    "features.geojson": "503c017c013eddad3201511a11044910a1869956",
+    "frame.json": "66b3d0ec48c8704f91d55dca24447df13bc01da0",
+    "trim.json": "e195da9274400e48d9f3732143b2e7b9cfb5b355",
+    "walkable.geojson": "9f8480e533ac7868ec631e152eeaa74bcac25263"
+   },
+   "outputs": {
+    "drawing.svg": "60a36cfd3d86f6ed904ae1a6075708ea88e90c67"
    }
   }
  ]
