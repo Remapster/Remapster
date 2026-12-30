@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "215/0",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -325,6 +325,86 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "floor-457 now starts at (1266.5,1169.5) and its south edge follows the step in the heights to (1270.5,1171.5); the bones west and south of it are rock colour with no floor, and cliff-1 runs along the edge. No step over 1.3 yalm is left inside that floor."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "E-8",
+   "box": [
+    632,
+    1018,
+    643,
+    1034
+   ],
+   "ids": [
+    "floor-100",
+    "wall-682",
+    "wall-t43ee9.1",
+    "wall-627",
+    "wall-t97330",
+    "wall-t97330.1"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "Two mended wall spots of 7/0 are not on this map yet",
+   "text": "The original, 7/0, was mended at two spots of the west plain, and this map still has the old lines there as its own, so an update from 7/0 does not bring them. (1) At (638,1025) wall-682 is grown onto the plain's edge. Right looks like this: wall-t43ee9.1 goes on in one line from (633,1021) by (632,1025) to (633,1030), and wall-682 is a small closed rock of its own, (638,1022) (640,1022) (641,1024) (641,1028) (639,1030) (637,1028) (637,1024), with the gap west of it open. (2) At (765,971) and (759,973), in F-8, two stubs stick out where the hill wall-627 meets the plain's edge. Right looks like this: wall-627 and wall-t97330.1 meet in one point, (767,969), with (767,966) on the hill's east side before it, and wall-627 and wall-t97330 meet in (757,973). floor-100 follows at both spots. The simplest way is to take these six shapes from the drawing of 7/0 as they are: they differ nowhere else. The remark tor-fine-lines says to change nothing outside the Tor: that was for the run of 2026-12-29 alone, and this is later.",
+   "history": [
+    {
+     "by": "remy",
+     "at": "2026-12-30T01:01Z",
+     "status": "open",
+     "text": "raised by the coordinator, after the run"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-30T01:01Z",
+     "text": "Passed on by remy: Akaden said yes to bringing the two mended wall spots of 7/0 to this map, with the next change to it and not in a run of their own. So the sentence of tor-fine-lines on faults outside the Tor does not hold for them.",
+     "severity": "medium",
+     "set": {
+      "severity": [
+       "low",
+       "medium"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "E-8",
+   "box": [
+    632,
+    1018,
+    643,
+    1034
+   ],
+   "ids": [
+    "ways-west"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "The dark ground follows the two mended wall spots of the west plain",
+   "text": "It belongs to the cartographer's finding on wall-682 and wall-627. Once those walls are moved, ways-west has to reach the new wall lines, or pale patches show: round the rock in the box (633,1019) to (642,1033), its gap in the west too, and in F-8 along the hill wall-627 and the plain's edge, in the box (752,938) to (775,976). While the walls are as they were, leave it. The remark tor-fine-lines says to change nothing outside the Tor: that was for the run of 2026-12-29 alone, and this is later.",
+   "history": [
+    {
+     "by": "remy",
+     "at": "2026-12-30T01:01Z",
+     "status": "open",
+     "text": "raised by the coordinator, after the run"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-30T01:01Z",
+     "text": "Passed on by remy: Akaden said yes to bringing the two mended wall spots of 7/0 to this map, with the next change to it and not in a run of their own. So the sentence of tor-fine-lines on faults outside the Tor does not hold for them."
     }
    ]
   }
