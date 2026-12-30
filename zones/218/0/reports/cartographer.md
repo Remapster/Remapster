@@ -1,20 +1,34 @@
 # Report, 218/0, r0
 
-The drawing is the original's (125/0), changed at the places in the brief's table. There were no remarks or findings.
+The drawing is unchanged in this round. The one remark, desert-edge-from-125, asked for three stretches of the desert edge to be measured in the data of this map. All three show the wider desert, so the lines from 125/0 stay, for wall and floor.
 
-## Changed
+## Remark desert-edge-from-125
 
-- **Rows 1 to 6 and 10, the ruins:** trench walls, laid floor, the pit and all covered ruin ways are out, with the ways to the gone exits. The desert floor goes on over them.
-- **Buried ruin walls:** ten short ledges are new, one or more in each ruin. Each is a brick wall about 2 yalms high, seen in 3D at F-6 and J-9; the others are the same traced shape.
-- **Rows 7, 8, 9, 11 and 12, the cave mouths:** the cliff is closed along the traced lines. The floor behind is out.
-- **Outside the table:** the cliff at D-11 got one more point, at (465,1402). The marker verdical_conflux_8 lay on the wall line, and the cliff in the data stands further east.
+Measured in the height map of 218/0 (trim L0). "Off the cliff" is the distance from the line to the nearest steep face, on average along the stretch.
 
-## Left as it was
+| place | line now, off the cliff | old line, off the cliff | ground between the two lines |
+|---|---|---|---|
+| D-10, wall-140 | 1.9 px | 7.3 px | sand at 7.6 to 11.7 yalms |
+| E-12, wall-134 | 1.5 px | 8.0 px | sand at 6.6 to 11.2 yalms |
+| F-9, wall-133 | 1.6 px | 12.9 px | sand at 5.6 to 10.7 yalms |
 
-- The cave to the high plateau (C-11 to D-12) and the short cave at F-12 are both still in the data.
-- Row 13 (E-9): the cliff has not moved in a way the map shows.
-- The buried slab at H-10 and the buried ground at D-8 have no opening, so nothing is drawn for them.
+- **D-10:** the sand rises gently to about 10 to 12 yalms, and the cliff goes up from there to 17 to 20. At x 536 it starts at y 1330. The old line ran at y 1344, on flat sand.
+- **E-12:** the same cliff, up to about 19 yalms. At x 597 it starts at y 1486; the old line ran at y 1476.
+- **F-9:** at y 1171 the cliff starts at x 755; the old line ran at x 766. At x 781 a first rise stands at y 1197 and the high cliff at y 1202; the line runs at y 1199.
+- `floor-1` has every point of the three new stretches, so wall and floor run together.
+
+## The brief's list "Not carried over"
+
+- `floor-1`, `wall-133`, `wall-134`: done, as above.
+- `floor-123` (I-4) and `wall-175` (D-12): they belong to a cave mouth and a ruin that are gone in this map, so they stay out.
+- The exit names are the decorator's; those exits are gone here.
+
+## Still holds from the last run
+
+- The ruins are filled with sand and the five cave mouths are closed. The two natural caves (C-11 to D-12, F-12) stay.
+- The cliff at D-11 has one point more than the original, at (465,1402), for the marker verdical_conflux_8.
 
 ## Unsure
 
-- The ten ledges are small on the map, and the game map does not show them. They are drawn because people cannot walk up them (W-05). If they read as clutter, they can go without harm.
+- The ten ledges at the ruin tips are small, and the game map does not show them. They are drawn because people cannot walk up them (W-05). If they read as clutter, they can go without harm.
+- The check for drops still lists 297 with no line that the original does not have, 229 of them 2 yalms or less. Of the tall ones, most lie outside the drawn floor, such as the buried ground (E-8) and the buried slab (H-10). A group inside it, at F-11, is single plants on level sand. I did not look at each of the low ones: the original is approved and the remark does not touch them.
