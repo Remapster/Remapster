@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -190,7 +190,24 @@
    "new_remarks": [
     "decorator:river-name-on-water"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "782be6d442adf3bc1f744f5fb291e665f7b5e12d",
+      "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+      "labels.json": "0cc32b7b371167d5b64784b95c1aa589620679f8",
+      "map.svg": "5c0423de57bc07924ac550c306d1432e9b0189ba"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "decorator:pond-green-water": "94848a94f735",
+      "decorator:river-name-on-water": "a525e8f8fa5d"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -199,7 +216,42 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:pond-green-water",
+     "decorator:river-name-on-water"
+    ],
+    "remarks": {
+     "decorator:pond-green-water": "94848a94f735",
+     "decorator:river-name-on-water": "a525e8f8fa5d"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+      "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+      "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+     },
+     "cartographer": {
+      "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+      "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+      "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+      "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+      "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+     },
+     "decorator": {
+      "decorator.feedback.json": "e3b2d37f01d9bf474c6c23e8df332656189af753",
+      "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+      "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+      "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+      "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+      "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+      "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -242,6 +294,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 3 started: regeneration ticket #191; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
