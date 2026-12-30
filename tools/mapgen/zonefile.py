@@ -16,6 +16,7 @@ Where each field comes from (`mapgen zones` writes them again; it keeps what the
 - `id`: the client's map records (FFXiMain.dll, tools/gatherers/dat.py);
 - `remapster`, `image`: the map's place, from 1, in `maps` of the addon's (addons/remapster/) metadata/zones/<zone>.json, and its `bg`, a file
   of its img/maps. null: Remapster has no map for it. One Remapster map may show two of the game's (9/8 and 9/9 are its map 16);
+- `visual_id`: the number players see, an editor's (mapnumbers.py); `visual_id_uncertain`: true where nobody has made sure of it;
 - `linked_by`: what ties the two: `zone file id` (the `id` there), `zone file dat path` (its picture's DAT is the record's)
   or `only record` (both have one map);
 - `name` of the zone: the one in zones/world.json; null without one;
@@ -46,6 +47,7 @@ import re
 import sys
 
 from .imgio import atomic_write
+from .mapnumbers import FIELDS as NUMBERS
 
 ZONES_DIR = 'zones'
 FILE = 'zone.json'
@@ -366,7 +368,7 @@ def build(zone, client, repo='.', file_ids=None):
     for r in records:
         n, how = by.get(r.map_id, (None, None))
         was = had.get(r.map_id, {})
-        maps.append({'id': r.map_id, **{k: was[k] for k in LEVELS if k in was},
+        maps.append({'id': r.map_id, **{k: was[k] for k in (*LEVELS, *NUMBERS) if k in was},
                      'name': was.get('name') or (title if len(records) == 1 else None), 'remapster': n, 'image': entries[n - 1].get('bg') if n else None, 'linked_by': how,
                      **{k: was[k] for k in (*MARKS, 'alternate_of', 'frame') if was.get(k)}, **{k: was[k] for k in STYLE if k in was}})
     maps += [m for i, m in sorted(had.items()) if i not in {r.map_id for r in records}]       # an editor's own (101, ...)
