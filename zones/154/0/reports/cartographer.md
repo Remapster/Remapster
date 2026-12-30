@@ -1,27 +1,24 @@
 # Dragon's Aery, 154/0: cartographer, round r0
 
-There were no remarks and no findings. The regeneration ticket asks for today's style guide. I checked the last drawing against it and against the pictures, and changed only what differed.
+This run is for a regeneration ticket. There was one remark, neck-steps, and no findings. I drew the two ledges it asks for. The rest of the drawing is as it was.
 
-## Changed
-- **Exits (E-02, E-03):** the south way now goes on to y 1277, about as far as the game map draws it; it stopped at 1264. The walls of both ways go on solid and fade out. They were dashed before.
-- **Pond shore (M-02):** the same line with softer bends, moved by a few px at most. The floor's edge moved with it.
+## The remark
+- **neck-steps:** done, through the points it gives.
+  - I-8: `ledge-2`, from wall-te0278 at (1165, 997) by (1165, 1010) to wall-taba06 at (1165, 1017). The height map shows the bank there: -6.0 above, -7.8 below.
+  - J-7: `ledge-3`, from wall-te0278 at (1253, 907) by (1266, 910) to wall-taba06 at (1272, 908). The height map shows -6.7 above and -7.7 just below, then has a gap in the tunnel.
 
-## Checked and left as it was
-- **Walls (W-01, W-07):** all natural. They follow the traced lines, simplified.
-- **Floor (F-01):** all natural ground. compose adds the new colour and the darker edge.
-- **Holes and pits (W-11, W-12):** there are none. The dark basin in the north chamber is the pond.
-- **Labels:** they are the decorator's.
+## What follows from it
+- Both ways go down only: from the west tunnel east into the round chamber, and from the chamber north into the northeast tunnel. So the cave can be walked one way, from the south exit to the exit to The Sanctuary of Zi'Tah.
+- Each ledge needs a red one-way arrow (E-09). The handoff tells the decorator where and which way.
+- `svgq.py reach` finds that exit and the round chamber cut off. That is meant, and the handoff says so.
+- The surveyor's remarks tunnel-mouth and west-bank take both mouths as open, with no ledge. The editor's remark goes before them.
 
-## Left out on purpose
-- Four raised nooks in the tunnel walls, near (820, 1003), (1190, 615), (1130, 725) and (1242, 743). The wall runs along the foot of each.
-- The rest of the cave beyond the two exits, and the openings high in the wall of the round chamber.
-- `svgq.py finish` still says NOT OK for drops: 21 spots beside walked floor have no line. Most lie past the exits. The rest are rises of 1.1 to 1.5 yalm at low rocks along the walls.
+## Checks
+- I looked at the preview of the whole map, and of the round chamber and the pond chamber up close.
+- `svgq.py finish`: lint, reach and doors are OK. Drops is NOT OK for two rises of 1.1 and 1.2 yalms in the pond chamber, each about 2 yalms long or less. I drew no line at them.
 
 ## Unsure
-- **Solid walls past the exits:** compose judged both ways covered, as rock lies over them. I set `data-covered="no"`, because that rock lies over the whole cave and the game map draws the south way openly. If the editors want dashes there, take the attribute off floor-2 and floor-5.
-- **South hook, near (916, 1078):** the game map draws it, the data has no walkable floor there. I kept it.
-- **Tunnel mouth, near (1268, 899):** the data flags it as water. I took it as dry floor, from the pictures and the game map.
-- **Low rock along the east wall of the pond chamber:** it rises 1.1 to 1.5 yalm, over the 1 yalm of W-05. I drew no ledge, as it lies against the wall and the game map has none.
-
-## A mistake to check
-I ran `mg compose 154/0` once without `--preview`. It reported writing `./zones/154/0/map.svg`. That file is not in the sandbox, so it is most likely in the repository mg runs from. It was made from the drawing before this round's changes. I did not look at it or undo it, as it is outside my sandbox: please check it, and restore it or compose again.
+- **Shadow at J-7:** compose shades the lower side of ledge-3 only faintly, about a third as strong as at I-8, as the height map has a gap there. I cannot change that in the drawing.
+- **Shelves in the pond chamber:** the last handoff gave the east one, near (936, 896), as 1.1 to 1.5 yalms high. I measured about 2, and corrected the text. By W-05 it could have a ledge. I left it as it was, since nobody asked for one and the game map draws none.
+- **South hook, near (916, 1078):** still drawn because the game map has it. The data has no walkable floor there.
+- **Solid walls past the exits:** still set with `data-covered="no"`, though compose would dash them.
