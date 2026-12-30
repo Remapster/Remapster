@@ -162,7 +162,13 @@ The game's own memory says who is there, in the same way for both launchers. A c
 
 The letters and numbers of the map's cells stay at the edges of the full map while it moves. They come from the same code as the position (`Cell` in `core/src/state.rs`), and `core/src/ruler.rs` places them. They look as those on the finished maps ([SPEC 44](../../docs/mapgen/SPEC.md)). The minimap has none. Your own cell is marked, and so is the one under the mouse.
 
-**Which map somebody is on** is the game's own number, for you and for everybody else. On the ferries and airships the game says 0 on every deck, and at one step a map that does not exist. There the pack has a list of boxes, `decks`, and the place says the map (`Index::map_at` in `core/src/pack.rs`): the first box that holds it, or else map 0. The decks have names instead of numbers, and the title of the full map shows those. A list that makes no sense counts as none.
+**Which map somebody is on** is the game's own number, for you and for everybody else. Some floors have none. On the ferries and airships the game says 0 on every deck, and at one step a map that the ship does not have. For such floors the pack has a list of boxes, `decks`, and `Index::map_at` in `core/src/pack.rs` has the rule:
+
+1. A number other than 0 counts when the zone has a map with it.
+2. Else the first box that holds the place says the map.
+3. In no box it is map 0. In a zone without a map 0 it is what the game says, and its 0 there keeps the map that is shown, as in a jump.
+
+So a zone can have boxes for a few floors, and its other maps go by their numbers as before. The decks of a ship have names instead of numbers, and the title of the full map shows those. A list that makes no sense counts as none.
 
 **The title of the full map** has the region, the zone and the map, and each opens a list. The regions with their zones come from [`zones/world.json`](../../zones/world.json), in `regions` of the pack's index. An older pack has none, and then the title has no list for the region and the zone. A map is called by its name or by the number in the title of the finished map, `number` in the index, which is another one than the game's. The list of maps is there only for a zone with several. Names that are too long for the window get shorter, that of the region first. A list is made when it opens and only its rows that show are drawn, so a closed one costs nothing. `core/tests/lists.rs` holds the rules.
 
