@@ -14,10 +14,74 @@
     "version": "4",
     "rules": "docs/ornaments/ornament-rules.yaml",
     "client": "2026-11-27",
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "id": "agent:exit.rakaznar-turris",
+      "type": "exit",
+      "link": {
+        "zone": 277
+      },
+      "anchor": {
+        "map": [
+          281,
+          266
+        ]
+      },
+      "label": {
+        "text": "Ra'Kaznar Turris",
+        "offset": [
+          -4,
+          24.25
+        ],
+        "align": "center"
+      },
+      "arrow": {
+        "angle": 180,
+        "length": 6
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "exit.rakaznar-turris",
+        "confidence": "medium"
+      }
+    },
+    {
+      "id": "agent:exit.cirdas-caverns",
+      "type": "exit",
+      "link": {
+        "zone": 270
+      },
+      "anchor": {
+        "map": [
+          319.5,
+          250.25
+        ]
+      },
+      "label": {
+        "text": "Cirdas Caverns",
+        "offset": [
+          5.5,
+          -17.25
+        ],
+        "align": "left"
+      },
+      "leader": {
+        "shape": "straight",
+        "start": "dot",
+        "attach": "left"
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "exit.cirdas-caverns",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }
