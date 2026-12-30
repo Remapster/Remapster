@@ -1156,6 +1156,9 @@ class ComposeTests(unittest.TestCase):
                 self.assertTrue(all('stroke-dasharray:' in e.get('style') for e in g))
             x = max(c[0] for e in by_id(root, 'side').iter() if e.get('d') for ring, _ in SR.element_rings(e) for c in ring)
             self.assertLess(x, 222) if want else self.assertGreater(x, 299)
+        for near, want in ((301, True), (310, False)):                           # a door of the data at the way is a gate, in a cave too
+            with mock.patch('tools.mapgen.overhead.doors', return_value=shapely.box(near, 60, near + 2, 80)):
+                self.assertEqual(by_id(self.exit_of('', side, share=[cave]), 'way').get('data-covered'), 'yes' if want else 'no')
         b = self.repo.bundle(PLAIN.replace('<g id="walls">', self.WAY.format('built', '') + '<g id="walls">'), {0: street(lambda x, y: 0 * x)})
         svg = os.path.join(b.zone, 'before.svg')
         drawing = compose.Drawing(b.zone + '/drawing.svg', self.repo.root)

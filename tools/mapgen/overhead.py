@@ -5,8 +5,8 @@ It goes by the map's models as the game shows them (`extract.scene`, nothing tri
 own floor is followed outward, point by point, over the surface nearest in height; a point is covered when any surface lies
 HEAD or more over it. Leaves and branches (alpha-tested meshes) are none: a road under trees is open. A way is covered when
 most of its points are, of those the models know, and from where its open stretch at the exit ends (`begins`). On a map with
-the look of a dungeon it is not when the map's own floor before it is covered too: in a cave rock lies over everything, and only
-what the cartographer marks is a gate, a building or an upper floor (E-02; Akaden and Spalose, 2026-12-30). The answer stays
+the look of a dungeon it is not when the map's own floor before it is covered too: in a cave rock lies over everything. A gate is told
+by a door of the data at the way; a building or an upper floor there the cartographer marks (E-02; Akaden and Spalose, 2026-12-30). The answer stays
 in `<cache>/overhead.json`, so only the first compose of a drawing reads the models."""
 import functools
 import hashlib
@@ -16,6 +16,7 @@ import os
 
 import numpy as np
 import shapely
+import shapely.geometry
 
 from . import imgio
 from .bundle import atomic_write, json_text
@@ -28,6 +29,7 @@ STEP = 4.0                # yalm: from one point to the next the floor changes n
 POINTS = 80               # about how many points of a way are looked at
 SHARE = 0.6               # of those with any surface have something over them on a covered way: a gate at its start is not enough
 OPEN = 4.0                # map units: a shorter open stretch before a tunnel counts to it
+GATE = 2.0                # map units: a door of the data this near to the way is the gate it goes through
 BEFORE = 10.0             # map units: so far before its mouth the map's own floor tells whether the way is in a cave
 
 
@@ -143,6 +145,12 @@ def floor_beside(read, way, floors, near):
             if got.size:
                 return float(np.median(got))
     return None
+
+
+def doors(bundle):
+    """The doors of the data, as one shape."""
+    found = bundle.read_features('geometry', 'features.geojson') if bundle.exists('geometry', 'features.geojson') else []
+    return shapely.union_all([shapely.geometry.shape(f['geometry']) for f in found if f['properties'].get('kind') == 'door'])
 
 
 def before(way, ground, near):

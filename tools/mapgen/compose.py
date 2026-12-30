@@ -2708,7 +2708,7 @@ def outward(line, away, win, end):
 def covered_exits(bundle, found, drawing, frame, previous=None, water=None):
     """Whether each way past an exit runs underground, under an overhang or through a building (style guide E-04):
     `data-covered` ("yes" or "no") on its floor where the cartographer put it, a covered way (E-08) by its class, else what
-    the models say (`overhead.py`; in a cave that is no), else what the map had before. A bridge, a way that lies mostly on the drawn `water`, is
+    the models say (`overhead.py`; in a cave that is no, but at a gate), else what the map had before. A bridge, a way that lies mostly on the drawn `water`, is
     open: the models would take its own deck for a roof. The answer goes on the floor, for the next compose; so does where the
     roof begins when that is not at the exit (COVERED_FROM). For each way None when it is open, else that distance."""
     from . import overhead as OV
@@ -2717,6 +2717,7 @@ def covered_exits(bundle, found, drawing, frame, previous=None, water=None):
     todo = [i for i, (_, els) in enumerate(found) if given[i] is None and not any('rm-f-paper' in cls_of(el) for el in els)]
     ground = shapely.union_all(list(drawing.floors.values())).buffer(way_near(frame)) if drawing.floors else Polygon()
     share = dict(zip(todo, OV.shares(bundle, [(found[i][0], ground) for i in todo], drawing.floors, way_near(frame), frame['params']['theme_kind'] == 'dungeon')))
+    doors = OV.doors(bundle) if any(s and s[2:] for s in share.values()) else Polygon()
     had = {}
     if any(v is None for v in share.values()) and previous is not None and os.path.exists(previous):
         had = {el.get('id'): float(el.get(COVERED_FROM) or 0) for el in etree.parse(previous, etree.XMLParser(huge_tree=True)).getroot().iter()
@@ -2725,7 +2726,8 @@ def covered_exits(bundle, found, drawing, frame, previous=None, water=None):
     for i, (_, els) in enumerate(found):
         if given[i] is None and i in share:
             if share[i] is not None:
-                from_ = share[i][1] if share[i][0] > OV.SHARE and not any(s > OV.SHARE for s in share[i][2:]) else None      # [2]: in a cave
+                cave = any(s > OV.SHARE for s in share[i][2:]) and not found[i][0].distance(doors) <= OV.GATE      # NaN without any door
+                from_ = share[i][1] if share[i][0] > OV.SHARE and not cave else None
             else:
                 from_ = max((had[el.get('id')] for el in els if el.get('id') in had), default=None)
         else:
