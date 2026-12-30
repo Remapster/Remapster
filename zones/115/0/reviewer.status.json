@@ -90,6 +90,167 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #274",
+   "new_remarks": [
+    "cartographer:balga-tunnel-ledge",
+    "cartographer:northwest-nook-ledge",
+    "cartographer:two-rocks-outlined",
+    "cartographer:horutoto-towers-no-floor",
+    "decorator:balga-tunnel-one-way",
+    "decorator:northwest-ruins-leader",
+    "decorator:no-hills-on-open-ground",
+    "decorator:banner-windurst",
+    "decorator:horutoto-towers-on-their-place"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "235fc29db33b0bff708236b4561eb3d2525aa55b",
+      "drawing.svg": "276d3c52a0a8234e44fb6b2cbc9ac24f172be3d2",
+      "labels.json": "6c030dc8220bb0874ed65c6b85a5ee059856958b",
+      "map.svg": "2cb43f0e648567c5641bda3500db6563881b838d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-5/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader of Outpost brushes the rock wall-32"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-9/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The long ledges people can jump down have no red one-way arrow"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-5/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "ledge-t4bed4 ends before its drop does"
+      }
+     ],
+     "remarks": {
+      "cartographer:balga-tunnel-ledge": "7c15131c1eb3",
+      "cartographer:horutoto-towers-no-floor": "5f4ab832e0e7",
+      "cartographer:northwest-nook-ledge": "3433707de9a0",
+      "cartographer:two-rocks-outlined": "6d140c871490",
+      "decorator:balga-tunnel-one-way": "c89900f693bb",
+      "decorator:banner-windurst": "843397fb1854",
+      "decorator:horutoto-towers-on-their-place": "b807e25c8c15",
+      "decorator:no-hills-on-open-ground": "ad0ff34aafb0",
+      "decorator:northwest-ruins-leader": "0c68595108d4"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "d4b105272647d02cfc0f19a13646d9ba3b65baa1",
+      "drawing.svg": "dc89028fdeb800abe4392ba4b9ad42f49e851955",
+      "labels.json": "2322899838922555bce44194f7eb556c1a9142b8",
+      "map.svg": "60eecc3eab69a07a2127ccef7e16a8c84c5ed8aa"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:balga-tunnel-ledge": "7c15131c1eb3",
+      "cartographer:horutoto-towers-no-floor": "5f4ab832e0e7",
+      "cartographer:northwest-nook-ledge": "3433707de9a0",
+      "cartographer:two-rocks-outlined": "6d140c871490",
+      "decorator:balga-tunnel-one-way": "c89900f693bb",
+      "decorator:banner-windurst": "843397fb1854",
+      "decorator:horutoto-towers-on-their-place": "b807e25c8c15",
+      "decorator:no-hills-on-open-ground": "ad0ff34aafb0",
+      "decorator:northwest-ruins-leader": "0c68595108d4"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:balga-tunnel-ledge",
+     "cartographer:northwest-nook-ledge",
+     "cartographer:two-rocks-outlined",
+     "cartographer:horutoto-towers-no-floor",
+     "decorator:balga-tunnel-one-way",
+     "decorator:northwest-ruins-leader",
+     "decorator:no-hills-on-open-ground",
+     "decorator:banner-windurst",
+     "decorator:horutoto-towers-on-their-place"
+    ],
+    "remarks": {
+     "cartographer:balga-tunnel-ledge": "7c15131c1eb3",
+     "cartographer:northwest-nook-ledge": "3433707de9a0",
+     "cartographer:two-rocks-outlined": "6d140c871490",
+     "cartographer:horutoto-towers-no-floor": "5f4ab832e0e7",
+     "decorator:balga-tunnel-one-way": "c89900f693bb",
+     "decorator:northwest-ruins-leader": "0c68595108d4",
+     "decorator:no-hills-on-open-ground": "ad0ff34aafb0",
+     "decorator:banner-windurst": "843397fb1854",
+     "decorator:horutoto-towers-on-their-place": "b807e25c8c15"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+      "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+      "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "cc29ad01f0ff7e4c2a25423c1a2949b9ab25f86b",
+      "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+      "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+      "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+      "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+      "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+     },
+     "decorator": {
+      "decorator.feedback.json": "d679f70e89e9f83ababe50365a7cf86794540b9c",
+      "drawing.svg": "dc89028fdeb800abe4392ba4b9ad42f49e851955",
+      "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+      "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+      "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+      "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+      "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -112,6 +273,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #274; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }
