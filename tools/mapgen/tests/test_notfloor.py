@@ -4,8 +4,8 @@ import json
 import os
 import tempfile
 import unittest
-from unittest import mock
 from types import SimpleNamespace
+from unittest import mock
 
 import numpy as np
 import shapely
@@ -269,6 +269,16 @@ class StageTests(unittest.TestCase):
         self.assertTrue(all(h[1] - h[0] <= NF.SIDECAR_BAND for h in hs), hs)
         whole = NF.parts(b, sp)
         self.assertGreater(max(p['h'][1] - p['h'][0] for p in whole), NF.SIDECAR_BAND)
+
+    def test_each_piece_has_the_heights_of_its_own_cells(self):
+        """A ring, a cell in its hole and one that only touches its corner: three pieces, in one op over all of them."""
+        ring = [(i, j) for i in range(10, 15) for j in range(10, 15) if i in (10, 14) or j in (10, 14)]
+        i, j = np.array(ring + [(12, 12), (15, 15), (10, 10)]).T                     # the last: a second floor over the ring's first cell
+        h = np.array([1.0] * len(ring) + [5, 7, 3])
+        sp = {'i': i, 'j': j, 'h': h, 'source': np.full(len(i), 'main'), 'notfloor_by': [({'by': 'x', 'why': ''}, np.ones(len(i), bool), 0)]}
+        with mock.patch.object(NF, 'PART_YALM2', 0):
+            self.assertEqual([(p['h'], shapely.get_num_interior_rings(p['geom'])) for p in NF.parts(self.b, sp)][:1], [([1, 3], 1)])
+            self.assertEqual(sorted(p['h'] for p in NF.parts(self.b, sp)), [[1, 3], [5, 5], [7, 7]])
 
     def test_taken(self):
         """agent-out's words: the floor each op took out, and in all, where two ops overlap once."""
