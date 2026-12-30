@@ -33,7 +33,7 @@ LINES = {'wall': 'wall', 'wall_built': 'wall', 'building': 'wall', 'room': 'wall
          'slope': 'stairs', 'water_edge': 'water_edge', 'decoration': 'drawing', 'detail': 'drawing', 'trail': 'trail', 'ripple': 'water_line',
          'highlight': 'paper', 'leader': 'way_out', 'grid': 'grid'}
 SYMBOLS = {'tree': 'tree', 'conifer': 'tree', 'palm': 'tree', 'canopy': 'tree', 'wood': 'tree', 'rock': 'rock', 'mountain': 'mountain', 'hill': 'mountain',
-           'bush': 'tree', 'high': 'mountain'}          # by the first word of the stencil's name
+           'bush': 'tree', 'high': 'mountain', 'pine': 'tree'}          # by the first word of the stencil's name
 SHAPES = {'tree': 'tree', 'palm': 'tree', 'canopy': 'tree', 'rock': 'rock'}
 SHADES = 'shading', 'terrain.gen.tone'
 HALO, HALO_REACH = 'halo.vec', 3          # map units: how far the paper round a symbol can be from it

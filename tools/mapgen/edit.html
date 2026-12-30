@@ -2021,7 +2021,7 @@ const pen2d = document.createElement('canvas').getContext('2d');
 const pathOf = f => f.path ||= new Path2D(f.d);
 let order = { of: null, all: [] };
 const STANDING = new Set(['tree', 'conifer', 'palm', 'canopy', 'tuft', 'rock', 'mountain', 'hill', 'tower', 'hut', 'crystal',
-  'tree-bare-1', 'tree-bare-2', 'tree-bare-3', 'tree-jungle', 'tree-adoulin', 'tree-giant', 'bush-1', 'bush-2', 'bush-3', 'high-hill-1', 'high-hill-2', 'high-hill-3', 'crystal-cluster', 'tower-aht-urhgan', 'tower-horutoto', 'burrow-hill', 'burrow-door-south-west', 'burrow-door-south-east', 'burrow-door-north-west', 'burrow-door-north-east', 'watchtower-aht-urhgan', 'watchtower-whitegate', 'crag', 'bamboo-1', 'bamboo-2', 'bamboo-3'].map(n => '#rm-' + n));       // tokens.json, woods.standing
+  'tree-bare-1', 'tree-bare-2', 'tree-bare-3', 'tree-jungle', 'tree-adoulin', 'tree-giant', 'bush-1', 'bush-2', 'bush-3', 'high-hill-1', 'high-hill-2', 'high-hill-3', 'crystal-cluster', 'tower-aht-urhgan', 'tower-horutoto', 'burrow-hill', 'burrow-door-south-west', 'burrow-door-south-east', 'burrow-door-north-west', 'burrow-door-north-east', 'watchtower-aht-urhgan', 'watchtower-whitegate', 'crag', 'bamboo-1', 'bamboo-2', 'bamboo-3', 'spire', 'giant-clam', 'tower-beaucedine', 'gate-reisenjima', 'great-root', 'pine-1', 'pine-2'].map(n => '#rm-' + n));       // tokens.json, woods.standing
 const stands = i => i.tag === 'use' && (STANDING.has(i.attrs.href) || !!i.attrs['data-live']);       // a ship at its dock: compose.place_live
 const STANDS = 'Trees, towers and the like lie over all other shapes, and what stands lower on the map is in front. Ships lie over them.';
 function topFirst(t) {                                   // the items as compose lays them (woods.stand), the uppermost first
@@ -2373,7 +2373,7 @@ const endPen = t => { if (t?.pen) addShape(t, t.pen, false, false); };        //
 function lastNode(t) { t.pen = t.pen.length > 1 ? t.pen.slice(0, -1) : null; paint(); cursor(); }
 // The sizes that compose needs: water fades out from its edge (tokens.json, fills.water.fade_px; compose.water_fade), and a tree stands only where
 // all of it is clear (woods; woods.fill). drive_parts holds them against the file
-const FADE = 64, TREES = { size: { canopy: .56, tree: .62, conifer: .62, palm: .62, 'tree-bare': .62, 'tree-jungle': 1, 'tree-adoulin': 1, bush: .8, bamboo: .7 }, vary: .08, clear: 4 };
+const FADE = 64, TREES = { size: { canopy: .56, tree: .62, conifer: .62, palm: .62, 'tree-bare': .62, 'tree-jungle': 1, 'tree-adoulin': 1, bush: .8, bamboo: .7, pine: .8 }, vary: .08, clear: 4 };
 function roomIn(i) {                                     // how far its middle is from its edge, in px
   const f = formOf(i), b = f.box, ps = f.segs.flatMap((s, n) => n ? curve(f.segs[n - 1].p, s) : [s.p]), N = 24;
   let most = 0;
