@@ -56,10 +56,9 @@ pub struct Region {
 }
 
 impl Index {
-    /// Whether there is such a map. `None` of a zone without any map here, as nobody knows which it has. Where the place says
-    /// the map, each that it says is there.
+    /// Whether there is such a map. `None` of a zone without any map here, as nobody knows which it has.
     pub fn has(&self, id: MapId) -> Option<bool> {
-        self.zones.get(&id.zone).map(|z| !z.decks.is_empty() || z.maps.contains_key(&id.map))
+        self.zones.get(&id.zone).map(|z| z.maps.contains_key(&id.map))
     }
 
     /// Whether a map has a hand-drawn way.
@@ -67,12 +66,16 @@ impl Index {
         self.zones.get(&id.zone).and_then(|z| z.maps.get(&id.map)).is_some_and(|map| map.route)
     }
 
-    /// The map that somebody is on. `said`: the game's own number, which counts only in a zone without decks.
+    /// The map that somebody is on. `said`: the game's own number. In a zone with decks it counts when it is that of a map here,
+    /// other than 0: at a step of the ferries it is one that they do not have. Else the place says the map. In no box it is map 0,
+    /// or what the game says in a zone without one.
     pub fn map_at(&self, zone: u16, said: Option<u8>, at: World) -> Option<u8> {
-        match self.zones.get(&zone).map(|z| &z.decks[..]) {
-            None | Some([]) => said,
-            Some(decks) => Some(decks.iter().find(|d| d.holds(at)).map_or(0, |d| d.map)),
+        let Some(zone) = self.zones.get(&zone).filter(|z| !z.decks.is_empty()) else { return said };
+        if said.is_some_and(|map| map != 0 && zone.maps.contains_key(&map)) {
+            return said;
         }
+        let deck = zone.decks.iter().find(|d| d.holds(at)).map(|d| d.map);
+        deck.or(if zone.maps.contains_key(&0) { Some(0) } else { said })
     }
 
     /// All regions, whatever part of the world they are in. A region's place here is its number.
@@ -148,8 +151,8 @@ pub struct Zone {
     pub kind: String,
     /// By the game's number of the map. Only maps that can be drawn are here.
     pub maps: BTreeMap<u8, Map>,
-    /// Of a ship, on whose decks the game says the same number: the first one that holds a place has its map, and a place in none
-    /// is on map 0. Empty in every other zone, and when the pack has a list that makes no sense.
+    /// The floors that the game has no number for, such as the decks of a ship: the first one that holds a place has its map.
+    /// `Index::map_at` says when they count. Empty in most zones, and when the pack has a list that makes no sense.
     #[serde(default, deserialize_with = "decks")]
     pub decks: Vec<Deck>,
 }
@@ -433,9 +436,15 @@ impl Map {
 mod tests {
     use super::*;
 
-    /// As the pack has them for the ferries 220 and 46 and the airship 223. Zone 9 has no list.
+    /// As the pack has them for the ferries 220 and 46 and the airship 223. Zone 9 has no list. Zone 20 has a floor below the maps
+    /// 3 and 4 for which the game has no number, and a box that nothing is drawn for.
     fn ships() -> Index {
-        let zone = |decks: &str| format!(r#"{{ "type": "city", "maps": {{}}{decks} }}"#);
+        let of = |maps: &[u8], decks: &str| {
+            let map = |n| format!(r#""{n}": {{ "file": "a", "name": null, "scale": 1, "off_x": 0, "off_y": 0 }}"#);
+            let maps: Vec<_> = maps.iter().map(map).collect();
+            format!(r#"{{ "type": "city", "maps": {{ {} }}{decks} }}"#, maps.join(","))
+        };
+        let zone = |decks: &str| of(&[0, 101], decks);
         let below = r#"{ "map": 101, "x": [-10, 10], "n": [-24, 21], "h": [0, 6.9] }"#;
         let ferry = |stairs: &str| zone(&format!(r#", "decks": [{{ "map": 0, {stairs} }}, {below}]"#));
         let airship = zone(
@@ -446,7 +455,13 @@ mod tests {
             ferry(r#""x": [-2, 4], "n": [-18.2, -10], "h": [4.0, null]"#),
             ferry(r#""x": [-6.4, 4], "n": [-18.3, -10], "h": [2.9, null]"#),
         );
-        let zones = format!(r#"{{ "220": {first}, "46": {second}, "223": {airship}, "9": {} }}"#, zone(""));
+        let floors = of(
+            &[3, 4, 101],
+            r#", "decks": [{ "map": 101, "x": [0, 20], "n": [0, 20], "h": [-50, -40] },
+                { "map": 102, "x": [30, 40], "n": [0, 20], "h": [-50, -40] }]"#,
+        );
+        let none = zone("");
+        let zones = format!(r#"{{ "220": {first}, "46": {second}, "223": {airship}, "9": {none}, "20": {floors} }}"#);
         serde_json::from_str(&format!(r#"{{ "format": 4, "zones": {zones}, "names": {{}} }}"#)).unwrap()
     }
 
@@ -479,11 +494,32 @@ mod tests {
             (223, [8.0, 5.0, 0.2], 101),
             (223, [8.0, 5.0, 3.0], 0),
         ] {
-            // Whatever the game says, such as the 6 at the bow.
-            for said in [Some(0), Some(6), Some(101), None] {
+            // Whatever the game says, such as the 6 at the bow, which is no map of the ship.
+            for said in [Some(0), Some(6), None] {
                 assert_eq!(on(zone, said, at), Some(map), "{zone} {at:?} {said:?}");
             }
         }
+    }
+
+    #[test]
+    fn a_number_of_a_map_that_is_there_counts_before_the_boxes() {
+        let (inside, outside) = ([10.0, 10.0, -45.0], [10.0, 10.0, -30.0]);
+        for at in [inside, outside, [35.0, 10.0, -45.0], [f32::NAN; 3]] {
+            assert_eq!([3, 4].map(|said| on(20, Some(said), at)), [Some(3), Some(4)], "{at:?}");
+        }
+        assert_eq!(on(20, Some(0), inside), Some(101));
+        assert_eq!(on(20, Some(0), [35.0, 10.0, -45.0]), Some(102), "a floor that nobody has drawn yet");
+        // Without a map 0 a place in no box has what the game says.
+        for said in [Some(0), Some(7), None] {
+            assert_eq!(on(20, said, outside), said);
+        }
+    }
+
+    #[test]
+    fn a_map_0_counts_only_where_there_is_one() {
+        let has = |(zone, map)| ships().has(MapId { zone, map });
+        assert_eq!([(220, 0), (20, 0), (10, 0)].map(has), [Some(true), Some(false), None]);
+        assert_eq!([(20, 101), (20, 102)].map(has), [Some(true), Some(false)]);
     }
 
     #[test]
@@ -557,11 +593,5 @@ mod tests {
         assert_eq!(read(r#", "moving": "all of it""#), []);
         assert_eq!(read(&list(&vec![good; 200].join(","))).len(), 200);
         assert_eq!(read(&list(&vec![good; 201].join(","))), []);
-    }
-
-    #[test]
-    fn a_map_0_that_the_place_says_is_no_jump() {
-        let map = |zone| MapId { zone, map: 0 };
-        assert_eq!([220, 9, 10].map(|zone| ships().has(map(zone))), [Some(true), Some(false), None]);
     }
 }
