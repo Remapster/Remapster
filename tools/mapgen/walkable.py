@@ -11,7 +11,7 @@
    the lowest level in it, and the floors over that come on top, one union per level.
    Floor the trim's `notfloor` ops or the editors' `exclude` remarks mark (notfloor.py) counts as not reached
    throughout, and summary.json's `notfloor` lists it.
-3. Water triangles are kept if their water spans touch reached floor in 3D (within climb), or are reached (`wade`).
+3. Water triangles are kept if their water spans touch reached floor in 3D (within NEAR), or are reached (`wade`).
 4. Hidden edges: level-0 outline and inner edges under level-1+ pieces.
 5. Edges: piece outlines with a `side` from what lies beyond, and inner edges from the span grid (unlinked
    neighbours more than climb apart; walls between floors at one height). Outline stretches along an inner edge
@@ -38,7 +38,7 @@ from . import reach as R
 from . import zonecut
 from .bundle import feature, polygons, stable_id
 from .frame import project
-from .params import floor_cos
+from .params import NEAR, floor_cos
 from .raster import cover
 
 
@@ -359,6 +359,22 @@ def inner_edges(s, sel, level, params, cols=None):
         cells = np.unique(np.stack([wi, wj], axis=1), axis=0)
         wi, wj = cells[:, 0], cells[:, 1]
     return list(found.values()), (wi, wj)
+
+
+def snapped(ln, corners, tolerance):
+    """shapely.snap of a line to the lines whose `corners` (N, 2) are given. With all of them 33/0 took over 15 minutes, so it gets those round
+    the line: a line that takes a corner up may come near the next, so wider about until none it could take lies outside."""
+    pad = 10 * tolerance
+    while True:
+        (x0, y0), (x1, y1) = np.array(ln.bounds[:2]) - pad, np.array(ln.bounds[2:]) + pad
+        near = (corners[:, 0] >= x0) & (corners[:, 0] <= x1) & (corners[:, 1] >= y0) & (corners[:, 1] <= y1)
+        if not near.any():
+            return ln
+        out = shapely.snap(ln, shapely.multipoints(corners[near]), tolerance)
+        a, b, c, d = out.bounds
+        if near.all() or min(a - x0, b - y0, x1 - c, y1 - d) > tolerance:
+            return out
+        pad *= 2
 
 
 def nearest_far(s, cols, i, j, h, target, climb):
@@ -729,8 +745,8 @@ def build(bundle):
         keep = lab >= 0
         poly = union_polygon(tri2d[sel][keep], params)
         hs = h_range(t3[keep])
-        # G6: interior floor that duplicates reached street floor (same place, within climb), not just 2D overlap
-        _, dup, _ = assign(main, t3[keep], np.zeros(len(main['y']), np.int64), reached_dry, climb, cols=cols)
+        # G6: interior floor that duplicates reached street floor (same place, within NEAR), not just 2D overlap
+        _, dup, _ = assign(main, t3[keep], np.zeros(len(main['y']), np.int64), reached_dry, NEAR, cols=cols)
         summary['interiors'].append({'sub_area': int(sa), 'reached_spans': int(rd.sum()),
                                      'triangles': int(sel.sum()), 'kept': int(keep.sum()),
                                      'area_u2': round(poly.area, 1), 'h': hs,
@@ -778,9 +794,9 @@ def build(bundle):
                     edges.append(feature(fid, 'outline', ln, level=p['level'], piece=p['piece'], side=side,
                                          line_class=default_line_class(theme, side)))
     outlines = shapely.union_all(outline_all) if outline_all else LineString()
+    corners = shapely.get_coordinates(outlines)
     for lev, side, typ, ln in inner_lines:
-        if not outlines.is_empty:
-            ln = shapely.snap(ln, outlines, cf.mu)
+        ln = snapped(ln, corners, cf.mu)
         fid = unique_id(seen, stable_id('edge', lev, ln))
         edges.append(feature(fid, 'inner', ln, level=lev, side=side, inner=typ,
                              line_class=default_line_class(theme, side)))
@@ -788,7 +804,7 @@ def build(bundle):
     # 6. doors and zone lines cut the edges, inner edges included
     summary['cuts'] = {}
     if bundle.exists('geometry', 'features.geojson'):
-        cuts = F.cuts_from_features(frame, bundle.read_features('geometry', 'features.geojson'), climb)
+        cuts = F.cuts_from_features(frame, bundle.read_features('geometry', 'features.geojson'), NEAR)
         at = FloorNear(main, reached_dry, frame, 2 * params['cell_size'])
         edges, summary['cuts'] = cut_edges(edges, cuts, at, seen)
 

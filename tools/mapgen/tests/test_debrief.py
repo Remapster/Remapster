@@ -486,7 +486,9 @@ class Failed(Base):
         with mock.patch.object(cli, 'run_stage', side_effect=lambda s, b, c: seen.append((SN.load(self.b)['setup']['at'], s))), \
                 mock.patch.object(cli, 'Bundle', return_value=self.b), mock.patch('tools.mapgen.made.record'), \
                 mock.patch('tools.mapgen.made.forget'):
-            cli.run_all('900', None, told=True)
+            with mock.patch('tools.mapgen.loss.lines', side_effect=lambda b, c: seen.append((SN.load(b)['setup']['at'], 'loss')) or []):
+                cli.run_all('900', None, told=True)
+        self.assertEqual(seen.pop([s for _, s in seen].index('loss')), ('floor', 'loss'))
         self.assertEqual([s for _, s in seen], cli.STAGES[:cli.STAGES.index('brief') + 1])
         self.assertEqual(list(SN.load(self.b)['setup']['parts']), ['brief', 'floor', 'geometry', 'texture'])
         for f in (SN.ONE_BASED, SN.FORMAT):      # a run.json of before 2026-12-22, `data` its setup; a /2 one if mg saved it since

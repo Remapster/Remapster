@@ -16,7 +16,7 @@ from tools import zonedata
 from . import alternate
 from . import bake as B
 from .imgio import write_npz
-from .params import cell_u2
+from .params import NEAR, cell_u2
 
 DIRS = ((-1, 0), (0, 1), (1, 0), (0, -1))   # Recast directions: (di, dj) for 0 -x, 1 +n, 2 +x, 3 -n
 SEEDS = frozenset('_m@es')      # the kinds of box that seed the flood; a set, for '' is in every string
@@ -111,15 +111,15 @@ def box_spans(s, box, grow=1.0, vwin=2.0, mask=None, geo=None):
     return cand[order][first]
 
 
-def portal_spans(s, box, climb, grow=1.0, mask=None):
-    """Spans inside a door box grown by `grow` whose floor is within `climb` of the box floor (flood step 3)."""
+def portal_spans(s, box, grow=1.0, mask=None):
+    """Spans inside a door box grown by `grow` whose floor is within NEAR of the box floor (flood step 3)."""
     x, n = centres(s)
     fh = floor_h(s)
     pad = math.hypot(box.size[0], box.size[2]) / 2 + grow + s['cs']
     cand = np.flatnonzero((np.abs(x - box.x) <= pad) & (np.abs(n - box.n) <= pad))
     if mask is not None:
         cand = cand[mask[cand]]
-    return cand[box.contains(x[cand], n[cand], grow) & (np.abs(fh[cand] - box.floor) <= climb)]
+    return cand[box.contains(x[cand], n[cand], grow) & (np.abs(fh[cand] - box.floor) <= NEAR)]
 
 
 # ---- the flood -------------------------------------------------------------------------------------------------
@@ -172,7 +172,7 @@ def graph_edges(s, params, ok, stop, doors=()):
     srcs, dsts = [], []
     climb = params['climb']
     for box in doors:
-        p = portal_spans(s, box, climb, mask=ok)
+        p = portal_spans(s, box, mask=ok)
         if len(p) > 1:
             srcs += [np.full(len(p) - 1, p[0]), p[1:]]
             dsts += [p[1:], np.full(len(p) - 1, p[0])]
@@ -317,8 +317,8 @@ def relabel_small(s, sel, level, min_cells):
     return new, int(hit.sum())
 
 
-def water_touch(s, reached_dry, climb):
-    """Water spans with reached dry floor within `climb` in a neighbouring cell (SPEC-v1 6.4 step 3)."""
+def water_touch(s, reached_dry):
+    """Water spans with reached dry floor within NEAR in a neighbouring cell (SPEC-v1 6.4 step 3)."""
     water = np.flatnonzero(s['area'] == B.AREA_WATER)
     touch = np.zeros(len(s['y']), bool)
     if not len(water):
@@ -331,7 +331,7 @@ def water_touch(s, reached_dry, climb):
         for off in range(int((hi - lo).max(initial=0))):
             p = lo + off
             q = np.minimum(p, n - 1)
-            touch[water] |= (p < hi) & reached_dry[q] & (np.abs(fh[q] - fh[water]) <= climb)
+            touch[water] |= (p < hi) & reached_dry[q] & (np.abs(fh[q] - fh[water]) <= NEAR)
     return touch
 
 
@@ -398,7 +398,7 @@ def flood_bake(s, params, boxes, cell_area, blocks=(), reach_on=True, starts=(),
     unreached = remap(unr, lut)
     wsel = s['area'] == B.AREA_WATER
     wcomp, _ = components(s, wsel)
-    touch = water_touch(s, rdry, params['climb'])
+    touch = water_touch(s, rdry)
     wt = np.zeros(int(wcomp.max(initial=-1)) + 2, bool)
     np.logical_or.at(wt, wcomp[touch], True)
     return {
@@ -450,19 +450,26 @@ def extra_seeds(settings):
 
 
 ENTRANCE = 2.0       # yalms round an exit's marker within which its floor is looked for
+TENTH = .1
 
 
-def entrances(s, params, points):
+def entrances(s, params, points, off):
     """[(id, spans)] for each (id, x, n) that has floor: the zone's own exits, which carry no height. A ledge or a second layer at the
-    spot is floor too, so only the spans of the largest connected floor there count."""
+    spot is floor too, so only the spans of the largest connected floor there count. `off`: how far, in yalms, a marker may be wrong. Where the
+    floor at it is not a TENTH of one that near, the flood starts on that one too: the marker of 40/0 stands on a path behind a barricade."""
     x, n = centres(s)
     ok = passable(s, params)
-    near = [(name, np.flatnonzero(ok & (np.hypot(x - px, n - pn) <= ENTRANCE))) for name, px, pn in points]
-    near = [(name, at) for name, at in near if len(at)]
-    if not near:
+    far = [(name, np.hypot(x - px, n - pn)) for name, px, pn in points]
+    far = [(name, d) for name, d in far if (ok & (d <= ENTRANCE)).any()]
+    if not far:
         return []
     piece, size = components(s, ok)
-    return [(name, at[piece[at] == piece[at][np.argmax(size[piece[at]])]]) for name, at in near]
+    largest = lambda at: at[piece[at] == piece[at][np.argmax(size[piece[at]])]]
+    out = []
+    for name, d in far:
+        at, about = (largest(np.flatnonzero(ok & (d <= r))) for r in (ENTRANCE, max(off, ENTRANCE)))
+        out.append((name, np.append(at, about) if size[piece[at[0]]] < TENTH * size[piece[about[0]]] else at))
+    return out
 
 
 def own_exits(bundle):
@@ -491,7 +498,7 @@ def build(bundle, client, settings):
         # Its zone lines alone will not do: here they may lie behind rocks, and the flood would reach nothing but the ends behind
         # them (41/0). The zone's own exits are where a player stands.
         if params['reach'] == 'on' and not any(b.kind in SEEDS for b in boxes + lent):
-            starts = entrances(main, params, own_exits(bundle))
+            starts = entrances(main, params, own_exits(bundle), 4 / frame['s'])      # 16 px
         boxes = boxes if starts else boxes + lent
     arrays, summary = flood_bake(main, params, boxes + extra_seeds(settings), area, settings.get('block', []),
                                  params['reach'] == 'on', starts, exits=[b for b in own if b.kind == 'z'])

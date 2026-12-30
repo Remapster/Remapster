@@ -26,7 +26,7 @@ def slab(u0, v0, u1, v1, h, reached=False, water=False, marked=False, source='ma
 
 
 def join(*parts):
-    return {**{k: np.concatenate([p[k] for p in parts]) for k in parts[0]}, 'cell_u2': STEP * STEP}
+    return {**{k: np.concatenate([p[k] for p in parts]) for k in parts[0]}, 'cell_u2': STEP * STEP, 'step': 1.05}
 
 
 def river(deck):
@@ -65,7 +65,7 @@ class PatchTests(unittest.TestCase):
         (got,), _ = self.named(join(slab(0, 0, 30, 30, -1.4), slab(10, 10, 16, 16, 4.7, reached=True)))
         self.assertEqual((got['reached'], got['under'], got['under_h'], got['marked']), (True, 'other floor', -1.4, False))
         sp = slab(10, 10, 16, 16, 4.7, reached=True, marked=True)
-        (got,), _ = self.named({**sp, 'cell_u2': STEP * STEP}, np.ones(len(sp['u']), bool))
+        (got,), _ = self.named({**sp, 'cell_u2': STEP * STEP, 'step': 1.05}, np.ones(len(sp['u']), bool))
         self.assertEqual((got['reached'], got['under'], got['marked']), (True, 'nothing', True))
 
     def test_what_the_trim_marks_comes_last(self):

@@ -62,12 +62,13 @@ from .bundle import work_root
 from .frame import project
 from .frame import records as map_records
 from .imgio import atomic_write
-from .params import DEFAULTS, floor_cos
+from .params import DEFAULTS, FORMER, floor_cos
 
 VERSION = 2                  # of the rules and of what is written: raise it when a zone would be cut another way
 NONE = -1                    # of no map, in a zone that has a map 0
 LOST = -2                    # the floor and the room of a stray that no map gets
 MARGIN, FAR = 8.0, 40.0      # yalms
+WALK = {**DEFAULTS, **FORMER}      # the cut keeps the former limits: it says whose floor each thing is, and all maps of a zone share it
 FEW = 4
 AROUND, UNDER, OVER = 3.0, 1.0, 2.0      # yalms: the floor round an object's box, from below its lowest point to above it
 SKIN = .5                    # yalms: floor this near an object's surface is the object's own
@@ -208,7 +209,7 @@ def read(client, zone, ids, subs, ours=(), partial=()):
     return z, placed, lookup
 
 
-def walk(z, folder, params=DEFAULTS, warn=print):
+def walk(z, folder, params=WALK, warn=print):
     """Fill in the zone's walkable floor: one Recast bake of the zone's file and one per sub-area, each cell tagged with
     the number of the floor under it, and the links between neighbouring cells. `z.short`: a height warning came."""
     z.short = False
