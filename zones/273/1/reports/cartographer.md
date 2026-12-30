@@ -1,15 +1,20 @@
 # Woh Gates, map 273/1
 
+## Run of 2026-12-30, r1
+
+- **F009, fixed**: the west chamber is closed again on its old course, and the short way behind the opening is gone. The stone gateway is probably the way out, but that is not settled, and the exit's name and arrow stand elsewhere. The handoff asks an editor.
+- Nothing else changed.
+
 ## Run of 2026-12-30, r0
 
 - **F008, fixed**: a palisade of tied logs shuts the way in the south-east. A built wall line now stands along it. The tunnel behind stays, with paler sides, as nobody can reach it. It ends in solid rock in the 3D view, so it is closed there and no longer fades out.
-- **Ticket, exit to Outer Ra'Kaznar (#177)**: the west chamber was drawn closed all round. The 3D view shows a gateway in a built stone front on its south-west side, so the wall is now open there, from (457,1019) to (470,1036), with a short covered way behind. No finding asked for this; the brief wants the wall open at each exit. The name and arrow are the decorator's.
+- **Ticket, exit to Outer Ra'Kaznar (#177)**: r0 opened the west chamber at the gateway on its south-west side; r1 closed it again (F009, see above).
 - **Ticket, red arrows (#334)**: nothing in the drawing to change.
 - Nothing else changed.
 
 ### Unsure
 
-- The opening at the gateway is read from the 3D view and the texture: its width is within a few px. The way behind it is a short piece for show, as neither the data nor the game map has one.
+- Whether the gateway at about (463,1028) is the way to Outer Ra'Kaznar. An editor has to settle it.
 - The game map leaves the south-east tunnel open at its end and gives it the floor colour. An editor may want it that way.
 - The brief's marker for the exit, (429,993), lies some 45 px from the gateway.
 
