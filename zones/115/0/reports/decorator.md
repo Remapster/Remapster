@@ -1,4 +1,8 @@
-# Decorator, 115/0, r0
+# Decorator, 115/0, r1
+
+## Findings
+- F004: the four long ledges of the field have a red one-way arrow each, in G-9, H-7, I-7 and F-5. Those in I-7 and F-5 stand 35 px east and 9 px west of the spots named, where the data has the drop.
+- F003: the leader of Outpost and its name moved 8 px east, clear of the rock beside it.
 
 ## Remarks
 - horutoto-towers-on-their-place: the three towers are the stencil tower-horutoto, with the middle of the foot at (816, 536), (752, 1368) and (1216, 1032). The leaders of the southwest and the east tower end with their dot in the middle of the foot.
@@ -10,9 +14,9 @@
 ## Also changed
 - Outer Horutoto Ruins (southwest) moved 9 px up and 11 px east: with the added line Map #4 it ran over a grid line.
 
-Water, roads, palms and the other names are as they were.
+Water, roads, palms and the names not listed here are as they were.
 
 ## Unsure
 - The banner: the tool lists a place in the northeast about 56 px nearer to the gates of Windurst. The southeast is what the remark names.
-- The ledges of the field have no one-way arrows. The simulated walker gets down them; nobody has tried it in the game.
+- The drops at the four ledges come from the simulated walker; nobody has tried them in the game.
 - The reports still list Outer Horutoto Ruins (southwest) on water, and the leaders of Outpost and Inner Horutoto Ruins, which cross a road and the cliff.

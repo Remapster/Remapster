@@ -374,6 +374,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The upright part of the leader runs at x 1061 now, with its lower bend at (1061, 762), about 11 px from the line of wall-32. The name moved 8 px east with it, so that the leader still meets the middle of the word.",
+     "changed": [
+      "outpost"
+     ]
     }
    ]
   },
@@ -412,6 +422,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each of the four ledges has one rm-one-way at half size: G-9 at (886, 1166) pointing south, H-7 at (975, 930) pointing east, I-7 at (1185, 943) pointing south, F-5 at (813, 684) pointing south, east of the palm. Two spots differ from yours: in stops.geojson the drop in I-7 begins only at about x 1171, and the one in F-5 ends at x 813, so (1150, 945) and (822, 684) lie outside them. All four keep clear of roads, palms and rocks. ledge-102 is as it was.",
+     "changed": [
+      "one-way.south-pass",
+      "one-way.west-terrace",
+      "one-way.starfall-ledge",
+      "one-way.west-valley"
+     ]
     }
    ]
   },

@@ -67,6 +67,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d679f70e89e9f83ababe50365a7cf86794540b9c",
+    "drawing.svg": "dc89028fdeb800abe4392ba4b9ad42f49e851955",
+    "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+    "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -116,13 +135,13 @@
     ]
    },
    "id": "outpost-leader",
-   "text": "The leader of Outpost follows the one on the game map. It crosses the cliff line, a road and the edge of the outpost's own building.",
+   "text": "The leader of Outpost follows the one on the game map, 8 px farther east to keep clear of the rock wall-32 (finding F003), and the name moved with it. It crosses the cliff line, a road near its bend and the edge of the outpost's own building.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -152,7 +171,7 @@
     ]
    },
    "id": "ledges-one-way",
-   "text": "In stops.geojson the simulated walker gets down the ledges of the field (falls of about 6 to 8 yalms, F-5 to I-9) and finds a way back up by a longer way. No remark asks for arrows there and nobody has tried these ledges in the game, so they have none, as on the finished map. By E-09 they could get the red one-way arrow: for the reviewer to decide. Only the mouth of the Balga's Dais tunnel, where the walker finds no way back, has one.",
+   "text": "Each of the four long ledges of the field has one red one-way arrow (finding F004), at (886, 1166), (975, 930), (1185, 943) and (813, 684). The last two stand 35 px east and 9 px west of the spots the finding names, because the drop lines of stops.geojson do not reach those spots. The drops come from the simulated walker; nobody has tried these four in the game. ledge-102 has no arrow, as it is not among the drops.",
    "for": [
     "reviewer"
    ],
@@ -284,6 +303,24 @@
    "outputs": {
     "decor.svg": "235fc29db33b0bff708236b4561eb3d2525aa55b",
     "labels.json": "6c030dc8220bb0874ed65c6b85a5ee059856958b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d679f70e89e9f83ababe50365a7cf86794540b9c",
+    "drawing.svg": "dc89028fdeb800abe4392ba4b9ad42f49e851955",
+    "edges.geojson": "9e5a1b81083dfefad85a119159f6cd852d6a5130",
+    "features.geojson": "c9dc5de0f675ed95bdb86e0a049f12423b75a9ba",
+    "frame.json": "4c44257faa03cdfe90b28d0f3e3ad23bef64f81a",
+    "trim.json": "0ed1c692f66a88b4a2f52f22e10720f6720c1fc4",
+    "walkable.geojson": "f66476cb71d35b93b8801cc0dfcdd2ee7617b634"
+   },
+   "outputs": {
+    "decor.svg": "d4b105272647d02cfc0f19a13646d9ba3b65baa1",
+    "labels.json": "2322899838922555bce44194f7eb556c1a9142b8"
    }
   }
  ]
