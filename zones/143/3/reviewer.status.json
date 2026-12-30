@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -262,6 +262,28 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "0de32652fca72741912f6c6fa0dc88c3a06e95be",
+      "drawing.svg": "14518f9e07f46451b108d7234368a43ecaefff93",
+      "labels.json": "1f80e4f638c52f6fc54edc22852d6a94f51a20ba",
+      "map.svg": "62abae1d7b20655e34f2a56ef351d0c3d28c89c2"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "E-8/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The canal's lines end blunt at the data's edge"
+      }
+     ],
+     "remarks": {}
     }
    ],
    "ticket": true,
@@ -270,7 +292,35 @@
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     },
+     "cartographer": {
+      "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     },
+     "decorator": {
+      "drawing.svg": "14518f9e07f46451b108d7234368a43ecaefff93",
+      "edges.geojson": "ad42c31df7cd8becbe70e45a89bf09d85e018853",
+      "features.geojson": "6f11b36f913f587d6fd301f551748fcbb0917072",
+      "frame.json": "7b83ff781484f1bec07ded1a9240821e661f9c51",
+      "trim.json": "773d864409b5c4ccf950debc9b572d2bd5ca89ad",
+      "walkable.geojson": "b9329eb64d59f7a509d02eb7a34440da879a4340"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -318,6 +368,16 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 3 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

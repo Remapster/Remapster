@@ -136,6 +136,34 @@
     "L-8": "the canal fades out at the data's edge; the tunnel stub is open on purpose (canal-stub); the two south lines end blunt (F005)"
    },
    "summary": "The map is right and easy to follow, but the red one-way arrow this run is for is still missing: nothing shows that people only arrive by the south way from Waughroon Shrine. Two low findings go with it: the step in that tunnel, and the one-way boat to Zeruhn Mines."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T09:06Z",
+   "reviewed": {
+    "decor.svg": "0de32652fca72741912f6c6fa0dc88c3a06e95be",
+    "drawing.svg": "14518f9e07f46451b108d7234368a43ecaefff93",
+    "labels.json": "1f80e4f638c52f6fc54edc22852d6a94f51a20ba",
+    "map.svg": "62abae1d7b20655e34f2a56ef351d0c3d28c89c2"
+   },
+   "coverage": {
+    "I-9": "the red arrow points north across the new step line, clear of both walls; the rest is unchanged and clean",
+    "J-9": "both caves closed, the ways between them open",
+    "I-10": "the south way fades out below its red arrow, with no brown arrow; the east way, its arrow and the name are right",
+    "G-7": "the tunnel behind the rockfall stays pale (F-03), the rest joins",
+    "H-7": "halls and tunnels join, all ways open",
+    "G-8": "tunnel, banks and canal clear and joined",
+    "H-8": "the red arrow on the water shows the boat leaving west, clear of platform, bridge and bank; the leader's dot on the platform's wall is an editor's",
+    "I-7": "halls and corridors join, all open",
+    "I-8": "lift, hall, bridge and banks clear; the Elevator leader is as accepted in F003",
+    "J-8": "tunnels, bridge and banks join and are open",
+    "G-9": "four small halls and their ways as they should be",
+    "H-9": "halls right; the Zeruhn Mines leader runs over bare paper",
+    "H-10": "stairs, cave and the way east whole and open; Zeruhn Mines clear of the walls",
+    "E-8": "the canal fades out; its four lines still end blunt at x 640 (F005, compose)"
+   },
+   "summary": "The red one-way arrow this run is for is on the map: it points into the mines across the step in the south tunnel. The boat to Zeruhn Mines has one too. Only the blunt ends of the canal's lines are left, a low one for compose."
   }
  ],
  "findings": [
@@ -391,6 +419,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged: the four lines at x 640 and the two south ones at x 1536 still end blunt. It is for compose, so for the editors."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the four lines at x 640 still end blunt, and nothing changed at x 1536. It is for compose, so for the editors."
     }
    ]
   },
@@ -507,7 +542,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The south way from Waughroon Shrine has no red one-way arrow",
@@ -529,6 +564,13 @@
      "changed": [
       "one-way.waughroon-south"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way.waughroon-south points north in the middle of the tunnel, across the step, clear of both walls and easy to see at normal size. It stands about 17 px north of the exit line; that is right, as one arrow serves the step and the exit, and no way branches off between them."
     }
    ]
   },
@@ -547,7 +589,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The step across the south tunnel has no line",
@@ -569,6 +611,13 @@
      "changed": [
       "ledge-27"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-27 crosses the tunnel from wall to wall at the step, and the arrow crosses it. The low spot by the west wall, about 0.8 yalm, still has a sharp edge, so no gap is needed (W-05)."
     }
    ]
   },
@@ -584,7 +633,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The one-way boat to Zeruhn Mines has no red arrow",
@@ -606,6 +655,13 @@
      "changed": [
       "one-way.zeruhn-boat"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way.zeruhn-boat points west along the boat's rail, on the water, clear of the platform, the bridge and the bank. It is no duplicate of F004: that one was about the drawn tubs, which stay out; this one is about the missing arrow."
     }
    ]
   }
