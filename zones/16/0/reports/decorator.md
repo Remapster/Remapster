@@ -1,14 +1,24 @@
-# Decorator, map 16/0, r2
+# Decorator, map 16/0, r0
 
-## Round r2
+## This run, round r0
+
+There were no remarks and no findings for the decorator. The run is for the remark yard-fences-missing, which is the cartographer's: the missing pieces of fence on the South-West Island are now drawn (wall-91 to wall-106).
+
+- Unchanged: decor.svg and labels.json. The new fences touch no decor and no label. The label, leader and decor checks are clean.
+- Looked at: the whole preview, the South-West Island beside the texture map, the Spire and its exit beside the game map and the texture map, and all islands on the game map.
+- The exit to Hall of Transferrence (F004) still has no name. That question is with the editors.
+
+The sections below are from the run before this one.
+
+## Earlier run, round r2
 
 The cartographer shortened two fences on the South-West Island (wall-34 and wall-65), so that the way near 834,1077 is open. They touch no decor and no label: decor.svg and labels.json are as after r0. The way was looked at in the preview.
 
-## Round r1
+## Earlier run, round r1
 
 The cartographer added the iron fences on the South-West Island (wall-34 to wall-84). They touch no decor and no label, so decor.svg and labels.json are as after r0. The preview of the yard was looked at beside the texture map.
 
-## Round r0
+## Earlier run, round r0
 
 There were no remarks and no findings for the decorator. The run is for the remark openings-are-pits, which is the cartographer's: the seven openings are now brown pits. None of the decor lies on them, and the sign in the large one stands on its light platform.
 

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -64,6 +64,24 @@
     "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
     "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "d12331416de0c6d61276dc4228715b067e0d0e05",
+    "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+    "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+    "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+    "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+    "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -95,7 +113,7 @@
     ]
    },
    "id": "exit-arrow-in-way",
-   "text": "The exit arrow is short and lies in the drawn way, not past its end: the Spire stands right there and would lie under the arrow. The label stands left of the arrow, between the Spire's platform and the island; before this run it stood right of the Spire, 151 px from the arrow.",
+   "text": "The exit arrow is short and lies in the drawn way, not past its end: the Spire stands right there and would lie under the arrow. The label stands left of the arrow, between the Spire's platform and the island; before 2026-12-30 it stood right of the Spire, 151 px from the arrow.",
    "for": [
     "reviewer"
    ],
@@ -155,6 +173,23 @@
    "outputs": {
     "decor.svg": "a1aa04b5f1ffe100211ee77817311cf89507d3b2",
     "labels.json": "d1780d6ff4ea1ae6d392b73e8c1346adc86d0c7d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "d12331416de0c6d61276dc4228715b067e0d0e05",
+    "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+    "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+    "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+    "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+    "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+   },
+   "outputs": {
+    "decor.svg": "a1aa04b5f1ffe100211ee77817311cf89507d3b2",
+    "labels.json": "a77ea3412e06dcd074dc953ed6a71ca2301941f1"
    }
   }
  ]
