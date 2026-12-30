@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0bc0782c928af80e945c5e31e3bcd4007ef2338b",
+    "drawing.svg": "8077572893b23e3119077ad3bac93cac194b723d",
+    "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+    "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+    "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+    "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+    "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -143,13 +162,13 @@
     ]
    },
    "id": "trees-moved",
-   "text": "The trees stand where the game map draws them. About 18 are moved, mostly by up to 55 px, clear of walls, trails and river; one at (1216, 1125) is left out, as there is no room between the ruined wall and the cliff.",
+   "text": "The trees stand where the game map draws them. About 20 are moved, mostly by up to 55 px, clear of walls, trails and river; one at (1216, 1125) is left out, as there is no room between the ruined wall and the cliff.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
    "id": "tomb-tunnel-arrow-place",
@@ -170,16 +189,16 @@
    "at": "2026-12-30"
   },
   {
-   "id": "tomb-tunnel-brown-arrow",
+   "id": "tomb-tunnel-no-brown-arrow",
    "applies_to": {
     "box": [
-     1310,
-     1490,
-     1350,
-     1590
+     1186,
+     1488,
+     1472,
+     1594
     ]
    },
-   "text": "To decide: the brown arrow of exit z2t8 still points south, away from the red one. The remark tomb-tunnel-one-way (Bev) says it stays; E-09 (Spalose, 2026-12-29) says that no brown exit arrow stands where people only arrive, and the cartographer's handoff says the same. It is kept, as feedback goes before the style guide. If E-09 counts here, take the arrow off exit.zone_line:z2t8 and keep the name.",
+   "text": "Exit z2t8 has its name and no brown arrow, as people only arrive there (E-09, Spalose; finding F006). The remark tomb-tunnel-one-way (Bev) wanted the arrow and the name to stay as they are; the editor's rule goes before it. The name moved up to the tunnel's end, so that it needs no leader.",
    "for": [
     "reviewer"
    ],
@@ -257,6 +276,24 @@
    "outputs": {
     "decor.svg": "1afdcb5e30792b87fdcccc328a6d5e9a72e6658e",
     "labels.json": "89e52bf114170f5b2881087e3e9719d2bb309fc9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0bc0782c928af80e945c5e31e3bcd4007ef2338b",
+    "drawing.svg": "8077572893b23e3119077ad3bac93cac194b723d",
+    "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+    "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+    "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+    "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+    "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+   },
+   "outputs": {
+    "decor.svg": "cfcd78e01f35d5919bc8fac6b22ae5739aae7d8b",
+    "labels.json": "d0e69a3ff38d9ccbc640f4340c4eb5d2f33f5892"
    }
   }
  ]
