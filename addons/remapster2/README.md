@@ -12,7 +12,7 @@ A map addon for Windower 4 and Ashita v4. It draws the maps of [`zones/`](../../
 | `crates/preview` | Paints what the core wants drawn to a PNG, without the game. `rm-preview` alone lists its options, such as `--full` for the full map. |
 | `windower/` | The Windower addon that loads the DLL. |
 | `data/` | All words, and which marker has which picture. |
-| `routes/` | Hand-drawn routes over a map, by Spalose: see "Routes" below. |
+| `routes/` | Hand-drawn routes and notes over a map, by Spalose: see "Routes" below. |
 | `themes/` | [`GUIDE.md`](themes/GUIDE.md), which says how to make a theme, and our own theme `paper`: the folder, and the zip that is made of it. |
 | `tests/themes/` | Theme packages for tests only. `moonlight` and `lantern` are good examples too. |
 | `install/` | What players read first: install, update, remove, what to send us. One text for each launcher. |
@@ -172,9 +172,9 @@ The switches at the left of the full map belong to the full map; `layer` has tho
 
 ## Routes
 
-Attohwa Chasm has a route that Spalose drew by hand for the first addon. The layer `route` shows it, off at the start: a switch at the left of the full map, below the pins, an entry in the right-click menu, and `rmap layer route` while the full map is open. Only a map that has one has the switch. The minimap never shows it, also when settings from version 0.2.0 have it on there. It has no route in Abyssea - Attohwa, whose slopes are others.
+Two maps have something that Spalose drew by hand for the first addon: Attohwa Chasm its route, and map #4 of Castle Oztroja (151/4) no route but notes, with the passwords of the brass statue. The layer `route` shows both, off at the start: a switch at the left of the full map, below the pins, an entry in the right-click menu, and `rmap layer route` while the full map is open. Only a map that has one has the switch. The minimap never shows it, also when settings from version 0.2.0 have it on there. Abyssea - Attohwa has no route, as its slopes are others.
 
-It is a picture, `routes/<zone>-<map>.png` of 2048 by 2048 pixels, or a drawing, `routes/<zone>-<map>.svg`, over the whole map. With both, the drawing counts. `tools/addon/pack.py` puts it into the pack and says `route` of the map in the index. `raster/src/route.rs` lays it over the finished tiles, as the paper is, so it lies under names, markers and dots. A drawing is as sharp as the map at every zoom. It is square, has plain shapes without blur and without a picture inside, and at most 4 MB. Of a picture, at the closest zoom, 32 pixels for a unit of the map, each pixel is 8 wide on a screen 1080 high. That of Attohwa Chasm is painted with a soft brush, so it only gets softer, and the frayed edges show a little of the pixels. It has its own colours in every theme.
+It is a picture, `routes/<zone>-<map>.png` of 2048 by 2048 pixels, or a drawing, `routes/<zone>-<map>.svg`, over the whole map. With both, the drawing counts. `tools/addon/pack.py` puts it into the pack and says `route` of the map in the index. `raster/src/route.rs` lays it over the finished tiles, as the paper is, so it lies under names, markers and dots. A drawing is as sharp as the map at every zoom. It is square, has plain shapes without blur and without a picture inside, and at most 4 MB. Of a picture, at the closest zoom, 32 pixels for a unit of the map, each pixel is 8 wide on a screen 1080 high. That of Attohwa Chasm is painted with a soft brush, so it only gets softer, and the frayed edges show a little of the pixels. The notes of Castle Oztroja are lifted off the hand-drawn map, with the light glow that lay around the writing there. On a dark theme that glow is a grey cloud behind the words. A route has its own colours in every theme.
 
 ## What moves
 
