@@ -793,6 +793,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The name has the type place, in two lines, Platea / Triumphus, at offset -10,-67. It crosses no wall, lies between the grid lines y 960 and 1088 and keeps clear of the fountain. It lies over the faint rings of steps, as you say no larger type can avoid.",
+     "changed": [
+      "place.platea"
+     ]
     }
    ]
   },
@@ -868,6 +878,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "Inventors: fixed. The gold stops at the shop's front, and the porch between it and the street is outlined, with the floor's colour inside. Its depth is that of the bay in the texture. Couriers, Mummers and Pioneers: left as they are, because the game map draws no porch there. Seen pixel by pixel, only the Inventors' hall has a light square with a line on all four sides. In the other three the gold of the shop part goes on, between its side lines, up to or within a pixel or two of the line at the street (round 926,962, 882,1300 and 680,1054). At your spots 880,1308 and 667,1045 the game map has gold. The bays are in the texture of all four, but R-06 keeps the porch that the game map draws. If you want all four alike, tell me and I cut the other three the same way.",
+     "changed": [
+      "hall.inventors",
+      "hall.inventors.porch",
+      "hall.inventors.ridge"
+     ]
     }
    ]
   },
@@ -898,6 +920,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The end is now a straight line in the strength of wall-71 and wall-72. It fits between their square ends without lying on them, so both corners are plain and have no knot. It is 2.5 px wide and the walls 3 px, as I have no wall class; its outer edge is flush with their ends.",
+     "changed": [
+      "wall-end.north"
+     ]
     }
    ]
   }
