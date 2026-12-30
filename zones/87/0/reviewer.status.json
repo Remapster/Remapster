@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -142,7 +142,57 @@
     "decorator:trestle-west-blocks",
     "decorator:firewater-basin-round"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "a57cec12e1f3ea02b076ece55f9efe0365dc2363",
+      "drawing.svg": "ae36453334ea8d1036e7fd30a36b71742c5b13b8",
+      "labels.json": "1657fa0fdf2de4effbb7dca27b05eebc18af8106",
+      "map.svg": "e9bceb7100c8c2b4264ef6d7042218451dd7804a"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "K-9/b2",
+       "severity": "medium",
+       "category": "design",
+       "title": "Gold Street has the type of a door"
+      },
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "H-12/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The way beyond the south gate of Galkan Bridge is darker than the bridge"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "O-12/a4",
+       "severity": "low",
+       "category": "missing",
+       "title": "The south bank's line does not run on east of the river's corner"
+      }
+     ],
+     "remarks": {
+      "cartographer:galkan-bridge-barricade": "bda5b05ce23c",
+      "decorator:firewater-basin-round": "25043418bdc4",
+      "decorator:inner-wall-ends": "6357002a8753",
+      "decorator:trestle-west-blocks": "981213a83c5e"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -181,6 +231,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #252; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
   }
  ]
 }
