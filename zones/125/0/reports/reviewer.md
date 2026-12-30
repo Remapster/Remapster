@@ -1,18 +1,36 @@
-# Review r1, map 125/0 Western Altepa Desert
+# Review r0, map 125/0 Western Altepa Desert
 
-All 68 cells were looked at again. F001 to F005 are fixed. F006, for compose, is still open. One new low finding: a strip of paper up to about 3 px wide at the mouth to Korroloka Tunnel. No medium or worse is open.
+All 68 cells were looked at. F007 is fixed, F006 (compose, low) stays open. Two new findings: one medium for the cartographer (the mouth of z3hc is shut), one low for the decorator (a leader touches a ledge).
 
-What I am unsure of:
+The ticket's two points are on the map: the whole desert is drawn with full lines, with no part marked as out of reach (#283), and every number line stands clear, close to its own name (#92). The seven arrows of ruin-drop-arrows are there.
 
-- **One-way arrow on the high plateau.** The drop to Scorchvale rests on the cartographer's heights. The height picture is over its range there, and I did not confirm the drop myself. Nobody has tried it in the game.
-- **Empty labels.** The second arrow or leader of a shared name is a label with an empty text (z3hq, z3hs). It looks right on the map; whether anything that reads the finished map's labels minds an empty one, I cannot tell from here.
-- **Square wall ends at the plateau ruin (F006).** I did not find the cause.
+## Routes
 
-Fine although the tools list them:
+- Kuftal Tunnel to Rabao, by I-4, I-5, J-6, K-6, K-5: open and clear, both mouths meet their dashes.
+- Rabao to Korroloka Tunnel, by L-6, M-7, M-8: open and clear.
+- Korroloka Tunnel to Eastern Altepa Desert (z3h0), by L-7, K-7: open; the arrow points at its own name.
+- The central desert to the ruin of z3ha, by I-8, J-8, J-9: open.
+- The central desert to Eastern Altepa Desert (z3h6), by H-9, G-9, H-10: open.
+- The central desert to Scorchvale and the Oasis of Hubol, by G-9, G-10, F-11, E-11, E-9: open.
+- Scorchvale to the high plateau and z3hc, by C-11, C-12, D-12: the cave is clear, but ledge-12 shuts the way from the ruin to the exit. Raised.
+- z3hm by the hall and court to the ruins round it, by I-6, I-7, H-8, I-8: the dashed ways join at open mouths.
+- z3he into its ruin, by G-5: open.
+- The seven arrivals z3hg, z3hi, z3hk, z3ho, z3hq, z3hs, z3hu: each red arrow points into its trench. The leader of z3ho touches a ledge. Raised.
+- The dead-end cave at F-12: no exit in the data, closed end; clear.
 
-- Label z3hk: only the empty corner of its box touches the cliff and the arrow of z3h0.
-- Labels z3hq and z3hs: empty boxes.
-- Arrow of z3ho: its shaft crosses the cliff, its head keeps about 3 px from it.
-- Leader of z3he: the second line it crosses is the side of its own way.
-- Leader of the oasis: it ends on the pond it names, not on floor.
-- Loose ends, doors and drops: as in review r0.
+## Unsure
+
+- **The west ends of three ruins** (E-6, G-9, C-10). The map draws them open, as the game map does and as trench-lips says. The data does not reach the trenches from there. I measured only the one at E-6: fallen beams of about 0.7 yalm and a rim of about 2 yalm lie round it. If nobody can walk in there, those ends would need a one-way arrow. Somebody should try it in the game.
+- **One-way arrow on the high plateau.** It rests on the heights and the simulated walker's drops. Nobody has tried it in the game.
+- **F006.** I do not know why compose narrows some trench ends and not others.
+
+## Fine although the tools list them
+
+- z3hk and z3hi: only the empty parts of their boxes touch the cliff or the grid line; the letters are clear.
+- z3hq and z3hs: labels with an empty text, only for their leaders.
+- z3he: the second line its leader crosses is the side of its own way.
+- z3hk, z3hq and the oasis: their leaders end just past a fading way, or on the pond.
+- Doors _3h1 to _3h5, _3h7 and _3h8 are pillars and blocks nobody goes through; _3h0 is open.
+- Loose ends: ledges of Revelation Rock, slab lines, sides of the outer desert and open ends of ways.
+- Drops without a line: I did not go through the long list one by one. The slopes of Revelation Rock and the small ledges in the sand make up what I saw of it.
+- At the exit mouths the floor lies up to about 3 px off the dashes at zoom 16. It does not show at normal size, so I raised nothing.

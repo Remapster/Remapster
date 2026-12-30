@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -150,7 +150,54 @@
    "new_remarks": [
     "decorator:ruin-drop-arrows"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "9607fa1ae6e94214439e402c99afba56099344f0",
+      "drawing.svg": "7c3facd2d25b9751f1ef9bf21192f25a64c8b490",
+      "labels.json": "5725487cd4dab095d486221251b2ff2fab50b9ec",
+      "map.svg": "fb23828178cc22e267f2fdb4d289bb43b4742092"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "D-11/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The open end of the plateau ruin is cut off square"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "D-12/c1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "ledge-12 shuts the mouth of exit z3hc, though people can walk up there"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "C-10/d4",
+       "severity": "low",
+       "category": "readability",
+       "title": "The leader of z3ho touches the end of ledge-4"
+      }
+     ],
+     "remarks": {
+      "decorator:ruin-drop-arrows": "ba122319b8e0"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "surveyor",
@@ -191,6 +238,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #224; first the surveyor"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
