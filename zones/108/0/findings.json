@@ -118,6 +118,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "rock-7 is 8 px farther west and 3 px higher, as the remark rock-off-road asks (box 916 to 942, 654 to 673); the road runs past it unbroken. tree-6 is now a bare tree (remark trees-bare). Its foot stays at 1344, 919 as that remark says, not 8 px west and south: the bare tree is narrower and clear of the road and of the chain.",
+     "changed": [
+      "rock-7",
+      "tree-6"
+     ]
     }
    ]
   },
@@ -148,6 +159,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The leader no longer meets the wall at its corner. The name went 40 px lower, not 24 px higher, because the remark crag-leader-crossing asks for that and it is where the game map prints the name: middle at y 1064, bend at 1376, 1064. The slanted part crosses wall-te91fe near 1355, 1044, and the name lies between the grid lines at 960 and 1088.",
+     "changed": [
+      "landmark.crag-of-dem"
+     ]
     }
    ]
   }
