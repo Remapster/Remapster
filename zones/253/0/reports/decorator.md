@@ -1,15 +1,14 @@
-# Decorator, 253/0, round r0
+# Decorator, 253/0, regeneration, round r0
 
-No remarks and no findings were open.
+There were no remarks. Three findings were open, and all are fixed:
 
-- Added the name Bearclaw Pinnacle, which the game map prints.
-- Added the mountain range the game map shows south of that name (three mountains).
-- The other decor and the name Thousandfall Ridge are as they came from the original.
-- Nothing had to be taken out for the gone tunnels, holes and exits.
+- F003: the five small red arrows are gone. The ground has no drop at any of them.
+- F004: the exit arrow beside Bearclaw Pinnacle is gone, shaft and head.
+- F005: the three mountains added in the last run are gone. The range the original now has there stands alone.
 
-Unsure: whether the original left the middle range out only because tunnels ran there. If it was left out for another reason, take out mountain-middle-1 to -3.
-The leader of Thousandfall Ridge crosses five lines, as on the approved original; it is left alone.
+Nothing else changed. Both names are as they were, and the two large one-way arrows on Thousandfall Ridge stay.
 
-## Round r1
+## Unsure
 
-The floorplan changed in one place: the gully (ledge-ta6d48) now ends in J-10. None of the decor or labels lay on the part that went, so decor.svg and labels.json are unchanged.
+- The game map shows a small range at about (955,1160) that neither the original nor this map draws. It is left out.
+- The leader of Thousandfall Ridge crosses five lines, as on the approved original. It is left alone.
