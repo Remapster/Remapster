@@ -22,3 +22,17 @@ No findings or feedback for the decorator. The drawing changed in three places:
 
 - The ways past to La Theine Plateau and Batallia Downs are shorter. Both arrows now start at their new ends, and the labels moved in with them.
 - The west terrace is on the map now. The tree beside it still stands clear of the wall, so it stays. The step the game map draws there is left out, as the cartographer's note says it can be walked over.
+
+# Run of 2026-12-30, round r0
+
+**Remark crystal-ridges-as-chains: done.** The four single crystals are gone. Three crystal chains stand on the points given: L-7 (1551,842) to (1488,909), K-9 to J-10 (1345,1181) to (1303,1223), J-10 (1285,1259) to (1276,1303). Over the texture all three lie along the pale ridges. The last is short, so it is a single link.
+
+**Trees at the new ledges.** The cartographer carried several ledges on, and some trees then stood across them. Moved clear, by 4 to 17 px: tree-31 (also out of the ramp at (1012,1200)), tree-34, tree-35, tree-39 and tree-54. Trees 31, 34 and 39 are a little smaller now. tree-23 moved 3 px to make room. The four ramps are free.
+
+Water, trail, landmarks and labels are unchanged. The label and decor checks are clear.
+
+## Unsure
+
+- L-7: a short piece of ledge-6 shows beside the narrow middle link of the chain, as the ledge runs about 3 px beside the ridge's middle. Both lines come from remarks, so I left them.
+- The new ledges have no red arrow, as the data has nobody on their high side.
+- The older points above still hold.
