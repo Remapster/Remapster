@@ -1,9 +1,10 @@
-# Report, decorator, map 276/2, round r0
+# Report, decorator, map 276/2, rounds r0 and r1
 
-This run is for the ticket on exits without a name (#177, E-04). There were no remarks. Both findings are done.
+This run is for the ticket on exits without a name (#177, E-04). There were no remarks. All three findings are done.
 
 - F001: the west way at I-8 has the name Ra'Kaznar Turris and an arrow west from the end of the drawn way. The name stands below the square of the shaft, because it is wider than the square.
-- F002: the small chamber at J-8 has the name Cirdas Caverns above it. It is a teleport, so it has no arrow.
+- F002: the small chamber at J-8 has the name Cirdas Caverns. It is a teleport, so it has no arrow.
+- F003 (r1): the name Cirdas Caverns could be read as that of the chamber in J-7. It now stands farther east, with a leader to the middle of the chamber in J-8.
 - `decor.svg` is unchanged: the thin square of the central shaft (`shaft.outline`) is still the only decor. The map has no water and no stairs.
 
 Unsure:

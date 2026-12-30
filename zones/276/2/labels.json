@@ -41,12 +41,17 @@
       "label": {
         "text": "Cirdas Caverns",
         "offset": [
-          0,
-          -70
+          22,
+          -69
         ],
-        "align": "center"
+        "align": "left"
       },
-      "note": "brief: table of exits, Cirdas Caverns (270) at (1278, 1001), a teleport on the floor of the chamber: no way through the wall, so no arrow"
+      "note": "brief: table of exits, Cirdas Caverns (270) at (1278, 1001), a teleport on the floor of the chamber: no way through the wall, so no arrow. Moved east with a leader, so that it does not read as the name of the chamber in J-7 (F003)",
+      "leader": {
+        "shape": "straight",
+        "start": "dot",
+        "attach": "left"
+      }
     }
   ],
   "units": "px"
