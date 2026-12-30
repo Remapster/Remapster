@@ -73,11 +73,28 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "e02b01ca17042eaeb275d5858ed2da95ba7dd612",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "southwest-pit",
    "applies_to": {
     "box": [
      985,
@@ -86,7 +103,8 @@
      1452
     ]
    },
-   "text": "The hollow at the west end of the southwest tunnel is now a pit (wall-11, data-pit), by F004 and W-12, though the game map tints it green. It is dark and falls from about -8.7 to -13, people are stopped at its edge, and the brief's list of all water has only the canal. The cartographer has no water.webp. Decorator: please check it at this box. With no water there, take out water.pool and water.pool-edge. If there is water after all, say so, and the outline goes back to an open pond. This replaces southwest-pool-water.",
+   "id": "southwest-pool-open",
+   "text": "The round hole at the west end of the southwest tunnel is a pool, by the remark southwest-pool-is-water: seen in the game, filled from wall to wall with murky brown water, a little below the path. No pit and no floor there. wall-t60681 runs round it and is open toward the tunnel on purpose, from (1005,1428) by (1010,1436) and (1008,1443) to (1005,1452), where the floor ends. Decorator: please put the water back (water.pool) and its edge on that open side (water.pool-edge). The brief's water list lacks this pool. This replaces southwest-pit and overrules F004.",
    "for": [
     "decorator",
     "reviewer"
@@ -228,7 +246,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "canal-bank-ledges-drawn",
    "applies_to": {
     "box": [
      956,
@@ -237,6 +254,7 @@
      888
     ]
    },
+   "id": "canal-bank-ledges-drawn",
    "text": "Six short ledges (ledge-1 to ledge-6) stand where the tunnel mouths drop about 2 yalm to the canal banks, by the remark canal-bank-ledges. The ways over the bridge and onto the water work are open between them. No red arrow at any of the six: nobody has tried in the game whether people can drop there.",
    "for": [
     "decorator",
@@ -247,8 +265,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "canal-banks-cut-off",
-   "meant": true,
    "applies_to": {
     "box": [
      960,
@@ -257,6 +273,8 @@
      1153
     ]
    },
+   "id": "canal-banks-cut-off",
+   "meant": true,
    "text": "The five pieces of canal bank have no open way to them on purpose: ledge-1 to ledge-6 close them off from the tunnel mouths, by the remark canal-bank-ledges. Their walls keep full strength, as it is not known whether people can drop onto the banks. If somebody finds that they cannot, F-03 asks for paler lines there.",
    "for": [
     "decorator",
@@ -267,7 +285,6 @@
    "at": "2026-12-30"
   },
   {
-   "id": "chamber-shelves-closed",
    "applies_to": {
     "box": [
      1047,
@@ -276,6 +293,7 @@
      1193
     ]
    },
+   "id": "chamber-shelves-closed",
    "text": "The three closed shapes on the west, east and south wall of the great chamber are raised rock shelves nobody can get onto, 1.5 to 2.5 yalm above the ground before them (ledge-7, ledge-8, ledge-9, by F003). They are bare paper on purpose: no floor, no hole and no pit. The game map does not draw them. This replaces chamber-upper-steps.",
    "for": [
     "decorator",
@@ -348,6 +366,22 @@
    },
    "outputs": {
     "drawing.svg": "9104c90750e60f94f01afb1a4e63d2276783a396"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "e02b01ca17042eaeb275d5858ed2da95ba7dd612",
+    "edges.geojson": "00e987b923e31deb7733463373ccc74c9a2f6bd4",
+    "features.geojson": "4e3aaa7b34f83b16a195fc4ccc4926c93a03b15e",
+    "frame.json": "136709c44e651591ec7d65d4bbaba7519ea33a28",
+    "trim.json": "696248608c6028922d00e6e8b5183abd914e519b",
+    "walkable.geojson": "e84c5d547e5fe89003bc3bd5acdb7882fef0c0e2"
+   },
+   "outputs": {
+    "drawing.svg": "768f4357aa65cdb28920475381ed9bc912de3d42"
    }
   }
  ]
