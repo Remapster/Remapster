@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "141/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -40,6 +40,47 @@
     "I-10": "east end of the south terrace with three war machines is right, lines join"
    },
    "summary": "The map shows the ways of the game map in their true shapes, with the huts, tunnels, lift and exits it leaves out. All four exits can be reached, and no wall crosses a way. Only the height tones are weak: the upper terraces all look alike."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-30T08:54Z",
+   "reviewed": {
+    "decor.svg": "83a0fcdbf4eb64f5c8947e66154f660b6c1a3e3c",
+    "drawing.svg": "8ed4710bf130c64b4cf0da754ec902139d051e71",
+    "labels.json": "62ed643be4cba6f0b017035eb55cdfbc81c5d8a3",
+    "map.svg": "b77625c5a9ec7f16b348a418fc8a149d106fb446"
+   },
+   "coverage": {
+    "F-6": "the west corridor follows the game map and the floor data, clean",
+    "G-6": "yard, watchtower and the mouth of the plank bridge are right; Elevator is lettered as a building, raised",
+    "F-7": "corridor open from north to south, its bends as in the data, clean",
+    "G-7": "both corridors are open; the yard at the lift's foot is right",
+    "H-6": "the yard between the two plank bridges is right; the leader of Elevator crosses the bridge",
+    "I-6": "curved plank bridge and ways open; a palisade stands along the terrace's north edge, so no red arrow is missing",
+    "H-7": "lift open to west and east; the drops round the terrace stand behind a palisade, so no red arrow is missing",
+    "I-7": "ramp up to the upper terrace is open; the hut's doorway faces west as in the texture",
+    "J-6": "bridge, the ramp round the east side and the ledge to the terrace match the game map, clean",
+    "J-7": "hut open on both sides, dashed tunnel to z3x4 open and fading, its arrow starts past the end",
+    "E-8": "dashed tunnel to Ghelsba Outpost fades, its arrow starts just past the end, clean",
+    "F-8": "west yard and corridor follow the game map, tunnel mouth open",
+    "F-9": "south-west corner of the corridor, one even tone, clean",
+    "G-8": "the cross-way joins both corridors, the bank to the terrace is land as on the game map, clean",
+    "H-8": "the terrace ends at the ledge below the upper terrace, tunnel mouth open, hut door faces east",
+    "G-9": "dead-end yard with tower is closed as in the data, the south yard opens into the dashed tunnel",
+    "H-9": "both ends of the middle tunnel are open; the south tunnel's dashes run on over the terrace as meant",
+    "I-8": "upper and top terrace now differ in tone, hut door faces west, both ledges whole",
+    "J-8": "hut open on both sides, dashed tunnel to z3x2 open; the top terrace is the lightest",
+    "I-9": "ramp up to the top terrace is open, the south terrace's hut has its door to the south-west",
+    "J-9": "the ramp's tone goes up one faint step at 1240,1100, clean",
+    "G-10": "the moved arrow points at the name, Map #1 stands under it between the grid lines",
+    "H-10": "the arrow is off the terrace and clear of its wall by about 12 px; war machines and south wall right",
+    "I-10": "south wall with its notches and the three war machines as in the data, clean"
+   },
+   "remarks": {
+    "decorator:south-exit-arrow-off-terrace": "followed"
+   },
+   "summary": "The ways, huts, tunnels and exits match the game map and the data, and all four exits can be reached. The arrow of the south exit now stands off the terrace, as the remark asks. The height tones now set the upper terraces apart; only the word Elevator still has the type of a building."
   }
  ],
  "findings": [
@@ -59,7 +100,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "The terraces from 44 to 84 yalm all have one tone",
@@ -67,6 +108,43 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "Looked at again on the new map: the yards are darkest, the terraces at 44 to 52 yalm a shade lighter, and the upper one at 60 and the top one at 84 clearly lighter still. The upper and the top one differ only faintly, but land and two walls lie between them, so the map reads well."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-6/a2",
+   "box": [
+    898,
+    727,
+    1022,
+    868
+   ],
+   "ids": [
+    "elevator"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Elevator is lettered as a building, not small and slanted",
+   "text": "The label elevator in labels.json has the type building: upright, 34 px, and as strong as the name of a house. E-10 asks for the type door for this word: small, slanted and pale. Right would be the type door, with the place and the leader as they are. A nearer place is not asked for: labelspot finds none within 160 px of the lift for the smaller word that crosses no line. Also in: G-6.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",
