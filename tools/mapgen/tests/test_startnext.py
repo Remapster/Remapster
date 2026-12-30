@@ -687,6 +687,14 @@ class BringOver(TL.Changed):
             self.bring()
         self.assertEqual(self.git('status', '--porcelain', '--', 'zones'), '')
 
+    def test_a_piece_that_stays_out_stops_no_run(self):
+        self.write(self.b, 'drawing.svg', self.read('drawing.svg').replace(next(x for x in self.read('drawing.svg').split('\n') if 'wall-2' in x) + '\n', ''))
+        TL.AL.ready(self.b)
+        self.commit('wall-2 is not here')
+        self.change(drawing=TA.DRAWING.replace('wall-2', 'wall-7'))
+        self.assertIn('stays out until somebody decides', self.bring())
+        self.assertNotIn('wall-7', self.read('drawing.svg'))
+
     def test_it_cannot_be_merged(self):
         self.change(drawing=TA.DRAWING.replace('wall-2', 'wall-1'))
         with self.assertRaisesRegex(S.Cannot, 'cannot be brought in'):
