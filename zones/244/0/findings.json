@@ -300,6 +300,33 @@
     "decorator:shields-dot": "followed: dot at (1080,1110); the leader leaves through the shop's free wall. It is behind the counter, off the data's floor, but inside the shop, and the remark goes first"
    },
    "summary": "Upper Jeuno reads well, and Artisan Bridge now has the type place, turned along its street without touching a wall. One thing sends the map back: the east alley is drawn open past the rope barrier that closes it. The gold of M & P's Market is also shorter than on the game map, a low finding; both older findings in the tower plaza are fixed."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-30T08:59Z",
+   "reviewed": {
+    "decor.svg": "09b0aa0cdfc76d5e513968e5a04b4e55ecb9d966",
+    "drawing.svg": "edbb02bdae0eaf6d05d143bbdfa0a9b8c70a6f79",
+    "labels.json": "677c6d7ef64f2dc7519745447340f0a08f38db71",
+    "map.svg": "d8e29c69534bb0bcdf0586aece80ba1bd96e521b"
+   },
+   "coverage": {
+    "F-5": "unchanged: gatehouse open from end to end, both side blocks closed",
+    "G-5": "unchanged: north tower gold against the street wall; the market's leader stays clear of it",
+    "F-6": "unchanged: wall, pier and gold house join",
+    "G-6": "the market's gold now reaches the court wall, so no false way round the shop is left; front line, steps and dot are where they were, door _6s3 is hidden in it (R-06)",
+    "F-7": "unchanged: west court open over its steps, gold houses round it",
+    "G-7": "unchanged: stables room dashed with its door gap, yard and stair open, the start of Artisan Bridge in the type place",
+    "H-6": "gold fills the court up to its wall, the strip nobody reaches is gone from sight; the pale landing still meets the wall",
+    "H-7": "unchanged: tower, yard wall and Viette's leader clear",
+    "I-7": "the new wall-8 starts on the hall's edge; behind it wall-7 is at half strength and joins the hall's corner",
+    "H-8": "wall-t33cf5 is only shorter at its far end, nothing changed here: alley steps, doors' steps and Viette's dot are fine",
+    "I-8": "wall-8 closes the alley where the rope and the game map's line are and ends on both halls; the end wall behind it steps back. Its last 4 px at the southern hall are still dark, a joint too small to raise",
+    "H-9": "unchanged: temple terrace open at its two flights, shields' dot clear",
+    "I-9": "unchanged: street wall, nook and ring join"
+   },
+   "summary": "Both findings of the last review are fixed: the east alley is closed at its rope barrier, and the gold of M & P's Market fills its court as on the game map. Artisan Bridge keeps the type place inside its street. Nothing is left open."
   }
  ],
  "findings": [
@@ -661,7 +688,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "East alley is open past the rope barrier that closes it",
@@ -685,6 +712,13 @@
       "wall-7",
       "wall-t33cf5"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-8 closes the alley from hall to hall at the barrier, as on the game map; the floor behind stays and its end wall wall-7 is at half strength"
     }
    ]
   },
@@ -703,7 +737,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "Gold of M & P's Market is shorter than on the game map",
@@ -725,6 +759,13 @@
      "changed": [
       "house-market"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the gold reaches the court wall on three sides and hides the strip nobody reaches. It is a few px larger than the corners I gave, which is better: the game map has one line there, and no sliver of floor is left"
     }
    ]
   }

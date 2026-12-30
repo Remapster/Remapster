@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 3,
@@ -128,6 +128,25 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "09b0aa0cdfc76d5e513968e5a04b4e55ecb9d966",
+      "drawing.svg": "edbb02bdae0eaf6d05d143bbdfa0a9b8c70a6f79",
+      "labels.json": "677c6d7ef64f2dc7519745447340f0a08f38db71",
+      "map.svg": "d8e29c69534bb0bcdf0586aece80ba1bd96e521b"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:shaft-as-pit": "88745cec2da2",
+      "decorator:shields-dot": "949efc244e9a",
+      "decorator:stables-dot": "73bd1b383dc7",
+      "decorator:temple-dot": "879e3d8c3854",
+      "decorator:viette-leader-corner": "6264e9ff15ce"
+     }
     }
    ],
    "ticket": true,
@@ -140,7 +159,49 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:shaft-as-pit",
+     "decorator:viette-leader-corner",
+     "decorator:stables-dot",
+     "decorator:temple-dot",
+     "decorator:shields-dot"
+    ],
+    "remarks": {
+     "cartographer:shaft-as-pit": "88745cec2da2",
+     "decorator:viette-leader-corner": "6264e9ff15ce",
+     "decorator:stables-dot": "73bd1b383dc7",
+     "decorator:temple-dot": "879e3d8c3854",
+     "decorator:shields-dot": "949efc244e9a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+      "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+      "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "6fc69d6732f120bd0b3688219017380547e57aa3",
+      "edges.geojson": "571cef48c0b2420e54852f67a884f52f86468b7e",
+      "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+      "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+      "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402",
+      "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
+     },
+     "decorator": {
+      "decorator.feedback.json": "965839b18f466c75369ae47c2a2a400e3b120cc7",
+      "drawing.svg": "edbb02bdae0eaf6d05d143bbdfa0a9b8c70a6f79",
+      "edges.geojson": "571cef48c0b2420e54852f67a884f52f86468b7e",
+      "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+      "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+      "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402",
+      "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -168,6 +229,16 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 4 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }
