@@ -27,9 +27,14 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #290; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ],
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -96,7 +101,43 @@
    "at": "2026-12-30",
    "why": "regeneration ticket #290",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "1593365a469cacce7ba3803f84d040ecb356d7ee",
+      "drawing.svg": "d5cd3b49492c399c135f1aa4fd891d3c18a64a06",
+      "labels.json": "8cdcb801c79632ebe61cbbcf96f3621582243a64",
+      "map.svg": "8c35d4cd615a61ba1eed0bec6b6515329bea8f96"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "data",
+       "cell": "D-7/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "three martello markers stand on the rock, outside the floor"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-5/b3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "the six trees have leaves; this zone's trees are bare"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
