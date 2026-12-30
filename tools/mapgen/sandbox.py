@@ -34,6 +34,7 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
   barriers.geojson, the rock faces and thin walls that floor runs across, red in those pictures (SPEC 52);
 - stops.geojson, in px, and stops.png, a picture of it over the floor (SPEC 53), for a map whose setup made it: where
   something unseen stops people and where they can drop. An input too: no check reads it;
+- reachable.geojson, in px, the part of the walkable floor that people reach (SPEC 54), when there. It colours the floor in stops.png;
 - gallery/: the wall-simplification examples of assets/examples/gallery (pinned like the style files) and their
   texture-map triples from <work root>/cache/gallery, leaving out every spot from the zone being drawn, its caption in
   gallery.json too (SPEC 9.5);
@@ -138,6 +139,7 @@ WALKABLE = 'walkable.geojson'               # the walkable floor by level and th
 BARRIERS = 'barriers.geojson'                # beside it: the rock faces and walls its floor runs across (barriers.py)
 WALK_KINDS = ('walkable', 'interior')       # of its features: not the floor nobody walks, the edges or the water
 STOPS = 'stops.geojson'                     # the unseen walls and the drops (SPEC 53)
+REACHABLE = 'reachable.geojson'             # the part of the floor that people reach (SPEC 54)
 ROOMS = 'rooms.geojson'                     # the rooms' floors from walkable.geojson, no street floor (SPEC 22.8)
 GALLERY = 'assets/examples/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
@@ -411,9 +413,32 @@ def walkable_pictures(doc, barriers=()):
     return out
 
 
-def stops_picture(doc, floor):
+REACH_RGB = {'foot': (60, 170, 70), 'drop': (60, 130, 240), 'doubtful': (250, 190, 0), 'out': (240, 90, 90)}
+
+
+def reachable_picture(doc, reach):
+    """walkable.geojson's floor (map units) in the colour of whether people reach it (RGB, PIL): all levels in one, what they reach on top."""
+    from PIL import Image, ImageDraw
+    im = Image.new('RGB', (2048, 2048), (255, 255, 255))
+    by = {name: [] for name in ('out', 'doubtful', 'drop', 'foot')}
+    for f in walkable_doc(doc, px=False)['features'] + reach['features']:
+        p, g = f['properties'], f['geometry']
+        name = p['by'] if p['kind'] == 'reachable' else 'doubtful' if p['kind'] == 'doubtful' else 'out'
+        by[name] += [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
+    for name, polys in by.items():
+        for rings in polys:                           # through a mask: a hole shows what lies under it
+            rings = [[(x * LY.PX, y * LY.PX) for x, y in r] for r in rings]
+            (x0, y0), (x1, y1) = ([int(f(v)) for v in zip(*rings[0])] for f in (min, max))
+            mask = Image.new('1', (x1 - x0 + 2, y1 - y0 + 2))
+            for k, r in enumerate(rings):
+                ImageDraw.Draw(mask).polygon([(x - x0, y - y0) for x, y in r], fill=int(k == 0))
+            im.paste(REACH_RGB[name], (x0, y0), mask)
+    return im
+
+
+def stops_picture(doc, floor, key=''):
     """stops.geojson (px) over a picture of the floor, made pale: RGB (PIL). Short strokes point to the side people come
-    from, for a drop its low side."""
+    from, for a drop its low side. `key`: what the floor's colours mean."""
     from PIL import Image, ImageDraw
     im = Image.blend(floor, Image.new('RGB', floor.size, (255, 255, 255)), 0.6)
     dr = ImageDraw.Draw(im)
@@ -429,7 +454,8 @@ def stops_picture(doc, floor):
                 dr.line([(x0 + ux * at, y0 + uy * at), (x0 + ux * at - uy * 7, y0 + uy * at + ux * 7)], fill=rgb)
                 at += 8
             at -= long
-    dr.rectangle([70, 2024, 1130, 2047], fill=(255, 255, 255))
+    dr.rectangle([70, 2008 if key else 2024, 1130, 2047], fill=(255, 255, 255))
+    dr.text((80, 2012), key, fill=(0, 0, 0))
     dr.text((80, 2030), 'red: an unseen wall that stops people both ways. orange: one that stops only who comes from the side of the '
             'strokes. blue: a drop, the strokes on its low side', fill=(0, 0, 0))
     return im
@@ -437,8 +463,8 @@ def stops_picture(doc, floor):
 
 def _walkable_files(bundle, R, folder, placed):
     """walkable.geojson and walkable.floor-L<k>.png in the sandbox: what people walk on, to tell walkways from
-    decoration and scenery (Akaden, 2026-12-20). Beside them, for the roles in px, stops.geojson and its picture. Inputs
-    only: no check reads the sandbox's copies."""
+    decoration and scenery (Akaden, 2026-12-20). Beside them, for the roles in px, stops.geojson, reachable.geojson
+    and one picture of both. Inputs only: no check reads the sandbox's copies."""
     src = os.path.join(bundle.zone, WALKABLE)
     if not os.path.exists(src):
         return
@@ -456,14 +482,21 @@ def _walkable_files(bundle, R, folder, placed):
         rel = f'walkable.floor-L{lv}.png'
         im.save(os.path.join(folder, rel), optimize=True)
         placed[rel] = None
-    src = os.path.join(bundle.zone, STOPS)
-    floors = walkable_pictures(doc) if R.in_px and os.path.exists(src) else {}       # a map set up before SPEC 53 has no stops
-    if floors:
-        with open(src, encoding='utf-8') as fh:
-            doc = LY.px_geojson(json.load(fh))
-        atomic_write(os.path.join(folder, STOPS), json_text(doc))
-        stops_picture(doc, floors[min(floors)]).save(os.path.join(folder, 'stops.png'), optimize=True)
-        placed.update({STOPS: None, 'stops.png': None})
+    if not R.in_px:
+        return
+    lines, reach = (bundle.read_json('geometry', name) if bundle.exists('geometry', name) else None for name in (STOPS, REACHABLE))
+    for name, more in ((STOPS, lines), (REACHABLE, reach)):      # a map set up before SPEC 53 and 54 has none
+        if more:
+            atomic_write(os.path.join(folder, name), json_text(LY.px_geojson(more)))
+            placed[name] = None
+    if reach and reach['start'] == 'known':
+        floor, key = reachable_picture(doc, reach), 'the floor: green, people reach it. pale blue: by a drop only. yellow: doubtful. pale red: out of reach'
+    else:
+        floors = walkable_pictures(doc) if lines else {}
+        floor, key = floors[min(floors)] if floors else None, ''
+    if floor:
+        stops_picture(LY.px_geojson(lines or {'features': []}), floor, key).save(os.path.join(folder, 'stops.png'), optimize=True)
+        placed['stops.png'] = None
 
 
 def _px_text(name, text, css, repo):

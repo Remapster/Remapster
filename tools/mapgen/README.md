@@ -139,6 +139,7 @@ Each needs the ones before it; `frame` alone resets what later steps add to `fra
 | `features` | the RID boxes and markers, zone-line destinations, exit ornaments |
 | `walkable`, `heights` | the floor, rooms, unreached and water pieces and their edges; the height maps |
 | `stops` | the unseen walls, and the drops people cannot get back up, from a simulated walker (SPEC 53) |
+| `reachable` | the part of the walkable floor that people get to from the exits, from the same walker (SPEC 54) |
 | `render`, `texture` | the top-down views and level cuts; the texture maps |
 | `refs` | the game map and its shift against the data |
 | `brief` | the facts and feedback the cartographer reads |

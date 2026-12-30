@@ -2149,6 +2149,34 @@ Pieces of one wall up to 3 yalms apart, and of one drop up to 5, are one line, u
 
 **No finished map is out of date for it.** `stops.py` and `walker.py` are not in `made.CODE`, the file is not in `made.DATA`, and no role's `reads` name it. When the stage fails, the log says so and setup goes on without the file (`barriers.advice`). `notfloor` makes it anew with the floor.
 
+## 54. The floor people get to: `reachable.py`
+
+Added 2026-12-29, approved by Akaden ("Yes, for every map, as an extra file"). `walkable.geojson` holds all floor that could be walked on, also the land behind a row of bamboo that nobody gets through. Setup's stage `reachable` writes `reachable.geojson` beside it: the part of that floor people get to. `walkable.geojson` stays as it was. It is a hint for the roles: no check, gate or finding of the software reads it.
+
+**How.** The walker of section 53 goes over the whole zone from where people arrive, through every door and down every drop.
+- People arrive at the zone lines, at the lifts, at the seeds of `settings.json`, and at a teleporter, a home point or an exit set by hand that nothing else leads to within 16 px. A teleporter is a start also where people could only drop to it. Other icons are none. The marker of an exit that has a zone line is none either: it is where the name stands, in the closed wood past the exit. A marker's place can be some yalms off, so of the grounds within 16 px people arrive on the one that most of the map's markers and doors are on.
+- A zone line that leads out stops them, so that nobody walks round the edge of the zone. The passage or hollow past it, up to 12,000 yalm², still counts as reached. An exit that nothing leads to counts as an entrance.
+- A zone line to another place of the same zone, a door, a lift and the marker of a climb join what lies at their ends. A door's two sides are looked for within 6 yalms along the way through it, over the middle half of its width (a box about as deep as wide is no door: 262 has one that reaches into the closed wood), those of a climb within 12 yalms of its marker. Two doors with following ids and equal boxes, over 40 yalms apart, are one way: the Engraved Tablets of 51, 61 and 79, the gates to the caves of 25 and 216.
+- **A wall stops people from both sides** at the height of the body's centre, though the floor data has only its front (`Ground.backs`). Whoever is behind it came through the wood.
+- **A drop is one only over an edge of 2 yalms or more.** On 94/1 four cracks, each under a yalm wide, let the walker off the deck and all through the land round the lake, where nobody gets in the game.
+- A kerb of up to .35 yalm stops the walker's ball, but no player, so people step up it.
+- 261 and 267 have an object at the mouth of an arena (`kei_stop`, `col_la_en_re` in the zone's object list) that nobody walks past, though people get in: on 261 the server carries them. The ground behind is `doubtful`, `past a block`. Objects with such names in other zones (`en_stop` in 262, `mo_stop` in 265) stand in open ways and stop nobody.
+- What is reached is laid on the floor of each level. Floor within 1.5 yalms of a place where people stand belongs to it, since the body keeps off the walls. A strip out of reach under 4 yalms wide is the foot of a wall and a piece under 60 yalm² a rock or a crate: neither is told apart.
+
+**The file.** Polygons in map units, in `zones/`. Kinds: `reachable`, with `by`, `foot` or `drop` (nobody gets there without a drop); and `doubtful`, with `why`: `past an exit` (a large ground there), `door` (behind one that nobody comes to), `past a block` or `no start known`. Floor of `walkable.geojson` that is in neither is out of reach. `start` in the head is `unknown` when nobody is known to arrive on the map; then all its floor is doubtful.
+
+**Where it shows.** The brief has "Floor out of reach", with the place and size of each part of 150 yalm² or more. The sandboxes of the roles in px and the zone reviewer have the file, and `stops.png` has its floor in the colour of whether people get to it. There is no picture of its own.
+
+**What it cannot know**: doors that never open count as open; warps and cutscenes the data does not mark; things that move. The rooms are as sure as the ground at their doors.
+
+Measured on 2026-12-29 on 81 maps. On the 45 with a known start, 60 % of the floor is reached on foot, 0.3 % only by a drop, 0.2 % is doubtful and 39.5 % is out of reach. The most is out of reach on 51 (77 %), 261 (75 %), 291/1 (72 %), 241 (70 %), 2/2 and 125 (69 %), 216 (60 %), 2/1 (59 %), 25 (51 %), 90 and 109 (48 %) and 217 (47 %): closed wood, bamboo, rock or desert beside the paths on each. On 291/1 every place on land of a walk recorded in the game is inside, and its edge lies 1.7 yalms or less from the 57 places where that walk was stopped. What was tried in the game on 61, 82, 83, 94/1, 100, 261 and 267 agrees. The other 36 (zones 69, 259 and 264) have no known start.
+
+The first version called 7 % of that floor reached by a drop, nearly all of it wrongly. The flood had started at the markers of exits and shops, which stand in closed wood or behind a counter (51, 109, 125, 241), and passed a wall from behind (51, G-9).
+
+Known faults: some raised plates of the teleporters on 73 and 75 are out of reach; the middle of the Tor on 215 is doubtful, since the floor data has no way up to it.
+
+**No finished map is out of date for it.** As with `stops.geojson`, neither the file nor its code is in `made.DATA` or `made.CODE`. When the stage fails, for example without numba, the log says so, there is no file, and the brief says that it is not known. `notfloor` makes it anew with the floor. The stage takes the walker's ground over from `stops`.
+
 ## Review responses
 
 Round 1 (`v2-round-1.md`, verdict revise). Every finding was applied, except where noted below.

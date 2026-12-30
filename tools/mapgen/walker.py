@@ -19,6 +19,7 @@ GRAVITY = 0.08            # what a fall gains each frame
 CELL = 2.0                # of the grid the faces are looked up in
 SPACING = 0.5             # between the places of `Ground`
 BURIED = 2.0              # ground less than this under a face that looks up is inside something: nobody stands there
+LINK = 1.5                # yalms: of a longer link, a fall, only this much is looked at for a wall passed from behind
 SLIDE = 30                # goes on this many SPACINGs down a slope too steep to stand on
 DIRS = np.array([(1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1)], float)
 DIRS /= np.hypot(*DIRS.T)[:, None]
@@ -262,6 +263,49 @@ def _links(tri, normal, wall, floor, origin, shape, x, n, h, cells, corner, nx, 
 
 
 @nb.njit(cache=True, parallel=True)
+def _backs(tri, normal, start, item, origin, shape, x, n, h, to):
+    """Which links pass a wall from behind, at the height of the body's centre, in their first LINK yalms."""
+    out = np.zeros(to.shape, np.bool_)
+    for p in nb.prange(len(x)):
+        z = h[p] + CENTRE
+        for k in range(8):
+            q = to[p, k]
+            if q < 0:
+                continue
+            dx, dn = x[q] - x[p], n[q] - n[p]
+            long = np.sqrt(dx * dx + dn * dn)
+            if long > LINK:
+                dx, dn = dx / long * LINK, dn / long * LINK
+            i0, i1 = int((min(x[p], x[p] + dx) - origin[0]) // CELL), int((max(x[p], x[p] + dx) - origin[0]) // CELL)
+            j0, j1 = int((min(n[p], n[p] + dn) - origin[1]) // CELL), int((max(n[p], n[p] + dn) - origin[1]) // CELL)
+            for j in range(max(j0, 0), min(j1, shape[1] - 1) + 1):
+                for i in range(max(i0, 0), min(i1, shape[0] - 1) + 1):
+                    for s in range(start[j * shape[0] + i], start[j * shape[0] + i + 1]):
+                        t = item[s]
+                        up = dx * normal[t, 0] + dn * normal[t, 1]
+                        if up <= 1e-9:                             # along it, or from its front
+                            continue
+                        r = ((tri[t, 0, 0] - x[p]) * normal[t, 0] + (tri[t, 0, 1] - n[p]) * normal[t, 1]
+                             + (tri[t, 0, 2] - z) * normal[t, 2]) / up
+                        if 0 <= r <= 1 and _in(tri, normal, t, x[p] + r * dx, n[p] + r * dn, z):
+                            out[p, k] = True
+    return out
+
+
+@nb.njit(cache=True)
+def _in(tri, normal, t, x, n, h):
+    """Whether a point of a face's plane lies on the face. Its corners may run either way round."""
+    left = right = False
+    for i in range(3):
+        a, b = tri[t, i], tri[t, (i + 1) % 3]
+        ex, en, eh, qx, qn, qh = b[0] - a[0], b[1] - a[1], b[2] - a[2], x - a[0], n - a[1], h - a[2]
+        side = ((en * qh - eh * qn) * normal[t, 0] + (eh * qx - ex * qh) * normal[t, 1] + (ex * qn - en * qx) * normal[t, 2])
+        left |= side > 1e-6
+        right |= side < -1e-6
+    return not (left and right)
+
+
+@nb.njit(cache=True, parallel=True)
 def _ways(to, a, goal, any_of, far):
     """The shortest way from each place a to its goal, a place or (-1) any in the mask: (how many links it has, `far` + 1 when it
     has more, where it ends or -1)."""
@@ -318,6 +362,11 @@ class Ground:
             common = (*common[:2], f.some((f.normal[:, 2] <= STEEP) & ~without), *common[3:])
         x, n, h, dx, dn, far = (np.ascontiguousarray(v, float) for v in np.broadcast_arrays(x, n, h, dx, dn, far))
         return _runs(*common, x, n, h, dx, dn, far)
+
+    def backs(self):
+        """Of each link in `to`, whether it passes a wall from behind that rises before the body: a mask like `to`."""
+        f = self.faces
+        return _backs(f.tri, f.normal, *self.common[2], f.origin, f.shape, self.x, self.n, self.h, self.to)
 
     def links(self):
         """The links as a sparse matrix, from a row's place to a column's."""
