@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -128,6 +128,52 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "a1aa04b5f1ffe100211ee77817311cf89507d3b2",
+      "drawing.svg": "5dcbeec1b60f66734c1caf14ec74379c8b509ca8",
+      "labels.json": "d1780d6ff4ea1ae6d392b73e8c1346adc86d0c7d",
+      "map.svg": "a900f9ac050ccc0c362cc3aa2a901924a8d43123"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "L-10/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the ruined walls: some square, some tapered"
+      },
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "J-7/b4",
+       "severity": "low",
+       "category": "missing",
+       "title": "Exit to Hall of Transferrence has no name: should it get one?"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-8/a4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The only way to the north-west of the South-West Island looks shut"
+      }
+     ],
+     "remarks": {
+      "cartographer:openings-are-pits": "146ca5aa48ff"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ],
    "ticket": true,
@@ -168,6 +214,11 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
