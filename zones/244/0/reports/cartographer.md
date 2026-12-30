@@ -1,11 +1,15 @@
-# Upper Jeuno 244/0, cartographer, r0
+# Upper Jeuno 244/0, cartographer, r1
 
-A run for a regeneration ticket, on the finished drawing. No open findings.
+A run for a regeneration ticket, on the finished drawing.
 
-## This run
+## Round r1
+- F008, fixed: the rope barrier across the east alley is now a wall (wall-8). The ground behind it, which nobody reaches, keeps its floor, and its end wall (wall-7, split off wall-t33cf5) steps back at half opacity.
+- Looked at, not changed: the strip nobody reaches round shop 447, behind low parapets. It is still plain floor with a full wall; the handoff asks the reviewer.
+
+## Round r0
 - Remark shaft-as-pit: done as written. wall-taa00b is one closed line with data-pit, and compose fills it brown. The floor round it is as it was. In 3D the shaft has a paved bottom, and the data has no walked floor there, so it is a pit and no hole.
 - The ticket (N-03, the type of the name Artisan Bridge) is the decorator's. Nothing in the drawing changes for it. The handoff gives the clear width and length of the street there.
-- Nothing else is changed. The sections below are from the last run and still hold.
+- Nothing else was changed in r0. The sections below are from the last run and still hold, but for the east alley (F008).
 
 ## Drawn
 - The street from the Batallia gate to the plaza, with the two courts, the east alley, the sunken stables yard and the temple terrace. All four exits are open and can be reached.

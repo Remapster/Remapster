@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6fc69d6732f120bd0b3688219017380547e57aa3",
+    "edges.geojson": "571cef48c0b2420e54852f67a884f52f86468b7e",
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+    "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402",
+    "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -264,6 +282,45 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "id": "alley-barrier",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1112,
+     922,
+     1182,
+     1010
+    ]
+   },
+   "text": "The east alley is closed by a rope between stone posts, drawn as the straight wall wall-8 from (1114,952) to (1146,1006), as on the game map. Nobody reaches the ground behind it: its floor stays and its end wall, wall-7, has half its opacity (F-03). The crates and the rope are not drawn.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "shop-447-strip",
+   "applies_to": {
+    "box": [
+     894,
+     734,
+     1002,
+     832
+    ]
+   },
+   "text": "The other large piece the brief lists as out of reach (196 square yalms): the strip round the north, east and south sides of shop 447, behind low parapets. It is drawn as plain floor with its outer wall at full strength, and the parapets have no line. It leads nowhere. The game map gives it no bright floor. Left as in the last run, as no finding names it; the reviewer decides whether it should be closed off like the east alley (F008).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -296,6 +353,22 @@
    },
    "outputs": {
     "drawing.svg": "66627aa9b39bd4178dc64421018d4033bffd2267"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6fc69d6732f120bd0b3688219017380547e57aa3",
+    "edges.geojson": "571cef48c0b2420e54852f67a884f52f86468b7e",
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+    "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402",
+    "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
+   },
+   "outputs": {
+    "drawing.svg": "edbb02bdae0eaf6d05d143bbdfa0a9b8c70a6f79"
    }
   }
  ]
