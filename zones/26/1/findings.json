@@ -132,6 +132,28 @@
     "cartographer:southwest-gate-shut": "followed: wall-22 is one straight built line from (939,1094) to (954,1108), joined at both ends; wall-23 and wall-24 are split off there and pale, the floor behind is kept"
    },
    "summary": "The southwest gate is drawn shut as the remark asks, and the way behind it reads as out of reach. All ways, doors, stairs and boulders are clear and true to the data. One thing of the game map is missing: the stone pier beside the south ramp is drawn as open floor."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T08:01Z",
+   "reviewed": {
+    "decor.svg": "6e8d3e5c282a4c61c93273d26cd68c7dfb5eae46",
+    "drawing.svg": "db2c4e827887449e6fab29b7f20d64a1ffa46431",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "c562b2fcf16448194d71fc96c485deaa4a22f04d"
+   },
+   "coverage": {
+    "I-8": "unchanged, the ring's east wall is whole",
+    "J-8": "unchanged, low room with its two boulders, walls whole",
+    "I-9": "unchanged, both walls of the south street join the ring",
+    "J-9": "the pier is one closed outline of bare paper on wall-12, straight on its masonry sides and rounded at the rock end; no gap, nothing pokes out, and the hall floor stays open round it",
+    "K-8": "unchanged, the east way's outer wall is whole",
+    "K-9": "unchanged, two boulders and the small room at _0qd; the hall stays wide between the boulders and the new pier",
+    "J-10": "unchanged, south hall with washing place and pump; the small room opens at _0qf only",
+    "K-10": "unchanged, the south shop opens at its doors only; its inner gates, drops and islands are its two levels (shop-gates, shop-levels)"
+   },
+   "summary": "The stone pier beside the south ramp is drawn now, in its true place and joined to the ramp's edge. Nothing else changed, and I find no new fault."
   }
  ],
  "findings": [
@@ -457,7 +479,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The stone pier beside the south ramp is drawn as open floor",
@@ -483,6 +505,13 @@
       "floor-12",
       "floor-14"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-25 and wall-26 close the pier from (1317,1132) round x 1328 to (1318,1155), as in the view straight down, and the floor inside is gone. It is wider on the game map, but the shape follows the data (M-03). The second pier south of the arch is not on the game map and stays out, like those of the north hall. This is not the point of F002, which was about the floor colour of the short ways behind doors; only their boxes overlap, so F002 stays fixed."
     }
    ]
   }
