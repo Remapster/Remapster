@@ -1,27 +1,23 @@
 # West Ronfaure, decorator, round r0
 
-There were no remarks and no findings for me. The run is for the ticket about the three arches (#84). I went on from the last run's decor and changed one tree.
+This run is for changed feedback. I had two remarks and no findings, and went on from the last run's decor.
 
-## Changed
-- tree.31 stood over a ruined wall that is new in the floorplan (F009). It now stands about 65 px farther north, clear of the walls and the road. The game map has it between the two places, where the ruined walls leave no room.
+## Remarks
+- **oubliette-one-way**: followed, except for the brown arrow and the name's place. The red one-way arrow crosses the ledge at the cave mouth (694, 977), pointing east, at 0.4 of its size. The remark wants the brown arrow and the name kept as they are, but E-09 (Spalose) says that no brown exit arrow stands where people only arrive. An editor's word counts more than Bev's, so I took the brown arrow out and moved the name 64 px east, near the end of the dashed way. The handoff has the values to put both back.
+- **banner-san-doria**: done. The banner of San d'Oria stands in the north-east at full size, from (1424, 195) to (1904, 581). The small name kingdom-san-doria and its line are gone.
 
-## The three ridges (#84)
-- The arches are the cartographer's, who kept all three: by the map's data people can walk onto each ridge.
-- I looked at each ridge in 3D from the south. North and east: grass runs up to the saddles, which agrees. South, arch at (1035, 1299): mostly rock bands, and the view does not settle it.
-- No decor stands on the ridges, so nothing of mine changes with the answer.
+## Checked
+- The hills that the cartographer closed: in the preview no tree or label stands on their new outlines, so nothing moved.
+- One-way drops: the simulated walker finds them only at the cave mouth. Of the brief's other drops I looked closely at I-9 and J-9: they are on rock ridges outside the drawn floor and get no arrow. I did not look closely at H-5, I-5 and F-13.
+- All 10 labels are clear, and the banner covers nothing.
+- decor-check still lists the two towers; that is meant, see the handoff.
 
 ## Kept
-- Water: the pond Knightwell with its edge.
-- Landmarks: two towers, the Outpost house, the east side of the city wall.
-- Decorations: the roads and the other 38 trees.
-- All labels, arrows and leaders.
+- The pond, roads, trees, towers, Outpost, the east side of the city wall, and all other labels and arrows.
 
 ## Unsure
-- The south ridge: the data has it only just walkable (about 49 degrees, the limit is 50). Somebody should try it in the game.
+- Whether the brown arrow at Bostaunieux Oubliette should be gone: the remark and E-09 disagree.
+- The banner's place: free places nearer the gates exist farther west, outside the cells the remark names.
 - Knightwell has a leader although N-08 names ponds without one; the reason is in the handoff.
 - The east side of the city wall is mirrored from the west side, not measured.
-- The two arrows to Northern San d'Oria are long (170 and 183 px), as the name does not fit inside the city.
-- The roads are faint on the pale high ground in the north.
-- Some trees stand a little off their game map places, to keep clear of roads and ruined walls.
-- I did not check the height map for stairs or one-way drops in this round.
-- The crest of San d'Oria on the game map is left out (P-01: not built yet).
+- I did not search the height map for stairs.

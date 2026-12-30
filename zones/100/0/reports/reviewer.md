@@ -1,20 +1,25 @@
 # Review r0 of map 100/0, West Ronfaure
 
-The ticket (#84) asked whether people can walk onto the three ridges under the arches. By the data they can, so the arches stay (H-03) and no closed outline is needed. F009 is fixed: both ruined walls are drawn. Open is one low finding, F003, for compose: three short walls still end square. Nothing sends the map back.
+The ticket's six remarks are all on the map, and nothing sends it back. Two low findings are open, both for compose: F003 (three short walls still end square) and a new one, darker bands on the hall's way out in I-5.
 
-How I settled the ridges: I looked for the least steep way from the ground to the crest in the height map, and at the south and north ridges in 3D. The data's floor ends at 50 degrees.
+## The remarks
 
-| ridge | arch near | steepest part of the easiest way | what the pictures show |
-|---|---|---|---|
-| north | (994, 1107) | about 30 to 40 degrees | grass up to the saddle at (1009, 1120) |
-| east | (1119, 1139) | about 30 to 40 degrees | grass on the texture; trees hid it in 3D |
-| south | (1035, 1299) | about 43 to 46 degrees | a strip of grass between rock, up to the saddle near (1042, 1312) |
+- **Closed hills** (saddles-rocks-g-6, hillocks-closed, saddles-closed-other): every saddle they name is closed and the three arches are gone. Where the rock neck is narrow, one line joins the two pieces. The lines lie on the rock in the height map and the texture.
+- **Oubliette** (oubliette-ledge, oubliette-one-way): a ledge closes the cave mouth, with a small red arrow pointing east across it. The brown arrow is gone and the name moved, though the remark wanted both kept. I agree with the decorator: E-09 has no brown arrow where people only arrive, and an editor's rule goes before Bev's remark.
+- **Banner** (banner-san-doria): name and crest at full size on empty paper in the north-east. The small name and its line are gone.
 
-The surveyor measured about 42, 42 and 49 degrees. The numbers differ with the method, but none is over 50.
+## Routes
 
-Unsure of:
+- Ghelsba Outpost to Northern and Southern San d'Oria: E-4, F-4, F-5, G-5, H-5, I-5, I-6. Clear. The wall arm at H-5 is closed to the field, as on the game map; new finding on its way out in I-5.
+- Southern San d'Oria to East Ronfaure through the arch: I-6, I-7, J-7. Clear.
+- San d'Oria south to the Outpost: H-6, H-7, H-8, G-8, G-9. Clear: the rows of hills read as barriers, and the wide ways between and round them are open.
+- Outpost to East Ronfaure: G-9, H-10, I-10, I-9, J-9, K-9. Clear.
+- Bostaunieux Oubliette to the Outpost: E-8, F-8, F-9, G-9. Clear: the ledge and red arrow show it is a way out only.
+- Outpost to La Theine Plateau: G-10, F-10, F-11, F-12. Clear; the ruined wall in F-11 leaves most of the way open.
+- Knightwell through the ruins to the east tower: G-11, H-11, H-10, I-10, I-11. Clear. The strip south of the long field wall has no way in; that is meant (south-strip).
 
-- **The south ridge.** It is close to the limit, and nobody tried it in the game. If an editor finds that it cannot be climbed, hill wall-t4cf82, the ridge and rock wall-t4c712 become one closed outline with no floor inside, and the arch ledge-5 goes.
-- **A ruined wall in F-10**, (816, 1344) to (832, 1334), about 25 px long, is not drawn. The walkable floor runs through it, so I raised nothing.
-- **The long field wall (I-11).** The walkable floor runs through its west end, x 1040 to 1083, but heights and game map show it closed. It stays closed.
-- **The south cliff** runs over saddles that people can walk in the data. That follows the remark south-ground.
+## Unsure of
+
+- **The cliff spur in G-8**, (846, 948) to (864, 958): the cartographer closed this saddle too, though no remark names it and nobody tried it in the game. The game map closes it, so I accepted it.
+- **The banner's place.** It stands in the columns the remark names, but its top is at y 195, above the remark's y 280. One row lower it would meet the name Northern San d'Oria.
+- **The long field wall (I-11).** The walkable floor runs through its west end, x 1040 to 1083, but the game map shows it closed. It stays closed, as in earlier reviews.

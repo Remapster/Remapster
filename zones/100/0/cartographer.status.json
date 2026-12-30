@@ -72,6 +72,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "0d549033196fa06baa7f23942ad0e9f5ea18d145",
+    "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -267,52 +285,13 @@
   {
    "applies_to": {
     "box": [
-     842,
-     746,
-     1140,
-     1340
-    ]
-   },
-   "id": "hill-gaps",
-   "text": "The game map draws the rows of low hills as closed ridges, for example at (850, 960) to (935, 1000) and (1050, 1190) to (1140, 1150). In the data people can walk over the saddles between them, so each hill has its own outline, with short lines where the neck is steep, and the saddles stay open. The faint arches (slopes) mark hillocks people can walk over. This is for the hills inside the field only: the southern row is a closed cliff (south-closed).",
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "arches-stay",
-   "applies_to": {
-    "box": [
-     968,
-     1096,
-     1144,
-     1332
-    ]
-   },
-   "text": "The three arches were checked for the ticket (#84) and stay (H-03): by the map's data people can walk onto each ridge from the ground around it. North ridge (ledge-4) over the saddle at (1010, 1120), and east ridge (ledge-3) over the saddle at (1102, 1152): the easiest way up is about 42 degrees, where the data's floor ends at 50. South ridge (ledge-5): the data has it as walked floor too, but the easiest way up is about 49 degrees, just under the limit. Nobody tried it in the game. If an editor finds there that it cannot be climbed, hill wall-t4cf82, ridge and rock wall-t4c712 become one closed outline with no floor inside.",
-   "for": [
-    "decorator",
-    "reviewer",
-    "editor"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-28"
-  },
-  {
-   "id": "tree-on-ruin",
-   "applies_to": {
-    "box": [
      1080,
      1302,
      1096,
      1324
     ]
    },
+   "id": "tree-on-ruin",
    "text": "wall-t6740a is new here (F009). By the finding, tree.31 stands over it: move that tree a little.",
    "for": [
     "decorator"
@@ -320,6 +299,83 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "hills-closed",
+   "applies_to": {
+    "box": [
+     842,
+     736,
+     1150,
+     1340
+    ]
+   },
+   "text": "The rows of low hills are closed now, by saddles-rocks-g-6, hillocks-closed and saddles-closed-other: nobody gets over their saddles in the game. Each row is a closed outline with bare paper inside, or a small rock tied to the next by one line along a narrow rock neck (wall-1, wall-5, wall-6, wall-10, wall-tb0847), with floor on both sides of the line. The walkable data still has floor over the saddles; that is no mistake here. The three arches (ledge-3, ledge-4, ledge-5) are gone. The rock at (1088, 1151) is now part of the east cliff, wall-tb183b. Clear trees, tufts or labels that stand on the new outlines.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "hill-ways-open",
+   "applies_to": {
+    "box": [
+     842,
+     736,
+     1240,
+     1340
+    ]
+   },
+   "text": "The wide ways between the rows stay open, for example x 936 to 984 at y 990, x 1064 to 1097 at y 1025, x 1032 to 1048 at y 1150 and x 1206 to 1225 at y 1215: the ground there is nearly level.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "spur-saddle",
+   "applies_to": {
+    "box": [
+     842,
+     944,
+     874,
+     974
+    ]
+   },
+   "text": "One more saddle is closed that no remark names: between the cliff spur at (846, 948) to (845, 972) and the small rock at (864, 958), which is now part of the cliff wall-tbffc1. Nobody has tried it in the game. The simulated walker does not get over it, its easiest way up is as steep as at the saddles that were tried, and the game map draws the ridge closed there. If someone gets over it in the game, open it again.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "oubliette-ledge-line",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     660,
+     966,
+     700,
+     986
+    ]
+   },
+   "text": "ledge-6 closes the mouth of the cave way from Bostaunieux Oubliette (z2se), by oubliette-ledge: the cave floor lies about 8 yalms above the bay. People only arrive here and drop down to the east, so the exit is not reached from the field. By E-09 it needs a red one-way arrow across the ledge, pointing east, at about (694, 976), and no brown exit arrow.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -383,6 +439,22 @@
    },
    "outputs": {
     "drawing.svg": "3949ce4ad2f570dce611f825e1571a2f07b28d1c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "0d549033196fa06baa7f23942ad0e9f5ea18d145",
+    "edges.geojson": "c85f704bf5a20d60cf6abdde8b5cb14ce451059f",
+    "features.geojson": "d1121d0b3d7301e22050d4ecad1f53126b6e65a1",
+    "frame.json": "f32565aabc3448203d2347a53617a5825c481816",
+    "trim.json": "93e17535dc43a270ff14ef925dbd54a37e9d90da",
+    "walkable.geojson": "9f6161e50cec436e8e7c15e592714cb63e7d70aa"
+   },
+   "outputs": {
+    "drawing.svg": "6f265ff6626de2d3ba6adc9faa232c723a09b898"
    }
   }
  ]

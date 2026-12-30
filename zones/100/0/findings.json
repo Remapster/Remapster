@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "100/0",
- "next_id": 10,
+ "next_id": 11,
  "rounds": [
   {
    "loop": 1,
@@ -235,6 +235,71 @@
     "J-12": "south cliff bends up into the east cliff in one line"
    },
    "summary": "The ticket is settled: the three arches stay, as the data lets people walk onto each ridge from the ground, the south one only just. The rest of the map is sound: exits open, cliffs joined, names clear, the south closed as the editors asked. Only square ends on three short walls are left, which are for compose."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-30T08:10Z",
+   "reviewed": {
+    "decor.svg": "754f29db719fb00ff2df761004870b3d7bc66b0c",
+    "drawing.svg": "6f265ff6626de2d3ba6adc9faa232c723a09b898",
+    "labels.json": "249910ede07227fc6ad6d0f3df140b2edc52cf8c",
+    "map.svg": "4720e20f9d4f10826579551e7109f7ff38392b66"
+   },
+   "coverage": {
+    "E-4": "the cave way to Ghelsba is open, dashed under rock and fades; the cliffs join it",
+    "F-4": "both cliffs run clean, the way between them is open",
+    "F-5": "west cliff clean, road and trees clear of it",
+    "G-4": "only the north cliff's corner, clean",
+    "G-5": "north cliff clean, trees stand clear of cliff and road",
+    "H-5": "wall arm closed to the field as on the game map, cliff joins the city wall",
+    "I-5": "both ways into Northern San d'Oria open, each with its arrow; wall ends flank the openings",
+    "H-6": "the east neck now ties the rock at (992,768) to the row (saddles-rocks-g-6); road and trees clear",
+    "I-6": "south gate open, dashed way fades, walls join",
+    "F-6": "tower filled as on the game map with its door gap, cliff and road clean",
+    "G-6": "hill, rock at (928,767) and wall-10 now form one row without a gap, as saddles-rocks-g-6 asks; paper inside, trees clear",
+    "F-7": "west cliff clean",
+    "G-7": "road whole, no tree on it; cliff clean",
+    "J-6": "city wall joins its pale east half (city-east-side), arrow head clear of both lines",
+    "I-7": "cliff clean, meets the city wall",
+    "J-7": "arch to East Ronfaure open with solid sides, cliff beyond tapers as on the game map",
+    "E-7": "only the bay's north corner, clean",
+    "F-8": "bay open to the road, cliffs clean, trees off the road",
+    "H-7": "trees in a group and off the road, cliff clean",
+    "H-8": "rock, wall-1 and the long rock are one row without a gap, both joins of saddles-closed-other done, paper inside",
+    "I-8": "east cliff clean",
+    "E-8": "ledge-6 closes the cave mouth from wall end to wall end; small red arrow points east across it, no brown arrow as people only arrive (E-09); name near the way",
+    "G-8": "cliff spur, wall-6 and long rock are one row; the big hill's two parts are joined, paper inside. The spur's own join is the cartographer's guess (spur-saddle), as steep as the tried ones and closed on the game map: accepted",
+    "F-9": "west cliff and road clean",
+    "G-9": "hill closed in one outline (hillocks-closed), outpost drawn as closed house, leader slanted and ends in it, road whole",
+    "H-9": "hill and rock closed in one outline, arch gone; wall-5 ties the rock at (1056,1182) to the cliff; ways either side stay open",
+    "I-9": "the rock and the east cliff are one outline without floor inside, arch gone (hillocks-closed); road and trees clear",
+    "H-10": "hill and rock closed in one outline, arch gone; road whole; ruined walls stand clear of the hill",
+    "I-10": "hill closed; ruined walls on their stone, some short ends still square (F003)",
+    "J-9": "way to East Ronfaure open, both cliffs run on and fade",
+    "K-9": "exit way fades, arrow starts past it",
+    "J-10": "east cliff clean",
+    "F-10": "west cliff clean, ruined wall now tapers at both ends",
+    "G-10": "the hill's two parts are joined with paper inside; pond has its thin edge; road whole",
+    "F-11": "ruined wall hangs on the west cliff, way south wide open",
+    "G-11": "south cliff closes the zone as asked, trees clear, leader starts well inside the pond",
+    "F-12": "way to La Theine open between its two cliffs, both fade, arrow starts below the end",
+    "H-11": "long field wall and its arm end on the south cliff, pond edge clean, leader crosses the cliff once",
+    "I-11": "field walls join the long wall, tower filled with its door gap; the strip south of it is closed on purpose (south-strip)",
+    "H-12": "only Knightwell's leader, clear of the cliff line",
+    "I-12": "south cliff in one line, nothing drawn south of it",
+    "J-11": "east cliff clean, the long wall ends on it",
+    "J-12": "south cliff and east cliff join in one line"
+   },
+   "remarks": {
+    "cartographer:oubliette-ledge": "followed",
+    "cartographer:saddles-rocks-g-6": "followed",
+    "cartographer:hillocks-closed": "followed",
+    "cartographer:saddles-closed-other": "followed",
+    "decorator:oubliette-one-way": "followed",
+    "decorator:banner-san-doria": "followed"
+   },
+   "summary": "All six changed remarks are on the map: the rows of hills are closed outlines, the Oubliette's mouth has its ledge and red arrow, and San d'Oria's banner stands in the north-east. All ways between the hills stay open. Only two low findings for compose are open, so nothing goes back to a role."
   }
  ],
  "findings": [
@@ -402,6 +467,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Better, not done: wall-t51787, wall-tf0c71, wall-tcf844, wall-t98438 and wall-t79437 now taper at both ends. Still square are wall-te13a6 at its east end, wall-tb4c9e at its south end and the new wall-t6740a at its east end. It is for compose."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged since the last review: wall-te13a6 at its east end, wall-tb4c9e at its south end and wall-t6740a at its east end are still square. The other short walls taper. It is for compose."
     }
    ]
   },
@@ -700,6 +772,36 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "Both ruined walls are drawn as built walls on their stone: wall-t6740a at (1085,1305) to (1093,1321), wall-tafe08 at (1159,1280) to (1175,1272). tree.31 is moved clear of them."
+    }
+   ]
+  },
+  {
+   "id": "F010",
+   "role": "compose",
+   "cell": "I-5/b3",
+   "box": [
+    1104,
+    648,
+    1134,
+    664
+   ],
+   "ids": [
+    "floor-9"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "the hall's way out has darker bands along its sides",
+   "text": "floor-9 is laid floor (rm-f-floor_built) and carries on the hall floor-2, but from x 1104 on it has a darker band along both sides, with a hard step at x 1104 where the hall's even tone ends. The gate's way floor-10 just south of it has none. E-02 wants the floor to go on without a seam, and F-01 has no darker edge on laid floor or covered ways. Right: floor-9 in the hall's even tone, fading out at its end.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
