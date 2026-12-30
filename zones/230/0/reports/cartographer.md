@@ -1,4 +1,10 @@
-# Southern San d'Oria, 230/0, cartographer, r0 of the regeneration run
+# Southern San d'Oria, 230/0, cartographer, r1 of the regeneration run
+
+## Round r1
+
+- **F042**: fixed. The gate's walls beside the way to Northern San d'Oria are drawn (wall-46, wall-47), so its two wings are closed. Their outline and floor stay, as on the game map. Nothing else was changed in this round.
+
+## Round r0
 
 Two places were redrawn after new remarks. The rest of the last drawing is unchanged.
 
@@ -12,7 +18,7 @@ Two places were redrawn after new remarks. The rest of the last drawing is uncha
 
 ## Earlier findings
 
-There were no open findings. None of the lines of the fixed ones was changed, except the Tanners' walkway (F029): it has no stray bits.
+There were no open findings in r0. None of the lines of the fixed ones was changed, except the Tanners' walkway (F029): it has no stray bits.
 
 ## Moved or left out on purpose
 
@@ -26,12 +32,13 @@ As in the last run:
 
 ## The checks
 
-- `reach`: all four exits are reachable. The tavern is now an island, as the remark asks. The other islands are small corners beside room outlines, as before.
+- `reach`: all four exits are reachable. The tavern is now an island, as the remark asks, and so are the gate's two wings (F042). The other islands are small corners beside room outlines, as before.
 - `doors`: _6el and _6en are new as shut, and are meant. The rest are the "no line" doors of the last run.
 - `lint`: the 12 loose ends are ledges and stair walls that end in the open.
 - `drops`: 13 without a line, at most 1.6 yalm. I read the list, but did not look at each place again.
 
 ## Unsure
 
+- The gate's wings have full lines and the floor colour, as on the game map, though nobody gets in.
 - The tavern now shows no way in. That is what the remark asks for, but a player cannot see where to enter.
 - Lawns in the natural ground colour inside built walls.

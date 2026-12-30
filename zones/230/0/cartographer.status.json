@@ -56,6 +56,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "2a9d00d74a13ba92ce5e7050c29368cbe18cf6ed",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -324,6 +342,46 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "id": "gate-wing-west",
+   "text": "The west wing of the gate to Northern San d'Oria is closed on purpose (F042): it is the stone base of the gate's tower, higher than a player's eye. The game map gives it the floor colour, so it keeps floor and a full outline. Nobody gets in, so svgq reach calls it an island. The way in the middle is open.",
+   "applies_to": {
+    "box": [
+     1076,
+     926,
+     1140,
+     962
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "gate-wing-east",
+   "text": "The east wing of the gate to Northern San d'Oria is closed on purpose (F042): it is the stone base of the gate's tower, higher than a player's eye. The game map gives it the floor colour, so it keeps floor and a full outline. Nobody gets in, so svgq reach calls it an island. The way in the middle is open.",
+   "applies_to": {
+    "box": [
+     1164,
+     926,
+     1229,
+     962
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -373,6 +431,22 @@
    },
    "outputs": {
     "drawing.svg": "3ac8230aaef0169d28ef7b175b2d9cd28f656743"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "2a9d00d74a13ba92ce5e7050c29368cbe18cf6ed",
+    "edges.geojson": "f664b890134062b6b800cb7aca5106bcd813cf47",
+    "features.geojson": "76a539eb565238cad8c32f3f5077f370809cc757",
+    "frame.json": "eda71e3e133afb6aac8826f288e64d6bdd975870",
+    "trim.json": "459c4d573ea8cc4fee37d1283a372bf8afd8af94",
+    "walkable.geojson": "c518d2c11fc9f83bb3cf3bb9e69156cbb1bab22f"
+   },
+   "outputs": {
+    "drawing.svg": "aa01de1149530d48b052c8b8b11509c715a4d318"
    }
   }
  ]
