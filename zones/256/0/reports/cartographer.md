@@ -29,3 +29,14 @@ First drawing. No findings and no feedback to answer.
 ## r1
 - F007, fixed: the shop front at I-9 (1130,1172 to 1157,1199) is open floor with walls on its three other sides. It had been left out by mistake.
 - Compared all walkable floor with the drawn floor for more of the kind. No other deep shop front is missing. What stays out: the closed yards beside the halls, the porches of single doors, and a shallow nook with a porch on the south side of the east street (1225,1116 to 1255,1131), which the game map draws straight.
+
+# Run of 2026-12-30, r0
+
+- F012, fixed: the avenue is closed at the gate that never opens, by a wall line from 1011,474 to 1029,474 (wall-19). The game map leaves a gap there; E-01 goes before it.
+- Found on the way: the edge of the arcade floor on the west street had no line beside the stairs, though it drops up to 2.9 yalm (W-05). ledge-77 runs there now, from 742,1049 to 759,1049, where the drop is under half a yalm. The game map draws this edge too.
+- ledge-5 starts at x 745, where its parapet starts, not at 740.
+- The lines of stops.geojson that no wall follows were listed. By their places, the rest lie in the gold halls, on the cliffs and shore round the harbour, or along Big Bridge past the exit; none of them was looked at one by one.
+- The two reasons of the ticket are for compose and the decorator. Nothing in the drawing had to change for them.
+
+Unsure:
+- South side of the west street, about 798,1114 to 804,1114: a step of 1.1 yalm, 2 yalm long, beside the stairs. Left without a line, as it is so short.
