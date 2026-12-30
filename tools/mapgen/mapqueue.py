@@ -9,7 +9,8 @@ change came in through a pull request with the label `mapgen-pr` that also remad
 answered. For the coordinator:
 
     mapgen q [--count N]                  the open tickets, lowest number first: map, age, who has claimed it
-    mapgen q next N [--by WHO]            claim the N oldest free tickets and start their runs (startnext.py)
+    mapgen q next N [--by WHO]            take the N oldest free jobs: a run for a ticket, the compose-only ones
+                                          together as one job (startnext.py)
     mapgen q compose [N] [--by WHO]       claim the free compose-only tickets and compose their maps, in one pull request
                                           (composenext.py)
     mapgen q claim <map> [--by WHO]       claim one ticket, and start nothing
@@ -628,7 +629,7 @@ def claim(gh, key, by=None, repo='.', ticket=None, composing=False):
     said = gh.comments(n)
     if (kind_of([ticket, *said]) == 'compose-only') != composing:
         return False, [f'{key}: ticket #{n} asks for more than compose' if composing else
-                       f'{key}: ticket #{n} is compose-only: no role works and there is no run; `./mg q compose` does it']
+                       f'{key}: ticket #{n} is compose-only: no role works and there is no run; `./mg q next` and `./mg q compose` do it']
     held = holder(said)
     if held:
         return taken(held)
@@ -706,8 +707,8 @@ def main(argv, gh=None, repo='.', start=None):
     p = argparse.ArgumentParser(prog='mapgen q', description='Regeneration tickets: GitHub issues with the label '
                                 f'{QUEUE}, opened when a map\'s files change on master, or by hand.')
     p.add_argument('what', nargs='?', default='list', choices=['list', 'next', 'compose', 'claim', 'release', 'regen', 'tag'],
-                   help='list (default); next: claim the N oldest free tickets and start their runs, each in a checkout of its own, and '
-                   'stay until they end; compose: claim the free compose-only tickets and compose their maps into one pull request; claim or release the ticket of one map, starting nothing; '
+                   help='list (default); next: take the N oldest free jobs and stay until they end. A job is the run of one ticket, in a checkout of its '
+                   'own, or all free compose-only tickets together, composed into one pull request; compose: that composing alone; claim or release the ticket of one map, starting nothing; '
                    'regen: open tickets by hand, see `q regen -h`; '
                    f'tag: put the label {PR} on a pull request')
     p.add_argument('key', nargs='?', help='next: how many (default 1); compose: at most how many (default all); claim, release: the map (246, 9/3); tag: the pull request\'s number')

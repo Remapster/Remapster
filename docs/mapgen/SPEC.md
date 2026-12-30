@@ -2005,7 +2005,7 @@ Which roles run for a ticket with no changed file:
 | `--fresh` | all roles, from nothing: `mg q next` runs `mg fresh` in the map's checkout, which keeps the feedback and the places of the labels. Files that changed on master are then nothing to keep |
 | never drawn | all roles, as in a map's first run |
 
-With changed files as well, the earlier of the two first steps counts. A compose-only ticket has no run: `mg q claim` refuses it, and `mg q compose` takes it (below).
+With changed files as well, the earlier of the two first steps counts. A compose-only ticket has no run: `mg q claim` refuses it; `mg q next` and `mg q compose` take it (below).
 
 **Claims.** All of us use one GitHub account, so an assignee says nothing. A claim is a comment with `bot` and `editor` of `local.settings.json`; of two at the same moment the lower comment number holds, and the other one is taken back. A claim that lost stays void. `mg q release` gives a ticket back. What was claimed on this computer is in `<work root>/queue/<zone>-<id>.json`.
 
@@ -2021,7 +2021,13 @@ With changed files as well, the earlier of the two first steps counts. A compose
 - The workflow never mutes: it runs as `github-actions`. A ticket it opened is muted when somebody claims it. `mg q` alone mutes nothing: it would have to ask GitHub each time which tickets are muted already.
 - A checkout of `mg q next` gets a copy of this checkout's settings. Any git worktree whose file does not have the key takes the main checkout's.
 
-**`mg q next N`** claims the N oldest free tickets, whatever others claim meanwhile, and says so when there are fewer. It leaves out the compose-only ones, says how many and which, and names `mg q compose`. Each map gets a checkout beside this one, `../mapgen-<zone>-<id>-<n>`, on the branch `mapgen/<zone>-<id>-<n>` from `origin/master`, with this checkout's settings and work root. There `mg wait` runs it, so `maxAgents` and the heavy lock hold as for any run. The command stays until the runs end. When a run cannot start, before any session, its ticket is given back, its checkout is removed, and the command says why. A run that stops later keeps its ticket.
+**`mg q next N`** takes the N oldest free jobs, of all three kinds (Akaden, 2026-12-29), whatever others claim meanwhile, and says so when there are fewer. A review-loop or full-regeneration ticket is one job, a run. The compose-only tickets together are one job: when the oldest free ticket is one of them, the command claims all free ones at once and composes them beside the runs, as `mg q compose` does (below). So `mg q next 4` can be three runs and the composing. After the claims it says which runs start and how many maps are composed, and its last line says which jobs did not end well; then it returns 1.
+
+- A side that fails does not stop the other. When the composing breaks off, its tickets are given back.
+- The composing takes the heavy lock for one map at a time, so a run's heavy step gets in between two maps.
+- When another computer claims some of the compose-only tickets at the same moment, this one composes the rest. While another composing is at work on this computer, the compose-only tickets are left to it.
+
+Each map of a run gets a checkout beside this one, `../mapgen-<zone>-<id>-<n>`, on the branch `mapgen/<zone>-<id>-<n>` from `origin/master`, with this checkout's settings and work root. There `mg wait` runs it, so `maxAgents` and the heavy lock hold as for any run. The command stays until the runs end. When a run cannot start, before any session, its ticket is given back, its checkout is removed, and the command says why. A run that stops later keeps its ticket.
 
 **Changes by hand stay** (Akaden). A run starts from the files on master. A change in `map.svg` itself would be lost with the next compose, unless it is in a group `.art` or a layer of its own. In a ticket's run (`ticket.begin`):
 
@@ -2033,13 +2039,13 @@ With changed files as well, the earlier of the two first steps counts. A compose
 
 The roles do this work, not a program: the message and the review are what holds it. The run has the changes that the ticket named when it was claimed. What lands on master later is a new comment on the ticket.
 
-**`mg q compose [N]`** (Akaden, 2026-12-28) picks up the compose-only tickets, all free ones or the N oldest. It claims them, makes one checkout `../mapgen-compose-<n>` on the branch `mapgen/compose-<n>` from `origin/master`, and there composes each map and makes its picture, one at a time under the heavy lock. No role works and no session starts. It commits, pushes, and opens one pull request with the label `mapgen-pr` whose text closes the tickets.
+**`mg q compose [N]`** (Akaden, 2026-12-28) is the composing alone: it picks up the compose-only tickets, all free ones or the N oldest. It claims them, makes one checkout `../mapgen-compose-<n>` on the branch `mapgen/compose-<n>` from `origin/master`, and there composes each map and makes its picture, one at a time under the heavy lock. No role works and no session starts. It commits, pushes, and opens one pull request with the label `mapgen-pr` whose text closes the tickets.
 
 - A map is changed when its picture is another, or its `map.svg` is, but for the line `<rm:mapgen` (the addon's hidden shapes are in no picture).
 - A map that comes out the same is put back, and its ticket is closed at once with a comment, not through the pull request. A ticket with a comment newer than the claim is given back instead.
 - A map that cannot be composed is put back and its ticket given back. A map with a run open on this computer is left alone.
 - A ticket raised to a larger kind is not taken, also when that happens while its map is composed: the map is put back. The ticket's text and comments are read again for this.
-- One such command runs at a time on a computer. Given again after it broke off, it takes up the tickets that this computer claimed for it and that have no pull request, and gives back those that ask for more by now.
+- One composing runs at a time on a computer, `mg q next`'s included. Given again after it broke off, it takes up the tickets that this computer claimed for it and that have no pull request, and gives back those that ask for more by now.
 
 **A pull request that composes maps again** by hand closes their compose-only tickets with a line `Closes #N` for each in its text, written by whoever makes it. `mg q tag` sets only the label: it cannot know whether the branch has the change that a ticket is for.
 

@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import threading
 import unittest
 from unittest import mock
@@ -68,21 +69,6 @@ class Next(Checkouts):
         code, text = self.go(1)
         self.assertEqual((code, self.ran), (1, []))
         self.assertIn('no regeneration ticket is free', text)
-
-    def test_compose_only_tickets_get_no_run(self):
-        compose, review = Q.asked_note(None, False, 'compose-only'), Q.asked_note(None, False, 'review-loop')
-        add = lambda key, note: self.gh.issue(f'<!-- mapgen-queue map={key} -->{note}', labels=['mapgen-queue', 'mapgen-compose-only'])
-        add('900/0', compose)
-        raised, lowered = add('900/1', compose), add('901/0', review)
-        self.gh.comment(raised, 'review-loop')
-        self.gh.comment(lowered, compose)
-        self.ticket('902/0')
-        code, text = self.go(5)
-        self.assertEqual(sorted(x[0] for x in self.ran), ['900/1', '901/0', '902/0'], text)
-        self.assertIn('left 1 compose-only tickets', text)
-        self.assertIn('./mg q compose', text)
-        self.assertIn('900/0', text)
-        self.assertEqual(self.gh.said[min(self.gh.issues)], [])
 
     def test_two_at_once_take_different_ones(self):
         for key in ('900/0', '900/1', '901/0', '903/0'):
@@ -402,6 +388,163 @@ class Composed(Checkouts):
         out = []
         T.begin(b, 'Bev', out)
         self.assertEqual(out, [])
+
+
+class AllKinds(Composed):
+    """`mapgen q next` with the compose-only tickets, which are one job together."""
+    def next(self, n, start=None, by=None):
+        said = []
+        code = S.go(self.hub, n, by, self.root, start or self.start, said.append, self.compose)
+        return code, '\n'.join(said)
+
+    def runs(self):
+        return sorted(x[0] for x in self.ran)
+
+    def test_compose_only_is_one_job_at_the_turn_of_its_oldest(self):
+        first, a = self.add('901/0', 'review-loop'), self.add('900/1')
+        self.add('902/0', 'full-regeneration')
+        b, last = self.add('900/0'), self.add('903/0', 'review-loop')                # 900/0 is past the third job, and goes with 900/1
+        self.assertEqual(self.gh.issues[a]['labels'], ['mapgen-queue', 'mapgen-compose-only'])
+        self.differs = {'900/0', '900/1'}
+        code, text = self.next(3)
+        self.assertEqual((code, self.runs(), self.done), (0, ['901/0', '902/0'], ['900/0', '900/1']), text)
+        self.assertIn('2 runs start: 901/0, 902/0\n2 maps are composed again', text)
+        self.assertIn(f'Closes #{a}, closes #{b}.', self.body())
+        self.assertEqual((self.state(first)[1], self.state(last)[1]), (True, False))
+        self.assertEqual(text.splitlines()[-1], '3 of 3 jobs ended well')
+
+    def test_older_runs_come_first(self):
+        self.add('901/0', 'review-loop')
+        a = self.add('900/0')
+        self.assertEqual((self.next(1)[0], self.runs(), self.done, self.state(a)), (0, ['901/0'], [], ('open', False)))
+
+    def test_one_that_is_claimed_gives_the_others_no_earlier_turn(self):
+        a = self.add('900/0')
+        Q.claim(self.hub, '900/0', 'remy', self.root, composing=True)
+        T.drop('900/0', self.root)                                                   # on another computer
+        self.add('901/0', 'review-loop')
+        self.add('900/1')
+        self.assertEqual((self.next(1)[0], self.runs(), self.done), (0, ['901/0'], []))
+        self.assertEqual((self.next(1)[0], self.done, self.state(a)), (0, ['900/1'], ('open', True)))       # the rest
+
+    def test_only_compose_only(self):
+        self.add('900/0')
+        self.add('900/1')
+        code, text = self.next(1)
+        self.assertEqual((code, self.ran, self.done), (0, [], ['900/0', '900/1']), text)
+        code, text = self.next(1)
+        self.assertEqual((code, len(self.done)), (1, 2))
+        self.assertIn('no regeneration ticket is free', text)
+
+    def test_what_a_comment_raised_or_did_not_lower(self):
+        raised, stays = self.add('900/1'), self.add('901/0', 'review-loop')
+        self.gh.comment(raised, 'review-loop')
+        self.gh.comment(stays, 'compose-only')
+        self.add('900/0')
+        self.assertEqual((self.next(3)[0], self.runs(), self.done), (0, ['900/1', '901/0'], ['900/0']))
+
+    def test_raised_while_it_is_composed_beside_a_run(self):
+        a = self.add('900/0')
+        self.add('901/0', 'review-loop')
+        self.differs, self.meanwhile = {'900/0'}, lambda key: self.gh.comment(a, 'review-loop')
+        self.assertEqual((self.next(2)[0], self.runs(), self.gh.opened, self.state(a)), (0, ['901/0'], {}, ('open', False)))
+
+    def test_the_composing_fails_and_the_runs_go_on(self):
+        a, b = self.add('900/0'), self.add('900/1')
+        self.add('901/0', 'review-loop')
+        self.differs = {'900/0', '900/1'}
+        for path in ('fetch', 'pulls'):                                              # before the first map, and after the last
+            with self.subTest(path):
+                self.ran.clear()
+                git = S._git
+
+                def broken(repo, *args):
+                    if path == 'fetch' and args[0] == 'fetch' and Q.holder(self.hub.comments(a)):
+                        raise S.Cannot('git fetch: no network')
+                    return git(repo, *args)
+                self.gh.before = lambda method, at: self.gh.fail.append((500, 'broken')) if (method, at) == ('POST', path) else None
+                with mock.patch.object(S, '_git', broken):
+                    code, text = self.next(2)
+                self.gh.before = lambda *x: None
+                self.assertEqual((code, self.runs()), (1, ['901/0']), text)
+                self.assertEqual((self.state(a), self.state(b), T.load('900/0', self.root)), (('open', False), ('open', False), None), text)
+                self.assertIn('the composing failed: ', text)
+                self.assertEqual(text.splitlines()[-1], '1 of 2 jobs ended well; not the composing: see above')
+                self.assertIn('it could not be composed', self.gh.said[a][-1]['body'])
+                Q.release(self.hub, '901/0', None, self.root)
+                SN.save(Bundle('901/0', self.root), {})                              # its run is over
+        self.assertEqual((self.next(2)[0], len(self.gh.opened)), (0, 1))             # nothing stands in the way of another try
+
+    def test_a_run_fails_and_the_composing_goes_on(self):
+        a = self.add('900/0')
+        self.add('901/0', 'review-loop')
+        self.differs = {'900/0'}
+
+        def start(key, folder, by, say):
+            raise S.Cannot('no game')
+        code, text = self.next(2, start)
+        self.assertEqual((code, f'Closes #{a}.' in self.body()), (1, True), text)
+        self.assertEqual(text.splitlines()[-1], '1 of 2 jobs ended well; not 901/0: see above')
+
+    def test_github_fails_between_the_claims(self):
+        a, b = self.add('900/0'), self.add('900/1')
+        self.gh.before = lambda method, path: self.gh.fail.append((500, 'broken')) if (method, path) == ('POST', f'issues/{b}/comments') else None
+        code, text = self.next(1)
+        self.assertEqual((code, self.done, self.state(a)), (1, [], ('open', False)), text)
+        self.gh.before = lambda *x: None
+        self.assertEqual((self.next(1)[0], self.done), (0, ['900/0', '900/1']))       # the lock is free too
+
+    def test_a_label_that_fails_gives_no_ticket_back(self):
+        a = self.add('900/0')
+        self.differs = {'900/0'}
+        self.gh.before = lambda method, path: self.gh.fail.append((500, 'broken')) if method == 'POST' and re.fullmatch(r'issues/\d+/labels', path) else None
+        code, text = self.next(1)
+        self.assertEqual((code, len(self.gh.opened), self.state(a)), (1, 1, ('open', True)))
+        self.assertIn('./mg q tag', text)
+
+    def test_two_computers_at_once_compose_no_map_twice(self):
+        for key in ('900/0', '900/1', '901/0', '902/0'):
+            self.add(key)
+        beside = tempfile.TemporaryDirectory()                                       # the checkouts go beside each one's own
+        self.addCleanup(beside.cleanup)
+        other = os.path.join(beside.name, 'repo')
+        self.git('clone', '-q', self.root, other)
+        self.git('-C', other, 'config', 'user.name', 'Test')
+        self.git('-C', other, 'config', 'user.email', 'test@example.invalid')
+        with open(os.path.join(other, 'local.settings.json'), 'w') as fh:
+            json.dump({'bot': 'remy', 'editor': 'Akaden', 'workDir': os.path.join(other, 'build')}, fh)
+        gate, first, done = threading.Barrier(2), set(), {}
+
+        def before(method, path):
+            if method == 'POST' and path.endswith('comments') and threading.current_thread().name not in first:
+                first.add(threading.current_thread().name)
+                gate.wait(10)                                                        # both claim the first one at the same moment
+        self.gh.before = before
+
+        def one(root):
+            said = []
+            done[root] = S.go(self.hub, 1, None, root, self.start, said.append, self.compose), said
+        ts = [threading.Thread(target=one, args=(r,), name=r) for r in (self.root, other)]
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        self.assertEqual(sorted(self.done), ['900/0', '900/1', '901/0', '902/0'], done)
+        self.assertEqual({x['state'] for x in self.gh.issues.values()}, {'closed'})
+
+    def test_another_composing_on_this_computer(self):
+        self.add('900/0')
+        self.add('901/0', 'review-loop')
+        with C.alone(self.root):
+            code, text = self.next(2)
+        self.assertEqual((code, self.runs(), self.done), (1, ['901/0'], []))
+        self.assertIn('left to the composing that is at work on this computer', text)
+
+    def test_what_broke_off_is_taken_up(self):
+        self.add('900/0')
+        self.differs = {'900/0'}
+        self.break_off()
+        self.assertEqual((self.next(1)[0], len(self.gh.opened)), (0, 1))
 
 
 class BringOver(TL.Changed):

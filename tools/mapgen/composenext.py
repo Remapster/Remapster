@@ -10,8 +10,9 @@ works and no session starts. It commits, pushes, and opens one pull request with
 - A map that cannot be composed is put back, and its ticket given back. A map with a run open on this computer is left alone.
 - A ticket that was raised to a larger kind is never taken, also when that happens while its map is composed: the map is put back.
 
-One command at a time on a computer. Given again after it broke off, it takes up the tickets that this computer claimed for it and has
-no pull request for.
+One at a time on a computer. Given again after it broke off, it takes up the tickets that this computer claimed for it and has
+no pull request for. `mapgen q next` does the same beside its runs (startnext.py), with `take`, `compose_all` and, when that fails,
+`give_all_back`.
 """
 import os
 import subprocess
@@ -99,6 +100,24 @@ def take(gh, count, by, repo, say):
     return out
 
 
+def give_all_back(gh, by, repo, say):
+    """Give back every ticket that this computer has claimed for composing and that has no pull request."""
+    for key, ticket in gh.tickets().items():
+        try:
+            if claimed(key, ticket, gh, repo):
+                for line in Q.release(gh, key, by, repo, FAILED):
+                    say(line)
+        except (SystemExit, Q.GhError) as e:
+            say(f'{key}: the ticket could not be given back: {e}. `mapgen q release {key}` does it')
+
+
+def alone(repo):
+    """The lock of the one composing at a time on this computer. osys.Held when another has it."""
+    from . import ticket as T
+    from .bundle import work_root
+    return osys.lock(os.path.join(work_root(repo), T.FOLDER, 'compose.lock'), wait=False)
+
+
 def text(at, changed):
     """The text of the pull request. `changed`: {map: its ticket's number}."""
     numbers = sorted(changed.values())
@@ -110,37 +129,36 @@ def text(at, changed):
 def go(gh, count=None, by=None, repo='.', compose=compose_map, say=print):
     """`mapgen q compose`. Returns the exit code: 0 when every map that was claimed for it is dealt with."""
     from . import config
-    from . import ticket as T
-    from .bundle import work_root
     try:
         config.values(repo)
     except config.Bad as e:
         raise SystemExit(str(e)) from None
     Q._me(by, repo)                               # before anything is written
-    folder = os.path.join(work_root(repo), T.FOLDER)
     try:
-        with osys.lock(os.path.join(folder, 'compose.lock'), wait=False):
-            return _go(gh, count, by, repo, compose, say)
+        with alone(repo):
+            taken = take(gh, count, by, repo, say)
+            if not taken:
+                say('no compose-only ticket is free')
+                return 0
+            try:
+                return compose_all(gh, taken, by, repo, compose, say)
+            except (S.Cannot, Q.GhError) as e:
+                raise SystemExit(f'q compose: {e}\nthe tickets not dealt with stay claimed; the same command again composes their maps anew') from None
     except osys.Held:
         raise SystemExit('q compose: another one is at work on this computer') from None
 
 
-def _go(gh, count, by, repo, compose, say):
+def compose_all(gh, taken, by, repo, compose, say):
+    """Compose the maps of the tickets that `take` gave, and open the pull request. Returns the exit code. Cannot or GhError when it
+    breaks off: the tickets not dealt with are then still claimed. The caller holds `alone`."""
     from . import run as U
     from . import ticket as T
     from .bundle import work_root
-    taken = take(gh, count, by, repo, say)
-    if not taken:
-        say('no compose-only ticket is free')
-        return 0
-    try:
-        S._git(repo, 'fetch', '-q', 'origin')     # after the claims: what a ticket said before them is then in the checkout
-        with U._flock(os.path.join(work_root(repo), T.FOLDER, 'checkout.lock')):
-            folder = S.checkout(NAME, repo)
-        branch = S._git(folder, 'rev-parse', '--abbrev-ref', 'HEAD').strip()
-        at = S._git(folder, 'rev-parse', '--short', 'HEAD').strip()
-    except S.Cannot as e:
-        raise SystemExit(f'q compose: {e}; the claimed tickets stay yours, and the same command again goes on') from None
+    S._git(repo, 'fetch', '-q', 'origin')         # after the claims: what a ticket said before them is then in the checkout
+    with U._flock(os.path.join(work_root(repo), T.FOLDER, 'checkout.lock')):
+        folder = S.checkout(NAME, repo)
+    branch = S._git(folder, 'rev-parse', '--abbrev-ref', 'HEAD').strip()
+    at = S._git(folder, 'rev-parse', '--short', 'HEAD').strip()
     say(f'{len(taken)} maps are composed in {folder}, on the branch {branch}')
     changed, failed = {}, 0
 
@@ -165,37 +183,34 @@ def _go(gh, count, by, repo, compose, say):
         T.drop(key, repo)
         say(f'{key}: ticket #{number} is closed, the map comes out the same')
 
-    try:
-        for i, (key, ticket) in enumerate(sorted(taken.items(), key=lambda x: RD.key_order(x[0])), 1):
-            try:
-                compose(key, folder, repo, lambda line: say(f'{key}: {line}'))
-                new = differs(key, folder)
-            except Exception as e:                # of this map: the others go on
-                failed += 1
-                say(f'{key}: {e if isinstance(e, S.Cannot) else f"{type(e).__name__}: {e}"}')
-                give_back(key, FAILED)
-                continue
-            say(f'{key}: {i} of {len(taken)}, {"changed" if new else "the same"}')
-            if new:
-                changed[key] = ticket['number']
-            else:
-                put_back(key, folder)
-                close(key, ticket['number'])
-        for key in list(changed):                 # somebody may have asked for more meanwhile
-            if not now(gh, changed[key])[0]:
-                say(f'{key}: ticket #{changed.pop(key)} is closed or asks for more now: not in this pull request')
-                give_back(key, 'it asks for a larger kind of work now')
-        if not changed:
-            S.remove(folder, branch, repo)
-            return int(bool(failed))
-        S._git(folder, 'add', '-A', '--', *(f'zones/{key}' for key in changed))
-        S._git(folder, 'commit', '-q', '-m', f'Map generation: {len(changed)} maps composed again')
-        S._git(folder, 'push', '-q', '-u', 'origin', branch)
-        gh.label(Q.PR)
-        pr = gh.api('POST', 'pulls', {'title': f'Map generation: {len(changed)} maps composed again', 'head': branch, 'base': Q.MASTER,
-                                      'body': text(at, changed)})
-    except (S.Cannot, Q.GhError) as e:
-        raise SystemExit(f'q compose: {e}\nthe tickets not dealt with stay claimed; the same command again composes their maps anew') from None
+    for i, (key, ticket) in enumerate(sorted(taken.items(), key=lambda x: RD.key_order(x[0])), 1):
+        try:
+            compose(key, folder, repo, lambda line: say(f'{key}: {line}'))
+            new = differs(key, folder)
+        except Exception as e:                    # of this map: the others go on
+            failed += 1
+            say(f'{key}: {e if isinstance(e, S.Cannot) else f"{type(e).__name__}: {e}"}')
+            give_back(key, FAILED)
+            continue
+        say(f'{key}: {i} of {len(taken)}, {"changed" if new else "the same"}')
+        if new:
+            changed[key] = ticket['number']
+        else:
+            put_back(key, folder)
+            close(key, ticket['number'])
+    for key in list(changed):                     # somebody may have asked for more meanwhile
+        if not now(gh, changed[key])[0]:
+            say(f'{key}: ticket #{changed.pop(key)} is closed or asks for more now: not in this pull request')
+            give_back(key, 'it asks for a larger kind of work now')
+    if not changed:
+        S.remove(folder, branch, repo)
+        return int(bool(failed))
+    S._git(folder, 'add', '-A', '--', *(f'zones/{key}' for key in changed))
+    S._git(folder, 'commit', '-q', '-m', f'Map generation: {len(changed)} maps composed again')
+    S._git(folder, 'push', '-q', '-u', 'origin', branch)
+    gh.label(Q.PR)
+    pr = gh.api('POST', 'pulls', {'title': f'Map generation: {len(changed)} maps composed again', 'head': branch, 'base': Q.MASTER,
+                                  'body': text(at, changed)})
     say(f'pull request #{pr["number"]} is open: {pr.get("html_url", "")}. Its merge closes {len(changed)} tickets')
     for key in changed:                           # it is open: no other command takes them up
         T.drop(key, repo)

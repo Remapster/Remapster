@@ -55,7 +55,7 @@ Pick with `--type` or `--event` only when the change is about that type or theme
 When only compose's part changes, no role has to work. Compose the maps again (`./mg compose <map>`, `./mg picture <map>`), many in one pull request, and put the label on it before it is merged: `./mg q tag <pull request>`.
 
 - In the same pull request as your change: no map needs a ticket.
-- Later, or by somebody else: open a compose-only ticket for each map that comes out different, `./mg q regen <maps> --kind compose-only --why "..."`. After your merge, `./mg q compose` composes them all into one pull request that closes them.
+- Later, or by somebody else: open a compose-only ticket for each map that comes out different, `./mg q regen <maps> --kind compose-only --why "..."`. After your merge, `./mg q next` or `./mg q compose` composes them all into one pull request that closes them.
 - Composed by hand in a pull request instead: its text says `Closes #N` for each. Write that only for a map that the branch composed with your change.
 
 ## The tickets
