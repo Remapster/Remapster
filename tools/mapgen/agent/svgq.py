@@ -1272,6 +1272,10 @@ def cmd_diff(a):
                 if os.path.exists(o) and os.path.exists(n):
                     pairs.append((o, n))
                     break
+        if not pairs and os.path.isdir(os.path.join(HERE, 'previous')):
+            return emit(a, [], ['nothing to compare: previous/ has no drawing.svg, decor.svg or labels.json. In the first review of a run, or '
+                                'in a new folder, that is so and all drawn cells count as changed; later it means that none of the three '
+                                'changed. START.md lists the cells.'])
         if not pairs:
             raise Wrong(f'no placed file with a copy in out/ (or in previous/) beside {HERE}: give OLD NEW')
     data, text = [], []

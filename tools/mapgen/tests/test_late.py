@@ -320,12 +320,42 @@ class Late(Changed):
         self.assertEqual(os.listdir(self.b.root), kept)                      # the list is there already
 
     def test_a_wall_drawn_again_under_a_new_id(self):
-        """The alternate took wall-2 out; the original has it anew as wall-7, which would come back without a word."""
+        """The alternate took wall-2 out; the original has it anew as wall-7, which would come back: it stays out until somebody decides."""
         self.write(self.b, 'drawing.svg', self.read('drawing.svg').replace(next(x for x in self.read('drawing.svg').split('\n') if 'wall-2' in x) + '\n', ''))
         AL.ready(self.b)
         self.commit('wall-2 is not here')
         self.change(drawing=DRAWING.replace('wall-2', 'wall-7'))
-        self.assertEqual(self.goes(), {'wall-2': ('gone', 'in'), 'wall-7': ('new', 'look')})
+        self.assertEqual(self.goes(), {'wall-2': ('gone', 'in'), 'wall-7': ('new', 'held')})
+        said = '\n'.join(L.update(self.b))
+        self.assertIn('To decide: 1, of them 1 new ones that stay out', said)
+        self.assertIn('`wall-7` (drawing.svg): the alternate took out what was here. New in the original', L.last_dropped(self.b)[1][0])
+        self.assertNotIn('wall-7', self.read('drawing.svg'))
+        self.assertFalse(L.is_late(self.b))                                  # and stays out with the next one
+        self.change(drawing=DRAWING.replace('wall-2', 'wall-7').replace('L880,272', 'L880,300'))
+        L.update(self.b)
+        self.assertNotIn('wall-7', self.read('drawing.svg'))
+
+    def test_a_wall_the_alternate_drew_anew_itself(self):
+        """Its own wall-9 stands for the wall-2 it took out, so nothing was taken out there."""
+        self.write(self.b, 'drawing.svg', self.read('drawing.svg').replace('wall-2', 'wall-9'))
+        AL.ready(self.b)
+        self.commit('wall-9')
+        self.change(drawing=DRAWING.replace('wall-2', 'wall-7'))
+        self.assertEqual(self.goes()['wall-7'], ('new', 'look'))
+
+    def test_a_red_arrow_at_an_exit_that_is_gone(self):
+        exits = lambda *at: json_text({'type': 'FeatureCollection', 'features': [
+            {'type': 'Feature', 'properties': {'kind': 'zone_line', 'dest_zone': 5}, 'geometry': {'type': 'Point', 'coordinates': p}} for p in at]})
+        self.write(self.of, 'features.geojson', exits([100, 350], [350, 100]))        # in map units, 4 px each
+        self.write(self.b, 'features.geojson', exits([351, 100]))
+        arrow = lambda i, x, y: f'<use id="{i}" data-layer="decorations" href="#rm-one-way" x="{x}" y="{y}" width="50" height="18"/>'
+        more = arrow('gone', 380, 1390) + arrow('there', 1380, 390) + arrow('far', 700, 1500)
+        self.change(decor=DECOR.replace('</g>', more + '</g>', 1))
+        self.assertEqual(self.goes(), {'gone': ('new', 'held'), 'there': ('new', 'in'), 'far': ('new', 'in')})
+        self.assertEqual([(d['id'], d['why']) for d in L.late(self.b, False)['dropped']], [('gone', L.EXIT_GONE)])
+        L.update(self.b)
+        self.assertNotIn('id="gone"', self.read('decor.svg'))
+        self.assertIn('id="there"', self.read('decor.svg'))
 
     def test_a_file_saved_anew_is_no_change(self):
         self.change(drawing=DRAWING.replace('\n    ', '\n\t').replace(FAR, 'm 1200.00,1200 h 200 v 100'))
