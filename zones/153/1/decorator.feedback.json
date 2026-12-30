@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "arrivals-from-map-2",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw a red one-way arrow (rm-one-way) in each of the two steep ways that come down from 153/2. D-6: across the steep part at about (511,812), pointing north, towards the pool. G-9: across the steep part at about (852,1151), pointing east, towards the pool. The ways are only about 25 px wide, so make the arrows about 0.65 of the full size, in the middle of the way, with floor free on both sides.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the zone's own markers call both ways one-way arrivals (map_to_f, map_to_b). In the height map the ground falls about 13 yalms, and a piece of it is too steep for the walkable floor. E-09 asks for the red arrow at a mouth that works in one direction only.",
+   "applies_to": {
+    "box": [
+     124.0,
+     197.5,
+     218.0,
+     292.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "west-pool-mouth-edge",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw the edge of the west pool across the tunnel mouth at D-6 as one calm line from about (501,781) to (535,780), without the spike at (531,773), and let the water follow it.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the spike follows a scrap a few px wide in the data; the pool's dark bed runs straight up to the mouth.",
+   "applies_to": {
+    "box": [
+     124.0,
+     192.0,
+     135.0,
+     196.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
