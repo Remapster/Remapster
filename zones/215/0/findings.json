@@ -155,6 +155,29 @@
     "reviewer:tor-fine-lines": "looked at close up and measured against the heights of 215/0: one finding, on floor-457; outside the Tor nothing to raise"
    },
    "summary": "The Tor has smooth ledges on quarter px that follow this zone's heights, and the two mazes, the gas marks and the closed tunnels are as they should be. One redrawn ledge of the Tor, floor-457, is wrong: at its west end it takes in the top of a skeleton that hangs on the cliff below it."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T00:46Z",
+   "reviewed": {
+    "decor.svg": "24169c9e9693a6e7e34339eed24a6abcd89c721e",
+    "drawing.svg": "2e1cfef573476917986803460e86470c6ad00114",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b",
+    "map.svg": "3c840f899e5da77e656267cda04d343d8711a415"
+   },
+   "coverage": {
+    "I-8": "unchanged: open plain to the outer cliff, the tunnel's mouth open",
+    "J-8": "unchanged: gas marks in their gaps, the Tor's north-west ledges apart and lined",
+    "I-9": "unchanged: cliff, rocks and hills closed, ways dark",
+    "J-9": "floor-457 now ends at the ledge's edge, with its cliff line along it and rock below; the other ledges are as before",
+    "K-8": "unchanged: gas-1 and gas-9 in their gaps, the Tor's north-east ledges as before",
+    "K-9": "unchanged: both ways up onto the lowest ledge are open, gas-10 in its gap; the narrow way at (1419,1193) has open floor, so what reach says is no fault",
+    "I-10": "unchanged: the outer cliff is whole and the plain open",
+    "J-10": "unchanged: gas-7, gas-8 and gas-12 in their gaps, hills closed",
+    "K-10": "unchanged: wall-715 stands free, hills and rocks closed, ways dark"
+   },
+   "summary": "The west end of floor-457 is put right: it ends at the ledge's edge with its cliff line along it. Nothing else changed since the last review, and there is no new fault."
   }
  ],
  "findings": [
@@ -273,7 +296,7 @@
    ],
    "severity": "medium",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The west end of floor-457 lies on a skeleton below the ledge, not on the ledge",
@@ -295,6 +318,13 @@
      "changed": [
       "floor-457"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-457 now starts at (1266.5,1169.5) and its south edge follows the step in the heights to (1270.5,1171.5); the bones west and south of it are rock colour with no floor, and cliff-1 runs along the edge. No step over 1.3 yalm is left inside that floor."
     }
    ]
   }

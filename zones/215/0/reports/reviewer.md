@@ -1,6 +1,6 @@
-# Review r0, map 215/0 (regeneration ticket #319)
+# Review r1, map 215/0 (regeneration ticket #319)
 
-One new finding, medium, for the cartographer: the west end of floor-457 on Parradamo Tor, (1265, 1170) to (1271, 1172), lies on a skeleton that hangs on the cliff below the ledge. The rest of the new Tor fits the heights of this zone.
+F003 is fixed: floor-457 on Parradamo Tor ends at the edge of its ledge again, with no floor on the bones below it, and the cliff line follows that edge. Only J-9 changed since r0. There is no new finding and none is open.
 
 How the Tor was checked: a script compared the drawn floors and cliff lines with the height map, and I looked at the doubtful places close up and in 3D. Nothing was walked in the game.
 
@@ -16,7 +16,6 @@ How the Tor was checked: a script compared the drawn floors and cliff lines with
 
 ## Unsure of
 
-- floor-457: whether somebody can stand on the skeleton is not known. Even if so, it lies about 2 yalm below the ledge.
 - More skeletons hang on the Tor, near (1254, 1062), (1267, 1073), (1328, 1048), (1352, 1135) and (1290, 1162). I compared the ledges there with the heights. Each keeps nearly one level and has a line at its edge, so I raised none. At (1252, 1062) and (1289, 1162) the bones lie right along the drawn ledge, and I take it from the even height alone that there is rock to stand on.
 - On the flat top the heights step by about 1.7 yalm at four places: (1331, 1060), (1339, 1138), (1293, 1147) and (1284, 1069). No line is drawn, as on 7/0. In 3D the one at (1331, 1060) looks like a slope, so I did not raise it; the other three I did not view in 3D.
 - The lowest ledge round the bay, (1354, 1131) to (1355, 1142), is broken in the height map where higher ledges lie over it. The map shows it open.
