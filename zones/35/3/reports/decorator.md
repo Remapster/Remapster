@@ -1,18 +1,18 @@
-# Decorator, map 35/3, round r1
+# Decorator, map 35/3, round r0 (regeneration)
 
-## Findings
-- F005, fixed: ten red one-way arrows, one at each balcony. They are 28 % of the stencil's size, because the floor below each edge is only 17 px deep and the full arrow ends outside the building.
-- F006, partly: the eleven machines are one ring each, open towards the arm, on three legs. They follow the finding's words and the texture; the drawing of 35/2 is not in this folder, so they are not a copy of it.
-- F007, fixed: the twelve column dots are gone.
+## Remark
+- no-drop-balconies: done. The ten arrows, drop-1 to drop-10, were already gone from decor.svg when this run began; neither it nor the preview has any arrow now. No others were added. The ledge lines at the balconies are whole in the preview.
 
 ## The floorplan's changes
-The bridge and platform in the south room are now drawn, so the machine's ring there lies on the platform's edge and opens to the bridge. The pits and the fading north corridor ask nothing of the decor.
+The six openings are light shafts now and show the colour of the land outside. The decor puts no fill or tone in them, so nothing had to change.
+
+## This run changed
+Only this report and handoff.json: the note on small arrows is out, one on the balconies without arrows is in. decor.svg and labels.json are as they came.
 
 ## Not drawn, and why
 - Water: the brief lists none.
 - Labels: the game map prints only the title, and there are no exits.
-- Stairs: the ramps have no lines across them. The low platform in the long hall is 0.5 yalm high, too small to draw.
+- Stairs: the ramps have no lines across them.
 
 ## Unsure
-- Whether the size of the arrows and the exact shape of the machines match 35/2.
-- That players can drop from the balconies is taken from F005 and the open edge in 3D; it is not checked in the game.
+- F006 is still open: whether the eleven machines match 35/2. That drawing is not in this folder. The small hooks at the ends of each ring, and the thick band where the ring at (1024, 1088) lies on the platform's line, are still there. They were left alone so that the machines are changed once, together with 35/2.
