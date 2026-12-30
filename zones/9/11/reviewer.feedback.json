@@ -9,6 +9,14 @@
    "kind": "note",
    "text": "Draw only the two north rooms and the corridors a player can walk from them, up to the warps. The way south ends at the warp at about (992, 928) px of the 2048 px map. Everything past it goes: the round hall, its arms, the west and south-east wings, the south rooms, the passage to the glacier and the label Beaucedine Glacier. Warps in the rooms' own corridors: (1136, 864) and (1136, 928), both to map 16. Floor on the way to these stays. No label or mark saying which map a passage leads to (like the game maps). The hall is in the game's own picture for this map; leaving it out is wanted, do not raise it as a finding.",
    "why": "Warps in the zone's own file move a player on before the central hall, so on 10 and 11 a player reaches only the two north rooms (checked twice in game data; that the server always follows those warps is a guess). Akaden's decision, relayed by Bev."
+  },
+  {
+   "id": "corridors-fade-behind-portals",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "note",
+   "text": "The floor behind the coloured portals is left off, and each corridor fades out about 48 px behind its wave. A coloured wave stands across each corridor at its portal. This is wanted; do not raise it as a finding. It replaces one part of Akaden's remark north-rooms-only of 2026-12-22: that the corridors end at the warps and everything past them goes. The short fading way behind each portal is now wanted. The rest of that remark holds: only the two north rooms and their corridors, and no mark that says where a passage leads. The waves do not say it.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden, 2026-12-30, about the coloured portals: \"Colored waves. Stencil + color.\", and about the floor behind them that nobody can reach: \"Leave it off, the corridor fades out behind the portal\". All 20 portals of the zone were tried in the game on 2026-12-30, and the floor data says the same: nobody gets to the floor behind them."
   }
  ]
 }
