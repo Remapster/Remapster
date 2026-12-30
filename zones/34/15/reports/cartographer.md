@@ -1,23 +1,23 @@
 # Report, cartographer, r0, map 34/15
 
-First drawing. There were no remarks and no findings.
+A run for a regeneration ticket. There were no findings and one remark.
 
-## What I did
-- The palace is built from a few repeated pieces: hall, octagonal cell, bay, alcove, square room with a well, hexagon room, corridor. I measured each piece on the walkable floor and set it on every place where the data has it. Equal places therefore look equal. The script is `scratch/build.py`; the lines have new ids, not those of the traced ones.
-- All walls are built and straight, all floor is laid and on `floor-L0`.
-- Each of the 33 doors is an opening 10 px wide or a little more (the door is 9.2 px).
-- The five wells are pits (W-12).
-- The two open ends fade over their last 32 px. I set `data-covered="no"`, because compose dashed them and the game map draws them solid.
+## The remark
+- **light-shafts-not-brown**: done. I took `data-pit` off wall-10, wall-20, wall-30, wall-40 and wall-50. The lines are the same, with no floor inside. In the preview all five openings have exactly the colour of the land outside.
 
-## Different from the game map, on purpose
-- One hexagon room per block, not two. I looked at all five spots in 3D with the whole zone: behind the sham door there is nothing.
+Nothing else in the drawing changed.
 
-## Left out on purpose
-- Traced lines under the floor round the wells (2 to 8 yalms down), and broken strokes in the hexagon rooms.
-- `svgq.py finish` still names 43 drops, up to 2.2 yalms. Those in the hexagon rooms are the two rails; most of the others are short edges beside the raised end of the alcoves. I read them as ornament and did not look at each one.
-- Small swellings of the corridor walls and the stepped corners of the halls, drawn as straight lines and one slant (W-07).
+## Looked at again
+- `svgq.py finish`: no loose ends, the exit is reachable, all 33 doors are open. It names 23 drops without a line, up to 3.7 yalms, all in the five hexagon rooms.
+- `stops.geojson` and `barriers.geojson`, compared with the drawn walls: the only lines away from a wall are in the hexagon rooms too.
+- The brief's five pieces out of reach are the sloping collars in these rooms. I left the rooms as plain floor, as the surveyor asks and the game map draws them.
+
+## As before
+- One hexagon room per block, where the game map draws two: behind the sham door on the other side there is nothing.
+- The side alcoves are closed towards the rooms with the light shafts, as on the game map, though the walkable floor runs on.
+- The two open ends fade over their last 32 px, with solid sides (`data-covered="no"`).
 
 ## Unsure
-- Hexagon rooms: in 3D the middle is an open ring over a shaft, but the walkable floor runs through it and the game map draws a plain room. I drew plain floor, as the surveyor asks.
+- What one sees at the bottom of the light shafts. Seen straight down in 3D, the shafts have pale walls and white pillars, but the end is only the empty background of the view. The colour follows the remark.
+- The hexagon rooms: the ring in the middle is open over a shaft as well, and the remark does not name it. An editor may want to say whether it, and the collar nobody reaches, should show.
 - Western open end: no zone line is listed, so its faded 32 px may be floor people can walk on to the end.
-- Side alcoves beside the wells: the walkable floor runs on into the well room, but 3D and the game map show a wall. I drew the wall.
