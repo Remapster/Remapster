@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:rm="urn:remapster" width="2048" height="2048" viewBox="0 0 512 512">
-<metadata><rm:mapgen map="158/1" zone="158" map_id="1" file_id="5382" off_x="-496" off_y="-272" scale="4" vectors="1" tool="tools/mapgen compose" drawing="00473034a6c1b848" tokens="ba81bd5e956b69cf" level="3/6" edge="torn"/></metadata>
+<metadata><rm:mapgen map="158/1" zone="158" map_id="1" file_id="5382" off_x="-496" off_y="-272" scale="4" vectors="1" tool="tools/mapgen compose" drawing="00473034a6c1b848" tokens="30c7104faafd18bf" level="3/6" edge="torn"/></metadata>
 <defs><style id="rm-tokens">/* Generated from assets/style/tokens.json by tools/style/build.py. Change the tokens, not this block. */
 /* Strokes in px at 2048, for stencils and the preview: rm-s-NAME */
 .rm-s-wall{fill:none;stroke:#432206;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
@@ -117,7 +117,8 @@
 .rm-c-one_way_light{stroke:#fff3cf}
 /* Labels in px at 2048: rm-t-NAME */
 .rm-t-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:38px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
-.rm-t-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:52px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-t-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:82px;fill:#6e4523;font-weight:500;font-style:normal;text-transform:uppercase}
+.rm-t-nation_of{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:52px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-t-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-t-exit_city{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:48px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-t-area{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:36px;fill:#6e4523;fill-opacity:0.75;font-weight:500;font-style:italic}
@@ -129,7 +130,8 @@
 .rm-t-grid{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:42px;fill:#541f07;font-weight:500;font-style:normal}
 /* The same labels in map units (512 viewBox), for generated maps: rm-mt-NAME */
 .rm-mt-zone_title{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:9.5px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
-.rm-mt-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:13px;fill:#6e4523;font-weight:600;font-style:normal;text-transform:uppercase}
+.rm-mt-nation{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:20.5px;fill:#6e4523;font-weight:500;font-style:normal;text-transform:uppercase}
+.rm-mt-nation_of{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:13px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-mt-exit{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:10.5px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-mt-exit_city{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:12px;fill:#6e4523;font-weight:600;font-style:normal}
 .rm-mt-area{font-family:'Crimson Pro', 'Crimson Text', Constantia, Georgia, serif;font-size:9px;fill:#6e4523;fill-opacity:0.75;font-weight:500;font-style:italic}
@@ -307,7 +309,7 @@
 <g id="decorations.art" inkscape:groupmode="layer" inkscape:label="decorations.art"/>
 </g>
 <g id="labels" inkscape:groupmode="layer" inkscape:label="labels"><g id="labels.gen">
-<use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" opacity="0.52" style="mix-blend-mode:screen" clip-path="url(#rm-clip-torn)"/><g id="labels.text" clip-path="url(#rm-clip-torn)"><text id="agent:lift" class="rm-mt-building" text-anchor="middle"><tspan x="256.00" y="268.48">Elevator</tspan></text><text id="agent:floor.tenth" class="rm-mt-area" text-anchor="middle"><tspan x="256.00" y="106.40">Tenth Floor</tspan></text></g></g>
+<use id="labels.glow" xlink:href="#labels.text" href="#labels.text" filter="url(#rm-label-glow)" opacity="0.52" style="mix-blend-mode:screen" clip-path="url(#rm-clip-torn)"/><g id="labels.text" clip-path="url(#rm-clip-torn)"><text id="agent:lift" class="rm-mt-door" text-anchor="middle"><tspan x="256.00" y="267.77">Elevator</tspan></text><text id="agent:floor.tenth" class="rm-mt-area" text-anchor="middle"><tspan x="256.00" y="106.40">Tenth Floor</tspan></text></g></g>
 <g id="labels.art" inkscape:groupmode="layer" inkscape:label="labels.art" clip-path="url(#rm-clip-torn)"/>
 </g>
 <g id="ornaments" inkscape:groupmode="layer" inkscape:label="ornaments" clip-path="url(#rm-clip-torn)"><g id="ornaments.gen">
