@@ -34,6 +34,40 @@
    "kind": "draw",
    "text": "Close the river at four places where the drawing has a crossing and this zone has none. I-9, near 1168,1115: join wall-11 and wall-13. I-9, near 1178,1199: join wall-13 and wall-10. J-11, near 1242,1359: join wall-9 and wall-8. J-11, near 1265,1388: join wall-8 and wall-7. At each place both banks run on and the hole in the floor goes through, as wide as the river beside it. All other crossings stay open.",
    "why": "Bev's check of 2026-12-29; an editor's word counts more: the data of the walkable floor has no floor across the river at these four places, and the height map shows the river bed without a break. The logs that lie there in Jugner Forest (104) do not exist in this zone."
+  },
+  {
+   "id": "no-ledges-on-filled-road",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "I-8: take out ledge-314 and ledge-315, the two ledges north and south of the road between x 1129 and 1175 (y 995 to 1020). Nothing takes their place: the floor stays open from the meadow over the road to the river. The pair west of them, ledge-312 and ledge-313, which ends at x 1111, stays, and so do all other ledges.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: these two lines came from Jugner Forest (104), where the road is sunk 3 to 7 yalms here. This zone's own height map has the hollow filled: the ground between x 1129 and 1175 is nearly level, the road at most about 2 yalms lower, on a smooth slope (W-05, E-11).",
+   "applies_to": {
+    "box": [
+     280.5,
+     247.0,
+     295.5,
+     256.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "rock-spike-steps",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "J-10, on both sides of the rock spike that points south to 1278,1300: draw two ledges, same class as ledge-325. West side: from an open end at 1262,1270 by 1263,1276, 1263,1284, 1261,1291 and 1260,1297 to an open end at 1259,1303. East side: from the rock wall at 1297,1271 by 1296,1276, 1296,1284 and 1298,1289 to an open end at 1299,1292. The high ground is the strip next to the spike, and the floor on both sides stays. tree-43 and tree-44 stand over these two lines: tell the decorator in your handoff to move them clear, or to leave them out.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the height map of this zone drops here by about 2 to 2.5 yalms within 1.5 px along both courses. A drop over about 1 yalm has a line (W-05). Past the open ends the step falls under 1 yalm or turns into a slope, so people can walk round. Jugner Forest (104) has level ground here, so its map has no such line (E-11).",
+   "applies_to": {
+    "box": [
+     313.0,
+     315.5,
+     326.5,
+     327.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }
