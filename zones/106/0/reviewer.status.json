@@ -133,6 +133,94 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #196",
+   "new_remarks": [
+    "cartographer:zegham-hilltop-step",
+    "decorator:oldton-west-arrow",
+    "decorator:banner-bastok"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "22101a31628a21f49794e1b43b9d3e570854b10f",
+      "drawing.svg": "4a8ce0bbe62505752b3fa936859fea410dfcca42",
+      "labels.json": "42f23e9c21e61a567428636948dd2220e375d61b",
+      "map.svg": "24076f0c006f06eb5712e35a997544f1c43f9cd9"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "compose",
+       "cell": "C-8/d3",
+       "severity": "low",
+       "category": "design",
+       "title": "Zeikt Creek stops in a hard edge at its west end"
+      }
+     ],
+     "remarks": {
+      "cartographer:zegham-hilltop-step": "29c249e7b7d4",
+      "decorator:banner-bastok": "0b9a2a7309d1",
+      "decorator:oldton-west-arrow": "8b175224394a"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:zegham-hilltop-step",
+     "decorator:oldton-west-arrow",
+     "decorator:banner-bastok"
+    ],
+    "remarks": {
+     "cartographer:zegham-hilltop-step": "29c249e7b7d4",
+     "decorator:oldton-west-arrow": "8b175224394a",
+     "decorator:banner-bastok": "0b9a2a7309d1"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+      "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+      "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "d86190994507552b24f81fdcd36f0bd587a5a7ec",
+      "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+      "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+      "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+      "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+      "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+     },
+     "decorator": {
+      "decorator.feedback.json": "d6a66d9f4e0cfa0a12bb59bef238fc801e508757",
+      "drawing.svg": "4a8ce0bbe62505752b3fa936859fea410dfcca42",
+      "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+      "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+      "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+      "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+      "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -155,6 +243,21 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #196; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
