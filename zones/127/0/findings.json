@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "127/0",
- "next_id": 4,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -84,6 +84,52 @@
     "K-10": "bend of the way open, both walls joined; clean"
    },
    "summary": "The map is clean: the way from the Qufim Island exit through both halls to the plateau is open on both branches, all four walls of crystal stand at their true places, and the name and arrow are where the game map has them. The high ground nobody reaches steps back, and the covered parts of the two ways match the game map. No findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T09:37Z",
+   "reviewed": {
+    "decor.svg": "9ef7f7af269abb298e3b36f605b0cc8016a94b89",
+    "drawing.svg": "aa893897b7efdc2d45d4d44d41423490fbc07caa",
+    "labels.json": "bd8cdb9264363b6036584f15c15177ba59e487e3",
+    "map.svg": "99d9fecf5802e4f0d9697dc2634881cb4d4884fe"
+   },
+   "coverage": {
+    "D-6": "wall-6, the high ground's edge, clean and pale",
+    "C-7": "wall-5 meets the west point of crystal-north-west, clean",
+    "D-7": "crystal-north-west ends in two points at 458,870 and 549,850; wall-5, wall-6 and wall-7 meet it with no gap; the plateau's west wall is clean",
+    "E-6": "only the west side of wall-8, clean",
+    "E-7": "wall-7 joins both north crystals without a gap; the plateau's north wall and floor tone are even and clean; the unseen walls here are fallen logs, left out by W-08",
+    "F-6": "wall-8, the high ground's edge, clean and pale",
+    "F-7": "crystal-north-east narrows to a short, blunt point at both ends, with wall-7, wall-8 and wall-9 meeting it; the way east is open and its covered part starts at an open mouth; a trunk at 726,944 is missing (raised)",
+    "G-7": "the north way comes out of its covered part and turns south, open; wall-9 joins wall-1",
+    "F-8": "the south way's covered part has open mouths and two dashed sides; wall-10 joins cleanly",
+    "G-8": "both ways into the west hall are open, walls join; the tip of crystal-west-hall lies in the land north of wall-1",
+    "D-8": "the plateau's south-west wall is unbroken; wall-5 runs pale outside it",
+    "E-8": "the plateau opens into the south way, no line across; walls clean; the unseen walls and barriers here are a fallen log (left out, W-08) and rough ground at the wall",
+    "E-9": "only wall-5, the pale edge of the high ground",
+    "G-9": "the south way and the hall's west bay are open, walls join; wall-11 tapers to a point where the game map's edge fades",
+    "H-8": "crystal-west-hall closes the hall, its point lies outside at 954,968 and it covers the ends of wall-1 and wall-2; boulders rock-1 and rock-4 are filled with rock colour (raised)",
+    "H-9": "both walls of the hall clean, way open",
+    "I-8": "the back side of crystal-west-hall, clean",
+    "I-9": "the crystal ends in a point at 1150,1108 outside the hall and covers the end of wall-t12180; the way to the east hall is open",
+    "L-9": "the way to the exit is open, both walls clean",
+    "M-9": "the way fades out past the exit; name and arrow stand where the game map has them, the arrow starts about 30 px after the way's end",
+    "E-10": "only wall-5, clean and pale",
+    "F-10": "wall-5 tapers to a point at 815,1279, where the game map's hatched ground ends too",
+    "I-10": "the south wall into the east hall, clean",
+    "J-9": "crystal-east-hall closes the hall, its west point lies at 1222,1133 and the wall ends are covered; rock-2 and rock-3 are filled with rock colour (raised)",
+    "J-10": "the hall's south wall is unbroken and the way on to the east is open",
+    "K-9": "crystal-east-hall ends in a point at 1396,1135 outside the hall and covers the end of wall-tee0e1; the way north-east is open",
+    "K-10": "the way round the corner is open, both walls clean"
+   },
+   "remarks": {
+    "decorator:west-hall-crystal-ends": "followed: points at 954,968 and 1150,1108, no line across the ends, the wall ends at 970,998 and 1121,1106 are covered",
+    "decorator:east-hall-crystal-ends": "followed: points at 1222,1133 and 1396,1135, no upright lines, the wall ends at 1254,1144 and 1369,1145 are covered",
+    "decorator:north-crystal-ends": "followed: all four points are at the places given, half opacity and paper colour kept, no gap to wall-5 to wall-9; the points of crystal-north-east are short and blunt, because the cliff lines end only a few px from them"
+   },
+   "summary": "The map reads well: the way from the Qufim Island exit through both halls to the plateau is open on both branches, and the name and arrow stand where the game map has them. All four walls of crystal now end in points as the three remarks ask, with no gap to the walls beside them. Two blemishes are left: the fill of the boulders and one large trunk that is not drawn."
   }
  ],
  "findings": [
@@ -196,6 +242,70 @@
      "text": "fresh run",
      "fresh": true,
      "status": "withdrawn"
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "H-8/c4",
+   "box": [
+    994,
+    1028,
+    1300,
+    1206
+   ],
+   "ids": [
+    "rock-1",
+    "rock-2",
+    "rock-3",
+    "rock-4"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The four boulders in the halls are filled with grey-brown instead of bare paper",
+   "text": "rock-1 to rock-4 lay the rock colour inside the outlines of the boulders. F-05 (2026-12-29) asks for a full outline and bare paper inside for a rock beside the walked floor that nobody can get onto. The boulders are about 2 yalms high and 8 wide. At rock-1 the fill also misses the outline on its south-west side, at 1040,1078, and leaves a light sliver. Right: only the outlines ledge-t2fda2, ledge-t6ecab, ledge-1 and ledge-t0d5c0 with the paper showing inside, so these four fills go; the outlines stay. Also in: H-8/b3, J-9/b4, J-9/c3.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "F-7/a4",
+   "box": [
+    722,
+    939,
+    731,
+    948
+   ],
+   "ids": [
+    "floor-2",
+    "wall-4"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "A thick trunk at the mouth of the north way is not drawn",
+   "text": "At 726,944 the floor data has a hole of 12.7 square yalms, 723,940 to 730,947: a trunk as thick as a pillar that people walk round, just north of wall-4. The 3D view from 690,985 to the north-east shows it standing free on the snow. The map has plain floor there. W-08 leaves out only holes under 9 square yalms. Right: a small closed natural outline round it with no floor inside, and floor left free between it and wall-4. The other trunks and boulders on the plateau are under 9 square yalms, and the fallen logs are small free-standing things: both stay out.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
