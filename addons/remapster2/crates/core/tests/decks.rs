@@ -1,4 +1,4 @@
-//! Floors that the game has no number for, so the place says which map it is: the decks of a ship, which are all 0 to the game, and
+//! Floors where the game's number is not right, so the place says which map it is: the decks of a ship, which are all 0 to the game, and
 //! a floor at the foot of a lift, in a zone whose other maps have their numbers.
 mod helpers;
 use helpers::*;
@@ -110,12 +110,13 @@ fn a_lift_changes_the_map_once_on_its_way() {
     assert_eq!(seen, [Some(UPSTAIRS), Some(LOWER)]);
 }
 
+/// At the foot of one lift of Pso'Xja the game was seen to say the number of a floor above for over a second.
 #[test]
-fn the_number_of_the_game_counts_before_a_box() {
-    let mut p = Player::within(tower(), 4, -45.0);
-    assert_eq!([p.climb(-45.0), p.climb(-45.0)], [Some(UPSTAIRS); 2]);
-    assert_eq!([p.stand(0, -45.0), p.stand(0, -45.0)], [Some(UPSTAIRS), Some(LOWER)]);
-    assert_eq!([p.stand(3, -45.0), p.stand(3, -45.0)], [Some(LOWER), Some(MapId { map: 3, ..LOWER })]);
+fn a_wrong_number_changes_nothing_in_a_box() {
+    let mut p = Player::within(tower(), 0, -45.0);
+    assert!((0..60).all(|n| p.stand(if n % 12 < 9 { 4 } else { 0 }, -45.0) == Some(LOWER)));
+    // Out of the box the number counts.
+    assert_eq!([p.stand(4, 0.0), p.stand(4, 0.0)], [Some(LOWER), Some(UPSTAIRS)]);
 }
 
 #[test]
