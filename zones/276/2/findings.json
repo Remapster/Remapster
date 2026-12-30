@@ -232,6 +232,36 @@
     "K-10": "closed gate end and chamber top unchanged, clean"
    },
    "summary": "The open west way at I-8 now has its name, Ra'Kaznar Turris, and an arrow, as the ticket asks. Cirdas Caverns has a name too, but it hangs midway between two chambers and can be read as the name of the wrong one. The walls, floors and doors are unchanged and clean."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-30T07:57Z",
+   "reviewed": {
+    "decor.svg": "cdd7f7cd8c434e76850b3ab04b55909e276c6f82",
+    "drawing.svg": "eae0b16c8b84299637748f9054536382207e279c",
+    "labels.json": "2f36e6717948fc410d79d45c9ae38a27d80f3d7f",
+    "map.svg": "3e12ba09d1f912a7294645a5875ac8c74cf7cbe8"
+   },
+   "coverage": {
+    "I-7": "corridor unchanged, the name is gone from here; clean",
+    "J-7": "no name under this chamber any more; the leader starts clear of it",
+    "I-8": "name and arrow for Ra'Kaznar Turris as in the last review, good",
+    "J-8": "leader with its dot in the middle of the chamber, crossing only the chamber's outline: F003 fixed",
+    "H-6": "hall foot unchanged, clean",
+    "I-6": "hall tip unchanged, clean",
+    "H-7": "small chamber and niche unchanged, clean",
+    "J-6": "corridors and chamber unchanged, clean",
+    "K-6": "double chamber unchanged, door _7o0 open",
+    "K-7": "the name lies on free paper, clear of the corridor above",
+    "L-6": "small chamber and crossing unchanged, clean",
+    "M-6": "corridor bend unchanged, clean",
+    "L-7": "the name ends about 14 px before the hall's west tip, clear of every line",
+    "M-7": "hall unchanged, clean",
+    "K-8": "corridors unchanged; door _7oc open, the check sees only the side walls of the narrow corridor",
+    "K-9": "corridor and end chamber unchanged, clean"
+   },
+   "summary": "The map has what the ticket asks for: the open west way at I-8 is named Ra'Kaznar Turris and has its arrow. Cirdas Caverns now points with a leader into the chamber it names. Walls, floors and doors are unchanged and clean; nothing is open."
   }
  ],
  "findings": [
@@ -338,7 +368,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "Cirdas Caverns can be read as the name of the chamber above it",
@@ -360,6 +390,13 @@
      "changed": [
       "exit.cirdas-caverns"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The name lies east of both chambers, and a slanted leader ends with its dot in the middle of the chamber in J-8, crossing only that chamber's outline. It no longer reads as the name of the chamber in J-7, and it keeps about 14 px from the hall in L-7."
     }
    ]
   }
