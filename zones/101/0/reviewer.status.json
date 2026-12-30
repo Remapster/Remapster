@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -136,7 +136,47 @@
     "decorator:tomb-tunnel-one-way",
     "decorator:banner-san-doria"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "1afdcb5e30792b87fdcccc328a6d5e9a72e6658e",
+      "drawing.svg": "8077572893b23e3119077ad3bac93cac194b723d",
+      "labels.json": "89e52bf114170f5b2881087e3e9719d2bb309fc9",
+      "map.svg": "aa86ef7d5919160905adb6ce6628141c4cf28224"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "J-12/d2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "a brown exit arrow points into the tomb tunnel that people only come out of"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "H-7/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "four tree crowns lie on the trail road.4"
+      }
+     ],
+     "remarks": {
+      "cartographer:tomb-tunnel-ledge": "3fb1d2726fa6",
+      "decorator:banner-san-doria": "f008daa44467",
+      "decorator:tomb-tunnel-one-way": "5c945c0e140e"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -175,6 +215,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #198; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
   }
  ]
 }

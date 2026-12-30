@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "101/0",
- "next_id": 6,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -106,6 +106,67 @@
     "J-11": "unchanged, watchtower and tunnel right"
    },
    "summary": "All four findings for the roles are fixed: the way to the arch of King Ranperre's Tomb is open, wall-46 has its square corner, and the mountain signs keep inside their outline. Nothing new is wrong. Only the square ends of some ruined walls stay open, a low one for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-30T09:39Z",
+   "reviewed": {
+    "decor.svg": "1afdcb5e30792b87fdcccc328a6d5e9a72e6658e",
+    "drawing.svg": "8077572893b23e3119077ad3bac93cac194b723d",
+    "labels.json": "89e52bf114170f5b2881087e3e9719d2bb309fc9",
+    "map.svg": "aa86ef7d5919160905adb6ce6628141c4cf28224"
+   },
+   "coverage": {
+    "I-2": "empty paper here; the game map has only the end of its title ribbon in this cell, and our title stands farther north-west. Nothing of the land is missing",
+    "K-3": "only the dashed end of the tunnel to Ranguemont Pass and the tail of its arrow; the way is open",
+    "K-4": "the northern arm with its walls, open into the dashed tunnel; both walls meet its mouth",
+    "H-4": "the tip of the northern bulge, one clean closed line",
+    "G-5": "city wall as two lines, the inner one carried on by the decor as on the game map; field wall starts at its corner, trail inside",
+    "H-5": "north edge, river and its slab under the trail are right; the banks reach the edge and the mountain outline is clear",
+    "G-6": "the city gate is open from the field into the dashed way, its arrow points in; the river starts at the wall's foot, trees keep off the trail",
+    "H-6": "river runs under the mountains' outline with no gap, all mountain strokes stay inside it, three trees as on the game map",
+    "I-5": "north watchtower with its door to the south, notch in the edge and the mountains' outline are clean; no stroke crosses it",
+    "J-5": "the notch and the east arm's start are one clean wall; trees stand beside the trail",
+    "I-6": "mountains inside their outline, wall-16 stands as a plain rock outline, trail clear",
+    "J-6": "two rock outlines without signs, as settled in F001; the way between them is open, trail and trees clear of each other",
+    "K-5": "both eastern bays are closed by one wall with a narrow rock tongue between them, as on the game map",
+    "K-6": "only the east wall; the drop the brief lists at (1376, 728) falls outside the drawn floor",
+    "E-6": "city wall corner, two even lines that go over into the floorplan's walls without a gap; the banner keeps clear of them",
+    "F-6": "the two lines of the city wall and the start of its southern arm, all corners joined",
+    "F-7": "the arch to West Ronfaure is open through both walls and its sides fade out; the mountain's short end west of the wall is meant",
+    "G-7": "river, trail and slab right; trees 9, 10 and 12 keep off the trail",
+    "H-7": "slab and trail are right; the crowns of trees 7 and 11 lie on road.4, raised",
+    "G-8": "west wall in one clean line, trees clear of it",
+    "H-8": "the river's bend and the wood as on the game map; trees keep off the banks",
+    "I-7": "river from the mountains' foot over its slab, right; tree 15's crown lies on road.4, raised with H-7",
+    "J-7": "two trees beside the trail, east wall clean",
+    "I-8": "river mouth of the two arms and the trail's bend right; tree 23 stands clear",
+    "J-8": "only the east wall in one clean line",
+    "F-9": "the way to West Ronfaure opens and fades west, its arrow starts past the fade",
+    "G-9": "the exit's gorge is open from end to end between its two walls",
+    "H-9": "the long rock tongue is one closed outline, the way south of it open; trail clear",
+    "G-10": "ruins stand on their walls; ends in the open have points, square ones only face a gap",
+    "H-10": "ruins with points at most free ends; the crown of tree 40 lies on road.4, raised with H-7",
+    "I-9": "slab and trail right; walls 53 and 54 are square only where they face each other across the gap; tree 32's leaf only touches the trail's edge",
+    "J-9": "the east wall in one line, tree 32 clear of it",
+    "I-10": "river and trail clean; the Cheval River leader ends in the water",
+    "J-10": "the leader crosses wall-10 at a wide angle, once, and reads as a leader; wall clean",
+    "J-11": "ledge-58 closes the tomb tunnel's mouth, the red arrow crosses it northward, head on the field and clear of the tower; the brown arrow below contradicts it, raised at J-12",
+    "K-11": "only the corner of the east wall, clean",
+    "G-11": "the ruins and the long wall join; the arch is open and the land behind it pale; free ends now have points",
+    "H-11": "the gap beside the arch at wall-47 is still open, the arch too; square ends only where two walls face each other",
+    "G-12": "the pale land south of the wall closes with one line, as on the game map",
+    "H-12": "the arrow of the arch exit starts below the pale land, as handed off",
+    "I-11": "river ends at the south edge with its line, walls 50 and 51 leave their gap; clean",
+    "J-12": "the dashed tunnel fades out; the brown exit arrow below it points into a way people only come out of, raised"
+   },
+   "remarks": {
+    "cartographer:tomb-tunnel-ledge": "followed",
+    "decorator:tomb-tunnel-one-way": "followed",
+    "decorator:banner-san-doria": "followed"
+   },
+   "summary": "The three changed remarks are carried out: ledge-58 closes the tomb tunnel's mouth, the small red arrow crosses it, and San d'Oria's banner stands clear in the west. The brown exit arrow below that tunnel still sends players into a way they can only come out of. Beyond that only four tree crowns lie on a trail; all else agrees with the data and the game map."
   }
  ],
  "findings": [
@@ -331,7 +392,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "free ends of the ruined walls are cut square, some pointed and some not",
@@ -350,6 +411,76 @@
      "by": "reviewer",
      "status": "open",
      "text": "Compose did not change: wall-tfba18, wall-ta6e2d, wall-41, wall-43 and wall-47 still have square free ends beside pointed ones. It is for the editors and does not hold the map."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Compose now tapers the free ends of the ruined walls, the short ones too: wall-tfba18, wall-t286b4, wall-ta6e2d, wall-43 and wall-52 for instance. Ends that are still square, as on wall-41, wall-47 and wall-53, face another wall across a gap, where W-10 keeps the full width."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "J-12/d2",
+   "box": [
+    1310,
+    1490,
+    1350,
+    1590
+   ],
+   "ids": [
+    "exit.zone_line:z2t8"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "a brown exit arrow points into the tomb tunnel that people only come out of",
+   "text": "Below the tunnel at (1328, 1450) the brown arrow of exit z2t8 points south to King Ranperre's Tomb, while the red arrow 40 px above it points north, out of the tunnel. A player reads the brown one as a second way into the tomb and walks to a cliff 8 yalms high. The data marks the exit as arrival only. E-09 (Spalose, 2026-12-29): where people only arrive, no brown exit arrow stands. The remark tomb-tunnel-one-way says the arrow stays, but it is by Bev and says itself that an editor's word counts more; Spalose is an editor, so E-09 counts, as your handoff tomb-tunnel-brown-arrow offers. Right: take the arrow off exit.zone_line:z2t8 and keep the name, the red arrow, ledge-58 and the dashed sides as they are. Without the arrow the name (top at y 1604) lies some 115 px below the tunnel's end at y 1488, more than the 80 px of N-10: move it nearer, or give it a leader to the tunnel. Also in: J-11.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "H-7/c1",
+   "box": [
+    1029,
+    840,
+    1072,
+    858
+   ],
+   "ids": [
+    "tree.7",
+    "tree.11",
+    "tree.15",
+    "tree.40"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "four tree crowns lie on the trail road.4",
+   "text": "L-07 (Spalose, 2026-12-29): no tree covers a part of a road, not even with its crown. Measured on the finished map, four trees do so on road.4, each by a few px: tree.11 with its top at x 1029 to 1044, y 845 to 850; tree.7 with its left leaves at x 1066 to 1072, y 851 to 856; tree.15 with its top and right leaves within x 1168 to 1196, y 880 to 903; tree.40 with its left leaves at x 1041 to 1044, y 1311 to 1318. Right: move each to the side by just these px, tree.11 and tree.15 to the south (tree.15 a little west too), tree.7 and tree.40 to the east, clear of the other trees, walls and river. The road stays. The other trees are clear; tree.32 only touches the edge. Also in: I-7, H-10.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

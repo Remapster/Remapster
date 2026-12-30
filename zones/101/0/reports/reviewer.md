@@ -1,15 +1,27 @@
-# Review r1 of 101/0, East Ronfaure
+# Review r0 of 101/0, East Ronfaure (regeneration ticket)
 
-F001 to F004 are fixed, and there are no new findings. F005 stays open: compose leaves some free ends of the ruined walls square. It is low and for the editors.
+The three changed remarks are carried out. Two new findings for the decorator: the brown arrow at the one-way tomb tunnel (medium), and four tree crowns on a trail (low). F005 is fixed: compose now tapers the ends of the ruined walls.
 
 ## Unsure
 
-- **Small mountains in the east.** The game map draws two mountain signs there. Ours has only the outlines of the two rocks, as no sign fits inside them. Editors who want the signs back would have to let them cross the outlines.
-- **The gap beside the arch.** It is drawn 9 px wide; the real one is 4 px. The heights and the 3D view show open grass, but I did not see a character walk there.
-- **Ruined walls in the walkable data.** The data counts floor straight across some ruined walls, such as the south part of wall-34 and wall-49, though the heights show stone 4 to 8 yalms high. I took the heights as right.
-- **Cheval River.** The name has a leader, against N-08. I let it stand: the position is given, it lies some 260 px from the water, and the game map has a leader too.
+- **The brown arrow of the tomb tunnel.** The remark by Bev says it stays, E-09 by Spalose says it goes. I took the editor's rule as the one that counts and raised it. An editor who wants the arrow should say so in the feedback.
+- **The banner.** It stands lower than the paper the remark names, but nearer to the city's exits and close to where the game map has it. The tool finds nothing covered. I let it stand.
+- **Ruined walls in the walkable data.** The data counts floor across some of them, though the heights show stone. As before, I took the heights as right.
+- **Cheval River.** The name has a leader, against N-08. It lies some 260 px from the water and the game map has a leader too, so I let it stand.
 
 ## Looked at and left
 
-- Loose ends from lint: the ruins, the doors of the two watchtowers, the pale walls past the arch, and the city wall that the decor carries on. The new one is the end of wall-47 at the gap. All are meant.
-- Drops and leaders: as in r0, nothing to raise.
+- Loose ends from lint: ruins, tower doors, the pale walls past the arch, and the city wall that the decor carries on. All are meant.
+- Drops: the tallest lie in the rock over the tomb tunnel or on land south of the map that nobody gets to. The only drops in `stops.geojson` are at the tomb tunnel, which has its line and red arrow.
+- Exit z2t8 that reach lists as shut: meant, the tunnel lies 8 yalms above the field.
+- The two small mountains in the east: outlines only, as settled in F001.
+
+## Routes
+
+- Southern San d'Oria (G-6) to West Ronfaure north (F-7): by G-7. Open all the way, both ends named.
+- Southern San d'Oria (G-6) to Ranguemont Pass (K-4): by H-5, I-5, J-5, K-5. Open north of the mountains; the dashed tunnel reads as the way on.
+- West Ronfaure north (F-7) to West Ronfaure south (F-9): by G-7, H-8, H-9, round the rock tongue. Open.
+- West Ronfaure south (F-9) to the arch of King Ranperre's Tomb (H-11): by H-9, H-10. The arch and the gap beside it are open; the pale land behind reads as out of reach.
+- Trail across the river to the south tower (J-11): by I-9, I-10, J-10. The slab crosses the river; the trail ends short of the tower.
+- Tomb tunnel (J-11) out to the field: the ledge and red arrow read as a way out only; the brown arrow says otherwise, raised.
+- Arch (H-11) to the north tower (I-5): by H-9, I-8, I-7, I-6. Open; trees 7, 11, 15 and 40 lie on the trail, raised.
