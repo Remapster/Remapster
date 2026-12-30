@@ -1,27 +1,21 @@
-# West Sarutabaruta, map 115/0, round r0
+# West Sarutabaruta, map 115/0, round r0 (regeneration ticket)
 
-There were no findings and no remarks.
+There were no findings. The rest of the drawing is as it was.
 
-## What is drawn
+## The remarks
 
-- The floor and its outer walls follow the edge of the walkable floor, smoothed, with small nooks left out.
-- 23 rocks and three large areas of rock stand in the field as closed outlines. Smaller spots nobody walks on are floor.
-- Ledges, straightened from the traced lines: the west terrace, the long one in the west of the main field, the one south of Starfall Hillock, and the one north of Balga's Dais.
-- Nine exits. The ways to both East Sarutabaruta exits and to Giddeus go on past the zone line. The tunnels to Windurst Waters, Port Windurst and Balga's Dais are dashed.
-- The three Horutoto towers: a round wall, open at the door, with laid floor. The stairs under them are short covered ways.
-- The pit in the east cliff and the clearing behind it, which nobody reaches.
-- The coast and the banks along it, by eye from the game map.
+- **horutoto-towers-no-floor**: done. The round floors, their rings and the dashed stairs of all three towers are gone, and the field runs on under them. The rock south of the southwest tower (wall-21) stays. The towers themselves are the decorator's.
+- **northwest-nook-ledge**: done. ledge-102 runs from the north wall at (849, 602) down to (848, 624) and bends west to (842, 627). The nook is open to the south. The height map agrees: about 31 to 23 yalms across the line, and even ground south of its end.
+- **two-rocks-outlined**: done. wall-90 (J-8) and wall-91 (G-10) are closed outlines in the boxes the remark gives, and the floor has a hole in each.
+- **balga-tunnel-ledge**: it was in the drawing already, as ledge-101, from wall to wall at x 860. I checked it against the height map and left it. The tunnel is unchanged.
 
-## Moved or left out on purpose
+## What the checks still report
 
-- The bands of cliff outside the field, which the game map does not draw.
-- Two gorges are drawn slightly wider than the data: they closed otherwise.
-- The upper-level pieces in the brief have no layer of their own. Two are field over the stairs, and the third also takes in the side of a rock. The field is drawn as one floor and the stairs as covered ways.
-- Loose ends in `lint` are tapering ledges, tower doors, bank lines and coasts that end at the frame.
-- `drops` still lists many short drops. The tall ones I looked at are in the cliff faces or at the towers.
+- `reach` said that exit z37g (Balga's Dais) cannot be reached. That is what balga-tunnel-ledge asks for, and the handoff now marks it as meant.
+- `drops` lists the walls and stairs of the three towers, which are left out on purpose. The others are 2.8 yalms or less and short; I did not go through them again.
+- `lint` lists ledges that end in the open, bank lines and coasts that end at the frame.
 
 ## Unsure
 
-- Whether the towers should show their inside, or only the tower landmark of the game map.
-- Whether the stairs under the towers should be drawn at all: the game map does not show them.
-- The coast can be a few px off.
+- Two spurs of rock at the edge of the field are still drawn as floor: G-5 at about (886, 576) and F-5 at about (800, 661). The brief lists both as out of reach, and they stand about 4 to 6 yalms above the ground beside them. Each is a strip only a few px wide along the wall, and no remark names them. The wall could move in to close them.
+- The coast is drawn by eye from the game map and can be a few px off.
