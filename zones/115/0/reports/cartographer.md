@@ -1,6 +1,6 @@
-# West Sarutabaruta, map 115/0, round r0 (regeneration ticket)
+# West Sarutabaruta, map 115/0, round r1 (regeneration ticket)
 
-There were no findings. The rest of the drawing is as it was.
+The rest of the drawing is as it was.
 
 ## The remarks
 
@@ -8,6 +8,10 @@ There were no findings. The rest of the drawing is as it was.
 - **northwest-nook-ledge**: done. ledge-102 runs from the north wall at (849, 602) down to (848, 624) and bends west to (842, 627). The nook is open to the south. The height map agrees: about 31 to 23 yalms across the line, and even ground south of its end.
 - **two-rocks-outlined**: done. wall-90 (J-8) and wall-91 (G-10) are closed outlines in the boxes the remark gives, and the floor has a hole in each.
 - **balga-tunnel-ledge**: it was in the drawing already, as ledge-101, from wall to wall at x 860. I checked it against the height map and left it. The tunnel is unchanged.
+
+## The finding of round r1
+
+- **F005**: fixed. The ledge of the northwest terrace (ledge-t4bed4) follows its rock face to the end, at (851, 679). The slope east of it stays open.
 
 ## What the checks still report
 
