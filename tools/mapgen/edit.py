@@ -255,7 +255,7 @@ class Editor:
                 return {k: to(x) for k, x in v.items()}
             at = f'/pic/{bundle.map}/{got["stamp"]}/{v}' if v in P.PICTURES else f'/asset/{os.path.basename(v)}'
             return f'{at}?t={self.token}'
-        return {k: to(v) if v and k not in ('stamp', 'size', 'css', 'glow') else v for k, v in got.items()}
+        return {k: to(v) if v and k not in ('stamp', 'size', 'css', 'glow', 'line_fade') else v for k, v in got.items()}
 
     def picture(self, key, stamp, name):
         """The file of a picture's URL, or None."""
@@ -286,6 +286,12 @@ class Editor:
 
     def draw(self, key, body):
         return self.drawn(self.bundle(key), body)
+
+    def crossed(self, key, body):
+        try:
+            return {'crossed': pic().crossed(self.bundle(key), body['arrows'])}
+        except (KeyError, TypeError, ValueError, StopIteration) as e:
+            raise Refused(400, f'What the page said of the red arrows cannot be read: {type(e).__name__}: {e}') from None
 
     def put_draft(self, key, body):
         try:
@@ -340,8 +346,8 @@ def signed(body):
 CALLS = [(method, re.compile(url), what) for method, url, what in (
     ('GET', '/api/start', Editor.start), ('GET', '/api/lists', Editor.lists), ('PUT', '/api/open', Editor.put_open),
     ('GET', f'/api/map/{MAP}', Editor.doc), ('PUT', f'/api/draft/{MAP}', Editor.put_draft), ('DELETE', f'/api/draft/{MAP}', Editor.drop_draft),
-    ('POST', f'/api/rebase/{MAP}', Editor.rebase), ('POST', f'/api/draw/{MAP}', Editor.draw), ('POST', f'/api/save/{MAP}', Editor.save),
-    ('POST', f'/api/compose/{MAP}', Editor.compose), ('GET', r'/api/job/(\d+)', Editor.job))]
+    ('POST', f'/api/rebase/{MAP}', Editor.rebase), ('POST', f'/api/draw/{MAP}', Editor.draw), ('POST', f'/api/crossed/{MAP}', Editor.crossed),
+    ('POST', f'/api/save/{MAP}', Editor.save), ('POST', f'/api/compose/{MAP}', Editor.compose), ('GET', r'/api/job/(\d+)', Editor.job))]
 PIC = re.compile(rf'/pic/{MAP}/([\w-]+)/([\w-]+\.(?:png|webp))')
 JOB = re.compile(r'job-\d+/(?:before|after)\.webp')
 

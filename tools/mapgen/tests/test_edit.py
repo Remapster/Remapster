@@ -23,7 +23,8 @@ PIC = types.SimpleNamespace(
     PICTURES=('below.png',), styles=lambda repo='.': [{'id': 'building'}],
     pics=lambda b: {'stamp': 'ab12', 'size': 4096, 'below': 'below.png', 'edge': None, 'paper': {'dark': 'assets/paper/default-dark.jpg'}, 'css': '.a{}'},
     path=lambda b, stamp, name: os.path.join(b.repo, name) if (stamp, name) == ('ab12', 'below.png') else None,
-    draw=lambda b, labels=(), title=None, compass=None: {'labels': {e['id']: {'says': e['label']['text']} for e in labels}, 'title': title})
+    draw=lambda b, labels=(), title=None, compass=None: {'labels': {e['id']: {'says': e['label']['text']} for e in labels}, 'title': title},
+    crossed=lambda b, arrows: [a['id'] for a in arrows])
 PAGE = '<!doctype html><style>a{}</style><script>const T = "__TOKEN__"</script>'
 
 
@@ -188,6 +189,8 @@ class Calls(Served):
         state['labels'][0]['label']['text'] = 'Out'
         self.assertEqual(self.call('POST', f'/api/draw/{MAP}', {'labels': state['labels'][:1], 'title': {}})[1],
                          {'labels': {state['labels'][0]['id']: {'says': 'Out'}}, 'title': {}})
+        self.assertEqual(self.call('POST', f'/api/crossed/{MAP}', {'arrows': [{'id': 'one-way'}]}), (200, {'crossed': ['one-way']}))
+        self.assertEqual([self.call('POST', f'/api/crossed/{MAP}', body)[0] for body in ({}, {'arrows': [{}]}, {'arrows': 7})], [400] * 3)
         self.assertEqual(list(self.call('PUT', f'/api/draft/{MAP}', {'state': {**state, 'later': 1}, 'base': base})[1]), ['saved'])
         self.assertEqual(self.call('GET', f'/api/map/{MAP}')[1]['draft']['state']['later'], 1)
         code, got = self.call('POST', f'/api/save/{MAP}', {'state': state, 'base': base})

@@ -6,7 +6,10 @@ mask: white, with the arrow's glow on it in black, `red_arrow.glow.line_fade` st
 line that the middle of the arrow crosses has it. One that only passes by stays whole, and so does the rest of a line that comes near the arrow a
 second time: a clip in the mask leaves that out. The masks are plain shapes, so that every renderer that shows the map draws them.
 
-It reads all it needs from `steps.gen.light` and the symbols there, so a glow with a width of its own takes the line with it.
+It reads all it needs from `steps.gen.light` and the symbols there, so a glow with a width of its own takes the line with it. An arrow whose
+glow has no strength or no width has no glow, and the lines under it stay whole; any other strength fades them by the same `line_fade`.
+
+The map editor moves the arrows over a picture of the lines, and `Lines` tells it where that picture fades (docs/mapgen/EDITOR.md).
 """
 import copy
 import math
@@ -22,6 +25,8 @@ from . import svgread as SR
 
 SVG = '{http://www.w3.org/2000/svg}'
 MASK = 'rm-line-fade'               # and its number: one for each way that lines are crossed
+ROOM = 0.12                         # map units round a line that belong to it, for its soft edge
+AHEAD = 4                           # map units more that `Lines` gives: the arrow may have moved on when the answer comes
 REST = 0.02                         # square map units: less of a line that stays whole beside a crossing is no reason for a clip
 
 
@@ -80,6 +85,11 @@ def axis(red):
     return shapely.LineString([c.centroid for c in cuts if not c.is_empty])
 
 
+def laid(shapes, m):
+    """Shapes moved by a 3 by 3 matrix."""
+    return [affinity.affine_transform(g, [m[0][0], m[0][1], m[1][0], m[1][1], m[0][2], m[1][2]]) for g in shapes]
+
+
 def arrows(root, light, strength):
     """[(its <use> for a mask, the red on the map, the line along its middle, how far its glow reaches)]. Adds the symbols that the first point at."""
     found, made = [], {}
@@ -88,7 +98,7 @@ def arrows(root, light, strength):
         use = top if top.tag == f'{SVG}use' else next(top.iter(f'{SVG}use'))
         symbol = symbols[use.get('href')]
         rings, d = symbol_rings(symbol)
-        if not rings or math.prod(1 - o for _, o in rings) >= 1:
+        if not rings or not max(w for w, _ in rings) or math.prod(1 - o for _, o in rings) >= 1:
             continue
         name = symbol.get('id').replace('.light', '.fade', 1)
         if name not in made:
@@ -100,7 +110,7 @@ def arrows(root, light, strength):
             m = m @ matrix(e.get('transform'))
         k = float(use.get('width')) / float(symbol.get('viewBox').split()[2])
         m = m @ [[k, 0, float(use.get('x', 0))], [0, k, float(use.get('y', 0))], [0, 0, 1]]
-        red, middle = (affinity.affine_transform(g, [m[0][0], m[0][1], m[1][0], m[1][1], m[0][2], m[1][2]]) for g in made[name])
+        red, middle = laid(made[name], m)
         mark = copy.deepcopy(top)
         for e in mark.iter():
             e.attrib.pop('opacity', None)
@@ -121,6 +131,20 @@ def crossed(ink, red, middle, reach):
     return fades, near.difference(fades.buffer(1e-3))
 
 
+def shapes_of(top):
+    return [e for e in top.iter() if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES]
+
+
+def ink_of(doc, el, hidden=()):
+    """What a line of the walls covers, None for one that never fades: it is `hidden`, moved, or a decoration."""
+    if any(a.get('id') in hidden or a.get('transform') or (a.get('id') or '').startswith(('thin.buildings', 'thin.decorations')) for a in (el, *el.iterancestors())):
+        return None
+    rings = SR.element_rings(el)
+    if doc.style(el, 'fill') not in (None, 'none'):
+        return SR.area_of(rings)              # a natural wall, drawn as a shape
+    return shapely.union_all([ln.buffer(float(doc.style(el, 'stroke-width') or 0) / 2) for ln in SR.lines_of(rings)])      # a dashed one without its gaps: the arrow may lie in one
+
+
 def fade(root, tokens, hidden=()):
     """Puts every line of the walls that a red arrow crosses into a group with its mask. How many."""
     strength = tokens['red_arrow']['glow']['line_fade']
@@ -130,19 +154,14 @@ def fade(root, tokens, hidden=()):
         return 0
     from . import vectors as V
     doc, defs, found, masks, n = V.Map(root), root.find(f'{SVG}defs'), arrows(root, light, strength), {}, 0
-    for el in [e for e in walls.iter() if isinstance(e.tag, str) and etree.QName(e).localname in SR.SHAPES]:
-        up = [el, *el.iterancestors()]
-        if any(a.get('id') in hidden or a.get('transform') or (a.get('id') or '').startswith(('thin.buildings', 'thin.decorations')) for a in up):
+    for el in shapes_of(walls):
+        ink = ink_of(doc, el, hidden)
+        if ink is None:
             continue
-        rings = SR.element_rings(el)
-        if doc.style(el, 'fill') not in (None, 'none'):
-            ink = SR.area_of(rings)                # a natural wall, drawn as a shape
-        else:                                     # a dashed one without its gaps: the arrow may lie in one
-            ink = shapely.union_all([ln.buffer(float(doc.style(el, 'stroke-width') or 0) / 2) for ln in SR.lines_of(rings)])
         parts = []
         for i, (mark, red, middle, reach) in enumerate(found):
             if got := crossed(ink, red, middle, reach):
-                parts.append((i, D.poly_d(got[0].buffer(0.12).simplify(0.02)) if got[1].area > REST else ''))
+                parts.append((i, D.poly_d(got[0].buffer(ROOM).simplify(0.02)) if got[1].area > REST else ''))
         if not parts:
             continue
         key = tuple(parts)
@@ -164,3 +183,46 @@ def fade(root, tokens, hidden=()):
         box.append(el)
         n += 1
     return n
+
+
+class Lines:
+    """The lines of a composed map without its fades, in one picture, for an editor that moves the arrows over it."""
+
+    def __init__(self, root, layers):
+        """`layers`: the ids of what is in the picture. What of it is no wall never fades."""
+        from . import vectors as V
+        doc, self.inks, self.fades = V.Map(root), [], []
+        walls = doc.ids.get('walls.gen')
+        for el in [e for i in layers if i in doc.ids for e in shapes_of(doc.ids[i])]:
+            up = [el, *el.iterancestors()]
+            if any(a.get('display') == 'none' or a.get('transform') for a in up):
+                continue
+            ink = ink_of(doc, el) if walls in up else None
+            self.fades.append(ink is not None)
+            self.inks.append(doc.shape(el)[0] if ink is None else ink)
+        self.tree, self.reds = shapely.STRtree(self.inks), {}
+
+    def red(self, d):
+        """An arrow's outline as a shape, and its axis."""
+        if d not in self.reds:
+            outline = SR.area_of(SR.path_rings(d), False)
+            self.reds[d] = outline, axis(outline)
+        return self.reds[d]
+
+    def crossed(self, d, m, reach):
+        """Where in the picture the glow of an arrow fades what it covers: the lines that `fade` would put into its mask. `d`: the
+        arrow's outline; `m`: the matrix that lays it on the map; `reach`: how far the glow goes, in map units. Where another line lies
+        over one that fades, or meets it, it stays whole."""
+        red, middle = laid(self.red(d), m)
+        near = red.buffer(reach + AHEAD)
+        fades, whole = [], []
+        for i in self.tree.query(near):
+            got = crossed(self.inks[i], red, middle, reach) if self.fades[i] else None
+            if not got:
+                whole.append(self.inks[i].intersection(near))
+            elif got[1].area > REST:
+                fades.append(got[0])
+                whole.append(got[1])
+            else:
+                fades.append(self.inks[i].intersection(near))
+        return shapely.union_all(fades).buffer(ROOM).difference(shapely.union_all(whole)) if fades else shapely.Polygon()

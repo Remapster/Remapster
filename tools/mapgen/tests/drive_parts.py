@@ -22,7 +22,7 @@ class Parts(Drive):
     PARTS = (('remarks', 'remarks_there', 'older_draft', 'bad_file', 'over_a_save', 'without_text', 'left'),
              ('older_shapes', 'shapes', 'nodes', 'new_shapes', 'compose', 'alternate', 'left_shape',
               'by_nodes', 'small_things', 'one_below', 'at_the_edge', 'a_group', 'said', 'back_in_place', 'order_alone', 'compose_while_drawing', 'held_back'),
-             ('glow_of_labels', 'glow_of_shapes', 'glow_under_its_own', 'glow_of_arrows'))
+             ('glow_of_labels', 'glow_of_shapes', 'glow_under_its_own', 'glow_of_arrows', 'walls_under_arrows'))
 
     def pictures(self):
         self.wait('tab.stage?.ready && !tab.next && !asked && [...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
@@ -1297,6 +1297,78 @@ class Parts(Drive):
         self.quiet()
         self.ok('and back', js(f"tab.stage.decor.nodes.get('{i}').around.childElementCount") == n and 'data-glow' not in self.item(i)['attrs'] and not js('tab.dirty'))
         self.shot('glow-arrow')
+
+    def walls_under_arrows(self):
+        """A wall fades where a red arrow crosses it, whatever is done to the arrow, and is whole again when it is gone. How it looks beside
+        the finished map is looked at by eye, and that it fades the same lines is tested in test_arrowfade."""
+        b, js, i = self.b, self.js, 'drop-n'
+        js("select(tab, [])")
+
+        def crossed(who=i):
+            """Where the walls fade under an arrow as it is now, as the mask has it; None for one without a part in it."""
+            self.wait("!tab.stage.decor.asking && !asked", 'the server said which walls it crosses')
+            return js(f"(() => {{ const n = tab.stage.decor.nodes.get('{who}'); return n?.fade?.isConnected ? n.fade.querySelector('clipPath path').getAttribute('d') : null; }})()")
+
+        def lighter():
+            """How much lighter the mask makes what is on the screen."""
+            sums = []
+            for mask in ('', js('tab.stage.decor.lines.style.mask')):
+                js(f"tab.stage.decor.lines.style.mask = {json.dumps(mask)}")
+                time.sleep(.3)
+                path = os.path.join(self.shots, 'mask.png')
+                b.shot(path)
+                with Image.open(path) as im:
+                    sums.append(sum(v * n for v, n in enumerate(im.convert('L').histogram())))
+            os.remove(path)
+            return sums[1] - sums[0]
+        do = lambda change: (js(f"commit(tab, setItem(tab.state, '{i}', i => writeUse(i, (u => ({{ ...u, {change} }}))(formOf(i).use))), [])"), self.quiet())
+        self.zoom(i, 2)
+        there = crossed()
+        self.ok('the wall that the arrow crosses fades', bool(there) and lighter() > 0)
+        self.shot('wall-fades')
+        p = self.at(f"formOf(item(tab, '{i}')).use.at")
+        b.click(p)
+        b.drag(p, [p[0] + 30, p[1]])
+        moved = crossed()
+        self.ok('it moves, and the wall fades at the new place alone', moved and moved != there)
+        b.drag([p[0] + 30, p[1]], [p[0] + 30, p[1] + 150])
+        self.ok('off the wall: all of it is whole', crossed() == '')
+        self.undone(0)
+        self.ok('undone', crossed() == there)
+        for what, change in (('turned', 'turn: u.turn + 40'), ('smaller', 'w: u.w * .7, h: u.h * .7'), ('mirrored', 'flip: !u.flip')):
+            do(change)
+            now = crossed()
+            self.undone(0)
+            self.ok(f'{what}, and undone', now and now != there and crossed() == there)
+        js(f"select(tab, ['item:{i}'])")
+        for name, v in (('Strength in %', 0), ('Width in px', 0)):
+            self.number(name, v)
+            self.ok(f'{name}: 0: no glow, and the wall is whole', crossed() is None)
+            self.undone(0)
+        self.number('Strength in %', 20)
+        self.ok('a weak glow fades the wall as any other', crossed() == there)
+        self.number('Width in px', 12)
+        self.ok('a wide one fades more of it', len(crossed()) and js(f"tab.stage.decor.nodes.get('{i}').fade.lastChild.querySelector('path').getAttribute('stroke-width')") == '24')
+        self.undone(0)
+        b.key('Delete')
+        self.quiet()
+        self.ok('removed: the wall is whole', js(f"!tab.stage.decor.nodes.has('{i}') && ![...tab.stage.decor.fade.children].some(e => e.querySelector('clipPath path')?.getAttribute('d') === {json.dumps(there)})"))
+        self.undone(0)
+        self.ok('and fades again', crossed() == there)
+        js("select(tab, [])")
+        b.key('t')
+        self.button('Two-way arrow')
+        q = js(f"add(formOf(item(tab, '{i}')).use.at, [60, 0])")
+        b.click(self.at(json.dumps(q)))
+        b.key('v')
+        self.quiet()
+        new = js("itemsOf(tab.state).find(i => i.attrs.href === '#rm-two-way')?.id")
+        js(f"commit(tab, setItem(tab.state, '{new}', i => writeUse(i, {{ ...formOf(i).use, turn: 90 }})), [])")
+        self.quiet()
+        self.ok('a new arrow fades it too', bool(crossed(new)))
+        self.shot('wall-fades-twice')
+        self.undone(0)
+        self.ok('all as it was', crossed() == there and not js('tab.dirty'))
 
     def git(self):
         return subprocess.run(['git', '-C', self.repo, 'status', '--porcelain', '--', 'zones'], stdout=subprocess.PIPE, encoding='utf-8').stdout.replace(' M ', '').replace('?? ', '').split('\n')[:-1]

@@ -782,7 +782,7 @@ function buildStage(t) {
   s.hold.append(s.below, s.under, s.glow, s.tints, s.over, picture(p.grid, 'multiply'));
   if (p.paper) s.hold.append(picture(p.paper.dark, 'multiply'), picture(p.paper.light, 'color-dodge'));
   if (p.edge) s.hold.append(picture(p.edge));
-  if (ownShapes(t)) shapeLayers(s);
+  if (ownShapes(t)) shapeLayers(t, s);
   s.below.onerror = () => note('The picture of this map could not be made. Close the map and open it again.', { bad: true });
   s.loaded = Promise.all([...s.hold.querySelectorAll('img')].map(came)).then(() => { s.ready = true; paint(); sharper(s, 'below', p.below_large); });
   return s;
@@ -848,6 +848,7 @@ function rings(g) {                                      // as tools/style/arrow
   }
   return out;
 }
+const ringPaths = (g, d) => rings(g).map(([w, o]) => `<path stroke-width="${w}" stroke-opacity="${o}" d="${d}"/>`).join('');
 
 const bareIds = svg => svg.replace(/ id="[^"]*"/g, '');
 // How the drawing of an entry has to be moved, turned and sized to lie where the entry is now: nothing once it is drawn anew.
@@ -2177,8 +2178,8 @@ function notComposed(t) {
   if (t.fresh?.of !== decor || t.fresh.glow !== glow || t.fresh.made !== t.made) t.fresh = { of: decor, glow, made: t.made, is: same(shapesOf(t.state), t.made) };
   return !t.fresh.is;
 }
-function shapeLayers(s) {
-  const p = s.pics, d = s.decor = { water: pxLayer('items'), bare: picture(p.bare), fills: pxLayer('items'), light: pxLayer('items'), lines: picture(p.lines), items: pxLayer('items'), nodes: new Map(), ready: false, groups: {}, tints: {}, of: null };
+function shapeLayers(t, s) {
+  const p = s.pics, d = s.decor = { pics: p, water: pxLayer('items'), bare: picture(p.bare), fills: pxLayer('items'), light: pxLayer('items'), lines: picture(p.lines), items: pxLayer('items'), nodes: new Map(), ready: false, groups: {}, tints: {}, of: null, crossed: new Map() };
   d.bare.style.visibility = d.lines.style.visibility = 'hidden'; d.light.style.mixBlendMode = 'screen';
   const paper = document.createElementNS(NS, 'rect');
   for (const [k, v] of Object.entries({ class: 'rm-f-paper', width: SIDE, height: SIDE })) paper.setAttribute(k, v);
@@ -2187,14 +2188,18 @@ function shapeLayers(s) {
   // the paper round stencils takes from the fills, and the light of the red arrows from what lies under the lines; a colour lies over what is before its stencil, `tints`
   for (const [k, of] of [['fills', d.fills], ['paper', d.fills], ['own', d.fills], ['light', d.light], ['standing', d.items]]) of.append(d.groups[k] = document.createElementNS(NS, 'g'));
   for (const l of [...LAYERS, 'standing']) d.tints[l] = document.createElementNS(NS, 'g');
+  d.fade = document.createElementNS(NS, 'mask'); d.fade.id = `fade-${++filters}`;
+  for (const [k, v] of Object.entries({ maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: SIDE, height: SIDE })) d.fade.setAttribute(k, v);
+  d.fade.innerHTML = `<rect width="${SIDE}" height="${SIDE}" fill="#fff"/>`;
+  d.fills.prepend(d.fade);
   s.below.after(d.water, d.bare, d.fills, d.light, d.lines, d.items);
-  Promise.all([d.bare, d.lines].map(e => e.decode())).then(() => { d.bare.decoding = d.lines.decoding = 'sync'; d.ready = true; paint(); sharper(d, 'bare', p.bare_large); sharper(d, 'lines', p.lines_large); },
+  Promise.all([d.bare.decode(), d.lines.decode(), askCrossed(t, d)]).then(() => { d.bare.decoding = d.lines.decoding = 'sync'; d.ready = true; paint(); sharper(d, 'bare', p.bare_large); sharper(d, 'lines', p.lines_large); },
     () => note('The land of this map could not be drawn without its shapes. Close the map and open it again.', { bad: true }));
 }
 function paintShapes(t) {
   const s = t.stage, wanted = ownShapes(t);
   if (!t.next) s.own = !!t.state.decor && notComposed(t);
-  if (wanted && !s.decor) shapeLayers(s);
+  if (wanted && !s.decor) shapeLayers(t, s);
   for (const e of [s.under, s.glow, s.tints, s.over]) e.style.opacity = shaping(t) ? .35 : '';
   const d = s.decor, show = !!d?.ready && wanted;
   if (!d) return;
@@ -2203,7 +2208,7 @@ function paintShapes(t) {
   const items = itemsOf(t.state);
   if (!show || d.of === items && d.glow === t.state.glow) return;
   const all = [...topFirst(t)].reverse(), sign = all.map(i => i.id + i.layer).join('\n'), anew = d.sign !== sign;
-  if (anew) { const ids = new Set(items.map(i => i.id)); for (const [id, n] of d.nodes) if (!ids.has(id)) { for (const e of [n.e, n.fill, n.around, n.filter]) e?.remove(); d.nodes.delete(id); } }
+  if (anew) { const ids = new Set(items.map(i => i.id)); for (const [id, n] of d.nodes) if (!ids.has(id)) { for (const e of [n.e, n.fill, n.around, n.filter, n.fade]) e?.remove(); d.nodes.delete(id); } }
   const first = {};
   for (const i of all) {
     let n = d.nodes.get(i.id);
@@ -2221,6 +2226,57 @@ function paintShapes(t) {
   }
   for (const [l, e] of Object.entries(d.tints)) if (first[l]) first[l].before(e); else e.remove();      // as compose.coloured: all of a group under its first
   d.of = items; d.sign = sign; d.glow = t.state.glow;
+  fadeLines(t, d);
+}
+// ---- the walls that a red arrow crosses fade in its glow (tools/mapgen/arrowfade.py). They are in the picture of the lines, so that has a mask:
+// white, with the glow of each arrow in black where its walls lie. The server says where that is, by the code of compose. While an arrow moves,
+// the last that it said counts: it reaches a little further than the glow
+function crossing(t, d, i) {                             // what the server is asked of a red arrow; null of what fades nothing
+  const a = i.attrs, of = i.tag === 'use' && sizeOf(a.href);
+  if (of?.glow !== 'arrow' || !d.pics.line_fade) return null;
+  const g = fullGlow(d.pics.glow.arrow, stencilGlow(t, i)), scale = (num(a.width) || of.size[0]) / of.size[0];
+  return g.width_px && g.strength ? { id: of.id, x: num(a.x), y: num(a.y), scale, transform: a.transform || '', reach: g.width_px * scale } : null;
+}
+async function askCrossed(t, d) {                        // one question at a time: what has changed meanwhile is the next one
+  const want = d.asking ? [] : itemsOf(t.state).map(i => crossing(t, d, i)).filter(w => w && !d.crossed.has(JSON.stringify(w)));
+  if (!want.length) return;
+  d.asking = true;
+  try {
+    const { crossed } = await call('POST', `/api/crossed/${t.map}`, { arrows: want });
+    if (d.crossed.size > 2000) d.crossed.clear();        // of long moves
+    want.forEach((w, n) => d.crossed.set(JSON.stringify(w), crossed[n]));
+  } catch (e) {
+    if (e.code) { for (const w of want) d.crossed.set(JSON.stringify(w), ''); failed('The walls under the red arrows are shown without their fade.', e); } else await wait(1500);
+  }
+  d.asking = false;
+  if (t.stage?.decor === d) { d.of = null; paint(); }
+}
+function fadeLines(t, d) {
+  const was = d.fade.children.length;
+  let moves = false;
+  for (const n of d.nodes.values()) {
+    const w = crossing(t, d, n.i), sign = w && JSON.stringify(w), a = n.i.attrs;
+    if (!w) { n.fade?.remove(); n.fade = null; continue; }
+    if (!n.fade) {
+      n.fade = document.createElementNS(NS, 'g'); n.crossed = n.faded = '';
+      n.fade.innerHTML = `<clipPath id="fade-${++filters}"><path clip-rule="evenodd" transform="scale(${U})"/></clipPath><g clip-path="url(#fade-${filters})"><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"></g></g>`;
+      d.fade.append(n.fade);
+    }
+    n.crossed = d.crossed.get(sign) ?? n.crossed;
+    const g = fullGlow(d.pics.glow.arrow, stencilGlow(t, n.i)), all = [sign, g.softness, n.crossed].join();
+    if (n.faded === all) continue;                       // a mask that is touched is drawn anew
+    n.faded = all; moves = true;
+    n.fade.querySelector('clipPath path').setAttribute('d', n.crossed);
+    const dark = n.fade.lastChild.firstChild;
+    dark.setAttribute('transform', `${w.transform} translate(${w.x} ${w.y}) scale(${w.scale})`);
+    dark.innerHTML = ringPaths({ ...g, strength: d.pics.line_fade }, sizeOf(a.href).outline);
+  }
+  if (moves || was !== d.fade.children.length) {         // on a layer of its own the picture is not drawn anew with its mask, which would take several frames
+    d.lines.style.willChange = 'transform';
+    clearTimeout(d.still); d.still = setTimeout(() => { d.lines.style.willChange = ''; }, 400);
+  }
+  d.lines.style.mask = d.fade.children.length > 1 ? `url(#${d.fade.id})` : '';
+  askCrossed(t, d);
 }
 const groupOf = i => stands(i) ? 'standing' : i.layer;
 // The class of a shape's fill where that gives way to the paper round stencils: it is drawn under it, and the line of the shape is not
@@ -2246,7 +2302,7 @@ function glowRound(t, d, n) {                            // of a stencil, as com
   n.around.setAttribute('transform', `${a.transform || ''} translate(${num(a.x)} ${num(a.y)}) scale(${scale})`);
   if (which === 'arrow') {
     for (const [k, v] of Object.entries({ fill: 'none', stroke: g.colour, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })) n.around.setAttribute(k, v);
-    n.around.innerHTML = rings(g).map(([w, o]) => `<path stroke-width="${w}" stroke-opacity="${o}" d="${of.outline}"/>`).join('');
+    n.around.innerHTML = ringPaths(g, of.outline);
   } else {
     if (n.at !== a.href) { n.around.innerHTML = grownOf(a.href); n.at = a.href; }
     n.filter ||= glowFilter();
@@ -2427,7 +2483,7 @@ function shapesPanel(t) {
   const m = mapOf(t.map), gone = t.state.decor.removed || [], names = keys => keys.map(k => shortName(mapOf(k))).join(', '), back = h('div', { cls: 'files', onmouseleave: () => { ghost = null; paintOver(); } }, gone.map(i => h('div', { cls: 'row', onmouseenter: () => { ghost = i; paintOver(); } },
     h('span', { cls: 'grow' }, itemName(i)), h('button', { cls: 'reset', tip: 'Put it on the map again', onclick: () => itemBack(t, i.id) }, 'Bring back'))));
   return [h('section', {}, h('h1', {}, m.name), m.line && h('p', { cls: 'muted' }, m.line),
-    h('p', { cls: 'small muted' }, 'Shapes are plainer here than on the finished map: woods without their trees, water and roads with hard edges, no paper round stencils. Save and compose shows them as they will be.'),
+    h('p', { cls: 'small muted' }, 'Shapes are plainer here than on the finished map: woods without their trees, water and roads with hard edges. Save and compose shows them as they will be.'),
     t.doc.alternate_of && h('p', { cls: 'small muted' }, `This map is made from ${names([t.doc.alternate_of])} and has its shapes. What you change here is kept as the difference of this map alone.`),
     t.doc.alternates?.length > 0 && h('p', { cls: 'small muted' }, `${names(t.doc.alternates)} ${t.doc.alternates.length > 1 ? 'are' : 'is'} made from this map. A change of its shapes gets there later, not with this save.`)),
   gone.length > 0 && section(`Removed (${gone.length})`, back),

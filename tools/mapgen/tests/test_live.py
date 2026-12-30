@@ -88,7 +88,7 @@ class LiveTests(unittest.TestCase):
         self.made(SHIP.format(id=''))
         b = Bundle(KEY, repo=self.repo.root)
         self.assertIn(b'data-live', etree.tostring(editpic._read(b)))
-        self.assertNotIn(b'data-live', editpic._land(b, False) + editpic._land(b, True))
+        self.assertNotIn(b'data-live', etree.tostring(editpic._land(b, False)) + etree.tostring(editpic._land(b, True)))
 
     def test_a_ship_closes_no_way(self):
         path = os.path.join(self.repo.root, 'inked.svg')

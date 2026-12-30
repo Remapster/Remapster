@@ -24,6 +24,7 @@ import numpy as np
 from lxml import etree
 from PIL import Image
 
+from . import arrowfade as AF
 from . import compass as CO
 from . import compose as C
 from . import draw as D
@@ -35,9 +36,10 @@ from . import mapnumbers as MN
 from . import paper as PR
 from . import picture as P
 from . import title as T
+from .bundle import Bundle
 from .imgio import atomic_write
 
-VERSION = 2                         # of the pictures: another number makes them all again
+VERSION = 3                         # of the pictures: another number makes them all again
 FOLDER = 'build/edit/pics'
 STAMP = re.compile('[0-9a-f]{12}')
 KEEP = 3                            # stamps of a map: `whole` of the map before a compose is one
@@ -49,6 +51,7 @@ BARE, BARE_SHARP, LINES, LINES_SHARP = 'bare.png', 'bare-large.png', 'lines.png'
 LAND = {BARE: SMALL, BARE_SHARP: LARGE, LINES: SMALL, LINES_SHARP: LARGE}
 PICTURES = BELOW, SHARP, GRID, EDGE, WHOLE, *LAND
 GROUND = 'water', 'terrain', 'shading'                                  # the layers under the light of the red arrows (compose.light_under)
+WAYS = 'steps.gen.ways'                                                  # and one group of a layer over it
 LIVE = 'labels.gen', 'ornaments.gen', 'grid.gen', 'texture.gen'         # what `below` is without
 SVG = C.SVG
 HALO = 'url(#rm-halo)'
@@ -59,7 +62,7 @@ STYLES = [('exit', 'label.exit', 'Exit'), ('exit', 'label.exit.city', 'Exit of a
           ('relief_name', None, 'Hill or cliff'), ('callout', None, 'Callout'), ('note', None, 'Note')]
 
 _rsvgs = threading.Semaphore(3)     # pictures drawn at once
-_locks, _guard = {}, threading.Lock()
+_locks, _guard, _reading = {}, threading.Lock(), threading.Lock()
 
 
 # ---- what is read once --------------------------------------------------------------------------------------------------
@@ -136,7 +139,7 @@ def stamp_of(bundle):
 
 def pics(bundle):
     """The names of a map's pictures as it is now, for `path`, and what the page needs to draw over them: `css` (tokens.css)
-    and `glow` (the usual ones, glow.usual) in the colours of the map's theme. `paper` has files of the repository."""
+    and `glow` (the usual ones, glow.usual) in the colours of the map's theme, and `line_fade` of the tokens. `paper` has files of the repository."""
     stamp, theme = stamp_of(bundle), _theme(bundle)
     here = folder(bundle, stamp)
     if not os.path.isdir(here):
@@ -149,7 +152,8 @@ def pics(bundle):
     sheet = {i.rpartition('.')[2]: f for i, _, f in PR.files(theme.name)}
     return {'stamp': stamp, 'size': LARGE, 'below': BELOW, 'below_large': SHARP, 'grid': GRID, 'edge': EDGE if torn else None,
             'paper': None if PR.missing(theme.name, bundle.repo) else sheet, 'whole': WHOLE, 'bare': BARE, 'bare_large': BARE_SHARP,
-            'lines': LINES, 'lines_large': LINES_SHARP, 'css': css(bundle), 'glow': glows(bundle)}
+            'lines': LINES, 'lines_large': LINES_SHARP, 'css': css(bundle), 'glow': glows(bundle),
+            'line_fade': _tokens(bundle.repo)['red_arrow']['glow']['line_fade']}
 
 
 def path(bundle, stamp, name):
@@ -184,7 +188,7 @@ def _make(bundle, stamp, name):
             _tint(bundle, stamp)
         return _png(svg, SMALL if name == BELOW else LARGE)
     if name in LAND:
-        return _png(_land(bundle, name in (LINES, LINES_SHARP)), LAND[name])
+        return _png(etree.tostring(_land(bundle, name in (LINES, LINES_SHARP))), LAND[name])
     if name == WHOLE:
         with _rsvgs, open(_map(bundle), 'rb') as fh:
             img = P.render(fh.read(), bundle.repo)
@@ -218,22 +222,51 @@ def _below(bundle):
     root = EG.off(_read(bundle))
     if C.by_id(root, 'labels.on-tint') is not None:             # each symbol says by itself what glow it has
         C.halo(_bare(root), _tokens(bundle.repo), (), C.hidden_ids(bundle.map, bundle.repo), addon=False)
-    return _without(root, LIVE)
+    return etree.tostring(_without(root, LIVE))
 
 
 def _without(root, ids):
     for el in (C.by_id(root, i) for i in ids):
         if el is not None:
             el.getparent().remove(el)
-    return etree.tostring(root)
+    return root
 
 
 def _land(bundle, lines):
     """The map without its labels, its decor and its paper: what is left is see-through, so that the page can lay it over the water. The
-    ground alone, or the `lines` and all else that lies over the light of the red arrows."""
+    ground alone, or the `lines` and all else that lies over the light of the red arrows, whole also where an arrow crosses them."""
     root = _bare(EG.off(_read(bundle)))
-    ids = [lid for lid, _ in C.layer_ids(bundle.repo) if (lid in GROUND) == lines]
+    for el in root.xpath('//*[starts-with(@mask, $m)]', m=f'url(#{AF.MASK}.'):
+        del el.attrib['mask']
+    ways = C.by_id(root, WAYS)                    # shades of the floor, which compose too keeps under the light
+    if ways is not None:
+        C.by_id(root, GROUND[-1]).addnext(ways)
+    ids = [WAYS] * lines + [lid for lid, _ in C.layer_ids(bundle.repo) if (lid in GROUND) == lines]
     return _without(root, (*LIVE, *editdecor.BARE, 'steps.gen.light', 'paper', *ids))
+
+
+@functools.lru_cache(KEEP)
+def _lines(key, repo, stamp):
+    bundle = Bundle(key, repo)
+    return AF.Lines(_land(bundle, True), [lid for lid, _ in C.layer_ids(repo)])
+
+
+@functools.lru_cache(None)
+def _outline(name, repo):
+    return next(s['outline'] for s in editdecor.stencils(repo) if s['id'] == name)
+
+
+def crossed(bundle, arrows):
+    """For each of the red `arrows`, where its glow fades the picture `lines` (arrowfade.Lines), as path data in map units; '' where it
+    crosses no line. An arrow is the `id` of its stencil, `x`, `y`, `scale` and `transform` of its <use> in px, and `reach`, how far its
+    glow goes in px."""
+    out = []
+    with _reading:                                # the first one reads the map, and the others wait for it
+        lines = _lines(bundle.map, bundle.repo, stamp_of(bundle))
+    for a in arrows:
+        m = np.diag([1 / LY.PX, 1 / LY.PX, 1]) @ AF.matrix(a['transform']) @ [[a['scale'], 0, a['x']], [0, a['scale'], a['y']], [0, 0, 1]]
+        out.append(D.poly_d(lines.crossed(_outline(a['id'], bundle.repo), m, a['reach'] / LY.PX)))
+    return out
 
 
 def _alone(root, *parts):
