@@ -599,7 +599,7 @@ def text(bundle, repo='.'):
              'beside it ("Lines follow the ground" in `style-guide/walls.html`).',
              f'- Scale: {s * PX:g} px per yalm ({1 / (s * PX):.2f} yalm per px). Multiply yalm '
              'by this to get px.',
-             f'- Climb: steps up to {p["climb"]} yalm are walked over; larger rises are edges.']
+             f'- Climb: people walk up steps of up to {p["climb"]:g} yalm and slopes under {round(p["floor_slope_deg"]):g} degrees; larger rises are edges.']
     lines += differs.brief_lines(bundle)
     lines += not_carried_over(bundle)
     sides = {}

@@ -73,6 +73,7 @@ from .agent import ximap as XI
 from .bundle import Bundle
 from .frame import grids, project
 from .heights import fill_nearest
+from .params import over
 
 log = logging.getLogger('mapgen')
 
@@ -179,6 +180,7 @@ def floor_spans(bundle, trim=None, sc=None):
         a = parts.pop(k)
         out[k] = a[0] if len(a) == 1 else np.concatenate(a)
     out['cell_u2'] = (float(cs) * frame['s']) ** 2
+    out['step'] = over(frame['params'])
     out['was_reached'] = out['reached'].copy()
     out['vehicle'] = np.zeros(len(out['u']), bool)
     for op in vehicles(trim or {'trims': []}):

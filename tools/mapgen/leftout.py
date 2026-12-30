@@ -21,7 +21,6 @@ MIN_U2 = 20.0       # map units²: smaller patches are not named
 MOST = 10           # patches named; the rest is a count
 SHORT = 40          # of those nobody reaches, how many more `text` gives by place and size alone
 HEADROOM = 2.0      # yalm: what lies less than this under a floor is its own thickness or a step
-CLIMB = 1.0         # yalm between neighbouring cells of one patch, as the bake's climb
 END_GAP = 2.0       # yalm: contacts with the ground closer than this are one end of a crossing
 END_WIDTH = 1.0     # yalm: a narrower contact is no end
 BIG = 1e5           # a cell and a height in one sorted key (heights within +-10000)
@@ -64,7 +63,8 @@ def _under(sp, at):
 
 
 def _links(sp, a, b):
-    """Pairs (position in a, position in b) of spans of one bake in neighbouring cells at most CLIMB apart in height."""
+    """Pairs (position in a, position in b) of spans of one bake in neighbouring cells no more than a step apart (sp['step'],
+    params.over)."""
     if not len(a) or not len(b):
         return np.empty(0, int), np.empty(0, int)
     i0, j0 = min(sp['i'][a].min(), sp['i'][b].min()), min(sp['j'][a].min(), sp['j'][b].min())
@@ -79,8 +79,8 @@ def _links(sp, a, b):
     x, y = [], []
     for d in (1, -1, w, -w):
         q = ka + d * BIG
-        p = np.searchsorted(kb, q - CLIMB)
-        ok = (p < len(kb)) & (kb[np.minimum(p, len(kb) - 1)] <= q + CLIMB)
+        p = np.searchsorted(kb, q - sp['step'])
+        ok = (p < len(kb)) & (kb[np.minimum(p, len(kb) - 1)] <= q + sp['step'])
         x.append(np.flatnonzero(ok))
         y.append(o[p[ok]])
     return np.concatenate(x), np.concatenate(y)

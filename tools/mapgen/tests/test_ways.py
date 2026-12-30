@@ -9,6 +9,7 @@ import shapely
 
 from tools.mapgen import barriers, notfloor, ways
 from tools.mapgen.bundle import feature
+from tools.mapgen.params import FORMER
 from tools.mapgen.tests.soup import HAVE_RECAST, FakeClient, Soup, box, run, spans_at
 
 
@@ -82,9 +83,9 @@ class BarrierTests(Ground):
 class DropTests(Ground):
     HIGH = (20, 0, 40, 40)
 
-    def rows(self, soup, *seeds):
+    def rows(self, soup, *seeds, **params):
         boxes = [box('e', x, n, h, bid=f'e{k}') for k, (x, n, h) in enumerate(seeds)]
-        b = run(self.root, soup, boxes)
+        b = run(self.root, soup, boxes, **params)
         with mock.patch.object(ways, 'LARGE', 100.0):
             got = ways.build(b, FakeClient(boxes))
         self.assertTrue(b.exists('geometry', ways.FILE))
@@ -107,11 +108,12 @@ class DropTests(Ground):
         self.assertEqual(self.rows(s, (35, 30, 4)), [])
 
     def test_rough_rock_is_no_way_up(self):
-        """Three ledges of 0.9 yalm each: the bake steps over them, and the ground beyond still counts as cut off."""
+        """Three ledges of 0.9 yalm each: with the former limits the bake steps over them, and the ground beyond still counts as cut off."""
         ledges = lambda x: Soup().floor(0, 0, x, 40, 0).stairs(x, 0, x + 1.5, 40, 0, 2.7, 3).floor(x + 1.5, 0, 40, 40, 2.7)
-        got, = self.rows(ledges(26), (35, 20, 4))
-        self.assertEqual(self.rows(ledges(20), (35, 20, 4)), [])              # half of all the ground lies behind it: ways up are rough here
+        got, = self.rows(ledges(26), (35, 20, 4), **FORMER)
+        self.assertEqual(self.rows(ledges(20), (35, 20, 4), **FORMER), [])              # half of all the ground lies behind it: ways up are rough here
         self.assertEqual(got['high'], 'east')
+        self.assertEqual(len(self.rows(ledges(20), (35, 20, 4))), 1)
 
     def test_walls_and_small_tops_give_none(self):
         s = self.cliff().wall(20.5, 0, 20.5, 40, 3, 8)                       # a parapet along the edge
