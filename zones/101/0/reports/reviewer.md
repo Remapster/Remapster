@@ -1,10 +1,10 @@
-# Review r0 of 101/0, East Ronfaure (regeneration ticket)
+# Review r1 of 101/0, East Ronfaure (regeneration ticket)
 
-The three changed remarks are carried out. Two new findings for the decorator: the brown arrow at the one-way tomb tunnel (medium), and four tree crowns on a trail (low). F005 is fixed: compose now tapers the ends of the ruined walls.
+F006 and F007 are fixed, there are no new findings and nothing is open. The three changed remarks are carried out, but for the brown arrow of the tomb tunnel (see below).
 
 ## Unsure
 
-- **The brown arrow of the tomb tunnel.** The remark by Bev says it stays, E-09 by Spalose says it goes. I took the editor's rule as the one that counts and raised it. An editor who wants the arrow should say so in the feedback.
+- **The brown arrow of the tomb tunnel.** The remark by Bev says it stays, E-09 by Spalose says it goes. I took the editor's rule as the one that counts, and the decorator took the arrow off and moved the name up to the tunnel. An editor who wants the arrow back should say so in the feedback.
 - **The banner.** It stands lower than the paper the remark names, but nearer to the city's exits and close to where the game map has it. The tool finds nothing covered. I let it stand.
 - **Ruined walls in the walkable data.** The data counts floor across some of them, though the heights show stone. As before, I took the heights as right.
 - **Cheval River.** The name has a leader, against N-08. It lies some 260 px from the water and the game map has a leader too, so I let it stand.
@@ -23,5 +23,5 @@ The three changed remarks are carried out. Two new findings for the decorator: t
 - West Ronfaure north (F-7) to West Ronfaure south (F-9): by G-7, H-8, H-9, round the rock tongue. Open.
 - West Ronfaure south (F-9) to the arch of King Ranperre's Tomb (H-11): by H-9, H-10. The arch and the gap beside it are open; the pale land behind reads as out of reach.
 - Trail across the river to the south tower (J-11): by I-9, I-10, J-10. The slab crosses the river; the trail ends short of the tower.
-- Tomb tunnel (J-11) out to the field: the ledge and red arrow read as a way out only; the brown arrow says otherwise, raised.
-- Arch (H-11) to the north tower (I-5): by H-9, I-8, I-7, I-6. Open; trees 7, 11, 15 and 40 lie on the trail, raised.
+- Tomb tunnel (J-11) out to the field: the ledge and red arrow read as a way out only, and the name below says from where. Walked again in r1.
+- Arch (H-11) to the north tower (I-5): by H-9, I-8, I-7, I-6. Open; the trail is free of trees since r1.

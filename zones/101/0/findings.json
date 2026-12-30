@@ -167,6 +167,52 @@
     "decorator:banner-san-doria": "followed"
    },
    "summary": "The three changed remarks are carried out: ledge-58 closes the tomb tunnel's mouth, the small red arrow crosses it, and San d'Oria's banner stands clear in the west. The brown exit arrow below that tunnel still sends players into a way they can only come out of. Beyond that only four tree crowns lie on a trail; all else agrees with the data and the game map."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T09:43Z",
+   "reviewed": {
+    "decor.svg": "cfcd78e01f35d5919bc8fac6b22ae5739aae7d8b",
+    "drawing.svg": "8077572893b23e3119077ad3bac93cac194b723d",
+    "labels.json": "d0e69a3ff38d9ccbc640f4340c4eb5d2f33f5892",
+    "map.svg": "d61326a5bd134247c380c81ffbf573baeb9060cf"
+   },
+   "coverage": {
+    "G-5": "unchanged: city wall and field wall clean",
+    "H-5": "unchanged: north edge, river and slab right",
+    "G-6": "unchanged: city gate open, trail clear",
+    "H-6": "only the box of the moved tree 7 reaches in; the mountains' outline and river are as before",
+    "I-5": "unchanged: tower, notch and mountains clean",
+    "J-5": "unchanged: north edge and trees clean",
+    "I-6": "only the box of tree 7 reaches in, none of its crown; mountains inside their outline",
+    "J-6": "unchanged: two rock outlines, trail and trees clear",
+    "G-7": "unchanged: river, trail and trees clear of each other",
+    "H-7": "tree 11 now stands south of the trail and clear of it, tree 7's leaves just beside it; the trail reads through",
+    "G-8": "unchanged: west wall and wood clean",
+    "H-8": "unchanged: river bend and wood clean",
+    "I-7": "tree 15 is off both arms of the trail and still clear of tree 16; tree 7 keeps off the mountains' outline",
+    "J-7": "unchanged: trees and east wall clean",
+    "I-8": "unchanged: river, trail bend and tree 23 clean",
+    "J-8": "unchanged: only the east wall",
+    "G-9": "unchanged: the exit's gorge open",
+    "H-9": "unchanged: rock tongue closed, way south of it open",
+    "G-10": "unchanged: ruins and west wall clean",
+    "H-10": "tree 40 is off the trail and still tells apart from trees 38 and 41; ruins as before",
+    "I-9": "unchanged: slab, trail and ruins clean",
+    "J-9": "unchanged: east wall clean",
+    "I-10": "tree 41 moved a little east and keeps off the rock's outline; river and leader as before",
+    "J-10": "unchanged: trail, wall and leader read well",
+    "J-11": "unchanged: ledge-58 closes the tunnel's mouth and the red arrow crosses it to the field",
+    "K-11": "unchanged: only the corner of the east wall",
+    "G-11": "unchanged: ruins and the open arch clean",
+    "H-11": "tree 41's trunk stands clear of wall-44; the gap at wall-47 and the arch are open",
+    "G-12": "unchanged: pale land closed by its line",
+    "H-12": "unchanged: the arch exit's arrow clear",
+    "I-11": "unchanged: river end and ruins clean; tree 41's box only",
+    "J-12": "no brown arrow any more; the tomb's name stands right under the tunnel's faded end, between two grid lines"
+   },
+   "summary": "Both findings are fixed: the tomb tunnel in the south-east shows only its red arrow out, with its name right below, and the trail road.4 is free of tree crowns. Nothing new is wrong and nothing is open. The map agrees with the data and the game map."
   }
  ],
  "findings": [
@@ -436,7 +482,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "a brown exit arrow points into the tomb tunnel that people only come out of",
@@ -458,6 +504,13 @@
      "changed": [
       "exit.zone_line:z2t8"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The brown arrow is gone and the red one, ledge-58 and the dashed sides are as they were. The name stands with its top at y 1504, some 16 px under the tunnel's end, so it needs no leader."
     }
    ]
   },
@@ -479,7 +532,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "four tree crowns lie on the trail road.4",
@@ -505,6 +558,13 @@
       "tree.40",
       "tree.41"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Measured again on the finished map: trees 7, 11, 15 and 40 have no px on road.4 any more, and with tree.41 they keep clear of walls, river and each other."
     }
    ]
   }

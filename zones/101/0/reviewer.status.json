@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -178,6 +178,23 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "cfcd78e01f35d5919bc8fac6b22ae5739aae7d8b",
+      "drawing.svg": "8077572893b23e3119077ad3bac93cac194b723d",
+      "labels.json": "d0e69a3ff38d9ccbc640f4340c4eb5d2f33f5892",
+      "map.svg": "d61326a5bd134247c380c81ffbf573baeb9060cf"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:tomb-tunnel-ledge": "3fb1d2726fa6",
+      "decorator:banner-san-doria": "f008daa44467",
+      "decorator:tomb-tunnel-one-way": "5c945c0e140e"
+     }
     }
    ],
    "ticket": true,
@@ -190,7 +207,45 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:tomb-tunnel-ledge",
+     "decorator:tomb-tunnel-one-way",
+     "decorator:banner-san-doria"
+    ],
+    "remarks": {
+     "cartographer:tomb-tunnel-ledge": "3fb1d2726fa6",
+     "decorator:tomb-tunnel-one-way": "5c945c0e140e",
+     "decorator:banner-san-doria": "f008daa44467"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+      "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+      "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "858c697b700c429b5db849498841a91e78bae4ca",
+      "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+      "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+      "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+      "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+      "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+     },
+     "decorator": {
+      "decorator.feedback.json": "0bc0782c928af80e945c5e31e3bcd4007ef2338b",
+      "drawing.svg": "8077572893b23e3119077ad3bac93cac194b723d",
+      "edges.geojson": "675719969107f673f1cd723487966e5b7c2aa31c",
+      "features.geojson": "b3f0333c65719bf7a24ae44aebae326a52f9ce7e",
+      "frame.json": "52de9b12e98258958a1295798b10b964f5359d10",
+      "trim.json": "e95193defdc64bdc42552f58e7a15a69bfff5877",
+      "walkable.geojson": "ce29ca2c8efdf9ede225ab1ea8e1ce4927efdf6a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -223,6 +278,16 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }
