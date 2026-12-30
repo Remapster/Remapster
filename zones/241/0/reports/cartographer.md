@@ -9,6 +9,12 @@
 - Every unseen wall in stops.geojson has a drawn line within about 3 yalm. The drops without one that I listed are mostly hilltops, the lake's shore and buildings; I did not look at each one up close.
 - `finish` still lists loose ends, doors and drops. The drawing's lines are the same as in the last run; I did not go through these lists again one by one.
 
+### Round r1
+- F021: the bank south of the Manustery, the ridge at its north-east end and the small outcrop west of it are no longer street floor. They show bare paper inside their old lines. A shelf about 2 yalm wide between the building and the ridge went with them: it is level with the ground round the building, but shut in on all sides.
+- F022: the west and north bank of the farm field and the rock in it have paler lines, as nobody seems to get in.
+- Unsure: whether people can walk down the ramp at (1088,755) into the farm field. Ropes hang across its top, but the data shows no wall there and the ramp has no step. An editor who tries it in the game can settle it.
+- The soft shadow along the outer foot of the bank and ridge is gone from the preview, as compose draws none where bare paper lies above the line. The other hills on this map have none either.
+
 ## The run of 2026-12-23, round r0
 
 New drawing. There was no feedback and no open finding.
@@ -38,7 +44,6 @@ New drawing. There was no feedback and no open finding.
 - `drops`: on the street trim I read every drop that no traced line runs along. They are buildings and porches, tents, the fountain, hilltops and banks drawn at their other edge. On the ground trim I read only the tallest.
 
 ## Unsure
-- The data has the ground of Dhalmel Farm out of reach, behind unseen walls along the deck. Its walls keep full strength, as before; F-03 could ask for paler ones.
 - The farm rock at (1058, 850): in the data, not on the game map.
 - The stables' fence at x 1407: thin, drawn because the game map shows it.
 - The gate towers: their west halves come from the game map, not the data.

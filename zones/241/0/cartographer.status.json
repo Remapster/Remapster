@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "30389183bcef2b5a3b3ec167aa527a92d2a50a85",
+    "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -180,13 +198,14 @@
     ]
    },
    "id": "manustery-bank",
-   "text": "The bank south of the Manustery and the ridge to its east end free at (1060,1245) and (1061,1204): the building stands between them and closes the gap once it is drawn.",
+   "text": "The bank south of the Manustery and the ridge to its east are raised ground: full outline, bare paper inside, no floor. Their lines end free at (1060,1245) and (1061,1204): the building stands between them. Between those two ends the floor's edge has no line and runs just inside the building, near x 1056 to 1059, so the gold shape has to cover it.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -198,13 +217,13 @@
     ]
    },
    "id": "farm-outcrop",
-   "text": "The closed shape beside the lake is a tall rock in the data. The game map does not draw it.",
+   "text": "The closed shape beside the lake is a tall rock in the data. The game map does not draw it. Its line is paler, with the field round it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -265,8 +284,7 @@
   },
   {
    "id": "small-outcrop",
-   "meant": true,
-   "text": "The small closed shape west of the Manustery is the top of an outcrop, as on the game map. Nobody has to get onto it.",
+   "text": "The small closed shape west of the Manustery is the top of an outcrop: bare paper inside, no floor, as on the game map.",
    "applies_to": {
     "box": [
      900,
@@ -278,6 +296,26 @@
    "for": [
     "decorator",
     "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "farm-field",
+   "text": "The field of the Dhalmel Farm is drawn as a part nobody can reach (F-03): its west and north bank and the rock have paler lines, its floor stays. The deck's edges and the road's edge keep full strength. Open question for an editor: can people get into the field in the game? Unseen walls stop people at the deck's edges, and posts with ropes stand across the top of the ramp at (1088,755). But the ramp itself runs down to the grass without a step, from 5.2 to 0 yalm, the data has its upper half as reached, and stops.geojson has no wall across it. If there is a way down, take data-unreached off wall-tad6d6 and wall-t59d9e.",
+   "applies_to": {
+    "box": [
+     916,
+     714,
+     1101,
+     976
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
@@ -329,6 +367,22 @@
    },
    "outputs": {
     "drawing.svg": "0075c6513c52cdb9d8afb3f1de98ffc5fecf27f1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "30389183bcef2b5a3b3ec167aa527a92d2a50a85",
+    "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
+   },
+   "outputs": {
+    "drawing.svg": "2853ddf88656c2fd5ab99afd343a35b6634d81cb"
    }
   }
  ]
