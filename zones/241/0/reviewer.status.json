@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 3,
@@ -216,6 +216,42 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "bb8bef913ad49964cb637ca7b411ca7cbd6779f6",
+      "drawing.svg": "2853ddf88656c2fd5ab99afd343a35b6634d81cb",
+      "labels.json": "e9c528dbd683e8e978bad73e1b42a343417ca2cd",
+      "map.svg": "56895c292e3df1fddc8e9a9541abba4715706b3f"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F015",
+       "role": "compose",
+       "cell": "G-8/d1",
+       "severity": "low",
+       "category": "correctness",
+       "title": "a drop's shadow lies on the upper road before the lake bridge"
+      },
+      {
+       "id": "F020",
+       "role": "compose",
+       "cell": "K-12/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "built walls that end in the open are cut off square"
+      }
+     ],
+     "remarks": {
+      "cartographer:road-port-open": "a79812b3211b",
+      "cartographer:road-walls-open": "311481e6706c",
+      "decorator:auction-house-leader": "f2ff45012556",
+      "decorator:farm-stairs-arrow": "9b238dfd741e",
+      "decorator:pond-green-water": "f41f1dff507f"
+     }
     }
    ],
    "ticket": true,
@@ -228,7 +264,49 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:road-walls-open",
+     "cartographer:road-port-open",
+     "decorator:pond-green-water",
+     "decorator:auction-house-leader",
+     "decorator:farm-stairs-arrow"
+    ],
+    "remarks": {
+     "cartographer:road-walls-open": "311481e6706c",
+     "cartographer:road-port-open": "a79812b3211b",
+     "decorator:pond-green-water": "f41f1dff507f",
+     "decorator:auction-house-leader": "f2ff45012556",
+     "decorator:farm-stairs-arrow": "9b238dfd741e"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+      "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+      "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "30389183bcef2b5a3b3ec167aa527a92d2a50a85",
+      "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
+      "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+      "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+      "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+      "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
+     },
+     "decorator": {
+      "decorator.feedback.json": "49652ea9b1a6daf539c3b5b8864111717eec25fc",
+      "drawing.svg": "2853ddf88656c2fd5ab99afd343a35b6634d81cb",
+      "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
+      "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+      "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+      "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+      "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -261,6 +339,16 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 4 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r1: no open medium+"
   }
  ]
 }

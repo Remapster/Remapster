@@ -472,6 +472,50 @@
     "decorator:farm-stairs-arrow": "followed: the arrow stands at (1088,759), points north at K 0.4, its tail on the stairs and its head on the deck clear of the hut, and no line closes the top"
    },
    "summary": "The map reads well and matches the game map: all exits, ways, names and landmarks are there, and all five new remarks are followed. Raised banks round the Manustery are filled as floor and read as a path, and the closed farm field looks as if people could get in. The two low findings for compose are unchanged."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-30T08:39Z",
+   "reviewed": {
+    "decor.svg": "bb8bef913ad49964cb637ca7b411ca7cbd6779f6",
+    "drawing.svg": "2853ddf88656c2fd5ab99afd343a35b6634d81cb",
+    "labels.json": "e9c528dbd683e8e978bad73e1b42a343417ca2cd",
+    "map.svg": "56895c292e3df1fddc8e9a9541abba4715706b3f"
+   },
+   "coverage": {
+    "F-5": "unchanged, solid road side fading at its end, clean",
+    "G-5": "unchanged, clean",
+    "F-6": "unchanged, west road side solid, clean",
+    "G-6": "farm bank is paler now, the road beside it keeps full strength, clean",
+    "I-5": "unchanged, deck fork open, clean",
+    "H-6": "farm bank and rock paler, they meet the full deck corner at (1050,714) cleanly; arrow kept",
+    "I-6": "deck edges and stair sides keep full strength, clean",
+    "H-7": "rock paler with the field round it, still bare inside, lake shores kept, clean",
+    "I-7": "unchanged, deck edges at full strength, clean",
+    "F-7": "unchanged, clean",
+    "G-7": "pale farm bank ends on the full-strength road edge at (916,951), clean",
+    "F-8": "unchanged, clean",
+    "G-8": "junction open; shadow on the level road before the bridge unchanged (F015)",
+    "H-8": "unchanged, lake bridge open, clean",
+    "I-8": "unchanged, way south from the deck open, clean",
+    "H-9": "ridge at d4 has bare paper inside now, its line whole; its foot has no shadow any more, like all other land banks here",
+    "I-9": "road beside the ridge even in tone now, open, clean",
+    "J-8": "unchanged, clean",
+    "J-9": "unchanged, Manustery label clear, clean",
+    "F-9": "unchanged, clean",
+    "G-9": "outcrop at c4 has bare paper inside now, outline whole, clean",
+    "F-10": "unchanged, clean",
+    "G-10": "wall below the outcrop keeps floor on both sides and its shadow, clean",
+    "I-10": "unchanged, road east open, clean",
+    "J-10": "unchanged, clean",
+    "H-10": "bank south of the Manustery has bare paper inside now, its lines and the canal unchanged, clean",
+    "G-11": "unchanged, clean",
+    "H-11": "unchanged, covered way open at its mouths, clean",
+    "I-11": "unchanged, name clear of walls, clean",
+    "K-12": "unchanged; wall-5 still ends square in the open (F020)"
+   },
+   "summary": "Both findings of the last review are fixed: the raised ground round the Manustery is bare paper, and the farm field has paler lines. Nothing else changed and nothing new was found. Two low findings for compose stay open."
   }
  ],
  "findings": [
@@ -1184,6 +1228,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "looked again: the level road before the lake bridge still darkens from about x 912 to 950 on the upper side of wall-1; the height map gives about 4 yalm on road and bridge alike"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nothing changed here: the level road before the lake bridge still darkens on the upper side of wall-1"
     }
    ]
   },
@@ -1440,6 +1491,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "looked again at zoom 10 and 16: wall-5 still ends square at (1407,1522), and so does the north end of wall-t49576 at (1273,1473)"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "nothing changed here: wall-5 still ends square at (1407,1522), and so does the north end of wall-t49576 at (1273,1473)"
     }
    ]
   },
@@ -1462,7 +1520,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "raised banks round the Manustery are filled as street floor",
@@ -1484,6 +1542,13 @@
      "changed": [
       "floor-1"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "bank, ridge and outcrop show bare paper inside, their lines are whole, and the gold of the Manustery covers the floor's open edge with no gap at zoom 6; taking out the narrow shelf at 2.5 yalm is right, as it is shut in on all sides"
     }
    ]
   },
@@ -1503,7 +1568,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "the farm field nobody can get into has lines at full strength",
@@ -1526,6 +1591,13 @@
       "wall-tad6d6",
       "wall-t59d9e"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tad6d6 and wall-t59d9e are paler, the road's edge, the deck's edges and the stairs keep full strength, and the joins are clean; whether the field has a way in is the editors' question, asked in farm-field"
     }
    ]
   }
