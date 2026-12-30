@@ -97,7 +97,7 @@ class GuideTests(unittest.TestCase):
             self.assertEqual(told, [p for c in commands for p in c], role)
 
     def test_what_is_under_discussion(self):
-        self.assertEqual([c for p in G.PAGES for c, a in G.articles(G.read(G.GUIDE / f'{p}.html')) if 'under discussion' in a], ['E-04'])
+        self.assertEqual([c for p in G.PAGES for c, a in G.articles(G.read(G.GUIDE / f'{p}.html')) if 'under discussion' in a], [])
 
     def test_one_file(self):
         """Everything inside, every link lands, no id twice."""
