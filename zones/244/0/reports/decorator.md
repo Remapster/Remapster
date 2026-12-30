@@ -1,4 +1,10 @@
-# Upper Jeuno 244/0, decorator, round r0
+# Upper Jeuno 244/0, decorator, round r1
+
+## Round r1
+- F009: fixed. The gold of M & P's Market reaches the court wall on the north, east and south, as on the game map, and the strip of floor round it is gone. It lies on the wall, a few px further out than the finding's corners, so that no thin sliver is left between two lines.
+- The cartographer closed the east alley with a wall between the two gold halls. The halls still fit it; nothing of mine had to change.
+
+The rest is from round r0.
 
 ## The ticket (N-03)
 - Artisan Bridge had the type door. It now has the type place, the full size for a street, turned 60 degrees along the street, 4 px from where the game map prints it. No letter touches a line. It passes between the two piers, as on the game map.
@@ -14,7 +20,7 @@
 - F007: fixed. The plinth is an outline only, with the floor inside.
 - F002 and F003 are kept: Chocobo Stables stands east of the street on open paper, and all seven shop names have the type building.
 
-Everything else is as in the last run. No water: the map has none.
+Everything else is as in the run before. No water: the map has none.
 
 ## Unsure
 - Artisan Bridge: the letters nearest the piers are about 2.1 and 2.4 px off the drawn lines, a little under the 3 px of N-06. svgq labels reports two walls crossed, because it tests the whole text box. The type region would have more room, but N-03 asks for the largest type that crosses no wall.

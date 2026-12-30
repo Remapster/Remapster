@@ -39,6 +39,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "965839b18f466c75369ae47c2a2a400e3b120cc7",
+    "drawing.svg": "edbb02bdae0eaf6d05d143bbdfa0a9b8c70a6f79",
+    "edges.geojson": "571cef48c0b2420e54852f67a884f52f86468b7e",
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+    "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402",
+    "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -131,6 +150,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "market-on-wall",
+   "applies_to": {
+    "box": [
+     915,
+     732,
+     1003,
+     830
+    ]
+   },
+   "text": "house-market (F009) now covers the strip round shop 447 that nobody reaches, up to wall-t52260 on the north, east and south. The strip needs no closing in the drawing.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -166,6 +204,24 @@
    },
    "outputs": {
     "decor.svg": "161831821a3c35682e850af550826cb7233497a8",
+    "labels.json": "677c6d7ef64f2dc7519745447340f0a08f38db71"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "965839b18f466c75369ae47c2a2a400e3b120cc7",
+    "drawing.svg": "edbb02bdae0eaf6d05d143bbdfa0a9b8c70a6f79",
+    "edges.geojson": "571cef48c0b2420e54852f67a884f52f86468b7e",
+    "features.geojson": "431c70f3892cb4c8e22dcbfb30e160cf904f395a",
+    "frame.json": "0c82e4612a077c83daece81544f9b97ce5e03ad0",
+    "trim.json": "ff8ff570a96bd3ba1887ccbebdba3cc59c586402",
+    "walkable.geojson": "1715ed60856c191602c9ca1b76047578cbfa35ca"
+   },
+   "outputs": {
+    "decor.svg": "09b0aa0cdfc76d5e513968e5a04b4e55ecb9d966",
     "labels.json": "677c6d7ef64f2dc7519745447340f0a08f38db71"
    }
   }
