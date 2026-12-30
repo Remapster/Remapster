@@ -80,7 +80,10 @@ from scipy.sparse.csgraph import connected_components
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import nearest_points, substring
 
+from tools.style import arrows as red_arrows
+
 from . import draw as D
+from . import glow as G
 from . import imgio
 from . import joints as J
 from . import layout as LY
@@ -258,6 +261,14 @@ def read_labels(path):
     return [lab for lab in LY.read_labels(path)[0] if lab.get('id') not in gone]
 
 
+def kind_glows(path):
+    """{kind: glow} that an editor set for all of a kind on the map, from labels.json (glow.py)."""
+    if not os.path.exists(path):
+        return {}
+    with open(path, encoding='utf-8') as fh:
+        return G.of_kinds(json.load(fh))
+
+
 def removed_labels(path):
     """The ids of the labels that an editor removed, which labels.json keeps beside `labels` (SPEC 50)."""
     if not os.path.exists(path):
@@ -274,7 +285,7 @@ def look_problems(lab):
         return []
     if not isinstance(look, dict):
         return ['`look` is not an object']
-    out = [f'`look.{k}` is unknown' for k in look if k not in D.LOOK]
+    out = [f'`look.{k}` is unknown' for k in look if k not in (*D.LOOK, 'glow')] + (G.problems(look['glow'], 'look.glow') if 'glow' in look else [])
     for k, (least, most) in D.LOOK.items():
         if k in look and not D.is_number(look[k]):
             out.append(f'`look.{k}` is not a number')
@@ -286,11 +297,13 @@ def look_problems(lab):
 def label_problems(doc, bundle=None, repo='.', looks=True):
     """What keeps compose from reading a labels.json (parsed): [] when every label is an object with an id of its own,
     and (with `bundle`) compose can draw it: each is drawn here as compose does, so whatever key it needs is missed.
-    With `looks` also what stops nothing: a `look` that compose brings into range."""
+    With `looks` also what stops nothing: a `look` or a kind's `glow` that compose brings into range."""
     labels = doc.get('labels', []) if isinstance(doc, dict) else doc
     if not isinstance(labels, list):
         return ['labels is not a list']
     out, seen = [], set()
+    if looks and isinstance(doc, dict) and isinstance(doc.get(G.KEY, {}), dict):
+        out += [p for kind, glow in doc.get(G.KEY, {}).items() for p in G.problems(glow, f'{G.KEY}.{kind}', share=False)]
     for i, lab in enumerate(labels, 1):
         fid = lab.get('id') if isinstance(lab, dict) else None
         if not isinstance(fid, str) or not fid:
@@ -1692,49 +1705,98 @@ def tinted_labels(root, texts, tokens):
 def glow_labels(root, tokens, tinted=(), glows={}):
     """The soft glow round every label but the `tinted` ones, on darker ground, round which paper shows instead (style guide N-09, `halo`):
     the texts go into `labels.text`, the tinted ones into `labels.on-tint`, over the leaders, and a copy of the first,
-    spread, blurred and in the paper's colour, lightens what lies under them. `glows` ({id: a share}, SPEC 50): each other strength
-    has a group and a glow of its own."""
-    t, k, gen = tokens['shading']['label_glow'], tokens['units']['px_per_map_unit'], by_id(root, 'labels.gen')
+    spread, blurred and in the paper's colour, lightens what lies under them. `glows` ({id: glow}, glow.py): each other glow has a group
+    and a filter of its own. One of its own colour covers what is under it, on darker ground too, under `labels.on-tint.<n>`."""
+    t, k, gen, base = tokens['shading']['label_glow'], tokens['units']['px_per_map_unit'], by_id(root, 'labels.gen'), G.usual(tokens)
     texts = [e for e in gen if isinstance(e.tag, str) and etree.QName(e).localname == 'text' and e not in tinted]
-    if tinted:
-        etree.SubElement(gen, f'{SVG}g', id='labels.on-tint').extend(tinted)
-    if not texts or not t['opacity']:
-        return
-    root.find('svg:defs', NS).extend(fragment(
-        '<filter id="rm-label-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512" color-interpolation-filters="sRGB">'
-        f'<feMorphology in="SourceAlpha" operator="dilate" radius="{t["spread_px"] / k:g}"/>'
-        '<feComponentTransfer><feFuncA type="linear" slope="3"/></feComponentTransfer>'       # a faint label glows as well
-        f'<feGaussianBlur stdDeviation="{t["blur_px"] / 2 / k:g}" result="b"/>'
-        f'<feFlood flood-color="{colour_of(tokens, t["colour"])}"/><feComposite in2="b" operator="in"/></filter>'))
-    groups = {1: []}
-    for e in texts:
-        groups.setdefault(glows.get(e.get('id'), 1), []).append(e)
-    names = {share: f'labels.{{}}.{n}' if n else 'labels.{}' for n, share in enumerate(groups) if groups[share]}
-    for share, name in names.items():             # every glow is under every text
-        if share:
-            gen.extend(fragment(f'<use id="{name.format("glow")}" xlink:href="#{name.format("text")}" href="#{name.format("text")}" filter="url(#rm-label-glow)" '
-                                f'opacity="{min(t["opacity"] * share, 1):g}" style="mix-blend-mode:screen"/>'))
-    for share, name in names.items():
-        etree.SubElement(gen, f'{SVG}g', id=name.format('text')).extend(groups[share])
+    of = lambda e: G.text(got) if 'share' not in (got := glows.get(e.get('id'), {})) else f'share:{got["share"]:g};{G.text(got)}'
+    groups, look = {('text', ''): []}, {}
+    for where, some in (('on-tint', tinted), ('text', texts)):
+        for e in some:
+            glow = glows.get(e.get('id'), {})
+            key = where, of(e) if where == 'text' or 'colour' in glow else ''        # without a colour `halo` has seen to it
+            groups.setdefault(key, []).append(e)
+            look[key] = glow
+    names = {key: f'labels.{{}}.{n}' if key[1] else 'labels.{}' for n, key in enumerate(key for key in groups if key != ('on-tint', '')) if groups[key]}
+
+    def glow_of(key, name):
+        """The filter and the <use> of a group, for the definitions and the layer."""
+        if key[1]:
+            full = G.full(base['paper' if key[0] == 'on-tint' else 'label'], look[key])
+            spread, blur = G.spread_blur(full)
+            opacity, own = full['strength'], look[key].get('colour')
+        else:
+            spread, blur, opacity, own = t['spread_px'], t['blur_px'], t['opacity'], None
+        if not opacity or not spread + blur:
+            return
+        filt = 'rm-label-' + name.format('glow').partition('.')[2] + (G.OWN if own else '')
+        root.find('svg:defs', NS).extend(fragment(
+            f'<filter id="{filt}" filterUnits="userSpaceOnUse" x="0" y="0" width="512" height="512" color-interpolation-filters="sRGB">'
+            + (f'<feMorphology in="SourceAlpha" operator="dilate" radius="{spread / k:g}"/>' if spread and not key[1] else '<feOffset in="SourceAlpha"/>')
+            + '<feComponentTransfer><feFuncA type="linear" slope="3"/></feComponentTransfer>'       # a faint label glows as well
+            + (f'<feGaussianBlur stdDeviation="{blur / 2 / k:g}" result="b"/>' if blur else '<feOffset result="b"/>')
+            + f'<feFlood flood-color="{own or colour_of(tokens, t["colour"])}"/><feComposite in2="b" operator="in"/></filter>'))
+        texts = name.format(key[0])
+        # one of its own may be wide and hard: a line round the letters is round at the corners, feMorphology is not
+        grown = f'stroke="#000" stroke-width="{2 * spread / k:g}" stroke-linejoin="round" ' if spread and key[1] else ''
+        gen.extend(fragment(f'<use id="{name.format("glow")}" xlink:href="#{texts}" href="#{texts}" {grown}filter="url(#{filt})" '
+                            f'opacity="{opacity:g}"' + ('' if own else ' style="mix-blend-mode:screen"') + '/>'))
+
+    for where in ('on-tint', 'text'):             # every glow is under every text of its ground
+        here = [key for key in groups if key[0] == where and groups[key]]
+        for key in here:
+            if key in names:
+                glow_of(key, names[key])
+        for key in here:
+            etree.SubElement(gen, f'{SVG}g', id=names.get(key, 'labels.{}').format(where)).extend(groups[key])
+
+
+def symbols_with(root, stencils):
+    """The <use>s of these stencils on the map."""
+    names = {f'#rm-{n}' for n in stencils}
+    return [u for gid in ('decorations.gen', 'buildings.gen') for u in by_id(root, gid).iter(f'{SVG}use')
+            if (u.get('href') or u.get(SR.XLINK)) in names]
+
+
+def settle_glows(root, tokens, kinds):
+    """Every symbol whose glow is not the usual one gets all of it in `data-glow`: its own values over those of its kind (glow.py), so
+    that the map alone says how each is drawn."""
+    for u in symbols_with(root, (*tokens['halo']['stencils'], *G.ARROWS)):
+        glow = G.merged(kinds.get(G.kind_of_stencil((u.get('href') or u.get(SR.XLINK))[4:])), G.parse(u.get(G.ATTR)))
+        if glow:
+            u.set(G.ATTR, G.text(glow))
+        else:
+            u.attrib.pop(G.ATTR, None)
 
 
 def halo(root, tokens, labels=(), hidden=(), addon=True, glows={}):
     """The paper round the symbols (style guide L-06) and round `labels`, those on a tint (N-09): a mask, soft at its edge,
     that takes half of the floor, the water, the tones and shadows on them and the decorator's fills round every symbol
-    in `halo.stencils`, and no line. Round what is `hidden` there is none; round a label in `glows`
-    ({id: a share}, SPEC 50) there is that share of it, at most all. (How many symbols; with `addon`, the paper round them
-    alone, a vectors.Shade, or None.)"""
-    t = tokens['halo']
-    names = {f'#rm-{n}' for n in t['stencils']}
-    uses = [u for gid in ('decorations.gen', 'buildings.gen') for u in by_id(root, gid).iter(f'{SVG}use')
-            if (u.get('href') or u.get(SR.XLINK)) in names and u.get('id') not in hidden]
-    labels = [copy.deepcopy(e) for e in labels if e.get('id') not in hidden and glows.get(e.get('id'), 1)]
-    for e in labels:
-        e.set('style', f'{e.get("style", "")};fill-opacity:1'.lstrip(';'))             # a faint label as well
-    if not uses and not labels:
-        return 0, None
+    in `halo.stencils`, and no line. Round what is `hidden` there is none. A symbol with a `data-glow` (settle_glows) and a label in
+    `glows` ({id: glow}, glow.py) have a width, softness and strength of their own; one with a colour of its own has that round it
+    instead (`coloured`). (How many symbols; with `addon` {mask: vectors.Shade} of the paper round them alone, `rm-halo`, and of
+    each colour.)"""
+    t, base = tokens['halo'], G.usual(tokens)['paper']
+    uses = [u for u in symbols_with(root, t['stencils']) if u.get('id') not in hidden]
+    usual, around, own = (t['spread_px'], t['blur_px'], t['strength']), {}, {}
 
-    def paper(shapes):
+    def ways(glow):
+        full = G.full(base, glow)
+        return (*G.spread_blur(full), full['strength']) if glow else usual
+    for u in uses:
+        glow = G.parse(u.get(G.ATTR))
+        (own.setdefault((ways(glow), glow['colour'], _home(u)[0]), []) if 'colour' in glow else around.setdefault(ways(glow), ([], []))[0]).append(u)
+    for e in labels:
+        glow = glows.get(e.get('id'), {})
+        if e.get('id') in hidden or 'colour' in glow:
+            continue
+        e = copy.deepcopy(e)
+        e.set('style', f'{e.get("style", "")};fill-opacity:1'.lstrip(';'))             # a faint label as well
+        around.setdefault(ways(glow), ([], []))[1].append(e)
+    around = {k: v for k, v in around.items() if k[2] and k[0] + k[1]}
+    own = {k: v for k, v in own.items() if k[0][2] and k[0][0] + k[0][1]}
+
+    def paper(shapes, spread, blur, strength):
         """How much of what lies under the paper round `shapes` it takes, 0 to 1."""
         alone = etree.Element(f'{SVG}svg', viewBox='0 0 512 512', nsmap=root.nsmap)
         for e in (*root.iter(f'{SVG}style'), *root.iter(f'{SVG}symbol'), *shapes):
@@ -1742,15 +1804,17 @@ def halo(root, tokens, labels=(), hidden=(), addon=True, glows={}):
         png = subprocess.run(['rsvg-convert', '-w', str(HALO_GRID), '-h', str(HALO_GRID)], input=etree.tostring(alone), stdout=subprocess.PIPE, check=True)
         ink = np.asarray(Image.open(io.BytesIO(png.stdout)).convert('RGBA'))[..., 3] > 100
         px = HALO_GRID / 2048
-        wide = ndimage.distance_transform_edt(~ink) <= t['spread_px'] * px
-        return t['strength'] * ndimage.gaussian_filter(wide.astype(np.float32), t['blur_px'] / 2 * px)
+        wide = ndimage.distance_transform_edt(~ink) <= spread * px
+        return strength * ndimage.gaussian_filter(wide.astype(np.float32), blur / 2 * px)
 
-    fainter = {}
-    for e in labels:
-        if glows.get(e.get('id'), 1) < 1:
-            fainter.setdefault(glows[e.get('id')], []).append(e)
-    plain = [*uses, *(e for e in labels if glows.get(e.get('id'), 1) >= 1)]
-    taken = functools.reduce(np.maximum, [*([paper(plain)] if plain else []), *(np.float32(share) * paper(some) for share, some in fainter.items())])
+    shades = coloured(root, {k: paper(some, *k[0]) for k, some in own.items()}, own) if own else {}
+    if not around:
+        return len(uses), shades if addon else {}
+    most = lambda shares: functools.reduce(np.maximum, shares)
+    taken = most([paper([*some, *names], *way) for way, (some, names) in around.items()])
+    if addon and any(some for some, _ in around.values()):
+        alone = most([paper(some, *way) for way, (some, _) in around.items() if some]) if any(names for _, names in around.values()) else taken
+        shades['rm-halo'] = V.Shade(1 - alone, HALO_GRID)
     grey = np.rint(255 * (1 - taken)).astype(np.uint8)
     # a picture, as the other masks: an SVG filter would run again for every group the mask lies on
     root.find('svg:defs', NS).extend(fragment('<mask id="rm-halo" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
@@ -1778,14 +1842,62 @@ def halo(root, tokens, labels=(), hidden=(), addon=True, glows={}):
             e.set('class', ' '.join(c for c in cls_of(e) if c in fills))
             e.addnext(line)
         e.set('mask', 'url(#rm-halo)')
-    return len(uses), V.Shade(1 - (paper(uses) if labels else taken), HALO_GRID) if uses and addon else None
+    return len(uses), shades if addon else {}
 
 
-def light_under(root, hidden=()):
+def _home(u):
+    """The group of the layer that a symbol is in, and the piece of that group: itself, or what it is part of."""
+    piece = u
+    while '.gen' not in (piece.getparent().get('id') or ''):
+        piece = piece.getparent()
+    return piece.getparent(), piece
+
+
+def coloured(root, shares, symbols):
+    """A glow of its own colour round symbols, over all that lies under them, lines too: a sheet of the colour in the group that they are
+    in, with the glow as its mask. All sheets of a group are under the first symbol of it that has one, so none lies over another of these.
+    `shares` {(way, colour, group): how strong it is, 0 to 1}, `symbols` {the same: [<use>]}. {the mask's id: vectors.Shade}."""
+    out, pieces = {}, {}
+    for (_, _, group), some in symbols.items():
+        pieces.setdefault(group, set()).update(_home(u)[1] for u in some)
+    first = {group: next(e for e in group if e in some) for group, some in pieces.items()}
+    for n, (key, share) in enumerate(shares.items(), 1):
+        mask, (_, colour, group) = f'rm-glow.{n}', key
+        root.find('svg:defs', NS).extend(fragment(f'<mask id="{mask}" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">'
+                                                  f'<image x="0" y="0" width="512" height="512" preserveAspectRatio="none" href="{png_uri(np.rint(255 * share).astype(np.uint8))}"/></mask>'))
+        out[mask] = V.Shade(share, HALO_GRID)
+        first[group].addprevious(fragment(f'<rect id="glow.{n}{G.OWN}" x="0" y="0" width="512" height="512" fill="{colour}" mask="url(#{mask})"/>')[0])
+    return out
+
+
+def own_rings(g, glow, colour):
+    """The strokes of the glow round a red arrow anew, for a full `glow`. In a `colour` of its own it covers what is under it, where the
+    usual one only lightens."""
+    d = g[0].get('d')
+    g[:] = fragment(''.join(f'<path stroke-width="{w:.4g}" stroke-opacity="{o:.3g}" d="{d}"/>' for w, o in red_arrows.rings({**glow, 'softness': min(glow['softness'], 1)})))
+    if colour:
+        g.set('class', LIGHT_BORDER)
+        g.set('stroke', colour)
+        g.attrib.pop('style', None)
+
+
+def light_under(root, tokens, hidden=()):
     """The light border of the red arrows lightens the ground and no line (style guide L-06, E-09): it leaves their
     symbols and goes into `steps.gen.light`, over floor, water and shades and under every line; the red stays where it
     is. What is `hidden` has none. How many."""
     defs, uses = root.find('svg:defs', NS), []
+
+    def name_of(use, light, own):
+        """The symbol of the glow round one arrow: `light`, or one of its own for a `data-glow` (settle_glows)."""
+        glow = G.parse(use.get(G.ATTR))
+        if glow and G.text(glow) not in own:
+            other = copy.deepcopy(light)
+            other.set('id', f'{light.get("id")}.{len(own) + 1}{G.OWN if "colour" in glow else ""}')
+            for g in other:
+                own_rings(g, G.full(G.usual(tokens)['arrow'], glow), glow.get('colour'))
+            light.addnext(other)
+            own[G.text(glow)] = other.get('id')
+        return own[G.text(glow)] if glow else light.get('id')
     for symbol in defs.findall('svg:symbol', NS):
         if not any(LIGHT_BORDER in cls_of(g) for g in symbol):
             continue
@@ -1794,11 +1906,10 @@ def light_under(root, hidden=()):
         for own, out in ((symbol, True), (light, False)):
             for g in [g for g in own if (LIGHT_BORDER in cls_of(g)) == out]:
                 own.remove(g)
-        uses += [(u, light.get('id')) for gid in ('decorations.gen', 'buildings.gen')
-                 for u in by_id(root, gid).iter(f'{SVG}use')
-                 if (u.get('href') or u.get(SR.XLINK)) == f'#{symbol.get("id")}'
-                 and not any(a.get('id') in hidden for a in (u, *u.iterancestors()))]
         symbol.addnext(light)
+        own = {}
+        uses += [(u, name_of(u, light, own)) for u in symbols_with(root, [symbol.get('id')[3:]])
+                 if not any(a.get('id') in hidden for a in (u, *u.iterancestors()))]
     if not uses:
         return 0
     group = etree.Element(f'{SVG}g', id='steps.gen.light')
@@ -3510,7 +3621,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()) + D.grid_letters(tokens))
     doc = ornaments(bundle, labels, repo, not preview, removed_labels(labels_path)) if with_labels else None
     items = label_items(doc) if doc else []
-    glows = {o['id']: look['glow'] for o in items if 'glow' in (look := D.look_of(o))}
+    kinds = kind_glows(labels_path) if with_labels else {}
+    glows = {o['id']: glow for o in items if (glow := G.merged(kinds.get(G.kind_of_label(o)), D.look_of(o).get('glow')))}
     if doc:
         name = zone_namer(repo)
         add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in items))
@@ -3546,9 +3658,10 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     standing = W.stand(root, trees, tokens, hidden)
     texts = [e for e in by_id(root, 'labels.gen') if isinstance(e.tag, str) and etree.QName(e).localname == 'text']
     tinted = tinted_labels(root, texts, tokens) if texts else []
+    settle_glows(root, tokens, kinds)
     halos, symbols = halo(root, tokens, tinted, hidden, not preview, glows)
     glow_labels(root, tokens, tinted, glows)
-    light_under(root, hidden)
+    light_under(root, tokens, hidden)
     place_live(root, live)                        # last: nothing else may know of them
     place_banner(root, banner)
 
@@ -3562,10 +3675,11 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         shades = {f'rm-{k}': [V.Shade(g[2] / 255, RL.GRID, g[0])] for k, g in grey.items() if g}
         shades['rm-way-fade'] = [V.Shade(g / 255, WAY_GRID, win) for win, g in way_fade]
         shades |= {k: [v] for k, v in (('rm-tone-light', heights.light), ('rm-water-fade', fade and V.Shade(fade[2], fine, fade[0])),
-                                       ('rm-sea-fade', sea and V.Shade(sea[1], SEA_GRID)), ('rm-halo', symbols)) if v}
+                                       ('rm-sea-fade', sea and V.Shade(sea[1], SEA_GRID)), *symbols.items()) if v}
         V.add(root, {**shades, 'ways': seams}, tokens)            # last: from what is there, hidden or not
     cut = end_at_grid(root, tokens)               # after them: the addon's lines go on
-    PR.recolour(root, theme, {*copied['layers'], *copied['defs']})       # of all that is there by now
+    chosen = {i for e in root.iter() if isinstance(e.tag, str) and G.CHOSEN.search(i := e.get('id') or '')}
+    PR.recolour(root, theme, {*copied['layers'], *copied['defs'], *chosen})       # of all that is there by now
     if not preview:                               # the roles see flat paper
         PR.lay(by_id(root, 'texture.gen'), theme.name)
     contract = contract_missing(root, bundle, levels, repo)

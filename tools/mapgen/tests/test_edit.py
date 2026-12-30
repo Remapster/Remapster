@@ -163,7 +163,11 @@ class Calls(Served):
     def test_the_start_has_the_stencils_and_the_kinds(self):
         got = self.call('GET', '/api/start')[1]
         self.assertIn({'id': 'pond', 'name': 'Pond or spring', 'layer': 'water', 'class': 'rm-f-pond', 'closed': True, 'attrs': {}}, got['kinds'])
-        self.assertEqual({'id', 'name', 'size', 'anchor', 'attrs', 'symbol'}, set(got['stencils'][0]))
+        self.assertEqual({'id', 'name', 'size', 'anchor', 'attrs', 'symbol', 'glow', 'kind', 'kind_name'}, set(got['stencils'][0]))
+        by = {s['id']: s for s in got['stencils']}
+        self.assertEqual([(by[i].get('glow'), by[i].get('kind')) for i in ('one-way', 'two-way', 'bush-2', 'ship-ferry')], [('arrow', 'red-arrow')] * 2 + [('paper', 'bush'), (None, None)])
+        self.assertTrue(by['one-way']['outline'].startswith('M') and 'rm-glow' not in by['one-way']['symbol'])
+        self.assertIn('rm-f-water', got['gives_way'])
         self.assertEqual([s['id'] for s in got['stencils'] if s['attrs'] == {'data-live': 'ship'}], ['ship-airship', 'ship-ferry', 'ship-manaclipper'])
         self.assertEqual({s['id']: s['zones'] for s in got['stencils'] if 'zones' in s}, {'tower-horutoto': [115, 95], 'crag': [102, 108, 117], 'watchtower-aht-urhgan': [51, 52], 'watchtower-whitegate': [51, 52], **{f'burrow-{n}': [105, 84] for n in ('hill', 'door-south-west', 'door-south-east', 'door-north-west', 'door-north-east')}})
 

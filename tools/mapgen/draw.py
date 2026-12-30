@@ -16,6 +16,8 @@ from xml.sax.saxutils import escape, quoteattr
 import numpy as np
 from scipy import ndimage
 
+from . import glow as G
+
 STENCIL_DIR = 'assets/stencils'
 CAP = 7                      # points of the round end of an uneven line
 SYMBOL_RE = re.compile(r'<symbol\b.*?</symbol>', re.S)
@@ -247,16 +249,19 @@ HEAD = (7.0, 5.0, 2.0)      # map units: an arrowhead's length (28 px), width (2
 HEAD_LEAST = 0.75           # the smallest head of a short arrow, as a share of HEAD (21 x 15 px)
 HEAD_LENGTHS = (13.0, 20.0) # map units, tail to tip: up to 52 px an arrow has the smallest head, from 80 px on the whole one
 HOME_ARROW = 12.0           # map units: the longest arrow of an exit to the Residential Area (style guide E-07)
-LOOK = {'size': (0.3, 4.0), 'opacity': (0.0, 1.0), 'glow': (0.0, 3.0)}     # a label's own `look`, the least and the most (SPEC 50)
+LOOK = {'size': (0.3, 4.0), 'opacity': (0.0, 1.0)}     # a label's own `look`, the least and the most (SPEC 50); its `glow` is glow.py's
 STRINGS = {'exit.residential': 'Residential Area', 'map.link.sub': '(Map #{n})', 'map.link': 'Map #{n}',
            'map.subtitle': 'Map #{n}'}
 
 
 def look_of(o):
-    """The `look` of a label or ornament: the size and the glow as shares of its style's, the opacity in place of it. The nearest that is
-    allowed of a number out of range; what is no number is as the style has it."""
+    """The `look` of a label or ornament: the size as a share of its style's, the opacity in place of it, the glow as glow.read has it. The
+    nearest that is allowed of a number out of range; what is no number is as the style has it."""
     look = o.get('look')
-    return {k: min(max(look[k], least), most) for k, (least, most) in LOOK.items() if is_number(look.get(k))} if isinstance(look, dict) else {}
+    if not isinstance(look, dict):
+        return {}
+    glow = G.read(look.get('glow'))
+    return {**{k: min(max(look[k], least), most) for k, (least, most) in LOOK.items() if is_number(look.get(k))}, **({} if glow is None else {'glow': glow})}
 
 
 def is_number(v):

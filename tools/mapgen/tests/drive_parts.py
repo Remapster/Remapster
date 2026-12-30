@@ -1,7 +1,7 @@
 """python -m tools.mapgen.tests.drive_parts CHECKOUT [--part N] [--shots DIR] [--reset]: drives the remarks and the shapes of the page of `mg edit`.
 
-Like drive_edit, whose browser and rules it has: a throwaway checkout, with the maps 230/0, 245/0, 82/0, 103/0, 104/0, 111/0 and 123/0. It places remarks, writes and
-draws, saves them and looks at the files; then it moves, turns, reshapes, adds and removes stencils and shapes, saves, composes, and looks
+Like drive_edit, whose browser and rules it has: a throwaway checkout, with the maps 230/0, 245/0, 25/0, 82/0, 103/0, 104/0, 111/0, 123/0 and 176/4. It places remarks, writes and
+draws, saves them and looks at the files; it sets glows; then it moves, turns, reshapes, adds and removes stencils and shapes, saves, composes, and looks
 at the file and at the new picture.
 """
 import json
@@ -12,6 +12,8 @@ import time
 
 from PIL import Image
 
+from ...style import arrows
+from ..editdoc import data_of
 from . import drive_edit
 from .drive_edit import ALT, CTRL, SHIFT, Drive, until
 
@@ -19,7 +21,8 @@ from .drive_edit import ALT, CTRL, SHIFT, Drive, until
 class Parts(Drive):
     PARTS = (('remarks', 'remarks_there', 'older_draft', 'bad_file', 'over_a_save', 'without_text', 'left'),
              ('older_shapes', 'shapes', 'nodes', 'new_shapes', 'compose', 'alternate', 'left_shape',
-              'by_nodes', 'small_things', 'one_below', 'at_the_edge', 'a_group', 'said', 'back_in_place', 'order_alone', 'compose_while_drawing', 'held_back'))
+              'by_nodes', 'small_things', 'one_below', 'at_the_edge', 'a_group', 'said', 'back_in_place', 'order_alone', 'compose_while_drawing', 'held_back'),
+             ('glow_of_labels', 'glow_of_shapes', 'glow_under_its_own', 'glow_of_arrows'))
 
     def pictures(self):
         self.wait('tab.stage?.ready && !tab.next && !asked && [...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
@@ -1168,6 +1171,132 @@ class Parts(Drive):
         time.sleep(.5)
         self.ok(f'no frame of {js("frames")} without the land {js("empty")}', js('empty') == [])
         os.remove(path)
+
+    # ---- glows
+    def slide(self, name, a, b):
+        """Drag the slider from one share of its length to another."""
+        find = f"document.querySelector('#panel input[type=range][aria-label=\"{name}\"]')"
+        self.wait(f'!!{find}', f'the slider {name}')
+        p = self.js(f"(() => {{ const e = {find}; e.scrollIntoView({{ block: 'center' }}); const r = e.getBoundingClientRect(); return [r.left, r.top + r.height / 2, r.width]; }})()")
+        self.b.drag([p[0] + p[2] * a, p[1]], [p[0] + p[2] * b, p[1]])
+        self.quiet()
+
+    def number(self, name, v):
+        self.field(name)
+        self.b.key('a', CTRL)
+        self.b.type(str(v))
+        self.b.key('Enter')
+        self.quiet()
+
+    def glow_of_labels(self):
+        b, js = self.b, self.js
+        i = js("""(() => { const all = tab.state.labels.filter(e => tab.stage.nodes.has(e.id)), of = k => all.filter(e => labelKind(e) === k).length;
+            return all.filter(e => hitAt(centre(KINDS.label.geom(tab, e.id))) === 'label:' + e.id).sort((a, b) => of(labelKind(b)) - of(labelKind(a)))[0].id; })()""")
+        b.click(self.middle(i))
+        kind, n = js(f"labelKind(entry(tab, '{i}'))"), js('tab.undo.length')
+        opacity = lambda j: float(js(f"tab.stage.nodes.get('{j}').glow.getAttribute('opacity')"))
+        self.slide('Width', .3, .5)
+        self.ok('a slider sets the width of this one alone, one step', 8 < self.label(i)['look']['glow']['width_px'] < 12 and js('tab.undo.length') == n + 1 and js('Object.keys(tab.state.glow).length') == 0)
+        self.number('Strength in %', 90)
+        self.ok('a typed number counts, and is drawn', self.label(i)['look']['glow']['strength'] == .9 == opacity(i))
+        self.shot('glow-label')
+        cut = js("""tab.state.labels.filter(e => { const n = tab.stage.nodes.get(e.id); if (!n) return false; const b = n.glow.getBBox(), [x, y, w, h] = ['x', 'y', 'width', 'height'].map(k => +n.filter.getAttribute(k));
+            return b.x < x || b.y < y || b.x + b.width > x + w || b.y + b.height > y + h; }).map(e => e.id)""")
+        self.ok(f'no glow is cut off, of a turned label neither: {cut}', js("tab.state.labels.some(e => shownOf(tab, e)?.d.turn)") and not cut)
+        self.button('All of its kind')
+        self.number('Strength in %', 20)
+        self.ok('one value for the kind, no copy on each', js('tab.state.glow') == {kind: {'strength': .2}} and js("tab.state.labels.filter(e => e.look?.glow).length") == 1)
+        same = js(f"tab.state.labels.filter(e => labelKind(e) === '{kind}' && e.id !== '{i}' && tab.stage.nodes.has(e.id)).map(e => e.id)")
+        self.ok(f'{len(same)} others of the kind follow at once, the one with its own does not', len(same) > 1 and all(opacity(j) == .2 for j in same) and opacity(i) == .9)
+        other = js(f"tab.state.labels.find(e => e.id !== '{i}' && labelKind(e) === '{kind}').id")
+        js(f"select(tab, ['label:{other}'])")
+        self.quiet()
+        self.ok('for another one it is only that one again', js("[...document.querySelectorAll('#panel button')].find(b => b.textContent === 'Only this one').getAttribute('aria-pressed')") == 'true')
+        js(f"select(tab, ['label:{i}'])")
+        self.quiet()
+        self.button('All of its kind')
+        self.button('Take their own glow away')
+        self.quiet()
+        self.ok('now all are as their kind', not self.label(i).get('look', {}).get('glow') and opacity(i) == .2)
+        b.key('z', CTRL)
+        self.ok('undo', self.label(i)['look']['glow']['strength'] == .9)
+        b.key('z', CTRL)
+        self.ok('undo of the kind', js('Object.keys(tab.state.glow).length') == 0)
+        b.key('y', CTRL)
+        self.ok('redo', js('tab.state.glow') == {kind: {'strength': .2}})
+        self.button('Only this one')
+        self.button('Width, softness, strength and colour as they usually are')
+        self.ok('the usual look', not self.label(i).get('look', {}).get('glow'))
+        b.key('z', CTRL)
+        self.quiet()
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('the file has both', self.file('230/0', 'labels.json')['glow'] == {kind: {'strength': .2}} and self.saved('230/0', i)['look']['glow']['strength'] == .9)
+
+    def glow_of_shapes(self):
+        b, js = self.b, self.js
+        self.open('104', '104/0')
+        self.button('Edit stencils')
+        self.ready()
+        i, k = js("(() => { const all = itemsOf(tab.state).filter(i => i.attrs.href === '#rm-conifer' && hitAt(formOf(i).use.at) === 'item:' + i.id).map(i => i.id); return [all[0], all[1]]; })()")
+        self.zoom(i, 2)
+        b.click(self.at(f"formOf(item(tab, '{i}')).use.at"))
+        self.number('Width in px', 6)
+        self.number('Softness in %', 0)
+        self.ok('in data-glow, in the order of the file', self.item(i)['attrs']['data-glow'] == 'width_px:6;softness:0')
+        around = lambda j, what: js(f"(() => {{ const n = tab.stage.decor.nodes.get('{j}'), e = n.around; return {what}; }})()")
+        self.ok('a line round its shapes grows it, by 6 px on each side', abs(float(around(i, "parseFloat(e.style.getPropertyValue('--grow'))")) * float(around(i, "Math.abs(e.transform.baseVal.consolidate().matrix.a)")) - 12) < .1)
+        js("(() => { const e = document.querySelector('#panel input[type=color]'); e.value = '#ff0000'; e.dispatchEvent(new Event('input')); e.dispatchEvent(new Event('change')); })()")
+        self.quiet()
+        self.ok('a colour lies over the lines, and not in the fills', self.item(i)['attrs']['data-glow'].endswith(';colour:#ff0000') and around(i, 'e.parentNode === tab.stage.decor.tints.standing'))
+        self.shot('glow-shape')
+        self.ok('what gives way to paper is filled under it, and only there', js("(() => { const all = [...tab.stage.decor.nodes.values()].filter(n => n.fill); return all.length > 0 && all.every(n => getComputedStyle(n.e).fill === 'none' && getComputedStyle(n.fill).fill !== 'none'); })()"))
+        self.button('All of its kind')
+        self.number('Strength in %', 100)
+        self.ok('every conifer follows at once', js("itemsOf(tab.state).filter(i => i.attrs.href === '#rm-conifer').every(i => tab.stage.decor.nodes.get(i.id).around.getAttribute('opacity') === '1')") and 'data-glow' not in self.item(k)['attrs'])
+        self.button('Only this one')
+        b.key('s', CTRL)
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.ok('the file has both', self.file('104/0', 'labels.json')['glow'] == {'conifer': {'strength': 1}} and
+                data_of(os.path.join(self.repo, 'zones/104/0/decor.svg')).decode().count('data-glow="width_px:6;softness:0;colour:#ff0000"') == 1)
+        self.b.call('Page.reload')
+        self.wait("typeof tab !== 'undefined' && tab?.map === '104/0' && !!tab.state && tab.stage?.ready", 'open again', 30)
+        self.ok('saved and not composed: the page draws the shapes itself', js('ownShapes(tab)'))
+
+    def glow_under_its_own(self):
+        """A stencil that does not stand over the others, as a waterfall: a colour round it lies under it, and over what is before it."""
+        js = self.js
+        self.open('25/0', '25/0')
+        self.button('Edit stencils')
+        self.ready()
+        i = js("itemsOf(tab.state).find(i => i.attrs.href === '#rm-waterfall').id")
+        js(f"commit(tab, setItem(tab.state, '{i}', x => withAttrs(x, {{ 'data-glow': 'width_px:9;colour:#00ff00' }})))")
+        self.quiet()
+        self.ok('the colour is right under the waterfall', js(f"(() => {{ const n = tab.stage.decor.nodes.get('{i}'); return n.around.parentNode.nextSibling === n.e && !stands(n.i); }})()"))
+        js(f"commit(tab, setItem(tab.state, '{i}', x => withAttrs(x, {{ 'data-glow': undefined }})))")
+        self.quiet()
+        self.ok('and gone again', js(f"(() => {{ const n = tab.stage.decor.nodes.get('{i}'); return n.around.parentNode === tab.stage.decor.groups.paper && !tab.dirty; }})()"))
+
+    def glow_of_arrows(self):
+        """The rings of the page are those of compose."""
+        js = self.js
+        for v in ({'width_px': 4, 'softness': .6, 'strength': .9}, {'width_px': 20, 'softness': 1, 'strength': 1}, {'width_px': 3, 'softness': 0, 'strength': .5}, {'width_px': .2, 'softness': 1, 'strength': 1}):
+            page, ours = js(f'rings({json.dumps(v)})'), arrows.rings(v)
+            self.ok(f'the rings of {v}', len(page) == len(ours) and all(abs(x - y) < .001 for a, c in zip(page, ours) for x, y in zip(a, c)))
+        self.open('176/4', '176/4')
+        self.wait("tab?.map === '176/4' && !!tab.state && tab.stage?.ready", 'open', 30)
+        self.button('Edit stencils')
+        self.ready()
+        i = js("itemsOf(tab.state).find(i => /-way$/.test(i.attrs.href)).id")
+        self.zoom(i, 3)
+        js(f"select(tab, ['item:{i}'])")
+        n = js(f"tab.stage.decor.nodes.get('{i}').around.childElementCount")
+        self.slide('Width', .2, .6)
+        self.ok('a wider glow has more rings, under the lines', js(f"tab.stage.decor.nodes.get('{i}').around.childElementCount") > n and js(f"tab.stage.decor.nodes.get('{i}').around.parentNode === tab.stage.decor.groups.light"))
+        self.button('Width: the usual one')
+        self.quiet()
+        self.ok('and back', js(f"tab.stage.decor.nodes.get('{i}').around.childElementCount") == n and 'data-glow' not in self.item(i)['attrs'] and not js('tab.dirty'))
+        self.shot('glow-arrow')
 
     def git(self):
         return subprocess.run(['git', '-C', self.repo, 'status', '--porcelain', '--', 'zones'], stdout=subprocess.PIPE, encoding='utf-8').stdout.replace(' M ', '').replace('?? ', '').split('\n')[:-1]

@@ -29,21 +29,25 @@ from . import compose as C
 from . import draw as D
 from . import edge as EG
 from . import editdecor
+from . import glow as G
 from . import layout as LY
 from . import paper as PR
 from . import picture as P
 from . import title as T
 from .imgio import atomic_write
 
-VERSION = 1                         # of the pictures: another number makes them all again
+VERSION = 2                         # of the pictures: another number makes them all again
 FOLDER = 'build/edit/pics'
 STAMP = re.compile('[0-9a-f]{12}')
 KEEP = 3                            # stamps of a map: `whole` of the map before a compose is one
 SMALL, LARGE = 2048, 4096           # px of `below`: the one to begin with, and the sharp one
 OUTSIDE = '#1b1b1d'                 # what lies outside a torn edge: the page's own ground
 BELOW, SHARP, GRID, EDGE, WHOLE = 'below.png', 'below-large.png', 'grid.png', 'edge.png', 'whole.png'
-BARE, BARE_SHARP = 'bare.png', 'bare-large.png'                         # for the shapes of decor.svg, which the page then draws by itself
-PICTURES = BELOW, SHARP, GRID, EDGE, WHOLE, BARE, BARE_SHARP
+# For the shapes of decor.svg, which the page then draws by itself: the ground alone, and the lines over it. The glow is between the two
+BARE, BARE_SHARP, LINES, LINES_SHARP = 'bare.png', 'bare-large.png', 'lines.png', 'lines-large.png'
+LAND = {BARE: SMALL, BARE_SHARP: LARGE, LINES: SMALL, LINES_SHARP: LARGE}
+PICTURES = BELOW, SHARP, GRID, EDGE, WHOLE, *LAND
+GROUND = 'water', 'terrain', 'shading'                                  # the layers under the light of the red arrows (compose.light_under)
 LIVE = 'labels.gen', 'ornaments.gen', 'grid.gen', 'texture.gen'         # what `below` is without
 SVG = C.SVG
 HALO = 'url(#rm-halo)'
@@ -125,8 +129,8 @@ def stamp_of(bundle):
 
 
 def pics(bundle):
-    """The names of a map's pictures as it is now, for `path`, and what the page needs to draw labels over them: `css` (tokens.css)
-    and `defs` (the filters of the glow) in the colours of the map's theme. `paper` has files of the repository."""
+    """The names of a map's pictures as it is now, for `path`, and what the page needs to draw over them: `css` (tokens.css)
+    and `glow` (the usual ones, glow.usual) in the colours of the map's theme. `paper` has files of the repository."""
     stamp, theme = stamp_of(bundle), _theme(bundle)
     here = folder(bundle, stamp)
     if not os.path.isdir(here):
@@ -139,7 +143,7 @@ def pics(bundle):
     sheet = {i.rpartition('.')[2]: f for i, _, f in PR.files(theme.name)}
     return {'stamp': stamp, 'size': LARGE, 'below': BELOW, 'below_large': SHARP, 'grid': GRID, 'edge': EDGE if torn else None,
             'paper': None if PR.missing(theme.name, bundle.repo) else sheet, 'whole': WHOLE, 'bare': BARE, 'bare_large': BARE_SHARP,
-            'css': css(bundle), 'defs': glows(bundle)}
+            'lines': LINES, 'lines_large': LINES_SHARP, 'css': css(bundle), 'glow': glows(bundle)}
 
 
 def path(bundle, stamp, name):
@@ -173,8 +177,8 @@ def _make(bundle, stamp, name):
         if name == SHARP:                        # nobody waits for this one, so the ground for `draw` comes with it
             _tint(bundle, stamp)
         return _png(svg, SMALL if name == BELOW else LARGE)
-    if name in (BARE, BARE_SHARP):
-        return _png(_land(bundle), SMALL if name == BARE else LARGE)
+    if name in LAND:
+        return _png(_land(bundle, name in (LINES, LINES_SHARP)), LAND[name])
     if name == WHOLE:
         with _rsvgs, open(_map(bundle), 'rb') as fh:
             img = P.render(fh.read(), bundle.repo)
@@ -194,8 +198,8 @@ def _read(bundle):
 
 
 def _bare(root):
-    """The map without the paper round its symbols and labels, and without what only the addon draws."""
-    for el in root.xpath('//*[@data-for="addon"] | //*[@id="rm-halo"]'):
+    """The map without the paper and colours round its symbols and labels, and without what only the addon draws."""
+    for el in root.xpath('//*[@data-for="addon"] | //*[@id="rm-halo"] | //*[starts-with(@id, "rm-glow.")] | //*[starts-with(@mask, "url(#rm-glow.")]'):
         el.getparent().remove(el)
     for el in root.xpath('//*[@mask=$m]', m=HALO):
         del el.attrib['mask']
@@ -206,7 +210,7 @@ def _below(bundle):
     """The map under its labels. The paper round labels on darker ground is in one mask with the paper round the symbols: that mask
     is made again from the symbols alone, so that a label that moves leaves no pale spot."""
     root = EG.off(_read(bundle))
-    if C.by_id(root, 'labels.on-tint') is not None:
+    if C.by_id(root, 'labels.on-tint') is not None:             # each symbol says by itself what glow it has
         C.halo(_bare(root), _tokens(bundle.repo), (), C.hidden_ids(bundle.map, bundle.repo), addon=False)
     return _without(root, LIVE)
 
@@ -218,9 +222,12 @@ def _without(root, ids):
     return etree.tostring(root)
 
 
-def _land(bundle):
-    """The map without its labels, its decor and its paper: what is left is see-through, so that the page can lay it over the water."""
-    return _without(_bare(EG.off(_read(bundle))), (*LIVE, *editdecor.BARE, 'paper'))
+def _land(bundle, lines):
+    """The map without its labels, its decor and its paper: what is left is see-through, so that the page can lay it over the water. The
+    ground alone, or the `lines` and all else that lies over the light of the red arrows."""
+    root = _bare(EG.off(_read(bundle)))
+    ids = [lid for lid, _ in C.layer_ids(bundle.repo) if (lid in GROUND) == lines]
+    return _without(root, (*LIVE, *editdecor.BARE, 'steps.gen.light', 'paper', *ids))
 
 
 def _alone(root, *parts):
@@ -269,16 +276,10 @@ def css(bundle):
 
 
 def glows(bundle):
-    """The two filters that make a label's letters into what lies under them, as compose.glow_labels and compose.halo have them:
-    `rm-label-glow`, to be blended with screen, and `rm-label-paper` for a label on darker ground."""
-    tokens, theme = _tokens(bundle.repo), _theme(bundle)
-    k, colour, out = tokens['units']['px_per_map_unit'], PR._hex(theme.paper), ''
-    for name, t in (('glow', tokens['shading']['label_glow']), ('paper', tokens['halo'])):
-        out += (f'<filter id="rm-label-{name}" x="-0.5" y="-0.5" width="2" height="2" color-interpolation-filters="sRGB">'
-                f'<feMorphology in="SourceAlpha" operator="dilate" radius="{t["spread_px"] / k:g}"/>'
-                '<feComponentTransfer><feFuncA type="linear" slope="3"/></feComponentTransfer>'
-                f'<feGaussianBlur stdDeviation="{t["blur_px"] / 2 / k:g}" result="b"/>'
-                f'<feFlood flood-color="{colour}"/><feComposite in2="b" operator="in"/></filter>')
+    """The usual glows (glow.usual) in the colours of the map's theme. The page draws them as compose does: `label` blended with screen,
+    `paper` as paper over the ground, `arrow` as the strokes of tools/style/arrows.py."""
+    out = G.usual(_themed(_tokens(bundle.repo), _theme(bundle)))
+    out['arrow']['colour'] = PR._hex(_theme(bundle).plain(PR.rgb(out['arrow']['colour'])))
     return out
 
 
@@ -312,7 +313,7 @@ def _place(text):
 def _composed(path):
     """{id: (where its letters lie, whether it lies on darker ground)} of the labels of a map.svg."""
     root = etree.parse(path, etree.XMLParser(huge_tree=True)).getroot()
-    return {t.get('id'): (_place(t), t.getparent().get('id') == 'labels.on-tint') for t in C.by_id(root, 'labels').iter(f'{SVG}text')}
+    return {t.get('id'): (_place(t), t.getparent().get('id').startswith('labels.on-tint')) for t in C.by_id(root, 'labels').iter(f'{SVG}text')}
 
 
 def _on_tint(tint, lay):
@@ -364,13 +365,11 @@ def _label(lab, frame, tokens, theme, name, composed, tint):
     text, arrow = part[o['id']], part.get(f'{o["id"]}.arrow')
     was = composed.get(o['id'])
     dark = was[1] if was and was[0] == _place(text) else _on_tint(tint(), lay)
-    share = lay['own'].get('glow', 1)
-    glow = tokens['halo']['strength'] * min(share, 1) if dark else min(tokens['shading']['label_glow']['opacity'] * share, 1)
     ends = [re.match(r'M(\S+?),(\S+)', e.get('d')).groups() for e in arrow] if arrow is not None else None       # its tail, its tip
     return {'text': _spaced(_svg(text)), 'leader': _svg(part.get(f'{o["id"]}.leader')), 'arrow': _svg(arrow),
             'says': D.resolve_text((o.get('label') or {}).get('text'), name), 'box': _px(*lay['box']), 'turn': lay['rotate'] or 0,
             'at': _px(lay['cx'], lay['cy']), 'anchor': _px(lay['x'], lay['y']), 'size': round(lay['size'] * LY.PX, 2),
-            'glow': round(glow, 3), 'on_tint': dark, 'arrow_ends': ends and [_px(*map(float, p)) for p in ends]}
+            'on_tint': dark, 'arrow_ends': ends and [_px(*map(float, p)) for p in ends]}
 
 
 def _by_hand(bundle, name, hand, make):

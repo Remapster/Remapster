@@ -234,7 +234,7 @@ class Editor:
         if show:
             os.remove(wanted)                    # once: a page that is loaded again stays where it was
         return {'maps': self.maps(), 'open': self.open(), 'show': show, 'styles': pic().styles(self.repo), 'themes': self.themes, 'css': css,
-                'stencils': editdecor.stencils(self.repo), 'kinds': editdecor.kinds(), **self.lists(None)}
+                'stencils': editdecor.stencils(self.repo), 'kinds': editdecor.kinds(), 'gives_way': editdecor.gives_way(self.repo), **self.lists(None)}
 
     def lists(self, _):
         return {'drafts': editdoc.drafts(self.repo), 'changed': changed(self.repo)}
@@ -255,7 +255,7 @@ class Editor:
                 return {k: to(x) for k, x in v.items()}
             at = f'/pic/{bundle.map}/{got["stamp"]}/{v}' if v in P.PICTURES else f'/asset/{os.path.basename(v)}'
             return f'{at}?t={self.token}'
-        return {k: to(v) if v and k not in ('stamp', 'size', 'css', 'defs') else v for k, v in got.items()}
+        return {k: to(v) if v and k not in ('stamp', 'size', 'css', 'glow') else v for k, v in got.items()}
 
     def picture(self, key, stamp, name):
         """The file of a picture's URL, or None."""

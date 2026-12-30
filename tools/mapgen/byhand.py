@@ -2,7 +2,7 @@
 
 `mg edit` marks what an editor made or changed: `"by_hand": true` on an entry of labels.json, `data-by-hand="1"` on a shape of decor.svg.
 What an editor removed stays in the file: a label in `removed`, beside `labels`, a shape where it was, with `data-by-hand="removed"` and
-`display="none"`. compose draws neither.
+`display="none"`. compose draws neither. The glow of all of a kind on the map is in `glow`, beside `labels` (glow.py).
 
 The files in zones/ are the ones that count. `keep` brings a labels.json that somebody else wrote back to them, `keep_decor` a decor.svg.
 `left` is what stays of a map that starts from nothing. An alternate starts from its original's names without the marks (`unmarked`): nobody
@@ -13,6 +13,7 @@ import json
 
 from lxml import etree
 
+from . import glow as G
 from . import layout as LY
 from .imgio import json_text
 
@@ -45,7 +46,7 @@ def unmarked(labels):
 def keep(old, new):
     """(the labels.json `new`, parsed, with all that an editor did in `old`, [what was put back, a line each]). An entry by hand stands as it
     was. A removed one stays removed: its id, and a new label that says the same, unless one in `old` says it too. The exits are known by
-    their ids alone: two of them may lead to the same place."""
+    their ids alone: two of them may lead to the same place. The `glow` of the kinds is an editor's alone."""
     units = [doc.get('units') if isinstance(doc, dict) else None for doc in (old, new)]
     if 'px' in units and units[0] != units[1]:    # an older file in map units
         old, new = (LY.px_labels(json.dumps(doc)) for doc in (old, new))
@@ -69,8 +70,11 @@ def keep(old, new):
         if i not in seen:
             out.insert(n, x)
             said.append(f'`{i}`: an editor placed this label, so it is back')
-    doc = {k: v for k, v in new.items() if k != REMOVED} if isinstance(new, dict) else {}
-    return {**doc, 'labels': out, **({REMOVED: _gone(old)} if _gone(old) else {})}, said
+    doc = {k: v for k, v in new.items() if k not in (REMOVED, G.KEY)} if isinstance(new, dict) else {}
+    kinds = {G.KEY: old[G.KEY]} if isinstance(old, dict) and old.get(G.KEY) else {}
+    if kinds and (not isinstance(new, dict) or new.get(G.KEY) != old[G.KEY]):
+        said.append(f'the glow of {", ".join(old[G.KEY])}: an editor set it, so it stands again as it was')
+    return {**doc, 'labels': out, **({REMOVED: _gone(old)} if _gone(old) else {}), **kinds}, said
 
 
 # ---- decor.svg --------------------------------------------------------------------------------------------------------------
@@ -175,7 +179,7 @@ def left(name, data):
         if name == 'labels.json':
             doc = json.loads(data)
             mine = [x for x in _labels(doc) if x.get(MARK)]
-            return json_text({**doc, 'labels': mine}).encode('utf-8') if mine or _gone(doc) else None
+            return json_text({**doc, 'labels': mine}).encode('utf-8') if mine or _gone(doc) or isinstance(doc, dict) and doc.get(G.KEY) else None
         root = _root(data)
         mine = _marked(root)
         if name != 'decor.svg' or not mine:

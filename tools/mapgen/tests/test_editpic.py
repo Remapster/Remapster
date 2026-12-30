@@ -58,11 +58,13 @@ class OfAMap(unittest.TestCase):
         self.assertNotEqual(at(1280, 1440), at(1600, 600))
 
     def test_bare_has_the_land_alone_on_nothing(self):
-        bare, below = self.picture(E.BARE), self.picture(E.BELOW)
+        bare, lines, below = self.picture(E.BARE), self.picture(E.LINES), self.picture(E.BELOW)
         self.assertEqual((bare.shape, bare[1140, 1600, 3], bare[20, 20, 3]), ((2048, 2048, 4), 0, 0))     # the lake, the paper
         self.assertEqual(self.picture(E.BARE_SHARP).shape[0], E.LARGE)
-        paper = below[20, 20, :3]
-        seen = paper + (bare[..., :3] - paper) * bare[..., 3:] / 255
+        self.assertEqual((self.picture(E.LINES_SHARP).shape[0], lines[1140, 1600, 3], int((bare[..., 3] > 0).sum()) > int((lines[..., 3] > 0).sum()) > 0), (E.LARGE, 0, True))
+        seen = below[20, 20, :3]
+        for layer in (bare, lines):               # the glow of the red arrows is between the two
+            seen = seen + (layer[..., :3] - seen) * layer[..., 3:] / 255
         same = np.abs(seen - below[..., :3]).max(axis=2) <= 12
         self.assertTrue(same[:1000].all())        # north of the lake it is the map as it was
 
@@ -79,7 +81,7 @@ class OfAMap(unittest.TestCase):
         """The ground of map.svg for one that stands where it stood, and that of the place for one that moved."""
         for lab, x, y, on in ((WET, 1280, 1440, True), (DRY, 1600, 600, False), (WET, 1600, 600, False), (DRY, 1280, 1440, True)):
             got = self.one({**lab, 'anchor': {'map': [x, y]}})
-            self.assertEqual((got['on_tint'], got['glow']), (on, 0.5 if on else 0.52), (lab['id'], x, y))
+            self.assertEqual(got['on_tint'], on, (lab['id'], x, y))
 
     def test_a_label_turned_out_of_the_lake(self):
         far = label('wet', 1280, 1440, label={'offset': [0, -330], 'rotate': 0})
@@ -88,8 +90,14 @@ class OfAMap(unittest.TestCase):
 
     def test_a_look_of_its_own(self):
         plain, own = self.one(DRY), self.one({**DRY, 'look': {'size': 2, 'opacity': 0.3, 'glow': 0.5}})
-        self.assertEqual((own['size'], own['glow']), (2 * plain['size'], 0.26))
+        self.assertEqual(own['size'], 2 * plain['size'])
         self.assertIn('fill-opacity:0.3', own['text'])
+
+    def test_the_usual_glows_are_those_of_the_tokens_on_the_paper_of_the_theme(self):
+        glows, tokens = self.pics['glow'], E._tokens(self.b.repo)
+        self.assertEqual(set(glows), {'label', 'paper', 'arrow'})
+        self.assertEqual({k: glows['arrow'][k] for k in ('width_px', 'softness', 'strength')}, {k: tokens['red_arrow']['glow'][k] for k in ('width_px', 'softness', 'strength')})
+        self.assertEqual(glows['label']['colour'], E.PR._hex(E._theme(self.b).paper))
 
     def test_leader_and_arrow_apart(self):
         got = self.one(label('exit:z1', 1600, 600, 'exit', style='label.exit', arrow={'angle': 0, 'gap': 20, 'length': 60},

@@ -20,6 +20,7 @@ from xml.parsers import expat
 from lxml import etree
 
 from . import alternate, editdoc
+from . import glow as G
 from . import layout as LY
 from . import svgpatch
 from .layout import BY_HAND, NS, REMOVED, SIZE
@@ -42,6 +43,8 @@ STENCILS = {'tree': 'Broadleaf tree', 'conifer': 'Conifer', 'palm': 'Palm', 'can
             'watchtower-aht-urhgan': 'Watchtower of Aht Urhgan', 'watchtower-whitegate': 'Watchtower with the way to Whitegate', 'crag': 'Crag', 'bamboo-1': 'Bamboo, large', 'bamboo-2': 'Bamboo, small', 'bamboo-3': 'Bamboo leaves', 'crystal-chain-1': 'Crystal chain, large link', 'crystal-chain-2': 'Crystal chain, small link', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
             'ship-manaclipper': 'Manaclipper', 'banner-sandoria': "Banner of San d'Oria", 'banner-bastok': 'Banner of Bastok',
             'banner-windurst': 'Banner of Windurst'}
+# what a person calls all of a kind (glow.kind_of_stencil) that has several stencils
+FAMILIES = {G.ARROW: 'Red arrow', 'tree-bare': 'Bare tree', 'bush': 'Bushes', 'high-hill': 'High hill', 'bamboo': 'Bamboo', 'crystal-chain': 'Crystal chain'}
 # name, layer, class, closed, more attributes
 KINDS = {
     'water': ('Sea, lake or river', 'water', 'rm-f-water', True),
@@ -78,10 +81,11 @@ LINES = {f'rm-s-{n}' for n in ('building', 'detail', 'decoration', 'water_edge',
 COMMON = {'id', 'class', 'fill-rule', 'data-layer', 'data-name', 'data-tree', 'data-chain', 'data-unreached', 'data-sub-area', BY_HAND}
 LIVE = 'data-live'              # on a stencil that the addon shows live: compose.LIVE
 GEOMETRY = {**{t: set(names) for t, names in LY.LENGTHS.items()}, 'path': {'d'}, 'polygon': {'points'}, 'polyline': {'points'}, 'g': set()}
-MORE = {'use': {'href', 'transform', LIVE}, 'g': {'transform'}}
+MORE = {'use': {'href', 'transform', LIVE, G.ATTR}, 'g': {'transform'}}
 MOVES = re.compile(rf'(?:(?:translate|rotate|scale)\s*\(\s*{LY._NUM}(?:[\s,]+{LY._NUM}){{0,2}}\s*\)\s*)+')
 SHIFT = re.compile(rf'\s*translate\s*\(\s*({LY._NUM})(?:[\s,]+({LY._NUM}))?\s*\)\s*')
 ID = re.compile(r'[A-Za-z0-9_][\w.:-]*', re.A)
+LIGHT = re.compile(r'\s*<g class="rm-glow.*? d="([^"]*)".*?</g>', re.S)       # in the symbol of a red arrow (tools/style/arrows.py)
 
 
 # ---- the file ---------------------------------------------------------------------------------------------------------------
@@ -448,6 +452,8 @@ def _numbers(s, tag):
         name = s.get('href', '')
         if not re.fullmatch(r'#rm-[a-z0-9-]+', name) or name[4:] in (*NO_STENCILS, 'compass') or name[4:] not in _sizes():
             return [f'there is no stencil {name}.']
+        if s.get(G.ATTR) is not None and (_glows(name[4:]) is None or G.text(G.parse(s.get(G.ATTR))) != s.get(G.ATTR)):
+            return [f'a stencil {name} has no glow of that kind.']
         live = _sizes()[name[4:]].get('live')
         if s.get(LIVE) != live:                   # without the mark the addon would show it twice, and what has it for nothing not at all
             return [f'a stencil {name} has {LIVE}="{live}".' if live else f'a stencil {name} has no {LIVE}.']
@@ -503,14 +509,37 @@ def _sizes(repo='.'):
         return json.load(fh)['stencils']
 
 
+def _glows(name, repo='.'):
+    """Which of the usual glows (glow.usual) a stencil has: `arrow`, `paper`, or None."""
+    from .sandbox import TOKENS
+    with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
+        return 'arrow' if name in G.ARROWS else 'paper' if name in json.load(fh)['halo']['stencils'] else None
+
+
+def gives_way(repo='.'):
+    """The classes of the fills that give way to the paper round a stencil."""
+    from .sandbox import TOKENS
+    with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
+        return [f'rm-f-{n}' for n in json.load(fh)['halo']['fills']]
+
+
 def stencils(repo='.'):
     """[{id, name, size, anchor, attrs, symbol}] of the stencils that finished maps use. `size` and `anchor` in px; `attrs`: what a new one
-    has besides its place; `zones`, when there: the page offers it on their maps only."""
+    has besides its place; `zones`, when there: the page offers it on their maps only. One with a glow also has `glow`, which of the usual
+    ones; `kind` and `kind_name`, those that one value can be for. The symbol of a red arrow has no glow in it: `outline` is what it
+    goes round."""
     from . import draw
     sizes = _sizes(repo)
     symbol = lambda k: re.sub(r'\s*<title>[^<]*</title>| rm:anchor="[^"]*"', '', draw.symbol(k, repo))
+
+    def glow(k, name):
+        kind, which = G.kind_of_stencil(k), _glows(k, repo)
+        if not which:
+            return {}
+        light = LIGHT.search(draw.symbol(k, repo)) if which == 'arrow' else None
+        return {'glow': which, 'kind': kind, 'kind_name': FAMILIES.get(kind, name), **({'outline': light[1]} if light else {})}
     return [{'id': k, 'name': name, 'size': sizes[k]['size_px'], 'anchor': sizes[k]['anchor_px'],
-             'attrs': {LIVE: sizes[k]['live']} if 'live' in sizes[k] else {}, 'symbol': symbol(k), **{n: sizes[k][n] for n in ('zones',) if n in sizes[k]}}
+             'attrs': {LIVE: sizes[k]['live']} if 'live' in sizes[k] else {}, 'symbol': LIGHT.sub('', symbol(k)), **glow(k, name), **{n: sizes[k][n] for n in ('zones',) if n in sizes[k]}}
             for k, name in STENCILS.items()]
 
 
