@@ -1,32 +1,30 @@
 # Cartographer's report, map 265/0 Morimar Basalt Fields, r0
 
-First drawing. There was no feedback and there were no findings to answer.
+A run for a regeneration ticket. I went on from the last drawing and changed four things.
 
-## What I drew
+## Changed
 
-- **Outer edge**: from the traced lines, with the gaps at the bends of the eastern ways closed by the texture map. The snow tops over the banks are left out.
-- **Terraces**: one ledge along each cliff between the levels at about 0, 16, 32, 47 and 64 yalms. The traced lines there were broken, but the heights show steep cliffs, so I followed the heights half way up each cliff.
-- **Five ramps** along those cliffs, where the ledge is open: (772, 686), (684, 1040), (1160, 985), (1070, 1142), (869, 1295).
-- **Lava cracks**: 27 pits, a little wider than in the game so that the fill shows. The seven crossings at the doors are open.
-- **Exits**: a short covered way to Woh Gates and one to Moh Gates. The spur in the north-west is a short open piece, as on the game map.
-- **Ponds**: holes in the floor for the decorator's water.
+- **arena-drawn**: the arena of Achuka is drawn with the outline of the remark, floor and natural wall at full strength. The way to it is ordinary floor with its two sides, and nothing fades out. A wall line closes it at each rockfall, y 693 and y 663. No arrow and no exit.
+- **F001**: the two walls of the eastern way share one end point, (1408, 957). The step is gone.
+- **Lava cracks**: all 27 are now 12 to 13 px wide, as W-12 asks since 2026-12-29; they were about 8 px. The seven crossings kept their openings. Ledges that meet a crack end on its line, so some ledges are now two or three pieces.
+- **Plateau in the east**, (1186, 1098) to (1260, 1152): raised ground nobody can get onto, so it has a full outline and bare paper inside (F-05). It was floor with pale lines.
 
-## Left out on purpose
+## Not mine
 
-- Outlines round the 17 big rocks: floor in the drawing, with a landmark to come from the decorator.
-- Small steep mounds and boulders, which the game map does not draw either.
-- The basin north-west of the field, behind the rubble.
+- The trees of the ticket (tree-bare) are the decorator's. The mounds with burrow doors are on 105.
+- F002, the missing shadows, is for compose.
 
 ## Checks
 
-- `reach`: both exits are reached. The three parts it reports are marked as meant in the handoff.
-- `lint`: ten loose ends, all at the five ramps, two at each.
-- `doors`: "no line" at all 16, because no line crosses them.
-- `drops`: still lists many. Those of 3 yalms or more and 5 yalms or longer are at the big rocks and the outer edge, or within about 3 yalms of a drawn ledge, except three of 3.3 yalms on the climbed terraces, at (1095, 730), (967, 826) and (846, 949).
+- `reach`: both exits are reached. The parts it reports are the climbed terraces and canyon, the arena and its way, all marked as meant.
+- `lint`: the same ten loose ends as before, two at each of the five ramps.
+- `doors`: every crossing is open. "No line" stands where no line crosses a door.
+- `drops`: 126 beside walked floor with no line, the tallest 5.9 yalms. I did not go through that list again.
+- `stops`: apart from ends of six lines, up to 9 px long, all unseen walls with no line near lie round ponds or big rocks. They got no line.
 
 ## Unsure
 
-- **Climbed terraces**: no path in the data reaches the two middle terraces and the low strip in the south-east. The climbing markers at their edges made me draw them at full strength. If players cannot climb there, their lines should be pale (F-03).
-- **Cracks as pits**: the game map draws them as brown ridges. The pit fill comes close to that, but the style guide does not name lava cracks.
-- **North-east clearing** at (1385, 787): not on the game map, drawn because the data reaches it.
-- **North-west spur**: rubble lies across its mouth. I could not tell whether it ever opens.
+- **Crossings**: I take the doors there for colonization rieves, from the markers. Not tried in the game.
+- **Two doors in the open**, _7de and _7df: I could not tell what they are.
+- **Climbed terraces and canyon**: at full strength because of the climbing markers only.
+- **Plateau**: the game map tints it like the field. I went by the heights and the rule.

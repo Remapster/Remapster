@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "bb649a827ea82aad69eeba7af146987e7a3fb6de",
+    "edges.geojson": "b4d75bc88cf460ee7e0b5ef72e43df354edb7cbf",
+    "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+    "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+    "trim.json": "20caf80f55c381a718541bf595f574a31639ff38",
+    "walkable.geojson": "9a1177569e68e24c47c0653f12f592f9afae359a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "big-rocks",
-   "text": "17 big rocks, about 25 px wide and 16 to 20 yalms high, stand on the field at (px): (716, 1077), (876, 1173), (748, 790), (1004, 692), (1004, 756), (780, 885), (1132, 1365), (1132, 1237), (908, 1237), (1260, 693), (972, 1077), (1132, 820), (1132, 948), (1095, 888), (844, 1044), (780, 1236), (1032, 820). The game map draws most of them as brown rocks. They are plain floor in the drawing, without an outline: each needs a rock as a landmark.",
    "applies_to": {
     "box": [
      700,
@@ -33,6 +49,8 @@
      1380
     ]
    },
+   "id": "big-rocks",
+   "text": "17 big rocks, about 25 px wide and 16 to 20 yalms high, stand on the field at (px): (716, 1077), (876, 1173), (748, 790), (1004, 692), (1004, 756), (780, 885), (1132, 1365), (1132, 1237), (908, 1237), (1260, 693), (972, 1077), (1132, 820), (1132, 948), (1095, 888), (844, 1044), (780, 1236), (1032, 820). The game map draws most of them as brown rocks. They are plain floor in the drawing, without an outline: each needs a rock as a landmark.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +60,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "lava-cracks-as-pits",
-   "text": "The lava cracks, brown ridges on the game map, are drawn as pits (data-pit): several yalms deep, no floor to walk on in them. They are drawn a little wider than they are, about 8 px, so that the fill shows between the lines. The seven gaps, each about 17 px wide, are the crossings at the doors (824, 756), (1016, 980), (1112, 1076), (728, 1140), (824, 1204), (968, 1252) and (920, 1364).",
    "applies_to": {
     "box": [
      640,
@@ -52,17 +68,17 @@
      1380
     ]
    },
+   "id": "lava-cracks-as-pits",
+   "text": "The lava cracks, brown ridges on the game map, are drawn as pits (data-pit): several yalms deep, no floor to walk on in them. They are 12 to 13 px wide, wider than in the game, as W-12 asks. The seven gaps, each about 17 px wide, are the crossings at the doors (824, 756), (1016, 980), (1112, 1076), (728, 1140), (824, 1204), (968, 1252) and (920, 1364). A ledge that runs into a crack ends on its line and goes on behind it as a piece of its own, such as ledge-5 and ledge-5.1.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "ramps",
-   "text": "Five ramps lead along the terrace edges, and the ledge is open there on purpose, with its two ends side by side: (772, 686), (684, 1040), (1160, 985), (1070, 1142) and (869, 1295). The loose ends there are meant. No stairs seen.",
    "applies_to": {
     "box": [
      660,
@@ -71,6 +87,8 @@
      1310
     ]
    },
+   "id": "ramps",
+   "text": "Five ramps lead along the terrace edges, and the ledge is open there on purpose, with its two ends side by side: (772, 686), (684, 1040), (1160, 985), (1070, 1142) and (869, 1295). The loose ends there are meant. No stairs seen.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +98,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "climbed-terraces-north",
-   "text": "No path in the data reaches the two terraces between the high north-west and the low middle, but the game's climbing markers stand at their edges: (907, 795), (814, 903), (852, 935), (879, 967), (951, 887), (980, 824). I take it that players climb there, so their lines keep full strength (F-03 not used).",
    "applies_to": {
     "box": [
      805,
@@ -90,17 +106,18 @@
      1082
     ]
    },
+   "id": "climbed-terraces-north",
    "meant": true,
+   "text": "No path in the data reaches the terraces between the high north-west and the low middle, but the game's climbing markers stand at their edges: (907, 795), (814, 903), (852, 935), (879, 967), (951, 887), (980, 824). I take it that players climb there, so their lines keep full strength (F-03 not used). For the decorator: each of these is a climb (E-10).",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "climbed-canyon",
-   "text": "The low strip in the south-east is reached only by climbing too, markers (1165, 1371) and (1194, 1344). Its lines keep full strength.",
    "applies_to": {
     "box": [
      1128,
@@ -109,17 +126,18 @@
      1430
     ]
    },
+   "id": "climbed-canyon",
    "meant": true,
+   "text": "The low strip in the south-east is reached only by climbing too, at the markers (1165, 1371) and (1194, 1344). Its lines keep full strength. For the decorator: both are climbs (E-10).",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "unreached-plateau",
-   "text": "High ground with no path and no climbing marker: its ledge is pale (F-03).",
    "applies_to": {
     "box": [
      1186,
@@ -128,17 +146,18 @@
      1152
     ]
    },
+   "id": "unreached-plateau",
    "meant": true,
+   "text": "High ground, more than 8 yalms over the field round it, with no path and no climbing marker. It has a full outline and bare paper inside (F-05), no floor; its lines were pale before. The game map tints it like the field.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "pond-rock",
-   "text": "The low rock between the two halves of the north-west pond is floor nobody reaches. A small cone with lava stands on it at about (674, 794); the game map draws a brown rock there.",
    "applies_to": {
     "box": [
      644,
@@ -147,7 +166,9 @@
      822
     ]
    },
+   "id": "pond-rock",
    "meant": true,
+   "text": "The low rock between the two halves of the north-west pond is floor nobody reaches. A small cone with lava stands on it at about (674, 794); the game map draws a brown rock there.",
    "for": [
     "decorator",
     "reviewer"
@@ -157,27 +178,46 @@
    "at": "2026-12-28"
   },
   {
-   "id": "north-west-spur",
-   "text": "The spur at (680, 675) leads to a basin no path reaches, and rubble lies across its mouth at (678, 693). As on the game map only the start of the way is drawn, open and fading. It is no listed exit: no exit label.",
+   "applies_to": {
+    "box": [
+     576,
+     560,
+     696,
+     664
+    ]
+   },
+   "id": "arena",
+   "meant": true,
+   "text": "The arena of Achuka, drawn by the remark arena-drawn: ordinary floor and natural walls at full strength, closed off from the way by a wall line at the rockfall. That no path reaches it is meant. The game map does not show it. No arrow and no exit at either rockfall line.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
    "applies_to": {
     "box": [
      668,
-     650,
+     660,
      692,
-     698
+     696
     ]
    },
+   "id": "arena-way",
+   "meant": true,
+   "text": "The way to the arena, closed at both ends by a wall line where the rockfalls lie, by the remark arena-drawn. It no longer fades out. No arrow, no exit label.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "ponds",
-   "text": "The floor has a hole for each pond and for the two small pools at (776, 1109) and (937, 1268), along the traced shore. They have no water line of mine.",
    "applies_to": {
     "box": [
      612,
@@ -186,6 +226,8 @@
      1336
     ]
    },
+   "id": "ponds",
+   "text": "The floor has a hole for each pond and for the two small pools at (776, 1109) and (937, 1268), along the traced shore. They have no water line of mine.",
    "for": [
     "decorator"
    ],
@@ -194,8 +236,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "north-east-dead-end",
-   "text": "The way east at (1330, 818) and the clearing at (1385, 787) are not on the game map. The ground lies flat at the height of the other ways and the data reaches it, so it is drawn.",
    "applies_to": {
     "box": [
      1300,
@@ -204,6 +244,8 @@
      828
     ]
    },
+   "id": "north-east-dead-end",
+   "text": "The way east at (1330, 818) and the clearing at (1385, 787) are not on the game map. The ground lies flat at the height of the other ways and the data reaches it, so it is drawn.",
    "for": [
     "reviewer"
    ],
@@ -212,8 +254,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hillocks",
-   "text": "Small steep mounds about 12 to 18 px wide, such as (1248, 748), (1181, 950) and (1290, 902), are left as plain floor. The game map does not draw them.",
    "applies_to": {
     "box": [
      640,
@@ -222,6 +262,8 @@
      1430
     ]
    },
+   "id": "hillocks",
+   "text": "Small steep mounds about 12 to 18 px wide, such as (1248, 748), (1181, 950) and (1290, 902), are left as plain floor. The game map does not draw them.",
    "for": [
     "decorator",
     "reviewer"
@@ -229,6 +271,45 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     716,
+     744,
+     1124,
+     1376
+    ]
+   },
+   "id": "crossings-rieves",
+   "text": "At each of the seven crossings of the lava cracks the data has a pair of doors and a marker rieve_colonization: (824, 756), (1016, 980), (1112, 1076), (728, 1140), (824, 1204), (968, 1252), (920, 1364). I take them for colonization rieves, which close the crossing for a time. The ways are drawn open (E-01). Not tried in the game. For the editor: should they get a marker?",
+   "for": [
+    "editor",
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     600,
+     1270,
+     1380,
+     1345
+    ]
+   },
+   "id": "doors-in-the-open",
+   "text": "Two more doors stand on open ways with no wall: _7de at (609, 1334), in the mouth of the way to Woh Gates, and _7df at (1368, 1284), beside the marker waypoint_fs. The pictures show nothing there and I could not tell what they are. Both ways are drawn open.",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -245,6 +326,22 @@
    },
    "outputs": {
     "drawing.svg": "222522db7dec20ed40183199e4e86a1f8b816891"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "bb649a827ea82aad69eeba7af146987e7a3fb6de",
+    "edges.geojson": "b4d75bc88cf460ee7e0b5ef72e43df354edb7cbf",
+    "features.geojson": "9431b0115623a9e2a4d00329a60b3fcac46b942f",
+    "frame.json": "b8075bf1195a65cd605f7ca38428194a01e33613",
+    "trim.json": "20caf80f55c381a718541bf595f574a31639ff38",
+    "walkable.geojson": "9a1177569e68e24c47c0653f12f592f9afae359a"
+   },
+   "outputs": {
+    "drawing.svg": "d32d25da232ed3ab28812266e984b5f0afead8fc"
    }
   }
  ]

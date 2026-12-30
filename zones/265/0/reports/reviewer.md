@@ -1,12 +1,41 @@
-# Review r0 of 265/0, Morimar Basalt Fields
+# Review r0 of 265/0, Morimar Basalt Fields (regeneration ticket)
 
-All 49 cells looked at. Two findings: one `medium` for compose, one `low` for the cartographer.
+All 50 cells looked at. The ticket and both new remarks are followed. One new finding (`low`, decorator: the boughs of three tree pairs cross), F001 fixed, F002 (`medium`, compose: missing shadows) still open. Nothing sends the map back to a role.
 
-What I am unsure of:
+## What the ticket asked for
 
-- **Shadows.** The canyon in the south-east and the high terraces have no shadow at the foot of their drops, while the same ledges have one where people reach the low ground. I measured this on the map. That the reach of the floor is the cause is my guess.
-- **Climbing.** The high terraces and the canyon are reached only by climbing, by the markers in the brief. Their lines keep full strength for that reason. Nobody checked it in the game. If players cannot climb there, their lines should be pale (F-03).
-- **North-east dead end.** The clearing at (1385, 787) is not on the game map. Texture and heights show flat ground, so I think it is right to draw.
-- **Trees.** The game map draws bare trees, the map has conifers. The zone's data has both, and there is no stencil of a bare tree, so I raised nothing.
+- **Trees:** all 34 are `tree-bare-3`, no conifer is left. The groups stand where the game map has them.
+- **Mounds:** `burrow-hill` and `burrow-door` are for zone 105 only; nothing to do here.
+- **Arena of Achuka (arena-drawn):** full strength, closed at both rockfalls, no arrow, no exit.
+- **Climbs (climbs-two-way-arrows):** all eight arrows at the listed places.
 
-What the tools flag and I hold to be fine: the 10 loose ends are the two ends of each of the five ramps; the 16 doors have no line because they are open crossings and ways. The tallest drops without a line lie at the big rocks, which are drawn as landmarks. I did not go through the whole list of small drops one by one.
+## Routes
+
+- Woh Gates to the south-west field: E-11, E-10, E-9. Open; the nook at E-10 is a dead end on the game map too.
+- South-west field to the high north-west: E-9, F-9, F-8, E-8. By the crossing at (728, 1140) and the ramp at (684, 1040). Clear.
+- High north-west to the north field: F-6, F-5, G-5, H-5. By the ramp at (772, 686) and the crossing at (824, 756). Clear.
+- High north-west to the arena: E-6, E-5. Closed at the first rockfall, as the remark asks.
+- North field down to the middle: G-6, H-6, G-7. By three climbs. Clear, though the low sides have no shadow (F002).
+- North-west down to the middle: F-7, G-7, G-8. By three climbs over narrow terraces. The same.
+- South-west field to the middle: F-9, G-9, G-10, H-10, H-9, H-8. By the crossing at (824, 1204), the ramp at (869, 1295) and the crossing at (968, 1252). Clear.
+- Middle to the east field: H-8, I-8, I-9, J-8. By the crossings at (1016, 980) and (1112, 1076) and the ramps at (1070, 1142) and (1160, 985). Clear.
+- Middle to the east field by the low strip: I-11, I-10, J-10. By two climbs. The strip does not look low (F002).
+- East field round the eastern way and back: J-7, K-7, K-8, K-9, J-9. Open from end to end.
+- East field to the north-east clearing: J-6, K-6. A dead end, closed.
+- East field to Moh Gates: J-11, K-11, K-10, K-11, L-11. Open; arrow and name are clear.
+
+## What I am unsure of
+
+- **Shadows (F002).** That they are left out where the data has no path is my guess from the places, not read from the program.
+- **Climb arrows between narrow terraces.** At (871, 972) and (1190, 1340) one tip ends only 2 to 3 px from the next ledge. The remark sets place and size, so I raised nothing.
+- **Arrival from Moh Gates at (998, 629).** The data has it as a teleport where people only arrive, set by hand and not exact. I found no mouth in the wall there, so I take it that no arrow is needed.
+- **North-east clearing, (1385, 787).** Not on the game map. I kept to the cartographer's handoff that the ground is flat and reached.
+- **Colonization rieves at the seven crossings.** The cartographer asks the editor whether they should get a marker. The ways are open, as E-01 asks.
+
+## What the tools flag and I hold to be fine
+
+- The 10 loose ends are the two sides of each of the five ramps.
+- The 9 doors without a line: seven stand in the open crossings of the cracks, `_7de` and `_7df` on open ways. All stay open (E-01), and handoffs name them.
+- The 7 islands reach lists as meant: five are reached by the climbs, two are the arena and its way.
+- Drops: the tallest without a line (5.9 yalm) lie at the ends of the cracks, beside the crossings. I did not go through the 86 smaller ones one by one.
+- The drops without a way back in `stops.geojson` lead into ponds or into the low strip, which has climbs. No one-way arrow is missing.
