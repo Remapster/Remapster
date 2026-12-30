@@ -4,34 +4,22 @@ Bev compared 100 zones and collected these. An editor confirms, changes or drops
 
 ## 1. Confirmed, in the guide
 
-By Spalose on 2026-12-29, each with its picture in `pics/`: W-05 (`ledge-gap`), W-08 (`thin-walls`), E-11 (`crossing`), W-12 (`crack`), E-01 (`shut`), E-02 (`leaves`), E-08 (`jungle-tunnel`), E-09 (`other-drops`), R-06 (`gold-porch`), F-03 (`unreached`), F-08 (`hall-stairs`), W-10 (`arc-end`), R-06, W-10 (`gold-fades`), E-02 (`dash-start`), F-03, F-04, F-05, H-03 (`bare-heights`), W-05 (`tried-ledge`). What W-10 and R-06 say of landmark lines and of fading gold waits for compose.
+By Spalose on 2026-12-29, some with words by Akaden. Each has its picture in `pics/`.
+
+| page | criterion and picture |
+|---|---|
+| `walls.html` | W-05 `ledge-gap`, W-08 `thin-walls`, W-12 `crack`, W-10 `arc-end`, W-05 `tried-ledge` |
+| `floor.html` | F-03 `unreached`, F-05 `bare-heights` |
+| `exits.html` | E-11 `crossing`, E-01 `shut`, E-02 `leaves`, E-08 `jungle-tunnel`, E-09 `other-drops`, R-06 `gold-porch`, R-06 `gold-fades`, E-02 `dash-start`, E-11 `two-eras` |
+| `water.html` | F-08 `hall-stairs`, S-05 `river-end`, L-01 `into-rock`, L-05 `road-light`, L-01 `one-fill`, L-06 `crystal-chain` |
+| `labels.html` | N-08 `water-name`, N-02 `outpost`, N-03 `small-move`, N-11 `leader-ruins`, E-04 `gate-name`, E-05 `arrow-colour` |
+| `world.html` | L-07 `clear-road`, L-07 `wood-fill`, L-07 `bamboo` |
+
+Waiting for a change of compose: W-10 `arc-end`, R-06 `gold-fades`, L-07 `wood-fill`, E-05 `arrow-colour`.
 
 ## 2. Suggested, not in the guide
 
-Their pictures are in `proposals/`, all together in `proposals/sheet-things.png` (water, the open land, labels). When a rule goes into the guide, its picture goes into `pics/`, and `tools/style/guide.py` sets it on the sheet of its page.
-
-| criterion | sentence | picture | seen on |
-|---|---|---|---|
-| S-05 | Where the game map lets a river run on beyond the end of the data, its two banks stop apart and the water fades out between them, with no point and no line across. Where the game map closes the end of a river, ours is closed too. | ![](proposals/river-end.svg) | 262 |
-| L-01 | A cliff, ridge or other landmark that runs on into rock ends as on the game map, narrowing or open. A straight line closes it only where the game map has that line. The Crags (Holla, Dem, Mea) are drawn from the front on every map, in the shape and size of the game map; the floor people walk on round them stays. | ![](proposals/into-rock.svg) | 127, 102 |
-| L-05 | A road, the painted pale track, is lighter than the ground beside it on low and high ground alike, so that the eye can follow it on the whole map. Where high ground is nearly as light as the road, the ground beside the road is toned down in a soft strip, not the whole level and not the road. compose does it. | ![](proposals/road-light.svg) | 108, 102 |
-| L-07 | No tree or other stencil covers a part of a road, not even with its crown, so that the road never seems to break off. It moves to the side, no farther than it must. A bridge that carries the road is not meant. | ![](proposals/clear-road.svg) | 81 |
-| N-08 | When the name of a water stands beside it and is smaller than on the game map, the side of the name that faces the water stays where the game map has it, also when it has a leader. A name that lies on the water keeps its middle. A name that a remark moved stays there. | ![](proposals/water-name.svg) | 116, 94, 238, 24 |
-| N-02 | An outpost in the zone's markers has its name, also where the game map prints none. | ![](proposals/outpost.svg) | 112 |
-| N-03 | A name that is too long or too tall for its place by no more than about 10 px moves by those px before it takes a smaller type. The name of a street, square, bridge or exit never takes the type of a building or a door. The name of a street or square stays inside it, turned along it where that helps, in the largest type that crosses no wall. | ![](proposals/small-move.svg) | 236, 256, 244, 87, 102 |
-| N-11 | In the open, a leader that runs within about 30 px of a wall of a ruin or fort is slanted there and has no square corner, so that it does not look like one of its walls. On a City map leaders may stay straight. | ![](proposals/leader-ruins.svg) | 105, 84 |
-| E-04 | An exit to another zone through a door, a gate or a boat has a label too when only the zone's list of exits has it and the data has no zone line for it. If the place in the list lies on no floor, door or boat of the map, it is left out and noted. A lift or stairs to another map of the same zone is no such exit. | ![](proposals/gate-name.svg) | 51, 52/1, 50, 260 |
-| N-15, E-11, F-03, W-06 | A zone and its [S] zone show the rocks and far cliffs that both have alike: both maps use the shape and the line strength of the present-day map. Where their height maps differ, each map follows its own. | ![](proposals/two-eras.svg) | 137 (F-8, G-9, H-7, H-8) against 112 |
-| L-01 | Things of one kind that the game map also draws in one shape, such as the pools of a hall, have one fill on a map, also those that it leaves without colour. Things that only look alike, such as a pillar and a hut, are not meant. | ![](proposals/one-fill.svg) | 149 (I-6: three pools gold, the fourth green) |
-| L-07 | Where the game map draws bamboo, with its jointed stems, ours has the bamboo stencil, not palms, trees or tufts, clear of paths and walls. | ![](proposals/bamboo.svg) | 291 |
-| L-06 | A long white crystal chain, a row of smooth white humps joined by low necks, such as on Qufim Island at G-6, is drawn with the `crystal-chain` stencil: one line along its middle, and a new one after a gap people can walk through. It is never one smooth outline, single crystals or a bare wall. The data tells it for sure: its meshes are called `cry_line`. A chain that is in the data is drawn also where the game map leaves it out, as in Jugner Forest at L-7. Blades that stand upright are `crystal` or `crystal-cluster`; a straight block without humps beside a Crag is a fallen piece of the Crag. A chain that begins at a Crag, as in Tahrongi Canyon at I-5, is drawn whole, and the Crag ends where it begins. A band that the game map draws wide and in one piece, as on Batallia Downs at I-10, stays a band. With floor on both sides, the cartographer draws one thin wall (W-08) exactly on the middle line, with no outline, and the links hide it; a ledge or land's edge that already runs there is that wall. In the sea and in rock there are only the links, and also where people walk under the chain, as under Drogaroga's Spine on Meriphataud Mountains from px 671 to 1226. | ![](proposals/crystal-chain.svg) | 126, 120, 119, 110, 91, 102, 104, 108, 117; alternates 41, 98, 97; bands on 105, 84, 127 |
-
-These need a change of compose first:
-
-| criterion | sentence | picture | needs | seen on |
-|---|---|---|---|---|
-| E-05, E-06 | The arrow of an exit has the same colour as its label, whatever that is: on a City map red to a World or Dungeon zone, dark brown to a City, blue to the Residential Area; on every other map dark brown. | ![](proposals/arrow-colour.svg) | compose: the colour of the arrow | 230 (E-11), 236 (M-6), 245 (E-12) |
-| L-07, F-01 | In a jungle or wood where the game map covers the land between the ways with tree crowns, that land is filled from wall to wall with the plain colour of the crowns, and the drawn trees stay on top. This is decided once for the whole map: with pale land round groups of trees, or single trees, there is no fill. | ![](proposals/wood-fill.svg) | compose: the fill | 263 (G-6 to J-11) |
+None is left.
 
 ## 3. Questions for the editors (52)
 
