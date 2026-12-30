@@ -24,10 +24,18 @@
 <p>A ledge has a gap only where the full-size height map shows a smooth slope, with no sharp edge, from its top to its foot. The walkable data does not tell: it fills narrow steep strips in, so a cliff can look walkable. <i>(Spalose, 2026-12-29)</i>
 <img src="pics/tried-ledge.svg" alt>
 <p>When an editor has tried in the game whether people can get up or down a ledge, the feedback of one map says so. That holds for the same place on the zone's other maps too. <i>(Spalose, 2026-12-29)</i>
+<img src="pics/low-shelf.svg" alt>
+<p>A shelf up to about 2 yalms high, or a steep bank, that runs along the foot of a wall and is no more than 10 px wide has no line of its own; a wider one has its ledge: Kuftal Tunnel (174/15, G-9). <i>(proposed, 2026-12-30)</i>
+<img src="pics/low-stage.svg" alt>
+<p>A wooden stage, hut floor or platform up to about 1.5 yalms high has a line only where the game map draws one, alike on all maps of the zone: Garlaige Citadel [S] (164/3, H-7). <i>(proposed, 2026-12-30)</i>
+<img src="pics/tunnel-ledge.svg" alt>
+<p>Where a covered way or tunnel crosses a drop or ends in one, the ledge line runs across it, under the red arrow: Beadeaux (147/1, L-8). <i>(proposed, 2026-12-30)</i>
 </article>
 <article id="W-07">
 <img src="pics/nooks.svg" alt>
 <p>Outlines are as simple as on the game map. Built walls run long and straight, a natural edge keeps its shape, and small nooks and jogs are left out. A nook or bump under 1.5 yalms deep or 2 yalms wide can go. <i>(Spalose, 2026-12-23)</i>
+<img src="pics/burrows.svg" alt>
+<p>Burrows and clefts in a cave wall that nobody can enter are left out, also where the game map draws them as spikes: Moh Gates (269/1, F-7). <i>(proposed, 2026-12-30)</i>
 </article>
 <article id="W-08">
 <img src="pics/fences.svg" alt>
@@ -45,15 +53,17 @@
 </article>
 <article id="W-11">
 <img src="pics/hole.svg" alt>
-<p>A hole that people can drop through is filled darker than the shadow below a ledge, <i>(Spalose, 2026-12-26)</i> right up to its line all the way round. <i>(Spalose, 2026-12-25)</i> A hole is a place inside the floor, or against its wall, where the ground drops away and floor people walk lies below, on this map or another of the zone, such as the small square holes in the rooms of Pso'Xja. It gets no red arrow (<a href="exits.html#E-09">E-09</a>). With no such floor below it is a pit (<a href="#W-12">W-12</a>); with water in it, it is water.
+<p>A hole that people can drop through is filled darker than the shadow below a ledge, <i>(Spalose, 2026-12-26)</i> right up to its line all the way round. <i>(Spalose, 2026-12-25)</i> A hole is a place inside the floor, or against its wall, where the ground drops away and floor people walk lies below, on this map or another of the zone, such as the small square holes in the rooms of Pso'Xja. It gets no red arrow (<a href="exits.html#E-09">E-09</a>), but for the round drop below. With no such floor below it is a pit (<a href="#W-12">W-12</a>); with water in it, it is water.
 <p class="check">Can a player drop in here and walk on below?
 <p class="check">Zoomed in on the hole: is there no strip of floor between the fill and the line?
 <p class="how">Draw its outline as one closed <code>rm-s-wall</code> or <code>rm-s-wall_built</code> with <code>data-hole="1"</code>, and take its floor out. compose fills it, and says so when the outline is open or the mark is on something else; nobody adds a fill, a tone or an edge by hand. An outline round rock, a pillar or a post is no hole and does not get the mark. The fill: <code>shading.hole</code> in the tokens.
+<img src="pics/round-drop.svg" alt>
+<p>A round drop with ledges inside shows its ledges on every floor, dark only in the open part between them, and has exactly one red arrow, also on the floor where the ledges lead away: Castle Zvahl Baileys (161/2, G-7; 161/15). <i>(Akaden, 2026-12-30)</i>
 </article>
 <article id="W-12">
 <img src="pics/pit.svg" alt>
 <p>An open shaft or pit that nobody can walk on is filled brown, darker than a hole, so that it reads as a drop with no way on. <i>(Spalose, 2026-12-26)</i> Examples: the two pits at the east end of Korroloka Tunnel's main hall, and the open shaft round the lift in Pso'Xja. The lift's platform and the bridge to it are floor and stay light.
-<p class="check">Is there no floor people walk at the bottom, on any map of the zone?
+<p class="check">Is there no floor people walk at the bottom, on any map of the zone, or does something keep people from falling in?
 <img src="pics/sky-opening.svg" alt>
 <p>What one sees in an opening decides. Black or very dark in the game, as in Korroloka Tunnel and Promyvion: brown. Sky or light, as in the Quadrangle of Ru'Lude Gardens (H-9): the colour of the land outside, with an outline and no fill. <i>(Spalose, 2026-12-29)</i>
 <p class="check">Is each brown opening dark in the game, and does each one to the sky keep the land's colour?
@@ -64,11 +74,25 @@
 <p class="how">Draw it as a hole (<a href="#W-11">W-11</a>), with <code>data-pit="1"</code> in place of <code>data-hole</code>: one closed wall line round the open part, along the bridge where there is one. A platform that stands free in it is a second closed part of the same path. compose lays on <code>rm-f-pit: #926332, 80 %</code>; nobody draws that fill by hand.
 <img src="pics/crack.svg" alt>
 <p>A crack that people can neither walk in nor cross, such as one with lava, is a pit too. One narrower than 12 px is drawn 12 px wide, so that the fill shows. A seam along a ledge is no crack, nor is a row of rock, which leaves the same narrow gap in the height map: the game map tells them apart. A lake of lava is no pit. <i>(Spalose, 2026-12-29)</i>
+<img src="pics/railed-shaft.svg" alt>
+<p>A shaft over floor of a lower map is a pit too where a rim, a rail or an unseen wall keeps people out of it: Upper Delkfutt's Tower (158/2, G-10). <i>(proposed, 2026-12-30)</i>
+<img src="pics/tiny-gap.svg" alt>
+<p>A small gap that one can look through but nobody can fall into stays plain floor: Promyvion - Vahzl (22/0, K-9). <i>(proposed, 2026-12-30)</i>
 </article>
 <article id="S-04">
 <img src="pics/pond.svg" alt>
 <p>The shore has a line where ground meets water. <i>(Spalose, 2026-12-23)</i> The cartographer draws it. <b>Coast</b> is every line between land and sea, also where nobody can walk: the outline of the whole land. It looks like a natural wall. <i>(Spalose, 2026-12-23)</i> Beside the floor it is a wall, <code>rm-s-wall</code>. The edges of ponds and basins inside the floor are the decorator's.
 <p>Where players walk into the water to cross a river, the shore is a much lighter line, so that the way does not look shut. <i>(Spalose, 2026-12-28)</i>
 <p class="how">Give the shore line there a piece of its own with <code>data-landing="1"</code>; compose makes it lighter.
+</article>
+<article id="E-01">
+<img src="pics/grille.svg" alt>
+<p>A grille, door leaf or heap of rocks that fills a way from side to side is a wall line where the data has neither a door nor an exit, also where the game map draws the way through: Middle Delkfutt's Tower (157/4, G-7). <i>(proposed, 2026-12-30)</i>
+<p class="how">Where the data's list of names has a door there, leave it open and ask the <code>editor</code>.
+</article>
+<article id="E-02">
+<img src="pics/cave-way.svg" alt>
+<p>In a cave the sides of the way past an exit or passage are solid, as rock lies over everything there, and dashed only under a gate, a building or an upper floor: Korroloka Tunnel (173/1, O-7). <i>(proposed, 2026-12-30)</i>
+<p class="how"><code>data-covered="no"</code> there, <code>"yes"</code> at a gate.
 </article>
 </main>
