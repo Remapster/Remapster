@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 2,
@@ -202,7 +202,36 @@
     "decorator:partings-drop-arrow",
     "decorator:crystal-ridges-as-chains"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "704da002df1520faaed1980117ebae82d7af5b86",
+      "drawing.svg": "fc904859d91bcfb01db0b42c8425d33c2f306702",
+      "labels.json": "959bc7148641a4f9a758522a95aefd52477280fc",
+      "map.svg": "c849d3360c1391d5bbdb33734331a73bd3a75d67"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F015",
+       "role": "cartographer",
+       "cell": "H-12/c4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "A field wall is drawn at about half its length"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "770da454c927",
+      "cartographer:ledges-to-the-cliff": "ead5e32f11b8",
+      "cartographer:partings-ledge-closed": "7e24ee7f18d9",
+      "decorator:crystal-ridges-as-chains": "c7ed96290c32",
+      "decorator:partings-drop-arrow": "b3e2fe511a3e"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -213,7 +242,49 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:partings-ledge-closed",
+     "cartographer:ledges-to-the-cliff",
+     "cartographer:crystal-chain-walls",
+     "decorator:partings-drop-arrow",
+     "decorator:crystal-ridges-as-chains"
+    ],
+    "remarks": {
+     "cartographer:partings-ledge-closed": "7e24ee7f18d9",
+     "cartographer:ledges-to-the-cliff": "ead5e32f11b8",
+     "cartographer:crystal-chain-walls": "770da454c927",
+     "decorator:partings-drop-arrow": "b3e2fe511a3e",
+     "decorator:crystal-ridges-as-chains": "c7ed96290c32"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+      "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+      "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "4e3f1b1b71e85f4371fc89c8f8fc00ccf75ee849",
+      "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+      "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+      "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+      "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+      "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+     },
+     "decorator": {
+      "decorator.feedback.json": "9a783a5c783321ca15bbd8204fe760fa78eaf634",
+      "drawing.svg": "fc904859d91bcfb01db0b42c8425d33c2f306702",
+      "edges.geojson": "7e76b6246764114ae48cae7f4effd9cc25abccca",
+      "features.geojson": "702c70f99291288af96483dd21c339386c687575",
+      "frame.json": "6952380b785c314c3c518cca00f9a0e8d113cc58",
+      "trim.json": "4f0e7e685fdf0c96a6db7a2c7470753f22c845cc",
+      "walkable.geojson": "8d5daa81ad700b1bb3ee6202f7d6e3009a409066"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -256,6 +327,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 4 started: regeneration ticket #222; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }
