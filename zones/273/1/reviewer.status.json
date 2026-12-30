@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -200,6 +200,44 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "53837ca5b59307ba295850ef2c337c133a821565",
+      "drawing.svg": "a1789d71e3cb787979e75c4d38e853a8fdfe9e1d",
+      "labels.json": "812303c1d35fc7d21d8bce1bbe146ca24ebc8200",
+      "map.svg": "baeb4b0534f1d720c54d404e41b31183f65034b2"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "K-9/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "One side of the way past an exit bends round into the open end"
+      },
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "D-8/a3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The new opening of the west chamber gives one exit two places"
+      }
+     ],
+     "remarks": {
+      "decorator:outer-rakaznar-exit-open-question": "db96b7ea93db"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ],
    "ticket": true,
@@ -243,6 +281,11 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 r0: open for the roles: 2 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }

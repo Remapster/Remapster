@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "273/1",
- "next_id": 9,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -187,6 +187,56 @@
     "decorator:outer-rakaznar-exit-open-question": "followed"
    },
    "summary": "The map has what the ticket asks for: the red arrows have a narrow, bright glow in which only the crossed ledge fades, and Outer Ra'Kaznar has its name and arrow. Two things are missing against the present style guide: the two-way arrow at the vine of the end chamber in G-11, and the line of the palisade that shuts the way in the south-east. The hooks at the exit ends are still there, for compose."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T08:28Z",
+   "reviewed": {
+    "decor.svg": "53837ca5b59307ba295850ef2c337c133a821565",
+    "drawing.svg": "a1789d71e3cb787979e75c4d38e853a8fdfe9e1d",
+    "labels.json": "812303c1d35fc7d21d8bce1bbe146ca24ebc8200",
+    "map.svg": "baeb4b0534f1d720c54d404e41b31183f65034b2"
+   },
+   "coverage": {
+    "D-7": "top of the west chamber, closed and clean",
+    "C-8": "arrow and name of Outer Ra'Kaznar as before; the new covered way ends beside the name, with no arrow of its own",
+    "D-8": "the chamber's wall is newly open at (457,1019) to (470,1036), while the exit arrow starts elsewhere; raised",
+    "E-7": "unchanged, arrow w1 and dead end clean",
+    "F-7": "unchanged, north loop and w2 clean",
+    "E-8": "south walls are now wall-97 on the same course, joined to ledge-5; arrows as before",
+    "F-8": "wall-97 keeps the old course, w6 clear of the walls",
+    "G-7": "unchanged, clean",
+    "H-7": "unchanged; gate _7l2/_7l3 on the open way needs no line",
+    "G-8": "wall-97 joins wall-7 at the maze's mouth without a gap, mouth open",
+    "E-9": "both dead ends closed by wall-97, clean",
+    "F-9": "south loop whole, wall-97 on the old course",
+    "G-9": "unchanged, clean",
+    "H-9": "unchanged; the tunnel keeps its full width at gate _7l0/_7l1, so wall-23 does not close it",
+    "G-10": "way to Marjami Ravine open, faint short hook at its end (F004)",
+    "H-10": "cave and its three ways open, walls joined",
+    "I-9": "unchanged, hall and ways open",
+    "J-9": "way to Cirdas Caverns runs on without a seam",
+    "I-10": "east walls clean and whole",
+    "J-10": "arrow to Cirdas Caverns clear; the end of the way fades out, hook hardly visible (F004)",
+    "K-9": "unchanged: the faint hook at (1398,1151) is still there (F004), name and arrow clear",
+    "G-11": "two-way arrow lies across ledge-8 with a head on each level and clear of the walls",
+    "H-11": "east head of the two-way arrow on the lower level, cave below clean",
+    "G-12": "unchanged, clean",
+    "H-12": "ways west and south open, clean",
+    "I-11": "tunnel closed at the shaft's shore, ways open",
+    "J-11": "shaft filled as a pond up to its line",
+    "I-12": "way into the long cave open, clean",
+    "J-12": "top of the long cave closed, clean",
+    "G-13": "foot of the south-west cave closed, clean",
+    "H-13": "east end of that cave closed, clean",
+    "I-13": "bottom of the long cave closed, clean",
+    "J-13": "wall-95 closes the way at the palisade from wall to wall, sides behind it pale",
+    "J-14": "pale side of the tunnel behind the palisade, clean",
+    "K-13": "pale side of the tunnel behind the palisade, clean",
+    "K-14": "that tunnel is closed at its end, where mg view shows solid rock"
+   },
+   "summary": "The end chamber has its two-way arrow and the palisade in the south-east shuts its way, both as they should be. New is an opening in the west chamber that nobody asked for: it draws a second way out to Outer Ra'Kaznar beside the one the arrow marks, while the editors have left that exit open."
   }
  ],
  "findings": [
@@ -388,6 +438,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Still there, though faint: the lower side turns into the open end at Morimar Basalt Fields from (1434,679) some 9 px north, at Yorcia Weald from (1398,1151) some 6 px east, and as a shorter hook at Cirdas Caverns (1269,1220) and Marjami Ravine (858,1306)."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Unchanged: the faint hook at Yorcia Weald from (1398,1151) and the shorter ones at Cirdas Caverns and Marjami Ravine are still there."
     }
    ]
   },
@@ -500,7 +557,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The climb up to the end chamber has no red two-way arrow",
@@ -522,6 +579,13 @@
      "changed": [
       "two-way-s1"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The two-way arrow lies across ledge-8 with one head on each level, clear of the walls; the ledge keeps its line and fades only under the glow. The small shift from the vine is fine."
     }
    ]
   },
@@ -541,7 +605,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The palisade that shuts the way in the south-east is not drawn",
@@ -565,6 +629,46 @@
       "wall-95",
       "wall-96"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-95 shuts the way at the palisade from wall to wall, and the tunnel behind has pale sides. Its closed end is right too: mg view from (1343,1740) shows solid rock there."
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "cartographer",
+   "cell": "D-8/a3",
+   "box": [
+    428,
+    1012,
+    480,
+    1060
+   ],
+   "ids": [
+    "floor-21",
+    "wall-97",
+    "wall-tc6250",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 2,
+   "raised": 1,
+   "title": "The new opening of the west chamber gives one exit two places",
+   "text": "The chamber's wall is now open from (457,1019) to (470,1036), with a covered way (floor-21) to the south-west. The arrow to Outer Ra'Kaznar still starts at (421,993), at a closed piece of the wall further north, and points west. So the map shows a way out without an arrow and an arrow without a way out, and E-05 (the arrow starts where the drawn road ends) cannot be met: the remark outer-rakaznar-exit-open-question calls this exit not settled, asks for nothing and forbids moving the exit or its label. The gateway of built stone is there in mg view and is probably the way out, but in the game the walks were stopped in that corner, its panel did nothing, and stops.geojson has an unseen wall at (465,1027) to (467,1030). The game map draws the chamber closed. Right, until an editor has settled it: close the chamber again on its old course, from (457,1019) by the south-west corner to (470,1036), as the last review saw it, and take out floor-21. Keep the handoff outer-rakaznar-gate, addressed to the editor, so that opening, name and arrow can move there together.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
