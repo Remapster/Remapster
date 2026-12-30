@@ -1,42 +1,59 @@
 import json
-p='out/review-delta.json'; d=json.load(open(p)); c=d['coverage']
-c['H-4']="Kuftal cape: the covered way's north side has no line from the cliff's end to the first dash, floor ends in a straight edge"
-c['K-7']="way to Eastern Altepa Desert: its east side has a gap between cliff and dashes, floor pokes out"
-c['M-8']="way to Korroloka Tunnel: the east cliff stops 15 px short of the dashes, floor spills out with a hard corner; arrow and name right"
-c['D-11']="high plateau: ledge all round, cave mouth open, one-way arrow runs from high to low; the ruin's open end is cut off square"
-d['summary']="The map follows the game map and the data well: cliffs, ruins, covered ways and names are all there and join. Both ponds are hidden under the floor, three exit mouths have a gap in their side, and some exits are hard to tell apart: one arrow ends at another exit's name, three have no arrow."
-def f(role,cell,box,ids,sev,cat,title,text): return dict(role=role,cell=cell,box=box,ids=ids,severity=sev,category=cat,title=title,text=text)
+p='out/review-delta.json'; d=json.load(open(p))
+d['summary']="The whole desert is drawn as reached floor with full lines, and every number line stands clear, close to its own name. The seven red arrows of ruin-drop-arrows are there and point into the trenches. One way is shut by mistake: a ledge crosses the mouth of exit z3hc, where steps lead up to the doorway."
+d['remarks']={"decorator:ruin-drop-arrows":"followed: all seven arrows stand at the given spots at size 0.3, each points from the covered way into the trench, and the mouth at D-12 and the other mouths have none"}
+c=d['coverage']
+c['G-5']="leader of z3he ends inside its own dashed way; it crosses the cliff and the side of that way, explained in quicksand-names-far; ruin joins"
+c['H-8']="court, stairs, pit and dashed ways meet the trench mouths; the south-west trench is reached from the court"
+c['D-12']="ledge-12 shuts the mouth of z3hc, where steps lead up: raised"
+c['C-10']="Map #5, #6 stands clear; the lower leader touches the end of ledge-4: raised"
+c['D-11']="plateau drop arrow keeps its head on Scorchvale; red arrow of z3ho points right; the ruin's square ends are F006"
+c['E-6']="cliff follows the data; the trench end is open beside the slab line, a doubt on the way in is in the report"
 d['new']=[
-f("cartographer","E-9/a3",[583,1159,636,1199],["floor-1"],"medium","missing","Both ponds are hidden under floor-1",
-"The pond of the Oasis of Hubol does not show: its leader ends on bare sand. floor-1 lies over water.oasis; the water only shimmers through where the halo of a palm thins the floor. The same at the pond on Revelation Rock, water.rock-pond, box 887, 849 to 944, 891. The game map draws both green and the desert texture shows both. Right: floor-1 has a hole along each pond's outline, as the decorator's handoffs ponds-need-holes and rock-pond-needs-hole give them; the rock's pond ends at wall-143 where it touches it. Also in: G-7."),
-f("cartographer","M-8/c1",[1668,964,1686,988],["wall-139","floor-126","wall-138","floor-125","wall-133","floor-123"],"medium","correctness","Cliff lines stop short of the dashed sides at three exit mouths",
-"At the mouth to Korroloka Tunnel wall-139 ends at (1677, 969), but the dashes of the way's east side begin only near (1678, 985). Between them the floor runs out to (1682, 982) with a hard corner and no line. The same at the way to Eastern Altepa Desert (K-7/d3): wall-138 ends at (1456, 913), the dashes begin near (1453, 921), and floor pokes out between. And at Kuftal Tunnel (H-4/d4): wall-133 ends at (1068, 563), the north side's dashes begin near (1081, 559), and floor-123 ends in a straight upright edge at x 1068. Right: each cliff line runs on to where the dashed side begins, with the floor's edge on that line, as at the mouths to Rabao (1487, 649) and in the south (1041, 1300). The mouths stay open."),
-f("decorator","K-8/d2",[1438,980,1480,1028],["exit.zone_line:z3h0","exit.zone_line:z3hk"],"medium","readability","The arrow to Eastern Altepa Desert ends at the name Quicksand Caves",
-"The arrow of z3h0 ends at about (1475, 1024), some 20 px from the d of Quicksand, the name of z3hk. Its own name begins 70 px lower, at y 1095. A player reads this exit as Quicksand Caves. Right: the nearest name to the arrow's tip is Eastern Altepa Desert, and the arrow points at it, with the name of z3hk kept close to its own arrow at (1331, 968). The game map has this arrow pointing straight down."),
-f("decorator","C-10/c1",[395,1188,414,1240],["exit.zone_line:z3ho","exit.zone_line:z3he"],"medium","readability","Three covered ways to Quicksand Caves have no arrow",
-"The way of exit z3hq fades out at (404, 1192) with no arrow or name; its shared name, of z3ho, stands about 165 px lower and only z3ho has an arrow. The same at z3hs, ending at (849, 768), and z3hu, ending at (737, 881): they share the name of z3he, but its leader ends only in the way of z3he, and z3hu lies about 250 px from there. Nothing tells a player that these three lead out of the zone. Right (E-05): one name may serve all, but each way has its own arrow from its end, or a name or leader of its own. If the label format cannot give a shared name more than one arrow, say so in your reply. Also in: G-6, F-7."),
-f("cartographer","J-6/b1",[1255,710,1274,730],["wall-137","wall-23"],"low","correctness","The cliff line runs into a thin spike",
-"wall-137 goes out to a point at about (1269, 714) and doubles back, and wall-23 starts below it. The texture shows the outer ledge coming down from (1290, 708) by (1280, 712) to about (1262, 716), where it meets the ledge and the cliff; the game map has no spike either. Right: the ledge, the cliff and wall-23 meet in one point, with no spit of sand between them."),
-f("compose","D-11/b3",[488,1426,504,1462],["wall-175","wall-176"],"low","design","The open end of the plateau ruin is cut off square",
-"The two walls at the ruin's open north end, at (491, 1430) and (501, 1430), end square at full width. The open ends of the other trenches, such as at (692, 779) and (436, 1322), taper to a point (W-10)."),
-]
+{"role":"cartographer","cell":"D-12/c1","box":[518,1484,536,1497],"ids":["ledge-12","wall-175","wall-177"],"severity":"medium","category":"wrong",
+ "title":"ledge-12 shuts the mouth of exit z3hc, though people can walk up there",
+ "text":"ledge-12 runs from (522, 1493) to (533, 1493) right across the mouth of the covered way to z3hc and joins wall-175 and wall-177, so the plateau ruin looks closed there and its brown exit arrow has no way to it. The other mouths with such a ledge have a red arrow; this one rightly has none, as ruin-drop-arrows says people can walk up beside the drop. The data agrees: along y 1492 the ground climbs from 6.8 yalm at x 522 by 7.4, 8.0 and 8.9 to 9.7 at x 527, the level of the covered way, and the 3D view from (519, 1488) to the east shows steps up to the doorway. The brief lists no drop here. Right (E-01, W-05): the mouth is open between the two dashed sides, about x 524 to 532, like the open mouths of the other covered ways, for example at (780, 821). wall-175 and wall-177 end at its two sides. The drop of 2.9 yalm beside the steps faces into the trench at y 1490 and needs no line across the mouth."},
+{"role":"decorator","cell":"C-10/d4","box":[418,1330,436,1343],"ids":["exit.zone_line:z3ho"],"severity":"low","category":"readability",
+ "title":"The leader of z3ho touches the end of ledge-4",
+ "text":"The leader from Map #5, #6 to its dot at (431, 1339) runs along the lower end of ledge-4 at (425, 1335) and touches it, so the two read as one line. Right (N-11): the leader keeps a few px from the ledge, for instance with its dot lower, inside the end of the dashed way at about (432, 1348). The ledge stays as it is."}]
+d['changes']=[
+{"id":"F006","status":"open","why":"the two ends at (491, 1430) and (501, 1430) are still square at full width. The comparison has changed: the open ends at (692, 779), (436, 1322) and (883, 1162) are now square too, while those at (1237, 1098) and (1237, 1109) narrow to half their width. The same kind of trench end is drawn in two ways; W-10 has to say which holds"},
+{"id":"F007","status":"fixed","why":"at zoom 16 the floor reaches the wall line all the way to the first dash at (1679, 985); no strip of paper is left there"}]
 json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
 open('out/report.md','w').write("""# Review r0, map 125/0 Western Altepa Desert
 
-All 68 cells were looked at. Six findings: four medium, two low.
+All 68 cells were looked at. F007 is fixed, F006 (compose, low) stays open. Two new findings: one medium for the cartographer (the mouth of z3hc is shut), one low for the decorator (a leader touches a ledge).
 
-What I am unsure of:
+The ticket's two points are on the map: the whole desert is drawn with full lines, with no part marked as out of reach (#283), and every number line stands clear, close to its own name (#92). The seven arrows of ruin-drop-arrows are there.
 
-- **Arrows of shared names.** Exits z3hq, z3hs and z3hu share a name with another exit and have no arrow. The label format seems to have one arrow per label; it may need a change in compose.
-- **One-way arrow on the high plateau.** The drop to Scorchvale rests on the cartographer's heights. The height picture is over its range there, and I did not confirm the drop myself. Nobody has tried it in the game.
-- **Square wall ends at the plateau ruin.** The drawing has plain lines as at the other trenches, so I gave this to compose; I did not find the cause.
-- **Arrow of exit z3hi.** Its shaft crosses the cliff line; its head is clear. The style guide speaks only of the head, so I raised nothing.
+## Routes
 
-Fine although the tools list them:
+- Kuftal Tunnel to Rabao, by I-4, I-5, J-6, K-6, K-5: open and clear, both mouths meet their dashes.
+- Rabao to Korroloka Tunnel, by L-6, M-7, M-8: open and clear.
+- Korroloka Tunnel to Eastern Altepa Desert (z3h0), by L-7, K-7: open; the arrow points at its own name.
+- The central desert to the ruin of z3ha, by I-8, J-8, J-9: open.
+- The central desert to Eastern Altepa Desert (z3h6), by H-9, G-9, H-10: open.
+- The central desert to Scorchvale and the Oasis of Hubol, by G-9, G-10, F-11, E-11, E-9: open.
+- Scorchvale to the high plateau and z3hc, by C-11, C-12, D-12: the cave is clear, but ledge-12 shuts the way from the ruin to the exit. Raised.
+- z3hm by the hall and court to the ruins round it, by I-6, I-7, H-8, I-8: the dashed ways join at open mouths.
+- z3he into its ruin, by G-5: open.
+- The seven arrivals z3hg, z3hi, z3hk, z3ho, z3hq, z3hs, z3hu: each red arrow points into its trench. The leader of z3ho touches a ledge. Raised.
+- The dead-end cave at F-12: no exit in the data, closed end; clear.
 
-- Loose ends: ledges and open mouths that taper, and covered ways that fade out.
-- Doors: _3h1 to _3h8 are blocks nobody goes through; _3h0 is open.
-- Drops at the ruins: the openings where covered ways pass under the sand, and small offsets along drawn trench walls.
-- Label z3hk: only the empty corner of its box touches the cliff.
-- Leader of z3he: the second line it crosses is the side of its own way.
+## Unsure
+
+- **The west ends of three ruins** (E-6, G-9, C-10). The map draws them open, as the game map does and as trench-lips says. The data does not reach the trenches from there. I measured only the one at E-6: fallen beams of about 0.7 yalm and a rim of about 2 yalm lie round it. If nobody can walk in there, those ends would need a one-way arrow. Somebody should try it in the game.
+- **One-way arrow on the high plateau.** It rests on the heights and the simulated walker's drops. Nobody has tried it in the game.
+- **F006.** I do not know why compose narrows some trench ends and not others.
+
+## Fine although the tools list them
+
+- z3hk and z3hi: only the empty parts of their boxes touch the cliff or the grid line; the letters are clear.
+- z3hq and z3hs: labels with an empty text, only for their leaders.
+- z3he: the second line its leader crosses is the side of its own way.
+- z3hk, z3hq and the oasis: their leaders end just past a fading way, or on the pond.
+- Doors _3h1 to _3h5, _3h7 and _3h8 are pillars and blocks nobody goes through; _3h0 is open.
+- Loose ends: ledges of Revelation Rock, slab lines, sides of the outer desert and open ends of ways.
+- Drops without a line: I did not go through the long list one by one. The slopes of Revelation Rock and the small ledges in the sand make up what I saw of it.
+- At the exit mouths the floor lies up to about 3 px off the dashes at zoom 16. It does not show at normal size, so I raised nothing.
 """)
