@@ -1,6 +1,11 @@
 # Upper Jeuno 244/0, cartographer, r0
 
-First round: no feedback and no open findings.
+A run for a regeneration ticket, on the finished drawing. No open findings.
+
+## This run
+- Remark shaft-as-pit: done as written. wall-taa00b is one closed line with data-pit, and compose fills it brown. The floor round it is as it was. In 3D the shaft has a paved bottom, and the data has no walked floor there, so it is a pit and no hole.
+- The ticket (N-03, the type of the name Artisan Bridge) is the decorator's. Nothing in the drawing changes for it. The handoff gives the clear width and length of the street there.
+- Nothing else is changed. The sections below are from the last run and still hold.
 
 ## Drawn
 - The street from the Batallia gate to the plaza, with the two courts, the east alley, the sunken stables yard and the temple terrace. All four exits are open and can be reached.
