@@ -52,6 +52,23 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "north-east-land-unreached",
+   "by": "Akaden",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Cells J-4 to K-6: nobody can reach the north-east land above the step at J-5, so its lines become pale; its floor stays as it is. Put data-unreached=\"1\" on wall-td4929 and wall-t9bd5f and on the rock on it (wall-tc1dce, wall-t80fca and wall-20). Split the two walls that run on past the step where ledge-21 meets them, wall-t13adb at (1281,692) and wall-tf47cf at (1285,714), and put the mark on the pieces above the step only, from (1297,573) to (1281,692) and from (1285,714) by the east side to (1335,572). The step (ledge-21), its red arrow and all lines of the lower land south-west of it stay as they are.",
+   "why": "Akaden, 2026-12-30: \"Yes, nobody can reach them\", relayed by Bev; asked about this land and the northern island of map 54/1. Tried in the game on 2026-12-30: no way onto it was found, along its whole shore; people can only jump down from it at the step at J-5. A part that players cannot reach has lines at half strength (F-03).",
+   "applies_to": {
+    "box": [
+     304.5,
+     128.0,
+     353.5,
+     180.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }
