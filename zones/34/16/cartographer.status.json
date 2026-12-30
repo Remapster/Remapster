@@ -53,12 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "7fffe5531c2482eafb043f4f524db921e591f4b4",
+    "edges.geojson": "ae0fd8921b17cfb9b672b2419a77dde4352484c4",
+    "features.geojson": "5cf1a5fdd0b38c61a41f39864d380b2fc716ca18",
+    "frame.json": "3844a1b40cbd6f501281d9cf631f4034fae13059",
+    "trim.json": "215a56f2a9da061fc62943f31b5703bfb4bae99a",
+    "walkable.geojson": "e15c50cc1dfc514716c636f595b71604ef0c88b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tower-shafts",
-   "text": "All five towers: the four corners of the shaft round the raised platform are pits (F002), wall-116 to wall-135, as mg view finds no walkable floor there. The walkable layer runs over them; my earlier note that there is invisible floor was wrong for the corners. The platform (about 1.4 yalm high), its middle square and the four ramps are walkable and stay floor. In the texture picture the middle square looks open too, but mg view has floor at 1.35 yalm across it. The machine in the middle can be a landmark: centres (1024,576), (512,960), (1536,960), (768,1536), (1280,1536). The four ramps are drawn 1 px wider on each side, so that they stay open between the lines.",
    "applies_to": {
     "box": [
      995,
@@ -67,6 +83,8 @@
      605
     ]
    },
+   "id": "tower-shafts",
+   "text": "All five towers: the four corners round the raised platform are light shafts (light-shafts-not-brown), wall-116 to wall-135. Each is a closed line with no floor and, on purpose, no fill and no pit mark: the colour of the land outside shows in it. This replaces the pit marks of F002; the outlines are unchanged. Please lay no fill or tone in them. People cannot fall in: stops.geojson has unseen walls round them. The platform (about 1.4 yalm high), its middle square and the four ramps are walkable and stay floor. In the texture picture the middle square looks open too, but mg view has floor at 1.35 yalm across it. The machine in the middle can be a landmark: centres (1024,576), (512,960), (1536,960), (768,1536), (1280,1536). The four ramps are drawn 1 px wider on each side, so that they stay open between the lines.",
    "for": [
     "surveyor",
     "decorator",
@@ -74,11 +92,9 @@
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "tower-false-doors",
-   "text": "The two alcoves beside each tower chamber are closed towards that chamber, as on the game map. The walkable data runs through, but 3D views of the north and west towers show blank walls and shut doors there; the other three towers are drawn the same way by their matching floor.",
    "applies_to": {
     "box": [
      960,
@@ -87,6 +103,8 @@
      592
     ]
    },
+   "id": "tower-false-doors",
+   "text": "The two alcoves beside each tower chamber are closed towards that chamber, as on the game map. The walkable data runs through, but 3D views of the north and west towers show blank walls and shut doors there; the other three towers are drawn the same way by their matching floor.",
    "for": [
     "reviewer"
    ],
@@ -95,8 +113,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tower-link-doors",
-   "text": "The way from the link corridor into the tower chamber is drawn open in all five towers, as the game map and the walkable data have it. In the 3D model a door stands shut there in the north tower (1024,608) and the south-east tower (1280,1504), and none in the west, east and south-west towers. Neither door is in the brief's list.",
    "applies_to": {
     "box": [
      1014,
@@ -105,6 +121,8 @@
      616
     ]
    },
+   "id": "tower-link-doors",
+   "text": "The way from the link corridor into the tower chamber is drawn open in all five towers, as the game map and the walkable data have it. In the 3D model a door stands shut there in the north tower (1024,608) and the south-east tower (1280,1504), and none in the west, east and south-west towers. Neither door is in the brief's list.",
    "for": [
     "reviewer"
    ],
@@ -123,8 +141,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-chambers",
-   "text": "The two small chambers the game map draws at about (1003,1324) and (1043,1324) are left out: the data has no floor there. The same goes for similar small chambers it draws beside the west and east chambers.",
    "applies_to": {
     "box": [
      990,
@@ -133,6 +149,8 @@
      1340
     ]
    },
+   "id": "south-chambers",
+   "text": "The two small chambers the game map draws at about (1003,1324) and (1043,1324) are left out: the data has no floor there. The same goes for similar small chambers it draws beside the west and east chambers.",
    "for": [
     "reviewer"
    ],
@@ -141,8 +159,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lower-south-hall",
-   "text": "The hall below the balcony, with a round chamber on each side, is not on the game map. It lies 6 yalm under the balcony at (1024,1412) and no walkway leads to it. It is drawn as a place nobody reaches (F001): floor-15 and wall-114 carry data-unreached, so its lines are paler on purpose. The balcony's edge, wall-113, keeps full lines, as people stand there. I found no proof that players can drop down, so no arrow.",
    "applies_to": {
     "box": [
      944,
@@ -151,18 +167,18 @@
      1440
     ]
    },
+   "id": "lower-south-hall",
    "meant": true,
+   "text": "The hall below the balcony, with a round chamber on each side, is not on the game map. It lies 6 yalm under the balcony at (1024,1412) and no walkway leads to it. It is drawn as a place nobody reaches (F001): floor-15 and wall-114 carry data-unreached, so its lines are paler on purpose. The balcony's edge, wall-113, keeps full lines, as people stand there. stops.geojson has an unseen wall along the whole edge of the balcony, both ways, so nobody drops down and no arrow is needed.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "balcony-under",
-   "text": "The floor under the balcony's lip runs on for only 2 to 3 px. The covered wall there is left out, as there is no room for its dashes beside the rim.",
    "applies_to": {
     "box": [
      1010,
@@ -171,6 +187,8 @@
      1422
     ]
    },
+   "id": "balcony-under",
+   "text": "The floor under the balcony's lip runs on for only 2 to 3 px. The covered wall there is left out, as there is no room for its dashes beside the rim.",
    "for": [
     "reviewer"
    ],
@@ -179,8 +197,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-exits",
-   "text": "The brief lists no exits or passages, so svgq reach has no start and calls the whole palace an island. That is expected.",
    "applies_to": {
     "box": [
      416,
@@ -189,7 +205,9 @@
      1632
     ]
    },
+   "id": "no-exits",
    "meant": true,
+   "text": "The brief lists no exits or passages, so svgq reach has no start and calls the whole palace an island. That is expected.",
    "for": [
     "reviewer"
    ],
@@ -198,8 +216,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "central-south-end",
-   "text": "The central corridor ends at (1024,1146) at a large door with a crystal on it, unlike the false doors elsewhere. No exit, passage or door is listed there, so the wall is closed. If it is a way out, the wall has to be opened.",
    "applies_to": {
     "box": [
      1014,
@@ -208,6 +224,8 @@
      1150
     ]
    },
+   "id": "central-south-end",
+   "text": "The central corridor ends at (1024,1146) at a large door with a crystal on it, unlike the false doors elsewhere. No exit, passage or door is listed there, so the wall is closed. If it is a way out, the wall has to be opened.",
    "for": [
     "surveyor",
     "reviewer"
@@ -217,8 +235,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "central-stairs",
-   "text": "Two flights of steps in the central corridor, going down to the south, at about y 1081 to 1093 and y 1107 to 1119, between x 1017 and 1031. The floor there is plain in the drawing.",
    "applies_to": {
     "box": [
      1017,
@@ -227,6 +243,8 @@
      1122
     ]
    },
+   "id": "central-stairs",
+   "text": "Two flights of steps in the central corridor, going down to the south, at about y 1081 to 1093 and y 1107 to 1119, between x 1017 and 1031. The floor there is plain in the drawing.",
    "for": [
     "decorator"
    ],
@@ -244,6 +262,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "warp-chamber-plates",
+   "applies_to": {
+    "box": [
+     872,
+     556,
+     908,
+     596
+    ]
+   },
+   "text": "The five hexagonal chambers, near (890,576), (512,1094), (1536,826), (902,1536) and (1415,1536): people walk up a ramp to a ring in the middle. The loose plates round the ring lie at other heights, and reachable.geojson has them out of reach, behind unseen walls beside the ramp. They stay plain floor in one hexagon with full lines, as the game map draws them; lines round each plate would fill a chamber of about 35 px. Question for the editor: is that right, or should the plates step back?",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -290,6 +327,22 @@
    },
    "outputs": {
     "drawing.svg": "1ddf45bebe8a18eeb2e18982bccf7ecf618104fd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "7fffe5531c2482eafb043f4f524db921e591f4b4",
+    "edges.geojson": "ae0fd8921b17cfb9b672b2419a77dde4352484c4",
+    "features.geojson": "5cf1a5fdd0b38c61a41f39864d380b2fc716ca18",
+    "frame.json": "3844a1b40cbd6f501281d9cf631f4034fae13059",
+    "trim.json": "215a56f2a9da061fc62943f31b5703bfb4bae99a",
+    "walkable.geojson": "e15c50cc1dfc514716c636f595b71604ef0c88b3"
+   },
+   "outputs": {
+    "drawing.svg": "bac4f290b9a6cdb2f7f5f899074fd6aee22c58ba"
    }
   }
  ]
