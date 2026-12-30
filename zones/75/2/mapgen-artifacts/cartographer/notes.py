@@ -1,38 +1,30 @@
 import json
-W=lambda b:[2048-b[2],b[1],2048-b[0],b[3]]
-H=[]
-def h(i,f,t,box=None,meant=False):
-    e={"id":i,"for":f,"text":t}
-    if box:e["applies_to"]={"box":box}
-    if meant:e["meant"]=True
-    H.append(e)
-dr=["decorator","reviewer"];rv=["reviewer"]
-h("no-exits",rv,"The map has no exits and no ways to other maps: people come and go by teleporter. The closed outline and the one large island that reach reports are no mistake.",[734,836,1314,1442],True)
-st="The floor at the windows lies about 4.5 yalms below the hall and its round balcony, with no stairs or ramp. The ledge is drawn along the edge of the hall. The game map draws hall and terrace as one floor, without it. That nobody gets down there is likely, not proven, so the walls round it are not marked as unreached."
-b=[832,771,960,838]
-h("west-terrace",dr,st,b,True);h("east-terrace",dr,st,W(b),True)
-for i,b,t in [("stairs-west",[756,936,780,984],"up to the south"),("stairs-ring-west",[872,1076,920,1100],"up to the east"),
-  ("stairs-ring-east",[1128,1076,1176,1100],"up to the west"),("stairs-east",[1268,936,1292,984],"up to the south"),("stairs-south",[1012,1196,1036,1236],"up to the north")]:
-    h(i,["decorator"],"A flight of stairs about 4 yalms high lies in the middle of this corridor, "+t+". Plain floor is drawn there.",b)
-h("narrow-doorways",dr,"Every doorway has its true width of 5 yalms (8 px), also the arches without a door, as at (800, 896) and (768, 928). The game map draws them as wide as the corridors (R-06).",[734,836,1314,1442])
-h("one-wall-at-doorways",rv,"Between a chamber and a corridor the data has two wall faces about 4 to 5 px apart. One line stands for both, on the face of the chamber, so the corridor runs on to it and the opening lies about 3 px from the middle of the door. That is why svgq.py doors says 'no line' at eight doors: each has its opening, 8 px wide. The blind niches in the chamber walls, up to 2 px deep, are left out.",[734,990,1314,1442])
-h("posts-left-out",dr,"Pillars, pillar feet, the raised floor ornaments of the four halls, the small marks in the chambers at (832, 1088) and (1216, 1088) and the posts of the teleporters have no line. They cause the short drops of 1 to 1.6 yalms the drops report still lists.",[734,771,1314,1442])
-json.dump(H,open('out/handoff.json','w'),indent=1)
-open('out/report.md','w').write("""# Map 75/2, round r0
+p='out/handoff.json'; h=json.load(open(p))
+t="Nobody gets to the floor at the windows: it lies about 4.9 yalms below the round balcony (4.5 below the hall), an unseen wall stops people along the whole edge both ways, and no stairs or ramp lead down. So it is drawn as a part nobody can reach (F-03): the floor stays, and its outer wall, %s, has data-unreached and shows at half opacity. The ledge and the walls of the hall keep full strength. No red arrow belongs on this ledge. The game map draws hall and terrace as one floor, without the ledge."
+for e in h:
+    if e['id']=='west-terrace': e['text']=t%'wall-1.2'
+    if e['id']=='east-terrace': e['text']=t%'wall-56.2'
+json.dump(h,open(p,'w'),indent=2,ensure_ascii=False); open(p,'a').write('\n')
+json.dump([{"id":"F004","reply":"fixed","text":"wall-1 is split at (843,836) and (949,836), wall-56 at (1205,836) and (1099,836). The outer piece of each, wall-1.2 and wall-56.2, has data-unreached=\"1\" and shows at half opacity in the preview. The hall's pieces, both ledges and the floor are as they were; no point moved. The handoffs west-terrace and east-terrace now say that nobody gets down and that no red arrow belongs there. Checked against stops.geojson, the height map and the 3D view.","changed":["wall-1","wall-1.1","wall-1.2","wall-1.3","wall-56","wall-56.1","wall-56.2","wall-56.3"]}],open('out/replies.json','w'),indent=2)
+open('out/report.md','w').write('''# Map 75/2, round r0 of the run for ticket #323
 
-There were no remarks and no findings.
+F004 is fixed: the curved ends of the two north halls are now drawn as parts nobody can reach. Nothing else in the drawing changed.
 
-## Drawn
-- One floor on level 0: four halls, fifteen chambers and the corridors between them. The east half mirrors the west half.
-- Every wall is a built wall, since the floor is laid stone everywhere.
-- The ten doors and the arches between corridors are openings 5 yalms wide. The game map draws them as wide as the corridors.
-- A ledge stands where the two north halls end above the window terraces, a drop of about 4.5 yalms. The game map does not show it.
+## Changed
+- The outer walls of the two window terraces, wall-1.2 and wall-56.2, have half their opacity (F-03). For this wall-1 and wall-56 were split where they meet the ledges; no point moved.
+- The ledges and the walls of the halls keep full strength. The floor of the terraces stays, as F-03 says and as the game map draws it.
+- The handoffs west-terrace and east-terrace now say that nobody gets down, and that no red arrow belongs there.
 
-## Moved or left out on purpose
-- One line stands for the two wall faces at each doorway. It lies on the face of the chamber, about 3 px from the middle of the door. The door check therefore finds no line at eight of the ten doors; the openings are there.
-- The rim of the two terraces follows the line of the windows, as on the game map. The ledges outside the windows, the rock spurs and the towers are left out.
+## Why
+- The terraces lie at -8.5 yalms, the balcony at -3.6 and the hall at -4.0.
+- stops.geojson has an unseen wall along the whole edge, both ways, and reachable.geojson leaves the ground out. The 3D view shows no stairs or ramp.
+
+## Left as it was
+- One line stands for the two wall faces at each doorway, on the face of the chamber. The door check therefore finds no line at eight of the ten doors; the openings are there.
+- The loose ends lint lists are the sides of doorways.
 - Blind niches, pillars, raised floor ornaments and the posts of the teleporters have no line.
 
 ## Unsure
-- Whether people can get down to the window terraces. No way down was seen in the data. Their walls are drawn at full strength; if they count as unreached floor (F-03), their lines should be paler.
-""")
+- That nobody gets down comes from the data. Nobody has tried it in the game, as far as this folder says.
+- F-03 leaves it to an editor when the data gives no way to a part but the game map draws it as floor, as here. The ticket and F004 both take it as out of reach, so it is drawn so. If the editors want the floor itself to look different or to go, that needs a remark.
+''')
