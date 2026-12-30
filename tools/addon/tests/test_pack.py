@@ -67,6 +67,22 @@ class Pack(unittest.TestCase):
                       {'label': None, 'kind': 'ferry', 'x': 20, 'y': 30, 'zone': 6, 'map': None}],
             'markers': [{'kind': 'hatter', 'x': 10, 'y': 20.25}], 'walls': [], 'moving': [], 'ships': None})
 
+    def test_a_hand_drawn_way(self):
+        self.repo.text(f'{pack.ROUTES}/7-1.png', 'way')
+        self.repo.text(f'{pack.ROUTES}/7-3.png', 'of a map that is not drawn')
+        files = self.build()
+        self.assertEqual({n: b for n, b in files.items() if n.startswith('route-')}, {'route-7-1.png': b'way'})
+        zones = json.loads(files['index.json'])['zones']
+        self.assertTrue(all(of['route'] is True for zone in zones.values() for of in zone['maps'].values()))
+        self.repo.text(f'{pack.ROUTES}/7-1.svg', '<svg/>')
+        self.assertEqual({n: b for n, b in self.build().items() if n.startswith('route-')}, {'route-7-1.svg': b'<svg/>'})
+
+    def test_the_ways_of_the_repository(self):
+        # Only of Attohwa Chasm: Abyssea - Attohwa looks nearly the same, but its slopes are others.
+        self.assertLessEqual(set(os.listdir(os.path.join(pack.REPO, pack.ROUTES))), {'7-0.png', '7-0.svg'})
+        alike = [m.key for m in pack.Atlas(pack.REPO).maps.values() if m.key == '7/0' or m.home == '7/0']
+        self.assertEqual(alike, ['7/0'])
+
     def test_the_number_of_a_map_is_that_in_its_title(self):
         def numbers(*lines, names=()):
             maps = {i: {'file': f'7-{i}', 'name': dict(names).get(i)} for i in range(len(lines))}

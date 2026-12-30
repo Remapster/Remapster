@@ -1,0 +1,12 @@
+import numpy as np
+g=np.load('scratch/g.npy'); gy,gx=np.gradient(g,1/3.2); sl=np.degrees(np.arctan(np.hypot(gx,gy)))
+def c(n,xs,y0,y1): print(n,' '.join(f'{x}:{np.nanmax(sl[(y0-704)*4:(y1-704)*4,(x-704)*4]):.0f}' for x in xs))
+def r(n,ys,x0,x1): print(n,' '.join(f'{y}:{np.nanmax(sl[(y-704)*4,(x0-704)*4:(x1-704)*4]):.0f}' for y in ys))
+c('F6 top/mid (traced 787-822)',range(790,854,3),802,816)
+c('F6 mid/low (traced 842-868)',range(812,872,3),866,884)
+c('G10 N bank (traced 874-918)',range(824,951,4),1184,1201)
+c('G10 S bank',range(822,888,4),1314,1327)
+r('I9 corridor W (traced 1160-1174)',range(1120,1195,5),1155,1168)
+r('H9 W bank',range(1140,1190,5),898,912)
+r('I10 E bank',range(1245,1295,5),1106,1120)
+r('F6 cliff E (traced)',range(812,868,4),848,860)

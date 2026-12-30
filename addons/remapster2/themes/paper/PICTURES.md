@@ -59,7 +59,7 @@ Every picture in these tables is an SVG file. The markers at the end are PNG fil
 | `centre` | the button that finds you |
 | `knob` | on the line of the zoom. The map turns it, as that line is upright |
 | `chosen` | around a button that is on or under the mouse. In the title and around the chosen entry of a list it is stretched |
-| `layer-travel`, `layer-shops`, `layer-npcs`, `layer-monsters`, `layer-players`, `layer-party`, `layer-pins` | the switches of the layers |
+| `layer-travel`, `layer-shops`, `layer-npcs`, `layer-monsters`, `layer-players`, `layer-party`, `layer-pins`, `layer-route` | the switches of the layers |
 | `dot` | a plain white square. Lines and plain grounds are made of it, so leave it as it is |
 
 ## The menu and the settings
@@ -108,4 +108,4 @@ Home points, shops and the like are PNG files. Their names say what they are, an
 
 The three ships are made from the stencils of the maps, and are under the licence of the code: `LICENSE.txt` in the folder `licences` of the addon. What follows is about the other pictures.
 
-All markers, and the templates of the hand-drawn Remapster maps, are custom-made. Spalose drew nearly all of them, and Akaden a very few. The old paper under the maps is one of these templates. Both editors may do with them whatever they want. What you may do with them is in `ART-LICENCE.txt`, in the folder `licences` of the addon.
+All markers, and the templates of the hand-drawn Remapster maps, are custom-made. Spalose drew nearly all of them, and Akaden a very few. The old paper under the maps is one of these templates. The route over the map of Attohwa Chasm, which no theme changes, is Spalose's drawing too. Both editors may do with them whatever they want. What you may do with them is in `ART-LICENCE.txt`, in the folder `licences` of the addon.

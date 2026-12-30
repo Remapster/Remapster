@@ -28,8 +28,9 @@ pub struct Viewed {
     /// The width of the whole map on the screen in pixels.
     pub across: f32,
     pub reach: Reach,
-    /// As `TileKey::look`.
+    /// As in `TileKey`.
     pub look: u32,
+    pub route: bool,
 }
 
 /// How far from its middle a view shows anything, in pixels.
@@ -63,6 +64,9 @@ pub struct Tiles {
     frame: u64,
     map: Option<MapId>,
     look: u32,
+    route: bool,
+    /// It is the minimap that shows them.
+    at_home: bool,
     /// The level the view is drawn from, and its cells that the view shows, nearest first.
     pub level: u8,
     pub cells: Vec<Cell>,
@@ -144,17 +148,24 @@ impl Tiles {
     /// `look` for the minimap.
     pub fn look_home(&mut self, look: Viewed, uploads: &mut Vec<Upload>) {
         self.home.clear();
-        self.look(look, uploads);
-        let key = |level: u8, x: u8, y: u8| TileKey { map: look.map, level, x, y, look: look.look };
+        self.at_home = true;
+        self.show(look, uploads);
+        let key = |level: u8, x: u8, y: u8| TileKey { map: look.map, level, x, y, look: look.look, route: look.route };
         self.home.push(key(0, 0, 0));
         self.home.extend(self.cells.iter().map(|c| key(self.level, c.x, c.y)));
     }
 
-    /// Finds out what the view needs, uploads what has come, and leaves in `wanted` what is still missing.
+    /// `look` for the full map.
     pub fn look(&mut self, look: Viewed, uploads: &mut Vec<Upload>) {
+        self.at_home = false;
+        self.show(look, uploads);
+    }
+
+    /// Finds out what the view needs, uploads what has come, and leaves in `wanted` what is still missing.
+    fn show(&mut self, look: Viewed, uploads: &mut Vec<Upload>) {
         self.frame += 1;
-        (self.map, self.look) = (Some(look.map), look.look);
-        let of_map = |t: &TileKey| (t.map, t.look) == (look.map, look.look);
+        (self.map, self.look, self.route) = (Some(look.map), look.look, look.route);
+        let of_map = |t: &TileKey| (t.map, t.look, t.route) == (look.map, look.look, look.route);
         self.level = level(look.across, self.level, look.reach.sharp());
         cells_near(&mut self.cells, self.level, look, look.reach);
         cells_near(&mut self.kept, KEPT, look, Reach::Round(f32::INFINITY));
@@ -200,7 +211,7 @@ impl Tiles {
 
     fn want(&mut self, level: u8, c: Cell) {
         let Some(map) = self.map else { return };
-        let tile = TileKey { map, level, x: c.x, y: c.y, look: self.look };
+        let tile = TileKey { map, level, x: c.x, y: c.y, look: self.look, route: self.route };
         if self.place_of(tile).is_none() && !self.waiting.iter().any(|(t, _)| *t == tile) {
             self.wanted.push(tile);
         }
@@ -211,11 +222,17 @@ impl Tiles {
     }
 
     /// The place that shows a cell of the current level, and which part of it: the tile itself, or the sharpest coarser one.
+    /// Until there is one, those with the hand-drawn way stand in for those without it and the other way round, so that its switch
+    /// never empties the view. Not on the minimap, which never shows that way.
     fn find(&self, c: Cell) -> Option<(usize, Rect)> {
+        self.find_with(c, self.route).or_else(|| self.find_with(c, !self.route).filter(|_| !self.at_home))
+    }
+
+    fn find_with(&self, c: Cell, route: bool) -> Option<(usize, Rect)> {
         let map = self.map?;
         (0..=self.level).find_map(|up| {
             let level = self.level - up;
-            let place = self.place_of(TileKey { map, level, x: c.x >> up, y: c.y >> up, look: self.look })?;
+            let place = self.place_of(TileKey { map, level, x: c.x >> up, y: c.y >> up, look: self.look, route })?;
             // The cell's share of the coarser tile, inside the border of one pixel.
             let share = TILE_MAP as f32 / (1u32 << up) as f32;
             let start = |n: u8| (1.0 + (n & ((1u16 << up) - 1) as u8) as f32 * share) / TILE as f32;
@@ -293,7 +310,7 @@ mod tests {
     const SCREEN: [f32; 2] = [1920.0, 1080.0];
 
     fn look(at: [f32; 2], across: f32) -> Viewed {
-        Viewed { map: MAP, at, across, reach: Reach::Round(200.0), look: 1 }
+        Viewed { map: MAP, at, across, reach: Reach::Round(200.0), look: 1, route: false }
     }
 
     /// Frames in which everything wanted comes and is uploaded, until nothing is wanted.
@@ -337,7 +354,7 @@ mod tests {
         let levels: Vec<_> = t.wanted.iter().map(|w| w.level).collect();
         assert_eq!(levels[..18], [vec![0], vec![2; 16], vec![4]].concat());
         assert!(levels[18..].iter().all(|l| *l == 4));
-        assert_eq!(t.wanted[1], TileKey { map: MAP, level: 2, x: 1, y: 2, look: 1 });
+        assert_eq!(t.wanted[1], TileKey { map: MAP, level: 2, x: 1, y: 2, look: 1, route: false });
         // 0.3 * 16 = 4.8, 0.6 * 16 = 9.6, and 200 pixels are 0.4 tiles.
         let view: Vec<_> = t.wanted[17..].iter().map(|w| (w.x, w.y)).collect();
         assert_eq!(view, [(4, 9), (5, 9), (4, 10)]);
@@ -446,7 +463,7 @@ mod tests {
         let show = |t: &mut Tiles, level: u8| {
             let c = t.cells[0];
             let up = 5 - level;
-            t.done(TileKey { map: MAP, level, x: c.x >> up, y: c.y >> up, look: 1 }, Pixels::default());
+            t.done(TileKey { map: MAP, level, x: c.x >> up, y: c.y >> up, look: 1, route: false }, Pixels::default());
             t.look(l, &mut Vec::new());
             t.picture(t.cells[0]).unwrap().1
         };
@@ -494,6 +511,30 @@ mod tests {
     }
 
     #[test]
+    fn the_switch_of_the_way_never_empties_the_view() {
+        let mut t = Tiles::default();
+        t.resize(Reach::Round(200.0), Reach::Box(SCREEN.map(|s| s / 2.0)));
+        let without = look([0.5, 0.5], 4000.0);
+        settle(&mut t, without);
+        let on = Viewed { route: true, ..without };
+        t.look(on, &mut Vec::new());
+        assert!(t.wanted.iter().all(|w| w.route) && t.cells.iter().all(|c| t.picture(*c).is_some()));
+        // The first of its own takes the place of all of the others.
+        t.done(t.wanted[0], Pixels::default());
+        t.look(on, &mut Vec::new());
+        let shows = |t: &Tiles, c: &Cell| t.places[t.find(*c).unwrap().0].tile.unwrap();
+        assert!(t.cells.iter().all(|c| (shows(&t, c).route, shows(&t, c).level) == (true, 0)));
+        settle(&mut t, on);
+        assert!(t.cells.iter().all(|c| (shows(&t, c).route, shows(&t, c).level) == (true, t.level)));
+        // The minimap has no use for them.
+        let mut t = Tiles::default();
+        t.resize(Reach::Round(200.0), Reach::Box(SCREEN.map(|s| s / 2.0)));
+        settle(&mut t, on);
+        t.look_home(without, &mut Vec::new());
+        assert!(t.wanted.iter().all(|w| !w.route) && t.cells.iter().all(|c| t.picture(*c).is_none()));
+    }
+
+    #[test]
     fn what_the_view_shows_always_has_a_place_and_the_oldest_goes_first() {
         // The largest view a theme allows, at the sharpest, all over the map.
         for (screen, reach) in [([1920.0, 1080.0], 425.0), ([640.0, 480.0], 189.0), ([3840.0, 2160.0], 849.0)] {
@@ -505,10 +546,10 @@ mod tests {
                 let f = i as f32;
                 let at = [0.5 + 0.45 * (f * 0.7).sin(), 0.5 + 0.45 * (f * 1.1).cos()];
                 let reach = if i % 2 == 0 { Reach::Round(reach) } else { all };
-                let l = Viewed { map: MAP, at, across: 4000.0 * 1.09f32.powi(i % 30), reach, look: 1 };
+                let l = Viewed { map: MAP, at, across: 4000.0 * 1.09f32.powi(i % 30), reach, look: 1, route: false };
                 settle(&mut t, l);
                 for c in &t.cells {
-                    let tile = TileKey { map: MAP, level: t.level, x: c.x, y: c.y, look: 1 };
+                    let tile = TileKey { map: MAP, level: t.level, x: c.x, y: c.y, look: 1, route: false };
                     assert!(t.place_of(tile).is_some(), "{tile:?} is missing at {l:?}");
                 }
                 let kept = t.places.iter().filter(|p| p.tile.is_some_and(|t| t.level == 0 || t.level == KEPT));
@@ -569,12 +610,15 @@ mod tests {
         assert!(t.wanted.is_empty());
         for i in 0..60 {
             let at = [0.5 + 0.4 * (i as f32).sin(), 0.5 + 0.4 * (i as f32 * 1.7).cos()];
-            settle(&mut t, Viewed { map: MapId { zone: 10, map: 0 }, at, across: 6000.0, reach: full, look: 1 });
+            settle(
+                &mut t,
+                Viewed { map: MapId { zone: 10, map: 0 }, at, across: 6000.0, reach: full, look: 1, route: false },
+            );
         }
         t.look_home(home, &mut Vec::new());
         assert_eq!(t.level, 1);
         for c in &t.cells {
-            assert!(t.place_of(TileKey { map: MAP, level: 1, x: c.x, y: c.y, look: 1 }).is_some());
+            assert!(t.place_of(TileKey { map: MAP, level: 1, x: c.x, y: c.y, look: 1, route: false }).is_some());
         }
     }
 

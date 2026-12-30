@@ -11,6 +11,7 @@ ruler = ["left", "top", "right", "bottom"]  # the edges of the map with the lett
 # Everywhere: centre, copy (the position, such as "(H-8)"), the names of the layers, rotate (the three ways that the minimap can
 # turn), lock and settings.
 # For an exit also open, for a marker details and hide (its layer), for a dot watch (or stop watching its name),
+# route (on the few maps that have a hand-drawn way) stands among the layers,
 # for the map alone add-pin, for a pin edit-pin and delete-pin.
 [entries]
 map = ["add-pin", "centre", "copy"]
@@ -18,7 +19,7 @@ exit = ["open"]
 marker = ["details", "hide"]
 dot = ["watch"]
 pin = ["edit-pin", "delete-pin"]
-always = ["travel", "shops", "npcs", "monsters", "players", "party", "pins", "rotate", "lock", "settings"]
+always = ["travel", "shops", "npcs", "monsters", "players", "party", "pins", "route", "rotate", "lock", "settings"]
 
 [text]
 title = 34              # the zone, in the header of the full map

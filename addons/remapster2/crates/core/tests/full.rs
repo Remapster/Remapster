@@ -364,10 +364,10 @@ fn a_map_that_has_just_opened_is_dragged_without_a_jump() {
 fn there_is_never_a_hole_at_any_zoom_anywhere_on_any_screen() {
     for screen in SCREENS {
         let mut p = Player::new(screen, 0.0, 0.0);
-        for step in 0..9 {
+        for step in 0..12 {
             let w = p.window();
-            let at = [w.x + w.w * (0.1 + 0.1 * step as f32), w.y + w.h * (0.9 - 0.1 * step as f32)];
-            p.act(Action::ZoomAt { closer: step < 7, at });
+            let at = [w.x + w.w * (0.1 + 0.07 * step as f32), w.y + w.h * (0.9 - 0.07 * step as f32)];
+            p.act(Action::ZoomAt { closer: step < 10, at });
             for _ in 0..20 {
                 p.frame();
                 p.check();
@@ -443,7 +443,7 @@ fn the_way_back_has_an_end() {
 #[test]
 fn the_map_cannot_be_lost() {
     for screen in [SCREEN, [1024, 768], [3440, 1440]] {
-        for zooms in [0, 1, 3, 9] {
+        for zooms in [0, 1, 3, 11] {
             let mut p = Player::new(screen, 0.0, 0.0);
             (0..zooms).for_each(|_| p.act(Action::ZoomIn));
             p.settle();
@@ -669,16 +669,16 @@ fn the_knob_goes_with_the_mouse_from_end_to_end() {
         assert!(scale > last && scale / last < 1.03, "{last} to {scale}");
         last = scale;
     }
-    assert!((last - 16.0).abs() < 0.01, "{last}");
+    assert!((last - 32.0).abs() < 0.02, "{last}");
     p.act(Action::Drop([0.0, 9999.0]));
     p.settle();
     assert_eq!(p.view().2, fit);
-    // A click on the line brings the knob there: half way of 16 / fit.
+    // A click on the line brings the knob there: half way of 32 / fit.
     p.now.mouse = None;
     p.act(Action::Hold(Hold::Zoom, bar.middle));
     p.act(Action::Drop(bar.middle));
     p.settle();
-    assert!((p.view().2 / (16.0 * fit).sqrt() - 1.0).abs() < 0.01, "{}", p.view().2);
+    assert!((p.view().2 / (32.0 * fit).sqrt() - 1.0).abs() < 0.01, "{}", p.view().2);
 }
 
 #[test]
@@ -912,7 +912,7 @@ fn nothing_opens_while_everything_hides() {
 #[test]
 fn what_can_be_clicked_in_each_state() {
     let mut p = Player::new(SCREEN, 0.0, 0.0);
-    let switches = Layer::ALL.map(|l| Action::ToggleLayer(ViewKind::Full, l));
+    let switches: Vec<_> = Layer::on_map(false).map(|l| Action::ToggleLayer(ViewKind::Full, l)).collect();
     let always = [Action::TogglePin, Action::CloseFull, Action::Settings, Action::List(Choose::Region)];
     // The last is the button for a widescan, which this game does not allow.
     let always = [&always[..], &switches, &[Action::Nothing]].concat();
@@ -948,6 +948,49 @@ fn what_can_be_clicked_in_each_state() {
     check(&p, &[&here[..], &[Action::Back]].concat());
     p.drag(Hold::Map, p.middle(), [50.0, 0.0]);
     check(&p, &[&here[..], &[Action::Back, Action::Centre]].concat());
+}
+
+/// Only where the pack has one is there a switch for the hand-drawn way, and only on the full map.
+#[test]
+fn a_hand_drawn_way_has_a_switch_only_on_its_map() {
+    let mut p = Player::new(SCREEN, 0.0, 0.0);
+    let Done::Index(mut index) = index() else { panic!() };
+    let zone = std::sync::Arc::make_mut(&mut index).zones.get_mut(&9).unwrap();
+    zone.maps.get_mut(&0).unwrap().route = true;
+    p.g.core.done(Done::Index(index));
+    p.settle();
+    let switch = Action::ToggleLayer(ViewKind::Full, Layer::Route);
+    let has = |p: &Player| p.hits.buttons.iter().any(|b| b.does == switch);
+    let in_menu = |p: &mut Player| {
+        let [x, y] = p.middle();
+        p.after(Action::OpenMenu([x + 40.0, y + 90.0]));
+        let has = p.hits.choices.iter().any(|b| b.does == switch);
+        p.after(Action::CloseMenu);
+        has
+    };
+    assert!(has(&p) && in_menu(&mut p));
+    let asks = |p: &mut Player| {
+        p.g.core.device_lost();
+        p.g.frame(&p.now);
+        p.g.frame(&p.now);
+        let routes: Vec<_> = p.g.wanted.tiles.iter().map(|t| t.route).collect();
+        p.settle();
+        assert!(!routes.is_empty() && routes.iter().all(|r| *r == routes[0]), "{routes:?}");
+        routes[0]
+    };
+    assert!(!asks(&mut p), "off at the start");
+    p.after(switch);
+    assert!(asks(&mut p));
+    p.after(Action::Go(UPSTAIRS));
+    assert!(!has(&p) && !in_menu(&mut p) && !asks(&mut p), "it is on, but this map has none");
+    p.after(Action::Back);
+    assert!(has(&p) && asks(&mut p));
+    p.after(Action::CloseFull);
+    assert!(!asks(&mut p), "the minimap never shows it");
+    p.g.core.chat();
+    p.after(Action::ToggleLayer(ViewKind::Minimap, Layer::Route));
+    let says = p.g.core.chat();
+    assert!(says.is_some_and(|s| s.contains("full map")) && !asks(&mut p));
 }
 
 #[test]

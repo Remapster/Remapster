@@ -48,6 +48,7 @@ writes only <sandbox>/preview/map.png and map.svg (which `ximap`'s `map` draws):
 """
 import ast
 import base64
+import collections
 import copy
 import functools
 import glob
@@ -123,6 +124,7 @@ GROUP_MAP = {'context': 'terrain.gen.context', 'interiors': 'walls.gen.interiors
              'slopes': 'steps.gen.slopes', 'decorations': 'decorations.gen.stencils'}
 # What the addon shows as it is in the game now, such as a ship at its dock: the mark in decor.svg and map.svg, and their group in map.svg
 LIVE, LIVE_GROUP = 'data-live', 'decorations.gen.live'
+BANNER, BANNER_GROUP = '#rm-banner-', 'ornaments.gen.banner'      # a nation's banner (style guide N-16): its stencils, and where it goes
 # drawing.svg groups older drawings may have that the map no longer draws (2026-12-19), named in `decor_skipped`
 DRAWING_DROPPED = ('doors',)
 # decor.svg group (the decorator's, SPEC 19, 20, 23) -> map.svg group: water under the floor (its outlines, stroke-only
@@ -161,6 +163,7 @@ SEA_SOFT = 16             # px of the 2048 map: the distance from the coast is e
 BAY_CELLS, BAY_RAYS, BAY_SPOTS = 128, 72, 600        # `enclosed`: the grid it looks about on, in how many directions, from how many places
 NO_SHORE = {'rm-m-ripple', 'rm-m-trail', 'rm-m-highlight', 'rm-m-grid', 'rm-m-leader'}      # lines that bound nothing
 WAY_SIDE = 'rm-m-trail'   # but among the drawing's walls it is the side of a covered way, a wall (style guide E-08)
+COVERED_FROM = 'data-covered-from'          # on a covered way's floor: how far from the exit its roof begins, in map units
 WAY_LEAST = 6.0           # map units: a shorter way past an exit has no room to fade out
 ROOM_BARE = 0.05          # share of a room: with no more than this off the drawn floor it needs none of its own
 PAIRED = 12               # free ends of a room's outline: with more, its doors are found nearest first
@@ -175,6 +178,7 @@ WAY_ON = 8.0              # map units: a wall that goes on for longer than this 
 WAY_RIM = 2.0             # map units: the fade of a way reaches this far past its sides, over the lines there
 TONE_GRID = 1024         # px: the grid of the smooth tone in the open
 TONE_EVEN = 2.0          # yalm: over this the heights of a town or dungeon are evened out before they are parted in steps
+SOFT_STEPS = 10          # shapes: the light of the first step comes up in so many along a slope
 TONE_SIMPLIFY = 0.5       # yalm: how far the edge of a tone may move to become a straight line
 PREVIEW_PX = 4096         # px: a preview's picture, and the most its shading is worked out at (a large field's is 8192)
 HIDDEN_OPACITY = '0.8'     # of the walls under a bridge
@@ -797,9 +801,10 @@ def tone_colour(tokens, band, bands, fills=FILLS[True], darker=1.0):
     return f'#{r:02x}{g:02x}{b:02x}'
 
 
-def light_grey(band, bands):
-    """The light mask's grey for a step: black on the main floor and below, white at bands-1."""
-    v = int(round(255 * max(band, 0) / (bands - 1))) if bands > 1 else 0
+def light_grey(band, bands, first):
+    """The light mask's grey for a step: black on the main floor and below, white at bands-1. The step above the main floor
+    has the share `first` of that (`light_first` in the tokens), and the others lie evenly between."""
+    v = int(round(255 * (first + (1 - first) * (band - 1) / (bands - 2) if bands > 2 else 1))) if band > 0 else 0
     return f'#{v:02x}{v:02x}{v:02x}'
 
 
@@ -1124,18 +1129,44 @@ def evened(a, apart, soft):
     return nearest(a, free) if free.any() else a
 
 
+def soft_edge(dark, region, bars, soft):
+    """[(share of the first step's light, shape)] across the edge between `dark`, the part of a region on or under the main
+    floor, and its lighter rest, each to be drawn over the one before: the light comes up evenly over `soft` map units.
+    None where the edge runs along `bars`, the drawn walls and the cliffs no wall follows: there it stays clear."""
+    if dark.geom_type == 'GeometryCollection':           # it has no boundary; mostly it is empty (245)
+        dark = shapely.union_all(polygons(dark))
+    if dark.is_empty:
+        return []
+    free = region.difference(bars)
+    edge = dark.boundary.intersection(region.buffer(-0.1)).difference(bars.buffer(0.5))
+    edge = shapely.union_all([ln for ln in getattr(edge, 'geoms', [edge]) if ln.geom_type == 'LineString' and ln.length > 0.5])
+    if edge.is_empty:
+        return []
+    out = []
+    for side, area in ((1, free.difference(dark)), (-1, free.intersection(dark))):
+        for i in range(SOFT_STEPS // 2):                 # from far to near
+            far = 1 - 2 * i / SOFT_STEPS
+            near = edge.buffer(far * soft / 2).intersection(area)
+            near = [p for p in polygons(near) if p.dwithin(edge, 0.1)]      # not what lies behind a wall
+            if near:
+                out.append((0.5 + side * (far / 2 - 0.5 / SOFT_STEPS), shapely.union_all(near)))
+    return out
+
+
 def tone(drawing, walls_by_level, heights, frame, tokens):
     """SPEC 10.1, 23: (paths, light, info). `paths` darken floor under the main floor (multiplied), `light` is
-    the mask that lightens floor over it (grey per step, the same shapes). One path per level and step: the lighter
+    the mask that lightens floor over it (grey per step, the same shapes, and `soft_edge` where a slope passes the first). One path per level and step: the lighter
     steps first, each darker one on top of them, and level by level so an upper floor's tone covers the floor under
     it. In the open `light` is one picture with no steps (`lighten`)."""
     Y = frame['s']
     town = frame['params']['theme_kind'] in ('town', 'dungeon')
-    bands, size = heights.bands, heights.size
+    bands, size, first = heights.bands, heights.size, tokens['shading']['height']['light_first']
     climb = frame['params'].get('climb', 1.0)
     level_flat = min(LEVEL_FLAT, heights.step() / 3)
     every = [ln for k in drawing.levels for ln in walls_by_level.get(k, [])]      # a ledge may be filed one floor up
     darker = tokens['shading']['height'].get('darker', {}).get(frame['params']['theme_kind'], 1.0)
+    soft = tokens['shading']['height']['first_soft_px'] / tokens['units']['px_per_map_unit']
+    drawn = shapely.union_all(every).buffer(0.5) if every else Polygon()
     paths, light, info = [], [], {'regions': 0, 'isoband_regions': 0, 'level_regions': 0}
     smooth = None if town else np.full((TONE_GRID, TONE_GRID), np.nan, np.float32)      # in the open: the light, 0 to 1
     for k in drawing.levels:
@@ -1189,12 +1220,12 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                 if split or levels:
                     raw[win][inside] = steps[inside]
             mask |= m
-            regions.append((grown, m, b, split or levels, levels))
+            regions.append((grown, m, b, split or levels, levels, (win, cliff)))
         raw = level_low_raises(raw, h, mask)
         if not town:
             lighten(smooth, heights, floor.difference(drawing.rooms) if k == drawing.levels[0] else floor, h, raw, at, every, tokens['shading']['height']['soft_px'])
-        flat, shapes = [], {}
-        for grown, m, b, split, levels in regions:
+        flat, shapes, slopes = [], {}, []
+        for grown, m, b, split, levels, (win, cliff) in regions:
             steps = np.unique(raw[m])
             if split:
                 b = int(steps.max())             # the whole region in its lightest step, the darker ones on top
@@ -1205,6 +1236,9 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                     tracer = Tracer(m, grown, Y, size, at)
                     for b2, g in zip(below, each(lambda b2: tracer.trace(raw <= b2), below)):
                         shapes.setdefault(b2, []).append(g)
+                        if town and b > 0 and b2 == max((s for s in below if s <= 0), default=None):       # from no light to some
+                            steep = mask_polygons(cliff, size, (at[0] + win[0].start, at[1] + win[1].start)).buffer(0.5) if cliff.any() else Polygon()
+                            slopes += soft_edge(g, grown, drawn.union(steep), soft)
             else:
                 b = int(np.median(raw[m]))
             shapes.setdefault(b, []).append(grown)
@@ -1228,16 +1262,24 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
                     if not shape.is_empty:
                         fill = tone_colour(tokens, b, bands, FILLS[wild], darker)
                         paths.append(f'<path id="tone.L{k}.b{b}{end}" fill="{fill}" d="{D.poly_d(shape)}"/>')
-                light.append(f'<path fill="{light_grey(b, bands)}" d="{d}"/>')
+                light.append(f'<path fill="{light_grey(b, bands, first)}" d="{d}"/>')
+        for share, g in slopes:
+            g = g.difference(drawing.rooms) if k == drawing.levels[0] else g
+            if not g.is_empty:
+                light.append(f'<path fill="{light_grey(1, bands, first * share)}" d="{D.poly_d(g)}"/>')
     info['shapes'] = len(paths)
     if not town and np.nanmax(np.where(np.isfinite(smooth), smooth, 0)) > 0:
         on = np.isfinite(smooth)
         win = window(on, 4)
         share = nearest(smooth[win], on[win])
         heights.light = V.Shade(share.astype(np.float32), TONE_GRID, win)
-        grey = dithered(share, 8)
-        light = [f'<image {image_at(win, TONE_GRID)} href="{png_uri(grey)}"/>']
+        light = [light_picture(heights.light)]
     return paths, light, info
+
+
+def light_picture(light):
+    """The light of the open (a V.Shade) as the picture in its mask."""
+    return f'<image {image_at(light.window, light.size)} href="{png_uri(dithered(light.share, 8))}"/>'
 
 
 def lighten(smooth, heights, floor, h, bands, at, walls, soft):
@@ -1427,7 +1469,7 @@ def place_drawing(root, drawing, tokens, walls_by_level, lines):
         for el in drawing.groups.get(gid, []):
             by_id(root, target).append(copy.deepcopy(el))
     place_slopes(by_id(root, 'steps.gen.slopes'), tokens)
-    place_rooms_below(by_id(root, 'walls.gen.interiors'))
+    place_rooms_below(by_id(root, 'walls.gen.interiors'), drawing.floors)
     for k in drawing.levels:
         for el, lns in walls_by_level.get(('all', k), []):
             if el.getparent() is not None and any(a.get('id') == 'walls-hidden' for a in el.iterancestors()):
@@ -1530,12 +1572,25 @@ def stencils_of(decor):
 
 def take_live(decor):
     """The decor's things that the addon shows live (`data-live`, style guide L-10), such as a ship at its dock, taken out of `decor`: the
-    rest of the map is made as if they were not there, since the addon's map leaves them out. One in a group that was moved stays where it
-    shows. Those with no id get live.<n>."""
+    rest of the map is made as if they were not there, since the addon's map leaves them out. Those with no id get live.<n>."""
+    return take_out(decor, lambda e: e.get(LIVE), 'live')
+
+
+def take_banner(decor):
+    """The nation's banner (style guide N-16), taken out in the same way: it is an ornament, as the title is, and the addon draws none."""
+    return take_out(decor, is_banner, 'banner')
+
+
+def is_banner(el):
+    return etree.QName(el).localname == 'use' and (el.get('href') or el.get(SR.XLINK) or '').startswith(BANNER)
+
+
+def take_out(decor, wanted, name):
+    """What is `wanted` of the decor, taken out of it. One in a group that was moved stays where it shows. Those with no id get <name>.<n>."""
     out = []
     for els in decor.values():
         for top in list(els):
-            for el in [e for e in top.iter(f'{SVG}*') if e.get(LIVE)]:
+            for el in [e for e in top.iter(f'{SVG}*') if wanted(e)]:
                 if el is top:
                     els.remove(el)
                 else:
@@ -1544,7 +1599,7 @@ def take_live(decor):
                         el.set('transform', ' '.join(w for w in reversed(ways) if w))
                     el.getparent().remove(el)
                 if not el.get('id'):
-                    el.set('id', f'live.{len(out)}')
+                    el.set('id', f'{name}.{len(out)}')
                 out.append(el)
     return out
 
@@ -1553,6 +1608,11 @@ def place_live(root, live):
     """Over all that the decorator drew and under the names, in a group of their own."""
     if live:
         etree.SubElement(by_id(root, 'decorations.gen'), f'{SVG}g', id=LIVE_GROUP).extend(live)
+
+
+def place_banner(root, banner):
+    if banner:
+        etree.SubElement(by_id(root, 'ornaments.gen'), f'{SVG}g', id=BANNER_GROUP).extend(banner)
 
 
 def place_decor(root, decor):
@@ -1777,6 +1837,15 @@ def fade_unreached(root, tokens):
                 own = next((tokens['strokes'][c[5:]].get('opacity', 1) for c in cls_of(sub) if c[5:] in tokens['strokes']), 1)
                 sub.set('style', f'stroke-opacity:{own * share:g}')
     return n
+
+
+def fade_landings(root, tokens):
+    """The shore where people walk into the water, `data-landing` on its line, at `landing.opacity` of a wall's ink (style
+    guide S-04), so that the crossing does not look shut. What nobody can reach stays as `fade_unreached` left it. How many."""
+    lines = [e for e in root.iter() if isinstance(e.tag, str) and e.get('data-landing') is not None and e.get('data-unreached') is None]
+    for el in lines:
+        el.set('opacity', f"{tokens['landing']['opacity']:g}")
+    return len(lines)
 
 
 def roads_of(elements, field):
@@ -2480,7 +2549,8 @@ def covered_exits(bundle, found, drawing, frame, previous=None, water=None):
     """Whether each way past an exit runs underground, under an overhang or through a building (style guide E-04):
     `data-covered` ("yes" or "no") on its floor where the cartographer put it, a covered way (E-08) by its class, else what
     the models say (`overhead.py`), else what the map had before. A bridge, a way that lies mostly on the drawn `water`, is
-    open: the models would take its own deck for a roof. The answer goes on the floor, for the next compose."""
+    open: the models would take its own deck for a roof. The answer goes on the floor, for the next compose; so does where the
+    roof begins when that is not at the exit (COVERED_FROM). For each way None when it is open, else that distance."""
     from . import overhead as OV
     given = [next((el.get('data-covered') for el in els if el.get('data-covered') in ('yes', 'no')), None) for _, els in found]
     given = [g or ('no' if water is not None and way.intersection(water).area > way.area / 2 else None) for g, (way, _) in zip(given, found)]
@@ -2489,55 +2559,77 @@ def covered_exits(bundle, found, drawing, frame, previous=None, water=None):
     share = dict(zip(todo, OV.shares(bundle, [(found[i][0], ground) for i in todo], drawing.floors, way_near(frame))))
     had = {}
     if any(v is None for v in share.values()) and previous is not None and os.path.exists(previous):
-        had = {el.get('id'): el.get('data-covered') for el in etree.parse(previous, etree.XMLParser(huge_tree=True)).getroot().iter()
-               if isinstance(el.tag, str) and el.get('data-covered')}
+        had = {el.get('id'): float(el.get(COVERED_FROM) or 0) for el in etree.parse(previous, etree.XMLParser(huge_tree=True)).getroot().iter()
+               if isinstance(el.tag, str) and el.get('data-covered') == 'yes'}
     out = []
     for i, (_, els) in enumerate(found):
         if given[i] is None and i in share:
-            is_ = share[i] > OV.SHARE if share[i] is not None else any(had.get(el.get('id')) == 'yes' for el in els)
+            if share[i] is not None:
+                from_ = share[i][1] if share[i][0] > OV.SHARE else None
+            else:
+                from_ = max((had[el.get('id')] for el in els if el.get('id') in had), default=None)
         else:
-            is_ = given[i] == 'yes'
-        out.append(is_)
+            from_ = 0.0 if given[i] == 'yes' else None
+        out.append(from_)
         for el in els if i in share else ():
-            el.set('data-covered', 'yes' if is_ else 'no')
+            el.set('data-covered', 'no' if from_ is None else 'yes')
+            if from_:
+                el.set(COVERED_FROM, f'{from_:g}')
     return out
+
+
+def under_roof(line, ground, from_):
+    """[(part, whether it is covered)] of a way's side, from the exit outward: covered from the first place that lies `from_` or
+    more from the `ground`, all of it for 0, none for None."""
+    if not from_:
+        return [(line, from_ is not None)]
+    at = np.arange(0, line.length, 0.25)
+    far = np.flatnonzero(shapely.distance(shapely.line_interpolate_point(line, at), ground) >= from_)
+    if not len(far) or not at[far[0]]:
+        return [(line, bool(len(far)))]
+    return [(substring(line, 0, at[far[0]]), False), (substring(line, at[far[0]], line.length), True)]
 
 
 def way_walls(drawing, found, sides, covered, frame, field):
     """Makes the sides of the ways past the exits the walls going on (style guide E-04), in the drawing itself: a side
     goes on from the end of the wall beside it, as one line with it, so there is no step. A bridge in
-    the open is built, whatever the walls. On a covered way the sides, and
-    the walls already drawn along them, go into the group `walls-covered`, to be dashed. What nobody can reach (`data-unreached`
+    the open is built, whatever the walls. On a covered way (`covered`: from how far on, covered_exits) the sides, and
+    the walls already drawn along them, go into the group `walls-covered`, to be dashed; before that they stay solid. What nobody can reach (`data-unreached`
     on the way's floor, or on the wall a side goes on from) keeps that mark, for `fade_unreached`. Returns the new elements of `walls`."""
     near, floor = way_near(frame), shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
-    ground, lines, changed = floor.buffer(near), [], set()       # lines: [element or None, points, class, whether covered, closed, unreached]
+    ground, lines, changed = floor.buffer(near), [], set()       # lines: [element or None, points, class, whether covered, closed, unreached, [(way, its side that this line goes on as)]]
     kinds = ('rm-m-wall', 'rm-m-wall_built', 'rm-m-trail')
     unreached = lambda el: any(e.get('data-unreached') is not None for e in (el, *el.iterancestors()))
     for el, lns in drawing.lines('walls'):
         kind = next((c for c in cls_of(el) if c in kinds), None)
-        lines += [[el, [p[:2] for p in ln.coords], kind, False, ln.is_closed, unreached(el)] for ln in lns]
-    for (way, _), under in zip(found, covered):
-        if not under:
+        lines += [[el, [p[:2] for p in ln.coords], kind, False, ln.is_closed, unreached(el), []] for ln in lns]
+    for (way, _), from_ in zip(found, covered):
+        if from_ is None:
             continue
-        zone = way.buffer(near).difference(ground)
+        zone = way.buffer(near).difference(ground.buffer(from_) if from_ else ground)
         for row in list(lines):
             if row[2] not in kinds[:2] or row[3] or not (g := LineString(row[1])).intersects(zone):
                 continue
             along = [p for p in shapely.get_parts(shapely.line_merge(g.intersection(zone))) if p.geom_type == 'LineString' and p.length > max(4 * near, 3)]
             if along:
                 rest = g.difference(shapely.union_all(along).buffer(1e-6))
-                lines += [[None, list(p.coords), row[2], True, False, row[5]] for p in along]
-                lines += [[row[0], list(p.coords), row[2], False, False, row[5]] for p in shapely.get_parts(shapely.line_merge(rest)) if p.length > 0.05]
+                lines += [[None, list(p.coords), row[2], True, False, row[5], []] for p in along]
+                lines += [[row[0], list(p.coords), row[2], False, False, row[5], []] for p in shapely.get_parts(shapely.line_merge(rest)) if p.length > 0.05]
                 lines = [r for r in lines if r is not row]
                 changed.add(row[0])
-    for line, n in sides:
-        under, paper = covered[n], any('rm-f-paper' in cls_of(el) for el in found[n][1])
+    begun = collections.defaultdict(list)          # {way: where its sides begin}
+    for line, n, under in [(part, n, under) for ln, n in sides for part, under in under_roof(ln, ground, covered[n])]:
+        paper = any('rm-f-paper' in cls_of(el) for el in found[n][1])
         want, start = kinds if paper or under else kinds[:2], np.array(line.coords[0])
         bridge = field and any('rm-f-floor_built' in cls_of(el) for el in found[n][1])
-        near_ends = [(math.dist(r[1][-e], start), i, e) for i, r in enumerate(lines) if r[2] in want and not r[4] for e in (0, 1)]
+        across = lambda r: [g.distance(Point(start)) for way, g in r[6] if way == n]      # to the other side of a narrow way (104)
+        on = lambda r: nearest_points(LineString(r[1]), Point(start))[0].coords[0]
+        gone = lambda to: not paper and math.dist(to, start) > PAST_GRID / 4 and any(math.dist(to, p) <= PAST_GRID / 4 for p in begun[n])      # the other side began there
+        other = lambda r: not paper and (any(PAST_GRID / 4 < d <= LineString(r[1]).distance(Point(start)) + 1e-6 for d in across(r)) or gone(on(r)))       # a covered way's trails lie close, in any order (61)
+        near_ends = [(math.dist(r[1][-e], start), i, e) for i, r in enumerate(lines) if r[2] in want and not r[4] and not other(r) for e in (0, 1) if not gone(r[1][-e])]
         far, i, e = min(near_ends, default=(9e9, None, None))
         if far > WAY_SNAP:
-            beside = [(LineString(r[1]).distance(Point(start)), i) for i, r in enumerate(lines) if r[2] in want]
+            beside = [(LineString(r[1]).distance(Point(start)), i) for i, r in enumerate(lines) if r[2] in want and not other(r)]
             far, i = min(beside, default=(9e9, None))
             e = None
         kind = kinds[1] if bridge else lines[i][2] if i is not None and far <= 4 * WAY_SNAP else kinds[2] if paper else \
@@ -2549,13 +2641,20 @@ def way_walls(drawing, found, sides, covered, frame, field):
         else:
             pts = np.array(run_on(line, near).coords)
         pts = [tuple(p) for p in pts]
-        shut = far <= WAY_SNAP and lines[i][5] or any(unreached(el) for el in found[n][1])
+        begun[n].append(pts[0])
+        if far <= WAY_SNAP:
+            pale = lines[i][5]
+        else:                                     # nobody reaches the side across a narrow way: nor this one
+            pale = min(((LineString(r[1]).distance(Point(start)), r[5]) for r in lines if r[2] in want), default=(9e9, False))
+            pale = pale[0] <= WAY_SNAP and pale[1]
+        shut = pale or any(unreached(el) for el in found[n][1])
         if e is not None and far <= WAY_SNAP and lines[i][2] == kind and (kind == kinds[2] or lines[i][3] == under) and (lines[i][5] or not shut):
             row = lines[i]
             row[1] = row[1] + pts[1:] if e else pts[:0:-1] + row[1]
+            row[6].append((n, LineString(pts)))
             changed.add(row[0])
         else:
-            lines.append([None, pts, kind, under, False, shut])
+            lines.append([None, pts, kind, under, False, shut, [(n, LineString(pts))]])
     new, dashed = [], drawing.groups.setdefault('walls-covered', [])
     d = lambda pts, closed: 'M' + ' L'.join(f'{x:.3f},{y:.3f}' for x, y in (pts[:-1] if closed else pts)) + (' Z' if closed else '')
     for el in changed - {None}:
@@ -2878,14 +2977,19 @@ def fit_dashes(root, tokens, water=None):
     return n
 
 
-def place_rooms_below(dest):
-    """The lower of two rooms one above the other (style guide R-04): its outline is solid like any room's and dashed
-    only where it runs inside an upper room. The cartographer gives the whole outline the class `room_below`."""
+def place_rooms_below(dest, floors=None):
+    """The lower of two rooms one above the other (style guide R-04), or a room under a street or walkway (F-07; 246's shops under Harbor Bridge): its outline is solid like any room's and dashed only where it runs inside
+    what lies above. `floors`: {level: its floor}; a room stands on the lowest whose floor covers
+    most of it. The cartographer gives the whole outline the class `room_below`."""
     below = [el for el in dest if 'rm-m-room_below' in cls_of(el)]
     if not below:
         return
-    upper = shapely.union_all([room_area(el) for el in dest if 'rm-m-room' in cls_of(el)]).buffer(-ROOM_EDGE)
+    rooms = [room_area(el) for el in dest if 'rm-m-room' in cls_of(el)]
     for el in below:
+        area = room_area(el)
+        own = min((k for k, g in (floors or {}).items() if g.intersection(area).area > area.area / 2), default=None)
+        over = [g for k, g in (floors or {}).items() if own is not None and k > own]
+        upper = shapely.union_all([*over, *rooms]).buffer(-ROOM_EDGE)
         lines = shapely.union_all(SR.lines_of(SR.element_rings(el)))
         parts = []
         for cls, g in (('rm-m-room', lines.difference(upper)), ('rm-m-room_below', lines.intersection(upper))):
@@ -3037,7 +3141,7 @@ def place_wall(root, el, k, lines, tokens):
     dest = by_id(root, f'walls.gen.L{k}')
     names = ''.join(f' {a}={quoteattr(v)}' for a, v in el.attrib.items() if a.startswith('data-'))
     if lines and all(ln.uneven is not None for ln in lines):
-        names = ''.join(f' {a}={quoteattr(el.get(a))}' for a in ('data-name', 'data-area', 'data-unreached') if el.get(a) is not None)
+        names = ''.join(f' {a}={quoteattr(el.get(a))}' for a in ('data-name', 'data-area', 'data-unreached', 'data-landing') if el.get(a) is not None)
         new = D.band(el.get('id'), ' '.join(D.outline_d(ln.middle, ln.half, ln.closed, ln.taper) for ln in lines), names)
     elif any(ln.moved or any(ln.taper) or 'round' in ln.cap for ln in lines):
         d, style, fill, bends = straight([ln for ln in lines if ln.uneven is None], tokens)
@@ -3242,7 +3346,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     from . import passage as PA
     from . import edge as EG
     from . import paper as PR
-    from . import woods as W
+    from . import chains, woods as W
     from .sandbox import folder_of
     with_labels = labels
     t0 = time.time()
@@ -3268,7 +3372,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     decor_skipped += drawing.dropped
     decor = read_decor(os.path.join(decor_folder, 'decor.svg'), repo, decor_skipped)
     woods = W.take(decor)
-    live = take_live(decor)
+    laid = chains.lay(decor, tokens)
+    live, banner = take_live(decor), take_banner(decor)
     levels = drawing.levels
     sh = tokens['shading']['height']
     walls = walls_index(drawing, frame['s'])
@@ -3284,6 +3389,10 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         win, _, dark = grey['drops']
         dark = RL.off_roads(dark, win, shapely.union_all(roads), tokens)
         grey = {**grey, 'drops': (win, png_uri(dark), dark)}
+    if heights.light:
+        edge = grey['edge'] and (grey['edge'][0], grey['edge'][2])
+        heights.light = RL.held_light(heights.light, shapely.union_all(roads), shows(drawing, 'rm-f-floor_field'), edge, tokens)
+        light_paths = [light_picture(heights.light)]
     defs = []
     lit = any(not p.startswith('<path fill="#000000"') for p in light_paths)
     if lit:
@@ -3315,7 +3424,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                     '<rect x="0" y="0" width="512" height="512" fill="#ffffff"/>'
                     + ''.join(f'<image {image_at(win, WAY_GRID)} href="{png_uri(grey)}"/>' for win, grey in way_fade)
                     + '</mask>')
-    defs += [D.symbol(s, repo) for s in sorted(drawing.stencils() | stencils_of(decor) | stencils_of({'live': live}))]
+    defs += [D.symbol(s, repo) for s in sorted(drawing.stencils() | stencils_of(decor) | stencils_of({'live': live, 'banner': banner}))]
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         css = fh.read()
     meta = {'map': frame['map'], 'zone': frame['zone'], 'map_id': frame['map_id'], **frame['record'], **({} if theme.name == PR.DEFAULT else {'theme': theme.name}),
@@ -3374,6 +3483,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         lowest.insert(n, el)
     place_decor(root, decor)
     unreached = fade_unreached(root, tokens)
+    fade_landings(root, tokens)
     roads = place_roads(root, tokens, frame['params']['theme_kind'] == 'field')
     dashed = fit_dashes(root, tokens, water_of(decor))
     (holes, pits), bad_holes = place_holes(root, drawing, lines, tokens), hole_problems(drawing)
@@ -3384,7 +3494,9 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         add('shading.gen.drops', f'<rect id="drops" x="0" y="0" width="512" height="512" '
             f'fill="{colour_of(tokens, tokens["shading"]["drops"]["colour"])}" mask="url(#rm-drops)" clip-path="url(#rm-clip-floor)"/>')
     if way_fade:
-        for gid in ('terrain.gen.context', 'walls.gen'):
+        outside = shapely.union_all([way for way, _ in exits]).difference(floor_all)
+        on_way = any(ln.intersection(outside).length > ln.length / 2 for _, ln in tread_lines(decor))     # 245's ways to Upper and Port Jeuno
+        for gid in ('terrain.gen.context', 'walls.gen', *(['steps.gen.stairs'] if on_way else [])):
             by_id(root, gid).set('mask', 'url(#rm-way-fade)')
     if tone_paths:
         add('shading.gen.tone', f'<g id="tone" opacity="{sh["opacity"]}" clip-path="url(#{clip})">'
@@ -3442,6 +3554,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     glow_labels(root, tokens, tinted, glows)
     light_under(root, hidden)
     place_live(root, live)                        # last: nothing else may know of them
+    place_banner(root, banner)
 
     copied, missing = {'art': [], 'layers': [], 'defs': [], 'namedview': False}, []
     if not preview:
@@ -3487,7 +3600,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,
-            'ways': len(way_fade), 'ways_covered': sum(exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'live': len(live), 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(sum(v) for v in tapers.values()),
+            'ways': len(way_fade), 'ways_covered': sum(c is not None for c in exits_covered), 'dashed': dashed, 'holes': holes, 'pits': pits, 'hole_problems': bad_holes, 'thin_under': under, 'treads_indoors': indoors, 'drawn_through': through, 'trees': len(trees), 'standing': standing, 'chains': laid, 'hand_arrows': arrows, 'roads': roads, 'halos': halos, 'live': len(live), 'banner': len(banner), 'labels_on_tint': len(tinted), 'unreached': unreached, 'sea': sea is not None, 'coast': len(coast), 'land_edges': len(land), 'ended_at_grid': cut, 'treads_added': treads, 'rooms_under_gold': under_gold, 'room_floors': len(rooms), 'tapered_ends': sum(bool(e) for v in tapers.values() for e in v),
             'ground_edge': bool(grey['edge']), 'drop_shadow': bool(grey['drops'])}
     bundle.write_json(info, 'compose', 'preview.json' if preview else 'compose.json')
     if final:

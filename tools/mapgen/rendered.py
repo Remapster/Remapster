@@ -232,7 +232,7 @@ def touched(repo, a, b):
     return out
 
 
-def remade(repo, a, b):
-    """The maps whose picture is another one, or new, at b."""
+def remade(repo, a, b, file=PICTURE):
+    """The maps whose picture, or other `file`, is another one, or new, at b."""
     return {f'{m[1]}/{m[2]}' for p, how in repo.changed(a, b).items()
-            if how != 'D' and (m := MAP_FILE.fullmatch(p)) and m[3] == PICTURE}
+            if how != 'D' and (m := MAP_FILE.fullmatch(p)) and m[3] == file}

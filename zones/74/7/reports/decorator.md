@@ -1,11 +1,14 @@
-# Decorator's report, map 74/7, round r1
+# Decorator's report, map 74/7, round r0 of the run of 2026-12-29, south part not reached
 
-F001, fixed: the five teleporter platforms are drawn as on 74/5. The two arrows in the great hall moved 2 px and turned by 8 degrees to stay clear of them. The new doorway necks (F002, the cartographer's) touch nothing of the decor.
+## Remarks
+- no-drop-arrows: done. The arrows drop-west and drop-east were already out of decor.svg from the last run, and the preview shows none. The ledge line at y 1052 stays closed. The handoff hall-drop-one-way is corrected: nobody gets down, and the south part now has no floor and pale outlines.
 
-## Drawn
-- Stairs in the middle corridor: five lines, between the side ramps.
-- Five round teleporter platforms, each a square with a circle in it, and four corner posts on three of them: north, west and east chamber, and two in the great hall. The game map does not draw them.
-- Two small one-way arrows over the drop across the great hall, one on each side of the machine.
+## Changed in this round
+- Only the handoff and this report. decor.svg and labels.json are as they were: none of the decor lies on the south part.
+
+## Drawn, as before
+- Stairs in the middle corridor: five lines.
+- Five teleporter platforms, each a square with a circle in it; three of them have four corner posts (west and east chamber, east side of the great hall). The game map does not draw them.
 
 ## Left out
 - Labels: the game map prints only the zone's title, and the data has no names or exits.
@@ -13,5 +16,5 @@ F001, fixed: the five teleporter platforms are drawn as on 74/5. The two arrows 
 - Fallen columns, posts, the floor's grilles and the hanging parts of the machine: small, and the game map has none.
 
 ## Unsure
-- The drop: that people can jump down there comes from the brief and the shape of the ledge. It is not tested in the game. If they cannot, both arrows should go.
-- The platforms are an addition to the game map. They follow 74/5, as F001 asks; I cannot see that map from here and went by the sizes in the finding.
+- Small dark spots where the pale outlines of the south part meet other lines, seen at high zoom (handoff pale-line-ends). They are in the walls, not in the decor.
+- The platforms are an addition to the game map. They follow 74/5, as F001 asked; I cannot see that map from here.

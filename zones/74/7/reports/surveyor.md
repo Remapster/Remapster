@@ -20,6 +20,6 @@ There were none.
 
 ## Unsure
 
-- How people get to the lower south part of the great hall: no stairs were found, only the 4.5 yalm drop and the ramp onto the machine's ring. It is kept as normal floor, because the game map draws it as part of the hall.
+- How people get to the lower south part of the great hall: no stairs were found, only the 4.5 yalm drop and the ramp onto the machine's ring. It stays in the trim, because the game map draws it as part of the hall. (Settled on 2026-12-29 by tries in the game client: nobody gets there, so the drawing has no floor there and pale lines.)
 - Whether the bottom of the pit in the machine can be reached. It is kept and shows.
 - Whether the editors want the machine and the drop drawn: the game map shows neither.

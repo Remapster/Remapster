@@ -1,0 +1,57 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "north-west-cave-covered",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "D-5 to F-6, the north-west cave from the snow field to the exit to Behemoth's Dominion: draw it as a covered way, also its two chambers and its two dead-end arms, which keep their shape. Take its floor out of floor-1 and give it a piece of its own in the colour of the land (rm-f-paper). Make both its sides rm-s-trail: wall-te125b from (510,652) to (851,650), and the whole of wall-t741ad from (845,643) to (510,660). Its mouth is at about (848,648): no line across it there, and south of it the floor and the solid walls stay as they are. The short floor past the exit (floor-2) gets the colour of the land too, so that no seam shows.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: rock lies over the whole cave and the game map does not show it. Such a way has the colour of the land and two dashed sides (E-08), whatever its shape. With solid walls it reads as an open canyon.",
+   "applies_to": {
+    "box": [
+     113.75,
+     143.75,
+     216.25,
+     192.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "south-cave-tunnel-covered",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "I-8 and J-8, the way from the field east into the south cave: draw the piece from x 1174 to x 1226 as a covered way. Its floor there is a piece of its own in the colour of the land (rm-f-paper), and its two sides are rm-s-trail: the north side from (1174,1037) to (1226,1036), the south side from (1174,1043) to (1223,1044). No line crosses its two mouths. The field west of it, the south cave from the bend at (1230,1048) on, with its solid walls, and the faint ledge that meets the north side at (1194,1036) stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: rock lies over this piece. The game map ends the open field at x 1172 and shows only two faint lines up to the bend, so it is a covered way (E-08).",
+   "applies_to": {
+    "box": [
+     290.0,
+     255.5,
+     311.25,
+     265.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "crystal-chain-walls",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Nobody can walk through these crystal ridges, and the ground lies on both sides, so each needs one thin natural wall (class rm-s-wall) exactly on its middle line, with no outline round it. The decorator lays a chain of crystals over it that hides it. Ids of their own, chain-wall-1 and so on. The lines, in px: (853,815) (872,826) (922,840) (940,850); (1093,959) (1143,1000). The other chains lie in the sea, in rock or along the edge of the land and get no wall.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the long white crystal ridges are walls in the data, and as one line under the links they still show that nobody gets through (W-08).",
+   "applies_to": {
+    "box": [
+     209.2,
+     199.8,
+     289.8,
+     254.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

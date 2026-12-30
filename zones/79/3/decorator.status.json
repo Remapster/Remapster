@@ -1,0 +1,170 @@
+{
+ "format": "remapster-status/2",
+ "role": "decorator",
+ "state": "pending",
+ "history": [
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "b67dbc8541d26bf55aad4fff3957651c940e11de",
+    "edges.geojson": "bfc5fa6ad41039bbd2b709baeee84955285afbb4",
+    "features.geojson": "51b73ba9fa38a2cead8a83edd069e258e7e18057",
+    "frame.json": "f66b0d419f907ddde8d89bf27cf8f003e829164b",
+    "trim.json": "f50768b916055d7c9186b6886b58e694103f96de",
+    "walkable.geojson": "70da274c6eebe5c0508424d2995914489aeef0c3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "fb3e80bf7062e829930604cb1efb4415301afa4b",
+    "edges.geojson": "bfc5fa6ad41039bbd2b709baeee84955285afbb4",
+    "features.geojson": "51b73ba9fa38a2cead8a83edd069e258e7e18057",
+    "frame.json": "f66b0d419f907ddde8d89bf27cf8f003e829164b",
+    "trim.json": "f50768b916055d7c9186b6886b58e694103f96de",
+    "walkable.geojson": "70da274c6eebe5c0508424d2995914489aeef0c3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "8ad4fe97b21f52ebf01918f02a063d01080f6c71",
+    "edges.geojson": "bfc5fa6ad41039bbd2b709baeee84955285afbb4",
+    "features.geojson": "51b73ba9fa38a2cead8a83edd069e258e7e18057",
+    "frame.json": "f66b0d419f907ddde8d89bf27cf8f003e829164b",
+    "trim.json": "f50768b916055d7c9186b6886b58e694103f96de",
+    "walkable.geojson": "70da274c6eebe5c0508424d2995914489aeef0c3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "small-islet-o11",
+   "text": "The game map prints a faint C-shaped line here, open to the east. I drew it as a small closed islet. A tiny fleck at 1964,1322 is left out: too faint to be a shape.",
+   "applies_to": {
+    "box": [
+     1955,
+     1350,
+     1978,
+     1379
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sharug-name-on-sea",
+   "text": "The game map prints Sharug Isle across the west coast. The isle has no room for the name, so it stands on the open sea just west of the coast, clear of the line (N-06), about 20 px north and east of the printed middle.",
+   "applies_to": {
+    "box": [
+     796,
+     910,
+     938,
+     945
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hills-moved",
+   "text": "The hills stand where the game map draws them, moved a few px where the floor here is larger than on the game map. The smallest peak, at 1056,892, is left out: the floor's edge lies there.",
+   "applies_to": {
+    "box": [
+     891,
+     851,
+     1134,
+     1154
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "b67dbc8541d26bf55aad4fff3957651c940e11de",
+    "edges.geojson": "bfc5fa6ad41039bbd2b709baeee84955285afbb4",
+    "features.geojson": "51b73ba9fa38a2cead8a83edd069e258e7e18057",
+    "frame.json": "f66b0d419f907ddde8d89bf27cf8f003e829164b",
+    "trim.json": "f50768b916055d7c9186b6886b58e694103f96de",
+    "walkable.geojson": "70da274c6eebe5c0508424d2995914489aeef0c3"
+   },
+   "outputs": {
+    "decor.svg": "e5db72683a84fd05551708cc372bb889c257aaad",
+    "labels.json": "0f4bc9b930f67802acf86166e0d50931a48907a4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "fb3e80bf7062e829930604cb1efb4415301afa4b",
+    "edges.geojson": "bfc5fa6ad41039bbd2b709baeee84955285afbb4",
+    "features.geojson": "51b73ba9fa38a2cead8a83edd069e258e7e18057",
+    "frame.json": "f66b0d419f907ddde8d89bf27cf8f003e829164b",
+    "trim.json": "f50768b916055d7c9186b6886b58e694103f96de",
+    "walkable.geojson": "70da274c6eebe5c0508424d2995914489aeef0c3"
+   },
+   "outputs": {
+    "decor.svg": "07fc438921ead8facacd0e49dbec8226b30a75c4",
+    "labels.json": "0f4bc9b930f67802acf86166e0d50931a48907a4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "8ad4fe97b21f52ebf01918f02a063d01080f6c71",
+    "edges.geojson": "bfc5fa6ad41039bbd2b709baeee84955285afbb4",
+    "features.geojson": "51b73ba9fa38a2cead8a83edd069e258e7e18057",
+    "frame.json": "f66b0d419f907ddde8d89bf27cf8f003e829164b",
+    "trim.json": "f50768b916055d7c9186b6886b58e694103f96de",
+    "walkable.geojson": "70da274c6eebe5c0508424d2995914489aeef0c3"
+   },
+   "outputs": {
+    "decor.svg": "e11c28f47eff25407cef0508684180f45414ca92",
+    "labels.json": "0f4bc9b930f67802acf86166e0d50931a48907a4"
+   }
+  }
+ ]
+}

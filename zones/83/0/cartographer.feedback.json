@@ -1,0 +1,57 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "west-gate-ledge",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Draw the west half of the ledge south of the gate in E-7: a natural wall line from the west wall at about (628,909) by (636,911) and (643,911) to (649,913), ending there in the open. Keep ledge-106 on the east side. The ramp between them, from x 650 to 662, stays open, and so does the way through the gate to the north-east.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the height map falls from about 39 yalms in the south to 32 in the north within 4 px there, the same rock face as on the east side, and it has no line (W-05).",
+   "applies_to": {
+    "box": [
+     156.5,
+     225.0,
+     166.5,
+     230.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "memjar-north-ledge",
+   "by": "Remy",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Close the gap in the ledge north of Memjar Spring (F-12), so that one ledge runs from the west wall to the east wall. Join ledge-122 and ledge-tb0479: go on from (797,1520) by (803,1520), (808,1519), (812,1518) and (817,1520) to (820,1521), then as now. The narrow grass strip at x 810 to 814 gets no opening either.",
+   "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: the client's own collision stopped the tester. The bank is about 6 yalms high. 16 of 16 lines from the spring up to the north were stopped, 9 of them on or beside the grass strip, which the height map shows as the least steep spot; so were 8 directions tried from its foot. 10 of 10 lines went down. So this is a drop (W-05), and the height map alone made the strip look like a way up.",
+   "applies_to": {
+    "box": [
+     196.0,
+     376.5,
+     213.0,
+     384.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "stream-ends",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Let the two streams at the west end of the inlet go on round their bend instead of stopping at x 577. North stream (E-6): lengthen the south line from (577,771) by (571,773) and (567,765) to (568,738), and the north line from (577,766) to (578,738). South stream (E-9): lengthen the north line from (577,1117) by (571,1114) and (567,1124) to (567,1150), and the south line from (577,1122) to (577,1150). Leave the far ends open.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the ground picture shows the water going on there, north in E-6 and south in E-9, and the game map draws both bends. Now each stream ends as two parallel lines cut off square.",
+   "applies_to": {
+    "box": [
+     139.0,
+     182.5,
+     155.5,
+     289.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

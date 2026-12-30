@@ -1,0 +1,280 @@
+{
+ "format": "remapster-status/2",
+ "role": "cartographer",
+ "state": "pending",
+ "history": [
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-28",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "pending: mapgen run"
+  }
+ ],
+ "handoff": [
+  {
+   "id": "islands-apart",
+   "text": "The pieces of floor lie apart on purpose. The land floats in the air and breaks into islands and valleys with no walk between them, in the data and on the game map alike. The north valley is in two pieces as well: the upper floor (floor-3) ends at (914, 841), the lower one (floor-23) starts at (905, 857), and a cliff lies between them. Only the tunnel joins two pieces, the lower north valley and the west valley.",
+   "applies_to": {
+    "box": [
+     480,
+     680,
+     1680,
+     1460
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "small-islands",
+   "text": "The 15 small islands round the big one are map 30/2's floor (F006). Here they are a pale outline with no floor. The mound on the island at (750, 1280) has a pale line too.",
+   "applies_to": {
+    "box": [
+     480,
+     990,
+     1680,
+     1460
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "south-islands",
+   "text": "Five islands along the south edge were cut from this map's data or cut short. Their shapes come from views of the whole zone at two camera heights, corrected for height. An island that has data was checked the same way and fitted within 1 px.",
+   "applies_to": {
+    "box": [
+     840,
+     1340,
+     1665,
+     1460
+    ]
+   },
+   "for": [
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "west-island-missing",
+   "text": "The game map draws one more island at about (450, 975). Neither this map's data nor the whole zone has any land there, so the cartographer's drawing leaves it out. F006 names an islet-west at C-8 as drawn: it is not in this drawing.",
+   "applies_to": {
+    "box": [
+     415,
+     930,
+     485,
+     1020
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer",
+    "surveyor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "tunnel",
+   "text": "The covered way from (976, 948) to (976, 1004) is not on the game map. The data has a tunnel there under the hill.",
+   "applies_to": {
+    "box": [
+     966,
+     940,
+     986,
+     1010
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "sunken-land",
+   "text": "Three pieces of land lie far below the big island: in the bay at (1100, 1170), at (1330, 1240) and at (1378, 1265). The game map leaves them darker than the floor. They have a pale outline and no floor, like the small islands.",
+   "applies_to": {
+    "box": [
+     1036,
+     1100,
+     1394,
+     1308
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "pit",
+   "text": "The ground at (1344, 1120) has sunk deep below the floor round it, and no walkable floor lies at its bottom, so it is a pit. The ring inside it is the top of a rock that stands free in the shaft, as on the game map (F007). In the data the rock nearly fills the shaft; it is drawn a little smaller so that the brown ring shows.",
+   "applies_to": {
+    "box": [
+     1320,
+     1096,
+     1368,
+     1144
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "hill-double-lines",
+   "text": "The two lines side by side round the hills are the foot and the upper edge of the slope, as on the game map. Nobody walks between them or on the hills.",
+   "applies_to": {
+    "box": [
+     880,
+     700,
+     1520,
+     1232
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  },
+  {
+   "id": "north-open",
+   "text": "The lines in the north run out in the open: the data ends there in straight steps, and the game map lets its lines fade. A strip of walkable floor of about 175 square yalms at (1508, 868), at the data's edge, is left out because it leads nowhere and reads as a stray scrap.",
+   "applies_to": {
+    "box": [
+     880,
+     680,
+     1525,
+     1012
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-28"
+  }
+ ],
+ "pending": [
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   },
+   "outputs": {
+    "drawing.svg": "fd615fae10d3f31503d2a1eaeefa1e4d3eb80eaf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   },
+   "outputs": {
+    "drawing.svg": "4f687f0eaf73110989dbc912ac3f9e692dddf9f6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-28",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "de0f2c7832aac88e3a5a6bba1b1dd2f9070b9c67",
+    "features.geojson": "fd5820a2bacb143070227b5985d6412f84faf227",
+    "frame.json": "6b0c148fa9f2f0ac7fe0c15762e4d07491cb2b28",
+    "trim.json": "eb5b14bdb7e22a8ef23620141b00e99f1b5477f0",
+    "walkable.geojson": "6304b49a41c4f49ff77c6a485c691415b54eae66"
+   },
+   "outputs": {
+    "drawing.svg": "6c60d49eed3809de5024de6e240aff6cc9c39f1b"
+   }
+  }
+ ]
+}

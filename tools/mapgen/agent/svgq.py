@@ -37,6 +37,8 @@
                                                                           now touch, or that left the floor
     svgq decor-check                                                      fills that lie on a drawn wall, and lines
                                                                           that stick out of their room
+    svgq banner [NATION] [--at X Y]                                       the nation's banner of this map, and where it
+                                                                          may stand (svgbanner.py)
     svgq label  (set ID KEY.PATH=VALUE ... | add JSON | rm ID ...)        edit out/labels.json
     svgq rm     ID [ID ...]                                               edits, in out/ files only: remove elements,
     svgq set    ID KEY=VALUE [...]                                        set attributes (points=..., d=..., class=...;
@@ -161,7 +163,7 @@ DECOR_DROPPED = ('doors',)                        # older decor files: the map d
 AREA_LAYERS = ('interiors', 'context', 'water')   # closed shapes there are areas, whatever their class
 # The labels as compose draws them (tools/mapgen/draw.py and assets/style/tokens.json, which the tests compare with):
 # the class of each type or style, its font size and sub-line size in px, and the average glyph width in font sizes.
-LABEL_SIZE = {'zone_title': (38, None), 'nation': (52, None), 'exit': (42, 32), 'exit_city': (48, 32),
+LABEL_SIZE = {'zone_title': (38, None), 'nation': (82, None), 'nation_of': (52, None), 'exit': (42, 32), 'exit_city': (48, 32),
               'area': (36, None), 'building': (34, None), 'region': (32, None), 'door': (26, None),
               'water': (28, None), 'sea': (36, None), 'grid': (42, None)}
 STYLE_CLASS = {'label.exit': 'exit', 'label.exit.city': 'exit_city', 'label.exit.field': 'exit',
@@ -2063,7 +2065,7 @@ def _labels_mod(required=True):
 
 # Commands kept in their own files beside this one: {command: module}. Each module has add_parser(sub, common) (for
 # all its commands) and run(a), and uses this module as its Q.
-HELPERS = {'traced': 'svgtraced',
+HELPERS = {'traced': 'svgtraced', 'banner': 'svgbanner',
            **{cmd: 'svgedit' for cmd in ('path', 'cut', 'move', 'straighten', 'join', 'snap', 'split-hidden', 'nextid')}}
 
 

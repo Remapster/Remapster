@@ -20,7 +20,7 @@ canvas of 2048 x 2048 px, so every position in their sandboxes is in px (SPEC 25
 converted from map units, and so is a drawing from before that. Their sandboxes also hold:
 - ximap.py (the viewer, SPEC 26), measure.py and svgedit.py (svgq's path editing) from tools/mapgen/agent/, style/
   (assets/stencils/), pinned like the skill,
-  tokens.css with the px classes only, and stencils.json, each stencil's size and anchor, and `live` for a ship;
+  tokens.css with the px classes only, and stencils.json, each stencil's size and anchor, and `live` for a ship; for the decorator and the reviewer stencil-gallery-*.png, the common ones with their ids;
 - exits.json (the ornament file's entries whose rule starts with `exit.`: no manual entries, no overrides, no agent
   labels; each anchor in px) and brief.md, which agent-in regenerates in the run folder;
 - features.geojson (RID boxes and markers) and the texture and height map of each extracted layer
@@ -31,6 +31,10 @@ converted from map units, and so is a drawing from before that. Their sandboxes 
 - walkable.geojson (every role's, the surveyor's too): the walkable floor of each level and the rooms' floors, its
   `walkable` and `interior` features only (in px for the roles in px), and walkable.floor-L<k>.png, a picture of each
   level's floor on the 2048 px grid: inputs, to tell walkways from decoration and scenery; no check reads them;
+  barriers.geojson, the rock faces and thin walls that floor runs across, red in those pictures (SPEC 52);
+- stops.geojson, in px, and stops.png, a picture of it over the floor (SPEC 53), for a map whose setup made it: where
+  something unseen stops people and where they can drop. An input too: no check reads it;
+- reachable.geojson, in px, the part of the walkable floor that people reach (SPEC 54), when there. It colours the floor in stops.png;
 - gallery/: the wall-simplification examples of assets/examples/gallery (pinned like the style files) and their
   texture-map triples from <work root>/cache/gallery, leaving out every spot from the zone being drawn, its caption in
   gallery.json too (SPEC 9.5);
@@ -89,6 +93,7 @@ import glob
 import hashlib
 import json
 import logging
+import math
 import os
 import re
 import shutil
@@ -118,19 +123,23 @@ START = 'START.md'                          # the round message, placed (session
 LEGACY = tuple(f'{c}{x}' for c in ('drawcheck', 'decorcheck') for x in ('.json', '.md', '-details.md', '.log')) + \
     ('preview.log',)
 STENCILS = 'assets/stencils'
+STENCIL_GALLERY = [f'assets/style/stencil-gallery-{i}.png' for i in (1, 2)]     # the common ones, with id and use
 NO_STENCILS = ('door', 'stairs', 'ladder')     # not among a role's stencils: no door symbols, and stairs are lines (F-08)
 SVGEDIT = ('svgedit.py', 'tools/mapgen/agent/svgedit.py')   # svgq's path editing: not the surveyor's, who draws no SVG
 SVGQ = [('svgq.py', 'tools/mapgen/agent/svgq.py'),      # every role's: the SVGs by element (SPEC 28), and the
         ('svgreach.py', 'tools/mapgen/agent/svgreach.py')]  # module of its reach, doors and diff --cells
 SVGQ_PARTS = [('svglabels.py', 'tools/mapgen/agent/svglabels.py'),   # svgq's commands in their own files, beside it
-              ('svgtraced.py', 'tools/mapgen/agent/svgtraced.py')]
+              ('svgtraced.py', 'tools/mapgen/agent/svgtraced.py'), ('svgbanner.py', 'tools/mapgen/agent/svgbanner.py')]
 COMMON_DOCS = [('ximap.py', 'tools/mapgen/agent/ximap.py'), ('measure.py', 'tools/mapgen/agent/measure.py'), *SVGQ,
                *SVGQ_PARTS, SVGEDIT]
 TERMS = ('terms.md', '.claude/skills/remapster-terminology/roles.md')    # every role's: the words mapgen uses
 TOKENS, TOKENS_CSS = 'assets/style/tokens.json', 'assets/style/tokens.css'
 WITHHELD = ('edges.geojson', 'floor.geojson')     # the checks' reference: never in a sandbox
 WALKABLE = 'walkable.geojson'               # the walkable floor by level and the rooms: every role's input (Akaden)
+BARRIERS = 'barriers.geojson'                # beside it: the rock faces and walls its floor runs across (barriers.py)
 WALK_KINDS = ('walkable', 'interior')       # of its features: not the floor nobody walks, the edges or the water
+STOPS = 'stops.geojson'                     # the unseen walls and the drops (SPEC 53)
+REACHABLE = 'reachable.geojson'             # the part of the floor that people reach (SPEC 54)
 ROOMS = 'rooms.geojson'                     # the rooms' floors from walkable.geojson, no street floor (SPEC 22.8)
 GALLERY = 'assets/examples/gallery'
 IMAGES = ('heightmap.', 'texturemap.', 'gamemap.')
@@ -213,10 +222,11 @@ ZONE_REVIEWER = 'zone-reviewer'
 ROLES[ZONE_REVIEWER] = Role(ZONE_REVIEWER, 'review-in', None, ('review-delta.json',), (), (), draws=False)
 # What a sandbox may not hold: the paths and files of the hand-drawn maps, and the word itself. An editor's name is no
 # trace (Spalose gives remarks and runs mapgen from a folder of that name).
-TRACES = re.compile(r'mapgen\.agent|img/maps|assets/examples|art\.png|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
+TRACES = re.compile(r'mapgen\.agent|img/maps|assets/examples|remapster2/routes|art\.png|(?<![a-z0-9_])art(?![a-z0-9_])', re.I)
 TEXT = ('.md', '.json', '.geojson', '.txt', '.svg')
-# The folders of the hand-drawn maps and of their crops, wherever they stand (addons/remapster/img/maps): refs.ART_DIR
-DRAWN = ('img/maps', 'assets/examples')
+# The folders of the hand-drawn maps (addons/remapster/img/maps: refs.ART_DIR), of their crops and of the addon's
+# hand-drawn routes (addons/remapster2/routes), wherever they stand
+DRAWN = ('img/maps', 'assets/examples', 'remapster2/routes')
 
 
 def sha(path):
@@ -349,9 +359,10 @@ WALK_RGB = {0: (60, 170, 70), 1: (230, 140, 30), 2: (150, 70, 200), 3: (200, 60,
 ROOM_RGB = (60, 110, 230)
 
 
-def walkable_pictures(doc):
+def walkable_pictures(doc, barriers=()):
     """{level: RGB picture (PIL) of 2048 px}: one per level of walkable.geojson (map units), that level's floor
-    filled in its colour and its rooms in blue over the other levels' floor in grey, with the cell grid."""
+    filled in its colour and its rooms in blue over the other levels' floor in grey, with the cell grid. `barriers`: the features of
+    barriers.geojson (map units), red."""
     from PIL import Image, ImageDraw
     from shapely.geometry import shape
     feats = [(f['properties'], shape(f['geometry'])) for f in doc['features']
@@ -386,6 +397,9 @@ def walkable_pictures(doc):
                 edge = tuple(int(c * 0.6) for c in rgb)
                 for ring in (ext, *holes):
                     dr.line(ring, fill=edge)
+        red = [q for f in barriers if f['properties']['level'] == lv for q in f['geometry']['coordinates']]
+        for x, y in red:
+            dr.rectangle((x * s - 2, y * s - 2, x * s + 1, y * s + 1), fill=(210, 0, 0))
         for i in range(16):                          # the cells: A-O east, 1-15 south, 128 px from 64
             v = 64 + 128 * i
             dr.line([(v, 0), (v, 2047)], fill=(150, 150, 150))
@@ -393,15 +407,65 @@ def walkable_pictures(doc):
             if i < 15:
                 dr.text((128 + 128 * i - 4, 4), 'ABCDEFGHIJKLMNO'[i], fill=(0, 0, 0))
                 dr.text((4, 124 + 128 * i), str(i + 1), fill=(0, 0, 0))
-        dr.text((80, 2030), f'walkable floor of level {lv} (colour), its rooms (blue), the other levels (grey)',
+        dr.text((80, 2030), f'walkable floor of level {lv} (colour), its rooms (blue), the other levels (grey)'
+                + (', rock faces and walls in it (red)' if red else ''),
                 fill=(0, 0, 0))
         out[lv] = im
     return out
 
 
+REACH_RGB = {'foot': (60, 170, 70), 'drop': (60, 130, 240), 'doubtful': (250, 190, 0), 'out': (240, 90, 90)}
+
+
+def reachable_picture(doc, reach):
+    """walkable.geojson's floor (map units) in the colour of whether people reach it (RGB, PIL): all levels in one, what they reach on top."""
+    from PIL import Image, ImageDraw
+    im = Image.new('RGB', (2048, 2048), (255, 255, 255))
+    by = {name: [] for name in ('out', 'doubtful', 'drop', 'foot')}
+    for f in walkable_doc(doc, px=False)['features'] + reach['features']:
+        p, g = f['properties'], f['geometry']
+        name = p['by'] if p['kind'] == 'reachable' else 'doubtful' if p['kind'] == 'doubtful' else 'out'
+        by[name] += [g['coordinates']] if g['type'] == 'Polygon' else g['coordinates']
+    for name, polys in by.items():
+        for rings in polys:                           # through a mask: a hole shows what lies under it
+            rings = [[(x * LY.PX, y * LY.PX) for x, y in r] for r in rings]
+            (x0, y0), (x1, y1) = ([int(f(v)) for v in zip(*rings[0])] for f in (min, max))
+            mask = Image.new('1', (x1 - x0 + 2, y1 - y0 + 2))
+            for k, r in enumerate(rings):
+                ImageDraw.Draw(mask).polygon([(x - x0, y - y0) for x, y in r], fill=int(k == 0))
+            im.paste(REACH_RGB[name], (x0, y0), mask)
+    return im
+
+
+def stops_picture(doc, floor, key=''):
+    """stops.geojson (px) over a picture of the floor, made pale: RGB (PIL). Short strokes point to the side people come
+    from, for a drop its low side. `key`: what the floor's colours mean."""
+    from PIL import Image, ImageDraw
+    im = Image.blend(floor, Image.new('RGB', floor.size, (255, 255, 255)), 0.6)
+    dr = ImageDraw.Draw(im)
+    for f in doc['features']:
+        p, pts = f['properties'], f['geometry']['coordinates']
+        rgb = (20, 70, 220) if p['kind'] == 'drop' else (210, 0, 0) if p['stops'] == 'both ways' else (235, 110, 0)
+        dr.line([tuple(q) for q in pts], fill=rgb, width=3)
+        at = 3.0                                           # how far on the next stroke is
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]) if p['stops'] != 'both ways' else ():
+            long = math.hypot(x1 - x0, y1 - y0)
+            while at < long:                               # to the right of the way the line runs
+                ux, uy = (x1 - x0) / long, (y1 - y0) / long
+                dr.line([(x0 + ux * at, y0 + uy * at), (x0 + ux * at - uy * 7, y0 + uy * at + ux * 7)], fill=rgb)
+                at += 8
+            at -= long
+    dr.rectangle([70, 2008 if key else 2024, 1130, 2047], fill=(255, 255, 255))
+    dr.text((80, 2012), key, fill=(0, 0, 0))
+    dr.text((80, 2030), 'red: an unseen wall that stops people both ways. orange: one that stops only who comes from the side of the '
+            'strokes. blue: a drop, the strokes on its low side', fill=(0, 0, 0))
+    return im
+
+
 def _walkable_files(bundle, R, folder, placed):
     """walkable.geojson and walkable.floor-L<k>.png in the sandbox: what people walk on, to tell walkways from
-    decoration and scenery (Akaden, 2026-12-20). An input only: no check reads the sandbox's copy."""
+    decoration and scenery (Akaden, 2026-12-20). Beside them, for the roles in px, stops.geojson, reachable.geojson
+    and one picture of both. Inputs only: no check reads the sandbox's copies."""
     src = os.path.join(bundle.zone, WALKABLE)
     if not os.path.exists(src):
         return
@@ -409,10 +473,31 @@ def _walkable_files(bundle, R, folder, placed):
         doc = json.load(fh)
     atomic_write(os.path.join(folder, WALKABLE), json_text(walkable_doc(doc, px=R.in_px)))
     placed[WALKABLE] = None
-    for lv, im in walkable_pictures(doc).items():
+    red = []
+    if bundle.exists('geometry', BARRIERS):
+        lines = bundle.read_json('geometry', BARRIERS)
+        red = lines['features']
+        atomic_write(os.path.join(folder, BARRIERS), json_text(LY.px_geojson(lines) if R.in_px else lines))
+        placed[BARRIERS] = None
+    for lv, im in walkable_pictures(doc, red).items():
         rel = f'walkable.floor-L{lv}.png'
         im.save(os.path.join(folder, rel), optimize=True)
         placed[rel] = None
+    if not R.in_px:
+        return
+    lines, reach = (bundle.read_json('geometry', name) if bundle.exists('geometry', name) else None for name in (STOPS, REACHABLE))
+    for name, more in ((STOPS, lines), (REACHABLE, reach)):      # a map set up before SPEC 53 and 54 has none
+        if more:
+            atomic_write(os.path.join(folder, name), json_text(LY.px_geojson(more)))
+            placed[name] = None
+    if reach and reach['start'] == 'known':
+        floor, key = reachable_picture(doc, reach), 'the floor: green, people reach it. pale blue: by a drop only. yellow: doubtful. pale red: out of reach'
+    else:
+        floors = walkable_pictures(doc) if lines else {}
+        floor, key = floors[min(floors)] if floors else None, ''
+    if floor:
+        stops_picture(LY.px_geojson(lines or {'features': []}), floor, key).save(os.path.join(folder, 'stops.png'), optimize=True)
+        placed['stops.png'] = None
 
 
 def _px_text(name, text, css, repo):
@@ -1427,23 +1512,28 @@ def _drawing_files(bundle, repo, R, folder, placed, link):
         placed[rel] = None
     os.makedirs(os.path.join(folder, 'style', 'stencils'), exist_ok=True)
     stencils = os.path.join(repo, STENCILS)
+    with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
+        sizes = {k: v for k, v in json.load(fh)['stencils'].items() if k != 'note'}
+    out = set(NO_STENCILS)
     for name in sorted(os.listdir(stencils)):
         if name == 'stencils.svg':          # all of them in one file: without the symbols the map draws none of,
             with open(os.path.join(stencils, name), encoding='utf-8') as fh:     # and without the authors' titles
-                no = '|'.join(NO_STENCILS)
+                no = '|'.join(sorted(out))
                 text = re.sub(r'<symbol id="rm-(?:%s)".*?</symbol>\n?' % no, '', fh.read(), flags=re.S)
             text = re.sub(r'<use href="#rm-(?:%s)"[^>]*/>\n(?:<text[^>]*>(?:%s)</text>\n)?' % (no, no), '', text)   # its sheet
             place(f'style/stencils/{name}', re.sub(r'[ \t]*<title>[^<]*</title>\n?', '', text))
-        elif os.path.isfile(os.path.join(stencils, name)) and name.removesuffix('.svg') not in NO_STENCILS:
+        elif os.path.isfile(os.path.join(stencils, name)) and name.removesuffix('.svg') not in out:
             shutil.copyfile(os.path.join(stencils, name), os.path.join(folder, 'style', 'stencils', name))
             placed[f'style/stencils/{name}'] = f'{STENCILS}/{name}'
     with open(os.path.join(repo, TOKENS_CSS), encoding='utf-8') as fh:
         had = os.path.join(bundle.zone, 'decor.svg')              # a drawn map's decor may have a class no role uses now
         place('style/tokens.css', LY.role_css(fh.read(), LY.without_styles(_read(had)) if os.path.exists(had) else ''))
-    with open(os.path.join(repo, TOKENS), encoding='utf-8') as fh:
-        sizes = json.load(fh)['stencils']
-    place('style/stencils.json', json_text({k: {n: v[n] for n in ('size_px', 'anchor_px', 'live') if n in v}
-                                            for k, v in sizes.items() if k != 'note' and k not in NO_STENCILS}))
+    place('style/stencils.json', json_text({k: {n: v[n] for n in ('size_px', 'anchor_px', 'live', 'use') if n in v}
+                                            for k, v in sizes.items() if k not in out}))
+    for src in STENCIL_GALLERY if R.name in ('decorator', REVIEWER) else ():
+        rel = f'style/{os.path.basename(src)}'
+        shutil.copyfile(os.path.join(repo, src), os.path.join(folder, rel))
+        placed[rel] = src
     if R.draws:
         os.makedirs(os.path.join(folder, 'gallery'))
     for rel, src in gallery_files(bundle.frame()['zone'], repo) if R.draws else []:
@@ -1565,7 +1655,7 @@ def pinned_source(R, rel):
     m = re.match(r'guides/(\w+)/(.+)$', rel)
     if m:
         return f'{SKILLS}/remapster-{m.group(1)}/{m.group(2)}'
-    return dict([TERMS, *COMMON_DOCS]).get(rel)
+    return dict([TERMS, *COMMON_DOCS, *((f'style/{os.path.basename(p)}', p) for p in STENCIL_GALLERY)]).get(rel)
 
 
 def top_of(rel):

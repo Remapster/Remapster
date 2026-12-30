@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "tone-highest-southwest",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "F-9 to F-10, about px (700,1160) to (890,1330): the high ground in the south-west comes out almost white, and the last stretch of the road, from (848,1190) to its end at (782,1305), cannot be seen on it. Set the highest point of the height tone to 110 yalm with mg tone (--highest 110). It is now 50 yalm, taken from the map's heights. Leave the main floor and the lowest point as they are. No line and no floor changes. Then the high ground stays light but the road shows to its end.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the game map shows this road to its end, and a road is the lightest shade of the map (L-05). With the highest point at 50 yalm the ground there is as light as the road; a trial with 110 yalm brought the road back.",
+   "applies_to": {
+    "box": [
+     175.0,
+     290.0,
+     222.5,
+     332.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "crystal-chain-walls",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Nobody can walk through these crystal ridges, and the ground lies on both sides, so each needs one thin natural wall (class rm-s-wall) exactly on its middle line, with no outline round it. The decorator lays a chain of crystals over it that hides it. Ids of their own, chain-wall-1 and so on. The lines, in px: (1502,660) (1487,687) (1468,708) (1447,749); (1280,882) (1324,880). The second begins at the Crag of Dem and ends in the open.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the long white crystal ridges are walls in the data, and as one line under the links they still show that nobody gets through (W-08).",
+   "applies_to": {
+    "box": [
+     316.0,
+     161.0,
+     379.5,
+     224.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

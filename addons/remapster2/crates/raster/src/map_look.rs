@@ -2,13 +2,13 @@
 //!
 //! A map is drawn as it is in the pack, in our colours. Each of its shapes has the name of its colour, as tools/mapgen/colour_names.py
 //! explains, so another look is a few more style rules for the names that this map has. In our own look there are none.
-use crate::{Folders, guarded, pack, paper::Paper, svg};
+use crate::{Folders, guarded, pack, paper::Paper, route::Route, svg};
 use resvg::usvg::{FontdbResolver, Tree};
 use rm_core::{
     draw::Pixels,
     map_look::{MapLook, MapTint, Sheet, Tone},
     read::Colour,
-    work::{TILE, TILE_MAP, TileKey},
+    work::{TILE, TileKey},
 };
 use std::collections::BTreeSet;
 
@@ -19,11 +19,13 @@ pub struct Maps {
     map: Option<(String, MapLook, Tree)>,
     /// The background that was needed last. `None` when it cannot be read: then its tiles are flat.
     paper: Option<(Sheet, Option<Paper>)>,
+    /// The hand-drawn way of the map that is being drawn, once it was needed. `None` inside when it cannot be read.
+    route: Option<Option<Route>>,
 }
 
 impl Maps {
     pub fn new(fonts: FontdbResolver) -> Self {
-        Self { fonts, map: None, paper: None }
+        Self { fonts, map: None, paper: None, route: None }
     }
 
     /// Makes a map the current one, in this look. `tone`: the colours that the pack has it in.
@@ -33,7 +35,7 @@ impl Maps {
             return Ok(());
         }
         // First, so that two maps are never in memory together.
-        self.map = None;
+        (self.map, self.route) = (None, None);
         let tree = guarded(|| {
             let map = pack::svg(&folders.maps, file)?;
             let tree = svg::parse(&map, &rules(&map, &look, MapLook::ours(tone)), &self.fonts)?;
@@ -47,7 +49,19 @@ impl Maps {
     }
 
     pub fn forget(&mut self) {
-        self.map = None;
+        (self.map, self.route) = (None, None);
+    }
+
+    /// Reads the hand-drawn way of the map that was loaded, once.
+    pub fn read_route(&mut self, folders: &Folders) -> Result<(), String> {
+        let Some((file, ..)) = self.map.as_ref().filter(|_| self.route.is_none()) else { return Ok(()) };
+        let read = guarded(|| Route::read(&folders.maps, file, &self.fonts));
+        let (route, why) = match read {
+            Ok(route) => (Some(route), Ok(())),
+            Err(why) => (None, Err(why)),
+        };
+        self.route = Some(route);
+        why
     }
 
     /// Reads a background if it is not the last one.
@@ -76,21 +90,24 @@ impl Maps {
         Some(self.paper(look)?.part([r, g, b], part, data))
     }
 
-    /// Of the map that was loaded, on the paper that was read last if the look has that.
+    /// Of the map that was loaded, on the paper that was read last if the look has that, and under its hand-drawn way if the tile is to have
+    /// it.
     pub fn tile(&self, key: TileKey, look: &MapLook, data: Vec<u8>) -> Result<Pixels, String> {
         let (_, _, tree) = self.map.as_ref().ok_or("no map")?;
         guarded(|| {
             let mut pixels = tile(tree, [key.level, key.x, key.y], data);
             self.paper(look).inspect(|paper| paper.lay([key.level, key.x, key.y], &mut pixels));
+            if let Some(Some(route)) = self.route.as_ref().filter(|_| key.route) {
+                route.lay([key.level, key.x, key.y], &mut pixels);
+            }
             Ok(pixels)
         })
     }
 }
 
-fn tile(tree: &Tree, [level, x, y]: [u8; 3], data: Vec<u8>) -> Pixels {
-    let scale = (TILE_MAP << level) as f32 / tree.size().width();
-    let from = [x, y].map(|n| i32::from(n) * TILE_MAP as i32 - 1);
-    svg::draw(tree, [scale; 2], from, TILE, TILE, data)
+fn tile(tree: &Tree, tile: [u8; 3], data: Vec<u8>) -> Pixels {
+    let (scale, from) = svg::place(tree, tile);
+    svg::draw(tree, scale, from, TILE, TILE, data)
 }
 
 /// The style rules that change a map from the colours of `ours` into those of `look`.
@@ -194,6 +211,7 @@ fn lines_of_the_grid(look: &MapLook) -> (Colour, bool) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rm_core::work::TILE_MAP;
 
     const MAP: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 1'><style>.rm-wall{fill:#432206}#grid{mix-blend-mode:multiply}</style>\
         <path class=\"fill-paper\" fill='#edd08e' d='M0 0H4V1H0Z'/><path class=\"rm-wall fill-wall\" d='M0 0H1V1H0Z'/>\

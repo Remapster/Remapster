@@ -59,6 +59,8 @@ struct Row {
 /// What the entries depend on.
 pub struct MenuState {
     pub layers: Layers,
+    /// Whether the map has a hand-drawn way.
+    pub route: bool,
     pub turns: Turning,
     pub locked: bool,
     /// Whether a pin can be added, or why not.
@@ -130,6 +132,7 @@ impl Menu {
                 (Entry::DeletePin, Thing::Pin(pin)) => {
                     one(Word::DeletePin, Icon::RowDeletePin, Some(Action::DeletePin(*pin)))
                 }
+                (Entry::Layer(Layer::Route), _) if !now.route => None,
                 (Entry::Layer(layer), _) => Some(Row::of_layer(ViewKind::Full, layer, now.layers)),
                 (Entry::Lock, _) => {
                     let does = Some(Action::ToggleLock);
@@ -166,8 +169,10 @@ impl Menu {
 
     /// Of the minimap, beside the button for it: its layers, and how it turns.
     pub fn of_minimap(layers: Layers, turns: Turning, over: Rect) -> Self {
-        let layers = Layer::ALL.map(|layer| Row::of_layer(ViewKind::Minimap, layer, layers));
-        let (own, rows) = (layers.len(), layers.into_iter().chain(turnings(turns)).collect());
+        // Never the hand-drawn way: see `Layer::Route`.
+        let mut rows: Vec<_> = Layer::on_map(false).map(|l| Row::of_layer(ViewKind::Minimap, l, layers)).collect();
+        let own = rows.len();
+        rows.extend(turnings(turns));
         let [title, position] = Default::default();
         Self { map: None, over, thing: Thing::Map, title, position, own, rows, details: false }
     }

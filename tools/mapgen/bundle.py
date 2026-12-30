@@ -48,7 +48,9 @@ PUBLISHED = {('frame.json',): 'frame.json',
              ('compass.json',): 'compass.json',
              ('geometry', 'walkable.geojson'): 'walkable.geojson',
              ('geometry', 'edges.geojson'): 'edges.geojson',
-             ('geometry', 'features.geojson'): 'features.geojson'}
+             ('geometry', 'features.geojson'): 'features.geojson',
+             ('geometry', 'stops.geojson'): 'stops.geojson',
+             ('geometry', 'reachable.geojson'): 'reachable.geojson'}
 
 
 def map_parts(map_key, repo='.'):

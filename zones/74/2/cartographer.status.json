@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "401d31d656c70292581aa7ed77bfbef90f6b152f",
+    "edges.geojson": "3d1cba3ed7b4d69acc793cae9e79fd02aa0cb111",
+    "features.geojson": "f70be68a15dc37586fab0725662f8f8bb8139821",
+    "frame.json": "7dc63d144a40e2e2d3c23c93526e7b24cd9903e9",
+    "trim.json": "ec51290825da16c550307811b2ae04c94bf8735a",
+    "walkable.geojson": "2659d476c7b9619d447b3a9bd10b8df69af06037"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "terrace-west",
-   "text": "The terrace lies 4.5 yalms below the round-ended platform of the hall; the line between them is a drop that the game map leaves out. No stairs or ramp were found, so it is cut off on purpose. Players can drop down; whether they can get back up is not known.",
    "applies_to": {
     "box": [
      832,
@@ -50,18 +66,17 @@
      1276
     ]
    },
-   "meant": true,
+   "id": "terrace-west",
+   "text": "Not floor: nobody gets to this terrace, so it has no floor on purpose and its outline is pale (data-unreached, remark terraces-unreached). It lies 4.5 yalms below the round-ended platform of the hall. The platform's edge stays a dark wall, since people stand at it; the raised kerb on it stops them, and nobody gets up either. The game map leaves that edge out. (Settled on 2026-12-29 by tries in the game client, at the request of Akaden.)",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
-   "id": "terrace-east",
-   "text": "The same as terrace-west, at the southeast hall.",
    "applies_to": {
     "box": [
      1088,
@@ -70,7 +85,9 @@
      1276
     ]
    },
+   "id": "terrace-east",
    "meant": true,
+   "text": "The same as terrace-west, at the southeast hall.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "one-area",
-   "text": "The halls, corridors and crossing are one connected area. The map has no exits in the data, so nothing opens outward.",
    "applies_to": {
     "box": [
      832,
@@ -90,7 +105,9 @@
      1244
     ]
    },
+   "id": "one-area",
    "meant": true,
+   "text": "The halls, corridors and crossing are one connected area. The map has no exits in the data, so nothing opens outward.",
    "for": [
     "reviewer"
    ],
@@ -99,8 +116,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "doorways",
-   "text": "Each of the twelve joints of the corridors is a short neck, 5 px long and 8 px wide, as in the data and on the other maps of the zone (F003). The game map draws the corridors at one width, without them.",
    "applies_to": {
     "box": [
      880,
@@ -109,6 +124,8 @@
      1168
     ]
    },
+   "id": "doorways",
+   "text": "Each of the twelve joints of the corridors is a short neck, 5 px long and 8 px wide, as in the data and on the other maps of the zone (F003). The game map draws the corridors at one width, without them.",
    "for": [
     "decorator",
     "reviewer"
@@ -118,8 +135,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "corridor-stairs",
-   "text": "The four straight corridor pieces next to the crossing hold stairs, climbing toward the crossing. The flights are at about [1016,949,1032,971], [1077,1016,1099,1032], [1016,1077,1032,1099] and [949,1016,971,1032].",
    "applies_to": {
     "box": [
      932,
@@ -128,6 +143,8 @@
      1116
     ]
    },
+   "id": "corridor-stairs",
+   "text": "The four straight corridor pieces next to the crossing hold stairs, climbing toward the crossing. The flights are at about [1016,949,1032,971], [1077,1016,1099,1032], [1016,1077,1032,1099] and [949,1016,971,1032].",
    "for": [
     "decorator"
    ],
@@ -136,8 +153,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "crossing-steps",
-   "text": "The middle platform of the crossing is about 1 yalm above its floor, with a round blue centre. It is plain floor here, with no ledge.",
    "applies_to": {
     "box": [
      1012,
@@ -146,6 +161,8 @@
      1036
     ]
    },
+   "id": "crossing-steps",
+   "text": "The middle platform of the crossing is about 1 yalm above its floor, with a round blue centre. It is plain floor here, with no ledge.",
    "for": [
     "decorator"
    ],
@@ -154,8 +171,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "columns-left-out",
-   "text": "The columns on the two terraces and the pillars of the arcades are left out: they are small posts. The arc is the edge of the walkable floor at the arcade; the paving, roof edge, rocks and towers beyond it are backdrop.",
    "applies_to": {
     "box": [
      800,
@@ -164,6 +179,8 @@
      1480
     ]
    },
+   "id": "columns-left-out",
+   "text": "The columns on the two terraces and the pillars of the arcades are left out: they are small posts. The arc is the edge of the walkable floor at the arcade; the paving, roof edge, rocks and towers beyond it are backdrop.",
    "for": [
     "decorator",
     "reviewer"
@@ -202,6 +219,22 @@
    },
    "outputs": {
     "drawing.svg": "22a3656c58e04164554932ff5d1f750fe16d9b41"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "401d31d656c70292581aa7ed77bfbef90f6b152f",
+    "edges.geojson": "3d1cba3ed7b4d69acc793cae9e79fd02aa0cb111",
+    "features.geojson": "f70be68a15dc37586fab0725662f8f8bb8139821",
+    "frame.json": "7dc63d144a40e2e2d3c23c93526e7b24cd9903e9",
+    "trim.json": "ec51290825da16c550307811b2ae04c94bf8735a",
+    "walkable.geojson": "2659d476c7b9619d447b3a9bd10b8df69af06037"
+   },
+   "outputs": {
+    "drawing.svg": "49b937ed271cfcd94ba67cdf518a0f160398c81e"
    }
   }
  ]

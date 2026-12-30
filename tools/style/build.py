@@ -4,11 +4,13 @@ Run from the repo root:  python3 -I tools/style/build.py [--png]
 
 Writes:
   assets/style/tokens.css            CSS classes for every palette colour, stroke and label (see style-sheet.md)
-  assets/stencils/<name>.svg         only the <style id="rm-tokens"> block, refreshed from the tokens
+  assets/stencils/<name>.svg         only the <style id="rm-tokens"> block and the line on its use, from the tokens; of the red arrows
+                                     (one-way, two-way) the drawing too, from `red_arrow.tail` (arrows.py; --tail sets it)
   assets/stencils/patterns.svg       the same block
   assets/ornaments/*.svg             the same block
   assets/stencils/stencils.svg       every symbol, pattern and filter in one file, with a catalogue to look at
   assets/examples/style/*.jpg        reference crops of the hand-drawn maps
+  assets/style/stencil-gallery-*.svg the common stencils, with their ids and when to use each (gallery.py); .png with --png
   assets/style/preview.svg           the review sheet
   assets/style/preview.png           with --png, rendered by rsvg-convert
 
@@ -28,6 +30,10 @@ import tempfile
 from xml.sax.saxutils import escape
 
 from PIL import Image
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import arrows  # noqa: E402
+import gallery  # noqa: E402
 
 STYLE = 'assets/style'
 CROPS = 'assets/examples/style'
@@ -168,6 +174,17 @@ def filters(t):
 
 # ---------------------------------------------------------------- stencils
 
+def say_use(path, text, use):
+    """The words on when to use a stencil, from the tokens, in its file too: a role that searches the folder finds them there."""
+    new = re.sub(r'<!-- Use: .*? -->\n', '', text)
+    if use:
+        new = new.replace('<svg ', '<!-- Use: %s -->\n<svg ' % use.replace('--', '-'), 1)
+    if new != text:
+        with open(path, 'w') as f:
+            f.write(new)
+    return new
+
+
 def read_stencils(t, css):
     specs = t['stencils']
     files = sorted(f[:-4] for f in os.listdir(STENCILS)
@@ -181,6 +198,11 @@ def read_stencils(t, css):
     for n in names:
         path = os.path.join(STENCILS, n + '.svg')
         text = inject(path, css)
+        if n in arrows.SHAPES:                    # the red arrows are drawn from their tail
+            text = arrows.redraw(n, text, t['red_arrow']['tail'])
+            with open(path, 'w') as f:
+                f.write(text)
+        text = say_use(path, text, specs[n].get('use'))
         found = SYMBOL_RE.findall(text)
         if len(found) != 1:
             sys.exit('%s: expected one <symbol>, found %d' % (path, len(found)))
@@ -437,10 +459,26 @@ def preview(t, css, symbols, patterns):
     return path
 
 
+def set_tail(share):
+    if not 0.15 <= share <= 1:
+        sys.exit('--tail is a share of the first arrow\'s tail, 0.15 to 1')
+    path = os.path.join(STYLE, 'tokens.json')
+    with open(path, encoding='utf-8') as f:
+        text = f.read()
+    new, n = re.subn(r'("red_arrow": \{ "tail": )[0-9.]+', lambda m: m[1] + fmt(share), text)
+    if n != 1:
+        sys.exit('%s has no red_arrow.tail' % path)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(new)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--png', action='store_true', help='render assets/style/preview.png with rsvg-convert')
+    ap.add_argument('--tail', type=float, help='the tail of the red arrows as a share of the first one\'s; written into the tokens')
     args = ap.parse_args()
+    if args.tail is not None:
+        set_tail(args.tail)
     t = load_tokens()
     css = build_css(t)
     with open(os.path.join(STYLE, 'tokens.css'), 'w') as f:
@@ -464,6 +502,7 @@ def main():
                 g.write(f.read().replace('"%s/' % HREF, '"crops/'))
             subprocess.run([exe, os.path.join(d, 'preview.svg'), '-o', png], check=True)
         print('wrote', png)
+    print('wrote', ', '.join(gallery.write(t, symbols, css, png=args.png)))
 
 
 if __name__ == '__main__':

@@ -20,12 +20,96 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2c128cec229ffa1d87d1bee478f19360857e87c2",
+    "drawing.svg": "cbf03dfec04781b65886c6f250d8d09f029795c7",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "2c128cec229ffa1d87d1bee478f19360857e87c2",
+    "drawing.svg": "e738439ea278c009d2588f5ab396958d1aebfe26",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6bdbc03f82842d3f7980c308c2debc996a8f790f",
+    "drawing.svg": "2054b4c117b13a55c674c25039a26f93d56adda7",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6bdbc03f82842d3f7980c308c2debc996a8f790f",
+    "drawing.svg": "2e1cfef573476917986803460e86470c6ad00114",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "closed-exits-decor",
-   "text": "The three exits of the original (G-6, H-7, G-10) are gone here. Their names and arrows are not in labels.json, and no decor was drawn for them. The hills near the closed tunnel ends are the original's and stay: they are the range the game map shows, not part of a way.",
    "applies_to": {
     "box": [
      868,
@@ -34,6 +118,8 @@
      1312
     ]
    },
+   "id": "closed-exits-decor",
+   "text": "The three exits of the original (G-6, H-7, G-10) are gone here. Their names and arrows are not in labels.json, and no decor was drawn for them. The hills near the closed tunnel ends are the original's and stay: they are the range the game map shows, not part of a way.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +128,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "gone-ground-decor",
-   "text": "The gone ground of rows 1 and 2 of the brief's table (G-10, G-6) needs no change of the decor: no stencil or label stood on it in the files this map began with, and the drawing already ends the tunnels there.",
    "applies_to": {
     "box": [
      872,
@@ -52,6 +136,8 @@
      1308
     ]
    },
+   "id": "gone-ground-decor",
+   "text": "The gone ground of rows 1 and 2 of the brief's table (G-10, G-6) needs no change of the decor: no stencil or label stood on it in the files this map began with, and the drawing already ends the tunnels there.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +146,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ledge-4-arrow-kept",
-   "text": "The red one-way arrow drop-z074 at ledge-4 stays though the exit north of it is gone. The height map still shows the tunnel floor higher north of the ledge than south of it, and Veridical Conflux 8 stands north of it at (1056, 968). That people get there by warp is inferred from the marker, not proved.",
    "applies_to": {
     "box": [
      1040,
@@ -70,12 +154,151 @@
      1025
     ]
    },
+   "id": "ledge-4-arrow-kept",
+   "text": "The red one-way arrow drop-z074 at ledge-4 stays though the exit north of it is gone. The height map still shows the tunnel floor higher north of the ledge than south of it, and Veridical Conflux 8 stands north of it at (1056, 968). That people get there by warp is inferred from the marker, not proved.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "ways-cut-to-composed-walls",
+   "text": "ways-west and ways-east run up to the edge of the wall lines as compose draws them, which differs a little from drawing.svg. So decor-check says the fill lies on walls; on the composed map it does not cover them. In this run ways-east changed only at the foot of the Tor, within 5 px of it; ways-west did not change.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1250,
+     1023,
+     1386,
+     1181
+    ]
+   },
+   "id": "tor-cliffs-recut",
+   "text": "cliff-faces and cliff-1 to cliff-6 were made anew from the cartographer's floor on quarter px (remark tor-fine-lines). The rock colour fills what lies between the floors and the ground, with the floor's own corners. The lines are 0.4 px wide, 0.5 before, and lie on the rock side of each edge. Where the rock is narrower than about 1.1 px, one line runs along its middle in place of two that would merge into a thick one: so one line there stands for the top and the foot of that cliff. The line shapes are outlines filled with ink, as no class is that thin, so their own points are finer than quarter px.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1296,
+     1033,
+     1301,
+     1036
+    ]
+   },
+   "id": "tor-ledge-407-line",
+   "text": "floor-407 touches the ground here with no rock between, but the heights drop from about -8 to -18 within one or two of their pixels. It got a cliff line along that edge.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1254,
+     1092,
+     1374,
+     1181
+    ]
+   },
+   "id": "tor-open-edges",
+   "text": "No line stands where a ledge meets the ground on a slope: the two ways up of the remark tor-lowest-ledge near (1371,1097) and (1367,1107), and three more like them near (1257,1139), (1325,1175) and (1335,1179). Beside the first way up, from (1370,1095) to (1371,1098), and at the west end of the last place, near (1334,1178), the heights also show a lip of about 2 yalm inside or along the floor. No line was drawn on it, as the ground runs on beside it. None of these was walked in this zone.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1270,
+     1046,
+     1352,
+     1160
+    ]
+   },
+   "id": "tor-slits-plain",
+   "text": "Two slits in the floor of the top, (1347,1047)-(1352,1048) and (1271,1155)-(1272,1159), have no line and no rock colour. The heights rise there by about 1 to 1.7 yalm in even small steps, a slope and no cliff.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1306,
+     1100,
+     1317,
+     1108
+    ]
+   },
+   "id": "tor-shaft-line",
+   "text": "floor-460, the bottom of the shaft, has its cliff line all round. The floor has the same light colour as the top, some 14 yalm higher, so only the line and the cracks beside it show that it is deep.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1226,
+     1188,
+     1428,
+     1227
+    ]
+   },
+   "id": "small-faults-outside-tor",
+   "text": "Outside the Tor nothing was changed, as tor-fine-lines asks. Seen there: the edge of gas-12 lies on the wall wall-712 for about 8 px near (1232,1219); and the way near (1420,1195), between wall-518 and the hill south of it, is so narrow that svgq reach calls it closed, though the texture shows open ground.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1264,
+     1168,
+     1273,
+     1174
+    ]
+   },
+   "id": "tor-457-recut",
+   "text": "floor-457 was cut back for F003. cliff-1 now runs along its new west end and south edge, and cliff-faces fills the ground below it, where the bones lie. Nothing else in decor.svg changed in r1. The cracks named in tor-floors, near floor-407, floor-456 and floor-314, show only in the heights: no line crosses those floors.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
   }
  ],
  "pending": [
@@ -94,6 +317,114 @@
    "outputs": {
     "decor.svg": "241725dd3014cfc67d21e9160a85aff6f0ac614d",
     "labels.json": "92efc83f882c2e88539740b8eac60a4b4ab72f5f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2c128cec229ffa1d87d1bee478f19360857e87c2",
+    "drawing.svg": "cb684bbbdaf8f7f5374e174bb8b42db3a92e2ce9",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "56144adb32cd45581fdc0eda44e357330943dbc8",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2c128cec229ffa1d87d1bee478f19360857e87c2",
+    "drawing.svg": "cbf03dfec04781b65886c6f250d8d09f029795c7",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "463cd1a0abd32b47882df14afe2d101cc5f0cab7",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "2c128cec229ffa1d87d1bee478f19360857e87c2",
+    "drawing.svg": "e738439ea278c009d2588f5ab396958d1aebfe26",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "8cc5ca904131b97a24e076ee3a4ad51cbd3a36b0",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6bdbc03f82842d3f7980c308c2debc996a8f790f",
+    "drawing.svg": "8fa6f78dcb4de28c80ebfcde7229db8ba6ef8ee9",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "a385cdec9021f8491c81e12852b613760a2fdf87",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6bdbc03f82842d3f7980c308c2debc996a8f790f",
+    "drawing.svg": "2054b4c117b13a55c674c25039a26f93d56adda7",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "9fb4dfc7acaa1549e348d0f27b57738c125b6b84",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6bdbc03f82842d3f7980c308c2debc996a8f790f",
+    "drawing.svg": "2e1cfef573476917986803460e86470c6ad00114",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "24169c9e9693a6e7e34339eed24a6abcd89c721e",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b"
    }
   }
  ]

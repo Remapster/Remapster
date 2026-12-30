@@ -48,6 +48,13 @@ class WoodTests(unittest.TestCase):
         again = self.trees(self.map(WOOD.format('canopy')))
         self.assertEqual([dict(u.attrib) for u in again], [dict(u.attrib) for u in trees])
 
+    def test_a_kind_with_variants_mixes_them(self):
+        """L-07: `data-tree` names the kind, compose takes its stencils; every kind of the tokens can be filled."""
+        sorts = lambda root: {W.symbol_of(u).removeprefix('wood-').rstrip('m')[:-2] for u in self.trees(root)}
+        self.assertEqual(sorts(self.map(WOOD.format('bush'))), {'bush-1', 'bush-2', 'bush-3'})
+        for kind in ('tree-bare', 'tree-jungle', 'tree-adoulin', 'bamboo'):
+            self.assertEqual(sorts(self.map(WOOD.format(kind))), set(TOKENS['woods']['variants'].get(kind, [kind])))
+
     def test_what_stands_lower_lies_in_front(self):
         self.assertEqual(maker_of('decorations.gen.stencils.standing'), 'decorator')
         root = self.map(SINGLES)

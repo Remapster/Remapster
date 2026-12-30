@@ -1,6 +1,6 @@
 finish: NOT OK, 1 of 4 checks to look at
   lint: OK: nothing found
-  reach: OK: nothing but 3 places a handoff says are meant
+  reach: OK: nothing but 1 place a handoff says is meant
   doors: OK: all 4 doors open
   drops: NOT OK, 5 beside walked floor with no drawn line, the tallest 1 yalm (20 more with a line just off, 17 elsewhere)
 
@@ -8,16 +8,12 @@ finish: NOT OK, 1 of 4 checks to look at
 out/drawing.svg: nothing found
 
 == reach ==
-reach: OK: nothing but 3 places a handoff says are meant
-  meant: island 29976.5 yalm² at H-8/a3 (bounded by lines changed this round: wall-t12383, wall-t1efd7, wall-t304c3, wall-t4087f, wall-t4a5a6, wall-t6a3b3, wall-t78f1e, wall-t9fd5e, wall-tb261e, wall-tb3d8d, wall-tbe64c, wall-tea7b8) (meant: one-area)
-  meant: island 1898.4 yalm² at G-10/b1 (meant: terrace-west)
-  meant: island 1898.4 yalm² at I-10/b1 (meant: terrace-east)
+reach: OK: nothing but 1 place a handoff says is meant
+  meant: island 29976.5 yalm² at H-8/a3 (bounded by lines changed this round: wall-1, wall-2, wall-t01149, wall-t50064) (meant: one-area)
 out/drawing.svg: reach from the exits (openings under 1.6 px count as shut)
-  island 29976.5 yalm² at H-8/a3, box 836 836 1212.5 1241.5, cells G-7 H-7 I-7 G-8 H-8 I-8 G-9 H-9 I-9 G-10 H-10 I-10; walls round it: ledge-t01149, ledge-t50064, wall-t01149, wall-t12383, wall-t1efd7, wall-t26c73, wall-t304c3, wall-t4087f, wall-t4a5a6, wall-t50064, wall-t515ae, wall-t6a3b3 and 6 more; bounded by lines changed this round: wall-t12383, wall-t1efd7, wall-t304c3, wall-t4087f, wall-t4a5a6, wall-t6a3b3, wall-t78f1e, wall-t9fd5e, wall-tb261e, wall-tb3d8d, wall-tbe64c, wall-tea7b8
-  island 1898.4 yalm² at G-10/b1, box 834.5 1213 958 1273, cells G-9 G-10; walls round it: ledge-t01149, wall-t01149
-  island 1898.4 yalm² at I-10/b1, box 1090.5 1213 1214 1273, cells I-9 I-10; walls round it: ledge-t50064, wall-t50064
+  island 29976.5 yalm² at H-8/a3, box 836 836 1212.5 1241.5, cells G-7 H-7 I-7 G-8 H-8 I-8 G-9 H-9 I-9 G-10 H-10 I-10; walls round it: ledge-t01149, ledge-t50064, wall-1, wall-2, wall-t01149, wall-t12383, wall-t1efd7, wall-t26c73, wall-t304c3, wall-t4087f, wall-t4a5a6, wall-t50064 and 8 more; bounded by lines changed this round: wall-1, wall-2, wall-t01149, wall-t50064
   ink: judged by ../preview/map.svg
-  0 exits, 0 not reachable; 3 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+  0 exits, 0 not reachable; 1 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
 
 == doors ==
 doors: OK: all 4 doors open

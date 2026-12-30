@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "74/7",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -42,6 +42,52 @@
     "I-9": "unchanged: paper beside the end of the south curve, nothing missing"
    },
    "summary": "Both open findings are fixed: the six doorways are short necks between spaces that stand apart, and the five platforms are squares with a circle, with posts where the game has them. The rest of the map is as it was, clean and easy to read. No new findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-29T13:55Z",
+   "reviewed": {
+    "decor.svg": "0952e01c5f0af76049be999c8d9f5f499415917a",
+    "drawing.svg": "dec47d59faf59ccf3bcbf03d2c7a8f1ea8f7f82b",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "fe1fff72495bd73fafe4f8226a4c83d20ba87379"
+   },
+   "coverage": {
+    "G-7": "West chamber and the bend of the west corridor: walls join, the doorway neck is open, the platform is whole.",
+    "H-7": "North chamber, both corridors and the stairs are clean; the doorway necks are open.",
+    "I-7": "East chamber and the bend of the east corridor mirror the west side: walls join, the neck is open, the platform has its four posts.",
+    "H-8": "Both red arrows are gone and the ledge line is closed from the hall's walls to the ramp; platforms, ramp and pit are whole. Door _22i is a lid in the floor and needs no opening. The south part cannot be reached on foot, as the handoff hall-drop-one-way says; its lines stay full, since the remark wants nothing else changed. The drops without a line are posts, door frames, fallen pieces and the inside of the pit.",
+    "H-9": "The south wall is one smooth curve along the windows and meets both side walls; the ring's south edge is whole. The fallen pieces on the floor are rightly left out.",
+    "I-9": "Only the tip of the hall's south-east corner touches this cell; the walls join there. The rest is bare paper, as in the data."
+   },
+   "remarks": {
+    "decorator:no-drop-arrows": "followed"
+   },
+   "summary": "Both red arrows across the great hall's edge are gone and the ledge line is closed, as remark no-drop-arrows asks. The walls and floors are the same file as in the last review, and all six cells are clean. No new findings."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-29T15:40Z",
+   "reviewed": {
+    "decor.svg": "0952e01c5f0af76049be999c8d9f5f499415917a",
+    "drawing.svg": "0df07619134ef873d5222e5adad0e5c93308a00a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d025b42e53b78093ae37420f82afcdc41de9779f"
+   },
+   "coverage": {
+    "G-7": "west chamber and corridor closed, neck open, platform with four posts; clean",
+    "H-7": "north chamber, necks open and joined, stairs faint, platforms right; the drops listed here are posts and door frames; clean",
+    "I-7": "east chamber and corridor mirror the west side, neck open, platform with four posts; clean",
+    "H-8": "south part without floor, wall-tc656e and wall-t0442f pale, both ledges, ring and ramp dark, as the remark asks; dark spots at the pale lines' ends (compose); _22i is a lid in the floor, the doorway there is open; the 4 yalm drop is inside the pit, the others are posts and fallen pieces",
+    "H-9": "wall-1 is one pale curve on the arcade, no floor inside, as the remark asks; the ring closes; the dark spots at its two ends are in the compose finding",
+    "I-9": "only the empty paper beside the east end of wall-1; clean"
+   },
+   "remarks": {
+    "cartographer:south-part-unreached": "followed"
+   },
+   "summary": "Remark south-part-unreached is followed: the south part of the great hall has no floor and pale outlines, and the edge, the ramp and the ring stay dark. The rest of the map agrees with the texture and the game map, and every doorway is open. One blemish for compose: dark spots where the pale lines join."
   }
  ],
  "findings": [
@@ -212,6 +258,38 @@
    "title": "Doorways are gaps in one line, not the short necks of the other maps",
    "text": "On 74/1, 74/4, 74/5 and 74/6 every doorway is a short neck about 5 px long and 8 px wide between two spaces that stand apart: at (1024, 864) of 74/4, wall-t62722 ends at y 861 and wall-tc7041 goes on at y 866. The floor of the data and the texture show the same neck here. On this map a doorway is a gap in one single line, so the same building looks drawn by another hand (Z-01; the true shape is that of the data, M-03). Draw the neck at each of the 6 doorways, 8 px wide, and end the floors on either side at it: (992, 864), (1056, 864), (960, 896), (1088, 896), (1024, 896), (1024, 960). Also in: I-7, H-8.",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "H-8/a4",
+   "box": [
+    960,
+    1050,
+    1088,
+    1091
+   ],
+   "ids": [
+    "wall-tc656e",
+    "wall-t0442f",
+    "wall-1"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 4,
+   "raised": 0,
+   "title": "Dark spots where the pale lines of the south part join",
+   "text": "The pale outlines (F-03, half opacity) have dark spots at their ends. At (962, 1088) and (1086, 1088) wall-1 meets wall-tc656e and wall-t0442f: map.svg draws each line and its square corner piece as two paths of opacity 0.5, so they add up where they overlap. At (971, 1054) and (1077, 1054) a dark stub about 2 px long hangs below the ledge: the corner pieces of wall-t556e2 and wall-tf4819 turn down along the pale line in full ink. The spots show as small dots on the whole map too. Right is one even pale tone up to the dark ledge and through both corners, for instance by setting the opacity once on a group round the joined pale lines, and by giving a dark wall no corner piece along a pale one. The lines in drawing.svg are right and need no change. Also in: H-9.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

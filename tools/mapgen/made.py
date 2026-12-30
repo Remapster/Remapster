@@ -24,6 +24,7 @@ INPUTS = {'compose': list(COMPOSED),           # rendered.py has the list
           'extract': ['trim.json']}             # and the exclude remarks (`_inputs`)
 EXCLUDES = 'exclude notes'
 DATA = ['frame.json', 'walkable.geojson', 'edges.geojson', 'features.geojson']     # what the data stages make in zones/
+# Not stops.geojson and reachable.geojson, nor the code that makes them: a map from before them is not out of date for having none.
 # The code of the data stages (`data`) that decides what is in those files.
 CODE = ['frame.py', 'params.py', 'zonefile.py', 'geopatch.py', 'zonecut.py', 'collision.py', 'bake.py', 'recast/bake.cpp',
         'raster.py', 'reach.py', 'features.py', 'notfloor.py', 'walkable.py']

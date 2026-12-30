@@ -266,6 +266,10 @@ def _shapes(els, sizes, anchors, water=False):
         tag, cls = etree.QName(el).localname, (el.get('class') or '').split()
         if tag == 'use':
             name = (el.get('href') or el.get(SR.XLINK) or '').removeprefix('#rm-')
+            if name.startswith('banner-'):         # wide and low: its own box
+                x, y, w, h = (float(el.get(k) or 0) for k in ('x', 'y', 'width', 'height'))
+                yield box(x, y, x + w, y + h)
+                continue
             size = max(float(el.get('width') or 0), float(el.get('height') or 0)) or sizes.get(name, 60) / 4
             yield SR.use_point(el, anchors.get(name, (0, 0))).buffer(size)
         elif tag in SR.SHAPES:

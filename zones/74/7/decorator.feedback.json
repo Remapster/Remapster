@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "no-drop-arrows",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The edge across the great hall (y 1052): nobody drops there. Take out both red one-way arrows, drop-west and drop-east, at px (996, 1052) and (1052, 1052). The ledge line stays closed, as it is. Correct the handoff hall-drop-one-way too. Change nothing else on the map in this correction of 2026-12-29.",
+   "why": "tried in the game client on 2026-12-29 by the tester of remy, at the request of Akaden, who said yes to this correction. The client's own collision stopped the tester. 0 of 3 lines went down at each arrow, 0 of 6 in all. Nobody gets up either.",
+   "applies_to": {
+    "box": [
+     241.0,
+     257.0,
+     271.0,
+     269.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

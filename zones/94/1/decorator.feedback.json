@@ -1,0 +1,48 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "pond-green-water",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "All water on this map gets the greener colour of ponds: class rm-f-pond in place of rm-f-water on water.west-lake, water.north-east-lake and water.blacktea-river. Shapes and edges stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Spalose, 2026-12-25: \"Windurst zones: other than the Port, use the greener pond color for water\". Akaden, 2026-12-29: this also holds for Windurst Waters [S]. That word goes before S-03. Today all three are rm-f-water, which is close to the colour of the land."
+  },
+  {
+   "id": "river-name-on-water",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "J-10 to J-11, Blacktea River (water.blacktea-river): move the name from px (1403, 1768) onto the river, on one line and turned along it. Anchor px (1281, 1355), offset [0, 0], align center, valign middle, rotate 94, no line break. There it lies in the middle of the water, about 16 px from each bank, and reads downwards. Its type and wording stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: a name of water lies on that water (N-06), and now it stands on bare paper about 150 px south of the river's end (finding F008). The place given in the list of water names is only a suggestion, made for a river that runs on farther south. On 238/1 Spalose asked for the same name to lie on the river itself, turned along it.",
+   "applies_to": {
+    "box": [
+     310.0,
+     316.25,
+     375.0,
+     455.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "guild-houses-unreached",
+   "by": "Remy",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "D-8 to E-9, the two houses of the Culinarians' Guild in the water: put data-unreached=\"1\" on culinarians-west and culinarians-east, as culinarians-link between them has now, so that all three get the paler lines of a part nobody can reach. Shapes, colour and places stay. Draw no walkway from the deck to either house: there is none.",
+   "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: the client's own collision stopped the tester. From the deck and the bank beside it 0 of 13 lines reached a house: an unseen edge on the rim stops people before the water. From the water 0 of 8 directions led up, and between the houses 0 of 6 lines got across. In this zone both houses are burnt-out ruins in the water. F-03 gives the lines of such a part half their opacity; at full strength the houses look like places whose way in was forgotten. This takes the place of the remark culinarians-joined-to-deck, which asked for a walkway from the deck to each house, after a word of Akaden that the houses standing alone in the water is a problem. The game map draws both walkways, the zone has none. Akaden decided on 2026-12-29: \"Draw them paler since you can't get there.\" So the walkways go.",
+   "applies_to": {
+    "box": [
+     134.0,
+     258.0,
+     165.0,
+     284.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

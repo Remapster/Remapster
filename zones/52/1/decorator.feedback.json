@@ -1,0 +1,73 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "alzadaal-name-at-cave-mouth",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Show the exit to Alzadaal Undersea Ruins at the mouth of its cave (F-6), not beside the small field in G-6. Take away its arrow. Put the name on the sea to the west, in two lines, right-aligned with its right edge at about x 590 and its middle at y 768, between the grid lines at y 704 and 832. Lead a straight leader from it along y 768 to a dot in the cave's mouth at about (816,768), as the two exits to Aydeewa Subterrane have it. The cave's dashed sides stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the arrow starts at (898,733), on the far side of the small field at (865,745), so that field looks like the way out. In the data the exit is the cave that starts at (817,777) and runs under that field, about 9 yalms lower; nobody gets from the field to the exit. A leader to the mouth shows where to go in (N-11).",
+   "applies_to": {
+    "box": [
+     75.0,
+     172.5,
+     242.5,
+     200.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "whitegate-exit",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "J-9: the east watchtower with its eight-sided room at (1264,1136) is a way into Aht Urhgan Whitegate (zone 50). Add its name: an exit label \"Aht Urhgan / Whitegate\" on two lines, type exit, with a link to zone 50. Put it on the sea in L-6, left-aligned with its left edge at about x 1535 and its middle at y 768, between the grid lines at y 704 and 832. A thin leader runs from its left side to (1515,768), down to (1515,961), slanting to (1340,1136), and along y 1136 to a dot in the middle of the room at (1264,1136). It keeps clear of the names Ulhaba Signal Tower and Aydeewa Subterrane. No exit arrow, since the way leads through the tower's door. The room stays as it is; the tower gets its stencil (remark watchtowers).",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the list of exits has a way to zone 50 on this map, and the data has the door _1g0 in this tower. Without a name nobody can tell that the tower leads into the city.",
+   "applies_to": {
+    "box": [
+     307.5,
+     176.0,
+     440.0,
+     290.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "ulhaba-signal-tower",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "I-6 to I-7, Ulhaba Signal Tower: draw it with the stencil tower-aht-urhgan in place of today's tower (ulhaba.base to ulhaba.beacon), about 48 px wide and 118 px high, with the middle of its foot where it is now, at about px (1144, 901). The leader of its name ends with its dot on the tower as before.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29: the signal tower is to be drawn after Spalose's own tower.",
+   "applies_to": {
+    "box": [
+     275.0,
+     195.0,
+     296.25,
+     226.25
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "bushes-not-trees",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Whole map: the thickets (the areas thicket-1 and on, rm-s-wood with data-tree=\"tree\") are clumps of leafy bushes. Fill them with the stencil bush in place of the trees, in the same places and sizes, as on the map of Wajaom Woodlands next door.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29: this map gets the same bushes as Wajaom Woodlands. The game map draws leafy clumps at these places, not trees with trunks."
+  },
+  {
+   "id": "watchtowers",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Draw the two watchtowers with their stencils, upright and in their own size. F-9, Ahmibi Watchtower: watchtower-aht-urhgan with the middle of its foot at px (782, 1164), in place of ahmibi.body and the other shapes of ahmibi. J-9, the eastern watchtower: watchtower-whitegate with the middle of its foot at px (1264, 1119), in place of east-tower.body, its balcony and its window. The eastern one stands just north of its eight-sided room, so that the room shows whole. The name Ahmibi Watchtower stays where it is, and its leader ends with its dot inside the tower.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden asked for watchtower stencils and agreed to two for the five towers on 2026-12-29: they are traced from Spalose's own towers, so that a tower looks alike on every map."
+  }
+ ]
+}

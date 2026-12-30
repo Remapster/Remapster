@@ -53,7 +53,7 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **mapgen** | everything from the game's data to a map's pull request. Its command is `mg` | the pipeline |
 | **run** | one map going through all phases, from setup to debrief | - |
 | **zone run** | the runs of all maps of a zone, then the zone review | - |
-| **regeneration ticket** | a GitHub issue that says a finished map's files or feedback, or its original, changed on master, so that it needs to be generated again (SPEC 48). `mg q regen` opens one by hand, also for a map that was never drawn. One for each map. `mg q` lists them | queue entry, queue issue |
+| **regeneration ticket** | a GitHub issue that says a finished map's files or feedback, or its original, changed on master, so that it needs to be generated again (SPEC 48). `mg q regen` opens one by hand, also for a map that was never drawn. One for each map. `mg q` lists them. Its **kind of work** is `compose-only`, `review-loop` or `full-regeneration` | queue entry, queue issue |
 | **claim** | a coordinator takes a regeneration ticket, so that nobody else runs that map for it. `release` gives it back | assign |
 | **phase** | a part of a run: setup, surveyor, cartographer, decorator, reviewer, debrief | stage |
 | **setup** | only the first phase: mapgen reads the game's data. No session works in it | - |
@@ -99,8 +99,11 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **place** | a named place on the map, with coordinates | - |
 | **drop** | a height difference people cannot walk up | cliff, climb |
 | **ledge** | the line drawn at a drop | edge |
+| **barrier** | a rock face or thin wall that the floor data runs across, as setup lists it in `barriers.geojson`. Data, not a drawn line | obstacle |
+| **unseen wall** | a wall that stops people in the game with nothing drawn along it, as setup lists it in `stops.geojson` | invisible wall |
+| **reachable floor** | the part of the walkable floor that people get to from the exits, as setup lists it in `reachable.geojson`. The rest is **out of reach**, or **doubtful** where the data cannot tell | playable area |
 | **landmark** | a thing people find their way by, such as a fountain; the decorator draws it | ornament, for a thing |
-| **ornament** | only the decoration of the finished map, such as the title banner and compass | - |
+| **ornament** | only the decoration of the finished map, such as the title banner, the nation's banner and the compass | - |
 | **paper sheet** | Spalose's old paper, laid over every finished map. In `map.svg` it is the drawing layer `texture`. Roles see flat paper instead | parchment |
 | **theme** | the look of the maps of some zones, all their colours changed: [S], Abyssea, Dynamis, Escha, Walk of Echoes. Not the type | style, filter |
 | **stale** | made from data, feedback or a drawing that has changed since: `mg stale` | outdated |

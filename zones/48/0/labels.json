@@ -294,14 +294,15 @@
         "align": "right",
         "offset": [
           -15,
-          -12
+          -17
         ],
         "text": "Chocobo Alley",
         "valign": "middle",
         "wrap": 170
       },
       "note": "gamemap: printed at (736, 1180); feedback: labels-after-sketch, placed as given there",
-      "type": "place"
+      "type": "place",
+      "by_hand": true
     },
     {
       "anchor": {
@@ -348,7 +349,7 @@
     {
       "anchor": {
         "map": [
-          861,
+          877,
           1216
         ]
       },
@@ -356,7 +357,7 @@
       "label": {
         "align": "right",
         "offset": [
-          -168,
+          -184,
           147
         ],
         "text": "Chocobo Stables",
@@ -368,17 +369,14 @@
         "attach": "top",
         "points": [
           [
-            -12,
-            12
-          ],
-          [
-            -122.4,
-            12
+            -133.6,
+            0
           ]
         ],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "by_hand": true
     },
     {
       "anchor": {
@@ -515,33 +513,34 @@
     {
       "anchor": {
         "map": [
-          948,
-          1181
+          870,
+          1170
         ]
       },
       "id": "shop.blacksmith",
       "label": {
         "align": "right",
         "offset": [
-          -262,
-          57
+          -184,
+          68
         ],
         "text": "Blacksmith",
         "valign": "middle"
       },
       "note": "brief: marker blacksmith; feedback: labels-after-sketch, placed as given there",
-      "type": "door",
+      "type": "building",
       "leader": {
         "attach": "top",
         "points": [
           [
-            -246.4,
+            -164.4,
             0
           ]
         ],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "by_hand": true
     },
     {
       "anchor": {
@@ -561,7 +560,7 @@
         "valign": "middle"
       },
       "note": "brief: marker goldsmith; feedback: labels-after-sketch, placed as given there",
-      "type": "door",
+      "type": "building",
       "leader": {
         "attach": "left",
         "points": [
@@ -572,7 +571,8 @@
         ],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "by_hand": true
     },
     {
       "anchor": {

@@ -1,0 +1,82 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "rock-off-road",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "G-5, px (923,657) to (950,676): the upper rock of the pair (rock-7) covers the road just above the crossing. Move it about 8 px to the west and 3 px up, so that its box runs from about x 916 to 942 and y 654 to 673. It then still covers the narrow north-east end of the rock outline wall-t9c9c4, which ends at x 938, and the road, x 941 to 948, runs past it unbroken. The lower rock (rock-1) stays where it is.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: in the data the rocks end at about x 938 to 941 and the road passes beside them; on the game map the road is clear as well. Covered like this, the road looks blocked.",
+   "applies_to": {
+    "box": [
+     227.0,
+     160.0,
+     243.75,
+     175.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "crag-leader-crossing",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "K-8 and L-8, the leader of Crag of Dem: its level part at y 1024 meets the cliff line right at its corner, px (1386,1023), and the two lines run together. Put the name 40 px lower, with its middle at y 1064, and the bend of the leader at about px (1376,1064). Then the slanted part crosses the cliff nearly at a right angle, near (1357,1046). The dot on the Crag stays, and so does the name's place from left to right.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the game map prints the name at about y 1064 (N-03), and a leader keeps clear of lines that run beside it (N-11). At y 1064 the name still lies between two grid lines.",
+   "applies_to": {
+    "box": [
+     322.5,
+     225.0,
+     375.0,
+     272.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "trees-bare",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The whole map: use the stencil tree-bare in place of the leafy tree (rm-tree) for all six trees, tree-1 to tree-6, each with its foot where it stands today, at about px (967, 674), (1001, 668), (802, 892), (1318, 840), (1354, 878) and (1344, 919), and about 60 to 70 px high.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29: the leafy trees are a problem, this zone needs the leafless tree. The game map draws bare trees at these places."
+  },
+  {
+   "id": "crystal-ridges-as-chains",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The long white crystal ridges are chains of links. Draw each as one open line on decorations with class=\"rm-s-detail\" and data-chain=\"crystal-chain\", through the points given (px, the middle of the ridge); compose lays the links of the stencil crystal-chain on it. L-5 to K-6: (1502,660) (1487,687) (1468,708) (1447,749), in place of crystal-ridge. J-7: (1280,882) (1324,880), in place of crag-ridge. The Crag ends where the chain in J-7 begins (remark crag-front-view). The low hump of crystal in K-7 at (1411,848) is only 15 px long and stays away.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29, on these ridges: \"Maybe a stamp for those long white structures that are wavy. In game, they're almost like a chain that melts together with a wider base between vertical hills.\" The game map does not draw them, but the game's 3D data has them, and Akaden said yes on 2026-12-29 to chains there too.",
+   "applies_to": {
+    "box": [
+     316.0,
+     161.0,
+     379.5,
+     224.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "crag-front-view",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "I-6 to J-7, the Crag of Dem: draw it with the stencil crag, from the front, upright and in its own size (146 by 139 px, the size of the game map), with the middle of its foot at px (1200, 954). It takes the place of crag-of-dem, crag-line-w and crag-line-e. The ridge to the east becomes a chain of crystal (remark crystal-ridges-as-chains). The leader still ends inside the Crag.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the three Crags are one building in the game, and Akaden said on 2026-12-29: \"They're the same shape, just 1 specialized stamp\". A landmark is drawn as the game map draws it (L-01), and the game map shows the Crag from the front.",
+   "applies_to": {
+    "box": [
+     276.8,
+     199.5,
+     323.2,
+     244.2
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

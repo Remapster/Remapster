@@ -2,7 +2,6 @@
 use super::{Free, Item, Labels, NEARBY, Reach, faded};
 use crate::{
     draw::{Rect, WHITE},
-    full::CLOSEST,
     state::Layers,
 };
 use std::sync::atomic::{AtomicU32, Ordering::Relaxed};
@@ -28,6 +27,9 @@ const FARTHER: [f32; 7] = [1.0, 1.25, 1.5, 0.75, 2.2, 3.3, f32::INFINITY];
 
 /// So many zooms from the map's opening on are looked at for walls. Nobody sees what happens between two of them.
 const ZOOMS: u8 = 24;
+/// And up to this one, in pixels for a map unit on a screen 1080 high. Closer, a name covers so little of the map that it hardly
+/// matters where it lies.
+const WALLS_UNTIL: f32 = 16.0;
 
 /// For `Labels::version`.
 static NEXT: AtomicU32 = AtomicU32::new(1);
@@ -87,7 +89,7 @@ impl Labels {
             // The best place where it shows when the map opens, or as soon after that as it can. It stays the same at every zoom, so
             // that the name never jumps. This takes long, so it ends with the first that none can beat.
             let reaches = FARTHER.map(|farther| item.reach_of(farther, self.opening, self.scale));
-            let zooms = [self.opening, CLOSEST * self.scale];
+            let zooms = [self.opening, WALLS_UNTIL * self.scale];
             let (mut from, mut best) = ([f32::INFINITY; FARTHER.len()], None);
             for (way, reach) in reaches.into_iter().enumerate() {
                 if way >= NEARBY && best.is_some() {

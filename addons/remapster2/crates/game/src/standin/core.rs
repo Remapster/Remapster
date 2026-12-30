@@ -64,7 +64,14 @@ pub struct Core {
 }
 
 fn key(n: u32) -> TileKey {
-    TileKey { map: MapId { zone: 1, map: 0 }, level: 1, x: (n % u32::from(TILES)) as u8, y: (n / 4 % 7) as u8, look: 0 }
+    TileKey {
+        map: MapId { zone: 1, map: 0 },
+        level: 1,
+        x: (n % u32::from(TILES)) as u8,
+        y: (n / 4 % 7) as u8,
+        look: 0,
+        route: false,
+    }
 }
 
 impl Core {

@@ -1,0 +1,108 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "ledge-f7-close",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Close the gap in the ledge at F-7. Carry the ledge on from its end at (793,918) by about (795,929), (800,933) and (808,935) to the other end at (812,934), as one unbroken line. It may cross the dashed sides of the cave way, which runs under it. The cave way and its mouths stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the height map has one rock face here, from (793,918) to the rock at (845,937). West of (802,933) it drops about 4 yalms in one step, and from there to (812,934) about 5 yalms in two steps of about 2.5 and 1.5 yalms, each more than people can walk up (about 1 yalm). It is no way through; the real ways through are even slopes of 22 to 27 degrees (W-05).",
+   "applies_to": {
+    "box": [
+     196.5,
+     226.5,
+     206.5,
+     235.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "gorge-tip-j7-close",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Close the south-west tip of the gorge at J-7. Let its two banks meet in a point at about (1290,888): the west bank from its end at (1289,886), the east bank on from its end at (1297,877). No way down is left there. The ledge round the tip, further out at y 894 to 903, stays as it is.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the height map drops from about -43 to -52 yalms within about 5 yalms at the tip itself, and from -42 to -54 within 1 to 3 yalms beside it, so nobody walks down there. The two real walks down into gorges, at F-6 and H-6, are about 30 degrees. This gorge is entered by the tunnel at its east end; the game map draws the tip closed too (W-05).",
+   "applies_to": {
+    "box": [
+     320.0,
+     216.5,
+     326.5,
+     223.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "ledge-e10-close",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Close the gap between the ledge at E-10 and the rock wall. Carry the ledge on from its end at (699,1246) by about (699,1249), (703,1253) and (709,1253) to the wall at (715,1257), and end it on the wall. The ground south of it stays drawn as floor.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the height map has the same rock face here as under the drawn part of the ledge, about 4 yalms high (5 to 1 yalms within 1 yalm), and it runs on to the wall. The easiest crossing is 53 degrees steep, the same as at G-11 and H-8, where the ledge is drawn closed (W-05).",
+   "applies_to": {
+    "box": [
+     173.5,
+     309.5,
+     180.0,
+     315.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "ledge-d4-pocket",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Draw the ledge that crosses the narrow pocket at D-4, north of the hill: one line from the outer wall at about (457,463) by (453,480) to the hill's wall at about (457,492), bowed to the west. End it on both walls. Give the new line an id from ledge-30 on, since a map made from this one already has lines of its own under the numbers before that.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the height map has a rock face there, about 4 yalms high in the middle (-11 to -15 yalms within 1 yalm) and too steep to walk up at its ends too, the same as at the ledge south of the hill at (455,550), which is drawn. Every drop people cannot walk up has a line (W-05).",
+   "applies_to": {
+    "box": [
+     111.0,
+     114.5,
+     116.0,
+     124.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "ledge-c6-to-wall",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Carry the ledge at C-6 on from its end at (413,709) to the outer wall at (404,712), and end it on the wall.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the height map has the same rock face up to the wall, 3 to 4 yalms high within 1 yalm, so there is no way through beside the wall. The way down is the gap at (493,771) (W-05).",
+   "applies_to": {
+    "box": [
+     100.0,
+     175.5,
+     106.0,
+     179.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "crag-lines-out",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The Crag is a stencil that the decorator draws with its foot at px (1360, 1112). Take out the wall lines of its closed middle and its feet: wall-t50541, wall-t7103f, wall-t39f89, wall-t4e52c and wall-tc851e. The floor people walk on round it stays. In place of the outline of the crystal ridge to the east, which is a part of wall-t50541, draw one thin natural wall (class rm-s-wall) exactly on its middle line, px (1440,1040) (1483,1040), with the id chain-wall-1. The decorator lays a chain of crystals over it that hides it: nobody can walk through the ridge. In place of the outline of the crystal ridge farther east, wall-tdf24a, draw one thin natural wall (class rm-s-wall) exactly on its middle line, px (1519,1053) (1572,1096), with the id chain-wall-2. The decorator lays a chain of crystals over it that hides it: nobody can walk through the ridge.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the Crag is now drawn from the front, in the size of the game map, so it no longer covers these lines, and they would stand round it as a second outline.",
+   "applies_to": {
+    "box": [
+     312.5,
+     235.5,
+     367.5,
+     288.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

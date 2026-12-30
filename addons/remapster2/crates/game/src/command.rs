@@ -34,7 +34,7 @@ pub const HELP: [&str; 10] = [
     "rmap theme: which themes there are; theme NAME: that one for all; theme minimap NAME, also fullmap or compass: only for that",
     "rmap theme zip NAME: makes a zip to share of a theme package; GUIDE.md in the folder data/themes says how to make one",
     "rmap reset: undoes what you changed; reset all: also what counts for all characters",
-    "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players, party or pins",
+    "rmap layer monsters: shows or hides travel, shops, npcs, monsters, players, party or pins, on the full map also route",
     "rmap watch NAME: a ring around the dots of that name; unwatch NAME, or unwatch for all of them",
     "rmap: settings, edit, full, close, pin, center, back, in, out, lock, paper, show, hide, top, under, stats, version",
 ];

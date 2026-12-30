@@ -1,7 +1,7 @@
 """python -m tools.mapgen <command> <map> [...]   (run from the repo root; see docs/mapgen/SPEC.md)
 
-Steps: frame, collision, bake, reach, features, walkable, heights, render, texture, refs, brief, compose, check,
-setup (the steps frame to brief in order), and regress (setup + check on the regression set, one table against the
+Steps: frame, collision, bake, reach, features, walkable, heights, barriers, drops, stops, reachable, render, texture, refs, brief,
+compose, check, setup (the steps frame to brief in order), and regress (setup + check on the regression set, one table against the
 POC and survey numbers). `compose` builds map.svg from the cartographer's drawing.svg (SPEC 11) and skips maps with no
 drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `compose-addon <map>` makes the addon's
 SVG and its labels from a map.svg (SPEC 41, `compose-addon -h`). `title <map or zone>` finds the title's place and writes
@@ -58,9 +58,9 @@ log = logging.getLogger('mapgen')
 
 REGRESS = ['151/1', '230', '235', '100', '245']
 BASELINES = os.path.join(os.path.dirname(__file__), 'baselines.json')
-STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'render', 'texture', 'refs',
-          'brief', 'compose', 'check']
-SETUP_PARTS = {'geometry': ('frame', 'collision', 'bake', 'reach', 'features'), 'floor': ('walkable', 'heights'),
+STAGES = ['frame', 'collision', 'bake', 'reach', 'features', 'walkable', 'heights', 'barriers', 'drops', 'stops', 'reachable',
+          'render', 'texture', 'refs', 'brief', 'compose', 'check']
+SETUP_PARTS = {'geometry': ('frame', 'collision', 'bake', 'reach', 'features'), 'floor': ('walkable', 'heights', 'barriers', 'drops', 'stops', 'reachable'),
                'texture': ('render', 'texture', 'refs'), 'brief': ('brief',)}       # `setup`: before any agent
 
 
@@ -92,6 +92,9 @@ def run_stage(stage, bundle, client):
         return texture.build(bundle, client)
     if stage == 'walkable':
         return walkable.build(bundle)
+    if stage in ('barriers', 'drops', 'stops', 'reachable'):
+        from . import barriers
+        return barriers.advice(stage, bundle, client)
     if stage == 'refs':
         return refs.build(bundle, client)
     if stage == 'brief':

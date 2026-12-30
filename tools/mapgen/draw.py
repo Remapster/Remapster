@@ -144,16 +144,29 @@ def wobble_d(coords, tokens, seed, width_scale=1.0, step=0.5, closed=False, tape
     return '' if middle is None else outline_d(middle, half, closed, taper)
 
 
-def taper_length(tokens, length):
-    """Over how much of a line's end it narrows, in map units: a third of a short line."""
-    return min(tokens['taper']['length_px'] / tokens['units']['px_per_map_unit'], length / 3)
+def taper_length(tokens, length, end=True):
+    """Over how much of a line's end it narrows, in map units: a third of a short line; of one that goes on as another, a third
+    of both (`end`, relief.open_ends), but no more than itself."""
+    return min(tokens['taper']['length_px'] / tokens['units']['px_per_map_unit'], whole(length, end) / 3, length)
+
+
+def whole(length, end):
+    """The length that counts for the taper of a line's `end` (relief.open_ends)."""
+    return length if end is True or not end else max(end, length)
+
+
+def short_wall(tokens, stroke, length):
+    """The taper of a short built wall (`taper.short`), a ruin's mostly, or None for any other line: with a point at both
+    ends it looked like a spindle."""
+    short = tokens['taper']['short']
+    return short if stroke == 'wall_built' and length * tokens['units']['px_per_map_unit'] < short['under_px'] else None
 
 
 def taper_share(tokens, length, s, ends):
     """The share of its width a line has at `s` along it, with its open `ends` (start, end) tapered."""
-    far = max(taper_length(tokens, length), 1e-9)
-    d = min(s if ends[0] else far, length - s if ends[1] else far)
-    return min(max(d / far, 0.0), 1.0) ** 0.8
+    far = [max(taper_length(tokens, length, e), 1e-9) for e in ends]
+    share = min(s / far[0] if ends[0] else 1.0, (length - s) / far[1] if ends[1] else 1.0)
+    return min(max(share, 0.0), 1.0) ** 0.8
 
 
 def brush_d(line, tokens, stroke):
@@ -180,14 +193,18 @@ def brush_d(line, tokens, stroke):
 
 def tapered(line, tokens, stroke, ends):
     """(path d of the stroked middle, [path d of each tip]) of a line of the class `stroke` whose open ends taper: the
-    tips are filled outlines that take over where the stroke stops."""
+    tips are filled outlines that take over where the stroke stops. A short wall's stop at a share of its width."""
     from shapely.ops import substring
     k = tokens['units']['px_per_map_unit']
     half, tip = tokens['strokes'][stroke]['width_px'] / 2 / k, tokens['taper']['tip_px'] / 2 / k
-    far, tips = taper_length(tokens, line.length), []
+    tips, cut = [], [0.0, 0.0]
     for start in (True, False):
-        if not ends[0 if start else 1]:
+        end = ends[0 if start else 1]
+        if not end:
             continue
+        short = short_wall(tokens, stroke, whole(line.length, end))
+        far = min(whole(line.length, end) * short['share'], line.length) if short else taper_length(tokens, line.length, end)
+        cut[0 if start else 1] = far - 0.05                      # no seam
         part = substring(line, 0, far) if start else substring(line, line.length, line.length - far)     # tip first
         n = max(int(part.length * 4), 4)
         pts = [part.interpolate(part.length * i / n) for i in range(n + 1)]
@@ -196,11 +213,11 @@ def tapered(line, tokens, stroke, ends):
             a, b = pts[max(i - 1, 0)], pts[min(i + 1, n)]
             dx, dy = b.x - a.x, b.y - a.y
             ln = math.hypot(dx, dy) or 1.0
-            w = max(half * (i / n) ** 0.8, tip)
+            w = half * (short['tip_share'] + (1 - short['tip_share']) * i / n) if short else max(half * (i / n) ** 0.8, tip)
             left.append((p.x - dy / ln * w, p.y + dx / ln * w))
             right.append((p.x + dy / ln * w, p.y - dx / ln * w))
         tips.append('M' + ' L'.join(f'{x:.2f},{y:.2f}' for x, y in left + right[::-1]) + ' Z')
-    middle = substring(line, far - 0.05 if ends[0] else 0, line.length - (far - 0.05 if ends[1] else 0))      # no seam
+    middle = substring(line, cut[0], line.length - cut[1])
     return lines_d([middle]), tips
 
 

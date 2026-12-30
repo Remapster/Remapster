@@ -1,1 +1,0 @@
-rm -f scratch/hills.json; ./mgpy scratch/base.py && ./mgpy scratch/hills.py && ./mgpy scratch/base.py && ./mg compose 51/0 --preview --role decorator | tail -5; ./mgpy svgq.py labels --full| grep -v '  OK$'; ./mgpy svgq.py leaders | grep -v 'door door\|room 0'; ./mgpy svgq.py decor-check

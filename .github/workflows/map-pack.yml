@@ -26,6 +26,9 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:                       # an alternate not made again yet is a patch on an earlier drawing of its original
+          fetch-depth: 0
+          filter: blob:none
       - uses: astral-sh/setup-uv@v7
       - name: All finished maps
         run: |

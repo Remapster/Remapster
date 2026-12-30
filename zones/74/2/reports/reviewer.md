@@ -1,10 +1,11 @@
-# Review of 74/2 after the zone review
+# Review of 74/2 after the remark terraces-unreached
 
-F001 to F004 are fixed. No new findings. All 14 cells were looked at.
+The remark is followed: floor-4 and floor-6 are out, the terrace outlines (wall-1, wall-2) are pale and where they stood, the halls' walls and both ledges stay dark, and the halls keep their round ends. The handoffs terrace-west and terrace-east are corrected. All 14 cells were looked at. One new finding, low, for compose.
 
 Unsure of:
 
-- **The one-way arrows (G-9, G-10, I-9, I-10).** There are now four. The data shows a drop of 5 yalms and no way back up, but not whether players can really drop there. If they cannot, or can get back up, all four should go, and 74/7, which has the same ledge, should be looked at too. Somebody who knows the zone in the game can settle it.
-- **Size of the hall platforms.** They are drawn 20 px wide, as F001 asks. In the texture the outermost step is about 28 px wide; the 20 px are about its raised middle. I left it, as the zone's maps are to share one drawing.
-- **The other maps.** I see only 74/2 here, so I judged "as on 74/5" and "as on 74/7" by the sizes and places in the findings, not by those maps.
-- **Drops.** The check still names five steps of 1 yalm with no line. They are at the pillar feet of the arcades and need no ledge.
+- **The dark stubs.** Where each pale line meets its hall, compose adds a dark join piece under 2 px long. It is small, but shows as a dot on the whole map. The roles cannot mend it in the drawing.
+- **The likeness to 30/2.** The remark names it as the model; I cannot see that map from here.
+- **74/7.** It has the same kind of ledge. It was tried in the game client on 2026-12-29 too and is corrected by its own remarks.
+- **Drops.** The check still names five steps of 1 yalm with no line. They lie on the terraces, at the feet of the arcade pillars and columns, where nobody gets to, and need no ledge.
+- **Size of the hall platforms.** They stay 20 px wide, as F001 asks, though an earlier review measured the outermost step at about 28 px.

@@ -204,6 +204,9 @@ impl Core {
             Action::Back => self.full.back(),
             Action::Go(map) => self.full.go(Some(map).filter(|m| self.can_draw(*m)), self.home()),
             Action::GoZone(zone) => self.full.go(self.first_map(zone), self.home()),
+            Action::ToggleLayer(state::ViewKind::Minimap, Layer::Route) => {
+                self.chat = Some("The route is a layer of the full map. Open that first: rmap full".into());
+            }
             Action::ToggleLayer(view, layer) => {
                 self.change(|own, now| {
                     let mut shown = [now.behaviour.layers.minimap, now.behaviour.layers.full][view as usize];

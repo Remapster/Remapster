@@ -1,0 +1,39 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "z2x8-leader-slanted",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "F-4 to F-5, the leader of the northern label The Eldieme Necropolis (exit.zone_line:z2x8): draw it as one straight, slanted line without a corner, from below the name at about (827, 557) to the way into the mound at about (747, 660). It then crosses the outer rock wall once, at about (795, 597), and passes between the tree at (793, 640) and the mound. The name, the arrow and the tree stay where they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: now the leader runs 130 px straight down at x 758 and turns a square corner at (758, 684). The ruined walls right beside it (x 768 and x 816, from y 709) are upright straight lines too, so it reads as a wall on open floor. The other leaders on the downs are slanted and read as leaders.",
+   "applies_to": {
+    "box": [
+     174.0,
+     135.0,
+     210.0,
+     178.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "necropolis-hills",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The fifteen grass mounds: draw each with the stencil burrow-hill and the burrow-door that faces the way it opens. Every mound can be walked into and has one opening, exactly on a diagonal. The px are those of the feet (the stencils' anchors), all in their own size. Behind: the entrance stands before the hill in decor.svg and its foot is higher on the map, so that the hill covers a part of it; in front: after the hill, its foot lower. Seven lead to The Eldieme Necropolis. G-7: hill (914, 835), burrow-door-north-west (892, 830), behind; J-7: hill (1138, 840), burrow-door-north-east (1160, 835), behind; F-6: hill (722, 680), burrow-door-north-east (744, 675), behind; D-7: hill (545, 828), burrow-door-south-east (566, 835), in front; G-8: hill (895, 1020), burrow-door-south-west (874, 1027), in front; H-8: hill (990, 955), burrow-door-north-east (1012, 950), behind; J-10: hill (1204, 1262), burrow-door-south-east (1225, 1269), in front. Eight lead only into a chamber. F-7: hill (797, 834), burrow-door-south-west (776, 841), in front; G-8: hill (925, 920), burrow-door-north-west (903, 915), behind; H-6: hill (1078, 730), burrow-door-south-east (1099, 737), in front; H-8: hill (1056, 990), burrow-door-south-east (1077, 997), in front; H-8: hill (1024, 1022), burrow-door-south-west (1003, 1029), in front; E-8: hill (670, 995), burrow-door-south-west (649, 1002), in front; J-8: hill (1250, 985), burrow-door-north-east (1272, 980), behind; I-9: hill (1152, 1122), burrow-door-south-east (1173, 1129), in front. The arches and the dashed burrows under them go, which is the cartographer's part. A leader begins at the entrance of its mound, never at the hill's far side. Take out the seven small exit arrows at the far side of the mounds (those of the exit labels z2x8, z2xc, z2xa, z2xi and z2xm, and arrow.z2xa and arrow.z2xe in decor.svg): they point away from the entrances, and the leader and the name say it. The exit on the island keeps its arrow. The name Coveffe Barrows moves about 15 px to the left, clear of the entrance at (874, 1027).",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29: \"a hill stamp, and 4 entrance stamps, facing left/right/up/down. Then the decorator can draw the barrow entrance tunnel where it should be. Not on fixed cardinal directions, but shifted left/right and in-front/behind the hill to hint at where it opens out. Otherwise all the hills look like they open south always (they don't)\". And on hearing that all open on a diagonal: \"Maybe we should redraw them that way.\" Akaden also said yes to taking out the seven arrows. The openings are read from the floor and the heights of the burrows: at the one end of each the ground runs in from outside, and the seven exits (exits.json) lie at the other end."
+  },
+  {
+   "id": "trees-bare",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The whole map: use the stencil tree-bare in place of the leafy tree (rm-tree) for all eleven trees, tree.1 to tree.11, each with its foot where it stands today and a little taller, about 60 to 70 px. The Aged Arbor stays as it is.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Akaden, 2026-12-29: there is not a leaf in the zone. The game map draws bare trees at these places."
+  }
+ ]
+}

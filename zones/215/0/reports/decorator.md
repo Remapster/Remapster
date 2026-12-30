@@ -1,18 +1,32 @@
-# Abyssea - Attohwa, map 215/0, decorator, round r0
+# Abyssea - Attohwa, map 215/0, decorator, round r1
 
-This map is an alternate of 7/0. There were no remarks and no findings.
+## Round r1
 
-**Result: `decor.svg` and `labels.json` are unchanged from the files this map began with.** I looked for what the brief's table asks for and found it already done in them:
+The cartographer cut back the west end of floor-457 (F003). The cliff line there, in `cliff-1`, follows the new edge, and the rock colour in `cliff-faces` lies below it. Nothing else in the drawing changed. What follows is from r0 and still holds.
 
-- Exits at G-6, H-7 and G-10: no exit name and no exit arrow is left. Nothing is drawn for the ways behind the closed ends.
-- Gone ground at G-6 and G-10: no decor or label stood there.
-- The one-way arrow at ledge-4 (1071, 982) stays. The floor north of the ledge is still the higher one in the height map.
-- Names: the game map prints Parradamo Tor and Kabhukka's Claws. Both are there, in the original's places.
-- Water: the brief lists none, and there is no water picture.
+## Round r0
 
-I compared the preview with the game map over the west plain, the chasm and tunnels, and the east plain. The reports on labels, leaders and decor are clean; `reach` names only the place the cartographer marked as meant.
+This run is about Parradamo Tor (remark tor-fine-lines). Changed in `decor.svg`: `cliff-faces`, `cliff-1` to `cliff-6`, and `ways-east` at the foot of the Tor. Everything else, `labels.json` too, is as it was.
+
+## The remarks
+
+- **tor-fine-lines**: rock faces and cliff lines were made anew from the cartographer's floor on quarter px. The lines are 0.4 px wide, 0.5 before, and turn only where the floor turns. Where the rock is narrower than about 1.1 px, one line runs along its middle, as two would merge into a thick one.
+- **tor-cliff-lines**: no nook was smoothed away and no ledge widened. The lines lie on the rock, not on the ledges; only in the narrowest rock do they reach over the edge, by less than 0.25 px.
+- **tor-lowest-ledge**: both ways up are open, and the ledge runs on round the bay with no line across it.
+- **tor-ledges-apart, tor-cliff-tone**: the ledges are light, the ground dark, the rock colour is the same as before.
+- **tor-no-route, tor-no-arrows**: none is drawn on the Tor.
+- **ways-darker**: `ways-east` meets the new foot of the Tor with no gap. It reads well in the Abyssea colours.
+- **whole-zone**: the shapes on the Tor were cut from this map's floor. The plains, gas marks and leaders were left as they are.
+- **gas-blocked, miasmas**: the 16 marks were not touched; nothing is drawn at the 22 miasmas.
+- **pages-not-to-open**: none was opened.
 
 ## Unsure
 
-- Whether people get into the tunnel north of ledge-4 by warp. It is inferred from Veridical Conflux 8 at (1056, 968). If they cannot, the arrow has no use.
-- The hills stand where the original has them, which is only roughly peak for peak with the game map. I left them, as the original is approved.
+- Nobody has walked the Tor in this zone. The lines follow the heights and the cartographer's floor.
+- Beside the way up near (1371, 1097) the heights show a lip of about 2 yalm. It has no line, as the slope runs on next to it.
+- Three more places look like slopes from the ground onto a ledge: near (1257, 1139), (1325, 1175) and (1335, 1179). They have no line.
+- At (1253, 1131) a tip of floor under 1 px wide leaves a tiny ring in the line, seen only at a very high zoom.
+- The bottom of the shaft in the middle of the top has the colour of the top; only its line sets it apart.
+- As before: whether people reach the tunnel north of ledge-4 by warp. Its one-way arrow stays.
+
+Small faults outside the Tor are in the handoff, not changed.

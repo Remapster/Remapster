@@ -3,8 +3,8 @@
 `mapgen q` keeps a claimed ticket in the work root, queue/<zone>-<id>.json: its number, the claim, and what changed on master, as the
 ticket's texts have it. A run of that map
 
-- starts from the files as they are on master, and with the role whose file changed (`begin`): a review loop whose first steps are that
-  role, the ones after it and compose. What no role makes, such as the title's place, needs compose alone;
+- starts from the files as they are on master (`begin`): a review loop of compose and the review. A new remark brings in its role
+  first, and so does a shape of map.svg that a role has to take over;
 - tells every role and the reviewer what was changed there, and that it stays (`lines`, `placed`).
 
 **Changes to the finished map.** compose makes map.svg anew from the roles' files, so a shape that somebody moved in map.svg itself
@@ -13,13 +13,13 @@ them over into its own file, and the reviewer checks it. A shape counts when the
 the files as they are, would not draw it so. What compose alone changed (a new look) is thereby left out. The hand work in a layer's own group
 for it needs none of this, since compose carries it over.
 
-**A ticket opened by hand** (regen.py) names no files. With a reason every role works, from the surveyor on, since it may concern any of
-them, and each has the reason in its message. Without one it goes as with any run of a finished map: first the earliest role whose inputs
-changed since it ran, else compose, then the review. A map that was never drawn, or that `mapgen fresh` cleared, gets all roles anyway.
+**A ticket opened by hand** (regen.py) names no files. Full work, or a reason without a kind: every role works, from the surveyor on,
+since it may concern any of them, and each has the reason in its message. Review loop: compose, then the review. Neither a kind nor a
+reason: as with any run of a finished map, first the earliest role whose inputs changed since it ran, else compose, then the review.
+A map that was never drawn, or that `mapgen fresh` cleared, gets all roles anyway. A compose-only ticket has no run.
 
 **An alternate whose original changed** gets the change with `mapgen patch <map> --update` (late.py), which `mapgen q next` runs before the
-run. The decorator then works first, as after any change of the drawing. `begin` warns when the change is not in, and the roles' messages
-say which it is.
+run, and the review looks at it. `begin` warns when the change is not in, and the roles' messages say which it is.
 """
 import json
 import os
@@ -44,7 +44,6 @@ SIDE = 2048                                 # px of a map
 SAME = 0.03                                 # map units: Inkscape writes a number it did not change this near
 NUMBER = re.compile(r'-?\d+(?:\.\d+)?')
 MAKES = {'drawing.svg': 'cartographer', 'decor.svg': 'decorator', 'labels.json': 'decorator', 'trim.json': 'surveyor'}
-DATA = ('frame.json', 'heightmap.')         # what the surveyor's trim and setup give
 # map.svg's layers with the roles' shapes, and whose they are where neither file has the id
 LAYERS = {'terrain': 'cartographer', 'walls': 'cartographer', 'water': 'decorator', 'buildings': 'decorator', 'steps': 'decorator',
           'decorations': 'decorator', 'labels': 'decorator'}
@@ -105,7 +104,7 @@ def number(bundle, gh=None):
 def waits(bundle):
     """Whether a ticket was claimed for the map and no run has begun for it: `mapgen run` then begins one on a finished map."""
     doc = load(bundle.map, bundle.repo)
-    return bool(doc) and not doc.get('begun')
+    return bool(doc) and not doc.get('begun') and not doc.get('composing')
 
 
 # ---- what changed ---------------------------------------------------------------------------------------------------
@@ -315,22 +314,23 @@ def changed_svg(parts):
 
 # ---- the run --------------------------------------------------------------------------------------------------------
 
-def first_step(entries, changes):
-    """The first step of the ticket's run: the earliest role that has something to take over or keep, or whose data changed; else
-    compose."""
+def first_step(entries):
+    """The first step of the ticket's run for what changed on master: the earliest role that has a shape of map.svg to take over, else
+    compose. A new remark brings in its role by itself (review.start)."""
     from .review import AGENTS, AFTER
-    names = [p.rsplit('/', 1)[-1] for _, _, files in changes for p, of in files if not of]
-    roles = {e['role'] for e in entries} | {MAKES[n] for n in names if n in MAKES} | {n.split('.')[0] for n in names}   # its feedback
-    if any(of and p.endswith((*AL.FILES, 'labels.json')) for _, _, files in changes for p, of in files):
-        roles.add('decorator')
-    roles |= {'surveyor' for n in names if n.startswith(DATA)} | {'cartographer' for n in names if n == AL.PATCH}
+    roles = {e['role'] for e in entries if e['of'] == 'map.svg'}
     return next((r for r in AGENTS if r in roles), AFTER[0])
 
 
 def first_asked(bundle, asked):
-    """The first step of a finished map's run for a ticket opened by hand: the surveyor, when there is a reason, else as in any run."""
+    """The first step of a finished map's run for a ticket opened by hand: the surveyor for full work or a reason without a kind;
+    compose when every request names less; else as in any run."""
     from .review import AGENTS, AFTER, role_done
-    return AGENTS[0] if any(a['why'] for a in asked) else next((r for r in AGENTS if not role_done(bundle, r)), AFTER[0])
+    if any(a['why'] or a.get('kind') == 'full-regeneration' for a in asked):
+        return AGENTS[0]
+    if all(a.get('kind') for a in asked):
+        return AFTER[0]
+    return next((r for r in AGENTS if not role_done(bundle, r)), AFTER[0])
 
 
 def begin(bundle, by, out, compose=composed):
@@ -338,7 +338,7 @@ def begin(bundle, by, out, compose=composed):
     from . import review as R
     from . import session as SN
     doc = load(bundle.map, bundle.repo)
-    if not doc or doc.get('begun') or any(x.get('runs') for x in SN.load(bundle).get('roles', {}).values()):
+    if not doc or doc.get('begun') or doc.get('composing') or any(x.get('runs') for x in SN.load(bundle).get('roles', {}).values()):
         return
     AL.ready(bundle)
     rec, asked = R.record(bundle), doc.get('asked', [])
@@ -346,7 +346,7 @@ def begin(bundle, by, out, compose=composed):
     if fresh and not done:                        # nothing is left of the files that changed
         doc = {**doc, 'changes': []}
     entries, parts, lost = found(bundle, doc['changes'], compose)
-    firsts = ([first_step(entries, doc['changes'])] if doc['changes'] or not asked else []) + ([first_asked(bundle, asked)] if asked and done else [])
+    firsts = ([first_step(entries)] if doc['changes'] or not asked else []) + ([first_asked(bundle, asked)] if asked and done else [])
     first = min(firsts, key=(R.AGENTS + R.AFTER).index, default=R.AGENTS[0])
     if rec.get('loops') and R.active(rec) is None:            # else the roles run anyway
         R.start(bundle, by, f'regeneration ticket #{doc["issue"]}', first)
@@ -383,7 +383,7 @@ def _asked_lines(doc, role):
     """What the round message says of what somebody asked for by hand. The reason is quoted: it is their text."""
     from .review import AGENTS
     asked = doc.get('asked', [])
-    whys = list(dict.fromkeys(a['why'] for a in asked if a['why']))
+    whys = list(dict.fromkeys(w for a in asked if (w := a['why'] or a.get('note'))))
     if not whys:
         return ['This run is for a regeneration ticket that was opened by hand, without a reason. No file changed for it.'
                 + (' Go on from the files as they are.' if role in AGENTS else '')] if asked and doc.get('done') and not doc['changes'] else []

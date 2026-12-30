@@ -337,9 +337,9 @@ def water_touch(s, reached_dry, climb):
 
 # ---- driver -----------------------------------------------------------------------------------------------------
 
-def flood_bake(s, params, boxes, cell_area, blocks=(), reach_on=True, starts=()):
+def flood_bake(s, params, boxes, cell_area, blocks=(), reach_on=True, starts=(), exits=()):
     """Run flood steps 1-8 on one bake. boxes: Box list (seeds: _ m @ e s; stops: z; portals: _). starts: more seeds, (id, spans).
-    Returns a dict of per-span arrays and a summary."""
+    exits: zone lines that start the flood too where it came to none of the floor beside them (`shut_out`). Returns a dict of per-span arrays and a summary."""
     n = len(s['y'])
     blocked = blocked_spans(s, blocks)
     ok = passable(s, params, blocked)
@@ -372,9 +372,12 @@ def flood_bake(s, params, boxes, cell_area, blocks=(), reach_on=True, starts=())
                 for b, sp in zip([b for b in boxes if b.kind == 'z'], seeds)]
             stop[:] = False
             fallback = 'zone lines seed'
-        del geo
-        reached, seed_of = flood(n, *graph_edges(s, params, ok, stop, [b for b in boxes if b.kind == '_']),
-                                 np.concatenate(seeds) if seeds else [])
+        graph = graph_edges(s, params, ok, stop, [b for b in boxes if b.kind == '_'])
+        reached, seed_of = flood(n, *graph, np.concatenate(seeds) if seeds else [])
+        if fallback is None and (more := shut_out(s, exits, ok & dry & ~stop, reached, geo)):
+            seeds_info += [{'id': name, 'kind': 'z', 'spans': int(len(sp)), 'h': round(float(np.median(geo[2][sp])), 2)} for name, sp in more]
+            reached, seed_of = flood(n, *graph, np.concatenate([*seeds, *(sp for _, sp in more)]))
+        del geo, graph
     else:
         fallback = None
         reached, seed_of = ok.copy(), np.full(n, -1, np.int64)
@@ -405,6 +408,27 @@ def flood_bake(s, params, boxes, cell_area, blocks=(), reach_on=True, starts=())
     }, {'seeds': seeds_info, 'relabelled': relabelled, 'reached': int(reached.sum()), 'spans': n,
         'pieces': int(len(psize)), 'unreached_components': int(len(big)), 'blocked': int(blocked.sum()),
         'fallback': fallback}
+
+
+BESIDE = 4.0         # yalms round a zone line's box within which the floor beside it lies
+SHUT_OUT = 1000.0    # yalm²: a smaller piece of floor at an exit is what lies past it, not ground of the map
+
+
+def shut_out(s, exits, floor, reached, geo):
+    """[(id, spans)] of the zone lines with floor beside them and none of it reached: where people come in on ground that no door, lift or
+    event of the map leads to, as on the open desert round the ruin of 125/0. Only the largest piece of floor there counts, and only
+    a large one. `floor`: the spans outside every zone line's box."""
+    near = [(b.id, box_spans(s, b, grow=BESIDE, mask=floor, geo=geo)) for b in exits]
+    near = [(name, at) for name, at in near if len(at) and not reached[at].any()]
+    if not near:
+        return []
+    piece, size = components(s, floor)
+    out = []
+    for name, at in near:
+        k = piece[at][np.argmax(size[piece[at]])]
+        if size[k] * s['cs'] ** 2 >= SHUT_OUT:
+            out.append((name, at[piece[at] == k]))
+    return out
 
 
 def remap(labels, lut):
@@ -447,24 +471,30 @@ def own_exits(bundle):
     return [(e['marker'], e['x'], e['y']) for e in zonedata.read(zone, zonedata.EXITS, bundle.repo) if e['map'] == int(number)]
 
 
+def zone_boxes(bundle, client):
+    """(the boxes of the zone, those an alternate without a zone line borrows from its original, as Dynamis has none to start from: None on any other map)."""
+    own = rid_boxes(client, bundle.frame()['zone'])
+    of = None if alternate.of_its_own(bundle) else alternate.original(bundle)
+    return own, rid_boxes(client, int(of.split('/')[0])) if of and not any(b.kind == 'z' for b in own) else None
+
+
 def build(bundle, client, settings):
     t0 = time.time()
     frame = bundle.frame()
     params = frame['params']
     area = cell_u2(params, frame['s'])
-    boxes = rid_boxes(client, frame['zone'])
-    of = None if alternate.of_its_own(bundle) else alternate.original(bundle)
+    own, lent = zone_boxes(bundle, client)
+    boxes = own
     main = B.load_spans(bundle.path('nav', 'main.spans.npz'))
     starts = []
-    if of and not any(b.kind == 'z' for b in boxes):          # Dynamis has no zone line to start from: where the original starts
-        lent = rid_boxes(client, int(of.split('/')[0]))
+    if lent is not None:
         # Its zone lines alone will not do: here they may lie behind rocks, and the flood would reach nothing but the ends behind
         # them (41/0). The zone's own exits are where a player stands.
         if params['reach'] == 'on' and not any(b.kind in SEEDS for b in boxes + lent):
             starts = entrances(main, params, own_exits(bundle))
-        boxes += [] if starts else lent
+        boxes = boxes if starts else boxes + lent
     arrays, summary = flood_bake(main, params, boxes + extra_seeds(settings), area, settings.get('block', []),
-                                 params['reach'] == 'on', starts)
+                                 params['reach'] == 'on', starts, exits=[b for b in own if b.kind == 'z'])
     out = {f'main_{k}': v for k, v in arrays.items()}
     summaries = {'main': summary}
     for sa in sorted(int(k) for k in frame['client'].get('sub_area_dats', {})):

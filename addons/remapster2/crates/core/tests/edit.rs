@@ -449,6 +449,18 @@ fn each_kind_of_zone_has_its_own_zoom() {
     assert!((zoom(&mut d) - near).abs() < 0.01 && near > 2.5, "{near}");
 }
 
+/// From the start on each step is as large as the next, eight of them until it is as close as the full map.
+#[test]
+fn the_minimap_comes_as_close_as_the_full_map() {
+    let mut d = Desk::new(PAPER);
+    for step in 0..10 {
+        d.wait();
+        let zoom = d.g.renderer.view(&d.g.list).unwrap().2;
+        assert!((zoom / 2.0f32.powf(1.0 + step.min(8) as f32 / 2.0) - 1.0).abs() < 0.01, "{step}: {zoom}");
+        d.act(Action::ZoomIn);
+    }
+}
+
 /// While Spalose saves, the old theme stays until the new one is whole, and there is no frame without a map.
 #[test]
 fn another_theme_comes_without_a_hole() {
@@ -864,8 +876,8 @@ fn the_minimap_has_a_menu_of_its_own() {
     d.press(Action::OpenLayers);
     let choices: Vec<_> = d.hits.choices.iter().map(|b| b.does).collect();
     let turns = [Turning::North, Turning::You, Turning::Camera].map(|to| Action::Turn(Some(to)));
-    let layers = Layer::ALL.map(|l| Action::ToggleLayer(ViewKind::Minimap, l));
-    assert_eq!(choices, layers.into_iter().chain(turns).collect::<Vec<_>>());
+    let layers = Layer::on_map(false).map(|l| Action::ToggleLayer(ViewKind::Minimap, l));
+    assert_eq!(choices, layers.chain(turns).collect::<Vec<_>>());
     d.press(choices[1]);
     assert!(d.own().layers[0].is_some_and(|l| l.has(Layer::Shops)) && d.hits.menu.is_none());
     d.press(Action::OpenLayers);

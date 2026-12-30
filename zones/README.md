@@ -41,6 +41,8 @@ zones/<zone>/<id>/           per-map files; <id> is the number the game gives th
   walkable.geojson           walkable pieces, interiors, water, unreached components (map units)
   edges.geojson              outline and inner edges
   features.geojson           doors, zone lines, lifts, the rooms' boxes, markers
+  stops.geojson              unseen walls and drops: where people are stopped (SPEC 53); not there for a map set up before 2026-12-29
+  reachable.geojson          the part of walkable.geojson that people get to from the exits (SPEC 54); not there for such a map either
   drawing.svg                the cartographer's drawing: 2048 px, pieces grouped by area (SPEC 25; older maps 512, by layer)
   alternate.patch            of an alternate, a map marked "alternate_of" in zone.json: how its drawing.svg and decor.svg differ from
                              the original's. Those two are built from it (`mg build`) and not in git. After an edit in them:

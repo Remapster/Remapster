@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "rubble-heap-solid",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "H-8, the rubble heap at about px (1028, 1031): it is solid in its upper part, and people can only walk round it. Draw it as a small rock: one closed natural outline (rm-s-wall) round the solid part, with the floor cut out inside. The solid part is about 13 px across, round about (1030, 1031): the tester was stopped at px (1024, 1034), (1028, 1024), (1034, 1026), (1036, 1029), (1031, 1034) and (1030, 1037). The low foot round it stays floor, so the way round is open on all sides. Correct the handoff rubble-heap-floor, which calls the heap floor. Change nothing else on the map in this correction of 2026-12-29.",
+   "why": "tried in the game client on 2026-12-29 by the tester of remy, at the request of Akaden, who said yes to this correction. The client's own collision stopped the tester. 0 of 8 lines went over the top; two of them slid round the side. The tester got about 2 yalms up the foot of the heap, whose top is 4.5 yalms up.",
+   "applies_to": {
+    "box": [
+     253.0,
+     253.0,
+     262.0,
+     262.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

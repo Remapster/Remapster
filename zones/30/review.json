@@ -1,0 +1,240 @@
+{
+ "format": "remapster-findings/2",
+ "map": "30",
+ "next_id": 5,
+ "rounds": [
+  {
+   "loop": 1,
+   "round": 0,
+   "at": "2026-12-29T03:25Z",
+   "reviewed": {
+    "30/1": "f6733c8085c31031a360216f2f53765dee831ba4",
+    "30/2": "428b0fe04f389558ae5348c7ca930fca0bcceaca"
+   },
+   "summary": "The two maps show the same site and fit each other well in outline, line and position. But each draws the other's land with full lines and floor, though its own data has no floor there. Both are titled Map #1, and the pit at J-9 is drawn in two ways.",
+   "taken": 1,
+   "sent": {
+    "30/1": 2,
+    "30/2": 2
+   }
+  },
+  {
+   "loop": 1,
+   "round": 1,
+   "at": "2026-12-29T03:30Z",
+   "reviewed": {
+    "30/1": "dd50dd67cd06c62b37dd66c9a1d9e8416620817f",
+    "30/2": "428b0fe04f389558ae5348c7ca930fca0bcceaca"
+   },
+   "summary": "30/1 now shows its own land with floor and the islands as pale outlines, and the pit at J-9 looks the same on both maps. The central land of 30/2 stays as it is: it is land of 30/2 and not of 30/1, as I had said. Still open is the title, Map #1 on both maps, which is for data.",
+   "taken": 2,
+   "end": "no open medium+"
+  }
+ ],
+ "findings": [
+  {
+   "id": "F001",
+   "map": "30/1",
+   "role": "cartographer",
+   "cell": "F-10",
+   "box": [
+    486,
+    1005,
+    1659,
+    1456
+   ],
+   "ids": [
+    "floor-8",
+    "floor-9",
+    "floor-10",
+    "floor-11",
+    "floor-12",
+    "floor-13",
+    "floor-14",
+    "floor-15",
+    "floor-16",
+    "floor-17",
+    "floor-18",
+    "floor-19",
+    "floor-20",
+    "floor-21",
+    "floor-22",
+    "wall-33",
+    "wall-34",
+    "wall-35",
+    "wall-36",
+    "wall-37",
+    "wall-38",
+    "wall-39",
+    "wall-40",
+    "wall-41",
+    "wall-42",
+    "wall-43",
+    "wall-46",
+    "wall-47",
+    "wall-48",
+    "wall-49",
+    "wall-50"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The 15 islands of 30/2 are drawn as floor people walk on",
+   "text": "walkable.geojson of 30/1 has no floor on any of these islands (0 % of each floor shape); the floor people walk on there is on 30/2. Here they have full wall lines and floor, just like the central land, so a player takes them for part of this map. Floor belongs to one map (Z-02), and where the data has no floor none is drawn. The island at C-8 (islet-west) is already right: an outline at half opacity and no floor. Draw these islands the same way: take out the floor shapes named here and put data-unreached=\"1\" on the walls named here. The outlines stay, as the game map shows them. Also in: E-8, D-9, E-9, F-9, H-10, K-10, L-9, L-10, G-11, I-11, J-10, J-11, K-11, L-11. 30/2 has the same fault the other way round, in its own finding.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "On 30/1 the 15 islands have no floor any more and their outlines stand at half opacity, in the same places as before and like islet-west at C-8."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "map": "30/2",
+   "role": "cartographer",
+   "cell": "I-9",
+   "box": [
+    778,
+    848,
+    1490,
+    1270
+   ],
+   "ids": [
+    "floor-1",
+    "floor-2",
+    "floor-3",
+    "floor-4",
+    "floor-5",
+    "wall-1",
+    "wall-2",
+    "wall-3",
+    "wall-4",
+    "wall-5",
+    "wall-6",
+    "wall-17",
+    "wall-18"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The central land of 30/1 is drawn as floor people walk on",
+   "text": "walkable.geojson of 30/2 has no floor under floor-1 to floor-5 (0 % of each); that floor is on 30/1. Here the land has full wall lines and floor and is the most prominent thing on the map, while the hills round it (such as wall-7 and wall-12) already have half their opacity. Floor belongs to one map (Z-02), and where the data has no floor none is drawn. Take out these five floor shapes and put data-unreached=\"1\" on the walls named here, so that the central land steps back like the hills. wall-6, the pit at J-9, also loses its data-pit mark, as there is no floor round it any more to have a pit in. The outlines stay, as the game map shows them. With this land gone from the floor, look at the tone of the islands again: their main floor may change. Also in: G-7, G-8, H-9, I-8, J-9, K-8, K-9.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "withdrawn",
+     "text": "I was wrong that this floor is on 30/1. Seen from above at (1100, 1100), the land under floor-1 to floor-5 is there with --of 2, and with --of 1 there is nothing. So no floor is on two maps and Z-02 does not apply. There is level ground at (1110, 1183), where the brief puts home point 1, which speaks for people walking there. That walkable.geojson has no floor here is a question for data, raised on the map. If it turns out that nobody gets there, open this again."
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-29T11:07Z",
+     "text": "The tries in the game client on 2026-12-29 settle it: nobody walks on the central land of 30/2, it has no collision floor, and home point 1 is on 30/1. The change was made on 30/2 (F007 there): no floor, pale outlines.",
+     "status": "fixed"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "map": "30/1",
+   "role": "cartographer",
+   "cell": "J-9",
+   "box": [
+    1324,
+    1097,
+    1365,
+    1142
+   ],
+   "ids": [
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 1,
+   "raised": 0,
+   "title": "The rock in the pit is missing",
+   "text": "The game map draws a second ring inside this pit, and 30/2 draws it too (its wall-6). It is the grassy top of a rock that stands free in the shaft, lower than the floor round it; the texturemap and the 3D view show it. On 30/1 the pit is one plain brown fill, so one landmark is drawn in two ways (Z-01). Add the rock as a second closed part of wall-2 (W-12), a round shape of about 28 px across, centred near 1344,1119.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "fixed",
+     "text": "The pit at J-9 on 30/1 has the rock as a second ring, with brown all round it, as on 30/2 and the game map."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "map": "30/2",
+   "role": "data",
+   "cell": "H-2",
+   "box": [
+    960,
+    190,
+    1090,
+    230
+   ],
+   "ids": [
+    "title.line"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "open",
+   "loop": 1,
+   "raised": 0,
+   "title": "Both maps of the zone are titled Map #1",
+   "text": "The line under the title says \"Map #1\" on 30/1 and on 30/2, so nobody can tell the two maps apart by it. frame.json has \"remapster_map\": 1 for both maps, and exits.json has \"map\": 1 for both, while \"map_id\" is 1 and 2. If the shared number is not meant, 30/2 needs its own; if Remapster does keep both under one number, the title still needs something that differs.",
+   "history": [
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 1,
+     "by": "zone-reviewer",
+     "status": "open",
+     "text": "Both maps still say Map #1 under the title, and remapster_map is 1 in both frame.json files."
+    }
+   ]
+  }
+ ],
+ "maps": [
+  "30/1",
+  "30/2"
+ ]
+}

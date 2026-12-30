@@ -34,7 +34,7 @@ For a small tweak (moving one point, changing a class), editing the symbol's att
 
 Keep the classes on the paths (`rm-f-tree`, `rm-s-detail`...); they are what ties the colours to the tokens. Keep the viewBox: it is the size in px on a 2048 map. If you change the size or anchor, change `stencils.<name>` in `tokens.json` to match.
 
-**A new stencil.** Copy the closest file, rename it and its symbol id, draw, and add an entry under `stencils` in `tokens.json`.
+**A new stencil.** Copy the closest file, rename it and its symbol id, draw, and add an entry under `stencils` in `tokens.json`, with `use` (when to use it, in a few words) and `gallery`: `common` with a `group` shows it in the gallery, [`stencil-gallery-1.png`](../../assets/style/stencil-gallery-1.png) and [`-2.png`](../../assets/style/stencil-gallery-2.png), which the decorator and the reviewer get; `specialized`, for one map or a few named ones, leaves it in their folder only; `none` is for one that no role draws. The build stops where the mark is missing. With `zones` the map editor offers it on those zones' maps only.
 
 **Using the stencils while drawing maps.** Copy `assets/stencils/stencils.svg` into Inkscape's symbols folder (Edit > Preferences > System shows where; on Linux `~/.config/inkscape/symbols/`). They then show in Object > Symbols (Ctrl+Shift+Y) and can be dragged onto a map.
 

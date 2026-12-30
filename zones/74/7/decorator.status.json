@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -38,13 +38,43 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "00341bc02f722a17c53fd145e4647d80410f77ae",
+    "drawing.svg": "dec47d59faf59ccf3bcbf03d2c7a8f1ea8f7f82b",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "00341bc02f722a17c53fd145e4647d80410f77ae",
+    "drawing.svg": "0df07619134ef873d5222e5adad0e5c93308a00a",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "no-exits",
-   "meant": true,
-   "text": "No exits are in the data for this map: people come and go by teleporter. The north part has no opening to the outside on purpose.",
    "applies_to": {
     "box": [
      930,
@@ -53,6 +83,9 @@
      1100
     ]
    },
+   "id": "no-exits",
+   "meant": true,
+   "text": "No exits are in the data for this map: people come and go by teleporter. The north part has no opening to the outside on purpose.",
    "for": [
     "reviewer"
    ],
@@ -61,9 +94,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hall-drop-one-way",
-   "meant": true,
-   "text": "The south part of the great hall lies 4.5 to 5 yalms below the north part. No stairs were found, so people only get there by dropping. Two small red one-way arrows show it, one on each side of the machine; the west one is the mirror image of the east one.",
    "applies_to": {
     "box": [
      960,
@@ -72,16 +102,17 @@
      1116
     ]
    },
+   "id": "hall-drop-one-way",
+   "meant": true,
+   "text": "The south part of the great hall lies 4.5 to 5 yalms below the north part, and nobody gets down there or up again: tried in the game client on 2026-12-29 (remark no-drop-arrows). So the ledge line at y 1052 is closed but for the ramp to the machine's ring, and has no red arrow, on purpose. The south part is not reached: the cartographer gives it no floor and pale outlines, and the decor puts nothing on it. The ramp and the ring are reached and stay floor.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-29"
   },
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints only the zone's title, and neither the brief nor the data names a room or exit.",
    "applies_to": {
     "box": [
      924,
@@ -90,6 +121,8 @@
      1120
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints only the zone's title, and neither the brief nor the data names a room or exit.",
    "for": [
     "reviewer"
    ],
@@ -98,8 +131,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "teleporter-platforms",
-   "text": "The five squares with a circle are the teleporter platforms of the texture map, drawn as on 74/5 (F001): three have four posts, two have none. The game map does not draw them.",
    "applies_to": {
     "box": [
      950,
@@ -108,12 +139,33 @@
      1046
     ]
    },
+   "id": "teleporter-platforms",
+   "text": "The five squares with a circle are the teleporter platforms of the texture map, drawn as on 74/5 (F001): three have four posts, two have none. The game map does not draw them.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "pale-line-ends",
+   "text": "Small dark spots show where the pale outlines of the south part meet another line: at (962, 1088) and (1086, 1088), where wall-1 meets wall-tc656e and wall-t0442f, and just below the ledge at (971, 1054) and (1077, 1054). It looks as if the see-through ends lie over each other. They show only at high zoom; I changed nothing, as the lines are not mine.",
+   "applies_to": {
+    "box": [
+     958,
+     1050,
+     1090,
+     1092
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
   }
  ],
  "pending": [
@@ -148,6 +200,24 @@
    },
    "outputs": {
     "decor.svg": "ef001f2bfaedfdd61eb740a0bfb2209a026fa6c5",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "00341bc02f722a17c53fd145e4647d80410f77ae",
+    "drawing.svg": "dec47d59faf59ccf3bcbf03d2c7a8f1ea8f7f82b",
+    "edges.geojson": "5837022fbf42b2a9806f74f45ca244431653b4fd",
+    "features.geojson": "a9af2b4b6edbed95c1119266b78c6622809adb2c",
+    "frame.json": "dc38ae685f4e5d4f350cd8bd5f07db26dee1ab06",
+    "trim.json": "4c595d3757868c0fb9d91bf541c13864d9419ca4",
+    "walkable.geojson": "fc23b76132b011434d78651f73165034c6f947c7"
+   },
+   "outputs": {
+    "decor.svg": "0952e01c5f0af76049be999c8d9f5f499415917a",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -153,7 +153,7 @@ impl Core {
             Turning::Camera => -camera(now),
         };
         let view = View::new(at, layout.view.middle(), zoom * layout.scale, turn);
-        self.tiles.look_home(viewed(id, look, &view, Reach::Round(layout.reach)), &mut list.uploads);
+        self.tiles.look_home(viewed(id, look, false, &view, Reach::Round(layout.reach)), &mut list.uploads);
         // Without the mask there is no telling where the map ends.
         let (Some(sheet), Some([mask, frame])) = (&self.sheets.ready[Widget::Minimap], self.sheets.around(layout.view))
         else {

@@ -1,0 +1,95 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "tor-cliff-lines",
+   "by": "Akaden",
+   "at": "2026-12-28",
+   "kind": "draw",
+   "text": "Parradamo Tor is a huge mountain with a flat top, cracks in the top, very steep sides and a very narrow way up with ledges, drops and turns back. You draw its cliffs, as thin lines, clearly thinner than walls. The cartographer draws the floor of the ledges and the top and leaves the cliff lines to you. Every cliff there can be dropped from, and the thin line says so well enough. The addon zooms in very far, and somebody must be able to find the way up from the map alone, so the cliffs there must be accurate: no simplifying of small nooks, no widening.",
+   "why": "asked for by Akaden, 2026-12-28"
+  },
+  {
+   "id": "tor-no-arrows",
+   "by": "Akaden",
+   "at": "2026-12-28",
+   "kind": "draw",
+   "text": "No red one-way arrows on the Tor: not every drop reaches a path below. The shading of cliffs and heights shows the difference in height.",
+   "why": "asked for by Akaden, 2026-12-28"
+  },
+  {
+   "id": "tor-no-route",
+   "by": "Akaden",
+   "at": "2026-12-28",
+   "kind": "draw",
+   "text": "No route up the Tor is drawn. An overlay outside the map shows it.",
+   "why": "asked for by Akaden, 2026-12-28"
+  },
+  {
+   "id": "miasmas",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The 22 \"doors\" of the brief are miasmas, gas that opens and closes. They are something else than the 16 places of the remark gas-blocked: keep the way open there and draw nothing.",
+   "why": "decided by Akaden, 2026-12-29, after the map was tested in the game"
+  },
+  {
+   "id": "gas-blocked",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "At 16 places a black cloud of gas over a crack in the ground stands between two hills, with fixed walls round it: it blocks the way for good. Show the path, with a gas mark across it. In px: (1386,998) (1220,1042) (695,888) (696,983) (699,1050) (808,1129) (808,1159) (776,1194) (1315,974) (1400,1000) (1429,1160) (1234,1219) (1323,1224) (1225,1255) (754,956) (1303,967). The first 14 were drawn shut until now, the last two open; (754,956) is under a rock arch. For you: a small mark of dark gas across the path that reads as \"blocked\" at normal size and does not hide which way the path runs. The same mark at all 16.",
+   "why": "decided by Akaden, 2026-12-29, after the map was tested in the game"
+  },
+  {
+   "id": "ways-darker",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The mazes read badly at full size, the west one most: ways and hills have nearly the same colour. The ways are to be clearly darker than the inside of the hills, on this map. The colour classes there are seem to be enough, tried by the coordinator: in a preview, one shape of the class rm-f-canopy over all the ground of the two plains, up to the wall lines but not over them and not over the ledges or the top of the Tor, made the ways clearly darker at full size and the lowest ledge stand out. Choose another class or way if it looks better.",
+   "why": "decided by Akaden, 2026-12-29, after the map was tested in the game"
+  },
+  {
+   "id": "tor-ledges-apart",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The ways up from the ground to the lowest ledge of the Tor, at px (1374,1098) to (1369,1089) and at (1371,1103) to (1365,1109), were hard to find in the test, because the ground and the lowest ledge have the same colour. Make the ledges tell apart from the ground, with no arrow, route or label.",
+   "why": "decided by Akaden, 2026-12-29, after the map was tested in the game"
+  },
+  {
+   "id": "tor-cliff-tone",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The pale rock colour on the cliff faces of the Tor stays.",
+   "why": "decided by Akaden, 2026-12-29, after the map was tested in the game"
+  },
+  {
+   "id": "tor-lowest-ledge",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The lowest ledge of the Tor, in px, at height -16. In the bay from about (1354,1131) by (1352,1134) and (1353,1140) to (1355,1142) the map drew a cliff, but one walks there: the ledge goes on. From (1369,1114) to (1357,1129) it drew two ledges with a cliff between them of at most 0.5 yalm: it is one ledge. The ledge is about one pace wide; do not widen it. Look for the same mistake elsewhere on the Tor: small steps people walk over are no cliff. One more place from the test: people walk along the lowest ledge from (1369,1089) north to (1366,1078), where the map drew a cliff from about (1367,1082) on. The cartographer changes the floor there; take your cliff lines and the rock colour away where the floor now runs on.",
+   "why": "decided by Akaden, 2026-12-29, after the map was tested in the game"
+  },
+  {
+   "id": "tor-fine-lines",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Only on Parradamo Tor, lines may stand on quarter px instead of whole px. The rest of the map keeps whole px and stays as it is. Draw the cliff lines and the rock faces of the Tor anew along the cartographer's new floor: thin, of one even width, smooth, no zigzag, a point only where the line turns. No arrows, no route, the pale rock colour as before.",
+   "why": "Akaden, 2026-12-29, after climbing the Tor in the game with the addon: \"The climb was nice with the map. Not a perfect way to climb but definitely convenient. I'm wondering if the jagged lines that fine detail are a result of the round pixels? If so, we can add an exception to these lines.\" The addon gets two deeper steps of zoom, so the lines will be seen larger still. Measured on the last drawing: its outlines follow the pixel edges of the height map, half of the pieces are under 0.6 px long and most turns are sharper than 40 degrees.",
+   "applies_to": {
+    "box": [
+     310.0,
+     253.5,
+     347.0,
+     297.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

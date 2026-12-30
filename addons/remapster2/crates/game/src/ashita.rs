@@ -483,7 +483,10 @@ method!(present(_a: P, _b: P, _c: P, _d: P) {
 method!(render_state(_state: u32, _value: P) -> bool { false });
 method!(draw_primitive(_a: u32, _b: u32, _c: u32) -> bool { before_draw() });
 method!(draw_indexed(_a: u32, _b: u32, _c: u32, _d: u32, _e: u32) -> bool { before_draw() });
-method!(draw_up(_a: u32, _b: u32, _c: P, _d: u32) -> bool { before_draw() });
+method!(draw_up(kind: u32, count: u32, vertices: P, stride: u32) -> bool {
+    // SAFETY: Ashita passes on the game's own arguments. True: Ashita leaves the call out.
+    unsafe { hooks::before_draw_up(DEVICE.load(Relaxed), kind, count, vertices, stride) }
+});
 method!(draw_indexed_up(_a: u32, _b: u32, _c: u32, _d: u32, _e: P, _f: u32, _g: P, _h: u32) -> bool { before_draw() });
 
 /// False: the game's own call goes on.

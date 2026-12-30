@@ -3,8 +3,9 @@ through a building or gate. compose dashes the sides of such a way.
 
 It goes by the map's models as the game shows them (`extract.scene`, nothing trimmed). From the floor at the exit the way's
 own floor is followed outward, point by point, over the surface nearest in height; a point is covered when any surface lies
-HEAD or more over it. A way is covered when most of its points are, of those the models know. The answer stays in `<cache>/overhead.json`, so only
-the first compose of a drawing reads the models."""
+HEAD or more over it. Leaves and branches (alpha-tested meshes) are none: a road under trees is open. A way is covered when
+most of its points are, of those the models know, and from where its open stretch at the exit ends (`begins`). The answer stays
+in `<cache>/overhead.json`, so only the first compose of a drawing reads the models."""
 import functools
 import hashlib
 import json
@@ -24,6 +25,7 @@ HEAD = 2.0                # yalm: a surface this far over the floor is no kerb, 
 STEP = 4.0                # yalm: from one point to the next the floor changes no more than this
 POINTS = 80               # about how many points of a way are looked at
 SHARE = 0.6               # of those with any surface have something over them on a covered way: a gate at its start is not enough
+OPEN = 4.0                # map units: a shorter open stretch before a tunnel counts to it
 
 
 def grid(way):
@@ -53,9 +55,26 @@ def heights_at(tri, h, pts):
 
 
 def covered_share(pts, over, start, floor):
-    """The share of the points with something over them, of those with any surface: the models often end before the way. `over`: the heights at each (`heights_at`); `start`: how far each
-    lies from the exit; `floor`: the height there."""
-    done, n = [], 0
+    """The share of the points with something over them, of those with any surface: the models often end before the way."""
+    under = covered_points(pts, over, start, floor)
+    return sum(under.values()) / max(len(under), 1)
+
+
+def begins(under, start):
+    """How far from the exit a covered way's roof begins, 0 when it does so within OPEN: the distance that parts the points
+    of `covered_points` best into open ones before it and covered ones from it on. Where the models know nothing before it, that is no open stretch."""
+    far = np.array([start[i] for i in under])
+    roof = np.array(list(under.values()), bool)
+    at = np.unique(far)
+    wrong = [(roof & (far < d)).sum() + (~roof & (far >= d)).sum() for d in at]
+    d = float(at[int(np.argmin(wrong))]) if len(at) else 0.0
+    return d if d > OPEN and (~roof & (far < d)).any() else 0.0
+
+
+def covered_points(pts, over, start, floor):
+    """{number of a point with any surface: whether something lies over it}, from the exit outward. `over`: the heights at each
+    (`heights_at`); `start`: how far each lies from the exit; `floor`: the height there."""
+    done, under = [], {}
     for i in np.argsort(start):
         if done:
             by = min(done, key=lambda d: np.hypot(*(pts[d[0]] - pts[i])))
@@ -64,16 +83,16 @@ def covered_share(pts, over, start, floor):
         if len(h):
             z = h[np.argmin(np.abs(h - floor))]
             here = z if abs(z - floor) <= STEP else floor
-            n += h[-1] > here + HEAD
+            under[int(i)] = bool(h[-1] > here + HEAD)
         done.append((i, here))
-    return n / max(sum(len(h) > 0 for h in over), 1)
+    return under
 
 
 MODELS = True          # False: ask no models, what the map had stands (the map editor, which never changes a way)
 
 
 def triangles(bundle, ways):
-    """[(tri, h) near each way] from the map's models, in map units and yalm; None without them."""
+    """[(tri, h) near each way] from the map's models, all but leaves and branches, in map units and yalm; None without them."""
     if not MODELS:
         return None
     from . import extract as X
@@ -90,7 +109,7 @@ def triangles(bundle, ways):
     r, k = frame['record'], frame['s']            # the ways' boxes in the world, so that few points have to be projected
     boxes = [((x0 + r['off_x']) / k, -(y1 + r['off_y']) / k, (x1 + r['off_x']) / k, -(y0 + r['off_y']) / k) for x0, y0, x1, y1 in (w.bounds for w in ways)]
     for p in sc.placed:
-        if not len(p.xnh):
+        if not len(p.xnh) or p.alpha_test:
             continue
         (a0, b0), (a1, b1) = p.xnh[:, :2].min(0), p.xnh[:, :2].max(0)
         for n, (x0, y0, x1, y1) in enumerate(boxes):
@@ -124,12 +143,13 @@ def floor_beside(read, way, floors, near):
 
 
 def shares(bundle, ways, floors, near):
-    """The covered share of each of `ways` ([(polygon, floor it goes on from)]), None where nothing is known of it."""
+    """[covered share, where that begins (`begins`)] of each of `ways` ([(polygon, floor it goes on from)]), None where nothing
+    is known of it."""
     if not ways:
         return []
     frame = bundle.frame()
     key = hashlib.sha256(json.dumps([[[round(c, 2) for c in p] for p in w.exterior.coords] for w, _ in ways]
-                                    + [frame.get('client'), frame.get('cut'), frame['s'], HEAD, STEP, POINTS, 2]).encode()).hexdigest()[:24]
+                                    + [frame.get('client'), frame.get('cut'), frame['s'], HEAD, STEP, POINTS, OPEN, 4]).encode()).hexdigest()[:24]
     path = os.path.join(bundle.cache, FILE)
     try:
         with open(path, encoding='utf-8') as fh:
@@ -151,7 +171,9 @@ def shares(bundle, ways, floors, near):
         if beside is None or not any(map(len, over)):
             out.append(None)
             continue
-        out.append(round(float(covered_share(pts, over, shapely.distance(shapely.points(pts), ground), beside)), 2))
+        start = shapely.distance(shapely.points(pts), ground)
+        under = covered_points(pts, over, start, beside)
+        out.append([round(sum(under.values()) / len(under), 2), round(begins(under, start), 2)])
     os.makedirs(bundle.cache, exist_ok=True)
     atomic_write(path, json_text({'key': key, 'shares': out}))
     return out

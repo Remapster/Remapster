@@ -9,6 +9,23 @@
    "kind": "draw",
    "text": "All water on this map has the greener colour of ponds, rivers and canals too: the class rm-f-pond, and rm-f-water nowhere. Shapes and edges stay as they are.",
    "why": "Spalose, 2026-12-25: \"Windurst zones: other than the Port, use the greener pond color for water\". Port Windurst (240) keeps the colour of the sea. This goes before S-03, which gives rivers the colour of the sea."
+  },
+  {
+   "id": "river-name-on-water",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "K-6 to L-7, Blacktea River (water.blacktea-river): move the name onto the river, on one line and turned along it. Text \"Blacktea River\" without the line break, anchor px (1518, 755), offset [0, 0], align center, valign middle, rotate 62. There it lies in the middle of the water, about 13 px from each bank, between the upright grid lines x 1472 and x 1600, and it reads downwards. Keep its type.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: a name of water lies on that water (N-06), and now it stands on bare paper about 70 px from the river's faded end. On map 238/1 Spalose asked for the same name to lie on the river itself, turned along it; the two maps should match.",
+   "applies_to": {
+    "box": [
+     362.5,
+     165.0,
+     430.0,
+     242.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }

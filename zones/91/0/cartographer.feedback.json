@@ -1,0 +1,57 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "partings-ledge-closed",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Close ledge-4 in E-10 at both ends. Lead its west end on from (573, 1296) by (570, 1294) and (564, 1286) to the west wall at about (558, 1284). Lead its east end on from (614, 1324) by (618, 1321) to the east wall at about (620, 1318). End it on the walls; no gap is left in it. The basin of Fountain of Partings is then cut off from the fields on the drawn floor. That is right here: people come into it by the exit to Crawlers' Nest [S] in D-11.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: in the height map a strip too steep to walk on runs without a break from the west wall to the east wall, through both gaps. The ground is about 24 yalms high north of it and 31 south of it, and it jumps by 3 yalms or more at once in both gaps. The data of the walkable floor runs across the bank, but that data closes narrow steep strips.",
+   "applies_to": {
+    "box": [
+     138.0,
+     319.5,
+     156.5,
+     333.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "ledges-to-the-cliff",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Lead these 14 ledges on at one end until they meet the cliff line, and end them on it: ledge-2 in F-8, north end, from (720, 1052) by (724, 1048) to (726, 1044); ledge-3 in E-9, north end, from (655, 1089) by (657, 1084) to (662, 1076); ledge-5 in F-10, north end, from (783, 1248) by (786, 1243) to (796, 1229); ledge-6 in G-9, south end, from (880, 1179) by (880, 1185) and (884, 1191) to (888, 1196); ledge-7 in G-9, north end, from (944, 1089) by (944, 1084) to (938, 1076); ledge-8 in I-11, south end, from (1135, 1371) by (1136, 1377) to (1130, 1388); ledge-12 in I-9, north end, from (1156, 1103) by (1159, 1099) to (1170, 1090); ledge-15 in J-9, north end, from (1232, 1183) by (1230, 1178) to (1225, 1172); ledge-17 in F-11, north end, from (783, 1377) by (785, 1371) to (791, 1364); ledge-18 in H-12, south end, from (975, 1568) by (976, 1571) and (981, 1575) to (983, 1580); ledge-20 in F-11, north end, from (719, 1407) by (722, 1402) to (727, 1396); ledge-21 in G-12, south end, from (911, 1596) by (912, 1602) to (922, 1620); ledge-23 in I-12, north end, from (1135, 1499) by (1132, 1496) to (1129, 1492); ledge-24 in I-13, south end, from (1200, 1663) by (1200, 1667) to (1188, 1683). Their other ends stay open: there people walk round. The opening between ledge-7 and ledge-8 near (1103, 1313) stays open too, and so do the ends of ledge-1, ledge-9, ledge-16 and ledge-22.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: in the height map the rock step goes on through each of these gaps up to the cliff, 3 to 4 yalms high at once, and too steep to walk. The gaps look like ways past the ledges that are not there (W-05). Between ledge-7 and ledge-8 the ground rises evenly, so that opening is real.",
+   "applies_to": {
+    "box": [
+     160.0,
+     257.5,
+     311.5,
+     422.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "crystal-chain-walls",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Nobody can walk through these crystal ridges, and the ground lies on both sides, so each needs one thin natural wall (class rm-s-wall) exactly on its middle line, with no outline round it. The decorator lays a chain of crystals over it that hides it. Ids of their own, chain-wall-1 and so on. The lines, in px: (1350,791) (1357,810) (1358,835) (1377,881); (1418,945) (1436,979); (1480,1072) (1472,1090) (1471,1107); (1388,1289) (1365,1317) (1344,1354). They take the place of the outlines drawn as ledge-25, 26 and 27; ledge-31 and 32; ledge-33; and ledge-28, 29 and 30. Take these out. Let an end that lies within a few px of a rock wall meet that wall. The ridge at (1434,1178) to (1421,1202) lies in the rock and gets none.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the long white crystal ridges are walls in the data, and as one line under the links they still show that nobody gets through (W-08).",
+   "applies_to": {
+    "box": [
+     332.0,
+     193.8,
+     374.0,
+     342.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
