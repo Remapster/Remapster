@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "af98efdde3af763b30eac3912084211f554f9ec6",
+    "drawing.svg": "de49f2105392900d395df8e7e3ee5ec5bb635633",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -227,13 +246,49 @@
   },
   {
    "id": "no-arrow-new-ledges",
-   "text": "The new ledges have no red arrow. In the data nobody gets to the high side of ledge-2, ledge-300 or ledge-301, nor onto the shelf behind ledge-3 or the plateau behind ledge-1, though that shelf and that plateau have ramps (plateau-ramps), and stops.geojson has no drop at any of them.",
+   "text": "The ledges new in r0 (ledge-2, ledge-300, ledge-301 and the longer ledge-1 and ledge-3) have no red arrow. In the data nobody gets to the high side of ledge-2, ledge-300 or ledge-301, nor onto the shelf behind ledge-3 or the plateau behind ledge-1, though that shelf and that plateau have ramps (plateau-ramps), and stops.geojson has no drop at any of them.",
    "applies_to": {
     "box": [
      655,
      994,
      1268,
      1436
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "no-arrow-trail-banks",
+   "text": "The banks along the trail (ledge-302 to ledge-321) and ledge-322 to ledge-325 have no red arrow. Both sides of each are reached in the data, the ends are open, and every drop that stops.geojson has at them is marked with a way back. Twenty arrows would also cover the trail.",
+   "applies_to": {
+    "box": [
+     740,
+     605,
+     1425,
+     1490
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "trees-left-out-r1",
+   "text": "Three trees of the game map are left out, as they no longer fit beside the new ledges: at F-7 (773,865) by ledge-322, at G-9 (896,1190) by ledge-319 and at K-10 (1401,1315) by ledge-325.",
+   "applies_to": {
+    "box": [
+     755,
+     835,
+     1420,
+     1340
     ]
    },
    "for": [
@@ -294,6 +349,24 @@
    },
    "outputs": {
     "decor.svg": "51c1a744932d975c44828c5231a4624b4e167841",
+    "labels.json": "c06448a9786e938e865b95bbfe17fa2115e8e592"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "af98efdde3af763b30eac3912084211f554f9ec6",
+    "drawing.svg": "de49f2105392900d395df8e7e3ee5ec5bb635633",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   },
+   "outputs": {
+    "decor.svg": "9aecaceab02b830cfec29ff43625ededf60df2d0",
     "labels.json": "c06448a9786e938e865b95bbfe17fa2115e8e592"
    }
   }

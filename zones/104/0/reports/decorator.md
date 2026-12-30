@@ -36,3 +36,18 @@ Water, trail, landmarks and labels are unchanged. The label and decor checks are
 - L-7: a short piece of ledge-6 shows beside the narrow middle link of the chain, as the ledge runs about 3 px beside the ridge's middle. Both lines come from remarks, so I left them.
 - The new ledges have no red arrow, as the data has nobody on their high side.
 - The older points above still hold.
+
+## Round r1 (2026-12-30)
+
+No findings or new feedback for the decorator. The drawing has 24 new ledges, most of them the banks of the sunken trail, and the gap south of Spore Hollow is closed.
+
+- **Trail:** it runs between the banks. Three points moved by 1 or 2 px, so that its edge keeps 2 px from every bank.
+- **Trees moved** clear of the new lines: tree-5, 17, 20, 22, 23, 34, 40, 41, 50 and 51. tree-5 moved 31 px and tree-50 19 px, near two trees of the game map. tree-41 moved 32 px, north of the rock step ledge-323. tree-51 moved 30 px south.
+- **Trees left out:** tree-4, tree-47 and tree-55. Between the new ledges and the walls there is no room for them.
+- **No red arrows** at the new banks: people get to both sides, and the data has a way back at each drop it finds there.
+
+The chains, water and labels are unchanged. The label and decor checks are clear.
+
+### Unsure
+
+- People can jump down some of these banks into the trail. If the editors want arrows there, the drops in stops.geojson give the places.
