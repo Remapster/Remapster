@@ -1,6 +1,6 @@
-# Review r2 of map 16/0, Promyvion - Holla (regeneration)
+# Review r0 of map 16/0, Promyvion - Holla (regeneration for the yard fences)
 
-The 16 cells of this review were looked at; only F-8 and G-8 had changed. F005 is fixed: the way to the north-west of the South-West Island now looks open. There is no new finding. F001 (low, for compose) and F004 (low, for the editors) stay open.
+All 65 cells were looked at. Remark yard-fences-missing is followed: every piece it asks for is in the drawing at the measured place, and the fences drawn before are kept. There is one new low finding, for compose: wall-96 is carried on up to wall-54, which shuts a gap of about 3 yalms. F001 (low, for compose) and F004 (low, for the editors) stay open. Nothing sends the map back.
 
 ## Routes
 
@@ -9,16 +9,18 @@ The 16 cells of this review were looked at; only F-8 and G-8 had changed. F005 i
 - Exit to the north-east arm (M-8) and the east spur (M-9), by L-8, L-9, M-10: clear.
 - South-East Island to the round platform (K-10), by gate _0gc in J-10: open, a dead end explained by its sign.
 - West Island, gate end (C-6) to the east end (G-7), by D-6, E-6, F-7: clear; also to F-5 and D-7, past both pits.
-- Middle Island, H-7 to I-5 and J-7, round the pit: clear. The device in J-7 has no name, raised.
-- North-East Island, J-4 to K-3, L-4 and M-6: clear; the strip beside the pit at K-5/a3 is narrow, and the walkable floor has it too.
-- South-West Island, E-9 and F-8 to the yard at G-9: by the gap near 834,1077, now about 10 px wide and easy to see; cleared up.
-- South-West Island, yard (G-9) to the well, I-9, gate end H-10 and G-11: open; the gap to the well near 858,1154 can be seen.
+- Middle Island, H-7 to I-5 and J-7, round the pit: clear. The device in J-7 has no name (F004).
+- North-East Island, J-4 to K-3, L-4 and M-6: clear; the strip beside the pit at K-5/a3 is narrow.
+- South-West Island, E-9 and F-8 to the west side (F-9): only by the gap near 834,1077, about 10 px wide and easy to see.
+- South-West Island, west side (F-9, G-11) to the gate (H-10) and I-9: open south of the pit, past the new fences in G-10, on both sides of them. A fill test on the drawn lines agrees.
+- South-West Island, G-8 to I-9: wall-91 now shuts the way along the east edge, as the remark asks. The way round is through the yard, by narrow gaps such as 941,1093.
+- South-West Island, to the well (G-9): by the gap near 858,1154 and over the fence cross at 872,1086. Open, but only about 3 px of floor show at the cross.
 - Between the islands there is no way on foot. The handoffs say memory streams join them, so I raised nothing.
 
 ## What I am unsure of
 
-- **wall-64 to wall-84.** The texture map and the 3D view show these fences, the height map and the barriers do not. If people can walk through them, wall-64 and wall-65 close two ways that are open. That has to be tried in the game.
-- **How dense the yard is.** It is the busiest spot of the map and the game map shows none of it. I think it helps, as players have to walk round the fences, but the editors may want fewer lines.
+- **The way to the well.** At the fence cross (872,1086) the gap is so narrow that a player may take it for shut. The remark gives those measures, so I raised nothing. The editors may want it wider.
+- **wall-96.** The texture and height maps show a low, narrow thing there, not a row of fence. The remark says it was tried in the game and blocks the way, so I took it as right.
+- **wall-94 and wall-79** lie 3 px apart and look like one thick line at 962,1210. Both are where the remark and the texture map have them.
+- **wall-64 to wall-84.** The remark does not say that these were tried one by one. wall-64 and wall-65 decide the way to the north-west.
 - **Hall of Transferrence.** The position is set by hand, and four more devices of the same kind have no exit in the list.
-- **The exit arrow** lies in the drawn way and not past its end (E-05), because the Spire stands right there. I left it.
-- **What one sees in the pits** I took from the remark; I did not check it in the game.
