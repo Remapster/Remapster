@@ -3181,6 +3181,20 @@
      "by": "reviewer",
      "status": "open",
      "text": "unchanged, the cartographer did not run: wall-tcfad3 still shows outside all three gold circles, with corners near (784,1303), (738,1358) and (676,1413)"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-tcfad3 now follows each circle as true arcs of radius 27 px round (784,1275), (730,1330) and (676,1385), and the straight parts end on the circles. The floors under it follow the same line. The gold circles are not in my preview, so the overlap with them is still to be seen.",
+     "changed": [
+      "wall-tcfad3",
+      "floor-8",
+      "floor-9",
+      "floor-10",
+      "floor-11"
+     ]
     }
    ]
   },
