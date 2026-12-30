@@ -335,6 +335,37 @@
     "decorator:giant-trees": "followed for all 20 trees, except that tree-2 hides its way across the whole width: a new finding. Trees 15 to 17 stand before the narrow way behind them, which still shows on both sides of each"
    },
    "summary": "The map has what the ticket and the remarks ask for: the big trees, the crystals, the brown pits, the covered dead ends and the arrow at the northern exit to The Boyahda Tree. Two faults are left for the decorator: a bough of tree-2 closes the only way south from Ro'Maeve, and Dragon's Aery has a brown exit arrow although people only arrive there."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T08:17Z",
+   "reviewed": {
+    "decor.svg": "fe0a6f53d8405aa2253783368201b62dd3bebb01",
+    "drawing.svg": "7d9323d6f8e87aed9c1996024c5624499497ad87",
+    "labels.json": "f4f591aa9849d68fa31a84b57446db3a23362248",
+    "map.svg": "1f0e04406f6aec0c31100a5dfb8147733224498e"
+   },
+   "coverage": {
+    "F-5": "Unchanged: ledges, walls and tree-1 as before",
+    "E-6": "Unchanged: tree-3 on land, west bay whole",
+    "F-6": "tree-2 stands 12 px further east; about 11 px of clear floor show between its bough and the west wall, the way reads as open",
+    "E-7": "Unchanged: way west open, crystal-3 free",
+    "F-7": "Unchanged; the foot of tree-2 and the top of tree-4 stay apart, both ways open",
+    "G-9": "Unchanged: narrow way from the west open",
+    "H-9": "Unchanged: Outpost leader and crystals clear",
+    "G-10": "Unchanged: way past pit wall-6 open",
+    "H-10": "The brown arrow is gone, the name Dragon's Aery stands where it was, on free land",
+    "I-9": "Unchanged: tree-10 and both ways clear",
+    "J-9": "Unchanged: junction and way north open",
+    "I-10": "No brown arrow; one-way-2 points east at the mouth with floor above and below, one-way-1 marks the drop; the name stands right under its way",
+    "J-10": "Unchanged: tree-12 inside the island, crystals free",
+    "G-11": "Unchanged: way round the island open",
+    "H-11": "Unchanged: the narrow way shows on both sides of trees 15 and 16",
+    "I-11": "Unchanged: south glade open",
+    "J-11": "Unchanged: north arrow clear of tree-18"
+   },
+   "summary": "Both findings of the last review are fixed: the way south from Ro'Maeve is open beside tree-2, and Dragon's Aery has a red arrow in place of the brown one. All ways, exits, trees, crystals and names read well, and no finding is open."
   }
  ],
  "findings": [
@@ -1026,7 +1057,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "A bough of tree-2 closes the only way south from Ro'Maeve",
@@ -1048,6 +1079,13 @@
      "changed": [
       "tree-2"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tree-2 stands 12 px further east on the land. About 11 px of clear floor show between its lowest bough and the west wall, and at zoom 2 the way south reads as open."
     }
    ]
   },
@@ -1066,7 +1104,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Dragon's Aery has a brown exit arrow, but people only arrive there",
@@ -1089,6 +1127,13 @@
       "exit.zone_line:z3d6",
       "one-way-2"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The brown arrow is gone and the name stayed. one-way-2 points east at the mouth, with floor above and below it. It is no duplicate of F011, which is the missing arrow at the drop; that one is still there and right."
     }
    ]
   }

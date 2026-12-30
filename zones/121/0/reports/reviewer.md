@@ -1,17 +1,17 @@
-# Review r0 of The Sanctuary of Zi'Tah, map 121/0
+# Review r1 of The Sanctuary of Zi'Tah, map 121/0
 
-All 46 cells were looked at. The six remarks are in the map, with one exception at tree-2. F012 and F013 are fixed. Two new medium findings, both for the decorator: a bough of tree-2 closes the only way south from Ro'Maeve (F-6), and Dragon's Aery has a brown exit arrow although people only arrive there (I-10).
+The 17 cells that changed, or lie next to a change, were looked at. F014 and F015 are fixed, there is no new finding, and none is open. The routes near the changes were walked again; the other lines are from r0.
 
 ## Routes
 
-- Ro'Maeve to the western junction: F-4, F-5, F-6, F-7, F-8. Raised: tree-2 closes the way at (726, 791).
+- Ro'Maeve to the western junction: F-4, F-5, F-6, F-7, F-8. Walked again: the way beside tree-2 is open now (F014).
 - Ro'Maeve to the western junction by the west loop: F-6, E-7, D-7, E-8. Open; trunk-2 no longer stands in the way, and the pit at (653, 1039) can be passed.
 - Western junction to the dead end in F-10: E-8, E-9, E-10, F-10. Open, and the dashed end reads as a closed tunnel.
 - Western junction to the Outpost by the north: F-8, G-8, H-8, H-9. Open past the pit at (912, 1036); the dead end in H-7 reads as closed.
 - Western junction to the Outpost by the south: F-9, G-9. Open.
 - Outpost to Meriphataud Mountains: G-10, G-11, F-11, E-11, E-12. Open past the pit at (908, 1262).
 - Outpost to the eastern junction: H-9, I-9, I-10. Open.
-- Dragon's Aery to the eastern junction: I-10. The drop and its red arrow are clear. Raised: the brown exit arrow.
+- Dragon's Aery to the eastern junction: I-10. Walked again: a red arrow at the mouth and one at the drop, both pointing into the zone, and no brown arrow (F015).
 - Eastern junction to the north-east glades: J-9, J-8, J-7, I-7. Open; the dead end in J-8 reads as closed.
 - Eastern junction to the eastern glade: J-10, K-10, L-10. Open.
 - South-western ground to the eastern junction by the southern way: G-11, H-11, I-11, I-10. Open.
