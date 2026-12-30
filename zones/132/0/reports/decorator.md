@@ -1,22 +1,22 @@
 # Report of the decorator, 132/0, round r0
 
-There were no remarks and no findings. The map is an alternate of 102/0, so I changed only what the table lists, and the road.
+This run takes over the changes of the original, 102/0. There were no findings.
+
+## Remark
+- `maw-marker-place-open-question`: nothing is asked for. The marker was not moved and nothing is drawn for it.
 
 ## Changed
-- Row 1 (K-8): Crag of Holla, telepoints, posts, shard and name taken out.
-- Row 2 (M-7): the tree that stood across the new east wall moved to where the game map prints one.
-- Rows 9, 12 to 14: both names "Ordelle's Caves" taken out; the pond at H-7 is whole.
-- Rows 2, 3, 15 and 16: the road no longer runs toward the closed ways east and south. The table does not list the road; the texture map shows where it ends.
+- L-7: tree-28 covered a part of the road, so it moved 8 px west and 8 px south. tree-27 beside it moved 7 px west and 5 px south to make room.
 
 ## Looked at and left as it was
-- Rows 4, 5, 7, 8 and 10: only cave mouths and tunnels, with no decor of mine on them.
-- Rows 6 and 11 (E-3): the closed bay in the north is plain ground, on the texture map and the game map.
-- The K-8 hillocks have the cartographer's arches. The stone pillars there are too small to draw.
+- The changes of the original that the brief lists as not carried over: the Crag of Holla and four exit labels. They are gone in this zone.
+- The red one-way arrows. I compared five of the 13 with the height map (H-8, G-10, J-6, J-7, K-7), and they fit.
+- The road ends, the ponds and the places without cave names, from the last run.
 
 ## Unsure
-- The Ephemere: this zone's game map prints no names. I kept the name as an approved one of the original.
-- The game map prints four trees near I-9 and J-9 that the original's decor lacks. I did not add them.
-- The place of the maw marker, 620,358, on the rock beside the floor: I could not settle it.
+- The Ephemere: this zone's game map prints no names. The name is kept as an approved one of the original.
+- The game map prints a few trees near H-9, I-9 and J-9 that the original's decor lacks. I did not add them.
+- The place of the maw marker is still open.
 
 ## Checks
-`labels --full` and `decor-check` report nothing. `leaders` names only the leader of The Ephemere, which the approved original has too.
+`labels` and `decor-check` report nothing. `leaders`, run before the trees moved, names only the leader of The Ephemere, which the approved original has too.
