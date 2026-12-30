@@ -1,10 +1,12 @@
-# Western Adoulin, decorator, r1
+# Western Adoulin, decorator, r0 of the run of 2026-12-30
 
 ## This round
 
-- F009, F001, F002, F004, F010: fixed.
-- F006: partly. Eastern Adoulin moved into row 9. Ceizak Battlegrounds stays in two lines, one on each side of the grid line, because the land of the way is too narrow in either row.
-- F007 (cartographer): the shop front on the lane is now floor, so my outline there is gone and step lines stand along its open side.
+- F011: fixed. Platea Triumphus has the type place, in two lines inside the square. It lies over the faint rings of steps and crosses no wall.
+- F013: partly. The Inventors' hall has its porch back. The other three halls stay whole, because the game map draws their gold up to the street.
+- F014: fixed. The north end of the city wall is a straight line with plain corners.
+- #177: Jorius Yett keeps the type region: the type place does not fit in that street between the wall and the grid line y 1088.
+- #282 is the work of compose; nothing in my files had to change for it.
 
 ## The whole map
 
@@ -16,7 +18,7 @@
 - Decorations: stalls and garden walls from the game map; planters on the avenue and the east street from the texture.
 
 Unsure:
-- Platea Triumphus is in the smallest type (door), because only that fits inside the square above the fountain. The game map prints it across the wall.
+- Whether the Couriers', Mummers' and Pioneers' halls should have a porch too: the texture shows a bay at each, the game map draws none there.
 - Jorius Yett stands in the west street. The game map prints the name on the water south of it, so what it names is my reading.
 - The exit to Rala Waterways in the south has a leader in place of an arrow.
 - The leaders of Western Auction House and Inventors' Coalition cross more lines than N-11 allows, as on the game map.
