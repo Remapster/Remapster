@@ -68,6 +68,44 @@
     "I-11": "unchanged: passage to 86/16 open"
    },
    "summary": "All six slopes out of the two halls now have their steps: five thin, faint lines each, along the rock bands. Nothing else changed; ways, doors, ledges and pools are as in the last review. What is left is a blemish: some stair lines end one or two px short of the wall."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T06:56Z",
+   "reviewed": {
+    "decor.svg": "e9cc65575fc69367e9346346cb0006ca1189ec9e",
+    "drawing.svg": "a31286e1392e00787d180133eb0620bbdd5eb488",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7d9b2490ab4ebe9009699554bddd51884ccce3d9"
+   },
+   "coverage": {
+    "H-5": "the way to 86/4 runs on open and fades at its west end; clean",
+    "I-5": "both ways north stay open and fade; walls join at the cell edges",
+    "I-6": "the five north-west stair lines now end inside the wall on both sides; hall walls and the mouth to 86/5 are clean",
+    "J-6": "the north-east stair lines end inside both walls; the pond with its thin edge fills the opening, wall-6 and wall-7 end on that edge as meant",
+    "I-7": "both flights now reach the walls at each end, none comes out behind; ways round the blocks are open",
+    "J-7": "only the way north to 86/12, open and fading",
+    "G-7": "the way to 86/10 is open and fades; walls join",
+    "H-7": "arrow at drop-n is gone; ledge-1 stands whole from wall to wall with its shadow on the north side",
+    "G-8": "arrows at drop-w-n and drop-w-s are gone; ledge-2 and ledge-5 are whole, joined at both ends, with no pale spot left",
+    "H-8": "arrows at drop-mid-n and drop-mid-s are gone; ledge-3 and ledge-4 are whole and joined, shadow on the east side",
+    "F-8": "the ways to 86/9 and 86/15 are open and walled on both sides; the shallow pool is left out as meant",
+    "F-9": "the way south to 86/15 fades out open; nothing else here",
+    "I-8": "ways round the long block are open, walls join; clean",
+    "J-8": "the way north to 86/12 is open; the shallow pool is left out as meant",
+    "I-9": "arrow at drop-e is gone; ledge-6 is whole from wall to wall, shadow on the north side",
+    "J-9": "the way east to 86/12 is open and fades; clean",
+    "H-9": "way south is open past the block; the shallow pool is left out as meant; clean",
+    "H-10": "the way to 86/15 is open and fades; walls join",
+    "I-10": "south-west stair lines end inside both walls; the small pond meets wall-8 and wall-9 as meant",
+    "J-10": "south-east stair lines end inside both walls; hall wall is clean",
+    "I-11": "the way south to 86/16 is open and fades"
+   },
+   "remarks": {
+    "decorator:no-drop-arrows": "followed"
+   },
+   "summary": "The six red arrows are gone, as the remark asks, and the six ledges under them stand whole from wall to wall. All 30 stair lines now end inside the walls. The rest of the map is as it was: ten ways to other maps and thirteen doors open, walls joined, both green ponds in place. Nothing new found."
   }
  ],
  "findings": [
@@ -181,7 +219,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Some stair lines stop just short of the wall",
@@ -231,6 +269,13 @@
       "stairs.se-4",
       "stairs.se-5"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Measured on map.svg: both ends of all 30 stair lines lie under the ink of the wall, and in the pictures of I-6, J-6, I-7, I-10 and J-10 none comes out behind it."
     }
    ]
   }
