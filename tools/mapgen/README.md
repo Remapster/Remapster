@@ -27,7 +27,7 @@ What an editor tunes for a PC has its defaults in `mapgen.settings.json`, which 
 |---|---|---|
 | `maxAgents` | 4 | the most sessions at once on this PC, over all runs in all workspaces: its slots. A run over it waits for a slot (SPEC 29). At a usage limit of the claude account all runs wait for its reset and go on by themselves |
 | `agentRetries` | 3 | how often a session that crashed is started again before its run stops; `0`: never (SPEC 29) |
-| `maxHeavyJobs` | 1 | the most heavy steps of `mg run` and `wait` at once. What a role runs itself is not counted |
+| `maxHeavyJobs` | 1 | the most heavy steps of `mg run` and `wait` at once, and maps that `mg q next` and `q compose` compose at once. A change holds for the next ones, without a restart. What a role runs itself is not counted |
 | `maxLightJobs` | 2 | the most light steps of `mg run` and `wait` at once: compose, the reviewer's cells, the pictures of a zone's maps. They do not wait for a heavy one (SPEC 29) |
 | `editor`, `bot` | none | who runs mapgen here, and the agent that does it for them: names for the role history and the debriefs in git (SPEC 34), no email address |
 | `muteTickets` | `false` | `true`: the regeneration tickets that `mg q` opens, comments on, claims or releases send no GitHub notifications to the account `gh` is signed in with (SPEC 48). Each person decides for their own account |

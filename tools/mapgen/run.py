@@ -36,7 +36,7 @@ archives its folder and begins a new one. A run that failed has one too, and goe
 **The heavy lock.** What loads a zone's geometry (a zone's cut, setup, cover and the trim's replay) runs under
 one lock shared by the machine: `heavyLock` in local.settings.json, default /tmp/remapster-heavy.lock. Do not wrap
 `mapgen run` or `wait` in that lock yourself: they would wait for each other.
-`maxHeavyJobs` (config.py) lets more than one run at once: the second takes <heavyLock>.2, and so on.
+`maxHeavyJobs` (config.py) lets more than one run at once: the second takes <heavyLock>.2, and so on. A job that waits reads it again.
 The light steps (compose, the pictures of a zone's maps, the reviewer's cells: seconds) do not wait for it. They have a limit of
 their own, `maxLightJobs` at once, <heavyLock>.light and <heavyLock>.light.2 (advance.light). The cells of the largest maps
 take as much as a heavy step, 4.9 GB on 111, so only one of the light steps at work cuts cells (<heavyLock>.cells).
@@ -101,6 +101,7 @@ def _flock(path, wait=True):
 
 
 LOCK_WAIT = 1.0                             # seconds: a shorter wait for the heavy lock is not logged
+LOCK_LOOK = 0.2                             # seconds between two looks of a job that waits for one
 
 
 def heavy_paths(repo='.'):
@@ -124,10 +125,11 @@ def _numbered(path, n):
 
 
 @contextlib.contextmanager
-def _any_lock(paths):
-    """The lock on one of the files, whichever is free first; yields its path."""
-    while len(paths) > 1:
-        for path in paths:
+def _any_lock(paths_of, ready=lambda: True):
+    """The lock on one of the files that `paths_of` names now, whichever is free first; yields its path. It takes none while `ready`
+    says no."""
+    while True:
+        for path in paths_of() if ready() else ():
             with contextlib.ExitStack() as held:
                 try:
                     held.enter_context(_flock(path, wait=False))
@@ -135,9 +137,7 @@ def _any_lock(paths):
                     continue
                 yield path
                 return
-        time.sleep(0.2)
-    with _flock(paths[0]):
-        yield paths[0]
+        time.sleep(LOCK_LOOK)
 
 
 def lock_holder(path):
@@ -157,12 +157,13 @@ def lock_holder(path):
     return None if said is None else said[:160] or f'process {pid}'
 
 
-def heavy_lock(repo='.', bundle=None):
+def heavy_lock(repo='.', bundle=None, ready=lambda: True):
     """The heavy lock as a context factory, `heavy(role)`. While it is held, its file names the holder: pid, map, role
     and since when. A wait for it of LOCK_WAIT or more goes into the bundle's run log and run.json's steps as `lock
     wait`, with the role it was for, if any, and who held the lock when the wait began (`behind`). `heavy.light(role)`
-    is the same for a light step, with the light steps' own locks; for the reviewer it is the cut of its cells."""
-    heavy, one, cells = (_lock_of(paths, repo, bundle) for paths in (heavy_paths, light_paths, cells_paths))
+    is the same for a light step, with the light steps' own locks; for the reviewer it is the cut of its cells. `ready`: no lock is
+    taken while it says no."""
+    heavy, one, cells = (_lock_of(paths, repo, bundle, ready) for paths in (heavy_paths, light_paths, cells_paths))
 
     @contextlib.contextmanager
     def light(role=None):
@@ -172,12 +173,22 @@ def heavy_lock(repo='.', bundle=None):
     return heavy
 
 
-def _lock_of(paths_of, repo, bundle):
+def _lock_of(paths_of, repo, bundle, ready):
+    last = []
+
+    def paths():
+        """As the settings say now; as they said last while somebody is saving the file."""
+        try:
+            last[:] = paths_of(repo)
+        except (OSError, ValueError):
+            if not last:
+                raise
+        return list(last)
+
     @contextlib.contextmanager
     def lock(role=None):
-        paths = paths_of(repo)
-        t0, behind = time.time(), lock_holder(paths[0])
-        with _any_lock(paths) as path:
+        t0, behind = time.time(), lock_holder(paths()[0])
+        with _any_lock(paths, ready) as path:
             if bundle is not None and time.time() - t0 >= LOCK_WAIT:
                 about = {**({'role': role} if role else {}), **({'behind': behind} if behind else {})}
                 bundle.log('lock-wait', t0, **about)

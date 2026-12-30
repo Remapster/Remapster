@@ -21,7 +21,7 @@ class Queue(Repository):
     def setUp(self):
         super().setUp()
         with open(os.path.join(self.root, 'local.settings.json'), 'w') as fh:
-            json.dump({'bot': 'Bev', 'editor': 'Akaden', 'workDir': os.path.join(self.root, 'build')}, fh)
+            json.dump({'bot': 'Bev', 'editor': 'Akaden', 'workDir': os.path.join(self.root, 'build'), 'heavyLock': os.path.join(self.root, 'build', 'heavy.lock')}, fh)
         self.gh = FakeGh()
         self.hub = Q.GitHub(run=self.gh.run, sleep=lambda s: None)
 

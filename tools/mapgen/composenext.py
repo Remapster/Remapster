@@ -1,8 +1,8 @@
 """`mapgen q compose`: the compose-only regeneration tickets, many maps in one pull request (SPEC 48). Our own code.
 
 It claims the free compose-only tickets and makes one checkout beside this one, `../mapgen-compose-<n>`, on the branch
-`mapgen/compose-<n>` from origin/master. There each map is composed and its picture made, one at a time under the heavy lock. No role
-works and no session starts. It commits, pushes, and opens one pull request with the label `mapgen-pr` whose merge closes the tickets.
+`mapgen/compose-<n>` from origin/master. There each map is composed and its picture made, as many side by side as the heavy lock has
+slots (`side_by_side`). No role works and no session starts. It commits, pushes, and opens one pull request with the label `mapgen-pr` whose merge closes the tickets.
 
 - A map is changed when its picture is another, or its map.svg is, but for the line with the versions (`<rm:mapgen`).
 - A map that comes out the same is put back, and its ticket is closed at once with a comment. Not when a comment came after the claim:
@@ -14,9 +14,12 @@ One at a time on a computer. Given again after it broke off, it takes up the tic
 no pull request for. `mapgen q next` does the same beside its runs (startnext.py), with `take`, `compose_all` and, when that fails,
 `give_all_back`.
 """
+import contextlib
 import os
 import subprocess
 import sys
+import threading
+import time
 
 from . import mapqueue as Q
 from . import osys
@@ -29,18 +32,53 @@ FAILED = 'it could not be composed'          # on the ticket; the reason, which 
 
 def compose_map(key, folder, repo, say):
     """Compose one map in the checkout and make its picture. Cannot, with the last line it said, when that does not work out."""
-    from . import run as U
     env = {**os.environ, 'PYTHONUTF8': '1'}
-    with U.heavy_lock(repo)():
-        for stage in ('compose', 'picture'):
-            p = subprocess.run([sys.executable, '-m', 'tools.mapgen', stage, key], cwd=folder, capture_output=True, text=True,
-                               encoding='utf-8', errors='replace', env=env, stdin=subprocess.DEVNULL)
-            said = f'{p.stdout}\n{p.stderr}'.strip()
-            if p.returncode or 'nothing composed' in said:
-                raise S.Cannot(f'`mapgen {stage}`: {said.splitlines()[-1] if said else f"exit {p.returncode}"}')
-            for line in said.splitlines():
-                if 'warning:' in line:
-                    say(line.strip())
+    for stage in ('compose', 'picture'):
+        p = subprocess.run([sys.executable, '-m', 'tools.mapgen', stage, key], cwd=folder, capture_output=True, text=True,
+                           encoding='utf-8', errors='replace', env=env, stdin=subprocess.DEVNULL)
+        said = f'{p.stdout}\n{p.stderr}'.strip()
+        if p.returncode or 'nothing composed' in said:
+            raise S.Cannot(f'`mapgen {stage}`: {said.splitlines()[-1] if said else f"exit {p.returncode}"}')
+        for line in said.splitlines():
+            if 'warning:' in line:
+                say(line.strip())
+
+
+def side_by_side(keys, repo, work, done):
+    """`work(key)` for each map, each in a slot of the heavy lock, as many at once as there are slots; their number is read anew for each
+    map. Then `done(key, the exception or None)`, one at a time: git takes one at a time in a checkout. What `done` raises, or an
+    exception of `work` that is no Exception, ends it: no further map begins, those at work are finished, and it is raised here.
+    One map at a time waits for a slot, and not in the moment after a map here has left one: a run that waits gets it."""
+    from . import run as U
+    left, one_at_a_time, ended, threads = [0.0], threading.Lock(), [], []
+    heavy = U.heavy_lock(repo, ready=lambda: time.monotonic() - left[0] > 1.5 * U.LOCK_LOOK)
+
+    def one(key, slot):
+        error = None
+        try:
+            try:
+                with slot:
+                    work(key)
+            except Exception as e:
+                error = e
+            finally:
+                left[0] = time.monotonic()
+            with one_at_a_time:
+                done(key, error)
+        except BaseException as e:
+            ended.append(e)
+    for key in keys:
+        slot = contextlib.ExitStack()
+        slot.enter_context(heavy(f'compose {key}'))
+        if ended:
+            slot.close()
+            break
+        threads.append(threading.Thread(target=one, args=(key, slot), daemon=True))
+        threads[-1].start()
+    for t in threads:
+        t.join()
+    if ended:
+        raise ended[0]
 
 
 def put_back(key, folder):
@@ -165,15 +203,19 @@ def compose_all(gh, taken, by, repo, compose, say):
     branch = S._git(folder, 'rev-parse', '--abbrev-ref', 'HEAD').strip()
     at = S._git(folder, 'rev-parse', '--short', 'HEAD').strip()
     say(f'{len(taken)} maps are composed in {folder}, on the branch {branch}')
-    changed, failed = {}, 0
+    changed, failed, dealt, saying = {}, [], [], threading.Lock()
+
+    def tell(text):
+        with saying:
+            say(text)
 
     def give_back(key, why):
         put_back(key, folder)
         try:
             for line in Q.release(gh, key, by, repo, why):
-                say(line)
+                tell(line)
         except (SystemExit, Q.GhError) as e:      # somebody has closed it, say: the others go on
-            say(f'{key}: the ticket could not be given back: {e}')
+            tell(f'{key}: the ticket could not be given back: {e}')
             T.drop(key, repo)
 
     def close(key, number):
@@ -186,23 +228,27 @@ def compose_all(gh, taken, by, repo, compose, say):
         gh.comment(number, f'Composed from master ({at}): the map comes out the same, so there is nothing to change.')
         gh.api('PATCH', f'issues/{number}', {'state': 'closed'})
         T.drop(key, repo)
-        say(f'{key}: ticket #{number} is closed, the map comes out the same')
+        tell(f'{key}: ticket #{number} is closed, the map comes out the same')
 
-    for i, (key, ticket) in enumerate(sorted(taken.items(), key=lambda x: RD.key_order(x[0])), 1):
+    def done(key, error):
+        dealt.append(key)
         try:
-            compose(key, folder, repo, lambda line: say(f'{key}: {line}'))
+            if error:
+                raise error
             new = differs(key, folder)
         except Exception as e:                    # of this map: the others go on
-            failed += 1
-            say(f'{key}: {e if isinstance(e, S.Cannot) else f"{type(e).__name__}: {e}"}')
+            failed.append(key)
+            tell(f'{key}: {e if isinstance(e, S.Cannot) else f"{type(e).__name__}: {e}"}')
             give_back(key, FAILED)
-            continue
-        say(f'{key}: {i} of {len(taken)}, {"changed" if new else "the same"}')
+            return
+        tell(f'{key}: {len(dealt)} of {len(taken)}, {"changed" if new else "the same"}')
         if new:
-            changed[key] = ticket['number']
+            changed[key] = taken[key]['number']
         else:
             put_back(key, folder)
-            close(key, ticket['number'])
+            close(key, taken[key]['number'])
+
+    side_by_side(sorted(taken, key=RD.key_order), repo, lambda key: compose(key, folder, repo, lambda line: tell(f'{key}: {line}')), done)
     for key in list(changed):                     # somebody may have asked for more meanwhile
         if not now(gh, changed[key])[0]:
             say(f'{key}: ticket #{changed.pop(key)} is closed or asks for more now: not in this pull request')
