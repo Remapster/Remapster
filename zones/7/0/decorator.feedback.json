@@ -73,6 +73,23 @@
    "kind": "draw",
    "text": "The lowest ledge of the Tor, in px, at height -16. In the bay from about (1354,1131) by (1352,1134) and (1353,1140) to (1355,1142) the map drew a cliff, but one walks there: the ledge goes on. From (1369,1114) to (1357,1129) it drew two ledges with a cliff between them of at most 0.5 yalm: it is one ledge. The ledge is about one pace wide; do not widen it. Look for the same mistake elsewhere on the Tor: small steps people walk over are no cliff. One more place from the test: people walk along the lowest ledge from (1369,1089) north to (1366,1078), where the map drew a cliff from about (1367,1082) on. The cartographer changes the floor there; take your cliff lines and the rock colour away where the floor now runs on.",
    "why": "decided by Akaden, 2026-12-29, after the map was tested in the game"
+  },
+  {
+   "id": "tor-fine-lines",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Only on Parradamo Tor, lines may stand on quarter px instead of whole px. The rest of the map keeps whole px and stays as it is. Draw the cliff lines and the rock faces of the Tor anew along the cartographer's new floor: thin, of one even width, smooth, no zigzag, a point only where the line turns. No arrows, no route, the pale rock colour as before.",
+   "why": "Akaden, 2026-12-29, after climbing the Tor in the game with the addon: \"The climb was nice with the map. Not a perfect way to climb but definitely convenient. I'm wondering if the jagged lines that fine detail are a result of the round pixels? If so, we can add an exception to these lines.\" The addon gets two deeper steps of zoom, so the lines will be seen larger still. Measured on the last drawing: its outlines follow the pixel edges of the height map, half of the pieces are under 0.6 px long and most turns are sharper than 40 degrees.",
+   "applies_to": {
+    "box": [
+     310.0,
+     253.5,
+     347.0,
+     297.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }

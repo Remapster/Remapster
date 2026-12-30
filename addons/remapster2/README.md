@@ -106,6 +106,8 @@ The game does not get a key that did something here, nor any key while you type 
 - **Where the windows are** is in the game's memory. `game/src/windows.rs` reads it on the drawing thread in each frame with a menu open, and `covered` in `core/src/input.rs` has the rule. Nothing is written or called, and a read that fails cannot stop the game.
 - **When that is not known**, after an update of the game or when a value cannot be true, all of ours counts as covered. A pinned map and the minimap then take no clicks until the menu closes. Keys and commands still work. Chat says it once when the game is a version that the map does not know.
 
+**The mouse cursor of the game lies over all of ours.** With "hardware mouse" on, Windows draws it above everything, and there is nothing to do. With it off the game draws it as the last part of its interface, before the end of the scene, which is when we draw the full map and whatever else lies over the interface. So `before_draw_up` in `game/src/hooks.rs` keeps that one call back, and the renderer sends it after ours, with the game's own picture and states. `game/src/cursor.rs` says how it is known. Nothing is drawn for a frame in which the game draws no cursor, as while the camera turns or with a gamepad, and nothing is kept back while only the minimap shows under the interface.
+
 On Windower the addon binds these keys, as `//bind` does: Alt+M while the full map can open or close, Escape while it would close the menu or the map. If you have bound one of them yourself, your bind is replaced and is gone afterwards. Name another key as `open` in the settings to keep it.
 
 | after `//rmap` or `/rmap` | |

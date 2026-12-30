@@ -61,7 +61,7 @@ class BarrierTests(Ground):
     def test_made_again_with_the_floor(self):
         """The drops too, which leave out what is not floor."""
         with mock.patch('tools.mapgen.walkable.build'), mock.patch('tools.mapgen.heights.build'), mock.patch.object(ways, 'build') as drops, \
-                mock.patch.object(notfloor, 'out_of_date', return_value=True), mock.patch.object(barriers, 'build') as built:
+                mock.patch.object(notfloor, 'out_of_date', return_value=True), mock.patch('tools.mapgen.stops.build'), mock.patch.object(barriers, 'build') as built:
             b, client = mock.Mock(**{'frame.return_value': {}}), object()
             notfloor.refresh(b, None, client)
         built.assert_called_once_with(b)

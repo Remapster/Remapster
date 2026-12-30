@@ -1,9 +1,10 @@
 //! Our functions in the method table of the game's device. Once in, they stay until the game closes: another addon may have
 //! hooked the same place after us and still call ours. Each does its part behind the guard, and the game's own call always
-//! goes through, also when the map is off.
+//! goes through, also when the map is off. Only the call that draws the game's cursor may wait, see `before_draw_up`.
 use crate::{
     addon,
-    d3d8::{Device, Raw, Staging, slot},
+    cursor::{Corner, Quad, is_cursor},
+    d3d8::{Device, Raw, STRIP, Staging, slot},
     guard::{Entry, run},
     win,
 };
@@ -58,6 +59,25 @@ fn before_switch(d: Raw) {
     }
 }
 
+/// `before_draw` for a call of `DrawPrimitiveUP`. True: the call must not go on. It would draw the game's mouse cursor, which comes
+/// after ours. In a frame without a cursor, as with "hardware mouse" or while the camera turns, nothing waits.
+///
+/// # Safety
+/// The arguments are those that the game gave.
+pub unsafe fn before_draw_up(d: Raw, kind: u32, count: u32, vertices: P, stride: u32) -> bool {
+    before_draw(d);
+    if (kind, count, stride as usize) != (STRIP, 2, size_of::<Corner>()) || vertices.is_null() {
+        return false;
+    }
+    // SAFETY: a strip of two triangles has four vertices of `stride` bytes, and the game may have them at any address.
+    let quad = unsafe { vertices.cast::<Quad>().read_unaligned() };
+    let mut kept = false;
+    if is_cursor(&quad) {
+        ours(Entry::Draw, d, |d| kept = addon::keep_cursor(d, &quad));
+    }
+    kept
+}
+
 /// The end of a scene on the back buffer: the map's turn if it is on top, or if the place under the menus did not come up.
 pub fn end_of_scene(d: Raw) {
     ours(Entry::EndScene, d, |d| addon::draw(d, addon::Place::EndOfScene));
@@ -103,7 +123,12 @@ hook!(end_scene, slot::END_SCENE, |d| ours(Entry::EndScene, d, |d| {
 }));
 hook!(draw_primitive, slot::DRAW_PRIMITIVE, |d, t: u32, s: u32, n: u32| before_draw(d));
 hook!(draw_indexed, slot::DRAW_INDEXED, |d, t: u32, a: u32, b: u32, c: u32, n: u32| before_draw(d));
-hook!(draw_up, slot::DRAW_UP, |d, t: u32, n: u32, v: P, s: u32| before_draw(d));
+hook!(draw_up, slot::DRAW_UP, |d, t: u32, n: u32, v: P, s: u32| {
+    // SAFETY: the game's own arguments.
+    if unsafe { before_draw_up(d, t, n, v, s) } {
+        return 0;
+    }
+});
 hook!(draw_indexed_up, slot::DRAW_INDEXED_UP, |d, t: u32, a: u32, b: u32, n: u32, i: P, f: u32, v: P, s: u32| {
     before_draw(d)
 });

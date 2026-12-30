@@ -272,6 +272,7 @@ def refresh(bundle, trim, client=None):
     heights.build(bundle)
     barriers.advice('barriers', bundle)
     barriers.advice('drops', bundle, client)
+    barriers.advice('stops', bundle, client)
     bundle.write_json(done, 'frame.json')
     return True
 

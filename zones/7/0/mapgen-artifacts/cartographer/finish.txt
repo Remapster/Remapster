@@ -1,159 +1,142 @@
-finish: NOT OK, 4 of 4 checks to look at
-  lint: NOT OK, 63 slivers
-  reach: NOT OK, 2 problems: island 13.7 yalm² at J-8/b1; island 11.7 yalm² at K-8/b2; 37 more a handoff says is meant
+finish: NOT OK, 3 of 4 checks to look at
+  lint: NOT OK, 30 slivers
+  reach: OK: nothing but 46 places a handoff says are meant
   doors: NOT OK, 20 doors to look at: _072 wall through at E-7/c4; _073 wall through at E-7/d4; _071 wall through at E-7/a4; _075 wall through at J-8/c2; _076 wall through at J-8/d2; _077 wall through at K-8/d2; _078 wall through at J-8/b2; _07h no line at J-8/c3; _07i no line at J-8/b4; _079 wall through at J-8/a4; _07j no line at K-9/a1; _07b wall through at K-9/c1; _07a wall through at K-9/b1; _07k no line at J-9/b2; _07l no line at J-9/b3; _07m no line at J-9/d3; _07d wall through at J-9/c4; _07e narrow at K-9/a4; _07f wall through at J-10/c1; _07g wall through at J-10/b2
-  drops: NOT OK, 2255 beside walked floor with no drawn line, the tallest 20.3 yalm (439 more with a line just off, 1071 elsewhere)
+  drops: NOT OK, 2256 beside walked floor with no drawn line, the tallest 20.3 yalm (442 more with a line just off, 1066 elsewhere)
 
 == lint ==
-sliver: floor-356: a floor piece of 1.6 px² (under 3)  at 1293.5,1026.1
-sliver: floor-405: a part narrower than 0.8 px, 2.0 px² in 1274.1 1028.5 1277.59 1030.4  at 1275.9,1029.4
-sliver: floor-314: a part narrower than 0.8 px, 1.9 px² in 1336.61 1030.4 1340.39 1032.49  at 1338.2,1031.5
-sliver: floor-306: a part narrower than 0.8 px, 1.9 px² in 1317.91 1030.81 1321.6 1033.9  at 1319.5,1031.9
-sliver: floor-319: a part narrower than 0.8 px, 3.0 px² in 1304.3 1030.71 1309.58 1033.5  at 1307.5,1032.2
-sliver: floor-421: a floor piece of 1.0 px² (under 3)  at 1348.9,1033.2
-sliver: floor-408: a part narrower than 0.8 px, 1.3 px² in 1278.91 1033 1281.09 1033.8  at 1280,1033.4
-sliver: floor-301: a part narrower than 0.8 px, 5.2 px² in 1337.1 1033.1 1343.59 1037.69  at 1338.5,1035.1
-sliver: floor-419: a floor piece of 1.1 px² (under 3)  at 1279.8,1037.2
-sliver: floor-416: a floor piece of 1.5 px² (under 3)  at 1317.8,1037.2
-sliver: floor-417: a floor piece of 1.5 px² (under 3)  at 1354.5,1038.4
-sliver: floor-313: a part narrower than 0.8 px, 1.8 px² in 1264.2 1037.11 1265 1041.49  at 1264.5,1039.8
-sliver: floor-337: a part narrower than 0.8 px, 1.3 px² in 1292.5 1039.4 1294.58 1041.48  at 1293,1040.2
-sliver: floor-301: a part narrower than 0.8 px, 1.3 px² in 1315.32 1040.9 1317.89 1043  at 1316.8,1042
-sliver: floor-301: a part narrower than 0.8 px, 1.4 px² in 1314.63 1041.61 1317 1044.29  at 1315.9,1043.1
-sliver: floor-303: a part narrower than 0.8 px, 1.7 px² in 1360.7 1041.8 1362.3 1044.5  at 1361.6,1043.2
-sliver: floor-314: a part narrower than 0.8 px, 1.3 px² in 1362.5 1042.41 1364.5 1046.09  at 1363.8,1044.3
-sliver: floor-314: a part narrower than 0.8 px, 2.8 px² in 1364.5 1043.61 1367.51 1049.29  at 1366.3,1046.5
-sliver: floor-313: a part narrower than 0.8 px, 4.9 px² in 1259.53 1043.51 1265 1051.6  at 1263.2,1047.6
-sliver: floor-420: a floor piece of 1.1 px² (under 3)  at 1326.2,1048
-sliver: floor-313: a part narrower than 0.8 px, 3.5 px² in 1252.1 1060.91 1253.4 1066.89  at 1252.5,1063.4
-sliver: floor-301: a part narrower than 0.8 px, 1.5 px² in 1261.41 1067.11 1263.9 1069  at 1262.3,1068.1
-sliver: floor-413: a floor piece of 2.0 px² (under 3)  at 1361.9,1073.8
-sliver: floor-318: a part narrower than 0.8 px, 2.2 px² in 1255.31 1080.3 1257.5 1085.59  at 1256.4,1083.1
-sliver: floor-301: a part narrower than 0.8 px, 1.4 px² in 1264.9 1091.32 1267 1093.89  at 1266.2,1092.8
-sliver: floor-306: a part narrower than 0.8 px, 2.1 px² in 1254.91 1093.91 1257.8 1097.6  at 1256,1095.8
-sliver: floor-303: a part narrower than 0.8 px, 2.3 px² in 1369.7 1095.31 1371.3 1100.4  at 1370.6,1097.8
-sliver: floor-303: a part narrower than 0.8 px, 5.0 px² in 1367.6 1095.01 1370.3 1103.69  at 1370,1099.2
-sliver: floor-411: a part narrower than 0.8 px, 3.5 px² in 1269.2 1098.5 1272.5 1104.1  at 1271.7,1101.2
-sliver: floor-303: a part narrower than 0.8 px, 1.6 px² in 1366.2 1099.03 1367.31 1103.39  at 1366.8,1101.2
-sliver: floor-301: a part narrower than 0.8 px, 2.0 px² in 1273 1102.41 1274.3 1105.59  at 1273.9,1103.6
-sliver: floor-303: a part narrower than 0.8 px, 1.6 px² in 1359.1 1106.31 1360.59 1109.6  at 1360.1,1107.4
-sliver: floor-302: a part narrower than 0.8 px, 1.5 px² in 1268.91 1108.3 1271 1110.49  at 1270.2,1109.3
-sliver: floor-303: a part narrower than 0.8 px, 1.5 px² in 1365.6 1110.71 1368.14 1113.09  at 1367,1111.9
-sliver: floor-412: a floor piece of 2.2 px² (under 3)  at 1269.6,1112.6
-sliver: floor-302: a part narrower than 0.8 px, 1.8 px² in 1258.22 1113.1 1261.69 1115.19  at 1259,1114.3
-sliver: floor-301: a part narrower than 0.8 px, 1.4 px² in 1265.61 1114.2 1268.6 1116.59  at 1266.8,1115.3
-sliver: floor-302: a part narrower than 0.8 px, 2.0 px² in 1260.1 1114.4 1263.5 1117.39  at 1260.9,1115.8
-sliver: floor-410: a part narrower than 0.8 px, 4.0 px² in 1363 1116.6 1363.8 1122.9  at 1363.4,1119.5
-sliver: floor-302: a part narrower than 0.8 px, 1.3 px² in 1252.7 1127.81 1254.05 1131.99  at 1253.3,1129.8
-sliver: floor-302: a part narrower than 0.8 px, 1.5 px² in 1258.2 1129.01 1259.44 1131.09  at 1258.8,1130.2
-sliver: floor-303: a part narrower than 0.8 px, 2.7 px² in 1350.76 1130.61 1353 1134.89  at 1351.9,1132.8
-sliver: floor-302: a part narrower than 0.8 px, 2.2 px² in 1256.5 1131.11 1257.9 1135.39  at 1257.2,1133.2
-sliver: floor-302: a part narrower than 0.8 px, 1.5 px² in 1255.2 1132.91 1256.89 1135.19  at 1256,1134
-sliver: floor-414: a floor piece of 2.0 px² (under 3)  at 1263.4,1142.8
-sliver: floor-303: a part narrower than 0.8 px, 2.2 px² in 1363.41 1141.61 1369.39 1146.09  at 1367.2,1143.3
-sliver: floor-301: a part narrower than 0.8 px, 1.3 px² in 1357.23 1146.41 1359.4 1148.69  at 1358.5,1147.7
-sliver: floor-403: a part narrower than 0.8 px, 1.4 px² in 1366.05 1149.61 1366.8 1152.59  at 1366.4,1151.3
-sliver: floor-415: a floor piece of 1.6 px² (under 3)  at 1375.7,1164.8
-sliver: floor-301: a part narrower than 0.8 px, 1.3 px² in 1283.31 1165.23 1285.59 1167.4  at 1284.8,1166.2
-sliver: floor-353: a floor piece of 1.9 px² (under 3)  at 1377.5,1166.4
-sliver: floor-302: a part narrower than 0.8 px, 1.3 px² in 1257 1168.31 1259.19 1170.3  at 1258.1,1169.3
-sliver: floor-331: a part narrower than 0.8 px, 1.5 px² in 1317.6 1168.5 1319.8 1170.59  at 1318.6,1169.5
-sliver: floor-316: a part narrower than 0.8 px, 1.7 px² in 1266.7 1169.2 1269.59 1170.62  at 1267.7,1170
-sliver: floor-316: a part narrower than 0.8 px, 2.8 px² in 1266.61 1170.51 1271.39 1172.4  at 1268,1171.4
-sliver: floor-302: a part narrower than 0.8 px, 3.1 px² in 1265.91 1172.16 1271.89 1174.86  at 1269.2,1173.7
-sliver: floor-302: a part narrower than 0.8 px, 1.5 px² in 1270.8 1173.2 1273.8 1174.29  at 1272.3,1173.8
-sliver: floor-304: a part narrower than 0.8 px, 1.3 px² in 1329.11 1174.2 1332.97 1175.31  at 1331,1174.8
-sliver: floor-304: a part narrower than 0.8 px, 1.8 px² in 1318.9 1173.5 1321.29 1176.15  at 1320,1175
-sliver: floor-304: a part narrower than 0.8 px, 1.6 px² in 1334.12 1175.6 1336.99 1177.4  at 1335.4,1176.5
-sliver: floor-304: a part narrower than 0.8 px, 1.9 px² in 1328.72 1177 1333.19 1178.3  at 1330.5,1177.7
-sliver: floor-304: a part narrower than 0.8 px, 2.3 px² in 1331.6 1177.7 1336.69 1179.3  at 1334.5,1178.6
-sliver: floor-418: a floor piece of 1.3 px² (under 3)  at 1280.7,1179.1
-out/drawing.svg: 63 slivers
+sliver: floor-319: a part narrower than 0.8 px, 1.8 px² in 1306 1031.26 1309.73 1033  at 1307.8,1032
+sliver: floor-314: a part narrower than 0.8 px, 1.8 px² in 1336.76 1030.92 1339.97 1032.99  at 1337.2,1032.4
+sliver: floor-450: a part narrower than 0.8 px, 5.8 px² in 1338.26 1033 1347.21 1035.49  at 1339.1,1034.2
+sliver: floor-319: a part narrower than 0.8 px, 1.6 px² in 1333.27 1040 1335 1043.46  at 1334.4,1041.6
+sliver: floor-313: a part narrower than 0.8 px, 2.3 px² in 1263.51 1042.12 1264.84 1046.21  at 1264.4,1043.9
+sliver: floor-319: a part narrower than 0.8 px, 9.8 px² in 1321.51 1041.29 1332.05 1047.75  at 1322.5,1043.9
+sliver: floor-314: a part narrower than 0.8 px, 2.4 px² in 1363.89 1041.53 1366.49 1047.23  at 1365.5,1044.9
+sliver: floor-314: a part narrower than 0.8 px, 5.4 px² in 1361.51 1040.01 1366.49 1049.5  at 1364.3,1045.4
+sliver: floor-313: a part narrower than 0.8 px, 4.4 px² in 1252 1058.26 1255.74 1065.23  at 1253.1,1061.6
+sliver: floor-401: a part narrower than 0.8 px, 2.8 px² in 1260.75 1078.03 1262.49 1083.46  at 1261.5,1080.6
+sliver: floor-431: a part narrower than 0.8 px, 5.3 px² in 1365.75 1077.5 1369.06 1085.98  at 1367.7,1082.4
+sliver: floor-318: a part narrower than 0.8 px, 2.3 px² in 1255.26 1081.75 1257 1085.98  at 1256,1083.7
+sliver: floor-318: a part narrower than 0.8 px, 3.4 px² in 1268.78 1098.5 1272.75 1104.75  at 1272,1102.1
+sliver: floor-452: a part narrower than 0.8 px, 2.5 px² in 1272.25 1101.28 1274.25 1108.75  at 1273.1,1106
+sliver: floor-302: a part narrower than 0.8 px, 5.3 px² in 1266.77 1103.25 1271.75 1110.23  at 1270.1,1107.6
+sliver: floor-453: a part narrower than 0.8 px, 3.0 px² in 1359 1105.27 1362.22 1109.75  at 1359.8,1108.2
+sliver: floor-301: a part narrower than 0.8 px, 6.7 px² in 1355.9 1128 1365.48 1129.5  at 1360.2,1128.8
+sliver: floor-301: a part narrower than 0.8 px, 3.5 px² in 1351.25 1133.52 1352.5 1139.73  at 1351.8,1135.8
+sliver: floor-301: a part narrower than 0.8 px, 8.4 px² in 1350.25 1131.69 1354.49 1143.25  at 1350.7,1137.5
+sliver: floor-301: a part narrower than 0.8 px, 2.0 px² in 1353.51 1141 1358.23 1142  at 1354.7,1141.4
+sliver: floor-302: a part narrower than 0.8 px, 2.3 px² in 1257.5 1150.27 1258.25 1155.25  at 1257.9,1153.1
+sliver: floor-459: a floor piece of 1.5 px² (under 3)  at 1257.3,1156.9
+sliver: floor-432: a floor piece of 1.9 px² (under 3)  at 1373.2,1160.5
+sliver: floor-304: a part narrower than 0.8 px, 10.8 px² in 1291 1159.5 1304.33 1166.7  at 1302,1162.8
+sliver: floor-301: a part narrower than 0.8 px, 6.8 px² in 1302.51 1161.52 1307.74 1170.74  at 1305.5,1166.2
+sliver: floor-455: a part narrower than 0.8 px, 3.3 px² in 1322 1167 1326.97 1170.47  at 1325.6,1169
+sliver: floor-302: a part narrower than 0.8 px, 1.8 px² in 1257.76 1168.27 1261.99 1171.23  at 1258.7,1169.8
+sliver: floor-457: a part narrower than 0.8 px, 2.3 px² in 1266.75 1169.25 1270.97 1171.25  at 1268.5,1170.1
+sliver: floor-342: a part narrower than 0.8 px, 2.1 px² in 1282.01 1170.79 1285.46 1174.24  at 1283.4,1173.2
+sliver: floor-302: a part narrower than 0.8 px, 1.9 px² in 1266.44 1172.11 1270.75 1174.25  at 1268.9,1173.5
+out/drawing.svg: 30 slivers
 
 == reach ==
-reach: NOT OK, 2 problems: island 13.7 yalm² at J-8/b1; island 11.7 yalm² at K-8/b2; 37 more a handoff says is meant
+reach: OK: nothing but 46 places a handoff says are meant
   meant: exit z074 not reachable (meant: exit-z074-drop)
-  meant: island 14296.5 yalm² at K-9/a1 (meant: tor-floor)
-  meant: island 159.0 yalm² at J-8/b3 (meant: tor-floor)
-  meant: island 72.7 yalm² at J-9/d3 (meant: tor-floor)
-  meant: island 59.8 yalm² at J-8/b4 (meant: tor-floor)
-  meant: island 51.2 yalm² at J-8/b4 (meant: tor-floor)
-  meant: island 51.2 yalm² at J-9/b2 (meant: tor-floor)
-  meant: island 49.6 yalm² at J-8/b4 (meant: tor-floor)
-  meant: island 47.3 yalm² at K-8/a3 (meant: tor-floor)
-  meant: island 44.1 yalm² at K-8/a4 (meant: tor-floor)
-  meant: island 42.2 yalm² at J-8/b4 (meant: tor-floor)
-  meant: island 34.8 yalm² at K-9/a1 (meant: tor-floor)
-  meant: island 34.0 yalm² at J-9/b3 (meant: tor-floor)
-  meant: island 31.2 yalm² at J-9/b3 (meant: tor-floor)
-  meant: island 27.3 yalm² at K-9/a3 (meant: tor-floor)
-  meant: island 27.0 yalm² at J-9/b3 (meant: tor-floor)
-  meant: island 26.2 yalm² at J-9/d3 (meant: tor-floor)
-  meant: island 24.2 yalm² at K-8/a3 (meant: tor-floor)
-  meant: island 21.1 yalm² at J-8/c3 (meant: tor-floor)
-  meant: island 21.1 yalm² at K-9/a2 (meant: tor-floor)
-  meant: island 19.5 yalm² at K-8/a4 (meant: tor-floor)
+  meant: island 14524.2 yalm² at K-9/a1 (meant: tor-floor)
+  meant: island 257.0 yalm² at K-8/a3 (meant: tor-floor)
+  meant: island 236.3 yalm² at J-8/c3 (meant: tor-floor)
+  meant: island 195.3 yalm² at K-9/a1 (meant: tor-floor)
+  meant: island 107.0 yalm² at K-8/a4 (meant: tor-floor)
+  meant: island 98.8 yalm² at K-9/a2 (meant: tor-floor)
+  meant: island 93.4 yalm² at J-8/b3 (meant: tor-floor)
+  meant: island 85.9 yalm² at J-8/b4 (meant: tor-floor)
+  meant: island 84.0 yalm² at J-9/b3 (meant: tor-floor)
+  meant: island 74.6 yalm² at J-9/b2 (meant: tor-floor)
+  meant: island 62.1 yalm² at K-9/a3 (meant: tor-floor)
+  meant: island 55.5 yalm² at J-9/b3 (meant: tor-floor)
+  meant: island 55.1 yalm² at J-9/b1 (meant: tor-floor)
+  meant: island 54.7 yalm² at J-8/b4 (meant: tor-floor)
+  meant: island 49.2 yalm² at K-9/a1 (meant: tor-floor)
+  meant: island 41.8 yalm² at J-9/b3 (meant: tor-floor)
+  meant: island 34.8 yalm² at K-9/a2 (meant: tor-floor)
+  meant: island 30.1 yalm² at K-9/a3 (meant: tor-floor)
+  meant: island 29.7 yalm² at J-8/b3 (meant: tor-floor)
+  meant: island 25.4 yalm² at J-9/b3 (meant: tor-floor)
+  meant: island 23.8 yalm² at J-8/c3 (meant: tor-floor)
+  meant: island 23.8 yalm² at J-9/b3 (meant: tor-floor)
+  meant: island 21.5 yalm² at K-9/a2 (meant: tor-floor)
+  meant: island 20.7 yalm² at J-9/c3 (meant: tor-floor)
   meant: island 19.1 yalm² at K-9/a2 (meant: tor-floor)
-  meant: island 18.7 yalm² at K-9/a1 (meant: tor-floor)
-  meant: island 18.7 yalm² at J-9/c3 (meant: tor-floor)
-  meant: island 15.6 yalm² at K-8/a3 (meant: tor-floor)
-  meant: island 15.2 yalm² at K-8/a4 (meant: tor-floor)
-  meant: island 14.1 yalm² at J-8/d3 (meant: tor-floor)
-  meant: island 12.5 yalm² at K-8/a3 (meant: tor-floor)
-  meant: island 12.1 yalm² at J-8/d3 (meant: tor-floor)
-  meant: island 12.1 yalm² at J-9/b1 (meant: tor-floor)
-  meant: island 11.3 yalm² at J-8/c3 (meant: tor-floor)
-  meant: island 10.2 yalm² at J-8/b3 (meant: tor-floor)
-  meant: island 9.8 yalm² at K-8/a4 (meant: tor-floor)
-  meant: island 9.8 yalm² at J-9/c3 (meant: tor-floor)
-  meant: island 9.4 yalm² at K-8/a3 (meant: tor-floor)
-  meant: island 9.4 yalm² at K-9/a1 (meant: tor-floor)
-  meant: island 9.4 yalm² at K-9/a3 (meant: tor-floor)
+  meant: island 19.1 yalm² at J-9/d3 (meant: tor-floor)
+  meant: island 18.7 yalm² at J-9/d3 (meant: tor-floor)
+  meant: island 18.0 yalm² at J-9/b2 (meant: tor-floor)
+  meant: island 17.2 yalm² at J-9/c3 (meant: tor-floor)
+  meant: island 15.2 yalm² at J-9/d3 (meant: tor-floor)
+  meant: island 14.5 yalm² at K-8/a3 (meant: tor-floor)
+  meant: island 14.1 yalm² at K-9/a2 (meant: tor-floor)
+  meant: island 13.7 yalm² at J-8/b1 (meant: nooks)
+  meant: island 13.7 yalm² at J-8/b4 (meant: tor-floor)
+  meant: island 13.3 yalm² at J-8/c3 (meant: tor-floor)
+  meant: island 12.5 yalm² at K-9/a3 (meant: tor-floor)
+  meant: island 12.1 yalm² at J-8/b3 (meant: tor-floor)
+  meant: island 12.1 yalm² at K-9/a1 (meant: tor-floor)
+  meant: island 11.7 yalm² at K-8/b2 (meant: nooks-2)
+  meant: island 11.3 yalm² at J-9/b2 (meant: tor-floor)
+  meant: island 11.3 yalm² at J-9/c3 (meant: tor-floor)
+  meant: island 10.5 yalm² at J-9/d3 (meant: tor-floor)
+  meant: island 9.8 yalm² at J-8/c3 (meant: tor-floor)
+  meant: island 9.8 yalm² at K-9/a1 (meant: tor-floor)
+  meant: island 9.4 yalm² at K-8/a4 (meant: tor-floor)
 out/drawing.svg: reach from the exits (openings under 0.8 px count as shut)
   exit z074 to zone 8: NOT reachable: its floor (1652 px²) is walled off from the other exits; ledge-4 shuts it (people can only drop out of it there, 5.3 yalm, not get in)  at 1008,893.6 H-7/b2
-  island 14296.5 yalm² at K-9/a1, box 1262 1037.5 1361.5 1171.5, cells J-8 K-8 J-9 K-9; walls round it: -
-  island 159.0 yalm² at J-8/b3, box 1263 1029.5 1299 1048, cells J-8; walls round it: -
-  island 72.7 yalm² at J-9/d3, box 1301 1162 1320 1175.5, cells J-9; walls round it: -
-  island 59.8 yalm² at J-8/b4, box 1254 1060.5 1266.5 1075, cells J-8; walls round it: -
-  island 51.2 yalm² at J-8/b4, box 1264 1070.5 1271 1093.5, cells J-8 J-9; walls round it: -
-  island 51.2 yalm² at J-9/b2, box 1261 1116.5 1269.5 1146, cells J-9; walls round it: -
-  island 49.6 yalm² at J-8/b4, box 1256 1069 1261 1085.5, cells J-8; walls round it: -
-  island 47.3 yalm² at K-8/a3, box 1351 1034.5 1363.5 1044, cells K-8; walls round it: -
-  island 44.1 yalm² at K-8/a4, box 1359.5 1061 1370 1073.5, cells K-8; walls round it: -
-  island 42.2 yalm² at J-8/b4, box 1252 1050.5 1261 1068, cells J-8; walls round it: -
-  island 34.8 yalm² at K-9/a1, box 1358 1089 1363.5 1105, cells K-9; walls round it: -
-  island 34.0 yalm² at J-9/b3, box 1265.5 1170 1281.5 1177.5, cells J-9; walls round it: -
-  island 31.2 yalm² at J-9/b3, box 1274.5 1168.5 1288 1175.5, cells J-9; walls round it: -
-  island 27.3 yalm² at K-9/a3, box 1363.5 1150.5 1366 1167.5, cells K-9; walls round it: -
-  island 27.0 yalm² at J-9/b3, box 1259 1160.5 1265.5 1170.5, cells J-9; walls round it: -
-  island 26.2 yalm² at J-9/d3, box 1308.5 1163 1327.5 1168, cells J-9; walls round it: -
-  island 24.2 yalm² at K-8/a3, box 1347 1031 1360 1033.5, cells K-8; walls round it: -
-  island 21.1 yalm² at J-8/c3, box 1294 1033.5 1303 1040, cells J-8; walls round it: -
-  island 21.1 yalm² at K-9/a2, box 1361.5 1145.5 1367.5 1155, cells K-9; walls round it: -
-  island 19.5 yalm² at K-8/a4, box 1362 1070.5 1366 1078.5, cells K-8; walls round it: -
-  island 19.1 yalm² at K-9/a2, box 1354 1142.5 1360.5 1147.5, cells K-9; walls round it: -
-  island 18.7 yalm² at K-9/a1, box 1355 1105 1360 1118, cells K-9; walls round it: -
-  island 18.7 yalm² at J-9/c3, box 1284 1162.5 1289.5 1168.5, cells J-9; walls round it: -
-  island 15.6 yalm² at K-8/a3, box 1365.5 1050.5 1368 1059, cells K-8; walls round it: -
-  island 15.2 yalm² at K-8/a4, box 1362 1080 1364 1092, cells K-8 K-9; walls round it: -
-  island 14.1 yalm² at J-8/d3, box 1316.5 1040 1322 1046, cells J-8; walls round it: -
+  island 14524.2 yalm² at K-9/a1, box 1259.5 1039 1365 1171.5, cells J-8 K-8 J-9 K-9; walls round it: -
+  island 257.0 yalm² at K-8/a3, box 1332 1029.5 1372 1058.5, cells J-8 K-8; walls round it: -
+  island 236.3 yalm² at J-8/c3, box 1294 1030 1331 1050, cells J-8; walls round it: -
+  island 195.3 yalm² at K-9/a1, box 1353 1070 1364 1125.5, cells K-8 K-9; walls round it: -
+  island 107.0 yalm² at K-8/a4, box 1359 1042.5 1370 1074.5, cells K-8; walls round it: -
+  island 98.8 yalm² at K-9/a2, box 1350.5 1104 1367 1142, cells K-9; walls round it: -
+  island 93.4 yalm² at J-8/b3, box 1264 1030.5 1298 1042.5, cells J-8; walls round it: -
+  island 85.9 yalm² at J-8/b4, box 1254 1054 1265.5 1074.5, cells J-8; walls round it: -
+  island 84.0 yalm² at J-9/b3, box 1258 1145 1264.5 1170.5, cells J-9; walls round it: -
+  island 74.6 yalm² at J-9/b2, box 1256.5 1115 1265.5 1142, cells J-9; walls round it: -
+  island 62.1 yalm² at K-9/a3, box 1322 1167 1347 1176, cells J-9 K-9; walls round it: -
+  island 55.5 yalm² at J-9/b3, box 1273 1166 1290.5 1178.5, cells J-9; walls round it: wall-563
+  island 55.1 yalm² at J-9/b1, box 1254.5 1086 1270.5 1098.5, cells J-8 J-9; walls round it: -
+  island 54.7 yalm² at J-8/b4, box 1264 1069.5 1271 1090.5, cells J-8 J-9; walls round it: -
+  island 49.2 yalm² at K-9/a1, box 1361 1076.5 1367.5 1103.5, cells K-8 K-9; walls round it: -
+  island 41.8 yalm² at J-9/b3, box 1266.5 1169 1282.5 1173, cells J-9; walls round it: -
+  island 34.8 yalm² at K-9/a2, box 1358.5 1142 1371 1157.5, cells K-9; walls round it: -
+  island 30.1 yalm² at K-9/a3, box 1363 1150 1366 1168, cells K-9; walls round it: -
+  island 29.7 yalm² at J-8/b3, box 1254 1050.5 1261 1059.5, cells J-8; walls round it: -
+  island 25.4 yalm² at J-9/b3, box 1255 1156 1257.5 1167.5, cells J-9; walls round it: -
+  island 23.8 yalm² at J-8/c3, box 1276.5 1035.5 1291.5 1041, cells J-8; walls round it: -
+  island 23.8 yalm² at J-9/b3, box 1275.5 1169.5 1287 1175.5, cells J-9; walls round it: -
+  island 21.5 yalm² at K-9/a2, box 1362 1146 1367.5 1154.5, cells K-9; walls round it: -
+  island 20.7 yalm² at J-9/c3, box 1284 1161.5 1290 1168.5, cells J-9; walls round it: -
+  island 19.1 yalm² at K-9/a2, box 1355 1143 1360.5 1148, cells K-9; walls round it: -
+  island 19.1 yalm² at J-9/d3, box 1320 1169 1328.5 1175, cells J-9; walls round it: -
+  island 18.7 yalm² at J-9/d3, box 1307.5 1176 1319.5 1178, cells J-9; walls round it: -
+  island 18.0 yalm² at J-9/b2, box 1256 1140 1260 1150, cells J-9; walls round it: -
+  island 17.2 yalm² at J-9/c3, box 1303.5 1168.5 1312.5 1175, cells J-9; walls round it: -
+  island 15.2 yalm² at J-9/d3, box 1307.5 1170 1318 1173, cells J-9; walls round it: -
+  island 14.5 yalm² at K-8/a3, box 1365.5 1051.5 1367.5 1058.5, cells K-8; walls round it: -
+  island 14.1 yalm² at K-9/a2, box 1363 1116 1364.5 1123.5, cells K-9; walls round it: -
   island 13.7 yalm² at J-8/b1, box 1261.5 976.5 1264.5 980, cells J-8; walls round it: wall-570
-  island 12.5 yalm² at K-8/a3, box 1364.5 1045.5 1368.5 1052, cells K-8; walls round it: -
-  island 12.1 yalm² at J-8/d3, box 1335.5 1038 1338 1044, cells J-8; walls round it: -
-  island 12.1 yalm² at J-9/b1, box 1264 1092.5 1269.5 1097.5, cells J-9; walls round it: -
+  island 13.7 yalm² at J-8/b4, box 1260 1080.5 1263 1089, cells J-8 J-9; walls round it: -
+  island 13.3 yalm² at J-8/c3, box 1294 1033.5 1300 1038.5, cells J-8; walls round it: -
+  island 12.5 yalm² at K-9/a3, box 1350.5 1167.5 1363 1170, cells K-9; walls round it: -
+  island 12.1 yalm² at J-8/b3, box 1274 1028.5 1282.5 1031.5, cells J-8; walls round it: -
+  island 12.1 yalm² at K-9/a1, box 1368.5 1113 1370 1124, cells K-9; walls round it: -
   island 11.7 yalm² at K-8/b2, box 1401.5 1017.5 1405.5 1021, cells K-8; walls round it: wall-524
-  island 11.3 yalm² at J-8/c3, box 1282 1035.5 1290 1040, cells J-8; walls round it: -
-  island 10.2 yalm² at J-8/b3, box 1277 1032 1283 1034, cells J-8; walls round it: -
-  island 9.8 yalm² at K-8/a4, box 1360 1058 1364.5 1063, cells K-8; walls round it: -
-  island 9.8 yalm² at J-9/c3, box 1284 1171.5 1289 1176, cells J-9; walls round it: -
-  island 9.4 yalm² at K-8/a3, box 1363 1048 1364.5 1058, cells K-8; walls round it: -
-  island 9.4 yalm² at K-9/a1, box 1363 1116.5 1364 1123, cells K-9; walls round it: -
-  island 9.4 yalm² at K-9/a3, box 1370 1158 1372.5 1165, cells K-9; walls round it: -
+  island 11.3 yalm² at J-9/b2, box 1257.5 1136 1262.5 1143.5, cells J-9; walls round it: -
+  island 11.3 yalm² at J-9/c3, box 1303.5 1164 1307 1170, cells J-9; walls round it: -
+  island 10.5 yalm² at J-9/d3, box 1313 1172 1320 1175, cells J-9; walls round it: -
+  island 9.8 yalm² at J-8/c3, box 1293 1040.5 1299 1043, cells J-8; walls round it: -
+  island 9.8 yalm² at K-9/a1, box 1365.5 1084.5 1367.5 1093, cells K-8 K-9; walls round it: -
+  island 9.4 yalm² at K-8/a4, box 1357 1068.5 1361 1075.5, cells K-8; walls round it: -
   exit z070 to zone 198: reachable  at 922.3,1297.4 G-10/c3
   exit z072 to zone 8: reachable  at 903.2,818.5 G-6/c4
-  ink: judged by ../preview/map.svg; 17 gaps no wider than a line closed too (--json lists them)
+  ink: judged by ../preview/map.svg; 16 gaps no wider than a line closed too (--json lists them)
   the ink also closes gaps under 4 px wide and floor of under 400 px², often a strip between two lines, now and then part of a way: E-7/b4 (629,938); K-9/c1 (1417,1094); K-9/d1 (1455,1104); K-9/c1 (1436,1113); F-9/b2 (747,1129); F-9/b2 (747,1140)
-  3 exits, 1 not reachable; 38 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
+  3 exits, 1 not reachable; 45 islands; 0 walls cut a data floor piece (the rooms' floors only: the street's is not in this folder)
 
 == doors ==
 doors: NOT OK, 20 doors to look at: _072 wall through at E-7/c4; _073 wall through at E-7/d4; _071 wall through at E-7/a4; _075 wall through at J-8/c2; _076 wall through at J-8/d2; _077 wall through at K-8/d2; _078 wall through at J-8/b2; _07h no line at J-8/c3; _07i no line at J-8/b4; _079 wall through at J-8/a4; _07j no line at K-9/a1; _07b wall through at K-9/c1; _07a wall through at K-9/b1; _07k no line at J-9/b2; _07l no line at J-9/b3; _07m no line at J-9/d3; _07d wall through at J-9/c4; _07e narrow at K-9/a4; _07f wall through at J-10/c1; _07g wall through at J-10/b2
@@ -182,7 +165,7 @@ door _07c at 1380.1,1169.8 K-9/b3: open, opening 5.9 of 6.8 px; wall-532 (walls,
 out/drawing.svg: 22 doors: 1 narrow, 6 no line, 2 open, 13 wall through
 
 == drops ==
-layer land, box 0 0 2048 2048: 3765 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 2694, 439 of them with a line just off, the tallest other 20.3 yalm
+layer land, box 0 0 2048 2048: 3764 drops over 1 yalm, 1 yalm or longer, with no drawn line within 2 yalm in out/drawing.svg; beside walked floor 2698, 442 of them with a line just off, the tallest other 20.3 yalm
 beside walked floor, tallest first:
    20.3 yalm down (3.4 to -16.6), 3.5 long  (1290, 1164) -> (1289, 1166)
    20.0 yalm down (3.4 to -16.6), 1.2 long  (1290, 1163) -> (1290, 1163)  traced here, not drawn: wall-t981a5
@@ -224,7 +207,7 @@ beside walked floor, tallest first:
     5.7 yalm down (-6.9 to -12.2), 4.8 long  (1191, 1297) -> (1193, 1300)
     5.5 yalm down (-10.2 to -16.6), 1.0 long  (1305, 1173) -> (1304, 1172)
     5.0 yalm down (-14.2 to -19.6), 9.5 long  (1291, 1230) -> (1289, 1237)
-  and 2215 more, 5 yalm down or less (--top 0: all)
+  and 2216 more, 5 yalm down or less (--top 0: all)
 beside walked floor, but a drawn line runs just off it (often the same bank, drawn at its other edge), tallest first:
    51.2 yalm down (8.6 to -42.6), 2.0 long  (857, 807) -> (858, 808)  a drawn line 4.9 yalm off
    48.7 yalm down (6.1 to -42.6), 16.2 long  (979, 997) -> (979, 1010)  a drawn line 3 yalm off
@@ -266,7 +249,7 @@ beside walked floor, but a drawn line runs just off it (often the same bank, dra
     7.0 yalm down (-12.9 to -20.2), 4.7 long  (1202, 1162) -> (1203, 1165)  a drawn line 3.1 yalm off
     7.0 yalm down (10.8 to 3.8), 4.3 long  (717, 1005) -> (714, 1006)  a drawn line 3 yalm off
     7.0 yalm down (-13.6 to -20.6), 3.8 long  (1307, 942) -> (1307, 944)  traced here, not drawn: wall-t7768a  a drawn line 3 yalm off
-  and 399 more, 7 yalm down or less (--top 0: all)
+  and 402 more, 7 yalm down or less (--top 0: all)
 elsewhere, tallest first:
    50.7 yalm down (8.1 to -42.6), 4.3 long  (921, 1004) -> (924, 1005)  a drawn line 3.4 yalm off
    50.7 yalm down (8.1 to -42.6), 2.2 long  (845, 851) -> (845, 853)  a drawn line 4.2 yalm off
@@ -308,5 +291,5 @@ elsewhere, tallest first:
    29.3 yalm down (-12.9 to -42.6), 11.2 long  (1008, 1009) -> (1016, 1011)  a drawn line 4.5 yalm off
    29.3 yalm down (-13.2 to -42.6), 4.1 long  (847, 844) -> (848, 847)  a drawn line 4.4 yalm off
    29.0 yalm down (-13.6 to -42.6), 1.4 long  (1006, 1127) -> (1005, 1128)  a drawn line 2.7 yalm off
-  and 1031 more, 27.2 yalm down or less (--top 0: all)
-  11898.0 yalm in all
+  and 1026 more, 27.2 yalm down or less (--top 0: all)
+  11893.4 yalm in all
