@@ -34,7 +34,7 @@ XLINK = 'http://www.w3.org/1999/xlink'
 STYLE_ID = 'rm-tokens'
 DRAWING_LAYERS = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'slopes', 'doors', 'decorations']
 DECOR_LAYERS = ['water', 'stairs', 'landmarks', 'decorations']
-TREES = ('canopy', 'tree', 'conifer', 'palm', 'tree-bare', 'tree-jungle', 'tree-adoulin', 'bush', 'bamboo')           # what a wood can be of (L-07)
+TREES = ('canopy', 'tree', 'conifer', 'palm', 'tree-bare', 'tree-jungle', 'tree-adoulin', 'bush', 'bamboo', 'pine')           # what a wood can be of (L-07)
 CHAINS = ('crystal-chain',)               # what compose lays along a line, data-chain (L-06)
 DECOR_ALWAYS = ('landmarks', 'decorations')
 # The map draws no door symbols (2026-12-19): pieces on this layer are read into their own group, which compose skips
