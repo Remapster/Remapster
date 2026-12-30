@@ -1,4 +1,4 @@
-# Bastok Markets 235/0, cartographer, round r0 (regeneration ticket)
+# Bastok Markets 235/0, cartographer, round r1 (regeneration ticket)
 
 I went on from the last drawing and changed only what the new remarks and F053 ask for.
 
@@ -8,8 +8,9 @@ I went on from the last drawing and changed only what the new remarks and F053 a
 - auction-hall-no-floor: done. The floor inside the house and the line at x 606 (wall-t64e6c) are out. The porch's floor ends at the round front, at x 668 in the middle. The porch, the steps and the walls round the house are as they were.
 - auction-hall (2026-12-16): no longer followed, see Unsure.
 
-## Finding
-- F053: fixed. wall-tcfad3 runs on the three circles as arcs of radius 27 px.
+## Findings
+- F056 (r1): fixed. ledge-5 closed the head of the sunken stairs from Firewater Circle to the street by the Goldsmiths' Guild. It was my mistake, from the run of 2026-12-23: no drop stands there. The line is out and the way is open.
+- F053 (r0): fixed. wall-tcfad3 runs on the three circles as arcs of radius 27 px.
 
 ## On purpose
 - The front of the auction house has no wall: the outline of the decorator's gold is its line.
