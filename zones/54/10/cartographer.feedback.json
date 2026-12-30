@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "south-west-cave-ledge",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Cell E-11: draw a natural ledge in the small cave, from the corner of the wall at about (677,1352) by (677,1358), (678,1364) and (678,1372) to the rock at its south end, then along the west side of this rock by (673,1375) and (672,1380) to about (674,1383), where it ends in the open. The low side is the west, the high side the east. Leave the floor south of the rock open, from about y 1384 to the south wall: people walk up there.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the height map falls from between 14 and 15 yalms to between 8 and 11 within 2 px along this line, and nobody can walk up it; only south of the rock does the floor rise evenly (W-05). Tried in the game on 2026-12-30: people get down over this line and never back up.",
+   "applies_to": {
+    "box": [
+     167.0,
+     337.0,
+     172.5,
+     347.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "neighbour-caves-south",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Cells F-10 to H-11: draw two small parts of map 54/5 (Map #7), paler than this map. (A) The way that joins the openings at about (826,1248) and (710,1376), through two caves. No side chamber hangs on this way itself. The corridor that leaves it to the south leads away to a larger group of chambers; it fades out at its mouth, at y 1400, and is not drawn beyond that. Line 1: (820,1241) (814,1236) (812,1230) (807,1228) (796,1230) (790,1238) (787,1252) (788,1260) (794,1264) (794,1284) (788,1290) (776,1294) (773,1304) (774,1314) (780,1318) (782,1330) (794,1332) (794,1364) (800,1371) (799,1381) (794,1382) (781,1370) (752,1370) (749,1364) (739,1362) (736,1357) (719,1357) (711,1361) (709,1369). Line 2: (710,1383) (715,1389) (722,1390) (724,1394) (730,1397) (730,1400). Line 3: (745,1400) (748,1398) (749,1389) (760,1388) (763,1382) (780,1382) (787,1388) (788,1394) (793,1396) (802,1395) (810,1387) (813,1368) (812,1364) (806,1360) (806,1331) (808,1326) (818,1323) (820,1318) (824,1317) (825,1312) (819,1306) (818,1300) (812,1299) (810,1296) (810,1286) (805,1275) (806,1261) (804,1256) (800,1254) (799,1248) (801,1243) (806,1242) (816,1253) (824,1254). (B) The two small caves between the openings at about (957,1312) and (992,1404), whole. Line 4: (960,1305) (966,1304) (967,1296) (972,1293) (973,1288) (978,1288) (980,1293) (984,1294) (986,1287) (992,1286) (999,1292) (1005,1293) (1010,1299) (1011,1306) (1016,1309) (1018,1318) (1008,1330) (1001,1332) (998,1341) (998,1356) (1010,1358) (1012,1370) (1016,1370) (1019,1376) (1016,1393) (1004,1398) (998,1405). Line 5: (960,1319) (966,1320) (974,1330) (988,1337) (984,1361) (974,1365) (972,1370) (967,1372) (967,1376) (973,1382) (974,1388) (980,1389) (982,1392) (985,1404). At (957,1305) and (957,1318) join both lines to the ends of this map's walls. How: the floor of each part goes in `context`, class rm-f-floor_field, as one shape between the lines given; compose makes it paler by itself. Its edge stays 5 px away from this map's own floor at every opening named here: a floor in `context` that touches the map's floor is taken for a short way past a passage, and compose then fades it out half way and draws a line across its open ends. The lines go in `walls`, class rm-s-wall, each with data-unreached=\"1\": here that only makes them half as strong, it does not say that nobody gets there. Let each line begin on the end of this map's wall at the opening. Take out the short ways in `context` that are at these openings now (floor-51, floor-52, floor-53 and floor-54); the new floor stands in their place. The openings stay open, with their door frames. Leave out the neighbour's rocks, pillars, decks and steps. Where a part ends, leave it open, with no line across. No name and no arrow. The passage at (1120,1440) stays as it is.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden asked on 2026-12-30 to include the floor and walls of the zone's neighbouring maps, lighter, where it is a small area that connects in. A small side chamber or dead end that hangs on a joining way belongs to it; a larger group of chambers or a long tunnel does not. This is a try on this zone and no general rule yet; here it goes before E-02, E-03 and Z-02, which draw only a short way past a passage. So a player sees which openings belong together. The openings are measured on both maps and meet.",
+   "applies_to": {
+    "box": [
+     175.0,
+     305.0,
+     257.0,
+     353.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

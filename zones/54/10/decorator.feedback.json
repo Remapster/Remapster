@@ -9,6 +9,40 @@
    "kind": "draw",
    "text": "The edges in G-10 at about px (863, 1270), G-10 at about px (929, 1291). The map shows a red one-way arrow at each, drop.west-ledge, drop.east-ledge, from the high ground down to the low ground. In the game nobody can drop there. Remove both arrows and draw no other ones here. The ledge lines stay, without a gap.",
    "why": "tried in the game on 2026-12-27 by the tester of remy, entered at the request of Akaden. The client's own collision stopped the tester. An upright wall that nobody can see stands along the edge in the collision; neither the heights nor the 3D view show it. 0 of 3 places along each edge let the tester drop, and nobody climbs up either."
+  },
+  {
+   "id": "ilrusi-atoll-name",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "H-4: add the name \"Ilrusi Atoll\", one line, type region, no arrow, on the empty paper just above the north end of the tunnel that runs from about (960,545) to (992,497) px, centred at about (992,470). Keep it clear of the chamber on the left, of the hall that begins at about (1045,532) and of the grid line at y 448.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the game's exits have an Assault entrance to Ilrusi Atoll at about (959,551), at the mouth of this tunnel. A way that only an Assault leads through carries the name of the place behind it, without an exit arrow (N-01).",
+   "applies_to": {
+    "box": [
+     222.5,
+     112.5,
+     273.75,
+     138.75
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "east-inlet-open",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "L-10: do not close the sea inlet with a point at about (1565,1270) px. End the north bank at about (1562,1262) and the south bank at about (1565,1281), leave the gap between them open, and let the water fade out through it to the east.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the game map shows the two banks stopping apart here with water between them, so the sea runs on past the edge of the data and is not closed by a line.",
+   "applies_to": {
+    "box": [
+     382.5,
+     308.75,
+     397.5,
+     326.25
+    ]
+   },
+   "units": "map"
   }
  ]
 }

@@ -1,0 +1,57 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "close-ruin-wall-gap",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "In D-6, close the gap in the ruined wall between wall-3 and wall-4: draw one straight built wall from px (553, 720) to (553, 783). wall-2 still joins it at (553, 733). The doorway of the ruin further south-east, at about (598, 829), stays open.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the wall is only broken lower between y 742 and 749, about 2 yalms high in the height map, and the data that stops people runs on there without a gap. Tried in the game on 2026-12-30 from both sides: nobody gets through. An opening on the map would say that people can walk through (W-05, W-08).",
+   "applies_to": {
+    "box": [
+     136.25,
+     178.75,
+     140.25,
+     197.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "close-shut-ruin-door",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "In E-7, close the opening in the ruined wall between wall-7 and wall-8: draw one straight built wall from px (618, 838) to (650, 838). wall-7 still goes up from (618, 838) to (618, 810). The other doorway of the ruin, at about (598, 829), stays open: its door stands open in the game.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the 3D view shows a wooden double door standing shut there, and the data that stops people closes the whole opening from both sides. The game's list of things one can click names no door in this zone, and what moves in the game has a door id in the data, which this door has not. So E-01 asks for a wall line. The walkable floor runs on under the door, so it does not show this.",
+   "applies_to": {
+    "box": [
+     152.5,
+     207.5,
+     164.5,
+     211.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "spire-ground-plain-floor",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "In F-8 to F-11, make the way to the Spire and the ground round it ordinary floor. floor-6 stays on floor-L0 in the shape it has now, joined without a seam to the floor of the western ground at y 1056. Its outline, wall-22, gets the full strength of the other natural walls: take data-unreached off it. It goes from px (787, 1056) down the west side, round the closed south end at about y 1358, and up the east side to (813, 1056). Nothing fades and no line is pale. No line crosses the way. The gate at y 1056 (wall-13 and wall-14) stays, with its opening of about 10 px. The floor goes on whole under the Spire.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden called the way drawn as an exit, and the ground of the Spire drawn unlike the rest, a problem on 2026-12-30, on Promyvion - Holla and in the same way here. The floor round the Spire is Akaden's wish: the data has walkable floor only as far as y 1119, and none round the Spire. So this ground is not drawn as a part nobody can reach (F-03), and does not fade as past an exit (E-02). The gate is a real doorway in the height map and leaves the way open.",
+   "applies_to": {
+    "box": [
+     167.5,
+     261.5,
+     232.5,
+     340.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
