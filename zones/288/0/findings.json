@@ -206,6 +206,60 @@
     "K-13": "small corner of the south bank, clean"
    },
    "summary": "The walls, ways, pits and tunnels match the data and the game map, and every way is open. What regeneration ticket #289 asks for is not on the map: the big trees are still conifers and the bare trunks still stand where crystal-cluster belongs."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T08:13Z",
+   "reviewed": {
+    "decor.svg": "40946b607c79bc9bcd8ea43947ddf25bbc827097",
+    "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "5fa0dd2d788bfa8c84e85f956e71cadd514bb801"
+   },
+   "coverage": {
+    "F-4": "the closed north end is unchanged, clean",
+    "F-5": "tree-1 is tree-giant with its foot in the bite; the way beside it is wide and open",
+    "E-6": "banks unchanged; the crown of tree-3 stands on the land, clear of the way",
+    "F-6": "tree-2 is tree-giant; its crown leaves a wide band of floor west of it, the way reads open",
+    "E-7": "tree-3 and trunk-1 are the new stencils in their bites; way west of trunk-1 open",
+    "F-7": "tree-4 is tree-giant, the way and the dead end west of it stay clear",
+    "D-7": "west bend unchanged; the crown edge of tree-3 lies on land",
+    "D-8": "foot of the west bend closed, clean",
+    "E-8": "trunk-2 stands back on the land and the way past it is clear; tree-5 is tree-giant beside the pit, which stays free",
+    "H-7": "tree-9 is tree-giant; its crown stops short of the tunnel's mouth, which stays open",
+    "G-8": "tree-8, trunk-3 and trunk-5 are the new stencils; a clear band of floor runs between the two clusters and past the pit",
+    "H-8": "crystal-cluster stands in the closed ring as asked; the glade is clear",
+    "F-8": "tree-6 and trunk-4 are the new stencils in their bites; the narrow way beside tree-5 is clear",
+    "E-9": "tree-7 and trunk-12 are the new stencils; the crown only touches the bank, way open",
+    "F-9": "trunk-6 and trunk-9 stand back on the land, the ways past them are clear",
+    "G-9": "trunk-10 and trunk-14 are crystal-cluster in their bites; narrow way clear, tip of tree-11 only touches its bank",
+    "H-9": "four clusters stand in their bites, the crossing is open",
+    "I-9": "tree-18 is tree-giant, foot in its bite, the central way below it clear",
+    "I-10": "pit-east clear; trunk-19 in its bite; crown of tree-17 lies over the mouth of the narrow way",
+    "K-9": "edge of the crown of tree-19 lies on land; clearing bank unchanged",
+    "L-9": "great tree has tree-giant with its foot inside the unchanged outline; the crown rises above it and still reads as one tree",
+    "K-10": "narrow way to the clearing open and unchanged",
+    "L-10": "closed east end of the clearing, clean",
+    "J-9": "tree-19 stands over its bite; the loose top of tree-20 lies over the way, which shows on both sides and between its branches",
+    "J-10": "tree-20 and three clusters are the new stencils in their bites; ways round the island read open",
+    "E-10": "trunk-15 stands back on the land, its tip short; the glade's foot is clear",
+    "F-10": "tunnel-southwest unchanged and right; the crown of tree-12 lies on land",
+    "E-11": "west end of the south way, unchanged and clean",
+    "F-11": "tree-12 is tree-giant in its bite, the way below it clear",
+    "G-10": "pit-south free, trunk-18 ends below it; tree-11 stands clear above the cluster in the ring; open floor goes round both rings",
+    "H-10": "tree-15 and tree-16 stand partly over land here, the ways above are clean",
+    "G-11": "clusters stand in their bites and trunk-26 back on the land; both ways round the island are clear",
+    "H-11": "crowns of tree-15 and tree-16 lie over the narrow way as on the game map; at zoom 6 it goes on at both sides of each; south way clear",
+    "I-11": "tree-17 is tree-giant; the bend stays wide open east and south of it",
+    "J-11": "tree-21 and trunk-21 are the new stencils in their bites; the tree's crown only touches the way's bank",
+    "K-11": "narrow way south shows a clear band of floor between tree-21 and tree-22",
+    "J-12": "tree-23, trunk-33, -35 and -36 are the new stencils; the dead-end arm stays open past them",
+    "K-12": "trunk-29, -31 and -32 stand apart now; way south clear, trunk-34 back on the land",
+    "J-13": "trunk-37 stands back on the land, tip short; the way above it is clear",
+    "K-13": "corner of the south bank, clean; foot of trunk-34 just above it"
+   },
+   "summary": "The map has what the ticket asks for: the 20 big trees and the great tree are tree-giant, and crystal-cluster stands at all 37 former trunks and in the three closed rings. Every way still reads open, and nothing else changed. The map is ready from my side."
   }
  ],
  "findings": [
@@ -391,7 +445,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The big trees are conifers, not tree-giant",
@@ -433,6 +487,13 @@
       "tree-23",
       "great-tree-crown"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 21 trees are rm-tree-giant, each with its foot in its bite or, for the great tree, inside the unchanged outline. At zoom 6 the ways behind tree-15, tree-16, tree-17, tree-20, tree-21 and tree-22 go on at both sides of the crowns. No duplicate: F001 was about missing trunks and F002 about trunks closing ways, this one about the stencil of the big trees."
     }
    ]
   },
@@ -490,7 +551,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Bare trunks stand where crystal-cluster belongs",
@@ -551,6 +612,13 @@
       "tree-13",
       "tree-14"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All 37 trunks and tree-10, tree-13 and tree-14 are rm-crystal-cluster in nearly full size. The ten at narrow ways stand back on the land with floor clear past the tip, trunk-18 ends below the south pit, and trunk-29, trunk-31 and trunk-32 stand apart. No duplicate: F001 and F002 were about bare trunks being missing and too tall, and both stay settled; this one replaced their stencil."
     }
    ]
   }

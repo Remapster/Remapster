@@ -1,6 +1,6 @@
-# Review r0, Escha - Zi'Tah (288/0)
+# Review r1, Escha - Zi'Tah (288/0)
 
-The map does not have what the ticket asks for. No role ran, and `decor.svg` is the old one: 24 conifers, 37 bare trunks, no `tree-giant` and no `crystal-cluster`. I raised two medium findings for the decorator. Walls, floors, pits and tunnels gave no finding.
+The map now has what the ticket asks for. F003 and F004 are fixed, there is no new finding, and nothing is open.
 
 ## Routes
 
@@ -17,11 +17,14 @@ The map has no zone line. I started at the north end and followed every way.
 - East pit round the island to the east clearing: I-10, J-9, J-10, K-10, L-10. Open.
 - East glade to the southeast glade and its dead end: J-10, K-11, K-12, J-13, J-12. Open past the trunks.
 
+In r1 I looked again at the ways near the new stencils, which is nearly all of them. All still read open. The crowns of tree-15 and tree-16 cover pieces of the narrow way in H-11, and tree-20 stands across the way in J-9, but floor shows on both sides of each.
+
 ## What I am unsure of, for the editors
 
-- **Which trunks have crystals.** The ticket does not list them. Pale spots lie round all 37 in the texture map, but some may be plants, and I looked at only a few places in 3D. I asked for `crystal-cluster` at all 37.
-- **The three closed rings** (1011, 1044), (851, 1324), (884, 1363). They hold conifers now. The game map shows a trunk without a crown there, so I asked for `crystal-cluster`.
-- **Size.** `tree-giant` is 121 px high and will reach over some narrow ways, as on the game map. `crystal-cluster` is taller than the eleven shortened trunks, so I asked for its foot to stand farther back there.
+- **Which trunks have crystals.** The ticket does not list them. `crystal-cluster` stands at all 37 former trunks. I saw crystals in 3D at a few places only; elsewhere I went by pale spots in the texture map, and some of those may be plants.
+- **The three closed rings** (1011, 1044), (851, 1324), (884, 1363) have `crystal-cluster` too, as the game map shows a trunk without a crown there.
+- **Crowns over narrow ways.** They cover pieces of the way in H-11, I-10 and J-9, much as on the game map.
+- **Eleven clusters stand behind their bite**, not in it, to keep narrow ways and the south pit clear.
 - **Qufim Island.** The brief lists a teleport to it at (717, 1235), set by hand and with no zone line. It has no name on the map, and I raised nothing.
-- **The drops.** `finish` lists 895 drops with no line beside walked floor. I looked at two of the tallest places, (884, 1450) and (1364, 1386): both are roots or the banks of a gully inside its drawn walls. I did not check the others one by one. `stops.geojson` has no drop.
+- **The drops.** `finish` lists 895 drops with no line beside walked floor. In r0 I looked at two of the tallest places: both are roots or gully banks inside the drawn walls. I did not check the others one by one. `stops.geojson` has no drop.
 - **The pits.** Whether they hold water in the game is still not known.
