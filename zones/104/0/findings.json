@@ -517,6 +517,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "You are right: hill and rock are one barrier. The hill's outline now runs on round the rock by your points, with no floor inside. The rock's own outline, wall-tfe06f, is part of wall-301 now. The way round the east end is open.",
+     "changed": [
+      "wall-301",
+      "wall-tfe06f",
+      "floor-1"
+     ]
     }
    ]
   },
@@ -547,6 +559,36 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "One ledge along each bank, at the seam in the height map: ledge-302 to ledge-321 at all the places you list, and ledge-322 for the bank at F-7. At the bends the seam splits in two round a small shelf. I tested each of these for a way up: the best one is still about 62 degrees, so each bank is one line there with no gap. No line crosses the trail. The lines end where the step between neighbouring heights falls to about 1 yalm, not half a yalm, as the slope itself hides smaller ones. The game map draws none of these banks; a handoff tells the editor.",
+     "changed": [
+      "ledge-302",
+      "ledge-303",
+      "ledge-304",
+      "ledge-305",
+      "ledge-306",
+      "ledge-307",
+      "ledge-308",
+      "ledge-309",
+      "ledge-310",
+      "ledge-311",
+      "ledge-312",
+      "ledge-313",
+      "ledge-314",
+      "ledge-315",
+      "ledge-316",
+      "ledge-317",
+      "ledge-318",
+      "ledge-319",
+      "ledge-320",
+      "ledge-321",
+      "ledge-322"
+     ]
     }
    ]
   },
@@ -578,6 +620,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "ledge-323 runs from wall-tb1474 along the seam to 1010,1485. A search of barriers.geojson found two more steps of the same shape, so they have a ledge too: ledge-324 at G-11 (940,1385 to 912,1389) and ledge-325 at K-11 (1420,1321 to 1391,1325).",
+     "changed": [
+      "ledge-323",
+      "ledge-324",
+      "ledge-325"
+     ]
     }
    ]
   }

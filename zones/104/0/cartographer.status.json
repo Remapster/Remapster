@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "bc90c81ba77d4bd0f969bc3d0aec95572b55d0a5",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -396,6 +414,45 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     740,
+     605,
+     1410,
+     1340
+    ]
+   },
+   "id": "trail-banks",
+   "text": "In ten stretches the trail lies in a cut with rock banks of 3 to 4 yalms, which nobody walks up (F007). Each bank has a ledge, ledge-302 to ledge-321, and ledge-322 is a bank at F-7. The game map draws none of them. The road runs between the two lines and must stay clear of them. The ends are open on purpose: there the bank runs out.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     905,
+     1315,
+     1425,
+     1490
+    ]
+   },
+   "id": "rock-steps",
+   "text": "Three rock steps of about 2 yalms run from a wall into the floor and end open, as people walk round them: ledge-323 at (995,1486), ledge-324 at (926,1390) and ledge-325 at (1405,1326). tree-41 stands on ledge-323 and may have to move a little.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -443,6 +500,22 @@
    },
    "outputs": {
     "drawing.svg": "0ec44e82c54c61414a11aefd66ff54783a48247b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "bc90c81ba77d4bd0f969bc3d0aec95572b55d0a5",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   },
+   "outputs": {
+    "drawing.svg": "de49f2105392900d395df8e7e3ee5ec5bb635633"
    }
   }
  ]
