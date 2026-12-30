@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "bc90c81ba77d4bd0f969bc3d0aec95572b55d0a5",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "tomb-valley-rocks",
-   "text": "The valley with the exit to King Ranperre's Tomb is closed on both sides by rows of big rocks in the walkable data. Lines across it at (930,705) and (930,618) are meant; the game map shows it open. Rocks along these lines would explain them.",
    "applies_to": {
     "box": [
      912,
@@ -50,6 +66,8 @@
      712
     ]
    },
+   "id": "tomb-valley-rocks",
+   "text": "The valley with the exit to King Ranperre's Tomb is closed on both sides by rows of big rocks in the walkable data. Lines across it at (930,705) and (930,618) are meant; the game map shows it open. Rocks along these lines would explain them.",
    "for": [
     "decorator",
     "reviewer"
@@ -59,8 +77,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "lake-north-shore",
-   "text": "Nobody reaches the ground north of the lake; the rocks at (1125,638) close it in the east. The game map draws it, so it is drawn with its outer wall at half opacity. The data has hills or no ground behind it: between x 957 and 1036 the outer line is placed by eye.",
    "applies_to": {
     "box": [
      912,
@@ -69,6 +85,8 @@
      650
     ]
    },
+   "id": "lake-north-shore",
+   "text": "Nobody reaches the ground north of the lake; the rocks at (1125,638) close it in the east. The game map draws it, so it is drawn with its outer wall at half opacity. The data has hills or no ground behind it: between x 957 and 1036 the outer line is placed by eye.",
    "for": [
     "decorator",
     "reviewer"
@@ -78,8 +96,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "river-crossings",
-   "text": "The rivers and the lake are holes in the floor, for the water. Each gap between two river pieces is a crossing in the walkable data; those looked at closely are fallen logs. The gaps are drawn about twice as wide as they are, so that they show. At (1176,1200) two logs lie 9 px apart: only the western one is drawn open.",
    "applies_to": {
     "box": [
      1000,
@@ -88,6 +104,8 @@
      1565
     ]
    },
+   "id": "river-crossings",
+   "text": "The rivers and the lake are holes in the floor, for the water. Each gap between two river pieces is a crossing in the walkable data; those looked at closely are fallen logs. The gaps are drawn about twice as wide as they are, so that they show. At (1176,1200) two logs lie 9 px apart: only the western one is drawn open.",
    "for": [
     "decorator",
     "reviewer"
@@ -97,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "lake-shore-line",
-   "text": "The shore line of the lake and rivers runs where the walkable ground ends, on top of the bank, a few px outside the water's own edge.",
    "applies_to": {
     "box": [
      935,
@@ -107,6 +123,8 @@
      785
     ]
    },
+   "id": "lake-shore-line",
+   "text": "The shore line of the lake and rivers runs where the walkable ground ends, on top of the bank, a few px outside the water's own edge.",
    "for": [
     "decorator",
     "reviewer"
@@ -116,8 +134,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "lake-island",
-   "text": "The island in the lake is floor with a shore line. Something tall with branches stands in its middle, cut away in the pictures.",
    "applies_to": {
     "box": [
      1038,
@@ -126,6 +142,8 @@
      690
     ]
    },
+   "id": "lake-island",
+   "text": "The island in the lake is floor with a shore line. Something tall with branches stands in its middle, cut away in the pictures.",
    "for": [
     "decorator"
    ],
@@ -134,8 +152,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "ponds",
-   "text": "The holes in the floor at (657,785) and (1297,1169) are ponds. They have no line: their edge is yours.",
    "applies_to": {
     "box": [
      645,
@@ -144,6 +160,8 @@
      1180
     ]
    },
+   "id": "ponds",
+   "text": "The holes in the floor at (657,785) and (1297,1169) are ponds. They have no line: their edge is yours.",
    "for": [
     "decorator"
    ],
@@ -152,46 +170,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "plateau-rims",
-   "text": "Ledges are drawn only where the data cannot be walked up; the openings are real. The rest of the rim of the plateau south-west of the outpost can be walked over, so it has no line, though the game map draws it all round: from (1046,1037) by (1078,1072), (1106,1085), (1136,1110), (1125,1138) and (1100,1166) to (1030,1168).",
-   "applies_to": {
-    "box": [
-     938,
-     1030,
-     1140,
-     1172
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "crystal-ridges",
-   "text": "Ridges of pale crystal that nobody walks through: a closed shape with one crest line at (1325,1202), a spike on the hill's south edge at (1277,1285), and the line at (1515,875), with floor nobody reaches behind it.",
-   "applies_to": {
-    "box": [
-     1268,
-     840,
-     1550,
-     1305
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "caves",
-   "text": "Four short tunnels are covered ways, as the game map draws none of them openly: both ways to Carpenters' Landing, the one to King Ranperre's Tomb, and a dead end at (1005,1552) with a standing stone.",
    "applies_to": {
     "box": [
      605,
@@ -200,6 +178,8 @@
      1560
     ]
    },
+   "id": "caves",
+   "text": "Four short tunnels are covered ways, as the game map draws none of them openly: both ways to Carpenters' Landing, the one to King Ranperre's Tomb, and a dead end at (1005,1552) with a standing stone.",
    "for": [
     "decorator",
     "reviewer"
@@ -209,8 +189,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "outpost-house",
-   "text": "The outline at (1105,1042) is a wooden house nobody enters. A wooden watchtower stands beside it at (1112,1032), and a fence.",
    "applies_to": {
     "box": [
      1090,
@@ -219,6 +197,8 @@
      1055
     ]
    },
+   "id": "outpost-house",
+   "text": "The outline at (1105,1042) is a wooden house nobody enters. A wooden watchtower stands beside it at (1112,1032), and a fence.",
    "for": [
     "decorator"
    ],
@@ -227,8 +207,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "davoi-posts",
-   "text": "Two rows of thick wooden posts line the way to Davoi, at about x 859 and 868, y 1498 to 1555. They are too small for walls.",
    "applies_to": {
     "box": [
      854,
@@ -237,6 +215,8 @@
      1558
     ]
    },
+   "id": "davoi-posts",
+   "text": "Two rows of thick wooden posts line the way to Davoi, at about x 859 and 868, y 1498 to 1555. They are too small for walls.",
    "for": [
     "decorator"
    ],
@@ -245,8 +225,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "spore-hollow-rings",
-   "text": "About a dozen small round things, up to 10 px across, stand in this hollow and are left out of the walls. By the name they may be giant mushrooms; I did not check in 3D.",
    "applies_to": {
     "box": [
      1355,
@@ -255,6 +233,8 @@
      860
     ]
    },
+   "id": "spore-hollow-rings",
+   "text": "About a dozen small round things, up to 10 px across, stand in this hollow and are left out of the walls. By the name they may be giant mushrooms; I did not check in 3D.",
    "for": [
     "decorator"
    ],
@@ -263,8 +243,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "la-theine-arrow",
-   "text": "The exit data gives La Theine Plateau the direction 0 (east), so its arrow and label lie on the floor. The way out leads west, and so does the arrow on the game map: the direction should be 180.",
    "applies_to": {
     "box": [
      500,
@@ -273,6 +251,8 @@
      1430
     ]
    },
+   "id": "la-theine-arrow",
+   "text": "The exit data gives La Theine Plateau the direction 0 (east), so its arrow and label lie on the floor. The way out leads west, and so does the arrow on the game map: the direction should be 180.",
    "for": [
     "decorator",
     "reviewer"
@@ -282,23 +262,140 @@
    "at": "2026-12-23"
   },
   {
-   "id": "west-terrace-step",
-   "text": "The step between this terrace and the lower ground, about x 784, has no line: the walkable data runs over it without a break. The game map draws one there, from about (762,1004) by (784,1020) to (784,1062).",
    "applies_to": {
     "box": [
-     755,
-     1000,
-     792,
-     1070
+     938,
+     1030,
+     1140,
+     1172
     ]
    },
+   "id": "outpost-plateau-closed",
+   "text": "By the remark outpost-plateau-ledge, ledge-2 now closes the plateau south-west of the Outpost all round. It stays floor at full strength, as the remark asks. Nobody gets up there in the data, so it needs no red arrow.",
+   "meant": true,
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     752,
+     998,
+     797,
+     1072
+    ]
+   },
+   "id": "west-terrace-closed",
+   "text": "By the remark west-terrace-ledge, ledge-301 now closes this terrace. It stays floor, as the remark asks. Nobody gets up there in the data.",
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     780,
+     1160,
+     1045,
+     1245
+    ]
+   },
+   "id": "plateau-ramps",
+   "text": "Four small gaps in the ledges are ramps and meant: (784,1172), (948,1168), (1012,1200) and (1040,1235). Keep them clear of trees and labels. The remarks west-shelf-ledge and south-plateau-ledge name them; the simulated walker of the data does not get up them.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1287,
+     1165,
+     1361,
+     1239
+    ]
+   },
+   "id": "crystal-chain",
+   "text": "The remark crystal-chain-walls asks for the id chain-wall-1. compose accepts only ids of a kind and a number, so this line is wall-302, from (1345,1181) to (1303,1223). The chain of crystals goes over it. Its open end in the north-east is meant: people walk round it there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1268,
+     840,
+     1550,
+     1305
+    ]
+   },
+   "id": "crystal-ridges-rock",
+   "text": "Two more ridges of pale crystal: ledge-6 at (1515,875), and the spike on the hill's south edge at (1277,1285). The strip behind ledge-6 is out of reach, so its outer wall, wall-300, is pale.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1482,
+     842,
+     1552,
+     912
+    ]
+   },
+   "id": "ridge-strip",
+   "text": "Nobody reaches the strip between ledge-6 and wall-300; it is closed on purpose (ridge-strip-unreached).",
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1228,
+     1406,
+     1268,
+     1436
+    ]
+   },
+   "id": "southeast-bank",
+   "text": "ledge-300 is a drop of about 4 yalms, the high ground south of it. The other bank has no line, as the remark southeast-bank-ledge asks.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -330,6 +427,22 @@
    },
    "outputs": {
     "drawing.svg": "c1249aab6b991ce51f2b510ba63294e9989b14ae"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "bc90c81ba77d4bd0f969bc3d0aec95572b55d0a5",
+    "edges.geojson": "fe9a1a6f8fef60d472dc88c6cefefd7a4d3a28de",
+    "features.geojson": "2f4161a7550804d42a012f61eae6ae7a1d8fc1f2",
+    "frame.json": "5ee1959f4c9198dda3326b8dd7c16d985b58b87f",
+    "trim.json": "9dcf41fb40bb15721c2e23719022c6307e283b78",
+    "walkable.geojson": "bde5cb29956707a3908c3524d8988e8df23b293c"
+   },
+   "outputs": {
+    "drawing.svg": "0ec44e82c54c61414a11aefd66ff54783a48247b"
    }
   }
  ]
