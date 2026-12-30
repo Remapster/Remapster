@@ -1,8 +1,8 @@
-# Review r0, Yhoator Jungle (124/0), regeneration run of 2026-12-30
+# Review r1, Yhoator Jungle (124/0), regeneration run of 2026-12-30
 
-The ticket's two points are on the map: the woods and the ten single trees are tree-jungle, and every exit name with its map number stands clear of walls, landmarks and other names. All five new remarks are followed.
+The two findings for the roles are fixed: both caves end in a filled pit (F006), and tree-4 stands clear of the wall (F007). No new finding. Three stay open, all for compose: F002 (medium), F005 (low) and F008 (low).
 
-One new medium finding, for the cartographer: the two caves end in shafts that have no pit outline, though the six other dead ends have one. Two low ones: a grass stroke of tree-4 on a wall (decorator), and small woods that hold one tree or one column of trees (compose). F002 and F005 stay open for compose.
+The ticket's two points are on the map: the woods and the ten single trees are tree-jungle, and every exit name with its map number stands clear. All five new remarks are followed.
 
 ## Routes
 
@@ -17,12 +17,12 @@ One new medium finding, for the cartographer: the two caves end in shafts that h
 - Outpost clearing to the south-eastern clearing and its temple, by J-10, J-11, J-12: clear, the bridge is open.
 - South-eastern clearing to Teardrop Spring, by K-11, K-10: clear.
 - The six dead ends (F-8, E-9, H-9, I-11, K-10 twice): each ends in a marked pit.
-- The two caves (I-8 with I-9, J-11 with K-11): their far ends have no mark; raised.
+- The two caves (I-8 with I-9, J-11 with K-11): walked again in r1; each now ends in a marked pit.
 
 ## Unsure of
 
-- **The caves' shafts.** The last review left them out because the style guide did not say whether a pit shows in a covered way. The six dead ends are now covered ways too and keep their pits, so I raised these. The pit in the eastern cave would lie under the clearing's ground; an editor may see that otherwise.
+- **The pit of the eastern cave**, at (1138, 1079), lies under the clearing's ground, which people walk over. On the map it can look like a hole in the clearing. I let it stand, as it closes the dashed way and touches the clearing's wall; an editor may see it otherwise.
 - **Loose ends.** lint names four ledge ends in the two bowls. They run out where the bowl slopes up, as the cartographer's handoff says; I let them stand.
-- **Drops with no line.** The tool lists 596. I looked at the top of the list and at the two bowls: most are the inner edge of a bank beside a drawn wall. I did not crop every one.
+- **Drops with no line.** The tool lists 594. I looked at the top of the list and at the two bowls: most are the inner edge of a bank beside a drawn wall. I did not crop every one.
 - **Water leaders.** The tool says that both springs' leaders end on no floor. They end in the middle of the water they name, which is right.
 - **The name south of the southern temple** has tree roots about 2 px above it. Nothing touches, so I did not raise it.
