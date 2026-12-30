@@ -1,18 +1,30 @@
-# Review r1 of map 114/0
+# Review r1 of map 114/0, regeneration ticket
 
-F001 is fixed: the pond of the Oasis of Garidav shows. One new finding, low, for the decorator: the pond's outline has hard corners. The palms look right now that the water is there.
+The ticket's wish is met: every number stands clear and close to its own name. F002 to F005 are fixed. One new finding, low, for the decorator: the leader of the middle Quicksand Caves runs up beside its name instead of to it.
 
-This review looked at the nine cells round the pond. The points and checks below are from r0; the checks give the same results now.
+This review looked at the 37 cells it was asked for.
+
+## Routes
+
+- West exit (E-9) to the oasis and the Outpost (F-9, F-10): open, clear.
+- West exit to the north exit (F-8, G-7, H-6, I-6): open. The cliff across the north tunnel lies above it; its mouth is open.
+- North exit to the north-west court (G-6, G-7): open at both ends. It leads to no exit, and the data has no tunnel there.
+- Desert to the north-east exit (J-8, J-7, K-7): round the cliff, into the court, by its gate into the dashed tunnel. Name and number now clear.
+- Desert to the east exit (J-8, K-8, K-9): mouth open, clear.
+- Desert to the middle court and its two exits (H-8, H-9): both gates open. Leaders now lead from the names to the gates; the one of Quicksand Caves runs past its name: raised, low.
+- Desert to the south exit (G-9, G-10, H-10, G-11): court open, gate open. A leader leads from the name to the gate, name and number clear.
 
 ## Unsure
 
-- **Middle court, H-8.** The data counts the floor of this court as not reached from the desert (brief, "Floor nobody walks" and "Warnings"). The heights and the 3D view show a sand ramp up its east arm, about 10 yalms, partly beside fallen stones, and the game map draws that end open. I left it as drawn, open. Somebody who knows the zone could say whether players walk in and out there, or only drop in.
-- **Five sand pits** (ledge-1 to ledge-5). They are in the data, 6 to 8 yalms deep, and the game map does not show them. The reach check says people can drop in and not get back. E-09 asks for a red arrow at a drop that works one way; I raised none, as the arrow would be larger than the pit and the pits lead nowhere. At a glance the small rings could be taken for rocks.
-- **Ground outside the cliffs.** The data has walkable ground there. The map ends at the cliffs as the game map does; I agree with that.
-- **Rounding the pond (new, low).** The water and the hole in floor-1 belong to two roles, so rounding one alone could open a gap. It may not be worth another round.
+- **Leaders for exits under the desert.** E-08 says this in a paragraph that begins with jungle tunnels. I read it as any tunnel under other floor, and the decorator followed. The north exit's tunnel also ends under open ground, but it keeps its arrow, as the game map prints one. An editor could settle both.
+- **The south leader** is long, about 155 px across the sand. It is thinner than a wall and slanted, so I left it.
+- **Middle court, H-8.** The data counts its floor as not reached. An earlier session saw a sand ramp up its east arm in the heights and in 3D, and the game map draws that end open.
+- **Five sand pits** (ledge-1 to ledge-5). They have the fill of a hole (W-11), and people can drop in. The data shows no way out, so the brown of a pit (W-12) could be meant instead. I raised nothing.
+- **Ground outside the cliffs.** The data has walkable ground there. The map ends at the cliffs as the game map does.
 
 ## Checks
 
-- Loose ends: all are either cliffs that run on outside the ring, or the open arms of the courts.
-- Drops without a line: I sorted the drops check's list by place. Inside the cliffs, 3 yalms or longer and more than 5 px from a drawn line, what is left is boulders, the tent, the roofs over the tunnel mouths, the tunnels past their drawn ends, the stub south of the middle court, and a few steps of about 1.2 yalms. None needs a line. Round the pond I looked at the pictures instead: the tall ones there are palms. The rest are shorter, close to a drawn line, or outside the cliffs.
-- Labels: Cloister of Tremors is flagged for its box; the letters are clear.
+- Reach: only the seven places that handoffs call meant. Decor: OK.
+- Labels: only the middle Quicksand Caves is flagged, for its box; its letters are clear.
+- Leaders: two flagged. The south one starts at the corner of its mouth, as asked. The middle one is flagged for that same box.
+- Lint, doors and drops were not run again: drawing.svg has not changed since r0. There, I read the 40 tallest of 391 drops and relied on the pictures and the earlier review for the rest.
