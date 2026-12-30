@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "236/0",
- "next_id": 15,
+ "next_id": 16,
  "rounds": [
   {
    "loop": 1,
@@ -513,6 +513,79 @@
     "decorator:labels-west-side": "followed: Air Travel Agency, Galvin's Travel Gear and Steaming Sheep / Restaurant have the ids, anchors, offsets, alignment and leader points given; each dot lies inside its gold shape, clear of its lines, and no leader crosses the river any more. The lines the long leaders cross are meant."
    },
    "summary": "Port Bastok reads at a glance: every exit is reached, and walls, levels, water and names follow the data and the game map. The three labels of the west side stand where the editors asked, with dots inside their gold shapes and leaders that keep apart. Nothing new needs a role."
+  },
+  {
+   "loop": 6,
+   "round": 0,
+   "at": "2026-12-30T09:12Z",
+   "reviewed": {
+    "decor.svg": "405c8f31f920f34d0da2b87c97257fd878b6f756",
+    "drawing.svg": "f05da23513dccdf66b57f3c2a926856a096f3d29",
+    "labels.json": "2eec054d7e8214c9c3d8bde3709cbe19bc8511e6",
+    "map.svg": "e0154e96a587af1007abae4e6d5b48fb4827be5a"
+   },
+   "coverage": {
+    "F-5": "yard's north-west corner closed, warehouse 2 gold with its leader; clean",
+    "G-5": "ore heaps gold as on the game map, yard wall meets them; clean",
+    "F-6": "warehouses gold on Harbor Way's edge, leader dots well inside; street open to the west",
+    "G-6": "yard stair open at both ends, ledges closed; Harbor Way's name is clear of the lines but lettered in the door type",
+    "H-5": "large heap and the line at its foot as on the game map; loading platform closed but for its stair",
+    "I-5": "terrace edge closed, stairs open at both ends, north house gold; clean",
+    "H-6": "street edge now runs on over both tunnel mouths (ledge-9 at y 733, ledge-10 at y 826), joined to the ledges beside them; dashed sides end on it",
+    "I-6": "stairs to yard, quay and terrace open, the stores gold; clean",
+    "J-5": "north house gold inside a closed terrace wall; the middle house's edge above it closed",
+    "K-5": "land edge only, as on the game map",
+    "J-6": "middle house gold in its own closed ledge, stair south open; clean",
+    "K-6": "east house gold, terrace wall and square's north wall join; clean",
+    "D-6": "restaurant gold, its dot well inside; land edge and terrace wall as on the game map",
+    "E-6": "restaurant's porch side and the terrace wall fine; Galvin's and the agency's leaders keep apart",
+    "D-7": "fountain, pools and Rye Bridge's upper stair right; the water ends on its lines",
+    "E-7": "Galvin's gold inside its ledge, both terrace stairs open at top and foot",
+    "L-6": "way to North Gustaberg open, dashed under the rock and fading, arrow from its end",
+    "M-6": "North Gate stands clear between passage and land edge; arrow crosses the land edge only",
+    "L-7": "Beligen Square's east wall closed, the name clear of the fountain",
+    "C-7": "land edge and ground line right; the north pool's fill meets its west line (F014 stays fixed)",
+    "C-8": "bridgehead's west wall and the cove's shore join; clean",
+    "D-8": "Rye Bridge's east stair open between pool and river, all lines join",
+    "E-8": "stair to the western piers open at top and foot, its ledges join the quay wall; clean",
+    "F-7": "agency gold with its porches, the drop to the lower terrace closed by ledge-3; no arrow, stops has no drop outside the building",
+    "G-7": "agency terrace closed to the quay by ledge-2, its stalls gold, way to the airship pier open",
+    "F-8": "the western piers' edges closed, water stops at them; clean",
+    "G-8": "airship's bow west at its dock; one propeller lies over the pier's edge, as its place in the game has it (remark ships)",
+    "H-7": "quay edge closed along the river; clean",
+    "I-7": "crane with its arm as on the game map, quay closed to the lower street by ledge-tacd8a",
+    "H-8": "airship's stern and pier end; ship id, mark, size and turn as the remark asks, no gangway drawn",
+    "I-8": "street edge and north turret meet; clean",
+    "J-7": "canal, stalls and the two flights right; the line across the lower flight at (1337,902) is the landing's edge above it, its wall dashed",
+    "K-7": "round landing closed, upper and lower flight open to it, Beligen Square's steps faint",
+    "J-8": "canal open for the way between its two parts, piers beside the drawbridge solid, way south open",
+    "K-8": "stalls gold and fountain as on the game map; clean",
+    "C-9": "west shore and Rye Bridge's west edge closed, water up to both",
+    "D-9": "Rye Bridge open from end to end, its name inside and clear of the edges",
+    "L-8": "square's south-east wall closed, low steps faint, the shore joins it",
+    "K-9": "square's south edge closed on the river, steps as on the game map",
+    "L-9": "square's corner closed, river beyond; clean",
+    "J-9": "drawbridge's north end open, the side square joins it by its stair (y 1115 to 1126)",
+    "J-10": "drawbridge open, its name inside the deck; lettered in the door type, a larger one would run over the deck lines",
+    "C-10": "west shore and bridge edge; clean",
+    "D-10": "Rye Bridge's name between its edges, way open",
+    "C-11": "south bank meets the bridgehead; clean",
+    "D-11": "way to Bastok Markets open and fading, arrow below its end",
+    "I-11": "south bank, turret and the quay's west wall join; clean",
+    "J-11": "south piers solid, the canal's end closed, way south open between them",
+    "I-12": "residential square's west wall closed; clean",
+    "J-12": "gateway open between its two pillars, long block as on the game map",
+    "K-11": "quay's east wall and the bank's steps join, no floor beyond; clean",
+    "K-12": "east walls of quay and square closed; clean",
+    "I-13": "square's south-west corner closed; clean",
+    "J-13": "three short ways to the Residential Area open and fading, blue arrow below them",
+    "K-13": "square's south-east corner closed, nothing drawn past it"
+   },
+   "remarks": {
+    "cartographer:harbor-way-edge-over-tunnel": "followed: ledge-9 (992,733 to 1005,733) and ledge-10 (992,826 to 1005,826) are built wall lines that join the ledges on both sides without a gap; the tunnel's two dashed sides at x 992 and x 1005 end on them.",
+    "decorator:ships": "followed: ship is the stencil ship-airship with data-live=\"ship\" on landmarks, 204.8 px square, its middle at (971.3, 1079.4), turned 270 degrees; no gangway or outline beside it. The mark is in map.svg too. Dalha River moved down to (894, 1194) to stay clear of it; the drawn ship ends some 40 px above the name, so the 0 px of the labels check is only the stencil's empty box."
+   },
+   "summary": "Port Bastok reads at a glance: every exit is reached, and walls, levels, water and names follow the data and the game map. Harbor Way's edge now runs on over both tunnel mouths, and the airship lies at its dock as asked. One blemish is left: Harbor Way is lettered in the small type of a door."
   }
  ],
  "findings": [
@@ -1260,6 +1333,36 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "at zoom 8 water.pool-north follows deco.ground-pool-west through (422,934); no bare paper shows between the water and its line"
+    }
+   ]
+  },
+  {
+   "id": "F015",
+   "role": "decorator",
+   "cell": "G-6/a3",
+   "box": [
+    803,
+    771,
+    933,
+    799
+   ],
+   "ids": [
+    "street.harbor-way"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 6,
+   "raised": 0,
+   "title": "Harbor Way is lettered in the type of a door",
+   "text": "street.harbor-way has the type door (26 px, 50 %), so the name of the main street is the faintest on the map. N-03 (2026-12-29) says the name of a street never takes the type of a building or a door, but the largest type that crosses no wall. Right: type region, as Rye Bridge has, with its anchor at about (864, 785). Tried with svgq.py labels: box 785 to 943 by 770.6 to 804.2, clear by 3.6 px of ledge-t57d4f and of every other line. labels-west-side says the other labels stay where they are; this moves the name by 4 px west and 2 px down, only to make room for the type. Also in: F-6.",
+   "history": [
+    {
+     "loop": 6,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

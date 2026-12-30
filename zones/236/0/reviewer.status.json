@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 3,
@@ -209,7 +209,35 @@
     "cartographer:harbor-way-edge-over-tunnel",
     "decorator:ships"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "405c8f31f920f34d0da2b87c97257fd878b6f756",
+      "drawing.svg": "f05da23513dccdf66b57f3c2a926856a096f3d29",
+      "labels.json": "2eec054d7e8214c9c3d8bde3709cbe19bc8511e6",
+      "map.svg": "e0154e96a587af1007abae4e6d5b48fb4827be5a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F015",
+       "role": "decorator",
+       "cell": "G-6/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "Harbor Way is lettered in the type of a door"
+      }
+     ],
+     "remarks": {
+      "cartographer:harbor-way-edge-over-tunnel": "299732e1e921",
+      "decorator:gold-buildings": "be233dc9764e",
+      "decorator:labels-west-side": "9b16a2022b71",
+      "decorator:ships": "e0a7b42559a6"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -220,7 +248,47 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:harbor-way-edge-over-tunnel",
+     "decorator:gold-buildings",
+     "decorator:labels-west-side",
+     "decorator:ships"
+    ],
+    "remarks": {
+     "cartographer:harbor-way-edge-over-tunnel": "299732e1e921",
+     "decorator:gold-buildings": "be233dc9764e",
+     "decorator:labels-west-side": "9b16a2022b71",
+     "decorator:ships": "e0a7b42559a6"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+      "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+      "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "3547efc8365c08ac162407ea51b7b4ca03f6c179",
+      "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+      "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+      "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+      "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+      "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6a7a094564c24e0648c5e3485a8b08ec26ae6cfd",
+      "drawing.svg": "f05da23513dccdf66b57f3c2a926856a096f3d29",
+      "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+      "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+      "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+      "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+      "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -273,6 +341,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 6 started: regeneration ticket #179; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 6 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 6 completed: r0: no open medium+"
   }
  ]
 }
