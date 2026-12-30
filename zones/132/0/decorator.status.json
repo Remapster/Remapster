@@ -25,12 +25,29 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "72d768cb0015f8a8ed20d86c087fa92ec3a00b64",
+    "drawing.svg": "5b17aed28ce18084e55ff61929bbfc0b619e6d23",
+    "edges.geojson": "b8c36c1690736aaaf3b6f64a470c8663d75a9659",
+    "features.geojson": "fd5d56dfc30337d87f5a94b1efd67a933e6c6b4d",
+    "frame.json": "838ce277991bbaa7bc3dd0c7f634c0c0f25e3864",
+    "trim.json": "2fc3586116ea0414c4a09383135877f87b78acaa",
+    "walkable.geojson": "b22a08a57a18fd4301e351effddfb5bbfc18b921"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "crag-decor-gone",
-   "text": "Row 1: the Crag of Holla is taken out with its name, telepoints, posts and the long shard east of it. The texture map and the 3D view show open grass, and the game map draws nothing there.",
    "applies_to": {
     "box": [
      1280,
@@ -39,6 +56,8 @@
      1144
     ]
    },
+   "id": "crag-decor-gone",
+   "text": "Row 1: the Crag of Holla is taken out with its name, telepoints, posts and the long shard east of it. The texture map and the 3D view show open grass, and the game map draws nothing there.",
    "for": [
     "reviewer"
    ],
@@ -47,8 +66,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "cave-names-gone",
-   "text": "Rows 12 to 14: both names Ordelle's Caves are taken out, one with its arrow, one with its leader. exits.json lists no exit, so the map has no exit label.",
    "applies_to": {
     "box": [
      740,
@@ -57,6 +74,8 @@
      1270
     ]
    },
+   "id": "cave-names-gone",
+   "text": "Rows 12 to 14: both names Ordelle's Caves are taken out, one with its arrow, one with its leader. exits.json lists no exit, so the map has no exit label.",
    "for": [
     "reviewer"
    ],
@@ -65,8 +84,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "road-ends",
-   "text": "Not in the table: the road ends earlier than on the original. The pieces that ran on toward the two closed ways, east past x 1552 and south past y 1460, are not in this zone's texture map, so they are taken out. The road's north end agrees with the texture map and stays.",
    "applies_to": {
     "box": [
      1095,
@@ -75,6 +92,8 @@
      1495
     ]
    },
+   "id": "road-ends",
+   "text": "Not in the table: the road ends earlier than on the original. The pieces that ran on toward the two closed ways, east past x 1552 and south past y 1460, are not in this zone's texture map, so they are taken out. The road's north end agrees with the texture map and stays.",
    "for": [
     "reviewer"
    ],
@@ -83,8 +102,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pond-west-whole",
-   "text": "Row 9: the pond at 976,881 lost the strip that ran north into the old cave mouth. Water and edge now follow the gap in the floor.",
    "applies_to": {
     "box": [
      960,
@@ -93,6 +110,8 @@
      895
     ]
    },
+   "id": "pond-west-whole",
+   "text": "Row 9: the pond at 976,881 lost the strip that ran north into the old cave mouth. Water and edge now follow the gap in the floor.",
    "for": [
     "reviewer"
    ],
@@ -101,26 +120,24 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tree-28-moved",
-   "text": "Row 2: tree-28 stood across the wall of the closed east bay. It now stands beside tree-27, where the game map prints a tree at about 1484,920; it is 8 px east of that, to keep its distance from tree-27, and its tip touches the edge of the road.",
    "applies_to": {
     "box": [
-     1440,
+     1430,
      880,
-     1620,
-     960
+     1510,
+     955
     ]
    },
+   "id": "trees-l7",
+   "text": "Row 2: tree-28 stood across the wall of the closed east bay on the original, so it stands beside tree-27, where the game map prints a tree at about 1484,920. In the last run its crown lay over the road; now it is 8 px further west and south, clear of the road (L-07). tree-27 made way by 7 px west and 5 px south.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "ephemere-name",
-   "text": "This zone's game map prints no names. The Ephemere stays, with its place and leader, only because it is an approved name of the original; its note about the game map means the original's. No file here confirms the name for the Abyssea zone.",
    "applies_to": {
     "box": [
      1030,
@@ -129,6 +146,8 @@
      950
     ]
    },
+   "id": "ephemere-name",
+   "text": "This zone's game map prints no names. The Ephemere stays, with its place and leader, only because it is an approved name of the original; its note about the game map means the original's. No file here confirms the name for the Abyssea zone.",
    "for": [
     "reviewer"
    ],
@@ -137,8 +156,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "trees-not-added",
-   "text": "The game map prints trees at about 1077,1160, 1101,1178, 1173,1175 and 1217,1185 that the approved decor does not have. The table lists nothing there, so none is added.",
    "applies_to": {
     "box": [
      1060,
@@ -147,6 +164,8 @@
      1210
     ]
    },
+   "id": "trees-not-added",
+   "text": "The game map prints trees at about 1077,1160, 1101,1178, 1173,1175 and 1217,1185 that the approved decor does not have. The table lists nothing there, so none is added.",
    "for": [
     "reviewer"
    ],
@@ -155,8 +174,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "maw-marker-place",
-   "text": "The marker maw_abyssea_right at 620,358 is not part of the drawing, and nothing is drawn for it. The 3D view from the floor at 643,395 shows no maw, so I cannot say whether its place on the rock is right.",
    "applies_to": {
     "box": [
      610,
@@ -165,12 +182,50 @@
      395
     ]
    },
+   "id": "maw-marker-place",
+   "text": "Remark maw-marker-place-open-question: not settled. The marker maw_abyssea_right at 620,358 is not part of the drawing; it is left where it is and nothing is drawn for it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
+  },
+  {
+   "id": "original-changes-not-taken",
+   "applies_to": {
+    "box": [
+     760,
+     840,
+     1720,
+     1230
+    ]
+   },
+   "text": "The brief lists changes of the original that were not carried over. For the decorator these are the Crag of Holla and four exit labels. None belongs here: the crag and these exits are gone in this zone (rows 1, 12 to 14 and 16).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "arrows-kept",
+   "applies_to": {
+    "box": [
+     390,
+     680,
+     1540,
+     1420
+    ]
+   },
+   "text": "The 13 red one-way arrows are the original's and stay. I compared those at H-8, G-10, J-6, J-7 and K-7 with this zone's height map: each leads down across the outer ledge onto the lower ground, not into a closed gorge.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -206,6 +261,24 @@
    },
    "outputs": {
     "decor.svg": "2e031e27823b39625f607670590aadef1c694d34",
+    "labels.json": "bc2ce622358315feb7bf1b58b75988da7d254884"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "72d768cb0015f8a8ed20d86c087fa92ec3a00b64",
+    "drawing.svg": "5b17aed28ce18084e55ff61929bbfc0b619e6d23",
+    "edges.geojson": "b8c36c1690736aaaf3b6f64a470c8663d75a9659",
+    "features.geojson": "fd5d56dfc30337d87f5a94b1efd67a933e6c6b4d",
+    "frame.json": "838ce277991bbaa7bc3dd0c7f634c0c0f25e3864",
+    "trim.json": "2fc3586116ea0414c4a09383135877f87b78acaa",
+    "walkable.geojson": "b22a08a57a18fd4301e351effddfb5bbfc18b921"
+   },
+   "outputs": {
+    "decor.svg": "09309651b90cd1015dfc752412da5ac4cdc4943e",
     "labels.json": "bc2ce622358315feb7bf1b58b75988da7d254884"
    }
   }
