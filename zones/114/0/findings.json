@@ -216,6 +216,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked at the finished map at F-9/d3: pond.garidav and its edge are unchanged, still straight pieces with sharp corners. It stays a blemish; round it only if the hole in floor-1 stays covered all round."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The edge is now a curve through the same points. It lies on decorations, above the floor, so that the straight hole in floor-1 does not cut it, and it covers the hole's rim. The water reaches about 2 px under the floor all round. At zoom 12 no paper shows.",
+     "changed": [
+      "pond.garidav",
+      "pond.garidav.edge"
+     ]
     }
    ]
   },
@@ -246,6 +257,16 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The name is now wrapped, Quicksand / Caves / Map #1, set to the right in letters at about x 1003 to 1188, y 968 to 1084. It is clear of both pits, the court and the tunnel, between the grid lines y 960 and 1088. I did not take the one-line place at 1125,1027: a leader from the mouth has no room there, and on one height with Cloister of Tremors the two names read as one. The box check still reports the box; the letters are clear on the preview.",
+     "changed": [
+      "exit.zone_line:z36a"
+     ]
     }
    ]
   },
@@ -277,6 +298,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "North-east: 33 px lower, between y 704 and 832, right above the arrow, whose tip has about 17 px free. South: box 890,1391 to 1190,1469, between y 1344 and 1472. It is 10 px higher as you measured, and also moved right for its leader.",
+     "changed": [
+      "exit.zone_line:z366",
+      "exit.zone_line:z368"
+     ]
     }
    ]
   },
@@ -309,6 +341,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three arrows are gone. Each name has a slanted leader to its mouth in the sunken court, which crosses one line. The leader of z368 starts at the east corner of the mouth, 979,1236, as you gave it, so svgq.py leaders says that it starts on a stroke. Cloister of Tremors moved to the west side of the court, as from every other side its leader would cross two lines or more. The west, north, east and north-east arrows stay.",
+     "changed": [
+      "exit.zone_line:z36a",
+      "exit.zone_line:z36c",
+      "exit.zone_line:z368"
+     ]
     }
    ]
   }
