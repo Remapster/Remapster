@@ -52,9 +52,14 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 4 started: regeneration ticket #251; first the cartographer"
   }
  ],
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -299,6 +304,26 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #251",
+   "new_remarks": [
+    "cartographer:islet-paler-line",
+    "cartographer:grove-yard-paler-lines",
+    "decorator:pond-green-water",
+    "decorator:river-name-on-water"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ]
 }
