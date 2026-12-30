@@ -1,8 +1,13 @@
-# Decorator, map 136/0, r0 of the regeneration
+# Decorator, map 136/0, r1 of the regeneration
 
-There were no findings for the decorator and no feedback.
+There were no findings for the decorator and no feedback in either round.
 
-## This round
+## This round (r1)
+
+- The drawing lost floor-5, the floor of the high ledge in the south-west (F008). Nothing of the decor or the labels lies there. In the preview the ledge is even bare paper between its two cliff lines.
+- The area high-ledges is gone from the drawing, so its empty group is gone from `decor.svg` too. No shape and no label changed.
+
+## Round r0
 
 - **What changed in the floorplan**: the high terrace in the north-east has no floor any more (remark north-east-terrace-no-floor), and the third hole is a little smaller. Nothing of the decor or the labels lies on either, and the coast beside the terrace is as it was. The decor and the labels are unchanged.
 - **Drops looked at**: `stops.geojson` lists 53 drops, which the earlier report did not mention. I looked at all nine deep spots and at three of the shallow ones in the 3D view, from below; all drops were compared with the unseen walls. No arrow was added: see the handoff cliff-drops.
