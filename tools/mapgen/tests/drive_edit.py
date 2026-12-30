@@ -652,7 +652,7 @@ class Drive:
         for _ in range(3):
             b.key('z', CTRL)
         self.quiet()
-        p = js("(() => { const r = document.querySelector('#panel input[aria-label=\"Glow\"]').getBoundingClientRect(); return [r.left, r.top + r.height / 2, r.width]; })()")
+        p = js("(() => { const r = document.querySelector('#panel input[aria-label=\"Strength\"]').getBoundingClientRect(); return [r.left, r.top + r.height / 2, r.width]; })()")
         b.drag([p[0] + p[2] * .5, p[1]], [p[0] + p[2] * .3, p[1]])
         self.quiet()
         e = self.label(i)

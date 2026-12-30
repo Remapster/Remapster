@@ -51,27 +51,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d4a30a0c71343019da84caa53df8e6f75b8ff4e3",
+    "drawing.svg": "2f511fbf80a60d3ab53fa49f922768e670d4fd10",
+    "edges.geojson": "f626a26d85ac804bda7a8f40e55e7b4713eedb5f",
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "c6124c57a85696d9fc9028f2390c7d1f7ccd56c9",
+    "trim.json": "1bd2b1ccbd5cc9c4ae0e3879403c222b60ec1fe3",
+    "walkable.geojson": "c2f1af1e412b5d07a4e0060129faa06c952fa3e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "applies_to": {
-    "box": [
-     1240,
-     1600,
-     1280,
-     1735
-    ]
-   },
-   "id": "strip-south",
-   "text": "The narrow strip south from J-12 to J-13 is not on the game map, which draws a short curl farther east instead, near (1315, 1620). The data has walked floor here, on top of a cliff about 23 yalms high, so it may be right; please check that players get there.",
-   "for": [
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
   {
    "applies_to": {
     "box": [
@@ -127,8 +128,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "hills-empty",
-   "text": "The five closed hills of the cartographer's closed-hills (#84) have no decor and no label inside, on purpose: the game map draws nothing in them. This box holds all five; the tents in it stand on the floor between and beside the hills, none inside one.",
    "applies_to": {
     "box": [
      539,
@@ -137,12 +136,32 @@
      1592
     ]
    },
+   "id": "hills-empty",
+   "text": "The five closed hills of the cartographer's closed-hills (#84) have no decor and no label inside, on purpose: the game map draws nothing in them. This box holds all five; the tents in it stand on the floor between and beside the hills, none inside one.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "climbs-drawn",
+   "applies_to": {
+    "box": [
+     520,
+     660,
+     1610,
+     1520
+    ]
+   },
+   "text": "Twelve red two-way arrows stand at the climbing places, with the positions, turns and sizes the remark climbs-two-way-arrows gives. The one in G-7 (864,838) crosses no line on purpose: the remark says none is drawn at that edge and none is to be added. It is at size 0.3, the smallest allowed. No one-way arrow is drawn: stops.geojson has no drop on this map.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -177,6 +196,24 @@
    },
    "outputs": {
     "decor.svg": "ac4aab364df891b42240f619e7a444779a22f2a3",
+    "labels.json": "4586256f9a8e7cc26a4f1960f8a4db02bb61dd2a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d4a30a0c71343019da84caa53df8e6f75b8ff4e3",
+    "drawing.svg": "2f511fbf80a60d3ab53fa49f922768e670d4fd10",
+    "edges.geojson": "f626a26d85ac804bda7a8f40e55e7b4713eedb5f",
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "c6124c57a85696d9fc9028f2390c7d1f7ccd56c9",
+    "trim.json": "1bd2b1ccbd5cc9c4ae0e3879403c222b60ec1fe3",
+    "walkable.geojson": "c2f1af1e412b5d07a4e0060129faa06c952fa3e9"
+   },
+   "outputs": {
+    "decor.svg": "834f6bba765417905eeb8f1b5294a76b05220bb4",
     "labels.json": "4586256f9a8e7cc26a4f1960f8a4db02bb61dd2a"
    }
   }

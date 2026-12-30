@@ -17,6 +17,7 @@ import shapely
 from shapely import affinity
 from shapely.geometry import Polygon, box
 
+from . import glow as G
 from . import paper as P
 from . import vectors as V
 
@@ -27,12 +28,14 @@ PALETTE = {'paper': 'paper', 'floor_built': 'floor', 'floor_field': 'ground', 'f
            'water': 'water', 'water_city': 'water', 'water_line': 'water_line', 'pond': 'pond', 'vegetation': 'grass', 'tree': 'tree', 'palm': 'palm',
            'canopy': 'canopy', 'rock': 'rock', 'mountain_wash': 'mountain', 'crystal': 'crystal', 'one_way': 'one_way', 'one_way_light': 'one_way_edge',
            'label': 'way_out', 'label_residential': 'way_home', 'grid_shade': 'grid'}
+# The waves of the portals (L-06) have no name: their colour says which portal it is, so a theme leaves it as it is.
+KEPT = {'wave_red', 'wave_green', 'wave_blue', 'wave_purple'}
 # Of the classes for lines, whose names are not those of their colours.
 LINES = {'wall': 'wall', 'wall_built': 'wall', 'building': 'wall', 'room': 'wall', 'room_below': 'wall', 'step': 'wall', 'stair': 'stairs',
          'slope': 'stairs', 'water_edge': 'water_edge', 'decoration': 'drawing', 'detail': 'drawing', 'trail': 'trail', 'ripple': 'water_line',
          'highlight': 'paper', 'leader': 'way_out', 'grid': 'grid'}
 SYMBOLS = {'tree': 'tree', 'conifer': 'tree', 'palm': 'tree', 'canopy': 'tree', 'wood': 'tree', 'rock': 'rock', 'mountain': 'mountain', 'hill': 'mountain',
-           'bush': 'tree', 'high': 'mountain'}          # by the first word of the stencil's name
+           'bush': 'tree', 'high': 'mountain', 'pine': 'tree'}          # by the first word of the stencil's name
 SHAPES = {'tree': 'tree', 'palm': 'tree', 'canopy': 'tree', 'rock': 'rock'}
 SHADES = 'shading', 'terrain.gen.tone'
 HALO, HALO_REACH = 'halo.vec', 3          # map units: how far the paper round a symbol can be from it
@@ -111,7 +114,7 @@ def name(root, tokens, theme):
             return
         i = el.get('id') or ''
         layers = (*layers, i) if i else layers
-        own = own or i.endswith('.art')
+        own = own or i.endswith('.art') or bool(G.CHOSEN.search(i))
         classes = (el.get('class') or '').split()
         more = [f'{key}-{of}' for key in ('fill', 'stroke') if (of := colour(el, key, classes, layers, own))]
         if i in SHADES:
@@ -137,7 +140,7 @@ def name(root, tokens, theme):
             found = LINES.get(kind) if key == 'stroke' and not of.startswith('rm-c-') else PALETTE.get(kind)
             if 'steps.gen' in layers and found == 'wall':
                 found = 'stairs'
-            if found is None:
+            if found is None and kind not in KEPT:
                 without.add((layers[-1], of))
             return found
         value = (said[1] if said else el.get(key) or '').strip()
@@ -202,9 +205,10 @@ def hideable(el, classes, layers):
 
 
 def halo(root):
-    """The paper round a symbol goes with it. Pieces that touch stay together, with the kinds of all symbols in them."""
-    top = next((g for g in root.iter(f'{SVG}g') if g.get('id') == HALO), None)
-    if top is None:
+    """The paper round a symbol, or a colour in its place, goes with it. Pieces that touch stay together, with the kinds of all symbols in
+    them."""
+    tops = [g for g in root.iter(f'{SVG}g') if (i := g.get('id') or '') == HALO or G.CHOSEN.search(i)]
+    if not tops:
         return
     around = []
     for el in root.iter(f'{SVG}use'):
@@ -214,7 +218,7 @@ def halo(root):
             continue
         around.append((box(x, y, x + w, y + h).buffer(HALO_REACH), SYMBOLS.get(symbol(el))))
     # what is drawn without a symbol and can be hidden has its paper too, but no box: its pieces stay
-    for path in list(top.iter(f'{SVG}path')):
+    for path in [path for top in tops for path in top.iter(f'{SVG}path')]:
         by_kinds = {}
         for rings, area in pieces(path.get('d')):
             kinds = {kind for place, kind in around if place.intersects(area)}

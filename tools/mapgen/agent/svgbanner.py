@@ -6,7 +6,8 @@
 Read as `labels` and `labelspot` read the drawing, the decor and the labels. A place is free when nothing drawn or written, no
 floor and no water comes within MARGIN of it, and no label within FROM_NAMES of its words. The title and the compass get their places after it, so they make way. The largest size
 that is free anywhere counts, then the place whose middle is nearest to a gate of the nation's city. A banner that is in the decor
-already is looked at in the same way.
+already is looked at in the same way. Jeuno's may also stand on the open sea, clear of the shore. One that an editor placed is the
+editor's: the command says so and asks for nothing.
 """
 import json
 import os
@@ -21,13 +22,14 @@ MAPS = {100: 'sandoria', 101: 'sandoria', 81: 'sandoria', 106: 'bastok', 107: 'b
         105: 'jeuno', 110: 'jeuno', 120: 'jeuno', 126: 'jeuno', 51: 'ahturhgan', 52: 'ahturhgan',
         260: 'adoulin', 261: 'adoulin', 24: 'tavnazia', 25: 'tavnazia'}
 ONLY = {52: 1}                                    # of a zone with several maps, the one with the way into the city
+ON_SEA = {'jeuno'}                                # Jeuno is an island (Spalose, 2026-12-30)
 CITIES = {'sandoria': (230, 231, 232, 80), 'bastok': (234, 235, 236, 87), 'windurst': (238, 239, 240, 241, 94),
-          'jeuno': (243, 244, 245, 246), 'ahturhgan': (48, 50), 'adoulin': (256, 257), 'tavnazia': (26,), 'tavnazia-worn': (26,)}
+          'jeuno': (243, 244, 245, 246), 'ahturhgan': (48, 50), 'adoulin': (256, 257), 'tavnazia': (26,)}
 SMALL_NAME = {'sandoria': "the kingdom of san d'oria", 'bastok': 'the republic of bastok', 'windurst': 'the federation of windurst',
               'jeuno': 'the grand duchy of jeuno', 'ahturhgan': 'the empire of aht urhgan', 'adoulin': 'the sacred city of adoulin',
-              'tavnazia': 'the marquisate of tavnazia', 'tavnazia-worn': 'the marquisate of tavnazia'}
+              'tavnazia': 'the marquisate of tavnazia'}
 SIZE = {'sandoria': (480, 386), 'bastok': (344, 385), 'windurst': (480, 364),      # px, as size_px of the stencils
-        'jeuno': (440, 386), 'ahturhgan': (560, 386), 'adoulin': (400, 386), 'tavnazia': (424, 386), 'tavnazia-worn': (424, 386)}
+        'jeuno': (440, 386), 'ahturhgan': (560, 386), 'adoulin': (400, 386), 'tavnazia': (424, 386)}
 WORDS = 122                                       # px from a banner's top to the foot of the nation's name
 SIZES = 1, 0.8, 0.7                               # as the title's (title.py)
 MARGIN = 16                                       # px round it, as round the title
@@ -49,6 +51,8 @@ def in_the_way(ds, labels, nation):
         for it in d.items:
             if it.layer == 'context' or Q.FLOOR_LAYER.match(it.layer) or 'rm-s-wood' in it.cls or it.layer in ('water', 'interiors', 'slopes'):
                 g = Q._labels_mod().ring_polygon(it) if 'rm-s-wood' in it.cls else it.area if not it.area.is_empty else it.geom
+                if nation in ON_SEA and 'rm-f-water' in it.cls:
+                    g = but_the_sea(g)
                 out.append((it.name, g))
     mine = {it.name for d in ds for it in d.items if is_banner(it)}
     out = [(n, g, False) for n, g in out if n.partition(' ')[2] not in mine]
@@ -59,6 +63,17 @@ def in_the_way(ds, labels, nation):
         lead = Q.leader_line(lab, lay)
         out += [(f'the label {lab.get("id")}', g, text) for g, text in ((Q.label_shape(lay), True), (lead, False)) if g is not None]
     return [(n, shapely.make_valid(g), text) for n, g, text in out if not g.is_empty]
+
+
+def but_the_sea(water):
+    """Of a water that goes on past the grid, so the sea, only its shore; any other stays whole."""
+    grid = box(Q.FRAME[0], Q.FRAME[0], Q.FRAME[1], Q.FRAME[1])
+    return shapely.union_all([g if grid.contains(g) else g.boundary.intersection(grid) for g in shapely.get_parts(shapely.make_valid(water))])
+
+
+def by_hand(it):
+    """Whether an editor placed it, in the map editor."""
+    return it.el.get('data-by-hand') == '1'
 
 
 def is_banner(it):
@@ -113,7 +128,7 @@ def run(a):
     nation = a.nation or (MAPS.get(zone) if number is None or ONLY.get(zone, number) == number else None)
     if nation is None:
         text = [f'banner: this map gets none{f" (zone {zone})" if zone else ""}: only the maps that N-16 names have one']
-        there = [it.name for d in Q.docs(a) for it in d.items if is_banner(it)]        # an alternate takes its original's over
+        there = [it.name for d in Q.docs(a) for it in d.items if is_banner(it) and not by_hand(it)]        # an alternate takes its original's over
         return Q.emit(a, [], text + [f'banner: NOT OK: take out {name}' for name in there])
     labels = Q.read_labels(Q.labels_file(a))
     known = {lab.get('id') for lab in labels}
@@ -124,6 +139,9 @@ def run(a):
     blocked = in_the_way(ds, labels, nation)
     text, have = [], [it for d in ds for it in d.items if is_banner(it)]
     for it in have:
+        if by_hand(it):
+            text.append(f'banner: OK: an editor placed {it.name}: it stays as it is')
+            continue
         g = it.geom.envelope
         x0, y0, x1, y1 = g.bounds
         lines = box(x0, y0, x1, y0 + (y1 - y0) * WORDS / SIZE[nation][1])
@@ -132,9 +150,9 @@ def run(a):
         hit += ['the edge of the map'] if min(x0, y0) < FIELD[0] or max(x1, y1) > FIELD[1] else []
         text.append(f'banner: NOT OK: {it.name} covers, or is too near to, {", ".join(hit)}' if hit else f'banner: OK: {it.name} covers nothing')
     found = apart(places(nation, blocked, gates), a.n)
-    if not found:
+    if not found and not any(by_hand(it) for it in have):
         text.append(f'no place is free for the banner of {nation}, at {SIZES[-1]:.0%} neither: leave it out, and say so in report.md')
-    elif not have or a.all:
+    elif found and (not have or a.all):
         text.append(f'the banner of {nation}: free places at {found[0]["size"]:.0%} of its size, the nearest to its gates first. `svgq.py add` one to an area:')
         text += [f'  {f["distance"]:6.1f} px  <use id="banner" data-layer="decorations" href="{HREF}{nation}" x="{f["x"]}" y="{f["y"]}" width="{f["width"]:g}" height="{f["height"]:g}"/>' for f in found]
     small = [lab.get('id') for lab in labels if words(lab) == SMALL_NAME[nation]]

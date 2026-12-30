@@ -33,8 +33,8 @@
     {
       "anchor": {
         "map": [
-          652,
-          528
+          667,
+          540
         ]
       },
       "arrow": {
@@ -56,7 +56,7 @@
       "link": {
         "zone": 115
       },
-      "note": "exits.json: the exit label compose generates (rid:z384>z377); gamemap: printed at (488, 450); moved below the grid line, beside its arrow",
+      "note": "exits.json: the exit label compose generates (rid:z384>z377); gamemap: printed at (488, 450); moved below the grid line, beside its arrow; moved with the end of the way, now at x 667",
       "style": "label.exit",
       "type": "exit"
     },
@@ -130,14 +130,14 @@
       "arrow": {
         "angle": 90.0,
         "gap": 34,
-        "length": 72
+        "length": 46
       },
       "id": "exit.zone_line:z38c",
       "label": {
         "align": "center",
         "offset": [
-          30,
-          137
+          34,
+          113
         ],
         "text": "Outer Horutoto Ruins",
         "valign": "middle",
@@ -146,7 +146,7 @@
       "link": {
         "zone": 194
       },
-      "note": "exits.json: the exit label compose generates (rid:z38c>z5e7); the game map names no exit here; the arrow starts south of the cliff",
+      "note": "exits.json: the exit label compose generates (rid:z38c>z5e7); the game map names no exit here; the arrow starts south of the cliff; moved up 24 px, so that its number stands above the grid line and clear of the headland, arrow shortened for it",
       "style": "label.exit",
       "type": "exit"
     },
@@ -160,14 +160,14 @@
       "arrow": {
         "angle": 270.0,
         "gap": 8,
-        "length": 84
+        "length": 52
       },
       "id": "exit.zone_line:z388",
       "label": {
         "align": "center",
         "offset": [
           0,
-          -150
+          -132
         ],
         "text": "Outer Horutoto Ruins",
         "valign": "middle",
@@ -176,7 +176,7 @@
       "link": {
         "zone": 194
       },
-      "note": "exits.json: the exit label compose generates (rid:z388>z5e3); the game map names no exit here",
+      "note": "exits.json: the exit label compose generates (rid:z388>z5e3); the game map names no exit here; moved down 18 px between two grid lines with its number, arrow shortened for it",
       "style": "label.exit",
       "type": "exit"
     },
@@ -223,8 +223,8 @@
         "text": "Zanbibi River",
         "valign": "middle"
       },
-      "type": "water_name",
-      "note": "gamemap: printed at (1579, 778); position and line breaks from water-names.json"
+      "note": "gamemap: printed at (1579, 778); position and line breaks from water-names.json",
+      "type": "water_name"
     },
     {
       "anchor": {
@@ -239,14 +239,14 @@
         "text": "Nompipi River",
         "valign": "middle"
       },
-      "type": "water_name",
-      "note": "gamemap: printed at (1630, 1131); position and line breaks from water-names.json"
+      "note": "gamemap: printed at (1630, 1131); position and line breaks from water-names.json",
+      "type": "water_name"
     },
     {
       "anchor": {
         "map": [
-          731,
-          1342
+          612,
+          1152
         ]
       },
       "id": "water.lake-tepokalipuka",
@@ -255,8 +255,8 @@
         "text": "Lake\nTepokalipuka",
         "valign": "middle"
       },
-      "type": "water_name",
-      "note": "gamemap: printed at (725, 1345) with a leader; position and line breaks from water-names.json"
+      "note": "gamemap: printed at (725, 1345) with a leader; feedback: lake-name-beside-lake moves it to (612, 1152), beside the lake; line breaks from water-names.json",
+      "type": "water_name"
     },
     {
       "anchor": {
@@ -271,29 +271,8 @@
         "text": "Pamtam\nStraits",
         "valign": "middle"
       },
-      "type": "sea",
-      "note": "gamemap: printed at (807, 1860); position and line breaks from water-names.json"
-    },
-    {
-      "anchor": {
-        "map": [
-          447,
-          1024
-        ]
-      },
-      "id": "windurst",
-      "label": {
-        "align": "center",
-        "offset": [
-          0,
-          0
-        ],
-        "text": "The Federation of Windurst",
-        "valign": "middle",
-        "wrap": 265
-      },
-      "note": "gamemap: printed at (447, 1045) in two lines; moved up between two grid lines",
-      "type": "place"
+      "note": "gamemap: printed at (807, 1860); position and line breaks from water-names.json",
+      "type": "sea"
     }
   ],
   "units": "px"

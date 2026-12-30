@@ -1,11 +1,11 @@
-# Cartographer, 54/11 Arrapago Reef, round r2
+# Cartographer, 54/11 Arrapago Reef, round r0 of the regeneration run
 
-No remarks were open. Three findings, all fixed: F008, F010, F011. The answers are in `replies.json`.
+No findings were open. One remark was new: **neck-steps**, done.
 
-- The southeast reef has pale lines, as on map 54/10: nobody gets to it.
-- The bow decks of the three wrecks have their edges.
-- The five tunnels to 54/7 and 54/8 have dashed sides.
-- These edits were made in the drawing itself (`scratch/r2.py`; round r1: `scratch/r1.py`), not by a new build.
+- J-5: `ledge-21` runs from wall-t13adb at 1281,692 to wall-tf47cf at 1285,714, by the points of the remark.
+- J-9: `ledge-22` runs from wall-12 at 1207,1098 to wall-t9603a at 1228,1091, by the points of the remark.
+- The height map and the drops in the data agree with both lines: the ground falls by about 2 yalms, to the west in J-5 and to the south in J-9. The handoff asks the decorator for a one-way arrow at each.
+- Nothing else in the drawing changed. What follows is from the last run, with new points under Unsure.
 
 ## How it was drawn
 
@@ -25,6 +25,8 @@ The shrine chamber with its caves, the cave at 936,860, the tunnel under the rid
 
 ## Unsure
 
+- The northeast land (J-4 to K-5) now has no drawn way in. The data calls it out of reach, the game map draws it as floor. I kept its lines at full strength; an editor has to decide whether they should be pale (F-03). The wreck of map 54/10 ends close to its southeast shore, at about 1395,700; I cannot tell whether people can jump across from it.
+- On that same land the data has two more drops, of 2 and 3 yalms, at about 1301,571, where planks lie between its northwest arm and the rest. They are not drawn and nobody has tried them in the game.
 - The ways past the five tunnel mouths are drawn straight. The tunnel at 1056,1293 really bends west after about 20 px, and the one at 832,1056 splits round a rock at about x 805.
 - North reef, x 1100 to 1147: the game map draws it as open floor. I found no way in and drew it with pale lines.
 - The island at 864,1250: whether anyone can get there.

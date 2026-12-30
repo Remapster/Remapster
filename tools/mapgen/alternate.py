@@ -28,6 +28,7 @@ import sys
 import time
 
 from . import byhand, osys, zonefile
+from . import glow as G
 from . import svgpatch as P
 from .bundle import work_root
 from .imgio import atomic_write, json_text
@@ -338,7 +339,9 @@ def start(bundle, of, found, client=None):
     labels.pop(byhand.REMOVED, None)
     mine = _read(_path(bundle, 'labels.json'))
     if mine and byhand.left('labels.json', mine) == mine:          # what a `fresh` left of this map's own
-        atomic_write(_path(bundle, 'labels.json'), json_text(byhand.keep(json.loads(mine), labels)[0]))
+        mine = json.loads(mine)
+        kept = {**labels.get(G.KEY, {}), **(mine.get(G.KEY) or {})} if isinstance(mine, dict) else {}
+        atomic_write(_path(bundle, 'labels.json'), json_text(byhand.keep({**mine, G.KEY: kept} if kept else mine, labels)[0]))
     for n, data in (('labels.json', json_text(labels)), ('trim.json', copy('trim.json'))):
         if not os.path.exists(_path(bundle, n)):  # else somebody made one for this map
             atomic_write(_path(bundle, n), data)

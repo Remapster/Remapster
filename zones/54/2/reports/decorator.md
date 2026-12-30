@@ -1,20 +1,23 @@
-# Decorator, map 54/2, r1
+# Decorator, map 54/2, r0 of the regeneration
 
-## Findings and remarks
+## Remarks and findings
 
-- **F004**: fixed. The north-west coast ends at (742, 560) and the north-east coast at (1412, 598). Both fade out, and the sea with them.
-- **F005**: partly. The assumed coast between the headland of 54/3 and the reef is gone, and the tunnels of 54/3 and 54/9 no longer lie in the sea. The north side of the headland fades out at about x 400, not east of x 440 as the finding has it: farther east the edge of the sea would run into the tunnel of 54/3.
-- **assumed-coast**: done, now on all sides. Coast that no data shows is left only as the short last piece of each line, which fades out.
+- **neck-step-arrows**: done. Two red one-way arrows at K 0.4: `drop.neck-north` at (1058, 1180) pointing south, `drop.neck-west` at (964, 1283) pointing west.
+- **assumed-coast**: still kept. Two of the assumed coast pieces are now shorter.
+- **F006**: fixed. The sea is gone before its edge at the west end of the reef. The upright line no longer shows.
+- **F007**: partly. The corner of the cove has more colour than before, but is still a little pale right at the shore.
 
-The sea is now two waters: one round the reef, one at the headland and cove of 54/3, with paper between them. The landmarks, timber, planks and the exit label Talacca Cove have not changed.
+## Also changed
+
+- The arrow to Talacca Cove starts 18 px nearer the exit, as the cartographer ended the way at (852, 1414) (F001). The name has not moved.
 
 ## Checked
 
-The preview of the whole map, and the north and the south-west close up. `decor-check` and `labels` report nothing. The boxes of the tunnels named in the findings do not touch the sea.
+The preview of the whole map, and the two necks, the exit, the cove and the west end of the reef close up. `decor-check`, `labels` and `leaders` report nothing.
 
 ## Unsure
 
-- The water at the headland and cove belongs to map 54/3 and stands apart from the reef. It is kept because the finding asks for the headland, cove and south point to stay; it could go if this map should show the reef alone.
+- The last paleness in the cove's corner comes from the fade that compose makes. I found no edge of the sea that removes it without harm elsewhere.
+- The water off the west tip of the reef is paler than before. This is the price of F006 and F007; the 3D view shows water there only from about x 704.
 - Where the edge of the sea has no line, its run is a choice; no data shows it.
-- The finished maps 54/1, 54/3, 54/10 and 54/11 are not in the sandbox, so the fade is not compared with theirs.
 - The stacks, timber and planks are not on the game map. They can go if the map should stay closer to it.

@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,29 @@
     "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
     "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "92c0adf3318d41253dcf6cefe531ecfc3ee74cdf",
+    "drawing.svg": "6eaac96db3900dab05db48c7a5a25d8abd9134e3",
+    "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "ore-street-stairwell",
-   "text": "The stairwell between the walkway and the sunken street (rooms side of the row north of Ore Street) lies under the gold row, as the game map fills it and R-06 lets no stairs show. The passage under the walkway keeps its dashed lines. Players then do not see this second way down; the ramp stays open. If it should show, the gold row needs a notch there.",
    "applies_to": {
     "box": [
      1179,
@@ -47,17 +64,16 @@
      819
     ]
    },
+   "id": "ore-street-stairwell",
+   "text": "The gold row north of Ore Street leaves out the whole stairwell, x 1179 to 1214 and y 742 to 794, though the game map fills it with gold (R-06, the ticket). A public way runs through it: from the walkway through an arch at y 794, over a plank deck to the landing, down the stair in the west half, and out under the walkway by the dashed passage. The 3D views show one roof over all of it and no separate part that bridges the stair, so no gold is left inside. The line at the foot of the stair, y 794, is the edge of the walkway above it.",
    "for": [
-    "cartographer",
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
-   "id": "depot-covered-way",
-   "text": "The way through the Depot is dashed over unbroken gold, as the game map draws it, with both mouths open. E-08 would give it the paper colour, R-06 keeps the gold shape whole; I followed the game map.",
    "applies_to": {
     "box": [
      755,
@@ -66,6 +82,8 @@
      1037
     ]
    },
+   "id": "depot-covered-way",
+   "text": "The way through the Depot is dashed over unbroken gold, as the game map draws it, with both mouths open. E-08 would give it the paper colour, R-06 keeps the gold shape whole; I followed the game map.",
    "for": [
     "reviewer"
    ],
@@ -74,8 +92,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "shop-leaders",
-   "text": "The leaders of Deegis's Armour, Boytz's Knickknacks and South Auction House cross more lines than N-11 allows. The names stand where the game map prints them, with leaders on its course; they do not fit inside or beside their buildings.",
    "applies_to": {
     "box": [
      947,
@@ -84,6 +100,8 @@
      1212
     ]
    },
+   "id": "shop-leaders",
+   "text": "The leaders of Deegis's Armour, Boytz's Knickknacks and South Auction House cross more lines than N-11 allows. The names stand where the game map prints them, with leaders on its course; they do not fit inside or beside their buildings.",
    "for": [
     "reviewer"
    ],
@@ -92,8 +110,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "channel-dry",
-   "text": "No water in the channel round the Depot: the data has some there, the game map shows none (S-01).",
    "applies_to": {
     "box": [
      781,
@@ -102,6 +118,8 @@
      963
     ]
    },
+   "id": "channel-dry",
+   "text": "No water in the channel round the Depot: the data has some there, the game map shows none (S-01).",
    "for": [
     "reviewer"
    ],
@@ -110,8 +128,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "ore-street-row-end",
-   "text": "The game map lets the gold blocks east of Ore Street fade out. There is no class for a fade, so the fill and its lines end together at x 1504, where the guild's rooms end, with no wall across.",
    "applies_to": {
     "box": [
      1447,
@@ -120,6 +136,8 @@
      990
     ]
    },
+   "id": "ore-street-row-end",
+   "text": "The game map lets the gold blocks east of Ore Street fade out. There is no class for a fade, so the fill and its lines end together at x 1504, where the guild's rooms end, with no wall across.",
    "for": [
     "reviewer"
    ],
@@ -128,8 +146,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "ramps-plain",
-   "text": "The Depot's west ramp and the Ore Street plank ramp have no treads: the texture shows no lines across the climb (F-08). The game map has a few faint lines there.",
    "applies_to": {
     "box": [
      728,
@@ -138,6 +154,8 @@
      1093
     ]
    },
+   "id": "ramps-plain",
+   "text": "The Depot's west ramp and the Ore Street plank ramp have no treads: the texture shows no lines across the climb (F-08). The game map has a few faint lines there.",
    "for": [
     "reviewer"
    ],
@@ -162,6 +180,24 @@
    "outputs": {
     "decor.svg": "03ad84046c031a94f018f5ed43e7f04bfc783e8f",
     "labels.json": "4479813f60490436e6506eb70e538de8a5fe2f9d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "92c0adf3318d41253dcf6cefe531ecfc3ee74cdf",
+    "drawing.svg": "6eaac96db3900dab05db48c7a5a25d8abd9134e3",
+    "edges.geojson": "4ef8e6e2b19dd3c54727c06d472abea1a2d902bb",
+    "features.geojson": "044130879e3a8887e368fad1ba50256a86f75227",
+    "frame.json": "007520b05d7c2d9297fc9ea3d05172da1bb58a1d",
+    "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+    "walkable.geojson": "c00ae5b87b3906c557929851e6c1ed23f5a1d885"
+   },
+   "outputs": {
+    "decor.svg": "c0a7c24e645a771ae9a25a821cf04536860c7f59",
+    "labels.json": "68e60e2ed9ca82c5a8f0da088397dfcbbbf4b695"
    }
   }
  ]

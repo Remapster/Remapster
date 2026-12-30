@@ -1,13 +1,23 @@
-# Review r0, Fort Ghelsba (141/0)
+# Review r0, Fort Ghelsba (141/0), regeneration ticket
 
-All 24 cells were looked at. One finding, low, for the cartographer: the terraces from 44 to 84 yalm have one tone.
+All 24 cells were looked at. One finding, low, for the decorator: the word Elevator has the type `building`; E-10 asks for `door`. F001 (height tones) is accepted. The remark south-exit-arrow-off-terrace is followed.
+
+## Routes
+
+- Ghelsba Outpost (E-8) to the south exit z3x6: F-8, F-9, G-9, H-9. Clear. The arrow starts beside the tunnel, not at its end, as the remark asks.
+- Ghelsba Outpost to the north-east exit z3x4: F-8, F-7, F-6, G-6, H-6, I-6, J-6, J-7. Over three plank bridges and through the hut. Clear.
+- Ghelsba Outpost to the lift: F-8, F-9, G-9, G-8, G-7, H-7. Clear; the label explains the platform.
+- Lift to the east exit z3x2: H-7, I-7, I-8, I-9, J-9, J-8. Up the ramps and through the hut. Clear.
+- Lift to the south terrace: H-7, H-8, the dashed tunnel, H-9, H-10, I-10. The terrace is a dead end, closed by its wall. Clear.
+- North-east exit z3x4 to the lift terrace: J-7, J-6, I-6, I-7. Clear.
+- Dead-end yard with a watchtower (G-9): closed all round, as on the game map.
 
 ## Unsure
 
-- **Height tones.** Natural ground may not be able to get lighter than the main floor, as it must stay darker than the paper (F-01). I did not try other heights; a higher main floor is a suggestion. If it does not help, this is a question for compose.
-- **Lift (H-7).** The game map closes the west end of the platform with a line. Ours is open to the yard, as people step on there, and has the label Elevator (E-10). I left it so.
-- **Leader of Elevator (H-6, H-7).** It crosses four lines, where N-11 allows its own building and one more. I found no nearer place where the name fits between the grid lines, so I raised nothing.
-- **South exit z3x6 (H-10).** Its arrow starts at the end of the drawn tunnel, as E-05 asks, but that lies on the south terrace. A player could take it for a way out over the terrace's south wall. I saw no better place.
+- **Drops (H-6, H-7, I-6, J-6).** `stops.geojson` has drops from the terraces to the yards below. At the three spots I looked at in 3D a palisade stands along the edge, and the data has walls along most of the rest. So I asked for no red arrow. Nobody has tried it in the game; I did not look at every metre of the edge.
+- **South exit (H-10).** The arrow ends at y 1255, not at about 1275 as the remark says, because Map #1 now stands under the name. I count that as followed.
+- **Leader of Elevator (H-6, H-7).** It crosses four lines, where N-11 allows its own building and one more. No nearer free place was found, also not for the smaller type.
+- **Height tones.** The upper terrace (60 yalm) and the top one (84) are nearly the same colour.
 - **Watchtowers.** 13 of 14 are drawn; the one at 992,1208 is left out over the tunnel's dashes. The game map draws none.
 
 ## Checks
@@ -15,4 +25,5 @@ All 24 cells were looked at. One finding, low, for the cartographer: the terrace
 - reach: all four exits can be reached.
 - lint: the eight loose ends are the doorways of four huts.
 - doors: the four it flags are parts of the lift; no wall crosses its way.
-- drops: I looked at the tallest ones it lists. They are watchtowers, huts on posts, war machines and their like, not edges of the floor. I did not go through the whole list.
+- labels and decor-check: OK. leaders: only Elevator, see above.
+- drops: one short edge of 2.6 yalm at 990,1098 has no line; it lies in the land beside the terrace, not on drawn floor.

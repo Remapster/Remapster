@@ -1,11 +1,27 @@
-# Review r1 of 97/0, Meriphataud Mountains [S]
+# Review r0 of 97/0, Meriphataud Mountains [S] (regeneration ticket #212)
 
-Both findings of the last review are fixed: the lines of the eight ramps (F001) and the way under Drogaroga's Spine (F002). One new finding, low: two dashes north of the Spine lie on open ground.
+The map is sound after the change of its original: the new crystal chains, roads, hills and names fit this zone's own changes, and nothing shuts a way. No finding is medium or worse. Two low ones are open:
 
-What I am unsure of:
+- **F003, I-8:** two loose dashes north of Drogaroga's Spine. The chain now covers the rest of that mark, so both lines should go.
+- **New, G-9:** the ledge end at the opening of the northern ramp runs to a point; at G-8 the same end is wide.
 
-- **The way under the Spine at I-8.** The style guide has no example of a way under a landmark. The dashes are small, and a player may not notice them at normal size. If the two northern ones go, the way is marked only inside the bone. An editor may prefer another way to show it.
-- **Rings for the Yagudo platforms and watchtowers.** The game map shows none of the 28. Whether so many are wanted is for the editors.
-- **Ends of the ledges at the ramps.** At G-8 the ledge west of the opening ends round, at G-9 north it runs to a point. Both read well, so I did not raise it.
+## Routes
 
-The doors "with no line" and the loose ends that the tools print are as in the last review, or are the tapered ends of the ramps.
+Walked on the picture of the whole map and four pictures at zoom 2.
+
+- Sauromugue Champaign [S] (D-4) to Castle Oztroja [S] (L-8), by E-5, F-6, G-6, G-7, I-8, K-8: clear; the road leads most of the way.
+- Road junction (G-7) to the closed way at F-12, by F-8, D-9, E-10, F-11: clear; the way ends at a wall, with no name.
+- D-6 to Fort Karugo-Narugo [S] by C-7: the gate reads as open.
+- D-7 to D-8 by the new cave, then to Fort Karugo-Narugo [S] by C-8: both mouths open, the gate reads as open.
+- D-10 to Fort Karugo-Narugo [S] by C-11: the gate reads as open.
+- K-10 by K-11 and the second cave to Fort Karugo-Narugo [S] at J-12: clear.
+- K-7 to the closed valley at L-4, by K-5: clear; it ends at a wall, with no name.
+- Down the ramps into the Galesmouth at F-10, G-8, G-9 (two), H-8, I-8, I-10, J-9: each is open. At I-8 the way comes out from under the Spine; F003 is there.
+
+## What I am unsure of
+
+- **The way under the Spine at I-8.** The style guide wants only the links where people walk under this chain, so I accepted that the way no longer shows (F002). From the north nothing then tells a player that a ramp starts there. An editor may want a mark after all.
+- **The name Outpost at E-5.** It is gone, because a Yagudo tower nobody can enter stands in the guard house's place. The markers have a `campaign_fort` close by, at (622, 639). I did not read that as an outpost in the sense of N-02; an editor may.
+- **Rings for the 28 Yagudo platforms and watchtowers.** The game map shows none of them. Whether so many are wanted is for the editors.
+
+The doors "with no line" have their lines 1.5 px clear of the doorway and are open. The loose ends the tools print are the tapered ends of ramps and ledges, and the drops without a line lie at the folds of the ramps, at small rocks and at the foot of the gate at C-8, which wall-102 already shows.

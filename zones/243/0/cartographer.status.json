@@ -53,6 +53,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "25f3eba823337202d38f022b0a88aef244688511",
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -261,7 +279,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "two-pits",
    "applies_to": {
     "box": [
      998,
@@ -270,6 +287,7 @@
      870
     ]
    },
+   "id": "two-pits",
    "text": "The two long boxes beside the hall's stair are pits (W-12, data-pit): dry tiled wells about 5 yalms under the hall floor, behind a railing, with no walkable floor in the data. compose fills them. A pillar stands in each; it is not drawn.",
    "for": [
     "decorator",
@@ -280,7 +298,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "quadrangle-pits",
    "applies_to": {
     "box": [
      950,
@@ -289,14 +306,15 @@
      1238
     ]
    },
-   "text": "The five openings between the walks of the Quadrangle are pits (W-12, data-pit): walks close them in on all sides, their walls go down and end in open air, and no floor lies below. The game map shades them only like the land outside, so the brown fill is a known difference from it. The top of a tall pillar, about 0.7 yalm under the court, stands in the north-east one at (1075-1095, 1058-1085); it is not drawn, and the fill covers its place.",
+   "id": "quadrangle-openings",
+   "text": "The five openings between the walks of the Quadrangle (wall-td8cb5, wall-t2fd3c, wall-tdad63, wall-t100de, wall-tb3fdd) look out on the open sky. By the remark quadrangle-openings-sky they are no pits: closed lines with no mark and no floor inside, so the colour of the land outside shows in them, as on the game map. Add no fill. The top of a tall pillar, about 0.7 yalm under the court, stands in the north-east one at (1075-1095, 1058-1085); it is not drawn.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -343,6 +361,22 @@
    },
    "outputs": {
     "drawing.svg": "74234a9b3ea2321f48ce07904a1097f0891ca005"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "25f3eba823337202d38f022b0a88aef244688511",
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   },
+   "outputs": {
+    "drawing.svg": "715ebb3efa40036ff5f452c34882a268661fc6ad"
    }
   }
  ]

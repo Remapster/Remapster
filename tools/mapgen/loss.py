@@ -49,10 +49,8 @@ def former(bundle, client):
 def walked(bundle, client, s, on):
     """Those of the spans that the simulated walker gets to or is in doubt about, as past a block; None when it cannot say."""
     try:
-        from . import reachable as RB, stops         # they need numba
-        frame, fl = bundle.frame(), RB.Flood(stops.take_ground(bundle, client))
-        boxes, markers = RB.arrivals(bundle, client)
-        known = RB.flood(fl, boxes, markers, 4 / frame['s'], RB.stops_of(client, frame['zone']))
+        from . import reachable as RB                # it needs numba
+        fl, _, known = RB.flooded(bundle, client)
         return np.isin(RB.of_spans(s, on, fl) % 8, (RB.FOOT, RB.DROP, RB.DOUBT)) if known else None
     except (Exception, SystemExit) as e:             # as in barriers.advice
         bundle.log('loss-walker-failed', time.time(), error=f'{type(e).__name__}:{e}'.replace(' ', '_')[:200])

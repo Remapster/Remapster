@@ -1,36 +1,43 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d['coverage'].update({"J-13":"Arrow drop-10 from the balcony over its rim into the south hall, head about 4 px clear of the wall.","K-13":"Only the bottom of a corner room, unchanged and closed."})
-d['summary']="The six shafts are brown pits, the bridge to the machine in the middle building is drawn, the ten balconies have their arrows, and the north corridor fades out. Every doorway is open and nothing new is wrong. Three low findings stay open: two on how lines end in the finished map, and one on the machines, whose likeness to 35/2 nobody has checked yet."
+d['summary']="Both wanted changes are in the finished map: the six light shafts have the colour of the land outside, and the ten balconies have no arrows and keep their ledges whole. Every doorway is open and nothing new is wrong. Three low findings stay open: two on how lines end, and one on the machines, which nobody has compared with 35/2."
+d['remarks']={"cartographer:light-shafts-not-brown":"followed","decorator:no-drop-balconies":"followed"}
 d['new']=[]
 d['changes']=[
-{"id":"F001","status":"open","why":"Not changed: the slanted walls still run past the corridor walls as small points at (935, 569) and (935, 583), and at the like places in all five wings."},
-{"id":"F002","status":"open","why":"Not changed: the lower ends of the ramp sides, as ledge-23 and ledge-24 at x 966, are still cut off square in the open, at both ramps of every wing."},
-{"id":"F003","status":"fixed","why":"All six lines have data-pit in place of data-hole, and the shafts are brown right up to their lines."},
-{"id":"F004","status":"fixed","why":"The bridge from the south rim, x 1020 to 1028, and the platform round (1024, 1088) are floor, and the pit's line runs along both. This agrees with the walkable floor in the data."},
-{"id":"F005","status":"fixed","why":"All ten arrows are there. Each starts on the balcony, crosses its front edge and ends in the lower hall, with the head clear of the wall. The small size is right here, as the floor below the edge is only 17 px deep."},
-{"id":"F006","status":"open","why":"Mostly done: each of the eleven machines is one ring with three legs, open towards its arm, and the one at (1024, 1088) opens to the south. What is left is to compare it with the drawing on 35/2, which neither the decorator nor this review has. In doing so, look at two things: the ring's ends run about 2 px past the two front legs and show as small hooks, and at (1024, 1088) the ring lies on the platform's line, so that both read as one thick band."},
-{"id":"F007","status":"fixed","why":"The twelve dots are gone and the hall's floor is plain."},
-{"id":"F008","status":"fixed","why":"The corridor goes on past y 800 without a seam, and its floor and both walls fade out."}]
+{"id":"F001","status":"open","why":"Not changed: the slanted walls still run past the corridor walls as small dark points at (935, 569) and (935, 583), and at the like places in all five wings."},
+{"id":"F002","status":"open","why":"Not changed: the lower ends of the ramp sides, such as ledge-23 and ledge-24 at x 966, are still cut off square in the open, at both ramps of every wing."},
+{"id":"F005","status":"withdrawn","why":"Settled by Akaden and remark no-drop-balconies: nobody can drop here. All ten arrows are gone from the finished map and the ten ledges run without a gap. stops.geojson also has an unseen wall along the edge of each of the ten."},
+{"id":"F006","status":"open","why":"The machines are as at the last review: one ring with three legs each, open towards its arm. Still to do is the comparison with the drawing of 35/2, which is in neither the decorator's folder nor this one. The ring's ends still run about 2 px past the front legs as small hooks, and at (1024, 1088) ring and platform edge still read as one thick band."}]
 json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
-open('out/report.md','w').write("""# Review r0 of map 35/3, The Garden of Ru'Hmet, after the zone review
+open('out/report.md','w').write("""# Review r0 of map 35/3, The Garden of Ru'Hmet, regeneration ticket #517
 
-All 44 cells looked at again. F003, F004, F005, F007 and F008 are fixed. F001, F002 and F006 stay open, all low. No new findings.
+All 44 drawn cells looked at. Both new remarks are followed, and there are no new findings. F001, F002 and F006 stay open, all low. F005 stays withdrawn.
 
-## Corrections to my last report
+## The wanted changes
 
-- **South bridge.** I wrote that no floor there was right, as the 3D view shows only two rails. The walkable floor in the data has the bridge and the platform, and F004 is right.
-- **Shafts.** I left open whether they are holes or pits. F003 settles it as pits, by the walkable floor of all four maps. The 3D view does show ring rooms further down the shafts, but I have only this map's walkable floor and could not repeat that check.
+- **light-shafts-not-brown:** no line has a pit or hole mark any more. All six shafts keep their closed line and show the plain colour of the land outside, with no tone. This replaces the brown that F003 had asked for. The bridge and the platform in the middle building are still floor.
+- **no-drop-balconies:** all ten arrows are gone. The ledges are whole.
+
+## Routes
+
+- North wing, tip to tip: G-4, H-4, H-5, I-4. Through the small rooms, up the ramp, round the shaft and down again. Clear; F001 and F002 seen on the way.
+- North wing, ring room to both balconies: H-4, H-5. The balconies read as ends with an edge. Clear.
+- North wing, round the outside by corner rooms and halls: G-4, H-4, I-4, I-5, H-5, G-5. All doorways open.
+- West wing, the same three: D-6, D-7, D-8, D-9; C-7, C-8, E-7, E-8. Clear.
+- East wing, the same three: L-6, L-7, L-8, L-9; K-7, K-8, M-7, M-8. Clear.
+- South-west wing, the same three: E-12, F-12, G-12; E-11, F-11, G-11, E-13, F-13, G-13. Clear.
+- South-east wing, the same three: I-12, J-12, K-12; I-11, J-11, K-11, I-13, J-13, K-13. Clear.
+- Middle building, north corridor to the machine: H-6, H-7, H-8, H-9. Open all the way, over the bridge from the south. Where the corridor leads is not known (below).
 
 ## Unsure
 
-- **Machines (F006).** Nobody has compared them with 35/2: its drawing is not in this folder or in the decorator's. The legs are nearly as strong as walls, so at the wing tips they look a little like walls that divide the hexagon. In the texture they do run nearly to the wall.
-- **Arrow size (F005).** The arrows are at 28 % of the stencil's size. They read well here, but I cannot tell whether 35/2 has the same size.
-- **North corridor.** Where it leads is still not known. The brief lists no passage there.
+- **North corridor (H-6).** It fades out past y 800, as F008 settled. A newer part of E-01 (Spalose, 2026-12-29) closes a way with a wall where the ground ends and no exit or passage lies there. The brief lists no passage at this spot, but it lists no way at all into this map, so that proves little. In 3D the end is an open arch with nothing behind it. I raised nothing: an editor who knows the place should say whether it stays open.
+- **Machines (F006).** The drawing of 35/2 is not in this folder, so the comparison is still to be done.
+- **Colour in the shafts.** I judged by the remark and did not look down the shafts in 3D myself.
 
 ## Checks
 
-- Doors: all 13 open. Reach: only the six buildings that stand alone, as meant. Decor-check: OK.
-- Lint: 40 loose ends, two fewer than before, as the north corridor now goes on. The others are door sides and the ramp sides (F002).
-- Drops without a line: the tool counts 90 beside walked floor, 92 before. I did not go through the list again.
+- Doors: all 13 open. Reach: only the six buildings that stand alone, as meant. Labels, leaders and decor-check: OK; the map has no labels, as meant.
+- Lint: 40 loose ends: 20 ramp sides (F002) and 20 wall ends beside openings.
+- Drops with no line: 40, all at the machines in the ten wing tips, which the map draws as plain floor like the game map. 20 more lie just inside the drawn balcony ledges.
 """)

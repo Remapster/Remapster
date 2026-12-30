@@ -1,23 +1,23 @@
-# Decorator, 35/2, round r2
+# Decorator, 35/2, round r0
 
-## Findings
-- F005, fixed: the four columns in the hall north of the central shaft are taken out, as the same halls on 35/1 and 35/3 show none.
-- F002, fixed in r1: the eleven rings have no fill and are open on the side of their ramps.
+## Remarks
+- no-drop-balconies: done. The six red arrows were already out of `decor.svg` when this run began, and I drew no others. In the preview the ledge line of all six balconies is whole.
 
-There were no remarks.
+There were no findings.
 
-## Drawn
-- Landmarks: the ring on three legs in the central shaft, and the same one in each of the ten tower hexagons.
-- Six one-way arrows where people can drop from a gallery to the room 6 yalms below.
+## Changed
+- `decor.svg` and `labels.json`: nothing.
+- `handoff.json`: the entry on the small arrows is out. A new one says why the balconies have none, and that the cartographer's handoff gallery-platforms is wrong.
 
-## Left out
-- The four thick columns of the hall north of the central shaft (F005).
+## Checked
+- The new preview, against the game map. The rings fit the light shafts in their new colour. `stops.geojson` lists no drop on this map.
+
+## Left out, as before
 - Water: the data and the game map show none.
 - Stairs: the slopes are smooth ramps.
 - Labels: the game map prints only the title, and there are no exits to other zones.
+- The four thick columns of the hall north of the central shaft (F005).
 
 ## Unsure
-- The arrows are 0.38 of the stencil's size, against L-06. The full size does not fit these rooms.
-- That people can drop from the galleries comes from the cartographer. The 3D view shows no railing; it was not tried in the game.
-- The ledges in the split halls and corner rooms have no arrow, as ramps lead back up beside them.
-- The game map does not show the rings in the shaft and hexagons.
+- The game map does not show the rings in the central shaft and the hexagons. They come from the texture and the 3D view.
+- In the split halls at G-9, H-9 and I-9 some ledges now thin out to a point where the ramp meets them. The short ones look like small hooks. I take this for the new ledge ends of compose (#282).

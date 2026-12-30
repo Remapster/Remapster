@@ -1,9 +1,9 @@
 """`mg compose-addon`: what the addon draws a map from (SPEC 41): the map as plain shapes, and its labels as data.
 
 map.svg holds each picture, mask and blur twice, once as it is and once as shapes (vectors.py). This keeps the shapes,
-takes the labels and their leaders out, which the addon draws upright whichever way the map is turned, and drops the title,
-the compass and the letters of the grid, which the addon has in its own way, the paper sheet (SPEC 47), the torn edge (SPEC 49), what the addon shows live (`data-live`, a ship at its dock), and what no
-renderer reads. It needs nothing but the map.svg, and its output is not committed."""
+takes the labels and their leaders out, which the addon draws upright whichever way the map is turned, and drops what the
+target `addon` leaves out (assets/targets/addon.json, SPEC 56) and what no renderer reads. It needs nothing but the map.svg, and
+its output is not committed."""
 import argparse
 import json
 import os
@@ -11,7 +11,7 @@ import re
 
 from lxml import etree
 
-from . import colour_names, edge, paper
+from . import colour_names, edge, paper, targets
 from . import vectors as V
 from .imgio import atomic_write
 
@@ -70,7 +70,7 @@ def labels(root):
             raise SystemExit(f'the label {t.get("id")} is written in a way compose-addon does not know')
         out.append({'id': t.get('id'), 'class': t.get('class', '').split()[0], 'anchor': t.get('text-anchor', 'start'),
                     'rotate': float(turn[1] or 0), **({'wide': float(turn[2])} if turn[2] else {}), 'opacity': float(t.get('opacity') or 1),
-                    'on_tint': t.getparent().get('id') == 'labels.on-tint', 'style': look, 'lines': lines})
+                    'on_tint': t.getparent().get('id').startswith('labels.on-tint'), 'style': look, 'lines': lines})
         drop(t)
     for glow in [] if gen is None else [e for e in gen.iter(f'{SVG}use') if re.fullmatch(r'labels\.glow(\.\d+)?', e.get('id') or '')]:
         drop(glow)
@@ -122,6 +122,17 @@ def without_live(root):
     for e in elements(root):
         if e.get('data-live'):
             drop(e)
+
+
+def leave_out(root, names):
+    """Takes out of a map.svg what a target does without (targets.PARTS)."""
+    for name in names:
+        if name == 'torn-edge':
+            edge.off(root)
+        elif name == 'ships':
+            without_live(root)
+        elif (el := by_id(root, targets.PARTS[name])) is not None:
+            drop(el)
 
 
 def one_version(root):
@@ -195,12 +206,9 @@ def build(path):
 
 def built(path):
     """The same, and {(layer, colour)} of what has no name for the addon's themes."""
-    root = edge.off(etree.parse(path, etree.XMLParser(huge_tree=True, remove_comments=True)).getroot())
+    root = etree.parse(path, etree.XMLParser(huge_tree=True, remove_comments=True)).getroot()
     data = {'format': FORMAT, **projection(root, path)}
-    for i in ('ornaments.gen', 'grid.letters', 'texture'):       # the addon has the name in its header, letters of its own at the window's edges, and draws no pictures
-        if (el := by_id(root, i)) is not None:
-            drop(el)
-    without_live(root)
+    leave_out(root, targets.load('addon')['leave_out'])
     whole_lines(root)
     one_version(root)
     data['labels'] = labels(root)
@@ -217,30 +225,21 @@ def built(path):
 
 
 def main(argv):
-    from .bundle import Bundle, work_root
-    from . import zonefile
+    from .bundle import work_root
     p = argparse.ArgumentParser(prog='mapgen compose-addon', description='Make what the addon draws a map from: <zone>-<id>.svg, its '
                                 'shapes without pictures, masks of pictures or filters, and <zone>-<id>.json, its labels with their leaders and where the '
                                 'game\'s positions fall on it. From map.svg alone; nothing of it is committed (SPEC 41).')
     p.add_argument('maps', nargs='+', help='maps (246, 9/3), or map.svg files')
     p.add_argument('--out', help='the folder for the files (default: addon/ in the work root)')
     a = p.parse_args(argv)
-    out, code = a.out or os.path.join(work_root(), 'addon'), 0
+    out = a.out or os.path.join(work_root(), 'addon')
     os.makedirs(out, exist_ok=True)
-    for key in a.maps:
-        try:
-            path = key if key.endswith('.svg') else os.path.join(Bundle(zonefile.told(key)).zone, 'map.svg')
-            if not os.path.exists(path):
-                raise SystemExit(f'{path}: no such file')
-            svg, data, without = built(path)
-        except (Exception, SystemExit) as e:          # the other maps are still made, also after a file that is cut off
-            print(e if isinstance(e, SystemExit) else f'{key}: {type(e).__name__}: {e}')
-            code = 1
-            continue
+
+    def make(path):
+        svg, data, without = built(path)
         name = os.path.join(out, f'{data["zone"]}-{data["map_id"]}')
         atomic_write(f'{name}.svg', svg)
         atomic_write(f'{name}.json', json.dumps(data, ensure_ascii=False, indent=1) + '\n')
-        print(f'{data["map"]}: {name}.svg ({len(svg.encode()) // 1024} KB) and .json ({len(data["labels"])} labels, {len(data["leaders"])} leaders)')
-        if without:
-            print(f'  no theme of the addon can change {", ".join(f"{colour} in {layer}" for layer, colour in sorted(without))}')
-    return code
+        return (f'{data["map"]}: {name}.svg ({len(svg.encode()) // 1024} KB) and .json ({len(data["labels"])} labels, {len(data["leaders"])} leaders)'
+                + (f'\n  no theme of the addon can change {", ".join(f"{colour} in {layer}" for layer, colour in sorted(without))}' if without else ''))
+    return targets.each(a.maps, make)

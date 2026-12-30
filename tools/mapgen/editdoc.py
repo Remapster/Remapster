@@ -27,6 +27,7 @@ import time
 from types import SimpleNamespace
 
 from . import alternate, compass, editdecor, editremarks, osys, zonefile
+from . import glow as G
 from . import title as T
 from .bundle import Bundle
 from .imgio import atomic_write, json_text
@@ -126,15 +127,16 @@ def exits_of(bundle, labels):
 
 
 class Labels:
-    """labels.json: `labels` and `removed`."""
-    files, keys = ('labels.json',), ('labels', 'removed')
+    """labels.json: `labels`, `removed`, and `glow`, that of all of a kind on the map (glow.py)."""
+    files, keys = ('labels.json',), ('labels', 'removed', G.KEY)
 
     @staticmethod
     def load(bundle, data):
         doc = parsed('labels.json', data['labels.json']) if data['labels.json'] else {}
         labels, removed = doc.get('labels', []), doc.get('removed', [])
         gone = {e.get('id') for e in removed}
-        return {'labels': labels + [e for e in exits_of(bundle, {'labels': labels}) if e['id'] not in gone], 'removed': removed}
+        return {'labels': labels + [e for e in exits_of(bundle, {'labels': labels}) if e['id'] not in gone], 'removed': removed,
+                G.KEY: doc.get(G.KEY) or {}}
 
     @staticmethod
     def save(bundle, data, state):
@@ -145,7 +147,11 @@ class Labels:
         mine, git = [e for e in state.get('labels', []) if FROM not in e], None
         gone = [{k: v for k, v in e.items() if k != FROM} for e in state.get('removed', [])]
         _check(mine + gone)
-        if data['labels.json'] is None and not mine + gone:
+        kinds = {k: v for k, v in (state.get(G.KEY, old.get(G.KEY)) or {}).items() if v}
+        for k, v in kinds.items():
+            if wrong := G.problems(v, f'the glow of {k}', share=False):
+                raise Wrong(wrong[0])
+        if data['labels.json'] is None and not mine + gone and not kinds:
             return {}
         labels = []
         for e in mine:
@@ -154,9 +160,11 @@ class Labels:
                 git = _in_git(bundle) if git is None else git
                 e = git[e['id']] if e == git.get(e['id']) else as_was(before or was_gone.get(e['id'], {}), {**e, MARK: True})
             labels.append(before if e == before else e)
-        doc = {**old, 'labels': labels, 'removed': [as_was(was_gone.get(e['id']) or was.get(e['id'], {}), e) for e in gone]}
-        if not gone:
-            del doc['removed']
+        doc = {**old, 'labels': labels, 'removed': [as_was(was_gone.get(e['id']) or was.get(e['id'], {}), e) for e in gone],
+               G.KEY: as_was(old.get(G.KEY) or {}, kinds)}
+        for k in ('removed', G.KEY):
+            if not doc[k]:
+                del doc[k]
         return {'labels.json': rewrite(data['labels.json'], doc)}
 
 
@@ -337,6 +345,9 @@ def _merge(name, was, mine, new):
         if 'removed' in out:                      # what one side removed and the other changed is there
             out['removed'] = [x for x in out['removed'] if not any(x['id'] == y['id'] for k, v in out.items() if k != 'removed' for y in v)]
         return out, list(dict.fromkeys(i for _, both in got.values() for i in both))
+    if name == G.KEY:                             # each kind for itself
+        got = {k: _three(*((x or {}).get(k) for x in three), lambda a, b: a == b) for k in dict.fromkeys(k for x in (new, mine) for k in x or {})}
+        return {k: v for k, (v, _) in got.items() if v}, [f'{name}.{k}' for k, (_, clash) in got.items() if clash]
     got, clash = _three(*three, lambda a, b: a == b)
     return got, [name] if clash else []
 

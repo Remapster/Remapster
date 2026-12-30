@@ -25,6 +25,8 @@
 <img src="pics/court.svg" alt>
 <p>A whole part of a map that players cannot reach is drawn too, but steps back: its lines have half their opacity, its floor stays as it is. <i>(Spalose, 2026-12-23)</i> A remark can leave it out. A hill nobody can climb is no such part (<a href="world.html#H-03">H-03</a>). On an alternate this does not hold for what people can no longer reach behind a closing: it is left out (<a href="exits.html#E-11">E-11</a>).
 <p class="how">Draw it with the usual classes and put <code>data-unreached="1"</code> on each of its walls and rooms. compose lightens the lines.
+<img src="pics/unreached.svg" alt>
+<p>Floor that people can drop onto, or that has an exit or a home point, is reached: its walls have full strength. An exit still fades at its end, and tunnels keep their dashes. Land that the data gives no way to, and that the game map leaves without its floor colour, is drawn as a part nobody can reach. If only one of the two holds, an editor decides. <i>(Spalose, 2026-12-29)</i>
 </article>
 <article id="F-04">
 <img src="pics/ends.svg" alt>
@@ -33,6 +35,8 @@
 <article id="F-05">
 <img src="pics/ship.svg" alt>
 <p>Not floor: carts, crates, canopy tops, roof ornaments, hilltops nobody can reach (<a href="world.html#H-03">H-03</a>), and the decks and cabins of ships and airships that lie at a quay. Such a ship is a landmark with the paper colour inside (<a href="city.html#L-10">L-10</a>), also one that comes and goes (<a href="water.html#L-01">L-01</a>). Where the ship itself is the map, its deck is floor. <i>(Spalose, 2026-12-23; ships at a quay: Akaden, 2026-12-16 and 2026-12-20)</i>
+<img src="pics/bare-heights.svg" alt>
+<p>Raised ground beside the walked floor that nobody can get onto, such as the top of a cliff or a large rock, has a full outline and bare paper inside, also where the data has some ground on it. All such ground on one map looks the same. Ground that is only cut off and not raised is not meant (<a href="#F-03">F-03</a>), nor are the small rock stencils. <i>(Spalose, 2026-12-29)</i>
 </article>
 <article id="F-06">
 <img src="pics/kept.svg" alt>
@@ -47,7 +51,7 @@
 </article>
 <article id="F-08">
 <img src="pics/stairs.svg" alt>
-<p>Stairs are drawn: thin lines across the climb, at a quarter of the opacity of the walls, so that they read as stairs and not as walls. The height tone runs on under them. <i>(Spalose, 2026-12-23)</i> No flight is drawn that lies wholly inside a room or building; one that leads in or out is. <i>(Spalose, 2026-12-23)</i> A flight that leads to another map of the zone is drawn too, even when it lies wholly inside a room: on the ferry (220), the wide stairs in the cabin that go down to the Lower Deck. <i>(Akaden, 2026-12-27)</i> A ramp, a slope without steps, is plain floor.
+<p>Stairs are drawn: thin lines across the climb, at a quarter of the opacity of the walls, so that they read as stairs and not as walls. The height tone runs on under them. <i>(Spalose, 2026-12-23)</i> No flight is drawn that lies wholly inside a room or building; one that leads in or out is, and one on a way people walk between two levels (<a href="water.html#F-08">F-08</a>). <i>(Spalose, 2026-12-23)</i> A flight that leads to another map of the zone is drawn too, even when it lies wholly inside a room: on the ferry (220), the wide stairs in the cabin that go down to the Lower Deck. <i>(Akaden, 2026-12-27)</i> A ramp, a slope without steps, is plain floor.
 <p class="how">The decorator draws them, the cartographer leaves plain floor.
 </article>
 <article id="F-09">

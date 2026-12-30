@@ -36,6 +36,23 @@ class ChooseMap(unittest.TestCase):
         self.assertEqual(z.choose_map(0, 0, 0), (None, 'on old floor 2, which has no map'))
         self.assertEqual(z.choose_map(9, 0, 0), (0, 'single map'))
 
+    def test_a_map_of_our_own(self):
+        own = [MapRecord(230, 101, None, 4, -272, -272, None)]
+        z = maps.Zone(230, [R230], [{'old_floor': 20, 'map': 101, 'boxes': [BOX]}], own=own)
+        self.assertEqual(z.place(0, 0, 0), (maps.Placement(101, 'floors.json'), None))
+        self.assertEqual(z.pixel(101, 0, 0), (1088, 1088))
+        self.assertEqual(z.place(9, 0, 0), (maps.Placement(0, 'single map'), None))      # the game still has one map
+
+    def test_the_records_of_our_own_maps(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(maps.own_records(9, d), [])
+            os.makedirs(os.path.join(d, 'zones', '9'))
+            with open(zonedata.path(9, maps.PATCH, d), 'w', encoding='utf-8') as fh:
+                json.dump({'maps': [{'id': 105, 'name': None, 'scale': 4, 'off_x': -272, 'off_y': -270, 'boxes': []}], 'moves': []}, fh)
+            self.assertEqual(maps.own_records(9, d), [MapRecord(9, 105, None, 4, -272, -270, None)])
+            client = mock.Mock(**{'map_records.return_value': {}})
+            self.assertEqual(maps.Atlas(client, d).zone(9).pixel(105, 0, 0), (1088, 1080))
+
     def test_a_box_that_only_has_a_scale_chooses_nothing(self):
         z = maps.Zone(151, R151, [{'old_floor': 1, 'map': 1, 'boxes': [{'scale': 0.4, 'x_offset': 1, 'y_offset': 1}]}])
         self.assertEqual(z.choose_map(0, 0, 0), (None, 'map unknown'))

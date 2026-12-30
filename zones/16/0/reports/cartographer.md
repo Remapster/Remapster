@@ -1,20 +1,19 @@
-# Report, map 16/0, round r0
+# Report, map 16/0, round r0 of the regeneration for remark yard-fences-missing
 
-No remarks and no findings were open.
+**Remark yard-fences-missing: done**
+- Pieces 1 to 14 are drawn as built walls, wall-91 to wall-106, at the measured places. Pieces 11 and 13 are two lines each.
+- Piece 1 ends at 973,1096, on the line of the island's edge, and not at 974, so that it does not poke out.
+- Piece 4 starts on wall-79 at 962,1211, so that it joins piece 10 and the fence there.
+- Piece 15 and the two places without a fence: nothing added. No drawn fence was moved or taken out, and no floor changed.
 
-**Drawn**
-- Five islands as natural ground with natural walls, from the traced lines, simplified by up to 1.5 px. The seven gaps inside them are open.
-- The way to the Spire of Holla: the traced line ran across its mouth; it is open now, and its floor goes on to the foot of the Spire.
-- The three gates and the exit, each narrowed to the width of its door.
-- The longer ruined walls on the West and South-East Islands, as built walls.
+**Remark openings-are-pits: was done, checked again**
+- The seven openings have data-pit="1" and their lines are as they were. The way and the round platform in the large one are floor.
 
-**Left out on purpose**
-- Traced lines round mounds, plants, pillars, short stumps and the structures in the round ends.
-- A crack of about 6 by 2 px in the floor near 586,720.
-- The ground tiles far above and below the islands.
-- The islands are not rooms, although the brief lists four as floor behind a door.
+**Looked at**
+- Every part of the island is still connected. Some ways in the yard are now narrow, about 5 to 7 px from line to line: near 872,1083, 865,1157, 919,1138, 941,1093 and 945,1316. They are open in the preview and keep the measured width.
 
 **Unsure**
-- The gaps inside the islands have no pit mark. W-12 can be read to ask for it; the brown fill took over the map in a preview. Handoff `gaps-plain` names the lines to mark.
-- The game map shows no ruins. If they distract, they can go: all built walls except those at the gates.
-- The game map is a blur and could not be lined up exactly; positions follow the data.
+- Whether wall-64 to wall-84, drawn before the remark, were each tried in the game. The way to the north-west of the island depends on wall-64 and wall-65.
+- Whether people really fit through the narrow ways named above. The pictures show no fence across them.
+- About a dozen free-standing ruins of 12 to 13 px on the other islands are not drawn, though wall-33 is as short.
+- The game map shows neither fences nor ruins, and could not be lined up exactly with the data. Positions follow the data.

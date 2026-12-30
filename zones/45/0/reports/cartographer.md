@@ -1,26 +1,11 @@
-# Report, map 45/0, round r0
+# Report, map 45/0, round r0 (regeneration ticket)
 
-No remarks and no findings were open. The drawing is the original's; only the places in the brief's table changed.
+One finding was open, and no remarks. The rest of the drawing is unchanged.
 
-| # | cell | what I did |
-|---|---|---|
-| 1 | I-5 | Took out the Crag of Mea, its four outworks and the holes in the floor. Added an arch for each of the two hillocks there. |
-| 2, 9 | J-8, K-8 | Took out the way east. Drew the new, wide bay, closed. |
-| 3, 7 | G-4, G-3 | Took out the way north. Drew the new bay, closed. |
-| 4 | E-5 | Took out the western tunnel and walled its mouth. |
-| 5, 10 | K-5 | Took out the tunnel and the exit behind it, and walled the mouth. |
-| 6, 8 | H-13, H-12 | The way south now ends in a small closed pocket: map floor, with a wall round it. |
-
-After the edit I compared the drawn floor with the walkable floor. No difference is left beyond thin slivers along the edges, so I found no change that the table lacks.
-
-## What the checks still report
-
-- `reach` calls the whole floor an island: the map has no exits. That is meant.
-- `lint` lists 12 loose ends, all at the dry channel, which is the original's and unchanged.
-- `drops` lists many places with no line. I did not go through them one by one: the ones I looked at, in I-5, are plants or walkable slopes.
+- **F001, fixed.** Took out `wall-18`, the wall under the original's crystal chain, and its group `crag-of-mea`, now empty. The chain is not in this zone. The two hillock arches, `ledge-18` and `ledge-19`, stay.
+- **Not carried over from the original:** `floor-1` keeps this map's shape, without the crag's holes, as the crag is gone here. The drawn floor matches the walkable floor but for thin slivers along the edges.
 
 ## Unsure of
 
-- The two hillocks in I-5: the heights call for the arches, the game map shows nothing there.
-- The bulge the game map draws west of the north bay, near (786, 538): the data has rock there, so I left it out.
-- The heights of the floor colours are as mapgen works them out; I set none.
+- Low rock steps, 2 to 3 yalm high and about 20 px long, cross x 1156 to 1176 from east to west near y 590 and y 626, with open ground between and round them. The same rock stands in some 35 places all over the map. None has a line, in keeping with the approved original and the game map. Under the style guide's W-05 such a drop could have a ledge. That would be a choice for the whole map, so I drew none.
+- The bulge the game map draws west of the north bay, near (786, 538): the data has rock there, so it stays out, as before.

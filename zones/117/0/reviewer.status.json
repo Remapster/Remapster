@@ -146,6 +146,106 @@
      }
     }
    }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #287",
+   "new_remarks": [
+    "cartographer:crag-lines-out",
+    "decorator:labels-as-before",
+    "decorator:crystal-ridges-as-chains",
+    "decorator:crag-front-view"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "2a61f280381e2d05cb0712765d1f5352bde69bec",
+      "drawing.svg": "3339a04989dbb130cd7438ca66eaf5a4b801360c",
+      "labels.json": "45aa4c8afa0a0f3b403ce0d0d414e4a7b8b26577",
+      "map.svg": "569da874f83587170be775a9a0768017739e2f57"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "I-5/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The link of the crystal chain is shorter than its wall"
+      },
+      {
+       "id": "F007",
+       "role": "decorator",
+       "cell": "F-9/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "The right foot of rock-southwest-5 all but touches its wall"
+      }
+     ],
+     "remarks": {
+      "cartographer:crag-lines-out": "13b5dc7416b5",
+      "decorator:crag-front-view": "c002bb8e333d",
+      "decorator:crystal-ridges-as-chains": "0bd52004ef24",
+      "decorator:labels-as-before": "9f75a81d3acd"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:crag-lines-out",
+     "decorator:labels-as-before",
+     "decorator:crystal-ridges-as-chains",
+     "decorator:crag-front-view"
+    ],
+    "remarks": {
+     "cartographer:crag-lines-out": "13b5dc7416b5",
+     "decorator:labels-as-before": "9f75a81d3acd",
+     "decorator:crystal-ridges-as-chains": "0bd52004ef24",
+     "decorator:crag-front-view": "c002bb8e333d"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+      "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+      "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "4701c2ed150cb98632f5be48849f3832d168a51b",
+      "edges.geojson": "4db4d03cd97f8cb61ddefc119d3f9737d10689fa",
+      "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+      "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+      "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+      "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+     },
+     "decorator": {
+      "decorator.feedback.json": "9060c58592c680c4820ceb99fcade069b6422aa8",
+      "drawing.svg": "3339a04989dbb130cd7438ca66eaf5a4b801360c",
+      "edges.geojson": "4db4d03cd97f8cb61ddefc119d3f9737d10689fa",
+      "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+      "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+      "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+      "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -178,6 +278,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 4 started: regeneration ticket #287; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ]
 }

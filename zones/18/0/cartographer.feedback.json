@@ -1,0 +1,57 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "large-openings-are-pits",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The two largest openings are pits like the others on this map: K-6 (wall-t500c8, middle about px 1400, 786) and H-12 (wall-tc9ea4, about 982, 1528). Put data-pit=\"1\" on both closed lines and keep the lines as they are, so that compose fills them brown.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Spalose, 2026-12-29 (W-12): black or very dark in the game is brown, sky or light has the colour of the land outside. Through both one sees black, with grey plates of ground 20 to 40 yalms down, as in the brown openings beside them.",
+   "applies_to": {
+    "box": [
+     219.5,
+     163.25,
+     388.5,
+     410.25
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "no-tiny-openings",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Four tiny brown spots are no openings: G-6 (wall-101, about px 875, 752), K-7 (wall-102, 1360, 949), F-9 (wall-103, 725, 1104) and F-10 (wall-104, 747, 1264). Take the four lines out and close the floor there. The larger openings right beside them stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the models of the zone have closed ground at floor level in all four; only the data people walk on has a small gap there.",
+   "applies_to": {
+    "box": [
+     180.0,
+     187.0,
+     341.0,
+     317.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "spire-ground-plain-floor",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "In H-8 to H-10, make the way to the Spire and the ground round it ordinary floor. Move floor-6 from the context layer to floor-L0, in the shape it has now, joined without a seam to the floor of the north-east part at y 996. Draw its whole outline as a natural wall of full strength: from the outline of the north-east part at px (1076, 996) down the west side, round the closed south end at (1073, 1295) to (1103, 1295), and up the east side to (1100, 996). Nothing fades and no line is pale. No line crosses the way. The gate at y 992 (wall-23 and wall-24) stays, with its opening of about 10 px. The floor goes on whole under the Spire.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden called the way drawn as an exit, and the ground of the Spire drawn unlike the rest, a problem on 2026-12-30, on Promyvion - Holla and in the same way here. The floor round the Spire is Akaden's wish: the data has walkable floor only as far as y 1056, and none round the Spire. So this ground is not drawn as a part nobody can reach (F-03), and does not fade as past an exit (E-02). The gate is a real doorway in the height map and leaves the way open.",
+   "applies_to": {
+    "box": [
+     240.0,
+     246.25,
+     304.0,
+     325.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

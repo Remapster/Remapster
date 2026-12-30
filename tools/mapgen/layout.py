@@ -34,7 +34,7 @@ XLINK = 'http://www.w3.org/1999/xlink'
 STYLE_ID = 'rm-tokens'
 DRAWING_LAYERS = ['context', 'interiors', 'buildings', 'walls', 'walls-hidden', 'slopes', 'doors', 'decorations']
 DECOR_LAYERS = ['water', 'stairs', 'landmarks', 'decorations']
-TREES = ('canopy', 'tree', 'conifer', 'palm', 'tree-bare', 'tree-jungle', 'tree-adoulin', 'bush', 'bamboo')           # what a wood can be of (L-07)
+TREES = ('canopy', 'tree', 'conifer', 'palm', 'tree-bare', 'tree-jungle', 'tree-adoulin', 'bush', 'bamboo', 'pine')           # what a wood can be of (L-07)
 CHAINS = ('crystal-chain',)               # what compose lays along a line, data-chain (L-06)
 DECOR_ALWAYS = ('landmarks', 'decorations')
 # The map draws no door symbols (2026-12-19): pieces on this layer are read into their own group, which compose skips
@@ -385,7 +385,8 @@ def _piece_from_px(piece, doc, wrong):
 # ---- writing ---------------------------------------------------------------------------------------------------------
 
 # No role draws with them (style guide): compose's two, the stencils', and two that only older decor has.
-SHADES = ('floor_edge', 'pit', 'mountain_wash', 'edge_glow', 'water_city')
+SHADES = ('floor_edge', 'pit', 'mountain_wash', 'edge_glow', 'water_city',
+          'wave_red', 'wave_green', 'wave_blue', 'wave_purple')
 
 
 def role_css(css, had=''):
@@ -515,6 +516,8 @@ def px_labels(text):
     out = {'units': 'px', 'labels': labels_scaled(labels, PX)}
     if isinstance(doc, dict) and doc.get('removed'):        # by a person (SPEC 50)
         out['removed'] = labels_scaled(doc['removed'], PX)
+    if isinstance(doc, dict) and doc.get('glow'):           # by a person too, in px whatever the units of the labels are
+        out['glow'] = doc['glow']
     for lab in out['labels'] + out.get('removed', []):
         if isinstance(lab.get('note'), str):              # where the game map prints it
             lab['note'] = px_text(lab['note'])

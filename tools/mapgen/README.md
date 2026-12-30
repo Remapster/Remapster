@@ -27,7 +27,7 @@ What an editor tunes for a PC has its defaults in `mapgen.settings.json`, which 
 |---|---|---|
 | `maxAgents` | 4 | the most sessions at once on this PC, over all runs in all workspaces: its slots. A run over it waits for a slot (SPEC 29). At a usage limit of the claude account all runs wait for its reset and go on by themselves |
 | `agentRetries` | 3 | how often a session that crashed is started again before its run stops; `0`: never (SPEC 29) |
-| `maxHeavyJobs` | 1 | the most heavy steps of `mg run` and `wait` at once. What a role runs itself is not counted |
+| `maxHeavyJobs` | 1 | the most heavy steps of `mg run` and `wait` at once, and maps that `mg q next` and `q compose` compose at once. A change holds for the next ones, without a restart. What a role runs itself is not counted |
 | `maxLightJobs` | 2 | the most light steps of `mg run` and `wait` at once: compose, the reviewer's cells, the pictures of a zone's maps. They do not wait for a heavy one (SPEC 29) |
 | `editor`, `bot` | none | who runs mapgen here, and the agent that does it for them: names for the role history and the debriefs in git (SPEC 34), no email address |
 | `muteTickets` | `false` | `true`: the regeneration tickets that `mg q` opens, comments on, claims or releases send no GitHub notifications to the account `gh` is signed in with (SPEC 48). Each person decides for their own account |
@@ -49,9 +49,9 @@ Run a map (SPEC 27, 29; the coordinator skill says when):
 | `./mg run 9` | a zone with several maps: run all that need drawing, then the zone review; in the background (SPEC 33) |
 | `./mg advance 246 --done ROLE` | the same step for sessions started by hand |
 | `./mg next 246` | what comes next, and why |
-| `./mg q [--count N]` | the open regeneration tickets, GitHub issues for finished maps whose files, feedback or original changed on master: lowest number first, with map, age and who claimed it (SPEC 48) |
-| `./mg q next N` | claim the N oldest free ones and run them side by side, each in a checkout of its own; in the background. Compose-only tickets get no run and are left out |
-| `./mg q compose [N]` | claim the free compose-only tickets, compose their maps and pictures without any session, and open one pull request that closes them; in the background |
+| `./mg q [--count N]` | the open regeneration tickets, GitHub issues for finished maps whose files, feedback or original changed on master: compose-only first, then the lowest number, with map, age and who claimed it (SPEC 48) |
+| `./mg q next N` | take the first N free jobs, side by side; in the background. All free compose-only tickets together are the first job, done as `q compose` does them. Each other job is one ticket's run, the oldest first, in a checkout of its own |
+| `./mg q compose [N]` | the composing alone: claim the free compose-only tickets, compose their maps and pictures without any session, and open one pull request that closes them; in the background |
 | `./mg q regen 9/3 76 [--kind K] [--why T] [--fresh] [--alternates]` | open a ticket by hand for each map (a zone: all its maps, also those never drawn), or comment on its open one. `--kind` is the work it needs: `compose-only`, `review-loop` or `full-regeneration`, and the larger one wins (its name on a line of its own in a member's comment, such as `review-loop`, asks for one too). `--why` reaches the roles and without `--kind` means full-regeneration, `--fresh` draws from nothing, but for the places of the labels |
 | `./mg q regen --all`, `--type dungeon,city`, `--event abyssea` `[--except 222,9/3] [--dry-run]` | the same for finished maps, chosen by type and theme. When a change to mapgen needs it: the skill `map-generation-changes` |
 | `./mg q claim 246`, `./mg q release 246` | claim one ticket and start nothing; give it back |
@@ -88,6 +88,7 @@ Data and tools:
 | `./mg levels [9 ...] [--dry]` | works out which level each map of a zone lies on, 0 the lowest, writes it to `zone.json` and prints a table with the heights (SPEC 43). `./mg title` and a run do it for their zone |
 | `./mg levels 9/2 9/6 --set 2`, `./mg levels 9/2 --auto` | sets the level of these maps by hand, which nothing changes after that, and takes it back. It names the maps that need `title` and `compose` for it |
 | `./mg compose-addon 246 [--out DIR]` | what the addon draws the map from, out of `map.svg` alone: an SVG without pictures and a JSON with its labels, in the work root's `addon/`; commits nothing (SPEC 41) |
+| `./mg compose --target bg-wiki 246` | the finished map as a PNG for BG-Wiki, with its vortices, Cavernous Maws, chests and coffers, in the work root's `targets/bg-wiki/`; commits nothing. `--target addon` is `compose-addon` (SPEC 56) |
 | `./mg tone 246 [--lowest H] [--main H] [--highest H] [--clear]` | the heights the floor colours run between: show them, or set them in the cartographer's drawing (SPEC 23) |
 | `./mg check 246` | the report against the game map and SPEC 13's checks; it fails nothing, and a run no longer makes it by itself |
 | `./mg regress` | setup and `check` on 151/1, 230, 235, 100 and 245 against `baselines.json` |

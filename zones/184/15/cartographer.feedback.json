@@ -35,6 +35,23 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "west-door-exit",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "J-8 to H-8: the door across the west corridor at x 1216 px is an exit to Upper Delkfutt's Tower. Take out everything west of it: the rest of the corridor and the whole spiral stairs at H-8, with floor, walls, ledge and dashed line. In their place draw only the start of the way, as floor in context: the straight corridor from x 1216 to 1174, between y 1009 and 1039. No walls beside that piece: they are added and faded out when the map is composed. At x 1216 draw the doorway: two short jambs, from (1216,1009) to (1216,1015) and from (1216,1039) to (1216,1033), open between them, no door symbol. The corridor from the door to the great hall stays, and its walls end at the door.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: guides to the game such as BG-Wiki send people through the door at J-8 to Upper Delkfutt's Tower. The corridor and the stairs behind it are drawn on that zone's map. The wall is open at an exit (E-01), and behind it the short way on is drawn, never the room it leads into; ground of another map that the game map draws pale beyond the exit is not meant (E-02). In this zone's own collision data the door is shut over its full width, so nobody walks on this copy of the stairs. The door is about 18 px wide. Akaden confirmed it on 2026-12-30.",
+   "applies_to": {
+    "box": [
+     240.0,
+     240.0,
+     308.0,
+     272.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }

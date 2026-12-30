@@ -5,10 +5,13 @@ import re
 import unittest
 
 import numpy as np
+from lxml import etree
 from PIL import Image
 
-from tools.mapgen import compose, editpic as E, paper, title as T
+from tools.mapgen import arrowfade as AF, compose, editpic as E, paper, title as T
+from tools.mapgen.imgio import atomic_write
 from tools.mapgen.tests.test_compose import HAVE_RSVG, HEAD, FLOOR, RING, REPO, TempRepo, by_id, decor, parse, street
+from tools.mapgen.tests.test_passage import OPEN, SIDES
 
 DRAWING = HEAD + f'<g id="floor-L0">{FLOOR}</g><g id="walls">{RING}</g></svg>'
 FLAT = {0: street(lambda x, y: np.zeros(x.shape))}
@@ -58,11 +61,13 @@ class OfAMap(unittest.TestCase):
         self.assertNotEqual(at(1280, 1440), at(1600, 600))
 
     def test_bare_has_the_land_alone_on_nothing(self):
-        bare, below = self.picture(E.BARE), self.picture(E.BELOW)
+        bare, lines, below = self.picture(E.BARE), self.picture(E.LINES), self.picture(E.BELOW)
         self.assertEqual((bare.shape, bare[1140, 1600, 3], bare[20, 20, 3]), ((2048, 2048, 4), 0, 0))     # the lake, the paper
         self.assertEqual(self.picture(E.BARE_SHARP).shape[0], E.LARGE)
-        paper = below[20, 20, :3]
-        seen = paper + (bare[..., :3] - paper) * bare[..., 3:] / 255
+        self.assertEqual((self.picture(E.LINES_SHARP).shape[0], lines[1140, 1600, 3], int((bare[..., 3] > 0).sum()) > int((lines[..., 3] > 0).sum()) > 0), (E.LARGE, 0, True))
+        seen = below[20, 20, :3]
+        for layer in (bare, lines):               # the glow of the red arrows is between the two
+            seen = seen + (layer[..., :3] - seen) * layer[..., 3:] / 255
         same = np.abs(seen - below[..., :3]).max(axis=2) <= 12
         self.assertTrue(same[:1000].all())        # north of the lake it is the map as it was
 
@@ -79,7 +84,7 @@ class OfAMap(unittest.TestCase):
         """The ground of map.svg for one that stands where it stood, and that of the place for one that moved."""
         for lab, x, y, on in ((WET, 1280, 1440, True), (DRY, 1600, 600, False), (WET, 1600, 600, False), (DRY, 1280, 1440, True)):
             got = self.one({**lab, 'anchor': {'map': [x, y]}})
-            self.assertEqual((got['on_tint'], got['glow']), (on, 0.5 if on else 0.52), (lab['id'], x, y))
+            self.assertEqual(got['on_tint'], on, (lab['id'], x, y))
 
     def test_a_label_turned_out_of_the_lake(self):
         far = label('wet', 1280, 1440, label={'offset': [0, -330], 'rotate': 0})
@@ -88,8 +93,14 @@ class OfAMap(unittest.TestCase):
 
     def test_a_look_of_its_own(self):
         plain, own = self.one(DRY), self.one({**DRY, 'look': {'size': 2, 'opacity': 0.3, 'glow': 0.5}})
-        self.assertEqual((own['size'], own['glow']), (2 * plain['size'], 0.26))
+        self.assertEqual(own['size'], 2 * plain['size'])
         self.assertIn('fill-opacity:0.3', own['text'])
+
+    def test_the_usual_glows_are_those_of_the_tokens_on_the_paper_of_the_theme(self):
+        glows, tokens = self.pics['glow'], E._tokens(self.b.repo)
+        self.assertEqual(set(glows), {'label', 'paper', 'arrow'})
+        self.assertEqual({k: glows['arrow'][k] for k in ('width_px', 'softness', 'strength')}, {k: tokens['red_arrow']['glow'][k] for k in ('width_px', 'softness', 'strength')})
+        self.assertEqual(glows['label']['colour'], E.PR._hex(E._theme(self.b).paper))
 
     def test_leader_and_arrow_apart(self):
         got = self.one(label('exit:z1', 1600, 600, 'exit', style='label.exit', arrow={'angle': 0, 'gap': 20, 'length': 60},
@@ -118,6 +129,67 @@ class OfAMap(unittest.TestCase):
         self.assertIn('title.json', E.draw(self.b, title={'size': 9})['title']['error'])
         with open(os.path.join(self.b.zone, T.FILE)) as fh:
             self.assertEqual(fh.read(), before)
+
+
+@unittest.skipUnless(HAVE_RSVG, 'rsvg-convert is not installed')
+class AnArrow(unittest.TestCase):
+    """A map with a red arrow over a ledge, on a way out."""
+    USE = '<use id="down" href="#rm-one-way" x="{x}" y="65" width="28" height="10"/>'
+
+    @classmethod
+    def setUpClass(cls):
+        cls.repo = cls.enterClassContext(TempRepo())
+        ledge = SIDES + '<path id="ledge" class="rm-m-wall_built" d="M120,20 L120,120"/>'
+        cls.b = cls.repo.bundle(OPEN.replace(SIDES, ledge), FLAT, decor('').replace('<g id="decorations"/>', f'<g id="decorations">{cls.USE.format(x=109)}</g>'), theme='field')
+        cls.root = parse(compose.build(cls.b, cls.repo.root))
+
+    def crossed(self, x, stamp=None, **more):
+        return E.crossed(self.b, stamp or E.stamp_of(self.b), [{'id': 'one-way', 'x': 4 * x, 'y': 260, 'scale': 1, 'transform': '', 'width_px': 4, **more}])[0]
+
+    def test_the_picture_of_the_lines_has_no_fade(self):
+        masks = lambda root: [e for e in root.iter() if (e.get('mask') or '').startswith(f'url(#{AF.MASK}.')]
+        self.assertEqual((len(masks(self.root)), masks(E._land(self.b, True))), (1, []))
+
+    def test_the_floor_of_a_way_out_is_under_the_light(self):
+        self.assertIsNotNone(by_id(self.root, E.WAYS))
+        self.assertEqual([by_id(E._land(self.b, lines), E.WAYS) is not None for lines in (False, True)], [True, False])
+
+    def test_where_the_lines_fade_as_an_arrow_moves(self):
+        here, other = self.crossed(109), self.crossed(60)
+        self.assertEqual((bool(here), other), (True, ''))
+        x = [float(v) for v in re.findall(r'(-?[\d.]+),', here)]
+        self.assertTrue(119 < min(x) < max(x) < 121)
+        self.assertTrue(self.crossed(60, transform='translate(196 0)'))           # px, as all that the page says
+        self.assertEqual(self.crossed(109, transform='rotate(90 440 280)'), '')   # along the ledge, beside it
+
+    def test_another_wall_under_it(self):
+        path = os.path.join(self.b.zone, 'map.svg')
+        with open(path, encoding='utf-8') as fh:
+            was = fh.read()
+        self.addCleanup(atomic_write, path, was)
+        ledge = by_id(root := etree.fromstring(was.encode()), 'ledge')
+        old, there = E.stamp_of(self.b), self.crossed(109)
+        ledge.getparent().remove(ledge)
+        atomic_write(path, etree.tostring(root, encoding='unicode'))
+        self.assertEqual(self.crossed(109), '')
+        self.assertTrue(there)
+        self.assertEqual(self.crossed(109, stamp=old), there)                     # a page that still shows the picture from before
+        self.assertIsNone(E.crossed(self.b, '0' * 12, []))
+
+    def test_what_cannot_be_read_spoils_no_other(self):
+        good = {'id': 'one-way', 'x': 436, 'y': 260, 'scale': 1, 'transform': '', 'width_px': 4}
+        bad = [{}, 7, {**good, 'id': 'tree'}, {**good, 'x': float('inf')}, {**good, 'x': 10 ** 400}, {**good, 'y': None}, {**good, 'transform': 'skewX(3)'}, {**good, 'transform': 'rotate(1 2)'}]
+        *none, last = E.crossed(self.b, E.stamp_of(self.b), [*bad, good])
+        self.assertEqual((none, bool(last)), ([''] * len(bad), True))
+
+    def test_a_scale_in_the_transform_widens_the_glow_too(self):
+        once, twice = (self.crossed(**more) for more in ({'x': 98, 'y': 238, 'scale': 2}, {'x': 49, 'y': 119, 'transform': 'scale(2)'}))
+        self.assertTrue(once)
+        self.assertEqual(once, twice)
+
+    def test_the_strength_is_that_of_the_tokens(self):
+        with open(os.path.join(self.repo.root, compose.TOKENS), encoding='utf-8') as fh:
+            self.assertEqual(E.pics(self.b)['line_fade'], json.load(fh)['red_arrow']['glow']['line_fade'])
 
 
 class Colours(unittest.TestCase):

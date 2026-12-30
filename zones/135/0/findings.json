@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "135/0",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -38,6 +38,51 @@
     "whole": "Beside the original only the three closed ways, their exit labels and arrows, the title and the colours differ. The game map and the texture show no other way, wall, road, water or building that this zone has otherwise. No exits, so no arrows to check; no building names to take out."
    },
    "summary": "The map has what the ticket asks for: the hall behind the castle gate and the road behind the rocks are gone, and a wall closes both ways. The former tunnel to Uleguerand Range is drawn as far as people walk. One blemish: a gap between dashes falls on the tunnel's closed end."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T09:07Z",
+   "reviewed": {
+    "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
+    "drawing.svg": "f7cd87d4bafd2afaa44f72de846c7fff7b89fd46",
+    "labels.json": "fcb70226fdf1a9a7da81f4284d01f76d40ec25cf",
+    "map.svg": "f62df66f0fe251c26e2e58da563929bc10f1ae3f"
+   },
+   "coverage": {
+    "S1": "Castle gate closed by a built wall at x 526, where the walkable floor ends; nothing behind it. The bridge edge at 560,938, listed as not carried over, lies within about 1 px of the original's.",
+    "S2": "The tunnel is drawn as far as people walk, to x 788, with a dashed line round its end. The gap between dashes at the tip is still there (F001).",
+    "S3": "The road ends at a closed wall at x 1325, where the walkable floor ends at the new rocks. Floor-12, the road behind, is rightly gone, also its part in K-9 outside the listed box (E-11).",
+    "whole": "Beside the original only the three closed ways, their exit names and arrows differ. No other way, wall, road or water differs on the walkable floor, game map or texture. The name Outpost at H-9 is raised: this zone has no such marker. finish, labels, leaders and decor-check are clear."
+   },
+   "summary": "The map follows its original, and the three ways whose exits are gone are closed with nothing drawn behind them. The name Outpost came over from the original, but this zone has no outpost: that name should go. The small gap between dashes on the tunnel's closed end is still there."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T09:14Z",
+   "reviewed": {
+    "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
+    "drawing.svg": "f7cd87d4bafd2afaa44f72de846c7fff7b89fd46",
+    "labels.json": "ea59dcb8c2dfcf6e4e77a0d4b32d07cb752b22a3",
+    "map.svg": "d64804944120c1af48c853a333bf1200a9417764"
+   },
+   "coverage": {
+    "G-8": "hill and cliff lines whole, nothing changed",
+    "H-8": "hill outlines join, open snowfield clean",
+    "G-9": "both ways south stay open, the covered way keeps its dashes",
+    "H-9": "Outpost and its leader are gone; plain snowfield, no leftover mark or glow",
+    "I-8": "hill outlines and the east cliff are whole",
+    "J-8": "far cliffs pale, the covered way ends as on the original",
+    "I-9": "the rest of the name is gone, the floor is even; the way south is open",
+    "J-9": "the former road is closed by a wall at the rocks, nothing behind it",
+    "G-10": "the loop and both covered ways are open at their mouths, as on the original",
+    "H-10": "only pale far cliffs",
+    "I-10": "the covered way is open at its mouth and closed at its end, as on the original",
+    "J-10": "only pale far cliffs",
+    "F-7": "unchanged; the tunnel is drawn to its end, with the small gap between dashes at the tip (F001)"
+   },
+   "summary": "The name Outpost and its leader are gone, and nothing else on the map changed. The three closed ways stand as before. Only the small gap between dashes on the tunnel closed end is left."
   }
  ],
  "findings": [
@@ -68,6 +113,67 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Looked again at zoom 8: the dashes of wall-44 still leave a gap of about 3 px on the tip at 788,850. The line in drawing.svg is whole, so it stays a low one for compose."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-44 is as it was: at zoom 8 the gap of about 3 px is still on the tip at 788,850. It stays low, for compose."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "H-9/b2",
+   "box": [
+    1018,
+    1112,
+    1175,
+    1149
+   ],
+   "ids": [
+    "building.outpost"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "Outpost is named, but this zone has no outpost",
+   "text": "The label building.outpost and its leader came over from the original, 112/0. Its note gives the reason: the zone's markers have an outpost at 1023,1128. That holds for Xarcabard (112). The markers of this zone, in brief.md and features.geojson, are only dynamis_threshold at 1322,1178. The leader's dot lies on bare snow: the texture map and 3D views show no camp or building there, and the game map prints no name. N-02 names an outpost that is in the zone's own markers, and T-03 keeps names only as far as the things are there. A player would look for an outpost that is not here. Right would be no label and no leader at this spot; labels.json is then empty again, as your handoff no-names-no-water says. If a remark of the editors wants the name in Dynamis too, cite it in your reply.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The label Outpost and its leader are taken out; labels.json is empty again. This zone's only marker is dynamis_threshold, the game map prints no name, and I have no remark that asks for the name here. One correction to the finding: the dot's spot is bare snow, but a dark, spired wall between rocks stands about 40 px north-east of it, near 1050,1090. It is a ruin like another farther off, not marked as an outpost, so it does not carry the name. See ruin-near-outpost-spot in the handoff.",
+     "changed": [
+      "building.outpost"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label and its leader are gone in H-9 and I-9, and labels.json is empty. The decorator is right that a dark, spired wall stands near 1050,1090; it is on neither the game map nor the original, so it needs no name."
     }
    ]
   }

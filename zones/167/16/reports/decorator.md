@@ -14,3 +14,8 @@ No remarks and no findings this round.
 
 ## Round r1
 The cartographer added 32 short cross walls (F002). None touches a stair line, the label or the arrow, so the decor and labels are unchanged. The preview was looked at again over the whole drawn area, and the checks are clean. As the floor has one tone (F001), only the stair lines show the climb to West Ronfaure and the way down to 167/17; they show that there are stairs, not which way they go.
+
+## Run of 2026-12-30, round r0
+- F004, the ticket's point (E-09): the exit to West Ronfaure now has the red one-way arrow at its mouth, pointing east, the way people can go. The brown arrow, the name and all stairs are unchanged. Looked at in the preview beside the game map; the checks are clean.
+- Unsure: the way is so narrow that the arrow has the smallest size allowed (K 0.3). It is easy to miss when the whole map is in view, and has 1 to 2 px free on each side, not quite the 2 px of the rule.
+- No other place got a red arrow: the drops in the data are the trap lids in the floor, and the spot at I-6 where people arrive from 167/15 is the foot of a drop from above, with no edge on this map.

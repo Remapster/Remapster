@@ -6,7 +6,7 @@ import unittest
 
 from shapely.geometry import box
 
-from tools.mapgen import addon, compose, editdecor, title as T, ximap_repo
+from tools.mapgen import addon, byhand, compose, editdecor, title as T, ximap_repo
 from tools.mapgen.tests.test_addon import DRAWING, LABELS, SEA, SVG, THINGS
 from tools.mapgen.tests.test_compose import HAVE_RSVG, REPO, TempRepo, by_id, decor, parse, street
 from tools.mapgen.tests.test_svgq import Folder, Q
@@ -67,6 +67,30 @@ class PlaceTests(Folder):
     def test_an_alternate_gives_up_the_one_of_its_original(self):
         use = '<g id="a"><use id="banner" data-layer="decorations" href="#rm-banner-jeuno" x="200" y="200" width="440" height="386"/></g>'
         self.assertIn('NOT OK: take out banner', self.banner(self.floor(900, 900, 1100, 1100), '--zone', 84, decor=use))
+
+    def test_only_jeunos_may_stand_on_the_sea(self):
+        water = '<g id="a"><path id="{}" data-layer="water" class="rm-f-water" d="M{} Z"/></g>'
+        sea, lake = water.format('sea', '700,0 L2048,0 L2048,2048 L700,2048'), water.format('lake', '700,90 L1960,90 L1960,1960 L700,1960')
+        land = self.floor(0, 0, 640, 2048)
+        got = self.places(self.banner(land, 'jeuno', '--at', 1400, 1000, decor=sea))
+        self.assertTrue(got)
+        for x, y, w, h in got:
+            self.assertGreaterEqual(x, 715)
+        for nation, decor in (('jeuno', lake), ('adoulin', sea)):
+            self.assertIn('leave it out', self.banner(land, nation, decor=decor))
+
+    def test_an_editors_stays_where_and_as_it_is(self):
+        use = '<g id="a"><use id="banner" data-layer="decorations" href="#rm-banner-jeuno" x="800" y="800" width="308" height="270.2" data-by-hand="1"/></g>'
+        for zone, floor in ((126, (700, 700, 1300, 1300)), (126, (80, 80, 1968, 1968)), (84, (700, 700, 1300, 1300))):
+            text = self.banner(self.floor(*floor), '--zone', zone, decor=use)
+            self.assertNotIn('NOT OK', text)
+            self.assertNotIn('leave it out', text)
+
+    def test_the_next_run_keeps_an_editors(self):
+        use = '<use id="banner" data-layer="decorations" href="#rm-banner-jeuno" x="800" y="800" width="308" height="270.2" data-by-hand="1"/>'
+        text, said = byhand.keep_decor(EMPTY.format(f'<g id="sea">{use}</g>'), EMPTY.format('<g id="land"/>'))
+        self.assertIn(use, text)
+        self.assertEqual(len(said), 1)
 
     def test_it_is_near_the_gate_covers_nothing_and_its_words_keep_off_the_grid(self):
         got = self.places(self.banner(self.floor(80, 900, 1968, 1968), 'bastok', '--at', 1700, 900))

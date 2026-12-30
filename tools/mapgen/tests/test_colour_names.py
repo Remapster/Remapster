@@ -71,6 +71,12 @@ class ColourNames(unittest.TestCase):
         root, left = named('<mask id="m"><path fill="#ffffff"/></mask><g id="walls.art"><path fill="#432206"/></g>')
         self.assertEqual(([e.get('class') for e in root.iter('{*}path')], left), ([None, None], set()))
 
+    def test_the_wave_of_a_portal_keeps_its_colour(self):
+        """Its colour says which portal it is. Its edge goes with the walls."""
+        css = '.rm-f-ink{fill:#432206}.rm-f-wave_red{fill:#c2604c}'
+        root, left = named('<g id="rm-wave-red"><path class="rm-f-ink"/><path class="rm-f-wave_red"/></g>', css=css)
+        self.assertEqual(([e.get('class') for e in root.iter('{*}path')], left), (['rm-f-ink fill-wall', 'rm-f-wave_red'], set()))
+
     def test_a_name_has_the_colour_of_its_exit(self):
         """The name of a way home is violet, that of another map is as the arrow, and the rest are names."""
         for theme in P.themes(TOKENS):

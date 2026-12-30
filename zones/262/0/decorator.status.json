@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b75789ed829a0034cdc5227f727759231415a3f9",
+    "drawing.svg": "916387496c60fae22e1743f30e55867a24929d5f",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "river-ends",
-   "text": "The data cuts the five river ends off square. The decor carries their banks on as the game map does and lets them run together to a point, because the rivers keep their full colour and a square end would show as a hard edge. Those stretches lie outside the data's water.",
    "applies_to": {
     "box": [
      400,
@@ -52,16 +69,16 @@
      1280
     ]
    },
+   "id": "river-ends",
+   "text": "River ends, after river-ends-open: the two banks of each of the five rivers stop apart, at the points the remark gives. The water ends straight between them with no line there, and compose fades it. These stretches lie outside the data's water, as on the game map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "zoldeff-river-leader",
-   "text": "Zoldeff River keeps the place given in water-names.json, about 250 px from the river, and so has the leader the game map draws. This departs from N-08 (no leader) and N-06 (on the water) on purpose.",
    "applies_to": {
     "box": [
      1440,
@@ -70,6 +87,8 @@
      1310
     ]
    },
+   "id": "zoldeff-river-leader",
+   "text": "Zoldeff River keeps the place given in water-names.json, about 250 px from the river, and so has the leader the game map draws. This departs from N-08 (no leader) and N-06 (on the water) on purpose.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "sih-gates-on-river",
-   "text": "The name of exit z7a2 is wrapped and stands on the wide river: the land round the tunnel is narrower than the name. Its arrow is turned from 255 to 292 degrees, toward the name and clear of the shores. The label check reports walls 43 and 60: only the corners of its text box touch them, the letters are clear.",
    "applies_to": {
     "box": [
      985,
@@ -88,16 +105,16 @@
      1095
     ]
    },
+   "id": "sih-gates-on-river",
+   "text": "The name of exit z7a2 is wrapped and stands on the wide river: the land round the tunnel is narrower than the name. Its arrow is turned from 255 to 292 degrees, toward the name and clear of the shores. In this run the name moved 11 px east and the arrow is 48 px long, not 60, so that the boat band passes. The label check reports walls 43 and 60: only the corners of its text box touch them, the letters are clear.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "sand-clearing-trees",
-   "text": "The game map covers the sand clearing with trees. It is real floor, so the wood there stands only on the land beside it.",
    "applies_to": {
     "box": [
      740,
@@ -106,12 +123,50 @@
      1510
     ]
    },
+   "id": "sand-clearing-trees",
+   "text": "The game map covers the sand clearing with trees. It is real floor, so the wood there stands only on the land beside it.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "boat-band",
+   "text": "The row of waves in the middle river is the band of river-boat-band; the remark goes before S-03. About 40 px wide where there is room, it narrows to 16 to 30 px between close shores, at the islets, round the arrow and beside the name of exit z7a2. One wave is left out at the arrow's head and two at the lower left corner of the name. Round the arrow and the headland the band runs up to about 20 px beside the remark's points.",
+   "applies_to": {
+    "box": [
+     705,
+     870,
+     1250,
+     1185
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "woods-tree-adoulin",
+   "text": "All eleven woods are of tree-adoulin now, as the regeneration ticket asks (#277). Their outlines are unchanged.",
+   "applies_to": {
+    "box": [
+     420,
+     420,
+     1660,
+     1510
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -147,6 +202,24 @@
    "outputs": {
     "decor.svg": "b0533b4fe14141995b98b73623a41bd296bc42dd",
     "labels.json": "1836f58c8534281c26869d8500830ef8678fd832"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b75789ed829a0034cdc5227f727759231415a3f9",
+    "drawing.svg": "916387496c60fae22e1743f30e55867a24929d5f",
+    "edges.geojson": "70e2a675a26e1f35d257b4c32bd528ebc5b34ceb",
+    "features.geojson": "8f0c8c899c7e20ce88746a5edcafc90ba787778f",
+    "frame.json": "256444d90403f1eb9673bb6f467207bdc69a8390",
+    "trim.json": "f16eb6f2a0ec79388408348eb7de73697e1c7605",
+    "walkable.geojson": "c66c87e2ea4f639c064257d1afb03f767b8d8446"
+   },
+   "outputs": {
+    "decor.svg": "72572798824a52c830c111d00286c00be60fe943",
+    "labels.json": "faa621da70100adf6d42e21dc4a1e9e336ae0701"
    }
   }
  ]

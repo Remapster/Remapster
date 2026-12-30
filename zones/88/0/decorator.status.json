@@ -64,6 +64,44 @@
     "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
     "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "7603e4d6baac45de8a9df1c3dc70f0a3ce7c63ce",
+    "drawing.svg": "a5a04ade6110cb983f0b6a66c9c1ab4b4f712357",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "7603e4d6baac45de8a9df1c3dc70f0a3ce7c63ce",
+    "drawing.svg": "37e3fa8f79e31864de7fb66ab2686e9c19986730",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   }
   }
  ],
  "handoff": [
@@ -125,19 +163,19 @@
    "applies_to": {
     "box": [
      1230,
-     390,
-     1350,
+     1090,
+     1290,
      1140
     ]
    },
    "id": "new-things-left-out",
-   "text": "Left out on purpose: the watchtower at J-9 (1258, 1118), whose symbol would hide the road to Bastok Markets [S]; the beastmen's tower at J-3 (1335, 409), where the way is too narrow for a symbol. On the whole map barricades, lanterns and palisade pieces are left out, all too small. The other listed places with only plants or rocks gone stay as in the original.",
+   "text": "Left out on purpose: the watchtower at J-9 (1258, 1118), whose symbol would hide the road to Bastok Markets [S]. On the whole map barricades, lanterns and loose palisade pieces are left out, all too small. The other listed places with only plants or rocks gone stay as in the original.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-26"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -176,22 +214,58 @@
    "at": "2026-12-24"
   },
   {
-   "id": "closings-clear",
    "applies_to": {
     "box": [
      532,
-     736,
-     1008,
+     350,
+     1480,
      1572
     ]
    },
-   "text": "Behind the three closings at E-7, E-11 and H-11 (E-11 of the style guide, #350) the decor and the labels have nothing: no stairs, landmark, road, name or arrow. That holds for the beastmen's hut at (576, 809) too. The label Grauberg [S] stands on the plain paper north-east of the palisade at E-7 and names the exit at F-7, not the land left out. No building has a name on this map (N-15); the house at E-9 and the fort at D-10 are shapes only.",
+   "id": "closings-clear",
+   "text": "Behind the closings at E-7, E-11, H-11, J-3 and the two at K-6 (E-11 of the style guide, #350) the decor and the labels have nothing: no stairs, landmark, road, name or arrow. That holds for the beastmen's huts at (576, 809) and (1335, 409) too. The label Grauberg [S] stands on the plain paper north-east of the palisade at E-7 and names the exit at F-7, not the land left out. No building has a name on this map (N-15); the house at E-9 and the fort at D-10 are shapes only.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-26"
+   "at": "2026-12-30"
+  },
+  {
+   "id": "banner-moved",
+   "applies_to": {
+    "box": [
+     1520,
+     1091,
+     1864,
+     1476
+    ]
+   },
+   "text": "banner-bastok: the banner came from the original at (1472, 1347), where it touched the label Bastok Markets [S], which only this map has there. It now stands at (1520, 1091), full size, the free place nearest to the exit by svgq banner (N-16). That is about 90 px higher than the game map prints it and than the top of the box in the remark, so it differs from the original on purpose.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "oldton-arrow-gone",
+   "applies_to": {
+    "box": [
+     1344,
+     680,
+     1480,
+     768
+    ]
+   },
+   "text": "The brown arrow at K-6, (1392, 714) to (1460, 689), came over with the changes of the original and is taken out: the exit there is gone in this zone (rows 79 and 81 of the brief), the cartographer has closed both caves at their mouths, and E-11 allows no arrow. The original keeps its arrow.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -227,6 +301,42 @@
    "outputs": {
     "decor.svg": "9d3ae85a43ed35bc4ed59cf2499b3ccd9bbb576d",
     "labels.json": "f0a0143c20295d331a917f5de6d3fcb7146367f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "7603e4d6baac45de8a9df1c3dc70f0a3ce7c63ce",
+    "drawing.svg": "a5a04ade6110cb983f0b6a66c9c1ab4b4f712357",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   },
+   "outputs": {
+    "decor.svg": "2a2a6653ecf873695eab0b9797c6cdf75e33824d",
+    "labels.json": "5be1aa0c793b294ba506c1e05aaae9d6589fa86d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "7603e4d6baac45de8a9df1c3dc70f0a3ce7c63ce",
+    "drawing.svg": "a5a04ade6110cb983f0b6a66c9c1ab4b4f712357",
+    "edges.geojson": "3fb434e835b3afbec1db2f9d841de9f355bd0a22",
+    "features.geojson": "b45535716adee0c84b296d8423af2e9d0442544e",
+    "frame.json": "cc4ce09f59f2334d91e481d81f21dc61ec8cc2eb",
+    "trim.json": "807bbab25bcb14d3dad99add93abd5013093840d",
+    "walkable.geojson": "5eed796e0d6865fc271c8b21461028ebcbd00fc4"
+   },
+   "outputs": {
+    "decor.svg": "2d019c03109ec10af70066ac7c8abf6ea8cd5856",
+    "labels.json": "5be1aa0c793b294ba506c1e05aaae9d6589fa86d"
    }
   }
  ]

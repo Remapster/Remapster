@@ -1,3 +1,4 @@
+import json
 import math
 import os
 import shutil
@@ -176,6 +177,41 @@ class BundleTests(unittest.TestCase):
             (f,) = bundle.read_geojson(p)
         self.assertEqual(f['properties'], {'kind': 'walkable', 'level': 0})
         self.assertAlmostEqual(f['geometry'].bounds[2], 1.235)
+
+    FOLDED = [[0, 0], [3.941, 1.348], [0.88, 0.301], [0.465, -0.218], [1.5, -3], [-1, -3], [0, 0]]
+
+    def test_a_floor_that_crosses_itself_is_sound_in_the_file_and_read_from_an_old_one(self):
+        """289/0: rounded to 3 places in the file, a thin corner of a floor folded over, and shapely joined no floors with it."""
+        folded, beside = Polygon(self.FOLDED), box(0.88, -1, 4, 0.301)
+        self.assertFalse(folded.is_valid)
+        with self.assertRaises(shapely.errors.GEOSException):
+            shapely.union_all([folded, beside])
+        old = {'type': 'FeatureCollection', 'features': [{'type': 'Feature', 'id': 'w.0.0', 'properties': {'kind': 'walkable', 'level': 0},
+                                                          'geometry': {'type': 'Polygon', 'coordinates': [self.FOLDED]}}]}
+        with tempfile.TemporaryDirectory() as d:
+            p, q = os.path.join(d, 'g.geojson'), os.path.join(d, 'old.geojson')
+            bundle.write_geojson(p, [bundle.feature(f'w.0.{n}', 'walkable', g, level=0) for n, g in enumerate((folded, beside))])
+            with open(p, encoding='utf-8') as fh:
+                written = [shapely.geometry.shape(f['geometry']) for f in json.load(fh)['features']]
+            with open(q, 'w', encoding='utf-8') as fh:
+                json.dump(old, fh)
+            read, before = bundle.read_geojson(p), bundle.read_geojson(q)
+        for g in (written[0], read[0]['geometry'], before[0]['geometry']):
+            self.assertTrue(g.is_valid)
+            self.assertEqual(g.geom_type, 'Polygon')
+            self.assertAlmostEqual(g.area, folded.area, 2)
+        self.assertTrue(written[1].equals(beside))
+        self.assertGreater(bundle.union(read, {'walkable'}).area, beside.area)
+
+    def test_a_repair_leaves_only_areas(self):
+        spike = Polygon([(0, 0), (4, 0), (4, 3), (4, 5), (4, 3), (0, 3)])         # make_valid: the area and a line
+        self.assertIn('LineString', {g.geom_type for g in shapely.get_parts(shapely.make_valid(spike))})
+        self.assertEqual((bundle.sound(spike).geom_type, bundle.sound(spike).area), ('Polygon', 12))
+        self.assertEqual(len(bundle.sound(Polygon([(0, 0), (2, 2), (2, 0), (0, 2)])).geoms), 2)       # two real parts both stay
+        flat = bundle.sound(Polygon([(0, 0), (4, 0), (2, 0)]))                    # nothing but a line
+        self.assertTrue(flat.is_empty and flat.geom_type == 'MultiPolygon')
+        for g in (box(0, 0, 1, 1), LineString([(0, 0), (2, 2), (2, 0), (0, 2)]), Point(1, 1)):
+            self.assertIs(bundle.sound(g), g)
 
 
 class RefsTests(unittest.TestCase):

@@ -203,7 +203,8 @@ class Map:
             geom, colour = self.shape(el)
             if geom.intersects(areas[0]):
                 pale = next((a for a in el.iterancestors() if a.get('opacity')), None)      # a group that fades what is in it (passage.one_tone)
-                key = (colour, self.opacity(el), pale, *(() if lines else (el,)))
+                crossed = next((a for a in el.iterancestors() if (a.get('mask') or '').startswith('url(#rm-line-fade')), None)      # by a red arrow (arrowfade.py)
+                key = (colour, self.opacity(el), pale, crossed, *(() if lines else (el,)))
                 sets.setdefault(key, []).append((el, geom))
         for (colour, opacity, *_), found in sets.items():
             geom, body = shapely.union_all([g for _, g in found]), ''
@@ -226,7 +227,8 @@ class Map:
 
 def add(root, shades, tokens):
     """Puts the vector versions into a composed map, which has its hidden elements marked. `shades`: {mask id: [Shade]}, for
-    'rm-halo' of the symbols alone, as the labels leave the addon's picture, and {id of a context.shade: its colours (h, w, 3)}."""
+    'rm-halo' of the symbols alone, as the labels leave the addon's picture, 'rm-glow.<n>' of a colour round symbols, and {id of a
+    context.shade: its colours (h, w, 3)}."""
     doc, colour = Map(root), lambda name: tokens['palette'][name]['value']
     paper, water = colour('paper'), tokens['fills']['water']
     floor = rgb(doc.css['rm-f-floor_field']['fill'])
@@ -245,6 +247,10 @@ def add(root, shades, tokens):
     if halo:                                      # past the layer `shading`, which is multiplied
         jobs.append((doc.ids['shading'], 'halo', paper, (halo[0]._replace(share=1 - halo[0].share), 64),
                      {'step': HALO_STEP, 'tolerance': 0.12, 'least': 0.05}))
+    for name, shade in shades.items():
+        for el in [e for e in root.iter(f'{SVG}rect') if name.startswith('rm-glow.') and e.get('mask') == f'url(#{name})' and e.get('display') != 'none']:
+            jobs.append((el, el.get('id'), el.get('fill'), (shade[0], 64), {'step': HALO_STEP, 'tolerance': 0.12, 'least': 0.05}))
+            el.set(FOR, PICTURE)
     wet = water_lost(doc, shades)
     if wet:
         jobs.append((doc.ids['water.gen'], 'water.fade', paper, (wet, levels(rgb(doc.css['rm-f-water']['fill']), rgb(paper)) * float(water.get('opacity', 0.5)),
@@ -269,6 +275,7 @@ def add(root, shades, tokens):
         if (stairs := doc.ids.get('steps.gen.stairs')) is not None and stairs.get('mask'):
             doc.cut(drawn(stairs), ways, True)
         doc.cut(drawn(doc.ids['terrain.gen.context']), ways, False)
+        doc.cut([e for e in drawn(doc.ids['decorations.gen.decor']) if e.get('mask') == 'url(#rm-way-fade)'], ways, False)      # the tints on them
     for name, colours in shades.get('ways', {}).items():
         carry_on(doc, doc.ids[name], colours, ways)
     roads(doc)

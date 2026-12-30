@@ -215,6 +215,26 @@ class Save(Repo):
             with self.assertRaises(E.Wrong):
                 E.save(self.b, {**state, 'labels': [*state['labels'], bad] if bad != 'x' else [lab('a'), lab('a')]}, base)
 
+    def test_the_glow_of_a_label_and_of_a_kind(self):
+        was = json.loads(self.file('labels.json'))
+        state, base = self.state()
+        self.assertEqual(state['glow'], {})
+        state['labels'][0]['look'] = {'glow': {'width_px': 3, 'colour': '#ffffff'}}
+        state['glow'] = {'place': {'strength': 1}, 'red-arrow': {}}
+        E.save(self.b, state, base)
+        doc = json.loads(self.file('labels.json'))
+        self.assertEqual((doc['glow'], doc['labels'][0]['look'], doc['labels'][0]['by_hand']), ({'place': {'strength': 1}}, {'glow': {'width_px': 3, 'colour': '#ffffff'}}, True))
+        state, base = self.state()
+        state['glow'] = {}
+        del state['labels'][0]['look']
+        E.save(self.b, state, base)
+        was['labels'][0]['by_hand'] = True        # git does not have the map here, so the mark stays
+        self.assertEqual(json.loads(self.file('labels.json')), was)
+        for bad in ({'place': {'width_px': 99}}, {'place': {'colour': 'red'}}):
+            state, base = self.state()
+            with self.assertRaisesRegex(E.Wrong, 'glow of place'):
+                E.save(self.b, {**state, 'glow': bad}, base)
+
     def test_a_state_without_labels_leaves_the_file_alone_and_a_key_of_nobody_is_not_saved(self):
         _, base = self.state()
         self.assertEqual(E.save(self.b, {'later': [1]}, base), [])
@@ -269,6 +289,13 @@ class Rebase(unittest.TestCase):
         got, both = self.three(mine, now)
         self.assertEqual([e['label']['text'] for e in got['labels']], ['Mine', 'Mine too', 'Shop'])
         self.assertEqual(([e['id'] for e in got['removed']], got['title'], sorted(both)), (['b'], {'at': [1, 2]}, ['a', 'b', 'c', 'title']))
+
+    def test_the_glow_of_each_kind_goes_for_itself(self):
+        base = {'glow': {'a': {'strength': 1}, 'b': {'strength': 1}}}
+        got = lambda mine, now: E.rebase({'glow': mine}, base, {'glow': now})
+        self.assertEqual(got({**base['glow'], 'c': {'strength': 0}}, {'a': {'strength': 1}}), ({'glow': {'a': {'strength': 1}, 'c': {'strength': 0}}}, []))
+        self.assertEqual(got({'a': {'strength': 0.5}}, {'a': {'strength': 0}, 'b': {'strength': 1}}), ({'glow': {'a': {'strength': 0.5}}}, ['glow.a']))
+        self.assertEqual(E.rebase({}, {}, base)[0]['glow'], base['glow'])          # a draft from before there was one
 
     def test_the_same_change_by_both_is_none(self):
         def same(s):

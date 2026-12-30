@@ -38,6 +38,24 @@
     "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
     "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "01ef9df042e74858794afcc39b5a4d6b55b34641",
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "e1b5db030e3ab8542b8b4a88f00b97e13c822d40",
+    "frame.json": "ab9767163f17e07a3fe27e878591bdbd74143764",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   }
   }
  ],
  "handoff": [
@@ -140,6 +158,42 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "hall-steps",
+   "applies_to": {
+    "box": [
+     1011,
+     826,
+     1037,
+     870
+    ]
+   },
+   "text": "The nine stair lines in the middle of the hall came with the change on master and hold here too: the height map climbs from the hall floor at -2 to the gallery at 5 yalm between y 870 and 826, and the texture shows the treads (F-08).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "pits-clear",
+   "applies_to": {
+    "box": [
+     950,
+     1066,
+     1101,
+     1238
+    ]
+   },
+   "text": "The five openings round the Quadrangle are brown here by the remark quadrangle-pits-brown, unlike in 243/0. No decor or label lies on the brown; the stairs and the planter only stand beside it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -174,6 +228,23 @@
    },
    "outputs": {
     "decor.svg": "b62715d2bfc6a350d43f07c1457938791698fa9c",
+    "labels.json": "7f249177156162dadb2895fa2bc669bc551006b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "6d7c41398b035699cfa74a1023d9955b8bf62bb2",
+    "edges.geojson": "0d4915bcd1c5009174e39b37c73dc7520641b8f1",
+    "features.geojson": "e1b5db030e3ab8542b8b4a88f00b97e13c822d40",
+    "frame.json": "ab9767163f17e07a3fe27e878591bdbd74143764",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "bc9715cd327c20572a3da66e787db27bb28b4f99"
+   },
+   "outputs": {
+    "decor.svg": "4b52fb3b88f00b636232cc4b87e487c3cafd1738",
     "labels.json": "7f249177156162dadb2895fa2bc669bc551006b8"
    }
   }

@@ -69,6 +69,290 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #515",
+   "new_remarks": [
+    "cartographer:openings-are-pits"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "a1aa04b5f1ffe100211ee77817311cf89507d3b2",
+      "drawing.svg": "5bb54845792cdffc4f5542122d018ddc6e308c70",
+      "labels.json": "d1780d6ff4ea1ae6d392b73e8c1346adc86d0c7d",
+      "map.svg": "19b5d248a2e8184a80a357ae20317e3b0b7b15c1"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "L-10/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the ruined walls: some square, some tapered"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-9/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The yard of iron fences on the South-West Island is not drawn"
+      },
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "J-7/b4",
+       "severity": "low",
+       "category": "missing",
+       "title": "Exit to Hall of Transferrence has no name: should it get one?"
+      }
+     ],
+     "remarks": {
+      "cartographer:openings-are-pits": "146ca5aa48ff"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "a1aa04b5f1ffe100211ee77817311cf89507d3b2",
+      "drawing.svg": "5dcbeec1b60f66734c1caf14ec74379c8b509ca8",
+      "labels.json": "d1780d6ff4ea1ae6d392b73e8c1346adc86d0c7d",
+      "map.svg": "a900f9ac050ccc0c362cc3aa2a901924a8d43123"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "L-10/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the ruined walls: some square, some tapered"
+      },
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "J-7/b4",
+       "severity": "low",
+       "category": "missing",
+       "title": "Exit to Hall of Transferrence has no name: should it get one?"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-8/a4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The only way to the north-west of the South-West Island looks shut"
+      }
+     ],
+     "remarks": {
+      "cartographer:openings-are-pits": "146ca5aa48ff"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "a1aa04b5f1ffe100211ee77817311cf89507d3b2",
+      "drawing.svg": "75b4d3b0fa16fe244d7324c5689d3aae90e0bf4f",
+      "labels.json": "d1780d6ff4ea1ae6d392b73e8c1346adc86d0c7d",
+      "map.svg": "72c81219b6aaf2cc5b076751ba4759a419da5dde"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "L-10/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the ruined walls: some square, some tapered"
+      },
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "J-7/b4",
+       "severity": "low",
+       "category": "missing",
+       "title": "Exit to Hall of Transferrence has no name: should it get one?"
+      }
+     ],
+     "remarks": {
+      "cartographer:openings-are-pits": "146ca5aa48ff"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r2: no open medium+",
+    "seen": [
+     "cartographer:openings-are-pits"
+    ],
+    "remarks": {
+     "cartographer:openings-are-pits": "146ca5aa48ff"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+      "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+      "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c4a02661d1952c11f8c7a34f4d82d3af20b88a74",
+      "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+      "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+      "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+      "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+      "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+     },
+     "decorator": {
+      "drawing.svg": "75b4d3b0fa16fe244d7324c5689d3aae90e0bf4f",
+      "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+      "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+      "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+      "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+      "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+     }
+    }
+   }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "feedback changed since the last loop",
+   "new_remarks": [
+    "cartographer:yard-fences-missing"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "a1aa04b5f1ffe100211ee77817311cf89507d3b2",
+      "drawing.svg": "d12331416de0c6d61276dc4228715b067e0d0e05",
+      "labels.json": "a77ea3412e06dcd074dc953ed6a71ca2301941f1",
+      "map.svg": "7a783f214c9181212406fa97fc8b7e2ad5a671f5"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "L-10/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the ruined walls: some square, some tapered"
+      },
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "J-7/b4",
+       "severity": "low",
+       "category": "missing",
+       "title": "Exit to Hall of Transferrence has no name: should it get one?"
+      },
+      {
+       "id": "F006",
+       "role": "compose",
+       "cell": "G-9/b2",
+       "severity": "low",
+       "category": "correctness",
+       "title": "The gap between wall-96 and wall-54 is closed on the finished map"
+      }
+     ],
+     "remarks": {
+      "cartographer:openings-are-pits": "146ca5aa48ff",
+      "cartographer:yard-fences-missing": "d40f2dc3fd0e"
+     }
+    }
+   ],
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:openings-are-pits",
+     "cartographer:yard-fences-missing"
+    ],
+    "remarks": {
+     "cartographer:openings-are-pits": "146ca5aa48ff",
+     "cartographer:yard-fences-missing": "d40f2dc3fd0e"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+      "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+      "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "fe2e45eb39f9b1a610abcfb9fb2b4de694c273c3",
+      "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+      "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+      "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+      "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+      "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+     },
+     "decorator": {
+      "drawing.svg": "d12331416de0c6d61276dc4228715b067e0d0e05",
+      "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+      "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+      "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+      "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+      "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +370,46 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #515; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r2: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 3 started: feedback changed since the last loop; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

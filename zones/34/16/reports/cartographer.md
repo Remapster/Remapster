@@ -1,6 +1,14 @@
-# Report, 34/16 Grand Palace of Hu'Xzoi, r0
+# Report, 34/16 Grand Palace of Hu'Xzoi
 
-First round: no remarks and no findings to answer.
+## Run of 2026-12-30, round r0
+- light-shafts-not-brown, done: `data-pit` is off all twenty lines, wall-116 to wall-135. Their shapes are unchanged and there is no floor inside. In the preview each opening has the same colour as the land outside, and nothing else on the map changed. A look straight down the north tower's shaft in mg view shows white pillars and bright walls, as the remark says; I did not view the other four.
+- This replaces the pit marks that F002 brought in. The outlines from F002 stay.
+- Settled: nobody can drop from the south balcony to the hall below. `stops.geojson` has an unseen wall along the whole edge, so the hall stays paler and needs no arrow.
+- Unseen walls: all have a line within 3 px, except 22 short ones in the five hexagonal chambers. Those are left out on purpose (warp-chamber-plates in the handoff).
+- Floor out of reach: the hall below the balcony is paler already; the plates in the hexagonal chambers stay plain floor, as on the game map. That is a question for the editor.
+- Checks: all 27 doors open; lint has the same 10 loose ends and 14 stubs as before; drops lists 14, in the hexagonal chambers, at the tower platforms and machines, and one at the balcony's lip, which has its line 2 yalm off. No line added.
+
+The rest of this file is from the run of 2026-12-27; where it differs, the lines above count.
 
 ## Round r2
 - F002, fixed: the four open corners of the shaft in each tower are pits now, 20 outlines in all, with their floor taken out. In r0 I took them for floor because the walkable layer runs over them; mg view finds none there. The outer edge follows the texture; I could not compare it with map 34/15, which is not in my folder.
@@ -31,4 +39,3 @@ First round: no remarks and no findings to answer.
 ## Unsure
 - The door with a crystal at the south end of the central corridor (1024,1146): closed here, perhaps a way out.
 - The doors into the north and south-east tower chambers: shut in the 3D model, drawn open after the game map.
-- Whether players can drop from the balcony to the hall below. I found no proof of it. If they can, the mark from F001 has to come off and a red arrow is needed.

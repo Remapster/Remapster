@@ -38,12 +38,34 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d6a66d9f4e0cfa0a12bb59bef238fc801e508757",
+    "drawing.svg": "4a8ce0bbe62505752b3fa936859fea410dfcca42",
+    "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "zegham-label",
-   "text": "Zegham Hill stands on the hilltop, near where the game map prints it, wrapped and in the type door, because the terrace ledges leave no room for more. svgq labels still names the ledges t25933, tbb4c1 and tef3e5: its box is wider than the letters.",
    "applies_to": {
     "box": [
      1174,
@@ -52,52 +74,52 @@
      932
     ]
    },
+   "id": "zegham-label",
+   "text": "Zegham Hill stands on the hilltop, wrapped and in the type door, moved about 6 px west and 1 px down for the new ledge-1 (zegham-hilltop-step). The letters touch no line, but the hilltop is too narrow for the 3 px of N-06 on both sides: by measurement about 1 px stays free at the tightest spots, the last letter at ledge-1 and the foot of the H at ledge-t25933. svgq labels names both ledges, as its box is wider than the letters.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
-   "id": "nation-header",
-   "text": "The game map prints The Republic of BASTOK at (1424-1785, 1175-1330) with the emblem below. That is the nation header, which the style guide lists as not built yet, so it is left out. The exit there is named Port Bastok.",
    "applies_to": {
     "box": [
-     1424,
-     1175,
-     1785,
-     1640
+     1472,
+     1347,
+     1816,
+     1732
     ]
    },
+   "id": "banner-place",
+   "text": "The banner of Bastok stands at (1472, 1347), full size, as banner-bastok asks. svgq banner has a place 128 px further west, at x 1344, as the nearest to the gate; it lies partly outside L-10 to N-14, which the remark names, so the banner stands at the west edge of that area, near where the game map prints it (1424-1785).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
-   "id": "oldton-one-label",
-   "text": "Two exits lead to Oldton Movalpolis, at (1361, 723) and (1457, 755), 102 px apart. They share one label (E-05). A label carries one arrow, so the west exit has none of its own.",
    "applies_to": {
     "box": [
      1340,
-     700,
+     680,
      1500,
      770
     ]
    },
+   "id": "oldton-one-label",
+   "text": "Two exits lead to Oldton Movalpolos, at (1361, 723) and (1457, 755), 102 px apart. They share one label (E-05). The arrow of the west way is drawn by hand in decor.svg, arrow.oldton-west.shaft and arrow.oldton-west.head, with the paths that oldton-west-arrow gives. It crosses the grid line at y 704.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
-   "id": "dangruf-anchor",
-   "text": "The label of the exit to Dangruf Wadi is anchored at the end of its drawn road, (430, 1098), not at the zone line (434, 1063), so that the arrow starts where the road ends.",
    "applies_to": {
     "box": [
      360,
@@ -106,6 +128,8 @@
      1160
     ]
    },
+   "id": "dangruf-anchor",
+   "text": "The label of the exit to Dangruf Wadi is anchored at the end of its drawn road, (430, 1098), not at the zone line (434, 1063), so that the arrow starts where the road ends.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +138,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "west-creek-water",
-   "text": "The brief calls the upper Zeikt Creek and the timber bridge dry on the game map. The game map shows the creek green from the gorge to Zegham Hill, so it is drawn as water. At its west end the gorge water runs 17 px past the water of the data, between its two walls to their ends, as F005 asks and the game map draws it.",
    "applies_to": {
     "box": [
      412,
@@ -124,6 +146,8 @@
      1052
     ]
    },
+   "id": "west-creek-water",
+   "text": "The brief calls the upper Zeikt Creek and the timber bridge dry on the game map. The game map shows the creek green from the gorge to Zegham Hill, so it is drawn as water. At its west end the gorge water runs 17 px past the water of the data, between its two walls to their ends, as F005 asks and the game map draws it.",
    "for": [
     "reviewer"
    ],
@@ -132,8 +156,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "roads",
-   "text": "The roads follow the light bands of the texture map; the game map shows most of them too. They end in the open where the texture ends them. They cross the creeks on the bridges, so decor-check names the bridge lines.",
    "applies_to": {
     "box": [
      555,
@@ -142,12 +164,32 @@
      1400
     ]
    },
+   "id": "roads",
+   "text": "The roads follow the light bands of the texture map; the game map shows most of them too. They end in the open where the texture ends them. They cross the creeks on the bridges, so decor-check names the bridge lines.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "zeikt-name-place",
+   "applies_to": {
+    "box": [
+     270,
+     890,
+     400,
+     1025
+    ]
+   },
+   "text": "water-names.json suggests Zeikt Creek at (272, 914), 92 px north of where the game map prints it. It is not taken over: the name stands at the height of the game map, moved 60 px east, so that its side facing the creek is where the game map has it, at x 396 (N-08). The suggested places of Obere Creek and Drachenfall are taken over.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -183,6 +225,42 @@
    "outputs": {
     "decor.svg": "746884fb2af4e57c3a80d1164f0ff4b2a4ff5376",
     "labels.json": "7ec5294d9e3beb4c016d23239e283fec8e70a9b1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d6a66d9f4e0cfa0a12bb59bef238fc801e508757",
+    "drawing.svg": "e846ed1502542d9da22dc11b1b6b082014ba3473",
+    "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   },
+   "outputs": {
+    "decor.svg": "746884fb2af4e57c3a80d1164f0ff4b2a4ff5376",
+    "labels.json": "baa0f9c2a13bef2347e4b26894d8fa501191e82d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d6a66d9f4e0cfa0a12bb59bef238fc801e508757",
+    "drawing.svg": "4a8ce0bbe62505752b3fa936859fea410dfcca42",
+    "edges.geojson": "26558d5ad0fd4cfbaec5b7fac30604c47de5b304",
+    "features.geojson": "170b231247a2d32d56ec2266d4d89ae628b50e0e",
+    "frame.json": "78d58295ad562c55398fc9e0b2c1b090cfc72780",
+    "trim.json": "4e77cde8399b79b62d25ddba1be8db571f25aa64",
+    "walkable.geojson": "eb85ffe13ff6c19598010155c4e3c7f58f2f6cdf"
+   },
+   "outputs": {
+    "decor.svg": "22101a31628a21f49794e1b43b9d3e570854b10f",
+    "labels.json": "42f23e9c21e61a567428636948dd2220e375d61b"
    }
   }
  ]

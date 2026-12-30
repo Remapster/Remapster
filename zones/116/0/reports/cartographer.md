@@ -1,11 +1,24 @@
-# East Sarutabaruta, 116/0, run of 2026-12-27, round r0
+# East Sarutabaruta, 116/0, run of 2026-12-30, round r0
 
 ## This round
+- west-way-open-end: done. floor-1 ends at x 667, open from (667,531) to (667,550); only its points west of there are gone. After the cut compose drew no sides beside the short way, so I let wall-10 and wall-11 run on along it to its end.
+- F006: fixed. The three stairways past the towers have the covered mark and two dashed sides each, 6 px apart (wall-101 to wall-106). The mark alone gave no sides in the preview, so the lines are drawn by hand.
+- The ticket's names with a map number are the decorator's work. No wall was moved for them.
+- Nothing else in the drawing changed.
+
+## Unsure in this round
+- The west way and the stairway sides do not fade out as at the longer exits: the west way's walls taper, the dashes just stop. A slight step in the floor's tone shows at x 684, where the way begins. Both come from compose.
+- The brief speaks of the trims `field` and `stairs`, but my folder has `L0` and `L1`, and no `walls.svg`. I used L0 for the stairs, which shows them. I could not compare with the traced lines.
+- `svgq finish` lists 13 loose ends: the 11 from before and the two sides of the open west way. The 41 places it calls cut off are the same as before. It lists 140 short drops with no line, the tallest 2.9 yalms; I did not look at each.
+
+# From the run of 2026-12-27
+
+## Round r0
 - There were no remarks and no findings. The regeneration ticket asks that the sea goes on to the edge of the map.
 - wall-52, the west coast, stopped at (100,1816), 36 px before the west edge. It now follows the game map's faint line to about (80,1836) and goes on to the edge at (64,1841). The last 16 px are my own.
 - Nothing else in the drawing changed. The names and the sea's fill are other roles' work; the handoff says how far the sea goes.
 
-## Unsure in this round
+## Unsure in that round
 - In the east the shore still ends at (1596,1852). The game map stops there and lets the sea fade out beside the compass. If the editors want the sea to reach the east edge too, they must say where the shore runs.
 - `water-names.json` is not in my folder, so I did not check the names' places against the coast.
 

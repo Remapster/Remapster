@@ -96,6 +96,17 @@ class Labels(unittest.TestCase):
         self.assertIsNone(B.left('labels.json', json_text(doc(lab('a'))).encode()))
         self.assertIsNone(B.left('labels.json', b'<<<'))
 
+    def test_the_glow_of_a_kind_is_an_editor_s_alone(self):
+        old = {**doc(lab('a')), 'glow': {'place': {'width_px': 3}}}
+        for new in (doc(lab('a')), {**doc(lab('a')), 'glow': {'exit': {'strength': 1}}}, [lab('a')]):
+            got, said = B.keep(old, new)
+            self.assertEqual((got['glow'], len(said)), (old['glow'], 1))
+            self.assertIn('place', said[0])
+        self.assertEqual(B.keep(old, old), (old, []))
+        self.assertNotIn('glow', B.keep(doc(lab('a')), old)[0])              # a role sets none
+        self.assertEqual(json.loads(B.left('labels.json', json_text(old).encode())), {**old, 'labels': []})
+        self.assertEqual(LY.px_labels(json.dumps({'labels': [], 'glow': old['glow']}))['glow'], old['glow'])
+
     def test_a_removed_exit_is_not_seeded_again(self):
         exits = {'exits': [{'id': f'exit:z{n}', 'type': 'exit', 'anchor': {'map': [9, 9]}, 'label': {'text': 'Out'}} for n in (1, 2)]}
         self.assertEqual(compose.exit_labels(self.old, exits)[1], ['exit:z2'])
@@ -257,6 +268,21 @@ class Alternates(TA.Alternate):
         self.assertEqual([x['id'] for x in json.loads(self.read('labels.json'))['labels']], ['fountain'])
         self.start()
         self.assertEqual(json.loads(self.read('labels.json')), doc(lab('fountain', x=700, by_hand=True), lab('hall'), removed=[lab('mill')]))
+
+
+    def test_the_glow_of_a_kind(self):
+        """It comes along with the original's labels; what the alternate has of its own stays through a fresh run."""
+        glow = lambda **kinds: {**doc(lab('fountain')), 'glow': {k: {'width_px': v} for k, v in kinds.items()}}
+        self.write(self.of, 'labels.json', json_text(glow(place=3, tree=4)))
+        self.commit('wider')
+        self.git('update-ref', 'refs/remotes/origin/master', 'HEAD')
+        self.start()
+        self.assertEqual(json.loads(self.read('labels.json')), glow(place=3, tree=4))
+        self.write(self.b, 'labels.json', json_text(glow(place=9)))
+        self.commit('its own')
+        ops.fresh(self.b, 'x', self.root)
+        self.start()
+        self.assertEqual(json.loads(self.read('labels.json'))['glow'], {'place': {'width_px': 9}, 'tree': {'width_px': 4}})
 
 
 class Update(TL.Changed):

@@ -1,16 +1,14 @@
-# Decorator, map 273/1 (Woh Gates), round r1
+# Decorator, map 273/1 (Woh Gates), round r0
 
-## Findings
-- F006, fixed: the shaft in J-11 is filled with pond water up to its line.
-- F002, fixed: four red arrows of the west maze moved, so that tail, tip and middle line lie on floor. One is mirrored to follow the bend of its tunnel.
+## Remark
+- outer-rakaznar-exit-place: done. The name "Outer Ra'Kaznar" and its arrow have moved to the carved front in D-8. The arrow starts at the end of the short way that the cartographer opened there and points along it, south-west. The name stands below its tip. Nothing stays at the old place (429, 993).
 
-## Also changed
-- The pool of the north shaft (H-5) now has its whole shape, with a thin edge all round, as the cartographer moved the cave wall and cut the floor.
+## The ticket
+- Red arrows: the preview shows the narrow, bright glow, the ledges fading under it and the longer tail of the two-way arrow. All eight one-way arrows were measured again: at least 2 px stay free between the red and the walls. The two-way arrow in G-11 was checked by eye. None had to change.
+- Exit without a name (E-04): Outer Ra'Kaznar has its label, now at the settled place.
 
 ## Unchanged
-- The other four red arrows and the five exit labels.
+- `decor.svg`: the red arrows, the pool and the shaft water. The other five exit labels.
 
 ## Unsure
-- The pool is on the drawing layer `landmarks`: on `water`, compose's ground tone covers it.
-- Middle hall and end chamber: no arrows, as the data does not show whether people can drop there.
-- The wings of the red arrows are as wide as the tunnels and touch the walls.
+- Middle hall: no red arrows at the four short ledges beside the rock bridge, as the data does not show whether people can drop there.

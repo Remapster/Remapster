@@ -1,0 +1,74 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "openings-are-pits",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The seven openings in the floor are pits: D-6 (wall-t1a862, middle about px 571, 795), E-5 (wall-t9bc0a, 608, 704), K-5 (wall-t69677, 1403, 603), I-7 (wall-t71e46, 1152, 864), G-10 (wall-t39acd, 896, 1248), K-10 (wall-t186fa, the large one, about 1164 to 1522, 1133 to 1428) and L-10 (wall-ta2fe3, 1536, 1312). Put data-pit=\"1\" on each of these closed lines and keep the lines as they are, so that compose fills them brown. In the large one the way at about (1320, 1280) and the round platform at its end, about (1377, 1280), are floor and stay light.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Spalose, 2026-12-29 (W-12): black or very dark in the game is brown, sky or light has the colour of the land outside. Through these openings one sees black, in some with grey plates of ground 20 to 40 yalms down (seen straight down through the models of the zone, with its black fog and sky). On Promyvion - Dem (18) the same openings are brown.",
+   "applies_to": {
+    "box": [
+     131.5,
+     139.25,
+     393.75,
+     357.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "yard-fences-missing",
+   "by": "Akaden",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "The iron fences on the South-West Island: fifteen pieces were missing beside the ones already drawn. Add them as built walls (rm-s-wall_built), as the fences beside them are drawn, joined where they meet a drawn fence. In px, measured in the collision data: (1) (942,1096) to (974,1096), the long one, from the fence at x 942 to the edge of the island; it closes the way round the yard on the east. (2) (930,1109) to (930,1134), joining the fences above and below it. (3) (942,1128) to (958,1128). (4) (962,1208) to (981,1208) to (981,1211). (5) (912,1308) to (925,1308). (6) (867,1146) to (867,1158). (7) (944,1318) to (944,1327). (8) (920,1141) to (930,1141). (9) (955,1090) to (955,1096), joining the long one. (10) (962,1211) to (962,1224) to (974,1224). (11) (866,1090) to (878,1090) and, across it, (872,1086) to (872,1096). (12) (946,1179) to (955,1179) to (955,1173). (13) (936,1307) to (946,1307), and (946,1304) to (946,1314). (14) (846,1102) to (856,1102) to (856,1109). (15) At (987,1307) to (989,1316) the barrier is the edge of the island, which is drawn already: nothing to add there. No fence stands at (915,1324) to (926,1324) and at (901,1209) to (910,1210): put nothing new there; the edge of the island and of the pit stay as they are. Keep every fence that is drawn now, do not thin out the yard, and take no floor away.",
+   "why": "Akaden, 2026-12-30: add the missing fences. Tried in the game on 2026-12-30: the fences are real and block the way from both sides, and nobody got through any of these fifteen.",
+   "applies_to": {
+    "box": [
+     211.0,
+     260.0,
+     247.0,
+     332.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "close-shut-ruin-door",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "In J-9, close the opening in the ruined wall between wall-22 and wall-23: draw one straight built wall from px (1219, 1200) to (1270, 1200). The other ruined walls beside it stay as they are.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the 3D view shows a wooden double door standing shut there, and the data that stops people closes the whole opening from both sides. The game's list of things one can click names no door in this zone, and what moves in the game has a door id in the data, which this door has not. So E-01 asks for a wall line. The walkable floor runs on under the door, so it does not show this.",
+   "applies_to": {
+    "box": [
+     303.0,
+     298.0,
+     319.25,
+     302.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "spire-ground-plain-floor",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw the way to the Spire of Holla and the ground round it as ordinary floor of the South-East Island. Take floor-90, the way that fades out, away and let floor-17 run on without a seam through these points: (1427, 1088) (1427, 1080) (1434, 1070) (1437, 1056) (1437, 1044) (1430, 1030) (1424, 1018) (1424, 1006) (1419, 994) (1406, 988) (1390, 979) (1370, 977) (1359, 988) (1349, 1004) (1332, 1009) (1316, 1000) (1316, 981) (1330, 970) (1349, 968) (1362, 956) (1365, 940) (1360, 924) (1367, 906) (1379, 890) (1394, 869) (1412, 859) (1427, 851) (1429, 836) (1418, 817) (1415, 797) (1425, 784) (1455, 784) (1465, 797) (1462, 817) (1451, 836) (1453, 851) (1468, 859) (1486, 869) (1501, 890) (1513, 906) (1520, 924) (1515, 940) (1518, 956) (1531, 968) (1550, 970) (1564, 981) (1564, 1000) (1548, 1009) (1531, 1004) (1521, 988) (1510, 977) (1490, 979) (1474, 988) (1461, 994) (1456, 1006) (1455, 1018) (1450, 1030) (1446, 1042) (1446, 1056) (1450, 1068) (1453, 1080) (1453, 1088). Draw the same line in full strength as natural wall (rm-s-wall), joined at both ends to wall-ta0d58, which ends at (1427, 1088) and (1453, 1088) now, so that the island has one closed outline round the way and the Spire. Nothing fades and nothing is pale there. The two short gate walls at y 1088, wall-20 and wall-21, stay, with the 12 px open between them. The tower itself is the decorator's.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden asked for it on 2026-12-30: the Spire stands on ordinary floor that joins the island, and the way to it is plain floor. The data has no walkable floor round the Spire, because the way there leads to another zone. The floor is Akaden's wish and goes before F-04 and, for the fading way, before E-02 here. The game map colours this ground like the islands.",
+   "applies_to": {
+    "box": [
+     327.5,
+     195.0,
+     392.5,
+     276.25
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

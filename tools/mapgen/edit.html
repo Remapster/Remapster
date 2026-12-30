@@ -42,6 +42,8 @@ button.main:hover:not(:disabled) { background: #3f5e8e; }
 button.on { background: var(--on); border-color: #536078; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 input, select, textarea { background: var(--field); border: 1px solid var(--line); border-radius: 5px; padding: 4px 7px; min-width: 0; }
+input[type=color] { width: 50px; height: 24px; padding: 2px; }
+.grown { stroke: #000; stroke-width: var(--grow); stroke-linejoin: round; }
 input[type=range] { padding: 0; border: 0; background: none; accent-color: var(--accent); width: 100%; margin: 0; height: 18px; }
 input[type=checkbox] { accent-color: var(--accent); margin: 0; }
 svg.i { width: 18px; height: 18px; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
@@ -317,8 +319,8 @@ function step(t, from, to) {                             // undo and redo
   t[to].push({ state: t.state, sel: t.sel, node: t.node });
   const was = t.state, mode = t.mode;
   t.state = s.state; t.node = null; t.merge = null;
-  if (!same(was.decor, s.state.decor)) t.mode = 'shapes';                      // where one sees what came back
-  else if (['labels', 'removed', ...ONES].some(k => !same(was[k], s.state[k]))) t.mode = 'labels';
+  if (!same(shapesOf(was), shapesOf(s.state))) t.mode = 'shapes';                      // where one sees what came back
+  else if (['labels', 'removed', 'glow', ...ONES].some(k => !same(was[k], s.state[k]))) t.mode = 'labels';
   t.sel = s.sel.filter(k => exists(t, k) && ORDER[t.mode].includes(splitKey(k)[0]));
   if (t === tab && t.mode !== mode && tool !== 'select') setTool('select');
   changed(t);
@@ -460,7 +462,7 @@ async function load(t) {
     takeDoc(t, doc);
     t.busy = '';
     const files = START.changed.find(c => c.map === t.map)?.files || [];
-    t.made = files.includes('map.svg') || !files.includes(t.doc.alternate_of ? 'alternate.patch' : 'decor.svg') ? t.base.state.decor : null;      // the shapes that the picture shows; null: saved and not composed yet
+    t.made = files.includes('map.svg') || !files.includes(t.doc.alternate_of ? 'alternate.patch' : 'decor.svg') && !(files.includes('labels.json') && Object.keys(shapesOf(t.base.state).glow).length) ? shapesOf(t.base.state) : null;      // the shapes that the picture shows; null: saved and not composed yet
     if (draft && doc.behind.length && (alike(draft, now) || sent && alike(sent, now))) {         // they changed by this draft's own save
       t.hasDraft = true; t.over = doc.draft.rev;
       if (!alike(draft, now)) t.state = intern({ ...draft, labels: ownMarks(draft.labels, now.labels), ...(draft.remarks && { remarks: savedRemarks(draft.remarks, sent || draft, now) }) }, now);
@@ -470,7 +472,7 @@ async function load(t) {
     for (const p of doc.problems || []) note(`${shortName(mapOf(t.map))}: ${p}`, { bad: true });
     if (doc.draft) {
       const state = { ...doc.draft.state };
-      for (const k of ['remarks', 'decor']) if (!(k in state) && k in doc.base.state && !doc.behind.length) state[k] = doc.base.state[k];      // of an editor that did not know them
+      for (const k of ['remarks', 'decor', 'glow']) if (!(k in state) && k in doc.base.state && !doc.behind.length) state[k] = doc.base.state[k];      // of an editor that did not know them
       t.state = intern(state, doc.base.state); t.kept = new Date();
       t.over = doc.draft.rev; t.hasDraft = true;
       t.dirty = !same(t.state, t.base.state);
@@ -492,7 +494,7 @@ async function behind(t, files) {
     await hush(t);
     if (got === 'rebase') {
       const r = await call('POST', `/api/rebase/${t.map}`, { state: t.state, base: t.base });
-      takeDoc(t, r.doc, r.state); t.made = t.base.state.decor;
+      takeDoc(t, r.doc, r.state); t.made = shapesOf(t.base.state);
       t.undo = []; t.redo = []; changed(t); done();
       if (r.both.length) await ask('Changed by both', ['These were changed in the files and by you. Yours stay, so have a look at them:', h('ul', {}, r.both.map(id => h('li', {}, nameOf(t, id))))], [['All right', 'ok', 'main']]);
       else note('Your changes are on the new files. Have a look, then save.', { good: true });
@@ -500,13 +502,14 @@ async function behind(t, files) {
     }
     if (got === 'drop') {
       await call('DELETE', `/api/draft/${t.map}`, signed(t, {}));
-      takeDoc(t, await call('GET', `/api/map/${t.map}`)); t.made = t.base.state.decor;
+      takeDoc(t, await call('GET', `/api/map/${t.map}`)); t.made = shapesOf(t.base.state);
       t.undo = []; t.redo = []; t.touched = false; t.kept = null; t.hasDraft = false; aside.drop(t.map); paint(); paintTabs(); lists();
     }
   } catch (e) { failed('That did not work. Your changes are still here.', e); } finally { done(); }
   return false;
 }
-const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : ONE_NAME[id] || (remark(t, id) ? `Remark ${numberOf(t, id)}: ${remark(t, id).text.slice(0, 60)}` : item(t, id) ? `A shape: ${itemName(item(t, id))}` : id); };
+const kindName = k => START.stencils.find(s => s.kind === k)?.kind_name || START.styles.find(s => labelKind(s) === k)?.name || k;
+const nameOf = (t, id) => { const e = t.state.labels.find(e => e.id === id); return e ? said(t, e).replace(/\n/g, ' ') || id : id.startsWith('glow.') ? `The glow of all of a kind: ${kindName(id.slice(5))}` : ONE_NAME[id] || (remark(t, id) ? `Remark ${numberOf(t, id)}: ${remark(t, id).text.slice(0, 60)}` : item(t, id) ? `A shape: ${itemName(item(t, id))}` : id); };
 
 function finish(t) {                                     // what is being typed, on the map or in a field, counts
   endTyping();
@@ -585,9 +588,9 @@ async function watch(t, job) {
       let doc, base;
       do { while (t.before || t.saving || t === tab && gesture) await wait(100); base = t.base; doc = await call('GET', `/api/map/${t.map}`); } while (t.before || t.saving || base !== t.base);
       if (!same(doc.base.files, t.base.files)) finish(t);
-      if (same(doc.base.files, t.base.files)) { adopt(t, doc, t.dirty ? { ...t.base.state } : t.state); t.made = t.base.state.decor; }
+      if (same(doc.base.files, t.base.files)) { adopt(t, doc, t.dirty ? { ...t.base.state } : t.state); t.made = shapesOf(t.base.state); }
       else if (t.dirty) await behind(t, Object.keys(doc.base.files).filter(f => doc.base.files[f] !== t.base.files[f]));
-      else { takeDoc(t, doc); t.made = t.base.state.decor; t.undo = []; t.redo = []; note(`The files of ${name} were changed meanwhile. This is how they are now.`); }
+      else { takeDoc(t, doc); t.made = shapesOf(t.base.state); t.undo = []; t.redo = []; note(`The files of ${name} were changed meanwhile. This is how they are now.`); }
       const open = () => { show(t); t.compare = true; paint(); cursor(); };
       if (t === tab && !t.dirty && tool === 'select' && !gesture && !inField(document.activeElement)) open();
       else note(`${name} is composed.`, { good: true, stay: true, act: ['Compare before and after', open] });
@@ -773,15 +776,15 @@ function picture(url, blend) {
 // A stage holds the layers of EDITOR.md, from below, for the pictures `pics`. `hold` has them while they are not on the page. It is shown once
 // `ready`: until its pictures have come, the tab shows the stage that it had, so that nobody sees a map without its land.
 function buildStage(t) {
-  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs>${p.defs}</defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), over: layer('svg', 'texts', '<g></g><g></g>'), nodes: new Map(), order: '' };
+  const p = t.doc.pics, s = { pics: p, ready: false, hold: h('div'), own: false, below: picture(p.below), under: layer('svg', 'under', `<defs></defs><g></g><g></g><g></g>`), glow: layer('svg', 'glow', '<g></g>'), tints: layer('svg', 'tints', '<g></g>'), over: layer('svg', 'texts', '<g></g><g></g>'), nodes: new Map(), order: '' };
   s.glow.style.mixBlendMode = 'screen';
-  s.groups = { paper: s.under.children[1], lines: s.under.children[2], tinted: s.under.children[3], glow: s.glow.children[0], text: s.over.children[0], ones: s.over.children[1] };
-  s.hold.append(s.below, s.under, s.glow, s.over, picture(p.grid, 'multiply'));
+  s.groups = { paper: s.under.children[1], lines: s.under.children[2], tinted: s.under.children[3], glow: s.glow.children[0], own: s.tints.children[0], text: s.over.children[0], ones: s.over.children[1] };
+  s.hold.append(s.below, s.under, s.glow, s.tints, s.over, picture(p.grid, 'multiply'));
   if (p.paper) s.hold.append(picture(p.paper.dark, 'multiply'), picture(p.paper.light, 'color-dodge'));
   if (p.edge) s.hold.append(picture(p.edge));
-  if (ownShapes(t)) shapeLayers(s);
+  if (ownShapes(t)) shapeLayers(t, s);
   s.below.onerror = () => note('The picture of this map could not be made. Close the map and open it again.', { bad: true });
-  s.loaded = Promise.all([...s.hold.querySelectorAll('img')].map(came)).then(() => { s.ready = true; paint(); sharper(s, 'below', p.below_large); });
+  s.loaded = Promise.all([...[...s.hold.querySelectorAll('img')].map(came), s.decor?.loaded]).then(() => { s.ready = true; paint(); sharper(s, 'below', p.below_large); });
   return s;
 }
 const came = img => img.decode().then(() => { img.decoding = 'sync'; }, () => {});       // from then on it is there in the same frame as the rest
@@ -808,6 +811,45 @@ function stageOf(t) {
   if ($('mapcss').textContent !== css) $('mapcss').textContent = css;
   paintView();
 }
+// ---- the glow (tools/mapgen/glow.py): {width_px, softness, strength, colour}, each where it is not the usual one
+const GLOW = ['width_px', 'softness', 'strength', 'colour'];
+const glowText = g => GLOW.filter(k => g[k] !== undefined).map(k => `${k}:${g[k]}`).join(';') || undefined;
+const readGlow = line => Object.fromEntries((line || '').split(';').filter(Boolean).map(p => p.split(':')).map(([k, v]) => [k, k === 'colour' ? v : +v]));
+function overKind(kind, own) {                           // what a thing has of its own counts before what all of its kind have
+  const mine = typeof own === 'number' ? { share: own } : own || {};
+  return { ...('share' in mine ? without(kind || {}, 'strength') : kind), ...mine };
+}
+const fullGlow = (usual, g) => ({ ...usual, ...without(g, 'share'), ...('share' in g && { strength: Math.min(1, usual.strength * g.share) }) });
+const labelKind = e => e.style || e.type, labelGlow = (t, e) => overKind(t.state.glow?.[labelKind(e)], e.look?.glow);
+const stencilGlow = (t, i) => overKind(t.state.glow?.[sizeOf(i.attrs.href)?.kind], readGlow(i.attrs['data-glow']));
+const shapesOf = state => ({ decor: state.decor, glow: Object.fromEntries(Object.entries(state.glow || {}).filter(([k]) => START.stencils.some(s => s.kind === k))) });     // all that the shapes are drawn from
+const some = g => Object.keys(g).length ? g : undefined;
+let filters = 0;
+function glowFilter() { const f = document.createElementNS(NS, 'filter'); f.id = 'glow-' + ++filters; f.setAttribute('color-interpolation-filters', 'sRGB'); return f; }
+// What lies in `e` becomes its own glow, as compose draws it. `unit`: px of the map in one of its user space; `box`: where it lies there;
+// `square`: grown by a filter, as the usual glow of a label. Else a line round the shapes grows it, by --grow
+function drawGlow(n, e, g, unit, box, square) {
+  const sign = [...GLOW.map(k => g[k]), unit, ...box, !!square].join();
+  if (n.sign === sign) return;
+  n.sign = sign;
+  const blur = g.width_px * g.softness / 2, wide = Math.max(0, g.width_px - blur), room = (wide + 1.5 * blur + 4) / unit, [x, y, right, low] = box;
+  for (const [k, v] of Object.entries({ filterUnits: 'userSpaceOnUse', x: x - room, y: y - room, width: right - x + 2 * room, height: low - y + 2 * room })) n.filter.setAttribute(k, v);
+  e.style.setProperty('--grow', (square ? 0 : 2 * wide / unit) + 'px');
+  n.filter.innerHTML = (square && wide ? `<feMorphology in="SourceAlpha" operator="dilate" radius="${wide / unit}"/>` : '<feOffset in="SourceAlpha"/>') + '<feComponentTransfer><feFuncA type="linear" slope="3"/></feComponentTransfer>'
+    + (blur ? `<feGaussianBlur stdDeviation="${blur / 2 / unit}" result="b"/>` : '<feOffset result="b"/>') + `<feFlood flood-color="${g.colour}"/><feComposite in2="b" operator="in"/>`;
+  e.setAttribute('filter', `url(#${n.filter.id})`);
+  e.setAttribute('opacity', g.width_px ? g.strength : 0);
+}
+function rings(g) {                                      // as tools/style/arrows.py: strokes that lie over each other, [how wide, how strong]
+  const fade = g.width_px * Math.min(g.softness, 1), n = Math.max(1, Math.round(fade / .5)), out = [];
+  for (let i = 0, before = 0; i < n; i++) {
+    const share = (i + 1) / n, total = g.strength * share * share * (3 - 2 * share);
+    out.push([2 * (g.width_px - fade * i / n), 1 - (1 - total) / (1 - before)]); before = total;
+  }
+  return out;
+}
+const ringPaths = (g, d) => rings(g).map(([w, o]) => `<path stroke-width="${w}" stroke-opacity="${o}" d="${d}"/>`).join('');
+
 const bareIds = svg => svg.replace(/ id="[^"]*"/g, '');
 // How the drawing of an entry has to be moved, turned and sized to lie where the entry is now: nothing once it is drawn anew.
 function shift(e, s) {
@@ -816,7 +858,7 @@ function shift(e, s) {
   return `translate(${g.at[0] / U} ${g.at[1] / U}) rotate(${g.turn - d.turn}) scale(${g.ratio}) translate(${-d.at[0] / U} ${-d.at[1] / U})`;
 }
 function paintLabels(t) {
-  const s = t.stage, order = t.state.labels.map(e => { const g = shownOf(t, e); return e.id + (g ? +g.d.on_tint : '-'); }).join('\n');
+  const s = t.stage, p = s.pics, order = t.state.labels.map(e => { const g = shownOf(t, e); return e.id + (g ? +g.d.on_tint + (labelGlow(t, e).colour ? 'c' : '') : '-'); }).join('\n');
   if (s.order !== order) {                               // another set of labels, or another order: all anew
     for (const g of Object.values(s.groups)) if (g !== s.groups.ones) g.replaceChildren();
     s.nodes.clear(); s.order = order;
@@ -824,13 +866,14 @@ function paintLabels(t) {
   for (const e of t.state.labels) {
     const got = shownOf(t, e);
     if (!got) continue;
+    const glow = labelGlow(t, e);
     let n = s.nodes.get(e.id);
     if (!n) {
       const g = () => document.createElementNS(NS, 'g');
-      n = { glow: g(), lines: g(), text: g() };
+      n = { glow: g(), lines: g(), text: g(), filter: glowFilter() };
+      n.glow.setAttribute('class', 'grown');
       const dark = got.d.on_tint;
-      n.glow.setAttribute('filter', `url(#rm-label-${dark ? 'paper' : 'glow'})`);
-      s.groups[dark ? 'paper' : 'glow'].append(n.glow); s.groups.lines.append(n.lines); s.groups[dark ? 'tinted' : 'text'].append(n.text);
+      s.groups[dark ? 'paper' : glow.colour ? 'own' : 'glow'].append(n.filter, n.glow); s.groups.lines.append(n.lines); s.groups[dark ? 'tinted' : 'text'].append(n.text);
       s.nodes.set(e.id, n);
     }
     const typing = typed?.t === t && typed.id === e.id;
@@ -840,8 +883,9 @@ function paintLabels(t) {
       n.text.innerHTML = text; n.lines.innerHTML = bareIds(got.d.leader + got.d.arrow);
       n.glow.innerHTML = text;
       if (got.d.on_tint) n.glow.firstElementChild.style.fillOpacity = 1;     // the paper round a faint label is as strong as round any
-      n.glow.setAttribute('opacity', got.d.glow);
     }
+    const [xs, ys] = [0, 1].map(k => corners(got.d).map(p => p[k] / U)), box = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];      // turned, as its letters are
+    drawGlow(n, n.glow, fullGlow(p.glow[got.d.on_tint ? 'paper' : 'label'], glow), U, box, !got.d.on_tint && !some(glow));
     const move = shift(e, got), from = got.d.anchor, to = anchorOf(e, got.d);
     n.text.setAttribute('transform', move); n.glow.setAttribute('transform', move);
     n.lines.setAttribute('transform', move ? `translate(${(to[0] - from[0]) / U} ${(to[1] - from[1]) / U})` : '');
@@ -1977,7 +2021,7 @@ const pen2d = document.createElement('canvas').getContext('2d');
 const pathOf = f => f.path ||= new Path2D(f.d);
 let order = { of: null, all: [] };
 const STANDING = new Set(['tree', 'conifer', 'palm', 'canopy', 'tuft', 'rock', 'mountain', 'hill', 'tower', 'hut', 'crystal',
-  'tree-bare-1', 'tree-bare-2', 'tree-bare-3', 'tree-jungle', 'tree-adoulin', 'tree-giant', 'bush-1', 'bush-2', 'bush-3', 'high-hill-1', 'high-hill-2', 'high-hill-3', 'crystal-cluster', 'tower-aht-urhgan', 'tower-horutoto', 'burrow-hill', 'burrow-door-south-west', 'burrow-door-south-east', 'burrow-door-north-west', 'burrow-door-north-east', 'watchtower-aht-urhgan', 'watchtower-whitegate', 'crag', 'bamboo-1', 'bamboo-2', 'bamboo-3'].map(n => '#rm-' + n));       // tokens.json, woods.standing
+  'tree-bare-1', 'tree-bare-2', 'tree-bare-3', 'tree-jungle', 'tree-adoulin', 'tree-giant', 'bush-1', 'bush-2', 'bush-3', 'high-hill-1', 'high-hill-2', 'high-hill-3', 'crystal-cluster', 'tower-aht-urhgan', 'tower-horutoto', 'burrow-hill', 'burrow-door-south-west', 'burrow-door-south-east', 'burrow-door-north-west', 'burrow-door-north-east', 'watchtower-aht-urhgan', 'watchtower-whitegate', 'crag', 'bamboo-1', 'bamboo-2', 'bamboo-3', 'spire', 'giant-clam', 'tower-beaucedine', 'gate-reisenjima', 'great-root', 'pine-1', 'pine-2'].map(n => '#rm-' + n));       // tokens.json, woods.standing
 const stands = i => i.tag === 'use' && (STANDING.has(i.attrs.href) || !!i.attrs['data-live']);       // a ship at its dock: compose.place_live
 const STANDS = 'Trees, towers and the like lie over all other shapes, and what stands lower on the map is in front. Ships lie over them.';
 function topFirst(t) {                                   // the items as compose lays them (woods.stand), the uppermost first
@@ -2130,40 +2174,144 @@ function ownShapes(t) {                                      // whether the shap
   return notComposed(t);
 }
 function notComposed(t) {
-  if (t.fresh?.of !== t.state.decor || t.fresh.made !== t.made) t.fresh = { of: t.state.decor, made: t.made, is: same(t.state.decor, t.made) };
+  const { decor, glow } = t.state;
+  if (t.fresh?.of !== decor || t.fresh.glow !== glow || t.fresh.made !== t.made) t.fresh = { of: decor, glow, made: t.made, is: same(shapesOf(t.state), t.made) };
   return !t.fresh.is;
 }
-function shapeLayers(s) {
-  const p = s.pics, d = s.decor = { water: pxLayer('items'), bare: picture(p.bare), items: pxLayer('items'), nodes: new Map(), ready: false, groups: {}, of: null };
-  d.bare.style.visibility = 'hidden';
+function shapeLayers(t, s) {
+  const p = s.pics, d = s.decor = { pics: p, water: pxLayer('items'), bare: picture(p.bare), fills: pxLayer('items'), light: pxLayer('items'), lines: picture(p.lines), items: pxLayer('items'), nodes: new Map(), ready: false, groups: {}, tints: {}, of: null, crossed: new Map() };
+  d.bare.style.visibility = d.lines.style.visibility = 'hidden'; d.light.style.mixBlendMode = 'screen';
   const paper = document.createElementNS(NS, 'rect');
   for (const [k, v] of Object.entries({ class: 'rm-f-paper', width: SIDE, height: SIDE })) paper.setAttribute(k, v);
   d.water.append(paper);
   for (const l of LAYERS) { d.groups[l] = document.createElementNS(NS, 'g'); (l === 'water' ? d.water : d.items).append(d.groups[l]); }
-  d.items.append(d.groups.standing = document.createElementNS(NS, 'g'));
-  s.below.after(d.water, d.bare, d.items);
-  d.bare.decode().then(() => { d.bare.decoding = 'sync'; d.ready = true; paint(); sharper(d, 'bare', p.bare_large); },
+  // the paper round stencils takes from the fills, and the light of the red arrows from what lies under the lines; a colour lies over what is before its stencil, `tints`
+  for (const [k, of] of [['fills', d.fills], ['paper', d.fills], ['own', d.fills], ['light', d.light], ['standing', d.items]]) of.append(d.groups[k] = document.createElementNS(NS, 'g'));
+  for (const l of [...LAYERS, 'standing']) d.tints[l] = document.createElementNS(NS, 'g');
+  d.fade = document.createElementNS(NS, 'mask'); d.fade.id = `fade-${++filters}`;
+  for (const [k, v] of Object.entries({ maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: SIDE, height: SIDE })) d.fade.setAttribute(k, v);
+  d.fade.innerHTML = `<rect width="${SIDE}" height="${SIDE}" fill="#fff"/>`;
+  d.fills.prepend(d.fade);
+  s.below.after(d.water, d.bare, d.fills, d.light, d.lines, d.items);
+  d.loaded = Promise.all([d.bare.decode(), d.lines.decode(), askCrossed(t, d)]).then(() => { d.bare.decoding = d.lines.decoding = 'sync'; d.ready = true; paint(); sharper(d, 'bare', p.bare_large); sharper(d, 'lines', p.lines_large); },
     () => note('The land of this map could not be drawn without its shapes. Close the map and open it again.', { bad: true }));
 }
 function paintShapes(t) {
   const s = t.stage, wanted = ownShapes(t);
   if (!t.next) s.own = !!t.state.decor && notComposed(t);
-  if (wanted && !s.decor) shapeLayers(s);
-  for (const e of [s.under, s.glow, s.over]) e.style.opacity = shaping(t) ? .35 : '';
+  if (wanted && !s.decor) shapeLayers(t, s);
+  for (const e of [s.under, s.glow, s.tints, s.over]) e.style.opacity = shaping(t) ? .35 : '';
   const d = s.decor, show = !!d?.ready && wanted;
   if (!d) return;
   s.below.style.visibility = show ? 'hidden' : '';
-  for (const e of [d.water, d.bare, d.items]) e.style.visibility = show ? '' : 'hidden';
+  for (const e of [d.water, d.bare, d.fills, d.light, d.lines, d.items]) e.style.visibility = show ? '' : 'hidden';
   const items = itemsOf(t.state);
-  if (!show || d.of === items) return;
+  if (!show || d.of === items && d.glow === t.state.glow) return;
   const all = [...topFirst(t)].reverse(), sign = all.map(i => i.id + i.layer).join('\n'), anew = d.sign !== sign;
-  if (anew) { const ids = new Set(items.map(i => i.id)); for (const [id, n] of d.nodes) if (!ids.has(id)) { n.e.remove(); d.nodes.delete(id); } }
+  if (anew) { const ids = new Set(items.map(i => i.id)); for (const [id, n] of d.nodes) if (!ids.has(id)) { for (const e of [n.e, n.fill, n.around, n.filter, n.fade]) e?.remove(); d.nodes.delete(id); } }
+  const first = {};
   for (const i of all) {
     let n = d.nodes.get(i.id);
-    if (n?.i !== i) { const e = elementOf(i); if (n) n.e.replaceWith(e); d.nodes.set(i.id, n = { i, e }); }
-    if (anew) d.groups[stands(i) ? 'standing' : i.layer]?.append(n.e);
+    if (n?.i !== i) {
+      const e = elementOf(i), own = i.tag !== 'use' && fillOf(i), now = { ...n, i, e };
+      if (own) { const both = [own, i.attrs.class.replace(own, '').trim()].map((c, k) => { const x = k ? e : e.cloneNode(true); x.setAttribute('class', c); if (k) x.setAttribute('fill', 'none'); return x; }); n?.fill?.replaceWith(both[0]); now.fill = both[0]; }
+      else if (n?.fill) { n.fill.remove(); delete now.fill; }
+      n?.e.replaceWith(e);
+      d.nodes.set(i.id, n = now);
+    }
+    if (n.fill && (anew || !n.fill.parentNode)) d.groups.fills.append(n.fill);
+    if (anew) d.groups[groupOf(i)]?.append(n.e);
+    glowRound(t, d, n);
+    if (n.around?.parentNode === d.tints[groupOf(i)]) first[groupOf(i)] ||= n.e;
   }
-  d.of = items; d.sign = sign;
+  for (const [l, e] of Object.entries(d.tints)) if (first[l]) first[l].before(e); else e.remove();      // as compose.coloured: all of a group under its first
+  d.of = items; d.sign = sign; d.glow = t.state.glow;
+  fadeLines(t, d);
+}
+// ---- the walls that a red arrow crosses fade in its glow (tools/mapgen/arrowfade.py). They are in the picture of the lines, so that has a mask:
+// white, with the glow of each arrow in black where its walls lie. The server says where that is, by the code of compose. While an arrow moves,
+// the last that it said counts: it reaches a little further than the glow
+function crossing(t, d, i) {                             // what the server is asked of a red arrow; null of what fades nothing
+  const a = i.attrs, of = i.tag === 'use' && sizeOf(a.href);
+  if (of?.glow !== 'arrow' || !d.pics.line_fade) return null;
+  const g = fullGlow(d.pics.glow.arrow, stencilGlow(t, i)), scale = (num(a.width) || of.size[0]) / of.size[0];
+  return g.width_px && g.strength ? { id: of.id, x: num(a.x), y: num(a.y), scale, transform: a.transform || '', width_px: g.width_px } : null;
+}
+async function askCrossed(t, d) {                        // one question at a time: what has changed meanwhile is the next one
+  const want = d.asking ? [] : itemsOf(t.state).map(i => crossing(t, d, i)).filter(w => w && !d.crossed.has(JSON.stringify(w)));
+  if (!want.length) return;
+  d.asking = true;
+  let again = true;
+  try {
+    const { crossed } = await call('POST', `/api/crossed/${t.map}`, { stamp: d.pics.stamp, arrows: want });
+    if (d.crossed.size > 2000) d.crossed.clear();        // of long moves
+    want.forEach((w, n) => d.crossed.set(JSON.stringify(w), crossed[n]));
+  } catch (e) {
+    again = !e.code;                                     // what the server cannot answer is asked again when a shape changes
+    if (again) await wait(1500); else if (!d.said) { d.said = true; failed('The walls under the red arrows are shown without their fade.', e); }
+  }
+  d.asking = false;
+  if (again && t.stage?.decor === d) { d.of = null; paint(); }
+}
+function fadeLines(t, d) {
+  const was = d.fade.children.length;
+  let moves = false;
+  for (const n of d.nodes.values()) {
+    const w = crossing(t, d, n.i), sign = w && JSON.stringify(w), a = n.i.attrs;
+    if (!w) { n.fade?.remove(); n.fade = null; continue; }
+    if (!n.fade) {
+      n.fade = document.createElementNS(NS, 'g'); n.crossed = n.faded = '';
+      n.fade.innerHTML = `<clipPath id="fade-${++filters}"><path clip-rule="evenodd" transform="scale(${U})"/></clipPath><g clip-path="url(#fade-${filters})"><g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round"></g></g>`;
+      d.fade.append(n.fade);
+    }
+    n.crossed = d.crossed.get(sign) ?? n.crossed;
+    const g = fullGlow(d.pics.glow.arrow, stencilGlow(t, n.i)), all = [sign, g.softness, n.crossed].join();
+    if (n.faded === all) continue;                       // a mask that is touched is drawn anew
+    n.faded = all; moves = true;
+    n.fade.querySelector('clipPath path').setAttribute('d', n.crossed);
+    const dark = n.fade.lastChild.firstChild;
+    dark.setAttribute('transform', `${w.transform} translate(${w.x} ${w.y}) scale(${w.scale})`);
+    dark.innerHTML = ringPaths({ ...g, strength: d.pics.line_fade }, sizeOf(a.href).outline);
+  }
+  if (moves || was !== d.fade.children.length) {         // on a layer of its own the picture is not drawn anew with its mask, which would take several frames
+    d.lines.style.willChange = 'transform';
+    clearTimeout(d.still); d.still = setTimeout(() => { d.lines.style.willChange = ''; }, 400);
+  }
+  d.lines.style.mask = d.fade.children.length > 1 ? `url(#${d.fade.id})` : '';
+  askCrossed(t, d);
+}
+const groupOf = i => stands(i) ? 'standing' : i.layer;
+// The class of a shape's fill where that gives way to the paper round stencils: it is drawn under it, and the line of the shape is not
+const fillOf = i => i.layer !== 'water' && (i.attrs.class || '').split(/\s+/).find(c => START.gives_way.includes(c));
+// The shapes of a stencil with a line round each, --grow wider than its own
+const grown = new Map();
+function grownOf(href) {
+  if (!grown.has(href)) {
+    const from = symbols.querySelector(href), all = [...from.querySelectorAll('*')], lines = all.map(e => { const c = getComputedStyle(e); return c.stroke === 'none' ? 0 : parseFloat(c.strokeWidth) || 0; }), copy = from.cloneNode(true);
+    copy.querySelectorAll('*').forEach((e, k) => { if (e.localName !== 'g') e.style.cssText += `;stroke:#000;stroke-width:calc(${lines[k]}px + var(--grow));stroke-linecap:round;stroke-linejoin:round`; });
+    grown.set(href, copy.innerHTML);
+  }
+  return grown.get(href);
+}
+function glowRound(t, d, n) {                            // of a stencil, as compose has it: paper or a colour round it, or the light round a red arrow
+  const { i } = n, a = i.attrs, of = i.tag === 'use' && sizeOf(a.href), which = of?.glow;
+  if (!which) { n.around?.remove(); n.filter?.remove(); n.around = n.filter = null; return; }
+  const own = stencilGlow(t, i), g = fullGlow(t.stage.pics.glow[which], own), sign = JSON.stringify([a.x, a.y, a.width, a.height, a.transform, a.href, g]);
+  const home = which === 'arrow' ? d.groups[own.colour ? 'own' : 'light'] : own.colour ? d.tints[groupOf(i)] : d.groups.paper;
+  if (n.around?.parentNode === home && n.drawn === sign) return;
+  n.around ||= document.createElementNS(NS, 'g');
+  const scale = (num(a.width) || of.size[0]) / of.size[0];
+  n.around.setAttribute('transform', `${a.transform || ''} translate(${num(a.x)} ${num(a.y)}) scale(${scale})`);
+  if (which === 'arrow') {
+    for (const [k, v] of Object.entries({ fill: 'none', stroke: g.colour, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })) n.around.setAttribute(k, v);
+    n.around.innerHTML = ringPaths(g, of.outline);
+  } else {
+    if (n.at !== a.href) { n.around.innerHTML = grownOf(a.href); n.at = a.href; }
+    n.filter ||= glowFilter();
+    drawGlow(n, n.around, g, scale, [0, 0, ...of.size]);
+  }
+  if (n.around.parentNode !== home) { home.append(n.around); if (n.filter) home.append(n.filter); }
+  n.drawn = sign;
 }
 const outlineOf = (f, col, wide) => { const by = f.by || [0, 0], at = toView(by), z = tab.view.z; return `<path d="${f.d}" transform="translate(${at[0]} ${at[1]}) scale(${z})" vector-effect="non-scaling-stroke" fill="none" stroke="#0b1420" stroke-opacity=".5" stroke-width="${wide + 2}"/><path d="${f.d}" transform="translate(${at[0]} ${at[1]}) scale(${z})" vector-effect="non-scaling-stroke" fill="none" stroke="${col}" stroke-width="${wide}"/>`; };
 function overShapes() {                                  // what is being drawn, and the stencil at the mouse
@@ -2225,7 +2373,7 @@ const endPen = t => { if (t?.pen) addShape(t, t.pen, false, false); };        //
 function lastNode(t) { t.pen = t.pen.length > 1 ? t.pen.slice(0, -1) : null; paint(); cursor(); }
 // The sizes that compose needs: water fades out from its edge (tokens.json, fills.water.fade_px; compose.water_fade), and a tree stands only where
 // all of it is clear (woods; woods.fill). drive_parts holds them against the file
-const FADE = 64, TREES = { size: { canopy: .56, tree: .62, conifer: .62, palm: .62, 'tree-bare': .62, 'tree-jungle': 1, 'tree-adoulin': 1, bush: .8 }, vary: .08, clear: 4 };
+const FADE = 64, TREES = { size: { canopy: .56, tree: .62, conifer: .62, palm: .62, 'tree-bare': .62, 'tree-jungle': 1, 'tree-adoulin': 1, bush: .8, bamboo: .7, pine: .8 }, vary: .08, clear: 4 };
 function roomIn(i) {                                     // how far its middle is from its edge, in px
   const f = formOf(i), b = f.box, ps = f.segs.flatMap((s, n) => n ? curve(f.segs[n - 1].p, s) : [s.p]), N = 24;
   let most = 0;
@@ -2316,6 +2464,9 @@ function itemPanel(t, id) {
     parts.push(section(head,
       own && slider(t, { name: 'Size', get: () => { const k = r2(use().h / own.size[1]); return k === 1 ? null : k; }, set: v => live(t, setItem(t.state, id, x => { const u = formOf(x).use; return KINDS.item.scaled(x, footOf(u, x), (v ?? 1) * own.size[1] / u.h); })), plain: () => 1, lo: LEAST, hi: MOST, log: true, tip: 'Size. Its foot stays where it is', reset: 'Usual', resetTip: 'Size: the usual one' }),
       h('div', { cls: 'row' }, h('span', { cls: 'grow' }, 'Turned by'), turn, h('span', { cls: 'muted' }, '°'), level), flip));
+    if (own?.glow) parts.push(glowPart(t, { what: own.glow === 'arrow' ? 'arrow' : 'drawing', kind: () => own.kind, name: () => own.kind_name, usual: () => t.stage.pics.glow[own.glow],
+      own: () => some(readGlow(i().attrs['data-glow'])), put: (state, g) => setItem(state, id, x => withAttrs(x, { 'data-glow': g && glowText(g) })),
+      others: state => itemsOf(state).filter(x => x.tag === 'use' && x.attrs['data-glow'] && sizeOf(x.attrs.href)?.kind === own.kind).map(x => [x.id, (s, g) => setItem(s, x.id, y => withAttrs(y, { 'data-glow': g && glowText(g) }))]) }));
   } else if (first.tag === 'g') parts.push(section(head, h('p', { cls: 'small muted' }, 'Several shapes in one group. It moves as a whole; its nodes cannot be changed here.')));
   else {
     const nodes = h('button', { cls: 'line' + (t.nodes === id ? ' on' : ''), tip: 'Show the nodes of the shape, to drag, add and remove them (N, or double click)', onclick: () => showNodes(t, id) }, t.nodes === id ? 'Hide the nodes' : 'Show the nodes');
@@ -2334,7 +2485,7 @@ function shapesPanel(t) {
   const m = mapOf(t.map), gone = t.state.decor.removed || [], names = keys => keys.map(k => shortName(mapOf(k))).join(', '), back = h('div', { cls: 'files', onmouseleave: () => { ghost = null; paintOver(); } }, gone.map(i => h('div', { cls: 'row', onmouseenter: () => { ghost = i; paintOver(); } },
     h('span', { cls: 'grow' }, itemName(i)), h('button', { cls: 'reset', tip: 'Put it on the map again', onclick: () => itemBack(t, i.id) }, 'Bring back'))));
   return [h('section', {}, h('h1', {}, m.name), m.line && h('p', { cls: 'muted' }, m.line),
-    h('p', { cls: 'small muted' }, 'Shapes are plainer here than on the finished map: woods without their trees, water and roads with hard edges, no paper round stencils. Save and compose shows them as they will be.'),
+    h('p', { cls: 'small muted' }, 'Shapes are plainer here than on the finished map: woods without their trees, water and roads with hard edges. Save and compose shows them as they will be.'),
     t.doc.alternate_of && h('p', { cls: 'small muted' }, `This map is made from ${names([t.doc.alternate_of])} and has its shapes. What you change here is kept as the difference of this map alone.`),
     t.doc.alternates?.length > 0 && h('p', { cls: 'small muted' }, `${names(t.doc.alternates)} ${t.doc.alternates.length > 1 ? 'are' : 'is'} made from this map. A change of its shapes gets there later, not with this save.`)),
   gone.length > 0 && section(`Removed (${gone.length})`, back),
@@ -2527,18 +2678,18 @@ function number(field, take) {                           // a field for a number
   field.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === 'Escape') { ev.preventDefault(); $('view').focus({ preventScroll: true }); } });
 }
 // A slider with its number and the button that takes the value off the entry. get() is null when it is as the style has it.
-function slider(t, { name, get, set, plain, lo, hi, log, unit = '%', tip, reset = 'As the style', resetTip }) {
+function slider(t, { name, get, set, plain, lo, hi, log, unit = '%', per = unit === '%' ? 100 : 1, tip, reset = 'As the style', resetTip }) {
   const to = v => log ? Math.log2(v) : v, back = v => log ? 2 ** v : v, stepBy = log ? .01 : (hi - lo) / 200;
   const range = h('input', { type: 'range', min: to(lo), max: to(hi), step: stepBy, tip, 'aria-label': name }), num = h('input', { cls: 'num', tip: `${name} in ${unit}`, 'aria-label': `${name} in ${unit}`, inputMode: 'numeric' });
   const off = h('button', { cls: 'reset', tip: resetTip || `${name}: as the style has it`, onclick: () => { set(undefined); settle(t); } }, reset);
   range.addEventListener('input', () => { let v = r2(back(+range.value)); if (Math.abs(v - plain()) < (hi - lo) * .012) v = plain(); set(v === plain() ? undefined : v); });
   range.addEventListener('change', () => settle(t));
   range.addEventListener('pointerup', () => setTimeout(() => $('view').focus({ preventScroll: true })));      // the arrow keys move the label again
-  number(num, v => { if (isFinite(v)) { const x = r2(clamp(v / 100, lo, hi)); set(x === r2(plain()) ? undefined : x); settle(t); } });
+  number(num, v => { if (isFinite(v)) { const x = r2(clamp(v / per, lo, hi)); set(x === r2(plain()) ? undefined : x); settle(t); } });
   sync(() => {
     const v = get(), now = v ?? plain();
     if (document.activeElement !== range || Math.abs(back(+range.value) - now) > .02) range.value = to(now);
-    if (document.activeElement !== num) num.value = Math.round(now * 100);
+    if (document.activeElement !== num) num.value = per === 1 ? Math.round(now * 10) / 10 : Math.round(now * per);
     off.disabled = v == null;
   });
   return h('div', { cls: 'slide' }, h('span', {}, name), h('span', { cls: 'row', style: 'gap:3px' }, num, h('span', { cls: 'muted' }, unit)), off, range);
@@ -2562,6 +2713,35 @@ function sampleOf(t, s) {
     svg.setAttribute('viewBox', `${(a + c) / 2 / U - high * 1.5} ${(b + f) / 2 / U - high / 2} ${high * 3} ${high}`); svg.style.cssText = 'width:100%;height:100%;display:block'; e.append(svg);
   });
   return e;
+}
+// The glow of one label or stencil, or of all of its kind on the map. own() is its own, put(state, glow) -> a state with that, undefined for none;
+// others(state): [[id, such a put]] of those of the kind that have one
+let forAll = '';                                         // the chosen thing with which one sets the glow of all
+function glowPart(t, { what, kind, name, usual, own, put, others }) {
+  const chosen = `${t.map} ${t.sel}`, ofAll = () => forAll === chosen;
+  const all = () => t.state.glow?.[kind()], mine = () => ofAll() ? all() || {} : typeof own() === 'number' ? { strength: fullGlow(usual(), overKind(null, own())).strength } : own() || {};
+  const under = () => ofAll() ? usual() : fullGlow(usual(), overKind(all(), null));
+  const write = g => live(t, ofAll() ? { ...t.state, glow: clean({ ...t.state.glow, [kind()]: some(g) }) } : put(t.state, some(g)));
+  const value = k => ({ get: () => mine()[k], set: v => write(clean({ ...mine(), [k]: v })), plain: () => under()[k], reset: 'Usual' });
+  const colour = h('input', { type: 'color', 'aria-label': 'Colour of the glow', tip: 'The colour of the glow' }), off = h('button', { cls: 'reset', tip: 'Colour: the usual one', onclick: () => { value('colour').set(undefined); settle(t); } }, 'Usual');
+  colour.addEventListener('input', () => value('colour').set(colour.value));
+  colour.addEventListener('change', () => settle(t));
+  sync(() => { const c = mine().colour; colour.value = c ?? under().colour; off.disabled = c === undefined; });
+  const back = h('button', { cls: 'reset', tip: 'Width, softness, strength and colour as they usually are', onclick: () => { write({}); settle(t); } }, 'Usual look');
+  sync(() => { back.disabled = !some(mine()); });
+  const says = h('p', { cls: 'small muted' }), free = h('button', { cls: 'line', onclick: () => { commit(t, others(t.state).reduce((s, [, f]) => f(s, undefined), t.state)); } }, 'Take their own glow away');
+  sync(() => {
+    const n = ofAll() ? others(t.state).length : 0;
+    says.textContent = ofAll() ? `For all of this kind on this map: ${name()}.` + (n > 1 ? ` ${n} of them have a glow of their own.` : n ? ' One of them has a glow of its own.' : '') : all() ? 'What you do not change here is as it is set for all of its kind.' : '';
+    says.hidden = !says.textContent; free.hidden = !n;
+  });
+  const { arrow, paper, label } = t.stage.pics.glow, softest = usual() === arrow ? 1 : Math.max(paper.softness, label.softness);      // 100 % of the slider, the same for a kind on any ground
+  return section([h('span', {}, 'Glow'), back],
+    seg([[false, 'Only this one', 'The glow of this one alone'], [true, 'All of its kind', 'The glow of all of its kind on this map']], ofAll, v => { forAll = v ? chosen : ''; panelSync(); }, 'What the glow is for'), says, free,
+    slider(t, { name: 'Width', ...value('width_px'), lo: 0, hi: 20, unit: 'px', tip: `How far the glow reaches from the ${what}`, resetTip: 'Width: the usual one' }),
+    slider(t, { name: 'Softness', ...value('softness'), lo: 0, hi: softest, per: 100 / softest, tip: 'How softly it fades out. 0 is a hard edge', resetTip: 'Softness: the usual one' }),
+    slider(t, { name: 'Strength', ...value('strength'), lo: 0, hi: 1, tip: 'How strong it is. 0 is no glow', resetTip: 'Strength: the usual one' }),
+    h('div', { cls: 'row' }, h('span', { cls: 'grow' }, 'Colour'), colour, off));
 }
 const stylePick = (t, get, set, only) => pick({ tip: 'The style of the label', all: () => START.styles.filter(only), get, set, sample: s => sampleOf(t, s), none: 'Another style' });
 function pick({ tip, all, get, set, sample, none }) {    // a list to choose from, with a picture of each
@@ -2607,8 +2787,10 @@ function labelPanel(t, id) {
       lb().sub && h('p', { cls: 'small muted' }, `Smaller line below: ${typeof lb().sub === 'string' ? lb().sub : 'the number of the map'}`)),
     section('Style', stylePick(t, () => styleOf(e()), s => { keepLast({ style: s.id }); set(x => withStyle(x, s)); }, s => (s.type === 'exit') === (e().type === 'exit')),
       slider(t, { name: 'Size', ...look('size'), plain: () => 1, lo: .3, hi: 4, log: true, tip: 'Size, as a share of the style' }),
-      slider(t, { name: 'Opacity', ...look('opacity'), plain: () => styleOf(e())?.opacity ?? 1, lo: 0, hi: 1, tip: 'Opacity of the letters' }),
-      slider(t, { name: 'Glow', ...look('glow'), plain: () => 1, lo: 0, hi: 2, tip: 'The light round the letters, as a share of the style' })),
+      slider(t, { name: 'Opacity', ...look('opacity'), plain: () => styleOf(e())?.opacity ?? 1, lo: 0, hi: 1, tip: 'Opacity of the letters' })),
+    glowPart(t, { what: 'letters', kind: () => labelKind(e()), name: () => styleOf(e())?.name, usual: () => t.stage.pics.glow[shownOf(t, e())?.d.on_tint ? 'paper' : 'label'],
+      own: () => e().look?.glow, put: (state, g) => change(state, id, x => { const y = setLook(x, 'glow', g); if (drawn.has(x)) drawn.set(y, drawn.get(x)); return y; }),
+      others: state => state.labels.filter(x => labelKind(x) === labelKind(e()) && x.look?.glow !== undefined).map(x => [x.id, (state, g) => change(state, x.id, y => setLook(y, 'glow', g))]) }),
     section('Alignment',
       h('div', { cls: 'row' }, h('div', { cls: 'grow' }, seg([['left', 'left', 'Lines begin at the left; the text grows to the right'], ['center', 'center', 'Lines are centred; the text grows to both sides'], ['right', 'right', 'Lines end at the right; the text grows to the left']], () => lb().align || 'center', v => K.align(t, id, 'align', v), 'Alignment across')),
         h('div', { cls: 'grow' }, seg([['top', 'top', 'The top stays when the text gets more lines'], ['middle', 'middle', 'The middle stays when the text gets more lines'], ['bottom', 'bottom', 'The bottom stays when the text gets more lines']], () => lb().valign || 'middle', v => K.align(t, id, 'valign', v), 'Alignment down'))),

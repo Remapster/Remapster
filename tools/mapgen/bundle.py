@@ -42,6 +42,7 @@ Written by tools/mapgen (`python -m tools.mapgen workdir` prints this folder). N
 - cache/<zone>/: what the maps of a zone share (`mapgen cut <zone>`): geometry.json, passages.json, the decoded zone.
 - cache/gallery/: the gallery's texture-map crops (`mapgen gallery`).
 - addon/: what the addon draws maps from (`mapgen compose-addon`, from map.svg alone).
+- targets/<target>/: the finished maps for another use, such as BG-Wiki (`mapgen compose --target <target>`).
 """
 PUBLISHED = {('frame.json',): 'frame.json',
              ('title.json',): 'title.json',
@@ -152,22 +153,45 @@ def feature(fid, kind, geom, **props):
     return {'type': 'Feature', 'id': fid, 'properties': {'kind': kind, **props}, 'geometry': geom}
 
 
+SLIVER = 0.01        # map units²: a part this small beside a larger one is a leftover of the rounding
+
+
+def sound(geom):
+    """The geometry, an area that crosses itself repaired: shapely joins no areas with one that does. Only areas stay, as make_valid can
+    leave lines and points beside them, and no slivers, so that a floor stays one polygon where it can."""
+    if geom.geom_type not in ('Polygon', 'MultiPolygon') or geom.is_valid:
+        return geom
+    parts = [p for g in shapely.get_parts(shapely.make_valid(geom)) for p in shapely.get_parts(g) if p.geom_type == 'Polygon']
+    parts = [p for p in parts if p.area > SLIVER] or sorted(parts, key=lambda p: -p.area)[:1]
+    return parts[0] if len(parts) == 1 else shapely.MultiPolygon(parts)
+
+
+def _rounded(geom):
+    """The geometry as a file has it, rounded. Rounding can fold a thin corner over (289/0), and mending that makes new corners to round."""
+    g = _round(mapping(geom))
+    for _ in range(3):
+        if g['type'] not in ('Polygon', 'MultiPolygon') or (now := shape(g)).is_valid:
+            break
+        g = _round(mapping(sound(now)))
+    return g
+
+
 def write_geojson(path, features):
-    """One feature per line, sorted keys, floats rounded to 3 places, written through a temporary file."""
+    """One feature per line, sorted keys, floats rounded to 3 places and the areas sound after it, written through a temporary file."""
     out = []
     for f in features:
         g = f['geometry']
-        g = mapping(g) if g is not None and not isinstance(g, dict) else g
+        g = _rounded(g) if g is not None and not isinstance(g, dict) else g
         out.append(json.dumps(_round({**f, 'geometry': g}), sort_keys=True, ensure_ascii=False))
     head = '{"features": [\n' + ',\n'.join(out) + '\n], "type": "FeatureCollection", "units": "map units (512 space, y south)"}\n'
     atomic_write(path, head)
 
 
 def read_geojson(path):
-    """Features with shapely geometries."""
+    """Features with shapely geometries, each area a sound one."""
     with open(path, encoding='utf-8') as fh:
         data = json.load(fh)
-    return [{**f, 'geometry': shape(f['geometry']) if f['geometry'] else None} for f in data['features']]
+    return [{**f, 'geometry': sound(shape(f['geometry'])) if f['geometry'] else None} for f in data['features']]
 
 
 def _canonical_ring(coords):

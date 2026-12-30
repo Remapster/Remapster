@@ -53,6 +53,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c8b7f20734a78c4bf44d789383be5582101dbd42",
+    "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+    "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -161,14 +179,14 @@
     ]
    },
    "id": "towers-rooms",
-   "text": "Three round tower rooms with a doorway to the field and a stairway on the other side: at (976,432) door south, (1328,944) door west, (1232,1392) door north. The buttresses are not drawn. The floor past each zone line is the stairway under the field and crosses under the cliff in the north and east on purpose. Stairs go in the room and beyond it. A tower landmark may stand here if the room and doorway stay readable.",
+   "text": "Three round tower rooms with a doorway to the field and a stairway on the other side: at (976,432) door south, (1328,944) door west, (1232,1392) door north. The buttresses are not drawn. The floor past each zone line is the stairway under the field and crosses under the cliff in the north and east on purpose. The two sides of each stairway are dashed lines of their own (wall-101 to wall-106, F006), because compose adds none there. Stairs go in the room and beyond it. A tower landmark may stand here if the room and doorway stay readable.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -206,6 +224,25 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-23"
+  },
+  {
+   "id": "west-way-short",
+   "text": "The northern way to West Sarutabaruta (floor-1) ends at x 667, open from (667,531) to (667,550), as the remark west-way-open-end asks. It is 17 px long, so shorter than the usual 32 px on purpose. compose draws no sides beside so short a way, so wall-10 and wall-11 run on along it to its end; their two free ends there are the open mouth, not a gap to close.",
+   "applies_to": {
+    "box": [
+     645,
+     512,
+     690,
+     558
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -252,6 +289,22 @@
    },
    "outputs": {
     "drawing.svg": "c909f7e0fe5fecca97958435894159fd4bf24e08"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c8b7f20734a78c4bf44d789383be5582101dbd42",
+    "edges.geojson": "2e49a38371d21d9c29abdf162d9ba2070d194884",
+    "features.geojson": "93ef47ceaf033f8426b0c92c3bb996b12c39c267",
+    "frame.json": "a8fe6ff0ddfcfe2aefc297c3dd1967d4a082fa92",
+    "trim.json": "4b83200457c1d60c159c0fbe60fe9d427ee1d5ac",
+    "walkable.geojson": "63946641180f00e882e190481d5a2ec74b9930bb"
+   },
+   "outputs": {
+    "drawing.svg": "c80870d24cdae82b88ca72b1bccfd4ffbf708c6d"
    }
   }
  ]

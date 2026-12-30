@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "tunnel-steps",
+   "by": "Remy",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "E-7, B-7 and H-5: three steps right across a tunnel are missing. Draw a ledge from wall to wall at each. E-7: from wall-t39bd4 at (651,847) to wall-t6c776 at (650,871). B-7: from wall-t40c6d at (245,847) to wall-tdd67c at (246,871). H-5: from wall-t833e4 at (1077,654) to wall-tf7ada at (1078,679).",
+   "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: at E-7 on 62/1 the tester dropped down 7 of 7 times and got up in none of 4 straight walks and 72 more. B-7 and H-5 were not walked: they are the same tunnel piece with the same step. The floor drops by 4.5 to 5.5 yalms there, and by the floor data no other way leads back. A drop people cannot walk up has a line (W-05).",
+   "applies_to": {
+    "box": [
+     60.0,
+     161.25,
+     271.25,
+     218.75
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "tunnel-steps-m6-g12",
+   "by": "Remy",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "M-6 and G-12: two more steps right across a tunnel are missing, like those of tunnel-steps. Draw a ledge from wall to wall at each. M-6: from wall-t0bbdc at (1654,729) to wall-t24ae8 at (1653,754). G-12: from wall-t6c40b at (843,1486) to wall-td4e19 at (842,1511).",
+   "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: the floor drops by 4.5 to 5.5 yalms at both. Not walked here. It is the same tunnel piece as E-7 on this map, which was: there the tester dropped down 7 of 7 times and got up in none of 4 straight walks and 72 more. By the floor data another way leads back round: about 990 yalms from M-6 and 230 from G-12. The step itself still works in one direction only, and a drop people cannot walk up has a line (W-05).",
+   "applies_to": {
+    "box": [
+     206.25,
+     178.75,
+     417.5,
+     381.25
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

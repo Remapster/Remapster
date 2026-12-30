@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "no-drop-arrows",
+   "by": "Remy",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Take out the red one-way arrows: oneway.drop-n at (992,949) in H-7, oneway.drop-w-n at (929,1012) in G-8, oneway.drop-mid-n at (1037,990) in H-8, oneway.drop-mid-s at (1037,1056) in H-8, oneway.drop-w-s at (883,1059) in G-8, oneway.drop-e at (1185,1140) in I-9. Nothing takes their place. The ledges under them stay.",
+   "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: not walked: our test server has no instance for this zone. The game's collision data has a wall 6.9 yalms high on the upper edge of each of these ledges, from rock to rock without a gap. The same kind of wall stopped the tester in Zhayolm Remnants (73/2, 0 of 12 from above) and in Castle Oztroja (151/6, 0 of 12). The first run read the drops from the heights alone. An arrow stands only where people can drop (E-09).",
+   "applies_to": {
+    "box": [
+     205.75,
+     222.25,
+     311.25,
+     300.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

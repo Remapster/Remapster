@@ -5,11 +5,12 @@ On a push to master .github/workflows/mapgen-queue.yml runs
     python3 -m tools.mapgen.mapqueue --before SHA --after SHA [--dry-run]
 
 It opens a ticket for each map whose files changed (rendered.py), or comments on the map's open one. It leaves out a map whose
-change came in through a pull request with the label `mapgen-pr` that also remade the map's picture, but for a remark that no run has
-answered. For the coordinator:
+change came in through a pull request with the label `mapgen-pr` that also remade the map's picture, or that is a run of the map with
+the same picture, but for a remark that no run has answered. For the coordinator:
 
-    mapgen q [--count N]                  the open tickets, lowest number first: map, age, who has claimed it
-    mapgen q next N [--by WHO]            claim the N oldest free tickets and start their runs (startnext.py)
+    mapgen q [--count N]                  the open tickets in the order of `q next`: map, age, who has claimed it
+    mapgen q next N [--by WHO]            take the first N free jobs: the compose-only tickets together, then a run
+                                          for each other ticket, the oldest first (startnext.py)
     mapgen q compose [N] [--by WHO]       claim the free compose-only tickets and compose their maps, in one pull request
                                           (composenext.py)
     mapgen q claim <map> [--by WHO]       claim one ticket, and start nothing
@@ -21,8 +22,7 @@ answered. For the coordinator:
 back) or full-regeneration (all roles). The workflow gives it by what changed (`kind_of_change`), `regen --kind` names it, and a member
 may ask for one with its name on a line of its own in a comment, such as `review-loop` (BY_HAND).
 It is worked out from the ticket and all its comments that count, when it is asked (`kind_of`): the largest wins, whatever the order.
-The label and a line of the text show it. A compose-only ticket has the label `mapgen-compose-only` *instead of* `mapgen-queue`, so
-that an older checkout never sees it.
+A label and a line of the text show it. Every ticket has the label `mapgen-queue` as well, whatever its kind.
 
 **A ticket belongs to a map** by its label and a hidden marker in its text, so its title may be edited. A second marker has what
 changed, for the run (ticket.py), a third what somebody asked for by hand. A claim is a comment with a marker: everybody here uses one GitHub account, so an assignee would
@@ -141,7 +141,7 @@ class GitHub:
 
     def tickets(self):
         """{map: its open ticket}, the lowest number first; of two for one map the older one. A stranger's issue is none, whatever its label."""
-        out = {}
+        out = {}                                  # every ticket has QUEUE; one from before 2026-12-29 may have only COMPOSE
         found = {x['number']: x for label in (QUEUE, COMPOSE) for x in self.all(f'issues?state=open&labels={label}')}
         for x in sorted(found.values(), key=lambda x: x['number']):
             m = OF_MAP.search(x.get('body') or '')
@@ -285,7 +285,7 @@ def plan(repo, gh, before, after, labelled=()):
             why = sorted((r for r in why if r.path in net), key=lambda r: (r.path, r.original or ''))
             if not why:
                 continue
-            if ours and m in remade:
+            if ours and (m in remade or _ran(repo, c, m)):
                 why = [r for r in why if _asks(repo, c, m, r.path)]
                 for x, more in _meanwhile(repo, c, m):
                     pr = gh.merged(x, repo.git('log', '-1', '--format=%B', x))
@@ -295,6 +295,15 @@ def plan(repo, gh, before, after, labelled=()):
             elif m not in out:
                 left.append((m, key))
     return sorted(out.items(), key=lambda x: RD.key_order(x[0])), sorted(left, key=lambda x: RD.key_order(x[0]))
+
+
+def _ran(repo, commit, key):
+    """Whether what `commit` brings in is a run of the map that ended well, with nothing the map is made of changed after it: its picture
+    can come out as it was (92/15 in #636). A change by hand after the run keeps its ticket."""
+    run = repo.git('log', '-1', '--format=%H', f'{commit}^..{commit}', '--', f'zones/{key}/{RD.RUN}').strip()
+    if not run or (repo.doc(run, f'zones/{key}/{RD.RUN}') or {}).get('outcome') != 'ended':
+        return False
+    return not any(p.startswith(f'zones/{key}/') and RD.is_input(p) and not p.endswith('.feedback.json') for p in repo.changed(run, commit))
 
 
 def _asks(repo, commit, key, path):
@@ -438,8 +447,8 @@ def has_kind(issue):
 
 
 def labels_of(kind):
-    """The labels of a ticket of this kind. A compose-only one lacks `mapgen-queue`, by which older code finds tickets."""
-    return [COMPOSE] if kind == 'compose-only' else [QUEUE, *([KIND_LABELS[kind]] if kind else [])]
+    """The labels of a ticket of this kind."""
+    return [QUEUE, *([KIND_LABELS[kind]] if kind else [])]
 
 
 def told_changes(text):
@@ -588,10 +597,11 @@ def age(stamp, now=None):
 
 
 def listed(gh, count=None, repo='.'):
-    """The lines of `mapgen q`."""
+    """The lines of `mapgen q`, in the order of `q next`: compose-only first, then the lowest number. `count` cuts by the labels, since
+    the kind itself takes a request for each ticket."""
     from . import zonefile
-    tickets = list(gh.tickets().items())
-    out = []
+    tickets = sorted(gh.tickets().items(), key=lambda x: COMPOSE not in labels_on(x[1]))
+    rows = []
     for key, x in tickets[:count]:
         zone, mid = key.split('/')
         doc = zonefile.load(zone, repo) or {}
@@ -599,9 +609,11 @@ def listed(gh, count=None, repo='.'):
         name = doc.get('name') or f'Zone {zone}'
         said = gh.comments(x['number']) if x.get('comments') else []
         held, kind = holder(said), kind_of([x, *said])
-        out.append(f'#{x["number"]}  {key}  {name}' + (f', {own}' if own and own != name else '') + (f'  {kind}' if kind else '')
-                   + f'  open for {age(x["created_at"])}  '
-                   + (f'claimed by {who(held["claim"])}, {age(held["created_at"])} ago' if held else 'free'))
+        rows.append((kind != 'compose-only', x['number'],
+                     f'#{x["number"]}  {key}  {name}' + (f', {own}' if own and own != name else '') + (f'  {kind}' if kind else '')
+                     + f'  open for {age(x["created_at"])}  '
+                     + (f'claimed by {who(held["claim"])}, {age(held["created_at"])} ago' if held else 'free')))
+    out = [line for *_, line in sorted(rows)]
     if len(tickets) > len(out):
         out.append(f'{len(out)} of {len(tickets)} open')
     return out or ['no regeneration ticket is open']
@@ -629,7 +641,7 @@ def claim(gh, key, by=None, repo='.', ticket=None, composing=False):
     said = gh.comments(n)
     if (kind_of([ticket, *said]) == 'compose-only') != composing:
         return False, [f'{key}: ticket #{n} asks for more than compose' if composing else
-                       f'{key}: ticket #{n} is compose-only: no role works and there is no run; `./mg q compose` does it']
+                       f'{key}: ticket #{n} is compose-only: no role works and there is no run; `./mg q next` and `./mg q compose` do it']
     held = holder(said)
     if held:
         return taken(held)
@@ -707,12 +719,12 @@ def main(argv, gh=None, repo='.', start=None):
     p = argparse.ArgumentParser(prog='mapgen q', description='Regeneration tickets: GitHub issues with the label '
                                 f'{QUEUE}, opened when a map\'s files change on master, or by hand.')
     p.add_argument('what', nargs='?', default='list', choices=['list', 'next', 'compose', 'claim', 'release', 'regen', 'tag'],
-                   help='list (default); next: claim the N oldest free tickets and start their runs, each in a checkout of its own, and '
-                   'stay until they end; compose: claim the free compose-only tickets and compose their maps into one pull request; claim or release the ticket of one map, starting nothing; '
+                   help='list (default); next: take the first N free jobs and stay until they end. All free compose-only tickets together are the first job, '
+                   'composed into one pull request; each other job is the run of one ticket, the oldest first, in a checkout of its own; compose: that composing alone; claim or release the ticket of one map, starting nothing; '
                    'regen: open tickets by hand, see `q regen -h`; '
                    f'tag: put the label {PR} on a pull request')
     p.add_argument('key', nargs='?', help='next: how many (default 1); compose: at most how many (default all); claim, release: the map (246, 9/3); tag: the pull request\'s number')
-    p.add_argument('--count', type=int, metavar='N', help='list: only the N oldest')
+    p.add_argument('--count', type=int, metavar='N', help='list: only the first N')
     p.add_argument('--by', metavar='WHO', help='next, compose, claim, release: who does it (default: "bot" in local.settings.json, else "editor")')
     a = p.parse_args(argv)
     gh = gh or GitHub()

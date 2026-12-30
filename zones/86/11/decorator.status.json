@@ -38,12 +38,34 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "cccb3fcbf0ea185bbed0bb58d18906dd43cd5719",
+    "drawing.svg": "a31286e1392e00787d180133eb0620bbdd5eb488",
+    "edges.geojson": "9d9538cfcc958a3c2b7e87f756a2618304d9ff0b",
+    "features.geojson": "ca452f9f7f9287f2113f3c2f4a5f74e73d886bd8",
+    "frame.json": "7af247cf512eabe9e9e06e1c975c273c9c6f9dc2",
+    "trim.json": "94fef154107da4da44f01ab0d36329443b1fdf13",
+    "walkable.geojson": "d8374366d404a5b120532227307d5fafc7a89a6a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief lists no exits to other zones, and nothing on a map says which map a passage leads to (E-04).",
    "applies_to": {
     "box": [
      732,
@@ -52,6 +74,8 @@
      1380
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, the brief lists no exits to other zones, and nothing on a map says which map a passage leads to (E-04).",
    "for": [
     "reviewer"
    ],
@@ -60,8 +84,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "one-way-arrows",
-   "text": "Six red one-way arrows, one at each ledge across a way: drop-n, drop-w-n, drop-mid-n, drop-mid-s, drop-w-s, drop-e. The game map has the ledges but no arrows. That people can drop there and not climb back is read from the heights (about 9 yalms) and has not been tried in the game.",
    "applies_to": {
     "box": [
      815,
@@ -70,16 +92,17 @@
      1185
     ]
    },
+   "id": "no-one-way-arrows",
+   "text": "The six ledges across the ways (drop-n, drop-w-n, drop-mid-n, drop-mid-s, drop-w-s, drop-e) have no red arrow on purpose: remark no-drop-arrows. The data has a wall along the upper edge of each, so people cannot drop there. The ledges stay. The notes of the surveyor and the cartographer that call them one-way drops are out of date.",
    "for": [
-    "reviewer"
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "green-pools",
-   "text": "The two green pools have the pond colour and a thin edge (S-03, S-04). The game map shows soft green patches without an outline. Their shape follows the hollow in the data. The south one is closed 5 to 10 px past the data, to meet the two wall ends of the floorplan.",
    "applies_to": {
     "box": [
      1114,
@@ -88,6 +111,8 @@
      1320
     ]
    },
+   "id": "green-pools",
+   "text": "The two green pools have the pond colour and a thin edge (S-03, S-04). The game map shows soft green patches without an outline. Their shape follows the hollow in the data. The south one is closed 5 to 10 px past the data, to meet the two wall ends of the floorplan.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +121,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "shallow-pools",
-   "text": "The four shallow pools of the brief (pool-w, pool-n, pool-mid, pool-e) are not drawn: the game map shows plain floor there, the textures show damp sand, and the way runs on through them.",
    "applies_to": {
     "box": [
      796,
@@ -106,6 +129,8 @@
      1123
     ]
    },
+   "id": "shallow-pools",
+   "text": "The four shallow pools of the brief (pool-w, pool-n, pool-mid, pool-e) are not drawn: the game map shows plain floor there, the textures show damp sand, and the way runs on through them.",
    "for": [
     "reviewer"
    ],
@@ -146,6 +171,42 @@
    },
    "outputs": {
     "decor.svg": "1efcbe39c44b999ceb9364e9953d6fb76cb605c7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "cccb3fcbf0ea185bbed0bb58d18906dd43cd5719",
+    "drawing.svg": "a31286e1392e00787d180133eb0620bbdd5eb488",
+    "edges.geojson": "9d9538cfcc958a3c2b7e87f756a2618304d9ff0b",
+    "features.geojson": "ca452f9f7f9287f2113f3c2f4a5f74e73d886bd8",
+    "frame.json": "7af247cf512eabe9e9e06e1c975c273c9c6f9dc2",
+    "trim.json": "94fef154107da4da44f01ab0d36329443b1fdf13",
+    "walkable.geojson": "d8374366d404a5b120532227307d5fafc7a89a6a"
+   },
+   "outputs": {
+    "decor.svg": "fb798e38ad211134dca6df1520da862d8741f2c3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "cccb3fcbf0ea185bbed0bb58d18906dd43cd5719",
+    "drawing.svg": "a31286e1392e00787d180133eb0620bbdd5eb488",
+    "edges.geojson": "9d9538cfcc958a3c2b7e87f756a2618304d9ff0b",
+    "features.geojson": "ca452f9f7f9287f2113f3c2f4a5f74e73d886bd8",
+    "frame.json": "7af247cf512eabe9e9e06e1c975c273c9c6f9dc2",
+    "trim.json": "94fef154107da4da44f01ab0d36329443b1fdf13",
+    "walkable.geojson": "d8374366d404a5b120532227307d5fafc7a89a6a"
+   },
+   "outputs": {
+    "decor.svg": "e9cc65575fc69367e9346346cb0006ca1189ec9e",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

@@ -103,6 +103,7 @@ def tops(s, corner, r, c, base, headroom):
 def covered(polys, cf, corner, shape):
     """The cells whose centre lies in the polygons (map units)."""
     from PIL import Image, ImageDraw
+    from .bundle import polygons
     rec, k = cf.frame['record'], cf.frame['s']
 
     def cells(ring):
@@ -111,7 +112,8 @@ def covered(polys, cf, corner, shape):
         return [*map(tuple, np.stack([(x - cf.x0) / cf.cs - corner[0] - .5, (n - cf.n0) / cf.cs - corner[1] - .5], axis=1))]
     im = Image.new('1', shape[::-1])
     d = ImageDraw.Draw(im)
-    for p in sorted(polys, key=lambda p: -p.envelope.area):       # an island in a hole of another one comes after it
+    parts = [p for g in polys for p in polygons(g)]
+    for p in sorted(parts, key=lambda p: -p.envelope.area):       # an island in a hole of another one comes after it
         d.polygon(cells(p.exterior), fill=1)
         for q in p.interiors:
             d.polygon(cells(q), fill=0)

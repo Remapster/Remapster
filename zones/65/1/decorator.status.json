@@ -56,12 +56,34 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9951823a49d6754d0ac68271eb1b6b6ea94bbed6",
+    "drawing.svg": "03f5aa2851ca5e2156bcc57071df3c6842975c06",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "creeks-drawn",
-   "text": "The creeks at F-8, I-8 and K-9 are drawn as water, though the game map leaves them plain. The data calls them water, the 3D view shows the same shallow water with leaves as in the pond at F-7, and the floor is cut out there. They have the pond's colour, as they are closed pieces of still water. The editors have not said which to follow. If they want the creeks plain, the cartographer has to close the floor there.",
    "applies_to": {
     "box": [
      696,
@@ -70,6 +92,8 @@
      1192
     ]
    },
+   "id": "creeks-drawn",
+   "text": "The creeks at F-8, I-8 and K-9 are drawn as water, though the game map leaves them plain. The data calls them water, the 3D view shows the same shallow water with leaves as in the pond at F-7, and the floor is cut out there. They have the pond's colour, as they are closed pieces of still water. The editors have not said which to follow. If they want the creeks plain, the cartographer has to close the floor there.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +102,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-size",
-   "text": "The one-way arrow is about 96 px long and the tunnels are about 11 px wide, so its head lies over the tunnel walls. At the junctions with a slanted ledge the arrow points along the tunnel, not square to the ledge, so that it stays on the way.",
    "applies_to": {
     "box": [
      368,
@@ -88,34 +110,34 @@
      1440
     ]
    },
+   "id": "one-way-size",
+   "text": "The nine one-way arrows at drops are 0.4 to 0.75 of the stencil's size, about 20 to 38 px long, and so fit the narrow tunnels. At the junctions with a slanted ledge the arrow points along the tunnel, not square to the ledge, so that it stays on the way.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "one-way-moved",
-   "text": "Four arrows are moved along their way, so that the ledge does not lie at the stencil's anchor: H-8 (1024, 949), I-8 (1151, 985), K-9 (1412, 1120) and J-11 (1218, 1376). At the anchor the heads of the first three would leave the tunnel or lie on the rocks of the mounds, and the tail of the one at J-11 would cover the doorway of _1t4, so that one is moved on. Each still crosses its ledge, and its tail stands on the higher level. The one at H-8 is mirrored, so that its bow follows the tunnel.",
    "applies_to": {
     "box": [
-     1012,
-     916,
+     1130,
+     960,
      1476,
      1450
     ]
    },
+   "id": "one-way-moved",
+   "text": "The arrows at I-8 (1152, 985), K-9 (1412, 1120) and J-11 (1218, 1378) are placed along their way so that they keep off the walls, the rocks and the doorway of _1t4. Each still crosses its ledge, and its tail stands on the higher level.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "court-ledges-no-arrow",
-   "text": "The many ledges and shelves inside the courts have no one-way arrow. People can drop off them almost everywhere, and an arrow at each would cover the courts. Only the eleven drops that close a whole tunnel have one.",
    "applies_to": {
     "box": [
      496,
@@ -124,16 +146,16 @@
      1335
     ]
    },
+   "id": "court-ledges-no-arrow",
+   "text": "The many ledges and shelves inside the courts have no one-way arrow. People can drop off them almost everywhere, and an arrow at each would cover the courts. Only the nine drops that close a whole tunnel have one.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "houses-and-rocks",
-   "text": "Five round houses with closed doors and the two rocks on the mounds are drawn as landmarks, though the game map has none of them. The front of each house lies on the court's wall on purpose, and each rock fills its closed wall outline, so decor-check lists all seven. The back of the houses is simplified: the upper floor, wider in the game, is left out.",
    "applies_to": {
     "box": [
      655,
@@ -142,6 +164,8 @@
      1220
     ]
    },
+   "id": "houses-and-rocks",
+   "text": "Five round houses with closed doors and the two rocks on the mounds are drawn as landmarks, though the game map has none of them. The front of each house lies on the court's wall on purpose, and each rock fills its closed wall outline, so decor-check lists all seven. The back of the houses is simplified: the upper floor, wider in the game, is left out.",
    "for": [
     "reviewer"
    ],
@@ -150,8 +174,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-stairs",
-   "text": "There are no stairs on this map: the climbs in the courts are earth ramps without treads.",
    "applies_to": {
     "box": [
      496,
@@ -160,12 +182,50 @@
      1335
     ]
    },
+   "id": "no-stairs",
+   "text": "There are no stairs on this map: the climbs in the courts are earth ramps without treads.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "no-arrow-g8-h7",
+   "text": "The arrows drop.g8 and drop.h8 are out, as the remark no-tunnel-arrows asks. The height map and the drop list may still show a step at these two places; people walk both ways there, so no arrow belongs there.",
+   "applies_to": {
+    "box": [
+     853,
+     918,
+     1048,
+     1008
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "arrival-b4",
+   "text": "The exit z1t8 at B-4 has no brown arrow on purpose. The data marks it as a place where people only arrive, so by E-09 a small red arrow, arrive.b4, points into the map at its mouth. It crosses no ledge. The name Bhaflau Thickets moved 76 px nearer to the end of the way. Nobody has tried this exit in the game for us; if people can leave there, the brown arrow has to come back.",
+   "applies_to": {
+    "box": [
+     100,
+     335,
+     410,
+     480
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -218,6 +278,42 @@
    "outputs": {
     "decor.svg": "8cf904cb3f4d81777671ecf4ea02dc3220bebcb8",
     "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9951823a49d6754d0ac68271eb1b6b6ea94bbed6",
+    "drawing.svg": "55f45e211bc80af2fe1cb7529e4612155ddb5818",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   },
+   "outputs": {
+    "decor.svg": "3cbd3d1c672c4d1fc7cb35bb4519dade6359e8ed",
+    "labels.json": "cdc64221da1cdbc2e32d1f24678fa9e367f3c0ad"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9951823a49d6754d0ac68271eb1b6b6ea94bbed6",
+    "drawing.svg": "03f5aa2851ca5e2156bcc57071df3c6842975c06",
+    "edges.geojson": "810d94d3dc09a0c782828643b104db369f597792",
+    "features.geojson": "0bf7cc2aaa3f9c01e12873dcd54e9d52c297fd3d",
+    "frame.json": "c2850e16b0598f1107463334547db7bc1e6cfeda",
+    "trim.json": "b7bced21ed85605b6f6cbb205f56752d728e2d3e",
+    "walkable.geojson": "e517ea5fd0380ed00bc250c817f0629f86f7f433"
+   },
+   "outputs": {
+    "decor.svg": "66d8aeb23f1b185f29224721273217b2bc3254b0",
+    "labels.json": "87c3b56ca696067a10a37faaed8d587ada409470"
    }
   }
  ]

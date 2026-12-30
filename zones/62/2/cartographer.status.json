@@ -36,6 +36,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "ff09d2ba2321f9cf21bb7f676a79264375c25ccb",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -51,9 +69,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "low-chamber",
-   "text": "The bottom of the low chamber looks out south of the corridor at +10. The way to it is the low tunnel from the canyon's south walkway, dashed under the corridors.",
-   "meant": true,
    "applies_to": {
     "box": [
      1226,
@@ -62,6 +77,9 @@
      1146
     ]
    },
+   "id": "low-chamber",
+   "meant": true,
+   "text": "The bottom of the low chamber looks out south of the corridor at +10. The way to it is the low tunnel from the canyon's south walkway, dashed under the corridors.",
    "for": [
     "decorator",
     "reviewer"
@@ -71,8 +89,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "upper-west-ledge",
-   "text": "In the west canyon the upper ledges (16 to 20 yalm) lie exactly over the lower walkways (-4 to 2). The upper west ledge is a dead end that runs on to v 915; it is drawn only to v 855, the mouth of its cave, so that the lower cave at (704,880) opens on its walkway and reads as the way to the bridge at v 928. On the east side the upper ledge hides the dead end of the lower walkway north of v 850.",
    "applies_to": {
     "box": [
      700,
@@ -81,6 +97,8 @@
      935
     ]
    },
+   "id": "upper-west-ledge",
+   "text": "In the west canyon the upper ledges (16 to 20 yalm) lie exactly over the lower walkways (-4 to 2). The upper west ledge is a dead end that runs on to v 915; it is drawn only to v 855, the mouth of its cave, so that the lower cave at (704,880) opens on its walkway and reads as the way to the bridge at v 928. On the east side the upper ledge hides the dead end of the lower walkway north of v 850.",
    "for": [
     "decorator",
     "reviewer"
@@ -90,8 +108,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "high-tunnel-end",
-   "text": "The way past the exit to Mount Zhayolm runs in the data over the north edge of the hall. It is drawn about 5 px further north and only a short piece, so that the wall of the hall stays whole.",
    "applies_to": {
     "box": [
      796,
@@ -100,6 +116,8 @@
      874
     ]
    },
+   "id": "high-tunnel-end",
+   "text": "The way past the exit to Mount Zhayolm runs in the data over the north edge of the hall. It is drawn about 5 px further north and only a short piece, so that the wall of the hall stays whole.",
    "for": [
     "decorator",
     "reviewer"
@@ -109,8 +127,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "beyond-the-game-map",
-   "text": "The lava cavern's outline and the hall south of it come from the data; the game map only hints at the first and leaves out the second.",
    "applies_to": {
     "box": [
      1246,
@@ -119,6 +135,8 @@
      1482
     ]
    },
+   "id": "beyond-the-game-map",
+   "text": "The lava cavern's outline and the hall south of it come from the data; the game map only hints at the first and leaves out the second.",
    "for": [
     "reviewer"
    ],
@@ -137,9 +155,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "upper-way-apart",
-   "text": "The high tunnel with its bridge joins the two exits z1qi and z1qk to Mount Zhayolm only with each other. No walkway leads from it to the lower caves; that somebody can drop from its ledges to the walkways below is likely, but not checked. That the reach check finds it cut off is no mistake.",
-   "meant": true,
    "applies_to": {
     "box": [
      590,
@@ -148,6 +163,9 @@
      880
     ]
    },
+   "id": "upper-way-apart",
+   "meant": true,
+   "text": "The high tunnel with its bridge joins the two exits z1qi and z1qk to Mount Zhayolm only with each other. No walkway leads from it to the lower caves; that somebody can drop from its ledges to the walkways below is likely, but not checked. That the reach check finds it cut off is no mistake.",
    "for": [
     "decorator",
     "reviewer"
@@ -155,6 +173,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "tunnel-steps-one-way",
+   "text": "Remark tunnel-steps: ledge-3 (H-7, down to the east), ledge-4 (K-6, down to the east) and ledge-5 (G-9, down to the south) run right across the tunnel on purpose. Each is a step of 4.5 to 5.5 yalms that, by the remark, people can drop down and not climb; it was tried on 62/1, not walked on this map. The tunnels stay in use one way, so each needs its red arrow (E-09), in a small size, as the tunnels are about 28 px wide. H-7: across x 982 near y 857, pointing east. K-6: across x 1366 near y 806, pointing east. G-9: across y 1110 near x 870, pointing south.",
+   "applies_to": {
+    "box": [
+     850,
+     785,
+     1375,
+     1118
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "platform-front",
+   "text": "New in this run, from no remark: ledge-6 is the built front of the platform in the end hall, a wall 6 to 7 yalms high in the middle. People walk up on the rock ramps on both sides of it, between it and ledge-1 and ledge-2; its two ends are open there on purpose. The unseen walls of stops.geojson there follow the outer edges of the ramps and do not close them.",
+   "applies_to": {
+    "box": [
+     1345,
+     1430,
+     1408,
+     1464
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -186,6 +242,22 @@
    },
    "outputs": {
     "drawing.svg": "85e76ebef5925d1f07e04784a949e25b071ea7e7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "ff09d2ba2321f9cf21bb7f676a79264375c25ccb",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   },
+   "outputs": {
+    "drawing.svg": "5cb7ec8f455bdb5fc3e8c881321fadb665e7eefe"
    }
   }
  ]

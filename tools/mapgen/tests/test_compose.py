@@ -16,11 +16,12 @@ from unittest import mock
 
 import numpy as np
 import shapely
+from lxml import etree
 from PIL import Image
 from scipy import ndimage
 from shapely.geometry import LineString, Polygon, box
 
-from tools.mapgen import addon, cli, compose, edge, draw as D, imgio, osys, svgread as SR, vectors
+from tools.mapgen import addon, cli, compose, edge, draw as D, glow as G, imgio, osys, svgread as SR, vectors
 from tools.mapgen.bundle import Bundle, feature, zone_dir
 from tools.mapgen.frame import ZONES_DIR
 from tools.mapgen.tests import soup
@@ -1189,6 +1190,16 @@ class ComposeTests(unittest.TestCase):
         for i in covered:
             self.assertAlmostEqual(spans(root, i)[0], 250, delta=2)
 
+    def test_a_tint_on_a_way_past_an_exit_fades_with_it(self):
+        """33/0: water laid on the floor as a tint ended in a straight edge where floor and shore had faded out."""
+        for x, faded in ((290, True), (120, False)):
+            b = self.repo.bundle(PLAIN.replace('<g id="walls">', self.WAY.format('built', '') + '<g id="walls">'), {0: street(lambda x, y: 0 * x)},
+                                 decor=HEAD + f'<g id="decorations"><path id="tint" class="rm-f-water" d="M{x - 90},62 L{x},62 L{x},78 L{x - 90},78 Z"/></g></svg>')
+            with mock.patch('tools.mapgen.overhead.shares', return_value=[None]):
+                root = parse(compose.build(b, self.repo.root))
+            self.assertEqual(by_id(root, 'tint').get('mask'), 'url(#rm-way-fade)' if faded else None)
+            self.assertEqual(by_id(root, 'tint.vec') is not None, faded)                     # the addon has no masks
+
     def test_treads_on_a_way_past_an_exit_fade_with_it(self):
         """245: they were left standing on the paper. Without any there the stairs of the map get no mask."""
         for x, faded in ((290, True), (120, False)):
@@ -1736,7 +1747,7 @@ class ComposeTests(unittest.TestCase):
             self.assertEqual([o['id'] for o in json.load(fh)['generated']], ['exit:z1', 'agent:here'])
 
     def test_the_paper_round_a_label_by_its_glow(self):
-        """SPEC 50: on darker ground the share is of the paper, round that label alone."""
+        """SPEC 50: on darker ground it is the paper round that label alone."""
         at = {'plain': (300, None), 'half': (340, 0.5), 'none': (380, 0), 'more': (420, 2)}
         labels = [{'id': i, 'type': 'place', 'anchor': {'map': [320, y]}, 'label': {'text': 'Mmmmmmmm'}, **({} if g is None else {'look': {'glow': g}})}
                   for i, (y, g) in at.items()]
@@ -1744,9 +1755,105 @@ class ComposeTests(unittest.TestCase):
         root = parse(compose.build(self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros(x.shape))}, decor=dec, labels=labels), self.repo.root))
         a = image_of(by_id(root, 'rm-halo').find(f'{{{compose.NS["svg"]}}}image'))[..., 0]
         full = 255 * TOKENS['halo']['strength']
-        for i, taken in (('plain', full), ('half', full / 2), ('none', 0), ('more', full)):
+        for i, taken in (('plain', full), ('half', full / 2), ('none', 0), ('more', 255)):
             y = at[i][0]
             self.assertAlmostEqual(255 - int(a[int((y - 8) * 4):int((y + 8) * 4), 1240:1320].min()), taken, delta=2, msg=i)
+
+    GLOWS = ('<g id="decorations"><use id="oak" href="#rm-tree" x="100" y="60" width="11" height="13"/>'
+             '<use id="elm" href="#rm-tree" x="100" y="90" width="11" height="13" data-glow="strength:1"/>'
+             '<use id="fir" href="#rm-conifer" x="140" y="60" width="8" height="14" data-glow="colour:#ff0000"/>'
+             '<use id="down" href="#rm-one-way" x="150" y="90" width="28" height="10"/><use id="up" href="#rm-two-way" x="150" y="105" width="28" height="10" data-glow="width_px:9;colour:#00ff00"/></g>')
+
+    def glowing(self, deco=GLOWS, labels=(), kinds=None):
+        b = self.repo.bundle(PLAIN, {0: street(lambda x, y: x / 20)}, decor('', POND).replace('<g id="decorations"/>', deco), labels=list(labels))
+        if kinds:
+            with open(self.repo.in_zones('labels.json')) as fh:
+                doc = json.load(fh)
+            with open(self.repo.in_zones('labels.json'), 'w') as fh:
+                json.dump({**(doc if isinstance(doc, dict) else {'labels': doc}), 'glow': kinds}, fh)
+        path = compose.build(b, self.repo.root)
+        return path, parse(path)
+
+    def test_symbols_with_a_glow_of_their_own(self):
+        """SPEC 50: another strength is in the same mask; a colour is a sheet of its own under the symbol, and takes nothing from the ground."""
+        path, root = self.glowing()
+        image = lambda i: by_id(root, i).find(f'{{{compose.NS["svg"]}}}image')
+        self.assertAlmostEqual(grey_at(image('rm-halo'), 105.5, 66), 255 * (1 - TOKENS['halo']['strength']), delta=2)
+        self.assertAlmostEqual(grey_at(image('rm-halo'), 105.5, 96), 0, delta=2)
+        self.assertEqual(grey_at(image('rm-halo'), 144, 67), 255)
+        self.assertAlmostEqual(grey_at(image('rm-glow.1'), 144, 67), 255 * TOKENS['halo']['strength'], delta=2)
+        sheet = by_id(root, 'glow.1.own')
+        self.assertEqual((sheet.get('fill'), sheet.get('mask'), [e.get('id') for e in sheet.itersiblings()][:2], parent_id(root, 'glow.1.own')), ('#ff0000', 'url(#rm-glow.1)', ['glow.1.own.vec', 'fir'], 'decorations.gen.stencils.standing'))
+
+    def test_a_colour_lies_under_every_symbol_that_has_one(self):
+        """In each group a sheet of its own, under the first of them: a tree's does not lie over the waterfall that has the same."""
+        own = ' data-glow="colour:#ff0000"/>'
+        deco = ('<g id="decorations"><use id="fall" href="#rm-waterfall" x="60" y="60" width="16" height="22"' + own + '<use id="oak" href="#rm-tree" x="100" y="60" width="11" height="13"' + own +
+                '<use id="elm" href="#rm-tree" x="104" y="64" width="11" height="13" data-glow="width_px:3;colour:#00ff00"/></g>')
+        _, root = self.glowing(deco)
+        sheets = {e.get('id'): e for e in root.iter('{*}rect') if G.CHOSEN.search(e.get('id') or '')}
+        self.assertEqual(len(sheets), 3)
+        for i in ('fall', 'oak', 'elm'):
+            symbol = by_id(root, i)
+            group = [e.get('id') for e in symbol.getparent()]
+            here = [g for g in group if g in sheets]
+            self.assertEqual(len(here), 1 if i == 'fall' else 2)
+            self.assertTrue(all(group.index(g) < group.index(i) for g in here), group)
+
+    def test_arrows_with_a_glow_of_their_own(self):
+        """Its strokes are anew from its values, in its own colour, and lie where the usual ones do; the other arrow keeps the usual."""
+        _, root = self.glowing()
+        light = {u.get('href')[1:] for u in by_id(root, 'steps.gen.light')}
+        self.assertEqual(light, {'rm-one-way.light', 'rm-two-way.light.1.own'})
+        usual, own = (by_id(root, i)[0] for i in ('rm-one-way.light', 'rm-two-way.light.1.own'))
+        self.assertEqual((usual.get('stroke'), 'screen' in usual.get('style')), (None, True))
+        self.assertEqual((own.get('class'), own.get('stroke'), own.get('style'), own[0].get('stroke-width')), ('rm-glow', '#00ff00', None, '18'))
+
+    def test_one_glow_for_all_of_a_kind(self):
+        """`glow` of labels.json; what one thing has of its own counts before it, value by value."""
+        lab = lambda i, y, **more: {'id': i, 'type': 'place', 'anchor': {'map': [320, y]}, 'label': {'text': 'Mm'}, **more}
+        _, root = self.glowing(labels=[lab('a', 300), lab('b', 360, look={'glow': {'strength': 1}}), lab('c', 420, type='region')],
+                               kinds={'red-arrow': {'width_px': 6}, 'tree': {'strength': 0}, 'place': {'width_px': 3}})
+        glow = {i: by_id(root, i).get('data-glow') for i in ('oak', 'elm', 'fir', 'down', 'up')}
+        self.assertEqual(glow, {'oak': 'strength:0', 'elm': 'strength:1', 'fir': 'colour:#ff0000', 'down': 'width_px:6', 'up': 'width_px:9;colour:#00ff00'})
+        self.assertEqual(grey_at(by_id(root, 'rm-halo').find(f'{{{compose.NS["svg"]}}}image'), 105.5, 66), 255)
+        self.assertEqual({u.get('href')[1:] for u in by_id(root, 'steps.gen.light')}, {'rm-one-way.light.1', 'rm-two-way.light.1.own'})
+        self.assertEqual([parent_id(root, f'agent:{i}') for i in 'abc'], ['labels.text.1', 'labels.text.2', 'labels.text'])
+        self.assertEqual(by_id(root, 'labels.glow.2').get('opacity'), '1')
+
+    def test_a_label_with_a_glow_of_its_own_colour(self):
+        """It covers what is under it, on paper and on darker ground, where paper shows round the others."""
+        lab = lambda i, x, y: {'id': i, 'type': 'place', 'anchor': {'map': [x, y]}, 'label': {'text': 'Mmmmmm'}, 'look': {'glow': {'colour': '#0000ff', 'softness': 0}}}
+        lake = '<path id="lake" class="rm-f-water" d="M230,280 L410,280 L410,440 L230,440 Z"/>'
+        b = self.repo.bundle(PLAIN, {0: street(lambda x, y: np.zeros(x.shape))}, decor=decor('', lake), labels=[lab('dry', 320, 480), lab('wet', 320, 360)])
+        path = compose.build(b, self.repo.root)
+        root = parse(path)
+        self.assertEqual([e.get('id') for e in by_id(root, 'labels.gen')], ['labels.glow.1', 'labels.on-tint.1', 'labels.glow.2', 'labels.text.2'])
+        for n in (1, 2):
+            filt = by_id(root, f'rm-label-glow.{n}.own')
+            self.assertEqual((filt.find('{*}feFlood').get('flood-color'), filt.find('{*}feGaussianBlur'), by_id(root, f'labels.glow.{n}').get('style')), ('#0000ff', None, None))
+            use = by_id(root, f'labels.glow.{n}')              # it grows by a line round the letters: round at the corners
+            self.assertEqual((use.get('stroke-linejoin'), filt.find('{*}feMorphology')), ('round', None))
+            self.assertAlmostEqual(float(use.get('stroke-width')) * 4, 2 * G.usual(TOKENS)['paper' if n == 1 else 'label']['width_px'], delta=.01)
+        self.assertIsNone(by_id(root, 'rm-halo'))
+        self.assertEqual({t['id']: t['on_tint'] for t in addon.build(path)[1]['labels']}, {'agent:dry': False, 'agent:wet': True})
+
+    def test_the_addon_has_the_glow_round_symbols_in_its_own_colour(self):
+        """No picture and no filter is left; a colour that an editor chose is no theme's to change, and is not said to lack a name."""
+        path, _ = self.glowing()
+        svg, _, without = addon.built(path)
+        root = etree.fromstring(svg)
+        self.assertEqual({e.get('fill') for e in root.iter('{*}g') if e.get('fill') == '#ff0000'}, {'#ff0000'})
+        self.assertIn('stroke="#00ff00"', svg)
+        self.assertFalse([c for _, c in without if c in ('#ff0000', '#00ff00')])
+
+    def test_a_theme_changes_the_usual_glow_and_no_chosen_colour(self):
+        from tools.mapgen import paper
+        _, root = self.glowing()
+        chosen = {e.get('id') for e in root.iter() if isinstance(e.tag, str) and (e.get('id') or '').endswith(G.OWN)}
+        self.assertEqual(chosen, {'glow.1.own', 'rm-two-way.light.1.own'})
+        paper.recolour(root, paper.Theme(TOKENS, next(n for n in paper.themes(TOKENS) if n != paper.DEFAULT)), chosen)
+        self.assertEqual((by_id(root, 'glow.1.own').get('fill'), by_id(root, 'rm-two-way.light.1.own')[0].get('stroke')), ('#ff0000', '#00ff00'))
 
     def test_a_label_on_darker_ground_has_a_mask_and_one_on_paper_a_glow(self):
         """N-09: a mask on what is darker than the paper, a glow on paper and what is lighter. Never both; gold glows."""
@@ -2498,6 +2605,45 @@ class UnderUpperTests(unittest.TestCase):
         h = self.heights(-9.0, 0.0)
         self.assertEqual(self.run_it(h, {0: box(100, 100, 400, 400), 1: box(200, 200, 260, 260)}), 0)
         self.assertEqual(self.patch(h), -9.0)
+
+    def test_a_floor_whose_heights_lie_on_two_upper_levels(self):
+        """253's ridge: level 1 has a strip of a tunnel, or nothing, where level 2 has the ridge."""
+        h = self.heights(-9.0, 0.0)
+        h.h[1][220:224, 200:260] = -6.0
+        h.h[1][224:230, 200:260] = np.nan
+        l2 = np.full((512, 512), np.nan)
+        l2[218:232, 200:260] = 0.5
+        h.h[2] = l2
+        self.run_it(h, {0: box(100, 100, 400, 400)})
+        self.assertEqual(np.unique(h.h[0][200:260, 200:260]).tolist(), [0.0, 0.5])
+
+    def test_an_island_the_data_has_a_storey_up(self):
+        """130's eastern islands: no height of the level it is drawn on, and no floor of it round about."""
+        h = self.heights(np.nan, 7.0, rest=np.nan)
+        self.run_it(h, {0: box(190, 190, 270, 270)})
+        self.assertEqual(self.patch(h), 7.0)
+        self.assertTrue(np.isnan(h.h[0][195, 195]))
+        h = self.heights(-9.0, 7.0, rest=np.nan)                               # a street under a deck has its own
+        self.run_it(h, {0: box(190, 190, 270, 270)})
+        self.assertEqual(self.patch(h), -9.0)
+
+    def test_drawn_floor_nobody_reaches_has_its_own_height(self):
+        """266's plateau, 265's canyon: heightmap.unreached fills the places the level has no height for, not a strip along a wall."""
+        h = self.heights(np.nan, np.nan)
+        h.h[0][300:303, 100:400] = np.nan
+        h.most, own = None, np.full((512, 512), 20.0, np.float32)
+        d = type('Drawn', (), {'floors': {0: box(100, 100, 400, 400)}})()
+        with tempfile.TemporaryDirectory() as folder:
+            self.assertEqual(h.beyond(folder, d, 1.0), 0)                       # a map whose setup is older
+            half = own.copy()
+            half[:, 230:] = np.nan                                              # knows half the place: that would end in an edge (257/0)
+            imgio.write_height(folder, 'heightmap.unreached', half, {'level': None})
+            self.assertEqual(h.beyond(folder, d, 1.0), 0)
+            imgio.write_height(folder, 'heightmap.unreached', own, {'level': None})
+            self.assertEqual(h.beyond(folder, d, 1.0), 60 * 60)
+        self.assertAlmostEqual(self.patch(h), 20.0, delta=0.1)
+        self.assertTrue(np.isnan(h.h[0][301, 200]))
+        self.assertEqual(h.h[0][150, 150], 0.0)
 
     def test_an_upper_level_far_from_the_floor_round_it_is_not_taken(self):
         h = self.heights(-9.0, 6.0)

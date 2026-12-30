@@ -78,10 +78,11 @@ class Pack(unittest.TestCase):
         self.assertEqual({n: b for n, b in self.build().items() if n.startswith('route-')}, {'route-7-1.svg': b'<svg/>'})
 
     def test_the_ways_of_the_repository(self):
-        # Only of Attohwa Chasm: Abyssea - Attohwa looks nearly the same, but its slopes are others.
-        self.assertLessEqual(set(os.listdir(os.path.join(pack.REPO, pack.ROUTES))), {'7-0.png', '7-0.svg'})
-        alike = [m.key for m in pack.Atlas(pack.REPO).maps.values() if m.key == '7/0' or m.home == '7/0']
-        self.assertEqual(alike, ['7/0'])
+        # Attohwa Chasm, but not Abyssea - Attohwa, which looks nearly the same with other slopes. And the notes of Castle Oztroja.
+        ways = {os.path.splitext(f)[0].replace('-', '/') for f in os.listdir(os.path.join(pack.REPO, pack.ROUTES))}
+        self.assertEqual(ways, {'7/0', '151/4'})
+        shown = {m.key for m in pack.Atlas(pack.REPO).maps.values() if (m.home or m.key) in ways}
+        self.assertEqual(shown, ways)
 
     def test_the_number_of_a_map_is_that_in_its_title(self):
         def numbers(*lines, names=()):

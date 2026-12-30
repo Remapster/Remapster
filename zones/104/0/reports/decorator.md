@@ -22,3 +22,32 @@ No findings or feedback for the decorator. The drawing changed in three places:
 
 - The ways past to La Theine Plateau and Batallia Downs are shorter. Both arrows now start at their new ends, and the labels moved in with them.
 - The west terrace is on the map now. The tree beside it still stands clear of the wall, so it stays. The step the game map draws there is left out, as the cartographer's note says it can be walked over.
+
+# Run of 2026-12-30, round r0
+
+**Remark crystal-ridges-as-chains: done.** The four single crystals are gone. Three crystal chains stand on the points given: L-7 (1551,842) to (1488,909), K-9 to J-10 (1345,1181) to (1303,1223), J-10 (1285,1259) to (1276,1303). Over the texture all three lie along the pale ridges. The last is short, so it is a single link.
+
+**Trees at the new ledges.** The cartographer carried several ledges on, and some trees then stood across them. Moved clear, by 4 to 17 px: tree-31 (also out of the ramp at (1012,1200)), tree-34, tree-35, tree-39 and tree-54. Trees 31, 34 and 39 are a little smaller now. tree-23 moved 3 px to make room. The four ramps are free.
+
+Water, trail, landmarks and labels are unchanged. The label and decor checks are clear.
+
+## Unsure
+
+- L-7: a short piece of ledge-6 shows beside the narrow middle link of the chain, as the ledge runs about 3 px beside the ridge's middle. Both lines come from remarks, so I left them.
+- The new ledges have no red arrow, as the data has nobody on their high side.
+- The older points above still hold.
+
+## Round r1 (2026-12-30)
+
+No findings or new feedback for the decorator. The drawing has 24 new ledges, most of them the banks of the sunken trail, and the gap south of Spore Hollow is closed.
+
+- **Trail:** it runs between the banks. Three points moved by 1 or 2 px, so that its edge keeps 2 px from every bank.
+- **Trees moved** clear of the new lines: tree-5, 17, 20, 22, 23, 34, 40, 41, 50 and 51. tree-5 moved 31 px and tree-50 19 px, near two trees of the game map. tree-41 moved 32 px, north of the rock step ledge-323. tree-51 moved 30 px south.
+- **Trees left out:** tree-4, tree-47 and tree-55. Between the new ledges and the walls there is no room for them.
+- **No red arrows** at the new banks: people get to both sides, and the data has a way back at each drop it finds there.
+
+The chains, water and labels are unchanged. The label and decor checks are clear.
+
+### Unsure
+
+- People can jump down some of these banks into the trail. If the editors want arrows there, the drops in stops.geojson give the places.

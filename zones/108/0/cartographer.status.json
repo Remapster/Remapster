@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c035f465e5f879dca7a3cf6dee16f83e13c9c11c",
+    "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+    "features.geojson": "828f24b5ace0a94fa053c1641094e09e12d60105",
+    "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+    "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+    "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "crag-of-dem",
-   "text": "The Crag of Dem has no wall lines on purpose: it is a landmark, and the game map draws it as one. It needs its landmark here to make sense. Its square middle (x 1152 to 1248, y 832 to 928), four corner feet and the ridge to the east (to x 1320, y 880) block the way. A small paler patch of floor near 1225, 880 comes from its height and should lie under the landmark.",
    "applies_to": {
     "box": [
      1128,
@@ -33,17 +49,17 @@
      960
     ]
    },
+   "id": "crag-of-dem",
+   "text": "The Crag of Dem has no wall lines on purpose, except the one along its eastern ridge (see crystal-ridge-east): it is a landmark, and the game map draws it as one. It needs its landmark here to make sense. Its square middle (x 1152 to 1248, y 832 to 928), four corner feet and the ridge to the east (to x 1320, y 880) block the way. A small paler patch of floor near 1225, 880 comes from its height and should lie under the landmark.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "windmills",
-   "text": "14 stone windmills stand on the plain; nobody can enter them and the game map leaves them out. I drew plain floor. Each is about 9 px across and people walk round it. They would be good landmarks. Centres: 908, 773; 890, 707; 862, 706; 862, 986; 833, 770; 827, 1020; 801, 1155; 798, 800; 770, 1053; 766, 899; 738, 1055; 735, 1152; 832, 896; 767, 1155.",
    "applies_to": {
     "box": [
      728,
@@ -52,6 +68,8 @@
      1168
     ]
    },
+   "id": "windmills",
+   "text": "14 stone windmills stand on the plain; nobody can enter them and the game map leaves them out. I drew plain floor. Each is about 9 px across and people walk round it. They would be good landmarks. Centres: 908, 773; 890, 707; 862, 706; 862, 986; 833, 770; 827, 1020; 801, 1155; 798, 800; 770, 1053; 766, 899; 738, 1055; 735, 1152; 832, 896; 767, 1155.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,27 +79,25 @@
    "at": "2026-12-27"
   },
   {
-   "id": "crystal-ridge",
-   "text": "A pale crystal ridge about 95 px long lies half buried here, from 1450, 748 to 1502, 660. I drew no line: the game map does not show it, and people pass under its raised parts. A landmark could show it.",
    "applies_to": {
     "box": [
-     1444,
+     1440,
      652,
      1512,
-     752
+     756
     ]
    },
+   "id": "crystal-ridge",
+   "text": "The pale crystal ridge has one natural wall on its middle line, wall-921: 1502,660; 1487,687; 1468,708; 1447,749, as the remark crystal-chain-walls asks. The chain of crystals should hide it. Its north end runs about 8 px past the cliff line wall-te58fc, onto the paper, because the ridge goes on into the cliff there: the chain must cover that end too. Its south end is open on purpose.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "gorge-banks",
-   "text": "The southern and eastern gorges are drawn along their bottom, as on the game map. The tops of the banks, 8 to 10 yalms higher, are left out on purpose, although the data counts many of them as reached. svgq drops lists their outer edges: these are the straight ends of the terrain.",
    "applies_to": {
     "box": [
      800,
@@ -90,6 +106,8 @@
      1568
     ]
    },
+   "id": "gorge-banks",
+   "text": "The southern and eastern gorges are drawn along their bottom, as on the game map. The tops of the banks, 8 to 10 yalms higher, are left out on purpose, although the data counts many of them as reached. svgq drops lists their outer edges: these are the straight ends of the terrain.",
    "for": [
     "reviewer"
    ],
@@ -98,8 +116,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "blind-caves",
-   "text": "The dashed way at 452 to 476, 963 to 976 is a short tunnel that ends blind, with no exit. It is closed at its end on purpose. A second one is in the central hill, at 931 to 944, 835 to 860.",
    "applies_to": {
     "box": [
      448,
@@ -108,6 +124,8 @@
      980
     ]
    },
+   "id": "blind-caves",
+   "text": "The dashed way at 452 to 476, 963 to 976 is a short tunnel that ends blind, with no exit. It is closed at its end on purpose. A second one is in the central hill, at 931 to 944, 835 to 860.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,8 +135,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "exits-north",
-   "text": "Past the exits to Valkurm Dunes and Pashhow Marshlands the real valley turns west. I drew the short way past each straight north, as the game map does. Nobody walks there.",
    "applies_to": {
     "box": [
      870,
@@ -127,6 +143,8 @@
      460
     ]
    },
+   "id": "exits-north",
+   "text": "Past the exits to Valkurm Dunes and Pashhow Marshlands the real valley turns west. I drew the short way past each straight north, as the game map does. Nobody walks there.",
    "for": [
     "reviewer"
    ],
@@ -135,8 +153,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-rocks",
-   "text": "The seven small closed outlines on the floor are rocks people walk round, not holes. The game map leaves them out. They are near 928, 671; 825, 812 (three); 950, 1594; 679, 1174 and 650, 1030.",
    "applies_to": {
     "box": [
      640,
@@ -145,6 +161,8 @@
      1600
     ]
    },
+   "id": "small-rocks",
+   "text": "The seven small closed outlines on the floor are rocks people walk round, not holes. The game map leaves them out. They are near 928, 671; 825, 812 (three); 950, 1594; 679, 1174 and 650, 1030.",
    "for": [
     "decorator",
     "reviewer"
@@ -152,6 +170,44 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1248,
+     870,
+     1330,
+     892
+    ]
+   },
+   "id": "crystal-ridge-east",
+   "text": "The ridge east of the Crag of Dem has one natural wall, wall-922: 1280,882 to 1324,880, as the remark crystal-chain-walls asks. It is open at both ends in the drawing. In the data the ridge also blocks the way from 1280 west to the crag at about 1252, so the landmark or the chain must close that stretch. At 1280 the ridge's middle is nearer y 880.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     700,
+     1160,
+     890,
+     1330
+    ]
+   },
+   "id": "tone-highest",
+   "text": "The highest point of the height tone is set to 110 yalm, as the remark tone-highest-southwest asks. The high ground is less light on the whole map, the southern gorges too. The road is not in my preview: please check that it shows to its end at 782,1305.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -168,6 +224,22 @@
    },
    "outputs": {
     "drawing.svg": "76046e54d7a1ad475f004cbce2841ba3c235bf68"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c035f465e5f879dca7a3cf6dee16f83e13c9c11c",
+    "edges.geojson": "bbabc59b795e5b9e59d3241dbce605b55d49d829",
+    "features.geojson": "828f24b5ace0a94fa053c1641094e09e12d60105",
+    "frame.json": "c166516b3f9ba8c000099c3267041db577fa6188",
+    "trim.json": "b9f5c87745a44cb36ca52f97a60b64db7e2ba08d",
+    "walkable.geojson": "05a666ff9aec0b652b85a94cb5c9276407fe6fa9"
+   },
+   "outputs": {
+    "drawing.svg": "7449af929e2d8a498ff458165312d20bcae65c7d"
    }
   }
  ]

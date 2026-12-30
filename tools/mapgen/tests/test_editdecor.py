@@ -362,6 +362,7 @@ class DecorTests(unittest.TestCase):
                           ({**use, 'attrs': {'href': '#rm-door', **size}}, 'no stencil'), ({**use, 'attrs': {'href': 'http://a', **size}}, 'no stencil'),
                           ({**use, 'attrs': {'href': '#rm-tree', **size, 'transform': 'skewX(3)'}}, 'turned'),
                           ({**use, 'attrs': {'href': '#rm-ship-ferry', **size}}, 'has data-live="ship"'), ({**use, 'attrs': {'href': '#rm-tree', **size, 'data-live': 'ship'}}, 'has no data-live'),
+                          ({**use, 'attrs': {'href': '#rm-banner-bastok', **size, 'data-glow': 'strength:1'}}, 'no glow'), ({**use, 'attrs': {'href': '#rm-tree', **size, 'data-glow': 'strength:9'}}, 'no glow'),
                           ({'id': 'a b'}, 'signs'), ({'id': 'floor-1'}, 'already'),
                           ({'id': 'water.docks'}, 'Two shapes')):
             with self.subTest(said), self.assertRaisesRegex(editdoc.Wrong, said):
@@ -380,6 +381,11 @@ class DecorTests(unittest.TestCase):
         self.assertEqual(out, '- ' + ship)
         want = {**etree.fromstring(ship).attrib, 'x': '140', 'transform': 'rotate(45,239.2,199.2)', 'data-by-hand': '1'}
         self.assertEqual(dict(etree.fromstring(new[2:]).attrib), want)
+
+    def test_a_glow_of_its_own_and_back(self):
+        put = lambda text: lambda items, _: next(i for i in items if i['id'] == 'tree-1')['attrs'].update({'data-glow': text})
+        self.assertIn('data-glow="width_px:9;colour:#ffffff"', self.save(put('width_px:9;colour:#ffffff'))[1])
+        self.assertNotIn('data-glow', self.save(lambda items, _: next(i for i in items if i['id'] == 'tree-1')['attrs'].pop('data-glow'))[1])
 
     def test_what_the_page_offers_may_be_drawn(self):
         for k in E.kinds():

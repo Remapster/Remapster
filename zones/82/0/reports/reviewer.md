@@ -1,11 +1,31 @@
 # Review r0 of 82/0, Jugner Forest [S]
 
-All 24 spots and the whole map beside its original were looked at. The land behind the palisades at K-7, J-9 and D-11 is left out, as the ticket asks, and the three palisades close their ways. F006 is fixed with it. No new finding.
+All 27 spots and the whole map beside its original were looked at. All seven new remarks are followed. One new low finding: the trunk of tree-40 stands on the gate at G-11.
+
+## Routes
+
+Only the routes near what changed were walked.
+
+- East Ronfaure [S] to the middle of the forest, F-5, G-6, G-7: the gate is open; wall-66 closes the valley at G-6, and its arrow lets people go north-east only. The other way round leads along the lake to H-6, H-7 and the gate at H-7. Clear.
+- The middle to Batallia Downs [S], H-8, I-8, J-8, J-7, K-5, L-5: over the stones at I-8 and over wall-61 at J-8, both one way to the east by their arrows. Clear.
+- J-6 to the northern Vunkerl Inlet [S], K-6, L-6: gate and way open. Clear.
+- I-6, between the lake and the rock: wall-62 closes it with no arrow, as the remark asks. Clear.
+- K-9 to Vunkerl Inlet [S], L-9: gate and way open. Clear.
+- The southern Vunkerl Inlet [S] to the north, I-12, J-12, J-11: the gate is open, then down over ledge-300 to the north, or east over the stones. Both arrows read well. Clear.
+- The middle to La Vaule [S], H-10, G-11, G-12: the gate is open; tree-40 stands on it (raised).
+- West to E-11: wall-60 ends the way, nothing behind it. Clear.
+
+## Checks
+
+- Reach calls the exits to Batallia Downs [S] and the northern Vunkerl Inlet [S] not reachable. The remark palisades-to-the-rock expects that: people get over wall-61.
+- Doors: six have no line and one is open, all seven with an opening wide enough.
+- Decor: the road runs through wall-61, where people do get over.
+- Drops: the tallest in the list are the edges of watch platforms. The arrows now show five of the ways over; the other platforms are too small to draw. I did not look at every line of the list.
+- The road at J-7 (trail-1), which the decorator asked about, is the same as on the original there. The two differ only where the road ends at wall-58.
 
 ## What I am unsure of
 
-- **Spore Hollow.** The game map of this zone still prints the name, but the map leaves it out, because the mushrooms of the original stood on the land wall-58 closes. I agree, but no file says outright which land the name means.
-- **The caves at E-6 and J-8.** Their exits are gone, but people can still walk in, so they stay, each ended by its dashed outline. The style guide asks for a wall at the end of such a piece; I took the closed outline as that wall, as it lies under rock.
-- **The free palisades.** The boards of wall-61 run on to the rock in the height map, but the walkable floor stays open for about 10 px at the north end, and the drawing follows the floor. The last review saw the same at wall-62 and wall-66. Someone who knows the zone in the game could say whether people can go round.
-- **The road at wall-58** fades out about 4 px before the palisade. I took this as the soft end of a road, no fault.
-- **Drops.** The check lists many drops with no line. I looked into the tallest only: they are the edges of watch platforms, which the map leaves out as too small.
+- **Back from the east.** With wall-61 one way and wall-62 closed, the map shows no way on foot from Batallia Downs [S] or the northern Vunkerl Inlet [S] into the rest of the forest. The remarks say so, and the data of unseen walls has lines along both palisades. Someone who knows the zone in the game could confirm it.
+- **The arrow at G-6 (wall-66).** The cartographer asks an editor to confirm it. The height map shows the ramp on the south-west side and the platform on the other, as the remark says.
+- **Spore Hollow.** The game map still prints the name; it stays left out, as in the last review.
+- **East bank at J-11.** The step of ledge-300 goes on for a few px on the other bank, about (1268, 1421) to (1275, 1421), and then becomes a slope. The remark wants no line there, so I raised nothing.

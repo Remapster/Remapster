@@ -52,6 +52,63 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #586",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "014f270b97dd375463bb585a4db879630b568e40",
+      "drawing.svg": "9faac5bb4c678e3d2b2918247a59d09c29b095cd",
+      "labels.json": "68cf915c684210e49d3fda5271d9235269a19724",
+      "map.svg": "5bbb55656d188bad59696b20f7b5d83e9b9e3e5a"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "370f9482b1a8de4d2ecc6c37c4edcae8bcbc8429",
+      "frame.json": "23032c36db8399c9e152260fcc8f88dd503a8aa9",
+      "walkable.geojson": "fc63780ba6e09bcc4836c4a4559baf31c5111af3"
+     },
+     "cartographer": {
+      "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+      "features.geojson": "370f9482b1a8de4d2ecc6c37c4edcae8bcbc8429",
+      "frame.json": "23032c36db8399c9e152260fcc8f88dd503a8aa9",
+      "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+      "walkable.geojson": "fc63780ba6e09bcc4836c4a4559baf31c5111af3"
+     },
+     "decorator": {
+      "drawing.svg": "9faac5bb4c678e3d2b2918247a59d09c29b095cd",
+      "edges.geojson": "05d5d4ff439f5c1870027e3e91f6bbfe733e6afa",
+      "features.geojson": "370f9482b1a8de4d2ecc6c37c4edcae8bcbc8429",
+      "frame.json": "23032c36db8399c9e152260fcc8f88dd503a8aa9",
+      "trim.json": "b2463043fc5525df66c613d0123ba128da105cdc",
+      "walkable.geojson": "fc63780ba6e09bcc4836c4a4559baf31c5111af3"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -69,6 +126,21 @@
    "by": "reviewer",
    "at": "2026-12-25",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #586; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

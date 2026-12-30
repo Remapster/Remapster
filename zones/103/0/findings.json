@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "103/0",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -339,6 +339,120 @@
     "K-15": "coast ends at the edge of the map field as on the game map; clean"
    },
    "summary": "The map reads well and follows the game map, with the west beach and the tunnels added from the data. SEA / OF / ZAFMLUG stands where the game map prints it, and the drawn sea goes on under it to the left and bottom edges, fading as S-05 asks. No new findings."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-30T08:02Z",
+   "reviewed": {
+    "decor.svg": "56d13aee202d2a966c7d801ab9ceebffbdb36280",
+    "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+    "labels.json": "9542bcf7b7079876038def223cdc1cc19229bf54",
+    "map.svg": "f136c11231de05b7ffd62d4f7ccf7dca72df1386"
+   },
+   "coverage": {
+    "G-7": "cliff, rock and leader clean; the leader's end belongs to the outpost in H-7",
+    "H-7": "guard house and watchtower are there, the road starts beside them; the leader ends in the house, which has no room data",
+    "G-8": "the ledge's open end is meant; palm-selbina-2 stands on the road's west stretch, raised with H-8",
+    "H-8": "the ticket's fault is still there: palm-selbina-1 and palm-selbina-3 stand on the road south of the outpost, raised",
+    "I-8": "ledges as in the data with open ends to walk round; the road loop is whole, the foot of palm-oasis-2 stands inside it, off the road",
+    "H-9": "cliff, beach shore and wreck clean",
+    "I-9": "Siren Sands on its sand, shore joined to both cliffs, blind tunnel dashed and open at its mouth",
+    "K-5": "way to La Theine Plateau open and fading, arrow starts at its end",
+    "L-5": "east side of the exit way clean",
+    "K-6": "cliff clean, joined to the way north",
+    "L-6": "cliffs and single rock clean, the way past the rock stays open",
+    "A-6": "west sea and its cliff fade out to the north, as the data ends there",
+    "B-6": "cliff and the nook of the west beach clean",
+    "B-7": "west beach with one natural shore line joined to both cliffs, water strongest at the land",
+    "C-6": "the dunes' northwest nook and the open north mouth of the covered way are clean",
+    "C-7": "covered way joins the west beach with an open mouth, both sides dashed all along",
+    "D-6": "cliffs clean, palm group where the game map has it and clear of the walls",
+    "E-6": "cliff clean, palm fronds keep off it",
+    "D-7": "cliff block closed with paper inside, the game map's dune arcs in it; single rocks clean, ways round them open",
+    "E-7": "cliff and single rocks clean",
+    "I-6": "cliff clean, ledge joins it at the top",
+    "J-6": "palm group of the game map inside its nook, clear of the walls and of any road",
+    "I-7": "ledge tapers to its open end; the oasis palms stand in the road's loop: a frond of palm-oasis-2 ends about 2 px above the road and covers none of it",
+    "J-7": "road whole and easy to follow, nothing stands on it",
+    "K-7": "road ends in the sand as in the game, cliff and small rock clean",
+    "L-7": "south cliff of the way to La Theine Plateau clean, bare land below",
+    "A-8": "west sea and cliff fade out to the south, no hard end",
+    "B-8": "Gustav Tunnel way dashed, open at its mouth and fading at the exit, arrow follows its end; the drop listed at 239,978 is the cliff edge above the mouth, no one-way step",
+    "D-8": "cliff and small rocks clean, Gustav Tunnel's name stands clear on the bare land",
+    "E-8": "ledge joins the cliff in the west and tapers to its open end, people walk round it",
+    "F-7": "palm group in its nook as on the game map, clear of cliff and ledge; no road here",
+    "F-8": "ledge, cliff and the Whitebone palms clean",
+    "J-8": "palm group between ledge and cliff, well west of the road's start; the foot of palm-southeast-3 is close to the cliff line but clear of it",
+    "K-8": "cliff clean, road whole",
+    "J-9": "cliff clean, bare land below",
+    "K-9": "road's end, rocks and the open mouth of the covered way to the east are clean",
+    "E-9": "blind tunnel dashed and open at its mouth, clear of the name Whitebone Sands; shore joins the cliff",
+    "F-9": "beach, shore and cliff joined, water full at the land",
+    "E-10": "headland's coast in one natural line; north of the game map's on purpose, as the data has sea bed there",
+    "F-10": "sea and the peninsula's west coast clean",
+    "G-9": "way to Selbina open and fading, no arrow and the name lower in the middle of its land, as selbina-label asks; the grid line through its foot is accepted for that remark",
+    "G-10": "peninsula's south coast natural and joined to both sides",
+    "H-10": "coast clean, water full at the land",
+    "L-9": "covered way opens onto the sand, cliff and rock clean, road free of stencils",
+    "M-9": "cliff clean",
+    "L-10": "covered way, road and the sea's northeast tip clean",
+    "M-10": "road's end and the way south clean",
+    "D-10": "only the coast's corner in the southeast, clean",
+    "C-11": "coast follows the game map's small bays, water full at the land",
+    "D-11": "coast clean and unbroken",
+    "I-10": "small bay and headland as on the game map, coast unbroken",
+    "J-10": "coast clean, bare land north of it",
+    "I-11": "coast's corner and sea clean",
+    "J-11": "coast and sea clean",
+    "K-10": "covered way's bend and the coast below it stay well apart, both clean",
+    "K-11": "sea and coast clean",
+    "L-11": "coast clean; west side of the Konschtat exit way fades at its end",
+    "M-11": "way to Konschtat Highlands open and fading, arrow starts just past its end",
+    "A-11": "coast runs on to the map field's edge as on the game map",
+    "B-11": "coast clean",
+    "A-12": "water fades softly toward the west edge",
+    "B-12": "water fades out away from the coast, no hard edge",
+    "J-12": "coast clean",
+    "K-12": "coast clean, bare land southeast of it",
+    "B-13": "the game map's shape here is its compass, ours stands top left; the sea fades to paper as S-05 asks",
+    "A-14": "the game map's compass, right to leave out; open sea faded to paper",
+    "B-14": "the game map's compass, right to leave out; open sea faded to paper",
+    "C-14": "the game map's compass, right to leave out; the water round the sea's name fades out here without an edge",
+    "I-13": "coast clean",
+    "J-13": "coast clean, bare land beside it",
+    "I-14": "small cape as on the game map, coast unbroken",
+    "J-14": "coast clean",
+    "J-15": "coast clean, water fades toward the bottom edge",
+    "K-15": "coast runs on to the map field's south edge as on the game map"
+   },
+   "summary": "The map reads well: all four exits, the covered ways and the names are there and every way can be followed. What the ticket asks for is not done: three palms still stand on the road south of the outpost, so that it seems to break off. That is the only finding; the other roads are free of stencils."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-30T08:06Z",
+   "reviewed": {
+    "decor.svg": "719c8e0748be7ed1673fa3f173d9c5d151c3eb8b",
+    "drawing.svg": "cb920d3a46bb098d9d25fef45ce367f77fda982c",
+    "labels.json": "5baaa86b6a9a1ea1baf4de7232ead7d04088d8a9",
+    "map.svg": "29b518db9758e07b90b878b7deb37b42199d0140"
+   },
+   "coverage": {
+    "H-7": "outpost clean, the road leaves it to the east and south without a break",
+    "I-7": "unchanged: oasis palms in the road's loop cover none of it, ledge clean",
+    "H-8": "the three palms stand on open sand east of the road, about 11 px off it, clear of cliff and ledge; the road is seen whole",
+    "I-8": "road loop and ledges clean, the moved palms do not reach in here",
+    "F-7": "unchanged: palm group clear of cliff and ledge",
+    "G-7": "unchanged: cliff, rock and leader clean",
+    "F-8": "unchanged: ledge, cliff and Whitebone palms clean",
+    "G-8": "the road's west stretch and its way down are free now, nothing stands on them; ledge and rock clean",
+    "F-9": "unchanged: beach, shore and cliff joined",
+    "G-9": "unchanged: way to Selbina open and fading, the name as selbina-label asks",
+    "H-9": "unchanged: cliff, shore and wreck clean, the palms keep north of it",
+    "I-9": "unchanged: Siren Sands, shore and blind tunnel clean"
+   },
+   "summary": "The map has what the ticket asks for: the three palms south of the outpost stand on the sand beside the road, which now runs unbroken from the outpost toward Selbina. All four exits, the covered ways and the names are in order, and no finding is open."
   }
  ],
  "findings": [
@@ -579,6 +693,57 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "All three coast lines have the natural line, join the cliffs without a break and follow the bays of the game map."
+    }
+   ]
+  },
+  {
+   "id": "F006",
+   "role": "decorator",
+   "cell": "H-8/a3",
+   "box": [
+    916,
+    1000,
+    1022,
+    1062
+   ],
+   "ids": [
+    "palm-selbina-1",
+    "palm-selbina-2",
+    "palm-selbina-3"
+   ],
+   "severity": "medium",
+   "category": "readability",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "three palms cover the road south of the outpost",
+   "text": "All three palms stand on the dunes road, against L-07, and the regeneration ticket (#177) asks to move them. The crown of palm-selbina-1 hides the road's bend at about 970,1010 and its trunk crosses the stretch along y 1040; the left fronds of palm-selbina-3 lie over the road at about 976,1025; the trunk of palm-selbina-2 crosses the y 1040 stretch at about 938. At normal size the road seems to end in the palms. Right: the road is seen without a break from the outpost to its end at about 916,1086, and no crown, trunk or frond touches it or its soft edge. West of the road and in its bend there is no room between the ledge end at 942,1006, the road and the cliff, so the group fits on the open sand just east of the road: palm-selbina-3 about 10 px or more further east, the other two beside it, 30 to 60 px apart, clear of the cliff wall-ta7fc6 (its top is at about y 1062 there) and of the ledge ledge-tb7f36. Keep the road and the cliff as they are. The handoff roads-at-data-place still says that palms hide this road on the game map; L-07 goes before that. Also in: G-8.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The three palms now stand on the open sand east of the road, about 33 to 48 px apart, in the same sizes. Their feet are at 1012,1042 (palm-selbina-3), 1059,1051 (palm-selbina-1) and 1036,1074 (palm-selbina-2). The frond nearest the road ends at about x 990, some 11 px from the road's edge. In the preview the road is seen without a break from the outpost to its end at 916,1086, and the group is clear of the cliff wall-ta7fc6 and the ledge ledge-tb7f36. Road and cliff are as they were. The handoff roads-at-data-place now says that L-07 goes before the game map here.",
+     "changed": [
+      "palm-selbina-1",
+      "palm-selbina-2",
+      "palm-selbina-3"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 6: no crown, trunk or frond of the three palms touches the road or its soft edge, and the road runs unbroken from the outpost to its end at about 916,1086. The group stands clear of wall-ta7fc6 and ledge-tb7f36."
     }
    ]
   }

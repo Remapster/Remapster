@@ -1,14 +1,14 @@
 # Decorator, map 45/0, round r0
 
-An alternate of 117/0, run again for a regeneration ticket: the original changed on master. There were no remarks and no findings.
+An alternate of 117/0, run again for a regeneration ticket: the original changed on master. There were no remarks and one finding, F002.
 
 ## This run
-- decor.svg and labels.json are unchanged: they came with the original's changes and with this map's own differences already in them.
-- Looked at the whole map beside the game map, and at the texture of I-5, G-4, J-8, K-4, E-5 and H-13. The decor fits the ground there, and nothing of the crag, the tunnels or the exits is left.
-- The label and leader checks are clear.
+- F002, fixed: the crystal chain at I-5 (crystal-ridge-1) is out, with its group, which was then empty. It came over with the original's last change, but this zone has no chain there: texture, height map, 3D view and game map show none. Nothing is drawn in its place.
+- The rest of decor.svg, and labels.json, are unchanged.
+- Looked at the preview of the whole map beside the game map. The label and leader checks are clear.
 
 ## Changed against the original (in the run of 2026-12-25)
-- Crag of Mea (I-5): landmark, label and leader removed. The ground is plain, and the game map shows nothing there.
+- Crag of Mea (I-5): landmark, label and leader removed, and in this run the crystal chain north of it. The ground is plain, and the game map shows nothing there.
 - The empty groups of the crag, the two tunnels and the four exits removed. The drawing has none of them.
 
 ## Kept

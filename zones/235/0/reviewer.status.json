@@ -207,6 +207,165 @@
      }
     }
    }
+  },
+  {
+   "loop": 6,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #249",
+   "new_remarks": [
+    "cartographer:crossing-gate-north",
+    "cartographer:crossing-gate-south",
+    "cartographer:auction-strip-north",
+    "cartographer:auction-strip-south",
+    "cartographer:auction-hall-no-floor",
+    "decorator:auction-house-gold"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "4b10ccf5c3afc244a9d215cb927ab30edbbd1fb4",
+      "drawing.svg": "f533df05920aad5431d1047db214b1c3ff26c1fd",
+      "labels.json": "0b0859bfa1cec5417cb253827b56c10ad79ec42f",
+      "map.svg": "31119f23db5f60860ba1f7ff8d00e6097fae4bdf"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F055",
+       "role": "compose",
+       "cell": "I-5/d3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The harbour water fades to paper right beside two walls"
+      },
+      {
+       "id": "F056",
+       "role": "cartographer",
+       "cell": "G-8/c2",
+       "severity": "high",
+       "category": "wrong",
+       "title": "ledge-5 closes the head of the sunken stairs from Firewater Circle to the Goldsmiths' street"
+      }
+     ],
+     "remarks": {
+      "cartographer:auction-hall": "a26d63183df6",
+      "cartographer:auction-hall-no-floor": "fa9e1e9caaf5",
+      "cartographer:auction-strip-north": "68aaa0b13bbf",
+      "cartographer:auction-strip-south": "9882fb7f7bca",
+      "cartographer:crossing-gate-north": "d332aa890917",
+      "cartographer:crossing-gate-south": "2ee8462d37e4",
+      "decorator:auction-counter": "6165a5dd6512",
+      "decorator:auction-house-gold": "811494f0eca5",
+      "decorator:labels-balanced": "7943ddcbedb2"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "49bab15d2057892ddb5789c62316bb9157e189e8",
+      "drawing.svg": "3e455b03cdc43fcdd62518707272d3eedf48079e",
+      "labels.json": "0b0859bfa1cec5417cb253827b56c10ad79ec42f",
+      "map.svg": "ee1edf2784a1ab16fc609a0964a6df8bcfc479cb"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F055",
+       "role": "compose",
+       "cell": "I-5/d3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The harbour water fades to paper right beside two walls"
+      }
+     ],
+     "remarks": {
+      "cartographer:auction-hall": "a26d63183df6",
+      "cartographer:auction-hall-no-floor": "fa9e1e9caaf5",
+      "cartographer:auction-strip-north": "68aaa0b13bbf",
+      "cartographer:auction-strip-south": "9882fb7f7bca",
+      "cartographer:crossing-gate-north": "d332aa890917",
+      "cartographer:crossing-gate-south": "2ee8462d37e4",
+      "decorator:auction-counter": "6165a5dd6512",
+      "decorator:auction-house-gold": "811494f0eca5",
+      "decorator:labels-balanced": "7943ddcbedb2"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:auction-hall",
+     "cartographer:crossing-gate-north",
+     "cartographer:crossing-gate-south",
+     "cartographer:auction-strip-north",
+     "cartographer:auction-strip-south",
+     "cartographer:auction-hall-no-floor",
+     "decorator:auction-counter",
+     "decorator:labels-balanced",
+     "decorator:auction-house-gold"
+    ],
+    "remarks": {
+     "cartographer:auction-hall": "a26d63183df6",
+     "cartographer:crossing-gate-north": "d332aa890917",
+     "cartographer:crossing-gate-south": "2ee8462d37e4",
+     "cartographer:auction-strip-north": "68aaa0b13bbf",
+     "cartographer:auction-strip-south": "9882fb7f7bca",
+     "cartographer:auction-hall-no-floor": "fa9e1e9caaf5",
+     "decorator:auction-counter": "6165a5dd6512",
+     "decorator:labels-balanced": "7943ddcbedb2",
+     "decorator:auction-house-gold": "811494f0eca5"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+      "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+      "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "d553008b96cc410e7c3c9c3f30c79563ce31a2f5",
+      "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
+      "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+      "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+      "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+      "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+     },
+     "decorator": {
+      "decorator.feedback.json": "3ebf1eb8400df09381d68e1ee61e5fe15550b187",
+      "drawing.svg": "3e455b03cdc43fcdd62518707272d3eedf48079e",
+      "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
+      "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+      "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+      "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+      "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -239,6 +398,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 5 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 6 started: regeneration ticket #249; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 6 r0: open for the roles: 1 high, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 6 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 6 completed: r1: no open medium+"
   }
  ]
 }

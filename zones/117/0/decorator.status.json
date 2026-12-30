@@ -44,30 +44,66 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9060c58592c680c4820ceb99fcade069b6422aa8",
+    "drawing.svg": "3339a04989dbb130cd7438ca66eaf5a4b801360c",
+    "edges.geojson": "4db4d03cd97f8cb61ddefc119d3f9737d10689fa",
+    "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+    "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+    "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+    "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
+   "id": "crystal-link-short",
    "applies_to": {
     "box": [
-     1096,
+     1156,
      586,
-     1240,
-     796
+     1178,
+     644
     ]
    },
-   "id": "crag-over-walls",
-   "text": "The Crag of Mea is drawn upright, as the game map draws it. It is stretched north so that its spire, horns and feet cover the outline of its real foot. It therefore lies on those walls on purpose, and hides a few px of the floor under its overhanging edge.",
+   "text": "For whoever keeps compose: The crystal chain crystal-ridge-1 runs exactly through the points of the remark crystal-ridges-as-chains, (1167,591) to (1167,639). compose lays one link on its 48 px, but draws it only about 39 px long: the use is 48 by 13.8 px, while the stencil's box is 34 by 12, so its height limits it. The link ends at about y 596 and 634, and about 5 px of wall-18 show as a thin spike at each end. Right is a link as long as its line, so that it hides the wall. The points of the line and of the wall are the editors' and were left. In a trial, a line from (1167,589) to (1167,641) gave two long links and a tiny one, which hid both ends of the wall.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "crag-from-the-front",
+   "applies_to": {
+    "box": [
+     1080,
+     584,
+     1256,
+     808
+    ]
+   },
+   "text": "By the remark crag-front-view the Crag of Mea is the stencil crag, 146 by 139 px, with the middle of its foot at (1168, 793). It stands for a building seen from above whose real foot is wider in the north, so plain floor is drawn where the data has parts of the Crag, such as its two northern feet at about (1108, 660) and (1228, 660). The gap of about 20 px between the crystal chain and the spire is meant too: the remarks give both places.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
-   "id": "arrows-as-feedback",
-   "text": "The remark labels-as-before gives the place of the four exits and of Crag of Mea, with their arrows and the leader. So on purpose: the arrow to Meriphataud Mountains starts at (847, 368), about 45 px west of the open end of its way at (890, 352); the arrow to the Maze of Shakhrami points east from the bend of the covered way, while the way's open end is north at (1424, 544); the arrow to Buburimu Peninsula starts about 10 px south of its way's end; the leader of Crag of Mea has no dot and ends in the open middle of the crag, which is no floor.",
    "applies_to": {
     "box": [
      830,
@@ -76,6 +112,8 @@
      1040
     ]
    },
+   "id": "arrows-as-feedback",
+   "text": "The remark labels-as-before gives the place of the four exits and of Crag of Mea, with their arrows and the leader. So on purpose: the arrow to Meriphataud Mountains starts at (847, 368), about 45 px west of the open end of its way at (890, 352); the arrow to the Maze of Shakhrami points east from the bend of the covered way, while the way's open end is north at (1424, 544); the arrow to Buburimu Peninsula starts about 10 px south of its way's end; the leader of Crag of Mea has no dot and ends in the open middle of the crag, which is no floor.",
    "for": [
     "reviewer"
    ],
@@ -136,6 +174,24 @@
    "outputs": {
     "decor.svg": "96acd64021d5a815744b77aceffc2ba47df7db9b",
     "labels.json": "d069d61b65d30ec214b63b11bb6fd5d919f505da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9060c58592c680c4820ceb99fcade069b6422aa8",
+    "drawing.svg": "3339a04989dbb130cd7438ca66eaf5a4b801360c",
+    "edges.geojson": "4db4d03cd97f8cb61ddefc119d3f9737d10689fa",
+    "features.geojson": "9e6c99164a1fda4de7366159f9eb3c7a20b90f46",
+    "frame.json": "84727dea4da1f1332e02bb661155708c9ef91611",
+    "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+    "walkable.geojson": "cbbd3a79e5831a3b35cc2f0950743a9b4ee44622"
+   },
+   "outputs": {
+    "decor.svg": "2a61f280381e2d05cb0712765d1f5352bde69bec",
+    "labels.json": "45aa4c8afa0a0f3b403ce0d0d414e4a7b8b26577"
    }
   }
  ]

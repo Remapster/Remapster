@@ -12,6 +12,7 @@ some length: else the walker gets into closed wood through a crack, and runs all
 
 What the data cannot tell is `doubtful`, with the reason: a large ground past an exit, ground behind a door that nobody comes to, or past a
 block that the server carries people over. A map nobody is known to arrive on is doubtful as a whole. It only informs."""
+import copy
 import dataclasses
 import json
 import math
@@ -40,7 +41,7 @@ EDGE = 1.5                                        # yalm: floor this near a plac
 THIN = 2.0                                        # yalm: a strip out of reach in which no point lies this far from its edge is the foot of a wall
 DOORSTEP = 6.0                                    # yalms round a door within which the ground before it is looked for, when none lies at it
 APART = 40.0                                      # yalms between the two doors of a pair, at the least
-PASSAGE = 12000.0                                 # yalm²: past an exit, a passage or a hollow of up to this size is part of the way out
+PASSAGE = 12000.0                                 # yalm²: past an exit, a passage or a hollow of up to this size is part of the way out, and an arena is no larger
 KERB = .5                                         # yalms: people step up as much (SPEC 55), the walker's own feet .45
 PIECE = 60.0                                      # yalm²: a smaller piece out of reach is a rock or a crate, and not told apart
 WARPS = ('homepoint', 'survival_guide', 'unity_arrival', 'voidwatch_arrival', 'verdical_conflux', 'waypoint', 'protowaypoint', 'eschan_portal',
@@ -53,11 +54,14 @@ ENTRIES = ('zone', 'map', 'land')                 # and at these, when nothing e
 
 
 class Flood:
-    """What people reach over a walker.Ground, place by place: `kind` and, of the doubtful, `why`."""
+    """What people reach over a walker.Ground, place by place: `kind` and, of the doubtful, `why`. The ground stays as it is: `g` has
+    links of its own."""
 
     def __init__(self, ground):
         from scipy.spatial import cKDTree
         from .walker import DIRS, SPACING
+        ground = copy.copy(ground)
+        ground.to = ground.to.copy()
         self.tree = cKDTree(np.stack([ground.x, ground.n], 1))
         falls = ground.h[:, None] - ground.h[np.maximum(ground.to, 0)] > FALL
         p, k = np.nonzero(ground.backs() & ~falls)
@@ -233,11 +237,14 @@ def flood(fl, boxes, markers, off, blocks=()):
         beside.append(at[fl.size[fl.part[at]] >= SOME])
     for at in beside + [fl.inside(b, 1.5) for b, _ in boxes if b.kind in ('_', 'm', 'z')]:
         seen[np.unique(fl.part[at])] += 1
+    past = {int(p) for x, n, (dx, dn) in blocks for k in (-BESIDE, BESIDE) for p in fl.part[fl.largest(fl.near(x + k * dx, n + k * dn, 2))][:1]}
     for (name, x, n), at in zip(markers, beside):
         about = fl.near(x, n, max(off, NEAR))
         there = fl.kind[about]
         if name.startswith(WARPS + ENTRIES) and len(at) and not ((there == FOOT) if name.startswith(WARPS) else (there > 0)).any():
-            fl.go(take(name, fl.visited(about, seen)), FOOT)
+            at = fl.visited(about, seen)              # nearly all these places are estimates: none alone puts people into an arena
+            if fl.size[fl.part[at[0]]] / 4 > PASSAGE or fl.part[at[0]] not in past:
+                fl.go(take(name, at), FOOT)
     for a, b in twins([b for b, _ in boxes if b.kind == '_']):       # through one, and out at the other
         for x, y in ((a, b), (b, a)):
             got, at = fl.kind[fl.inside(x, 1.5)], fl.inside(y, 1.5)
@@ -310,6 +317,24 @@ def stops_of(client, zone):
             x, _, n, _, turn = struct.unpack_from('<5f', d, b + 0x10)
             out.append((x, n, (math.sin(turn), math.cos(turn))))
     return out
+
+
+_kept = {}                                        # the last map's flood: `stops` needs it, and the stage after it as well
+
+
+def flooded(bundle, client, ground=None):
+    """(the Flood of the map from where people arrive, the zone's boxes with their roles, the names of the places they arrive at). With the
+    `ground` of the stage before, it is kept for the next call, which then makes none."""
+    from . import stops
+    got = _kept.pop(bundle.map, None) if ground is None else None
+    _kept.clear()
+    if got is None:
+        fl = Flood(stops.take_ground(bundle, client) if ground is None else ground)
+        frame, (boxes, markers) = bundle.frame(), arrivals(bundle, client)
+        got = fl, boxes, flood(fl, boxes, markers, 4 / frame['s'], stops_of(client, frame['zone']))       # 16 px
+        if ground is not None:
+            _kept[bundle.map] = got
+    return got
 
 
 # ---- the file --------------------------------------------------------------------------------------------------------------
@@ -397,16 +422,13 @@ def shapes(bundle, s, code, on, level):
 def build(bundle, client):
     """reachable.geojson: the parts of walkable.geojson's floor that people reach (`reachable`, `by` foot or drop) and those nobody can be
     sure of (`doubtful`, `why`). What is in walkable.geojson and not here is out of reach. `start` in its head: known or unknown."""
-    from . import stops
     from .bundle import feature, stable_id
     t0, frame = time.time(), bundle.frame()
     s, rc = B.load_spans(bundle.path('nav', 'main.spans.npz')), R.load(bundle, ('reached', 'level'))
     on, off = rc['main_reached'] & R.passable(s, frame['params']), NF.by_bake(bundle)[0].get('main')
     if off is not None:
         on &= ~off
-    fl = Flood(stops.take_ground(bundle, client))
-    boxes, markers = arrivals(bundle, client)
-    names = flood(fl, boxes, markers, 4 / frame['s'], stops_of(client, frame['zone']))       # 16 px
+    fl, boxes, names = flooded(bundle, client)
     code = of_spans(s, on, fl)
     known = bool(np.isin(code % 8, (FOOT, DROP)).any())
     if not known:                                    # nobody is known to come to this map

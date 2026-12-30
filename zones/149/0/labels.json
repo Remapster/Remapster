@@ -78,16 +78,16 @@
         "valign": "middle",
         "wrap": 320
       },
+      "leader": {
+        "shape": "straight",
+        "start": "dot"
+      },
       "link": {
         "zone": 150
       },
       "note": "exits.json: the exit label compose generates (rid:z454>z463); no room beside the exit inside the fort, so it stands outside with a leader and no arrow",
       "style": "label.exit",
-      "type": "exit",
-      "leader": {
-        "shape": "straight",
-        "start": "dot"
-      }
+      "type": "exit"
     },
     {
       "anchor": {
@@ -107,23 +107,23 @@
         "valign": "middle",
         "wrap": 320
       },
-      "link": {
-        "zone": 150
-      },
-      "note": "exits.json: the exit label compose generates (rid:z456>z465); no room beside the exit inside the fort, so it stands outside with a leader and no arrow",
-      "style": "label.exit",
-      "type": "exit",
       "leader": {
-        "shape": "straight",
-        "start": "dot",
+        "attach": "bottom",
         "points": [
           [
             74,
             -318
           ]
         ],
-        "attach": "bottom"
-      }
+        "shape": "straight",
+        "start": "dot"
+      },
+      "link": {
+        "zone": 150
+      },
+      "note": "exits.json: the exit label compose generates (rid:z456>z465); no room beside the exit inside the fort, so it stands outside with a leader and no arrow",
+      "style": "label.exit",
+      "type": "exit"
     },
     {
       "anchor": {
@@ -173,154 +173,154 @@
         "valign": "middle",
         "wrap": 320
       },
+      "leader": {
+        "attach": "left",
+        "shape": "straight",
+        "start": "dot"
+      },
       "link": {
         "zone": 150
       },
       "note": "exits.json: the exit label compose generates (rid:z45a>z469); no room beside the exit inside the fort, so it stands outside with a leader and no arrow",
       "style": "label.exit",
-      "type": "exit",
-      "leader": {
-        "shape": "straight",
-        "start": "dot",
-        "attach": "left"
-      }
+      "type": "exit"
     },
     {
-      "id": "water.pechune",
-      "type": "water_name",
       "anchor": {
         "map": [
           1056,
           745
         ]
       },
+      "id": "water.pechune",
       "label": {
-        "text": "The Pechune",
+        "align": "center",
         "offset": [
           69,
           -59
         ],
-        "align": "center",
+        "text": "The Pechune",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1105, 690)"
+      "note": "gamemap: printed at (1105, 690)",
+      "type": "water_name"
     },
     {
-      "id": "water.rofeule",
-      "type": "water_name",
       "anchor": {
         "map": [
           536,
           935
         ]
       },
+      "id": "water.rofeule",
       "label": {
-        "text": "The Rofeule",
+        "align": "center",
         "offset": [
           -109,
           -50
         ],
-        "align": "center",
+        "text": "The Rofeule",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (427, 885)"
+      "note": "gamemap: printed at (427, 885)",
+      "type": "water_name"
     },
     {
-      "id": "place.devils-finger",
-      "type": "place",
       "anchor": {
         "map": [
           1251,
           1016
         ]
       },
+      "id": "place.devils-finger",
       "label": {
-        "text": "Devil's Finger",
+        "align": "left",
         "offset": [
           394,
           28
         ],
-        "align": "left",
+        "text": "Devil's Finger",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1785, 1068)",
       "leader": {
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "gamemap: printed at (1785, 1068)",
+      "type": "place"
     },
     {
-      "id": "place.maison",
-      "type": "place",
       "anchor": {
         "map": [
           530,
           1152
         ]
       },
+      "id": "place.maison",
       "label": {
-        "text": "Maison de\nBeaulaurand",
+        "align": "center",
         "offset": [
           -160,
           271
         ],
-        "align": "center",
+        "text": "Maison de\nBeaulaurand",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (370, 1423)",
       "leader": {
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "gamemap: printed at (370, 1423)",
+      "type": "place"
     },
     {
-      "id": "building.abbey",
-      "type": "building",
       "anchor": {
         "map": [
           1047,
           1064
         ]
       },
+      "id": "building.abbey",
       "label": {
-        "text": "Bellenorque Abbey",
+        "align": "center",
         "offset": [
           308,
           498
         ],
-        "align": "center",
+        "text": "Bellenorque Abbey",
         "valign": "middle"
       },
-      "note": "gamemap: printed at (1235, 1547); moved right so that the leader keeps off the way south of the abbey",
       "leader": {
+        "attach": "left",
         "shape": "straight",
-        "start": "dot",
-        "attach": "left"
-      }
+        "start": "dot"
+      },
+      "note": "gamemap: printed at (1235, 1547); moved right so that the leader keeps off the way south of the abbey",
+      "type": "building"
     },
     {
-      "id": "door.elevator",
-      "type": "door",
       "anchor": {
         "map": [
           1009,
           1070
         ]
       },
+      "id": "door.elevator",
       "label": {
-        "text": "Elevator",
+        "align": "center",
         "offset": [
           -143,
           30
         ],
-        "align": "center",
+        "text": "Elevator",
         "valign": "middle"
       },
-      "note": "brief: the lift at the west edge of the abbey hill (E-10)",
       "leader": {
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "note": "brief: the lift at the west edge of the abbey hill (E-10)",
+      "type": "door"
     }
   ],
   "units": "px"

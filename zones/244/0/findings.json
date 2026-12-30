@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "244/0",
- "next_id": 8,
+ "next_id": 10,
  "rounds": [
   {
    "loop": 1,
@@ -248,6 +248,85 @@
     "J-12": "The residential way ends at its zone line and stays open. The ring crosses only the shaft of the blue arrow, not its head, which E-05 allows; on the game map the arrow starts past the ring."
    },
    "summary": "Upper Jeuno reads well and follows the game map: the street, courts and flights are open, the gold buildings, towers and rings are in place, all four exits are open and every label is clear. Only two low blemishes are left, both in the tower plaza: a circle in the pillar that is on neither the game map nor in the data, and a paper fill over paving that people walk on."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-30T08:54Z",
+   "reviewed": {
+    "decor.svg": "161831821a3c35682e850af550826cb7233497a8",
+    "drawing.svg": "66627aa9b39bd4178dc64421018d4033bffd2267",
+    "labels.json": "677c6d7ef64f2dc7519745447340f0a08f38db71",
+    "map.svg": "f70815d1585b50cb22fc0a82b206a7a7194c141b"
+   },
+   "coverage": {
+    "H-2": "the shapes here are the scroll of the game map's own title banner; the data has nothing here. Right to leave out: mapgen sets its own title",
+    "E-4": "exit arrow and the road's faded west side, as on the game map; the arrow's tail lies on the last pale bit of floor, no line is touched",
+    "F-4": "road past the exit fades out where the game map lets it fade; gatehouse corner meets the road's side",
+    "E-5": "west side of the road and the corner of the gatehouse meet; clean",
+    "F-5": "gatehouse open from end to end, both side blocks closed with paper inside, as texture and game map have them; the exit line lies in the open way",
+    "G-5": "north tower gold with its two roof lines, against the street wall as on the game map; leader of M & P's Market passes well clear of it",
+    "G-6": "pier block joined to both walls; the market's gold stops short of the game map's on its north and south sides: raised. Its door _6s3 is hidden in the gold (R-06); the leader crosses the street's edge once and its dot has room all round",
+    "H-6": "strip round the market is out of reach but shows as open floor, as the gold is too small: raised with G-6. The landing nobody reaches is rightly at half strength (F-03)",
+    "F-6": "street wall runs straight into the pier, pier and gold house join; the floor tip shown past the wall is under the gold",
+    "E-7": "west landing at half strength, as nobody reaches it; the eatery's leader crosses open paper only",
+    "F-7": "west court open to the street over its long steps, which the texture shows; gold houses close it, their doors _6s1 and _6s2 stay hidden (R-06); the eatery's dot is well inside the gold",
+    "G-7": "stables room dashed under the street with its door gap to the yard; its dot now stands clear, about 13 px from the dashed wall; yard one step darker, stair open to the street; fence and gate gap as on the game map; Artisan Bridge begins here in the type place, turned along the street",
+    "H-7": "east tower whole and gold; yard wall closed; Viette's leader now runs clear of the hall's corner and crosses gold edges only",
+    "H-8": "alley steps where the texture has them; gold houses on both sides hide doors _6s7 and _6sa (R-06); Viette's dot has clear gold all round; the end of the pit is closed",
+    "I-7": "hall in gold as on the game map; Viette's leader enters it well away from the corner at (1131,877)",
+    "I-8": "the alley's end behind the rope barrier is drawn as open floor, though people cannot get there and the game map closes it: raised. Hall gold and end walls otherwise fit",
+    "F-8": "gold houses and annex as on the game map, with the slit between two of them; no floor shows past them",
+    "G-8": "Artisan Bridge has the type place (N-03), turned along the street where the game map prints it; looked at zoom 16, it passes between the two piers without touching either, a good 2 px from their edges. The checks' crossings are the corners of its text box, and the letters stay west of the grid line at 960. The shaft is closed and filled as a pit (W-12), the steps of the houses stay visible",
+    "F-9": "west hall gold, its back strip closed at the end; landing at half strength joins it",
+    "G-9": "south-west court: ledges with gaps only at the three flights, each with its steps in the texture; doorstep of the infirmary drawn; the 5 px between ledge-t9b372 and the infirmary is the narrow strip behind the ledge, as on the game map",
+    "F-10": "landing pale and joined to the infirmary; Infirmary Monberaux's leader on open paper",
+    "G-10": "infirmary gold hides doors _6s8 and _6sb (R-06); its dot is well inside, the temple's leader passes far from the corner",
+    "H-9": "temple gold with its middle line, terrace closed but for the two flights the texture has; the shields' dot stands clear in the shop's southern half, behind the counter, and stays there as the remark asks",
+    "I-9": "street wall and the crate nook follow the data; shields' leader leaves through the shop's free wall, clear of the corner; outer ring meets the wall",
+    "H-10": "terrace closed; temple dot sits in the middle of the western roof half; rings meet the street wall and pier",
+    "I-10": "narrow gate between two piers is open into the plaza; the pillar is a plain square with paper inside now; low side steps as in the texture",
+    "H-11": "way to Lower Jeuno goes under the tower dashed and fades out as on the game map; both rings pass clear of it; the arrow begins past its end",
+    "I-11": "plinth has its outline and the street floor inside; three ways leave the plaza open, each with its wooden steps; ring meets the residential way's walls",
+    "J-10": "way to Ru'Lude Gardens opens from the plaza over its steps, then dashed under the tower and fading; its arrow starts past it, clear of the rings' lines at its tail",
+    "J-11": "residential way wide and open, east side follows the data; great ring meets its wall on both sides as on the game map",
+    "J-12": "residential way ends open at its exit with nothing drawn past it (E-07); the blue arrow's shaft crosses the ring, its head is clear of every line"
+   },
+   "remarks": {
+    "cartographer:shaft-as-pit": "followed: wall-taa00b is one closed line round the shaft, filled brown, with its north side on the end of the yard's ledge",
+    "decorator:viette-leader-corner": "followed: the name stands between the grid lines at 704 and 832, the leader bends at (1228,768) and keeps clear of the hall's corner",
+    "decorator:stables-dot": "followed: dot at (920,874), bend at (1200,681), the name where it was",
+    "decorator:temple-dot": "followed: dot at (1000,1220), in the middle of the western half of the roof",
+    "decorator:shields-dot": "followed: dot at (1080,1110); the leader leaves through the shop's free wall. It is behind the counter, off the data's floor, but inside the shop, and the remark goes first"
+   },
+   "summary": "Upper Jeuno reads well, and Artisan Bridge now has the type place, turned along its street without touching a wall. One thing sends the map back: the east alley is drawn open past the rope barrier that closes it. The gold of M & P's Market is also shorter than on the game map, a low finding; both older findings in the tower plaza are fixed."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-30T08:59Z",
+   "reviewed": {
+    "decor.svg": "09b0aa0cdfc76d5e513968e5a04b4e55ecb9d966",
+    "drawing.svg": "edbb02bdae0eaf6d05d143bbdfa0a9b8c70a6f79",
+    "labels.json": "677c6d7ef64f2dc7519745447340f0a08f38db71",
+    "map.svg": "d8e29c69534bb0bcdf0586aece80ba1bd96e521b"
+   },
+   "coverage": {
+    "F-5": "unchanged: gatehouse open from end to end, both side blocks closed",
+    "G-5": "unchanged: north tower gold against the street wall; the market's leader stays clear of it",
+    "F-6": "unchanged: wall, pier and gold house join",
+    "G-6": "the market's gold now reaches the court wall, so no false way round the shop is left; front line, steps and dot are where they were, door _6s3 is hidden in it (R-06)",
+    "F-7": "unchanged: west court open over its steps, gold houses round it",
+    "G-7": "unchanged: stables room dashed with its door gap, yard and stair open, the start of Artisan Bridge in the type place",
+    "H-6": "gold fills the court up to its wall, the strip nobody reaches is gone from sight; the pale landing still meets the wall",
+    "H-7": "unchanged: tower, yard wall and Viette's leader clear",
+    "I-7": "the new wall-8 starts on the hall's edge; behind it wall-7 is at half strength and joins the hall's corner",
+    "H-8": "wall-t33cf5 is only shorter at its far end, nothing changed here: alley steps, doors' steps and Viette's dot are fine",
+    "I-8": "wall-8 closes the alley where the rope and the game map's line are and ends on both halls; the end wall behind it steps back. Its last 4 px at the southern hall are still dark, a joint too small to raise",
+    "H-9": "unchanged: temple terrace open at its two flights, shields' dot clear",
+    "I-9": "unchanged: street wall, nook and ring join"
+   },
+   "summary": "Both findings of the last review are fixed: the east alley is closed at its rope barrier, and the gold of M & P's Market fills its court as on the game map. Artisan Bridge keeps the type place inside its street. Nothing is left open."
   }
  ],
  "findings": [
@@ -514,7 +593,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Circle in the plaza's pillar is not on the game map",
@@ -526,6 +605,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "plaza-pillar is taken out. The block wall-6 stands as a plain square with paper inside.",
+     "changed": [
+      "plaza-pillar"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the circle is gone; the pillar wall-6 is a plain square with paper inside, as on the game map"
     }
    ]
   },
@@ -544,7 +640,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Paper in plaza-plinth hides floor people walk on",
@@ -556,6 +652,120 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "plaza-plinth has no fill any more, so the street floor shows inside. Its outline is where it was.",
+     "changed": [
+      "plaza-plinth"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "plaza-plinth keeps its outline and shows the street floor inside"
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "cartographer",
+   "cell": "I-8/b2",
+   "box": [
+    1112,
+    922,
+    1182,
+    1008
+   ],
+   "ids": [
+    "wall-t33cf5",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "East alley is open past the rope barrier that closes it",
+   "text": "The east alley looks open to its end, but people are stopped at a rope barrier across its whole width. Three sources agree on the place: the game map draws a line from about (1116,954) to (1144,1006) and gives the ground behind it no floor colour; in 3D (view from (1100,980), yaw 60) posts with a rope and a sign stand there; the reached floor ends along it, and the brief lists the 172 square yalms behind it as out of reach. walkable runs on past it, but that is all floor, reached or not. Right: one straight built wall line across the alley at the barrier, from the north hall's edge at about (1114,952) to the south hall's edge at about (1146,1005), ending on both (W-08, W-04). The part behind it stays drawn with its floor, but its own walls, the stretch of wall-t33cf5 from (1160,925) to (1178,988), get data-unreached so that they step back (F-03); split the wall for that. The lines of the gold halls stay as they are. Also in: I-7.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Seen in 3D, on the game map and in the reached floor: the rope closes the whole width. wall-8 is one straight built wall across the alley, from (1114,952) on the north hall's edge to (1146,1006) on the south hall's edge. The end wall behind it, from (1160,925) to (1178,988), is split off wall-t33cf5 as wall-7 with data-unreached. The floor behind stays, and so do the lines of the gold halls.",
+     "changed": [
+      "wall-8",
+      "wall-7",
+      "wall-t33cf5"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-8 closes the alley from hall to hall at the barrier, as on the game map; the floor behind stays and its end wall wall-7 is at half strength"
+    }
+   ]
+  },
+  {
+   "id": "F009",
+   "role": "decorator",
+   "cell": "G-6/d3",
+   "box": [
+    915,
+    736,
+    1000,
+    830
+   ],
+   "ids": [
+    "house-market"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "Gold of M & P's Market is shorter than on the game map",
+   "text": "house-market is about 52 px long from north-west to south-east; the game map's gold is about 68 px long and reaches almost to the court wall on the north and on the south. From above in 3D (view from (953,780), pitch -89, height 40) the roof covers the same length. Our shape leaves a strip of open floor round the shop that looks like a way round it, but the brief lists that strip (196 square yalms) as out of reach, and the game map shows no floor there. Right: the gold as the game map has it (R-06), with corners at about (920,760), (957,740), (994,794) and (957,822). The front with the steps, the leader and its dot can stay. Also in: H-6.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The gold of house-market now fills the court: its north, east and south edges lie on the street wall wall-t52260 (R-06), its front is on the same line as before, only longer. Corners (917,760), (962,734), (1001,803), (958,828), so 3 to 11 px further out than the corners you gave: the game map shows one single line on each of those three sides, and with your corners a sliver of floor about 5 px wide would have stayed between two lines. The strip that looked like a way round the shop is gone. Steps, leader and dot are unchanged.",
+     "changed": [
+      "house-market"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the gold reaches the court wall on three sides and hides the strip nobody reaches. It is a few px larger than the corners I gave, which is better: the game map has one line there, and no sliver of floor is left"
     }
    ]
   }

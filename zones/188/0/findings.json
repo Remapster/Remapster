@@ -44,6 +44,51 @@
     "whole": "Beside the original only the listed places, exits, names and title differ; the ids in both files say the same. Game map and texture show no other way, wall, road, water or building that this zone has otherwise. No exits, so no arrows to check. Quadrangle and Upper Auction House stand as on the original; that leader crosses the same lines there."
    },
    "summary": "The map follows its approved original and shows what Dynamis changes: the embassy rooms, the room over the north corridor, the two rooms beside the hall and both exits are gone, and the ways that led out are closed. The palace keeps its gold and has lost its name, as nobody can go in. No fault found."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T09:16Z",
+   "reviewed": {
+    "decor.svg": "4b52fb3b88f00b636232cc4b87e487c3cafd1738",
+    "drawing.svg": "6d7c41398b035699cfa74a1023d9955b8bf62bb2",
+    "labels.json": "7f249177156162dadb2895fa2bc669bc551006b8",
+    "map.svg": "0ae35006813b37231089cc3666570069847055e2"
+   },
+   "coverage": {
+    "S1": "The palace roof still stands in the 3D view and the game map fills it with gold, so the gold stays (R-06); only its inner rooms are gone. No name, as nobody can go in (N-15).",
+    "S2": "The north corridor lies open with solid walls and three stair lines where the texture has the steps; the gallery ends in a closed wall at y 798. The ring meets the corridor walls. The east side room is gone: behind its shut door the 3D view shows open air.",
+    "S3": "The west side room is gone as in the 3D view; the small room before its shut door is closed at its end. The game map's gold there is a known difference.",
+    "S4": "The embassy rooms, their name and leader are gone; the dashed line under the balcony is closed at the shut door. Beds, stairs and street are as on the original.",
+    "S5": "South gate: the wall closes at y 1362, where the floor data ends and stops.geojson has an unseen wall just behind (y 1365). The gate building stays as the game map draws it. Lifts: gold over the cages as on the game map, no arrow or name. South embassy rooms gone, balcony line closed.",
+    "S6": "The embassy rooms, their name and leader are gone; the balcony line is closed at the shut door. The dashed bridge sides, bed and stairs are as on the original.",
+    "whole": "Beside the original only the listed places differ; rings, platforms, pillars and floor are alike, and the game map and texture show no further way or building. No exits here, so no arrows. The auction house leader is that of the original."
+   },
+   "summary": "The map follows its approved original and shows what Dynamis changes: the embassy rooms, the room over the north corridor, the two rooms beside the hall and both exits are gone, and the ways that led out are closed. The palace keeps its gold without its name, as nobody can go in. No fault found."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-30T12:25Z",
+   "reviewed": {
+    "decor.svg": "4b52fb3b88f00b636232cc4b87e487c3cafd1738",
+    "drawing.svg": "01ef9df042e74858794afcc39b5a4d6b55b34641",
+    "labels.json": "7f249177156162dadb2895fa2bc669bc551006b8",
+    "map.svg": "b1b8a5657ce9a7f2f16589143307aa12da355c8f"
+   },
+   "coverage": {
+    "S1": "Place 1: the palace roof still stands and the game map fills it with gold, so the gold stays (R-06). Its name is gone, as nobody can go in (N-15).",
+    "S2": "Places 5, 7 and 8: the room over the corridor is gone, the corridor to the palace garden is open with solid walls and three stair lines where the texture has steps. The gallery is closed at y 798. The gold room to the east is gone; the 3D view shows no building behind its shut door.",
+    "S3": "Place 6: the gold room to the west is gone; the 3D view shows no building behind its shut door. The small bay beside the hall stays closed, as the data has it.",
+    "S4": "Place 2: the embassy room and its name are gone, the door in the court is shut, planters and stairs stay. The brown of the two western pits meets its lines.",
+    "S5": "Place 3 and the remark: the embassy room and its name are gone. All five pits are brown up to their lines, the stairs, the court, the planter and the covered way beside them stay clear of the brown.",
+    "S6": "Places 4, 9 and 10: the embassy room and its name are gone. The south way ends in a wall where the walkable floor ends, with an unseen wall just behind. The gold lift building closes the lift way; no arrow or exit name is left.",
+    "whole": "Beside the original only the listed places and the five pits differ; the ids of both files agree with that. Rings, platforms, auction house and Quadrangle are alike, and the game map and texture show no other way, wall or building. No exit, so no arrow or exit name."
+   },
+   "remarks": {
+    "cartographer:quadrangle-pits-brown": "followed: all five lines carry data-pit, are filled brown right up to the line with no floor showing, and keep the original's outline; the two wells in the hall are brown as before"
+   },
+   "summary": "The map follows its approved original and shows what Dynamis changes: the embassy rooms, the room over the north corridor, the two rooms beside the hall and both exits are gone, and the ways that led out are closed. The five openings round the Quadrangle are now brown pits, as the editor asks for this map alone. No fault found."
   }
  ],
  "findings": []

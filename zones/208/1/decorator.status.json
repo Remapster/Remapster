@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,12 +33,29 @@
     "trim.json": "fb410f629db97ac256f9a67eb6eedd4afedcae20",
     "walkable.geojson": "9fa3662e415841feb83fc1b057c99f74cfb2a1b7"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "175eced23669249ae20ccdd978a7379514454330",
+    "drawing.svg": "9f119827187eb5e8cb5ae6e8b4683cc5daa17f18",
+    "edges.geojson": "d817c9d314550b095fb0f44ec9b74ea2b7270e4b",
+    "features.geojson": "f69cead419ca20317d075889650c00f9ff112fc0",
+    "frame.json": "5ffbf0a1153e0a5995b4fd9a8741f66d240900d8",
+    "trim.json": "fb410f629db97ac256f9a67eb6eedd4afedcae20",
+    "walkable.geojson": "9fa3662e415841feb83fc1b057c99f74cfb2a1b7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "slopes-are-ramps",
-   "text": "No stairs on this map: the climbs in the two desert corridors (x 595 to 620 at y 640, y 660 to 690 at x 640, y 470 to 560 at x 1536) are smooth in the height map and in 3D, with no lines across them in the texture. They stay plain floor (F-08).",
    "applies_to": {
     "box": [
      590,
@@ -47,6 +64,8 @@
      700
     ]
    },
+   "id": "slopes-are-ramps",
+   "text": "No stairs on this map: the climbs in the two desert corridors (x 595 to 620 at y 640, y 660 to 690 at x 640, y 470 to 560 at x 1536) are smooth in the height map and in 3D, with no lines across them in the texture. They stay plain floor (F-08).",
    "for": [
     "reviewer"
    ],
@@ -55,26 +74,44 @@
    "at": "2026-12-27"
   },
   {
-   "id": "broken-slabs-no-arrows",
-   "text": "No red one-way arrows at the broken south ends of the great hall and the square hall: people walk between hall and sand through the gap in the ledge, so the ledge is no one-way route, and the slab tops are too small and lead nowhere.",
    "applies_to": {
     "box": [
-     1136,
+     1139,
      845,
-     1300,
-     916
+     1296,
+     912
     ]
    },
+   "id": "great-hall-drop-arrow",
+   "meant": true,
+   "text": "By the remark hall-south-drop-arrows one red one-way arrow, K 0.5, crosses the south edge of the great hall at (1206, 877), pointing south (E-09): people drop to the sand and get no way back up. So exit z5s0 cannot be reached on foot from the rest of the map. The slab tops get no arrows, by the same remark.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "egg-racks-drawn",
-   "text": "The six rows of eggs in slings in the middle east chamber are drawn from the data as a small decoration. The game map does not show them; they set this chamber apart from the five others.",
+   "applies_to": {
+    "box": [
+     627,
+     1230,
+     785,
+     1296
+    ]
+   },
+   "id": "square-hall-drop-arrow",
+   "meant": true,
+   "text": "By the remark hall-south-drop-arrows one red one-way arrow, K 0.5, crosses the south edge of the square hall at (694, 1261), pointing south (E-09). stops.geojson gives a way back up for some drops along this edge; the remark, from tries in the game, says there is none and counts more. The slab tops get no arrows.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
    "applies_to": {
     "box": [
      1255,
@@ -83,12 +120,28 @@
      1564
     ]
    },
+   "id": "egg-racks-drawn",
+   "text": "The six rows of eggs in slings in the middle east chamber are drawn from the data as a small decoration. The game map does not show them; they set this chamber apart from the five others.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "feature": "z5s0"
+   },
+   "id": "desert-exit-one-way",
+   "meant": true,
+   "text": "Exit z5s0 to Eastern Altepa Desert cannot be reached from the other exits: the way from it leads over the one-way drop of the great hall. The remarks hall-south-edges-whole and hall-south-drop-arrows say so. People can leave by it as long as they have not dropped, so its brown exit arrow stays.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -106,6 +159,24 @@
    },
    "outputs": {
     "decor.svg": "68faa0fab1a22886db73883fb4cd5a3c25a4dfd2",
+    "labels.json": "5f753eb328079418b3c0dcead6aa819a74837fd8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "175eced23669249ae20ccdd978a7379514454330",
+    "drawing.svg": "9f119827187eb5e8cb5ae6e8b4683cc5daa17f18",
+    "edges.geojson": "d817c9d314550b095fb0f44ec9b74ea2b7270e4b",
+    "features.geojson": "f69cead419ca20317d075889650c00f9ff112fc0",
+    "frame.json": "5ffbf0a1153e0a5995b4fd9a8741f66d240900d8",
+    "trim.json": "fb410f629db97ac256f9a67eb6eedd4afedcae20",
+    "walkable.geojson": "9fa3662e415841feb83fc1b057c99f74cfb2a1b7"
+   },
+   "outputs": {
+    "decor.svg": "d7163518261d3eda350e5c74c0dd78246f01072b",
     "labels.json": "5f753eb328079418b3c0dcead6aa819a74837fd8"
    }
   }

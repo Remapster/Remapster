@@ -36,6 +36,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "10a23e7b25759f2d68734c0288e56fe6ace432d5",
+    "edges.geojson": "1ebf30f4d3f1aa5e70c901f272b1c6f919904236",
+    "features.geojson": "44348d3cd747fa5505f5e8b7a5de996e2a730816",
+    "frame.json": "a75a273b35e41d453081889413d384dd411a1acc",
+    "trim.json": "3907cc9e204f9d67c659565c9355231e53e2f875",
+    "walkable.geojson": "dfa65c67784bb5da29b6301d54b2d9fb47bdce2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -51,9 +69,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "west-separate",
-   "meant": true,
-   "text": "The western part has no way on this map to the rest: people reach it from Nashmau and by its tunnels. Four exits there are therefore cut off from the others, and that is right.",
    "applies_to": {
     "box": [
      520,
@@ -62,6 +77,9 @@
      1430
     ]
    },
+   "id": "west-separate",
+   "meant": true,
+   "text": "The western part has no way on this map to the rest: people reach it from Nashmau and by its tunnels. Four exits there are therefore cut off from the others, and that is right.",
    "for": [
     "decorator",
     "reviewer"
@@ -71,8 +89,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "water-holes",
-   "text": "The floor has holes for the marsh and for the ponds at 1104,912; 1233,1043; 1234,1072; 1361,979; 1360,1010; 1361,1038; and 720,1357. They wait for your water; the shores inside the floor have no line yet. The islet in the marsh is floor and joins the east shore by a narrow bank. The big tree of the marsh stands on it.",
    "applies_to": {
     "box": [
      1060,
@@ -81,6 +97,8 @@
      1309
     ]
    },
+   "id": "water-holes",
+   "text": "The floor has holes for the marsh and for the ponds at 1104,912; 1233,1043; 1234,1072; 1361,979; 1360,1010; 1361,1038; and 720,1357. They wait for your water; the shores inside the floor have no line yet. The islet in the marsh is floor and joins the east shore by a narrow bank. The big tree of the marsh stands on it.",
    "for": [
     "decorator"
    ],
@@ -100,8 +118,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "camp-tunnel-end",
-   "text": "The way west of the camp, behind door _272, turns south and ends with the data at 1328,1184. No zone line is given there, so it fades out without an exit label.",
    "applies_to": {
     "box": [
      1320,
@@ -110,6 +126,8 @@
      1190
     ]
    },
+   "id": "camp-tunnel-end",
+   "text": "The way west of the camp, behind door _272, turns south and ends with the data at 1328,1184. No zone line is given there, so it fades out without an exit label.",
    "for": [
     "decorator",
     "reviewer"
@@ -119,8 +137,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "camp",
-   "text": "Camp with two tents near 1393,1139 and 1407,1139, and a wooden gate with a walkway across the way at 1424,1118. Neither is drawn: the floor is open there.",
    "applies_to": {
     "box": [
      1380,
@@ -129,6 +145,8 @@
      1180
     ]
    },
+   "id": "camp",
+   "text": "Camp with two tents near 1393,1139 and 1407,1139, and a wooden gate with a walkway across the way at 1424,1118. Neither is drawn: the floor is open there.",
    "for": [
     "decorator"
    ],
@@ -137,8 +155,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ruin",
-   "text": "Broken stone walls, about 3 yalm high. The larger ones are drawn as built walls with open ends on purpose; the pillars, the straight piece at 639-648,1216 and the stub at 687,1251 are left out. The game map shows none.",
    "applies_to": {
     "box": [
      612,
@@ -147,6 +163,8 @@
      1264
     ]
    },
+   "id": "ruin",
+   "text": "Broken stone walls, about 3 yalm high. The larger ones are drawn as built walls with open ends on purpose; the pillars, the straight piece at 639-648,1216 and the stub at 687,1251 are left out. The game map shows none.",
    "for": [
     "decorator",
     "reviewer"
@@ -156,8 +174,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "east-pocket",
-   "text": "Low ground with trees at 1200-1240, 1256-1318 lies outside the wall, as on the game map. In the data nothing but trees closes it off.",
    "applies_to": {
     "box": [
      1198,
@@ -166,6 +182,8 @@
      1320
     ]
    },
+   "id": "east-pocket",
+   "text": "Low ground with trees at 1200-1240, 1256-1318 lies outside the wall, as on the game map. In the data nothing but trees closes it off.",
    "for": [
     "reviewer"
    ],
@@ -183,6 +201,98 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "ledge-i9-drop",
+   "text": "ledge-78 crosses the way on purpose (remark ledge-i9-above-marsh). High in the north, about 7 yalm, low in the south, about 4.3: people drop down south and cannot walk back up there. It needs a one-way arrow (E-09) pointing down (south), across the edge near 1118,1160. The way back to the high side goes round, through the covered way at 1210,1168.",
+   "applies_to": {
+    "box": [
+     1088,
+     1150,
+     1140,
+     1182
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "ledge-k6-drop",
+   "text": "ledge-79 crosses the way on purpose (remark ledge-k6-below-reef-way). High in the north, about 31 yalm, low in the south, about 28. It needs a one-way arrow (E-09) pointing down (south), across the edge near 1374,712.",
+   "applies_to": {
+    "box": [
+     1350,
+     704,
+     1396,
+     730
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "ledge-j6-drop",
+   "text": "ledge-80 crosses the way on purpose (remark ledge-j6-way-south). High in the north, about 23 yalm, low in the south, about 20. It needs a one-way arrow (E-09) pointing down (south), across the edge near 1343,808.",
+   "applies_to": {
+    "box": [
+     1314,
+     800,
+     1364,
+     830
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "ledge-between-drops",
+   "text": "The ground in J-6 and K-6 between ledge-79 and ledge-80 is no island: people drop into it from the north and out of it to the south.",
+   "applies_to": {
+    "box": [
+     1318,
+     706,
+     1438,
+     826
+    ]
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "z278-down-only",
+   "text": "From the Arrapago Reef exit z278 people come down over ledge-79 and ledge-80 and cannot walk back up to it. So no other exit leads to it on this map, and that is right. The data does not mark the exit itself as one-way, so its usual exit label and arrow stay.",
+   "applies_to": {
+    "feature": "z278"
+   },
+   "meant": true,
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -214,6 +324,22 @@
    },
    "outputs": {
     "drawing.svg": "9c021620ec835e87fe623c0d1caa528cd817c295"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "10a23e7b25759f2d68734c0288e56fe6ace432d5",
+    "edges.geojson": "1ebf30f4d3f1aa5e70c901f272b1c6f919904236",
+    "features.geojson": "44348d3cd747fa5505f5e8b7a5de996e2a730816",
+    "frame.json": "a75a273b35e41d453081889413d384dd411a1acc",
+    "trim.json": "3907cc9e204f9d67c659565c9355231e53e2f875",
+    "walkable.geojson": "dfa65c67784bb5da29b6301d54b2d9fb47bdce2b"
+   },
+   "outputs": {
+    "drawing.svg": "7e8746e2a49824152506f6b25a11b57d85287847"
    }
   }
  ]

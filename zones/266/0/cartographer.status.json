@@ -53,11 +53,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "53814b71a91f980e4533f8c0ebdfece2985e1796",
+    "edges.geojson": "f626a26d85ac804bda7a8f40e55e7b4713eedb5f",
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "c6124c57a85696d9fc9028f2390c7d1f7ccd56c9",
+    "trim.json": "1bd2b1ccbd5cc9c4ae0e3879403c222b60ec1fe3",
+    "walkable.geojson": "c2f1af1e412b5d07a4e0060129faa06c952fa3e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "volcano",
    "applies_to": {
     "box": [
      1022,
@@ -66,6 +83,7 @@
      942
     ]
    },
+   "id": "volcano",
    "text": "The mountain with the crater on the north plateau has no wall line and lies on plain floor on purpose: the game map draws a mountain here and no outline. Nobody can climb it, but it is a landmark, not a closed hill of the maze, and the ground round it is unreached too. It needs a mountain as landmark to make sense.",
    "for": [
     "decorator",
@@ -76,7 +94,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "plateaus-unreached",
    "applies_to": {
     "box": [
      990,
@@ -85,8 +102,9 @@
      1090
     ]
    },
-   "text": "The north plateau (height 20) and the small terraces north of it, to J-5, cannot be reached but stay floor with pale lines (F-03): they are no hills. The land west, north and east of the plateau is higher, and the game map draws it as open ground. The spurs in G-8 and I-8 are part of it.",
+   "id": "plateaus-unreached",
    "meant": true,
+   "text": "The north plateau (height 20) and the small terraces north of it, to J-5, cannot be reached but stay floor with pale lines (F-03): they are no hills. The land west, north and east of the plateau is higher, and the game map draws it as open ground. The spurs in G-8 and I-8 are part of it.",
    "for": [
     "decorator",
     "reviewer"
@@ -96,7 +114,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "hollows",
    "applies_to": {
     "box": [
      610,
@@ -105,6 +122,7 @@
      1219
     ]
    },
+   "id": "hollows",
    "text": "The black shaft in G-6 and the steep hollows at 639,995 (E-8) and 1407,1187 (K-9) are marked as pits (W-12): lower than the ground round them, no way in or out. If the brown reads too strong for the two hollows, take data-pit off them. The hollow at 992,820 is no longer a pit, see home-point-cave.",
    "for": [
     "reviewer"
@@ -150,7 +168,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "covered-ways",
    "applies_to": {
     "box": [
      916,
@@ -159,8 +176,9 @@
      1304
     ]
    },
-   "text": "Two caves are covered ways with dashed sides: the horseshoe behind the falls and the way from the ledge by the river in H-10 to J-10. Where the first runs under the river its paper floor is left out so that the water shows; only the dashes go over the water. Its outer dashes stop under the two footbridges.",
+   "id": "covered-ways",
    "meant": true,
+   "text": "Two caves are covered ways with dashed sides: the horseshoe behind the falls and the way from the ledge by the river in H-10 to J-10. Where the first runs under the river its paper floor is left out so that the water shows; only the dashes go over the water. Its outer dashes stop under the two footbridges.",
    "for": [
     "decorator",
     "reviewer"
@@ -256,7 +274,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "plateau-tone",
    "applies_to": {
     "box": [
      930,
@@ -265,6 +282,7 @@
      1090
     ]
    },
+   "id": "plateau-tone",
    "text": "In the preview the height tone on the north plateau has straight borders, light and dark, though its floor is level at about 20 yalms. The drawing has one floor piece there; compose seems to take the height from the nearest reached floor. The home point's hollow (height 0) may show the plateau's tone for the same reason.",
    "for": [
     "reviewer"
@@ -274,7 +292,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "river-terraces",
    "applies_to": {
     "box": [
      742,
@@ -283,8 +300,9 @@
      1036
     ]
    },
-   "text": "The terrace east of the west river, with the shaft in it (height 40), is a separate piece in the drawing but stays floor: the data says players reach it, and the climbing marker at 866,848 stands at its cliff. No opening is missing. The covered way to the home point cuts it in parts for svgq reach only. The west terrace is open to the ledge by the narrow way in E-6.",
+   "id": "river-terraces",
    "meant": true,
+   "text": "The terrace east of the west river, with the shaft in it (height 40), is a separate piece in the drawing but stays floor: the data says players reach it, and the climbing marker at 866,848 stands at its cliff. No opening is missing. The covered way to the home point cuts it in parts for svgq reach only. The west terrace is open to the ledge by the narrow way in E-6.",
    "for": [
     "reviewer"
    ],
@@ -311,7 +329,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "closed-hills",
    "applies_to": {
     "box": [
      539,
@@ -320,6 +337,7 @@
      1592
     ]
    },
+   "id": "closed-hills",
    "text": "Five hills nobody can walk onto have a closed outline and no floor inside (H-03, F-05, #84): J-9 with its arm in I-9 and J-10, D-10, K-11 to K-12, L-11 to L-12, and L-9 to M-9. Heights and mg view show cliffs of about 20 yalms and no climbing marker. No height tone, tufts or trees of the floor belong inside. The covered way under the J-9 hill leaves an opening of 15 px at its mouth at 1236,1237. The hill in L-9 to M-9 had floor since F004: it is taken out on purpose, its lines stay.",
    "for": [
     "decorator",
@@ -330,7 +348,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "climbed-hills",
    "applies_to": {
     "box": [
      424,
@@ -339,8 +356,9 @@
      1528
     ]
    },
-   "text": "The high ground in D-8 to E-10 and in E-12 to F-12 stays floor though svgq reach calls it an island: climbing markers at 537,1024 and 666,1457 stand at its cliffs, so people climb up. Lines at full strength.",
+   "id": "climbed-hills",
    "meant": true,
+   "text": "The high ground in D-8 to E-10 and in E-12 to F-12 stays floor though svgq reach calls it an island: climbing markers at 537,1024 and 666,1457 stand at its cliffs, so people climb up. Lines at full strength.",
    "for": [
     "decorator",
     "reviewer"
@@ -350,7 +368,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "climbed-terraces",
    "applies_to": {
     "box": [
      1300,
@@ -359,8 +376,9 @@
      852
     ]
    },
-   "text": "The terrace in K-5 to K-7 (height 60) and the basin in it (height 40) stay floor: people climb up at 1380,848 and on at 1442,729. Their lines are now at full strength, no longer pale. The closed shape at 1346,799 is a rock.",
+   "id": "climbed-terraces",
    "meant": true,
+   "text": "The terrace in K-5 to K-7 (height 60) and the basin in it (height 40) stay floor: people climb up at 1380,848 and on at 1442,729. Their lines are now at full strength, no longer pale. The closed shape at 1346,799 is a rock.",
    "for": [
     "decorator",
     "reviewer"
@@ -370,7 +388,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "lower-river-terraces",
    "applies_to": {
     "box": [
      933,
@@ -379,8 +396,9 @@
      1649
     ]
    },
-   "text": "The two terraces along the lower river (height -40) cannot be reached but stay floor (F-03): they lie at the bottom of the valley, under the ground beside them, and are no hills.",
+   "id": "lower-river-terraces",
    "meant": true,
+   "text": "The two terraces along the lower river (height -40) cannot be reached but stay floor (F-03): they lie at the bottom of the valley, under the ground beside them, and are no hills.",
    "for": [
     "reviewer"
    ],
@@ -389,7 +407,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ledge-j12",
    "applies_to": {
     "box": [
      1250,
@@ -398,8 +415,9 @@
      1602
     ]
    },
-   "text": "The ledge in J-12 (height 0) cannot be reached but stays floor (F-03): it is a step in a slope, 20 yalms under the ground east of it, and no hill.",
+   "id": "ledge-j12",
    "meant": true,
+   "text": "The ledge in J-12 (height 0) cannot be reached but stays floor (F-03): it is a step in a slope, 20 yalms under the ground east of it, and no hill.",
    "for": [
     "reviewer"
    ],
@@ -408,7 +426,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "home-point-cave",
    "applies_to": {
     "box": [
      837,
@@ -417,6 +434,7 @@
      908
     ]
    },
+   "id": "home-point-cave",
    "text": "The oval hollow in H-6 to H-7 holds the home point (986,846), so it is floor, no pit. A covered way leads to it from a small ledge inside the shaft's rim: mg view shows the cave mouth there with a climbing rope beside it, and the marker at 866,848 is the climb from the way in G-7. The way runs 20 yalms or more under that way, the terrace and the rock in G-7. The game map does not draw it. The lines of terrace and rock run on over it.",
    "for": [
     "decorator",
@@ -425,6 +443,26 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1240,
+     1572,
+     1332,
+     1736
+    ]
+   },
+   "id": "strip-south-left-out",
+   "meant": true,
+   "text": "The narrow strip south of the round ledge in J-12 and J-13 is left out on purpose, lines and floor, as the remark strip-south-left-out asks. The walkable data still has it as floor; that is no gap to repair. The plateau's edge wall-t3841e now runs west to the rim (wall-t45409) and ends on it at 1306,1573. South of that line and of the rim is bare land: no stencil, arrow or label of the strip belongs there. This settles the decorator's handoff strip-south.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -471,6 +509,22 @@
    },
    "outputs": {
     "drawing.svg": "46c194edc1b45779b5824a9f15db7c0913293ae5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "53814b71a91f980e4533f8c0ebdfece2985e1796",
+    "edges.geojson": "f626a26d85ac804bda7a8f40e55e7b4713eedb5f",
+    "features.geojson": "87022497e27820eb0f9b2792b54e0c7f1222cdc3",
+    "frame.json": "c6124c57a85696d9fc9028f2390c7d1f7ccd56c9",
+    "trim.json": "1bd2b1ccbd5cc9c4ae0e3879403c222b60ec1fe3",
+    "walkable.geojson": "c2f1af1e412b5d07a4e0060129faa06c952fa3e9"
+   },
+   "outputs": {
+    "drawing.svg": "2f511fbf80a60d3ab53fa49f922768e670d4fd10"
    }
   }
  ]

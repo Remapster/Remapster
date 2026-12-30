@@ -61,6 +61,72 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #639",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "484a651d08301f1e29d932ec5ad16e7ede3ddbb1",
+      "drawing.svg": "58ad86552f7b3b1b64e42ccd1f5b575bc202e689",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "65d21079397316e0310d938f43135cee39f55977"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "F-5/a3",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The floor's tone no longer shows its height"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "b3620ea34e20d75ed67b38b904c4f6c0427bd665",
+      "frame.json": "8705185040d871967a7e2379da754e37eb809d2e",
+      "walkable.geojson": "6d37967977de99771af2f4b2d87f763a6cabb899"
+     },
+     "cartographer": {
+      "edges.geojson": "9d190c82897fa6d89ed9a50070a7cf928ff3aeba",
+      "features.geojson": "b3620ea34e20d75ed67b38b904c4f6c0427bd665",
+      "frame.json": "8705185040d871967a7e2379da754e37eb809d2e",
+      "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+      "walkable.geojson": "6d37967977de99771af2f4b2d87f763a6cabb899"
+     },
+     "decorator": {
+      "drawing.svg": "58ad86552f7b3b1b64e42ccd1f5b575bc202e689",
+      "edges.geojson": "9d190c82897fa6d89ed9a50070a7cf928ff3aeba",
+      "features.geojson": "b3620ea34e20d75ed67b38b904c4f6c0427bd665",
+      "frame.json": "8705185040d871967a7e2379da754e37eb809d2e",
+      "trim.json": "6655a25605e1516ba4c17d949ba907be4094b667",
+      "walkable.geojson": "6d37967977de99771af2f4b2d87f763a6cabb899"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -78,6 +144,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #639; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

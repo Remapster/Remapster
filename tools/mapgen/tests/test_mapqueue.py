@@ -21,7 +21,7 @@ class Queue(Repository):
     def setUp(self):
         super().setUp()
         with open(os.path.join(self.root, 'local.settings.json'), 'w') as fh:
-            json.dump({'bot': 'Bev', 'editor': 'Akaden', 'workDir': os.path.join(self.root, 'build')}, fh)
+            json.dump({'bot': 'Bev', 'editor': 'Akaden', 'workDir': os.path.join(self.root, 'build'), 'heavyLock': os.path.join(self.root, 'build', 'heavy.lock')}, fh)
         self.gh = FakeGh()
         self.hub = Q.GitHub(run=self.gh.run, sleep=lambda s: None)
 
@@ -46,7 +46,7 @@ class Pushes(Queue):
         self.gh.pr(12, c)
         self.assertEqual(self.push(self.at, c), {'900/1': 'opened'})
         [x] = self.gh.issues.values()
-        self.assertEqual((x['title'], x['labels']), ('Regeneration ticket: Test Zone (900/1)', ['mapgen-compose-only']))
+        self.assertEqual((x['title'], x['labels']), ('Regeneration ticket: Test Zone (900/1)', ['mapgen-queue', 'mapgen-compose-only']))
         for part in ('Zone: 900, Test Zone', 'Map: 900/1, Floor 1', f'In #12, commit {c}:', '`zones/900/1/decor.svg`', '`zones/900/1/labels.json`'):
             self.assertIn(part, x['body'])
         self.assertNotIn('readme', x['body'])
@@ -124,6 +124,27 @@ class Pushes(Queue):
                 a = self.git('rev-parse', 'HEAD')
                 c = self.commit(what, {'zones/900/1/map.svg': MAP + ' ' * (n + 1)})
                 self.gh.pr(20 + n, c, ['mapgen-pr'], branch=branch)
+                self.assertEqual(self.push(a, c).get('900/1'), got)
+
+    def test_a_run_whose_picture_came_out_the_same(self):
+        """92/15 in #636. A run that failed, a change by hand after the run, and a pull request without the label keep their tickets."""
+        svg, run = 'zones/900/1/map.svg', f'zones/900/1/{RD.RUN}'
+        for n, (what, outcome, after, labels, got) in enumerate((
+                ('ended', 'ended', {}, ['mapgen-pr'], None), ('failed', 'failed', {}, ['mapgen-pr'], 'opened'),
+                ('by hand after it', 'ended', {'zones/900/1/decor.svg': 'by hand'}, ['mapgen-pr'], 'opened'),
+                ('other files after it', 'ended', {'zones/900/1/findings.json': '{}'}, ['mapgen-pr'], None), ('no label', 'ended', {}, [], 'opened'))):
+            with self.subTest(what):
+                self.gh.issues.clear()
+                a = self.git('rev-parse', 'HEAD')
+                self.git('checkout', '-q', '-b', f'run{n}')
+                self.commit('compose', {svg: MAP + ' ' * (n + 1)})
+                self.commit('debrief', {run: json.dumps({'outcome': outcome, 'run': n})})
+                if after:
+                    self.commit('after it', after)
+                self.git('checkout', '-q', 'master')
+                self.git('merge', '-q', '--no-ff', '-m', what, f'run{n}')
+                c = self.git('rev-parse', 'HEAD')
+                self.gh.pr(30 + n, c, labels, branch=f'mapgen/900-1-{n}')
                 self.assertEqual(self.push(a, c).get('900/1'), got)
 
     def test_the_label_covers_only_its_own_pull_request(self):
@@ -273,13 +294,22 @@ class Pushes(Queue):
         c = self.commit('one', {'zones/900/1/decor.svg': '1', 'zones/900/0/decorator.feedback.json': said})
         self.push(self.at, c)
         got = {Q.OF_MAP.search(x['body'])[1]: (x['labels'], re.search(r'Kind of work: (.*)', x['body'])[1]) for x in self.gh.issues.values()}
-        self.assertEqual(got, {'900/1': (['mapgen-compose-only'], 'compose-only'),
+        self.assertEqual(got, {'900/1': (['mapgen-queue', 'mapgen-compose-only'], 'compose-only'),
                                '900/0': (['mapgen-queue', 'mapgen-review-loop'], 'review-loop')})
         d = self.commit('remark', {'zones/900/1/decorator.feedback.json': said, 'zones/900/1/labels.json': '{"labels": []}'})
         self.push(c, d)                                                                                    # the larger of the two
         [x] = [x for x in self.gh.issues.values() if '900/1' in x['title']]
         self.assertEqual(sorted(x['labels']), ['mapgen-queue', 'mapgen-review-loop'])
         self.assertIn('Kind of work: review-loop', x['body'])
+
+    def test_showing_a_kind_never_takes_the_queue_label_off(self):
+        n = self.ticket('900/1', labels=['mapgen-compose-only'])                                           # as they were opened before
+        self.assertEqual(self.hub.tickets()['900/1']['number'], n)
+        for kind in (*Q.KINDS, *reversed(Q.KINDS)):
+            with self.subTest(kind):
+                self.hub.show(self.gh.issues[n], kind)
+                self.assertEqual(sorted(self.gh.issues[n]['labels']), sorted(['mapgen-queue', f'mapgen-{kind}']))
+        self.assertNotIn(('DELETE', f'issues/{n}/labels/mapgen-queue'), self.gh.writes())
 
     def test_a_claimed_ticket_from_before_keeps_its_label(self):
         n = self.ticket('900/1')
@@ -340,6 +370,14 @@ class Claims(Queue):
         self.assertRegex(lines[1], rf'^#{n}  900/1  Test Zone, Floor 1  open for .*  claimed by Bev for Akaden, .* ago$')
         self.assertTrue(lines[0].endswith('free'))
         self.assertEqual(self.main('--count', '2')[1].splitlines(), [*lines[:2], '2 of 3 open'])
+
+    def test_the_list_has_compose_only_first(self):
+        compose = Q.asked_note(None, False, 'compose-only')
+        for key, labels in (('901/0', Q.labels_of('review-loop')), ('900/1', Q.labels_of('compose-only')), ('900/0', Q.labels_of('compose-only'))):
+            n = self.gh.issue(f'<!-- mapgen-queue map={key} -->{compose if key != "901/0" else ""}', labels=labels)
+            if key == '900/1':
+                self.gh.comment(n, 'review-loop')                                              # raised by hand: its label is behind
+        self.assertEqual([x.split()[1] for x in Q.listed(self.hub, repo=self.root)], ['900/0', '901/0', '900/1'])
 
     def test_a_claim_is_kept_for_the_run(self):
         c = self.commit('one', {'zones/900/1/decor.svg': '1'})

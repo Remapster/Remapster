@@ -59,12 +59,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "e3b2d37f01d9bf474c6c23e8df332656189af753",
+    "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-moved-to-road-end",
-   "text": "The game map prints Port Windurst and its arrow under (1026, 1390). E-05 has the arrow start where the drawn way ends, at (895, 1372), so name and arrow stand there.",
    "applies_to": {
     "box": [
      740,
@@ -73,6 +90,8 @@
      1540
     ]
    },
+   "id": "exit-moved-to-road-end",
+   "text": "The game map prints Port Windurst and its arrow under (1026, 1390). E-05 has the arrow start where the drawn way ends, at (895, 1372), so name and arrow stand there.",
    "for": [
     "reviewer"
    ],
@@ -81,8 +100,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "river-from-gamemap",
-   "text": "The Blacktea River is not in the water data of this map, which shows wooded hills there. Its shape and banks are traced from the game map; the banks have half opacity, as nobody reaches them. Rhinostery is named west of the river, as the game map prints that name across it.",
    "applies_to": {
     "box": [
      1450,
@@ -91,6 +108,8 @@
      896
     ]
    },
+   "id": "river-from-gamemap",
+   "text": "The Blacktea River is not in the water data of this map, which shows wooded hills there. Its shape and banks are traced from the game map; the banks have half opacity, as nobody reaches them. Rhinostery is named west of the river, as the game map prints that name across it.",
    "for": [
     "reviewer"
    ],
@@ -99,8 +118,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "pond-colour",
-   "text": "Lake and river use rm-f-pond and nothing uses rm-f-water: the remark pond-green-water asks for it, before S-03.",
    "applies_to": {
     "box": [
      770,
@@ -109,6 +126,8 @@
      1310
     ]
    },
+   "id": "pond-colour",
+   "text": "Lake and river use rm-f-pond and nothing uses rm-f-water: the remark pond-green-water asks for it, before S-03.",
    "for": [
     "reviewer"
    ],
@@ -117,8 +136,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "spit-south-east",
-   "text": "The game map draws a small spit of land into the lake at (1370-1405, 1165-1210). The shore line leaves it out; the texture shows only a green shallow there. The water follows the shore line as drawn.",
    "applies_to": {
     "box": [
      1360,
@@ -127,12 +144,32 @@
      1215
     ]
    },
+   "id": "spit-south-east",
+   "text": "The game map draws a small spit of land into the lake at (1370-1405, 1165-1210). The shore line leaves it out; the texture shows only a green shallow there. The water follows the shore line as drawn.",
    "for": [
     "cartographer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "river-name-place",
+   "text": "Blacktea River lies on the river at (1518, 755), one line, turned 62 degrees, as the remark river-name-on-water asks; this goes before the position in water-names.json. svgq.py labels reports the grid line x 1472: only the corner of the text's box reaches it, the letters start just east of it. The level grid line y 704 passes through the first letters; the remark gives the exact place, so it was not moved.",
+   "applies_to": {
+    "box": [
+     1465,
+     678,
+     1567,
+     834
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -188,6 +225,24 @@
    "outputs": {
     "decor.svg": "782be6d442adf3bc1f744f5fb291e665f7b5e12d",
     "labels.json": "ae9f01180d216f9389f351caad29c4e699fc12bb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "e3b2d37f01d9bf474c6c23e8df332656189af753",
+    "drawing.svg": "4079749cece3e783e09468854c472b87b2d56a8b",
+    "edges.geojson": "2b6022ee307f70ace3e0641633c0b8e1ceb5f38f",
+    "features.geojson": "3180c27e01115104acd516f2d3b7eb27e389a27e",
+    "frame.json": "e73afc77005daa9e543a06ea0887571389377f67",
+    "trim.json": "ef5bb543ec3f58a55678427f0d7f125f186d8925",
+    "walkable.geojson": "adbdc38e6faad9b9e80745110304cc54ab4cbcfc"
+   },
+   "outputs": {
+    "decor.svg": "782be6d442adf3bc1f744f5fb291e665f7b5e12d",
+    "labels.json": "0cc32b7b371167d5b64784b95c1aa589620679f8"
    }
   }
  ]

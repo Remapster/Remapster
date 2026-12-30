@@ -127,16 +127,11 @@
           977.44
         ]
       },
-      "arrow": {
-        "angle": 180,
-        "gap": 41,
-        "length": 80
-      },
       "id": "exit.zone_line:z2se",
       "label": {
         "align": "right",
         "offset": [
-          -134.5,
+          -70,
           9.6
         ],
         "text": "Bostaunieux Oubliette",
@@ -146,7 +141,7 @@
       "link": {
         "zone": 167
       },
-      "note": "exits.json: the exit label compose generates (rid:z2se>z4n3); the game map has no name here",
+      "note": "exits.json: the exit label compose generates (rid:z2se>z4n3); the game map has no name here; people only arrive here, so no brown arrow (E-09); moved 64 px east, near the end of the way, as no arrow leads to it now (N-10)",
       "style": "label.exit",
       "type": "exit"
     },
@@ -268,36 +263,6 @@
       },
       "note": "gamemap: printed at (590, 1247)",
       "type": "building"
-    },
-    {
-      "anchor": {
-        "map": [
-          1252,
-          624
-        ]
-      },
-      "id": "kingdom-san-doria",
-      "label": {
-        "align": "left",
-        "offset": [
-          174,
-          -112
-        ],
-        "text": "The Kingdom of\nSan d'Oria",
-        "valign": "middle"
-      },
-      "leader": {
-        "points": [
-          [
-            112,
-            -112
-          ]
-        ],
-        "shape": "straight",
-        "start": "none"
-      },
-      "note": "gamemap: printed at (1692, 440); left end kept, in one row between two grid lines",
-      "type": "place"
     },
     {
       "anchor": {

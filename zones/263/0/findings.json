@@ -54,6 +54,61 @@
     "K-11": "south-east arena matches the height map, wood loosening toward the edge; clean"
    },
    "summary": "The maze of paths, its arenas, dead ends and three tunnels match the height map cell by cell, and both exits are reachable. The wood and the great tree of the game map are there, and both labels are clear. Only a small blemish in the west arena is left."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-30T09:05Z",
+   "reviewed": {
+    "decor.svg": "ff906b19c6db8dfcd8514a76eda2a10bb21b46cb",
+    "drawing.svg": "c3cefa0651ba5968eb3b6544c02505bd8709de05",
+    "labels.json": "f7f152fe02bfbc1d1b298301972c80cbcbee53e3",
+    "map.svg": "ea4bf893a29ff2fe5a83c3e4335453b809c71239"
+   },
+   "coverage": {
+    "E-9": "wall-52 and wall-53 close the way into the arena, both ends on wall-1, no gap, arrow or exit; arena at full strength and open up to wall-53; root ring now meets the wall",
+    "F-8": "west path and its bend at d3 closed all round, wood clear of the floor; _pec: the door box reaches into the bank or stands in the open, the path itself is open",
+    "F-9": "way to the arena and the dashed covered way wall-50/wall-51, both mouths open",
+    "E-7": "tunnel to Woh Gates dashed and fading, arrow starts at its end and points at the name",
+    "F-7": "tunnel mouth open onto the first path; wall-4 and wall-5 closed along it",
+    "G-6": "arena end with the green pond at its shore in b3; walls closed, way east open; _7bk, _7by: the door box reaches into the bank or stands in the open, the path itself is open",
+    "H-6": "paths round wall-31 and wall-32 open, banks closed and without floor; _pe9: the door box reaches into the bank or stands in the open, the path itself is open",
+    "G-7": "dead end c1 to d2 closed; west arena and the path down clear; _7b3: the door box reaches into the bank or stands in the open, the path itself is open",
+    "H-7": "paths round wall-36 open, hollow end at d1/d2 closed as handed on",
+    "I-6": "arena path in the north closed round; narrow way d2 to d4 open; _7b0: the door box reaches into the bank or stands in the open, the path itself is open",
+    "J-6": "loop round wall-28 and nook round wall-26 open, way up to the cross-shaped arena clear",
+    "I-7": "paths by wall-21 and wall-22 open, gate _7b0 without a line, way down to I-8 open; _7bh: the door box reaches into the bank or stands in the open, the path itself is open",
+    "J-7": "junction at c2/c3 open, hollow end at d1 closed, dead end a3 closed; _7bg: the door box reaches into the bank or stands in the open, the path itself is open",
+    "G-8": "paths round wall-41, wall-42 and wall-43 open, dead end at d3/d4 closed",
+    "H-8": "loops round wall-34, wall-35 and wall-30 open, east opening at d4 to the arena; _7bo: the door box reaches into the bank or stands in the open, the path itself is open",
+    "G-9": "two winding paths meet in the south, both open; path from the covered way enters at a1; _7bq: the door box reaches into the bank or stands in the open, the path itself is open",
+    "H-9": "paths round wall-33 and wall-37 open, banks without floor",
+    "I-8": "round arena closed but for its way west; tunnel to Cirdas Caverns dashed, fades at d3",
+    "J-8": "tunnel mouth open at a2/a3, leader's dot inside it; the leader crosses one path, no shorter way out; arena open to the south at d2; _7b5: the door box reaches into the bank or stands in the open, the path itself is open",
+    "I-9": "path by wall-19 and the west end of the path at d2/d3 closed",
+    "J-9": "paths round wall-25 open, dead end round wall-16 closed, gate _7b1 without a line; _7b1: the door box reaches into the bank or stands in the open, the path itself is open",
+    "G-10": "wide path and the loop at c2/d3 match the heights, dead end at d4 closed",
+    "H-10": "gate _7b2 without a line, narrow way at c2 open, hollow end at c4 closed; _7b2: the door box reaches into the bank or stands in the open, the path itself is open",
+    "G-11": "dead ends at a1 and d2 closed, loop round wall-40 open",
+    "H-11": "loop round wall-38 open, way down to the south arena open, arena closed round",
+    "I-10": "ways at c2 and d2 to d4 open, dead ends at a4 and c4 closed",
+    "J-10": "paths by wall-17, wall-23 and wall-27 open, way to the east arena open at d3",
+    "I-11": "dead end at b2/c2 closed, wood clear of it",
+    "J-11": "way south-east to the last arena open, arena closed at c3/d3",
+    "K-10": "round arena closed on its east side, wood clear of it",
+    "K-11": "east end of the south-east arena closed, wood beside it",
+    "K-8": "Cirdas Caverns clear of walls and trees, path bend at a4 closed",
+    "K-9": "bend at a1/a2 and the arena at b3 closed, way to the west open",
+    "K-6": "east arm of the cross-shaped arena closed, wood clear of the wall",
+    "H-5": "north edge of the wood, as on the game map",
+    "I-5": "top of the north arena closed, wood beside it as on the game map",
+    "J-5": "north edge of the wood, as on the game map",
+    "K-5": "tip of the cross-shaped arena closed, edge of the wood beside it"
+   },
+   "remarks": {
+    "cartographer:arena-closed": "followed"
+   },
+   "summary": "The way into the arena of Yumcax is closed at both blocks as the remark asks, and nothing else was lost. The maze of paths, its arenas, dead ends and three tunnels match the height map, both exits are reachable and both labels are clear. The slivers in the root ring are gone; nothing is left to fix."
   }
  ],
  "findings": [
@@ -72,7 +127,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Slivers of floor colour between the root ring and the wall",
@@ -84,6 +139,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The outer edge of arena-roots now runs under the inner side of wall-1 all the way round, so no floor colour shows between them. It is not on the middle line of wall-1, as asked: I tried that, and since compose paints landmarks over walls, it hid the inner half of the wall and left it thin. The edge follows the composed wall and goes about 0.4 px under it, so it has more points than before and tenths of a px. The opening in the south-east, the inner edge and the root lines are as they were. decor-check still names arena-roots on wall-1: that small overlap is meant.",
+     "changed": [
+      "arena-roots"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 8 no floor colour shows between arena-roots and wall-1 any more, in the four corners neither; the wall keeps its full width and the ring stays open in the south-east. The small overlap decor-check names is meant."
     }
    ]
   }

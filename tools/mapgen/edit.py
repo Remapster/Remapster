@@ -234,7 +234,7 @@ class Editor:
         if show:
             os.remove(wanted)                    # once: a page that is loaded again stays where it was
         return {'maps': self.maps(), 'open': self.open(), 'show': show, 'styles': pic().styles(self.repo), 'themes': self.themes, 'css': css,
-                'stencils': editdecor.stencils(self.repo), 'kinds': editdecor.kinds(), **self.lists(None)}
+                'stencils': editdecor.stencils(self.repo), 'kinds': editdecor.kinds(), 'gives_way': editdecor.gives_way(self.repo), **self.lists(None)}
 
     def lists(self, _):
         return {'drafts': editdoc.drafts(self.repo), 'changed': changed(self.repo)}
@@ -255,7 +255,7 @@ class Editor:
                 return {k: to(x) for k, x in v.items()}
             at = f'/pic/{bundle.map}/{got["stamp"]}/{v}' if v in P.PICTURES else f'/asset/{os.path.basename(v)}'
             return f'{at}?t={self.token}'
-        return {k: to(v) if v and k not in ('stamp', 'size', 'css', 'defs') else v for k, v in got.items()}
+        return {k: to(v) if v and k not in ('stamp', 'size', 'css', 'glow', 'line_fade') else v for k, v in got.items()}
 
     def picture(self, key, stamp, name):
         """The file of a picture's URL, or None."""
@@ -286,6 +286,15 @@ class Editor:
 
     def draw(self, key, body):
         return self.drawn(self.bundle(key), body)
+
+    def crossed(self, key, body):
+        stamp, arrows = body.get('stamp'), body.get('arrows')
+        if not isinstance(stamp, str) or not isinstance(arrows, list):
+            raise Refused(400, 'No red arrows came with that.')
+        got = pic().crossed(self.bundle(key), stamp, arrows)
+        if got is None:
+            raise Refused(404, 'There is no such picture.')
+        return {'crossed': got}
 
     def put_draft(self, key, body):
         try:
@@ -340,8 +349,8 @@ def signed(body):
 CALLS = [(method, re.compile(url), what) for method, url, what in (
     ('GET', '/api/start', Editor.start), ('GET', '/api/lists', Editor.lists), ('PUT', '/api/open', Editor.put_open),
     ('GET', f'/api/map/{MAP}', Editor.doc), ('PUT', f'/api/draft/{MAP}', Editor.put_draft), ('DELETE', f'/api/draft/{MAP}', Editor.drop_draft),
-    ('POST', f'/api/rebase/{MAP}', Editor.rebase), ('POST', f'/api/draw/{MAP}', Editor.draw), ('POST', f'/api/save/{MAP}', Editor.save),
-    ('POST', f'/api/compose/{MAP}', Editor.compose), ('GET', r'/api/job/(\d+)', Editor.job))]
+    ('POST', f'/api/rebase/{MAP}', Editor.rebase), ('POST', f'/api/draw/{MAP}', Editor.draw), ('POST', f'/api/crossed/{MAP}', Editor.crossed),
+    ('POST', f'/api/save/{MAP}', Editor.save), ('POST', f'/api/compose/{MAP}', Editor.compose), ('GET', r'/api/job/(\d+)', Editor.job))]
 PIC = re.compile(rf'/pic/{MAP}/([\w-]+)/([\w-]+\.(?:png|webp))')
 JOB = re.compile(r'job-\d+/(?:before|after)\.webp')
 

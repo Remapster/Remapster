@@ -57,6 +57,25 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "1c90fc861ca4ec3bb23599c6c615d1bb6268d43b",
+    "drawing.svg": "22999d520b0925ea874d4f9cc03b3019adf84627",
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -101,20 +120,20 @@
   {
    "applies_to": {
     "box": [
-     1612,
-     898,
-     1710,
-     958
+     1520,
+     480,
+     1552,
+     640
     ]
    },
    "id": "river-name",
-   "text": "Blacktea River stands where water-names.json gives it, 11 px higher to clear the grid line y=960. The river's true end is at (1600,756), so the name stands about 145 px below it, not beside the water as on the game map.",
+   "text": "Blacktea River lies on the river, on one line and turned 90 degrees, where the remark river-name-on-water puts it. That differs on purpose from water-names.json and from the game map, which prints it beside the river's south end. The horizontal grid line y=576 runs between its two words; turned text only has to keep clear of the vertical ones (N-05).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -191,7 +210,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "gate-arrows",
    "applies_to": {
     "box": [
      806,
@@ -200,6 +218,7 @@
      1120
     ]
    },
+   "id": "gate-arrows",
    "text": "The red one-way arrows in the two stone gates follow the remarks west-gate-one-way and south-gate-one-way: out from the road to the street. They are the small arrow, 65 % of its size, as each opening is only about 10 px wide. The gates stay open, as the remarks ask.",
    "for": [
     "reviewer"
@@ -207,6 +226,25 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-28"
+  },
+  {
+   "id": "pond-green",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     776,
+     440,
+     1626,
+     1306
+    ]
+   },
+   "text": "The pond and the Blacktea River have the greener pond colour (rm-f-pond), as the remark pond-green-water asks. It goes before S-03 and before finding F005, which had asked for the lake colour. The remark says that 94/1 turns green as well; that map cannot be seen from here.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -260,6 +298,24 @@
    "outputs": {
     "decor.svg": "09d5ab3e5103c401a8fe840b108b41fa740942c2",
     "labels.json": "828156937770dfdb8b84db0a2503ef1ac8b5e3c4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "1c90fc861ca4ec3bb23599c6c615d1bb6268d43b",
+    "drawing.svg": "22999d520b0925ea874d4f9cc03b3019adf84627",
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   },
+   "outputs": {
+    "decor.svg": "4030bd1b2c9c02a8f944c1742f0aa364714e87d2",
+    "labels.json": "232a4ff509de5d476d07044364ebb7ef153f874e"
    }
   }
  ]

@@ -31,6 +31,38 @@
     "I-10": "Great Hall's name stands south of the hall; its leader crosses only the south wall and keeps clear of the exit"
    },
    "summary": "The map reads at once as the game map with true shapes: all rooms, doors, stairs, ledges, names and both exits are there and agree with the data. No way is closed and nothing reachable is missing. The one finding is a stair line too many in the bend of the way to Bostaunieux Oubliette, a blemish for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-30T09:41Z",
+   "reviewed": {
+    "decor.svg": "5c266cb770a25618d49d1a0c9e344fe996805c4a",
+    "drawing.svg": "ceae140cad4ee4eb691d89ce8bfa2a460dd8bc45",
+    "labels.json": "e310d60426c4205a67d99adecfe3be66506bbd74",
+    "map.svg": "4fdaf38cb377ffdd0736493fb514fc25a78aa55f"
+   },
+   "coverage": {
+    "F-7": "garden with path, basin and porch stairs; walls and both short ledges join, clean",
+    "G-7": "north-west of the Central Garden and Trion's room; outlines closed, the garden's leader reads as a leader",
+    "F-8": "bend to the garden with winding steps, way open; clean",
+    "G-8": "west corridor and two lawns; steps between them open, bed edges thin lines, clean",
+    "H-7": "Trion's room open at its door, corridor walls join; lint's gap at 1047,956 to 965 is the opening to the north-east corridor",
+    "I-7": "north-east corridor closed at its end, where the data has a closed double door and no floor behind it",
+    "H-8": "fountain, east lawn and west corridor clean; the cellar's dashes are gone and the corridor's stairs stand free",
+    "I-8": "throne, dais and chamber steps clean; no cellar dashes left, the way to the Oubliette still fades out at x 1124 under its arrow",
+    "G-9": "Pieuje's room and the west edge of the Royal Knights' Quarters; outlines closed, leader and label clear",
+    "H-9": "Royal Knights' Quarters open at the door, west corridor and west half of the Great Hall join; gallery edges thin and open at the side doors",
+    "J-8": "upper bend of the way to the Oubliette, winding steps and the red name clear of the walls; clean",
+    "I-9": "Temple Knights' Quarters, east corridor and the door to the Oubliette way are open; the extra stair line of F001 is gone, the landing is empty",
+    "J-9": "lower bend with three winding steps, east wall of the Temple Knights' Quarters closed; clean",
+    "H-10": "arrow to Northern San d'Oria starts past the fading way, name below it clear; clean",
+    "I-10": "main door open, the short way fades out; Great Hall's leader crosses one wall and keeps clear of the arrow"
+   },
+   "remarks": {
+    "cartographer:cellar-left-out": "followed"
+   },
+   "summary": "The map reads at once as the game map with true shapes. The cellar's dashed outline is gone as the remark asks, the chamber, the corridor and the way to Bostaunieux Oubliette are whole, and the extra stair line of F001 is gone too. Nothing new to raise."
   }
  ],
  "findings": [
@@ -49,7 +81,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A slanted stair line where the floor is flat",
@@ -61,6 +93,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "map.svg has no stair-39.half0 any more; the landing between stair-39 and stair-52 is empty."
     }
    ]
   }

@@ -1,4 +1,8 @@
-"""`mapgen q next N`: claim the N oldest free regeneration tickets and start their runs (SPEC 48). Our own code.
+"""`mapgen q next N`: take the first N free jobs of the regeneration tickets (SPEC 48). Our own code.
+
+The free compose-only tickets together are the first job, whatever their age: all are claimed at once and composed beside the runs, into
+one pull request, as `mapgen q compose` does (composenext.py). Each other job is the run of a ticket, the oldest first.
+When the composing fails, its tickets are given back and the runs go on; a run that fails does not stop it either.
 
 Each map gets a checkout and a branch of its own beside this one, `../mapgen-9-3-1` on `mapgen/9-3-1`, from origin/master: a map's pull
 request holds that map alone. It uses this checkout's work root and settings. There `mapgen wait` runs the map to its end, as it does for
@@ -8,14 +12,13 @@ computers do this at one time (mapqueue.claim).
 It stays until every run has ended or stopped, and can be stopped itself at any time: `mapgen wait <map>` in the map's checkout goes on.
 A run that could not start at all, before any role's session, gives its ticket back.
 
-A compose-only ticket gets no run: it is left out, and said so.
-
 A ticket opened by hand may ask for a drawing from nothing (regen.py): then `mapgen fresh` comes first, in the map's checkout.
 
 An alternate gets the changes of its original first (`bring_over`, SPEC 46). When both maps changed a piece, somebody decides: the run waits for
 that, with its ticket and its checkout.
 """
 import collections
+import contextlib
 import json
 import os
 import re
@@ -26,12 +29,14 @@ import threading
 import time
 
 from . import mapqueue as Q
+from . import osys
 from . import rendered as RD
 
 BRANCH = 'mapgen'
 MAIN = 'origin/master'
 LOCKED = (.2, 1, 3)                         # seconds before another try when git's own lock is taken
 NOT_STARTED = 'its run could not start'     # on the ticket; the reason, which may name a path, is said here alone
+COMPOSING = 'the composing'                 # the name of that job, beside the runs' maps
 
 
 class Cannot(Exception):
@@ -95,7 +100,7 @@ def remove(folder, branch, repo='.'):
 
 def bring_over(key, folder, say):
     """An alternate whose original changed on origin/master: `mapgen patch <map> --update` in its checkout, and the commit. Decide when both
-    maps changed a piece: the alternate's own is in the files then."""
+    maps changed a piece: the alternate's own is in the files then. No run waits for a new piece that stays out (late.py, `held`)."""
     from . import advance as A
     from . import alternate as AL
     from . import late
@@ -114,8 +119,9 @@ def bring_over(key, folder, say):
         A.commit(b, f'the changes of its original {doc["original"]}', folder)
     except (SystemExit, A.Stop) as e:
         raise Cannot(str(e)) from None
-    if doc['decide']:
-        raise Decide(f'{len(doc["decide"])} pieces that both maps changed: ' + ', '.join(f'`{d["id"]}` ({d["file"]})' for d in doc['decide'])
+    held = {(p['file'], p['id']) for p in doc['pieces'] if p['goes'] == 'held'}      # the roles read of these in the brief
+    if both := [d for d in doc['decide'] if (d['file'], d['id']) not in held]:
+        raise Decide(f'{len(both)} pieces that both maps changed: ' + ', '.join(f'`{d["id"]}` ({d["file"]})' for d in both)
                      + f'. The alternate\'s own is in the files of {folder}. Change what should be otherwise there, then `./mg wait {key}` there')
 
 
@@ -171,8 +177,9 @@ def start(key, folder, by, say):
     return p.returncode
 
 
-def go(gh, count, by=None, repo='.', start=start, say=print):
-    """`mapgen q next N`. Returns the exit code: 0 when `count` runs started and all of them ended well."""
+def go(gh, count, by=None, repo='.', start=start, say=print, compose=None):
+    """`mapgen q next N`. Returns the exit code: 0 when `count` jobs were free and all of them ended well."""
+    from . import composenext as C
     from . import config
     from . import run as U
     from . import ticket as T
@@ -184,6 +191,7 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
     me = Q._me(by, repo)
     if not U.can_start_claude():
         raise SystemExit('q next: the claude command cannot be started here, so no run can go by itself; no ticket was claimed. '
+                         '`mapgen q compose` needs none. '
                          '`mapgen q claim <map>` claims one for a run with sessions started by hand')
     try:
         _git(repo, 'fetch', '-q', 'origin')
@@ -194,13 +202,41 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
     def tell(text):
         with lock:
             say(text, **({'flush': True} if say is print else {}))
-    mine, composed = [], []
-    for key, ticket in gh.tickets().items():
+    mine, alone = [], contextlib.ExitStack()
+
+    def take():
+        """{map: its ticket} to compose: claim the compose-only tickets, under the lock that the composing then keeps."""
         try:
-            if Q.kind_of([ticket, *(gh.comments(ticket['number']) if ticket.get('comments') else [])]) == 'compose-only':
-                composed.append(key)                  # all are counted, also past the last one claimed
-                continue
-            if len(mine) == count:
+            alone.enter_context(C.alone(repo))
+        except osys.Held:
+            tell('the compose-only tickets are left to the composing that is at work on this computer')
+            return {}
+        got = {}
+        try:
+            got = C.take(gh, None, by, repo, tell)
+        except Q.GhError as e:                    # the runs go on
+            codes[COMPOSING] = 1
+            tell(f'the compose-only tickets were not claimed: {e}')
+            give_back()
+        finally:
+            if not got:
+                alone.close()
+        return got
+
+    def give_back():
+        try:
+            C.give_all_back(gh, by, repo, tell)
+        except Q.GhError as e:
+            tell(f'the compose-only tickets could not be given back: {e}. `mapgen q compose` takes them up again')
+
+    taken = take()
+    first = bool(taken or codes)                  # the composing is a job, also when its claims failed
+    for key, ticket in gh.tickets().items():
+        if len(mine) + first == count:
+            break
+        try:
+            said = gh.comments(ticket['number']) if ticket.get('comments') else []
+            if Q.kind_of([ticket, *said]) == 'compose-only':
                 continue
             held, lines = Q.claim(gh, key, by, repo, ticket)
         except Q.GhError as e:
@@ -209,10 +245,24 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
         for line in lines:
             tell(line if held else f'{line}: skipped')
         mine += [key] * held
-    if composed:
-        tell(f'left {len(composed)} compose-only tickets, which need no run: `./mg q compose` does them ({", ".join(composed)})')
-    if len(mine) < count:
-        tell(f'{len(mine)} of the {count} asked for: no more tickets are free' if mine else 'no regeneration ticket is free')
+    mine.sort(key=RD.key_order)
+    jobs = len(mine) + first
+    if taken:
+        tell(f'{len(taken)} maps are composed again, in one pull request and with no session')
+    if mine:
+        tell(f'{len(mine)} runs start: {", ".join(mine)}')
+    if jobs < count:
+        tell(f'{jobs} of the {count} asked for: no more tickets are free' if jobs else 'no regeneration ticket is free')
+
+    def compose_them():
+        with alone:
+            try:
+                codes[COMPOSING] = C.compose_all(gh, taken, by, repo, compose or C.compose_map, tell)
+            except (Exception, SystemExit) as e:      # the runs go on
+                codes[COMPOSING] = 1
+                tell(f'{COMPOSING} failed: {e if isinstance(e, (Cannot, Q.GhError, SystemExit)) else f"{type(e).__name__}: {e}"}')
+                give_back()
+        Q.mute(gh, repo, tell)
 
     def one(key):
         last, folder, branch = collections.deque(maxlen=5), None, None
@@ -255,10 +305,15 @@ def go(gh, count, by=None, repo='.', start=start, say=print):
                 tell(f'{key}: the ticket could not be given back: {e}. `mapgen q release {key}` does it')
             Q.mute(gh, repo, tell)
     making = threading.Lock()
-    threads = [threading.Thread(target=one, args=(key,), daemon=True) for key in sorted(mine, key=RD.key_order)]
+    threads = [threading.Thread(target=one, args=(key,), daemon=True) for key in mine]
+    if taken:
+        threads.append(threading.Thread(target=compose_them, daemon=True))
     for t in threads:
         t.start()
     Q.mute(gh, repo, tell)                        # the runs do not wait for it
     for t in threads:
         t.join()
-    return int(len(mine) < count or any(codes.values()))
+    bad = [job for job in (COMPOSING, *mine) if codes.get(job)]
+    if jobs:
+        tell(f'{jobs - len(bad)} of {jobs} jobs ended well' + (f'; not {", ".join(bad)}: see above' if bad else ''))
+    return int(jobs < count or bool(bad))

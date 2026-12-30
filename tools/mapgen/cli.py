@@ -4,11 +4,11 @@ Steps: frame, collision, bake, reach, features, walkable, heights, barriers, dro
 compose, check, setup (the steps frame to brief in order), and regress (setup + check on the regression set, one table against the
 POC and survey numbers). `compose` builds map.svg from the cartographer's drawing.svg (SPEC 11) and skips maps with no
 drawing; `compose --preview` reads agent-in/out/ and writes only agent-in/preview/map.png. `compose-addon <map>` makes the addon's
-SVG and its labels from a map.svg (SPEC 41, `compose-addon -h`). `title <map or zone>` finds the title's place and writes
+SVG and its labels from a map.svg (SPEC 41, `compose-addon -h`), and `compose --target bg-wiki <map>` a picture for BG-Wiki (SPEC 56). `title <map or zone>` finds the title's place and writes
 title.json, which compose draws it by; a run does that itself (SPEC 43, `title -h`), and `compass <map or zone>` does the same for
 the compass and compass.json (SPEC 45). `levels <zone>` writes the level of each
-map into zone.json, and `levels <map> --set N` sets one by hand (`levels -h`). `q` lists the regeneration tickets, `q next N` claims
-the oldest free ones and starts their runs, and `q regen <maps>` opens some by hand (SPEC 48, `q -h`, `q regen -h`). `check` is a report for the
+map into zone.json, and `levels <map> --set N` sets one by hand (`levels -h`). `q` lists the regeneration tickets, `q next N` composes
+the free compose-only ones and starts the runs of the oldest others, and `q regen <maps>` opens some by hand (SPEC 48, `q -h`, `q regen -h`). `check` is a report for the
 editor, made only when asked for; nothing in a run waits on it. `texprobe <map>` runs the texture map
 probe (SPEC 7). `agent-in <map>` fills a role's sandbox (`--role surveyor|cartographer|decorator`, SPEC 9.1, 21) and
 `agent-out <map>` takes its outputs into zones/ (the surveyor's once its cover check passes). `drawsheet <map> <name> [--against map.png ...]` writes the editor's local review sheet
@@ -387,6 +387,9 @@ def main(argv=None):
     if argv[:1] == ['move-names']:
         from . import movenames
         return movenames.main(argv[1:])
+    if argv[:1] == ['compose'] and any(a.split('=')[0] == '--target' for a in argv):
+        from . import targets
+        return targets.main(argv[1:])
     if argv[:1] == ['compose-addon']:
         from . import addon
         return addon.main(argv[1:])

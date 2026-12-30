@@ -14,7 +14,7 @@ Files and folders are named here as they are in the repository on GitHub. In the
 | the hand-drawn routes that lie over a map | `addons/remapster2/routes` |
 | the maps that mapgen draws | `map.svg` and the other drawings in `zones/` |
 | the map data: markers, exits, positions and shapes | everything else in `zones/` but the scripts, and `addons/remapster/metadata`. The data and text files in the folders `mapgen-artifacts` are part of it. Some positions and boxes are not ours: see "What is not ours" below |
-| the markers | the PNG files in `addons/remapster2/themes/paper/paper/icons` |
+| the markers | the PNG files in `addons/remapster2/themes/paper/paper/icons` and in `assets/markers` |
 | the paper | `assets/paper` |
 | the themes | `paper`, `midnight`, `blueprint`, `dark-clean` and `game`: their folders in `addons/remapster2/themes`, and the zip that is made of each |
 | what players get of all this | the files of the maps, the five themes and the DLL's own copies of them, in the packages of the addon |
@@ -43,7 +43,7 @@ A community mapping effort of about ten years ago gave us two things. We thank e
 - in `addons/remapster/metadata/zones`, the positions in the world that stand in comments beside the markers. A few more stand there, which are not ours either
 - in `zones/<zone>/<id>/features.geojson`, the places of many of the same markers on the map
 
-The packages of the addon do not have them.
+The packages of the addon do not have them. The pictures that we make for BG-Wiki do show places of chests and coffers from it, and we do not claim those there either.
 
 **The 1,290 boxes in `tools/gatherers/bounds.json`.** Each box says which map a part of a zone belongs to. 1,276 of them have the corners that the effort gave them, and 14 we added or changed. Some also got another map number from us. We do not claim any of them. This is where they end up:
 

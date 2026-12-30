@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "40/0",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -173,6 +173,59 @@
     "E-8": "south walls and the leader as in the original; nothing changed here"
    },
    "summary": "The map reads well and follows its original. The way at D-7 now ends with a wall at the new rocks, with nothing drawn behind it. No new finding."
+  },
+  {
+   "loop": 4,
+   "round": 0,
+   "at": "2026-12-30T08:57Z",
+   "reviewed": {
+    "decor.svg": "1db1551572312445eb33e14f6dd4a734acc11baa",
+    "drawing.svg": "9674007f79c10de516eb7c30a6398eca178e3a0a",
+    "labels.json": "3c706d83c0a7f04a505c271e721ee9d12d3b3af7",
+    "map.svg": "c2198842ed271962e571cff2e0c07f178c71a63a"
+   },
+   "coverage": {
+    "S1": "Mouth of the F-6 tunnel, new rocks and closed end stand as drawn; walls join. In 3D the mouth is open between the rocks. An unseen wall of 2.2 yalm at (762,728) stops only people coming from the north-west, out of the tunnel, so the way in stays; see the report.",
+    "S2": "The K-6 cave ends blind with a dashed line at its north end, open to the beach. The unseen wall at (1382,808) is short and at the side of the mouth, not across it. Fine.",
+    "S3": "The D-7 way is closed at the new rocks, about (559,853), with nothing behind. Fine.",
+    "S4": "The F-10 cave and its exit are gone, the cliff runs down to the shore and joins. wall-t47443 is pale as in the original, so that change is carried over, its lower end reaches the shore line.",
+    "S5": "The end at (1158,1216) is closed, but the fence at y 1104 already closes the way further north and is not drawn: raised.",
+    "whole": "Compared with the original, the game map, the texture and the walkable floor: coast, islets, roads, hills, landmarks and names are the same, no exit label or arrow is left. Only the I-9 way behind the fence differs from what people can reach: raised."
+   },
+   "summary": "The map reads well and follows its original as it is now; what changed there is carried over. One way is drawn too far: at I-9 a fence closes the way south from rock to rock, but the map shows it open and draws the ground behind it to y 1216. The other gone exits stand as drawn."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-30T09:06Z",
+   "reviewed": {
+    "decor.svg": "1db1551572312445eb33e14f6dd4a734acc11baa",
+    "drawing.svg": "0e418d6a09545e3482ea42dbc080a850ac04b577",
+    "labels.json": "3c706d83c0a7f04a505c271e721ee9d12d3b3af7",
+    "map.svg": "b00b275ad68f2bf84c55a4c5405b358e70c3a277"
+   },
+   "coverage": {
+    "H-9": "ledges round the beach and the cliff to the shore as in the original, clean",
+    "I-9": "closed along the fence at y 1104, both walls join, nothing behind; F003 fixed",
+    "H-10": "shore and the pale-backed headland join, clean",
+    "I-10": "the end of the old way is gone, only land; coast clean",
+    "H-7": "hill closed, road, rock and ledge as in the original, clean",
+    "I-7": "road and hillock arch, clean",
+    "H-8": "hill edge, ledge and road, clean",
+    "I-8": "road ends before the closed gate as the texture has it; wall-te83aa clean",
+    "J-7": "ledges, road and hillock arch as in the original, clean",
+    "K-7": "coast and beach ledge join; the sea name keeps clear",
+    "J-8": "ledge, road and wall-te83aa, clean",
+    "K-8": "coast and islet, clean",
+    "J-9": "wall-te83aa meets wall-tac4f2, road clean",
+    "K-9": "road to the lighthouse, coast clean",
+    "J-10": "headland nobody reaches, pale at the back, joins the coast",
+    "K-10": "headland and shore join, clean",
+    "H-11": "shore piece nobody reaches, closed and joined to the coast",
+    "I-11": "coast runs on without a gap, clean",
+    "J-11": "headland and coast join, clean"
+   },
+   "summary": "The map reads well and follows its original. The way at I-9 now ends with a wall along the fence at y 1104, with nothing drawn behind it. No new finding."
   }
  ],
  "findings": [
@@ -273,6 +326,58 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-tccfd0 and wall-td1b43 meet at (559,853), where the walkable floor ends at the new rocks. The floor and walls west of it are gone, with nothing paler in their place."
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "I-9/b1",
+   "box": [
+    1130,
+    1098,
+    1196,
+    1218
+   ],
+   "ids": [
+    "wall-tb7e8e",
+    "wall-tdef4f",
+    "floor-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 4,
+   "raised": 0,
+   "title": "The I-9 way is open where a fence closes it",
+   "text": "The map shows open floor through the gate at about (1151,1104) and on to a dead end at (1158,1216). In 3D, from (1151,1095) looking south and from (1151,1112) looking north, a plank fence with posts stands across the whole way under the gate, without a gap, from about (1144,1104) to (1157,1104), with rock on both sides. The data agrees: barriers.geojson has a barrier right across at y 1104, and in reachable.geojson the simulated walker, started south of the fence, gets round the whole way behind it but never north of y 1103. Only walkable.geojson runs on under the fence, and it is known to run across barriers; the handoffs i9-way-closed and i9-fence rely on it alone. The fence is not in the table of differences, but the exit it served is gone here, and a gate with no exit behind it is a wall line at the gate (E-01). Remark gone-exit-i9 asks for the wall where the player really stops. Right: one line closes the way along the fence at y 1104, joined to wall-tb7e8e at about (1132,1104) and to the east wall at about (1160,1105). South of it floor-1, the rest of wall-tb7e8e and wall-tdef4f go, with nothing paler in their place (E-11). If you know that people can pass the fence, say how you can tell. Also in: I-10.",
+   "history": [
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The fence closes the way, as you say: in 3D from both sides it stands from rock to rock without a gap, and I know of nothing that shows people can pass it. wall-tb7e8e now runs from (1131,1102) along the fence at y 1104 to (1162,1105), where it meets wall-te83aa, the east wall. South of it floor-1, the rest of wall-tb7e8e and wall-tdef4f are gone, with nothing in their place. The west join is at (1131,1102), a point the wall already had. wall-te83aa lost its first point, (1158,1108), which lay behind the new line.",
+     "changed": [
+      "wall-tb7e8e",
+      "wall-te83aa",
+      "wall-tdef4f",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-tb7e8e runs along the fence at y 1104 to (1162,1105) and meets wall-te83aa there; floor and walls south of it are gone, with nothing paler left."
     }
    ]
   }

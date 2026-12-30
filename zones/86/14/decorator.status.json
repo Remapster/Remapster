@@ -20,12 +20,30 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "da0497d7c29dca01514e822b68680b1359fe8943",
+    "drawing.svg": "c5370f19b45d48b38623b022968e2a3430aacc57",
+    "edges.geojson": "7cf1b05140426df22018a907c6d7413d5ce7d358",
+    "features.geojson": "42171f0a9c3c6c1ad6c58bd5767e0affb7a6f2a5",
+    "frame.json": "a1a3197d31b32a5c11c8d87aaf3a04b3ca0398a1",
+    "trim.json": "61198a7a8f7d0b7a1d80926a4b7b1735d31675e5",
+    "walkable.geojson": "bc25ffe481e2c4cb7b43fd052964bf73418ceddf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "one-way-drops",
-   "text": "Both wings end about 8 to 10 yalm above the hall, so each ledge has a red arrow from the wing down to the hall (E-09). The walkable data runs up to both lips with no step over 1 yalm in the middle, but nothing here proves that the game lets people walk off. The game map shows only the lines. If the drop is not possible, take out drop-west and drop-east.",
+   "id": "no-drop-arrows-done",
    "applies_to": {
     "box": [
      944,
@@ -34,16 +52,15 @@
      1012
     ]
    },
+   "text": "The ledges ledge-1 and ledge-2 have no red arrow on purpose: the remark no-drop-arrows took out drop-west and drop-east, and nothing takes their place. The ledges stay as the cartographer drew them. The new look of the red arrows (#334) therefore shows nowhere on this map.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "rock-steps",
-   "text": "Three slopes have bands of rock across the climb in the texture, so they are drawn as stairs (F-08), five lines each, evened out. The heights rise smoothly there and the game map shows no stairs: rough rock steps, not a built flight.",
    "applies_to": {
     "box": [
      970,
@@ -52,6 +69,8 @@
      1208
     ]
    },
+   "id": "rock-steps",
+   "text": "Three slopes have bands of rock across the climb in the texture, so they are drawn as stairs (F-08), five lines each, evened out. The heights rise smoothly there and the game map shows no stairs: rough rock steps, not a built flight.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ponds",
-   "text": "The three green patches of the game map are drawn as ponds in the true shape of the chambers, so they are larger than and a little beside the patches. The cut-off rock pillars in two of them are left out, as on the game map.",
    "applies_to": {
     "box": [
      896,
@@ -70,6 +87,8 @@
      1252
     ]
    },
+   "id": "ponds",
+   "text": "The three green patches of the game map are drawn as ponds in the true shape of the chambers, so they are larger than and a little beside the patches. The cut-off rock pillars in two of them are left out, as on the game map.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "shallow-pools",
-   "text": "The four shallow pools on the ways, at (996, 876), (1044, 852), (944, 1048) and (1108, 1068), are left out on purpose: the game map shows plain ground there and the floor runs on.",
    "applies_to": {
     "box": [
      930,
@@ -88,6 +105,8 @@
      1078
     ]
    },
+   "id": "shallow-pools",
+   "text": "The four shallow pools on the ways, at (996, 876), (1044, 852), (944, 1048) and (1108, 1068), are left out on purpose: the game map shows plain ground there and the floor runs on.",
    "for": [
     "reviewer"
    ],
@@ -121,6 +140,24 @@
    },
    "outputs": {
     "decor.svg": "7782df95ef077f6dc3aa2004c29586dc451bd239",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "da0497d7c29dca01514e822b68680b1359fe8943",
+    "drawing.svg": "c5370f19b45d48b38623b022968e2a3430aacc57",
+    "edges.geojson": "7cf1b05140426df22018a907c6d7413d5ce7d358",
+    "features.geojson": "42171f0a9c3c6c1ad6c58bd5767e0affb7a6f2a5",
+    "frame.json": "a1a3197d31b32a5c11c8d87aaf3a04b3ca0398a1",
+    "trim.json": "61198a7a8f7d0b7a1d80926a4b7b1735d31675e5",
+    "walkable.geojson": "bc25ffe481e2c4cb7b43fd052964bf73418ceddf"
+   },
+   "outputs": {
+    "decor.svg": "ebfaca15162e690d880b35e81c19178316ee4827",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

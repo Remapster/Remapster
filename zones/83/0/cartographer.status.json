@@ -36,13 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c622a0e066c568ac8e83e31eab71086d73f42b55",
+    "edges.geojson": "dc0f19eaf2a5f8cd8b09cf8649dac7db11600afa",
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "a98c13b2a427a824512d6047e11ad3cdccc2bef8",
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+    "walkable.geojson": "5684902b41c62b202d9b9bde68bf449b5137dc42"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "closed-east-gate",
-   "meant": true,
-   "text": "The palisade north of the eastern fort is closed: the ramp and tunnel behind it are drawn with pale lines (F-03) because nobody reaches them.",
    "applies_to": {
     "box": [
      1338,
@@ -51,6 +66,9 @@
      712
     ]
    },
+   "id": "closed-east-gate",
+   "meant": true,
+   "text": "The palisade north of the eastern fort is closed: the ramp and tunnel behind it are drawn with pale lines (F-03) because nobody reaches them.",
    "for": [
     "decorator",
     "reviewer"
@@ -60,8 +78,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "southeast-ledge",
-   "text": "The low south-east basin, which the Rolanberry Fields [S] tunnel leads to, has a ledge right across its north-west side. The bank is about 5 to 8 yalms high and steep along its whole length in the height map, and the 3D view shows an unbroken rock step. People can probably drop down there but not walk back up. This is judged from the pictures, not tested in the game, and the surveyor's note speaks of a way up. If it holds, it is a place for a one-way arrow. The ledge stops 1 px short of the wall at (1138,1453) on purpose, and the ink covers it. Joined, it makes compose shade the basin as high ground, because the walkable data has no floor there (it lies at 39 yalms, the main floor's height). So svgq reach calls exit z2b6 reachable only through that gap: with the ledge joined it reports the exit as cut off from the rest of the map.",
    "applies_to": {
     "box": [
      1130,
@@ -70,6 +86,8 @@
      1460
     ]
    },
+   "id": "southeast-ledge",
+   "text": "The low south-east basin, which the Rolanberry Fields [S] tunnel leads to, has a ledge right across its north-west side. The bank is about 5 to 8 yalms high and steep along its whole length in the height map, and the 3D view shows an unbroken rock step. People can probably drop down there but not walk back up. This is judged from the pictures, not tested in the game, and the surveyor's note speaks of a way up. If it holds, it is a place for a one-way arrow. The ledge stops 1 px short of the wall at (1138,1453) on purpose, and the ink covers it. Joined, it makes compose shade the basin as high ground, because the walkable data has no floor there (it lies at 39 yalms, the main floor's height). So svgq reach calls exit z2b6 reachable only through that gap: with the ledge joined it reports the exit as cut off from the rest of the map.",
    "for": [
     "decorator",
     "reviewer"
@@ -79,8 +97,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ledge-ludiwa",
-   "text": "The ledge at (817,700) runs from wall to wall with no ramp; its bank is over 60 degrees. It is a drop from the higher shelf on its west.",
    "applies_to": {
     "box": [
      808,
@@ -89,6 +105,8 @@
      720
     ]
    },
+   "id": "ledge-ludiwa",
+   "text": "The ledge at (817,700) runs from wall to wall with no ramp; its bank is over 60 degrees. It is a drop from the higher shelf on its west.",
    "for": [
     "decorator",
     "reviewer"
@@ -98,8 +116,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ledge-southwest-fort",
-   "text": "The ledge round (580,1515) runs from wall to wall with no ramp; its bank is over 60 degrees. It is a drop from the higher ground in the south-east.",
    "applies_to": {
     "box": [
      560,
@@ -108,6 +124,8 @@
      1524
     ]
    },
+   "id": "ledge-southwest-fort",
+   "text": "The ledge round (580,1515) runs from wall to wall with no ramp; its bank is over 60 degrees. It is a drop from the higher ground in the south-east.",
    "for": [
     "decorator",
     "reviewer"
@@ -117,8 +135,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "ponds",
-   "text": "Ludiwa Spring, Lake Jaroia and Memjar Spring are open gaps in the floor with no shore line: their water and edge are the decorator's. On the west of Ludiwa Spring and the south of Lake Jaroia the water reaches the wall, as on the game map; the low ground beyond is not reached and is left out.",
    "applies_to": {
     "box": [
      650,
@@ -127,6 +143,8 @@
      1615
     ]
    },
+   "id": "ponds",
+   "text": "Ludiwa Spring, Lake Jaroia and Memjar Spring are open gaps in the floor with no shore line: their water and edge are the decorator's. On the west of Ludiwa Spring and the south of Lake Jaroia the water reaches the wall, as on the game map; the low ground beyond is not reached and is left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -136,8 +154,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "double-shore",
-   "text": "Along the inlet two lines run side by side on purpose: the inner one is the edge people cannot walk past, the outer one the coast. The strip between is a steep bank, not floor. The sea starts at the outer line.",
    "applies_to": {
     "box": [
      600,
@@ -146,6 +162,8 @@
      1140
     ]
    },
+   "id": "double-shore",
+   "text": "Along the inlet two lines run side by side on purpose: the inner one is the edge people cannot walk past, the outer one the coast. The strip between is a steep bank, not floor. The sea starts at the outer line.",
    "for": [
     "decorator",
     "reviewer"
@@ -155,8 +173,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "coast-east",
-   "text": "The coast from (1340,911) to (1430,797) follows the game map loosely: the data has no ground there. The coast is open at (1110,676), (1246,617), (1518,576) and (1408,945), where the data ends; let the sea fade out there.",
    "applies_to": {
     "box": [
      1100,
@@ -165,6 +181,8 @@
      960
     ]
    },
+   "id": "coast-east",
+   "text": "The coast from (1340,911) to (1430,797) follows the game map loosely: the data has no ground there. The coast is open at (1110,676), (1246,617), (1518,576) and (1408,945), where the data ends; let the sea fade out there.",
    "for": [
     "decorator",
     "reviewer"
@@ -174,8 +192,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "lighthouse",
-   "text": "The lighthouse islet, its causeway, the headland north of it and one large islet are drawn as coast only. The game map does not show them and nobody reaches them. The lighthouse stands at about (1572,652).",
    "applies_to": {
     "box": [
      1455,
@@ -184,6 +200,8 @@
      826
     ]
    },
+   "id": "lighthouse",
+   "text": "The lighthouse islet, its causeway, the headland north of it and one large islet are drawn as coast only. The game map does not show them and nobody reaches them. The lighthouse stands at about (1572,652).",
    "for": [
     "decorator",
     "reviewer"
@@ -193,8 +211,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "palisades",
-   "text": "The palisades at the four gates are single straight lines, open as wide as the gate.",
    "applies_to": {
     "box": [
      540,
@@ -203,6 +219,8 @@
      1380
     ]
    },
+   "id": "palisades",
+   "text": "The palisades at the four gates are single straight lines, open as wide as the gate.",
    "for": [
     "decorator",
     "reviewer"
@@ -212,8 +230,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "landmarks",
-   "text": "Floor runs on under the tower at Nashron's Fist (892,1280), the same tower at (1368,752), the hut feet at (830,608) and (550,1419), and the broken stone paving at (665,1272). They are left as plain floor.",
    "applies_to": {
     "box": [
      540,
@@ -222,6 +238,8 @@
      1430
     ]
    },
+   "id": "landmarks",
+   "text": "Floor runs on under the tower at Nashron's Fist (892,1280), the same tower at (1368,752), the hut feet at (830,608) and (550,1419), and the broken stone paving at (665,1272). They are left as plain floor.",
    "for": [
     "decorator"
    ],
@@ -230,8 +248,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "bridges",
-   "text": "The four inlet bridges and the lake bridge are drawn 6 to 7 px wide, a little wider than the 5 px they measure, so that floor shows between their edges.",
    "applies_to": {
     "box": [
      714,
@@ -240,6 +256,8 @@
      1284
     ]
    },
+   "id": "bridges",
+   "text": "The four inlet bridges and the lake bridge are drawn 6 to 7 px wide, a little wider than the 5 px they measure, so that floor shows between their edges.",
    "for": [
     "decorator",
     "reviewer"
@@ -247,6 +265,63 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "memjar-drop",
+   "applies_to": {
+    "box": [
+     784,
+     1506,
+     852,
+     1536
+    ]
+   },
+   "text": "The ledge north of Memjar Spring, ledge-tb0479, now runs from wall to wall with no gap, as memjar-north-ledge asks. ledge-122 is part of it and its id is gone. The remark's tries in the game: people get down to the south, not back up. So it is a one-way drop and a place for a red arrow pointing south (E-09).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "stream-bends",
+   "applies_to": {
+    "box": [
+     556,
+     730,
+     622,
+     1156
+    ]
+   },
+   "text": "The two streams at the west end of the inlet now go on round a bend, as stream-ends asks: north to y 738 in E-6 (wall-146, wall-147), south to y 1150 in E-9 (wall-148, wall-149). Their far ends are open on purpose. The water should follow the bends and fade out at those ends.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "west-gate-ledge-halves",
+   "applies_to": {
+    "box": [
+     626,
+     900,
+     686,
+     920
+    ]
+   },
+   "text": "The ledge south of the gate in E-7 has two halves, ledge-152 on the west and ledge-106 on the east. The gap from x 650 to 662 is the ramp, open on purpose: keep it clear.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -278,6 +353,22 @@
    },
    "outputs": {
     "drawing.svg": "19ca3f4cb144d07166151fef955703fdfc18d4d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c622a0e066c568ac8e83e31eab71086d73f42b55",
+    "edges.geojson": "dc0f19eaf2a5f8cd8b09cf8649dac7db11600afa",
+    "features.geojson": "4375c9dcb562ecb0b5304e7a9919fbccdbc14645",
+    "frame.json": "a98c13b2a427a824512d6047e11ad3cdccc2bef8",
+    "trim.json": "696b69a780286cef54c1599f43845232c4afca09",
+    "walkable.geojson": "5684902b41c62b202d9b9bde68bf449b5137dc42"
+   },
+   "outputs": {
+    "drawing.svg": "670df343f0db83a425bed245557a6791eaa54168"
    }
   }
  ]

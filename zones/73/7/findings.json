@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "73/7",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -48,6 +48,33 @@
     "I-8": "the east platform has its square round the ring, centred in the room; the rest is unchanged and clean"
    },
    "summary": "The five platforms now have the square base with the ring, the stairs have the width of their flight, and the moved red arrow keeps clear of both platform and machine. Both open findings are fixed and nothing else changed. No new fault found; whether players can drop at y 868 is still not known from the data."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T08:22Z",
+   "reviewed": {
+    "decor.svg": "ee744b19ef00b1e71eba0f6c556ba805c187a85c",
+    "drawing.svg": "0f6641f143f8cb25c33e81a104aeeb4fe325fb7a",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "6933c92dbeafffbb8657b77968c55c268812b5f2"
+   },
+   "coverage": {
+    "G-6": "only the west tip of the pale arc at (960,832) touches the corner; bare paper otherwise, right",
+    "H-6": "wall-1 is pale as the remark asks, floor kept, arc as on the game map",
+    "G-7": "bare paper, nothing in the data here; right",
+    "H-7": "pale side walls meet the full-strength ledge at y 868, no red arrow; two small gaps from the ramp to the ring raised (low). Trap door _21i is plain floor (R-07), door _21h is open. The 1 yalm edges at the platforms are low steps; the 4.1 yalm one lies inside the pit",
+    "I-6": "bare paper beside the pale arc's east tip; right",
+    "I-7": "bare paper but for the arc's east tip at (1088,832), which joins wall-t1d337",
+    "G-8": "west room, its door gap and the corridor corner join cleanly; platform clear of the walls",
+    "H-8": "stairs, south room and its three door gaps are clean; door _21g has no line because its gap in the wall at y 1027 is open, right",
+    "I-8": "east room, door gap and corridor corner join cleanly; closed at (1120,992) as on the game map"
+   },
+   "remarks": {
+    "cartographer:lower-end-unreached": "followed: wall-t9769b, wall-1 and wall-t1d337 have data-unreached and show at half strength in map.svg; the three ledges, the hall's walls and the machine are full strength and the floor stays",
+    "decorator:no-arrow-north-hall": "followed: one-way-hall is gone from decor.svg and map.svg, and nothing stands in its place"
+   },
+   "summary": "The curved lower end of the north hall now has pale outer walls and keeps its floor, the ledge and the machine have full strength, and the red arrow is gone: both remarks and the ticket are met. All rooms and corridors join and every door is open. One low finding: two small gaps at the machine look like a way from the ramp onto the ring."
   }
  ],
  "findings": [
@@ -168,6 +195,37 @@
    "title": "Stairs are wider than the flight and than on maps 73/2 and 73/3",
    "text": "The flight is 12 px wide in the texture, between two raised borders, and maps 73/2 and 73/3 draw it so. Here its lines are 20 px long, nearly from wall to wall. Shorten each line to the 12 px of the flight, centred in the corridor, so that the same stairs look the same on all maps. All lines of the one flight.",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "H-7/c1",
+   "box": [
+    1014,
+    857,
+    1034,
+    867
+   ],
+   "ids": [
+    "ledge-tb6aa0",
+    "wall-2"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "Two small gaps look like a way from the ramp onto the ring",
+   "text": "Between the end of ledge-tb6aa0 at (1016,864) and wall-2 at (1020,859), and in mirror image between (1032,864) and (1028,859), the floor of the ramp runs on into the ring round the pit, so the ring reads as a walkway. stops.geojson has its unseen wall across both gaps, from (1016.8,863.2) to (1020.4,860.8) and from (1027.6,863.2) to (1031.2,863.2), and on along both sides of the bridge; the ring (6 yalms) also lies 1.1 yalms over the bridge (4.9), more than people walk up (W-05). Right: a short wall_built line across each gap, from the ledge's corner to the end of wall-2 beside the bridge, with the ramp and the bridge left open between them. The ring's floor and the full strength of the machine stay, as the remark lower-end-unreached asks. If the other maps of the zone draw the same machine with these gaps, the same change belongs there (Z-01); they are not in this folder.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
