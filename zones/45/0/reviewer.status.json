@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -118,7 +118,44 @@
    "at": "2026-12-30",
    "why": "regeneration ticket #288",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "3b34b81efb9eb70206469fcd647e691c4d9f21ef",
+      "drawing.svg": "02e6c9da96f119b6f812a0c3caa2d6d0f12490b3",
+      "labels.json": "fe91eeae8420a75283e08e9e600beea3b7859805",
+      "map.svg": "95774affbe8a3b17ac269bc89d6c067a1826bf00"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "I-5/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "wall-18 stands on open ground: the crystal chain is not in this zone"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "I-5/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "crystal-ridge-1 draws a crystal chain that is not in this zone"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -163,6 +200,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 3 started: regeneration ticket #288; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: 2 medium, sent back from the cartographer"
   }
  ]
 }
