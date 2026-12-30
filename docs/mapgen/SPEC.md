@@ -2189,7 +2189,7 @@ Added 2026-12-29, decided by Akaden ("Yes, both limits: 44.9 degrees and half a 
 - A map without a drawing has today's limits, a `mapgen fresh` one too.
 - A map with a drawing keeps the limits in its `frame.json`, in a review loop and a compose-only run as well.
 - The first run for a ticket that asks for the work of all roles (`full-regeneration`, or a reason without a kind) gives it today's.
-- An alternate always has the limits of its original, since it is drawn as changes to the original's drawing. A ticket of its own does not change them. When the original has been drawn anew, its next run takes the new ones along with the new drawing.
+- An alternate has the limits of its original, since it is drawn as changes to the original's drawing. A ticket of its own does not change them. When the original has been drawn anew, the alternate keeps its own limits until `mg patch <map> --update` has brought the new drawing in (`late.is_late`), and takes the new ones at the next setup.
 
 `params` in a map's `settings.json` go before all of these. No finished map is out of date for the change: at the limits it keeps, `frame.json`, `walkable.geojson`, `edges.geojson` and `features.geojson` come out byte for byte as before. The hints change a little: the lists of barriers and drops, since a step of exactly the limit no longer counts as more, and `reachable.geojson` by the kerbs of half a yalm.
 

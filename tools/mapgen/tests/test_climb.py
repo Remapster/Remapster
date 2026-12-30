@@ -163,6 +163,13 @@ class Lost(Folder):
             self.assertRegex(line, want)
         self.assertEqual(b.frame()['params']['climb'], .5)
         self.assertEqual(spans_at(b, 35, 20)[1], [False])              # its own bake is untouched
+        old = loss.former(b, mock.Mock(**{'rid_boxes.return_value': [box('e', 3, 3, 1)]}))
+        b.write_json({**b.frame(), 'params': {**b.frame()['params'], 'reach': 'off'}}, 'frame.json')
+        for get, want in ((None, 'Look at them.'), (1, 'Look there.')):       # a start does nothing there
+            with mock.patch.object(loss, 'walked', side_effect=lambda b, c, s, on: get if get is None else on):
+                text = loss._where(b, None, old)
+            self.assertTrue(text.endswith(want), text)
+            self.assertNotIn('seed', text)
         self.assertEqual(self.lines(run(self.root, flight(.5), [box('e', 3, 3, 1)])), [])
 
     @unittest.skipUnless(HAVE_RECAST, 'Recast not fetched (python -m tools.mapgen build-recast)')

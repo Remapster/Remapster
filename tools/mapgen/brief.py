@@ -153,12 +153,12 @@ def near_ids(geom, feats, Y):
     return sorted(f['properties']['rid'] for f in feats if f['geometry'].intersects(g))
 
 
-FLAT_TALL, FLAT_WIDE = 1.0, 1.0         # yalm: a plate in the floor is no taller than a step, and wider than this both ways
+FLAT_TALL, FLAT_WIDE = 1.0, 1.0         # yalm: a plate in the floor is no taller than the first, and wider than the second both ways
 
 
 def lies_flat(door):
     """Whether a door's box lies in the floor (a trap door, a lid, a lift's plate) instead of standing in a wall: no
-    taller than a step, over a yalm wide both ways, and less than half as tall as its shorter side. The levers and lamps
+    taller than a yalm, over a yalm wide both ways, and less than half as tall as its shorter side. The levers and lamps
     among the doors are small on every side; a door in a wall is thin one way and tall."""
     x, tall, n = door['properties']['size']
     side = min(x, n)

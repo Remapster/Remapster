@@ -118,11 +118,11 @@ def _where(bundle, client, old):
     still, mine = np.unique(place(new)[on]), place(s)
     gone = was & ~np.any([np.isin(mine + d, still) for d in range(-2, 3)], 0)
     text = f'The largest parts: {places(bundle, s, gone) or "none of a size"}. '
-    get = walked(bundle, client, s, gone)
+    get, starts = walked(bundle, client, s, gone), bundle.frame()['params'].get('reach') != 'off'      # off: all floor counts, and a start does nothing
     if get is None:
-        return text + 'Look at them: where people do get there, the map needs a start (`seeds` in its settings.json) and setup again.'
-    named = places(bundle, s, get, start=True)
+        return text + ('Look at them: where people do get there, the map needs a start (`seeds` in its settings.json) and setup again.' if starts else 'Look at them.')
+    named = places(bundle, s, get, start=starts)
     if not named:
         return text + 'The simulated walker gets to none of them.'
-    return text + (f'By the simulated walker people get, or may get, to {get.sum() * s["cs"] ** 2:,.0f} yalm² of it: {named}. Look there: where people do get to it, give the map '
-                   'that start (`seeds` in its settings.json, with a `why`) and run setup again.')
+    return text + (f'By the simulated walker people get, or may get, to {get.sum() * s["cs"] ** 2:,.0f} yalm² of it: {named}. Look there' +
+                   (': where people do get to it, give the map that start (`seeds` in its settings.json, with a `why`) and run setup again.' if starts else '.'))
