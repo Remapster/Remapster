@@ -52,6 +52,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 3 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 4 started: regeneration ticket #251; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 completed: r0: no open medium+"
   }
  ],
  "state": "completed",
@@ -291,6 +306,104 @@
      "decorator": {
       "decorator.feedback.json": "09d4d2f65ebb93057c27f13e71d34c70197b0152",
       "drawing.svg": "bba250188240165c8579303ae04111d263804ed2",
+      "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     }
+    }
+   }
+  },
+  {
+   "loop": 4,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #251",
+   "new_remarks": [
+    "cartographer:islet-paler-line",
+    "cartographer:grove-yard-paler-lines",
+    "decorator:pond-green-water",
+    "decorator:river-name-on-water"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "4030bd1b2c9c02a8f944c1742f0aa364714e87d2",
+      "drawing.svg": "22999d520b0925ea874d4f9cc03b3019adf84627",
+      "labels.json": "232a4ff509de5d476d07044364ebb7ef153f874e",
+      "map.svg": "c4e6ca6a7b00e0b11ac8792d86ff9d136f188bb8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "M-6/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "A line closes the south end of the Blacktea River"
+      }
+     ],
+     "remarks": {
+      "cartographer:grove-yard-paler-lines": "ad97b0323362",
+      "cartographer:islet-paler-line": "4ded4bb7a45d",
+      "decorator:pond-green-water": "370b58b5088d",
+      "decorator:river-name-on-water": "e945be65f08b",
+      "decorator:south-gate-one-way": "822f68f4faaf",
+      "decorator:west-gate-one-way": "79dd1b1294ae"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:islet-paler-line",
+     "cartographer:grove-yard-paler-lines",
+     "decorator:west-gate-one-way",
+     "decorator:south-gate-one-way",
+     "decorator:pond-green-water",
+     "decorator:river-name-on-water"
+    ],
+    "remarks": {
+     "cartographer:islet-paler-line": "4ded4bb7a45d",
+     "cartographer:grove-yard-paler-lines": "ad97b0323362",
+     "decorator:west-gate-one-way": "79dd1b1294ae",
+     "decorator:south-gate-one-way": "822f68f4faaf",
+     "decorator:pond-green-water": "370b58b5088d",
+     "decorator:river-name-on-water": "e945be65f08b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "61ca64e25611fb6e3438a5202990f5872e283399",
+      "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+      "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+      "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+      "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+      "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+     },
+     "decorator": {
+      "decorator.feedback.json": "1c90fc861ca4ec3bb23599c6c615d1bb6268d43b",
+      "drawing.svg": "22999d520b0925ea874d4f9cc03b3019adf84627",
       "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
       "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
       "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",

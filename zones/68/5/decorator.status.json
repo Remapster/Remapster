@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "33a92ccb7f8ddd2667ef310e484eb28636934c04",
+    "drawing.svg": "8f5bdb9e66f7533276acf683d7abc686e07a9353",
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "The game map prints no name on this map but the title, and the brief lists no exit to another zone, only passages. labels.json is empty on purpose.",
    "applies_to": {
     "box": [
      700,
@@ -52,6 +69,8 @@
      1190
     ]
    },
+   "id": "no-names",
+   "text": "The game map prints no name on this map but the title, and the brief lists no exit to another zone, only passages. labels.json is empty on purpose.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ruin-drawn",
-   "text": "The round stone ruin at the west cave wall is drawn from the texture, the heights and the 3D view; the game map does not show it. Paper inside, as roots shut its archways, with one inner line for the inside of its thick wall. The low platform round it is walked over and is not drawn.",
    "applies_to": {
     "box": [
      757,
@@ -70,6 +87,8 @@
      1016
     ]
    },
+   "id": "ruin-drawn",
+   "text": "The round stone ruin at the west cave wall is drawn from the texture, the heights and the 3D view; the game map does not show it. Paper inside, as roots shut its archways, with one inner line for the inside of its thick wall. The low platform round it is walked over and is not drawn.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "puddle-left-out",
-   "text": "The only water in the data, about 6 by 4 px, lies in a small dent in the ruin's platform, right at its wall. No water shows there in the texture or the 3D view and the game map has none, so it is not drawn.",
    "applies_to": {
     "box": [
      780,
@@ -88,6 +105,8 @@
      982
     ]
    },
+   "id": "puddle-left-out",
+   "text": "The only water in the data, about 6 by 4 px, lies in a small dent in the ruin's platform, right at its wall. No water shows there in the texture or the 3D view and the game map has none, so it is not drawn.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ramps-plain",
-   "text": "The four ways the brief calls stairs are earth ramps: the texture and heights show an even slope with no steps. They stay plain floor (F-08).",
    "applies_to": {
     "box": [
      820,
@@ -106,6 +123,21 @@
      1156
     ]
    },
+   "id": "ramps-plain",
+   "text": "The four ways the brief calls stairs are earth ramps: the texture and heights show an even slope with no steps. They stay plain floor (F-08). The upright step at the foot of each has the cartographer's ledge and a one-way arrow.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "feature": "ruin-fill"
+   },
+   "id": "ruin-fill-edge",
+   "text": "decor-check says ruin-fill lies on wall-t3aa40. That is known: its back edge follows the wall as compose smooths it, so that no floor shows between them and the wall is hardly narrower.",
    "for": [
     "reviewer"
    ],
@@ -114,17 +146,22 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ruin-fill-edge",
-   "text": "decor-check says ruin-fill lies on wall-t3aa40. That is known: its back edge follows the wall as compose smooths it, so that no floor shows between them and the wall is hardly narrower.",
+   "id": "one-way-h8",
    "applies_to": {
-    "feature": "ruin-fill"
+    "box": [
+     1068,
+     1046,
+     1096,
+     1066
+    ]
    },
+   "text": "passage-mouth-arrows names three arrows; the fourth, one-way-h8 at (1083, 1055) pointing east, is mine, by E-09. The cartographer drew ledge-6 there, and stops.geojson has the same drop as at the other three (1.9 yalm, down to the east). It differs in one point: there the simulated walker finds some way back up (way_back true), however long. Nobody tried this step in the game. If the editors want only their three, take out this one shape.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -159,6 +196,24 @@
    },
    "outputs": {
     "decor.svg": "a24be5aaf87d8289a870a8618f369c5f53fdf7c9",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "33a92ccb7f8ddd2667ef310e484eb28636934c04",
+    "drawing.svg": "8f5bdb9e66f7533276acf683d7abc686e07a9353",
+    "edges.geojson": "0505643cfb762b9de9ce7d900324d8641237266e",
+    "features.geojson": "29bdd8483dd206df10512697114c0747241206dc",
+    "frame.json": "e4a4c5fdad609098094ba9bdcc8361720fb4dff5",
+    "trim.json": "865378a7855bdee4b90b1b4962382143252264d7",
+    "walkable.geojson": "d4f9de4701bdf8bf1ee5c313895b431a68e58cff"
+   },
+   "outputs": {
+    "decor.svg": "3168928e87c6aa37062d86d16de9575260fbff56",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

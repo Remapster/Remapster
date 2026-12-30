@@ -62,6 +62,30 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6176b434ea07ae4a1eb8f4c080bf7d9bf5642977",
+    "drawing.svg": "1404407d68d28194e4ce2da9d43ee84ead0bb781",
+    "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -138,7 +162,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "labels-as-before",
    "applies_to": {
     "box": [
      190,
@@ -147,16 +170,16 @@
      1840
     ]
    },
-   "text": "All eleven labels and their leaders stand at the positions the remark labels-as-before gives. Names on the sea and long leaders are meant: the remark goes before N-06, N-10 and N-11. The leader of the Cafe des Larmes crosses the northern houses and the street, the Peacekeepers' passes the corner of the block at (749,886). Three differ, as the remark asks: Celennia Memorial Library in two lines, Coronal Esplanade in the door type, the residential arrow with gap 68 and length 64.",
+   "id": "labels-as-before",
+   "text": "The eleven labels the remark names, with their leaders, stand at the positions the remark labels-as-before gives. Names on the sea and long leaders are meant: the remark goes before N-06, N-10 and N-11. The leader of the Cafe des Larmes crosses the northern houses and the street, the Peacekeepers' passes the corner of the block at (749,886). Three differ, as the remark asks: Celennia Memorial Library in two lines, Coronal Esplanade in the door type, the residential arrow with gap 68 and length 64.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "house-lines-back",
    "applies_to": {
     "box": [
      784,
@@ -165,6 +188,7 @@
      1498
     ]
    },
+   "id": "house-lines-back",
    "text": "houses.library is new: house lines of the game map that were left out while the two names stood there.",
    "for": [
     "reviewer"
@@ -172,6 +196,43 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "yahse-exit-red",
+   "applies_to": {
+    "box": [
+     764,
+     440,
+     964,
+     610
+    ]
+   },
+   "text": "NOT DONE, needs an editor: the remark yahse-exit-red (Bev) asks for label.exit.field in place of label.exit.city on exit.yahse-hunting-grounds. The label has by_hand, so it is an editor's: svgq.py label set refuses any change to it, and mg puts back what the decorator changes. It is left as it was. The remark is right by the style guide: zone 260 is an outdoor zone, and an exit to a World or Dungeon zone has a red label on a City map. To do, by an editor or whoever may change labels set by hand: in labels.json set style to label.exit.field on this label, and nothing else. With look.size 0.8 kept, the lettering then goes from 38.4 px to 33.6 px, as the red exit type is 42 px and the dark one 48 px.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "ferry-exit-wall",
+   "applies_to": {
+    "box": [
+     926,
+     600,
+     982,
+     636
+    ]
+   },
+   "text": "To check: the ferry landing is closed by a wall line on its north side at y 605, from x 928 to 979, though the exit to Yahse Hunting Grounds now stands there with its arrow going north from (953,592). The style guide leaves the wall open at an exit. The data has no zone line here and calls this floor out of reach, so it may be meant.",
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -243,6 +304,42 @@
    "outputs": {
     "decor.svg": "2567b233119039a9595c90e714a5f9a8e6b8a7d7",
     "labels.json": "805803a66cbc1639e850a4d9ede0e284064460c7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6176b434ea07ae4a1eb8f4c080bf7d9bf5642977",
+    "drawing.svg": "1404407d68d28194e4ce2da9d43ee84ead0bb781",
+    "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+   },
+   "outputs": {
+    "decor.svg": "2567b233119039a9595c90e714a5f9a8e6b8a7d7",
+    "labels.json": "f816c4f3f14b7b71cdc84be6a9a9ef483d8ca878"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6176b434ea07ae4a1eb8f4c080bf7d9bf5642977",
+    "drawing.svg": "1404407d68d28194e4ce2da9d43ee84ead0bb781",
+    "edges.geojson": "ee0ac77bcc37d1cde3bc62170497ba2e8276a3e6",
+    "features.geojson": "b0a02516e262247d92b370e34d9c049a4eeba413",
+    "frame.json": "55ed163dc7adc3555805a9dff6c3da0e7328cbcb",
+    "trim.json": "d7931f53b3830f250eaac276752568e3ac692202",
+    "walkable.geojson": "47bead8aefd3843b47d8feef6521e91d504ec4e9"
+   },
+   "outputs": {
+    "decor.svg": "2567b233119039a9595c90e714a5f9a8e6b8a7d7",
+    "labels.json": "798821276840cf582392a1fae1085d76eed5a979"
    }
   }
  ]

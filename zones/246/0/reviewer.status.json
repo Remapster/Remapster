@@ -227,6 +227,105 @@
      }
     }
    }
+  },
+  {
+   "loop": 8,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #186",
+   "new_remarks": [
+    "cartographer:dutyfree-dashed",
+    "cartographer:stables-dashed",
+    "decorator:labels-larger-again",
+    "decorator:ships"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "772398455aba08e1e4da843b1a9d5cdfa8323763",
+      "drawing.svg": "29b229dd0ada06e4ae229d2a8a1fd16672e232a0",
+      "labels.json": "9c29bf09c6bde134d07327731d1e0aecda35c03f",
+      "map.svg": "a3e88bd8e35f98495dedf57a48b17b302e1497bf"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:airship-decks": "7447dc4a9e7b",
+      "cartographer:dutyfree-dashed": "377421dcb2bc",
+      "cartographer:stables-dashed": "099b45ea94f8",
+      "cartographer:terminal-rooms": "8f6389053ce1",
+      "decorator:labels-larger-again": "3dfbacb3d0bd",
+      "decorator:ships": "f11e20a76e66",
+      "decorator:terminal-counters": "672eb99d551b",
+      "surveyor:airship-decks": "7447dc4a9e7b",
+      "surveyor:terminal-rooms": "9ada59381711"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "surveyor:airship-decks",
+     "surveyor:terminal-rooms",
+     "cartographer:airship-decks",
+     "cartographer:terminal-rooms",
+     "cartographer:dutyfree-dashed",
+     "cartographer:stables-dashed",
+     "decorator:terminal-counters",
+     "decorator:labels-larger-again",
+     "decorator:ships"
+    ],
+    "remarks": {
+     "surveyor:airship-decks": "7447dc4a9e7b",
+     "surveyor:terminal-rooms": "9ada59381711",
+     "cartographer:airship-decks": "7447dc4a9e7b",
+     "cartographer:terminal-rooms": "8f6389053ce1",
+     "cartographer:dutyfree-dashed": "377421dcb2bc",
+     "cartographer:stables-dashed": "099b45ea94f8",
+     "decorator:terminal-counters": "672eb99d551b",
+     "decorator:labels-larger-again": "3dfbacb3d0bd",
+     "decorator:ships": "f11e20a76e66"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+      "surveyor.feedback.json": "21d1d0ef0675a3c02010c17e12bee98835878262",
+      "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c1d36252316b15bb7aec0c0e1d6eac4bca9b34ea",
+      "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+      "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+      "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+     },
+     "decorator": {
+      "decorator.feedback.json": "734d56f3c543ea6960b0bd062f6299bea9d46c46",
+      "drawing.svg": "29b229dd0ada06e4ae229d2a8a1fd16672e232a0",
+      "edges.geojson": "823c87405810d134937f19010ac741a5460d74a4",
+      "features.geojson": "9db5807dcbf92516b628e6d62d115b63d10e0c3b",
+      "frame.json": "6e50af7f13e5397de9734e9a58b402cbc1be65c8",
+      "trim.json": "7e4aa010763e148f0a5e61779c32ae8e6374adda",
+      "walkable.geojson": "af2279e475ec1cbfe22261a8696152b7cb358dcd"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -264,6 +363,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 7 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 8 started: regeneration ticket #186; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 8 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 8 completed: r0: no open medium+"
   }
  ]
 }

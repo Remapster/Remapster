@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "45/0",
- "next_id": 1,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -52,7 +52,150 @@
     "whole": "beside its original only the listed places differ, and the outline fits the game map; no exit is left, so no arrows; the one name, Ahropahgo Pass, stands clear; the rock strips in the texture near G-10 and H-12 are not walkable, so rightly not drawn"
    },
    "summary": "The map shows the canyon as this zone has it: the four exits, both tunnels and the Crag of Mea are gone, and each old way ends at a closed wall. The rest is as in the approved original and fits the game map. No findings."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T08:58Z",
+   "reviewed": {
+    "decor.svg": "3b34b81efb9eb70206469fcd647e691c4d9f21ef",
+    "drawing.svg": "02e6c9da96f119b6f812a0c3caa2d6d0f12490b3",
+    "labels.json": "fe91eeae8420a75283e08e9e600beea3b7859805",
+    "map.svg": "95774affbe8a3b17ac269bc89d6c067a1826bf00"
+   },
+   "coverage": {
+    "S1": "bare paper: the way north of the original is gone, with nothing left behind the closed bay",
+    "S2": "the north bay is closed all round, wall-t3958b into wall-tf1710 with no gap",
+    "S3": "the old tunnel mouth at E-5 is a closed corner, wall-t3958b into wall-t6322e; nothing behind it",
+    "S4": "crystal-ridge-1 and wall-18 are wrong here: the data and the game map show open ground, both raised; arch ledge-18 fits the hillock in the heights",
+    "S5": "nothing of the crag is left; arches ledge-18 and ledge-19 fit the two hillocks in the heights, the ground between is open",
+    "S6": "the old tunnel at K-5 is a closed round end, wall-t9bcac into wall-t6232e; nothing behind it",
+    "S7": "the east bay is closed, wall-t496fc into wall-tdd6da, along the edge of the texture's ground; road-east ends in the open where the channel in the texture ends",
+    "S8": "bare paper east of the closed bay: the way east, its name and arrow are gone",
+    "S9": "the dead end at H-12 ends in a closed round pocket at H-13, wall-t74210 into wall-t64e9f, as in the texture; its way in is open",
+    "whole": "beside its original the listed places differ as they should, except the crystal chain at I-5, raised; no exit, so no arrow or exit name; the texture strips near (770,1230) and (900,1440) are not walkable, rightly left out"
+   },
+   "summary": "The four exits, both tunnels and the Crag of Mea are gone and every old way ends at a closed wall, as in this zone. One thing is wrong: the crystal chain at I-5, with the wall under it, came over from the original's last change, but does not stand here. The rest is as in the approved original."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T09:04Z",
+   "reviewed": {
+    "decor.svg": "a6103308f98a3d951b8b37d0a46c7f542ce184d4",
+    "drawing.svg": "e354073f5203757d16a075dc518bee05d150b38c",
+    "labels.json": "fe91eeae8420a75283e08e9e600beea3b7859805",
+    "map.svg": "4139689ca2d47eb7057d5553b266b52e303baae9"
+   },
+   "coverage": {
+    "H-4": "unchanged: the rim wall-tf1710 into wall-t9bcac joins, the way round the north rock is open",
+    "I-4": "unchanged: wall-t9bcac runs on without a gap",
+    "H-5": "unchanged: the north rock is closed all round, its four peaks inside",
+    "I-5": "wall-18 and crystal-ridge-1 are gone, plain floor with no trace of tone; arch ledge-18 stays",
+    "J-4": "unchanged: the rim wall-t9bcac is whole",
+    "J-5": "unchanged: the way east to K-5 is open between wall-t9bcac and wall-t6232e",
+    "H-6": "unchanged: the channel's two ledges taper where it runs out, the hillock arch is as in the original",
+    "I-6": "unchanged: open floor with the hillock arch ledge-19",
+    "J-6": "unchanged: wall-t6232e into wall-t496fc joins, open floor west of it"
+   },
+   "summary": "The crystal chain at I-5 and its wall are gone, and nothing else changed. The four exits, both tunnels and the Crag of Mea are gone and every old way ends at a closed wall, as in this zone. The rest is as in the approved original."
   }
  ],
- "findings": []
+ "findings": [
+  {
+   "id": "F001",
+   "role": "cartographer",
+   "cell": "I-5/c2",
+   "box": [
+    1158,
+    588,
+    1176,
+    642
+   ],
+   "ids": [
+    "wall-18"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "wall-18 stands on open ground: the crystal chain is not in this zone",
+   "text": "wall-18, (1167,591) to (1167,639), is the wall under the original's crystal chain and came over with its last change. In this zone nothing stands there: texture (trims L0 and full) shows bare ground, the 3D view shows open slope with plants, the height along y 615 changes by under 2 yalm from x 1145 to 1190 with no ridge, the walkable and reachable floor runs straight across, and the game map draws nothing. In the original the chain begins at the Crag of Mea, which is gone here too. Right: take out wall-18 and leave plain floor. The hillock arch ledge-18 south of it stays. The decorator has the matching finding for crystal-ridge-1.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-18 is out, with its group crag-of-mea, which was then empty. The floor is plain there; ledge-18 stays. No ridge or wall runs along that line. One correction: the ground is not quite bare. Low rock steps, 2 to 3 yalm high and about 20 px long, cross x 1156 to 1176 from east to west near y 590 and y 626, with open ground between and round them. The same rock stands in some 35 places all over the map. None has a line, in keeping with the approved original and the game map. I left them so; say if you want lines for them.",
+     "changed": [
+      "wall-18"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-18 is out and the floor is plain. You are right that the ground is not bare: the heights and the 3D view show rock steps of 2 to 4 yalm at x 1166, near y 590 and y 626. People walk round them, as at x 1150, and the approved original leaves the same small rocks without a line, so none is needed."
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "I-5/c2",
+   "box": [
+    1158,
+    588,
+    1176,
+    642
+   ],
+   "ids": [
+    "crystal-ridge-1"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "crystal-ridge-1 draws a crystal chain that is not in this zone",
+   "text": "crystal-ridge-1, (1167,591) to (1167,639), came over with the original's last change and shows as a dark, pointed closed shape on open floor. In this zone nothing stands there: texture (trims L0 and full) shows bare ground, the 3D view shows open slope with plants, the height along y 615 changes by under 2 yalm from x 1145 to 1190 with no ridge, the walkable and reachable floor runs straight across, and the game map draws nothing. In the original the chain begins at the Crag of Mea, which is gone here too. Right: take out crystal-ridge-1 and draw nothing in its place. The cartographer has the matching finding for wall-18.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "crystal-ridge-1 is out, with its group crag-of-mea, which was then empty. Nothing is drawn in its place. Texture, height map, 3D view and game map show no crystal chain there, only low rock steps that cross the old line, and the preview shows plain floor.",
+     "changed": [
+      "crystal-ridge-1",
+      "crag-of-mea"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "crystal-ridge-1 is out, and no line or light patch is left in its place."
+    }
+   ]
+  }
+ ]
 }

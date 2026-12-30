@@ -38,12 +38,48 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "327fe53db4b5f11aa55323e4134daf4a13dd4933",
+    "drawing.svg": "e9ff4fe26f7bc276c10dbc291a7da097c097a6f3",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "327fe53db4b5f11aa55323e4134daf4a13dd4933",
+    "drawing.svg": "f7be271a9948ec4eea5673c0ed2551d4b7be4a86",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "small-dark-blot",
-   "text": "The game map draws a fourth, smaller dark blot at about (1060, 810) px. The data has no dome there, only the edge of the floor and the foot of the inner hill (seen in 3D). It is drawn all the same, as the game map shows it, 32 px in radius, moved by the 6 px west and 3 to 5 px north by which the game map's path and rivers sit off the data. Its size and place are from the game map alone.",
    "applies_to": {
     "box": [
      1022,
@@ -52,6 +88,8 @@
      839
     ]
    },
+   "id": "small-dark-blot",
+   "text": "The game map draws a fourth, smaller dark blot at about (1060, 810) px. The data has no dome there, only the edge of the floor and the foot of the inner hill (seen in 3D). It is drawn all the same, as the game map shows it, 32 px in radius, moved by the 6 px west and 3 to 5 px north by which the game map's path and rivers sit off the data. Its size and place are from the game map alone.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +98,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "domes-drawn",
-   "text": "The three dark domes have the data's circle as outline, paper inside (L-01), and the game map's dark blot as a flat inner shape. The floor under their edges is hidden on purpose, and the bank lines of the middle and south rivers end at the circles.",
    "applies_to": {
     "box": [
      680,
@@ -70,6 +106,8 @@
      1688
     ]
    },
+   "id": "domes-drawn",
+   "text": "The three dark domes have the data's circle as outline, paper inside (L-01), and the game map's dark blot as a flat inner shape. The floor under their edges is hidden on purpose, and the bank lines of the middle and south rivers end at the circles.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +116,8 @@
    "at": "2026-12-28"
   },
   {
-   "id": "footpath-on-ledges",
-   "text": "decor-check lists the footpath on the retaining walls and the sides of the bridges. Meant: those walls stand along the path, and the path crosses the three whole bridges. At the collapsed south bridge it stops on each stub. compose draws the lines over it.",
+   "id": "footpath-at-walls",
+   "text": "The footpath follows the cartographer's new centre line (handoff path), 6 px wide. Between the bamboo walls some ways are only 7 to 8 px wide, so its soft edge meets the wall lines there, and decor-check lists it on wall-67, wall-68, wall-69 and wall-75. Moving the line did not make it better. It still stops on both stubs of the collapsed south bridge.",
    "applies_to": {
     "box": [
      680,
@@ -93,14 +131,14 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
    "id": "torii-place",
-   "text": "The upright torii is the game map's symbol, set just south of the cleft so that it lies on no wall. The gate itself is the pair of pillars at (1387, 1062) and (1397, 1062); the ten bars across the path north of it are the ten torii of the data.",
+   "text": "The upright torii is the game map's symbol. It is whole, and moved 40 px west of the cleft to make room for the exit's arrow (remark sanctorium-exit). The gate itself is the pair of pillars at (1387, 1062) and (1397, 1062); the ten bars across the path north of it are the ten torii of the data.",
    "applies_to": {
     "box": [
-     1366,
+     1328,
      980,
      1418,
      1160
@@ -111,17 +149,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints no name but its title, and the brief lists no exit. The markers (portals, confluence) are not part of the drawing (N-02).",
+   "id": "exit-sanctorium",
+   "text": "The exit label Reisenjima Sanctorium is added by hand after remark sanctorium-exit; exits.json has none, as the data has no zone line. Its link is zone 293, from the brief. It is the only name: the game map prints none but its title.",
    "applies_to": {
     "box": [
-     576,
-     576,
-     1512,
-     1700
+     1380,
+     1100,
+     1830,
+     1170
     ]
    },
    "for": [
@@ -129,11 +167,11 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
    "id": "bamboo-drawn",
-   "text": "There is no bamboo stencil. The game map's 20 large bamboos are palm stencils, its small sprigs on the floor are tufts, and the wood off the floor is filled with palms. A bamboo stencil would suit this map better.",
+   "text": "The wood is bamboo and fills the land behind the walls (remark bamboo-between-paths). Its outline has a hole round each of the 20 large bamboos, joined to the outside by a thin slit, because compose otherwise sets its own plants over them. The large bamboos of the game map that would stand on floor or a wall are moved onto the land behind, most by up to about 30 px; the farthest is the one of the glade, by 82 px, west over the river to (1220, 915). Two bamboo leaves stand in clearings, at (881, 920) and (1291, 921). The narrow thickets inside the path have no plants, as none fits. Checked with the leaves that the stencil draws past its own box: each stands clear of walls, floor and water (F006).",
    "applies_to": {
     "box": [
      576,
@@ -147,7 +185,43 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
+  },
+  {
+   "id": "drop-retaining-wall",
+   "text": "The red arrow over the retaining wall points west, from the ruin's meadow down into the clearing, at half size. It crosses the footpath, which runs right below the wall there. stops.geojson says there is a way back up: that is the way round the wall's south end.",
+   "applies_to": {
+    "box": [
+     880,
+     865,
+     942,
+     895
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "small-drop-to-river",
+   "text": "stops.geojson has a drop of 5 to 9 yalms from the small strip of floor south of the river at E-10 down into the river bed, with no way back found. It has no arrow: the river is 11 px wide there and an arrow would cover it.",
+   "applies_to": {
+    "box": [
+     700,
+     1225,
+     740,
+     1252
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -183,6 +257,42 @@
    "outputs": {
     "decor.svg": "3ce4be29068f5e051923c0e493f33d56d81dcc5b",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "327fe53db4b5f11aa55323e4134daf4a13dd4933",
+    "drawing.svg": "e9ff4fe26f7bc276c10dbc291a7da097c097a6f3",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   },
+   "outputs": {
+    "decor.svg": "58ef12749147d3068d09488abb3f6bcc6423534e",
+    "labels.json": "44ead946f0d311268ad25ffc525edaa62a771c75"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "327fe53db4b5f11aa55323e4134daf4a13dd4933",
+    "drawing.svg": "f7be271a9948ec4eea5673c0ed2551d4b7be4a86",
+    "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+    "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+    "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+    "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+    "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+   },
+   "outputs": {
+    "decor.svg": "28d2b2b89326706eb978f17922188ebde51b7abd",
+    "labels.json": "44ead946f0d311268ad25ffc525edaa62a771c75"
    }
   }
  ]

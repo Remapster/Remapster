@@ -31,24 +31,24 @@
       "type": "exit"
     },
     {
-      "id": "elevator",
-      "type": "door",
       "anchor": {
         "map": [
           1118,
           991
         ]
       },
+      "id": "elevator",
       "label": {
-        "text": "Elevator",
+        "align": "center",
         "offset": [
           61,
           61
         ],
-        "align": "center",
+        "text": "Elevator",
         "valign": "middle"
       },
       "leader": {
+        "attach": "top",
         "points": [
           [
             44,
@@ -60,10 +60,10 @@
           ]
         ],
         "shape": "straight",
-        "start": "dot",
-        "attach": "top"
+        "start": "dot"
       },
-      "note": "brief: handed on as lift, door _3z5; text as style guide E-10, the game map prints no name. Type door and moved out: no spot beside the lift is free of walls and grid lines, so it stands on the open canal (N-06) with a leader through the open side"
+      "note": "brief: handed on as lift, door _3z5; text as style guide E-10, the game map prints no name. Type door and moved out: no spot beside the lift is free of walls and grid lines, so it stands on the open canal (N-06) with a leader through the open side",
+      "type": "door"
     },
     {
       "anchor": {
@@ -83,21 +83,21 @@
         "text": "Zeruhn\nMines",
         "valign": "middle"
       },
-      "link": {
-        "zone": 172
-      },
-      "note": "by hand: zone 172 is the marker in features.geojson and zones/143/exits.json; bg-wiki has this way out at H-8. The game's data has no zone line with this name here. A boat, one way, from here to the mines",
-      "style": "label.exit",
-      "type": "exit",
-      "look": {
-        "size": 0.62
-      },
       "leader": {
         "attach": "top",
         "points": [],
         "shape": "straight",
         "start": "dot"
-      }
+      },
+      "link": {
+        "zone": 172
+      },
+      "look": {
+        "size": 0.62
+      },
+      "note": "by hand: zone 172 is the marker in features.geojson and zones/143/exits.json; bg-wiki has this way out at H-8. The game's data has no zone line with this name here. A boat, one way, from here to the mines",
+      "style": "label.exit",
+      "type": "exit"
     }
   ],
   "units": "px"

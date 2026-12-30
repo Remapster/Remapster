@@ -1,8 +1,7 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d['summary']="The ticket is settled: the three arches stay, as the data lets people walk onto each ridge from the ground, the south one only just. The rest of the map is sound: exits open, cliffs joined, names clear, the south closed as the editors asked. Only square ends on three short walls are left, which are for compose."
-d['remarks']={}; d['new']=[]
-d['changes']=[
-{"id":"F009","status":"fixed","why":"Both ruined walls are drawn as built walls on their stone: wall-t6740a at (1085,1305) to (1093,1321), wall-tafe08 at (1159,1280) to (1175,1272). tree.31 is moved clear of them."},
-{"id":"F003","status":"open","why":"Better, not done: wall-t51787, wall-tf0c71, wall-tcf844, wall-t98438 and wall-t79437 now taper at both ends. Still square are wall-te13a6 at its east end, wall-tb4c9e at its south end and the new wall-t6740a at its east end. It is for compose."}]
-json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
+d["summary"]="All six changed remarks are on the map: the rows of hills are closed outlines, the Oubliette's mouth has its ledge and red arrow, and San d'Oria's banner stands in the north-east. All ways between the hills stay open. Only two low findings for compose are open, so nothing goes back to a role."
+d["remarks"]={k:"followed" for k in ["cartographer:oubliette-ledge","cartographer:saddles-rocks-g-6","cartographer:hillocks-closed","cartographer:saddles-closed-other","decorator:oubliette-one-way","decorator:banner-san-doria"]}
+d["new"]=[{"role":"compose","cell":"I-5/b3","box":[1104,648,1134,664],"ids":["floor-9"],"severity":"low","category":"design","title":"the hall's way out has darker bands along its sides","text":"floor-9 is laid floor (rm-f-floor_built) and carries on the hall floor-2, but from x 1104 on it has a darker band along both sides, with a hard step at x 1104 where the hall's even tone ends. The gate's way floor-10 just south of it has none. E-02 wants the floor to go on without a seam, and F-01 has no darker edge on laid floor or covered ways. Right: floor-9 in the hall's even tone, fading out at its end."}]
+d["changes"]=[{"id":"F003","status":"open","why":"Unchanged since the last review: wall-te13a6 at its east end, wall-tb4c9e at its south end and wall-t6740a at its east end are still square. The other short walls taper. It is for compose."}]
+json.dump(d,open(p,"w"),indent=1,ensure_ascii=False)

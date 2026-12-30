@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "167/16",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -85,6 +85,68 @@
     "I-11": "unchanged: south square room open to its corridor"
    },
    "summary": "The map is complete and every way is open. The 26 cross walls that were missing now stand where the texture shows them, each with its narrow doorway. What is left is a blemish for the editors: compose gives the whole floor one tone, so the two stairways do not show in colour which one climbs and which one goes down."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T08:36Z",
+   "reviewed": {
+    "decor.svg": "6994f60ecfeb7b194bf7b3c4292df5c016e98c9a",
+    "drawing.svg": "ec2ac8b5bd060f741155e7098aeba961750ee193",
+    "labels.json": "4301bd9ad88e0d88dc9cfb9235919c2fdb011d63",
+    "map.svg": "5e15f534f8e14eabda94750f33dcfa37d9ec44fe"
+   },
+   "coverage": {
+    "D-9": "stairs and both side walls right, bend as in the data",
+    "E-9": "corridor and its two cross walls (wall-38, wall-39) right, doorways open",
+    "D-10": "stairs climb to the exit way, walls join at the corner",
+    "E-10": "the way fades out as on the game map, brown arrow right; the red one-way arrow of E-09 is missing at the mouth",
+    "I-6": "closed square room, people arrive here from above by a drop, no mouth and so no arrow; way south open",
+    "H-7": "hall with cross walls and two pairs of pits, middle way open all along",
+    "I-7": "corridor with wall-34 and wall-35, doorways open; hall end closed as on the game map",
+    "G-7": "west end of the upper hall closed, corridor south open",
+    "F-8": "west end of the lower hall, corridor south with wall-36 and wall-37, doorways open",
+    "G-8": "hall with cross walls and one pair of pits, middle way open; corridor corner clean",
+    "J-7": "oval chamber with two pits, walkway between them open; wall-18 and wall-19 are the door frames, the mouth with its steps open",
+    "K-7": "east side of the oval, mouth between wall-20 and wall-21 open, corridor to the east chamber open",
+    "J-8": "both corridors clean, doorways at wall-42 and wall-43 open",
+    "L-7": "east chamber closed to the east, as on the game map",
+    "H-8": "corridors and square room open; trap doors are plain floor (R-07), narrow gutters in the room left out as the handoff says",
+    "I-8": "corridor and west square room as on the game map; trap doors plain floor",
+    "H-9": "way into the round chamber open between wall-10 and wall-11, doorways at wall-48 and wall-49 open",
+    "I-9": "dead end closed as on the game map, doorways at wall-52 and wall-53 open, trap doors plain floor",
+    "F-9": "crossing room with three pits, the walkways between them open; west branch open",
+    "G-9": "stairs down to the next map, way open and fading at the passage; doorways at wall-40 and wall-41 open",
+    "F-10": "corridor corner clean, tip of the brown exit arrow on bare paper with room to the wall",
+    "G-10": "corridor with wall-50 and wall-51, doorways open; trap doors plain floor",
+    "J-9": "corridors and their junctions open, trap doors plain floor",
+    "J-10": "chamber with its pit, mouth between wall-16 and wall-17 open, ring walkable all round",
+    "H-10": "round chamber mouths south-west and south-east open between their door frames, steps right",
+    "I-10": "corridor clean, doorways at wall-44 and wall-45 open, trap doors plain floor",
+    "H-11": "corner of the south corridor clean",
+    "I-11": "south square room closed, way in open; its floor about 1 yalm lower has no line, left out on purpose"
+   },
+   "summary": "The map is complete, every way is open, and walls, pits and stairs agree with the data and the game map. One thing is missing: the exit to West Ronfaure works one way only and has no red arrow at its mouth (E-09), which is what the ticket asks for."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T08:38Z",
+   "reviewed": {
+    "decor.svg": "5658d07fd4e1887a88d14ad1a82b972ed703f4f7",
+    "drawing.svg": "ec2ac8b5bd060f741155e7098aeba961750ee193",
+    "labels.json": "e956efbee35cb8f3ebc00450f4e8b07690a32c7c",
+    "map.svg": "8493b73b8891c822e20acd47a8a0823cc0f3709f"
+   },
+   "coverage": {
+    "D-9": "stairs and side walls unchanged and right",
+    "E-9": "corridor and doorways at wall-38 and wall-39 unchanged, open",
+    "F-9": "crossing room unchanged, walkways between the pits open",
+    "D-10": "stairs up to the exit way unchanged and right",
+    "E-10": "red arrow stands in the mouth, points out, touches no wall and stays clear of the brown arrow",
+    "F-10": "brown arrow and corridor corner unchanged, clear of each other"
+   },
+   "summary": "The map is complete and every way is open. The exit to West Ronfaure now has its red one-way arrow at the mouth, small but clear, so the map has what the ticket asks for. Nothing is left to fix."
   }
  ],
  "findings": [
@@ -228,7 +290,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "accepted",
    "loop": 2,
    "raised": 0,
    "title": "One tone over the whole floor, though two stairways climb 16 yalm and go down 8",
@@ -240,6 +302,60 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "compose now has two tones: the way to West Ronfaure at 16 yalm, from about x 575, is a shade lighter than the main floor. The foot of the stairs down at -8 keeps the plain colour, but one step of tone is 15 yalm, so 8 yalm gives none. Its stairs are drawn, and that is enough."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "decorator",
+   "cell": "E-10/c1",
+   "box": [
+    624,
+    1240,
+    662,
+    1256
+   ],
+   "ids": [
+    "exit.zone_line:z4n2"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "No red one-way arrow at the mouth of the exit to West Ronfaure",
+   "text": "The brief marks the exit z4n2 as one way: people only leave here. E-09 gives the mouth of such an exit the red arrow in the direction people can go. decor.svg and map.svg have no rm-one-way at all, so a player would think they can come in from West Ronfaure here. Right: one stencil rm-one-way on decorations, pointing east (not turned), across the mouth where the drawn way ends, at (640, 1248), in the middle of the way. The way is only 12 px wide between its wall lines, so the arrow has to be small: at K 0.3 (L-06) it is x 626.8, y 1241.7, width 33.6, height 12 and ends at about x 660, before the brown arrow that starts at about x 680. The brown arrow and the name West Ronfaure stay as they are, since people do leave here.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Added one stencil rm-one-way on decorations at the mouth, pointing east, with its anchor at (640, 1248) and K 0.3, the smallest L-06 allows. In the preview the red runs from x 635 to 650, before the way fades out, with about 1.6 px free above and 1.1 px below to the wall lines: at K 0.3 the 2 px of E-09 do not fit in this way. The brown arrow and the name are unchanged.",
+     "changed": [
+      "one-way.west-ronfaure"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way.west-ronfaure stands at the mouth, from about x 635 to 650, points east the way people leave, and touches neither wall line. It is as small as L-06 allows, so slightly less than 2 px stays free beside the head; the way is too narrow for more. The brown arrow and the name are unchanged."
     }
    ]
   }

@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "82/0",
- "next_id": 7,
+ "next_id": 8,
  "rounds": [
   {
    "loop": 1,
@@ -163,6 +163,57 @@
     "whole": "Beside its original the map differs only where the spots say. The land behind the three palisades is gone, every exit arrow is in line with its way and has its own name nearest the tip, and no road, water or way of this zone is missing."
    },
    "summary": "The map has what the ticket asks: the land behind the palisades at K-7, J-9 and D-11 is gone with its walls, pond, road and names, and each palisade closes its way from rock to rock. All six exits can be reached. No new fault was found."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T09:16Z",
+   "reviewed": {
+    "decor.svg": "69d10723185c9d203b7dc209fc22903a71885f63",
+    "drawing.svg": "e720ac61c583b764e7e2f58676499448ff8c7448",
+    "labels.json": "af4eb440befa4061fce8606865cee320717c0305",
+    "map.svg": "ef3b3786cec8c8ef4c1c65f09caaf909104b56bf"
+   },
+   "coverage": {
+    "S1": "The name breaks after Batallia: Batallia / Downs [S], arrow in place beside it",
+    "S2": "The end of Downs [S] stands clear, nothing else here",
+    "S3": "The cave at E-6 ends in its closed dashed outline, mouth open, no exit label",
+    "S4": "Gate with its opening, way to East Ronfaure open, no rock or ledge in it; ledge-5 with its rocks as on the original",
+    "S5": "wall-62 now runs from the rock to the lake's shore line without a gap",
+    "S6": "Only the rock edge, as on the original",
+    "S7": "wall-58 closes the valley from wall-36 to wall-tefd77; nothing drawn behind it, the road ends at it",
+    "S8": "Stone gate with its opening between two blocks",
+    "S9": "New way to Vunkerl Inlet [S]: open mouth, dashed sides, arrow in line; no lines, crystals or mushrooms behind wall-36",
+    "S10": "Empty land south of the closed wall-36, as E-11 asks",
+    "S11": "Gate and way to Batallia Downs [S] open, sides fade out",
+    "S12": "Road and ledges as on the original; the orc works here are too small to draw",
+    "S13": "wall-66 closes the valley from rock to rock, its one-way arrow points north-east with room on both sides",
+    "S14": "Wooden gate with its opening; wall-65 has its arrow pointing north; orc tower with inner ring",
+    "S15": "The river runs through at 1168,1115 with no log; wall-59, wall-61, wall-65 close; arrows at 1152,959, 1203,1006 and 1264,976 point as asked",
+    "S16": "wall-61 runs from rock to rock, arrow points east; the cave at J-8 ends in its dashed outline",
+    "S17": "Road between its two ledges, no break",
+    "S18": "Road and ledges as on the original; small orc works are left out",
+    "S19": "River runs on at 1178,1199, no log; wall-63 with its arrow east and wall-64 without one, as asked; log-7 stays",
+    "S20": "Arrow north-east at the stones of 1222,1263; no crystal line; closed land behind wall-32 is bare paper with its hills",
+    "S21": "wall-59 closes the valley to the rock on both sides; pond and floor behind it are gone",
+    "S22": "Gate and way to Vunkerl Inlet [S] open, dashed sides, arrow in line",
+    "S23": "wall-60 closes the west way at x 577, nothing behind it",
+    "S24": "Road and ledges as on the original; small orc works left out",
+    "S25": "Way south to La Vaule [S] open and fading out, the posts are gone",
+    "S27": "ledge-300 runs from rock to shore with its arrow north; river runs through at 1242,1359 and 1265,1388; arrow east at the stones; gate and way to Vunkerl Inlet [S] open",
+    "S26": "Gate with its opening, way south open; the trunk of tree-40 stands on the gate's east block (raised)",
+    "whole": "Same land as the original but for the closed ways, gates, three new exits and lost objects, all as listed; every exit has its name near the arrow's tip; no unlisted road, water or way in the game map or texture"
+   },
+   "remarks": {
+    "cartographer:palisades-to-the-rock": "followed",
+    "cartographer:southeast-bank-ledge": "followed",
+    "cartographer:river-gaps-closed": "followed",
+    "decorator:palisade-one-way-arrows": "followed",
+    "decorator:gone-logs": "followed",
+    "decorator:stone-crossings-one-way": "followed",
+    "decorator:batallia-line-break": "followed"
+   },
+   "summary": "The map has everything the seven new remarks ask for: three palisades closed to the rock or the shore, the ledge at J-11, the river running through at four places without its logs, eight one-way arrows, and the name Batallia / Downs [S]. The land behind the closed palisades is still left out. Only one blemish was found: a tree trunk on the gate at G-11."
   }
  ],
  "findings": [
@@ -439,6 +490,36 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "floor-2 behind wall-60 is gone, so its straight cut is gone too; the map ends at the palisade."
+    }
+   ]
+  },
+  {
+   "id": "F007",
+   "role": "decorator",
+   "cell": "G-11/c3",
+   "box": [
+    888,
+    1374,
+    920,
+    1429
+   ],
+   "ids": [
+    "tree-40"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The trunk of tree-40 stands on the gate",
+   "text": "The foot of tree-40, about (904, 1416) to (904, 1427), lies over the upper line of the gate's east block wall-55 and reaches into the block. The tree comes from the original, which has no gate there. The gate is new here (place 1), and the texture shows only its wooden block at that spot. Right is: the whole tree clear of the gate, on the open floor just north of it, about 7 px higher, still clear of the rock line above its tip and of ledge-324.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

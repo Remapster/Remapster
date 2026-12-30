@@ -38,12 +38,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "85596c8667fb25cfe41542df6856593b282de77f",
+    "edges.geojson": "95f92f4bea9b719e040c5f3285411554b4bbb90b",
+    "features.geojson": "ae2d7f2b2a40ebb109d8a86ccae9cd7f239e230d",
+    "frame.json": "3dcc859a79bd86d31b17ca2654d2997e38b2194d",
+    "trim.json": "3420b5469942b18e622b33eb2179bd3ed8d572f5",
+    "walkable.geojson": "5ba1a8a29605b463f1cd5b56921883bbc08863ea"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "exit-rala-south-no-arrow",
-   "text": "The exit to Rala Waterways has a leader with a dot in place of an arrow. The covered way ends right beside the square, so an arrow from its end would lie on the square's floor. The land beside it is too narrow for the name, so the name stands on the water.",
    "applies_to": {
     "box": [
      1170,
@@ -52,6 +68,8 @@
      1530
     ]
    },
+   "id": "exit-rala-south-no-arrow",
+   "text": "The exit to Rala Waterways has a leader with a dot in place of an arrow. The covered way ends right beside the square, so an arrow from its end would lie on the square's floor. The land beside it is too narrow for the name, so the name stands on the water.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "leaders-as-printed",
-   "text": "The leaders of Western Auction House and Inventors' Coalition cross more lines than N-11 allows: the first the city wall and the coast, the second the street. The game map draws both this way, and neither name fits on the land by its building.",
    "applies_to": {
     "box": [
      140,
@@ -70,6 +86,8 @@
      1440
     ]
    },
+   "id": "leaders-as-printed",
+   "text": "The leaders of Western Auction House and Inventors' Coalition cross more lines than N-11 allows: the first the city wall and the coast, the second the street. The game map draws both this way, and neither name fits on the land by its building.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "lighthouse-on-quay-wall",
-   "text": "The base of the lighthouse overlaps the quay wall, as on the game map. decor-check names it; it is meant.",
    "applies_to": {
     "box": [
      1300,
@@ -88,6 +104,8 @@
      466
     ]
    },
+   "id": "lighthouse-on-quay-wall",
+   "text": "The base of the lighthouse overlaps the quay wall, as on the game map. decor-check names it; it is meant.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +114,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "residence-past-exit",
-   "text": "The gold residence runs about 40 px past the residential exit, as the game map fills it (R-06). No way is drawn there; the arrow starts at its end.",
    "applies_to": {
     "box": [
      896,
@@ -106,6 +122,8 @@
      1535
     ]
    },
+   "id": "residence-past-exit",
+   "text": "The gold residence runs about 40 px past the residential exit, as the game map fills it (R-06). No way is drawn there; the arrow starts at its end.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +132,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ceizak-name-two-rows",
-   "text": "Ceizak Battlegrounds keeps one line of text on each side of the grid line y 1088, which touches no letter. The land of the way is 140 px high, from y 1018 to 1158: 70 px of it lie in each row, and the two lines need 88. In one line the name is too long for the land beside the arrow. The game map prints it in the same two lines.",
    "applies_to": {
     "box": [
      64,
@@ -124,6 +140,8 @@
      1158
     ]
    },
+   "id": "ceizak-name-two-rows",
+   "text": "Ceizak Battlegrounds keeps one line of text on each side of the grid line y 1088, which touches no letter. The land of the way is 140 px high, from y 1018 to 1158: 70 px of it lie in each row, and the two lines need 88. In one line the name is too long for the land beside the arrow. The game map prints it in the same two lines.",
    "for": [
     "reviewer"
    ],
@@ -132,8 +150,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "rala-north-west-text-box",
-   "text": "The text box of the north-west Rala Waterways overlaps the coast at its top left corner only, where the short first line leaves it empty. The letters keep clear of the coast.",
    "applies_to": {
     "box": [
      560,
@@ -142,12 +158,69 @@
      832
     ]
    },
+   "id": "rala-north-west-text-box",
+   "text": "The text box of the north-west Rala Waterways overlaps the coast at its top left corner only, where the short first line leaves it empty. The letters keep clear of the coast.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "porch-inventors-only",
+   "text": "Only the Inventors' hall has a porch cut out of its gold. On the game map it is the only one with a light, outlined square at the street; in the other three halls the gold runs up to the front line. See the answer to F013.",
+   "applies_to": {
+    "box": [
+     1205,
+     1197,
+     1327,
+     1318
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "wall-end-north-between",
+   "text": "wall-end.north closes the city wall between the ends of wall-71 and wall-72 and stops 1.5 px short of each on purpose: where line ends touch, compose rounds them and a dark knot shows. If the cartographer ever draws wall-71 and wall-72 as one line round this end, my line can go.",
+   "applies_to": {
+    "box": [
+     298,
+     845,
+     336,
+     855
+    ]
+   },
+   "for": [
+    "cartographer",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "platea-over-rings",
+   "text": "Platea Triumphus lies over the faint rings of steps round the fountain. It is meant: in the type place it fits nowhere in the square without them (F011).",
+   "applies_to": {
+    "box": [
+     930,
+     983,
+     1090,
+     1063
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -183,6 +256,23 @@
    "outputs": {
     "decor.svg": "3f17bc4076f60882dcf8fffa498b5392bb0db981",
     "labels.json": "75f1f5ff345138e2483872d02b786fd3ad4d44b8"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "85596c8667fb25cfe41542df6856593b282de77f",
+    "edges.geojson": "95f92f4bea9b719e040c5f3285411554b4bbb90b",
+    "features.geojson": "ae2d7f2b2a40ebb109d8a86ccae9cd7f239e230d",
+    "frame.json": "3dcc859a79bd86d31b17ca2654d2997e38b2194d",
+    "trim.json": "3420b5469942b18e622b33eb2179bd3ed8d572f5",
+    "walkable.geojson": "5ba1a8a29605b463f1cd5b56921883bbc08863ea"
+   },
+   "outputs": {
+    "decor.svg": "eed7bdaf5e9ebae4150f195911dc3e60e763788d",
+    "labels.json": "fbc80594c02d09e3e6449b6e2faadb6dee44e380"
    }
   }
  ]

@@ -1,29 +1,31 @@
 # Tahrongi Canyon, 117/0, round r0
 
-There were no remarks and no open findings.
+One remark, no open findings. The rest of the drawing is as in the last run.
 
-## Drawn
+## Remark
 
-- The whole floor of the canyon and Ahropahgo Pass as one natural floor, from walkable.geojson, simplified. The walls run exactly along its edge. They keep the ids of the longest traced lines beside them; the other traced lines are joined into them.
-- The four exits, each open, with the way past it in `context`.
-- Two covered ways the game map leaves out: to the Maze of Shakrami, and the dead end in the west.
-- The dry channel under the game map's pale road: ledges where the banks are too steep to climb, and four natural bridges with the channel dashed below.
-- The foot of the Crag of Mea, built and straight, and an arch for the one round hillock.
+- **crag-lines-out**: followed, but for the id. The lines wall-tfadc4, wall-ta10bd, wall-t6cbbf, wall-t9ee41 and wall-t5e7ea are out. The crystal ridge is one natural wall from (1167, 591) to (1167, 639).
+  - **The id is wall-18, not chain-wall-1**: `mg compose` refuses a name that is not a kind and a number.
+  - The floor had holes inside the five outlines. I closed them, as they would show as bare patches where the stencil does not cover them. The remark does not say this in words.
 
-## Left out or moved on purpose
+## Looked at again, not changed
 
-- Traced lines inside the rock and at its far side, and nooks under about 2 px.
-- Short steep spots on open ground, 3 to 6 yalms high. The style guide asks for a ledge at every drop (W-05); I left these out because people walk round them and the game map shows none.
-- Trees, plants and bones. They make up the tallest entries that `svgq finish` lists as drops; I did not go through all of its list one by one.
-- The three pavilions at the Crag of Mea: plain floor.
+- The channel's ledges against the height map and the drops in `stops.geojson`: they agree, and the open ends lie where the banks turn into smooth slopes.
+- Four steps across the channel's bed, at (882, 702), (884, 716), (942, 908) and (912, 1032): the bed is level on both sides, so they get no ledge.
+- The three unseen walls stand at the pavilions of the Crag and stop people from one side only. They have no line; the Crag's stencil stands there.
+
+## Left out on purpose, as before
+
+- Short steep spots on open ground, 3 to 6 yalms high. W-05 asks for a ledge at every drop; people walk round these and the game map shows none.
+- Trees, plants, bones, and nooks under about 2 px.
 - The narrowest ways are about 3 px wider than the data.
 
 ## Checks
 
-`svgq finish`: all four exits reachable, no island. 12 loose ends, all of them the open ends of the channel's ledges.
+`svgq finish`: all four exits reachable, no island. 14 loose ends: 12 are the open ends of the channel's ledges, 2 those of the ridge. 87 drops without a line, the tallest at the dead wood over the channel, then the pavilions; I did not look at each of the small ones.
 
 ## Unsure
 
+- Between the ridge's line (y 639) and the top of the stencil (about y 657) nothing closes the way, though the ridge goes on there in the data. The chain or the stencil may have to cover it.
 - The short steep spots: the editors may want ledges on some.
-- The natural bridges: the 3D geometry has floor 13 yalms below each, but the walkable data does not, so whether people can really pass under them is not certain.
-- Which banks of the channel can be climbed is measured from the slope (about 50 degrees), not tried in the game.
+- Whether people can pass under the four natural bridges: the 3D geometry has floor there, the walkable data does not.

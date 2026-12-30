@@ -1,15 +1,24 @@
-# Review r1 of 40/0, Dynamis - Buburimu (third loop)
+# Review r1 of 40/0, Dynamis - Buburimu (fourth loop, regeneration ticket #210)
 
-F002 is fixed: the way at D-7 now ends with a wall at the new rocks, about (559,853), and nothing is drawn behind it. The game map still draws the way to about x 460; that difference is meant. No new finding, and nothing is open.
+F003 is fixed: the way at I-9 now ends with a wall along the fence at y 1104, from (1131,1102) to (1162,1105), and nothing is drawn behind it. The game map still draws the way to about y 1155; that difference is meant. No new finding, and nothing is open.
+
+## Routes
+
+The first review of an alternate walks only near its spots; r1 walked only the first route again.
+
+- Main floor by I-8 to the south gate, I-9: closed by a wall along the fence. The road stops short of it, as in the texture. Clear since r1.
+- Outpost, E-7, to the end of the way at D-7: closed at the new rocks. Clear.
+- F-7 by F-6 to the tunnel mouth and its end in F-5: a dead end, closed by a dashed line. In 3D the mouth is open. Doubt below.
+- Beach at K-7 to the sea cave at K-6: a blind cave. Clear, with the doubt below.
+- Khoonta Dunes, G-9, to the headland and shore at F-10: the cave is gone, the cliff closes to the shore. Clear.
 
 ## What I am unsure of
 
-- **The tunnel at F-6.** The walkable data ends at its mouth, about (763,728), and the brief lists the ground inside as floor no path reaches. In 3D the mouth is open and the new rocks leave a gap to it, so I found nothing that stops a player and let the tunnel stand. A barrier that the models do not show would not be seen here. If there is one, the tunnel goes and the wall closes the mouth. An editor who knows the zone can settle it.
-- **The sea cave at K-6.** The walkable data has only a small piece at its mouth, not joined to the beach. In 3D the cave is open, so it stays as drawn.
-- **The low fence at I-9, about (1151,1105).** It stands across the way, but the walkable data runs through it, so the way stays open to y 1216. If the fence stops a player, the way ends there.
+- **The fence at I-9.** It is about a yalm high, and nobody tried it in the game for this review. The walker started south of it, at a point set by hand, so it was tried from that side only. The table of differences does not list the fence, so the original should have it too, though people pass there to Mhaura; it may have a door that opens there. If people can pass it here, the way comes back as the last run had it. An editor who knows the zone can settle it.
+- **The tunnel at F-6.** The walkable floor ends at the mouth, and stops.geojson has an unseen wall there, (761,728) to (763,727). By the data it stops only people who come out of the tunnel, so I did not raise it. If it stops people going in too, the tunnel goes and a wall closes the mouth.
+- **The sea cave at K-6.** The walkable floor is only a small piece at its mouth, not joined to the beach. In earlier 3D views the cave was open, so it stays.
 
 ## What the tools flag and I let stand
 
-- reach, doors, labels, leaders, decor-check: nothing but what the approved original has too.
-- lint: 29 loose ends, all in the original too.
-- drops: 61 with no line are listed as not in the original. I read the list only and did not crop them one by one. All but a few lie away from the places where the game differs, and there the drawing is the original's. A few are at the new rocks of F-6, about (760,749) and (767,751), and one above the cave at K-6, (1381,786); I raised none of them.
+- reach, doors, labels, leaders, decor-check, lint: nothing but what the approved original has too.
+- drops: 17 beside walked floor are not in the original's list, the tallest 1.3 yalm and all short. I read the list and cropped only the one at the new rocks of F-6, about (761,741). I raised none.

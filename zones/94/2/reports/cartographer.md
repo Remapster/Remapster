@@ -1,8 +1,13 @@
 # Report, 94/2 Windurst Waters [S], r0
 
-First drawing. There were no remarks and no findings.
+Regeneration run. The drawing goes on from the last run; only three marks were added, no shape was changed.
 
-## Drawn
+## Remarks and findings
+
+- islet-paler-line and F002: done. The islet's line (wall-t28aa7) has half its strength.
+- grove-yard-paler-lines: done. The yard's wall (wall-t8715a) and the sides of its open end (floor-2) have half their strength. The road farther south is as it was.
+
+## Drawn (from the last run)
 
 - The road from Gingerberry Grove, the lakeside street, the south road and the path north to 94/1, bounded by their banks. The wooded land beside them is no floor here, as on the game map.
 - The forked bridge, the Rhinostery's island with its lower south terrace, the deck in the east, the islet, the shore of the pond and the banks of the Blacktea River.
@@ -27,4 +32,5 @@ First drawing. There were no remarks and no findings.
 - Whether the editors want the west of Gingerberry Grove drawn after the game map although the data has nothing there.
 - The river: its course is read from 3D views, a few px of error. In the south it lies under the ground; it could also stop near y 560 or follow the game map.
 - Whether the road's south and west ends are open to players.
-- Whether players can get to the grove's house. Its lines have full strength.
+- Whether players can get to the grove's house. The walkable floor is missing there in an exact rectangle (x 576 to 704, y 736 to about 991), though the texture map shows ground and the house: this may be a gap in the data. Its lines are pale, as the remark asks.
+- The game map gives the yard and the islet its floor colour. F-03 leaves such a case to an editor, so an editor should confirm both.

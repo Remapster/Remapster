@@ -165,6 +165,106 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #261",
+   "new_remarks": [
+    "cartographer:ridge-tunnels-full",
+    "decorator:tunnel-drops",
+    "decorator:z05c-arrow",
+    "decorator:bearclaw-pinnacle"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "7f9bff0d48c3b5b974d8a87c01a78f4a6ef71103",
+      "drawing.svg": "e0da914598f9ecfb07e0d893fb85d0b070035173",
+      "labels.json": "7caf3bcb38304f952330e27b6ceafe3d6c656096",
+      "map.svg": "ebec557565e8564a48375e7a3155db09d9a27077"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "cartographer",
+       "cell": "E-9/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "The eight ice cracks are too narrow for their fill to show"
+      },
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "I-9/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The shading of Bearclaw Pinnacle is paler than that of the other mountains"
+      }
+     ],
+     "remarks": {
+      "cartographer:ridge-tunnels-full": "a9a288cb3856",
+      "decorator:bearclaw-pinnacle": "edeff942574b",
+      "decorator:tunnel-drops": "6405329ffb7f",
+      "decorator:z05c-arrow": "ae4ebbc90b9a"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:ridge-tunnels-full",
+     "decorator:tunnel-drops",
+     "decorator:z05c-arrow",
+     "decorator:bearclaw-pinnacle"
+    ],
+    "remarks": {
+     "cartographer:ridge-tunnels-full": "a9a288cb3856",
+     "decorator:tunnel-drops": "6405329ffb7f",
+     "decorator:z05c-arrow": "ae4ebbc90b9a",
+     "decorator:bearclaw-pinnacle": "edeff942574b"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+      "frame.json": "2385bad8cb95a99151a99f2d161472ec81b1a1b0",
+      "walkable.geojson": "01a40210304efc8c908bb50f451a9741166fc9e1"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "f7538bd8e12421f531ce5780bb8f1d7f4aa6f463",
+      "edges.geojson": "25a47df10c8074eb633078b0b74690b668a41010",
+      "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+      "frame.json": "2385bad8cb95a99151a99f2d161472ec81b1a1b0",
+      "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+      "walkable.geojson": "01a40210304efc8c908bb50f451a9741166fc9e1"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6bf28987725a228c6428034596a2303414e69f0d",
+      "drawing.svg": "e0da914598f9ecfb07e0d893fb85d0b070035173",
+      "edges.geojson": "25a47df10c8074eb633078b0b74690b668a41010",
+      "features.geojson": "a993c4d60aed3f0e98981e6aa34439e6bddd2620",
+      "frame.json": "2385bad8cb95a99151a99f2d161472ec81b1a1b0",
+      "trim.json": "5a73e097891c7f79bd40418116351cbbc66b6f61",
+      "walkable.geojson": "01a40210304efc8c908bb50f451a9741166fc9e1"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -187,6 +287,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #261; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }

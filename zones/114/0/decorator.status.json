@@ -38,12 +38,28 @@
    "by": "coordinator",
    "at": "2026-12-24",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "137f79b672b5c9e4ea98cfb0f03dbdce2a7cbef7",
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "oasis-label-moved",
-   "text": "The game map prints The Oasis of Garidav far to the south-east with a long leader. That leader would cross the south exit's arrow, a boulder and the cliff, so the name stands beside the pond, wrapped and one type smaller.",
    "applies_to": {
     "box": [
      833,
@@ -52,43 +68,76 @@
      1165
     ]
    },
+   "id": "oasis-label-moved",
+   "text": "The game map prints The Oasis of Garidav far to the south-east with a long leader. That leader would cross a sunken court, the south exit's leader and the cliff, so the name stands beside the pond, wrapped and one type smaller.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-24"
+   "at": "2026-12-30"
   },
   {
-   "id": "cloister-label-tight",
-   "text": "The box of the label Cloister of Tremors touches the cliff wall-8 at its lower right corner, comes within 1 px of the wall end wall-33, and touches the end of the dune arch. The letters themselves are clear of all three. No other place near the tunnel's end holds two lines.",
-   "applies_to": {
-    "box": [
-     1046,
-     1127,
-     1230,
-     1216
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-24"
-  },
-  {
-   "id": "exits-not-on-game-map",
-   "text": "The game map names only the two exits to Western Altepa Desert. Korroloka Tunnel, the three to Quicksand Caves and Cloister of Tremors come from exits.json.",
    "applies_to": {
     "sub_area": "desert"
    },
+   "id": "exits-not-on-game-map",
+   "text": "The game map names only the two exits to Western Altepa Desert. Korroloka Tunnel, the three to Quicksand Caves and Cloister of Tremors come from exits.json.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-24"
+  },
+  {
+   "id": "middle-exit-box",
+   "applies_to": {
+    "box": [
+     990,
+     960,
+     1194,
+     1088
+    ]
+   },
+   "text": "svgq.py labels reports the box of the middle Quicksand Caves (exit.zone_line:z36a) on the court and the tunnel, and svgq.py leaders reports its leader on its own label. Both measure one box round the wide first line and the lines under it. The letters are set to the right and are clear of the court, the tunnel, the pit ledge-4 and the leader.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "south-exit-leader-start",
+   "applies_to": {
+    "box": [
+     970,
+     1228,
+     1034,
+     1386
+    ]
+   },
+   "text": "The leader of the south Quicksand Caves (exit.zone_line:z368) starts at the east corner of the tunnel's mouth, 979,1236, on the end of the court's wall. From the middle of the mouth it would cross the dashed side as well as the cliff, two lines.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "pond-edge-layer",
+   "applies_to": {
+    "feature": "pond.garidav.edge"
+   },
+   "text": "The edge of the pond is on decorations, not on water: under the floor, the straight pieces of the hole in floor-1 would cut it. The water itself reaches about 2 px under the floor.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -124,6 +173,23 @@
    "outputs": {
     "decor.svg": "f08add35864343a72dded099c20f4eb4e41a01e2",
     "labels.json": "73db7aaace318faffd3b6268a877cb4efec5d1ef"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "137f79b672b5c9e4ea98cfb0f03dbdce2a7cbef7",
+    "edges.geojson": "f505ef8941540d3c10a4cf9d0cc934da9198bc0a",
+    "features.geojson": "6236307323f41199b3545cbf4cf006714f4bf030",
+    "frame.json": "04191cb5c52c0d5e25f51265a0ae504ec4a15145",
+    "trim.json": "b38eed32d996d79fd4f378b0dc2dd97d3d849f61",
+    "walkable.geojson": "61aa198f4ef8153e5f966b85e2e8871618fe2857"
+   },
+   "outputs": {
+    "decor.svg": "72aac088967d258cfca332130bce0030824cb505",
+    "labels.json": "31824dc39e79e773384c3e6fd65c22e6baf48a4e"
    }
   }
  ]

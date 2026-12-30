@@ -1,19 +1,24 @@
-# Western Altepa Desert, 125/0, decorator, round r1
+# Western Altepa Desert, 125/0, decorator, round r1 (regeneration)
 
 ## Findings
-- F003, fixed: the arrow to Eastern Altepa Desert points straight down at its own name; the name Quicksand Caves beside it stands under its own arrow.
-- F004, fixed: the ways of z3hq, z3hs and z3hu have an arrow, a leader, and a name with a leader. The second arrow or leader of a shared name is a label with an empty text, as a label holds only one.
+- F009, fixed: the dot of z3ho stands in the open mouth of its dashed way, and the leader keeps about 4 px from ledge-4.
 
-## Also changed
-- Both ponds follow the holes the cartographer cut, and now show. The rock's pond ends at the line of the sheer top.
+## Also changed in r1
+- The cartographer opened the mouth to z3hc (F008). Two short treads there show the steps people walk up.
+
+## Remarks
+- ruin-drop-arrows, done: seven red one-way arrows at size 0.3, at the given px and directions. None at the other mouths, also not at D-12.
+- Following from it (E-09): people only arrive at these seven exits, so none of them has a brown exit arrow. Five had one (z3hg, z3hi, z3hk, z3ho, z3hq) and now have a plain leader; the other two had leaders already.
+
+## The ticket
+- Numbers under the exit names (#92): the names of z3hm, z3he, z3hu, z3hi, z3hk, z3hg, z3ha, z3ho, z3hc and z3h0 moved. In the preview each number stands under its own name, clear of walls, landmarks and other names. The name at z3hm is now on two lines. The arrows of z3h0 and z3ha are longer, and that of z3ha is turned, to reach their names.
+- The whole desert (#283): this is the cartographer's floor. The decor needed no change for it.
 
 ## As before
-- Stairs in the ruin trenches and round the central court, two palms at the oasis, one red arrow from the high plateau. No other trees: the game map draws none.
-- Names from the game map: Revelation Rock, Scorchvale, The Oasis of Hubol, Rabao, Eastern Altepa Desert. The other exits have their names from `exits.json`.
+- Ponds, stairs, the two palms, the red arrow on the high plateau, and the names of the places.
 
 ## Unsure
-- The gap for the name at z3hk is tight: the cliff is on its left and the arrow of z3h0 on its right, about 10 px away.
-- The labels with an empty text show rightly in the preview; whether they do any harm on the finished map, where exits are links, is not tried.
-- The leader of z3he crosses two lines, the cliff and the side of its own covered way.
-- The red arrow rests on the heights and the cartographer's note, and the palms on the texture; the game map shows neither.
-- The game map hints at the land of Rabao in very pale lines round (1420, 500). It is left out.
+- At z3hk the space is tight: cliff on the left, the arrow of z3h0 on the right. The check still names its box, and that of z3hi; the letters are clear.
+- The name shared by z3he and z3hs shows only "Map #7". compose writes it, and I could not check from my files that z3hs leads to map 7 too.
+- That people only arrive at the seven mouths rests on the remark; at z3ho the data says there is a way back up. The cartographer also sees small landings beside the mouths; whether people can step across from them could only be tried in the game. If they can, the red arrows go and the brown ones come back.
+- The red arrow on the plateau rests on the heights, and the palms on the texture; the game map shows neither.

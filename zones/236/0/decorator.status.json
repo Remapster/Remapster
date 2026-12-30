@@ -63,6 +63,25 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the ship drawn at the dock by hand, as remark ships asks"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6a7a094564c24e0648c5e3485a8b08ec26ae6cfd",
+    "drawing.svg": "f05da23513dccdf66b57f3c2a926856a096f3d29",
+    "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+    "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+    "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -139,7 +158,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "west-side-leaders",
    "applies_to": {
     "box": [
      340,
@@ -148,6 +166,7 @@
      900
     ]
    },
+   "id": "west-side-leaders",
    "text": "labels-west-side gives the places, dots and leaders of Air Travel Agency, Galvin's Travel Gear and Steaming Sheep Restaurant, and goes before N-10 and N-11: their long leaders and the lines they cross (land edge, street edge, Galvin's ledge, the ground line west of the yard) are meant. The leaders of the two warehouses cross the land edge and the street edge as on the game map.",
    "for": [
     "reviewer"
@@ -157,7 +176,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "dalha-river-stays",
    "applies_to": {
     "box": [
      820,
@@ -166,17 +184,16 @@
      1215
     ]
    },
-   "text": "water-names.json suggests Dalha River at (894, 1194). It stays at (890, 1152), because labels-west-side says that every other label stays where it is today.",
+   "id": "dalha-river-moved",
+   "text": "Dalha River moved from (890, 1152) to (894, 1194), the place water-names.json gives and nearly the one the game map prints. labels-west-side says every other label stays, but the airship of the later remark ships has a propeller that touched the name at its old place. svgq.py labels still reports 0 px from ship: it measures the stencil's square box, down to y 1181.8. The drawn ship ends at about y 1141, some 40 px above the name.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "ships",
-   "text": "Remark ships: the airship at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none.",
    "applies_to": {
     "box": [
      869,
@@ -185,6 +202,8 @@
      1182
     ]
    },
+   "id": "ships",
+   "text": "Remark ships: the airship at the dock is there on purpose, though the game map draws none. The place, the size and the direction are those of the game. The stencil carries data-live=\"ship\", so the addon's map has none.",
    "for": [
     "reviewer"
    ],
@@ -263,6 +282,24 @@
    "outputs": {
     "decor.svg": "405c8f31f920f34d0da2b87c97257fd878b6f756",
     "labels.json": "3de4f3bf18ebeab486e15e9b7a6da55512ade0f3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6a7a094564c24e0648c5e3485a8b08ec26ae6cfd",
+    "drawing.svg": "f05da23513dccdf66b57f3c2a926856a096f3d29",
+    "edges.geojson": "41c85aee838268795ae721077ab3b38e5cfdda91",
+    "features.geojson": "f055479dcdc6419d2cb4421ad3716c8f1f12a2b0",
+    "frame.json": "aa36ec33da13d9a162716cbe6fa85fbb526f7efa",
+    "trim.json": "60dab1b99a80adde5469ac9bcd1bb3b0ccc19824",
+    "walkable.geojson": "ce7e63012e1e6d188481533bc32effc6527ba7d1"
+   },
+   "outputs": {
+    "decor.svg": "405c8f31f920f34d0da2b87c97257fd878b6f756",
+    "labels.json": "2eec054d7e8214c9c3d8bde3709cbe19bc8511e6"
    }
   }
  ]

@@ -1,21 +1,36 @@
 # Review r0, Port Bastok (236/0)
 
-All 55 cells looked at. No new finding, and none was open. The remark labels-west-side is followed: the three labels, their dots and their leaders match its numbers. Nothing sends the map back.
+All 55 cells looked at. One new finding, low, for the decorator: Harbor Way is lettered in the type of a door. None was open. Both remarks are followed: harbor-way-edge-over-tunnel and ships. Nothing sends the map back.
 
-What I am unsure of:
+## Routes
 
-- **The other labels.** labels-west-side says they stay where they were. My folder holds no older labels.json, so I could not compare; I only saw that each stands clear and at its place.
-- **Three long leaders side by side.** Galvin's and the agency's leaders run 28 px apart for about 190 px. They can be told apart, and the remark asks for them. A player has to follow the agency's line a long way.
-- **Leaders of the two warehouses.** Each crosses the land edge and the yard wall, one line more than N-11 allows. The game map draws them so, so I let them stand. Warehouse 1's leader lies on a grid line, also as on the game map.
-- **Loading platform in the back yard (H-5, I-5).** The game map gives it a pale yellow, between its floor and its gold. People walk on it, so it stays floor. If the editors read that yellow as gold, it would be one more gold shape.
-- **Tone by height.** The town lies between about -9 and 13 yalm, but its floors look nearly alike. Ledges and shadows tell the levels apart, so I raised nothing.
-- **Tunnel under Harbor Way.** Its mouths are gaps in the ledge, as the style guide asks. A player could take them for a way up to Harbor Way.
+- Bastok Markets to Harbor Way: D-11, D-9, D-8, D-7, E-7, F-7, F-6. Clear; both stairs at the pools are open.
+- Harbor Way to the back yard and the warehouses: G-6, H-6, G-5, F-5. Clear by the two stairs.
+- Harbor Way to the quay: H-6, I-6, I-7, H-7. Clear by the quay's stair.
+- Quay to the back yard, under Harbor Way: H-7, H-6, H-5. The street's edge is closed over both mouths now, as the remark asks. Only the two dashed lines tell of the tunnel.
+- Harbor Way to the three gold houses: I-6, I-5, J-5, J-6, K-6. Clear, each stair open at top and foot.
+- Harbor Way to Beligen Square: I-6, J-7, K-7, J-8, K-8. The lower flight goes under the landing; the dashed wall shows it. The line across the flight is the landing's edge (handoff landing-over-stairs).
+- Beligen Square to North Gustaberg: K-7, L-7, L-6, M-6. Clear.
+- Beligen Square to the Residential Area: J-8, J-9, J-10, J-11, J-12, J-13. Clear; the side square joins the drawbridge by its stair.
+- Air Travel Agency to the airship pier: G-7, G-8, H-8. The terrace is reached through the agency, which is one gold shape (R-06), so the map does not show the way in. The pier's end is closed, with the ship beside it.
+- Steaming Sheep terrace and Galvin's to the western piers: E-7, E-8, F-7, F-8. Clear.
 
-What the checks still list and is right:
+## What I am unsure of
 
-- Reach: the ways it calls closed at the shops, the agency and the warehouses are doors under gold shapes (R-06). The island at the ore heaps is floor nobody walks, and the heaps cover it.
-- Doors: _6ku stays shut, and _6kv and _6kw have no line, as they belong to the airship, which the game map does not draw. _6ke is the drawbridge itself.
+- **The tunnel.** With both edges closed, a player on the quay or in the yard sees no opening, only the dashes. The remark, F-07 and the game map all have it so.
+- **The airship over its pier.** One propeller covers a piece of the pier's south edge at about (917, 1028), and some floor people walk on. Its place and size come from the game and the remark says to keep it, so I raised nothing.
+- **Drawbridge.** It has the type of a door too, against N-03. By my estimate the next larger type would run over the thin deck lines at y 1214 and y 1345, so I left it. The editors may want it larger all the same.
+- **North Gate.** It is in the type of a door as well. I took it as the name of a gate, which N-03 does not list.
+- **Loading platform in the back yard (H-5, I-5).** The game map gives it a pale yellow. People walk on it, so it stays floor.
+- **Tone by height.** The floors look nearly alike from about -9 to 13 yalm. Ledges and shadows tell the levels apart.
+
+## What the checks still list and is right
+
+- Reach: the closed ways at the shops, the agency and the warehouses are doors under gold shapes (R-06). The island at the ore heaps is floor nobody walks, under the heaps.
+- Doors: _6ku stays shut (handoff airship-pier), _6kv and _6kw belong to the ship, _6ke is the drawbridge itself.
 - Lint: the loose ends are stair rails, or end on the agency's gold shape.
-- Labels: Drawbridge is given 0.5 px to the deck line; in the picture the letters stand clear of it.
-- Decor: the crane, piers and turrets lie on the wall line on purpose; they cover no floor people walk on.
-- Drops: the 22 beside walked floor lie by their positions at the drawbridge's pier, the crane, buildings now under gold, market stalls, the fountain and a raised block beside the way to North Gate. None is an edge of the street. I did not follow up each of those listed as elsewhere.
+- Labels: Dalha River is measured against the ship's empty box.
+- Leaders: the three of the west side are set by labels-west-side; the two of the warehouses run as on the game map.
+- Decor: the crane, piers and turrets lie on the wall line on purpose.
+- Drops: the six left are 2 yalm or less and under 2 yalm long, single spots and no edge of a street. I judged them by their positions, not each in a crop.
+- Drops of stops.geojson: they lie inside the agency and the restaurant, at the bridges over the water, at the side square, which has a stair, and beside two terrace stairs. No red arrow is missing.

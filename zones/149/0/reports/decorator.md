@@ -1,26 +1,21 @@
-# Davoi, decorator, r0
+# Davoi, decorator, r0 of the regeneration ticket
 
-There were no remarks and no findings.
+One remark was new, broken-bridge-drops. There were no findings.
 
-## Drawn
-- The river, from wall to wall, under the bridges and up to the gravel banks. It ends at the barriers in the west and north.
-- The pond at Devil's Finger, and pond water in the two wells that the game map leaves out.
-- Bellenorque Abbey and three wells in gold, with two treads at the abbey's north door.
-- No trees: the game map shows none.
-
-## Labels
-- From the game map: The Pechune, The Rofeule, Devil's Finger, Maison de Beaulaurand, Bellenorque Abbey, Jugner Forest.
-- Elevator, after E-10.
-- Five times Monastic Cavern. Two stand by their arrows, three outside the fort with leaders.
+## Done
+- broken-bridge-drops: four red one-way arrows at 0.3 of the full size, each with its anchor on the wall line, its tail on the floor and its head on the river:
+  - (1115,998), pointing west
+  - (1098,1006), pointing north
+  - (988,1121), pointing north-east
+  - (1012,1105), pointing south-west
+- The walls stay closed and the bridges undrawn, as the remark says.
+- The pits round the abbey hill are new in the drawing. They touch no water, landmark or stairs of mine.
+- Everything else is as it was. The arrow over the palisade stays as it is in the files: smaller than in the last run, with its anchor on the palisade.
+- handoff.json: the entry arrow-anchor is out, as it described the older, larger arrow.
 
 ## Unsure
-- The leaders of the abbey, of Devil's Finger and of the three cavern exits cross more than one line (N-11) and pass close to some walls. I found no better place.
+- At (1115,998) the wall runs slantwise under the arrow, so one barb of its head lies on the wall. I kept the position the remark gives.
+- The leaders of the abbey, of Devil's Finger and of the three cavern exits z454, z456 and z45a still cross more lines than N-11 allows and run close to some walls. The abbey's now crosses the south pit as well. I left them alone, as nothing asked for a change.
 - The Pechune and The Rofeule are set as names of water, because they are printed at the two upper ends of the river. The game map does not say that they are rivers.
-- The two wells in pond colour look different from the three gold ones, though they are the same kind of thing.
-- People can probably drop from the abbey hill to the terrace. I drew no red arrow: the edge goes all round the hill, no single spot is marked, and the arrow is as long as the hill is wide.
-
-# r1
-
-- F002: a red one-way arrow leads east along the plank and over the palisade. It is set west of the palisade's line, so that its head ends on the floor of the crossing. The stencil is large for this place: the back of its head touches the palisade and the walls beside it.
-- The cartographer's new huts and palisade touch nothing else of mine, so the rest is as it was.
+- The two pools in pond colour look different from the three gold ones, though they are the same kind of thing. The game map shows only the three.
 - The stone well in the south camp, at (907,1179), is not drawn: it is small, and the game map does not show it.

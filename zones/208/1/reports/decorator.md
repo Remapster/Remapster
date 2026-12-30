@@ -1,17 +1,9 @@
-# Decorator's report, 208/1 Quicksand Caves, r0
+# Decorator's report, 208/1 Quicksand Caves, r0 of the regeneration ticket
 
-- There were no remarks and no findings.
-- Water: none, on the game map or in the data. Landmarks: the game map draws none.
-- Names: the game map prints only Eastern Altepa Desert, twice. Both stand where it prints them, with its line break. Cloister of Tremors, from `exits.json`, is not on the game map; it stands above its tunnel.
-- The arrows start just past the drawn end of each way.
-- Stairs: none. The three climbs are ramps.
-- Decoration: six rows of eggs in the middle east chamber, from the texture.
+- Remark hall-south-drop-arrows: done. One red one-way arrow, K 0.5, crosses the south edge of each hall, pointing south: great hall at (1206, 877), square hall at (694, 1261). Both keep clear of the slabs; the slab tops have none. This replaces the last run's choice to draw no arrows there.
+- Labels, exit arrows and the egg rows are as they were. The new ledges touch none of them.
+- Still so from the last run: no water, no landmarks and no stairs on this map. Cloister of Tremors is named from `exits.json`, as the game map does not print it.
 
 Unsure of:
+- Square hall: `stops.geojson` gives a way back up for some of the drops along this edge. The remark, from tries in the game, says there is none, and I followed it.
 - Whether the egg rows are wanted, as the game map does not show them. To remove them, take out the ids `egg-rack-*` and `egg-*`.
-- Whether the slab tops at the south ends of the two halls should have red arrows. I left them out, see `handoff.json`.
-
-## r1
-
-- The cartographer added a fourth slab top in the south-west corner of the great hall and of the square hall. None of the decor or labels touches it, so nothing of mine changed.
-- The new slab tops get no red arrows either, for the same reason as the others.

@@ -1,5 +1,17 @@
 # Decorator, map 243/0
 
+## Run of 2026-12-30, round r0 (regeneration ticket: the Quadrangle's openings)
+
+No findings and no feedback for the decorator.
+
+- **Quadrangle openings** (remark quadrangle-openings-sky): the five are no longer filled brown. The decor adds nothing in them but the planter in the corner of the north-west one, which was there before. No change was needed.
+- **Stair in the audience hall** (F-08, wording of 2026-12-29): drawn now, nine lines between the two pits, from the lower floor up to the gallery. The last run left it out, as the older wording had no stairs inside a building.
+- Labels and all other decor are unchanged. F002, F008, F009 and F010 are kept, F001 as far as R-06 allows (see below).
+
+**Unsure**
+- Dynamis - Jeuno and Dynamis - Jeuno [D] have no label. The brief lists both without a zone line. E-04 now asks for a name at a door, gate or boat, but the 3D view shows only open paving at both points. The reviewer decides.
+- The points under "Unsure" below still hold, except the one about brown Quadrangle pits, which the remark settled.
+
 ## Run of 2026-12-27, round r0 (ticket: pit fill, W-12)
 
 No findings and no feedback.

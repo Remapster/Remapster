@@ -115,6 +115,85 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #360",
+   "new_remarks": [
+    "cartographer:light-shafts-not-brown"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "f12ef5a3edff952267a1249145509429b89ab741",
+      "drawing.svg": "384b76691bfa9584163b0a45393c766709bad2e3",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "f218ffb29c1a978321fd19e098baad5fcf9210f3"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F002",
+       "role": "cartographer",
+       "cell": "H-6/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "Sharp ink points stick into seven doorways"
+      }
+     ],
+     "remarks": {
+      "cartographer:light-shafts-not-brown": "3380dcaf6039"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:light-shafts-not-brown"
+    ],
+    "remarks": {
+     "cartographer:light-shafts-not-brown": "3380dcaf6039"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "2c0b4d7950b37663d39d389816b1ee6f1c7f5731",
+      "frame.json": "d5d5b319f8081f87c0cfbb5aa5c30c1734cd8534",
+      "walkable.geojson": "bc84f1c44c36a0034c0c50b4871075848bbd655d"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "02c4322ba8be1178f8ed48272bd14d63cf68fe6d",
+      "edges.geojson": "9f76b46346a1abc3e0ff1a2b2760722946e26d8c",
+      "features.geojson": "2c0b4d7950b37663d39d389816b1ee6f1c7f5731",
+      "frame.json": "d5d5b319f8081f87c0cfbb5aa5c30c1734cd8534",
+      "trim.json": "7eae9947d21fbda91979856ad4877e72818edaa2",
+      "walkable.geojson": "bc84f1c44c36a0034c0c50b4871075848bbd655d"
+     },
+     "decorator": {
+      "drawing.svg": "384b76691bfa9584163b0a45393c766709bad2e3",
+      "edges.geojson": "9f76b46346a1abc3e0ff1a2b2760722946e26d8c",
+      "features.geojson": "2c0b4d7950b37663d39d389816b1ee6f1c7f5731",
+      "frame.json": "d5d5b319f8081f87c0cfbb5aa5c30c1734cd8534",
+      "trim.json": "7eae9947d21fbda91979856ad4877e72818edaa2",
+      "walkable.geojson": "bc84f1c44c36a0034c0c50b4871075848bbd655d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -147,6 +226,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 3 started: regeneration ticket #360; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

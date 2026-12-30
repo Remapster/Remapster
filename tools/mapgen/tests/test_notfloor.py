@@ -11,7 +11,7 @@ import numpy as np
 import shapely
 from shapely.geometry import box
 
-from tools.mapgen import (bake, compose as C, extract as X, extract_tools as XT, heights, notfloor as NF, reach,
+from tools.mapgen import (bake, compose as C, extract as X, extract_tools as XT, heights, imgio, notfloor as NF, reach,
                           walkable)
 from tools.mapgen.bundle import Bundle, feature
 from tools.mapgen.tests import soup
@@ -130,6 +130,27 @@ class StageTests(unittest.TestCase):
 
     def levels(self):
         return sorted({f['properties']['level'] for f in self.floors()})
+
+    def test_floor_nobody_reaches_has_a_height_map(self):
+        """A terrace over the street, with no way up, in heightmap.unreached; not the sheet of floor under the room."""
+        self.assertIsNone(imgio.sidecar(self.b.zone, heights.UNREACHED))
+        with tempfile.TemporaryDirectory() as tmp:
+            s = soup.Soup().floor(10, 0, 20, 40, 0).floor(20, 20, 32, 40, 7).floor(20, 0, 30, 10, 0, source=7).floor(19.9, 0, 30, 10, -5)
+            b = soup.run(tmp, s, [soup.box('e', 15, 5, 1), soup.box('m', 25, 5, 1.5, 6, 3, 4, param=7, bid='m0')],
+                         stages=('bake', 'reach', 'walkable', 'heights'))
+            h, side = imgio.read_height(b.zone, heights.UNREACHED)
+            k = side['grid'] / 512
+            at = lambda x, n: h[int((512 - n) * k), int(x * k)]
+            self.assertAlmostEqual(at(26, 30), 7.0, delta=0.1)
+            self.assertTrue(np.isnan(at(15, 30)))                              # the street has its own
+            self.assertTrue(np.isnan(at(25, 5)))
+            self.assertEqual([f['properties']['kind'] for f in b.read_features('geometry', 'walkable.geojson')
+                              if f['geometry'].contains(shapely.Point(26, 482))], ['unreached'])
+            with np.load(b.path('geometry', 'kept.npz')) as z:
+                kept = dict(z)
+            np.savez_compressed(b.path('geometry', 'kept.npz'), **{**kept, 'unreached': kept['unreached'][:0]})
+            heights.build(b)
+            self.assertIsNone(imgio.sidecar(b.zone, heights.UNREACHED))        # an old one goes
 
     def test_reading_only_some_arrays(self):
         """The surveyor's tools read the few arrays they need of the bake (load_spans and load with `only`)."""

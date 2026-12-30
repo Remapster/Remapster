@@ -1,19 +1,21 @@
 # Report: 40/0, Dynamis - Buburimu, r0
 
-The map is an alternate of 118/0. This round answers one finding, at D-7. Nothing else in the drawing changed.
+The map is an alternate of 118/0. This round answers one finding, at I-9. Nothing else in the drawing changed.
 
 | item | what I did |
 |---|---|
-| F002, gone-exit-d7 | Three new rocks stand across the way from rock wall to rock wall, and the walkable floor ends in front of them. A natural wall now closes the way there, at about (559, 853). The floor and walls west of it, to x 447, are gone. |
-| gone-exit-f6 | Looked at again, unchanged: the tunnel runs to the end of its ground at about (719, 672) and is closed there by a dashed line. |
-| gone-exit-i9 | Looked at again, unchanged: the way is floor with walls to the end of its ground at about (1158, 1216), and closed there. |
+| F003, gone-exit-i9 | A plank fence stands across the way under the gate, from rock to rock. The way now ends there with one wall line at y 1104. The floor and walls south of it, to y 1216, are gone. |
+| gone-exit-d7 | Unchanged: closed at the new rocks, at about (559, 853). |
+| gone-exit-f6 | Looked at again in 3D, unchanged: from the tunnel's mouth, open ground runs on south past the new rocks, so they do not close it. The tunnel ends at about (719, 672) with a dashed line. |
+| `wall-t47443`, F-9, listed as not carried over | Unchanged: it already has the pale line that its neighbours have. I could not compare it with the original's drawing, which is not in my folder. |
 
 ## Unsure
 
-- F-6: new rocks of the same kind as at D-7 stand in front of the tunnel. They leave an opening of about 2.5 to 3 yalms on their west side, and the walkable floor goes through it to the mouth. The brief lists the tunnel's own floor as floor no path reaches, but in 3D the ground at the mouth runs on with no step or rock, so I took that for a flaw in the data and kept the tunnel. If players cannot get in, the tunnel should go.
-- I-9: a low fence stands under the gate at (1151, 1105), across the way. The walkable data goes through it, and the original has no line there, so I drew none. If it stops players in the event, the way should end there.
-- The game map differs on purpose: it still draws the way at D-7 to about x 460, stops at about y 1155 at I-9, and shows no tunnel at F-6.
+- I-9: the table of differences does not list the fence, so the original may have it too, on a way that people use there to reach their exit. I could not look at the original's geometry. If the fence can be passed in the event, the way should come back.
+- I-9: the marker `dynamis_threshold` at (1142, 1110) now lies about 6 px behind the wall. The brief says the drawn floor must hold such points, but also that this one is set by hand and not exact. If players really arrive south of the fence, the closing is wrong. An editor who knows the event can settle both points.
+- F-6: the barrier data marks most of the ground in front of the tunnel, and the brief lists the tunnel's floor as floor no path reaches. The 3D views show an opening, so I kept the tunnel. If players cannot get in, it should go.
+- The game map differs on purpose: it still draws the ways at D-7 and I-9, and shows no tunnel at F-6.
 
 ## Checks
 
-I looked at the composed map whole, and at D-7 enlarged beside the game map and the walkable floor. `svgq finish` finds no loose end and no cut-off floor that the original does not have too. It lists 57 short drops beside walked floor with no line, none at D-7. I did not work through them, as the drawing outside the table is approved.
+I looked at the composed map whole, and at I-9 enlarged beside the game map. `svgq finish` finds no loose end and no cut-off floor that the original does not have too. It lists 16 short drops beside walked floor with no line, the tallest 1.3 yalm, none at I-9. I did not work through them, as the drawing outside the table is approved.

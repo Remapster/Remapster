@@ -45,6 +45,44 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "3ebf1eb8400df09381d68e1ee61e5fe15550b187",
+    "drawing.svg": "f533df05920aad5431d1047db214b1c3ff26c1fd",
+    "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+    "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+    "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "3ebf1eb8400df09381d68e1ee61e5fe15550b187",
+    "drawing.svg": "3e455b03cdc43fcdd62518707272d3eedf48079e",
+    "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+    "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+    "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -58,13 +96,13 @@
     ]
    },
    "id": "auction-gold",
-   "text": "The game map fills the whole auction house with gold. Remark auction-counter asks for a counter with the hall behind it, so the gold covers only the solid back and the two ends, and the hall from x 606 to the counter stays open floor.",
+   "text": "Remark auction-house-gold: the whole house is one gold building with two wings, its front on the edge of the porch floor, and no counter. This takes the place of remark auction-counter of 2026-12-16, on the newer word of Akaden (2026-12-29) that Bev quotes in it. The name and the bend of its leader stand where labels-balanced puts them; only the dot moved, from (588,1049) to (620,1050), the middle of the gold.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -121,8 +159,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "labels-by-editor",
-   "text": "Remark labels-balanced gives the place of fourteen labels, and they stand exactly there. Meant by it: Goldsmiths' Guild, Galkan Bridge and Port Bastok on open water, Kulatz Bridge across grid line y=1216, leaders that cross more than one line. It also says that Sororo, Metalworks, Harmodios's Music Shop, Gold Street, West Gate and South Gustaberg stay as they are today, so their leaders are unchanged too.",
    "applies_to": {
     "box": [
      100,
@@ -131,16 +167,16 @@
      1850
     ]
    },
+   "id": "labels-by-editor",
+   "text": "Remark labels-balanced gives the place of fourteen labels, and they stand exactly there, but for the dot of the West Auction House (see auction-gold). Meant by it: Goldsmiths' Guild, Galkan Bridge and Port Bastok on open water, Kulatz Bridge across grid line y=1216, leaders that cross more than one line. It also says that Sororo, Metalworks, Harmodios's Music Shop, Gold Street, West Gate and South Gustaberg stay as they are today, so their leaders are unchanged too.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "firewater-over-fountain",
-   "text": "Firewater Circle stands over the upper rim of the fountain, in type region. Remark labels-balanced asks for it and puts it before N-03.",
    "applies_to": {
     "box": [
      705,
@@ -149,6 +185,8 @@
      1018
     ]
    },
+   "id": "firewater-over-fountain",
+   "text": "Firewater Circle stands over the upper rim of the fountain, in type region. Remark labels-balanced asks for it and puts it before N-03.",
    "for": [
     "reviewer"
    ],
@@ -157,8 +195,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "residential-one-name",
-   "text": "The exit exit.residential:zmrc has an empty text by remark labels-balanced: the one name Residential Area east of the yard serves both arrows.",
    "applies_to": {
     "box": [
      1228,
@@ -167,6 +203,8 @@
      950
     ]
    },
+   "id": "residential-one-name",
+   "text": "The exit exit.residential:zmrc has an empty text by remark labels-balanced: the one name Residential Area east of the yard serves both arrows.",
    "for": [
     "reviewer"
    ],
@@ -228,6 +266,42 @@
    "outputs": {
     "decor.svg": "54a5c39a32a9d7215f8761aabae33fa990a65969",
     "labels.json": "5d7fbdd98e57f84ae504da263b39c07f386161cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "3ebf1eb8400df09381d68e1ee61e5fe15550b187",
+    "drawing.svg": "f533df05920aad5431d1047db214b1c3ff26c1fd",
+    "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+    "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+    "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+   },
+   "outputs": {
+    "decor.svg": "4b10ccf5c3afc244a9d215cb927ab30edbbd1fb4",
+    "labels.json": "0b0859bfa1cec5417cb253827b56c10ad79ec42f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "3ebf1eb8400df09381d68e1ee61e5fe15550b187",
+    "drawing.svg": "3e455b03cdc43fcdd62518707272d3eedf48079e",
+    "edges.geojson": "89bf04639354d7e0458b975890972935fa81bd24",
+    "features.geojson": "0c80372d0e5ddc4a2bf84ca54d7a9a9ddb1a66f2",
+    "frame.json": "f74fedb4424c62821d687fd80a65c51bdddd4061",
+    "trim.json": "1b10f4c0fa84ace18c67e60a70bfe45867d061f1",
+    "walkable.geojson": "5d10c777059528530df64d10b2f9cb3ab53bb22c"
+   },
+   "outputs": {
+    "decor.svg": "49bab15d2057892ddb5789c62316bb9157e189e8",
+    "labels.json": "0b0859bfa1cec5417cb253827b56c10ad79ec42f"
    }
   }
  ]

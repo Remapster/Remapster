@@ -1,25 +1,24 @@
 # Port Jeuno, decorator, round r0
 
-## By hand, 2026-12-27
-
-The four airships lie at their docks, as Akaden asked: a stencil with the mark `data-live="ship"`, in its true size, at the place and in the direction that the game gives. The addon leaves it out of its map and shows the ship live. The names San d'Oria, Kazham, Bastok and Windurst moved along their ships, so that each lies wholly on the deck. The rest is as before.
+## Finding
+- **F025**: fixed. The dots of Duty-Free Shop and Chocobo Stables stand in the middle of their shops, at (1012, 1037) and (1206, 1018). Both names and the leaders outside the shops are where they were.
 
 ## Remarks
-- **labels-larger-again**: done. Both Air Travel Agency (region, on three lines) and San d'Oria, Kazham, Bastok and Windurst (place) have the type, place and line breaks the remark gives. The ids are the same. No other label was touched.
-- **terminal-counters**: done in the run of 2026-12-23 and unchanged: four counters in each of the eight terminal rooms.
+- **ships**: kept as it came. The four airships and the names on their decks have the places and directions the remark gives.
+- **labels-larger-again**: kept. Both Air Travel Agency and the four city names have the size and line breaks the remark gives; the city names stand where **ships** puts them.
+- **terminal-counters**: kept. Four counters in each of the eight terminal rooms.
 
 ## Changed
-Only those six entries in `labels.json`. `decor.svg` is as it came.
+Only the anchors, offsets and leader points of those two shops in `labels.json`. `decor.svg` is as it came. The outlines of both shops are now dashed in the floorplan; that is the cartographer's work and needed nothing else from the decorator.
 
 ## Checked
-- `svgq.py labels`: all 13 labels are clear. I looked at the six in the preview beside the game map.
+- `svgq.py labels`: all 13 labels are clear, and the boxes of both shop names are the same as before.
 - `svgq.py decor-check`: nothing to report.
-- F004: Air Travel Agency keeps 4.5 px from the walls of the halls.
-- F005, F011: Lower Jeuno and Duty-Free Shop are unchanged.
-- F016: Kazham stands left of the grid line at x 1216. Its letters are clear of it in the preview, but its measured box ends right beside it.
+- The preview of the whole map, and the bridge and the docks close up.
+- F004, F005, F011, F016: their labels are unchanged.
 
 ## Unsure
-- The ends of San d'Oria and Windurst reach into the part where the dock water fades. They read well there, and the places are given.
-- `svgq.py leaders` still reports the leaders of the two shops: each crosses its room's outline and the bridge's double south line, one line more than the style guide allows. Unchanged, as every other label is to stay where it is.
-- From the last run: whether the sea round the port should be coloured. The game map does not, so it is not drawn.
-- From the last run: Lower Jeuno stands about 80 px from its arrow, to keep clear of the arcs.
+- The S of San d'Oria and the W of Windurst touch the thin inner line of the deck. The remark **ships** gives their places, so they stay; an editor may want them a few px further along.
+- `svgq.py leaders` still reports both shop leaders: each crosses its room's outline and the bridge's double south line, one line more than the style guide allows. No way south avoids that, and the names are to stay where they are.
+- From earlier runs: the game map does not colour the sea round the port, so it is not drawn.
+- From earlier runs: Lower Jeuno stands about 80 px from its arrow, to keep clear of the arcs.

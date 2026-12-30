@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "147/15",
- "next_id": 2,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -34,6 +34,63 @@
     "N-8": "the bend runs on into the exit way without a seam in the walls; clean"
    },
    "summary": "Two groups of tunnels and chambers, true to the data and as the game map composes them. All three exits and four passages are open, the names are clear of every line, and leaving out the copy of the Dome's approach and the burnt hole is right. Only a tone blemish in the big chamber is left, for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-30T09:31Z",
+   "reviewed": {
+    "decor.svg": "84b8ec1cf603be0730633e473110be78c878411e",
+    "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+    "labels.json": "c76e6dc6b9ba5ec42ac32e1f3c6375b31c3177e8",
+    "map.svg": "8cbbc3f38f7358f0a6f171f048b09848c69b0b9a"
+   },
+   "coverage": {
+    "J-6": "the passage to 147/1 is open and fades out, walls meet it, clean",
+    "K-6": "the bend and the junction are open, both walls run through, as on the game map",
+    "K-7": "the big chamber has its shape and both ways out; its tone is now even up to the walls, F001 is gone",
+    "L-6": "chamber and tunnel closed on both sides, open along the way; the tone goes from shade to shade",
+    "M-6": "the tunnel's bend and the north chamber are right, as on the game map",
+    "M-7": "the crossing is open on all four sides at its true narrow width; both chambers are whole",
+    "F-7": "three chambers and their tunnels joined and open, walls whole",
+    "G-7": "the east chamber, the north chamber and both tunnels are right, junction open",
+    "F-8": "the hook runs to the passage to 147/1, open and fading, clean",
+    "G-8": "chamber and junction open, walls join, as on the game map",
+    "H-7": "the exit way to Qulun Dome and the passage to 147/1 are both open and fade out; the data marks this exit for no single direction, so it has no red arrow",
+    "I-7": "the exit way fades out and its brown arrow starts there, clear of every line",
+    "H-8": "the end chamber is whole and joined to its tunnel",
+    "K-8": "the south chamber is whole; the passage to 147/1 is open and fades out",
+    "L-8": "the way from Qulun Dome is open, but it lacks the red arrow and a brown one points out of it, though people only arrive here",
+    "N-7": "the east chamber is whole, the tunnel's bend runs through",
+    "M-8": "the way out to Qulun Dome is open and fades out with name and brown arrow, but it lacks the red one-way arrow",
+    "N-8": "the bend joins the exit way; the small tone step near x 1735 is the slope going from shade to shade"
+   },
+   "summary": "Two groups of tunnels and chambers, true to the data and as the game map composes them; all ways are open and all names clear. The arrows of the ticket are missing: neither one-way exit to Qulun Dome has its red arrow, and at the one where people only arrive a brown arrow even points out."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T09:34Z",
+   "reviewed": {
+    "decor.svg": "a354d283bc60e96dc7a14465a8b7041a1e76e398",
+    "drawing.svg": "7afaef054fdff07d3208524d307bfa52c4fd2664",
+    "labels.json": "c3a549fc557af770b02d1c1aab5897f364285e07",
+    "map.svg": "ccb11d2f56289b193387f0704e426c2737fa794e"
+   },
+   "coverage": {
+    "K-7": "the chamber is as before; the name Qulun Dome beside it keeps clear of its wall",
+    "K-8": "unchanged and right: chamber whole, passage to 147/1 open; no red arrow, as E-09 speaks of exits",
+    "L-8": "the red arrow points into the tunnel at its mouth, the brown one is gone; the name stands near the mouth",
+    "M-7": "unchanged and right: crossing open on four sides, chambers whole",
+    "N-7": "unchanged and right: east chamber and bend whole",
+    "M-8": "the red arrow points west, out to Qulun Dome, clear of both walls; brown arrow and name stay",
+    "N-8": "unchanged and right: the bend joins the exit way",
+    "J-6": "unchanged and right: the passage to 147/1 is open and fades out",
+    "K-6": "unchanged and right: bend and junction open",
+    "L-6": "unchanged and right: chamber and tunnel closed on both sides, open along the way",
+    "M-6": "unchanged and right: bend and north chamber whole"
+   },
+   "summary": "Two groups of tunnels and chambers, true to the data and as the game map composes them. Both one-way exits to Qulun Dome now have their red arrow at the mouth, each pointing the way people go, and the wrong brown arrow is gone. Nothing is left open."
   }
  ],
  "findings": [
@@ -52,7 +109,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Ragged pale patches along the walls of the big chamber",
@@ -64,6 +121,108 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "at zoom 8 the chamber's tone is even up to the walls, with only the soft darker edge of natural ground; no jagged patches are left"
+    }
+   ]
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "L-8/b2",
+   "box": [
+    1478,
+    934,
+    1530,
+    1040
+   ],
+   "ids": [
+    "exit.zone_line:z434"
+   ],
+   "severity": "high",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The exit where people only arrive has a brown arrow out and no red one-way arrow",
+   "text": "The data marks exit z434 at (1504, 1021) as 'people only arrive here' (from Qulun Dome). The map shows the opposite: the brown exit arrow from about (1504, 977) to (1504, 937) points north, out of the tunnel, so a player would walk here to leave and cannot. decor.svg has no red arrow at all. Right (E-09): no brown arrow at this exit; at its mouth one stencil rm-one-way on decorations, turned to point south, into the tunnel, its tail on the side of Qulun Dome. The way is only about 12 px wide, so the arrow is small (L-06, never under 0.3) and stays clear of both walls. The name Qulun Dome stays, near enough to the mouth to belong to it (N-10).",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The brown arrow is gone. A small rm-one-way (size 0.3, the least L-06 allows) stands in the mouth, at (1505, 1010), and points south into the tunnel, its tail on the side of Qulun Dome. It is 11 px north of the exit's own point, because the way narrows there and the head touched the west wall. The name stays and stands 24 px nearer to the mouth, now that no arrow lies between them. About 1.5 px stay free on each side of the head, not the 2 px of E-09.",
+     "changed": [
+      "one-way-z434",
+      "exit.zone_line:z434"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the brown arrow is gone and a small red arrow at the mouth points south, into the tunnel; it touches no wall. The 1.5 px free beside its head are fine, as 0.3 is the least size L-06 allows"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "decorator",
+   "cell": "M-8/d2",
+   "box": [
+    1640,
+    980,
+    1722,
+    1004
+   ],
+   "ids": [
+    "exit.zone_line:z432"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "fixed",
+   "loop": 2,
+   "raised": 0,
+   "title": "The exit where people only leave has no red one-way arrow",
+   "text": "The data marks exit z432 at (1703, 993) as 'people only leave here' (to Qulun Dome). Nothing on the map says that there is no way back in: only the brown exit arrow stands there. Right (E-09): one stencil rm-one-way on decorations at the mouth, turned to point west, the way people go. The way is only about 12 px wide, so the arrow is small (L-06, never under 0.3) and stays clear of both walls. The brown arrow and the name stay, as people do leave here.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "A small rm-one-way (size 0.3) stands in the mouth, at (1704, 993), and points west, the way people go. The brown arrow and the name are as they were. About 1.5 px stay free on each side of the head, not the 2 px of E-09: the way is too narrow for more at the least size.",
+     "changed": [
+      "one-way-z432"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "a small red arrow at the mouth points west, out to Qulun Dome, and touches no wall; brown arrow and name stay. The 1.5 px free beside its head are fine, as 0.3 is the least size L-06 allows"
     }
    ]
   }

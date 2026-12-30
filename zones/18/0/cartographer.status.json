@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "4028250e27f187c2c5d9a0434b262566f2c8c0b6",
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "five-parts",
-   "text": "The map is five separate parts with empty air between them. No floor joins them in the data, so the gaps stay paper. reach lists four parts as islands: that is meant.",
    "applies_to": {
     "box": [
      440,
@@ -50,7 +66,9 @@
      1760
     ]
    },
+   "id": "five-parts",
    "meant": true,
+   "text": "The map is five separate parts with empty air between them. No floor joins them in the data, so the gaps stay paper. reach lists four parts as islands: that is meant.",
    "for": [
     "decorator",
     "reviewer"
@@ -60,8 +78,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "parts-are-street",
-   "text": "brief.md warns of floor behind doors _0i0 and _0ic. Both parts are open ground that the game map draws like the rest, so they are floor with walls, not rooms. The three door necks at (576,1248), (1024,800) and (1408,544) each have a short built wall on both sides and an opening as wide as the door, about 10 px.",
    "applies_to": {
     "box": [
      440,
@@ -70,6 +86,8 @@
      1470
     ]
    },
+   "id": "parts-are-street",
+   "text": "brief.md warns of floor behind doors _0i0 and _0ic. Both parts are open ground that the game map draws like the rest, so they are floor with walls, not rooms. The three door necks at (576,1248), (1024,800) and (1408,544) each have a short built wall on both sides and an opening as wide as the door, about 10 px.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +96,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pits",
-   "text": "Eleven holes that lie inside an area of floor, four of them only about 10 by 8 px, are marked as pits: empty air shows below and there is no floor to land on. The two large gaps that ways run round, at (1273,653) to (1554,884) and (878,1421) to (1108,1641), are left as paper like the air outside. This split is my judgement; the style guide does not name the case.",
    "applies_to": {
     "box": [
      620,
@@ -88,17 +104,17 @@
      1641
     ]
    },
+   "id": "pits",
+   "text": "Nine openings inside the floor are pits, filled brown: the seven from the last run and, by the remark large-openings-are-pits, the two largest ones at K-6 and H-12, which were paper before. Their lines have not moved. Only the air outside the five parts stays paper.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "ruin-walls",
-   "text": "The short straight lines inside the floor are broken walls about 12 yalm or longer, placed from the gaps they leave in the walkable floor. The game map does not show them. Shorter walls, posts, rocks and the low mounds have no line; drops lists many of them.",
    "applies_to": {
     "box": [
      718,
@@ -107,6 +123,8 @@
      1670
     ]
    },
+   "id": "ruin-walls",
+   "text": "The short straight lines inside the floor are broken walls about 12 yalm or longer, placed from the gaps they leave in the walkable floor. The game map does not show them. Shorter walls, posts, rocks and the low mounds have no line; drops lists many of them.",
    "for": [
     "decorator",
     "reviewer"
@@ -116,8 +134,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "spire-way",
-   "text": "Past the exit the neck and the island of the Spire of Dem are drawn by hand from the texture, as context floor from y 996. compose fades it near y 1265, so the small round end south of that does not show. The island is plain floor and needs the Spire as a landmark, centre about (1088,1152), radius about 62 px. The exit label crosses the island's edge near y 1205.",
    "applies_to": {
     "box": [
      952,
@@ -126,6 +142,8 @@
      1304
     ]
    },
+   "id": "spire-way",
+   "text": "Past the exit the neck and the island of the Spire of Dem are drawn by hand from the texture, as context floor from y 996. compose fades it near y 1265, so the small round end south of that does not show. The island is plain floor and needs the Spire as a landmark, centre about (1088,1152), radius about 62 px. The exit label crosses the island's edge near y 1205.",
    "for": [
     "decorator",
     "reviewer"
@@ -135,8 +153,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "eased-necks",
-   "text": "At two very narrow necks in the south part the edge is moved 1 to 4 px outward, towards the ragged edge in the texture, so that the way reads as open.",
    "applies_to": {
     "box": [
      950,
@@ -145,6 +161,8 @@
      1640
     ]
    },
+   "id": "eased-necks",
+   "text": "At two very narrow necks in the south part the edge is moved 1 to 4 px outward, towards the ragged edge in the texture, so that the way reads as open.",
    "for": [
     "reviewer"
    ],
@@ -153,8 +171,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "spire-gate",
-   "text": "The 3D view shows a gate like those of F001 at the exit to the Spire, about (1088,992). The brief lists no door there and it is an exit, so I left the way open at its full width. Say so if it should get the same two short walls.",
    "applies_to": {
     "box": [
      1070,
@@ -163,12 +179,34 @@
      1004
     ]
    },
+   "id": "spire-gate",
+   "text": "The gate at the exit to the Spire now has two short built walls at y 992, as at the three doors (F008). The opening between them is 10 px from line end to line end, about 7 px of it clear once the ends are drawn square, the same as at the doors. Keep the arrow and label clear of it.",
    "for": [
+    "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
+  },
+  {
+   "id": "tiny-openings-closed",
+   "text": "By the remark no-tiny-openings the four tiny pits at (875,752), (1360,949), (725,1104) and (747,1264) are gone and the floor is closed there. The pictures do not bear out its reason: in the 3D views the ground has a small ragged gap at all four. Empty air shows through at the first three, ground some way below at the fourth. Whether people can fall in is not known. W-08 says that a hole people can fall through is drawn, however small, so an editor may want to look at these in the game.",
+   "applies_to": {
+    "box": [
+     720,
+     748,
+     1364,
+     1268
+    ]
+   },
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -200,6 +238,22 @@
    },
    "outputs": {
     "drawing.svg": "85c364ea2cda7e4eb5147955cf2e128a54e575b1"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "4028250e27f187c2c5d9a0434b262566f2c8c0b6",
+    "edges.geojson": "58c9dfe7f892530e3a900c98a59f8e7d82f1441f",
+    "features.geojson": "304ff1c28e8bd23604caf90332fc881f9228ef77",
+    "frame.json": "1196e1d464c25615e97f68f96de3d2af74f012c1",
+    "trim.json": "d144fc954555e4371d151f276148620d05859fad",
+    "walkable.geojson": "7874f2df6ed8c741ab9642a39553bab0705699da"
+   },
+   "outputs": {
+    "drawing.svg": "ef9ce606bdc8ccbb1e58d3142a78b0890de6ecfb"
    }
   }
  ]

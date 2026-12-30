@@ -1,21 +1,21 @@
 # Jugner Forest [S], round r0
 
-No remarks and no open findings. The run is for the regeneration ticket on E-11 (#350): land that people can no longer reach behind a closing is left out.
+The run is for the changes on master: three new remarks, and what came in from the original (104/0). No open findings.
 
-## Changed
-- K-7: the map ends at the palisade `wall-58`. The land east of it is gone: its floor, its walls (`wall-35`) and the rock in it (`wall-tfe06f`).
-- J-9: the map ends at the palisade `wall-59`. The pond land east of it is gone: its floor, its walls (`wall-33`) and the hole for the pond.
-- D-11: the map ends at the palisade `wall-60`. The way west of it is gone: `floor-2`, `wall-67` and `wall-68`. This also settles F006, the straight cut in that floor.
-- The floor now ends exactly on the three palisades, and each palisade joins the rock walls at both ends.
+## Remarks
+- **palisades-to-the-rock**: done. `wall-61` (J-8), `wall-66` (G-6) and `wall-62` (I-6) run on through the given points to the rock, and `wall-62` to the lake's shore. The south end of `wall-61` now ends on the rock line too; it was 3 px short.
+- **southeast-bank-ledge**: the line had already come in from the original as `ledge-300`, with exactly the given points and the class of `ledge-1`. It meets the rock and the river's west shore, so I left it as it is.
+- **river-gaps-closed**: done at all four places, banks and floor hole. `wall-11` now holds the old `wall-11`, `wall-13` and `wall-10`; `wall-9` holds the old `wall-9`, `wall-8` and `wall-7`. All other crossings stay open.
 
-## Left as it was
-- The north shore of Lake Mechieume, with paler lines (`wall-1`). Nobody reaches it, but rocks close it and no gate, wall or palisade, and the original has it the same way.
-- The caves at E-6 and J-8, where people can still walk in to the end.
-- The ways behind the seven gates, and the palisades people can walk round.
+## From the original
+- Kept: the new ledges (`ledge-301` to `ledge-325`). On an overview of the whole map, the height map and the barriers show the same drops here.
+- Removed: `wall-300`, `wall-301` and `wall-302`. They stood in the land behind the palisades at K-7 and J-9, which this map leaves out (E-11). The rest of `wall-301` doubled `wall-36` and `wall-37`, and shut the exit to Vunkerl Inlet [S] at L-6.
+- The brief's list "Not carried over": nothing brought over. `floor-1` at K-7 and `floor-2` lie in land that is left out, `floor-10` belonged to a cave exit that is gone here, and `wall-36` already has the line at K-6.
 
-## For the decorator
-- The pond at J-9, and all names, trees and other stencils in the three areas that are gone.
+## Checks
+- The check of ways calls Batallia Downs [S] and the northern Vunkerl Inlet [S] unreachable, as the remark expects. The other four exits are reachable.
+- The check of drops still lists drops beside walked floor with no line. I did not go through them: this round draws only what the remarks and the original's change ask for.
 
 ## Unsure
-- Spore Hollow: the game map prints the name between the valley at L-6, which is open, and the land at K-7, which is gone. The data does not say which of the two it names.
-- The game map still shows all three areas as open. The palisades and the missing way in come from the game's data.
+- `wall-66` at G-6 has a platform like the one at `wall-61`, with its ramp on the south-west side. So people probably get over it, from south-west to north-east only. The remark does not say so; the handoff asks the editor.
+- Spore Hollow: the game map prints the name between the valley at L-6, which is open, and the land at K-7, which is left out. The data does not say which of the two it names.

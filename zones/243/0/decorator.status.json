@@ -56,6 +56,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "715ebb3efa40036ff5f452c34882a268661fc6ad",
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -142,13 +160,13 @@
     ]
    },
    "id": "pillars-true-place",
-   "text": "Six small pillars stand at their place in the texture (M-03). The game map has five, some of them elsewhere. A seventh, in the north-east pit of the Quadrangle at about (1085, 1071), is left out: the game map has none there, and the pit fill covers its place (W-12).",
+   "text": "Six small pillars stand at their place in the texture (M-03). The game map has five, some of them elsewhere. A seventh, in the north-east opening of the Quadrangle at about (1085, 1071), is left out: the game map has none there.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -159,14 +177,14 @@
      948
     ]
    },
-   "id": "short-corridor-stairs",
-   "text": "The short flights at y 703-715 and y 934-944 lie nearly whole under the hall and its south bar, and the one between the hall's benches is inside a building. None is drawn (F-08).",
+   "id": "hall-stairs",
+   "text": "The big stair between the hall's two pits (y 829-868) is drawn, though the hall is a building: people walk it from the lower floor at -2 to the gallery at 5 (F-08, wording of 2026-12-29). The short flights at y 703-715 and y 934-944 climb 1 yalm each and lie nearly whole under the hall and its south bar, so they are left out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -187,8 +205,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "pits-clear",
-   "text": "No decor or label lies on the seven pits (W-12). The bed at (950-973, 1066-1088) and the stairs to the lower court stand beside them. The pillars in the two hall pits are not drawn.",
    "applies_to": {
     "box": [
      950,
@@ -197,12 +213,32 @@
      1238
     ]
    },
+   "id": "pits-clear",
+   "text": "No decor or label lies on the two pits of the audience hall (W-12), and their pillars are not drawn. The five openings of the Quadrangle are open sky by the remark quadrangle-openings-sky: the decor adds no fill there. The bed at (950-973, 1066-1088) is a real planter in the corner of the north-west one.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
+  },
+  {
+   "id": "dynamis-no-label",
+   "applies_to": {
+    "box": [
+     800,
+     1116,
+     1145,
+     1192
+    ]
+   },
+   "text": "The brief lists Dynamis - Jeuno at (1135, 1182) and Dynamis - Jeuno [D] at (810, 1126), set by hand and with no zone line. They have no label: E-04 asks for one at a door, gate or boat, and mg view shows only open paving and parapets there. Both have a marker in Remapster, and the game map prints no name. If E-04 is meant to cover them too, two red exit names are to be added.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -254,6 +290,23 @@
    },
    "outputs": {
     "decor.svg": "be9e50e65cf7458776c717a771ed1742f3a4e942",
+    "labels.json": "b73b96ce22a68a4a5793dd9026bf80b7295c8d93"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "715ebb3efa40036ff5f452c34882a268661fc6ad",
+    "edges.geojson": "49ccdd2410c6dfe3a49292ae38e2ef598d93f247",
+    "features.geojson": "69ba1c35794ff85e7f0478eb8373cab8c3594fcf",
+    "frame.json": "64aebc83409bb7aae59fd3e1d663a35dc740cf37",
+    "trim.json": "d846de08246da5f9bc81d7912f986cd4b14d6082",
+    "walkable.geojson": "7cd876013ea395c02106d2bd54c47021b1001983"
+   },
+   "outputs": {
+    "decor.svg": "1441fa924bb43cdb5ba4ebf9d71edfcba3bff97a",
     "labels.json": "b73b96ce22a68a4a5793dd9026bf80b7295c8d93"
    }
   }

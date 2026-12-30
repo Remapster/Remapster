@@ -112,6 +112,101 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #289",
+   "new_remarks": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "2069be9e155bce09ce50af39b1ca0cb611466d09",
+      "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5078e513f55a0133837a81644f3226f70d7c7eab"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-9",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The big trees are conifers, not tree-giant"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-9",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Bare trunks stand where crystal-cluster belongs"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "40946b607c79bc9bcd8ea43947ddf25bbc827097",
+      "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5fa0dd2d788bfa8c84e85f956e71cadd514bb801"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {}
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "compose"
+   ],
+   "done": [
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+      "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+      "walkable.geojson": "fbd7c81fda5bedf270cfc7563d519e12a29d9a36"
+     },
+     "cartographer": {
+      "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+      "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+      "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+      "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+      "walkable.geojson": "fbd7c81fda5bedf270cfc7563d519e12a29d9a36"
+     },
+     "decorator": {
+      "drawing.svg": "c2577569f00049340c0016d0ab504c0fcd618ea9",
+      "edges.geojson": "d747884a7d9268645c30d8675ae106b3741a4a16",
+      "features.geojson": "3205c294af8c80f7981fcdd095c0f9d79a2053e6",
+      "frame.json": "5b1edbb00cabd79a3ad2ddb632d16732b60f9dbc",
+      "trim.json": "9a968bc1642e9c714aa59ff89a6bd26ced7fb731",
+      "walkable.geojson": "fbd7c81fda5bedf270cfc7563d519e12a29d9a36"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -139,6 +234,26 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r2: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #289; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 2 medium, sent back from the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

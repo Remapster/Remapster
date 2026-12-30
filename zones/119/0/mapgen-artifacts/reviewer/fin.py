@@ -1,33 +1,39 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d['summary']="The map follows the data and the game map closely: outline, rock islands, exits, road, names and both bones are there and at their places, and every exit can be reached. What disturbs is Drogaroga's Spine: two ledges run doubled along its upper edge, a shadow lies on the high side of it, and one short road bank pokes out from under it."
-d['new']=[
-{"role":"cartographer","cell":"E-7/c4","box":[628,934,768,954],"ids":["ledge-tea00a","ledge-t27b09"],"severity":"medium","category":"readability",
-"title":"Two ledges run doubled along the upper edge of Drogaroga's Spine",
-"text":"ledge-tea00a (x 630 to 750) and ledge-t27b09 (x 1103 to 1256, y 1002 to 1012) lie 0 to 4 px from the upper outline of the bone. The two lines merge and part again, so the outline reads as one thick, blotted line with slivers of floor in it, and neither the bone nor the cliff can be made out. The cliffs are real, but they lie in part under the bone. Right: let these two stretches run under the bone, about 4 to 6 px farther south between its two outlines (about y 943 to 946 in the west, about y 1008 to 1010 in the east), so that the landmark covers them. Keep the parts that leave the bone to the south, at x 592 to 622 and from (1267, 1012) on, and keep the upper end of ledge-t4c735 joined to ledge-t27b09. The bone itself stays as it is. Also in: F-7, I-8, J-8."},
-{"role":"compose","cell":"I-8/b2","box":[1110,980,1210,1004],"ids":["ledge-t27b09"],"severity":"medium","category":"correctness",
-"title":"The shadow of ledge-t27b09 lies on the high ground north of it",
-"text":"A dark patch lies on the open ground north of the Spine, x 1115 to 1205, y 980 to 1003. The land trim has the ground there at about 5 to 10 yalms and the ground south of the ledge at about -5 to 0, so the north side is the high one and a shadow there makes it look like the foot of a cliff (H-06). The cause seems to be the height of the bone, 35 to 45 yalms in the spine trim, taken for the high side of the ledge. Right: the shadow follows the ground of the land trim and falls to the south, and the ground north of the ledge has no patch."},
-{"role":"cartographer","cell":"F-8/d1","box":[813,951,825,983],"ids":["ledge-6"],"severity":"low","category":"readability",
-"title":"Two short ends of ledge-6 poke out from under the Spine",
-"text":"The road bank ledge-6 (x 819, y 955 to 979) is crossed by the bone, so only a stub of about 4 px shows above it and one of about 12 px below it. They look like a stray stroke through the bone and explain no bank. Right: leave ledge-6 out; the road shows the way under the bone by itself. Also in: F-7."}]
+d['summary']="All three changed remarks are on the map: the sunken road has whole banks on its seven stretches with the rock bridges open, and both crystal ridges are chains with their walls hidden under them. The rest follows the data and the game map, and every exit can be reached. One blemish is left: faint shadows on the high ground beside some ends of the road banks."
+d['remarks']={k:"followed" for k in ("cartographer:road-banks-whole","cartographer:crystal-chain-walls","decorator:crystal-ridges-as-chains")}
+d['new']=[{"role":"compose","cell":"G-6/d3","box":[922,775,944,806],"ids":["ledge-39"],"severity":"low","category":"correctness",
+"title":"Faint shadows lie on the high ground beside the ends of the road banks",
+"text":"The drop shadow of the road banks shows as small dark patches outside the banks, near where a stretch ends or parts at a rock bridge. The clearest are at (538, 1180) beside ledge-44, (934, 793) beside ledge-39 and (1016, 952) beside ledge-50. There the outside is the high side: at y 793 the ground west of ledge-39 is at 23 yalms and the road at 13; at y 1174 the ground east of ledge-44 is at 0 and the road at -9; at x 1016 the ground south of ledge-50 is at 7 and the road at -3. The drop shadow in map.svg has a strength of 78 to 103 of 255 at these three spots, so the patches come from it and not from the height tone. A shadow belongs on the low ground only (H-06). Right: the shadow stays between the two banks, on the road, up to their ends. Weaker ones: (643, 1030) beside ledge-43 and (674, 742) beside ledge-32. Also in: D-9, E-6, E-8, H-7."}]
 d['changes']=[]
 json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
-open('out/report.md','w').write("""# Review r0 of map 119/0, Meriphataud Mountains
+open('out/report.md','w').write("""# Review r0 of map 119/0, Meriphataud Mountains (regeneration ticket #211)
 
-All 75 cells were looked at. The map is close to finished. There are three findings, all at Drogaroga's Spine: two ledges doubled along its edge (cartographer, medium), a shadow on the wrong side of one of them (compose, medium), and a short road bank that pokes out from under it (cartographer, low).
+All 75 cells were looked at. The three changed remarks are followed and nothing of them got lost. There is one new finding, low, for compose: faint shadows on the high ground beside some ends of the road banks.
+
+## Routes
+
+- Sauromugue Champaign to the Outpost: D-4, D-5, E-5. Clear; the leader crosses the outer wall as on the game map.
+- Outpost to Drogaroga's Spine along the road: E-5, E-6, F-6, F-5, G-5, G-6, G-7, F-7. Banks whole, ends and rock bridges open.
+- Under the Spine and on to Tahrongi Canyon: F-7, F-8, E-8, D-8, D-9, D-10, E-10, F-10, F-11, F-12. The road goes on at both sides of the chain, so the way under it can be read.
+- Fork at G-7 to the Castle Oztroja exit: G-7, H-7, H-8, I-8, I-7, J-7, J-8, K-8, L-8. The road ends in the open at J-8, as on the game map; people walk round the east end of the chain or stay north of it.
+- Castle Oztroja to The Sanctuary of Zi'Tah: L-8, K-8, K-7, K-6, J-6, J-5, K-5, K-4, L-4. Clear, both ways round the rock islands open.
+- Road to Galesmouth and its canyon steps, then to the field in the south-east: F-8, G-8, G-9, H-9, I-9, J-9, J-10, K-10, K-11. The steps end where people walk round them. The darker middle of the last field is a hollow about 16 yalms deep with gentle sides, so it has no line.
+- The south-west field behind the short ridge: E-6, D-6, D-7. The way leads round the south end of the chain.
 
 ## Unsure
 
-- **Moving the two ledges under the bone** takes them 4 to 6 px from where the data has the cliffs. I hold a clear landmark for worth more there; an editor may see it otherwise.
-- **The shadow** may change when the two ledges move. Its cause, the height of the bone, is my reading of the two height maps, not checked in compose.
-- **The top of the Spine** counts as floor in the data (x 1116 to 1440). The map shows no way up, as the game map does. Whether players get there was not checked in the game.
-- **The Outpost's leader** is flagged for crossing two lines. It crosses the outer wall and the road, which has no outline, and the game map draws it the same way, so it is no finding.
+- **Under the Spine away from the road** the chain looks like a barrier along its whole length, though people can walk under much of it from x 671 to 1226. The remark and L-06 want it so; only the road shows a way.
+- **The label Drogaroga's Spine has no leader.** The remark crystal-ridges-as-chains speaks of one, but the map had none before and the game map has none. I took the decorator's reason as good (N-08, N-10).
+- **The ids of the chain walls** are wall-301 to wall-304 and not chain-wall-1 and so on, as mg refuses those. The lines are where the remark wants them.
+- **Drops into the sunken road and down the canyon steps** have no red arrow. For the drops it lists, the data marks a way back up. Nobody tried it in the game for this review.
+- **The top of the Spine** counts as floor in the data (x 1116 to 1440). The map shows no way up, as the game map does. Not checked in the game.
+- **The cause of the shadows** in the new finding was not looked for in compose.
 
 ## Checks that say NOT OK, and why that is fine
 
-- reach: the "closed way" at (610, 940) is the inside of the bone. All four exits can be reached.
-- lint: the loose ends are canyon steps and road banks that end where people walk round them.
-- drops: I read only the tallest of the list. Those are the sides of the Spine, whose outline is the decorator's. For the rest I went by the height maps, cell by cell.
-- decor-check: the road lies along its own banks, which is meant; the Spine's lines are in the findings.
+- lint, 56 loose ends: the ends of the road banks, the canyon steps, the free ends of the two ridges and the ledges under the chain.
+- drops, 15 without a line: steps at the open rock bridges, spots beside the ridges that the chain covers, and drops of 1 to 2 yalms.
+- decor-check, 23: the road lies on its own banks, which the decorator's handoff road-width explains, and the Outpost house on its own outline.
+- leaders: the Outpost's leader crosses the outer wall and the road, which has no outline.
 """)

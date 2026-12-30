@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "81/0",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -94,6 +94,68 @@
     "J-10": "unchanged; clean"
    },
    "summary": "The three faults for the cartographer and the decorator are fixed, and the changes brought no new ones. The map matches the data and the game map, and every way is open. Only the square ends of some ruin walls are left, a blemish for compose."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-30T09:38Z",
+   "reviewed": {
+    "decor.svg": "ef2242a1f74b1dbc176d2df2ae37c62a6c2b2ab8",
+    "drawing.svg": "c30d61b71c8c358fdbc2e75cbfca7b88e8bc6752",
+    "labels.json": "8c6952e03146d187db4e928238e9610c46983273",
+    "map.svg": "8793330a26a12d819546025f869c0c1f298d86a9"
+   },
+   "coverage": {
+    "H-4": "the northern bay's cliff closes, nothing else here",
+    "G-5": "city wall, exit arrow and road-3 are clean; the arrow keeps clear of the city line",
+    "H-5": "footbridge open, river ends at the cliff, road-5 unbroken; the hill's outline is closed",
+    "K-4": "dead-end valley closed all round, shape as on the game map",
+    "J-5": "cliffs join, road-8 and the two trees keep apart",
+    "K-5": "both side bays closed, lines join",
+    "G-6": "gate to Southern San d'Oria [S] open, short dashed way behind it fades, arrow starts at its end; tree-5 clear of road-3",
+    "H-6": "stream runs into the hill's line, trees clear of road-2, hill signs inside the closed hill",
+    "I-5": "cliffs join, square of the game map drawn, road-7 starts and ends as there",
+    "I-6": "closed hill with its signs, road-7 clean",
+    "J-6": "hill-12 and hill-13 are gone, both rocks keep their closed outlines with no floor or sign inside; trees clear of road-8",
+    "K-6": "eastern cliff is one joined line, nothing else",
+    "F-6": "both lines of the city wall run through and join the city's west wall",
+    "F-7": "west side closed by the city wall as the handoff west-gate-closed says, pale cliff beyond",
+    "G-7": "river, road-1 and trees keep apart, tree-11 stands beside the bend without covering it",
+    "H-7": "tree-17 stands clear of road-2 with its foot at (1067, 967), in front of tree-15's trunk as the remark allows; footbridge open; tree-9's crown reaches into road-2",
+    "G-8": "cliff joined, trees as on the game map",
+    "H-8": "fort tower and trees stand free, river unbroken",
+    "I-7": "footbridge open, river comes out of the hill; tree-12's crown reaches into road-2",
+    "J-7": "mouth of the tunnel to the basin is open, its sides dashed, cliff joins on both sides",
+    "I-8": "tree-26 stands west of road-6 and the bend is free; tree-30's left crown touches the road, as its handoff says",
+    "J-8": "cliff joined, nothing else",
+    "K-7": "dashed tunnel open at both mouths",
+    "L-7": "corner of the basin's cliff, joined",
+    "K-8": "both basin rocks closed with no floor inside, F001 stays fixed",
+    "L-8": "basin closed all round",
+    "F-9": "valley behind the palisade is pale and fades out, meant (west-valley)",
+    "G-9": "palisade closes the way at x 876 as its handoff says, cliffs join it",
+    "H-9": "tree-33 stands north of road-4 and east of the rock's tip, clear of both; cliffs join",
+    "G-10": "small structure of the handoff cliff-structure drawn, clear of cliff and ruin; wall-21 is a free ruin wall",
+    "H-10": "road-4 unbroken, ruin walls and trees clear",
+    "I-9": "road crossing free, bridge open, tree-32 clear; wall-17 and wall-18 are square only at the 10 px gap between them",
+    "J-9": "cliff joined",
+    "I-10": "the river name's dot sits in the middle of the narrow river; road-6 and trees clear",
+    "J-10": "leader crosses the cliff once, road-6 unbroken",
+    "J-11": "ramp and gatehouse open at both ends (_290 stands in the way, open), road-6 ends short of wall-20, whose ends now taper",
+    "K-11": "covered way to Jugner Forest [S] leaves the gatehouse and is dashed, cliff joins it",
+    "G-11": "long ruined wall closes the south land, its door is shut as the handoff says; pale lines behind",
+    "H-11": "ruin walls join, wall-13 and wall-14 are square only at the opening between them; road-4 ends beside them",
+    "G-12": "south land's coast pale and closed, wall-57 now tapers at both ends",
+    "H-12": "pale edge of the south land, joined",
+    "I-11": "river ends in the cliff's line, wall-22 and wall-19 leave a small opening between them, cliffs closed",
+    "J-12": "only the tip of the covered way's dashed side"
+   },
+   "remarks": {
+    "decorator:no-hills-on-open-ground": "followed: hill-12 and hill-13 are gone, both rocks keep their outlines with no sign inside, and hill-1 to hill-11 stand in the large hill",
+    "decorator:trees-off-the-roads": "followed: tree-17 has its foot at (1067, 967), tree-26 at (1134, 1094) and tree-33 at (1080, 1190); each is at least 7 px clear of the roads and clear of river, rock and ruins",
+    "decorator:banner-san-doria": "followed: the banner stands at full size on empty paper, its words between two grid lines and 47 px from the exit's name; its box ends 5 px below row 5, as banner-place says, but the crest lies inside the area"
+   },
+   "summary": "The three changes the feedback asks for are all on the map: the banner of San d'Oria stands in the north-west, the two hill signs beside the small rocks are gone, and the three trees stand beside their roads. Ways, cliffs, river and both exits are as sound as at the last review. What is left is a blemish: the crowns of three other trees still cover a part of a road."
   }
  ],
  "findings": [
@@ -262,7 +324,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "Some free wall ends are cut off square",
@@ -281,6 +343,45 @@
      "by": "reviewer",
      "status": "open",
      "text": "compose draws them as before: in I-9 wall-17 is still square at both ends and wall-18 at its north end, and in I-10 wall-19 is too."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "compose now tapers the free ends to half their width, as W-10 has it for short built walls: wall-20 and wall-57 at both ends, wall-17 at its north end, wall-18 at its south end, wall-19 at its west end, wall-22 at its south end. The ends still square face another wall across a small opening (wall-17 and wall-18, wall-19 and wall-22, wall-13 and wall-14), where W-10 keeps the full width."
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "I-8/c4",
+   "box": [
+    1160,
+    1070,
+    1200,
+    1112
+   ],
+   "ids": [
+    "tree-30",
+    "tree-9",
+    "tree-12"
+   ],
+   "severity": "low",
+   "category": "readability",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "Three more tree crowns cover a part of a road",
+   "text": "L-07 has no tree cover a part of a road, not even with its crown. tree-30 is the clearest: its left crown lies across the full 8 px width of road-6 from y 1084 to 1094, so the road seems to break off there. tree-9 covers 5 of the 8 px of road-2 at x 1023 to 1038, and tree-12 covers 6 of the 8 px of road-6 at x 1162 to 1180. Right: each beside its road, no farther than it must. Measured against the roads, walls and other trees, tree-9 is clear 7 px further south, tree-12 8 px further south, and tree-30 11 px further east and 15 px further south; there it has about 2 px to road and cliff, as there is little room. The remark trees-off-the-roads names three other trees and lets the rest stay, so this is for the decorator to weigh against L-07, which is an editor's rule. Also in: H-7, I-7.",
+   "history": [
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }

@@ -133,6 +133,90 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #327",
+   "new_remarks": [
+    "cartographer:lower-ends-unreached",
+    "decorator:no-arrows-north-halls"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "61db430f1316161cf7f282db3037b5c2d579154d",
+      "drawing.svg": "29ab239bf0f1d1509139fe2cd3639639756dc622",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "d71100cf2d21d0385195e0c19cb6ca05ff07015a"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "G-6/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The pale walls end in a dark stub at the ledge"
+      }
+     ],
+     "remarks": {
+      "cartographer:lower-ends-unreached": "6a00aaf266a0",
+      "decorator:no-arrows-north-halls": "26c981f3c248"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:lower-ends-unreached",
+     "decorator:no-arrows-north-halls"
+    ],
+    "remarks": {
+     "cartographer:lower-ends-unreached": "6a00aaf266a0",
+     "decorator:no-arrows-north-halls": "26c981f3c248"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+      "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+      "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "e7b3a8b6475d9304b262796bf6630b16f374ffb3",
+      "edges.geojson": "1155eda3bf43ffd7642a987cda5eff0232ff661c",
+      "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+      "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+      "trim.json": "e9ec32a2bcdeb7cb63a8266f34f6ae79134896fa",
+      "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+     },
+     "decorator": {
+      "decorator.feedback.json": "6bbd89fbe16f1a65e5cb310e57ca44476b75dd73",
+      "drawing.svg": "29ab239bf0f1d1509139fe2cd3639639756dc622",
+      "edges.geojson": "1155eda3bf43ffd7642a987cda5eff0232ff661c",
+      "features.geojson": "453ab751ecfb4805a565b6ffc6e4e66b36a827b8",
+      "frame.json": "e878d259404e41db40ff00f874455c026e2b76ce",
+      "trim.json": "e9ec32a2bcdeb7cb63a8266f34f6ae79134896fa",
+      "walkable.geojson": "a40e56419d76801025aa217a63bd8997c77116ed"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -165,6 +249,21 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 3 started: regeneration ticket #327; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }

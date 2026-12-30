@@ -1,25 +1,22 @@
-# Report, map 68/5, round r1
+# Report, map 68/5, round r0 of the regeneration ticket
 
-## Round r1
-- F002, fixed: ledge-1 follows the steep edge of the raised bank in the west cavern. It ends open in the north-west, where the bank is a gentle slope. Nothing else in the drawing changed.
+Five ledges are new. Nothing else in the drawing changed.
 
-## Round r0
+## Remark and finding
+- passage-mouth-steps, done: a ledge from side to side at the three mouths, between the points the remark gives. ledge-3 is at G-7, ledge-4 at G-8, ledge-5 at I-9. The height map shows the step at each: about 1.4 yalm within 1 to 2 px.
+- F003, fixed: ledge-2 follows the upper step of the bank in the west cavern. It starts on the cave wall, as the step does, and ends open at (834, 1069), where the slope turns gentle. That is some 5 px further south than the finding says, because the step is still over 1 yalm high at y 1066.
 
-No feedback and no findings. First drawing: the west cavern, the east cavern and the east tunnel, all natural ground and natural walls.
-
-## Done
-- The walls follow the traced lines, with some points left out. The gap behind the ruin is closed, and so is the south end of the east tunnel.
-- All eight passages are open; the game map shows none of them. The traced lines that closed the south ramp and the south-west corner are cut there.
-- The two passages in the north-east meet in one junction of map 68/2, so the floor past them is one piece.
-- Twelve stone pillars are drawn. They are over the 9 square yalms of W-08 and people walk round them.
+## Added without being asked
+- ledge-6, at the mouth of the fourth ramp (H-8, at 1083, 1056). The remark does not name it. The heights and the 3D picture show the same piece of the cave with the same step, and `stops.geojson` lists a drop of 1.9 yalm there as at the other three. W-05 asks for a line. If the editors left it out on purpose, take out ledge-6: nothing else depends on it.
 
 ## Left out on purpose
 - The level 1 pieces: trunks and the foot of the cave wall.
-- Ledges for trunks and plants. `svgq finish` still lists these drops, with the archway roots of the ruin.
+- Ledges for trunks and plants, and for the ruin. `svgq finish` still lists 22 such drops.
 - The ruin itself: the decorator's landmark, described in the handoff.
 
 ## Unsure
-- The second step on top of the bank, round (836, 1056): 1.3 to 1.5 yalm high, over the climb. It has no line, since the finding asks for one plain line, the step is short, and people get up along the gentle south side. A second line 10 px inside the first would crowd the corner.
+- ledge-6, as above. Of the four mouths only G-7 was tried in the game.
+- The same steps may show on maps 68/2 and 68/4, where these ramps lead. I have not seen those maps.
 - The pillars: the game map has none. If they are too much, take out their walls and the holes in the floor.
-- The tone of the ramps: with the heights as they are, a climb of 15 yalm changes the colour very little. I set no heights.
-- The brief calls the four ramps stairs; I saw no steps.
+- The brief calls the four ramps stairs; I saw no steps like a stair's, only the one at each mouth.
+- The brief names one trim, `caves`, but this folder has the trims L0 and L1 and no `walls.svg`. I measured in L0. The traced lines could not be compared again.

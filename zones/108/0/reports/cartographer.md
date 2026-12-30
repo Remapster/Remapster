@@ -1,23 +1,21 @@
 # Konschtat Highlands, 108/0, round r0
 
-First drawing. There were no remarks and no findings.
+A run for a regeneration ticket. I went on from the finished drawing and changed only what the two remarks ask for.
 
-## What I drew
-- The plain, the southern and eastern gorges and the four big hills, from the traced lines of the `field` trim. The lines are joined, the gaps closed and the sharp tips at the terrain's seams cut.
-- One floor of natural ground on level 0. Its edge uses the same points as the walls.
-- The four exits, open, with a short way past each. The way to Gusgen Mines is a tunnel and is marked as covered.
-- Two short blind tunnels as covered ways, dashed, in the west and in the central hill.
-- Seven small rocks that people walk round.
+## The remarks
+- **tone-highest-southwest**: done. The highest point of the height tone is now 110 yalm. The main floor (-23.66) and the lowest point (-97.37) are as before. The high ground in the south-west is clearly less white, and still lighter than the plain.
+- **crystal-chain-walls**: done, with other ids. Each ridge has one natural wall, at the points the remark gives: `wall-921` for the ridge in the north-east, `wall-922` for the one east of the Crag of Dem. mapgen refuses the ids `chain-wall-1` and `chain-wall-2`: a wall must be called `wall-` and a number.
 
-## Moved or left out on purpose
-- The bank tops along the gorges, and the straight ends of the terrain: the game map draws only the gorge bottom.
-- Lines round ground behind the cliffs that nobody reaches.
-- Walls of the Crag of Dem: it is a landmark for the decorator.
-- 14 windmills and the crystal ridge: no lines; places are in `handoff.json`.
-- Past the two northern exits the way runs straight north as on the game map; the real valley turns west.
-- No slope lines: my search of the plain's heights found no round hillock that is steep enough.
+## Not changed
+- All older walls and all floors.
+- The trees named in the ticket are the decorator's.
+
+## Left on purpose
+- The lint names the four ends of the two new walls as loose. They are at the points of the remark.
+- The gorge banks, the windmills, the small rocks and the walls of the Crag of Dem are as in the last run; `handoff.json` has the reasons.
 
 ## Unsure
-- Whether people can climb the gorge banks. The data says they reach many of the tops. If they can, that floor is missing.
-- Whether the crystal ridge should have a line: parts of it block the way.
-- Whether the small rocks are worth showing.
+- Whether the road in the south-west now shows to its end. The road is the decorator's and is not in my preview.
+- `wall-921` runs about 8 px past the cliff line at its north end. If the chain of crystals does not cover that, it should end on the cliff line, near (1498,667).
+- `wall-922` starts at x 1280, but the data has the ridge blocking the way from the crag at about x 1252. The landmark has to close that stretch, or the wall should start farther west.
+- Still open from the last run: whether people can climb the gorge banks, and whether the small rocks are worth showing.

@@ -100,7 +100,7 @@ def remove(folder, branch, repo='.'):
 
 def bring_over(key, folder, say):
     """An alternate whose original changed on origin/master: `mapgen patch <map> --update` in its checkout, and the commit. Decide when both
-    maps changed a piece: the alternate's own is in the files then."""
+    maps changed a piece: the alternate's own is in the files then. No run waits for a new piece that stays out (late.py, `held`)."""
     from . import advance as A
     from . import alternate as AL
     from . import late
@@ -119,8 +119,9 @@ def bring_over(key, folder, say):
         A.commit(b, f'the changes of its original {doc["original"]}', folder)
     except (SystemExit, A.Stop) as e:
         raise Cannot(str(e)) from None
-    if doc['decide']:
-        raise Decide(f'{len(doc["decide"])} pieces that both maps changed: ' + ', '.join(f'`{d["id"]}` ({d["file"]})' for d in doc['decide'])
+    held = {(p['file'], p['id']) for p in doc['pieces'] if p['goes'] == 'held'}      # the roles read of these in the brief
+    if both := [d for d in doc['decide'] if (d['file'], d['id']) not in held]:
+        raise Decide(f'{len(both)} pieces that both maps changed: ' + ', '.join(f'`{d["id"]}` ({d["file"]})' for d in both)
                      + f'. The alternate\'s own is in the files of {folder}. Change what should be otherwise there, then `./mg wait {key}` there')
 
 

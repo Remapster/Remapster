@@ -75,8 +75,8 @@ KINDS = {
     'covered': ('Covered edge, dashed', 'landmarks', 'rm-s-trail', False),
     'stair': ('Stair tread', 'stairs', 'rm-s-stair', False),
 }
-FILLS = {f'rm-f-{n}' for n in ('paper', 'building', 'water', 'water_city', 'pond', 'vegetation', 'tree', 'palm', 'canopy', 'rock', 'crystal', 'road',
-                               'ink', 'ink_deco', 'label', 'sand', 'snow', 'lava')}
+FILLS = {f'rm-f-{n}' for n in ('paper', 'building', 'water', 'water_city', 'water_line', 'pond', 'vegetation', 'tree', 'palm', 'canopy', 'rock',
+                               'crystal', 'road', 'ink', 'ink_deco', 'label', 'sand', 'snow', 'lava')}
 LINES = {f'rm-s-{n}' for n in ('building', 'detail', 'decoration', 'water_edge', 'stair', 'wood', 'trail', 'slope', 'leader')}
 COMMON = {'id', 'class', 'fill-rule', 'data-layer', 'data-name', 'data-tree', 'data-chain', 'data-unreached', 'data-sub-area', BY_HAND}
 LIVE = 'data-live'              # on a stencil that the addon shows live: compose.LIVE

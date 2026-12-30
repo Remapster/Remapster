@@ -36,6 +36,24 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "400dd5e188313b70e5184d7905ef100f4f6823b0",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -200,16 +218,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "short-banks",
-   "text": "The short lines in the open stand where a bank is too steep to walk; between them people pass, so their ends are free on purpose. The four at x 1233 and those at (701, 1104), (1233, 1021), (1277, 1038) and (1297, 1049) keep F004 and F005.",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-23"
-  },
-  {
    "id": "widened-ways",
    "text": "Narrow ways were widened to about 12 px so that floor shows between the walls: the way to the southwest overlook at (721, 1197) (F003), the roads at (822, 757), (905, 754), (1030, 777), (813, 1047) and (884, 1040), and the way to Mhaura.",
    "for": [
@@ -248,6 +256,73 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "long-banks",
+   "text": "Five rock banks in the open are now one ledge line each, as bank-j7-whole, bank-j8-whole, bank-h8-whole, bank-e9-whole and bank-f6-whole ask: wall-6, ledge-t0541c, ledge-tf4a77, ledge-t7b5a6 and wall-10. They take the place of the short strokes, and these remarks replace the rule of F004 and F005 there. The first four end in the open on purpose: people walk round both ends. Keep stencils off the lines and off the ground at their ends.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "hill-road-closed",
+   "applies_to": {
+    "box": [
+     726,
+     730,
+     866,
+     795
+    ]
+   },
+   "text": "wall-10 shuts the hill road in F-6 from wall to wall, as bank-f6-whole asks. The way to the Maze of Shakrami goes round the north of the mountain, from (860, 790) by (840, 770) and (810, 742) to (775, 740). Keep that way clear of stencils and labels.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "headland-closed-off",
+   "applies_to": {
+    "box": [
+     784,
+     1080,
+     928,
+     1220
+    ]
+   },
+   "text": "Nobody gets onto the headland in G-9 (headland-closed). wall-64, the small rock wall-57 and wall-65 together shut it off, from (901, 1110) to (924, 1136). Its inland lines wall-t75e73.1, wall-t0a180 and wall-t47443 are paler (data-unreached); the cliffs over the beaches keep full strength and the floor stays. The row is rocks and palms in the game: a rock or palm there explains the wall. The brief still lists drops from this headland to the beaches, such as (836, 1166), (808, 1221) and (918, 1134): nobody can stand at their top, so they need no red arrow.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "headland-reach",
+   "applies_to": {
+    "box": [
+     784,
+     1080,
+     928,
+     1220
+    ]
+   },
+   "text": "svgq.py reach does not name the headland as an island, because it counts the covered ways' sides as edges of an upper floor that split nothing. In the game the ways run about 17 yalm below it and do not lead up.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -279,6 +354,22 @@
    },
    "outputs": {
     "drawing.svg": "0a05971b5e57ca37c2efecd808648c2eba97787f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "400dd5e188313b70e5184d7905ef100f4f6823b0",
+    "edges.geojson": "d2e967542d9885ed0c15b295eb0ed60ac2f43843",
+    "features.geojson": "f90456a6cf2a3981d2671f6fcedc23529b261f63",
+    "frame.json": "228e526fe32aace3078ef32f6d6ecab0fd54ec5a",
+    "trim.json": "febe111728c6d9b8240fda02ad5169e18a81d423",
+    "walkable.geojson": "53797b351ffecfb4eee645950f4b81c45e0279ee"
+   },
+   "outputs": {
+    "drawing.svg": "1efbb40df47c9244eb12923c5b18d417c81dc66d"
    }
   }
  ]

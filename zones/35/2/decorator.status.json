@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -61,12 +61,25 @@
    "by": "remy",
    "at": "2026-12-27",
    "what": "pending: the feedback of 2026-12-27 from the tries in the game is carried out by hand, at the request of Akaden"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "bc3675e1f9edc5c47a96a15e380f6c249761c0ea",
+    "drawing.svg": "478e4641553b889602e3bae9806c1d056e8bbabf",
+    "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+    "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+    "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+    "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+    "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "small-one-way-arrows",
-   "text": "Six one-way arrows (E-09) mark the 6 yalm drops from the galleries. They are 0.38 of the stencil's size, against L-06: only 16 to 19 px lie between the edge and the outer wall, so the full arrow would run through the walls.",
+   "id": "no-drop-balconies-done",
    "applies_to": {
     "box": [
      800,
@@ -75,24 +88,26 @@
      1312
     ]
    },
+   "text": "No arrow stands at the six balconies, on purpose, by the remark no-drop-balconies: an unseen wall stops people there. The ledge lines stay and have no gap. The cartographer's handoff gallery-platforms still says that people can drop here; that sentence is wrong and should go.",
    "for": [
-    "reviewer"
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
+   "applies_to": {
+    "box": [
+     417,
+     482,
+     1631,
+     1631
+    ]
+   },
    "id": "no-labels",
    "text": "labels.json is empty on purpose. The game map prints no name but the title, exits.json lists no exit, and all zone lines in the brief stay inside this zone.",
-   "applies_to": {
-    "box": [
-     417,
-     482,
-     1631,
-     1631
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -101,26 +116,24 @@
    "at": "2026-12-27"
   },
   {
+   "applies_to": {
+    "box": [
+     417,
+     482,
+     1631,
+     1631
+    ]
+   },
    "id": "machines",
-   "text": "The ring on three legs in the central shaft and in the ten hexagons of the towers comes from the texture and the 3D view. The game map does not draw it. The rings are platforms people walk on, so they have no fill and are open on the side of their ramp. The central ring is a half ring: the pit outline round the platform closes its sides.",
-   "applies_to": {
-    "box": [
-     417,
-     482,
-     1631,
-     1631
-    ]
-   },
+   "text": "The ring on three legs in the light shaft of the main building and in the ten hexagons of the towers comes from the texture and the 3D view. The game map does not draw it. The rings are platforms people walk on, so they have no fill and are open on the side of their ramp. The central ring is a half ring: the outline of the shaft (wall-148) closes its sides.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "ramps-no-stairs",
-   "text": "All slopes are smooth ramps, with no lines across the climb in the texture, so no stairs are drawn (F-08).",
    "applies_to": {
     "box": [
      800,
@@ -129,6 +142,8 @@
      1312
     ]
    },
+   "id": "ramps-no-stairs",
+   "text": "All slopes are smooth ramps, with no lines across the climb in the texture, so no stairs are drawn (F-08).",
    "for": [
     "reviewer"
    ],

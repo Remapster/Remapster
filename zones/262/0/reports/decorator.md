@@ -1,21 +1,16 @@
-# Decorator report, 262/0, round r1
+# Decorator report, 262/0, round r0
 
-No remarks and no findings for the decorator.
+## The ticket
+- The woods are of tree-adoulin (#277): all eleven woods have that tree now, in the same outlines. The five palms stay.
 
-## Changed in r1
-- The water follows the new inlet on the south-west coast and the shortened wall-91.
-- The south-east palm stands where the game map has it, now that wall-91 is out of its way.
-- The pit in the sand clearing is left to compose.
-
-## Drawn
-- Water: one shape for the rivers and the sea, up to the shore lines of the floorplan. The five river ends and the coast in the west and south-east go on past the data as on the game map.
-- Eleven woods and five palms, where the game map has them. Rocks in the river keep the cartographer's outline.
-- Labels: the four exits, and Zoldeff River at the given place with the game map's leader.
+## Remarks
+- river-ends-open: done. The banks of all five rivers stop apart, at the points the remark gives. The water ends straight between them without a line, and fades out in the preview. In L-10 the east bank bends softly and stops about 15 px before the leader of Zoldeff River.
+- river-boat-band: done. A row of dark, crescent-shaped waves, one about every 18 px, runs from (725,897) to (1225,1165) and bows from west to east. It is about 40 px wide where the river has room and narrower elsewhere.
+- For the band, the name Sih Gates (z7a2) moved 11 px east and its arrow is 48 px long instead of 60.
 
 ## Unsure
-- River ends: they run to a point; the game map fades them out.
-- West sea: neither the data nor the game map shows where the coast goes west of (396,1206). The line stops there and the water's edge beyond it is a guess.
-- Sih Gates (z7a2) is wrapped and stands on the river, its arrow turned toward it.
+- The boat band beside Sih Gates: name and band share a narrow piece of river, so the waves there are only 16 to 22 px wide, and two are left out at the name's lower left corner. One is left out at the arrow's head. No land near the exit is wide enough for the name.
+- West sea: neither the data nor the game map shows where the coast goes west of (396,1206). The water's edge beyond it is a guess.
 - Dho Gates (z7a6) stands on the sea, as the exit runs out under the coast.
 - The palm at the south-west exit stands about 40 px east of the game map's, clear of the dashed tunnel.
 - Stairs: none drawn. The brief and the texture show none.
