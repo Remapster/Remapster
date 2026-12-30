@@ -116,6 +116,32 @@
     "cartographer:canal-bank-ledges": "followed"
    },
    "summary": "The map reads well: every way, chamber, dead end and exit of the game map is at its true place, and the six new ledges close the canal banks off from the tunnel mouths, with the bridge and the water work open. In the great chamber three raised shelves nobody can get onto have no ledge and look like floor. The green pool in the southwest looks like a dry hollow in the data."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T09:54Z",
+   "reviewed": {
+    "decor.svg": "60fc780f174695389cd191a516a9d03a76a32999",
+    "drawing.svg": "9104c90750e60f94f01afb1a4e63d2276783a396",
+    "labels.json": "55e235aa6d4687a5fba83466e43f427d945e70db",
+    "map.svg": "028a51e795ee9806a32e3155be4860c85bf7548b"
+   },
+   "coverage": {
+    "H-4": "unchanged: outer walls taper, water fades, the two bank lines end blunt (F001)",
+    "H-8": "unchanged: canal banks and tunnel whole, north side of the great chamber whole",
+    "I-8": "unchanged: fork, dead end and the ways into the chamber open",
+    "H-9": "ledge-7 closes the west shelf on the outer wall, bare paper behind it; canal end as before (F001)",
+    "I-9": "ledge-8 and ledge-9 close the east and south shelves, bare paper behind; pillar right, both southern ways still open",
+    "J-8": "unchanged: bend from the great chamber whole and open",
+    "J-9": "unchanged: round end chamber closed, eastern tunnel and fork whole",
+    "J-10": "unchanged: junction open, round end chamber closed",
+    "I-10": "unchanged: bend from the great chamber and east side of the small loop whole",
+    "H-10": "unchanged to the eye: west way of the small loop closed at y 1332 and y 1340, the rest open",
+    "H-11": "the hollow is a closed brown pit filled up to its line, the pond is gone; the walls join it, the tunnel is open up to it",
+    "I-11": "unchanged: way back of the loop and dead end whole"
+   },
+   "summary": "The map is clean and readable, and both findings for the cartographer are fixed: the three raised shelves in the great chamber are closed off by ledges, and the hollow in the southwest is a pit. One low finding stays open for compose, the blunt ends of the canal's four bank lines."
   }
  ],
  "findings": [
@@ -163,6 +189,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Better, but not done. Looked at zoom 8 at both ends: the two outer walls now taper to y 512 and y 1152. The two lighter bank lines (wall-3 and wall-tc844c in the north, wall-t18253 and wall-5 in the south) still stop at full width with a round cap while the water between them fades. Only these four ends are left."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed here since the last review: at y 512 and y 1152 the four lighter bank lines still stop at full width with a round cap while the water fades. The outer walls taper."
     }
    ]
   },
@@ -218,7 +251,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Three raised shelves in the great chamber have no ledge",
@@ -243,6 +276,13 @@
       "ledge-9",
       "floor-9"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Looked at zoom 7 with the heights: ledge-7, ledge-8 and ledge-9 follow the sharp edges in the height map, both ends of each meet the outer wall, and the ground behind them is bare paper. The ways out of the chamber are open."
     }
    ]
   },
@@ -264,7 +304,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The green pool in the southwest looks like a dry hollow",
@@ -287,6 +327,13 @@
       "wall-11",
       "wall-t60681"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The hollow is one closed outline with the brown fill of a pit right up to its line, and the pond with its edge is gone. The data's list of water has only the canal, so W-12 applies. Nobody could check water.webp, as the decorator has none either; if an editor knows of water there, it goes back to a pond."
     }
    ]
   }
