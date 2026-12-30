@@ -52,10 +52,20 @@ class ReachableTests(unittest.TestCase):
         self.assertEqual(self.at(b, 30, 20), 'foot')
         self.assertIn('no large part', '\n'.join(reachable.lines(b)))
 
-    def test_a_wall_stops_from_behind_too(self):
-        """The floor data lets a body through the back of a wall; whoever is there came through the wood."""
+    def test_a_wall_stops_from_its_front_only(self):
+        """As in the game. Where only a crack leads past its back, nobody gets through."""
         s = Soup().floor(0, 0, 40, 40, 0).wall(20, 40, 20, 0, 0, 4)                  # looks west
         self.assertIsNone(self.at(self.made(s), 30, 20))
+        self.assertEqual(self.at(self.made(s, [box('z', 37, 20, 1, bid='z001')]), 10, 20), 'foot')
+        for wide, got in ((1, None), (6, 'foot')):
+            s = Soup().floor(0, 0, 40, 40, 0).wall(20, 20 + wide / 2, 20, 20 - wide / 2, 0, 4)
+            s.block(20, 0, 21, 20 - wide / 2, 0, 4).block(20, 20 + wide / 2, 21, 40, 0, 4)
+            self.assertEqual(self.at(self.made(s, [box('z', 37, 20, 1, bid='z001')]), 10, 20), got, wide)
+
+    def test_a_wall_on_a_ledge_lets_people_down(self):
+        """79/2: a wall on the edge that looks downhill stops who comes from below, not who drops."""
+        s = Soup().floor(0, 0, 20, 40, 3).wall(20, 0, 20, 40, 0, 7).floor(20, 0, 40, 40, 0)      # looks east
+        self.assertEqual(self.at(self.made(s, [box('z', 3, 20, 4, bid='z001')]), 30, 20), 'drop')
         self.assertIsNone(self.at(self.made(s, [box('z', 37, 20, 1, bid='z001')]), 10, 20))
 
     def test_a_kerb(self):
@@ -110,6 +120,11 @@ class ReachableTests(unittest.TestCase):
             b = self.made(s)
         self.assertEqual([self.at(b, x, 20) for x in (10, 30)], ['foot', 'past a block'])
         self.assertIn('carried', '\n'.join(reachable.lines(b)))
+
+    def test_blocks_without_a_name(self):
+        """The ways to the arenas of 263 and 265 are shut by things that no name tells: a list has their places."""
+        client = mock.Mock(path=lambda f: None)
+        self.assertEqual([len(reachable.stops_of(client, z)) for z in (263, 265, 100)], [2, 2, 0])
 
     def test_past_an_exit(self):
         """The passage goes on past the line that takes people away; a large ground past it is doubtful."""
