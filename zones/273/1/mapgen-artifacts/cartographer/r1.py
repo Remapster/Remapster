@@ -1,30 +1,28 @@
-import json,re
+import json,re,subprocess
 p='out/drawing.svg'; s=open(p).read()
-a="L1025,617 L1027,600 L1014,588 L1009,592 L1009,598 L1003,610 L1014,624"
-b="L1025,617 L1030,608 L1031,602 L1027,594 L1022,591 L1019,584 L1013,582 L1007,585 L1005,591 L1006,601 L1003,610 L1014,624"
-assert s.count(a)==2; s=s.replace(a,b)
-pool=" M1008,590 L1008,592 L1010,594 L1013,595 L1016,594 L1018,592 L1018,590 L1016,587 L1013,586 L1010,587 Z"
-s,n=re.subn(r'(<path id="floor-2" [^>]* d="[^"]*)"',lambda m:m[1]+pool+'"',s); assert n==1
-assert s.count(' data-pit="1"')==1; s=s.replace(' data-pit="1"','')
+first=subprocess.run(['git','rev-list','--max-parents=0','HEAD'],capture_output=True,text=True).stdout.split()[0]
+old=subprocess.run(['git','show',first+':out/drawing.svg'],capture_output=True,text=True,check=True).stdout
+el=lambda t,i: re.search(r'<path id="%s" .*?/>\n'%i,t).group(0)
+for i in('floor-1','wall-tc6250'): s=s.replace(el(s,i),el(old,i))
+for i in('floor-21','wall-97'): s=s.replace(el(s,i),'')
 open(p,'w').write(s)
-h=json.load(open('out/handoff.json'))
+p='out/handoff.json';h=json.load(open(p))
 for e in h:
-    if e['id']=='shaft': e['text']="The shaft holds water (F005): mg view from inside shows a level waterline at about -43, over a bed at -50. wall-92 is its shore, closed, with no floor inside and no pit mark. The tunnel ends on a drop of about 13 yalms to the water, so the line runs on across its mouth. The game map fills it with green."
-    if e['id']=='small-pool': e['text']="The north shaft ends in a small ice cave with a pool, a landmark of the game map (F001). The pool is cut out of the floor from (1008,586) to (1018,595), its edge has no line, and the cave wall runs round it with a narrow strip of floor between."
-json.dump(h,open('out/handoff.json','w'),indent=1)
-json.dump([
-{"id":"F001","reply":"fixed","text":"The cave's end wall now runs round the outside of the pool, about 3 px clear of it, and takes in the cave floor out to (1031,602). The pool is cut out of the floor, from (1008,586) to (1018,595), for the decorator to fill.","changed":["wall-2","floor-2"]},
-{"id":"F005","reply":"fixed","text":"The view from inside shows the level waterline, as you say. The pit mark is off wall-92; its line stays closed as the shore, with no floor inside, and still closes the end of the tunnel.","changed":["wall-92"]}],open('out/replies.json','w'),indent=1)
-r=open('out/report.md').read()
-r=r.replace("- Whether the shaft should be a pit or have the game map's green.\n","")
-r=r.replace("# Woh Gates, map 273/1, r0\n","""# Woh Gates, map 273/1
+    if e['id']=='outer-rakaznar-gate':
+        e['for']=['editor','decorator','reviewer']
+        e['text']="Not settled: where the way to Outer Ra'Kaznar leaves the west chamber. mg view (--of zone at 482,1008, yaw 225, height -24) shows a gateway in a built stone front on the south-west side, about (463,1028), and it is probably the way out. In the game its panel did nothing and the walks were stopped there, and the game map draws the chamber closed (F009). So the wall is closed for now, and the exit's name and arrow stay where they are. If an editor confirms the gateway, three things move together: the wall opens from (457,1019) to (470,1036), a short covered way of about 33 px goes south-west from it, and name and arrow start there."
+json.dump(h,open(p,'w'),indent=2,ensure_ascii=False)
+json.dump([{"id":"F009","reply":"fixed","text":"The chamber is closed again on its old course: floor-1 and wall-tc6250 are as the last review saw them, and floor-21 and wall-97 are gone. The handoff outer-rakaznar-gate now goes to the editor too, and says what moves together if the gateway is confirmed.","changed":["floor-1","wall-tc6250","floor-21","wall-97"]}],open('out/replies.json','w'),indent=1)
+p='out/report.md';t=open(p).read()
+a=t.index("- **Ticket, exit to Outer"); b=t.index("- **Ticket, red arrows")
+t=t[:a]+"- **Ticket, exit to Outer Ra'Kaznar (#177)**: r0 opened the west chamber at the gateway on its south-west side; r1 closed it again (F009, see above).\n"+t[b:]
+a=t.index("- The opening at the gateway"); b=t.index("- The game map leaves the south-east")
+t=t[:a]+"- Whether the gateway at about (463,1028) is the way to Outer Ra'Kaznar. An editor has to settle it.\n"+t[b:]
+t=t.replace("# Woh Gates, map 273/1\n","""# Woh Gates, map 273/1
 
-## r1
+## Run of 2026-12-30, r1
 
-- **F001, fixed**: the wall of the small ice cave at the end of the north shaft runs round the pool, and the pool is cut out of the floor.
-- **F005, fixed**: the shaft in the south-east holds water. It is no longer marked as a pit; its line is the shore.
-- Nothing else changed. The brief only adds the handoffs of r0.
-
-## r0
-""").replace("## Unsure","### Unsure")
-open('out/report.md','w').write(r)
+- **F009, fixed**: the west chamber is closed again on its old course, and the short way behind the opening is gone. The stone gateway is probably the way out, but that is not settled, and the exit's name and arrow stand elsewhere. The handoff asks an editor.
+- Nothing else changed.
+""",1)
+open(p,'w').write(t)
