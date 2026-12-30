@@ -22,6 +22,7 @@ from . import notfloor as NF
 from . import reach as R
 from . import walkable as W
 from .bundle import feature
+from .params import over as step_over
 
 FILE = 'barriers.geojson'                         # in the map's cache, geometry/: made again by every setup, never in git
 WAYS = ((0, 1), (1, 0), (1, 1), (1, -1))          # (row, column): the four ways across a cell
@@ -119,7 +120,7 @@ def covered(polys, cf, corner, shape):
 
 def of_level(h, inside, s, corner, params, mu):
     """(kind, height) of each cell of one level: 0 none, 1 face, 2 wall. `inside`: the cells its shape in walkable.geojson covers."""
-    climb = params['climb']
+    climb = step_over(params)
     kind, high = np.zeros(h.shape, np.int8), np.zeros(h.shape, np.float32)
     r, c = np.nonzero(inside & np.isnan(h))
     a, b = across(h, r, c, math.ceil(2 * params['close'] / mu) + 2)
@@ -170,7 +171,7 @@ def find(s, reached, level, polys, frame):
         if lev not in polys:
             continue
         inside = covered(polys[lev], cf, corner, h.shape)
-        h = without_strips(h, params['climb'], NARROW / cf.cs)
+        h = without_strips(h, step_over(params), NARROW / cf.cs)
         for r, c, props in pieces(*of_level(h, inside, s, corner, params, cf.mu), cf.cs):
             u, v = cf.uv(c + corner[0] + .5, r + corner[1] + .5)
             out.append((np.stack([u, v], axis=1), {'level': int(lev), **props}))

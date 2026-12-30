@@ -8,7 +8,7 @@ import shutil
 import unittest
 from unittest import mock
 
-from tools.mapgen import alternate as AL, brief as B, late as L, merge as M, notes as N, svgpatch as P
+from tools.mapgen import alternate as AL, brief as B, frame, late as L, merge as M, notes as N, params, svgpatch as P
 from tools.mapgen.imgio import json_text
 from tools.mapgen.tests import test_alternate as TA
 from tools.mapgen.tests.test_alternate import ALTERNATE, DECOR, DRAWING, FAR, LABELS, ORIGINAL
@@ -125,6 +125,20 @@ class Changed(TA.Alternate):
             self.write(self.of, names[k], text)
         self.commit(title)
         self.git('update-ref', N.MAIN, 'HEAD')
+
+
+class Limits(Changed):
+    """frame.limits: the original was drawn anew, with today's limits."""
+    def test_its_own_until_it_has_the_new_drawing(self):
+        old, new = dict(params.FORMER), {k: params.DEFAULTS[k] for k in params.LIMITS}
+        for b, has in ((self.b, old), (self.of, old)):
+            b.write_json({'params': {**params.DEFAULTS, **has}}, 'frame.json')
+        self.assertEqual(frame.limits(self.b, self.b.repo), old)
+        self.of.write_json({'params': {**params.DEFAULTS, **new}}, 'frame.json')
+        self.change(drawing=DRAWING.replace(FAR, 'M1200,1200 L1450,1200'))
+        self.assertEqual(frame.limits(self.b, self.b.repo), old)
+        L.update(self.b)
+        self.assertEqual(frame.limits(self.b, self.b.repo), new)
 
 
 class Late(Changed):

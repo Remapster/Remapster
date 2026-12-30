@@ -358,7 +358,7 @@ def measure(bundle, art, art_style, result, render_svg, chamfer, art_masks, repo
         walls = [(ln, C.wall_level(lns, floors, Y)) for _, lns in cd.lines('walls') for ln in lns]
         L = lum(png)
         drawn = [ln for ln, _ in walls] + list(drawing.hidden)
-        rows = height_order(floors, walls, heights, L, Y, frame['params']['climb'],
+        rows = height_order(floors, walls, heights, L, Y, C.MIN_DROP,
                             mask=line_mask(drawn, L.shape, Y))
         tot = lambda key, j: sum(r[key][j] for r in rows)
         out['L9'] = {'walls': len(rows), 'ok_walls': sum(r['ok'] for r in rows),

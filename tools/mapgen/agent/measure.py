@@ -17,7 +17,7 @@
     python measure.py fit     arc|circle (--ids ID [ID ...] | --points "X,Y X,Y ...") [-f FILE] [--json]
 
 outline  the floors in the box as straight runs. A floor is a stretch of the height map whose neighbouring pixels differ
-         by at most --climb yalm (default: the frame's climb), so its outline runs along walls, ledges and the edge of
+         by at most --climb yalm (default: what people step up, and the rounding of the height map), so its outline runs along walls, ledges and the edge of
          what the trim shows. Each floor over --min-area yalm² (or only the one under --at U V) is printed with its
          heights, area and box, then its outline and holes (over --min-area) as straight runs simplified at --tol yalm: from and to in
          px, length in yalm, bearing in degrees (0 east, 90 south) and residual, the farthest the height map's
@@ -108,6 +108,10 @@ SLOPE = 0.25                                      # drops: a bank's foot lies up
 ON_TRACE, ON_SHARE = 0.75, 0.5                    # drops: a traced line within this many yalm of this share of a drop is on it
 
 
+STAIR = 0.5                                       # yalm: the highest step people walk up
+NEAR = 1.0                                        # room: a door's foot this near a storey's floor is on it
+
+
 class Wrong(Exception):
     """The command cannot be run as given; nothing was written."""
 
@@ -130,8 +134,13 @@ def param(name, default):
     return (frame().get('params') or {}).get(name, default)
 
 
-def climb_of(a):
-    return a.climb if getattr(a, 'climb', None) is not None else param('climb', 1.0)
+def climb_of(a, *layers):
+    """The rise from one pixel to the next that is still one floor, in yalm: --climb, else what people step up. A height map has 255
+    steps of height, on a large field over half a yalm each, so a stair or a slope of that rise may come out one step higher."""
+    if getattr(a, 'climb', None) is not None:
+        return a.climb
+    ranges = [sidecar(f'heightmap.{n}')['height'] for n in layers]
+    return round(max(param('climb', 1.0), STAIR + max((h['max'] - h['min'] for h in ranges), default=0) / 255), 2)
 
 
 def all_layers():
@@ -163,7 +172,7 @@ def heights(layer, u0, v0, u1, v1):
 
 def not_floor(layer, f, k, origin):
     """What the layer's sidecar marks as not floor in this window: [(why, the pixels)]. A pixel counts when it lies in
-    the outline, from half the climb under the marked floor to an agent's height over it (a cart's load)."""
+    the outline, from half a yalm under the marked floor to an agent's height over it (a cart's load)."""
     import shapely
     out = []
     for p in sidecar(f'heightmap.{layer}').get('notfloor', []):
@@ -176,7 +185,7 @@ def not_floor(layer, f, k, origin):
         u, v = np.meshgrid(origin[0] + (np.arange(c0, c1) + 0.5) / k, origin[1] + (np.arange(r0, r1) + 0.5) / k)
         h = f[r0:r1, c0:c1]
         m = np.zeros(f.shape, bool)
-        m[r0:r1, c0:c1] = shapely.contains_xy(g, u, v) & (h >= p['h'][0] - param('climb', 1.0) / 2) & \
+        m[r0:r1, c0:c1] = shapely.contains_xy(g, u, v) & (h >= p['h'][0] - 0.5) & \
             (h <= p['h'][1] + param('agent_height', 2.0))
         if m.any():
             out.append((p['why'], m))
@@ -371,7 +380,7 @@ def floor_report(m, f, k, origin, s, eps, min_area, box=None):
 
 def outline(a):
     s = px_per_yalm()
-    climb = climb_of(a)
+    climb = climb_of(a, a.trim)
     u0, v0, u1, v1 = a.box
     f, k, origin, off = floor_heights(a.trim, u0, v0, u1, v1)
     lab = floors(f, climb)
@@ -578,7 +587,7 @@ def door_cutter(g, reach):
     return door_strip(fr, fr[3], -fr[4] - reach, fr[4] + reach)
 
 
-def room_doors(feats, rec, sa, hr, climb, s):
+def room_doors(feats, rec, sa, hr, s):
     """The room's door candidates: [{door, geom, foot, storey, out}]. `storey`: its foot (yalm, None when unknown) is
     within the room's heights, so it is not a door of a room stacked over or under. `out`: +1 or -1, the side across
     its wall that lies outside: where the room's own sub-area box stands before the door (an entrance); 0 for a door
@@ -599,7 +608,7 @@ def room_doors(feats, rec, sa, hr, climb, s):
             if abs(along) <= TRIGGER_SIDE * s and s / 2 < abs(across) < best:
                 side, best = (1 if across > 0 else -1), abs(across)
         out.append({'door': p.get('rid') or p.get('id'), 'geom': g, 'frame': fr, 'foot': foot, 'out': side,
-                    'storey': foot is None or hr[0] - climb <= foot <= hr[1] + climb})
+                    'storey': foot is None or hr[0] - NEAR <= foot <= hr[1] + NEAR})
     return out
 
 
@@ -712,7 +721,7 @@ def room(a):
         hr = [mid, mid]
         notes.append(f'no height for room {sa} in brief.md: took {mid:.1f} yalm, the median of trim {cand[0]} in the box')
     lo, hi = hr[0] - a.htol, hr[1] + a.htol
-    doors = room_doors(feats, rec, sa, hr, param('climb', 1.0), s)
+    doors = room_doors(feats, rec, sa, hr, s)
     if listed:
         doors = [d for d in doors if d['door'] in listed]
 
@@ -1134,8 +1143,8 @@ def of_the_original(rows, was, s):
 def drops(a):
     import shapely
     s = px_per_yalm()
-    climb = climb_of(a)
     layers = layer_list(a.trim, default_all=False)
+    climb = climb_of(a, *layers)
     geo, drawn_name = drawn_lines(a.drawing or None) if a.drawing is not None else (None, None)
     from concurrent.futures import ThreadPoolExecutor
     pool = ThreadPoolExecutor(1)                   # beside the first layer: 6 s on a large map
@@ -1362,7 +1371,7 @@ def fit(a):
 
 def line(a):
     s = px_per_yalm()
-    climb = climb_of(a)
+    climb = climb_of(a, a.trim)
     u0, v0, u1, v1 = a.box
     name = f'heightmap.{a.trim}'
     side = sidecar(name)
@@ -1429,7 +1438,7 @@ def parser():
     layer = argparse.ArgumentParser(add_help=False)
     layer.add_argument('--trim', help='the trim (default the one that shows the most floor, as in ximap)')
     climb = argparse.ArgumentParser(add_help=False)
-    climb.add_argument('--climb', type=float, help='the largest step within one floor in yalm (default the frame\'s)')
+    climb.add_argument('--climb', type=float, help='the largest step within one floor in yalm (default the frame\'s, and the rounding of the height map)')
     into = argparse.ArgumentParser(add_help=False)
     into.add_argument('--into', metavar='FILE', help='write the result into this SVG (in out/ only)')
     into.add_argument('--area', help='--into: the area group it goes in')

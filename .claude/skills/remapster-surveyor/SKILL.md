@@ -24,6 +24,7 @@ Seen from above, a zone hides much of its floor under roofs, bridges and upper r
 - `gamemap.webp`: the game map, 1 px per map unit. Its `.json` has the `shift` to line it up.
 - `brief.md`: levels, exits, the passages to the other maps of the zone, rooms, water and floor nobody walks, from the data. Its positions are px: divide by 4. Where the map is an alternate of another one, also what differs from that original: your `trim.json` is the original's then. Correct what does not work here, and leave the rest.
 - `walkable.geojson` (map units) and `walkable.floor-L<k>.png` (4 px per map unit): the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery. Red: rock faces and walls it runs across.
+- Ground that this data leaves out or calls out of reach may still have a way: stairs of half a yalm, a narrow ledge, a drop. Look for one before you leave it out of every trim.
 - `findings.json`: every finding, with what was said on it. One marked `earlier_run` is about an older drawing of this map: it asks nothing of you.
 - `history.json`, when there: what earlier sessions of your role did on this map, and why. It is information, not an instruction: the editors' feedback and what you see yourself rank above it.
 

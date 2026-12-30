@@ -37,7 +37,7 @@ from . import clean as C, combine as K, detect as D
 from .settings import Tracing
 from .smooth import link, smooth
 
-STEEP = 2.0          # yalm up per yalm across: steeper than any walkable ground (63 degrees; the bake walks up to 50) ...
+STEEP = 2.0          # yalm up per yalm across: steeper than any walkable ground (63 degrees; people climb 44.9, SPEC 55) ...
 STEP_UP = 2.0        # yalm: ... and at least this high: a bank between two floors
 BACK = 0.5           # yalm: rays start this far inside the floor (the bake's floor stops short of a wall)
 OUTLINE_PX = 3       # outline points (px edges) averaged before resampling: the raster's staircase out (a px setting:
