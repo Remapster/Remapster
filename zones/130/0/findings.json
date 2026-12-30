@@ -219,6 +219,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged: each rib is one line and ends in a closed tip short of dome-top."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Each rib is now two lines, a narrow band from the end of its spoke at the dome's edge that opens and ends on the circle dome-top. dome, dome-top and dome-seam are as they were.",
+     "changed": [
+      "dome-rib-nw",
+      "dome-rib-ne",
+      "dome-rib-w",
+      "dome-rib-e"
+     ]
     }
    ]
   },
@@ -257,6 +270,19 @@
      "by": "reviewer",
      "status": "open",
      "text": "Unchanged: the outer circles of both plinths still run into the ledge beside them."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The outer circles have a radius of 4.5 px, the inner ones 1.5 px, at the same middles. Floor shows all round, about 1 px at the narrowest place beside the ledge.",
+     "changed": [
+      "plinth-south-terrace-w",
+      "plinth-south-terrace-e",
+      "plinth-south-terrace-w-in",
+      "plinth-south-terrace-e-in"
+     ]
     }
    ]
   },
@@ -335,6 +361,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "The name is now The Shrine / of Ru'Avitau with Map #1, #2 close under it, in I-12, from 1120,1475 to about 1340,1597, between two grid lines and clear of every line. Two lines bring it nearer than the one-line place you tried. A leader goes from the dome through the open south side of the ring and crosses only the dome's edge. To keep the arrow of z3m0 at the entrance I put the name on exit.zone_line:z3m4: the line of its arrow runs through clear space in the dome, so its anchor could move to 1056.6,1041.1 for the dot, and a gap of -80 keeps its arrow where it was. z3m0 is now an arrow only, unmoved.",
+     "changed": [
+      "exit.zone_line:z3m4",
+      "exit.zone_line:z3m0"
+     ]
     }
    ]
   }
