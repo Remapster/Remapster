@@ -75,6 +75,25 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "16ceba2080671c5eb0d5d98effac4ca8d8d23fc4",
+    "drawing.svg": "be77d6e2d8614fdb7998f87ca7e68587f290e456",
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -178,31 +197,49 @@
     ]
    },
    "id": "water-names-moved",
-   "text": "Emfea Waterway and Newtpool do not stand quite where water-names.json puts them (F005, F006). Newtpool has a leader, though N-08 names water without one, as the name does not fit in its pool. It has two bends, to pass through the narrow part of the landing and end in open water. svgq.py leaders reports that it ends on no drawn floor: it ends on the water it names.",
+   "text": "Emfea Waterway and Newtpool do not stand quite where water-names.json puts them (F005, F006). Newtpool has a leader, though N-08 names water without one, as the name does not fit in its pool. It has one bend and crosses the landing's edge twice and the shore once, as the landing lies between the name and the pool. svgq.py leaders reports the two crossings, and that it ends on no drawn floor: it ends on the water it names.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "shore-kink",
-   "text": "Where wall-8 meets wall-26 at (1135, 1184), the two lines make a tiny loop on the finished map, about 5 px wide. Small, but visible when zoomed in.",
+   "id": "ledge-arrow",
+   "text": "New: a one-way arrow over ledge-1, at 0.4 of its size, as the ground below is only about 30 px wide (E-09, L-06). The height map has about 11 yalms above and 7 below there, and stops.geojson a drop to the north-east. People can walk back up round the open west end of the ledge; the arrow is about the edge itself.",
    "applies_to": {
     "box": [
-     1124,
-     1172,
-     1150,
-     1200
+     956,
+     1264,
+     1006,
+     1292
     ]
    },
    "for": [
-    "cartographer"
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
+  },
+  {
+   "id": "shore-drops",
+   "text": "The other drops of stops.geojson lie along the river's shores at the South Landing (H-10, I-9, J-10) and lead down to the river bed or the barge's collision, not to drawn floor. They have no arrow, as one would send people into the water.",
+   "applies_to": {
+    "box": [
+     1004,
+     1190,
+     1282,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -273,6 +310,24 @@
    "outputs": {
     "decor.svg": "d81d8658d534191dd75c3831e19e550e6443e853",
     "labels.json": "82dde2975991f6815356ccff23584204f6444ffd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "16ceba2080671c5eb0d5d98effac4ca8d8d23fc4",
+    "drawing.svg": "be77d6e2d8614fdb7998f87ca7e68587f290e456",
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   },
+   "outputs": {
+    "decor.svg": "99c23ae018fb36289356d1e7d6dd992181324843",
+    "labels.json": "fef74321bd7c95388f23f06536947a473443b801"
    }
   }
  ]
