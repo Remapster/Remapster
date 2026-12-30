@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "26/1",
- "next_id": 6,
+ "next_id": 7,
  "rounds": [
   {
    "loop": 1,
@@ -94,6 +94,44 @@
     "K-11": "only the end line of the room behind _0qg on the cell's edge, clean"
    },
    "summary": "The seven short ways behind doors are small rooms now, closed all round but for the door, so nobody takes them for ways on. The two loose tables are gone. Nothing else changed, and I find no new fault."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T07:56Z",
+   "reviewed": {
+    "decor.svg": "6e8d3e5c282a4c61c93273d26cd68c7dfb5eae46",
+    "drawing.svg": "44b0a008f8c4111d3f33606f76068932840e4774",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "7be453a8c3a853754dffea2cf9d51b6a60452842"
+   },
+   "coverage": {
+    "G-7": "only the ring's outer wall in the corner, whole and joined",
+    "H-7": "the ring's north wall is one clean line, the shaft's stair edge begins at the south border",
+    "G-8": "the ring's west side is clean, both walls whole",
+    "H-8": "the shaft stairs go down between two solid edges with treads; the dashed way at their foot is the passage to 26/2 and 26/3 (passage-foot)",
+    "G-9": "the shut gate wall-22 closes the southwest way, as on the game map and in the heights; its sides behind are pale, floor-4 fades at the end; the island there is meant",
+    "H-9": "the ring's south wall is one clean line and meets the gate",
+    "J-6": "north hall closed and clean, the small room opens only at door _0q8",
+    "I-7": "the north street runs between two joined walls, open at both ends",
+    "J-7": "the ramp's west edge starts in a point (ramp-ends), the low way is dashed under the hall and solid beyond; the empty shape at its foot is steep rock; the piers east of the ramp are not on the game map, so I raise none",
+    "K-6": "only the small room behind door _0q9, open at the door alone",
+    "K-7": "both boulders are closed rings, the shop is open at _0qa and _0qb and nowhere else; its two islands are its lower part inside the room, which needs no ledge (shop-levels)",
+    "L-7": "east end of the shop, open to its small room at _0qc only",
+    "I-8": "the ring's east wall is whole, the stair edge stays clear of it",
+    "J-8": "the low room has both boulders and is one shade darker than the streets; the island reach names is meant (low-way-under)",
+    "I-9": "the south street mirrors the north one, both walls join the ring",
+    "J-9": "the stone pier east of the ramp is missing (new finding); the low way is dashed under the south hall and comes out on the ramp; the ramp's loose top end is meant (ramp-ends)",
+    "K-8": "only the east way's outer wall, whole",
+    "K-9": "two boulders and the small room at door _0qd, open at the door only",
+    "J-10": "south hall with the washing place and pump, clear of the walls; the drops near it are kerbs of the washing place or under the hall's wall; the small room opens at _0qf only",
+    "K-10": "the south shop opens at _0qe and _0qg; the three low gates _0qh to _0qj and the drops and islands inside are its two levels (shop-gates, shop-levels), no line needed",
+    "K-11": "only the closed end line of the small room behind _0qg reaches in"
+   },
+   "remarks": {
+    "cartographer:southwest-gate-shut": "followed: wall-22 is one straight built line from (939,1094) to (954,1108), joined at both ends; wall-23 and wall-24 are split off there and pale, the floor behind is kept"
+   },
+   "summary": "The southwest gate is drawn shut as the remark asks, and the way behind it reads as out of reach. All ways, doors, stairs and boulders are clear and true to the data. One thing of the game map is missing: the stone pier beside the south ramp is drawn as open floor."
   }
  ],
  "findings": [
@@ -402,6 +440,37 @@
    "title": "Two tables are drawn here, the same tables on 26/2 are not",
    "text": "table-1 and table-2 are loose wooden tables in the north hall. 26/2 has two of the same kind in its south-west hall, at about (734, 1302) and (741, 1327) on that map, and leaves them out, with all other furniture. The game map shows none on either. The level of detail is to look like one hand (Z-01), and small free-standing things are left out (W-08). Right: leave these two out, as 26/2 does.",
    "status": "fixed"
+  },
+  {
+   "id": "F006",
+   "role": "cartographer",
+   "cell": "J-9/d2",
+   "box": [
+    1316,
+    1130,
+    1330,
+    1156
+   ],
+   "ids": [
+    "wall-12",
+    "floor-12"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The stone pier beside the south ramp is drawn as open floor",
+   "text": "The game map draws a closed shape against the east side of the south ramp, about (1318,1130) to (1334,1154). The map has plain floor there. In 3D it is a solid stone pier that carries the arches, from the floor to the ceiling: ./mg view 26 1 --at 1345,1142 --yaw 270 --pitch -10 shows its east face. Seen straight down it stands at about x 1318 to 1328 and y 1130 to 1155, some 24 square yalms, so it is over the 9 of W-08, and larger than the boulders that are drawn. The heights show floor under most of it, because the trim cuts its top off; only its north end shows as a gap. Right: one closed outline at that place, joined to wall-12 on its west side, with the floor taken out of floor-12 inside. Its south and east sides are masonry and straight (rm-s-wall_built), its north end is rock (W-01). The way between it and the boulders to the east stays open. The north hall has piers too, but the game map leaves those out, so this asks for none there.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

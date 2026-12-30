@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -175,7 +175,38 @@
    "new_remarks": [
     "cartographer:southwest-gate-shut"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "6e8d3e5c282a4c61c93273d26cd68c7dfb5eae46",
+      "drawing.svg": "44b0a008f8c4111d3f33606f76068932840e4774",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "7be453a8c3a853754dffea2cf9d51b6a60452842"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "J-9/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The stone pier beside the south ramp is drawn as open floor"
+      }
+     ],
+     "remarks": {
+      "cartographer:southwest-gate-shut": "9de902af84d7"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -229,6 +260,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 3 started: regeneration ticket #193; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
