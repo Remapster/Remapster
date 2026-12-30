@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "garden-pond-outline",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Redraw the outline of the garden pond in G-8. Outer wall: from the bank's wall at (916,979) out to (916,973), west to (871,973), straight down to (843,1000), (837,1010), (837,1037), (843,1048), straight to (871,1075), east to (916,1075) and in to (916,1069). The bank's own walls at y 979 and y 1069 stay, from x 916 east. Shore of the island: straight sides at y 999 and y 1049 from the bank (about x 920) west to about x 880, joined by one smooth round end that reaches x 858 at y 1024, with no bump at (886,996). Say in your handoff that the pond now fills all between this wall and this shore.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the texture shows water as far as this wall, and the height map shows the island with straight sides and a round end; the bump in the shore is a tree root.",
+   "applies_to": {
+    "box": [
+     208.0,
+     241.5,
+     245.0,
+     270.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "garden-bank-ledge",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw the garden bank's edge as a ledge on both sides of the slope in G-8. North: from the bank's wall at (916,979) south along the pond to (916,992), round the corner to (920,997) and east to (928,998), where it ends. South: the mirror image, from (916,1069) north to (916,1056), round the corner to (920,1051) and east to (928,1050), where it ends. The slope east of x 928, between y 998 and y 1050, stays open, without a line.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the height map shows the bank at about -0.2 and the island at -1.5 with a sharp edge between them, and a drop of about 1 yalm has a line (W-05). The same step in the garden of 159/3 has this ledge, and one kind of thing has one drawing (Z-01).",
+   "applies_to": {
+    "box": [
+     227.0,
+     243.5,
+     235.0,
+     268.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
