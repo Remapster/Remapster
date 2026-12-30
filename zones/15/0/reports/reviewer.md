@@ -1,10 +1,13 @@
-# Review r0 of 15/0, Abyssea - Konschtat
+# Review r1 of 15/0, Abyssea - Konschtat
 
-All 69 cells looked at. One medium finding for the decorator; the older low one for the editors (F001) stays open.
+34 cells looked at again. F002 is fixed; no new finding. Only F001 (low, for the editors) stays open.
 
-- **The ticket is not met.** No role reran, and all six trees are still leafy (`rm-tree`). The game map draws bare trees with a straight trunk, so I ask for `tree-bare-3`. The ticket's part about burrows is for map 105, not this one.
+- **The ticket is met.** All six trees are `tree-bare-3`, in the groups of the game map, clear of roads, rocks, walls and each other. The ticket's part about burrows is for map 105, not this one.
+- **`gone.md`** lists two old leafy trees in J-7. The bare ones took their place, so nothing is missing.
 
 ## Routes
+
+Walked in r0. In r1 only the trees changed; the ways beside them (G-5, H-5, F-7, J-6, K-7) are still open and their roads whole.
 
 - North end to the south-west road's end, by G-3, G-5, F-7, E-9, F-10: open all along; the road ends in the grass as on the game map.
 - Middle road to the north-east bay and the east bay, by H-6, I-6, J-6, K-5, L-6: open on both sides of the two hills.
@@ -19,6 +22,6 @@ All 69 cells looked at. One medium finding for the decorator; the older low one 
 
 - **The maw at (1157, 1728).** The brief lists it as an exit without an id, set by hand. I took it as a warp, whose sign is not built yet (P-01), so I raised no missing name.
 - **Martello markers (F001).** Three points lie on the rock. I cannot check where the towers stand in the game.
-- **Drops.** The check still lists 433 drops without a line. The cartographer's handoff explains them as cliff tops, tile edges and tree crowns. I did not go through them one by one.
+- **Drops.** The check still lists 432 drops without a line. The cartographer's handoff explains them as cliff tops, tile edges and tree crowns. I did not go through them one by one.
 - **Unseen walls.** `stops.geojson` is empty here, so nothing could be checked against it.
 - **Bare trees.** I judged the kind from the ticket and the faint print of the game map. I did not look at a tree in 3D.

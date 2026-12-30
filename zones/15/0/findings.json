@@ -168,6 +168,54 @@
     "I-14": "way ends at a closed wall; the brief sets the maw to Konschtat Highlands here, a warp and no zone line, so no exit label or arrow is due"
    },
    "summary": "The map reads well: walls, hills, roads and the ways of the pass match the game map and the data, and every way is open. The change the regeneration ticket asks for is not in it: all six trees are still leafy broadleaf trees. They need the bare tree with the straight trunk, which is what the game map draws."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T12:45Z",
+   "reviewed": {
+    "decor.svg": "85ce5c22086aef8ee04ade8f9239431688dc4237",
+    "drawing.svg": "d5cd3b49492c399c135f1aa4fd891d3c18a64a06",
+    "labels.json": "3e12906858fd4508b5ba47470c57bebe14960d99",
+    "map.svg": "7b262944e357e03e154fd6950549564f98338c44"
+   },
+   "coverage": {
+    "G-5": "roads and rocks unchanged, tree.1 clear of road.north",
+    "H-5": "tree.1 and tree.2 are bare trees now, clear of each other, the road and the wall",
+    "G-6": "unchanged, clean",
+    "H-6": "unchanged, roads join, clean",
+    "F-5": "unchanged, wall clean",
+    "E-6": "unchanged, wall clean",
+    "F-6": "top of tree.3 stands west of the rocks, clear of rock.4, rock.5 and road.west",
+    "F-7": "tree.3 is a bare tree now, clear of both roads",
+    "G-7": "unchanged, hill and roads clean",
+    "F-8": "unchanged, clean",
+    "G-8": "unchanged, clean",
+    "I-5": "unchanged, clean",
+    "J-5": "unchanged, hill clean",
+    "I-6": "unchanged, clean",
+    "J-6": "tree.4 is a bare tree now, its top below road.east with clear ground between",
+    "I-7": "unchanged, open floor",
+    "J-7": "tree.4 to tree.6 are bare trees now, close as on the game map",
+    "I-8": "unchanged, clean",
+    "J-8": "unchanged, clean",
+    "K-7": "foot of tree.5 stands clear of road.east; martello point (1423, 877) still just behind the wall (F001)",
+    "L-7": "unchanged, clean",
+    "K-8": "unchanged, clean",
+    "L-8": "unchanged, clean",
+    "K-5": "unchanged, clean",
+    "L-5": "unchanged, clean",
+    "K-6": "top of tree.5 clear of road.east on both sides",
+    "L-6": "unchanged, clean",
+    "D-7": "unchanged; martello point (532, 928) still on the rock (F001)",
+    "E-7": "unchanged, clean",
+    "E-8": "unchanged, clean",
+    "F-4": "unchanged, clean",
+    "G-4": "unchanged, clean",
+    "H-4": "unchanged, clean",
+    "I-4": "unchanged, clean"
+   },
+   "summary": "The map now has what the regeneration ticket asks for: all six trees are bare trees with a straight trunk, in the groups of the game map and clear of roads, rocks, walls and each other. Nothing else changed, and nothing is left for a role to do."
   }
  ],
  "findings": [
@@ -202,6 +250,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The drawing and the brief's points are unchanged: (532, 928), (974, 866) and (1423, 877) still lie behind the wall. It is for the editors; the drawing needs no change."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "The walls and the three points are unchanged. It is for the editors; the drawing needs no change."
     }
    ]
   },
@@ -225,7 +280,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "the six trees have leaves; this zone's trees are bare",
@@ -252,6 +307,13 @@
       "tree.5",
       "tree.6"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tree.1 to tree.6 are rm-tree-bare-3 now, in their own size within 10 %, two mirrored. Seen at zoom 4 and 5: tree.4 ends below road.east, tree.3 stands clear of rock.4 and rock.5, and no two trees touch. The group in J-7 stands as on the game map."
     }
    ]
   }
