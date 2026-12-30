@@ -1,11 +1,13 @@
 # Decorator, 161/15 Castle Zvahl Baileys, r0
 
-No feedback and no findings to answer.
+## Feedback
 
-- **Drawn**: the stairs in the two middle passages, 6 treads in the north one and 7 in the south one. They show in the 3D view of the whole zone, not on the game map. The treads stop where the walls begin to fade.
-- **Nothing to draw**: water, gold buildings, landmarks and names. The game map has none, and the brief lists no exits, so `labels.json` is empty.
+- **decorator:balcony-drop-arrows**: done. Twelve red one-way arrows at K 0.3, three in each round room, at the points and in the directions of the remark. In the preview each tail lies on its balcony and each head on the room's floor, and the arrows of a room stay clear of each other.
+
+There were no findings to answer. The stairs in the two middle passages are as they were, and `labels.json` stays empty: the game map prints no name here.
 
 ## Unsure
 
-- **One-way drops (E-09)**: no red arrows at the balconies and the ledges of the great hall. In its own size the arrow is longer than the lower floor there is wide. A smaller arrow would need a decision. Whether people can drop there in the game is not checked.
+- **Ids of the arrows**: the remark writes out `drop-nw-nw` and `drop-nw-sw`. The other ten follow that pattern (room, then corner) and were not compared with 138/3, which is not in this sandbox. An id that differs there would put that arrow on the alternate twice.
+- **Ledges of the great hall**: no arrows. The data has one-way drops of 4 yalm along all eight, so E-09 speaks for them, and at K 0.3 they would fit. The remark names only the balconies and no try in the game is reported for the hall, so this is left to the reviewer or the editors.
 - **Pillars and rock sheets** in the halls are left out, as on the game map.

@@ -20,12 +20,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "0034f49dacfb62187c5fbbbb79b4474aba0c1e5f",
+    "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+    "edges.geojson": "c977ca7b08465105ad93bd70465b722fec2ea7a8",
+    "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+    "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "labels.json is empty on purpose: the game map prints no name inside this map, only the title, and the brief lists no exits. It shows no water, gold building or landmark either.",
    "applies_to": {
     "box": [
      724,
@@ -34,6 +51,8 @@
      1260
     ]
    },
+   "id": "no-names",
+   "text": "labels.json is empty on purpose: the game map prints no name inside this map, only the title, and the brief lists no exits. It shows no water, gold building or landmark either.",
    "for": [
     "reviewer"
    ],
@@ -42,8 +61,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "passage-stairs",
-   "text": "The two middle passages are stairs in the 3D view of the whole zone, climbing towards the middle from about y 753 and y 1231. The game map does not draw them. The treads stop at y 779 and y 1200, where the walls begin to fade, because compose does not fade treads; the real flights go on.",
    "applies_to": {
     "box": [
      984,
@@ -52,6 +69,8 @@
      1234
     ]
    },
+   "id": "passage-stairs",
+   "text": "The two middle passages are stairs in the 3D view of the whole zone, climbing towards the middle from about y 753 and y 1231. The game map does not draw them. The treads stop at y 779 and y 1200, where the walls begin to fade, because compose does not fade treads; the real flights go on.",
    "for": [
     "reviewer"
    ],
@@ -60,26 +79,42 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-drop-arrows",
-   "text": "E-09 asks for a red arrow at one-way drops. None is drawn at the 12 balconies (0, 4 and 8 down to -4) or at the ledges of the great hall (4 down to 0). The stencil reaches 60 px past the edge; a rotunda is 52 px wide and an arm of the cross 24 px, so the head would land past the lower floor. L-06 keeps stencils in their own size. The 3D view shows no railing at the balcony looked at (north-west, 8 yalm); whether the game lets people drop there was not checked. The reviewer or the editors may decide on a smaller arrow.",
+   "id": "balcony-arrows",
    "applies_to": {
     "box": [
-     868,
-     804,
-     1116,
-     1180
+     860,
+     800,
+     1125,
+     1185
     ]
    },
+   "text": "Twelve red one-way arrows at K 0.3 stand at the balconies of the four round rooms, as decorator:balcony-drop-arrows asks, at its points and in its directions. Their ids are drop-<room>-<corner>, such as drop-nw-sw. Only drop-nw-nw and drop-nw-sw are written out in the remark; the other ten follow the same pattern and could not be compared with 138/3 from this sandbox. If an id differs there, that arrow would stand twice on the alternate.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "hall-pillars",
-   "text": "Thin pillars stand in the corner halls and on the quarters of the great hall, and upright sheets of rock stand in the great hall. They are left out: the game map draws none, and the pillars are only a few px wide.",
+   "id": "hall-ledges-no-arrows",
+   "applies_to": {
+    "box": [
+     918,
+     918,
+     1066,
+     1066
+    ]
+   },
+   "text": "The eight ledges of the great hall, from the raised quarters (4) down into the sunken cross (0), have no arrow. stops.geojson has drops along all of them, with no way back, so E-09 speaks for arrows. The earlier reason against them, their size, no longer holds: at K 0.3 the head reaches about 10 px past the edge, and an arm is 24 px wide. They are left out because balcony-drop-arrows names only the balconies, nobody has reported a try in the game here, and whether 138/3 has arrows there is not known. For the reviewer or the editors to decide.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
    "applies_to": {
     "box": [
      724,
@@ -88,6 +123,8 @@
      1260
     ]
    },
+   "id": "hall-pillars",
+   "text": "Thin pillars stand in the corner halls and on the quarters of the great hall, and upright sheets of rock stand in the great hall. They are left out: the game map draws none, and the pillars are only a few px wide.",
    "for": [
     "reviewer"
    ],
@@ -111,6 +148,24 @@
    },
    "outputs": {
     "decor.svg": "a18dd5f5fcf74dc71f46de3b63cb071b82dd5392",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "0034f49dacfb62187c5fbbbb79b4474aba0c1e5f",
+    "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+    "edges.geojson": "c977ca7b08465105ad93bd70465b722fec2ea7a8",
+    "features.geojson": "d47b613a34e0d1c75f3349dceaf7ecef921db5e6",
+    "frame.json": "56364a9d5f12060dfc43b70ec81d237072ad294b",
+    "trim.json": "bdb4a38fcebbdd8ff86177f349be0e5263febf57",
+    "walkable.geojson": "fda8edb9398a46b2ba857b5fb26a29925fa6fe7a"
+   },
+   "outputs": {
+    "decor.svg": "f92191d92a47476ab60ba48dd340610c18ebb1fe",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
