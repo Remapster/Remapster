@@ -75,6 +75,33 @@
     "decorator:balcony-drop-arrows": "followed"
    },
    "summary": "The twelve balcony arrows the editors asked for are all there, at the points and in the directions of the remark, and nothing else was lost. Walls, ways and the hole are as before and match the game map. One finding: the ledges of the great hall are one-way drops as well and have no red arrow."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T07:33Z",
+   "reviewed": {
+    "decor.svg": "99774ffe090e768295fefada879326db6acf7a75",
+    "drawing.svg": "091615497468e908d9b7308af9494bac97cd4090",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "ceb0af5780de7059544eb5c42106513807a763a4"
+   },
+   "coverage": {
+    "G-6": "unchanged, balcony arrow and way at -4 clean",
+    "H-6": "unchanged, north passage open and fading, clean",
+    "G-7": "unchanged, two balcony arrows and the way to the north-west quarter clean",
+    "H-7": "two new arrows across the north arm's ledges, east at y 938 and west at y 951, heads apart in the arm, clean",
+    "I-6": "unchanged, hall way and balcony arrow clean",
+    "I-7": "unchanged, balcony arrow and long way south clean",
+    "G-8": "new arrow (940,980) points south into the west arm, clear of walls, clean",
+    "F-9": "unchanged, clean",
+    "G-9": "unchanged, three balcony arrows clean",
+    "H-8": "five new arrows, each from a quarter into an arm, clear of the hole and of each other, clean",
+    "I-8": "unchanged, both ways into the hall open, clean",
+    "H-9": "unchanged, balcony arrow and south passage clean",
+    "I-9": "unchanged, two balcony arrows clean"
+   },
+   "summary": "The eight ledges of the great hall now have their red arrows, and the twelve balcony arrows of the remark are unchanged. Nothing else on the map changed. No finding is open."
   }
  ],
  "findings": [
@@ -196,7 +223,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The ledges of the great hall have no red one-way arrows",
@@ -225,6 +252,13 @@
       "drop-hall-east-n",
       "drop-hall-east-s"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Seen at zoom 6: one arrow at K 0.3 crosses each of the eight edges, from the quarter down into the arm. The heads in one arm stand apart, and none touches the hole. The two moved off the grid lines, (1004, 951) and (968, 1004), are fine there."
     }
    ]
   }

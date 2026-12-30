@@ -1,6 +1,6 @@
-# Review r0 of 161/15 (regeneration ticket #532)
+# Review r1 of 161/15 (regeneration ticket #532)
 
-All 21 cells looked at. The twelve balcony arrows of `decorator:balcony-drop-arrows` are there; points and directions were compared with the remark one by one. One finding, for the decorator: the ledges of the great hall have no red arrows. F001 and F002 of the last run are closed.
+The 13 cells asked for were looked at. The decorator added eight red arrows at the ledges of the great hall; F003 is fixed and no finding is open. The twelve balcony arrows of `decorator:balcony-drop-arrows` are unchanged. Only the route through the great hall was walked again; the other lines are from r0.
 
 ## Routes
 
@@ -11,12 +11,12 @@ All 21 cells looked at. The twelve balcony arrows of `decorator:balcony-drop-arr
 - North-east room to the great hall, by H-7 to the north-east quarter and by I-7, I-8 to the east arm: the same. Clear.
 - South-west room to the great hall, by G-9, G-8 to the west arm and to the south-west quarter: the same. Clear.
 - South-east room to the great hall, by H-9, H-8 to the south arm and by I-9, I-8 to the south-east quarter: the same. Clear.
-- Quarters of the great hall down into the cross, H-8, G-8, H-7, G-7: the picture does not say that people can drop. Raised.
+- Quarters of the great hall down into the cross, H-8, G-8, H-7, G-7: an arrow at each of the eight edges now shows the drop. Raised in r0 (F003), clear in r1.
 - The cross to the hole (992, 992), H-8: filled dark, reads as a hole. Clear.
 
 ## Unsure of
 
 - **Drops in the great hall.** They come from the simulated walker, the heights and one 3D view. Nobody is known to have tried them in the game.
-- **Ids of the arrows.** The remark wants those of map 138/3, which this sandbox does not have. Only `drop-nw-nw` and `drop-nw-sw` could be compared.
+- **Ids of the arrows.** The remark wants those of map 138/3, which this sandbox does not have. Only `drop-nw-nw` and `drop-nw-sw` could be compared. Whether 138/3 already has arrows at the hall's ledges, under other ids, is not known either; if so, they would stand there twice.
 - **Upright sheets of rock in the great hall**, across the north and south arms. As in the last run: the floor data runs through them and the game map draws none, so leaving them out is accepted. If they are walls in the game, those arms are closed there.
 - **The hole in the cross.** The game map does not draw it; the chamber below was not checked.
