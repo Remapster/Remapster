@@ -263,6 +263,29 @@
     "decorator:bushes-not-hills": "followed"
    },
    "summary": "The hills are gone and 17 clumps of bushes stand in their place, clear of walls, floor, tunnel, coast, name and arrow, near the clusters of the game map. The coasts, hollow, both basins, tunnel and exit read as before. One new finding: ledge-3 can be jumped down but shows no red arrow; the low finding F003 for compose stays."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-30T07:17Z",
+   "reviewed": {
+    "decor.svg": "13a4f0a195552b0d594939a51edda292ca4d510b",
+    "drawing.svg": "307d8a42461bcf064176396260adfd2afa1ec0c5",
+    "labels.json": "984074d4da67c89407015a32c608f63d257056c4",
+    "map.svg": "6ebef8e76d53f36f38353a9c2206125ad52cb815"
+   },
+   "coverage": {
+    "G-7": "unchanged; bush clumps clear of coast and wall-1",
+    "G-8": "unchanged; hollow's west side whole, scrub-39 clear of it",
+    "H-7": "unchanged but for the empty top of the arrow's box; hollow, pond and gap clean",
+    "I-7": "unchanged; the basin's floor still stops hard at y 924 (F003)",
+    "I-8": "unchanged; ledge-10 shuts the basin's south end, bushes clear",
+    "H-8": "the new red arrow crosses ledge-3 and points north to the lower floor, clear of wall-7 and wall-8; the ledge is whole beside it",
+    "G-9": "unchanged; exit arrow and bushes clear of each other and of the coast",
+    "H-9": "unchanged; dashed tunnel clear of the bushes beside it",
+    "I-9": "unchanged; open sea below the south-east cape"
+   },
+   "summary": "The red arrow at ledge-3 is there and right, and nothing else on the map changed. The bushes, coasts, hollow, basins, tunnel and exit stand as in r0. Only the low finding F003 for compose stays open."
   }
  ],
  "findings": [
@@ -415,6 +438,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the floor of the east basin still stops at y 924 (x 1159 to 1190) in a hard straight line; the south edge stays gone"
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the floor of the east basin still stops at y 924 (x 1159 to 1190) in a hard straight line; compose has not changed it"
     }
    ]
   },
@@ -433,7 +463,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "ledge-3 has no red arrow, though people can drop down it",
@@ -455,6 +485,13 @@
      "changed": [
       "one-way-1"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-1 crosses ledge-3 at (1058, 984): its tail is on the higher shelf, its head on the lower floor to the north, with floor free on both sides; the ledge is unchanged"
     }
    ]
   }
