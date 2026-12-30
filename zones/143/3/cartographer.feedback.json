@@ -8,7 +8,7 @@
    "at": "2026-12-30",
    "kind": "draw",
    "text": "Close six ways where a wooden gate stands shut. Draw one straight built wall line across the way at each gate, from wall to wall: H-7 from px (986, 896) to (998, 896); H-7 from (1050, 896) to (1062, 896); H-7, in the opening in the middle of the big hall, from (1024, 954) to (1024, 966); I-7 from (1152, 922) to (1152, 934); between I-8 and J-8 from (1216, 986) to (1216, 998); H-9 from (986, 1152) to (998, 1152). The floor on both sides stays. The other gates of this kind have their leaves open and stay open, such as the one at (928, 1152).",
-   "why": "Bev's check of 2026-12-30; an editor's word counts more: a closed gate fills each of these ways in the 3D view, and the collision data stops people there from both sides. None of them is a door in the data, so they never open, and E-01 asks for a wall line at such a gate. The walkable floor and the height map run on under the gates, and the game map does not show most of them. All halls can still be reached by other ways. The proof that they never open: what moves in this mine, such as the lift, has a number of its own and is not in the fixed collision, while these gates have none and are part of it. Fourteen more gates of the same model stand fixed with their leaves open."
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: a closed gate fills each of these ways in the 3D view, and the collision data stops people there from both sides. Tried in the game on 2026-12-30: all six are shut from both sides, a click on them does nothing, and no lever is near. None of them is a door in the data, so they never open, and E-01 asks for a wall line at such a gate. The walkable floor and the height map run on under the gates, and the game map does not show most of them. All halls can still be reached by other ways. The proof that they never open: what moves in this mine, such as the lift, has a number of its own and is not in the fixed collision, while these gates have none and are part of it. Fourteen more gates of the same model stand fixed with their leaves open."
   },
   {
    "id": "cut-ends-closed",
@@ -17,6 +17,23 @@
    "kind": "draw",
    "text": "Close three tunnel ends with a short natural wall line along the end of the floor. One in L-8: from px (1497, 1024) to (1510, 1024). Two at the pale tunnel in G-7: from (858, 896) to (870, 896), and from (832, 922) to (832, 934). The two in G-7 get data-unreached=\"1\", like the walls they join. The ends of the canal and its banks at x 640 and x 1536 stay open.",
    "why": "Bev's check of 2026-12-30; an editor's word counts more: the ground ends at all three places, and neither an exit nor a passage lies there, so a wall line closes the way (E-01, second paragraph). Open, they read as ways that go on."
+  },
+  {
+   "id": "east-rockfall-closed",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "J-7, just above the line to J-8, the rockfall at px (1248, 952): close the tunnel. The arm from the north ends in a rounded wall at about y 947, from the west wall at (1243, 946) to the east wall at (1258, 947). The arm from the south ends in a rounded wall at about y 957, from (1243, 960) to (1254, 960). Leave out the floor and the side walls between the two ends. This replaces the handoff east-rockfall. Both arms keep their full lines, not the paler ones of a part nobody can reach: the tunnel round the east side, by (1312, 920), still joins them.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: tried in the game on 2026-12-30, nobody gets past these rocks from the north or from the south. The height map has them up to 34.6 yalm across the whole width, over a floor of about 32 yalm. The game map draws the tunnel through here, but that is wrong.",
+   "applies_to": {
+    "box": [
+     309.5,
+     235.0,
+     315.0,
+     241.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }
