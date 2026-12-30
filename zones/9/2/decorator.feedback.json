@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "one-way-doorways",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw a red one-way arrow (E-09) across each of these 13 doorways, small (about 0.3 of the full size), so that floor stays free on both sides and the head stays clear of the square holes at (928, 992) and (1120, 1056). Place on the edge, and the direction people can go, in px: rooms in the west: (902, 992) east, (902, 1056) east, (864, 1030) south. Rooms in the east: (1158, 992) east, (1146, 1056) west, (1120, 1018) north, (1184, 1018) north. Rooms in the north: (1018, 864) west, (1056, 902) south, (966, 928) east. Rooms in the south: (1018, 1120) west, (1056, 1158) south, (1082, 1120) west. The other doorways work both ways and get none.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: all 13 were tried in the game on 2026-12-30 from both sides: people get through in the direction named here and never back, without a door or a message. The game's collision data says the same: a wall stands in each that stops people from one side only, and in 3D each is a door frame from the one side and blank wall from the other. The doorways at (928, 961), (1024, 928) and (1120, 1087) were tried too and are open both ways. Without an arrow a player takes the 13 for ordinary doorways (E-09).",
+   "applies_to": {
+    "box": [
+     207.5,
+     208.5,
+     304.5,
+     303.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
