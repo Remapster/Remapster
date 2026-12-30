@@ -50,7 +50,7 @@ After a review with a medium or worse finding for a role, the earliest role with
    gh pr create --draft --title "Map generation: <zone name> (<map key>)" --body "<editor> runs <map name> (<map key>) since <date> <time> UTC."
    ```
    The text names the map and the editor, nothing else: no email address, computer name, path or picture. Without gh, a sign-in or the network, tell the editor in one line and go on: the pull request then opens at the end.
-4. `./mg run <map>`. It names the open pull requests of other branches that have the same map or zone, then runs setup (the data the roles draw from) and starts the surveyor. Tell the editor who else draws it, in a sentence; it stops nothing.
+4. `./mg run <map>`. It names the open pull requests of other branches that have the same map or zone, then runs setup (the data the roles draw from) and starts the surveyor. Tell the editor who else draws it, in a sentence; it stops nothing. `warning: 40% of the walkable floor is gone` from setup stops nothing either. Look at the places it names: where people do get there, `./mg stop <map>` and `./mg archive <map>`, put the start it gives into `seeds` of the map's `settings.json`, with a `why`, and `./mg run <map>` again. Tell the editor.
 5. `./mg wait <map>`, in the background. It goes on until the run ends (exit 0) or stops and needs you (exit 1). A map took 15 to 80 minutes in December 2026, longer when it waits for a slot; a zone with many maps takes hours. You are free meanwhile. Claude Code may end a background command after a time limit (30 minutes unless you set `timeout`, 2 hours at most): the role works on, so start `wait` again.
 6. Then see to the end of the run and the pull request (both below).
 
