@@ -1,16 +1,29 @@
-# Review r1, West Sarutabaruta (115/0)
+# Review r0, West Sarutabaruta (115/0), regeneration
 
-The 21 cells of this review were looked at. F001 and F002 are fixed, and there is no new finding.
+All 85 cells were looked at. The ticket's request is met: the three Horutoto towers are the stencil tower-horutoto, with no walkable floor drawn in them. All nine remarks are followed. New: one medium finding (one-way arrows at the ledges) and two low ones (the leader of Outpost, the end of one ledge).
+
+## Routes
+
+- East Sarutabaruta (north) to Outpost: K-4, J-4, I-5, H-5, H-6. Clear. The leader of Outpost brushes a rock in H-5: raised, low.
+- Outpost to the northwest tower: H-6, G-6, F-5, G-5, G-4, F-4. Clear. The tower ends the way, and its leader says why.
+- Outpost to Giddeus: H-6, G-6, F-6, F-7, F-8. Clear.
+- Northwest terrace: F-5, F-6, E-6. Its ledge has no arrow: raised. The ledge also stops short in G-5: raised, low.
+- Outpost to East Sarutabaruta (east) and the east tower: H-7, I-8, J-8, K-7, L-8. Clear.
+- East tower to Windurst Waters: J-8, J-9. The tunnel mouth is open, about 3 px wide between the line ends.
+- West terrace to the south field: G-7, G-8, G-9. The ledge shuts the pass, though people can jump down: raised, medium.
+- South field to Port Windurst: H-9, I-9, I-10. Clear.
+- Balga's Dais to the plain: G-9. Ledge and red arrow show that people only come out.
+- South field to the southwest tower: H-10, H-11, G-11, F-11. Clear.
 
 ## What I am unsure of
 
-- **The south plateau** now has five equal hills where the game map draws one range with a taller peak. It reads well and matches the north plateau, but the taller peak is gone.
-- **The northwest Outer Horutoto Ruins** keeps its arrow to the north though the stairs lead west. I accepted it, as the coast leaves little room there. The other two towers now have leaders, so an editor may want one here too.
-- **The southwest tower** stands beside its round floor, not on the game map's spot, where it would cover the door.
-- **The Federation of Windurst** stands about 120 px east of where the game map prints it, and the crest under it is left out as an ornament.
-- **Ledges.** The data here does not say whether people can jump down them, so I asked for no one-way arrows.
+- **The arrows at the ledges.** The drops come from the simulated walker; no remark says that somebody tried these four ledges in the game. An editor may want them tried first.
+- **Balga's Dais has no name on the map.** I left that: people only arrive there, and the finished map had it hidden too. Its short tunnel does not say where it comes from.
+- **The banner of Windurst** stands at 80 % in the southeast, about 56 px farther from the gates than a free place in the northeast. The remark names the southeast, so I took it as right.
 
 ## Checks
 
-- Lint, reach, doors and drops give the same totals as in r0. Of the 701 drops without a line I looked at the tallest in r0, not at each one.
-- The label check lists the southwest Outer Horutoto Ruins as over water (N-06 allows it) and 0.5 px from the coast. That is its box: the letters keep about 10 px clear.
+- Lint lists 15 loose ends: ledges and pale lines that end in the open, or coasts at the frame.
+- Reach: only the Balga's Dais tunnel and the clearing behind the pit are cut off, both meant.
+- Drops: 58 without a line. The tallest are the towers' floors and stairs, left out on purpose; I did not look at each of the small ones.
+- Labels and leaders: the southwest Outer Horutoto Ruins stands on the bay (N-06 allows it). Inner Horutoto Ruins and Outpost cross a road besides one cliff.

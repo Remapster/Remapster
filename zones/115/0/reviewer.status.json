@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -107,7 +107,62 @@
     "decorator:banner-windurst",
     "decorator:horutoto-towers-on-their-place"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "235fc29db33b0bff708236b4561eb3d2525aa55b",
+      "drawing.svg": "276d3c52a0a8234e44fb6b2cbc9ac24f172be3d2",
+      "labels.json": "6c030dc8220bb0874ed65c6b85a5ee059856958b",
+      "map.svg": "2cb43f0e648567c5641bda3500db6563881b838d"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "H-5/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The leader of Outpost brushes the rock wall-32"
+      },
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "G-9/b3",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The long ledges people can jump down have no red one-way arrow"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "G-5/a4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "ledge-t4bed4 ends before its drop does"
+      }
+     ],
+     "remarks": {
+      "cartographer:balga-tunnel-ledge": "7c15131c1eb3",
+      "cartographer:horutoto-towers-no-floor": "5f4ab832e0e7",
+      "cartographer:northwest-nook-ledge": "3433707de9a0",
+      "cartographer:two-rocks-outlined": "6d140c871490",
+      "decorator:balga-tunnel-one-way": "c89900f693bb",
+      "decorator:banner-windurst": "843397fb1854",
+      "decorator:horutoto-towers-on-their-place": "b807e25c8c15",
+      "decorator:no-hills-on-open-ground": "ad0ff34aafb0",
+      "decorator:northwest-ruins-leader": "0c68595108d4"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -146,6 +201,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #274; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, 2 low, sent back from the cartographer"
   }
  ]
 }
