@@ -35,6 +35,23 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "neighbour-caves-west-south",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Cells E-8 to F-8 and H-10 to I-11: draw two small parts of the zone's neighbouring maps, paler than this map. (A) The caves of map 54/8 (Map #9) that join the openings at about (736,960), (736,1081) and (832,1056). They end at the doorways of that map's two chambers in the west, at x 704; the chambers are not drawn. Line 1: (730,960) (730,966) (725,968) (723,979) (717,979) (708,986) (704,986). Line 2: (704,998) (717,998) (718,1003) (723,1005) (723,1011) (731,1021) (730,1047) (726,1051) (704,1049). Line 3: (704,1062) (723,1062) (728,1065) (730,1081). Line 4: (742,1081) (740,1065) (742,1062) (749,1064) (771,1062) (781,1070) (782,1080) (800,1083) (807,1077) (817,1074) (821,1064) (832,1062). Line 5: (832,1050) (815,1048) (805,1031) (800,1030) (793,1037) (788,1038) (787,1044) (784,1046) (774,1047) (771,1050) (749,1050) (745,1048) (742,1043) (744,1037) (742,1018) (753,1016) (756,1001) (755,992) (744,977) (742,960). (B) The way through map 54/7 (Map #10) that joins the openings at about (1056,1293) and (1146,1376), by a chamber and a cave. It ends in the tunnel to the west, at x 1078; the rest of that tunnel, which leads to Caedarva Mire, is not drawn. Line 6: (1049,1292) (1043,1299) (1038,1301) (1036,1306) (1038,1317) (1043,1319) (1045,1323) (1062,1325) (1068,1323) (1069,1319) (1094,1319) (1096,1329) (1103,1336) (1112,1338) (1113,1350) (1109,1352) (1107,1363) (1096,1365) (1094,1370) (1078,1369). Line 7: (1078,1382) (1106,1384) (1108,1388) (1118,1391) (1119,1395) (1130,1396) (1144,1393) (1146,1383). Line 8: (1146,1369) (1144,1365) (1134,1363) (1131,1357) (1127,1356) (1126,1344) (1127,1338) (1139,1336) (1144,1332) (1146,1317) (1144,1288) (1140,1286) (1113,1286) (1102,1296) (1100,1305) (1097,1307) (1094,1305) (1079,1307) (1069,1305) (1063,1311) (1051,1311) (1050,1307) (1061,1297) (1062,1292). How: the floor of each part goes in `context`, class rm-f-floor_field, as one shape between the lines given; compose makes it paler by itself. Its edge stays 5 px away from this map's own floor at every opening named here: a floor in `context` that touches the map's floor is taken for a short way past a passage, and compose then fades it out half way and draws a line across its open ends. The lines go in `walls`, class rm-s-wall, each with data-unreached=\"1\": here that only makes them half as strong, it does not say that nobody gets there. Let each line begin on the end of this map's wall at the opening. Take out the short ways in `context` that are at these openings now (floor-21, floor-22, floor-23, floor-24 and floor-25); the new floor stands in their place. The openings stay open, with their door frames. Leave out the neighbour's rocks, pillars, decks and steps. Where a part ends, leave it open, with no line across. No name and no arrow.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden asked on 2026-12-30 to include the floor and walls of the zone's neighbouring maps, lighter, where it is a small area that connects in. This is a try on this zone and no general rule yet; here it goes before E-02, E-03 and Z-02, which draw only a short way past a passage. So a player sees which openings belong together. This takes the place of the dashed sides that finding F011 asked for at these openings, since the ways themselves are drawn now.",
+   "applies_to": {
+    "box": [
+     175.0,
+     238.75,
+     288.75,
+     350.0
+    ]
+   },
+   "units": "map"
   }
  ]
 }

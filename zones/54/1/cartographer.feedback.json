@@ -35,6 +35,23 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "neighbour-caves-east",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Cells I-8 to J-10 and F-10: draw two small parts of the zone's neighbouring maps, paler than this map. (A) The caves of map 54/4 (Map #6) that join this map's four iron gates at about (1214,992), (1184,1090), (1151,1184) and (1248,1216). They end at the doorways of that map's side chambers, at x 1280; the chambers themselves are not drawn. Line 1: (1214,985) (1234,985) (1237,980) (1255,979) (1265,987) (1268,993) (1267,1000) (1255,1012) (1254,1030) (1260,1032) (1262,1043) (1269,1043) (1273,1048) (1280,1048). Line 2: (1280,1064) (1267,1063) (1261,1076) (1254,1086) (1256,1165) (1254,1171) (1257,1176) (1280,1176). Line 3: (1280,1192) (1268,1191) (1261,1193) (1255,1190) (1253,1193) (1255,1217). Line 4: (1241,1217) (1242,1199) (1240,1193) (1235,1190) (1206,1190) (1194,1196) (1190,1202) (1184,1203) (1178,1210) (1171,1210) (1162,1203) (1166,1197) (1164,1194) (1150,1192). Line 5: (1150,1176) (1162,1174) (1166,1170) (1165,1164) (1171,1159) (1179,1157) (1185,1159) (1193,1167) (1197,1165) (1203,1174) (1210,1177) (1238,1178) (1241,1174) (1242,1149) (1239,1145) (1238,1136) (1230,1131) (1229,1126) (1198,1126) (1196,1131) (1179,1133) (1167,1125) (1165,1114) (1167,1109) (1177,1100) (1177,1086). Line 6: (1191,1086) (1188,1105) (1178,1114) (1179,1119) (1184,1121) (1190,1120) (1197,1113) (1209,1115) (1213,1113) (1230,1113) (1231,1109) (1240,1105) (1242,1099) (1242,1081) (1232,1080) (1229,1075) (1229,1055) (1232,1054) (1237,1043) (1242,1040) (1242,1012) (1250,1000) (1254,998) (1253,993) (1248,991) (1242,992) (1236,998) (1214,999). (B) F-10: the piece of land of map 54/10 (Map #2) that the way west at about (814,1323) leads onto. It ends in the narrow neck in the north, at y 1266. Line 7: (814,1319) (815,1316) (824,1312) (826,1304) (825,1287) (814,1285) (811,1291) (805,1285) (804,1276) (805,1265). Line 8: (814,1328) (808,1331) (798,1326) (790,1336) (784,1338) (777,1335) (774,1329) (775,1318) (783,1310) (775,1300) (775,1288) (791,1283) (799,1287) (796,1276) (798,1267). The water beside it stays as it is. How: the floor of each part goes in `context`, class rm-f-floor_field, as one shape between the lines given; compose makes it paler by itself. Its edge stays 5 px away from this map's own floor at every opening named here: a floor in `context` that touches the map's floor is taken for a short way past a passage, and compose then fades it out half way and draws a line across its open ends. The lines go in `walls`, class rm-s-wall, each with data-unreached=\"1\": here that only makes them half as strong, it does not say that nobody gets there. Let each line begin on the end of this map's wall at the opening. Take out the short ways in `context` that are at these openings now (floor-82, floor-83, floor-84 and floor-85 at the gates, floor-80 in F-10); the new floor stands in their place. The openings stay open, with their door frames. Leave out the neighbour's rocks, pillars, decks and steps. Where a part ends, leave it open, with no line across. No name and no arrow.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden asked on 2026-12-30 to include the floor and walls of the zone's neighbouring maps, lighter, where it is a small area that connects in. This is a try on this zone and no general rule yet; here it goes before E-02, E-03 and Z-02, which draw only a short way past a passage. So a player sees which gates belong together. The openings are measured on both maps and meet.",
+   "applies_to": {
+    "box": [
+     286.25,
+     242.5,
+     322.5,
+     306.25
+    ]
+   },
+   "units": "map"
   }
  ]
 }
