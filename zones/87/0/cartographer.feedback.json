@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "galkan-bridge-barricade",
+   "by": "Remy",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "H-10 and south of it, Galkan Bridge: a barricade shuts it above the stairs. Draw a built wall (rm-s-wall_built) straight across, from wall-22 at (1028,1338) to wall-t18f66 at (1071,1338). Nobody gets onto the bridge behind it, so its two side walls, wall-22 and wall-t18f66, go to half strength with data-unreached=\"1\" from y 1338 south to their ends. Split them there. Floor and stairs stay.",
+   "why": "Remy's tries in the game of 2026-12-29; an editor's word counts more: a barricade 1.7 yalms high, with an unseen wall just behind it, stands across the whole 12 yalms of the bridge. The tester got past it in none of 7 walks from the north and none of 7 from the south. The stairs themselves can be climbed, 7 of 7. The floor data gives no way round. So the bridge is a part players cannot reach, and F-03 gives it paler lines. Drawn open, it looks like a way out of the square.",
+   "applies_to": {
+    "box": [
+     250.0,
+     333.0,
+     274.5,
+     388.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
