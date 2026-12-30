@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "south-corridor-barrier",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "H-9 to H-10: draw one built wall straight across the south corridor, from its west wall to its east wall at y 1215 px, x 1010 to 1038. The floor stays on both sides of it, and the corridor and its side walls stay as they are. No opening and no door symbol.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: a wall with a lattice on top stands there. In the collision data it is closed over the full width from the floor (16 yalms) up to more than 2 yalms over it, from the north and from the south, and no door is listed there. The lattice that the surveyor's note could not judge is this wall. A thin wall that people cannot walk through is drawn, with floor on both sides (W-08), though the game map leaves it out.",
+   "applies_to": {
+    "box": [
+     251.0,
+     300.0,
+     261.0,
+     307.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "stairs-up-open",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "J-10: take out the straight line across the upper end of the spiral stairs, from (1216,1235) to (1216,1270) px. The inner rim ends at (1216,1235). The outer ring, the edge of the stairs over the west corridor and the plain floor in the south-east of the ring stay as they are.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the stairs go on to 184/3, and spiral stairs that go on to the next map stay open at their end, with no line across (style guide for dungeons). People also walk through below that line, from the west corridor to the east one.",
+   "applies_to": {
+    "box": [
+     290.0,
+     290.0,
+     319.0,
+     319.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
