@@ -296,6 +296,99 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #453",
+   "new_remarks": [
+    "decorator:no-gallery-arrow"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "8675eb76bfa141da06f41ba8d05ca91942672ff7",
+      "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+      "labels.json": "b6eeaac480bbbdf5ee3078cc94e062e77d0c2126",
+      "map.svg": "957d649fc9da80d20f4de34e7973fc8a013757aa"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F010",
+       "role": "compose",
+       "cell": "I-8/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "A lighter wedge at the east end of the bridge"
+      },
+      {
+       "id": "F011",
+       "role": "compose",
+       "cell": "I-8/a2",
+       "severity": "low",
+       "category": "design",
+       "title": "The bridge's two edges are cut off square in the garden"
+      },
+      {
+       "id": "F012",
+       "role": "decorator",
+       "cell": "H-8/c2",
+       "severity": "low",
+       "category": "missing",
+       "title": "The island's drop into the pool has no red arrow"
+      }
+     ],
+     "remarks": {
+      "decorator:no-gallery-arrow": "2b3ae1b76ef8"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:no-gallery-arrow"
+    ],
+    "remarks": {
+     "decorator:no-gallery-arrow": "2b3ae1b76ef8"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+      "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+      "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+     },
+     "cartographer": {
+      "edges.geojson": "f41a2a1a0771e2cf70d9e0df163e82492d937768",
+      "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+      "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+      "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0",
+      "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+     },
+     "decorator": {
+      "decorator.feedback.json": "43e51f80d27a794043b837be58ac770abf8d712d",
+      "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+      "edges.geojson": "f41a2a1a0771e2cf70d9e0df163e82492d937768",
+      "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+      "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+      "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0",
+      "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -358,6 +451,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 5 started: regeneration ticket #453; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 5 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
