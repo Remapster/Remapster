@@ -30,12 +30,29 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "7daf312af8df4784e2ead444c9f655708e7b53b8",
+    "drawing.svg": "f9df03b6a947154746a019e895f628779c4aa579",
+    "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+    "features.geojson": "98323b23f5c388a017393d450620e12d73b9ba32",
+    "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+    "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+    "walkable.geojson": "8bad3061a79ec17a474f228e39f273387f81b914"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "outpost-name-gone",
-   "text": "The label Outpost and its leader are gone: the outpost does not stand here and this game map does not print the name (rows 2, 25 and 29 of the table). The stone tower in its place has a small square for its top, and no name, as no file here names it.",
    "applies_to": {
     "box": [
      980,
@@ -44,6 +61,8 @@
      830
     ]
    },
+   "id": "outpost-name-gone",
+   "text": "The label Outpost and its leader are gone: the outpost does not stand here and this game map does not print the name (rows 2, 25 and 29 of the table). The stone tower in its place has a small square for its top, and no name, as no file here names it.",
    "for": [
     "reviewer"
    ],
@@ -52,8 +71,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "yagudo-towers-drawn",
-   "text": "The game map does not draw the Yagudo towers. Four stand on the floor and help to see why the ways are closed, so each has a small plain circle (rows 6, 7, 8, 15 and 20). That in K-7 stands about 4 px and that in J-4 about 2 px off its true place, to stay clear of the wall line.",
    "applies_to": {
     "box": [
      730,
@@ -62,6 +79,8 @@
      940
     ]
    },
+   "id": "yagudo-towers-drawn",
+   "text": "The game map does not draw the Yagudo towers. Four stand on the floor and help to see why the ways are closed, so each has a small plain circle (rows 6, 7, 8, 15 and 20). That in K-7 stands about 4 px and that in J-4 about 2 px off its true place, to stay clear of the wall line.",
    "for": [
     "reviewer",
     "cartographer"
@@ -71,8 +90,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-tower-in-f7",
-   "text": "At (745, 898) the 3D view shows a thick palm, not a Yagudo tower, so nothing is drawn there. The nearest tower stands on the rock at about (744, 930), out of reach.",
    "applies_to": {
     "box": [
      738,
@@ -81,6 +98,8 @@
      906
     ]
    },
+   "id": "no-tower-in-f7",
+   "text": "At (745, 898) the 3D view shows a thick palm, not a Yagudo tower, so nothing is drawn there. The nearest tower stands on the rock at about (744, 930), out of reach.",
    "for": [
     "cartographer",
     "reviewer"
@@ -90,26 +109,24 @@
    "at": "2026-12-27"
   },
   {
-   "id": "horutoto-symbols",
-   "text": "The three Horutoto towers keep the landmark of the original beside their solid outline. The one in the east moved up 2 px, because its outline is wider here. Their exits, names and arrows are gone.",
    "applies_to": {
     "box": [
-     1200,
-     974,
-     1232,
-     1040
+     732,
+     486,
+     1236,
+     1371
     ]
    },
+   "id": "horutoto-symbols",
+   "text": "As the remark horutoto-towers-as-115 asks, each Horutoto tower is only the tower drawing, on its true place: (816, 528), (752, 1360) and (1216, 1024). No ring, room, stairs, exit name or arrow is drawn, because people cannot go in here.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "small-changes-left-out",
-   "text": "New and gone ground without a drawing of its own: the craters and low barricades (rows 2, 3, 9, 10, 12 to 14, 16, 17, 19, 21 to 30) are walked through or too small, and the game map does not draw them. Row 11 is a Yagudo tower on the rock at (695, 717), out of reach. Row 18 is a tree. Rows 31 and 32 name no object and show nothing to draw. The road is drawn whole across the craters.",
    "applies_to": {
     "box": [
      660,
@@ -118,6 +135,8 @@
      1376
     ]
    },
+   "id": "small-changes-left-out",
+   "text": "New and gone ground without a drawing of its own: the craters and low barricades (rows 2, 3, 9, 10, 12 to 14, 16, 17, 19, 21 to 30) are walked through or too small, and the game map does not draw them. Row 11 is a Yagudo tower on the rock at (695, 717), out of reach. Row 18 is a tree. Rows 31 and 32 name no object and show nothing to draw. The road is drawn whole across the craters.",
    "for": [
     "reviewer"
    ],
@@ -126,8 +145,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "fort-way-no-stairs",
-   "text": "The way to Fort Karugo-Narugo [S] is level in the height map and has no treads in the texture, so it has no stairs. The game map does not draw this way.",
    "applies_to": {
     "box": [
      1088,
@@ -136,12 +153,69 @@
      604
     ]
    },
+   "id": "fort-way-no-stairs",
+   "text": "The way to Fort Karugo-Narugo [S] is level in the height map and has no treads in the texture, so it has no stairs. The game map does not draw this way.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "one-way-arrows-measured",
+   "applies_to": {
+    "box": [
+     785,
+     660,
+     1210,
+     1195
+    ]
+   },
+   "text": "Remark one-way-arrows-from-115: all four arrows stay. The height map and stops.geojson have a drop of 6 to 9 yalms at each, toward the side the arrow points to, and people reach the ground on both sides: one-way.west-valley (813, 684), one-way.west-terrace (975, 930), one-way.starfall-ledge (1185, 943), one-way.south-pass (886, 1166). There is a way back up elsewhere (way_back is true), but not at the ledge. The figures are in the report.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "balga-tunnel-no-arrow-kept",
+   "applies_to": {
+    "box": [
+     822,
+     1190,
+     875,
+     1215
+    ]
+   },
+   "text": "Remark balga-tunnel-no-arrow: the ledge at the mouth of the tunnel has no red arrow, and that is meant, though people inside could drop out.",
+   "for": [
+    "reviewer",
+    "cartographer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "banner-full-size",
+   "applies_to": {
+    "box": [
+     1472,
+     1091,
+     1952,
+     1455
+    ]
+   },
+   "text": "Remark banner-windurst: the banner was here at 80 % and is now at full size, as N-16 asks where that fits. svgq banner names a place nearer to the gate, at (1408, 963), but that lies partly north of L-9 to O-12, the place the remark names, so the banner stands at the west edge of that place.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -195,6 +269,24 @@
    },
    "outputs": {
     "decor.svg": "6f6774ffe07e46c78be56c7f8c114445d8dd2fce",
+    "labels.json": "b8346af07e276351658f61884ee1bc4a937400ba"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "7daf312af8df4784e2ead444c9f655708e7b53b8",
+    "drawing.svg": "f9df03b6a947154746a019e895f628779c4aa579",
+    "edges.geojson": "3bf4e32711468baf55ae94acb0cfe31864b2c713",
+    "features.geojson": "98323b23f5c388a017393d450620e12d73b9ba32",
+    "frame.json": "2462248abbe62d25c103a77c02ed62a5b8cbfeda",
+    "trim.json": "e1aaac4dc17c904bfeb322ab3298c8ee9822f7d9",
+    "walkable.geojson": "8bad3061a79ec17a474f228e39f273387f81b914"
+   },
+   "outputs": {
+    "decor.svg": "aa74f0d2dbad7ae893d59f97301e32e988dd1456",
     "labels.json": "b8346af07e276351658f61884ee1bc4a937400ba"
    }
   }
