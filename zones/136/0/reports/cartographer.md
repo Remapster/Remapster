@@ -1,10 +1,9 @@
-# Beaucedine Glacier [S], map 136/0, round r1
+# Beaucedine Glacier [S], map 136/0, rounds r0 and r1 of the regeneration run
 
-There were no remarks. Four findings, all fixed:
-- F004: the three ledges with a straight end have no floor any more.
-- F006: the three shafts are drawn as holes.
-- F002: the two stubs are gone; the lines there are joined.
-- F005: the lone line in the south-west is gone.
+One remark and two findings, all done. Nothing else in the drawing changed.
+- north-east-terrace-no-floor: floor-6 is gone; the high terrace in J-7 is bare paper. Every line round it is as it was, and so is the low floor round the pit and to the west and south.
+- F007: the third hole (wall-87) is 5 px wide instead of 6 and half a px farther south-east. A strip of floor of a little over 1 px is now free on both sides.
+- F008 (r1): floor-5, the narrow ledge at (886, 1252) to (951, 1276), is gone too. No high ground that nobody reaches has floor now.
 
 ## Done
 - The land is terraces about 20 yalms apart. Every cliff between them is one simplified line from the height map, and the floor ends exactly on it.
@@ -18,7 +17,7 @@ There were no remarks. Four findings, all fixed:
 - Lines of my own replace the traced ones, which were broken at many places. `diff --traced` therefore lists many traced ids as dropped.
 - The way ends at a steep bank at (1267, 850) and (814, 1331), though the game map shows both going on.
 - Three ledges in the brief's table of floor nobody walks have no floor: (864, 865), (881, 1289) and (1082, 825). They open flat into high ground that stays out (F004).
-- The hole at (979, 1231) stands 1 to 2 px off its true place, just clear of the cliff line.
+- The hole at (979, 1231) stands 2 to 3 px off its true place and is smaller than the other two, to stay clear of both cliff lines.
 - Snow drifts, boulders, black structures and gate posts have no lines.
 - The snow over the tower flights (level 1 in the brief) has no piece of its own, so that the covered ways show.
 

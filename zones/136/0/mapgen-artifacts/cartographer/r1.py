@@ -1,17 +1,15 @@
-import re
-p='out/drawing.svg';s=open(p).read()
-def d(i): return re.search(rf'<path id="{i}"[^>]* d="([^"]*)"/>\n?',s)
-for a,b in (('wall-40','wall-43'),('wall-47','wall-49')):
-    A=d(a).group(1);m=d(b);B=m.group(1)
-    assert A.split()[-1].lstrip('L')==B.split()[0].lstrip('M')
-    s=s.replace(m.group(0),'');s=s.replace(f'd="{A}"',f'd="{A} '+' '.join(B.split()[1:])+'"')
-H=[(907,1157),(1061,939),(977,1230)]
-O=[(-1,-3),(1,-3),(3,-1),(3,1),(1,3),(-1,3),(-3,1),(-3,-1)]
-w='';f=d('floor-1').group(1)
-nf=f
-for k,(x,y) in enumerate(H):
-    q='M'+' L'.join(f'{x+a},{y+b}' for a,b in O)+' Z';nf+=' '+q
-    w+=f'\n<path id="wall-{85+k}" class="rm-s-wall" data-layer="walls" data-hole="1" d="{q}"/>'
-assert not re.search(r'"wall-8[567]"',s)
-s=s.replace(f,nf);m=d('floor-1');e=m.group(0).rstrip('\n');s=s.replace(e,e+w)
-open(p,'w').write(s)
+import json,re
+p='out/drawing.svg'; s=open(p).read()
+s,n=re.subn(r'<g id="high-ledges"[^>]*>\s*</g>\n?','',s); print('empty group removed',n); open(p,'w').write(s)
+h=json.load(open('out/handoff.json'))
+for e in h:
+    if e['id']=='ledge-south-west-2':
+        e.pop('meant',None); e['for']=["decorator","reviewer"]
+        e['text']="High ledge at about 40 yalms that nobody reaches, between two cliffs. It is bare paper on purpose, like all other high ground here (F008, F-05); keep it free of floor colour. wall-15 stays at full strength, wall-38 pale."
+json.dump(h,open('out/handoff.json','w'),indent=2,ensure_ascii=False)
+json.dump([{"id":"F008","reply":"fixed","text":"floor-5 is gone, so the ledge is bare paper like the other high ground. wall-15, wall-38 and floor-1 are unchanged. The group high-ledges was empty after that and is gone too.","changed":["floor-5"]}],open('out/replies.json','w'),indent=2)
+r=open('out/report.md').read()
+r=r.replace("round r0 of the regeneration run\n\nOne remark and one finding, both done.","rounds r0 and r1 of the regeneration run\n\nOne remark and two findings, all done.")
+r=r.replace("\n## Done","- F008 (r1): floor-5, the narrow ledge at (886, 1252) to (951, 1276), is gone too. No high ground that nobody reaches has floor now.\n\n## Done",1)
+r=re.sub(r"- floor-5, the narrow ledge[^\n]*decides\.\n","",r)
+open('out/report.md','w').write(r)
