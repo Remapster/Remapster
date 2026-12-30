@@ -64,12 +64,23 @@ def rules():
 
 # the drawings
 
+def symbol(name, split):
+    """The symbol of a stencil, without what a drawing has no use for. A red arrow may be set in as `rm-<name>.light`, its
+    glow alone, under the lines, as compose lays it (light_under); where a drawing does that, its arrow has no glow."""
+    own, light = re.fullmatch(r'(.*?)(\.light)?', name).groups()
+    text = re.sub(r'\srm:anchor="[^"]*"|<title>.*?</title>|\n\s*', '', re.search(
+        r'<symbol\b.*?</symbol>', read(REPO / f'assets/stencils/{own}.svg'), re.S)[0])
+    glow = re.search(r'<g class="rm-glow .*?</g>', text)
+    if light:
+        return re.match('<symbol[^>]*>', text)[0].replace(f'id="rm-{own}"', f'id="rm-{name}"') + glow[0] + '</symbol>'
+    return text.replace(glow[0], '') if split else text
+
+
 def dressed(svg):
     """A drawing with the <style> and symbols it needs, from the tokens and the stencils."""
     body = re.sub(r'<style>.*?</style>\n|<defs class="stencils">.*?</defs>\n', '', svg, flags=re.S)
-    names = dict.fromkeys(re.findall(r'href="#rm-([\w-]+)"', body))
-    symbols = ''.join(re.sub(r'\srm:anchor="[^"]*"|<title>.*?</title>|\n\s*', '', re.search(
-        r'<symbol\b.*?</symbol>', read(REPO / f'assets/stencils/{n}.svg'), re.S)[0]) + '\n' for n in names)
+    names = dict.fromkeys(re.findall(r'href="#rm-([\w.-]+)"', body))
+    symbols = ''.join(symbol(n, f'{n}.light' in names) + '\n' for n in names)
     used = dict.fromkeys(c for a in re.findall(r'class="([^"]*)"', symbols + body) for c in a.split() if c.startswith('rm-'))
     style = '\n'.join(f'.{c}{CSS[c]}' for c in CSS if c in used)          # in the order of tokens.css: a fill goes before a line's none
     head = f'<style>\n{OWN}\n{style}\n</style>\n' + (f'<defs class="stencils">\n{symbols}</defs>\n' if symbols else '')
