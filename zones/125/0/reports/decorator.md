@@ -1,4 +1,10 @@
-# Western Altepa Desert, 125/0, decorator, round r0 (regeneration)
+# Western Altepa Desert, 125/0, decorator, round r1 (regeneration)
+
+## Findings
+- F009, fixed: the dot of z3ho stands in the open mouth of its dashed way, and the leader keeps about 4 px from ledge-4.
+
+## Also changed in r1
+- The cartographer opened the mouth to z3hc (F008). Two short treads there show the steps people walk up.
 
 ## Remarks
 - ruin-drop-arrows, done: seven red one-way arrows at size 0.3, at the given px and directions. None at the other mouths, also not at D-12.
@@ -14,6 +20,5 @@
 ## Unsure
 - At z3hk the space is tight: cliff on the left, the arrow of z3h0 on the right. The check still names its box, and that of z3hi; the letters are clear.
 - The name shared by z3he and z3hs shows only "Map #7". compose writes it, and I could not check from my files that z3hs leads to map 7 too.
-- z3hc: the cartographer asks for a red arrow there, the remark says none. I followed the remark.
-- That people only arrive at the seven mouths rests on the remark; at z3ho the data says there is a way back up.
+- That people only arrive at the seven mouths rests on the remark; at z3ho the data says there is a way back up. The cartographer also sees small landings beside the mouths; whether people can step across from them could only be tried in the game. If they can, the red arrows go and the brown ones come back.
 - The red arrow on the plateau rests on the heights, and the palms on the texture; the game map shows neither.
