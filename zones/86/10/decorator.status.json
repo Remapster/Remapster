@@ -38,13 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9952f02ff2681a34175c792e71128fb16d429895",
+    "drawing.svg": "940368e60171120424f518765fbf887a03dfe66c",
+    "edges.geojson": "30aa9f550a36c3d88c720d5f3d38a231ae5ce812",
+    "features.geojson": "a35b5e59f6b3ec144117a772d5db9deec0a57349",
+    "frame.json": "9093fa59bd9d772d751bb3c4250dda0b6fbee1a4",
+    "trim.json": "57930a24e7544b7367689003ceed5da5dc4c9c38",
+    "walkable.geojson": "c64c3401bf9a29a8b1b5375699221534fc1c386b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "west-pool-left-out",
-   "meant": true,
-   "text": "The data has a shallow pool here. The game map draws plain open floor and people walk through, so no water is drawn.",
    "applies_to": {
     "box": [
      976,
@@ -53,6 +69,9 @@
      1060
     ]
    },
+   "id": "west-pool-left-out",
+   "meant": true,
+   "text": "The data has a shallow pool here. The game map draws plain open floor and people walk through, so no water is drawn.",
    "for": [
     "reviewer"
    ],
@@ -61,9 +80,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "south-pond-cave",
-   "meant": true,
-   "text": "The south pond goes on under a rock arch into the dark cave, which the game map paints green. The pond is drawn through the arch to the cave's shore, with a thin water edge that joins the open wall ends at (1231,1058) and (1252,1043). The cave itself is not walked.",
    "applies_to": {
     "box": [
      1218,
@@ -72,6 +88,9 @@
      1088
     ]
    },
+   "id": "south-pond-cave",
+   "meant": true,
+   "text": "The south pond goes on under a rock arch into the dark cave, which the game map paints green. The pond is drawn through the arch to the cave's shore, with a thin water edge that joins the open wall ends at (1231,1058) and (1252,1043). The cave itself is not walked.",
    "for": [
     "reviewer",
     "cartographer"
@@ -81,9 +100,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "north-pond-smaller",
-   "meant": true,
-   "text": "The game map's green reaches north-east to about (1275,972). The data has water only in the small nook up to about (1249,990), so the pond stops there.",
    "applies_to": {
     "box": [
      1224,
@@ -92,6 +108,9 @@
      1018
     ]
    },
+   "id": "north-pond-smaller",
+   "meant": true,
+   "text": "The game map's green reaches north-east to about (1275,972). The data has water only in the small nook up to about (1249,990), so the pond stops there.",
    "for": [
     "reviewer"
    ],
@@ -100,26 +119,25 @@
    "at": "2026-12-28"
   },
   {
-   "id": "drop-arrow",
-   "text": "One-way arrow at ledge-1, going east. The upper floor runs level to the edge and then falls 6 to 10 yalm; that people can drop there is read from the heights and the 3D view, not tested in the game.",
    "applies_to": {
     "box": [
-     994,
-     1097,
-     1106,
-     1137
+     978,
+     1058,
+     1098,
+     1178
     ]
    },
+   "id": "no-drop-arrow",
+   "text": "No red arrow stands at ledge-1, on purpose (remark no-drop-arrows). The collision data has a wall 6.9 yalm high along the upper edge, from rock to rock, so the ledge is a plain ledge and its line stays. stops.geojson has no drop here either.",
+   "meant": true,
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "no-labels",
-   "text": "labels.json is empty on purpose: the game map prints no name but the title, there are no exits, and nothing on a map names a passage (E-04).",
    "applies_to": {
     "box": [
      860,
@@ -128,6 +146,8 @@
      1201
     ]
    },
+   "id": "no-labels",
+   "text": "labels.json is empty on purpose: the game map prints no name but the title, there are no exits, and nothing on a map names a passage (E-04).",
    "for": [
     "reviewer"
    ],
@@ -168,6 +188,24 @@
    },
    "outputs": {
     "decor.svg": "3bdadcfd8d1f9c145dc9c5b146c5958f76bd7fed",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9952f02ff2681a34175c792e71128fb16d429895",
+    "drawing.svg": "940368e60171120424f518765fbf887a03dfe66c",
+    "edges.geojson": "30aa9f550a36c3d88c720d5f3d38a231ae5ce812",
+    "features.geojson": "a35b5e59f6b3ec144117a772d5db9deec0a57349",
+    "frame.json": "9093fa59bd9d772d751bb3c4250dda0b6fbee1a4",
+    "trim.json": "57930a24e7544b7367689003ceed5da5dc4c9c38",
+    "walkable.geojson": "c64c3401bf9a29a8b1b5375699221534fc1c386b"
+   },
+   "outputs": {
+    "decor.svg": "4bf84333059d0aed36cdb47f46080f6508dbd1f4",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
