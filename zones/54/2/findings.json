@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "54/2",
- "next_id": 8,
+ "next_id": 9,
  "rounds": [
   {
    "loop": 1,
@@ -169,6 +169,53 @@
     "G-11": "unchanged: exit open and named; the end of floor-3 still curls east (F001)"
    },
    "summary": "The assumed coast in the north and between the headland and the reef is gone, and what is left of it fades out near the data. The tunnels of the other maps no longer lie in the sea. The path is unchanged and every way is open. Three low blemishes are left: the end of the way past the exit, a faint straight cut in the sea, and thin water in the cove."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2026-12-30T08:56Z",
+   "reviewed": {
+    "decor.svg": "c7a7e077b4a1650274b4271b606907fab629c1b3",
+    "drawing.svg": "91897c9b3c2a931c0d81df5025d32642f67642d2",
+    "labels.json": "2a5c2ccdfbbc70ddd038a04c025fc9aeb2f4a470",
+    "map.svg": "3fd48a9547fdc4a81d0a8b2b3000dfc647b82e6b"
+   },
+   "coverage": {
+    "G-5": "north-tip pale and open where the data ends, coast and rock stack join cleanly; clean",
+    "H-5": "passage to 54/6 open and fading with dashed sides; the way on is clean",
+    "G-6": "sea and two wreck timbers only; clean",
+    "H-6": "islet joined by the planks, rock lobe wall-1/wall-2 closed without floor, way south open; clean",
+    "I-6": "north-east arm closed at the buttress wall-10, lines join; clean",
+    "J-6": "coast.north-east meets the pale east tip; clean",
+    "I-7": "buttress without floor, east tip beyond it pale as meant; clean",
+    "J-7": "sea and two wreck timbers; clean",
+    "G-7": "wreck, rock stack and the stone loop wall-13 with sea inside; clean",
+    "H-7": "neck to the loop open, the rock spur is closed; clean",
+    "G-8": "west side of the loop is open and even; clean",
+    "H-8": "chambers, door _jia open, the ledge in the west chamber open to the north where the ground slopes; clean",
+    "E-8": "the sea fades to paper before its edge and coast.reef-west fades with it; no cut left (F006)",
+    "F-8": "west tip pale as meant, buttress wall-8 closed; the water at the tip is paler, a soft fade",
+    "E-9": "bare paper; clean",
+    "F-9": "west shore out of reach, pale lines as meant; clean",
+    "I-8": "east side of the loop open, walls join; clean",
+    "J-8": "sea and the tip of the second stone loop; clean",
+    "I-9": "tunnel mouth to the loop open, rock lobe wall-3/wall-4 closed without floor; clean",
+    "J-9": "stone loop and rock lobe reach in, sea beyond; clean",
+    "F-10": "west arm ends at the buttress wall-7, the shore beyond is pale; clean",
+    "G-10": "the way west of the neck runs on to the tunnel and the south; the head of drop.neck-west lies on the low side",
+    "G-9": "wreck timbers and the south-west spur of the loop; clean",
+    "H-9": "ledge-14 closes the neck from wall to wall, drop.neck-north points south to the low side; north islet pale as meant",
+    "H-10": "ledge-15 closes the neck from wall to wall, drop.neck-west points west to the low side; ground between the necks at full strength as meant",
+    "G-11": "the way past the zone line ends open on the bend, facing south, and the arrow to Talacca Cove carries on from it (F001)",
+    "H-11": "south arm open to its end, islet pale as meant; clean",
+    "G-12": "name of Talacca Cove clear of all lines, coast.south fades out; clean",
+    "H-12": "buttress wall-11 closes the arm, south tip pale as meant; clean"
+   },
+   "remarks": {
+    "cartographer:neck-steps": "followed",
+    "decorator:neck-step-arrows": "followed"
+   },
+   "summary": "The two missing steps are drawn: ledge-14 and ledge-15 close the necks in H-9 and H-10, each with a small red arrow to the low side. The way to Talacca Cove now ends open where its arrow starts. Nothing is left but one low blemish in the sea of the cove, which compose makes."
   }
  ],
  "findings": [
@@ -187,7 +234,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "floor-3 runs past the exit farther than the game map and curls back east",
@@ -220,6 +267,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "floor-3 is unchanged: it still runs round the bend to (880, 1408) and fades out to the east, while the arrow points south-west. The cartographer has not run since."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "floor-3 now ends open on the bend, facing south, with the middle of its end at (852, 1414); the part east of there is gone. It runs 34 px past the zone line. In the preview both sides fade out there and nothing lies across the end. The arrow is the decorator's: it can carry on from (852, 1414).",
+     "changed": [
+      "floor-3"
+     ]
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-3 now ends open on the bend, facing south, at about (852, 1414), with fading dashed sides; the piece to the east is gone, and the arrow starts right below its end at about (852, 1418)."
     }
    ]
   },
@@ -463,7 +527,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The sea ends in a faint straight cut at the west end of coast.reef-west",
@@ -475,6 +539,24 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "coast.reef-west now ends at (668, 1088), and the edge of water.sea leaves it to the north-west by (656, 1064) and (668, 1024). In the preview the water is gone before it reaches that edge, with no upright line. The edge moved east, not west, so it is farther from the tunnel of 54/9. In exchange the water right at the west tip of the reef, at about x 700, is paler than before.",
+     "changed": [
+      "coast.reef-west",
+      "water.sea"
+     ]
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "At zoom 8 the water fades to paper before it reaches its edge, and coast.reef-west fades out with it; the upright cut at about x 633 is gone. The paler water at the west tip is a soft fade and fine."
     }
    ]
   },
@@ -494,7 +576,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 4,
    "raised": 0,
    "title": "The sea is almost paper in the north-east corner of the cove",
@@ -502,6 +584,54 @@
    "history": [
     {
      "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "decorator",
+     "reply": "partly",
+     "text": "coast.headland now ends at (342, 986), and the open edge of water.sea goes north-west from there, away from the cove. The corner has more colour, but is not full: at about (444, 1052) it lacks about two fifths of its colour, before about three fifths; by y 1080 it is nearly full. Tries with that edge farther west, with the edge at the reef farther east, and with a longer line for the headland did not make it full. Ending the coast at (326, 996) made the cove's own line fade, so I left that out. The rest seems to need a change in how compose fades the sea. The cove's line has not moved.",
+     "changed": [
+      "coast.headland",
+      "water.sea"
+     ]
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "Duplicate of the new finding for compose, 'The fade of the sea reaches into the corner of the cove', which carries on what is left. The decorator did its share: the corner has clearly more colour, and the cove's line is unchanged."
+    }
+   ]
+  },
+  {
+   "id": "F008",
+   "role": "compose",
+   "cell": "D-8/a3",
+   "box": [
+    420,
+    1036,
+    468,
+    1090
+   ],
+   "ids": [
+    "water.sea"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 5,
+   "raised": 0,
+   "title": "The fade of the sea reaches into the corner of the cove",
+   "text": "In the cove of 54/3 the water is paler at its north-east corner, about (430-464, 1040-1075), than in the rest of the cove, though it lies right at the shore. S-05: the sea is strongest at the land, and a bay with coast nearly all round keeps its full colour. This carries on F007: the decorator moved the open edge of water.sea and shortened coast.headland, which made the corner better, and says that further tries did not make it full. So the rest seems to come from how compose fades the sea near an open edge, also across land. Right: full colour up to coast.south-west in the whole cove.",
+   "history": [
+    {
+     "loop": 5,
      "round": 0,
      "by": "reviewer",
      "status": "open",

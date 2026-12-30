@@ -304,6 +304,93 @@
      }
     }
    }
+  },
+  {
+   "loop": 5,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #534",
+   "new_remarks": [
+    "cartographer:neck-steps",
+    "decorator:neck-step-arrows"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "c7a7e077b4a1650274b4271b606907fab629c1b3",
+      "drawing.svg": "91897c9b3c2a931c0d81df5025d32642f67642d2",
+      "labels.json": "2a5c2ccdfbbc70ddd038a04c025fc9aeb2f4a470",
+      "map.svg": "3fd48a9547fdc4a81d0a8b2b3000dfc647b82e6b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F008",
+       "role": "compose",
+       "cell": "D-8/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The fade of the sea reaches into the corner of the cove"
+      }
+     ],
+     "remarks": {
+      "cartographer:neck-steps": "d13a8d736c8a",
+      "decorator:assumed-coast": "9874572ab5dd",
+      "decorator:neck-step-arrows": "6674687771e6"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:neck-steps",
+     "decorator:assumed-coast",
+     "decorator:neck-step-arrows"
+    ],
+    "remarks": {
+     "cartographer:neck-steps": "d13a8d736c8a",
+     "decorator:assumed-coast": "9874572ab5dd",
+     "decorator:neck-step-arrows": "6674687771e6"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+      "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+      "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "2bcbf0cf2c17a12ca15591af496d9219de53d1a9",
+      "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+      "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+      "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+      "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+      "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+     },
+     "decorator": {
+      "decorator.feedback.json": "1d9008d392d37023e5492cfb1ab4af5219d33416",
+      "drawing.svg": "91897c9b3c2a931c0d81df5025d32642f67642d2",
+      "edges.geojson": "d207482f3f0f7aafb9861890995f3f00ced9d4d1",
+      "features.geojson": "4c269cb07a55fbb577278cefabfc4bd37c276e9d",
+      "frame.json": "ebe13872a45b9350883eade7599cc36f8d8cdbfe",
+      "trim.json": "dba447630d492fe16da0c7dc4b5643e94dcb34b6",
+      "walkable.geojson": "ad57e1c5b28ed1891e245d6f297e722a49a90ea6"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -366,6 +453,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 4 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 5 started: regeneration ticket #534; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 5 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 5 completed: r0: no open medium+"
   }
  ]
 }
