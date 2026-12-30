@@ -30,12 +30,12 @@ def spans(points, reached=True, source='main', level=0):
     n = len(p)
     return {'u': p[:, 0], 'v': p[:, 1], 'h': p[:, 2], 'source': np.full(n, source), 'level': np.full(n, level),
             'reached': np.full(n, reached), 'vehicle': np.zeros(n, bool), 'water': np.zeros(n, bool),
-            'cell_u2': 0.04}
+            'cell_u2': 0.04, 'step': 1.05}
 
 
 def join(*parts):
-    out = {k: np.concatenate([p[k] for p in parts]) for k in parts[0] if k != 'cell_u2'}
-    out['cell_u2'] = parts[0]['cell_u2']
+    out = {k: np.concatenate([p[k] for p in parts]) for k in parts[0] if k not in ('cell_u2', 'step')}
+    out |= {k: parts[0][k] for k in ('cell_u2', 'step')}
     return out
 
 

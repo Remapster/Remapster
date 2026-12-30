@@ -82,7 +82,7 @@ def overlaps(feats, edges=()):
 
 
 def interiors_check(summary, feats):
-    """G6: each sub-area bake reaches floor, and no interior floor duplicates the street: interior floor within climb
+    """G6: each sub-area bake reaches floor, and no interior floor duplicates the street: interior floor within NEAR
     of reached street floor at the same place (2D overlap alone is stacking, such as shops under a walkway)."""
     walk = union(feats, {'walkable'})
     rows = []
