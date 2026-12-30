@@ -1,10 +1,19 @@
-# Report, 215/0, round r0
+# Report, 215/0, round r1
+
+## This round
+
+- **F003**: fixed. The west part that floor-457 gained in r0 lay on a row of bones on the cliff, about 2 to 3 yalm under the ledge. The floor now ends at the edge of the ledge, at (1266.5,1169.5).
+- The other floors made longer in r0 were looked at again, in the heights and in 3D. They are ledges, not bones. Narrow cracks cut into three of them, floor-407, floor-456 and floor-314; the floor runs on over the cracks. Whether people can step over them was not tested in the game.
+
+Nothing else in the drawing changed. What follows is the report of r0, brought up to date.
+
+# Round r0
 
 There were no findings. The new remark was **tor-fine-lines**. The drawing came with the new floor of Parradamo Tor from 7/0. I compared it with the heights of this zone and changed it where they differ.
 
 ## Changed
 
-All of it is on the Tor, on quarter px. The nine floors, with places in px:
+All of it is on the Tor, on quarter px. The eight floors, with places in px:
 
 - floor-405: the lowest ledge in the north-west goes on west to (1269,1028).
 - floor-407: only a sliver was drawn. It is now one ledge from (1294,1033) to (1318,1037).
@@ -13,10 +22,9 @@ All of it is on the Tor, on quarter px. The nine floors, with places in px:
 - floor-401: a little longer in the south, to 1090.
 - floor-314: its upper strip goes on west to (1341,1036).
 - floor-410: goes on north to (1361,1113).
-- floor-457: goes on west to (1265,1170), and a small notch in it is filled.
 - floor-460, new: the flat bottom of the shaft in the middle of the top.
 
-The parts at floor-405, floor-407 and floor-457 are not in the remark's list, or only in part. The heights show them clearly.
+The parts at floor-405 and floor-407 are not in the remark's list, or only in part. The heights show them clearly.
 
 ## The remarks
 

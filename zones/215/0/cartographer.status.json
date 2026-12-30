@@ -83,6 +83,24 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "6e1f984427aa0de4d86e84f912b774541fa68a80",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -97,7 +115,7 @@
    },
    "id": "tor-floors",
    "meant": true,
-   "text": "The floor of Parradamo Tor is the new one of 7/0, on quarter px, compared with the heights of 215/0. It fits them nearly everywhere and was kept there. Nine places changed, all from this zone's heights. Longer or wider: floor-405 (1269,1027)-(1282,1031), at -16; floor-407, now one ledge at -8 from (1294,1033) to (1318,1037), down to -11 at its east end; floor-402, its east end to 1314; floor-456, now on south from (1258,1085) to (1262,1095), from -8 down to -11; floor-401, its south end to 1090; floor-314, its upper strip on west from 1351 to 1341, at -3 to 0; floor-410, on north to (1361,1113), at 0; floor-457, on west to 1265, at -1 to -4. New: floor-460, the bottom of the shaft in the middle of the top, see tor-shaft. Cliff lines that follow the edges of these nine floors have to be drawn again. Draw a cliff line where the heights of 215/0 step by more than 1 yalm, not at every edge of a piece: one piece can hold several heights, and two pieces can meet at one height. The ledges are separate from the ground, so reach reports islands here; that is meant. Lines on quarter px here are meant too.",
+   "text": "The floor of Parradamo Tor is the new one of 7/0, on quarter px, compared with the heights of 215/0. It fits them nearly everywhere and was kept there. Eight places changed and stay, all from this zone's heights. Longer or wider: floor-405 (1269,1027)-(1282,1031), at -16; floor-407, now one ledge at -8 from (1294,1033) to (1318,1037), down to -11 at its east end; floor-402, its east end to 1314; floor-456, now on south from (1258,1085) to (1262,1095), from -8 down to -11; floor-401, its south end to 1090; floor-314, its upper strip on west from 1351 to 1341, at -3 to 0; floor-410, on north to (1361,1113), at 0. New: floor-460, the bottom of the shaft in the middle of the top, see tor-shaft. Cliff lines that follow the edges of these eight floors have to be drawn again. Draw a cliff line where the heights of 215/0 step by more than 1 yalm, not at every edge of a piece: one piece can hold several heights, and two pieces can meet at one height. The ledges are separate from the ground, so reach reports islands here; that is meant. Lines on quarter px here are meant too. floor-457 was cut back again (F003): its west end is at (1266.5,1169.5), and its south edge runs by (1267.5,1170.5) and (1268.5,1171) to (1270.5,1171.5). What lies south and west of that edge is cliff with a row of bones on it, about 2 yalm lower: the cliff line goes along the edge, the rock colour below it. Narrow cracks, about a quarter px wide, cut into floor-407 near x 1307, floor-456 near y 1083 and floor-314 near x 1351; the floor runs on over them.",
    "for": [
     "decorator",
     "reviewer"
@@ -369,6 +387,22 @@
    },
    "outputs": {
     "drawing.svg": "2054b4c117b13a55c674c25039a26f93d56adda7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "6e1f984427aa0de4d86e84f912b774541fa68a80",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "drawing.svg": "2e1cfef573476917986803460e86470c6ad00114"
    }
   }
  ]
