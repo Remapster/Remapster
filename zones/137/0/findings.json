@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "137/0",
- "next_id": 5,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -54,6 +54,62 @@
     "G-11": "blind end of the southwest tunnel, dashed round; clean"
    },
    "summary": "The map reads well and keeps to the data: every way, tunnel, ledge and plateau of the field is there, both exits are open and named, and the walls join. Only blemishes are left: a ledge on the wrong snow drift, a spur and a missing crevice on the west terraces, and two blunt cliff ends."
+  },
+  {
+   "loop": 2,
+   "round": 0,
+   "at": "2026-12-30T10:52Z",
+   "reviewed": {
+    "decor.svg": "5936057d4985d8aa4e762abbcbd6b7465dc4eadd",
+    "drawing.svg": "6438b80365d9f1f837842be86a2344280478aa23",
+    "labels.json": "eb006fe061076ba5b4fb9df4e99e2ee5ec384c06",
+    "map.svg": "fc222a0d6bb2f0f00ed5e969105e5bf48fb78728"
+   },
+   "coverage": {
+    "E-6": "the narrow dead end at the top of the terraces is there; empty paper round it is right",
+    "D-7": "exit to the castle open between the gate blocks, sides dashed; the spur at the south crevice is gone",
+    "E-7": "wall-52, wall-54, wall-55, wall-57 and wall-60 are about 12 px wide and brown, the floor between them stays open; ledge-2 stands on a real drop of 7 to 8 yalms",
+    "D-8": "south side of the gate and wall-51 join the outline; plain corner, no spur",
+    "E-8": "wall-53, wall-54, wall-56, wall-58, wall-59 and wall-62 are widened to both sides and brown, clear ways round their ends; wall-94 fills the southeast crevice",
+    "E-9": "the narrow dead end of the terraces and the pale far cliff wall-90, tapered at both ends",
+    "F-8": "wall-82 is one closed pale outline as the remark asks, no floor inside; the ledge down to the terraces joins the wall",
+    "G-8": "wall-95 ends on the dark wall as asked; camp walls and rock clear of the ways; a snow drift at c1 has no line",
+    "F-9": "empty paper but for the pale end of wall-83, tapered",
+    "G-9": "wall-83 whole and a few px clear of the dark wall; both ways south open",
+    "F-6": "pale cliff ends of wall-80 and wall-81 tapered, nothing else",
+    "G-6": "the north wall of the upper field and the pale cliff behind it follow the data and the game map",
+    "F-7": "ledges, ramp and blind tunnel as in the heights; the ledge down to the terraces ends where the slope begins; unseen walls stop people at the ledges, so no arrow",
+    "G-7": "the ramp between its two ledges is open at both ends, plateau edges join",
+    "H-5": "one pale cliff curve as on the game map, tapered",
+    "I-5": "blind tunnel dashed round its end; wall-73 and wall-74 both taper clear of it now",
+    "H-6": "round hill as two pale rings, north wall of the field clean",
+    "I-6": "the north way is open from the field to its tunnel; the fort stands in the ledge and both sides join it",
+    "J-5": "only the pale end of wall-74, tapered",
+    "J-6": "the northeast way with its blind tunnel is open and dashed right; the pale bay round it leaves room for the tunnel",
+    "H-7": "both ledges and the ramp between them follow the heights; the conifer stands clear of the lines",
+    "I-7": "plateau closed with its pale crater, no floor inside; tower and conifers clear of the ways",
+    "H-8": "camp walls, rock and the drift ledge-t03a73 stand free on open floor",
+    "I-8": "ledge-t589aa and ledge-1 stand on two snow drifts with real steps; the plateau is closed",
+    "J-7": "northeast and east ways open, tunnel mouths without a line across, conifer clear of the wall",
+    "K-7": "only the pale cliff wall-78, tapered; its short piece over the blind tunnel is left out so that the dashes read",
+    "J-8": "end of the east tunnel dashed round; wall-79 pale and whole beside the dark wall of the field",
+    "H-9": "south wall of the field true to the heights, rock and camp wall clear of it",
+    "I-9": "open floor; the south way starts without a line across",
+    "H-10": "pale cliff wall-84 as on the game map, tapered",
+    "I-10": "blind south tunnel dashed round its end; wall-85 now tapers before it, wall-86 too",
+    "J-9": "the way to Beaucedine Glacier [S] follows the data; the gate posts leave it open",
+    "K-9": "door _3t0 has no line across, the way stays open between the posts; past the exit it fades out before the arrow",
+    "J-10": "pale cliffs wall-86 and wall-87, tapered at both ends",
+    "K-10": "only the east end of the pale cliff wall-87",
+    "F-10": "only the west end of the pale cliff wall-88",
+    "G-10": "both ways from the field meet and go on south, open; tunnel mouths without a line across",
+    "G-11": "blind southwest tunnel dashed round its end"
+   },
+   "remarks": {
+    "cartographer:far-cliffs-whole": "followed",
+    "cartographer:southeast-crevice": "followed"
+   },
+   "summary": "The map has what the ticket asks: the long crevices on the terraces are about 12 px wide, brown and with open floor between them. Both remarks are followed, three of the four open findings are fixed and one is accepted. One low blemish is new: a fourth snow drift, at G-8, has no line."
   }
  ],
  "findings": [
@@ -72,7 +128,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "accepted",
    "loop": 1,
    "raised": 0,
    "title": "the ledge stands on the snow drift people walk over, not on the one that blocks",
@@ -84,6 +140,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "partly",
+     "text": "Drawn as asked: ledge-1 along the drift from (1168, 1074) to (1190, 1078). ledge-t589aa stays. The height map shows a sharp step of 4 to 5 yalms along that drift (10 to 11 yalm on top, about 6 beside it), and barriers.geojson has it as a face nobody crosses, as it has the one under ledge-t03a73. W-05 asks for a line at such a drop, and says the walkable floor does not tell, because it fills narrow steep strips in.",
+     "changed": [
+      "ledge-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "accepted",
+     "text": "ledge-1 stands on the drift I asked for. ledge-t589aa may stay: I measured a step of about 4 to 5 yalms along it, and W-05 says the walkable floor does not tell there."
     }
    ]
   },
@@ -103,7 +176,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the south crevice has a spur that is a pillar",
@@ -115,6 +188,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The spur wall-15 is out, and wall-51 has a plain corner at (550, 950). The pillar now stands on plain floor, as its twin does.",
+     "changed": [
+      "wall-15",
+      "wall-51",
+      "floor-1"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the spur is gone and wall-51 has a plain corner at (550, 950)"
     }
    ]
   },
@@ -133,7 +225,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "the crevice at the southeast corner of the terraces is not drawn",
@@ -145,6 +237,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The crevice is a pit, wall-94, with its west side on the points of wall-23. It goes east to x 704, not 699, so that it is about 12 px wide (W-12). The floor beside it is unchanged.",
+     "changed": [
+      "wall-94"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-94 is a brown pit on the points of wall-23; it goes to x 704 so that it is about 12 px wide (W-12)"
     }
    ]
   },
@@ -164,7 +273,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "two pale cliffs end blunt beside a tunnel",
@@ -172,6 +281,54 @@
    "history": [
     {
      "loop": 1,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 1,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "wall-74 now starts at (1150, 692) and wall-85 ends at (1120, 1258). Both taper to a point in the preview.",
+     "changed": [
+      "wall-74",
+      "wall-85"
+     ]
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-74 and wall-85 both taper to a point, clear of the tunnels"
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "cartographer",
+   "cell": "G-8/c1",
+   "box": [
+    902,
+    970,
+    923,
+    983
+   ],
+   "ids": [
+    "ledge-t589aa"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 2,
+   "raised": 0,
+   "title": "a fourth snow drift with steep sides has no line",
+   "text": "From (904, 972) by (912, 976) to (921, 981) the height map has a narrow drift of the same kind as those under ledge-t03a73, ledge-t589aa and ledge-1: about 25 yalm on top, 20 to 22 on both sides, so a step of about 3 yalms, and barriers.geojson has it as a face nobody crosses. The other three have a line (W-05), this one has none. Right: one short open ledge like ledge-t589aa along its top, from (904, 972) to (921, 981). ledge-t589aa is only the model and stays as it is. How to see it: ./xi crop 137 0 890,955 940,995 --zoom 14 --maps map,height,walkable.",
+   "history": [
+    {
+     "loop": 2,
      "round": 0,
      "by": "reviewer",
      "status": "open",
