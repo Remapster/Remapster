@@ -79,6 +79,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "43e51f80d27a794043b837be58ac770abf8d712d",
+    "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+    "edges.geojson": "f41a2a1a0771e2cf70d9e0df163e82492d937768",
+    "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+    "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+    "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0",
+    "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -110,31 +129,32 @@
     ]
    },
    "id": "palms-added",
-   "text": "The eight brown stars in the garden are the palms of the gallery texture picture; the game's map does not draw them (L-09: real trees in a walled garden). The palm stencil was tried in this run: at its own size (48 by 52 px) it is over twice the size of the largest palm and covers the gallery's walls, so each stays a small plain star. The largest one south of the pool, palm.7, stands about 16 px north-west of its true place, (1036, 1062), to leave room for the red arrow.",
+   "text": "The eight brown stars in the garden are the palms of the gallery texture picture; the game's map does not draw them (L-09: real trees in a walled garden). The palm stencil was tried in an earlier run: at its own size (48 by 52 px) it is over twice the size of the largest palm and covers the gallery's walls, so each stays a small plain star. palm.7, the largest one south of the pool, is back at its true place, (1036, 1062): the last run had moved it about 16 px only to make room for the red arrow, which is gone.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
     "box": [
-     1000,
-     1050,
-     1116,
-     1086
+     966,
+     902,
+     1146,
+     1082
     ]
    },
-   "id": "gallery-drop",
-   "text": "New in this run: one red arrow (drop.gallery, E-09) across the gallery's open edge at (1068, 1070), down to the garden. The edge is an open drop of about 16 yalms along its whole length, so the arrow stands for all of it. It is at this place because only the south of the garden has room for the stencil at its own size; it crosses the narrow channel there. That people can go down is taken from the 3D shapes and the earlier roles' notes, not from the game's map, which marks no drop.",
+   "id": "gallery-no-arrow",
+   "text": "The gallery's edge has no red arrow on purpose (remark no-gallery-arrow): an unseen wall stands along the whole edge, so nobody can drop into the garden. stops.geojson has the same wall (unseen.0.2cac3e6e). The ledge line stays. This corrects the cartographer's note two-storeys-drawn, which says people can drop into the garden.",
    "for": [
-    "reviewer"
+    "reviewer",
+    "cartographer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -153,6 +173,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-22"
+  },
+  {
+   "id": "island-edge-drop",
+   "applies_to": {
+    "box": [
+     1034,
+     970,
+     1076,
+     1012
+    ]
+   },
+   "text": "stops.geojson has a drop of about 5 yalms round the island, down to the pool. It has no arrow: no remark asks for one, the island has its bridge, and nobody has said it was tried in the game. The other short drops it lists, at the garden's south wall, its west side and (960, 928), have none either.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -239,6 +277,24 @@
    },
    "outputs": {
     "decor.svg": "57000ba03fd80367651921848faad4d2883be6ff",
+    "labels.json": "b6eeaac480bbbdf5ee3078cc94e062e77d0c2126"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "43e51f80d27a794043b837be58ac770abf8d712d",
+    "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+    "edges.geojson": "f41a2a1a0771e2cf70d9e0df163e82492d937768",
+    "features.geojson": "a6807dbf99ec71da67d74058c06c70b354b12409",
+    "frame.json": "c747ca212cd876879d622426525438b0ba176e8a",
+    "trim.json": "362e633ff835ed367cc27c1d05c3d3eda0cd92b0",
+    "walkable.geojson": "ea9ab1fc03f8060676b4ca36777829c9a0892fa2"
+   },
+   "outputs": {
+    "decor.svg": "8675eb76bfa141da06f41ba8d05ca91942672ff7",
     "labels.json": "b6eeaac480bbbdf5ee3078cc94e062e77d0c2126"
    }
   }
