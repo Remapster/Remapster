@@ -12,7 +12,7 @@ First drawing, no remarks and no findings to answer.
 ## Moved or left out on purpose
 - Timber frames, crates, tables, arch footings and the rock ledge in the west of the shaft.
 - The narrow gap between the ring and the shaft stairs: one line stands for both edges.
-- The small pillar beside each ramp, about 9 square yalms.
+- The stone piers beside each ramp. The one the game map draws was added later, see F006 below.
 - The drop between the two floors of each shop, as rooms get no ledges.
 
 ## Unsure
@@ -36,3 +36,8 @@ First drawing, no remarks and no findings to answer.
 
 ## Unsure
 - Behind the gate the way still fades out with dashed sides, as its floor was to stay as it is. E-01 would close ground that ends without an exit with a wall line; the game map lets it fade.
+
+## Round r1
+- F006, fixed: the stone pier beside the south ramp is a closed outline, with no floor inside. Its south and east sides are built and straight, its north end is natural. I took its corners from 3D views, so it is about 6 px narrower than on the game map.
+- Nothing else changed.
+- Unsure: a second pier stands south of the arch in the same hall, at about y 1178 to 1203. The game map leaves it out, so I did too.
