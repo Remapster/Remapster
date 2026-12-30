@@ -837,6 +837,12 @@ class Records(Alternate):
             self.assertEqual(len(seen[-1][1]), 0 if want else 1)
         (name, at), = seen[0][1]
         self.assertEqual((name, set(y[at])), ('dynamis_threshold', {0}))           # the field, not the ledge
+        spans['nbr'] = np.where((i[:, None] == 1) & (i[nbr] == 2) | (i[:, None] == 2) & (i[nbr] == 1), -1, nbr)      # a barricade, 40/0: 16 places before it, 48 behind
+        with mock.patch.object(reach, 'TENTH', .5):
+            for off, both in ((1, False), (3, True)):
+                (name, at_), = reach.entrances(spans, {'wade': True}, [('a', .5, 4.)], off)
+                self.assertEqual(bool((i[at_] > 1).any()), both, off)
+        spans['nbr'] = nbr
         params = {'wade': True, 'climb': 1, 'agent_height': 2, 'min_piece': 1, 'min_unreached': 1}
         spans.update(h=np.full(len(y), 9), oi=[], oj=[], obot=[], otop=[])
         out, told = reach.flood_bake(spans, params, [], 1, (), True, [(name, at)])

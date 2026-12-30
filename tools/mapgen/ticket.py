@@ -326,11 +326,22 @@ def first_asked(bundle, asked):
     """The first step of a finished map's run for a ticket opened by hand: the surveyor for full work or a reason without a kind;
     compose when every request names less; else as in any run."""
     from .review import AGENTS, AFTER, role_done
-    if any(a['why'] or a.get('kind') == 'full-regeneration' for a in asked):
+    if _whole(asked):
         return AGENTS[0]
     if all(a.get('kind') for a in asked):
         return AFTER[0]
     return next((r for r in AGENTS if not role_done(bundle, r)), AFTER[0])
+
+
+def _whole(asked):
+    """Whether somebody asked for the work of all roles, by its kind or with a reason and no kind."""
+    return any(a['why'] or a.get('kind') == 'full-regeneration' for a in asked)
+
+
+def whole(bundle):
+    """Whether a ticket waits for the map's next run that asks for the work of all roles. Not one whose run has begun: it stays claimed until
+    GitHub has it closed, and later runs are not for it."""
+    return waits(bundle) and _whole(load(bundle.map, bundle.repo).get('asked', []))
 
 
 def begin(bundle, by, out, compose=composed):

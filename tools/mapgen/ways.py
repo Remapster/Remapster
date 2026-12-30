@@ -4,9 +4,9 @@
 
 `drops` looks from every edge of the floor people walk on outward: where the next floor lies more than a step lower, with nothing in
 between that stops a fall, people can drop. Most cliffs of a field are such places, and one walks round them. So only those come into
-the table where the bake has no way on foot from the lower floor to the upper one: a step from cell to cell over STEEP counts as none,
-or every rough rock would be a stair. measure.py's `drops` reads the height maps, which know neither walls nor what is joined on foot,
-so it lists every cliff; it stays as it is, for the drawing. Whether the game lets a player climb back the data
+the table where the bake has no way on foot from the lower floor to the upper one: a step from cell to cell over STEEP counts as none, also
+on a map that keeps the former limits (params.FORMER), or every rough rock would be a stair there. measure.py's `drops` reads the height
+maps, which know neither walls nor what is joined on foot, so it lists every cliff; it stays as it is, for the drawing. Whether the game lets a player climb back the data
 cannot say: the table asks somebody to check.
 """
 import math
@@ -23,6 +23,7 @@ from . import bake as B
 from . import notfloor as NF
 from . import reach as R
 from . import walkable as W
+from .params import over
 
 FAR = 8.0                                         # yalm: how far out the lower floor may begin (a slope of 45 degrees, 8 yalm high)
 DEEP = 25.0                                       # yalm: a deeper fall is the edge of the world, not a way
@@ -36,7 +37,7 @@ FILE = 'drops.json'                               # in the map's cache, geometry
 JOIN = 1.5                                        # yalm: drops this near, between the same floors, are one
 
 
-def grounds(s, floor, doors, climb):
+def grounds(s, floor, doors):
     """(the piece of ground each span of `floor` belongs to, -1 for the others; each piece's area in cells): what is joined on foot,
     through doors too."""
     piece, size = R.components(s, floor)
@@ -47,7 +48,7 @@ def grounds(s, floor, doors, climb):
             k = to[k]
         return k
     for d in doors:
-        at = {root(k) for k in np.unique(piece[R.portal_spans(s, d, climb, mask=floor)]).tolist()}
+        at = {root(k) for k in np.unique(piece[R.portal_spans(s, d, mask=floor)]).tolist()}
         for k in at:
             to[k] = min(at)
     to = np.array([root(k) for k in range(len(to))], np.int64)
@@ -58,7 +59,7 @@ def grounds(s, floor, doors, climb):
 def edges(s, piece, big, walked, params):
     """(the upper span, the lower span) of every place where walked floor ends and other ground begins lower down. `big`: which pieces
     count as ground, `walked`: the spans people reach."""
-    climb, cols, ob = params['climb'], R.Columns(s), W.Obstacles(s)
+    climb, cols, ob = over(params), R.Columns(s), W.Obstacles(s)
     fh, got = cols.fh, []
     for d, (di, dj) in enumerate(R.DIRS):
         a = np.flatnonzero(walked & (piece >= 0) & big[np.maximum(piece, 0)] & (s['nbr'][:, d] < 0))
@@ -83,11 +84,11 @@ def edges(s, piece, big, walked, params):
 
 
 def not_steep(s):
-    """The spans without the links that go up or down more than STEEP."""
+    """The spans without the links that go up or down more than STEEP, half a cell of height for the rounding."""
     fh, nbr = R.floor_h(s), s['nbr'].copy()
     for d in range(nbr.shape[1]):
         k = np.flatnonzero(nbr[:, d] >= 0)
-        nbr[k[np.abs(fh[k] - fh[nbr[k, d]]) > STEEP], d] = -1
+        nbr[k[np.abs(fh[k] - fh[nbr[k, d]]) > STEEP + s['ch'] / 2], d] = -1
     return {**s, 'nbr': nbr}
 
 
@@ -106,9 +107,9 @@ def drops(s, walked, floor, boxes, params):
     """[{at: (x, north), h: (upper, lower), long, area: (yalm² above, below), reached: whether people walk to the lower floor too}],
     the largest ground below first."""
     cs, doors = float(s['cs']), [b for b in boxes if b.kind == '_']
-    joined, whole = grounds(s, floor, doors, params['climb'])
+    joined, whole = grounds(s, floor, doors)
     s = not_steep(s)
-    piece, area = grounds(s, floor, doors, params['climb'])
+    piece, area = grounds(s, floor, doors)
     if len(area) and area.max() < HOLDS * whole.max():          # terraces with rough ramps all over (51/0): the bake's own steps then
         piece, area = joined, whole
     if not len(area):

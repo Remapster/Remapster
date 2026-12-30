@@ -120,7 +120,7 @@ class Cut:
     h_range: tuple        # floor heights (yalms) a cut line must lie at
 
 
-def cuts_from_features(frame, feats, climb):
+def cuts_from_features(frame, feats, near):
     """Door cuts from every `_` box, exit cuts from every departure or residential zone line."""
     out = []
     for f in feats:
@@ -144,7 +144,7 @@ def cuts_from_features(frame, feats, climb):
         wide = (ux, un) if sx >= sn else (vx, vn)          # width axis in world, to map (u right, v down)
         axis = (wide[0], -wide[1])
         floor = h - sh / 2
-        out.append(Cut(kind, p['rid'], poly, axis, (floor - climb - 0.5, floor + max(climb + 0.5, sh - 2.0))))
+        out.append(Cut(kind, p['rid'], poly, axis, (floor - near - 0.5, floor + max(near + 0.5, sh - 2.0))))
     return out
 
 
