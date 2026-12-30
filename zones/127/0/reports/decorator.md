@@ -1,14 +1,14 @@
 # Report of the decorator, 127/0, round r0
 
-No feedback and no findings in this round.
+A run for changed feedback: three remarks, no findings. Only the ends of the four walls of crystal changed.
 
-Drawn:
-- The four walls of crystal, as plain paper-coloured landmarks at their true places: one in each hall, two north of the plateau. Those in the halls cover the open wall ends. Those in the north have half-opacity lines, as nobody gets there.
-- A flat rock fill in the four boulder loops in the halls.
-- The exit label "Qufim Island" where the game map prints it, with its arrow after the end of the road. It is the only name on the game map besides the title.
+- **west-hall-crystal-ends**: done. The two straight lines are gone; the sides of crystal-west-hall meet in uneven points at 954,968 and 1150,1108. The long sides beside the hall are as they were. The wall ends at 970,998 and 1121,1106 meet the crystal's edge.
+- **east-hall-crystal-ends**: done. The two upright lines are gone; the sides of crystal-east-hall meet at 1222,1133 and 1396,1135. The sides between x 1254 and 1369 are as they were. The wall ends at 1254,1144 and 1369,1145 are covered.
+- **north-crystal-ends**: done. crystal-north-west narrows to 458,870 and 549,850, crystal-north-east to 675,846 and 800,846. The outlines run through the ends of wall-5 to wall-9, so no gap is left. Middle parts, paper colour and half opacity are kept.
 
-Left out: water and stairs (the brief lists no water; there are no lines of treads in the texture), the game map's hatching (L-04), and the fallen trunks, dead plants and small stones on the plateau, which the game map does not draw.
+Not changed: the four rock fills in the halls and the exit label "Qufim Island" with its arrow. The label check is clean. decor-check names three rock fills and crystal-north-west on wall-6, all intended (see the handoff).
 
 Unsure of:
-- Whether the two north crystals should be as strong as those in the halls. The game map draws all four alike; S-02 asks for half opacity where nobody can go.
-- Whether the rock fill is wanted, as the game map has no boulders.
+- The points of crystal-north-east are short and rather blunt: the cliff lines end only 4 to 8 px from the points the remark gives. Slimmer points would need those cliff lines to end nearer the middle of the crystal, or points farther out.
+- The south-east point of crystal-west-hall has a nearly level lower side, as it runs from the wall end at 1121,1106 to 1150,1108.
+- Whether the rock fill in the boulders is wanted, as the game map has no boulders.

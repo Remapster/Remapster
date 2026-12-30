@@ -52,6 +52,99 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #204",
+   "new_remarks": [
+    "decorator:west-hall-crystal-ends",
+    "decorator:east-hall-crystal-ends",
+    "decorator:north-crystal-ends"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "9ef7f7af269abb298e3b36f605b0cc8016a94b89",
+      "drawing.svg": "aa893897b7efdc2d45d4d44d41423490fbc07caa",
+      "labels.json": "bd8cdb9264363b6036584f15c15177ba59e487e3",
+      "map.svg": "99d9fecf5802e4f0d9697dc2634881cb4d4884fe"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "decorator",
+       "cell": "H-8/c4",
+       "severity": "low",
+       "category": "design",
+       "title": "The four boulders in the halls are filled with grey-brown instead of bare paper"
+      },
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "F-7/a4",
+       "severity": "low",
+       "category": "missing",
+       "title": "A thick trunk at the mouth of the north way is not drawn"
+      }
+     ],
+     "remarks": {
+      "decorator:east-hall-crystal-ends": "5e3dd4ceaa2e",
+      "decorator:north-crystal-ends": "39ae80ac8cd5",
+      "decorator:west-hall-crystal-ends": "a01face48181"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:west-hall-crystal-ends",
+     "decorator:east-hall-crystal-ends",
+     "decorator:north-crystal-ends"
+    ],
+    "remarks": {
+     "decorator:west-hall-crystal-ends": "a01face48181",
+     "decorator:east-hall-crystal-ends": "5e3dd4ceaa2e",
+     "decorator:north-crystal-ends": "39ae80ac8cd5"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+      "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+      "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+     },
+     "cartographer": {
+      "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+      "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+      "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+      "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
+      "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+     },
+     "decorator": {
+      "decorator.feedback.json": "f73d20c353dbeaf5ca85466ffd9ba0077ff96f29",
+      "drawing.svg": "aa893897b7efdc2d45d4d44d41423490fbc07caa",
+      "edges.geojson": "822eb6c24b383417590f4bc2a56a2bf2bff2bb51",
+      "features.geojson": "42d4fd259623791ade5a25221a083427e2a1e8dc",
+      "frame.json": "437512988031889783b55885cded6f2169c1acb9",
+      "trim.json": "43a284dcc1b063b868dd523191d4aa5e75528e10",
+      "walkable.geojson": "b594f50113b3953bbc70efae60c161bc9e291d88"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -69,6 +162,21 @@
    "by": "reviewer",
    "at": "2026-12-23",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 3 started: regeneration ticket #204; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
