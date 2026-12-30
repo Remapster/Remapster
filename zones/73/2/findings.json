@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "73/2",
- "next_id": 3,
+ "next_id": 4,
  "rounds": [
   {
    "loop": 1,
@@ -55,6 +55,38 @@
     "I-8": "corridor and stairs as before; the doorways are still a little narrow (F001)"
    },
    "summary": "Both arched halls now have a red one-way arrow across the ledge of their sunken north end, and nothing else changed. The map matches the data and the game map. Only the doorways are still drawn slightly too narrow."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T08:23Z",
+   "reviewed": {
+    "decor.svg": "61db430f1316161cf7f282db3037b5c2d579154d",
+    "drawing.svg": "29ab239bf0f1d1509139fe2cd3639639756dc622",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d71100cf2d21d0385195e0c19cb6ca05ff07015a"
+   },
+   "coverage": {
+    "F-6": "bare paper, nothing to draw; the tip of the curved end just touches its edge",
+    "G-6": "the curved lower end keeps its floor, its outer wall wall-18 is pale, the ledge round the platform is at full strength with its shadow; no arrow",
+    "G-7": "hall closed but for the corridor in the east; ledge full strength and joined to both side walls, no red arrow, platform clear",
+    "H-6": "bare paper, right: no floor between the two halls",
+    "H-7": "corridor joins the hall, both doorways open with about 7 px clear at true width; stairs begin where the texture has them; svgq doors says no line at _217 for the same wide gap, it is open as meant",
+    "I-6": "same drawing as G-6 (T-07): floor kept, wall-20 pale, ledge at full strength with its shadow, no arrow",
+    "J-6": "bare paper, nothing to draw; the tip of the curved end just touches its edge",
+    "I-7": "hall closed but for the corridor in the south; ledge joined to both side walls, no red arrow, platform clear",
+    "G-8": "bent corridor as in the texture and on the game map; both doorways open, about 7 px clear; svgq doors says no line at _218 only because the wall ends lie outside its strip, it is open as meant",
+    "H-8": "middle room with four open doorways, walls join, four flights of stairs where the heights climb, platform clear",
+    "G-9": "hall closed but for the corridor in the north, platform clear",
+    "H-9": "corridor turns to the southeast hall, both doorways open, about 7 px clear; door _215 has its opening; svgq doors says no line at it for the same reason, it is open as meant",
+    "I-8": "corridor from the northeast hall to the middle room, both doorways open; svgq doors says no line at _216 only because its gap is 9.6 px between end points, 7 px clear",
+    "I-9": "hall closed but for the corridor in the west, platform clear; no exit or name belongs here"
+   },
+   "remarks": {
+    "cartographer:lower-ends-unreached": "followed",
+    "decorator:no-arrows-north-halls": "followed"
+   },
+   "summary": "The curved lower ends of both north halls now read as out of reach: pale outer walls, the ledge at full strength with its shadow, and no red arrows. The doorways have about their true width. Halls, corridors and middle room match the data and the game map; only four tiny dark ends on the pale walls are left, for compose."
   }
  ],
  "findings": [
@@ -92,7 +124,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "The twelve doorways look narrower than they are",
@@ -111,6 +143,42 @@
      "by": "reviewer",
      "status": "open",
      "text": "The walls have not changed: the doorways still have 5 px clear where 6.4 px is true. The cartographer has not run since; it stays a blemish."
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All twelve doorways now have 10 px between the end points, centred on the same spots, so 7 px stay clear (true width 6.4 px). 9 px would need half px, as the centres lie on whole px (M-02). Nothing else about these walls changed.",
+     "changed": [
+      "wall-1",
+      "wall-2",
+      "wall-3",
+      "wall-4",
+      "wall-5",
+      "wall-6",
+      "wall-7",
+      "wall-8",
+      "wall-9",
+      "wall-10",
+      "wall-11",
+      "wall-12",
+      "wall-13",
+      "wall-14",
+      "wall-15",
+      "wall-16",
+      "wall-tbe64c",
+      "wall-t9263b",
+      "wall-t6a3b3",
+      "wall-tea7b8"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All twelve doorways have 10 px between the end points and about 7 px clear in the finished map, against 6.4 px true width. They stay centred and read as open."
     }
    ]
   },
@@ -167,6 +235,37 @@
    "title": "The one-way drops of the two arched halls have no red arrow",
    "text": "Both arched halls have a lower floor behind the ledge, 4.5 yalms down (0 to -4.5), with a sheer wall and no stairs or ramp back up. Map 73/7 has the same hall with the same 4.5 yalm drop, and a red one-way arrow (one-way-hall) across its ledge. Draw one arrow on each hall here in the same way (E-09): the tail on the hall floor in the south, the head on the lower floor in the north, across ledge-t4abaa at about (860, 836) and across ledge-t7ff53 at about (1116, 836). Also in: I-7.",
    "status": "fixed"
+  },
+  {
+   "id": "F003",
+   "role": "compose",
+   "cell": "G-6/a4",
+   "box": [
+    841,
+    832,
+    845,
+    836
+   ],
+   "ids": [
+    "wall-18",
+    "wall-20"
+   ],
+   "severity": "low",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The pale walls end in a dark stub at the ledge",
+   "text": "The last 1.7 px of wall-18 above the ledge, at (843, 833), are drawn at full strength while the rest of the line is pale (F-03). It shows as a small dark dot at zoom 1. In drawing.svg the wall is one piece with data-unreached, so the stub is made where compose joins it to the ledge. Right would be the pale line running down to the ledge's upper side. The same at (949, 833) and at both ends of wall-20, (1099, 833) and (1205, 833). Also in: I-6.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }

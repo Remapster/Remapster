@@ -19,13 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "d47e047eb41d5e23e15bb1cc23ec7473282b4e22",
+    "edges.geojson": "2862dac0b47f6991325d71d49050ba94e76fc7bd",
+    "features.geojson": "3b2633491e3ef495a960c1b892ea0c11c60430fa",
+    "frame.json": "b68895c17ede93c5cd626cf7a90ba584b4619518",
+    "trim.json": "55fd16ff296ad7ad1ffaa21af4d515fab9888f49",
+    "walkable.geojson": "b1ef432f24b07847c434e789afc2fe0518ffb835"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hall-drop",
-   "text": "The line at y 868 is a drop of about 4.5 yalms from the southern half of the hall (4 yalms) to the northern half (-0.4). The game map does not draw it. No stair or ramp joins the halves, so the northern floor is cut off on purpose: by the data it can only be reached by dropping down. Whether players really drop there is not known, so the decorator decides on a one-way arrow.",
-   "meant": true,
    "applies_to": {
     "box": [
      960,
@@ -34,18 +49,18 @@
      869
     ]
    },
+   "id": "hall-drop",
+   "meant": true,
+   "text": "The line at y 868 is a drop of about 4.5 yalms from the southern half of the hall (4 yalms) to the curved northern end (-0.4). The game map does not draw it. Nobody gets to the lower end: an unseen wall along the ledge and both sides of the bridge stops people from above and from below, and no stair or ramp leads down (remark lower-end-unreached). So its outer walls wall-t9769b, wall-1 and wall-t1d337 are pale on purpose (data-unreached), while the ledges, the hall's walls and the machine keep full strength and the floor stays. No way leads over this ledge, so it needs no one-way arrow; the arrow one-way-hall of the last run no longer fits.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "main-floor-no-exit",
-   "text": "The map has no zone line. The rooms, corridors and southern hall are joined to each other, and reach lists them as an island only because there is no exit to start from.",
-   "meant": true,
    "applies_to": {
     "box": [
      929,
@@ -54,6 +69,9 @@
      1087
     ]
    },
+   "id": "main-floor-no-exit",
+   "meant": true,
+   "text": "The map has no zone line. The rooms, corridors and southern hall are joined to each other, and reach lists them as an island only because there is no exit to start from.",
    "for": [
     "reviewer"
    ],
@@ -62,8 +80,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "machine",
-   "text": "The round machine is not on the game map. Outer line: the edge of the raised ring (6 yalms). Inner line: the open shaft, marked as a pit, because the data shows no way on from its bottom (-6). The bridge (4.9 yalms) ends free over the shaft. The step of 1.1 yalms between bridge and ring has no line, so the ring reads as reached from the ramp. The dashed rim under the 8 px bridge is left out, as there is no room for it.",
    "applies_to": {
     "box": [
      1003,
@@ -72,17 +88,17 @@
      869
     ]
    },
+   "id": "machine",
+   "text": "The round machine is not on the game map. Outer line: the edge of the raised ring (6 yalms). Inner line: the open shaft, marked as a pit, because the data shows no way on from its bottom (-6). The bridge (4.9 yalms) ends free over the shaft. The step of 1.1 yalms between bridge and ring has no line. By stops.geojson an unseen wall runs along both sides of the bridge, so people walk the ramp and the bridge but not the ring; the two small gaps from the ramp to the ring, at about (1018,862) and (1030,862), are left as they were. The dashed rim under the 8 px bridge is left out, as there is no room for it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "shared-walls",
-   "text": "Walls between neighbouring rooms are about 5 px thick in the data. Two 3 px lines would run together there, so each is one line and the corridor runs on up to it. The rooms keep their true place and size. The openings are drawn a little wider than the doors so that the ink leaves about the door's width. The trap door _21i at (1024,960) is plain floor.",
    "applies_to": {
     "box": [
      929,
@@ -91,6 +107,8 @@
      1087
     ]
    },
+   "id": "shared-walls",
+   "text": "Walls between neighbouring rooms are about 5 px thick in the data. Two 3 px lines would run together there, so each is one line and the corridor runs on up to it. The rooms keep their true place and size. The openings are drawn a little wider than the doors so that the ink leaves about the door's width. The trap door _21i at (1024,960) is plain floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -100,8 +118,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "stairs",
-   "text": "A flight of stairs across the whole corridor, from about y 983 (4 yalms, north) down to about y 1003 (0.4 yalms, south). It is plain floor in the drawing.",
    "applies_to": {
     "box": [
      1012,
@@ -110,6 +126,8 @@
      1005
     ]
    },
+   "id": "stairs",
+   "text": "A flight of stairs across the whole corridor, from about y 983 (4 yalms, north) down to about y 1003 (0.4 yalms, south). It is plain floor in the drawing.",
    "for": [
     "decorator"
    ],
@@ -118,8 +136,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "platforms",
-   "text": "Low platforms with blue-green tops, no water, stand at about (981,885), (1066,885), (960,992), (1088,992) and (1024,1056). They, their corner posts, the pillars and the loose machine parts have no line: low steps or small things.",
    "applies_to": {
     "box": [
      929,
@@ -128,6 +144,8 @@
      1087
     ]
    },
+   "id": "platforms",
+   "text": "Low platforms with blue-green tops, no water, stand at about (981,885), (1066,885), (960,992), (1088,992) and (1024,1056). They, their corner posts, the pillars and the loose machine parts have no line: low steps or small things.",
    "for": [
     "decorator",
     "reviewer"
@@ -151,6 +169,22 @@
    },
    "outputs": {
     "drawing.svg": "da679157c5e9dd58a0517ddf7c874bc6cdac6c8e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "d47e047eb41d5e23e15bb1cc23ec7473282b4e22",
+    "edges.geojson": "2862dac0b47f6991325d71d49050ba94e76fc7bd",
+    "features.geojson": "3b2633491e3ef495a960c1b892ea0c11c60430fa",
+    "frame.json": "b68895c17ede93c5cd626cf7a90ba584b4619518",
+    "trim.json": "55fd16ff296ad7ad1ffaa21af4d515fab9888f49",
+    "walkable.geojson": "b1ef432f24b07847c434e789afc2fe0518ffb835"
+   },
+   "outputs": {
+    "drawing.svg": "0f6641f143f8cb25c33e81a104aeeb4fe325fb7a"
    }
   }
  ]
