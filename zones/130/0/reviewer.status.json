@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -92,7 +92,68 @@
    "at": "2026-12-30",
    "why": "regeneration ticket #368",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "d8a2a02b53110b1e7eb9afc6aee0d70766294f23",
+      "drawing.svg": "61d62ff5ebee49aca5474be0f15bb1829676394f",
+      "labels.json": "4b364822385cc5c64ae8304ad15b9d0d248c0c2c",
+      "map.svg": "1ba32a6c55f169d2f391a4a3ae5236841ba61389"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "J-5/a1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Two of the four outer islands lack the light tone of their height"
+      },
+      {
+       "id": "F002",
+       "role": "decorator",
+       "cell": "H-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The dome's ribs stop short of its middle circle"
+      },
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "G-10/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two plinths on the south terrace lie on the ledge"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "J-6/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "wall-130 shows a small hook under the outer walkway"
+      },
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "H-6/b4",
+       "severity": "medium",
+       "category": "readability",
+       "title": "Map #1, #2 under The Shrine of Ru'Avitau crosses the ring's edge"
+      }
+     ],
+     "remarks": {},
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
@@ -122,6 +183,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #368; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
   }
  ]
 }
