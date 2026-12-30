@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -78,7 +78,54 @@
    "new_remarks": [
     "cartographer:openings-are-pits"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "a1aa04b5f1ffe100211ee77817311cf89507d3b2",
+      "drawing.svg": "5bb54845792cdffc4f5542122d018ddc6e308c70",
+      "labels.json": "d1780d6ff4ea1ae6d392b73e8c1346adc86d0c7d",
+      "map.svg": "19b5d248a2e8184a80a357ae20317e3b0b7b15c1"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "L-10/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the ruined walls: some square, some tapered"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "G-9/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The yard of iron fences on the South-West Island is not drawn"
+      },
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "J-7/b4",
+       "severity": "low",
+       "category": "missing",
+       "title": "Exit to Hall of Transferrence has no name: should it get one?"
+      }
+     ],
+     "remarks": {
+      "cartographer:openings-are-pits": "146ca5aa48ff"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -112,6 +159,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #515; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
