@@ -23,7 +23,7 @@ from .rules import NEAR, PX, UNITS, Atlas, Stop, is_exit
 
 REPO = os.path.realpath(os.path.join(os.path.dirname(__file__), '..', '..'))
 OUT = 'build/maps-pack'
-# The hand-drawn ways, each over all of the map that its name has, such as 7-0.png: by Spalose, from the first addon.
+# The hand-drawn ways and notes, each over all of the map that its name has, such as 7-0.png: by Spalose, from the first addon.
 ROUTES = 'addons/remapster2/routes'
 FORMAT = 4                    # crates/core/src/pack.rs
 COMPOSED_FORMAT = 2           # tools/mapgen/addon.py
