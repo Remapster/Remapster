@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "central-steps-arrow",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Map #1, H-8: take out the four thin stair lines in this tunnel, between (970,1000) and (1040,1072), and set one red one-way arrow across the northernmost of the four ledges. Tail at about (1019,1026), on the ground above that ledge; it crosses the ledge near (1022,1009); head at about (1025,982), on the clear low floor. That is about 45 px long; the tunnel is about 34 px wide there, so make the arrow small enough that floor stays free on both sides (L-06). This one arrow stands for the whole tunnel; it lies at a step that people only get down.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: these are no stairs but upright rock faces of about 2 yalms, by the height map and the 3D view. Tried in the game on 2026-12-30: at three of the four steps, the northernmost among them, people get down and never back up, so the tunnel leads only down, to the north. A step of more than 1 yalm in a tunnel is a one-way drop with a ledge line and a red arrow (W-05, E-09). Map #5 draws the same kind of steps in H-9 with ledges and one arrow (Z-01).",
+   "applies_to": {
+    "box": [
+     240.0,
+     248.0,
+     261.5,
+     270.0
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "east-steps-arrow",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Map #1, K-7 and the top of K-8: take out the four thin stair lines in this tunnel, between (1400,912) and (1462,980), and set one red one-way arrow across the southernmost of the four ledges. Tail at about (1417,958), on the ground above that ledge; it crosses the ledge near (1413,975); head at about (1408,1002), on the clear low floor. That is about 45 px long; the tunnel is about 32 px wide there, so make the arrow small enough that floor stays free on both sides (L-06). This one arrow stands for all four steps. The plank steps in C-6 stay as they are.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: these are no stairs but four upright rock faces of about 2 yalms, from wall to wall, with flat ground between them, by the height map and the 3D view. A walk simulated in the collision data comes down here and is stopped at the first face on the way up. A step of more than 1 yalm in a tunnel is a one-way drop with a ledge line and a red arrow (W-05, E-09). Map #5 draws the same kind of steps in H-9 with ledges and one arrow (Z-01). Tried in the game on 2026-12-30: over the four steps people get down and never back up.",
+   "applies_to": {
+    "box": [
+     347.5,
+     226.0,
+     367.5,
+     246.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

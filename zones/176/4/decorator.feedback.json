@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "steps-arrow",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Map #4, I-7: take out the four thin stair lines in this tunnel, between (1138,840) and (1204,910), and set one red one-way arrow across the easternmost of the four ledges. Tail at about (1183,888), on the ground above that ledge; it crosses the ledge near (1199,890); head at about (1227,894), on the clear low floor. That is about 45 px long; the tunnel is about 33 px wide there, so make the arrow small enough that floor stays free on both sides (L-06). This one arrow stands for all four steps.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: these are no stairs but four upright rock faces of about 2 yalms, from wall to wall, with flat ground between them, by the height map and the 3D view. A walk simulated in the collision data comes down here and is stopped at the first face on the way up. A step of more than 1 yalm in a tunnel is a one-way drop with a ledge line and a red arrow (W-05, E-09). Map #5 draws the same kind of steps in H-9 with ledges and one arrow (Z-01). Tried in the game on 2026-12-30: over the four steps people get down and never back up.",
+   "applies_to": {
+    "box": [
+     281.5,
+     208.5,
+     303.5,
+     229.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
