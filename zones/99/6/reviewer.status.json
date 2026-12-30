@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -234,7 +234,37 @@
    "new_remarks": [
     "decorator:no-gallery-arrow"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "d5cbfa9b8d3b2a1be40dbabd74272d6010b1e49c",
+      "drawing.svg": "aabebdf4c13f44f51290fd6ec39a24eaafdc25d1",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5ac56cbf2cbdd71de900eccdef3b0caa6b28312f"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "decorator",
+       "cell": "H-8/b2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The three spurs of the round deck lack their red one-way arrows"
+      }
+     ],
+     "remarks": {
+      "decorator:no-gallery-arrow": "28abc0ddec20"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -301,6 +331,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 4 started: regeneration ticket #441; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 4 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
