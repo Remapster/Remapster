@@ -57,6 +57,30 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "57118f287a7a01bf70237a1afa819fc1bdd6654f",
+    "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+    "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+    "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+    "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+    "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+    "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -119,20 +143,20 @@
   {
    "applies_to": {
     "box": [
-     790,
-     1310,
-     1370,
-     1580
+     640,
+     600,
+     1380,
+     1600
     ]
    },
    "id": "exit-names-place",
-   "text": "The two names Alzadaal Undersea Ruins stand on the open sea with long arrows: the land round both tunnels has no room.",
+   "text": "Three exit names stand on the open sea: the two Alzadaal Undersea Ruins south of the island, with long arrows, and since the numbers came the Arrapago Reef of z27g (Map #3), north-west of it. Beside the tunnel of z27g there is room for one name with its number only, and z27c has it (Map #5). The arrow of z27g ends on the land, 38 px below its name, so that its head lies on no coast line.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
    "applies_to": {
@@ -190,8 +214,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "f010-left-as-is",
-   "text": "F010 is not carried out: the remark g9-drop-arrow says to change nothing else on the map, and it goes before a finding. The arrow of z27c and the shared name are as they were. If the editors allow it, see the suggestion in the reply to F010.",
    "applies_to": {
     "box": [
      874,
@@ -200,12 +222,32 @@
      1082
     ]
    },
+   "id": "f010-left-as-is",
+   "text": "F010 (accepted) stays as it was: the arrow of z27c still ends about 95 px below the shared name. The name of z27c did not have to move for the number.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-29"
+   "at": "2026-12-30"
+  },
+  {
+   "id": "bushes",
+   "text": "By the remark bushes-not-hills all hills and both mountains are gone, also mountain-1 and mountain-2, which F009 had asked for: the remark goes before the finding. 82 bushes in 29 clumps of two to five stand where the game map draws its clusters. Four clusters are moved or left out: those at 925,845 and 865-920,815 are one clump east of the tunnel of z27g; the one at 920,910 and the one at 1225,1008 lie under the names of z27c and z27a and have no bushes of their own.",
+   "applies_to": {
+    "box": [
+     720,
+     710,
+     1300,
+     1392
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -259,6 +301,42 @@
    "outputs": {
     "decor.svg": "65dfc4fb4335d8f6ea3f976184eac6836bf3e2f3",
     "labels.json": "4432f43bdd7b14f3340511d2c0dcaa1252f12051"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "57118f287a7a01bf70237a1afa819fc1bdd6654f",
+    "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+    "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+    "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+    "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+    "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+    "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+   },
+   "outputs": {
+    "decor.svg": "924bd0656bf7eb79bf6d4f9225380b7f94b3cf49",
+    "labels.json": "4432f43bdd7b14f3340511d2c0dcaa1252f12051"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "57118f287a7a01bf70237a1afa819fc1bdd6654f",
+    "drawing.svg": "22c935b267dc0c10c269a40ff9f1b5f6afeb14ef",
+    "edges.geojson": "5c89d170a6d83f290627dd26791423c6c9bdc949",
+    "features.geojson": "41576ae08e55e042ad70045cc87c0a685a27e645",
+    "frame.json": "84849c87e504b8976c346347341f71b59cc426c4",
+    "trim.json": "ff46cb090cec87fde7cc582ed22f0bb878b7892d",
+    "walkable.geojson": "0b395105cda181086e88d6ee17e0eeee29c7215c"
+   },
+   "outputs": {
+    "decor.svg": "39775658fc434ad659579e045497cd9d6dd6fc7f",
+    "labels.json": "11a11f0325f0f9ce00fbe4e35fca35be2f816821"
    }
   }
  ]
