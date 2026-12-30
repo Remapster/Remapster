@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "decorator",
@@ -39,6 +39,20 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "560405b21849aee5350278bbc46ff41f22ad3a04",
+    "drawing.svg": "0d2f75711e36e443fdc5b65ab7fd57340a4a198e",
+    "edges.geojson": "91d2de69f8e6f34b31f27afbf4a5dd0d969c44e0",
+    "features.geojson": "f9d29aa95b70e5ec3887bad274eb944ba07ff8ce",
+    "frame.json": "d3b9c41b99c7e2e7d632bf04e5cd63938ab68f5b",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "4d3e7fbed960db04c4a91411264a8f0edb8b80e4"
+   }
   }
  ],
  "handoff": [
@@ -91,20 +105,6 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
-  },
-  {
-   "id": "far-cliffs-pale",
-   "text": "W-06 names this map: the far cliffs south and east of the field (G-10 to J-10) that nobody gets to are to be pale. In drawing.svg no line has data-unreached=\"1\", and the preview shows them all at full strength.",
-   "applies_to": {
-    "sub_area": "outer-cliffs"
-   },
-   "for": [
-    "cartographer",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-30"
   },
   {
    "id": "outpost-no-building",
