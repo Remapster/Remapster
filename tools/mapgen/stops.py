@@ -33,6 +33,7 @@ SHORT_WALL, POST = 6.0, 12.0    # yalms across: a wider unseen wall is worth a l
 PIECE = 1.5             # the length in which a wall is looked at
 GAP, DROP_GAP = 3.0, 5.0      # pieces of one wall, or of one drop, this far apart are one line
 MIN_GROUND = 400        # places, 100 square yalms: ground a map shows
+FAR = 3000              # yalms from the middle of the world: no zone is so wide
 NOOK = 100              # places, 25 square yalms: less than this is no place to go to
 SAMPLES = np.array([(1/3, 1/3, 1/3), (.7, .15, .15), (.15, .7, .15), (.15, .15, .7), (.45, .45, .1), (.45, .1, .45), (.1, .45, .45)])
 SIDES = ('E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE')
@@ -119,6 +120,25 @@ def seeds(bundle, client, ground, part, on_floor):
     if not out and len(first):
         out = [first[np.argmax(large)]]
     return np.unique(np.array(out, np.int64))
+
+
+_kept = {}              # the last map's ground, for the stage after this one: it takes up to a minute to make
+
+
+def ground_of(tris):
+    """(the walker.Ground of the zone outside the rooms, the mask of its triangles)."""
+    tri = np.stack([tris[c] for c in 'abc'], 1)
+    street = (tris['source'] == 0) & near_the_map(tri)    # the rooms are other data, which the tries did not cover
+    return W.Ground(tri[street], tris['normal'][street]), street
+
+
+def take_ground(bundle, client):
+    """The walker.Ground of the zone outside the rooms: the one `find` has just made, or a new one."""
+    ground = _kept.pop(bundle.map, None)
+    _kept.clear()
+    if ground is None:
+        ground, _ = ground_of(zonecut.collision(bundle, client))
+    return ground
 
 
 # ---- the lines -------------------------------------------------------------------------------------------------------------
@@ -365,15 +385,22 @@ def compass(points):
     return SIDES[round(math.degrees(math.atan2(right[1], right[0])) / 45) % 8]
 
 
+def near_the_map(tri):
+    """A mask of the triangles (T, 3, 3) less than FAR from the middle. Zone 261 has a lost object ten million yalms away, and
+    the grids would reach as far."""
+    return (np.abs(tri[:, :, :2]) < FAR).all((1, 2))
+
+
 def find(bundle, client):
     """The lines of the map, each a dict (`wall_lines`, `drop_lines`)."""
     frame = bundle.frame()
     tris = zonecut.collision(bundle, client)
     own = collision.own(tris, frame)
-    street = tris['source'] == 0                          # the rooms are other data, which the tries did not cover
-    ground = W.Ground(np.stack([tris[c][street] for c in 'abc'], 1), tris['normal'][street])
+    ground, street = ground_of(tris)
+    _kept[bundle.map] = ground
     placed, _ = zonecut.scene(bundle, client, 'zone')
-    drawn = drawn_faces(np.concatenate([p.xnh[p.tri] for p in placed if p.source == 0] or [np.empty((0, 3, 3))]))
+    seen = np.concatenate([p.xnh[p.tri] for p in placed if p.source == 0] or [np.empty((0, 3, 3))])
+    drawn = drawn_faces(seen[near_the_map(seen)])
     walls = unseen(ground, drawn)
     part = ground.parts()
     size = np.bincount(part)[part]

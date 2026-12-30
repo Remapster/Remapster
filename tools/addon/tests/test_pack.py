@@ -74,10 +74,12 @@ class Pack(unittest.TestCase):
         self.assertEqual({n: b for n, b in files.items() if n.startswith('route-')}, {'route-7-1.png': b'way'})
         zones = json.loads(files['index.json'])['zones']
         self.assertTrue(all(of['route'] is True for zone in zones.values() for of in zone['maps'].values()))
+        self.repo.text(f'{pack.ROUTES}/7-1.svg', '<svg/>')
+        self.assertEqual({n: b for n, b in self.build().items() if n.startswith('route-')}, {'route-7-1.svg': b'<svg/>'})
 
     def test_the_ways_of_the_repository(self):
         # Only of Attohwa Chasm: Abyssea - Attohwa looks nearly the same, but its slopes are others.
-        self.assertEqual(os.listdir(os.path.join(pack.REPO, pack.ROUTES)), ['7-0.png'])
+        self.assertLessEqual(set(os.listdir(os.path.join(pack.REPO, pack.ROUTES))), {'7-0.png', '7-0.svg'})
         alike = [m.key for m in pack.Atlas(pack.REPO).maps.values() if m.key == '7/0' or m.home == '7/0']
         self.assertEqual(alike, ['7/0'])
 

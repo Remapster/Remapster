@@ -8,7 +8,7 @@ use rm_core::{
     draw::Pixels,
     map_look::{MapLook, MapTint, Sheet, Tone},
     read::Colour,
-    work::{TILE, TILE_MAP, TileKey},
+    work::{TILE, TileKey},
 };
 use std::collections::BTreeSet;
 
@@ -55,7 +55,7 @@ impl Maps {
     /// Reads the hand-drawn way of the map that was loaded, once.
     pub fn read_route(&mut self, folders: &Folders) -> Result<(), String> {
         let Some((file, ..)) = self.map.as_ref().filter(|_| self.route.is_none()) else { return Ok(()) };
-        let read = guarded(|| Route::read(&pack::route(&folders.maps, file)?));
+        let read = guarded(|| Route::read(&folders.maps, file, &self.fonts));
         let (route, why) = match read {
             Ok(route) => (Some(route), Ok(())),
             Err(why) => (None, Err(why)),
@@ -105,10 +105,9 @@ impl Maps {
     }
 }
 
-fn tile(tree: &Tree, [level, x, y]: [u8; 3], data: Vec<u8>) -> Pixels {
-    let scale = (TILE_MAP << level) as f32 / tree.size().width();
-    let from = [x, y].map(|n| i32::from(n) * TILE_MAP as i32 - 1);
-    svg::draw(tree, [scale; 2], from, TILE, TILE, data)
+fn tile(tree: &Tree, tile: [u8; 3], data: Vec<u8>) -> Pixels {
+    let (scale, from) = svg::place(tree, tile);
+    svg::draw(tree, scale, from, TILE, TILE, data)
 }
 
 /// The style rules that change a map from the colours of `ours` into those of `look`.
@@ -212,6 +211,7 @@ fn lines_of_the_grid(look: &MapLook) -> (Colour, bool) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use rm_core::work::TILE_MAP;
 
     const MAP: &str = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 1'><style>.rm-wall{fill:#432206}#grid{mix-blend-mode:multiply}</style>\
         <path class=\"fill-paper\" fill='#edd08e' d='M0 0H4V1H0Z'/><path class=\"rm-wall fill-wall\" d='M0 0H1V1H0Z'/>\

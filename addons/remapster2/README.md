@@ -124,7 +124,7 @@ On Windower the addon binds these keys, as `//bind` does: Alt+M while the full m
 | `hidecompass` | hides the game's own compass with its clock and position, or gives it back |
 | `lock` | the minimap lets clicks through to the game, or keeps them |
 | `top`, `under` | draws the minimap over the game's interface or under it |
-| `layer monsters` | shows or hides one of `travel`, `shops`, `npcs`, `monsters`, `players`, `party`, `pins` and `route`: in the full map while it is open, else in the minimap |
+| `layer monsters` | shows or hides one of `travel`, `shops`, `npcs`, `monsters`, `players`, `party` and `pins`: in the full map while it is open, else in the minimap. `route` is only on the full map |
 | `watch Leaping Lizzy` | puts a ring around the dots with that name, in capitals or not, with quotes or without |
 | `unwatch Leaping Lizzy`, `unwatch` | takes it away from that name, or from all of them |
 | `show`, `hide` | turns the map on and off |
@@ -172,9 +172,9 @@ The switches at the left of the full map belong to the full map; `layer` has tho
 
 ## Routes
 
-Attohwa Chasm has a route that Spalose drew by hand for the first addon. The layer `route` shows it, off at the start: a switch at the left of the full map, below the pins, an entry in the right-click menu and in the menu of the minimap's layers, and `rmap layer route`. Only a map that has one has the switch. It has no route in Abyssea - Attohwa, whose slopes are others.
+Attohwa Chasm has a route that Spalose drew by hand for the first addon. The layer `route` shows it, off at the start: a switch at the left of the full map, below the pins, an entry in the right-click menu, and `rmap layer route` while the full map is open. Only a map that has one has the switch. The minimap never shows it, also when settings from version 0.2.0 have it on there. It has no route in Abyssea - Attohwa, whose slopes are others.
 
-The picture is `routes/<zone>-<map>.png`, 2048 by 2048, over the whole map. `tools/addon/pack.py` puts it into the pack and says `route` of the map in the index. `raster/src/route.rs` lays it over the finished tiles, as the paper is, so it is as sharp as they are and lies under names, markers and dots. It has its own colours in every theme.
+It is a picture, `routes/<zone>-<map>.png` of 2048 by 2048 pixels, or a drawing, `routes/<zone>-<map>.svg`, over the whole map. With both, the drawing counts. `tools/addon/pack.py` puts it into the pack and says `route` of the map in the index. `raster/src/route.rs` lays it over the finished tiles, as the paper is, so it lies under names, markers and dots. A drawing is as sharp as the map at every zoom. It is square, has plain shapes without blur and without a picture inside, and at most 4 MB. Of a picture, at the closest zoom, 32 pixels for a unit of the map, each pixel is 8 wide on a screen 1080 high. That of Attohwa Chasm is painted with a soft brush, so it only gets softer, and the frayed edges show a little of the pixels. It has its own colours in every theme.
 
 ## What moves
 
@@ -184,7 +184,7 @@ The drawbridge of Port Bastok is on the maps as it stands in the game: when it g
 
 **How a door stands** is in the game's own table, as the characters are. `game/src/movers.rs` looks for the doors in it five times a second and at their state in every frame: 8 is a free way and 9 a closed one. It counts only while the game knows it, which is when the door is in the world and not out of date. The core puts the two together by the door's four letters, and keeps the last state for one second.
 
-**Ships** are on the maps of ten ports where the game draws them, from the moment they come in sight until they are gone. A ship is a picture of the theme, as large as the real one, and turned with it. It is as sharp as the walls: `core/src/moving_art.rs` asks for it anew when the tiles have another level, on a sheet of its own of at most 2 MB on a screen 1080 high, once a ship is in view. The one from before shows until then. It lies under names, markers and dots. On the full map it ends with the sheet. `game/src/crowd.rs` takes the place and the direction from the object that the game draws. They count only if that begins like a ship, which `client::ship` finds out once at the start. After an update of the game that moves them there are no ships, and chat says so.
+**Ships** are on the maps of ten ports where the game draws them, from the moment they come in sight until they are gone. A ship is a picture of the theme, as large as the real one, and turned with it. It is as sharp as the walls: `core/src/moving_art.rs` asks for it anew when the tiles have another level, on a sheet of its own of at most 2 MB on a screen 1080 high, 8 MB at the two closest steps of the zoom, once a ship is in view. The one from before shows until then. It lies under names, markers and dots. On the full map it ends with the sheet. `game/src/crowd.rs` takes the place and the direction from the object that the game draws. They count only if that begins like a ship, which `client::ship` finds out once at the start. After an update of the game that moves them there are no ships, and chat says so.
 
 **Lifts** are on the maps where their platform is. It is solid when it is within 2 yalms of your height, and from 5 yalms on only its trace is left. On another map of the zone than yours, the height of the ground there counts, `floors` in the pack. While the platform moves it has an arrow, up or down. Both are pictures of the theme, as sharp as the walls in the way of a ship. The height comes from the object that the game draws, which has to be of the class of lifts (`client::lift`). Without that class there are no lifts, and chat says so. The place comes from the pack, as the game's table can have the wrong one.
 

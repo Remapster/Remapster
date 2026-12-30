@@ -100,6 +100,7 @@ For a role, feedback ranks first, then the style guide, then the role guide. Fin
 | **ledge** | the line drawn at a drop | edge |
 | **barrier** | a rock face or thin wall that the floor data runs across, as setup lists it in `barriers.geojson`. Data, not a drawn line | obstacle |
 | **unseen wall** | a wall that stops people in the game with nothing drawn along it, as setup lists it in `stops.geojson` | invisible wall |
+| **reachable floor** | the part of the walkable floor that people get to from the exits, as setup lists it in `reachable.geojson`. The rest is **out of reach**, or **doubtful** where the data cannot tell | playable area |
 | **landmark** | a thing people find their way by, such as a fountain; the decorator draws it | ornament, for a thing |
 | **ornament** | only the decoration of the finished map, such as the title banner, the nation's banner and the compass | - |
 | **paper sheet** | Spalose's old paper, laid over every finished map. In `map.svg` it is the drawing layer `texture`. Roles see flat paper instead | parchment |

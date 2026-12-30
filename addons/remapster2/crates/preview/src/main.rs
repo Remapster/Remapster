@@ -70,7 +70,7 @@ const USAGE: &str = "rm-preview PACK ZONE-MAP EAST NORTH HEADING ZOOM WIDTHxHEIG
   --lift DOOR,HEIGHT,WAY   a lift such as @6l0 is so high, in yalms, and runs up, down or not at all: 1, -1 or 0
   --close DOOR,AGE a door of the game such as _6ke, open until then, has closed so many seconds ago: a bridge goes up, a gate closes. The last AGE is that of all
   --free DOOR      a door of the game such as _472 whose way is free
-  --layer NAME     switches a layer on or off, in both views";
+  --layer NAME     switches a layer on or off, in both views; the route only on the full map";
 
 static GAME: OnceLock<PathBuf> = OnceLock::new();
 
@@ -201,7 +201,9 @@ fn run() -> Result<(), String> {
             "--free" => frees.push((Door::try_from(all.next().ok_or(USAGE)?)?, true)),
             "--layer" => {
                 let layer = Layer::from_name(&all.next().ok_or(USAGE)?).ok_or(USAGE)?;
-                then.extend([ViewKind::Minimap, ViewKind::Full].map(|view| Action::ToggleLayer(view, layer)));
+                let views =
+                    [ViewKind::Full, ViewKind::Minimap].into_iter().take(if layer == Layer::Route { 1 } else { 2 });
+                then.extend(views.map(|view| Action::ToggleLayer(view, layer)));
             }
             option if option.starts_with("--") => return Err(USAGE.into()),
             _ => arguments.push(argument),

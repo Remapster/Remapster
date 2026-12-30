@@ -197,9 +197,10 @@ def _fill(z, maps, left, at, folder, repo):
         if os.path.exists(os.path.join(b.zone, S.WALKABLE)):
             with open(os.path.join(b.zone, S.WALKABLE), encoding='utf-8') as fh:
                 put(f'{here}/{S.WALKABLE}', text=json_text(S.walkable_doc(json.load(fh))))
-        if os.path.exists(os.path.join(b.zone, S.STOPS)):
-            with open(os.path.join(b.zone, S.STOPS), encoding='utf-8') as fh:
-                put(f'{here}/{S.STOPS}', text=json_text(LY.px_geojson(json.load(fh))))
+        for name in (S.STOPS, S.REACHABLE):
+            if os.path.exists(os.path.join(b.zone, name)):
+                with open(os.path.join(b.zone, name), encoding='utf-8') as fh:
+                    put(f'{here}/{name}', text=json_text(LY.px_geojson(json.load(fh))))
         names_in = lambda d: sorted(os.listdir(d)) if os.path.isdir(d) else []
         layers = [n for n in names_in(b.extract) if n.startswith(S.IMAGES) or n == WALLS]     # as its own reviewer's
         for n in layers:

@@ -248,8 +248,9 @@ fn a_gate_closes_the_way_or_draws_back_to_one_end() {
 fn a_gate_is_seen_from_far_away_and_as_sharp_as_the_map() {
     for full in [false, true] {
         let mut b = at_the_gate(full, &[false]);
+        b.now.at.east = -7.9; // in it, or it would end at the minimap's rim
         let mut seen = [false; 2];
-        for closer in [vec![false; 9], vec![true; 12]].concat() {
+        for closer in [vec![false; 9], vec![true; 14]].concat() {
             b.g.core.act(if closer { Action::ZoomIn } else { Action::ZoomOut });
             b.g.settle(&b.now);
             (_, b.corner, b.scale) = b.g.renderer.view(&b.g.list).unwrap();
@@ -309,7 +310,7 @@ fn a_ship_is_as_sharp_as_the_map() {
         ship.at.east = 0.0;
         b.g.moving.ships = vec![ship];
         b.g.settle(&b.now);
-        for closer in [vec![false; 9], vec![true; 12]].concat() {
+        for closer in [vec![false; 9], vec![true; 14]].concat() {
             b.g.core.act(if closer { Action::ZoomIn } else { Action::ZoomOut });
             while b.g.frame(&b.now) {
                 assert!(b.g.list.batches.iter().any(|b| b.tex == Tex::Moving), "the last one stays until then");

@@ -182,7 +182,8 @@ class Server(Base):
         got = self.get(f'/file?w={self.w}&map=900&area=run&path=agent-in/out/drawing.svg')
         self.assertEqual(got, (200, MAP.encode()))
         for path in ('ref/art.png', '..%2Fwork%2Fcache%2F900%2F0%2Fref%2Fart.png', 'img/maps/900.png',
-                     'addons/remapster/img/maps/900.png', 'assets/examples/style/900.png', 'addons/remapster2/routes/900.png'):
+                     'addons/remapster/img/maps/900.png', 'assets/examples/style/900.png', 'addons/remapster2/routes/900.png',
+                     'addons/remapster2/routes/900.svg'):
             self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=cache&path={path}')[0], 404, path)
         self.assertEqual(self.get(f'/file?w={self.w}&map=900&area=run&path=..%2F..%2F..%2F..%2Flocal.settings.json')[0], 404)
 

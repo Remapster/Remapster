@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "215/0",
- "next_id": 3,
+ "next_id": 6,
  "rounds": [
   {
    "loop": 1,
@@ -121,6 +121,63 @@
     "L-10": "the outer wall is closed, as before"
    },
    "summary": "Both findings of the last review are put right: the red arrow at ledge-4 has the original's size with floor free on both sides, and the rock beside wall-515 stands alone with ground round it. Nothing else in the map changed, and no new fault was found."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T00:38Z",
+   "reviewed": {
+    "decor.svg": "9fb4dfc7acaa1549e348d0f27b57738c125b6b84",
+    "drawing.svg": "2054b4c117b13a55c674c25039a26f93d56adda7",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b",
+    "map.svg": "f7fc1dc5fc38e14f9da0a67f012d3e22535f7218"
+   },
+   "coverage": {
+    "S1": "the ways of the west maze are dark up to their walls and the hills are pale and closed; no strip missing",
+    "S2": "ways-west follows the outer cliff and every hill; gas-2 lies across its gap",
+    "S3": "gas-2, gas-3, gas-13 and gas-15 lie across their gaps with the way running on; the hills are closed",
+    "S4": "gas-4 and gas-5 are in their gaps, the boulder chain at (841,1085) is closed, the ways are dark right up to the walls",
+    "S5": "the tunnels at G-6 and H-7 end closed with nothing drawn behind them, no name and no arrow",
+    "S6": "ways-east fills the open ground to the cliff; gas-11 lies across its gap and the rocks are closed",
+    "S8": "gas-14 and gas-16 lie in their gaps, the ways run on dark round each hill; the leader of Parradamo Tor crosses hills as on 7/0",
+    "S9": "gas-1 and gas-9 are in their gaps with the way running on; ways-east meets the outer cliff",
+    "S10": "wall-715 stands free of wall-515, with dark floor all round it; the boulder chain at (1470,1124) is closed, gas-10 is in its gap",
+    "S11": "gas-6 is in its gap, hills closed, dark ground up to every wall",
+    "S12": "the G-10 tunnel ends closed with nothing behind it, no name and no arrow; the west ways are clean",
+    "S13": "gas-8 and gas-12 are in their gaps, wall-712 takes in the rock at its north tip, the ways are clean to the outer cliff",
+    "S14": "gas-7 is in its gap, every hill and rock is closed, ways-east goes round all of them",
+    "S7": "the Tor's ledges fit the heights and stay apart, but floor-457 takes in the top of a skeleton on the cliff at (1265,1170) to (1271,1172)",
+    "whole": "beside 7/0 only the three exits with their names and arrows are gone, as the game has it; the chasm, bridges, hills and both names are there, and no other way, water or building differs"
+   },
+   "remarks": {
+    "cartographer:tor-fine-lines": "followed but for one ledge: the west end of floor-457 is not the ledge's true width, see the new finding. The other eight floors that changed fit the heights of 215/0",
+    "decorator:tor-fine-lines": "followed: thin, even, smooth lines along the floor, no arrows and no route; the line at the west end of floor-457 has to follow once that floor is put right",
+    "reviewer:tor-fine-lines": "looked at close up and measured against the heights of 215/0: one finding, on floor-457; outside the Tor nothing to raise"
+   },
+   "summary": "The Tor has smooth ledges on quarter px that follow this zone's heights, and the two mazes, the gas marks and the closed tunnels are as they should be. One redrawn ledge of the Tor, floor-457, is wrong: at its west end it takes in the top of a skeleton that hangs on the cliff below it."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T00:46Z",
+   "reviewed": {
+    "decor.svg": "24169c9e9693a6e7e34339eed24a6abcd89c721e",
+    "drawing.svg": "2e1cfef573476917986803460e86470c6ad00114",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b",
+    "map.svg": "3c840f899e5da77e656267cda04d343d8711a415"
+   },
+   "coverage": {
+    "I-8": "unchanged: open plain to the outer cliff, the tunnel's mouth open",
+    "J-8": "unchanged: gas marks in their gaps, the Tor's north-west ledges apart and lined",
+    "I-9": "unchanged: cliff, rocks and hills closed, ways dark",
+    "J-9": "floor-457 now ends at the ledge's edge, with its cliff line along it and rock below; the other ledges are as before",
+    "K-8": "unchanged: gas-1 and gas-9 in their gaps, the Tor's north-east ledges as before",
+    "K-9": "unchanged: both ways up onto the lowest ledge are open, gas-10 in its gap; the narrow way at (1419,1193) has open floor, so what reach says is no fault",
+    "I-10": "unchanged: the outer cliff is whole and the plain open",
+    "J-10": "unchanged: gas-7, gas-8 and gas-12 in their gaps, hills closed",
+    "K-10": "unchanged: wall-715 stands free, hills and rocks closed, ways dark"
+   },
+   "summary": "The west end of floor-457 is put right: it ends at the ledge's edge with its cliff line along it. Nothing else changed since the last review, and there is no new fault."
   }
  ],
  "findings": [
@@ -219,6 +276,135 @@
      "by": "reviewer",
      "status": "fixed",
      "text": "wall-515 runs along the foot of the hill as in the heights, the rock is the closed outline wall-715 on the ring in the texture, and the darker ground fills the gap between them"
+    }
+   ]
+  },
+  {
+   "id": "F003",
+   "role": "cartographer",
+   "cell": "J-9/b3",
+   "box": [
+    1264,
+    1168,
+    1273,
+    1174
+   ],
+   "ids": [
+    "floor-457",
+    "cliff-1",
+    "cliff-faces"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "The west end of floor-457 lies on a skeleton below the ledge, not on the ledge",
+   "text": "In this run floor-457 was made longer to the west, to x 1265, and wider to the south. The part it gained is not the ledge. The texture shows a pale row of bones from about (1265,1170) to (1275,1173), and in 3D (./mg view 215 0 --at 1266,1170 --yaw 100 --pitch -25 --height 0) it is a spine with ribs that hangs on the cliff face, lower than the ledge. The heights show the edge between them: at x 1267 they fall from -0.7 at y 1170 to -3.3 at y 1170.5, at x 1268 from -0.7 at y 1170.5 to -3.3 at y 1171, at x 1269 from -1.2 at y 1171 to -2.9 at y 1171.5, and at x 1270 from -0.3 at y 1171 to -2.4 at y 1171.5. That is a step of 1.7 to 2.6 yalm inside one floor, with no line, so the ledge looks about twice as wide as it is and seems to go on west to 1265. Right: the ledge at about -0.3 to -0.7 ends at that edge, which runs from about (1266.5,1169.5) by (1267.5,1170.5) and (1268.5,1171) to (1270.5,1171.5), nearly as 7/0 has it. What lies south and west of it is cliff, with no floor on the bones, as nothing shows that people can stand there. The decorator then draws the cliff line along that edge again, with the rock colour below it. East of about x 1271 the floor can stay as it is.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Right: the part added in r0 lay on the bones, about 2 to 3 yalm under the ledge. floor-457 now ends in the west at (1266.5,1169.5), and its edge runs by (1267.5,1170.5) and (1268.5,1171) to (1270.5,1171.5). There is no floor on the bones west of that. From about x 1271 on it is as before. The cliff line and the rock colour along the edge are the decorator's; the handoff tor-floors says where. The other floors made longer in r0 were looked at again in the heights and in 3D: none of them lies on bones.",
+     "changed": [
+      "floor-457"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-457 now starts at (1266.5,1169.5) and its south edge follows the step in the heights to (1270.5,1171.5); the bones west and south of it are rock colour with no floor, and cliff-1 runs along the edge. No step over 1.3 yalm is left inside that floor."
+    }
+   ]
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "E-8",
+   "box": [
+    632,
+    1018,
+    643,
+    1034
+   ],
+   "ids": [
+    "floor-100",
+    "wall-682",
+    "wall-t43ee9.1",
+    "wall-627",
+    "wall-t97330",
+    "wall-t97330.1"
+   ],
+   "severity": "medium",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "Two mended wall spots of 7/0 are not on this map yet",
+   "text": "The original, 7/0, was mended at two spots of the west plain, and this map still has the old lines there as its own, so an update from 7/0 does not bring them. (1) At (638,1025) wall-682 is grown onto the plain's edge. Right looks like this: wall-t43ee9.1 goes on in one line from (633,1021) by (632,1025) to (633,1030), and wall-682 is a small closed rock of its own, (638,1022) (640,1022) (641,1024) (641,1028) (639,1030) (637,1028) (637,1024), with the gap west of it open. (2) At (765,971) and (759,973), in F-8, two stubs stick out where the hill wall-627 meets the plain's edge. Right looks like this: wall-627 and wall-t97330.1 meet in one point, (767,969), with (767,966) on the hill's east side before it, and wall-627 and wall-t97330 meet in (757,973). floor-100 follows at both spots. The simplest way is to take these six shapes from the drawing of 7/0 as they are: they differ nowhere else. The remark tor-fine-lines says to change nothing outside the Tor: that was for the run of 2026-12-29 alone, and this is later.",
+   "history": [
+    {
+     "by": "remy",
+     "at": "2026-12-30T01:01Z",
+     "status": "open",
+     "text": "raised by the coordinator, after the run"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-30T01:01Z",
+     "text": "Passed on by remy: Akaden said yes to bringing the two mended wall spots of 7/0 to this map, with the next change to it and not in a run of their own. So the sentence of tor-fine-lines on faults outside the Tor does not hold for them.",
+     "severity": "medium",
+     "set": {
+      "severity": [
+       "low",
+       "medium"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "F005",
+   "role": "decorator",
+   "cell": "E-8",
+   "box": [
+    632,
+    1018,
+    643,
+    1034
+   ],
+   "ids": [
+    "ways-west"
+   ],
+   "severity": "low",
+   "category": "correctness",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "The dark ground follows the two mended wall spots of the west plain",
+   "text": "It belongs to the cartographer's finding on wall-682 and wall-627. Once those walls are moved, ways-west has to reach the new wall lines, or pale patches show: round the rock in the box (633,1019) to (642,1033), its gap in the west too, and in F-8 along the hill wall-627 and the plain's edge, in the box (752,938) to (775,976). While the walls are as they were, leave it. The remark tor-fine-lines says to change nothing outside the Tor: that was for the run of 2026-12-29 alone, and this is later.",
+   "history": [
+    {
+     "by": "remy",
+     "at": "2026-12-30T01:01Z",
+     "status": "open",
+     "text": "raised by the coordinator, after the run"
+    },
+    {
+     "by": "Akaden",
+     "at": "2026-12-30T01:01Z",
+     "text": "Passed on by remy: Akaden said yes to bringing the two mended wall spots of 7/0 to this map, with the next change to it and not in a run of their own. So the sentence of tor-fine-lines on faults outside the Tor does not hold for them."
     }
    ]
   }
