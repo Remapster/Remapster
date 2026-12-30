@@ -25,7 +25,7 @@ UNITS = 512
 FLOOR = 'terrain.gen.walkable-L'     # the groups of map.svg with the drawn floor, one for each level (mapgen's SPEC 11)
 NEAR = 24 / PX                # a marker stands on a floor that is this near
 BESIDE = 32                   # an exit is at most one grid cell from the floor: an icon may stand at the end of the drawn way
-DECKS = 100                   # as many boxes as the addon takes for a ship (crates/core/src/pack.rs)
+DECKS = 100                   # as many boxes as the addon takes for a zone (crates/core/src/pack.rs)
 TRAVEL = ('homepoint', 'survival_guide', 'waypoint', 'protowaypoint')     # they stand where a player stands
 
 
