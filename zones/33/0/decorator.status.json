@@ -38,6 +38,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "a8fda5087e039836ac9f149c8c3b80cf4aca4ee3",
+    "edges.geojson": "2d06eab67228333a3e1a923d938663e0fa43f73a",
+    "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+    "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+    "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc",
+    "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -142,7 +160,35 @@
      1450
     ]
    },
-   "text": "The remark closed-basin-pale-shore says the same water colour makes the closed basin look like a way across. S-03 allows one colour for all such water and the game map tints the basin too, so it keeps rm-f-water. What sets it apart is the pale shore and a slightly lighter tone, as no floor lies under it; the soft step at the five mouths is where people are stopped. It is a small difference. data-unreached on water.sea was tried and compose does nothing with it on a fill. If the basin is to be clearly paler, compose has to learn that; water.sea is now a shape of its own for it. F002 asks for the opposite, one even tone through each mouth: an editor should say which counts.",
+   "text": "The remark closed-basin-pale-shore says the same water colour makes the closed basin look like a way across. S-03 allows one colour for all such water and the game map tints the basin too, so it keeps rm-f-water. What sets it apart is the pale shore and a slightly lighter tone, as no floor lies under it; the soft step at the five mouths is where people are stopped. It is a small difference. data-unreached on water.sea was tried and compose does nothing with it on a fill. If the basin is to be clearly paler, compose has to learn that; water.sea is now a shape of its own for it. The reviewer accepted the step at the mouths (F002). Whether the basin should be clearly paler is open, for an editor.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "apollyon-vortexes",
+   "applies_to": {
+    "box": [
+     360,
+     700,
+     1728,
+     760
+    ]
+   },
+   "text": "Apollyon has a name and a leader at each of its two vortexes (F006), no arrow, as no road leads out. The brief calls the points set by hand, not exact: the west dot is at (568,731), the east one at (1484,731), 23 px east of the listed point, which is only 11 px from the shore. svgq leaders counts two lines crossed on each: the shore and the edge of the water wash right under it, which N-11 allows.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "listed-exits-off-the-map",
+   "text": "The brief's other exits without an id have no name, as they lie on no floor, door or boat (E-04): La Theine Plateau (1377,478), Tahrongi Canyon (1656,938), Sealion's Den (757,1740), Konschtat Highlands (362,921), Grand Palace of Hu'Xzoi (1277,1757).",
    "for": [
     "reviewer"
    ],
@@ -184,6 +230,23 @@
    "outputs": {
     "decor.svg": "0e902be7604a2ad96e2a4f517380ecec78df2a28",
     "labels.json": "6d2f7a476e32f837571abc0cf2c7f15e234ed488"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "a8fda5087e039836ac9f149c8c3b80cf4aca4ee3",
+    "edges.geojson": "2d06eab67228333a3e1a923d938663e0fa43f73a",
+    "features.geojson": "c789b321f616a4e747b3b2e181ee963723133954",
+    "frame.json": "c07a991f86f29eb84c3df8aca15f2a4f7c54f8a9",
+    "trim.json": "c54f641ffb7ffdcf88689decb19ae4c6d619fadc",
+    "walkable.geojson": "cff7419751eae0d11b34886567f13e0a237d3236"
+   },
+   "outputs": {
+    "decor.svg": "0e902be7604a2ad96e2a4f517380ecec78df2a28",
+    "labels.json": "dff3bf531d8ec30d4463d04876572d83b977504a"
    }
   }
  ]
