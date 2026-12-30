@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "49652ea9b1a6daf539c3b5b8864111717eec25fc",
+    "drawing.svg": "0075c6513c52cdb9d8afb3f1de98ffc5fecf27f1",
+    "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "vashai-leader-two-lines",
-   "text": "The leader of Vashai's Residence crosses two lines: the edge of its deck and the bank of the grove. The house stands on a deck inside the bank, so any way out crosses both; the game map draws it the same way.",
    "applies_to": {
     "box": [
      1395,
@@ -52,6 +69,8 @@
      915
     ]
    },
+   "id": "vashai-leader-two-lines",
+   "text": "The leader of Vashai's Residence crosses two lines: the edge of its deck and the bank of the grove. The house stands on a deck inside the bank, so any way out crosses both; the game map draws it the same way.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "weavers-two-houses",
-   "text": "The Weavers' Guild has two houses and one name, as on the game map. A label can have one leader, so the branch to the east house is a line in decor.svg (weavers.leader, weavers.leader.dot) that joins the label's leader at (690, 1705). The crossing the leader check reports there is this join.",
    "applies_to": {
     "box": [
      590,
@@ -70,6 +87,8 @@
      1710
     ]
    },
+   "id": "weavers-two-houses",
+   "text": "The Weavers' Guild has two houses and one name, as on the game map. A label can have one leader, so the branch to the east house is a line in decor.svg (weavers.leader, weavers.leader.dot) that joins the label's leader at (690, 1705). The crossing the leader check reports there is this join.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "bomingo-terrace-lines",
-   "text": "The double lines round Bomingo Round are the slope of one yalm down to the plaza, as the game map draws them. People walk over them; they are no walls.",
    "applies_to": {
     "box": [
      865,
@@ -88,6 +105,8 @@
      1420
     ]
    },
+   "id": "bomingo-terrace-lines",
+   "text": "The double lines round Bomingo Round are the slope of one yalm down to the plaza, as the game map draws them. People walk over them; they are no walls.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "farm-label-moved",
-   "text": "Dhalmel Farm stands above the farm, not where the game map prints it: there the shores, the farm's wall and a grid line run through it.",
    "applies_to": {
     "box": [
      880,
@@ -106,6 +123,8 @@
      700
     ]
    },
+   "id": "farm-label-moved",
+   "text": "Dhalmel Farm stands above the farm, not where the game map prints it: there the shores, the farm's wall and a grid line run through it.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +133,6 @@
    "at": "2026-12-23"
   },
   {
-   "id": "no-palms",
-   "text": "The palms of the data are left out on purpose, as the game map has none and one covered a road before (F008).",
    "applies_to": {
     "box": [
      1070,
@@ -124,12 +141,50 @@
      1310
     ]
    },
+   "id": "no-palms",
+   "text": "The palms of the data are left out on purpose, as the game map has none and one covered a road before (F008).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-23"
+  },
+  {
+   "id": "farm-stairs-up-only",
+   "text": "The red arrow on the farm stairs points up, from the field to the deck, as farm-stairs-arrow asks: a low fence at the top stops people from the deck's side only. The fence has no line on purpose.",
+   "applies_to": {
+    "box": [
+     1050,
+     720,
+     1126,
+     800
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "consulate-dot-on-roof",
+   "text": "The dot of the Consulate's leader stands in the middle of the roof, clear of its lines (N-11). The leader check calls it 7.5 px off the room's floor: the gold building is larger than the room there, as on the game map.",
+   "applies_to": {
+    "box": [
+     780,
+     1215,
+     892,
+     1330
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -165,6 +220,24 @@
    "outputs": {
     "decor.svg": "991404dda5cb6317f906541541d9ec07a64f2429",
     "labels.json": "b3471a4d47eefd1113d8e1629818030f40e6ad82"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "49652ea9b1a6daf539c3b5b8864111717eec25fc",
+    "drawing.svg": "0075c6513c52cdb9d8afb3f1de98ffc5fecf27f1",
+    "edges.geojson": "4e5d2dc00f70b4a0b75eb2346200490e39210077",
+    "features.geojson": "4d08ab1baf42fee9584d1609d46f74bd11b8b117",
+    "frame.json": "b2080b9a9aee6169ead8e61eb98eb01910ac8e58",
+    "trim.json": "66eac816dbad3691702fb73967d64425f73bf562",
+    "walkable.geojson": "eaa23d9512c215e7f749ac3a7e10fd1e63dbb997"
+   },
+   "outputs": {
+    "decor.svg": "bb8bef913ad49964cb637ca7b411ca7cbd6779f6",
+    "labels.json": "e9c528dbd683e8e978bad73e1b42a343417ca2cd"
    }
   }
  ]
