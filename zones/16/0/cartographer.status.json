@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "c4a02661d1952c11f8c7a34f4d82d3af20b88a74",
+    "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+    "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+    "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+    "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+    "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -208,6 +226,63 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "applies_to": {
+    "box": [
+     818,
+     1034,
+     996,
+     1319
+    ]
+   },
+   "id": "fences",
+   "text": "The straight lines on the South-West Island are rows of iron fences between gravestones, 2 to 3 yalms high (finding F003): a large yard at G-9 and small groups at H-9, H-10 and H-11. Runs under about 13 px, gravestones and single posts are left out. Loose ends are meant. The game map does not show the fences.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     850,
+     1150,
+     866,
+     1160
+    ]
+   },
+   "id": "fences-way-in",
+   "text": "The gap near 858,1154 is the only way into the part of the yard with the well. It is about 1.5 yalms wide in the data and drawn wider on purpose, so that compose does not close it. The gaps near 902,1083, 970,1186 and 962,1190 and those along x 942 are real too and drawn a little wider.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     818,
+     1034,
+     996,
+     1319
+    ]
+   },
+   "id": "fences-unsure",
+   "text": "Not proven to stop people: wall-64 to wall-84, mostly the east side of the yard (x over 910) and the groups south of y 1205. The texture map and the 3D view show the same fences there, but the height map and the barriers have none. Whether people can walk through them has to be tried in the game. If they can, take these lines out.",
+   "for": [
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -240,6 +315,22 @@
    },
    "outputs": {
     "drawing.svg": "5bb54845792cdffc4f5542122d018ddc6e308c70"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "c4a02661d1952c11f8c7a34f4d82d3af20b88a74",
+    "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+    "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+    "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+    "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+    "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+   },
+   "outputs": {
+    "drawing.svg": "5dcbeec1b60f66734c1caf14ec74379c8b509ca8"
    }
   }
  ]

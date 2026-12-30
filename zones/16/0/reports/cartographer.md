@@ -1,17 +1,18 @@
-# Report, map 16/0, round r0 of the regeneration
+# Report, map 16/0, round r1 of the regeneration
 
-**Remark openings-are-pits: done**
-- The seven closed lines have data-pit="1": wall-t1a862, wall-t9bc0a, wall-t69677, wall-t71e46, wall-t39acd, wall-t186fa, wall-ta2fe3. No line was moved.
-- In the preview all seven are brown. The way at 1320,1280 and the round platform at its end stay light.
-- The old handoff entry `gaps-plain`, which argued against the fill, is replaced by `pits`.
+**Finding F003: fixed**
+- The iron fences on the South-West Island are drawn as built walls, wall-34 to wall-84: the yard at G-9, the small group at H-9, and more of the same south of it, down to 977,1317.
+- Runs under about 13 px, gravestones and single posts are left out.
+- The scan of the other islands' texture and height maps found no fences there.
 
-**Finding F002: fixed**
-- Two ruined walls added: wall-32 (670,797 to 687,797) and wall-33 (1219,1225 to 1219,1238).
+**Moved on purpose**
+- Narrow gaps between fences are drawn a little wider, as compose closes gaps of up to 6 px. The main one, near 858,1154, is the only way into the part with the well.
 
-**Left as it was**
-- Everything else in the drawing. Finding F001 is for compose.
+**From round r0, unchanged**
+- Remark openings-are-pits: the seven openings have data-pit="1" and are brown.
+- Finding F002: wall-32 and wall-33.
 
 **Unsure**
-- About a dozen other free-standing ruins are 12 to 13 px long, as long as wall-33, and are not drawn. If equal length is to decide, either they come in or wall-33 goes.
-- The game map shows no ruins at all.
-- The game map could not be lined up exactly with the data; positions follow the data.
+- wall-64 to wall-84 are in the texture map and the 3D view, but not in the height map or the barriers. Whether they stop people has to be tried in the game.
+- About a dozen free-standing ruins of 12 to 13 px are not drawn, though wall-33 is as short.
+- The game map shows neither fences nor ruins, and could not be lined up exactly with the data. Positions follow the data.
