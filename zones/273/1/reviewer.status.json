@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -320,7 +320,33 @@
     "cartographer:outer-rakaznar-opening",
     "decorator:outer-rakaznar-exit-place"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "53837ca5b59307ba295850ef2c337c133a821565",
+      "drawing.svg": "a1789d71e3cb787979e75c4d38e853a8fdfe9e1d",
+      "labels.json": "c7facc48b6a23bc3414179e886e97a7bbad1ba85",
+      "map.svg": "447e615e50ce1985701df3b9c6a181ed0893aa47"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "K-9/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "One side of the way past an exit bends round into the open end"
+      }
+     ],
+     "remarks": {
+      "cartographer:outer-rakaznar-opening": "d763768a879a",
+      "decorator:outer-rakaznar-exit-place": "ddaf29d2e24a"
+     }
+    }
+   ],
    "redo": [
     "cartographer",
     "decorator",
@@ -330,7 +356,43 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:outer-rakaznar-opening",
+     "decorator:outer-rakaznar-exit-place"
+    ],
+    "remarks": {
+     "cartographer:outer-rakaznar-opening": "d763768a879a",
+     "decorator:outer-rakaznar-exit-place": "ddaf29d2e24a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+      "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+      "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "0cfec5173870199f4f06adb1a2bce43edee2f69a",
+      "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+      "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+      "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+      "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+      "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+     },
+     "decorator": {
+      "decorator.feedback.json": "89644e260ab8a4ec26f55efcf2e05853b5baec3f",
+      "drawing.svg": "a1789d71e3cb787979e75c4d38e853a8fdfe9e1d",
+      "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+      "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+      "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+      "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+      "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -383,6 +445,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 3 started: feedback changed since the last loop; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
