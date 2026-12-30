@@ -1,46 +1,44 @@
-# Southern San d'Oria, 230/0, cartographer, r1
-
-The map is drawn new from the traced lines, with straight lines and few points. `scratch/build.py` holds every shape and writes `out/drawing.svg`.
+# Southern San d'Oria, 230/0, cartographer, r1 of the regeneration run
 
 ## Round r1
 
-- **F041**: fixed. Both lanes over the arcades end on a closed balcony above Victory Square. In r0 I had taken them for stairs down to the square.
-- **F036**: fixed. The west garden and the planter strip show the natural ground colour.
-- **F038**: fixed. The floor follows the wall round the four gate posts.
+- **F042**: fixed. The gate's walls beside the way to Northern San d'Oria are drawn (wall-46, wall-47), so its two wings are closed. Their outline and floor stay, as on the game map. Nothing else was changed in this round.
 
-Nothing else was changed.
+## Round r0
 
-## The remark
+Two places were redrawn after new remarks. The rest of the last drawing is unchanged.
 
-- **tanners-one-room**: done. Rooms 326 and 327 are one outline, open at the corner where doors _6e6 and _6e7 meet. The walkway is one bar with one edge line. The texture shows real planks at both ends, so the bar runs through them and no small pieces are left.
+## The remarks
 
-## Earlier findings, kept fixed
+- **tanners-walkway-steps**: done. The walkway's edge has the steps of the game map, at the points the remark gives. The guild's wall is drawn 3 to 5 px nearer the street than on the game map, so the ends meet it at (510,964) and (597,1051) instead of (505,968) and (594,1055).
+- **tavern-front-closed**: done. The front is one unbroken line from (1424,758) through the room's south corner (1431,751) to the balcony's inner corner (1475,707). The remark starts the line at (1431,751), but the opening it names at the south end lies between there and (1424,758), so a short wall closes that too (wall-45). The balcony's two corners moved by 1 px, so that the lines share their end points.
+- **tanners-one-room**: kept. Rooms 326 and 327 are one outline, open at the doors. Its sentence on the walkway is replaced by tanners-walkway-steps.
+- **keep-arcade-ways**: kept, nothing changed there. Three ways under each arcade, between dashed lines.
+- **keep-victory-openings**: kept, nothing changed there.
 
-- F001: the arcades are a bar over the street; three ways lead under each, and both Ronfaure exits are reachable.
-- F007, F016, F029: no kerb brackets, specks or stray bits.
-- F006, F017: walls meet, and the stable square is closed.
-- F010: the walkway on the west face of the block is drawn.
-- F011, F013: walls under the bars are only dashed, with no solid copy.
-- F028: the residential exit is open between its gate posts.
+## Earlier findings
+
+There were no open findings in r0. None of the lines of the fixed ones was changed, except the Tanners' walkway (F029): it has no stray bits.
 
 ## Moved or left out on purpose
 
+As in the last run:
+
 - Buttresses, benches, planters, stalls, the monument and porch posts have no lines. The buttresses beside the two Ronfaure gates are drawn, as on the game map.
 - The street wall at the Tanners' Guild is one straight line, up to about 2 yalm off the wall in places.
-- The tavern's front wall follows the game map, behind the balcony.
 - The stables are gold on the game map, so room 328 has no outline.
 - The auction hall's front is one straight line, without its niches.
 - The low wall before the raised strip on the way to the Residential Area is left out.
 
 ## The checks
 
-- `reach`: all four exits are reachable. It still lists small islands: corners beside room outlines.
-- `lint`: the loose ends are ledges and stair walls that end in the open.
-- `doors`: "no line" is mostly the second door of a pair, 3 to 4 px behind the opening, the manor's inner doors, the stable door and the tavern's ground door.
-- `drops`: most of what is left is tree crowns, stalls, posts and furniture. I looked through the street list, not at every row of the walkways list.
+- `reach`: all four exits are reachable. The tavern is now an island, as the remark asks, and so are the gate's two wings (F042). The other islands are small corners beside room outlines, as before.
+- `doors`: _6el and _6en are new as shut, and are meant. The rest are the "no line" doors of the last run.
+- `lint`: the 12 loose ends are ledges and stair walls that end in the open.
+- `drops`: 13 without a line, at most 1.6 yalm. I read the list, but did not look at each place again.
 
 ## Unsure
 
-- The tavern: whether its ground floor should show in front of the balcony wall.
-- The Tanners' walkway: its middle bulge is on the game map, but the remark asks for a simple shape.
+- The gate's wings have full lines and the floor colour, as on the game map, though nobody gets in.
+- The tavern now shows no way in. That is what the remark asks for, but a player cannot see where to enter.
 - Lawns in the natural ground colour inside built walls.
