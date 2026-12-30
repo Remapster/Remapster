@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "92/15",
- "next_id": 2,
+ "next_id": 3,
  "rounds": [
   {
    "loop": 1,
@@ -38,6 +38,48 @@
     "I-7": "F001: nothing is drawn behind the gate, right for an alternate (E-11). The game map's short fading end there is left out on purpose"
    },
    "summary": "The drawing is unchanged since the last review, and the one open finding is accepted: on this alternate the west tunnel's exit is gone, and the wall at its gate follows E-01 and E-11. No new fault found. Whether the gate ever opens, and whether players can get into the west part, can only be settled in the game; see the report."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T10:39Z",
+   "reviewed": {
+    "decor.svg": "f716d893d127e777e319e30dd4de006b347388a7",
+    "drawing.svg": "5166ecb2c60b535fbe10ee28bf0b49b2d98386e7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "84228ee174b910ac0cf6483ae6cf6ed1df0f7f46"
+   },
+   "coverage": {
+    "S1": "place 2: the chamber matches texture and game map; the new lamps are too small to draw",
+    "S2": "places 1, 3, 4: chambers and tunnels as on the game map and the original; the gone ground shows no change of outline in the texture, lamps too small to draw",
+    "S3": "place 5: the way with the gone exit ends at a wall at the gate, x 1088, nothing behind it (E-01, E-11); settled in F001",
+    "S4": "place 6: the tunnel runs on to door _2k6 and fades past it, right; the red arrow one-way-z434 has no reason here, raised",
+    "S5": "place 7: tunnel, door _2k4, chamber and the way north through _2k5 are right and open; the red arrow one-way-z432 has no reason here, raised with S4",
+    "whole": "same walls and ways as the original but for the three gone exits and the new east ways; no exit names or brown arrows, right as there are no exits; nothing else differs in game map, texture or walkable floor. Only the two red arrows are wrong"
+   },
+   "summary": "The drawing is sound and follows this zone's own doors and passages. Two red one-way arrows came over from the original with its last change. There they stand at exits to Qulun Dome; those exits are gone here, and the ground under both arrows has no drop."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T10:41Z",
+   "reviewed": {
+    "decor.svg": "bd333b31416c153a15e34e8eff7eb7f41858d279",
+    "drawing.svg": "5166ecb2c60b535fbe10ee28bf0b49b2d98386e7",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "8b937f96b9256c5c3318b2e5242aaaf0ee4ab82c"
+   },
+   "coverage": {
+    "K-7": "hall and its two tunnels closed and joined, unchanged",
+    "L-7": "the two ways to 92/0 fade out past their doors, right",
+    "M-7": "crossing with its four doors open, chambers clean",
+    "N-7": "chamber and the tunnel's bend clean",
+    "K-8": "chamber clean; the stairs way to 92/1 rises and fades out, right",
+    "L-8": "the red arrow is gone, plain tunnel floor up to door _2k6; chamber and door _2k5 open",
+    "M-8": "the red arrow is gone, plain tunnel floor to door _2k4, which is open",
+    "N-8": "the tunnel's bend is clean"
+   },
+   "summary": "Both red arrows are gone and both tunnels are plain floor. The map follows this zone's own doors and passages, and nothing is left to fix."
   }
  ],
  "findings": [
@@ -91,6 +133,55 @@
    "title": "wall-2 closes the west tunnels' east end, where the tunnel goes on",
    "text": "wall-2 turns down at x=1088 and shuts the tunnel, so it reads as a dead end in rock. The game map draws it open there: its sides run on to about x=1100 and the floor fades out by about x=1115. In 3D (mg view 92 15 --at 1080,928 --yaw 90 --height -24 --of zone) a barred gate with a keyhole stands at x=1088, and the same tunnel goes on behind it, bends south near x=1180 and reaches a chamber at about (1181, 993). No map of the zone draws that part, and the game map does not either, so it need not be drawn. Right looks like the other open ends of this map (E-01, E-02, E-03): wall-2 ends at (1088, 922) without the piece across to (1088, 934), and a short piece of floor in context runs on from x=1088 to about x=1120, between y=922 and y=934, for compose to fade. A gate that opens by a key is an opening (R-07). If your brief says this gate is closed for good in this zone, as on an alternate (E-11), say so in your reply: then the wall is right.",
    "status": "accepted"
+  },
+  {
+   "id": "F002",
+   "role": "decorator",
+   "cell": "L-8/b2",
+   "box": [
+    1498,
+    993,
+    1511,
+    1027
+   ],
+   "ids": [
+    "one-way-z434",
+    "one-way-z432"
+   ],
+   "severity": "medium",
+   "category": "wrong",
+   "status": "fixed",
+   "loop": 3,
+   "raised": 0,
+   "title": "Two red one-way arrows stand where this zone has no exit and no drop",
+   "text": "one-way-z434 at (1504.8, 1010) points south in the tunnel to door _2k6, and one-way-z432 at (1704, 992.8) points west in the tunnel to door _2k4. Also in: M-8/d2. Both came over from the original, where they stand at the exits z434 and z432 to Qulun Dome. Those exits are gone here (brief, rows 6 and 7), and here the tunnels run on to doors and passages to 92/0. E-09 has no other reason for them: the height map has no step over 0.5 yalm at either arrow. Under one-way-z434 the floor is an even ramp from -35.6 to -32.2 yalm between y 995 and 1025, and it climbs the way the arrow points; under one-way-z432 it is level, -40.3 to -39.7 yalm between x 1680 and 1730. mg view shows plain tunnel floor at both, stops.geojson has no drop, and neither arrow stands at a door: _2k6 is about 50 px north, _2k4 about 104 px west. As drawn, a player reads that they cannot walk back. Right looks like plain floor in both tunnels: take out these two arrows and add nothing in their place. Your handoff no-decor-on-purpose, which says decor.svg is empty, is then true again. If you know of a sign that door _2k4 or _2k6 opens from one side only in this zone, say so in your reply; the arrow then belongs at that door.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "decorator",
+     "reply": "fixed",
+     "text": "Both arrows are taken out and nothing stands in their place; decor.svg has no shapes again, and the preview shows plain floor in both tunnels. I checked the reason first: the exits z434 and z432 are gone here (brief, rows 6 and 7), the height map shows a ramp at one arrow and level floor at the other, and stops.geojson is empty. I also looked at doors _2k4 and _2k6 from both sides in mg view: the same grille on each side, no step, no lever in view. So I know of no sign that either opens from one side only, but the data here does not settle it; only the game can. No arrow is added at the doors.",
+     "changed": [
+      "one-way-z434",
+      "one-way-z432"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way-z434 and one-way-z432 are out of decor.svg and map.svg; L-8 and M-8 show plain floor there, and nothing else changed. No data shows that door _2k4 or _2k6 opens from one side only, so no arrow belongs at them."
+    }
+   ]
   }
  ]
 }
