@@ -1,0 +1,64 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "grass-rounded",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw the outlines of the eight grass patches (grass-1 to grass-8) with curves in place of straight sides and sharp corners. Keep the place and size of each patch. It shows most at the one in F-12, about px (708,1463) to (764,1547).",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: in the height map they are soft, round mounds, and the outlines beside them are all rounded."
+  },
+  {
+   "id": "trees-off-the-edge",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Move two trees so that their crowns lie wholly inside the island: tree-23 (I-9) about 13 px down, and tree-36 (J-11) about 11 px to the left. Keep both clear of the wall lines on the other side too.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the crown of tree-23 covers about 20 px of the island's edge near (1170,1122), and that of tree-36 lies on the edge near (1307,1415)."
+  },
+  {
+   "id": "spire-tower-from-front",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw the Spire of Mea as a tower seen from the front, with the stencil spire, upright and about 70 px wide and 82 px high: its middle at about (1184, 900), its foot at about y 941. Take away the drawing from above: spire, spire-ring, spire-ribs and spire-core, and the pale line spire-land. The ground round the tower is floor now, drawn by the cartographer, so put no paper colour under it.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden asked for it on 2026-12-30, the same as on Promyvion - Holla: the Spire is drawn as a tower from the front, on the ordinary floor of the island. Seen from the front it is known as a tower at once. All four Promyvion maps get the same tower.",
+   "applies_to": {
+    "box": [
+     276.25,
+     197.0,
+     316.25,
+     240.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "spire-no-exit-arrow",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Take the exit arrow off the way to the Spire of Mea (I-6, px (1184, 790) to (1184, 826)); the entry of the exit stays, without its arrow. The name \"Spire of Mea\" stays right of the tower, on the same height and without a line to it, but moves about 14 px to the right, so that its left end is at about x 1290: the edge of the ground round the Spire, at x 1266, is a full wall line now and would nearly touch it.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden asked on 2026-12-30 for the same as on Promyvion - Holla, where the way drawn as an exit is a problem. The way is to be plain floor that leads to the tower, and the name says where it goes. So this one exit has no arrow, although exits have one elsewhere (E-05).",
+   "applies_to": {
+    "box": [
+     291.25,
+     195.0,
+     380.0,
+     232.5
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "grid-signs-at-edges",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Put 37 pieces of grid, the stencils grid-edge-1, grid-edge-2 and grid-edge-3, along the edges of the islands and of some brown openings. Each stands with its foot on the edge and its bars point away from the floor, so it is turned about its foot: not at all where the floor lies below it, by 90 degrees where the floor lies left of it, by 180 where it lies above, by 270 where it lies right. An entry gives the cell, the middle of the foot in px, the number of the stencil and the width in px; each keeps the stencil's own proportions. An m means mirrored. Floor below, upright: F-4 (712, 484) 1, 32; I-4 (1118, 555) 3, 32 m; J-5 (1278, 613) 2, 42; F-7 (704, 869) 2, 42 m; D-8 (503, 1063) 1, 32; I-9 (1159, 1124) 1, 32; K-8 (1405, 1061) 2, 42 m; L-8 (1587, 1064) 3, 32; H-9 (999, 1194) 2, 42 m; E-10 (634, 1252) 1, 18; H-10 (1085, 1317) 1, 32 m; H-11 (965, 1444) 3, 32 m; H-11 (1001, 1452) 1, 18. Floor on the left, turned by 90 degrees: L-4 (1497, 567) 1, 32 m; K-5 (1435, 632) 1, 18; K-5 (1441, 675) 2, 42 m; G-7 (927, 882) 1, 32; H-8 (992, 972) 3, 32 m; J-7 (1243, 947) 1, 32; M-9 (1622, 1176) 1, 32 m; I-12 (1111, 1580) 1, 32. Floor above, turned by 180 degrees: E-5 (656, 665) 3, 32 m; J-6 (1240, 726) 3, 32; H-6 (1027, 796) 1, 32 m; E-9 (679, 1121) 3, 32 m; I-8 (1148, 964) 3, 32 m; I-9 (1149, 1178) 3, 32; E-12 (605, 1558) 2, 42; G-12 (856, 1494) 3, 32 m; J-10 (1285, 1244) 3, 32 m; K-11 (1388, 1376) 1, 18 m; L-11 (1482, 1432) 2, 42; K-12 (1351, 1501) 2, 42 m; G-10 (904, 1306) 1, 32. Floor on the right, turned by 270 degrees: G-5 (927, 601) 1, 32; D-7 (547, 901) 3, 32; J-11 (1251, 1404) 1, 18. If the edge line has moved a little, move the foot with it. No piece lies on floor or touches a gate, a name or another piece. Put none anywhere else.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden asked for it on 2026-12-30, the same as on Promyvion - Holla: grid signs at the edges of the islands. The signs are decoration and stand for nothing in the data, so they stay off everything a player walks on or reads."
+  }
+ ]
+}
