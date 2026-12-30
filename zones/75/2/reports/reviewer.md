@@ -1,13 +1,30 @@
-# Review after the zone review, Bhaflau Remnants, map 75/2
+# Review r0 for regeneration ticket #329, Bhaflau Remnants, map 75/2
 
-F001, F002 and F003 are fixed. No new findings. All 25 cells were looked at again.
+One new finding (medium, cartographer): the curved ends of the two north halls (G-6, I-6) are out of reach but have walls of full strength. All 25 cells were looked at; the rest is clean.
+
+## The ticket
+
+The map does not have it yet. The ledge and its shadow are drawn, but the ground behind looks like floor people get to. The heights (-8.5 against -3.6), the low kerb in 3D, `reachable.geojson` and the unseen wall in `stops.geojson`, which stops people both ways, all agree. My earlier reviews left this open as not proven; the unseen wall changes that.
+
+## Routes
+
+The map has no exits; people come and go by teleporter. I started at the centre teleporter, where people arrive.
+
+- Centre teleporter to the ring of chambers: H-10, H-9, G-9 / I-9, H-8. Open, stairs clear.
+- Ring to the northwest hall: G-9, F-8, F-7, G-7, and on to its teleporter in G-8. Open. The curved end in G-6 looks like a part to get to: raised.
+- Ring to the northeast hall: I-9, J-8, J-7, I-7, and on to its teleporter in I-8. The same, raised for I-6.
+- Ring to the southwest hall and teleporter: F-9, G-9, G-10, G-11, H-11. Open.
+- Ring to the southeast hall and teleporter: J-9, I-9, I-10, I-11, H-11. Open.
 
 ## What the checks flag, and why it is fine
 
-The same spots as in the last review: the 6 loose ends are the sides of three true doorways, the 8 doors with "no line" have their opening about 3 px beside the middle of the door, and the short drops are pillar feet and posts.
+- 6 loose ends: the sides of three true doorways (wall-39, wall-27, wall-82).
+- 8 doors with "no line": each has its 8 px opening about 3 px beside the middle of the door, as one line stands for a double wall.
+- 21 drops with a line just off: window pillars, pillar feet and posts, which get no line (W-05).
 
 ## What I am unsure of
 
-- **Plinths and column against 75/1** (F002). The decorator traced them from the texture of this map, as neither of us can see 75/1. They fit the texture here. Whether 75/1 has the same shape, size, class (`rm-s-decoration`) and drawing layer (`decorations`) must be compared with both maps open. The same goes for the teleporters on 75/1 and 75/4 (F001), though there the finding gave the sizes.
-- **The two window terraces** (G-6, I-6). Whether players can jump down is still not proven. If they can, each ledge needs a red one-way arrow (E-09). If nobody can get there, the walls round the terraces should be paler (F-03).
-- **Other pillars.** The single pillars in the chambers at (832, 1088) and (1216, 1088) have no line, while the columns in the halls now have one. No finding asked for them and posts get no line (W-05), so I raised nothing.
+- **Floor or no floor in the curved ends.** The ticket objects that they are drawn as floor. F-03 keeps the floor of a part nobody can reach and makes only its walls paler, and the game map draws it as floor, so I asked for that. F-03 also says an editor decides where the data and the game map disagree. If the editors want bare paper there, they must say so.
+- **The unseen wall** comes from a simulated walker. Nobody has tried it in the game, as far as this folder says.
+- **Other maps of the zone.** Halls of the same shape there (F003 names 75/5) should get the same drawing; I cannot see them.
+- **Plinths, column and teleporters** still need a comparison with 75/1 and 75/4 (F001, F002).

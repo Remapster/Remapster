@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "75/2",
- "next_id": 4,
+ "next_id": 5,
  "rounds": [
   {
    "loop": 1,
@@ -80,6 +80,45 @@
     "I-11": "door and bend unchanged; teleporter square clear of the doorway; lint names wall-82 at the sides of a true doorway"
    },
    "summary": "The three fixes are in and broke nothing: the teleporters are squares with a disc, the four halls have their plinths and column, and the round ends of the north halls are smooth arcs. Every way is open and the walls join. No new findings. Whether the plinths match those of 75/1 cannot be seen from this folder."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T08:21Z",
+   "reviewed": {
+    "decor.svg": "fab0537ec55a0e4dc3f48c5f8edcd00916db991c",
+    "drawing.svg": "79c25c6929dd90ef2e4646d1f3b3d7be622fbe80",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "11f662cdcfa381815b9fcdd7afad52145a86e3e1"
+   },
+   "coverage": {
+    "F-6": "empty paper; only the tip of the curved end touches its border",
+    "G-6": "the curved end at the windows is out of reach (-8.5 against -3.6, unseen wall along the balcony) but has walls of full strength: raised. The ledge and its shadow are right",
+    "F-7": "corridor with two 8 px doorways, walls join, stairs begin at the right place",
+    "G-7": "hall closed but for its two ways; ledge along the north edge at y 836 is right; plinths and column on those of the texture",
+    "H-6": "empty paper, rightly: the rock spurs outside the windows are scenery",
+    "I-6": "twin of G-6: the curved end is out of reach but has walls of full strength, raised with G-6",
+    "J-6": "empty paper",
+    "I-7": "hall, plinths, column and ledge as in G-7, both ways open",
+    "J-7": "corridor with two 8 px doorways, corners join, stairs begin at the right place",
+    "F-8": "door _23d is open 8 px wide (the check wants its line 3 px off); chamber and corridors join",
+    "G-8": "teleporter on its platform, _23h open, chamber closed elsewhere; stairs of the ring corridor right",
+    "F-9": "west side of the chamber and corridor join, doorway south open",
+    "G-9": "doors _23b and _23e open 8 px wide, one line for the double wall; all corners join",
+    "H-8": "north chamber of the ring opens west and east, corridors join",
+    "I-8": "mirror of G-8: _23j open, teleporter on its platform, stairs right",
+    "H-9": "south chamber opens to three sides, corridor south with its stairs open",
+    "I-9": "mirror of G-9: _23c and _23g open 8 px wide, corners join",
+    "J-8": "_23f open 8 px wide, chamber and both corridors join, stairs right",
+    "J-9": "east side of the chamber and corridor join, doorway south open",
+    "G-10": "hall closed but for the ways north and south; plinths and column as in the other halls",
+    "H-10": "teleporter chamber: the loose ends of wall-39 are the two sides of its true doorway; stairs right",
+    "G-11": "_23i open; the loose ends of wall-27 are the sides of a doorway; corridor joins",
+    "H-11": "two closed teleporter chambers, bare paper between them as on the game map",
+    "I-10": "mirror of G-10: hall closed but for its two ways, plinths and column alike",
+    "I-11": "_23k open; the loose ends of wall-82 are the sides of a doorway; corridor joins"
+   },
+   "summary": "Halls, chambers, corridors, doorways and stairs match the data and the game map, and every way is open. The fault of the regeneration ticket is still there: the curved ends of the two north halls lie 4.9 yalms below the balcony behind an unseen wall, but look like floor people get to. Nothing else is wrong."
   }
  ],
  "findings": [
@@ -274,6 +313,37 @@
    "title": "The round ends of the two north halls have corners, that of 75/5 is a smooth arc",
    "text": "The outer wall and the ledge inside it are made of short straight pieces whose corners show. 75/5 has the same outer wall and draws it as one arc of radius 85 (wall-3), and its ledge is round too. Right: in wall-1 one arc of radius 85 from (833, 801) to (959, 801), with its top at y 773; in ledge-t88b69 a round end from (877, 826) to (915, 826) with its top at y 806; the same in wall-56 and ledge-t27a45, and in the edge of floor-1 (Z-01). Also in: I-6.",
    "status": "fixed"
+  },
+  {
+   "id": "F004",
+   "role": "cartographer",
+   "cell": "G-6/c3",
+   "box": [
+    833,
+    773,
+    959,
+    836
+   ],
+   "ids": [
+    "wall-1",
+    "wall-56"
+   ],
+   "severity": "medium",
+   "category": "design",
+   "status": "open",
+   "loop": 3,
+   "raised": 0,
+   "title": "The curved ends of the two north halls are out of reach, but their walls have full strength",
+   "text": "The ground at the windows, x 833 to 959 and y 773 to 836, lies at -8.5 yalms, the balcony edge at -3.6 and the hall at -4.0 (measured along x 896). The 3D view shows only a low kerb at the edge and no stairs. stops.geojson has an unseen wall along this whole edge that stops people both ways, and reachable.geojson leaves the ground out. So the doubt in the handoffs west-terrace and east-terrace is settled as far as the data can: nobody gets down, and no red arrow belongs there. On the map this ground has walls as dark as the hall's, so a player takes it for a part to get to. Right (F-03): the walls round it have half their opacity. Split wall-1 at (843,836) and (949,836), and put data-unreached=\"1\" on the piece between them, by (843,811), (833,801), the arc, (959,801) and (949,811). The rest of wall-1 and the ledge ledge-t88b69 border the hall people walk in and keep full strength; the floor stays, as F-03 says and as the game map draws it. Do the same with wall-56 between (1205,836) and (1099,836), beside ledge-t27a45. Also in: I-6.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    }
+   ]
   }
  ]
 }
