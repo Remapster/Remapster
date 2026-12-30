@@ -100,13 +100,13 @@
 </article>
 <article id="E-12">
 <img src="pics/jump.svg" alt>
-<p>Where players are carried from one place to another, as between the islands of Riverne, a red dashed line joins the two places. It is thick, two times a wall line, bends a little and has a light glow; the map shows through it. <i>(Spalose, 2026-12-30)</i> If the other place is on another map of the zone, the line runs on to that map's pale island. <i>(Spalose, 2026-12-30)</i> The way into a battlefield and out of it gets none. <i>(proposed, 2026-12-30)</i>
-<p class="how">compose draws it from <code>zones/&lt;zone&gt;/jumps.json</code>: <code>rm-s-jump: #9c2f2a, 50 %, 6 px, dashes 12.6 and gaps 6.9</code>, multiplied. No role draws it. A wrong line is corrected in that file.
+<p>A thick red dashed line joins two places that players are carried between, also to another map's pale island. <i>(Spalose, 2026-12-30)</i> A battlefield's way in or out: none. <i>(proposed, 2026-12-30)</i>
+<p class="how">From <code>zones/&lt;zone&gt;/jumps.json</code>, by compose.
 </article>
 <article id="E-13">
 <img src="pics/key.svg" alt>
-<p>A key marks a way that needs a special item. It stands at the side where one needs the item, and only there: if the way back is free, that end has none. On a jump its middle lies exactly on the end of the red line. <i>(Spalose, 2026-12-30)</i> The same key may stand on every map. <i>(Spalose, 2026-12-30)</i> The item's name is not on the map. <i>(proposed, 2026-12-30)</i>
-<p class="how">The stencil <code>rm-key</code> on <code>decorations</code>, never turned. compose sets the keys of the jumps; the decorator sets another one only where the feedback asks for it.
+<p>A key marks a way that needs a special item, on the side that needs it; on a jump, at the line's end. <i>(Spalose, 2026-12-30)</i> It is not named. <i>(proposed, 2026-12-30)</i>
+<p class="how"><code>rm-key</code>, never turned; compose sets those of jumps.
 </article>
 
 <h2>Several maps of one zone</h2>
