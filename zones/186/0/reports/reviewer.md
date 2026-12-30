@@ -1,11 +1,27 @@
 # Review r0, map 186/0
 
-No findings. The four gone exits are closed, and the rest is as on the approved original.
+No findings. The four gone exits are closed, five buildings nobody can enter here have lost their names (N-15), and the rest is as on the approved original.
 
-Unsure of, for the editors:
+## Routes
 
-- **Names.** This zone's game map prints no names in the town, and the rooms of the shops, the inn and the stables are gone from the data. The buildings still stand, so I read T-03 as keeping their names.
-- **West cave (D-7).** The game map ends the cave near x 512; the map keeps the full walkable floor to about x 470, as the original does. I think that is right (M-03).
-- **North and south gates.** The closing walls stand about 10 px behind the gate line, where the walkable floor ends. The game map draws the north one straight along the gate line. Both read as closed.
-- **Colours (F-09).** In this zone's colours, laid floor and bare paper are close in lightness. The walls keep them apart, and the gold buildings are clear. The editors wanted to look at this on the first Dynamis maps.
-- **Stairs into the sunken Ore Street (H-6).** The texture shows a flight at x 976 to 1011, y 722 to 749 that neither map draws. As it is the same on the approved original, I raised no finding; it would need adding on both maps.
+Walked near the spots only, on the finished picture.
+
+- North gate (F-5) to the town square (H-9), by F-6, G-6, G-7, H-8: clear. The gate reads as closed.
+- Town square to the south gate (H-10), by H-9: clear. The gate reads as closed between its towers.
+- Town square to the Mog Court (K-8), by J-8: clear. The east wall reads as closed.
+- North gate to the west cave (D-7), by F-7, E-7: clear. The cave ends in a closed rock wall.
+- Town square to Ore Street (K-6), by H-7, I-6, J-6: clear on the walkways. The sunken street starts at its west end (H-6); see below.
+- Town square up to the South Auction House (H-8): three flights of steps, open.
+
+## Unsure of, for the editors
+
+- **Auction house porch (H-8).** The walk simulation calls the porch and its steps out of reach, and no unseen wall is listed at the foot of the steps. The 3D view and the game map show open steps, so I kept it as floor. Only a try in the game can settle it.
+- **South Auction House and Depot.** Both keep their names. No rooms of theirs are listed as gone, so I read N-15 as not meaning them.
+- **West cave (D-7).** The game map ends the cave near x 512; the map keeps the walkable floor to about x 470, as the original does (M-03).
+- **North and south gates.** The closing walls stand about 10 px behind the gate line, where the walkable floor ends.
+- **Colours (F-09).** Laid floor and bare paper are close in lightness in this zone's colours. The walls keep them apart.
+- **Stairs into the sunken Ore Street (H-6).** The texture shows a flight at x 976 to 1011, y 722 to 749 that neither map draws. It is the same on the approved original, so it is no finding; it would need adding on both maps.
+
+## Not checked one by one
+
+The loose ends, drops, islands and decor edges that the tools list as "the approved original has too".
