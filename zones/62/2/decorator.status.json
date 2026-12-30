@@ -38,30 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "b0354f83060ca9e5f0bf5348ab8d0731ac8389c8",
+    "drawing.svg": "5cb7ec8f455bdb5fc3e8c881321fadb665e7eefe",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "throne-barrier-front",
-   "text": "The line in the southern hall is a tall barrier in front of the raised throne floor. People go up round both its ends, by slopes without steps, so there are no stairs. The game map leaves this hall out.",
-   "applies_to": {
-    "box": [
-     1346,
-     1430,
-     1406,
-     1466
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "lava-stays-ochre",
-   "text": "decor.svg has no water: the map has only lava, which the cartographer drew as pits and compose fills (W-12, M-04).",
    "applies_to": {
     "box": [
      700,
@@ -70,12 +69,50 @@
      1450
     ]
    },
+   "id": "lava-stays-ochre",
+   "text": "decor.svg has no water: the map has only lava, which the cartographer drew as pits and compose fills (W-12, M-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "step-arrows-moved",
+   "text": "Remark tunnel-step-arrows: the three arrows are K 0.36 in place of about 0.4, and those of H-7 and K-6 stand up to 3 px off the given spot, at (983,860) and (1367,803). With the given values their tails touched the tunnel wall (E-09: about 2 px free).",
+   "applies_to": {
+    "box": [
+     850,
+     785,
+     1390,
+     1135
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "throne-barrier-now-ledge",
+   "text": "The barrier in the southern hall is no longer in decor.svg: ledge-6 of the drawing shows it now. It was taken out so that no line is there twice.",
+   "applies_to": {
+    "box": [
+     1345,
+     1430,
+     1408,
+     1466
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -111,6 +148,24 @@
    "outputs": {
     "decor.svg": "03c02544605d2e31c77ff8d09114bf7c9f6afa9d",
     "labels.json": "36070265c3475e935c589d2ee106c2addd7caed7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "b0354f83060ca9e5f0bf5348ab8d0731ac8389c8",
+    "drawing.svg": "5cb7ec8f455bdb5fc3e8c881321fadb665e7eefe",
+    "edges.geojson": "ecb0f22dcc6c81c33b327e6a1e5c3db3b6944e75",
+    "features.geojson": "8f8cc6a9beeec5032eb6579cb97d979396135e4c",
+    "frame.json": "2ce6a14820ec88b6878c859c2cca43081dae4174",
+    "trim.json": "7c06ba157d7565527b2e03448edeb6722998097f",
+    "walkable.geojson": "5f6d43aafde028b63ff227474488624d6a808e7f"
+   },
+   "outputs": {
+    "decor.svg": "8fe810be750a21649face7c4017fe93077eb9e7a",
+    "labels.json": "0633afa58b3f3ca28572acf51af2ecdfe9704dad"
    }
   }
  ]
