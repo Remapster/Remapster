@@ -169,6 +169,31 @@
     "cartographer:north-east-terrace-no-floor": "followed: floor-6 is gone and the land is bare paper; wall-26 has its full strength, wall-50, wall-51, wall-55 and wall-56 are pale, the coast stands, and the floor round the pit and west and south of the terrace stayed"
    },
    "summary": "The north-east terrace is bare paper now, as the remark asks, and every line round it stayed. All ways, ramps, towers and exits are open and at their places. One small ledge in the south-west still has floor colour although nobody gets there, and one dark knot is left in the north coast."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T09:03Z",
+   "reviewed": {
+    "decor.svg": "4ede6f794569463e5b51de489e3d28f098884b09",
+    "drawing.svg": "b75de65931de5c3ac6308db53a1aadf161d52671",
+    "labels.json": "6b6fe18402add198a126c5730ad5dba2e43a4ea8",
+    "map.svg": "d00dca3779db59f0a7c4fd7e8610a4bfbd926f3e"
+   },
+   "coverage": {
+    "K-4": "unchanged; the dark knot in the coast at (1465, 565) is still there (F001)",
+    "K-5": "unchanged; coast at full strength, far cliffs pale",
+    "F-9": "unchanged; both ways closed at their sides and open along their length",
+    "G-9": "unchanged; ramp-3, the hole wall-85 and tower 5 as before",
+    "F-10": "unchanged; south-west field closed, the pale lines beyond stay",
+    "G-10": "floor-5 is gone, the ledge between wall-38 and wall-15 is bare paper; both lines and the snow south of them stayed (F008)",
+    "H-9": "unchanged; pit wall-3, ramp-4 and the top of ramp-5 as before",
+    "H-10": "unchanged; hole wall-87 free of both cliffs, tower 6 open to the north",
+    "F-11": "unchanged; pale far cliffs only",
+    "G-11": "unchanged; pale far cliffs only, wall-39 joins wall-14 cleanly",
+    "H-11": "unchanged; the way south is open into the dashed tunnel, no line across it"
+   },
+   "summary": "The last ledge with floor nobody can reach is bare paper now, and nothing else on the map moved. All raised ground outside the walked floor looks the same, and the north-east terrace is as the remark asks. What is left is one low blemish for compose, the dark knot in the north coast."
   }
  ],
  "findings": [
@@ -214,6 +239,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "the dark knot at (1465, 565) is still there, and the coast is pale on both sides of it"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "the dark knot at (1465, 565) and the pale coast beside it are still there"
     }
    ]
   },
@@ -534,7 +566,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "floor-5 gives floor to a ledge nobody can reach",
@@ -556,6 +588,13 @@
      "changed": [
       "floor-5"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "floor-5 is gone and the ledge is bare paper right up to both lines; wall-15 has its full strength, wall-38 is pale, and the snow south of wall-15 is as it was"
     }
    ]
   }
