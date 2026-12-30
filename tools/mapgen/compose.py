@@ -22,6 +22,8 @@ for owner `both`, an `.art` sublayer), moves the drawing's groups into it (table
   a natural wall (`draw_coast`, `land_edges`);
 - the title and the compass, by title.json and compass.json alone (title.py, SPEC 43; compass.py, SPEC 45), in `ornaments.gen`; not in
   a preview, and no map without the file has one;
+- the signs at many ways into one zone and their legend, by signs.json alone (signs.py, SPEC 57), in `ornaments.gen`; a way that has one ends
+  at it. As the title, not in a preview;
 - the grid, on top of everything and multiplied, and the labels with leaders and line breaks: the exit ornaments of zones/<zone>/<id>/ornaments.json plus the
   agent's labels, which are written into its `generated` section with the rule `mapgen.agent`. An exit label in
   labels.json (the exit's id, type `exit`; agent-in seeds the missing ones, `exit_labels`) replaces the generated one
@@ -381,8 +383,9 @@ def ornaments(bundle, labels, repo='.', write=False, removed=()):
     elif bundle.exists('ornaments.json'):
         doc = bundle.read_json('ornaments.json')
     else:
+        from .signs import names
         doc = {'generator': {}, 'generated': [], 'manual': [], 'overrides': {}}
-        if not labels:
+        if not labels and not names(bundle):
             return None
         write = False                    # no ornament file to keep them in: drawn only
     kept = [o for o in doc['generated'] if o.get('source', {}).get('rule') != 'mapgen.agent']
@@ -392,6 +395,8 @@ def ornaments(bundle, labels, repo='.', write=False, removed=()):
         stored = kept + [o for o in agent if o['id'] not in exits]
         doc = features.save_ornaments(bundle, bundle.frame(), stored, doc.get('generator', {}).get('client'), repo)
     placed = {o['id'] for o in agent} & exits
+    from .signs import names
+    agent += [agent_ornament(lab) for lab in LY.labels_scaled(names(bundle), 1 / LY.PX) if lab['id'] not in {o['id'] for o in agent} | set(removed)]
     drawn = [o for o in kept if o['id'] not in placed and o['id'] not in removed] + agent
     return {**doc, 'generated': MN.with_lines(bundle.map, drawn, repo, removed)}
 
@@ -416,6 +421,10 @@ def exit_labels(labels_doc, exits_doc):
         lab['note'] = f'exits.json: the exit label compose generates ({o.get("source", {}).get("key", o["id"])})'
         doc['labels'].append(lab)
         added.append(o['id'])
+    for lab in exits_doc.get('names', []):                   # of the zones that vortices and Maws lead to (signs.py)
+        if lab['id'] not in have:
+            doc['labels'].append(copy.deepcopy(lab))
+            added.append(lab['id'])
     return doc, added
 
 
@@ -3507,6 +3516,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     from . import edge as EG
     from . import paper as PR
     from . import chains, woods as W
+    from . import signs as SG
     from .sandbox import folder_of
     with_labels = labels
     t0 = time.time()
@@ -3533,12 +3543,15 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     decor = read_decor(os.path.join(decor_folder, 'decor.svg'), repo, decor_skipped)
     woods = W.take(decor)
     laid = chains.lay(decor, tokens)
+    signs, sign_problems = SG.for_compose(bundle, repo, decor) if with_labels and not preview else (None, [])
     live, banner = take_live(decor), take_banner(decor)
     levels = drawing.levels
     sh = tokens['shading']['height']
     walls = walls_index(drawing, frame['s'])
     floor_all = shapely.union_all(list(drawing.floors.values())) if drawing.floors else Polygon()
     exits, exit_sides, way_fade = ways(drawing, floor_all, [ln for k in levels for ln in walls.get(k, [])], frame, tokens)
+    if signs:
+        way_fade = SG.end_ways(signs.signs.values(), exits, way_fade, floor_all, way_near(frame))
     (heights, upper_px, (tone_paths, light_paths, tone_info), grey), kept = shading(
         bundle, drawing, walls, frame, tokens, src, floor_all, preview, repo, PA.open_ways(exits, exit_sides))
     labels_path = os.path.join(decor_folder, 'labels.json')
@@ -3674,12 +3687,15 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
     seams = PA.carry_on(root, exits, floor_all, way_near(frame), grey['edge'])
     add('grid.gen', D.path('grid.lines', 'rm-m-grid', D.grid_lines()) + D.grid_letters(tokens))
     doc = ornaments(bundle, labels, repo, not preview, removed_labels(labels_path)) if with_labels else None
-    items = label_items(doc) if doc else []
+    items = [o for o in label_items(doc) if not signs or o['id'] not in signs.instead] if doc else []
     kinds = kind_glows(labels_path) if with_labels else {}
     glows = {o['id']: glow for o in items if (glow := G.merged(kinds.get(G.kind_of_label(o)), D.look_of(o).get('glow')))}
+    if signs:
+        add('labels.gen', ''.join(map(signs.number_svg, signs.signs)))
+        glows |= signs.glows(tokens)
     if doc:
         name = zone_namer(repo)
-        add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in items))
+        add('labels.gen', ''.join(D.label_svg(o, frame, tokens, name) for o in items) + (signs.arrow_svg(label_items(doc), frame, tokens, name) if signs else ''))
     on_sea = [] if open_sea(water_of(decor)) == [] else label_shapes(root)
     sea = sea_fade(decor, floor_all, tokens, shores, on_sea, frame['map'])
     if sea is not None:                           # inside the other mask: the two fades multiply
@@ -3705,6 +3721,8 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
                 on_title = rose[1]
         except (SystemExit, Exception) as e:
             no_compass = f'{type(e).__name__}: {e}'
+    if signs:
+        signs.lay(root, tokens, fragment)
     hidden = set() if preview else hidden_ids(bundle.map, repo)
     under = PA.thin_under(root, tokens, hidden)
     trees, tree_symbols = W.fill(root, woods, tokens, zlib.crc32(str(frame['map']).encode()), repo) if woods else ([], [])
@@ -3761,7 +3779,7 @@ def _build(bundle, repo='.', preview=False, previous=None, folder=None, png_size
         out = svg_path
     info = {'preview': preview, 'role': role, 'decor': sum(len(v) for v in decor.values()),
             'decor_skipped': decor_skipped, 'copied': copied, 'hidden_missing': missing,
-            'contract_missing': contract, 'addon_problem': None if preview else addon_problem(svg_path), 'paper_problem': None if preview else PR.missing(theme.name, repo), 'title_problem': no_title, 'level_problem': no_levels, 'compass_problem': no_compass, 'compass_on_title': on_title, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
+            'contract_missing': contract, 'addon_problem': None if preview else addon_problem(svg_path), 'paper_problem': None if preview else PR.missing(theme.name, repo), 'title_problem': no_title, 'level_problem': no_levels, 'compass_problem': no_compass, 'compass_on_title': on_title, 'sign_problems': sign_problems, 'signs': len(signs.signs) if signs else 0, 'tone': tone_info, 'labels': len(labels), 'levels': levels,
             'height_range': [round(heights.lo, 2), round(heights.hi, 2)], 'main_floor': round(heights.main, 2),
             'tone_points': {k: round(v, 2) for k, v in heights.points.items()}, 'tone_set': sorted(drawing.tone[0]),
             'tone_notes': heights.notes, 'tone_from_upper_px': upper_px, 'heights_taken_out_px': heights.bared,

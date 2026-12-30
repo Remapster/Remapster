@@ -29,7 +29,7 @@ class Targets(unittest.TestCase):
         self.enterContext(mock.patch.object(targets, 'FOLDER', folder))
 
     def test_the_addon_does_without_what_it_draws_itself(self):
-        self.assertEqual(set(targets.load('addon')['leave_out']), set(targets.PARTS))
+        self.assertEqual(set(targets.load('addon')['leave_out']), set(targets.PARTS) - {'legend'})         # its map has signs, so it needs what says their zone
 
     def test_a_name_that_nobody_knows_stops_it(self):
         self.folder(good={}, odd={'leave_out': ['title', 'titel']}, late={'format': 2}, other={'output': 'gif'}, marked={'markers': ['chest']})

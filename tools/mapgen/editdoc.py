@@ -120,7 +120,7 @@ def exits_of(bundle, labels):
     """The exit labels that compose draws on a map by itself, beyond those of labels.json (a dict), each marked with FROM."""
     from . import compose, sandbox
     doc = sandbox.exits_doc(bundle, bundle.repo)
-    if not doc['exits']:
+    if not doc['exits'] and not doc.get('names'):
         return []
     got, added = compose.exit_labels(labels, sandbox._px_exits(doc, bundle.frame(), bundle.repo))
     return [{**e, FROM: 'exits'} for e in got['labels'] if e.get('id') in added]

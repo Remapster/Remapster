@@ -1,0 +1,347 @@
+"""The signs at many ways into one zone, their box, and the names at vortices and Maws (signs.py, SPEC 57)."""
+import json
+import os
+import re
+import shutil
+import unittest
+from unittest import mock
+
+import numpy as np
+
+from tools.mapgen import addon, byhand, cli, compass, compose, draw, frame, signs as S, targets, title as T
+from tools.mapgen.tests.test_compose import FLOOR, HAVE_RSVG, HEAD, REPO, TempRepo, by_id, parse, street
+
+FLAT = {0: street(lambda x, y: 0 * x)}
+WAYS = {'a': (300, 30), 'b': (300, 60), 'c': (300, 90), 'd': (60, 200)}            # map units: where each way ends
+SHAPES = ('<path id="way.a" class="rm-f-floor_built" d="M220,25 L300,25 L300,35 L220,35 Z"/><path id="way.b" class="rm-f-floor_built" d="M220,55 L300,55 L300,65 L220,65 Z"/>'
+          '<path id="way.c" class="rm-f-floor_built" d="M220,85 L300,85 L300,95 L220,95 Z"/><path id="way.d" class="rm-f-floor_built" d="M55,120 L65,120 L65,200 L55,200 Z"/>')
+WALL = '<path id="wall.out" class="rm-m-wall_built" d="M220,25 L220,20 L20,20 L20,120 L55,120 M65,120 L220,120 L220,95 M220,85 L220,65 M220,55 L220,35"/>'
+DRAWING = HEAD + f'<g id="floor-L0">{FLOOR}</g><g id="context">{SHAPES}</g><g id="walls">{WALL}</g></svg>'
+SIGN = 'exit.zone_line:{}'.format
+
+
+class Case(unittest.TestCase):
+    def setUp(self):
+        self.repo = self.enterContext(TempRepo())
+        self.b = self.repo.bundle(DRAWING, FLAT, labels=[
+            {'id': SIGN(i), 'type': 'exit', 'anchor': {'map': [x, y]}, 'arrow': {'angle': 0, 'gap': 1, 'length': 10},
+             'label': {'text': 'Aydeewa Subterrane', 'offset': [15, 0], 'align': 'left', 'valign': 'middle'}} for i, (x, y) in WAYS.items()])
+        for zone, name in ((900, "Way's End"), (68, 'Aydeewa Subterrane'), (102, 'La Theine Plateau')):
+            os.makedirs(os.path.join(self.repo.root, 'zones', str(zone)), exist_ok=True)
+            maps = [{'id': m, 'remapster': m + 1, 'visual_id': m + 1} for m in (0, 1)]
+            self.write(zone, 'zone.json', {'format': 'remapster-zone/1', 'zone': zone, 'name': name, 'maps': maps})
+        self.exits()
+
+    def write(self, zone, name, doc):
+        with open(os.path.join(self.repo.root, 'zones', str(zone), name), 'w') as fh:
+            json.dump(doc, fh)
+
+    def world(self, x, y):
+        """The place in the game that lies at x, y, in map units."""
+        fr = self.b.frame()
+        o, e, n = (np.array(frame.project(fr, *p), float) for p in ((0, 0), (1, 0), (0, 1)))
+        return [float(v) for v in np.linalg.solve(np.column_stack([e - o, n - o]), np.array((x, y)) - o)]
+
+    def exits(self, ways='abcd', maps=(0, 1), color='#78aae6', marks=()):
+        """exits.json with `ways` and the `marks` (marker, zone, x, y in map units); the zone lines are always all four."""
+        line = lambda i: dict(zip('xy', self.world(*WAYS[i])))
+        to = lambda i: {'zone': 68, 'map': maps['abcd'.index(i) % len(maps)]}
+        self.write(900, 'exits.json', {'format': 'remapster-exits/1', 'zone': 900, 'exits': [
+            *({'marker': f'zone_{n}', 'map': 0, **line(i), 'to': to(i), **({'color': color} if color else {})} for n, i in enumerate(ways)),
+            *({'marker': m, 'map': 0, **dict(zip('xy', self.world(x, y))), 'to': {'zone': z, 'map': 0}} for m, z, x, y in marks)]})
+        self.write(900, 'exits.generated.json', {'format': 'remapster-exits/1', 'zone': 900, 'exits': [
+            {'marker': 'zone', 'map': 0, **line(i), 'to': to(i), 'ref': f'{i}->{i}2'} for i in WAYS]})
+
+    def step(self, hand=None):
+        """The step with this by_hand; signs.json after it."""
+        if hand is not None:
+            self.b.write_json({**(S.read(self.b) or {}), 'by_hand': hand}, S.FILE)
+        self.line = S.build(self.b, self.repo.root)
+        return S.read(self.b)
+
+    def composed(self):
+        path = compose.build(self.b, self.repo.root)
+        with open(path, 'rb') as fh:
+            return parse(path), fh.read()
+
+
+class Step(Case):
+    def test_a_sign_stands_across_the_end_of_its_way_and_looks_out(self):
+        got = self.step()['generated']
+        self.assertEqual(set(got['signs']), set(map(SIGN, WAYS)))
+        for i, (x, y) in WAYS.items():
+            s = got['signs'][SIGN(i)]
+            out, side = (s['at'][0] - x * 4, s['at'][1] - y * 4) if i != 'd' else (s['at'][1] - y * 4, s['at'][0] - x * 4)
+            self.assertTrue(-60 < out <= 0 and abs(side) <= 3, (i, s))
+            self.assertAlmostEqual(s['turn'], 90 if i == 'd' else 0, delta=4)
+            self.assertAlmostEqual(s['width'], 38, delta=6)
+        self.assertEqual({s['n'] for s in got['signs'].values()}, {1, 2})
+        self.assertEqual(got['zones'], {'68': {'colour': '#78aae6'}})
+        self.assertEqual((got['box']['size'], got['box']['lines']), (1, 1))
+
+    def test_four_ways_is_the_one_threshold(self):
+        self.assertEqual(S.FROM, 4)
+        self.exits('abc')
+        self.assertIsNone(self.step())
+        self.assertIn('4 ways into Aydeewa Subterrane by the zone lines, but exits.json has 3', S.build(self.b, self.repo.root, dry=True))
+        with mock.patch.object(S, 'FROM', 3):
+            self.assertIn('signs', self.step()['generated'])
+
+    def test_a_zone_with_one_map_has_no_numbers_and_one_without_a_colour_gets_one(self):
+        self.exits(maps=(0,), color=None)
+        got = self.step()['generated']
+        self.assertFalse(any('n' in s or 'number_at' in s for s in got['signs'].values()))
+        self.assertEqual(got['zones']['68']['colour'], S.COLOURS[0])
+
+    def test_two_zones_never_share_a_colour_of_ours(self):
+        got = S.coloured({1: ({}, None), 2: ({}, S.COLOURS[0]), 3: ({}, None)})
+        self.assertEqual(len(set(got.values())), 3)
+
+    def test_a_way_that_the_drawing_has_not_takes_its_labels_place_and_is_named(self):
+        with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
+            fh.write(re.sub(r'<path id="way.d"[^>]*/>', '', DRAWING))
+        s = self.step()['generated']['signs'][SIGN('d')]
+        self.assertEqual((s['at'], s['turn']), ([240, 800], 0))
+        self.assertIn('d has no way of its own', self.line)
+
+    def test_a_label_that_was_moved_away_does_not_take_its_sign_along(self):
+        with open(os.path.join(self.b.zone, 'drawing.svg'), 'w') as fh:
+            fh.write(re.sub(r'<path id="way.d"[^>]*/>', '', DRAWING))
+        path = os.path.join(self.b.zone, 'labels.json')
+        with open(path) as fh:
+            doc = json.load(fh)
+        next(lab for lab in doc['labels'] if lab['id'] == SIGN('d'))['anchor']['map'] = [90, 200]
+        with open(path, 'w') as fh:
+            json.dump(doc, fh)
+        self.assertEqual(self.step()['generated']['signs'][SIGN('d')]['at'], [240, 800])
+
+    def test_the_sides_of_a_way_give_the_direction_where_its_end_is_askew(self):
+        way = compose.shapely.Polygon([(0, 0), (50, 0), (42, 5), (0, 5)])
+        self.assertAlmostEqual(S.along_sides(way, 180, 10, 25), 0, delta=3)
+        self.assertAlmostEqual(S.along_sides(way, 180, 10, -160), -180, delta=3)
+
+    def test_the_box_is_free_of_drawing_title_and_compass(self):
+        with mock.patch.object(T, 'taken', wraps=T.taken) as seen:
+            T.build(self.b, self.repo.root)
+            compass.build(self.b, self.repo.root)
+            got = self.step()['generated']['box']
+        legend = S.Legend([('Aydeewa Subterrane', '#78aae6')], S.Sign(REPO), got['size'], got['lines'])
+        self.assertTrue(T.free(seen.call_args.args and T.taken(*seen.call_args.args), legend.box_at(got['at'])))
+        x0, y0, x1, y1 = legend.box_at(got['at'])
+        c = S.compass_box(compass, self.b, self.repo.root)
+        self.assertTrue(x1 <= c[0] or c[2] <= x0 or y1 <= c[1] or c[3] <= y0)
+
+    def test_a_second_run_changes_nothing(self):
+        first = self.step()
+        self.assertEqual(self.step(), first)
+
+
+class ByHand(Case):
+    def test_it_stays_and_counts_key_by_key(self):
+        gen = self.step()['generated']
+        hand = {'signs': {SIGN('a'): {'at': [1100, 160]}}, 'box': {'at': [1500, 1500]}}
+        self.assertEqual(self.step(hand)['by_hand'], hand)
+        got = S.standing(self.b, self.repo.root)
+        self.assertEqual((got.signs[SIGN('a')]['at'], got.signs[SIGN('a')]['turn']), ([1100, 160], gen['signs'][SIGN('a')]['turn']))
+        self.assertEqual(got.box[1], [1500, 1500])
+
+    def test_the_number_goes_along_with_its_sign_unless_it_has_a_place_by_hand(self):
+        gen = self.step()['generated']['signs'][SIGN('a')]
+        off = np.subtract(gen['number_at'], gen['at'])
+        place = lambda **own: S.standing(self.b, self.repo.root, {**S.read(self.b), 'by_hand': {'signs': {SIGN('a'): own}}}).signs[SIGN('a')]['number_at']
+        np.testing.assert_allclose(place(at=[1100, 160]), np.add([1100, 160], off))
+        np.testing.assert_allclose(place(turn=gen['turn'] + 90), np.add(gen['at'], (-off[1], off[0])), atol=1e-6)
+        self.assertEqual(place(at=[1100, 160], number_at=[900, 90]), [900, 90])
+
+    def test_a_sign_whose_exit_is_gone_stays_in_the_file_and_is_not_drawn(self):
+        self.step({'signs': {SIGN('zz'): {'at': [1, 1]}}})
+        root, _ = self.composed()
+        self.assertIsNone(by_id(root, 'sign.' + SIGN('zz')))
+        self.assertIn(SIGN('zz'), self.b.read_json('compose', 'compose.json')['sign_problems'][0])
+        self.assertIn(SIGN('zz'), S.read(self.b)['by_hand']['signs'])
+
+    def test_a_mistake_is_named_and_the_map_is_still_composed(self):
+        self.step()
+        for hand in ({'signs': {SIGN('a'): {'att': [1, 1]}}}, {'signs': {SIGN('a'): {'at': [1]}}}, {'box': {'lines': 3}}, {'box': {'size': 'big'}},
+                     {'boxes': {}}, {'signs': [1]}, {'box': {'hidden': 'no'}}):
+            self.b.write_json({**json.loads(open(os.path.join(self.b.zone, S.FILE)).read()), 'by_hand': hand}, S.FILE)
+            with self.assertRaises(SystemExit, msg=hand):
+                S.read(self.b)
+            root, _ = self.composed()
+            self.assertIsNone(by_id(root, S.GROUP))
+            self.assertIn('Aydeewa Subterrane', ''.join(by_id(root, SIGN('a')).itertext()))
+            self.assertTrue(self.b.read_json('compose', 'compose.json')['sign_problems'])
+
+    def test_hidden(self):
+        self.step({'signs': {SIGN('a'): {'hidden': True}}, 'box': {'hidden': True}})
+        root, _ = self.composed()
+        self.assertIsNone(by_id(root, 'sign.' + SIGN('a')))
+        self.assertIsNone(by_id(root, SIGN('a')))
+        self.assertIsNotNone(by_id(root, 'sign.' + SIGN('b')))
+        self.assertIsNone(by_id(root, S.BOX))
+
+
+class Compose(Case):
+    def test_signs_stand_for_the_names_and_without_the_file_all_is_as_before(self):
+        _, before = self.composed()
+        self.step()
+        with mock.patch.object(S, 'place_signs', side_effect=AssertionError), mock.patch.object(S, 'place_legend', side_effect=AssertionError):
+            root, _ = self.composed()
+        for i in WAYS:
+            self.assertIsNone(by_id(root, SIGN(i)))
+            self.assertIn(S.GROUP, [g.get('id') for g in by_id(root, 'sign.' + SIGN(i)).iterancestors()])
+            self.assertIn(''.join(by_id(root, f'sign.{SIGN(i)}.number').itertext()), '12')
+        self.assertEqual(''.join(by_id(root, 'legend.1').itertext()), 'Aydeewa Subterrane')
+        self.assertEqual(by_id(root, 'grid.lines').get('clip-path'), f'url(#{S.CLIP})')
+        self.assertEqual(S.replaced(self.b, self.repo.root), set(map(SIGN, WAYS)))
+        os.remove(os.path.join(self.b.zone, S.FILE))
+        self.assertEqual(self.composed()[1], before)
+
+    def test_the_marks_that_a_decorator_drew_for_these_names_go_too(self):
+        self.step()
+        with open(os.path.join(self.b.zone, 'decor.svg'), 'w') as fh:
+            fh.write(HEAD + '<g id="decorations"><path id="arrow.a" class="rm-s-leader" d="M100,50 L110,50"/><circle id="leader.a.dot" class="rm-f-label" cx="90" cy="50" r="1"/><path id="arrow.x" class="rm-s-leader" d="M100,60 L110,60"/></g></svg>')
+        root, _ = self.composed()
+        self.assertIsNone(by_id(root, 'arrow.a'))
+        self.assertIsNone(by_id(root, 'leader.a.dot'))
+        self.assertIsNotNone(by_id(root, 'arrow.x'))
+
+    def test_a_way_ends_at_its_sign(self):
+        way = compose.shapely.box(220, 55, 300, 65)
+        floor = compose.shapely.box(20, 20, 220, 120)
+        win = compose.geom_window(way, compose.WAY_GRID, int(compose.WAY_RIM * compose.WAY_GRID / 512) + 1)
+        k = compose.WAY_GRID / 512
+        was = np.full(tuple(w.stop - w.start for w in win), 100, np.uint8)
+        (_, grey), = S.end_ways([{'at': [1120, 240]}], [(way, [])], [(win, was)], floor, 1)
+        at = lambda x: grey[int(60 * k) - win[0].start, int(x * k) - win[1].start]
+        self.assertEqual((at(250), at(275), at(290)), (255, 255, 0))
+        (_, same), = S.end_ways([{'at': [1120, 700]}], [(way, [])], [(win, was)], floor, 1)
+        self.assertIs(same, was)
+
+    @unittest.skipUnless(HAVE_RSVG, 'needs rsvg-convert')
+    def test_the_addon_gets_signs_as_shapes_and_words_as_data(self):
+        self.step()
+        path = compose.build(self.b, self.repo.root)
+        self.assertIsNone(compose.addon_problem(path))
+        text = json.dumps(addon.build(path), default=str, ensure_ascii=False)
+        self.assertIn('Aydeewa Subterrane', text)
+        self.assertNotIn('legend.1"', text.split('labels')[0] if 'labels' in text else '')
+
+    def test_the_box_can_be_left_out_of_a_target(self):
+        self.assertIn('legend', targets.PARTS)
+        self.step()
+        root, _ = self.composed()
+        addon.leave_out(root, ['legend'])
+        self.assertIsNone(by_id(root, S.BOX))
+        self.assertIsNone(by_id(root, 'grid.lines').get('clip-path'))
+
+
+class Doors(Case):
+    """A map whose doors are the signs, as Batallia Downs."""
+    def setUp(self):
+        super().setUp()
+        self.enterContext(mock.patch.dict(S.DOORS, {900: ('burrow-door-', 27)}))
+
+    def decor(self, *doors):
+        with open(os.path.join(self.b.zone, 'decor.svg'), 'w') as fh:
+            fh.write(HEAD + '<g id="landmarks">' + ''.join(f'<use id="door.{n}" href="#rm-{name}" x="{x}" y="{y}" width="6" height="5"/>' for n, (name, x, y) in enumerate(doors)) + '</g></svg>')
+
+    def test_nothing_before_the_doors_are_drawn(self):
+        self.assertIsNone(self.step())
+        self.assertIn('are not in the drawing yet', self.line)
+
+    def test_names_keep_off_the_exit_labels_that_stay_until_then(self):
+        self.exits(marks=[('swirling_vortex', 102, 280, 45)])
+        with mock.patch.object(S, 'ink', wraps=S.ink) as seen:
+            self.step()
+        self.assertFalse(set(map(SIGN, WAYS)) & set(seen.call_args.kwargs['without']))
+
+    def test_only_a_number_over_the_door_and_an_exit_without_one_keeps_its_arrow(self):
+        self.decor(*(('burrow-door-north-east', x - 3, y - 4.7) for x, y in (WAYS[i] for i in 'abc')))
+        got = self.step()['generated']['signs']
+        self.assertEqual([got[SIGN(i)]['kind'] for i in WAYS], ['door', 'door', 'door', 'arrow'])
+        for i in 'abc':
+            (x, y), (u, v) = got[SIGN(i)]['at'], got[SIGN(i)]['number_at']
+            self.assertTrue(abs(u - x) < 5 and 20 < y - v < 35)
+        root, _ = self.composed()
+        self.assertEqual(len(by_id(root, S.GROUP)), 0)
+        self.assertIsNone(by_id(root, SIGN('a')))
+        self.assertIsNone(by_id(root, SIGN('a') + '.arrow'))
+        self.assertIsNone(by_id(root, SIGN('d')))
+        self.assertIsNotNone(by_id(root, SIGN('d') + '.arrow'))
+        self.assertIsNotNone(by_id(root, f'sign.{SIGN("a")}.number'))
+        self.assertIn('#rm-burrow-door-north-east', compose.etree.tostring(by_id(root, S.BOX)).decode())
+
+
+class Names(Case):
+    MARK = 'swirling_vortex', 102, 120, 60
+
+    def test_a_vortex_gets_the_name_of_its_zone_beside_it_small(self):
+        self.exits('', marks=[self.MARK, ('swirling_vortex', 102, 60, 90), ('maw_past_left', 900, 90, 90)])
+        got = self.step()['generated']['names']
+        self.assertEqual(set(got), {'teleport.swirling_vortex:102', 'teleport.swirling_vortex:102-2'})
+        lab = got['teleport.swirling_vortex:102']
+        self.assertEqual((lab['type'], lab['label']['text']), ('door', 'La Theine Plateau'))
+        np.testing.assert_allclose(lab['anchor']['map'], (480, 240), atol=0.1)
+        root, _ = self.composed()
+        self.assertIn('rm-mt-door', by_id(root, lab['id']).get('class'))
+
+    def test_a_name_goes_past_lines_and_other_names_and_stays_near(self):
+        at, mark = (1000, 1000), (970, 960, 1030, 1020)
+        place = lambda *solid: S.name_place(at, mark, 'La Theine Plateau', S.raster_of([compose.shapely.box(*(v / 4 for v in b)) for b in solid]), S.raster_of([]))
+        lines, align, dx, dy, gap, b = place()
+        self.assertEqual((lines, align), (['La Theine Plateau'], 'left'))
+        self.assertLess(gap, 16)
+        words, align, _, _, _, b = place((1030, 0, 2048, 2048))
+        self.assertEqual(align, 'right')
+        self.assertLessEqual(b[2], 1030)
+
+    def test_a_name_keeps_off_the_title(self):
+        self.exits('', marks=[('swirling_vortex', 102, 256, 48)])
+        T.build(self.b, self.repo.root)
+        lab, = self.step()['generated']['names'].values()
+        title = T.standing(self.b, self.repo.root)
+        x0, y0, x1, y1 = title[0].box_at(*title[1:])
+        x, y = np.add(lab['anchor']['map'], lab['label']['offset'])
+        self.assertFalse(x0 < x < x1 and y0 < y < y1)
+
+    def test_labels_json_counts_once_it_has_the_name_and_a_removed_one_stays_away(self):
+        self.exits('', marks=[self.MARK])
+        lab = self.step()['generated']['names']['teleport.swirling_vortex:102']
+        path = os.path.join(self.b.zone, 'labels.json')
+        for doc, there in (({'units': 'px', 'labels': [{**lab, 'label': {**lab['label'], 'text': 'Moved'}}]}, 'Moved'), ({'units': 'px', 'labels': [], 'removed': [lab]}, None)):
+            with open(path, 'w') as fh:
+                json.dump(doc, fh)
+            self.step()
+            got = by_id(self.composed()[0], lab['id'])
+            self.assertEqual(got is not None and ''.join(got.itertext()), there or False)
+
+    def test_a_name_that_is_there_under_another_id_is_not_written_twice(self):
+        self.exits('', marks=[self.MARK])
+        with open(os.path.join(self.b.zone, 'labels.json'), 'w') as fh:
+            json.dump({'labels': [{'id': 'door.x', 'type': 'door', 'anchor': {'map': [125, 65]}, 'label': {'text': 'La Theine Plateau'}}]}, fh)
+        self.assertIsNone(self.step())
+
+    def test_every_marker_has_a_mark_in_the_zones_files(self):
+        known = set()
+        for z in S.zonedata.zones(REPO):
+            known |= {e['marker'] for e in S.zonedata.placed(z, REPO)}
+        self.assertLessEqual({m for m in S.MARKS if not m.startswith('maw_abyssea')}, known)
+
+
+class Run(Case):
+    def test_a_run_takes_the_step_and_no_mistake_in_it_stops_the_run(self):
+        self.addCleanup(os.chdir, os.getcwd())
+        os.chdir(self.repo.root)
+        with mock.patch.object(T.zonefile, 'resolve', return_value=(900, 0)):
+            ok, line = cli.final_compose(self.b)
+            self.assertTrue(ok)
+            self.assertIn('4 at the ways into Aydeewa Subterrane', line)
+            self.b.write_json({'by_hand': {'x': {}}}, S.FILE)
+            ok, line = cli.final_compose(self.b)
+        self.assertTrue(ok)
+        self.assertIn('signs.json stays as it was', line)
+
+
+if __name__ == '__main__':
+    unittest.main()
