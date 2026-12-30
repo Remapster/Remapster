@@ -1,7 +1,10 @@
-# Decorator, map 273/1 (Woh Gates), round r1
+# Decorator, map 273/1 (Woh Gates), round r2
+
+## This round (r2)
+- Nothing redrawn. The cartographer has closed the west chamber again on its old line; all arrows and labels still fit. The handoff and this report are brought up to date.
 
 ## Findings
-- F007, fixed: a red two-way arrow (`two-way-s1`, 0.5 of the stencil) crosses the ledge of the end chamber in G-11, where a vine hangs down the rock face.
+- F007, fixed (r1, accepted by the reviewer): a red two-way arrow (`two-way-s1`, 0.5 of the stencil) crosses the ledge of the end chamber in G-11, where a vine hangs down the rock face.
 
 ## Remark
 - outer-rakaznar-exit-open-question: kept. The exit's name and arrow stay at the listed place (429, 993).
@@ -14,5 +17,5 @@
 - The other seven one-way arrows, the pool, the shaft water and the other five exit labels. The way behind the new palisade in the south-east gets no name and no arrow.
 
 ## Unsure
-- For the editors: the cartographer has opened the west chamber at the built gateway, about (463, 1028), and asks for the name and arrow there. The remark says not to move them, so they stay, and the map now shows an opening without an arrow and an arrow beside a closed wall. Settle on the gateway and the arrow moves there, or the opening is closed again.
+- For the editors: is the built gateway in the south-west corner of the west chamber, about (463, 1028), the way to Outer Ra'Kaznar? If so, name and arrow move there and the wall opens. Until then the arrow stands at the listed place, beside a closed wall.
 - Middle hall: no arrows, as the data does not show whether people can drop there.
