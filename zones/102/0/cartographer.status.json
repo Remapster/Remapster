@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "949fe9a138157074972514097f51179b7b61bd7a",
+    "edges.geojson": "bbe366056df84234c0bc20bd4c5821f063374b1a",
+    "features.geojson": "be7b5651a463dbee6dbbe71238dcd8cfaed5c29b",
+    "frame.json": "12a0a7472694ae0ed4075f25fb2bd05d245428a9",
+    "trim.json": "cf54a1abf04f8184676944e071d2ab071ae6e0c1",
+    "walkable.geojson": "288719da46c5787c240675696cfe3b4cfd6cc4e4"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -90,7 +108,7 @@
     ]
    },
    "id": "ledges-round-gorges",
-   "text": "Known difference from the game map: long ledges on the open ground round the gorges, 4 to 7 yalms high in the height map. The game map leaves them out, but players have to walk round them. The gaps are meant, they are the ways through: (493,771), (669,819), (1246,787), (572,1100), (1043,1213), (1437,1333). Closed now by remarks: F-7 (ledge-f7-close), E-10 (ledge-e10-close), C-6 (ledge-c6-to-wall).",
+   "text": "Known difference from the game map: long ledges on the open ground round the gorges, 4 to 7 yalms high in the height map. The game map leaves them out, but players have to walk round them. The gaps are meant, they are the ways through: (498,770), (669,819), (1245,789), (572,1100), (1038,1214), (1437,1333). Closed now by remarks: F-7 (ledge-f7-close), E-10 (ledge-e10-close), C-6 (ledge-c6-to-wall). The gaps at D-6, J-6 and H-9 were set anew to the slopes of the height map in round r1 (F007, F008). They are narrow, about 8 to 10 px: keep them clear of names, trees and arrows.",
    "for": [
     "decorator",
     "reviewer"
@@ -400,6 +418,22 @@
    },
    "outputs": {
     "drawing.svg": "2057393d789a71244328d61e213dc683b2febed7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "949fe9a138157074972514097f51179b7b61bd7a",
+    "edges.geojson": "bbe366056df84234c0bc20bd4c5821f063374b1a",
+    "features.geojson": "be7b5651a463dbee6dbbe71238dcd8cfaed5c29b",
+    "frame.json": "12a0a7472694ae0ed4075f25fb2bd05d245428a9",
+    "trim.json": "cf54a1abf04f8184676944e071d2ab071ae6e0c1",
+    "walkable.geojson": "288719da46c5787c240675696cfe3b4cfd6cc4e4"
+   },
+   "outputs": {
+    "drawing.svg": "8f57a3105e00d5b02725a2ffab65cb4aa818c1da"
    }
   }
  ]

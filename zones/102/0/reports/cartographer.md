@@ -1,4 +1,12 @@
-# La Theine Plateau, map 102/0, round r0
+# La Theine Plateau, map 102/0, round r1
+
+## Round r1: the two findings
+
+- **F007**: partly. At D-6 `ledge-ta23ac` runs on to (495,771). At H-9 `ledge-tbbfd1` runs on to (1042,1213) and not to (1046,1218): the main rock face turns west there, and only a step of about 1.5 yalms goes down beside the cave mouth.
+- **F008**: fixed. `ledge-tc8264` starts at (1244,794), so the way through at J-6 is about 10 px wide.
+- Unsure: at H-9 the steep face goes on about 3 px past the end of the line, to about x 1039. The smooth slope is only 1 to 2 px wide. I kept the gap wider than that, so that it can be seen.
+
+The rest of this report is from round r0.
 
 A run for a regeneration ticket. I went on from the last drawing and changed only what the six remarks ask for. There were no findings.
 
