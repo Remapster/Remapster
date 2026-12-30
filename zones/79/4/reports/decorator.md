@@ -1,4 +1,6 @@
-# Decorator, map 79/4, round r0
+# Decorator, map 79/4, round r1
+
+**F004: fixed.** A small red arrow, one-way-1, crosses ledge-3 at (1058, 984) and points north, down to the lower floor. Nothing else changed in r1; what follows is from r0.
 
 Two remarks, bushes-not-hills and hills-stay, and no open findings. The decor of the last run was the start. Only the hills changed; water, pond, coast line and labels are the same.
 
@@ -18,4 +20,4 @@ Two remarks, bushes-not-hills and hills-stay, and no open findings. The decor of
 - Where the land is narrow only the smallest bush, bush-3, fits, so some clumps have no mix of the three.
 - Whether the two small inlets at the west edge are water: the game map is faint there. The short coast line at (64, 599) to (86, 606) is a guess.
 - The water of the bay and the middle inlet runs through the frame to the map's edge at full colour, where the open sea fades. compose does that.
-- The inner ledges (1.1 to 2.5 yalm) have no one-way arrows: no data here says that people drop down them.
+- Of the inner ledges only ledge-3 has a one-way arrow. ledge-6 is a drop in the data too, but has none: people walk round its open end close by (F004).
