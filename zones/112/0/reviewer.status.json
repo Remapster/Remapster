@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 2,
@@ -144,6 +144,36 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+      "drawing.svg": "0d2f75711e36e443fdc5b65ab7fd57340a4a198e",
+      "labels.json": "0af2315e6c02147c77eda32b4d8c6466bf260575",
+      "map.svg": "94701a1aa39348f76bf66fe46f264f1d9b8f9b7c"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F011",
+       "role": "cartographer",
+       "cell": "E-7/c2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The gap between two pits at (663, 882) is a cliff, not a way"
+      }
+     ],
+     "remarks": {
+      "decorator:outpost-name": "c06083adc790"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
     }
    ],
    "ticket": true,
@@ -182,6 +212,11 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 3 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r1: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }

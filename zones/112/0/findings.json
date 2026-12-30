@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "112/0",
- "next_id": 11,
+ "next_id": 12,
  "rounds": [
   {
    "loop": 1,
@@ -207,6 +207,59 @@
     "decorator:outpost-name": "followed"
    },
    "summary": "The ways, ledges and covered ways sit on the data and the game map, all three exits can be reached, and the new Outpost label stands as the feedback asks. The Uleguerand way now has its sides. Two rules of the style guide are not met: the far cliffs are as dark as those of the field, and the crevasses in the west look like rocks because they are not filled as pits. Two small cliff faults remain."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T07:36Z",
+   "reviewed": {
+    "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+    "drawing.svg": "0d2f75711e36e443fdc5b65ab7fd57340a4a198e",
+    "labels.json": "0af2315e6c02147c77eda32b4d8c6466bf260575",
+    "map.svg": "94701a1aa39348f76bf66fe46f264f1d9b8f9b7c"
+   },
+   "coverage": {
+    "H-5": "far cliff wall-22 is pale now, clean",
+    "I-5": "covered way passes under wall-23, which is pale now, clean",
+    "H-6": "ring and wall-23 pale, plateau edge keeps its strength, clean",
+    "I-6": "north way open, only the far cliffs are pale, clean",
+    "J-5": "end of wall-23 pale, clean",
+    "J-6": "covered ways unchanged, wall-31 above them pale, clean",
+    "D-7": "the two crevasses beside the castle's way are pits, their fill reaches the line, the way at (560, 944) is open",
+    "E-6": "covered dead end unchanged, clean",
+    "E-7": "crevasses are pits and the spur of F007 is out of the floor; the gap at (663, 882) between wall-48 and wall-tbc40b is a sheer drop, raised",
+    "F-6": "wall-26 and wall-28 pale, arrow unchanged, clean",
+    "G-6": "wall-26 and wall-27 pale, the plateau edge they meet stays dark, clean",
+    "F-7": "way past the Uleguerand exit and its ledge unchanged, clean",
+    "G-7": "unchanged, ramps open at both ends, clean",
+    "H-7": "unchanged, ledges and ramp right, clean",
+    "I-7": "wall-31 pale and the field's edge it meets dark; the island at (1152, 855) is the sliver where they meet, no floor lost",
+    "H-8": "unchanged, mesa and its inner cliff at full strength as W-06 has it, clean",
+    "I-8": "wall-32 pale behind the dark edge of the field, clean",
+    "J-7": "wall-33 runs on over the covered way as one pale line, F008 is fixed; side ways open; wall-31 pale",
+    "K-7": "end of wall-33 pale, joined to the west, clean",
+    "J-8": "wall-33 goes on along the covered way to (1344, 983) as on the game map, pale; wall-32 pale, clean",
+    "K-8": "only the tip of wall-33 at the cell's edge, clean",
+    "D-8": "crevasse wall-44 is a pit, closed where the rock begins, clean",
+    "E-8": "pits filled to their lines and joined to the field's edge, the ways between them open; wall-50 is the same kind of chasm",
+    "E-9": "wall-42 pale, covered dead end unchanged, clean",
+    "F-8": "wall-52 carries the field's edge on without a gap, hill beside it dark and closed, clean",
+    "G-8": "unchanged but for pale wall-t5adc2, which ends on the dark edge, clean",
+    "F-9": "wall-t5adc2 pale, clean",
+    "G-9": "wall-t5adc2 pale, the field's edge and the fork to the south dark and open, clean",
+    "H-9": "Outpost label and its leader as before, still as outpost-name asks; wall-37 pale, clean",
+    "I-9": "label and south way as before, wall-35 pale, clean",
+    "H-10": "wall-37, wall-38 and wall-39 pale and joined, clean",
+    "I-10": "wall-35 pale over the covered dead end, clean",
+    "J-9": "road to the exit unchanged and open, wall-32 and wall-35 pale beside it, clean",
+    "K-9": "way past the exit and arrow unchanged, end of wall-32 pale, clean",
+    "J-10": "wall-35 and wall-36 pale, clean",
+    "K-10": "end of wall-36 pale, clean",
+    "F-10": "wall-40 pale, clean",
+    "G-10": "wall-40 and wall-41 pale beside the open southern ways, clean",
+    "G-11": "covered dead end unchanged, clean"
+   },
+   "summary": "The far cliffs are pale now and the crevasses read as pits, so the field and its ways stand out clearly. The four findings of the last review are fixed. One opening is left that is none: between two pits in E-7 the snow breaks off 8 yalm, and the map shows a way there."
   }
  ],
  "findings": [
@@ -522,7 +575,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The cliff's spur at (681, 883) is drawn as floor",
@@ -552,6 +605,13 @@
       "wall-t7e1b3",
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the line goes round the spur's tip at (681, 883) and ends on the pit wall-49, and the floor's edge goes with it"
     }
    ]
   },
@@ -571,7 +631,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The cliff breaks off between wall-33 and wall-34",
@@ -601,6 +661,13 @@
       "wall-33",
       "wall-34"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-33 is one pale line from (1367, 959) over the covered way to (1344, 983), as the game map draws it"
     }
    ]
   },
@@ -638,7 +705,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The far cliffs are as dark as the edge of the field",
@@ -678,6 +745,13 @@
       "wall-42",
       "wall-t5adc2"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "all the far cliffs named are pale in map.svg, and the field's edge and the mesas keep their full strength where the pale lines meet them"
     }
    ]
   },
@@ -711,7 +785,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "The crevasses look like rocks, not like pits",
@@ -760,6 +834,44 @@
       "wall-52",
       "floor-1"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the crevasses are closed pits filled up to their lines, and the way at (560, 944) is open; mg view shows the same kind of crack at wall-50, so that one is right too"
+    }
+   ]
+  },
+  {
+   "id": "F011",
+   "role": "cartographer",
+   "cell": "E-7/c2",
+   "box": [
+    655,
+    874,
+    671,
+    890
+   ],
+   "ids": [
+    "wall-48",
+    "wall-tbc40b"
+   ],
+   "severity": "medium",
+   "category": "missing",
+   "status": "open",
+   "loop": 3,
+   "raised": 1,
+   "title": "The gap between two pits at (663, 882) is a cliff, not a way",
+   "text": "Between the south tip of wall-48 at (664, 878) and the north tip of wall-tbc40b at (661, 886) about 7 px of floor stay open, so it looks like a way from the north-west snow to the east. It is none: the height map drops there from 19 to 11 yalm in one step at x 662, from y 880 to 883, mg view from (676, 884) shows a sheer face that joins the two cracks, and stops.geojson has an unseen wall along it that stops people from both sides. W-05 wants a line at such a drop. Before the pits were drawn the gap was about 5 px and I missed it. Right: one short natural wall line from wall-48's tip at (664, 878) by (662, 882) to wall-tbc40b's tip at (661, 886), ending on both. The gaps at the other tips stay open: the snow runs on there.",
+   "history": [
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
     }
    ]
   }
