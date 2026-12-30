@@ -17,7 +17,40 @@
     "date": "2026-12-30",
     "orphans": []
   },
-  "generated": [],
+  "generated": [
+    {
+      "id": "agent:exit.reisenjima-sanctorium",
+      "type": "exit",
+      "anchor": {
+        "map": [
+          348,
+          277.25
+        ]
+      },
+      "arrow": {
+        "angle": 90,
+        "gap": 0.75,
+        "length": 10
+      },
+      "label": {
+        "text": "Reisenjima Sanctorium",
+        "offset": [
+          58,
+          8.5
+        ],
+        "align": "center"
+      },
+      "link": {
+        "zone": 293
+      },
+      "source": {
+        "kind": "generated",
+        "rule": "mapgen.agent",
+        "key": "exit.reisenjima-sanctorium",
+        "confidence": "medium"
+      }
+    }
+  ],
   "manual": [],
   "overrides": {}
 }
