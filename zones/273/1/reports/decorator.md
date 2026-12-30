@@ -1,21 +1,14 @@
-# Decorator, map 273/1 (Woh Gates), round r2
-
-## This round (r2)
-- Nothing redrawn. The cartographer has closed the west chamber again on its old line; all arrows and labels still fit. The handoff and this report are brought up to date.
-
-## Findings
-- F007, fixed (r1, accepted by the reviewer): a red two-way arrow (`two-way-s1`, 0.5 of the stencil) crosses the ledge of the end chamber in G-11, where a vine hangs down the rock face.
+# Decorator, map 273/1 (Woh Gates), round r0
 
 ## Remark
-- outer-rakaznar-exit-open-question: kept. The exit's name and arrow stay at the listed place (429, 993).
+- outer-rakaznar-exit-place: done. The name "Outer Ra'Kaznar" and its arrow have moved to the carved front in D-8. The arrow starts at the end of the short way that the cartographer opened there and points along it, south-west. The name stands below its tip. Nothing stays at the old place (429, 993).
 
-## Changed earlier in this run (r0)
-- New exit label "Outer Ra'Kaznar" (E-04, the ticket). The name is from the list of exits; the game map prints none there.
-- The red arrow `one-way-w1` (E-7) is smaller, 0.4 of the stencil, so that 2 px stay free on both sides.
+## The ticket
+- Red arrows: the preview shows the narrow, bright glow, the ledges fading under it and the longer tail of the two-way arrow. All eight one-way arrows were measured again: at least 2 px stay free between the red and the walls. The two-way arrow in G-11 was checked by eye. None had to change.
+- Exit without a name (E-04): Outer Ra'Kaznar has its label, now at the settled place.
 
 ## Unchanged
-- The other seven one-way arrows, the pool, the shaft water and the other five exit labels. The way behind the new palisade in the south-east gets no name and no arrow.
+- `decor.svg`: the red arrows, the pool and the shaft water. The other five exit labels.
 
 ## Unsure
-- For the editors: is the built gateway in the south-west corner of the west chamber, about (463, 1028), the way to Outer Ra'Kaznar? If so, name and arrow move there and the wall opens. Until then the arrow stands at the listed place, beside a closed wall.
-- Middle hall: no arrows, as the data does not show whether people can drop there.
+- Middle hall: no red arrows at the four short ledges beside the rock bridge, as the data does not show whether people can drop there.

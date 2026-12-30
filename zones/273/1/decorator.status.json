@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -95,6 +95,25 @@
     "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
     "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "89644e260ab8a4ec26f55efcf2e05853b5baec3f",
+    "drawing.svg": "a1789d71e3cb787979e75c4d38e853a8fdfe9e1d",
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -162,7 +181,7 @@
     ]
    },
    "id": "one-way-along-tunnels",
-   "text": "The eight red arrows run along the tunnels, not square to the slanted ledges: square to them, the heads would lie on rock. Each has its own size (0.4 to 0.7 of the stencil), so that at least 2 px stay free between the red and the wall lines (E-09). The light glow is wider than that and still reaches the side walls in places.",
+   "text": "The eight red arrows run along the tunnels, not square to the slanted ledges: square to them, the heads would lie on rock. Each has its own size (0.4 to 0.7 of the stencil), so that at least 2 px stay free between the red and the wall lines (E-09). The narrow light glow just touches a side wall in a few places.",
    "for": [
     "reviewer"
    ],
@@ -171,16 +190,16 @@
    "at": "2026-12-30"
   },
   {
-   "id": "outer-rakaznar-label",
-   "text": "For the editors to settle: where the way to Outer Ra'Kaznar leaves the west chamber. The remark outer-rakaznar-exit-open-question says not to move the exit or its label, so the arrow starts at the listed place (429,993), in rock 25 px west of the closed wall. svgq.py labels notes that it starts beside its road: this is known. The built gateway at about (463,1028) is probably the real way out. If an editor confirms it, name and arrow move there, pointing south-west, together with the opening that the cartographer's handoff outer-rakaznar-gate describes.",
    "applies_to": {
     "box": [
-     330,
-     930,
-     510,
-     1070
+     160,
+     1010,
+     480,
+     1180
     ]
    },
+   "id": "outer-rakaznar-label",
+   "text": "Settled by the remark outer-rakaznar-exit-place: name and arrow of Outer Ra'Kaznar now stand at the carved front in D-8. The arrow starts just past the end of the short way (floor-21) and points along it, south-west (142 degrees). The game's own marker is still at (429,993), but nothing is drawn there any more: this is meant. The game map prints no name for this exit.",
    "for": [
     "reviewer"
    ],
@@ -276,6 +295,24 @@
    "outputs": {
     "decor.svg": "53837ca5b59307ba295850ef2c337c133a821565",
     "labels.json": "812303c1d35fc7d21d8bce1bbe146ca24ebc8200"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "89644e260ab8a4ec26f55efcf2e05853b5baec3f",
+    "drawing.svg": "a1789d71e3cb787979e75c4d38e853a8fdfe9e1d",
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   },
+   "outputs": {
+    "decor.svg": "53837ca5b59307ba295850ef2c337c133a821565",
+    "labels.json": "c7facc48b6a23bc3414179e886e97a7bbad1ba85"
    }
   }
  ]
