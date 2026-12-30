@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -102,7 +102,69 @@
    "new_remarks": [
     "cartographer:closed-basin-pale-shore"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "0e902be7604a2ad96e2a4f517380ecec78df2a28",
+      "drawing.svg": "a8fda5087e039836ac9f149c8c3b80cf4aca4ee3",
+      "labels.json": "6d2f7a476e32f837571abc0cf2c7f15e234ed488",
+      "map.svg": "453bed568bf880dfc1130989233fcdbdd1688f05"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-4/b1",
+       "severity": "medium",
+       "category": "design",
+       "title": "The tint of the way to Temenos ends in a hard, straight edge"
+      },
+      {
+       "id": "F003",
+       "role": "compose",
+       "cell": "H-11/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The causeway changes tone in a step at y 1441"
+      },
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "H-4/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Slivers of pale floor between the water tint and the shore line"
+      },
+      {
+       "id": "F005",
+       "role": "compose",
+       "cell": "D-10/c2",
+       "severity": "low",
+       "category": "design",
+       "title": "The side lines of the ramps end cut off square"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "D-6/d1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The two ways to Apollyon have no name"
+      }
+     ],
+     "remarks": {
+      "cartographer:closed-basin-pale-shore": "d4a1fb4bd1ff"
+     },
+     "redo": [
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -136,6 +198,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #219; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the decorator"
   }
  ]
 }
