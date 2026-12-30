@@ -30,6 +30,7 @@ The cartographer drew the walls and floors. You add what makes them read as a re
 - `stops.geojson` and `stops.png`, when there: where people are stopped, over the floor in the colour of whether people get to it. `unseen` is a wall of the game with nothing drawn along it, which no picture shows; `drop` is a place where people get down but not back up near there. A simulated walker found them, by rules tried out in the game.
   - A line stops people who come from its right, by the way its points run; `from` or `down_to` names that side of the map.
   - `beyond` says what lies right behind a wall. `unreached` counts as much as `ground`: the reached floor may start a few yalms on.
+  - `top`: `not reached` on a drop says that nobody is known to get onto the ground above it, which is large. Find the way up there before you draw its arrow.
   - It knows no doors, gates, lifts, cutscenes or rooms, and a line past an exit means nothing. Look at each line yourself: nothing checks your work against it.
 - `gamemap.webp`: the game map. `xi` shows it lined up, as `gamemap`.
 - `texturemap.<trim>.webp`, `heightmap.<trim>.webp`, and `water.webp` if the map has water.

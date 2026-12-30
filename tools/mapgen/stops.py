@@ -35,6 +35,7 @@ GAP, DROP_GAP = 3.0, 5.0      # pieces of one wall, or of one drop, this far apa
 MIN_GROUND = 400        # places, 100 square yalms: ground a map shows
 FAR = 3000              # yalms from the middle of the world: no zone is so wide
 NOOK = 100              # places, 25 square yalms: less than this is no place to go to
+LARGE = 4000            # places, 1,000 square yalms: a ground this large may be one people get to in a way the data does not have
 SAMPLES = np.array([(1/3, 1/3, 1/3), (.7, .15, .15), (.15, .7, .15), (.15, .15, .7), (.45, .45, .1), (.45, .1, .45), (.1, .45, .45)])
 SIDES = ('E', 'SE', 'S', 'SW', 'W', 'NW', 'N', 'NE')
 
@@ -122,9 +123,6 @@ def seeds(bundle, client, ground, part, on_floor):
     return np.unique(np.array(out, np.int64))
 
 
-_kept = {}              # the last map's ground, for the stage after this one: it takes up to a minute to make
-
-
 def ground_of(tris):
     """(the walker.Ground of the zone outside the rooms, the mask of its triangles)."""
     tri = np.stack([tris[c] for c in 'abc'], 1)
@@ -133,12 +131,8 @@ def ground_of(tris):
 
 
 def take_ground(bundle, client):
-    """The walker.Ground of the zone outside the rooms: the one `find` has just made, or a new one."""
-    ground = _kept.pop(bundle.map, None)
-    _kept.clear()
-    if ground is None:
-        ground, _ = ground_of(zonecut.collision(bundle, client))
-    return ground
+    """The walker.Ground of the zone outside the rooms. It takes up to a minute to make."""
+    return ground_of(zonecut.collision(bundle, client))[0]
 
 
 # ---- the lines -------------------------------------------------------------------------------------------------------------
@@ -336,9 +330,17 @@ def wall_lines(ground, walls, drawn, reached, known, size):
     return kept
 
 
-def drop_lines(ground, known, part):
+def drop_lines(ground, known, part, reached=None, doubtful=None):
     """The drops from the places in the mask `known`, as dicts: line, kind, stops, fall, way_back, h, length. Without those
-    from whose foot people walk back up within ROUND: rocks, banks and steps, which every field has by the hundred."""
+    from whose foot people walk back up within ROUND: rocks, banks and steps, which every field has by the hundred.
+
+    `reached`: the places people get to from where they arrive, None when nobody knows where that is; `doubtful`: those where the data
+    cannot tell. A drop from ground that is not reached says so in `top`, and is left out when that ground is none of the doubtful and
+    smaller than LARGE, as a roof."""
+    def much(of):                                          # `of`: for each half yalm along a drop, whether its top is such ground
+        return of.mean() >= 0.5 or of.sum() * W.SPACING >= 2
+    if reached is not None:
+        stay = doubtful | (np.bincount(part)[part] >= LARGE)
     a, b, k = [], [], []
     for d in (0, 2, 4, 6):
         to = ground.to[:, d]
@@ -372,8 +374,19 @@ def drop_lines(ground, known, part):
             lines.append({'line': line.reverse() if chain[0][1] else line, 'kind': 'drop', 'stops': 'from the right',
                           'way_back': way_back, 'fall': float(np.median(ground.h[top] - ground.h[foot])),
                           'h': [float(ground.h[foot].min()), float(ground.h[top].max())], 'length': line.length})
+            if reached is not None and not much(reached[top]):
+                lines[-1]['top'] = 'not reached' if much(stay[top]) else 'a roof'
     long = shapely.STRtree([w['line'] for w in lines if w['length'] >= 2])        # specks beside a ledge say nothing more
-    return [w for w in lines if w['length'] >= 2 or not w['way_back'] and not len(long.query(w['line'], 'dwithin', DROP_GAP))]
+    return [w for w in lines if w.get('top') != 'a roof'
+            and (w['length'] >= 2 or not w['way_back'] and not len(long.query(w['line'], 'dwithin', DROP_GAP)))]
+
+
+def in_a_door(drop, boxes):
+    """Whether most of a drop lies in the box of a door or a lift: what people stand on there opens, or moves."""
+    x, n = np.array([drop['line'].interpolate(s, normalized=True).coords[0] for s in (.1, .3, .5, .7, .9)]).T
+    low, high = drop['h']
+    return any(b.contains(x, n, 1.0).mean() > 0.5 and (b.kind == '@' or low - 1 <= b.floor + b.size[1] and b.floor - 2 <= high)      # a lift is where it stands now
+               for b in boxes if b.kind in ('_', '@'))         # not `m`: out of doors that is a whole region of the zone
 
 
 def compass(points):
@@ -393,11 +406,11 @@ def near_the_map(tri):
 
 def find(bundle, client):
     """The lines of the map, each a dict (`wall_lines`, `drop_lines`)."""
+    from . import reachable
     frame = bundle.frame()
     tris = zonecut.collision(bundle, client)
     own = collision.own(tris, frame)
     ground, street = ground_of(tris)
-    _kept[bundle.map] = ground
     placed, _ = zonecut.scene(bundle, client, 'zone')
     seen = np.concatenate([p.xnh[p.tri] for p in placed if p.source == 0] or [np.empty((0, 3, 3))])
     drawn = drawn_faces(seen[near_the_map(seen)])
@@ -413,7 +426,10 @@ def find(bundle, client):
     on_floor[here] = shapely.contains_xy(floor, u[here], v[here])
     reached = ground.reached(seeds(bundle, client, ground, part, on_floor))
     known = here & reached
-    return wall_lines(ground, walls, drawn, reached, known, size) + drop_lines(ground, known, part)
+    flood, boxes, _ = reachable.flooded(bundle, client, ground)
+    got = np.isin(flood.kind, (reachable.FOOT, reachable.DROP))
+    drops = drop_lines(ground, known, part, got if got[on_floor].any() else None, flood.kind == reachable.DOUBT)
+    return wall_lines(ground, walls, drawn, reached, known, size) + [d for d in drops if not in_a_door(d, [b for b, _ in boxes])]
 
 
 def build(bundle, client):
