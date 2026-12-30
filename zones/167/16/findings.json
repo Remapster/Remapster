@@ -127,6 +127,26 @@
     "I-11": "south square room closed, way in open; its floor about 1 yalm lower has no line, left out on purpose"
    },
    "summary": "The map is complete, every way is open, and walls, pits and stairs agree with the data and the game map. One thing is missing: the exit to West Ronfaure works one way only and has no red arrow at its mouth (E-09), which is what the ticket asks for."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T08:38Z",
+   "reviewed": {
+    "decor.svg": "5658d07fd4e1887a88d14ad1a82b972ed703f4f7",
+    "drawing.svg": "ec2ac8b5bd060f741155e7098aeba961750ee193",
+    "labels.json": "e956efbee35cb8f3ebc00450f4e8b07690a32c7c",
+    "map.svg": "8493b73b8891c822e20acd47a8a0823cc0f3709f"
+   },
+   "coverage": {
+    "D-9": "stairs and side walls unchanged and right",
+    "E-9": "corridor and doorways at wall-38 and wall-39 unchanged, open",
+    "F-9": "crossing room unchanged, walkways between the pits open",
+    "D-10": "stairs up to the exit way unchanged and right",
+    "E-10": "red arrow stands in the mouth, points out, touches no wall and stays clear of the brown arrow",
+    "F-10": "brown arrow and corridor corner unchanged, clear of each other"
+   },
+   "summary": "The map is complete and every way is open. The exit to West Ronfaure now has its red one-way arrow at the mouth, small but clear, so the map has what the ticket asks for. Nothing is left to fix."
   }
  ],
  "findings": [
@@ -307,7 +327,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "No red one-way arrow at the mouth of the exit to West Ronfaure",
@@ -329,6 +349,13 @@
      "changed": [
       "one-way.west-ronfaure"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "one-way.west-ronfaure stands at the mouth, from about x 635 to 650, points east the way people leave, and touches neither wall line. It is as small as L-06 allows, so slightly less than 2 px stays free beside the head; the way is too narrow for more. The brown arrow and the name are unchanged."
     }
    ]
   }
