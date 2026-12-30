@@ -249,6 +249,90 @@
     "decorator:ordelles-caves-f8-exit-type": "followed, except for the place: with the map number the name has three lines, which do not fit at (828,1272) between the walls and the grid lines, so it stands one cell lower at F-11. Type, dot and leader are as asked."
    },
    "summary": "The three map numbers of Ordelle's Caves stand clear, each right under its own name, and all nine changed remarks are on the map. All six exits are reached and the road can be followed from end to end. One thing sends the map back: the long one-way ledges round the gorges have no red arrows. The rest are small blemishes at three ledge ends and three trees."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T08:03Z",
+   "reviewed": {
+    "decor.svg": "b9c37d84f1415b64753c3e09e3d98730cf65f717",
+    "drawing.svg": "8f57a3105e00d5b02725a2ffab65cb4aa818c1da",
+    "labels.json": "83ec20eaf0b5b65c3b419936f4b7b0196857c0b4",
+    "map.svg": "d8a43eed1c1fc476043dee1be4f753743a3cef57"
+   },
+   "coverage": {
+    "C-4": "unchanged, clean",
+    "D-4": "ledge-30 still on both walls, clean",
+    "C-5": "unchanged, clean",
+    "D-5": "red arrow at (548,703) crosses the ledge and points west to the low side, on clear floor",
+    "E-4": "unchanged, clean",
+    "E-5": "unchanged, road and trees clean",
+    "F-5": "ledge meets the wall, clean",
+    "G-5": "Map #1 still clear of the wall and right under its name",
+    "G-6": "unchanged, clean",
+    "H-6": "both leaders as before, clean",
+    "I-5": "unchanged, clean",
+    "J-5": "unchanged, clean",
+    "I-6": "tunnel and trees as before, clean",
+    "J-6": "the gap is now about 10 px wide and reads as a way, F008; red arrow points east to the low side, clear of the tunnel",
+    "K-5": "unchanged, clean",
+    "K-6": "unchanged, clean",
+    "L-6": "red arrow at (1515,805) points north to the low side, clear of all lines",
+    "C-6": "red arrow at (442,735) points north-east to the low side; ledge-t3a3d2 ends on the wall, so F001 is settled",
+    "D-6": "ledge-ta23ac runs to (495,771), about 7 px of the slope stay open and both ends taper, F007",
+    "C-7": "unchanged, clean",
+    "D-7": "unchanged, clean",
+    "E-6": "red arrow at (699,742) starts on the high side and points east, clear of trees",
+    "F-6": "arrow head has room before the gorge rim, clean",
+    "E-7": "unchanged, clean",
+    "F-7": "red arrow at (744,900) points north to the low side, clear of tree-22 and the cave way",
+    "M-6": "unchanged, clean",
+    "M-7": "unchanged; tree-28 stands close to the wall but does not touch it",
+    "G-7": "unchanged, clean",
+    "H-7": "arrow head stands clear of the lake and points north to the low side",
+    "G-8": "unchanged, clean",
+    "H-8": "red arrow at (997,964) crosses the ledge between the hills, clean",
+    "I-7": "unchanged, clean",
+    "J-7": "gorge tip still closed, clean",
+    "I-8": "tree-31 now clear of the hill's outline, F009",
+    "J-8": "unchanged, clean",
+    "K-7": "red arrow at (1392,847) points north-west to the low side, clear of the gorge rim",
+    "L-7": "unchanged, clean",
+    "K-8": "unchanged, clean",
+    "L-8": "unchanged, clean",
+    "C-8": "unchanged, clean",
+    "D-8": "red arrow at (540,1028) points east to the low side, clear of tree-34",
+    "D-9": "gap at (572,1100) as before, clean",
+    "E-8": "red arrow at (685,1038) points south-west to the low side, short of the gorge rim",
+    "F-8": "unchanged, clean",
+    "E-9": "unchanged, clean",
+    "F-9": "unchanged, clean",
+    "G-9": "unchanged, clean",
+    "H-9": "ledge-tbbfd1 runs to (1042,1213); the cave mouth and the slope beside it stay open, about 8 px, F007; Map #3 still clear",
+    "G-10": "red arrow at (958,1275) points south to the low side, its head about 5 px short of the gorge rim",
+    "H-10": "cave way as before, clean",
+    "I-9": "unchanged, clean",
+    "J-9": "unchanged, clean",
+    "I-10": "tree-51 now clear of the hill's outline, F009",
+    "J-10": "unchanged, clean",
+    "K-9": "unchanged, clean",
+    "L-9": "unchanged, clean",
+    "K-10": "red arrow at (1469,1307) points south to the low side, clear of tree-45, tree-50 and the pond; the gap at (1437,1333) stays free",
+    "L-10": "tree-46 now clear of the ledge, F009",
+    "F-10": "unchanged; the leader and ledge-t322de on the wall as before",
+    "F-11": "Map #2 still clear of the wall and right under its name",
+    "G-11": "unchanged, clean",
+    "H-11": "unchanged, clean",
+    "H-12": "unchanged, clean",
+    "I-11": "tree-51 and tree-54 moved, both still just clear of the road",
+    "J-11": "unchanged, clean",
+    "I-12": "unchanged, clean",
+    "J-12": "unchanged, clean",
+    "K-11": "red arrow at (1433,1400) is small but clear, points east to the low side",
+    "L-11": "unchanged, clean",
+    "K-12": "unchanged, clean"
+   },
+   "summary": "All open findings are settled and nothing new is raised. Thirteen red arrows now show where people can drop down the long ledges round the gorges, and the ways through at D-6, J-6 and H-9 lie on the slopes. The three map numbers of Ordelle's Caves still stand clear, each right under its own name."
   }
  ],
  "findings": [
@@ -267,7 +351,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "ledge-t3a3d2 ends blunt at the narrow way",
@@ -286,6 +370,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The end at (413,709) is unchanged and still blunt. The end of ledge-t322de at (699,1246) looks the same, so it belongs here too: E-10."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Both ends named here no longer lie open: ledge-t3a3d2 runs to the outer wall at C-6 and ledge-t322de to the wall at (715,1257), as the remarks ledge-c6-to-wall and ledge-e10-close ask. Both keep their width where they meet the wall."
     }
    ]
   },
@@ -515,7 +606,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The one-way ledges round the gorges have no red arrows",
@@ -550,6 +641,13 @@
       "one-way-k11",
       "tree-45"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "All thirteen arrows looked at: each crosses its ledge with the tail on the high side and the head on the low side, clear of trees, water, names and dashed ways. The three spots that moved, D-5, F-6 and L-10, are on the same ledges and read well."
     }
    ]
   },
@@ -569,7 +667,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Two ledges stop about 10 px before their slope begins",
@@ -592,6 +690,13 @@
       "ledge-tbbfd1",
       "ledge-ta23ac"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "D-6: the ledge runs to (495,771) and about 7 px stay open on the slope. H-9: I accept the end at (1042,1213) in place of (1046,1218), as the main face turns west there; my own measure has 58 degrees at x 1040 to 1043 and 44 or less west of it. About 8 px stay open at the cave mouth."
     }
    ]
   },
@@ -611,7 +716,7 @@
    ],
    "severity": "low",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The way through at J-6 is hardly to be seen",
@@ -633,6 +738,13 @@
      "changed": [
       "ledge-tc8264"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The gap is about 10 px wide and reads as a way through. The upper end stays blunt beside the tunnel's dashed side, which I accept."
     }
    ]
   },
@@ -653,7 +765,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Three trees touch a line",
@@ -678,6 +790,13 @@
       "tree-51",
       "tree-54"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "tree-31, tree-46 and tree-51 are clear of the lines, and tree-54, moved with them, is clear of the road."
     }
    ]
   }
