@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -111,7 +111,34 @@
     "cartographer:crystal-chain-walls",
     "decorator:crystal-ridges-as-chains"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "e9e765c416a13c4b3c4ae9aade08ddd4f1102c40",
+      "drawing.svg": "ad1ed958a0d0e5b23c247ec16239a7b8453a3873",
+      "labels.json": "3b4736ee3a59b50c91915d61cc29f2d205b7f6d2",
+      "map.svg": "c2c7c439fb9bf067917020fca7cc5fc6fcba9606"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F004",
+       "role": "compose",
+       "cell": "G-6/d3",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Faint shadows lie on the high ground beside the ends of the road banks"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "87dcdfca5f5c",
+      "cartographer:road-banks-whole": "636a218b0a31",
+      "decorator:crystal-ridges-as-chains": "cda20ff2c1cc"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -122,7 +149,45 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:road-banks-whole",
+     "cartographer:crystal-chain-walls",
+     "decorator:crystal-ridges-as-chains"
+    ],
+    "remarks": {
+     "cartographer:road-banks-whole": "636a218b0a31",
+     "cartographer:crystal-chain-walls": "87dcdfca5f5c",
+     "decorator:crystal-ridges-as-chains": "cda20ff2c1cc"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+      "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+      "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "d86e2185cbf046fce93351c1dbe9b6b1297e549f",
+      "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+      "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+      "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+      "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+      "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+     },
+     "decorator": {
+      "decorator.feedback.json": "d85b4fc377137f2a4ad3ceb04eaaf9fcc6e72d81",
+      "drawing.svg": "ad1ed958a0d0e5b23c247ec16239a7b8453a3873",
+      "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+      "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+      "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+      "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+      "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -150,6 +215,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #211; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
