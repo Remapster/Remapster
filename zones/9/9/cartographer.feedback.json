@@ -9,6 +9,23 @@
    "kind": "draw",
    "text": "Where a corridor or the hall meets a room and the geometry narrows to a doorway about 10 px wide, draw the walls beside the opening, so the doorway shows at its measured width. This holds although the game's map draws it open at full width. Maps 11 and 16 already do this. Only doorways the data really has. Pillars, pilasters and all else stay as drawn. No other change.",
    "why": "Akaden's decision, relayed by Bev. Maps 9/11 and 9/16 already draw measured doorways at their width."
+  },
+  {
+   "id": "corridors-fade-behind-portals",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Leave off the round hall, the south rooms, the corridor to Beaucedine Glacier and the outer bends of the three loops, at G-7, I-7 and I-9. The three groups of rooms, north, east and west, stay with their doorways. Draw each corridor in full up to its portal, floor and both side walls; there the walls end. Behind it lay a piece of floor on the context layer with data-covered=\"no\", as wide as the corridor and 32 px long, so that compose fades it out (E-02): north rooms: south corridor, portal at y 928, fade x 979 to 1005, y 928 to 960; two east corridors, portals at x 1136, fade x 1136 to 1168, y 851 to 877 and y 915 to 941. West rooms: two north corridors, portals at y 912, fade y 880 to 912, x 851 to 877 and x 915 to 941; east corridor, portal at x 928, fade x 928 to 960, y 1043 to 1069. East rooms: west corridor, portal at x 1120, fade x 1088 to 1120, y 979 to 1005; two south corridors, portals at y 1136, fade y 1136 to 1168, x 1107 to 1133 and x 1171 to 1197. The three groups are then not joined on this map; that is right.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden, 2026-12-30, about the coloured portals: \"Colored waves. Stencil + color.\", and about the floor behind them that nobody can reach: \"Leave it off, the corridor fades out behind the portal\". All 20 portals of the zone were tried in the game on 2026-12-30, and the floor data says the same: on this map players reach only the three groups of rooms up to their portals; the hall, the south rooms and the way to the glacier are seen on map 9/8, and nobody walks round the bends. Remark narrow-doorways holds for all doorways that stay.",
+   "applies_to": {
+    "box": [
+     206.5,
+     206.5,
+     305.5,
+     305.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }

@@ -11,18 +11,18 @@
    "why": "Warps in the zone's own file move a player on before the central hall, so on 10 and 11 a player reaches only the two north rooms (checked twice in game data; that the server always follows those warps is a guess). Akaden's decision, relayed by Bev."
   },
   {
-   "id": "corridors-fade-at-warps",
+   "id": "corridors-fade-behind-portals",
    "by": "Bev",
    "at": "2026-12-30",
    "kind": "draw",
-   "text": "H-7 and I-7: let the three corridors fade out at their warps, inside the warps. Make the last 27 px of each corridor's floor a piece of its own on the context layer with data-covered=\"no\": x 979 to 1005, y 901 to 928 for the south one; x 1109 to 1136, y 851 to 877 and y 915 to 941 for the two east ones. End the corridor's ordinary floor and its side walls where that piece begins, at y 901 and at x 1109; compose draws the fading sides. Draw nothing past y 928 or x 1136, and add no name or mark, as remark north-rooms-only asks.",
-   "why": "Bev's check of 2026-12-30; an editor's word counts more: the floor in the data goes on past the warps, and a passage to another map fades out at its open end (style guide E-03). Now six walls and three floors stop in a straight cut, so the ways look unfinished. Map 9/10 shows the same three corridors with this fade.",
+   "text": "Draw each corridor in full up to its portal, floor and both side walls; there the walls end, as now. Behind it lay a piece of floor on the context layer with data-covered=\"no\", as wide as the corridor and 32 px long, so that compose fades it out (E-02): south corridor (H-7), portal at y 928, fade x 979 to 1005, y 928 to 960; two east corridors (I-7), portals at x 1136, fade x 1136 to 1168, y 851 to 877 and y 915 to 941. All else stays.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden, 2026-12-30, about the coloured portals: \"Colored waves. Stencil + color.\", and about the floor behind them that nobody can reach: \"Leave it off, the corridor fades out behind the portal\". All 20 portals of the zone were tried in the game on 2026-12-30, and the floor data says the same: the three portals stand at these places, and nobody gets behind them. Now six walls and three floors stop in a straight cut. Remark north-rooms-only ends the ways at the warps; only this end changes, by the newer word of the same editor. The rest of it holds.",
    "applies_to": {
     "box": [
-     243.5,
-     211.5,
-     285.5,
-     236.5
+     239.0,
+     207.0,
+     295.0,
+     242.5
     ]
    },
    "units": "map"
