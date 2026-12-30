@@ -723,6 +723,31 @@
     "decorator:auction-house-gold": "followed"
    },
    "summary": "The six new remarks are all followed: the auction house is one gold building without counter or inner floor, its strip is closed at both ends, and both crossing gates are drawn. One wall is wrong: ledge-5 closes the head of the stairs from Firewater Circle to the Goldsmiths' street, which people walk. Otherwise only the low finding for compose about the pale harbour water is open."
+  },
+  {
+   "loop": 6,
+   "round": 1,
+   "at": "2026-12-30T09:27Z",
+   "reviewed": {
+    "decor.svg": "49bab15d2057892ddb5789c62316bb9157e189e8",
+    "drawing.svg": "3e455b03cdc43fcdd62518707272d3eedf48079e",
+    "labels.json": "0b0859bfa1cec5417cb253827b56c10ad79ec42f",
+    "map.svg": "ee1edf2784a1ab16fc609a0964a6df8bcfc479cb"
+   },
+   "coverage": {
+    "F-7": "tanks and street unchanged, clean",
+    "G-7": "street and factory wall unchanged, clean",
+    "F-8": "fountain and its name unchanged, by labels-balanced",
+    "G-8": "ledge-5 is out: the landing leads onto the stairs, treads from y 1024 to 1059, west ledge and east wall stay",
+    "H-7": "crossing's south gate unchanged, stairs open",
+    "H-8": "Goldsmiths' unchanged, the way from the sunken stairs arrives on its street",
+    "F-9": "south steps of the plaza unchanged and open",
+    "G-9": "plaza edge and crescent unchanged, clean",
+    "H-9": "square with the cart and canal bridge unchanged, clean",
+    "I-4": "town wall corner unchanged, water still pales at it (F055)",
+    "I-5": "water beside wall-tc9454 and wall-1 is still only a tint (F055)"
+   },
+   "summary": "The way from Firewater Circle down to the Goldsmiths' street is open again, with treads from its head at y 1024. The rest of the map is as in the last review. Only the low finding for compose about the pale harbour water is open."
   }
  ],
  "findings": [
@@ -3383,6 +3408,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "unchanged: the water beside wall-tc9454 and wall-1 is still only a tint and nearly paper from about x 1200, and it still pales in the corner at the small tanks near (838,728)"
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: water.harbour is still only a tint beside wall-tc9454 and wall-1, and nearly paper from about x 1200"
     }
    ]
   },
@@ -3401,7 +3433,7 @@
    ],
    "severity": "high",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 6,
    "raised": 0,
    "title": "ledge-5 closes the head of the sunken stairs from Firewater Circle to the Goldsmiths' street",
@@ -3423,6 +3455,13 @@
      "changed": [
       "ledge-5"
      ]
+    },
+    {
+     "loop": 6,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-5 is out: the landing at 12.0 yalms leads straight onto the stairs between (915,1022) and the wall at x 928; the west ledge, the east wall and the treads are there"
     }
    ]
   }
