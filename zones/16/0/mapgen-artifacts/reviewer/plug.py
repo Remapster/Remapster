@@ -17,7 +17,7 @@ def comps(half,skip=()):
         d.line(q,fill=1,width=int(2*r))
         for x,y in q: d.ellipse((x-r,y-r,x+r,y+r),fill=1)
     a=np.array(im)
-    names={'NW lobe':(768,1000),'SW end E-9':(680,1110),'west F-9':(770,1190),'south G-11':(895,1370),'NE G-8':(960,1050),'east I-9':(1140,1115),'gate H-10':(1056,1262),'yard well':(888,1112),'SE H-10':(950,1290)}
+    names={'NW lobe':(768,1000),'SW end E-9':(700,1130),'west F-9':(770,1190),'south G-11':(895,1370),'NE G-8':(960,1050),'east I-9':(1140,1115),'gate H-10':(1056,1262),'yard well':(888,1112),'SE H-10':(950,1290)}
     lab={}
     for n,(x,y) in names.items():
         s=(int((y-Y0)*S),int((x-X0)*S))
@@ -32,5 +32,12 @@ def comps(half,skip=()):
         for k in g: lab[k]=tuple(g)
         lab.setdefault(n,(n,))
     return sorted(set(lab.values()))
-P.append(("plug",[(834,1076),(834,1083)]))
-print("plugged",comps(1.5))
+base=list(P)
+def t(name,plugs,h=1.5):
+    P[:]=base+[("plug%d"%i,list(p)) for i,p in enumerate(plugs)]
+    print(name,comps(h)); P[:]=base
+A=((943,1298),(946,1304)); B=((946,1314),(944,1318)); C=((944,1327),(944,1336)); Y=((872,1080),(872,1086)); W=((855,1154),(862,1156)); F5=((834,1070),(832,1083))
+D=((936,1300),(936,1307))
+t('A south pit-105',[A]); t('B 105-97',[B]); t('A+B',[A,B]); t('A+B+C',[A,B,C])
+t('cross',[Y]); t('W',[W]); t('F5',[F5]); t('F5+A+B',[F5,A,B]); t('A+B+W',[A,B,W]);t('A+B+cross',[A,B,Y])
+t('942,1093',[((939,1090),(942,1096))]); t('942,1118',[((942,1114),(942,1122))])
