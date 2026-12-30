@@ -40,7 +40,7 @@ EDGE = 1.5                                        # yalm: floor this near a plac
 THIN = 2.0                                        # yalm: a strip out of reach in which no point lies this far from its edge is the foot of a wall
 DOORSTEP = 6.0                                    # yalms round a door within which the ground before it is looked for, when none lies at it
 APART = 40.0                                      # yalms between the two doors of a pair, at the least
-PASSAGE = 12000.0                                 # yalm²: past an exit, a passage or a hollow of up to this size is part of the way out
+PASSAGE = 12000.0                                 # yalm²: past an exit, a passage or a hollow of up to this size is part of the way out, and an arena is no larger
 KERB = .35                                        # yalms: people step up as much
 PIECE = 60.0                                      # yalm²: a smaller piece out of reach is a rock or a crate, and not told apart
 WARPS = ('homepoint', 'survival_guide', 'unity_arrival', 'voidwatch_arrival', 'verdical_conflux', 'waypoint', 'protowaypoint', 'eschan_portal',
@@ -233,11 +233,14 @@ def flood(fl, boxes, markers, off, blocks=()):
         beside.append(at[fl.size[fl.part[at]] >= SOME])
     for at in beside + [fl.inside(b, 1.5) for b, _ in boxes if b.kind in ('_', 'm', 'z')]:
         seen[np.unique(fl.part[at])] += 1
+    past = {int(p) for x, n, (dx, dn) in blocks for k in (-BESIDE, BESIDE) for p in fl.part[fl.largest(fl.near(x + k * dx, n + k * dn, 2))][:1]}
     for (name, x, n), at in zip(markers, beside):
         about = fl.near(x, n, max(off, NEAR))
         there = fl.kind[about]
         if name.startswith(WARPS + ENTRIES) and len(at) and not ((there == FOOT) if name.startswith(WARPS) else (there > 0)).any():
-            fl.go(take(name, fl.visited(about, seen)), FOOT)
+            at = fl.visited(about, seen)              # nearly all these places are estimates: none alone puts people into an arena
+            if fl.size[fl.part[at[0]]] / 4 > PASSAGE or fl.part[at[0]] not in past:
+                fl.go(take(name, at), FOOT)
     for a, b in twins([b for b, _ in boxes if b.kind == '_']):       # through one, and out at the other
         for x, y in ((a, b), (b, a)):
             got, at = fl.kind[fl.inside(x, 1.5)], fl.inside(y, 1.5)

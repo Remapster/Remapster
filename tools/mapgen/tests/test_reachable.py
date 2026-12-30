@@ -121,6 +121,19 @@ class ReachableTests(unittest.TestCase):
         self.assertEqual([self.at(b, x, 20) for x in (10, 30)], ['foot', 'past a block'])
         self.assertIn('carried', '\n'.join(reachable.lines(b)))
 
+    def test_a_marker_past_a_block_is_no_start(self):
+        """263: the place of its home point is an estimate, inside the arena that two blocks shut off."""
+        s = Soup().floor(0, 0, 40, 40, 0).block(20, 0, 21, 40, 0, 4)
+        for blocks, got in (([], 'foot'), ([(20.5, 20, (1., 0.))], 'past a block')):
+            b = self.made(s)
+            k, rec = b.frame()['s'], b.frame()['record']
+            mark = {'geometry': shapely.Point(33 * k - rec['off_x'], -20 * k - rec['off_y']), 'properties': {'kind': 'marker', 'marker': 'homepoint_1'}}
+            read = b.read_features
+            with mock.patch.object(b, 'read_features', lambda *a: read(*a) + ([mark] if a[-1] == 'features.geojson' else [])), \
+                    mock.patch.object(stops.zonecut, 'collision', lambda *a: s.arrays()), mock.patch.object(reachable, 'stops_of', lambda *a: blocks):
+                reachable.build(b, FakeClient([box('z', 3, 20, 1, bid='z001')]))
+            self.assertEqual(self.at(b, 30, 20), got)
+
     def test_blocks_without_a_name(self):
         """The ways to the arenas of 263 and 265 are shut by things that no name tells: a list has their places."""
         client = mock.Mock(path=lambda f: None)
