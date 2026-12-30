@@ -1,10 +1,15 @@
-# Report: 65/1, r2
+# Report: 65/1, r0 of the regeneration
 
 ## This round
+- no-tunnel-ledges, done: ledge-156 (G-8) and ledge-157 (H-7) are out, and both tunnels go on as plain open floor. The nine other lines across tunnels stay, those at I-8 and K-9 too.
+- The exit z1t2 can now be reached from the other exits, so its note in the handoff is gone. The notes on the two drops now say that these are slopes and take no red arrow.
+- The reason of the ticket (#334, the red arrows' glow and tail) is about the arrows: nothing in my files changes for it.
+
+## The last run, r2
 - F008, fixed: floor-32 and floor-33 have data-covered="yes": their sides are dashed now, as at the other tunnel ends.
 - F009, fixed: Each of the four doors has two short built lines from the sides, 6 px apart. At _1t5 I also set the tunnel mouth to its true width of 12 px, as my outline had narrowed it to 9 px, and moved its end 1 px south onto the door.
 
-## The round before (r1)
+## The last run, r1
 - F001, fixed: Both tunnels are open and about 13 px wide up to x 864 and x 928, with a short way beyond as context floor. wall-38 is now in three parts.
 - F002, fixed: A ledge now runs from (1113, 928) down to wall-58 at (1107, 939).
 - F003, fixed: One line now goes round the corner, open in the east at (1164, 881). ledge-45 is part of ledge-30.
@@ -30,7 +35,7 @@ With these ledges, some terraces at I-7 and K-9 have drops all round and no way 
 - Water is cut out of the floor, the creeks too. Where high ground falls into it I drew a ledge; the other edges are the decorator's.
 
 ## Drops across a tunnel
-11 lines cross a tunnel from wall to wall. Each is a drop in the height map:
+Nine lines cross a tunnel from wall to wall. Each is a drop in the height map:
 - drop-c4: A drop across the whole tunnel: one way, from about (375, 538) px at -7.8 yalm down to about (387, 551) px at -11.8 yalm. The line across the way is meant.
 - drop-e9: A drop across the whole tunnel: one way, from about (584, 1190) px at -4.7 yalm down to about (573, 1178) px at -8.8 yalm. The line across the way is meant.
 - drop-g9-north: A drop across the whole tunnel: one way, from about (893, 1127) px at -1.7 yalm down to about (902, 1117) px at -5.8 yalm. The line across the way is meant.
@@ -38,15 +43,13 @@ With these ledges, some terraces at I-7 and K-9 have drops all round and no way 
 - drop-i10: A drop across the whole tunnel: one way, from about (1145, 1251) px at -1.7 yalm down to about (1156, 1241) px at -5.8 yalm. The line across the way is meant.
 - drop-j11: A drop across the whole tunnel: one way, from about (1224, 1371) px at -4.7 yalm down to about (1213, 1382) px at -8.8 yalm. The line across the way is meant.
 - drop-k11: A drop across the whole tunnel: one way, from about (1416, 1380) px at -10.8 yalm down to about (1405, 1369) px at -14.9 yalm. The line across the way is meant.
-- drop-g8: A drop across the whole tunnel: one way, from about (871, 993) px at -5.4 yalm down to about (879, 993) px at -8.4 yalm. The line across the way is meant.
-- drop-h8: A drop across the whole tunnel: one way, from about (1024, 953) px at -5.4 yalm down to about (1024, 945) px at -8.4 yalm. The line across the way is meant.
 - drop-i8: A drop across the whole tunnel: one way, from about (1151, 980) px at -8.1 yalm down to about (1151, 991) px at -10.8 yalm. The line across the way is meant.
 - drop-k9: A drop across the whole tunnel: one way, from about (1418, 1120) px at -8.4 yalm down to about (1407, 1120) px at -10.8 yalm. The line across the way is meant.
 
 ## Unsure
 - The two tunnels at G-6: which map each leads to. The brief does not list them.
 - The shelves on the two mounds have a line on their outer edge only.
-- drop-g8, drop-h8, drop-i8 and drop-k9 are not in the traced lines. I drew them from the height map and pictures in 3D. If people can walk up there, take the line out.
+- drop-i8 and drop-k9 are not in the traced lines. I drew them from the height map and pictures in 3D, as I had the two that are out now. The remark no-tunnel-ledges keeps them.
 - The creeks: the game map leaves them plain, and the editors have not said which to follow. If they are to be plain, their floor has to be filled.
 - The southwest corner of the court at I-7: I found no way up to it.
 - The prison cells are very small on the map. They could go if they do not read well.
