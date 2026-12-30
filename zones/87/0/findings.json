@@ -294,6 +294,42 @@
     "decorator:firewater-basin-round": "followed"
    },
    "summary": "The four new remarks are followed, and nothing of the earlier map got lost. The ways are open where people walk, and Galkan Bridge now reads as shut. One thing sends the map back: Gold Street has the type of a door, against N-03; two blemishes go with it, the strong sides of the way beyond Galkan Bridge's south gate and the missing east end of the bank line."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-30T08:42Z",
+   "reviewed": {
+    "decor.svg": "413d38f51ab7ef3bee6b7d4b4b5fa6dd9cbd4224",
+    "drawing.svg": "200626a60781cfb662c6f13758d93f27ac987342",
+    "labels.json": "c42c8fece9798e54a98cdab0f5e6bbe5da8a27fa",
+    "map.svg": "4743e9b40e25896746858a8b7c8ec3cad0ff76f4"
+   },
+   "coverage": {
+    "J-8": "north channel and street wall as before; clean",
+    "K-8": "shore, street wall and shop as before; clean",
+    "J-9": "Carmelide's leader keeps clear of the larger name Gold Street; clean",
+    "K-9": "Gold Street has the type place, its letters keep about 4 px from the shop's porch and the channel walls",
+    "L-8": "east terrace with its open stairs and shop as before; clean",
+    "M-8": "Goldsmiths' Guild and its leader as before; clean",
+    "L-9": "the end of the name Gold Street stands on the street, clear of ledge, stairs and wall-19; clean",
+    "M-9": "street end closed on both levels; clean",
+    "J-10": "stairs, ledge and tent as before; clean",
+    "K-10": "Harmodios's and the leaders as before; clean",
+    "L-10": "street end closed on the river, leader crosses the wall once; clean",
+    "M-10": "river's north bank closed; clean",
+    "H-11": "Galkan Bridge pale behind the barricade, floor and stairs kept; clean",
+    "H-12": "the sides of the way beyond the shut gate are now as pale as the bridge and fade out, the bank wall keeps full strength; clean",
+    "I-12": "Galkan Bridge's name clear of the bank wall; clean",
+    "M-12": "straight bank wall and river; clean",
+    "N-12": "the bank's line starts on its corner, joined to wall-25; clean",
+    "O-11": "straight bank wall; clean",
+    "O-12": "the bank's line now runs on east of the corner to x 1940 as on the game map, thinner than the wall; clean",
+    "G-12": "cliff meets the bank wall in one corner; clean",
+    "G-13": "cliff line as before; clean",
+    "H-13": "cliff line ends in a point, the pale way has faded out before it; clean"
+   },
+   "summary": "All three findings of the last review are fixed and nothing new came with the changes. Gold Street reads as a street's name now, the whole part behind Galkan Bridge's barricade is pale, and the south bank runs on as on the game map. The four remarks of this run still hold. I have nothing more to raise."
   }
  ],
  "findings": [
@@ -641,7 +677,7 @@
    ],
    "severity": "medium",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "Gold Street has the type of a door",
@@ -663,6 +699,13 @@
      "changed": [
       "place.gold-street"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Gold Street has the type place; in a crop at zoom 6 its letters keep about 4 px from the porch and the channel walls and 11 px or more from the leader, only the check's box touches them. It is no duplicate of F007, which was about the leader of Goldsmiths' Guild."
     }
    ]
   },
@@ -681,7 +724,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The way beyond the south gate of Galkan Bridge is darker than the bridge",
@@ -703,6 +746,13 @@
      "changed": [
       "floor-15"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "both sides of the way beyond the shut gate have half strength like the bridge and fade out; the bank wall is unchanged"
     }
    ]
   },
@@ -721,7 +771,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The south bank's line does not run on east of the river's corner",
@@ -743,6 +793,13 @@
      "changed": [
       "south-bank-east"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "the line runs from the corner of wall-25 level to x 1940 as on the game map; that it is thinner and does not fade is compose's drawing and fine"
     }
    ]
   }
