@@ -36,12 +36,62 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "0cfec5173870199f4f06adb1a2bce43edee2f69a",
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "hall-bridge",
-   "text": "A natural rock bridge about 6 yalms wide joins the north arm and the east arm over the middle hall, at about -12, some 8 yalms above the hall. The trim cut it away, so texture, heights and walkable floor do not show it, and the handed-on remark hall-ledges speaks of ledges only. mg view shows it (at 1212,896, yaw 0, pitch -90, height -4) and the game map draws it. It is floor-L1 with its edges as walls; the hall's walls run on under it on walls-hidden.",
    "applies_to": {
     "box": [
      1190,
@@ -50,6 +100,8 @@
      922
     ]
    },
+   "id": "hall-bridge",
+   "text": "A natural rock bridge about 6 yalms wide joins the north arm and the east arm over the middle hall, at about -12, some 8 yalms above the hall. The trim cut it away, so texture, heights and walkable floor do not show it, and the handed-on remark hall-ledges speaks of ledges only. mg view shows it (at 1212,896, yaw 0, pitch -90, height -4) and the game map draws it. It is floor-L1 with its edges as walls; the hall's walls run on under it on walls-hidden.",
    "for": [
     "surveyor",
     "decorator",
@@ -60,28 +112,25 @@
    "at": "2026-12-27"
   },
   {
-   "id": "nothing-pale",
-   "text": "No line is marked as unreached, though the data's walk leaves out the north arm, the north cross way, the east arm, the west chamber and the end chamber in G-11. The first three hold exits and join over the bridge; the west chamber is entered by dropping at (635,924); at the end chamber the game has a climbing point beside the 10 yalm wall.",
    "applies_to": {
     "box": [
      400,
      440,
      1480,
-     1400
+     1760
     ]
    },
+   "id": "pale-only-south-east",
+   "text": "Only the tunnel behind the palisade in the south-east is marked as unreached. The rest is not, though the data's walk leaves out the north arm, the north cross way, the east arm, the west chamber and the end chamber in G-11. The first three hold exits and join over the bridge; the west chamber is entered by dropping at (635,924) and has the exit to Outer Ra'Kaznar; at the end chamber the game has a climbing point beside the 10 yalm wall.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "one-way-west",
-   "meant": true,
-   "text": "The short lines across the crossings of the west maze are drops of about 9 yalms: people can drop, not come back. High side to low side: (635,924) south-east to north-west; (700,931) north-west to south-east; (573,996) north-west to south-east; (697,993) north-east to south-west; (633,1057) north-east to south-west; (703,1056) south-west to north-east. The west chamber counts as an island only because of them. The game map shows open crossings.",
    "applies_to": {
     "box": [
      440,
@@ -90,6 +139,9 @@
      1120
     ]
    },
+   "id": "one-way-west",
+   "meant": true,
+   "text": "The short lines across the crossings of the west maze are drops of about 9 yalms: people can drop, not come back. High side to low side: (635,924) south-east to north-west; (700,931) north-west to south-east; (573,996) north-west to south-east; (697,993) north-east to south-west; (633,1057) north-east to south-west; (703,1056) south-west to north-east. The west chamber counts as an island only because of them. The game map shows open crossings.",
    "for": [
     "decorator",
     "reviewer"
@@ -99,9 +151,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-north",
-   "meant": true,
-   "text": "Two more drops of about 9 yalms, both high in the north-east and low in the south-west: (1017,738), from the north ways into the ice caves, and (1145,675), where the north arm meets the cross way.",
    "applies_to": {
     "box": [
      1000,
@@ -110,6 +159,9 @@
      755
     ]
    },
+   "id": "one-way-north",
+   "meant": true,
+   "text": "Two more drops of about 9 yalms, both high in the north-east and low in the south-west: (1017,738), from the north ways into the ice caves, and (1145,675), where the north arm meets the cross way.",
    "for": [
     "decorator",
     "reviewer"
@@ -119,9 +171,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "one-way-hall",
-   "meant": true,
-   "text": "The lines north and south of the middle hall are drops of about 7 yalms from the mouths of the north and east arms down to the hall. Whether the game lets people jump there is not shown by the data.",
    "applies_to": {
     "box": [
      1184,
@@ -130,6 +179,9 @@
      924
     ]
    },
+   "id": "one-way-hall",
+   "meant": true,
+   "text": "The lines north and south of the middle hall are drops of about 7 yalms from the mouths of the north and east arms down to the hall. Whether the game lets people jump there is not shown by the data.",
    "for": [
     "decorator",
     "reviewer"
@@ -139,9 +191,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "end-chamber",
-   "meant": true,
-   "text": "The line at (957,1375) is a wall of about 10 yalms: the chamber west of it is the high side. The game's climbing point is at (975,1406).",
    "applies_to": {
     "box": [
      904,
@@ -150,6 +199,9 @@
      1398
     ]
    },
+   "id": "end-chamber",
+   "meant": true,
+   "text": "The line at (957,1375) is a wall of about 10 yalms: the chamber west of it is the high side. The game's climbing point is at (975,1406).",
    "for": [
     "decorator",
     "reviewer"
@@ -159,8 +211,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "shaft",
-   "text": "The shaft holds water (F005): mg view from inside shows a level waterline at about -43, over a bed at -50. wall-92 is its shore, closed, with no floor inside and no pit mark. The tunnel ends on a drop of about 13 yalms to the water, so the line runs on across its mouth. The game map fills it with green.",
    "applies_to": {
     "box": [
      1200,
@@ -169,6 +219,8 @@
      1448
     ]
    },
+   "id": "shaft",
+   "text": "The shaft holds water (F005): mg view from inside shows a level waterline at about -43, over a bed at -50. wall-92 is its shore, closed, with no floor inside and no pit mark. The tunnel ends on a drop of about 13 yalms to the water, so the line runs on across its mouth. The game map fills it with green.",
    "for": [
     "decorator",
     "reviewer"
@@ -178,8 +230,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-pool",
-   "text": "The north shaft ends in a small ice cave with a pool, a landmark of the game map (F001). The pool is cut out of the floor from (1008,586) to (1018,595), its edge has no line, and the cave wall runs round it with a narrow strip of floor between. In my preview, which has no water yet, compose's ground tone (ground.edge) still colours the hole; check in yours that it does not lie over the water.",
    "applies_to": {
     "box": [
      1000,
@@ -188,6 +238,8 @@
      624
     ]
    },
+   "id": "small-pool",
+   "text": "The north shaft ends in a small ice cave with a pool, a landmark of the game map (F001). The pool is cut out of the floor from (1008,586) to (1018,595), its edge has no line, and the cave wall runs round it with a narrow strip of floor between. In my preview, which has no water yet, compose's ground tone (ground.edge) still colours the hole; check in yours that it does not lie over the water.",
    "for": [
     "decorator",
     "reviewer"
@@ -197,41 +249,62 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-east-end",
-   "text": "The way in the south-east has no exit in the data, but the game map leaves it open. Past (1307,1696), where the walked floor stops, it is drawn as a way that runs on and fades.",
    "applies_to": {
     "box": [
      1300,
      1680,
-     1356,
-     1746
+     1360,
+     1756
     ]
    },
+   "id": "south-east-end",
+   "meant": true,
+   "text": "A palisade of tied logs shuts the way in the south-east at x 1307, from rock to rock (F008): wall-95. It never opens and no exit lies behind it. The tunnel behind goes on to about (1350,1750) and ends there in solid rock, as mg view from (1343,1740) shows, so its sides are pale and closed (F-03, E-01). The game map draws that piece in its floor colour and open at the end; an editor may want it otherwise. It needs no name and no arrow.",
    "for": [
     "decorator",
-    "reviewer"
+    "reviewer",
+    "editor"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "ways-past",
-   "text": "All ways past the exits are marked as not covered, so that their sides are alike: these are the same open tunnels going on, and compose alone dashed some of them and not others.",
    "applies_to": {
     "box": [
      858,
      466,
      1434,
-     1742
+     1320
     ]
    },
+   "id": "ways-past",
+   "text": "The ways past the five exits with a zone line are marked as not covered, so that their sides are alike: these are the same open tunnels going on, and compose alone dashed some of them and not others.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
+  },
+  {
+   "applies_to": {
+    "box": [
+     428,
+     1012,
+     480,
+     1060
+    ]
+   },
+   "id": "outer-rakaznar-gate",
+   "text": "Settled by the editors' remark outer-rakaznar-opening: the way to Outer Ra'Kaznar leaves the west chamber at the built, carved front in D-8. The wall is open from (457,1019) to (470,1036), and floor-21 on context goes on about 33 px to the south-west, marked as covered, since the front and rock lie over it: its sides are dashed. This replaces F009, which had the chamber closed. The exit has no zone line; its name and arrow (E-04) belong at this opening, about (464,1028), pointing south-west. The unseen wall across it shuts the way only until the player has defeated Kumhau, so the gap is meant. The game map draws the chamber closed there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -263,6 +336,52 @@
    },
    "outputs": {
     "drawing.svg": "19a16933eae8069d8315385d150b6e164c3da8cb"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   },
+   "outputs": {
+    "drawing.svg": "a1789d71e3cb787979e75c4d38e853a8fdfe9e1d"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   },
+   "outputs": {
+    "drawing.svg": "97c89ac261988b61d4b4bbf8195077759e42a322"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "0cfec5173870199f4f06adb1a2bce43edee2f69a",
+    "edges.geojson": "d80f2d7b0253ea8c362ef3b3533287e5d9eb05ba",
+    "features.geojson": "0bfcd7ad6e3930304f58450d38be18180ed6154c",
+    "frame.json": "dc08573114f4af3d3144d8efa821a4e1fdd37e99",
+    "trim.json": "7790efe5c6abf583f157c5f17b5d00382fa48028",
+    "walkable.geojson": "23945e29addf7d67240c00258e22005baa124660"
+   },
+   "outputs": {
+    "drawing.svg": "a1789d71e3cb787979e75c4d38e853a8fdfe9e1d"
    }
   }
  ]

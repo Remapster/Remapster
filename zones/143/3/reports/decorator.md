@@ -1,6 +1,6 @@
 # Decorator, map 143/3, round r0
 
-No remarks from the editors. The later rounds are at the end.
+The later rounds are at the end.
 
 - **Water**: the canal, one shape between the banks, under the bridges and the platform.
 - **Landmark**: the engine block on the canal platform. The two tubs at its gates were taken out in r1.
@@ -34,3 +34,9 @@ For the regeneration ticket (#177): red one-way arrows, E-09.
 - Nothing else changed. The other maps of the ticket (147/15, 167/16) are not in this sandbox.
 
 Unsure: the south arrow stands about 17 px inside the exit line, not on it. A second arrow at the line itself would crowd the narrow tunnel.
+
+## Second run of 2026-12-30, round r0
+
+- **no-river-arrow**: the small red arrow on the river west of the lift, one-way.zeruhn-boat, is taken out, which undoes F010. No other red arrow is at the river. The name Zeruhn Mines and its leader are unchanged.
+- **Regeneration ticket (#177)**: the south way from Waughroon Shrine already has its red arrow, one-way.waughroon-south; it stays as it was, as the remark asks. The boat to Zeruhn Mines is one way too, but the remark goes before E-09.
+- Nothing else changed.
