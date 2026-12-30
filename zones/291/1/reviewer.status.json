@@ -108,6 +108,129 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #237",
+   "new_remarks": [
+    "cartographer:bamboo-walls",
+    "decorator:sanctorium-exit",
+    "decorator:bamboo-between-paths"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "58ef12749147d3068d09488abb3f6bcc6423534e",
+      "drawing.svg": "e9ff4fe26f7bc276c10dbc291a7da097c097a6f3",
+      "labels.json": "44ead946f0d311268ad25ffc525edaa62a771c75",
+      "map.svg": "1a1d370bfc3a0d4ae599409b53f8333dfa9177a5"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F005",
+       "role": "cartographer",
+       "cell": "K-9/b1",
+       "severity": "medium",
+       "category": "readability",
+       "title": "The mouth of the exit to Reisenjima Sanctorium is drawn almost shut"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "G-6/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Leaves of three large bamboos reach over the walls onto the way"
+      }
+     ],
+     "remarks": {
+      "cartographer:bamboo-walls": "b0459a01209e",
+      "decorator:bamboo-between-paths": "138c22869bd7",
+      "decorator:sanctorium-exit": "13b4083fdc02"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "28d2b2b89326706eb978f17922188ebde51b7abd",
+      "drawing.svg": "f7be271a9948ec4eea5673c0ed2551d4b7be4a86",
+      "labels.json": "44ead946f0d311268ad25ffc525edaa62a771c75",
+      "map.svg": "bbe86910e6ecf8acb91e5515e1331f2b2efebb97"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:bamboo-walls": "b0459a01209e",
+      "decorator:bamboo-between-paths": "138c22869bd7",
+      "decorator:sanctorium-exit": "13b4083fdc02"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:bamboo-walls",
+     "decorator:sanctorium-exit",
+     "decorator:bamboo-between-paths"
+    ],
+    "remarks": {
+     "cartographer:bamboo-walls": "b0459a01209e",
+     "decorator:sanctorium-exit": "13b4083fdc02",
+     "decorator:bamboo-between-paths": "138c22869bd7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+      "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+      "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "8cae38559a586ea7b08b156e449e8ba10e9ea04c",
+      "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+      "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+      "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+      "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+      "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+     },
+     "decorator": {
+      "decorator.feedback.json": "327fe53db4b5f11aa55323e4134daf4a13dd4933",
+      "drawing.svg": "f7be271a9948ec4eea5673c0ed2551d4b7be4a86",
+      "edges.geojson": "e325ff040231304eb59cd0863a16647755375ee4",
+      "features.geojson": "88cdb604ba9d6afe1c94457cf193dfa3ceb438fc",
+      "frame.json": "7e382cb9fdc0215a16acbbe4c04deadbb74f3728",
+      "trim.json": "dc582f77bfa193d9fa338e86201aec40e97eee52",
+      "walkable.geojson": "446684f5162c4b1a80dede3cc3312fef2f85394d"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -130,6 +253,26 @@
    "by": "reviewer",
    "at": "2026-12-28",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #237; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r1: no open medium+"
   }
  ]
 }

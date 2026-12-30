@@ -1,43 +1,40 @@
 import json
 p='out/review-delta.json'; d=json.load(open(p))
-d['summary']="The map reads well and keeps the game map's composition: footpath, rivers, domes, wood and mountains are all there and in their true places, and the floor matches the walkable floor. The south bridge is drawn whole although it has collapsed, and the stone gate at the shrine is drawn as a closed bar across the only way. The rest is blemishes."
+d['summary']="The bamboo walls of remark cartographer:bamboo-walls are all there and close the floor to the path and its clearings, with the ways the remark names left open. The wood is bamboo and fills the land behind the walls, and the exit to Reisenjima Sanctorium has its name and arrow. The mouth of that exit is drawn almost shut, and a few bamboo leaves reach over the walls."
+d['remarks']={"cartographer:bamboo-walls":"followed","decorator:sanctorium-exit":"followed","decorator:bamboo-between-paths":"followed, but for the leaf tips of three large bamboos over the walls, raised as a finding"}
 d['new']=[
-{"role":"cartographer","cell":"F-12/c3","box":[777,1536,791,1559],"ids":["floor-4","wall-57","wall-58"],"severity":"medium","category":"wrong","title":"The south bridge is drawn whole but has collapsed",
-"text":"The bridge at (784, 1548) is broken in the middle. The texture and the 3D view from (797, 1548) looking west show two stubs with their stones lying in the river. Along x 784 the floor ends at about y 1545 (18 yalm), falls to the river bed at 9 to 11 yalm, and starts again at about y 1550 (19.9 yalm). The game map draws no bridge here either. Right: two short stubs, floor-4 split into y 1538 to 1545 and y 1550 to 1557, with wall-57 and wall-58 split the same way and open water between them. Close no bank across the gap with a heavy line, as the data lets people wade here. The other three bridges are whole in the texture and stay as they are."},
-{"role":"decorator","cell":"F-12/c3","box":[779,1544,789,1551],"ids":["footpath"],"severity":"medium","category":"wrong","title":"The footpath runs across the gap of the broken south bridge",
-"text":"The footpath goes on without a break over the river at (784, 1548), where the bridge has collapsed: there is no deck from about y 1545 to 1550 (see the texture, and the 3D view from (797, 1548) looking west). Right: end the path on the north stub at about y 1545, start it again on the south stub at about y 1550, and let the river's water show between them. On the game map too the path stops at this river. The cartographer has the bridge itself in a finding of its own."},
-{"role":"decorator","cell":"K-8/b4","box":[1385,1060,1399,1065],"ids":["stone-gate"],"severity":"medium","category":"readability","title":"The stone gate reads as a bar that shuts the way to the shrine",
-"text":"stone-gate is a closed box 12 px wide, wider than the path and the steps, so at normal size it looks like a wall across the only way to the cleft. In 3D it is a gate with two pillars and a beam high overhead, and people walk through it. Right: the way stays visibly open, for example with only its two pillars as small shapes on either side at about x 1387 and x 1397, and nothing between them. The steps and the ten torii north of it can stay."},
-{"role":"cartographer","cell":"K-8/b4","box":[1379,1053,1405,1057],"ids":["wall-61","wall-62"],"severity":"low","category":"correctness","title":"The retaining wall leaves only half the width of the steps open",
-"text":"wall-61 ends at x 1389 and wall-62 starts at x 1395, exactly at the sides of the steps, but the drawn ends reach about 1.5 px farther, so only about 3 of the 6 px stay open. Right: end wall-61 at about x 1387 and start wall-62 at about x 1397, so that the full width of the steps shows."},
-{"role":"compose","cell":"E-10/a2","box":[580,1264,600,1276],"ids":["water.middle-river","wall-15","wall-16"],"severity":"low","category":"design","title":"Rivers end in a straight cut on open paper",
-"text":"Where a river ends away from the floor, its water stops at a straight edge and both bank lines keep their full width to the end. W-10 asks for a line that ends in the open to taper to a point. On the game map the rivers fade out here. Right: the bank lines taper and the water fades over the last piece. Also in: E-6 (682 to 694, 777), F-5 (802, 620), J-5 (1308, 592), J-9 (1254, 1164), G-12 (892, 1580)."}]
-c=d['coverage']
-c['F-12']="the south bridge is drawn whole though it has collapsed, and the footpath runs over its gap; river and dome are right"
-c['K-8']="the stone gate shuts the way to the look, and the retaining wall narrows the steps; torii and boulders are right"
-c['E-13']="south dome's edge and the end of the river beside it, clean"
-c['F-5']="river follows the channel of the data, small shrine in place; the river's north end is cut off square"
+{"role":"cartographer","cell":"K-9/b1","box":[1384,1096,1399,1110],"ids":["wall-tf1bd8","wall-t5f31f"],"severity":"medium","category":"readability","title":"The mouth of the exit to Reisenjima Sanctorium is drawn almost shut",
+"text":"The cleft behind the shrine gate is the map's only exit, but its two wall lines run together to a V: at y 1107 only about 2 px stay free between them, from about x 1391 to 1393. At normal size the cleft looks closed, and the exit's arrow seems to start behind a wall. The heights and the texture show the floor of the cleft about 11 px wide at y 1100 (x 1385 to 1396) and still 6 px wide at the door, y 1106 (x 1389 to 1395). Right: the lines stand on the rock beside that floor, so that the opening shows at least the real 6 px free at y 1107, for example with wall-tf1bd8 ending at about x 1387 and wall-t5f31f at about x 1397, both still 3 px wide there (W-10). Remark bamboo-walls asks to keep the rock at the shrine as it is: change only the last 10 to 12 px at the mouth. The arrow, the label and the torii can stay."},
+{"role":"decorator","cell":"G-6/b1","box":[850,714,861,735],"ids":["bamboo-3","bamboo-7","bamboo-11","bamboo-4","bamboo-17"],"severity":"low","category":"design","title":"Leaves of three large bamboos reach over the walls onto the way",
+"text":"The leaf of bamboo-3 crosses wall-72 at about (853,720) and ends 6 px inside the way north, at (860,726). That way is only about 14 px wide there, and the leaf has the colour of the walls, so it looks like a spur of the wall. The same with bamboo-7, whose leaf reaches into the big clearing at (866,895), and bamboo-11, whose leaf lies on wall-72 at (928,992). Rule L-07 and remark bamboo-between-paths want large bamboos clear of paths and walls. The stencil draws past its own box (overflow is visible), so a check of x, y, width and height does not show it. Right: these three stand far enough from the wall that the whole drawing, leaves too, stays on the land behind it, about 10 px farther west; bamboo-4, whose leaf touches the west side of its thicket at (804,780), a few px east; and bamboo-17, whose leaf hangs over the shore line into the river at (1326,960), a few px west. Also in: G-7, G-8, F-6, J-8."}]
+d['changes']=[]
 json.dump(d,open(p,'w'),indent=1,ensure_ascii=False)
 open('out/report.md','w').write("""# Review r0 of map 291/1 (Reisenjima)
 
-All 39 cells looked at. Five findings: three medium, two low.
+All 36 cells looked at. Two findings: one medium (the mouth of the only exit is drawn almost shut), one low (bamboo leaves over the walls). The three changed remarks are followed.
 
-- The south bridge at (784, 1548) has collapsed in the game but is drawn whole. The surveyor's handoff `bridges` says it carries the path; the texture, heights and 3D view say otherwise. It takes two findings, as the bridge is the cartographer's and the footpath the decorator's.
-- The stone gate at the shrine looks like a closed bar across the way, and the retaining wall beside the steps leaves half their width open.
-- River ends are cut off square (for compose).
+## Routes
+
+- Exit to Reisenjima Sanctorium to the bridge in J-6, by K-9, K-8, K-7, J-7, J-6: open all the way; raised the mouth of the exit.
+- Bridge in J-6 to the glade in J-7, by the path and by the river bed: both open. The light shore lines show the river bed way only faintly.
+- Bridge in J-6 to the ruin's meadow, by J-5, I-5, H-5, H-6, G-7: open; the nook at (1055,645) and the bay at (1015,750) are dead ends with a plain wall.
+- Ruin's meadow to the big clearing, by G-7: down over the retaining wall by the red arrow, or round its south end; both are clear.
+- Big clearing to the western clearing (F-6) and north to the river (G-6, G-5, F-5): open; raised the leaf in the way north.
+- Ruin's meadow to the bridge in F-8 and on to the bridge in E-10, by G-8, F-8, F-9, E-9: open.
+- Bridge in E-10 to the broken bridge in F-12, by E-11, F-11: open on both sides of the thicket; ends at the broken bridge, with the south dome behind it.
 
 ## Unsure
 
-- Whether people can really cross at the broken bridge. The walkable floor joins both banks there, but I could only read the data, not try it.
-- The domes: a paper ring with a flat brown shape inside. The game map has a soft dark blot with no ring. The brown is near that of a pit (W-12). I raised nothing, as L-01 allows an outline with inner shapes; an editor may want to decide.
-- The small dark blot at (1054, 807) has no dome in the data. It follows the game map alone, as the decorator says.
-- The wood is drawn with palms, as there is no bamboo stencil. A stencil for bamboo would suit this map.
-- The ruin's walls are crowded at normal size. They follow real drops, so I raised nothing.
+- The drop from the small strip in F-10, about (720,1234), into the river bed: stops.geojson finds no way back up, but the shore there is a light line, as if people waded. The decorator left the red arrow out because the river is 11 px wide. I accepted that; an arrow at 0.3 of its size might fit. Only the game can tell.
+- Whether people can wade to the floor north of the river in F-5 and to the south bank in F-12. stops.geojson has unseen walls along part of the bank in F-5. Remark bamboo-walls asks to keep the shore lines, so I raised nothing.
+- The severity of the exit's mouth: its arrow and name do say that it is an exit. I called it medium as the lines read as closed at normal size.
+- From the last run, still so: river ends stop at a straight edge, and the domes are a paper ring with a brown shape where the game map has a soft dark blot. The small blot at (1054,807) follows the game map alone.
 
 ## Tools
 
-- lint lists 65 loose ends: retaining walls, terrace walls and river ends that do end in the open.
-- doors lists _831 and _832: both lie in the water, with no wall to open.
-- drops: I compared the tallest ones listed with the pictures; they are the gate, torii, boulders and river banks. I did not go through all 2783.
-- decor-check lists the footpath on ledges and bridge sides, and the domes over the river banks: both meant.
+- reach: only places that handoffs explain.
+- doors: _831 and _832 lie in the water.
+- lint: 29 loose ends. They are river ends, the ruin's walls, the retaining walls and the rock at the shrine, all of which end in the open.
+- drops: the tallest are the torii, the gate and boulders. I did not look at the 42 small ones that the tool leaves out of its list.
+- decor-check: the footpath's soft edge touches the walls in the narrow ways; it reads well.
 """)
