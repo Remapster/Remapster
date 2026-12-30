@@ -24,13 +24,27 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "edges.geojson": "3ecf06fa917adba58aea22de885851170dc95685",
+    "features.geojson": "db5a04e9083420d96b69c227ae7d4ad57f72900d",
+    "frame.json": "ebf5cf5d8027c517d27b925637605b85d7b444ad",
+    "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+    "walkable.geojson": "688abe6bd2ffaae41df863ca9b1eed28b6f3bf79"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-exits",
-   "meant": true,
-   "text": "This map has no exits. All four ways out of the original are gone (G-3, H-12, K-8, K-5) and the wall is closed there, so the whole floor counts as one island in svgq reach. Their exit labels go too.",
    "applies_to": {
     "box": [
      620,
@@ -39,6 +53,9 @@
      1620
     ]
    },
+   "id": "no-exits",
+   "meant": true,
+   "text": "This map has no exits. All four ways out of the original are gone (G-3, H-12, K-8, K-5) and the wall is closed there, so the whole floor counts as one island in svgq reach. Their exit labels go too.",
    "for": [
     "decorator",
     "reviewer"
@@ -48,8 +65,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "crag-gone",
-   "text": "The Crag of Mea does not stand here: its lines, its four outworks and the holes in the floor are removed, and plain ground runs on, as on the game map. Its landmark and label go too.",
    "applies_to": {
     "box": [
      1088,
@@ -58,17 +73,17 @@
      800
     ]
    },
+   "id": "crag-gone",
+   "text": "The Crag of Mea does not stand here: its lines, its four outworks and the holes in the floor are removed, and plain ground runs on, as on the game map. Its landmark and label go too. The crystal chain that the original has north of it, at (1167, 591) to (1167, 639), is not in this zone either: its wall, wall-18, is out, and crystal-ridge-1 in the decoration goes too (F002).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-25"
+   "at": "2026-12-30"
   },
   {
-   "id": "hillocks",
-   "text": "Two round hillocks stand on the new ground where the crag was, about 8 yalm above the ground round them and steeper than 1 in 4. Each has the arch of H-03 (ledge-18, ledge-19). The game map shows neither.",
    "applies_to": {
     "box": [
      1095,
@@ -77,6 +92,8 @@
      765
     ]
    },
+   "id": "hillocks",
+   "text": "Two round hillocks stand on the new ground where the crag was, about 8 yalm above the ground round them and steeper than 1 in 4. Each has the arch of H-03 (ledge-18, ledge-19). The game map shows neither.",
    "for": [
     "reviewer"
    ],
@@ -85,8 +102,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "north-bay",
-   "text": "The way north is replaced by a closed bay. The game map draws a small extra bulge on its west side near (786, 538); the data has rock there, so the wall follows the walkable floor.",
    "applies_to": {
     "box": [
      775,
@@ -95,6 +110,8 @@
      600
     ]
    },
+   "id": "north-bay",
+   "text": "The way north is replaced by a closed bay. The game map draws a small extra bulge on its west side near (786, 538); the data has rock there, so the wall follows the walkable floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -104,8 +121,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "east-bay",
-   "text": "The way east is replaced by a wide closed bay, with the wall along the walkable floor.",
    "applies_to": {
     "box": [
      1184,
@@ -114,6 +129,8 @@
      1140
     ]
    },
+   "id": "east-bay",
+   "text": "The way east is replaced by a wide closed bay, with the wall along the walkable floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -123,8 +140,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "tunnels-gone",
-   "text": "Both tunnels of the original, at E-5 and K-5, are gone and their mouths are walled. The small dead end south of H-12 ends in a round, closed pocket people can walk into.",
    "applies_to": {
     "box": [
      940,
@@ -133,6 +148,8 @@
      1615
     ]
    },
+   "id": "tunnels-gone",
+   "text": "Both tunnels of the original, at E-5 and K-5, are gone and their mouths are walled. The small dead end south of H-12 ends in a round, closed pocket people can walk into.",
    "for": [
     "decorator",
     "reviewer"
@@ -142,8 +159,6 @@
    "at": "2026-12-25"
   },
   {
-   "id": "trim-tunnel-cuts",
-   "text": "The canyon trim still cuts the rock away where the original has its two tunnels, near (656, 688) and (1392, 590), and its description still names the tunnels and the Crag of Mea. No walkable floor is hidden by it.",
    "applies_to": {
     "box": [
      1378,
@@ -152,12 +167,33 @@
      602
     ]
    },
+   "id": "trim-tunnel-cuts",
+   "text": "The canyon trim still cuts the rock away where the original has its two tunnels, near (656, 688) and (1392, 590), and its description still names the tunnels and the Crag of Mea. No walkable floor is hidden by it.",
    "for": [
     "surveyor"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-25"
+  },
+  {
+   "id": "rock-steps",
+   "text": "Low rock steps, 2 to 3 yalm high and about 20 px long, cross x 1156 to 1176 from east to west near y 590 and y 626, with open ground between and round them. The same rock stands in some 35 places all over the map. None has a line, in keeping with the approved original and the game map.",
+   "applies_to": {
+    "box": [
+     1125,
+     580,
+     1215,
+     635
+    ]
+   },
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -189,6 +225,21 @@
    },
    "outputs": {
     "drawing.svg": "02e6c9da96f119b6f812a0c3caa2d6d0f12490b3"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "edges.geojson": "3ecf06fa917adba58aea22de885851170dc95685",
+    "features.geojson": "db5a04e9083420d96b69c227ae7d4ad57f72900d",
+    "frame.json": "ebf5cf5d8027c517d27b925637605b85d7b444ad",
+    "trim.json": "b0787f56cc1594534a92c5e29498ee4c43dc83bd",
+    "walkable.geojson": "688abe6bd2ffaae41df863ca9b1eed28b6f3bf79"
+   },
+   "outputs": {
+    "drawing.svg": "e354073f5203757d16a075dc518bee05d150b38c"
    }
   }
  ]
