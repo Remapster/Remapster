@@ -89,6 +89,31 @@
       "note": "exits: Castle Zvahl Baileys (161); the game map prints no name here. Anchor at the open end of the bridge",
       "style": "label.exit",
       "type": "exit"
+    },
+    {
+      "id": "building.outpost",
+      "type": "building",
+      "anchor": {
+        "map": [
+          1023,
+          1128
+        ]
+      },
+      "label": {
+        "text": "Outpost",
+        "offset": [
+          34,
+          0
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot"
+      },
+      "note": "feedback: outpost-name; the zone's markers have an outpost at (1023, 1128). The game map prints no name here (N-02)"
     }
   ],
   "units": "px"
