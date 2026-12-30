@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "532e3c311a745bb453ba235106693d3734ba3664",
+    "drawing.svg": "0f6641f143f8cb25c33e81a104aeeb4fe325fb7a",
+    "edges.geojson": "2862dac0b47f6991325d71d49050ba94e76fc7bd",
+    "features.geojson": "3b2633491e3ef495a960c1b892ea0c11c60430fa",
+    "frame.json": "b68895c17ede93c5cd626cf7a90ba584b4619518",
+    "trim.json": "55fd16ff296ad7ad1ffaa21af4d515fab9888f49",
+    "walkable.geojson": "b1ef432f24b07847c434e789afc2fe0518ffb835"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-names",
-   "text": "The game map prints no names on this map, and the brief has no exits. labels.json is empty on purpose.",
    "applies_to": {
     "box": [
      924,
@@ -52,29 +69,34 @@
      1090
     ]
    },
+   "id": "no-names",
+   "text": "The game map prints no names on this map, and the brief has no exits with a label. labels.json is empty on purpose.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "drop-arrow",
-   "text": "The north hall drops about 4.5 yalms at y 868. The 3D view shows only a low edge there, no railing, so the drop has one red one-way arrow (E-09), in the small size. Not known: whether the game stops players at that edge. If it does, take the arrow out. It leans a little to the west to keep clear of the platform and the round machine.",
    "applies_to": {
-    "feature": "one-way-hall"
+    "box": [
+     950,
+     800,
+     1095,
+     890
+    ]
    },
+   "id": "no-drop-arrow",
+   "text": "The ledge at y 868 in the north hall has no red one-way arrow on purpose: the remark no-arrow-north-hall has it taken out, with nothing in its place. stops.geojson has an unseen wall along the ledge, from x 974 to 1074, that stops people both ways, so nobody drops there (E-09).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-28"
+   "at": "2026-12-30"
   },
   {
-   "id": "platforms",
-   "text": "The five squares with a ring are the low platforms with blue-green tops, in the common form of the zone (F001). The game map does not draw them. People can step onto them, so they have no fill. They are not water.",
    "applies_to": {
     "box": [
      929,
@@ -83,6 +105,8 @@
      1087
     ]
    },
+   "id": "platforms",
+   "text": "The five squares with a ring are the low platforms with blue-green tops, in the common form of the zone (F001). The game map does not draw them. People can step onto them, so they have no fill. They are not water.",
    "for": [
     "reviewer"
    ],
@@ -123,6 +147,24 @@
    },
    "outputs": {
     "decor.svg": "789076b832051839717dcaf67fb15dfd9d73443e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "532e3c311a745bb453ba235106693d3734ba3664",
+    "drawing.svg": "0f6641f143f8cb25c33e81a104aeeb4fe325fb7a",
+    "edges.geojson": "2862dac0b47f6991325d71d49050ba94e76fc7bd",
+    "features.geojson": "3b2633491e3ef495a960c1b892ea0c11c60430fa",
+    "frame.json": "b68895c17ede93c5cd626cf7a90ba584b4619518",
+    "trim.json": "55fd16ff296ad7ad1ffaa21af4d515fab9888f49",
+    "walkable.geojson": "b1ef432f24b07847c434e789afc2fe0518ffb835"
+   },
+   "outputs": {
+    "decor.svg": "ee744b19ef00b1e71eba0f6c556ba805c187a85c",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }
