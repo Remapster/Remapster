@@ -43,6 +43,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "drawing.svg": "f7cd87d4bafd2afaa44f72de846c7fff7b89fd46",
+    "edges.geojson": "5638ffde0c6bc93817467863f68feeb962c944d0",
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "3f1c9568b87e95f52e27660f4c16d3e44265ea62",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "1dcf9c815c88b938e9bf57959105cec212a839a5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -84,13 +102,31 @@
   },
   {
    "id": "no-names-no-water",
-   "text": "decor.svg has no shapes and labels.json is empty on purpose: the game map prints no name but the title, the zone has no exits, and the original has no other labels. The brief lists no water. The trees, ruins and castle towers of the texture map are not on the game map, the original does not draw them, and the table lists no change to them, so they stay out.",
+   "text": "decor.svg has no shapes and labels.json is empty on purpose. The game map prints no name but the title, and the zone has no exits. The original's one name, Outpost, is left out: this zone's markers have no outpost (N-02, T-03, finding F002). The brief lists no water. The trees, ruins and castle towers of the texture map are not on the game map, the original does not draw them, and the table lists no change to them, so they stay out.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
+  },
+  {
+   "id": "ruin-near-outpost-spot",
+   "applies_to": {
+    "box": [
+     1036,
+     1072,
+     1066,
+     1108
+    ]
+   },
+   "text": "The texture map and 3D views show a dark, spired wall between rocks here, about 40 px north-east of where the name Outpost had its dot. It is one of the ruins that no-names-no-water leaves out, no outpost: this zone has no such marker, and the game map draws nothing here. A second wall like it stands farther off.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -143,6 +179,23 @@
    "outputs": {
     "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
     "labels.json": "fcb70226fdf1a9a7da81f4284d01f76d40ec25cf"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "drawing.svg": "f7cd87d4bafd2afaa44f72de846c7fff7b89fd46",
+    "edges.geojson": "5638ffde0c6bc93817467863f68feeb962c944d0",
+    "features.geojson": "92238541b743dbfa6d473390de9ce497488f67fe",
+    "frame.json": "3f1c9568b87e95f52e27660f4c16d3e44265ea62",
+    "trim.json": "78ea009df2041f8d9d29737a59a070e501fbc2ee",
+    "walkable.geojson": "1dcf9c815c88b938e9bf57959105cec212a839a5"
+   },
+   "outputs": {
+    "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
+    "labels.json": "ea59dcb8c2dfcf6e4e77a0d4b32d07cb752b22a3"
    }
   }
  ]
