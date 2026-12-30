@@ -1,0 +1,40 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "large-openings-are-pits",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "The two largest openings are pits like the others on this map: K-6 (wall-t500c8, middle about px 1400, 786) and H-12 (wall-tc9ea4, about 982, 1528). Put data-pit=\"1\" on both closed lines and keep the lines as they are, so that compose fills them brown.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: Spalose, 2026-12-29 (W-12): black or very dark in the game is brown, sky or light has the colour of the land outside. Through both one sees black, with grey plates of ground 20 to 40 yalms down, as in the brown openings beside them.",
+   "applies_to": {
+    "box": [
+     219.5,
+     163.25,
+     388.5,
+     410.25
+    ]
+   },
+   "units": "map"
+  },
+  {
+   "id": "no-tiny-openings",
+   "by": "Bev",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "Four tiny brown spots are no openings: G-6 (wall-101, about px 875, 752), K-7 (wall-102, 1360, 949), F-9 (wall-103, 725, 1104) and F-10 (wall-104, 747, 1264). Take the four lines out and close the floor there. The larger openings right beside them stay as they are.",
+   "why": "Bev's check of 2026-12-29; an editor's word counts more: the models of the zone have closed ground at floor level in all four; only the data people walk on has a small gap there.",
+   "applies_to": {
+    "box": [
+     180.0,
+     187.0,
+     341.0,
+     317.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
