@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -181,7 +181,33 @@
     "cartographer:light-shafts-not-brown",
     "decorator:no-drop-balconies"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "de0ad9c4d2ecb6e85fa29cedbd65672a53422676",
+      "drawing.svg": "478e4641553b889602e3bae9806c1d056e8bbabf",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "5436a2b0f4e3a7f030d184268dcb43abcf5115c8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "H-9/b3",
+       "severity": "low",
+       "category": "design",
+       "title": "Two walls south of the middle split hall run together"
+      }
+     ],
+     "remarks": {
+      "cartographer:light-shafts-not-brown": "fdf37702032d",
+      "decorator:no-drop-balconies": "5d688a6e9fe7"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -192,7 +218,43 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:light-shafts-not-brown",
+     "decorator:no-drop-balconies"
+    ],
+    "remarks": {
+     "cartographer:light-shafts-not-brown": "fdf37702032d",
+     "decorator:no-drop-balconies": "5d688a6e9fe7"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+      "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+      "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "165558e82924e3617f46efd7af682cb781a190fa",
+      "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+      "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+      "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+      "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+      "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+     },
+     "decorator": {
+      "decorator.feedback.json": "bc3675e1f9edc5c47a96a15e380f6c249761c0ea",
+      "drawing.svg": "478e4641553b889602e3bae9806c1d056e8bbabf",
+      "edges.geojson": "2dfe16e905ea1333a67089ad8bcf5cea6d1f5805",
+      "features.geojson": "cce717f89007432c75611f272d1b4863476bb113",
+      "frame.json": "004549a51e89e4aa25335c90b4f4381a572b0e2c",
+      "trim.json": "8432aa1951ace517afb59cc017902c716964d5f2",
+      "walkable.geojson": "d72860aaa4d1ad9431526c12a6497480d4a1506f"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -235,6 +297,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 3 started: regeneration ticket #300; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 completed: r0: no open medium+"
   }
  ]
 }
