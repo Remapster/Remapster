@@ -38,16 +38,90 @@
    "by": "coordinator",
    "at": "2026-12-23",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6262c1db49b2b09fb965d837dd86883b3a32e839",
+    "drawing.svg": "7d9323d6f8e87aed9c1996024c5624499497ad87",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6262c1db49b2b09fb965d837dd86883b3a32e839",
+    "drawing.svg": "7d9323d6f8e87aed9c1996024c5624499497ad87",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "boyahda-one-label",
-   "text": "The two exits to The Boyahda Tree at (1295, 1485) and (1427, 1553) lie within 160 px, so they share one label, beside the eastern exit. A label holds one arrow only, so the northern exit has its faint way out but no arrow.",
    "applies_to": {
     "box": [
-     1280,
-     1445,
+     965,
+     1095,
+     1225,
+     1205
+    ]
+   },
+   "id": "outpost-label-moved",
+   "text": "The game map prints Outpost at (1254, 1057). The north-east glades, which it leaves out, lie there, so the label stands further south-west, with a leader.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-23"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1110,
+     1205,
+     1202,
+     1242
+    ]
+   },
+   "id": "one-way-small",
+   "text": "one-way-1 at the drop from Dragon's Aery (F011) is the stencil at 36 % of its own size, and one-way-2 at the mouth of that exit (F015) at 30 %, as the ways there are only about 10 to 20 px wide. The name Dragon's Aery has no brown arrow on purpose: people only arrive there.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "boyahda-one-label",
+   "text": "The two exits to The Boyahda Tree share one label, beside the eastern exit. The northern exit now has its own arrow, drawn as two shapes on decorations, boyahda-north-line and boyahda-north-head, as boyahda-north-arrow asks. This also settles what F012 describes.",
+   "applies_to": {
+    "box": [
+     1270,
+     1385,
      1865,
      1585
     ]
@@ -57,52 +131,34 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "dragons-aery-short-arrow",
-   "text": "The land beside the exit to Dragon's Aery is only just wide enough for the name on one line, and wrapped it does not fit. The arrow is short so that its head stays clear of the wall and the text.",
-   "applies_to": {
-    "box": [
-     935,
-     1225,
-     1195,
-     1300
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
-  },
-  {
-   "id": "outpost-label-moved",
-   "text": "The game map prints Outpost at (1254, 1057). The north-east glades, which it leaves out, lie there, so the label stands further south-west, with a leader.",
-   "applies_to": {
-    "box": [
-     965,
-     1095,
-     1225,
-     1205
-    ]
-   },
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
    "id": "trees-moved",
-   "text": "tree-11 and tree-15 stand about 20 px off their trunk holes, on land, so that their crowns leave the narrow ways open (F007). All other trees and trunks stand at theirs.",
+   "text": "giant-trees: six trees moved from where they stood, so that they hide less of the ways: tree-2 by 12 px (F014), tree-11 by 6, tree-12 by 20, tree-15 by 18, tree-16 by 13, tree-17 by 5. The other 14 feet have not moved.",
    "applies_to": {
     "box": [
-     970,
-     1165,
-     1365,
+     720,
+     715,
+     1380,
+     1425
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "trees-over-south-way",
+   "text": "tree-15, tree-16 and tree-17 still cross the narrow way behind them. It runs about 50 to 75 px north of their feet and the trees are about 100 px high, so no place within the 20 px of giant-trees clears it. They stand where the least of it is hidden: floor and both walls show between the boughs and on both sides of each tree. Clearing the way needs smaller trees or a longer move, which is for the editors.",
+   "applies_to": {
+    "box": [
+     985,
+     1300,
+     1160,
      1415
     ]
    },
@@ -111,17 +167,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
-   "id": "pits-as-rings",
-   "text": "The four pits are plain rings, as on the game map: a short line on the bank side closes the bay of the wall. No crystals and no water: the game map shows none there, and the ways past stay open (F004). The three small pools are left out, as the floor runs over them.",
+   "id": "ticket-trunks",
+   "text": "The ticket wants crystal-cluster in place of the bare trunks. The remark giant-trees says the 40 bare trunks stay as they are, and crystals-in-the-ways gives 16 places for crystals. Feedback ranks before the ticket, so all 40 trunks stay and the crystals are added. The editors may want to settle this.",
    "applies_to": {
     "box": [
-     636,
-     1010,
-     1215,
-     1280
+     570,
+     900,
+     1410,
+     1630
     ]
    },
    "for": [
@@ -129,17 +185,17 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   },
   {
-   "id": "one-way-small",
-   "text": "one-way-1 at the drop from Dragon's Aery (F011) is the stencil at 36 % of its own size, as the junction is only about 20 px wide. At its own size it would cross the walls.",
+   "id": "small-crystals",
+   "text": "crystal-1, crystal-11 and crystal-12 are about 7, 10 and 12 px high, below the 14 to 18 px of crystals-in-the-ways, because each may take only a third of the narrow way there. crystal-1 is hard to see at normal size.",
    "applies_to": {
     "box": [
-     1168,
-     1205,
-     1202,
-     1242
+     750,
+     625,
+     1275,
+     1210
     ]
    },
    "for": [
@@ -147,7 +203,7 @@
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-23"
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -183,6 +239,42 @@
    "outputs": {
     "decor.svg": "da94e0d73707f668e75577c4c441ead257deed7b",
     "labels.json": "722e056fa6daaaf4ffda99d180a275a8d8a89f32"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6262c1db49b2b09fb965d837dd86883b3a32e839",
+    "drawing.svg": "7d9323d6f8e87aed9c1996024c5624499497ad87",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   },
+   "outputs": {
+    "decor.svg": "2189b4c5fd76595ac6c5df3c34dcb70fd2fb11c2",
+    "labels.json": "d34b5252cb95e0acc31554b898bb76101339af22"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6262c1db49b2b09fb965d837dd86883b3a32e839",
+    "drawing.svg": "7d9323d6f8e87aed9c1996024c5624499497ad87",
+    "edges.geojson": "a368414ba12b68c9b5a8db00166421c185537ecb",
+    "features.geojson": "bf8a4abfd4f182e734c0e039af71f3a92efa494e",
+    "frame.json": "c8a9077455f3daa435c94443a0c19089a11538e5",
+    "trim.json": "718d8746ba558fc2a11115f49db3a7a9a3a3ad50",
+    "walkable.geojson": "5de06d7b8b65b60c5acbd765a227c97ab6bb0b10"
+   },
+   "outputs": {
+    "decor.svg": "fe0a6f53d8405aa2253783368201b62dd3bebb01",
+    "labels.json": "f4f591aa9849d68fa31a84b57446db3a23362248"
    }
   }
  ]
