@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 2,
@@ -110,7 +110,63 @@
     "cartographer:crystal-chain-walls",
     "decorator:crystal-ridges-as-chains"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "51c1a744932d975c44828c5231a4624b4e167841",
+      "drawing.svg": "0ec44e82c54c61414a11aefd66ff54783a48247b",
+      "labels.json": "c06448a9786e938e865b95bbfe17fa2115e8e592",
+      "map.svg": "693932a11c6d692aecb6fae7230aed82d10ca173"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F006",
+       "role": "cartographer",
+       "cell": "K-7/b1",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "An open gap is drawn through the ridge south of Spore Hollow"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "F-10/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The banks of the sunken trail have no ledge"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "H-12/a1",
+       "severity": "low",
+       "category": "missing",
+       "title": "A rock step west of Vadout Brook has no ledge"
+      }
+     ],
+     "remarks": {
+      "cartographer:crystal-chain-walls": "ea61de5e62a6",
+      "cartographer:la-theine-road-open": "3c2dd267b8d3",
+      "cartographer:outpost-plateau-ledge": "300c9f65d8d4",
+      "cartographer:ridge-strip-unreached": "b48aa323ce03",
+      "cartographer:south-plateau-ledge": "306381d91f46",
+      "cartographer:southeast-bank-ledge": "0cdecad534db",
+      "cartographer:spring-cave-covered": "91b94beeb584",
+      "cartographer:west-shelf-ledge": "4196c3faec40",
+      "cartographer:west-terrace-ledge": "261e103b0a5f",
+      "decorator:crystal-ridges-as-chains": "c046d01bf97a"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -149,6 +205,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 3 started: regeneration ticket #213; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: 2 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
