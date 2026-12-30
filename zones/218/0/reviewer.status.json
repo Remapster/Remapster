@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -62,7 +62,33 @@
     "cartographer:desert-edge-from-125",
     "reviewer:desert-edge-from-125"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "88119a56895745f8664181b82dc539f421e553b5",
+      "drawing.svg": "ddfbc0efee369411e9505558bddb625f9596bf1a",
+      "labels.json": "bbd840f34df6fd98696b2cc93063c633f5e1f9b1",
+      "map.svg": "9afd40b68867288e81dc95ab9e300be92baa7424"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "E-6/d3",
+       "severity": "low",
+       "category": "missing",
+       "title": "Four ledges at the old ruin entrances are gone, but their drops are still there"
+      }
+     ],
+     "remarks": {
+      "cartographer:desert-edge-from-125": "db4bb30937e6",
+      "reviewer:desert-edge-from-125": "509b33737ba2"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -73,7 +99,42 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:desert-edge-from-125",
+     "reviewer:desert-edge-from-125"
+    ],
+    "remarks": {
+     "cartographer:desert-edge-from-125": "db4bb30937e6",
+     "reviewer:desert-edge-from-125": "509b33737ba2"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "118bf9234379abe85af5d145e6542cbc30bec3fb",
+      "frame.json": "21fc2b7947ba7f2570951816408f44395628dd6c",
+      "walkable.geojson": "5bf54a26e80382eb8359fce1207514df839f088a"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "7eee7124471341d5c6a3850ba844821ef29f08ce",
+      "edges.geojson": "02e55f10056412fe85d1ae433e27420b337680e2",
+      "features.geojson": "118bf9234379abe85af5d145e6542cbc30bec3fb",
+      "frame.json": "21fc2b7947ba7f2570951816408f44395628dd6c",
+      "trim.json": "d09c80c7fceb3b8f7c784cb3e6f812e044940587",
+      "walkable.geojson": "5bf54a26e80382eb8359fce1207514df839f088a"
+     },
+     "decorator": {
+      "drawing.svg": "ddfbc0efee369411e9505558bddb625f9596bf1a",
+      "edges.geojson": "02e55f10056412fe85d1ae433e27420b337680e2",
+      "features.geojson": "118bf9234379abe85af5d145e6542cbc30bec3fb",
+      "frame.json": "21fc2b7947ba7f2570951816408f44395628dd6c",
+      "trim.json": "d09c80c7fceb3b8f7c784cb3e6f812e044940587",
+      "walkable.geojson": "5bf54a26e80382eb8359fce1207514df839f088a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -96,6 +157,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #225; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
