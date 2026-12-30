@@ -1,19 +1,23 @@
 # Cartographer's report, Xarcabard (112/0), round r0
 
-There were no remarks and no open findings.
+A run for a regeneration ticket. There were no remarks for the cartographer. Four findings were open; all four are fixed.
 
-## What I drew
+## Findings
 
-- The floor follows the walkable floor in the data, with the narrow gaps at the ledges closed. Walls and floor share the same points.
-- Walls along the snowfield, the plateaus, the mesas, the crevasses in the west and the southern loop. Ledges inside the floor follow the rock in the texture map.
-- The outer cliffs of the game map, placed on the rock and the heights.
-- The tunnels as covered ways, and the ways past the three exits.
+- F009: the far cliffs are pale. The field's edge and the mesas keep their full strength.
+- F010: the cracks in the west are closed pits. Those at the field's edge end where the rock begins. Most are widened to about 12 px, and the ways between them stay open.
+- F007: the line goes round the rock's tip at (681, 883), and the floor with it.
+- F008: the cliff over the east tunnel is one line, from (1367, 959) round to (1344, 983). wall-34 is now part of wall-33.
 
-## Earlier fixes kept
+## Beyond the findings
 
-- F001: the upper cliff is one line. It meets the field's edge at (858, 1082) and bends west to (848, 1098).
-- F003: the short step runs from (1017, 919) to (1002, 911).
-- F004: the cliff goes on from (1330, 979) to (1344, 983).
+- The crack at (693, 1058), south of the field's edge, is a pit too. It is the same kind of chasm as the others.
+- Small hooks in the field's edge beside the cracks, which followed gaps in the data, are gone.
+
+## Kept
+
+- F001, F003 and F004.
+- Everything else in the drawing, and the changes made on master.
 
 ## Left out on purpose
 
@@ -23,13 +27,13 @@ There were no remarks and no open findings.
 
 ## What the checks still list
 
-- Loose ends: outer cliffs that end in the open, and ledges that fade out into a slope.
-- Islands: dead ends of tunnels where a cliff on the land above crosses them, and a sliver near (1152, 855) where two cliff lines nearly meet.
-- Drops with no line: of the tallest listed, those along the road past the Beaucedine exit, whose sides compose draws, and those at the structures on the field. I did not look at each of the several hundred lower ones.
+- Loose ends: far cliffs that end in the open, and ledges that fade out into a slope.
+- Islands: ends of tunnels under a cliff on the land above (marked as meant in the handoff), and a sliver near (1152, 855) where two cliff lines nearly meet.
+- Drops with no line: not looked at again one by one in this round.
 
 ## Unsure
 
+- The widened pits make the ways between them narrower than they are. The tightest is about 8 px between two lines, at (656, 1006).
+- Whether the height at (745, 1045), beside the field, should be pale. It was not named, and it stands next to walked floor, so it stays dark.
 - Whether the structures on the field should show, since people walk round them.
-- Whether the dashed line should run round a tunnel's dead end. The style guide only speaks of open mouths.
 - The Uleguerand mouth is very small on the map and hard to read there.
-- The narrowest crevasses are about 4 px wide, so their two lines nearly touch.

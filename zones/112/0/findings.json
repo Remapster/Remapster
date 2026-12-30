@@ -541,6 +541,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "the cartographer has not run since; wall-t7e1b3 still passes behind the spur at (681, 883), and the height map has no floor at that spot, only gaps"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The line and the floor's edge go from (674, 871) round the tip at (681, 883) to the pit at (688, 878). The crack at (695, 890), widened for F010, begins there, so the line ends on it and not at (689, 873).",
+     "changed": [
+      "wall-t7e1b3",
+      "floor-1"
+     ]
     }
    ]
   },
@@ -579,6 +590,17 @@
      "by": "reviewer",
      "status": "open",
      "text": "the cartographer has not run since; the line still breaks off between (1337, 940) and (1329, 978), where the game map draws one cliff. It is a far cliff, so the new part is to be pale like wall-33 and wall-34 (W-06)"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The cliff is one line now: from wall-33's west end by (1328, 950), (1325, 962) and (1327, 970) to (1329, 978), and on along the old wall-34 to (1344, 983), so F004 stays fixed. I joined the pieces into wall-33 because two pale lines get darker where they overlap. It is pale, as W-06 wants.",
+     "changed": [
+      "wall-33",
+      "wall-34"
+     ]
     }
    ]
   },
@@ -628,6 +650,34 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "All the lines you name are pale now (data-unreached=\"1\"), their shapes unchanged but for the join of F008; wall-34 is now part of wall-33. The field's edge keeps its full strength where wall-26, wall-27, wall-31 and wall-t5adc2 meet it, and so do the mesas with their inner lines.",
+     "changed": [
+      "wall-22",
+      "wall-23",
+      "wall-24",
+      "wall-25",
+      "wall-26",
+      "wall-27",
+      "wall-28",
+      "wall-31",
+      "wall-32",
+      "wall-33",
+      "wall-35",
+      "wall-36",
+      "wall-37",
+      "wall-38",
+      "wall-39",
+      "wall-40",
+      "wall-41",
+      "wall-42",
+      "wall-t5adc2"
+     ]
     }
    ]
   },
@@ -673,6 +723,43 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The seven closed cracks are pits, and the seven at the field's edge are closed as pits of their own (wall-43 to wall-49). They end where the rock begins. The narrow ones are widened to about 12 px, with pointed ends where ways pass. The way at (560, 944) has 10 px between the two lines. I also made the crack at (693, 1058) a pit, wall-50: you did not name it, but mg view shows the same dark chasm there. The field's edge now ends on the pits, and small hooks in it that followed gaps in the data are gone.",
+     "changed": [
+      "wall-43",
+      "wall-44",
+      "wall-45",
+      "wall-46",
+      "wall-47",
+      "wall-48",
+      "wall-49",
+      "wall-50",
+      "wall-t1f216",
+      "wall-ta51dd",
+      "wall-tbc40b",
+      "wall-t1282b",
+      "wall-tefd66",
+      "wall-tb2e1a",
+      "wall-t9b6af",
+      "wall-t7ee2f",
+      "wall-t647e0",
+      "wall-t88482",
+      "wall-t30145",
+      "wall-td00fe",
+      "wall-t8bbeb",
+      "wall-tb30b7",
+      "wall-t7e1b3",
+      "wall-t1d323",
+      "wall-t8da94",
+      "wall-51",
+      "wall-52",
+      "floor-1"
+     ]
     }
    ]
   }
