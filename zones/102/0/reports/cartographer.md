@@ -1,35 +1,31 @@
 # La Theine Plateau, map 102/0, round r0
 
-First drawing. There were no findings and no remarks.
+A run for a regeneration ticket. I went on from the last drawing and changed only what the six remarks ask for. There were no findings.
 
-## What I drew
+## The remarks
 
-- The outer rock wall, open at the three exits to West Ronfaure, Jugner Forest and Valkurm Dunes, and six rocks inside the plateau. The lines come from the traced ones, joined and straightened. They fit the texture map, and mostly the game map too.
-- The seven gorges, one ledge along the top of each bank. Two have a walk down, one is open at its tip, two are entered by tunnels or caves only, and two are never reached.
-- The two tunnels between gorges, the three cave ways to Ordelle's Caves, a dead-end cave and a hollow in the rock, all as covered ways. The game map shows none of them.
-- The Crag of Holla: its closed middle, the arm to the east and the four corner feet, and the fallen white piece east of it.
+- **ledge-f7-close**: done. The ledge at F-7 runs on unbroken from (793,918) to (812,934), over the dashed cave way. The cave way is as it was.
+- **gorge-tip-j7-close**: done. The two banks meet at (1290,888). The ledge round the tip is as it was.
+- **ledge-e10-close**: done. The ledge ends on the rock wall at (715,1257). The ground south of it stays floor.
+- **ledge-d4-pocket**: done, as `ledge-30`, from wall to wall. Its ends are 1 px from the remark's points, to lie on the walls.
+- **ledge-c6-to-wall**: done. The ledge ends on the outer wall at (404,712).
+- **crag-lines-out**: done, except for two ids. The six outlines are out, and the two thin walls stand exactly on the points given. The ids `chain-wall-1` and `chain-wall-2` could not be used: compose refuses the drawing with them, as an id must be a kind and a number. They are `wall-101` and `wall-102`, in that order.
 
-## Different from the game map on purpose
+## My own choice
 
-- Long ledges on the open ground round the gorges, 4 to 7 yalms high. Players have to walk round them. The gaps in them are the ways through.
-- The gorges are wider than on the game map, as in the height map.
+- The floor had holes under the Crag, its four feet and the two ridges. I filled them, as floor under a landmark is floor (F-02) and a thin wall has floor on both sides (W-08). Without that, bare paper would show beside the landmark and the chains.
 
-## Moved or left out on purpose
+## The ticket
 
-- Short straight traced lines on the open plateau: the ground beside them is level.
-- Lower and middle lines of the stepped gorge banks: one line for each bank.
-- Shelves on top of the cliffs, which the data counts as walkable.
-- The outline runs round rock at the foot of the cliffs where it stood just off the traced line.
-- At E-10 a wall closes the ground where the data ends.
+The exits' second lines, with the map's number, are the decorator's to place. In my preview, where the names stand at their starting places, some of them touch walls or each other. I moved no wall for them.
 
 ## Unsure
 
-- The basin at G-11, west of (860,1370), comes out closed: the ledge is one rock face in 3D, but the walkable data runs across it.
-- The two gorges at C-5 and E-8 could be marked as pits by the letter of W-12. I kept them as floor, as the game map draws all gorges alike.
-- The slope into the south gorge at K-6, at (1293,882), is steep: about 40 to 45 degrees.
-- The ledges make this map busier than the game map. If the editors want it calmer, they are all in the group `ledges`.
-- The way past the cave exit at (976,874) is not drawn, as it lies under the pond.
+- If something looks for `chain-wall-1` or `chain-wall-2` by name, it will not find them.
+- The south-east end of `wall-102` is less than 6 px from the rock wall, so compose joins the two. No way stays open between them.
+- With the ledge closed, no way leads up to the ground at E-10. The data agrees. It keeps lines of full strength.
+- From the last run: whether the basin at G-11 is really closed; whether the gorges at C-5 and E-8 should be pits.
 
 ## Checks
 
-`reach` finds all six exits. The islands it lists are explained in the handoff. The loose ends that `lint` lists are the ends of ledges at ramps and gaps, and of the cave ways. `drops` still lists many places: most of those I looked at are the steps within the gorge banks, the shelves on the cliffs and the Crag itself. I did not go through them all.
+I looked at the preview of the whole map, and closely at each changed place. `reach` finds all six exits; the closed areas it lists are explained in the handoff. The new loose ends are those of the two thin walls. `drops` still lists many places without a line; I did not go through them again.
