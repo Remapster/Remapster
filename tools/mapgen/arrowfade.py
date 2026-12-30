@@ -21,6 +21,7 @@ from lxml import etree
 from shapely import affinity
 
 from . import draw as D
+from . import glow as G
 from . import svgread as SR
 
 SVG = '{http://www.w3.org/2000/svg}'
@@ -100,7 +101,7 @@ def arrows(root, light, strength):
         rings, d = symbol_rings(symbol)
         if not rings or not max(w for w, _ in rings) or math.prod(1 - o for _, o in rings) >= 1:
             continue
-        name = symbol.get('id').replace('.light', '.fade', 1)
+        name = symbol.get('id').replace('.light', '.fade', 1).removesuffix(G.OWN)      # black, whatever colour the glow has
         if name not in made:
             symbol.addnext(fade_symbol(symbol, name, strength))
             outline = SR.area_of(SR.path_rings(d), False)
