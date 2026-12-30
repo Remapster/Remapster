@@ -260,6 +260,28 @@
     "G-11": "covered dead end unchanged, clean"
    },
    "summary": "The far cliffs are pale now and the crevasses read as pits, so the field and its ways stand out clearly. The four findings of the last review are fixed. One opening is left that is none: between two pits in E-7 the snow breaks off 8 yalm, and the map shows a way there."
+  },
+  {
+   "loop": 3,
+   "round": 2,
+   "at": "2026-12-30T07:39Z",
+   "reviewed": {
+    "decor.svg": "17920a09607c89e51200d79021be421085f862df",
+    "drawing.svg": "2b29fe62132238b2c322e1c1b9285e40510f32d9",
+    "labels.json": "0af2315e6c02147c77eda32b4d8c6466bf260575",
+    "map.svg": "13fda90f468004cb16e97b6a4d9d488f78cc28c8"
+   },
+   "coverage": {
+    "E-6": "covered dead end unchanged, clean",
+    "F-6": "arrow and pale far cliffs unchanged, clean",
+    "E-7": "wall-54 closes the drop between wall-48 and wall-tbc40b and ends on both; the other gaps between the pits stay open, clean",
+    "F-7": "unchanged, way past the Uleguerand exit and ledges right, clean",
+    "D-7": "bridge, arrow and the way at (560, 944) unchanged and open, clean",
+    "D-8": "unchanged, pit wall-44 closed, clean",
+    "E-8": "unchanged, ways between the pits open, clean",
+    "F-8": "unchanged, ledge and the field's edge joined, clean"
+   },
+   "summary": "The map is finished as far as this review can tell. The last fault, a drop without a line between two pits in E-7, is closed, and nothing else changed. All three exits can be reached, the pits and the pale far cliffs make the ways stand out, and the Outpost label stands as asked."
   }
  ],
  "findings": [
@@ -860,7 +882,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 1,
    "title": "The gap between two pits at (663, 882) is a cliff, not a way",
@@ -882,6 +904,13 @@
      "changed": [
       "wall-54"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-54 runs along the drop from wall-48 to wall-tbc40b and ends on both, and the drop is gone from the list. It is no duplicate of F010: that one asked for the crevasses to be filled as pits, this one for a line at a cliff between two of them, and both are done"
     }
    ]
   }

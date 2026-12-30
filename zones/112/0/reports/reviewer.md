@@ -1,11 +1,11 @@
-# Review r1, map 112/0 (Xarcabard), 2026-12-30
+# Review r2, map 112/0 (Xarcabard), 2026-12-30
 
-F007 to F010 are fixed. One new medium finding for the cartographer: the gap between two pits at (663, 882), E-7, is a sheer drop with no line. All 39 cells were looked at again.
+F011 is fixed: wall-54 closes the drop between two pits in E-7. Nothing else changed on the map, no finding is open and none is new. The 8 cells round the change were looked at again; the other 31 were last looked at in r1.
 
 ## Routes
 
 - Beaucedine Glacier to the field, K-9, J-9, I-8: open all the way, the way past the exit fades and the arrow leads on from it. Nothing raised.
-- The field to Castle Zvahl Baileys, H-8, G-8, F-8, F-7, E-7, D-7: round the north end of the ledge at (727, 883), then between the crevasses and over the neck at (560, 944). Walked again in r1: the crevasses read as pits, and the neck is open. The gap at (663, 882) north of this route looks like a way and is a cliff: raised.
+- The field to Castle Zvahl Baileys, H-8, G-8, F-8, F-7, E-7, D-7: round the north end of the ledge at (727, 883), then between the crevasses and over the neck at (560, 944). Walked again in r1: the crevasses read as pits, and the neck is open. The gap at (663, 882) north of this route, a cliff that looked like a way, has its line since r2.
 - The field to Uleguerand Range, F-7: up to the west ledge and down its ramp to the mouth at (752, 862). The ledge crosses over the mouth, and the dashed side below shows that the way goes on. Cleared up by the handoff uleguerand-mouth.
 - The field to the plateau, G-7, H-7, I-7, I-6: the ramps at x 880 and x 1040 are open at both ends. The heights confirm the slope at x 1040 (7 to 24 yalm on the line measured).
 - The plateau to the north way, I-6, I-5: a covered dead end. The far cliff over it is pale since r1.
@@ -22,8 +22,8 @@ F007 to F010 are fixed. One new medium finding for the cartographer: the gap bet
 ## Checks
 
 - reach: all three exits can be reached. Five islands are parts of covered ways that a cliff on the land above crosses, as the handoffs tunnel-end-1 to tunnel-end-4 say; the sixth, at (1152, 855), is a sliver where two lines meet.
-- lint: 35 loose ends, one fewer than in r0. I read that list in full in r0 and not again; in the pictures all ends are far cliffs, ledges that run out into a slope, or the step at (1002, 911).
-- drops: the tallest, 7.8 yalm at (662, 882), is raised. In r0 the list had it with a line just off, and I passed over it. The others are the barricades and beams on the snow, small stones and the tips of the crevasses.
+- lint: 35 loose ends, as in r1: far cliffs, ledges that run out into a slope, and the step at (1002, 911). I read the list in full in r0 only.
+- drops: 54 beside walked floor with no line, the tallest 6.1 yalm. They are the barricades and beams on the snow, small stones and the tips of the crevasses.
 - stops: only unseen walls, no drop, so no red arrow is due.
 - labels, leaders, decor-check, doors: nothing to raise.
 - "Beaucedine Glacier" is spelled as on the game map; the brief now has it so too.
