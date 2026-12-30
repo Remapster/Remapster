@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -70,7 +70,32 @@
    "new_remarks": [
     "decorator:no-drop-arrows"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "ebfaca15162e690d880b35e81c19178316ee4827",
+      "drawing.svg": "c5370f19b45d48b38623b022968e2a3430aacc57",
+      "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+      "map.svg": "4caa678fee3dcdbfabf6d8c3beddc2610b64c9a8"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "cartographer",
+       "cell": "H-7/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Small jag in wall-t4032c.1 beside the pool"
+      }
+     ],
+     "remarks": {
+      "decorator:no-drop-arrows": "f72f6d9da61a"
+     }
+    }
+   ],
    "ticket": true,
    "redo": [
     "decorator",
@@ -79,7 +104,40 @@
    "done": [
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "decorator:no-drop-arrows"
+    ],
+    "remarks": {
+     "decorator:no-drop-arrows": "f72f6d9da61a"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "42171f0a9c3c6c1ad6c58bd5767e0affb7a6f2a5",
+      "frame.json": "a1a3197d31b32a5c11c8d87aaf3a04b3ca0398a1",
+      "walkable.geojson": "bc25ffe481e2c4cb7b43fd052964bf73418ceddf"
+     },
+     "cartographer": {
+      "edges.geojson": "7cf1b05140426df22018a907c6d7413d5ce7d358",
+      "features.geojson": "42171f0a9c3c6c1ad6c58bd5767e0affb7a6f2a5",
+      "frame.json": "a1a3197d31b32a5c11c8d87aaf3a04b3ca0398a1",
+      "trim.json": "61198a7a8f7d0b7a1d80926a4b7b1735d31675e5",
+      "walkable.geojson": "bc25ffe481e2c4cb7b43fd052964bf73418ceddf"
+     },
+     "decorator": {
+      "decorator.feedback.json": "da0497d7c29dca01514e822b68680b1359fe8943",
+      "drawing.svg": "c5370f19b45d48b38623b022968e2a3430aacc57",
+      "edges.geojson": "7cf1b05140426df22018a907c6d7413d5ce7d358",
+      "features.geojson": "42171f0a9c3c6c1ad6c58bd5767e0affb7a6f2a5",
+      "frame.json": "a1a3197d31b32a5c11c8d87aaf3a04b3ca0398a1",
+      "trim.json": "61198a7a8f7d0b7a1d80926a4b7b1735d31675e5",
+      "walkable.geojson": "bc25ffe481e2c4cb7b43fd052964bf73418ceddf"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -102,6 +160,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #437; first the decorator"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
