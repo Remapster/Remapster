@@ -1,17 +1,30 @@
-# Review r0 after the zone review, map 34/16
+# Review r0 for the regeneration ticket, map 34/16
 
-F002 is fixed: the four open corners of the shaft in each tower are pits. There is no new finding, and none is open.
+No new finding, and none is open. The remark light-shafts-not-brown is followed: wall-116 to wall-135 are closed lines with no pit mark and no fill, and the colour inside is the same as that of the land outside in all five towers (measured in the picture). I looked at all 62 cells.
 
-**A correction.** In my earlier reviews I accepted the towers' plain floor, because the walkable layer runs over the shaft. That was wrong for the corners: mg view finds no floor there.
+## Routes
 
-What I am unsure of, for the editors:
+The map has no exits or passages, so I started on the largest floor, the great north hall (H-7).
 
-- **Drop from the balcony (1024,1421).** There is no railing in 3D and the hall lies 6 yalm below. The data does not show whether players can drop. The hall is drawn as not reachable, as no way leads back up and the game map leaves the hall out. If they can drop, it needs a red arrow and full lines.
-- **South end of the central corridor (1024,1146).** It ends at a large shut door with a crystal on it. The brief lists no exit or passage there, so the wall is closed. If it is a way out, it has to be opened.
-- **No exits at all.** The brief lists none for this map, so nothing shows how players get in or out.
-- **Second hexagonal chamber of each tower.** The game map draws two at each tower, the data has floor for one. Leaving the other out follows F-04. The same goes for the small closed chambers the game map draws beside the west, east and south chambers.
-- **Pit outline against map 34/15.** F002 asks that the outer edge match the pit on 34/15. I see only this map, so someone has to compare the two. Here the edge fits the texture, 18 px from each tower's centre.
-- **Middle of the tower platforms.** The texture and height map look open round the machine, but mg view has floor at the centre, so it is drawn as floor, as F002 says.
-- **Core squares and rings.** The game map draws neither. I raised nothing against them, as they show real things at their place.
+- Great north hall to the north tower and its hexagonal chamber: H-7, H-6, H-5, H-4, G-4. Open. Nothing raised.
+- Great north hall west to the hall in F-8 and the west tower with its chamber: H-7, G-7, F-7, E-7, D-8, D-9. Open. Nothing raised.
+- Great north hall east to the hall in J-8 and the east tower with its chamber: H-7, I-7, J-7, K-7, L-7, L-6. Open. Nothing raised.
+- Hall in F-8 by the ramp chambers to the south-west hall: F-8, F-9, G-9, G-10. Open. The free line ends are ledges at ramp mouths, cleared by the height map.
+- Hall in J-8 by the ramp chambers to the south-east hall: J-8, J-9, I-9, I-10. Open, as on the west side.
+- South-west hall to its tower and chamber: F-10, F-11, F-12, G-12. Open. Nothing raised.
+- South-east hall to its tower and chamber: J-10, J-11, J-12, K-12. Open. Nothing raised.
+- South-west hall to south-east hall by the south chamber and the balcony: G-10, H-10, H-11, I-10. Open. The balcony has an unseen wall along its whole edge, so it needs no red arrow.
+- Great north hall south by the central corridor: H-7, H-8, H-9. It ends at a shut door, see below.
 
-The tools' other lines are no faults: the 10 loose ends are ledges that stop where a ramp starts, the 14 stubs are narrow door frames, and the drops without a line that I looked at lie at the hexagons' plates and the walls' feet.
+## What I am unsure of, for the editors
+
+- **South end of the central corridor (1024,1146), H-9.** It ends at a large shut door with a crystal on it. No exit or passage is listed there, so the wall is closed. A player with only this map cannot see why the way ends. If it is a way out, it has to be opened and named.
+- **No exits at all.** The brief lists none, so nothing shows how players get in or out.
+- **Light in the shafts.** That one sees light there is Bev's check. I tested the drawing against the remark, not what the game shows.
+- **Loose plates in the five hexagonal chambers.** The data has them out of reach, behind unseen walls beside the ramp. They are drawn as plain floor in one hexagon with full lines, as on the game map. The cartographer asks an editor whether that is right (warp-chamber-plates). I agree with the drawing.
+- **Second hexagonal chamber of each tower, and the small closed chambers beside the west, east and south chambers.** The game map draws them, the data has no floor there. They are left out by F-04.
+- **Round cell in F-8.** The game map shows the open cell on the east side of the way, the data has it on the west. The drawing follows the data (M-03).
+- **Number under the title.** It says Map #2, while the brief calls this Remapster map 3. The number comes from zone.json, which changed on master, so I take it as wanted.
+- **Light shafts against map 34/15.** I see only this map, so I cannot say whether 34/15 draws the same shafts the same way.
+
+The tools' other lines are no faults. The 10 loose ends are ledges at ramp mouths and the 14 stubs are narrow door frames. The drops without a line lie at the plates of the hexagonal chambers and at the tower machines.
