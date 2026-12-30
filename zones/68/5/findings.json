@@ -50,6 +50,36 @@
     "H-9": "nothing changed here; only the east cavern's wall at the edge of the cell"
    },
    "summary": "The ruin's paper meets the cave wall, and the bank in the west cavern has its ledge, in the right place and open where people walk up. Everything else is as it was: all ways open, all spots reached. One low point is left: the bank's upper step has no line."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-30T09:43Z",
+   "reviewed": {
+    "decor.svg": "3168928e87c6aa37062d86d16de9575260fbff56",
+    "drawing.svg": "8f5bdb9e66f7533276acf683d7abc686e07a9353",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "79da25f70114ae42e53a53add3d48a9e30386132"
+   },
+   "coverage": {
+    "F-7": "cave wall joins the north ramp, pillar wall-1 clear; ledge-3 starts on the ramp's west wall",
+    "G-7": "ledge-3 closes the ramp's mouth from wall to wall, one-way-g7 points south into the cavern; the ramp fades out to the north",
+    "F-8": "ruin whole, west passage open, ledge-2 starts on the cave wall and ends open; ledge-1 ends open where the bank is gentle",
+    "G-8": "ledge-4 spans the east ramp's mouth, one-way-g8 points west; ledge-1 meets the cave wall, pillars clear",
+    "F-9": "south-west passage to 68/3 open and fading out, no line across",
+    "G-9": "south wall of the west cavern closed and joined, meets the passage's east side",
+    "H-8": "ledge-6 at the west ramp's mouth stands on the same 1.4 yalm step as the other three (measured), one-way-h8 points east; ramp open to 68/2",
+    "I-8": "north wall whole, pillars wall-7, wall-10, wall-11 and wall-12 clear",
+    "H-9": "only the cavern's south-west bend at the edge, clean",
+    "I-9": "ledge-5 spans the south ramp's mouth, one-way-i9 points north; ramp fades out to 68/4, pillars clear",
+    "J-8": "both ways to 68/2 open into one junction that fades out, the rock between them closed",
+    "J-9": "east tunnel joins the cavern's south-east way; its south end closes as a dead end, as on the game map"
+   },
+   "remarks": {
+    "cartographer:passage-mouth-steps": "followed",
+    "decorator:passage-mouth-arrows": "followed"
+   },
+   "summary": "Both feedback changes are on the map: a ledge and a small red arrow stand at the mouths of the three named ramps, and the fourth ramp, in H-8, has the same by the same measured step. The bank's upper step now has its line. All ways are open, the lines join, and nothing new was found."
   }
  ],
  "findings": [
@@ -168,7 +198,7 @@
    ],
    "severity": "low",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The upper step of the bank has no line",
@@ -180,6 +210,23 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "Drawn: ledge-2, one plain line along the steep part of the upper step. Measured again px by px, the finding is right: the step is 1.1 to 1.8 yalm high within 1 to 2 px. Two ends differ a little from the finding. In the west the step is still 1.7 yalm high at (816, 1056), right at the cave wall, so the line starts on that wall at (815, 1059) instead of at (818, 1053). In the south the step is still about 1.1 yalm high at y 1066 and falls to about half a yalm at y 1069, so the line ends open at (834, 1069) instead of at (836, 1064). South of there the slope is gentle. ledge-1 is unchanged, and the handoff mound now describes both lines.",
+     "changed": [
+      "ledge-2"
+     ]
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "ledge-2 stands on the step: the heights fall 1.0 to 1.8 yalm across it at five places measured from (819, 1052) to (835, 1066). It starts on the cave wall and ends open at (834, 1069), where the fall is down to about half a yalm and the slope south of it is smooth."
     }
    ]
   }
