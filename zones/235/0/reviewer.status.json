@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 4,
@@ -221,7 +221,54 @@
     "cartographer:auction-hall-no-floor",
     "decorator:auction-house-gold"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "4b10ccf5c3afc244a9d215cb927ab30edbbd1fb4",
+      "drawing.svg": "f533df05920aad5431d1047db214b1c3ff26c1fd",
+      "labels.json": "0b0859bfa1cec5417cb253827b56c10ad79ec42f",
+      "map.svg": "31119f23db5f60860ba1f7ff8d00e6097fae4bdf"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F055",
+       "role": "compose",
+       "cell": "I-5/d3",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The harbour water fades to paper right beside two walls"
+      },
+      {
+       "id": "F056",
+       "role": "cartographer",
+       "cell": "G-8/c2",
+       "severity": "high",
+       "category": "wrong",
+       "title": "ledge-5 closes the head of the sunken stairs from Firewater Circle to the Goldsmiths' street"
+      }
+     ],
+     "remarks": {
+      "cartographer:auction-hall": "a26d63183df6",
+      "cartographer:auction-hall-no-floor": "fa9e1e9caaf5",
+      "cartographer:auction-strip-north": "68aaa0b13bbf",
+      "cartographer:auction-strip-south": "9882fb7f7bca",
+      "cartographer:crossing-gate-north": "d332aa890917",
+      "cartographer:crossing-gate-south": "2ee8462d37e4",
+      "decorator:auction-counter": "6165a5dd6512",
+      "decorator:auction-house-gold": "811494f0eca5",
+      "decorator:labels-balanced": "7943ddcbedb2"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -270,6 +317,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 6 started: regeneration ticket #249; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 6 r0: open for the roles: 1 high, sent back from the cartographer"
   }
  ]
 }
