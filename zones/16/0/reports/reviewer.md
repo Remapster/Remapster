@@ -1,8 +1,6 @@
-# Review r1 of map 16/0, Promyvion - Holla (regeneration)
+# Review r2 of map 16/0, Promyvion - Holla (regeneration)
 
-The 25 cells of this review were looked at; the other 40 have not changed since r0. The fences are drawn, so F003 is fixed. F001 (low, for compose) and F004 (low, for the editors) stay open. One finding is new:
-
-- **The only way to the north-west of the South-West Island looks shut** (medium, cartographer; G-8). The gap is real, but only 4 px of floor show.
+The 16 cells of this review were looked at; only F-8 and G-8 had changed. F005 is fixed: the way to the north-west of the South-West Island now looks open. There is no new finding. F001 (low, for compose) and F004 (low, for the editors) stay open.
 
 ## Routes
 
@@ -13,7 +11,7 @@ The 25 cells of this review were looked at; the other 40 have not changed since 
 - West Island, gate end (C-6) to the east end (G-7), by D-6, E-6, F-7: clear; also to F-5 and D-7, past both pits.
 - Middle Island, H-7 to I-5 and J-7, round the pit: clear. The device in J-7 has no name, raised.
 - North-East Island, J-4 to K-3, L-4 and M-6: clear; the strip beside the pit at K-5/a3 is narrow, and the walkable floor has it too.
-- South-West Island, E-9 and F-8 to the yard at G-9: only by a gap of about 7 px near 834,1079, which looks shut; raised.
+- South-West Island, E-9 and F-8 to the yard at G-9: by the gap near 834,1077, now about 10 px wide and easy to see; cleared up.
 - South-West Island, yard (G-9) to the well, I-9, gate end H-10 and G-11: open; the gap to the well near 858,1154 can be seen.
 - Between the islands there is no way on foot. The handoffs say memory streams join them, so I raised nothing.
 

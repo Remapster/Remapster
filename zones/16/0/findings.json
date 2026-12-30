@@ -202,6 +202,36 @@
     "M-11": "unchanged, corner closed"
    },
    "summary": "The yard of iron fences on the South-West Island is now drawn, true to the texture map and joined at its corners, and the rest of the map is unchanged. One thing is left there: the only way to the north-west part of the island is a gap in the fences so narrow that it looks shut."
+  },
+  {
+   "loop": 2,
+   "round": 2,
+   "at": "2026-12-30T08:55Z",
+   "reviewed": {
+    "decor.svg": "a1aa04b5f1ffe100211ee77817311cf89507d3b2",
+    "drawing.svg": "75b4d3b0fa16fe244d7324c5689d3aae90e0bf4f",
+    "labels.json": "d1780d6ff4ea1ae6d392b73e8c1346adc86d0c7d",
+    "map.svg": "72c81219b6aaf2cc5b076751ba4759a419da5dde"
+   },
+   "coverage": {
+    "G-8": "wall-34 now ends on wall-36, a clean corner; the way below it to the north-west is open and can be seen (F005)",
+    "H-8": "unchanged, east edge closed",
+    "G-9": "fences unchanged, the way from the yard's west side up to the wider gap is free",
+    "H-9": "unchanged, small group of fences with open ways round it",
+    "F-8": "wall-65 is a little shorter and tapers at its east end; it still joins the outer edge, and the way past it is open (F005)",
+    "E-9": "unchanged, the neck to the north lobe open",
+    "F-9": "unchanged, outline closed",
+    "E-7": "unchanged, the way past the pit open",
+    "F-7": "unchanged; wall-4, wall-5 and wall-6 still have square ends (F001)",
+    "G-7": "unchanged; wall-9's foot still square (F001)",
+    "H-7": "unchanged, south-west side closed",
+    "J-7": "unchanged; still no name for Hall of Transferrence, for the editors (F004)",
+    "L-10": "unchanged; pit brown to its line, wall-29's foot still square (F001)",
+    "M-10": "unchanged, east edge closed",
+    "L-11": "unchanged; wall-30's foot still square (F001)",
+    "M-11": "unchanged, corner closed"
+   },
+   "summary": "The gap in the fences that leads to the north-west of the South-West Island is now wide enough to be seen, and nothing else on the map changed. All ways are open and the seven pits are brown. Two low findings are left: the ends of short walls, for compose, and the name of one exit, for the editors."
   }
  ],
  "findings": [
@@ -263,6 +293,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Nothing changed on the ruined walls: the square ends named in the last review are still there, such as wall-4 at 770,854, wall-9 at 854,887 and wall-30 at 1597,1392. The new fences show the same mix, for example wall-34's top at 834,1051 square beside wall-40's tapered top at 898,1042. It is for compose."
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed: square and tapered ends still stand side by side, such as wall-9's square foot at 854,887 under the tapered wall-8, and wall-30's square foot at 1597,1392. It is for compose."
     }
    ]
   },
@@ -443,6 +480,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Nothing changed: the map still has no name at 1277,922. It waits for the editors' answer on whether a device like this counts as an exit with a name."
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "open",
+     "text": "Nothing changed: no name stands at 1277,922. It waits for the editors' answer on whether a device like this counts as an exit with a name."
     }
    ]
   },
@@ -462,7 +506,7 @@
    ],
    "severity": "medium",
    "category": "readability",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 1,
    "title": "The only way to the north-west of the South-West Island looks shut",
@@ -485,6 +529,13 @@
       "wall-34",
       "wall-65"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 2,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-34 ends on wall-36 at 834,1070 and wall-65 at 832,1083, which leaves about 10 px of free floor. At normal size the way to F-8 and E-9 now looks open. It was a different point from F003, which asked for the missing fences and stays fixed."
     }
    ]
   }

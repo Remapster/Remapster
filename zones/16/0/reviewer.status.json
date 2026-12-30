@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -178,6 +178,38 @@
       "decorator",
       "compose"
      ]
+    },
+    {
+     "round": 2,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "a1aa04b5f1ffe100211ee77817311cf89507d3b2",
+      "drawing.svg": "75b4d3b0fa16fe244d7324c5689d3aae90e0bf4f",
+      "labels.json": "d1780d6ff4ea1ae6d392b73e8c1346adc86d0c7d",
+      "map.svg": "72c81219b6aaf2cc5b076751ba4759a419da5dde"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "L-10/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Free ends of the ruined walls: some square, some tapered"
+      },
+      {
+       "id": "F004",
+       "role": "data",
+       "cell": "J-7/b4",
+       "severity": "low",
+       "category": "missing",
+       "title": "Exit to Hall of Transferrence has no name: should it get one?"
+      }
+     ],
+     "remarks": {
+      "cartographer:openings-are-pits": "146ca5aa48ff"
+     }
     }
    ],
    "ticket": true,
@@ -190,7 +222,40 @@
     "cartographer",
     "decorator",
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r2: no open medium+",
+    "seen": [
+     "cartographer:openings-are-pits"
+    ],
+    "remarks": {
+     "cartographer:openings-are-pits": "146ca5aa48ff"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+      "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+      "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "c4a02661d1952c11f8c7a34f4d82d3af20b88a74",
+      "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+      "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+      "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+      "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+      "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+     },
+     "decorator": {
+      "drawing.svg": "75b4d3b0fa16fe244d7324c5689d3aae90e0bf4f",
+      "edges.geojson": "5ba94ea50baec1ef1c4cf0c01d6d1016e3b7bf6c",
+      "features.geojson": "13857f899309e38a72d7a15d9e94d6935f3c1b7a",
+      "frame.json": "ec5b611c3b460a0965d1a6ee589765fcd95d73ab",
+      "trim.json": "123f93db36be6390391fd83471c074c1ee97254f",
+      "walkable.geojson": "c3bfdc4ed7a5a9275dd67d1591118c6fc3525587"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -223,6 +288,16 @@
    "by": "reviewer",
    "at": "2026-12-30",
    "what": "loop 2 r1: open for the roles: 1 medium, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r2: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r2: no open medium+"
   }
  ]
 }
