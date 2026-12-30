@@ -135,8 +135,11 @@ fn find_maps(start: usize, code: &[u8]) -> Option<Maps> {
     code.get(map_at..)?.starts_with(&MAP_AT).then_some(Maps { object: number(code, ask + 14)?, map_at: start + map_at })
 }
 
-/// The number of the map at a position, the same that Windower's `get_map_data` gives. 0 is a map's number, and also what the
-/// game says when there is no floor in reach. `down` is the height as the game keeps it, growing downward.
+/// The number of the map at a position. 0 is a map's number, and also what the game says when there is no floor in reach. `down` is
+/// the height as the game keeps it, growing downward.
+///
+/// The function looks for the floor, keeps it in the map object, and reads the number from there. The game keeps every floor that it
+/// looks for in that place, so on any other thread the number can be that of somebody else's floor.
 ///
 /// # Safety
 /// Only on the game's own thread, while the player is in a zone.

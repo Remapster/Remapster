@@ -162,13 +162,13 @@ The game's own memory says who is there, in the same way for both launchers. A c
 
 The letters and numbers of the map's cells stay at the edges of the full map while it moves. They come from the same code as the position (`Cell` in `core/src/state.rs`), and `core/src/ruler.rs` places them. They look as those on the finished maps ([SPEC 44](../../docs/mapgen/SPEC.md)). The minimap has none. Your own cell is marked, and so is the one under the mouse.
 
-**Which map somebody is on** is the game's own number, for you and for everybody else. Some floors have none. On the ferries and airships the game says 0 on every deck, and at one step a map that the ship does not have. For such floors the pack has a list of boxes, `decks`, and `Index::map_at` in `core/src/pack.rs` has the rule:
+**Which map somebody is on** is the game's own number, for you and for everybody else. On some floors it is not right. On the ferries and airships the game says 0 on every deck, and at one step a map that the ship does not have. For such floors the pack has a list of boxes, `decks`, and `Index::map_at` in `core/src/pack.rs` has the rule:
 
-1. A number other than 0 counts when the zone has a map with it.
-2. Else the first box that holds the place says the map.
-3. In no box it is map 0. In a zone without a map 0 it is what the game says, and its 0 there keeps the map that is shown, as in a jump.
+1. The first box that holds the place says the map, whatever the game says.
+2. In no box the number counts when the zone has a map with it.
+3. Else it is map 0. In a zone without a map 0 it is what the game says, and its 0 there keeps the map that is shown, as in a jump.
 
-So a zone can have boxes for a few floors, and its other maps go by their numbers as before. The decks of a ship have names instead of numbers, and the title of the full map shows those. A list that makes no sense counts as none.
+A box belongs only where the game's number is wrong or missing, or where it cuts a piece out of another box. Every other place goes by the number. A box must not reach into a floor whose number is right, as it would win there. The decks of a ship have names instead of numbers, and the title of the full map shows those. A list that makes no sense counts as none.
 
 **The title of the full map** has the region, the zone and the map, and each opens a list. The regions with their zones come from [`zones/world.json`](../../zones/world.json), in `regions` of the pack's index. An older pack has none, and then the title has no list for the region and the zone. A map is called by its name or by the number in the title of the finished map, `number` in the index, which is another one than the game's. The list of maps is there only for a zone with several. Names that are too long for the window get shorter, that of the region first. A list is made when it opens and only its rows that show are drawn, so a closed one costs nothing. `core/tests/lists.rs` holds the rules.
 
@@ -390,6 +390,8 @@ What still is in code, and why:
 | the tile thread, lowest priority | files, unpacking, resvg, laying the paper over the tiles | touches Direct3D |
 
 The game moves its characters on the thread that draws, before it calls Present. So they are read in our hook on Present, where none can change or go away. Windower runs Lua on a thread of its own, which must not read them.
+
+The number of the map is asked for on the drawing thread too, for the player as for everybody else (`client::current_map`). The game keeps the floor that it looked for last in one place, for whoever that was, so on Lua's thread the number can be that of somebody else's floor. In Pso'Xja Windower's `get_map_data` gave the number of another floor for up to a second at a time, while the player stood still. That answer counts only when the DLL does not know this version of the game.
 
 The threads share nothing but the slots of `core/src/swap.rs`, whose locks are only ever tried. After a quick reload of the addon, the new tile thread waits until the old one has written the settings.
 
