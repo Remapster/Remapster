@@ -630,9 +630,10 @@ class AllKinds(Composed):
         gate, first, done = threading.Barrier(2), set(), {}
 
         def before(method, path):
-            if method == 'POST' and path.endswith('comments') and threading.current_thread().name not in first:
-                first.add(threading.current_thread().name)
-                gate.wait(10)                                                        # both claim the first one at the same moment
+            me = threading.current_thread().name                                     # those that compose write too, and wait for nobody
+            if method == 'POST' and path.endswith('comments') and me in (self.root, other) and me not in first:
+                first.add(me)
+                gate.wait(60)                                                        # both claim the first one at the same moment
         self.gh.before = before
 
         def one(root):
