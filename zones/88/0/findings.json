@@ -288,6 +288,44 @@
     "decorator:banner-bastok": "followed"
    },
    "summary": "The banner of Bastok stands on empty paper near the exit to Bastok Markets [S], and the arrow to the lost exit at K-6 is gone. Both exits, the closings at E-7, E-11 and H-11 and the changes taken over from the original hold. One fault that earlier reviews missed: a palisade shuts the way at J-3, but the map draws it open up to the cave at K-3."
+  },
+  {
+   "loop": 4,
+   "round": 1,
+   "at": "2026-12-30T09:15Z",
+   "reviewed": {
+    "decor.svg": "2d019c03109ec10af70066ac7c8abf6ea8cd5856",
+    "drawing.svg": "37e3fa8f79e31864de7fb66ab2686e9c19986730",
+    "labels.json": "5be1aa0c793b294ba506c1e05aaae9d6589fa86d",
+    "map.svg": "c5f55a1941b3a46f78b3a6ab5a67bc2cc2ef25d6"
+   },
+   "coverage": {
+    "I-3": "only the edge's corner, joined",
+    "J-3": "wall-95 closes the way on the palisade, joined to wall-1 and wall-4; nothing behind it",
+    "I-4": "edge and road unchanged",
+    "J-4": "road ends in the field as before, both walls joined",
+    "K-6": "both caves taken out, wall-4, wall-t741c4.1 and wall-6 join where their mouths were",
+    "K-7": "walls joined, unchanged",
+    "L-7": "unchanged",
+    "I-5": "road and edge unchanged",
+    "J-5": "wall-4 unchanged here",
+    "I-6": "tower and ramp as before",
+    "J-6": "wall-4 runs on to K-6 without a gap; terraces unchanged",
+    "H-5": "only the edge's corner, unchanged",
+    "G-6": "edge, leader of Drachenfall and arrow of Grauberg [S] apart, as before",
+    "H-6": "edge and road unchanged",
+    "E-7": "closed at wall-81 on the palisade, as before",
+    "F-7": "gate to Grauberg [S] open, the way past it dashed; the cliff meets wall-23",
+    "E-8": "gorge with paler banks, twin towers in the rock, unchanged",
+    "F-8": "timber bridge, cliff and road unchanged",
+    "G-7": "edge, creek and the cave behind the waterfall unchanged",
+    "H-7": "creek, bridge and road unchanged",
+    "G-8": "tower, rocks and road unchanged",
+    "H-8": "rock outline and road unchanged",
+    "I-7": "terraces and tower unchanged",
+    "J-7": "summit, its name and ledge-1 unchanged"
+   },
+   "summary": "The way at J-3 now ends at the palisade as a closed wall, with nothing behind it, so F005 is fixed. The two caves at K-6, whose mouths new rocks fill, are taken out too and the edge runs on without a gap. Nothing new was found; both exits, the banner and the closings hold."
   }
  ],
  "findings": [
@@ -507,7 +545,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "A palisade shuts the way at J-3, but the map draws it open up to K-3",
@@ -546,6 +584,13 @@
       "wall-t741c4.1",
       "wall-6"
      ]
+    },
+    {
+     "loop": 4,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "wall-95 lies on the palisade from (1298, 411) to (1303, 418), wall-4 follows the foot of the rock from there, both joined; the floor, walls and covered way behind it up to K-3 are gone"
     }
    ]
   }
