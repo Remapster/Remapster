@@ -56,6 +56,33 @@
     "whole": "Beside the original only the three closed ways, their exit names and arrows differ. No other way, wall, road or water differs on the walkable floor, game map or texture. The name Outpost at H-9 is raised: this zone has no such marker. finish, labels, leaders and decor-check are clear."
    },
    "summary": "The map follows its original, and the three ways whose exits are gone are closed with nothing drawn behind them. The name Outpost came over from the original, but this zone has no outpost: that name should go. The small gap between dashes on the tunnel's closed end is still there."
+  },
+  {
+   "loop": 3,
+   "round": 1,
+   "at": "2026-12-30T09:14Z",
+   "reviewed": {
+    "decor.svg": "4ce350886cb135a662bcd342cbfea451e5b340f7",
+    "drawing.svg": "f7cd87d4bafd2afaa44f72de846c7fff7b89fd46",
+    "labels.json": "ea59dcb8c2dfcf6e4e77a0d4b32d07cb752b22a3",
+    "map.svg": "d64804944120c1af48c853a333bf1200a9417764"
+   },
+   "coverage": {
+    "G-8": "hill and cliff lines whole, nothing changed",
+    "H-8": "hill outlines join, open snowfield clean",
+    "G-9": "both ways south stay open, the covered way keeps its dashes",
+    "H-9": "Outpost and its leader are gone; plain snowfield, no leftover mark or glow",
+    "I-8": "hill outlines and the east cliff are whole",
+    "J-8": "far cliffs pale, the covered way ends as on the original",
+    "I-9": "the rest of the name is gone, the floor is even; the way south is open",
+    "J-9": "the former road is closed by a wall at the rocks, nothing behind it",
+    "G-10": "the loop and both covered ways are open at their mouths, as on the original",
+    "H-10": "only pale far cliffs",
+    "I-10": "the covered way is open at its mouth and closed at its end, as on the original",
+    "J-10": "only pale far cliffs",
+    "F-7": "unchanged; the tunnel is drawn to its end, with the small gap between dashes at the tip (F001)"
+   },
+   "summary": "The name Outpost and its leader are gone, and nothing else on the map changed. The three closed ways stand as before. Only the small gap between dashes on the tunnel closed end is left."
   }
  ],
  "findings": [
@@ -93,6 +120,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked again at zoom 8: the dashes of wall-44 still leave a gap of about 3 px on the tip at 788,850. The line in drawing.svg is whole, so it stays a low one for compose."
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "wall-44 is as it was: at zoom 8 the gap of about 3 px is still on the tip at 788,850. It stays low, for compose."
     }
    ]
   },
@@ -111,7 +145,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 3,
    "raised": 0,
    "title": "Outpost is named, but this zone has no outpost",
@@ -133,6 +167,13 @@
      "changed": [
       "building.outpost"
      ]
+    },
+    {
+     "loop": 3,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "The label and its leader are gone in H-9 and I-9, and labels.json is empty. The decorator is right that a dark, spired wall stands near 1050,1090; it is on neither the game map nor the original, so it needs no name."
     }
    ]
   }
