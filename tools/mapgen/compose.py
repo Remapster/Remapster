@@ -85,6 +85,7 @@ from . import imgio
 from . import joints as J
 from . import layout as LY
 from . import made as MADE
+from . import mapnumbers as MN
 from . import osys
 from . import svgread as SR
 from . import tone as TN
@@ -134,7 +135,7 @@ CLOSE_GAP = 2.0           # yalm: wall ends this close to another wall or the fl
 WALL_STRIP = 0.25         # yalm: walls buffered by this split the tone regions
 WALL_CLEAR = 0.75         # yalm: heights this close to a drawn wall are left out, the nearest ones beyond stand in
 FILLS = {False: ('floor_built',), True: ('floor_field', 'floor_edge')}    # floor fills the tone of laid, of natural ground lies on
-MIN_DROP = 1.0            # yalm: a lower raise gets no tone of its own
+MIN_DROP = 1.0            # yalm: a lower raise gets no tone of its own, whatever people step over (params.py)
 MIN_PATCH = 40.0          # square yalm: nor does a smaller patch inside a region, whatever its height. On 230 and
                           # 245 the scraps reach 31, the one real patch (230's sunken street) is 1,095
 LEVEL_FLAT = 0.5          # yalm: a patch whose heights lie within this (10th to 90th percentile) and within a third of
@@ -354,7 +355,7 @@ def unreadable(bundle, repo='.'):
 def ornaments(bundle, labels, repo='.', write=False, removed=()):
     """The ornament document with the agent's labels in `generated` (replacing earlier mapgen.agent entries).
     An exit label of labels.json (the generated exit's id) replaces the generated one in the document returned, which
-    is what is drawn; the passage stubs stay. With `write`, saved as the features stage saves it (bundle copy, and the
+    is what is drawn; the passage stubs stay. An exit gets its second line here (mapnumbers.py), and no file keeps it. With `write`, saved as the features stage saves it (bundle copy, and the
     committed file for maps with one). The file keeps the generated exit and not the label that replaces it: exits.json
     and the seeding (`exit_labels`) read the exits from it, and its ids must be unique. An exit in `removed` (removed_labels) stands
     in the file and is not in the document returned."""
@@ -377,7 +378,8 @@ def ornaments(bundle, labels, repo='.', write=False, removed=()):
         stored = kept + [o for o in agent if o['id'] not in exits]
         doc = features.save_ornaments(bundle, bundle.frame(), stored, doc.get('generator', {}).get('client'), repo)
     placed = {o['id'] for o in agent} & exits
-    return {**doc, 'generated': [o for o in kept if o['id'] not in placed and o['id'] not in removed] + agent}
+    drawn = [o for o in kept if o['id'] not in placed and o['id'] not in removed] + agent
+    return {**doc, 'generated': MN.with_lines(bundle.map, drawn, repo, removed)}
 
 
 EXIT_KEYS = ('id', 'type', 'anchor', 'label', 'link', 'arrow', 'style', 'comment')
@@ -395,6 +397,8 @@ def exit_labels(labels_doc, exits_doc):
         if o.get('type') != 'exit' or o['id'] in have:
             continue
         lab = {k: copy.deepcopy(o[k]) for k in EXIT_KEYS if k in o}
+        if o['id'].startswith(MN.EXIT):
+            lab.get('label', {}).pop('sub', None)            # compose works out the second line each time
         lab['note'] = f'exits.json: the exit label compose generates ({o.get("source", {}).get("key", o["id"])})'
         doc['labels'].append(lab)
         added.append(o['id'])
@@ -753,7 +757,7 @@ def heights_of(bundle, drawing, walls, frame, tokens, most=None):
     h.set_main(levels[0], drawing.floors.get(levels[0], Polygon()), points=points,
                min_range=sh.get('min_range', 0), min_side=sh.get('min_side', 0))
     h.notes = bad + h.notes
-    h.bared = h.bare(drawing, [ln for k in levels for ln in walls.get(k, [])], frame['params'].get('climb', 1.0), frame['s'])
+    h.bared = h.bare(drawing, [ln for k in levels for ln in walls.get(k, [])], MIN_DROP, frame['s'])
     return h, upper_px
 
 
@@ -1157,7 +1161,6 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
     Y = frame['s']
     town = frame['params']['theme_kind'] in ('town', 'dungeon')
     bands, size, first = heights.bands, heights.size, tokens['shading']['height']['light_first']
-    climb = frame['params'].get('climb', 1.0)
     level_flat = min(LEVEL_FLAT, heights.step() / 3)
     every = [ln for k in drawing.levels for ln in walls_by_level.get(k, [])]      # a ledge may be filed one floor up
     darker = tokens['shading']['height'].get('darker', {}).get(frame['params']['theme_kind'], 1.0)
@@ -1202,7 +1205,7 @@ def tone(drawing, walls_by_level, heights, frame, tokens):
             levels = False
             cliff = None
             if town:
-                cliff = sure_cliffs(filled, inside, known[win] | grow(apart, 3 * Y * size / 512), climb, heights.step() / 3)
+                cliff = sure_cliffs(filled, inside, known[win] | grow(apart, 3 * Y * size / 512), MIN_DROP, heights.step() / 3)
             if split or (town and cliff.any()):
                 small = MIN_PATCH * (Y * size / 512) ** 2
                 if town:                         # else a step's edge follows every bump, and the rise along the walls

@@ -41,7 +41,7 @@ THIN = 2.0                                        # yalm: a strip out of reach i
 DOORSTEP = 6.0                                    # yalms round a door within which the ground before it is looked for, when none lies at it
 APART = 40.0                                      # yalms between the two doors of a pair, at the least
 PASSAGE = 12000.0                                 # yalm²: past an exit, a passage or a hollow of up to this size is part of the way out, and an arena is no larger
-KERB = .35                                        # yalms: people step up as much
+KERB = .5                                         # yalms: people step up as much (SPEC 55), the walker's own feet .45
 PIECE = 60.0                                      # yalm²: a smaller piece out of reach is a rock or a crate, and not told apart
 WARPS = ('homepoint', 'survival_guide', 'unity_arrival', 'voidwatch_arrival', 'verdical_conflux', 'waypoint', 'protowaypoint', 'eschan_portal',
          'undulating_confluence', 'telepoint', 'teleporter', 'translocator', 'maw', 'geomagnetic_fount', 'outpost', 'swirling_vortex')   # people arrive at these

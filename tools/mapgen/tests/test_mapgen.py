@@ -332,8 +332,8 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(sorted(loaded), subs)
         self.assertEqual(set(t['map_id'].tolist()), {0})
         f = walkable.floor_mask(t, DEFAULTS)
-        self.assertEqual(int((f & (t['source'] == 0)).sum()), 11050)
-        self.assertEqual(int((f & (t['source'] > 0)).sum()), 12443)
+        self.assertEqual(int((f & (t['source'] == 0)).sum()), 10378)
+        self.assertEqual(int((f & (t['source'] > 0)).sum()), 11754)
 
     def test_client_map_decodes(self):
         with open(self.client.path(5494), 'rb') as fh:

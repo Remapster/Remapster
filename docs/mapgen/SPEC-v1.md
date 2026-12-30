@@ -264,7 +264,7 @@ This replaces the POC flood fill, which is where Lower Jeuno failed: it kept som
 
 | id | meaning |
 |---|---|
-| 0 | not walkable: wall bit set, steeper than 50° (POC rule), facing down, or another map_id. Still blocks. |
+| 0 | not walkable: wall bit set, steeper than ~~50° (POC rule)~~ 44.9° (SPEC 55), facing down, or another map_id. Still blocks. |
 | 1 | floor |
 | 3 | water (terrain 9) |
 
@@ -274,9 +274,9 @@ This replaces the POC flood fill, which is where Lower Jeuno failed: it kept som
 |---|---|---|
 | cell size | 0.25 yalm | 0.8 px at scale 4, 3.2 px at scale 1 |
 | cell height | 0.1 yalm | |
-| walkable slope | 50° | same as the POC floor rule |
+| walkable slope | ~~50°~~ 44.9° | tried in the game, SPEC 55 |
 | agent height | 2.0 yalm | |
-| climb | 1.0 yalm | |
+| climb | ~~1.0~~ 0.5 yalm | tried in the game, SPEC 55. The ±`climb` of the main bake, the door portals and the water is 1 yalm still (`NEAR`) |
 | agent radius | 0 | We want the true edge, not an eroded one. |
 | ledge filter | off | With radius 0 it would eat one cell at every drop. |
 | `wade` | per zone kind: on in fields, off in towns and dungeons | water spans passable. Field ponds and shallows (Bibiki) are wading surfaces; Lower Jeuno's plane and Bastok's river plane are not. |

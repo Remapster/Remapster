@@ -28,6 +28,7 @@ You look at the finished map as a player would, find what is wrong, and say so c
 - `walkable.geojson` and `walkable.floor-L<k>.png`: the floor people walk on, by level, and the rooms' floors. Use them to tell walkways from decoration and scenery; `--maps walkable` lays them over a crop. Red in both: rock faces and walls that this floor runs across, in `barriers.geojson` too. The brief lists the largest. Nobody crosses them, so most need a line.
 - `reachable.geojson`, when there: the part of that floor people get to from the exits. What is only in `walkable.geojson` is out of reach, `doubtful` where the data cannot tell. The brief lists the large parts. It is a hint: where the game map or a picture shows a way, there is one.
 - In short: `walkable` is all floor, `reachable` the floor people get to, `barriers` the rock and walls the floor data runs across, `stops` the unseen walls and drops.
+- Ground that this data leaves out or calls out of reach may still have a way: stairs of half a yalm, a narrow ledge, a drop. Look for one before you call it closed. A ledge with a way down and no arrow (E-09) is a finding.
 - `stops.geojson` and `stops.png`, when there: where people are stopped, over the floor in the colour of whether people get to it. `unseen` is a wall of the game with nothing drawn along it, which no picture shows; `drop` is a place where people get down but not back up near there. A simulated walker found them, by rules tried out in the game.
   - A line stops people who come from its right, by the way its points run; `from` or `down_to` names that side of the map.
   - `beyond` says what lies right behind a wall. `unreached` counts as much as `ground`: the reached floor may start a few yalms on.
@@ -134,7 +135,7 @@ A role's handoff may explain what looks wrong. If it is for an earlier role, jud
 ```
 
 - `new` is always there; use `[]` for none.
-- `role` is who must fix it: `surveyor` (hidden or wrong floor in the pictures), `cartographer` (walls, floors, rooms, openings), `decorator` (water, landmarks, labels, exit labels), or `data` and `compose`, which go to the editors.
+- `role` is who must fix it: `surveyor` (hidden or wrong floor in the pictures), `cartographer` (walls, floors, rooms, openings), `decorator` (water, landmarks, labels, exit labels), or `data` and `compose`, which go to the editors. The numbers under the title and under an exit's name (E-04) are `data`: they come from `zone.json`, so they differ from the map's folder name.
 - `severity`: `critical` the map misleads or cannot be used there, `high` a player would go wrong, `medium` clearly wrong or hard to read, `low` a blemish. One `medium` or worse for a role sends the map back, with every open finding; those for `data` and `compose` do not. With only `low` left the loop ends. Do not raise a severity to get a thing fixed.
 - `category`: `missing` not drawn, or only in part; `wrong` the wrong thing is drawn, or one that is not there; `correctness` the right thing, but its position, shape or level is off; `readability` right, but hard to make out; `design` right and readable, but not as the style guide has it.
 - In everything you write, cite a remark by its id, and avoid the word "art": mg refuses or skips the text otherwise.

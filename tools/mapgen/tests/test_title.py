@@ -324,13 +324,26 @@ class Map(unittest.TestCase):
         with mock.patch.object(T.zonefile, 'resolve', return_value=(900, 0)):
             self.assertIn('"level" is a whole number', T.step(self.b, self.repo.root)[1])
 
+    def test_the_number_is_the_one_in_zone_json_when_compose_runs(self):
+        doc = {'name': "Way's End", 'maps': [{'id': 0, 'visual_id': 4}, {'id': 1, 'visual_id': 5}]}
+        self.zone_json(doc)
+        self.build()
+        line = lambda: by_id(self.drawn(), 'title.line').text
+        self.assertEqual(line(), 'Map #4')
+        doc['maps'][0]['visual_id'] = 0
+        self.zone_json(doc)
+        self.assertEqual(line(), 'Map #0')                                     # without the title's step
+        self.build(line='By hand')
+        self.assertEqual(line(), 'By hand')
+
     def test_a_fault_in_the_title_stops_no_run(self):
         with mock.patch.object(T, 'step', side_effect=ValueError('x')):
             self.assertIn('ValueError: x', cli.ornament_step(self.b, 'title'))
 
 
 class Texts(unittest.TestCase):
-    ZONE = {'name': 'Castle', 'maps': [{'id': 1, 'remapster': 3}, {'id': 2, 'remapster': 4, 'name': 'First Floor'}, {'id': 5}]}
+    ZONE = {'name': 'Castle', 'maps': [{'id': 1, 'visual_id': 3, 'remapster': 7}, {'id': 2, 'visual_id': 4, 'name': 'First Floor'},
+                                       {'id': 5, 'remapster': 5}]}
 
     def of(self, i, doc=ZONE, levels=()):
         doc = {**doc, 'maps': [{**m, **({'level': levels[m['id']]} if m['id'] in levels else {})} for m in doc['maps']]}
@@ -342,7 +355,7 @@ class Texts(unittest.TestCase):
         self.assertEqual(self.of(2)[0]['line'], 'Map #4 - First Floor')
         said, _, missing = self.of(5)
         self.assertNotIn('line', said)
-        self.assertIn('no Remapster number', missing[0])
+        self.assertIn('no visual_id', missing[0])                              # and not Remapster's in its place
 
     def test_no_line_in_a_zone_with_one_map(self):
         self.assertEqual(self.of(1, doc={'name': 'Field', 'maps': [{'id': 1, 'remapster': 1}]}), ({'title': 'Field'}, (None, None), []))

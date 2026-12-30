@@ -1349,6 +1349,7 @@ Added 2026-12-22, the first part of the plan for zones with several maps. It cha
 | `maps[].id` | the game's number | the client's map records |
 | `maps[].name` | the map's name, or null | the zone's when it has one map, else people |
 | `maps[].remapster`, `image` | its place, from 1, in `maps` of `addons/remapster/metadata/zones/<zone>.json`, and its picture in `addons/remapster/img/maps`; null without one | `addons/remapster/metadata/zones` |
+| `maps[].visual_id`, `visual_id_uncertain` | the number players see (section 51); `true` where nobody has made sure of it | people |
 | `maps[].linked_by` | what ties the two: the `id` there, its picture's DAT, or both having one map | computed |
 | `maps[].level` | the storey of the zone the map lies on, 0 the lowest (section 43) | computed from the height maps by `mg levels` and a title's step; an editor's where `"level_by_hand": true` stands beside it |
 | `maps[].same_as`, `part_of`, `empty` | drawn once, as that map; drawn as part of that map; no geometry of its own | people |
@@ -1569,7 +1570,7 @@ Added 2026-12-22 (Akaden). The skill `remapster-style-guide` holds every rule on
 **The sandboxes.** Each role gets only the pages it works by (`zonefile.ROLE_PAGES`; the reviewers get all) and the page of the map's type, for a battlefield also that of its look, each with its picture sheet in `style-guide/sheets/`. The zone reviewer gets the page of each type among its maps. They are pinned like the role guide, and run.json notes when the guide changed during a run. `style/style-sheet.md` is no longer placed. The reviewers judge by the guide, and raise nothing it leaves open or lists as not built.
 
 **What else follows from the guide:**
-- An exit's label has no second line. The text `map.link.sub` stays known to `draw.py` and `svgq.py`, for the maps drawn before.
+- ~~An exit's label has no second line.~~ It has one where exits lead to several maps of a zone (section 51). The text `map.link.sub` stays known to `draw.py` and `svgq.py`, for the maps drawn before.
 - A covered way (`rm-f-paper` on a floor layer) is floor to every tool, but compose puts no height tone, edge or shadow on it.
 - Its sides are dashed, `rm-s-trail` on `walls` (Akaden, 2026-12-23; thin solid lines before). They bound water there like any wall. In the decor `rm-s-trail` bounds nothing, as before.
 - What compose draws of it by itself, the ground's darker edge, the shadow at drops and the tapered line ends: section 39.
@@ -1776,7 +1777,7 @@ Then there is no title, and `title.json` says why. Of the 80 maps finished on 20
 
 **The scroll** is `assets/ornaments/title.svg`, in px of the 2048 px map, for Inkscape. Its ids are what compose goes by, and the file says what each is for. The left end is drawn as it is and mirrored for the right one. Only the middle is stretched, and it holds nothing but level lines, so every line keeps its width. The name is in Crimson Pro 400, thinner than the labels: of the weights 600, 500, 450 and 400 it comes nearest to the hand-drawn scrolls (Akaden, 2026-12-24). Its width is the sum of the font's own letter widths and the letter spacing. The middle is at least 180 px, so that "Norg" has a scroll too, and a name too long for the map gets none.
 
-**The map line** is there in zones with several maps to draw: "Map #1", by Remapster's number, and "Map #1 - First Floor" where the map has a name of its own in `zone.json`. A map without a number has no line.
+**The map line** is there in zones with several maps to draw: "Map #1", by the number players see (section 51; Remapster's until 2026-12-28), and "Map #1 - First Floor" where the map has a name of its own in `zone.json`. A map without a number has no line. compose takes the line from `zone.json` again, unless one is in `by_hand`, so a new number needs compose alone; where a map gets its first line, let the title's step look for a place too.
 
 **The levels.** A level is a storey, not a map, and 0 is the lowest. Each map has its `level` on its line in `zones/<zone>/zone.json`, so a person sees all maps of a zone side by side. That is the only place: `title.json` has no copy, and the step and compose read `zone.json`.
 
@@ -1968,7 +1969,8 @@ Added 2026-12-24. When something that a finished map is composed from changes on
 
 | file | who gets a ticket |
 |---|---|
-| `zones/<zone>/zone.json` | the finished maps of the zone whose title or floor indicator it changes: the zone's name, a map's name, Remapster number or level. Types, marks and pictures change no finished map |
+| `zones/<zone>/zone.json` | the finished maps of the zone whose title or floor indicator it changes: the zone's name, a map's name, its `visual_id` or level. Also the finished maps of other zones with an exit that shows a number it changes (section 51). A map whose `title.json` has a map line by hand does not count for a new number. Types, marks and pictures change no finished map |
+| `zones/<zone>/exits.generated.json` | the finished maps of the zone with another number at an exit |
 | `zones/world.json` | the finished maps of the zones whose `theme` changed |
 | an original's `drawing.svg`, `decor.svg`, `labels.json`, feedback | also its finished alternates (section 46) |
 | `assets/`, the code | nobody. Whoever changes them opens the tickets by hand (`mg q regen`, below) |
@@ -2084,6 +2086,22 @@ Added 2026-12-27, for the map editor (`mg edit`, `docs/mapgen/EDITOR.md`), in wh
 - `mg fresh` leaves `labels.json` with the entries by hand and `removed`, and `decor.svg` with the marked shapes. The next decorator starts from them. `labels.before.json` has no removed name. An alternate's `decor.svg` goes, as it is built from the patch; `title.json` and `compass.json` stay as before.
 - An alternate starts with its original's names. One that is by hand there is an ordinary one here, with its look but without the mark, and one that was removed there is not here, nor is the list: nobody has worked on this map yet. `mg patch --update` compares the original's names without their marks and keeps what is by hand or removed on the alternate itself. The shapes come with the original's file, so their marks hold on the alternate too.
 
+## 51. The number of a map: `mapnumbers.py`
+
+Added 2026-12-28. Akaden: players see bg-wiki's number of a map, or the number on our list where bg-wiki has none. The tools keep the game's number, `id`, for files, folders and commands. Remapster's number (`remapster`) only leads to the old addon's data and is shown nowhere on a map.
+
+**`visual_id`** stands on each map's line in `zones/<zone>/zone.json`. An editor sets it, for each map by itself: no code works one out, and a map without it shows no number. The first numbers came from Akaden's list of 519 maps; 86 differ from the game's. They start at 1, and no map has 0: a map 0 of the game that bg-wiki does not have gets the next free number, as 2/0, Map #3 of Carpenters' Landing (Akaden, 2026-12-29). Basements count on: 2, 3. `"visual_id_uncertain": true` marks the 22 that could not be proved: `grep visual_id_uncertain zones/*/zone.json` lists them. Whoever proves one takes the mark away. `mg zones` keeps both fields. Not on the list were the ships and airships: their main deck keeps the 1 it had, their lower deck has none.
+
+**At exits** (style guide E-04) a second line, "Map #2", stands under the name of an exit where exits of that map lead to different maps of the same zone, and nowhere else. The map behind an exit is `to.map` in `exits.generated.json`, which the gatherers take from the game's zone lines. An exit placed by hand alone, as the one-way ones in Adoulin, has no label and does not count.
+
+- compose works the line out each time, from today's files. No `labels.json` keeps it, and `sub` on an exit there is not drawn. The sandboxes get it in `exits.json`, so `svgq.py` measures the label with it, and the map editor draws it.
+- Exits close together share one name. It then has the numbers of all of them, "Map #1, #2" (`second_lines`). An exit without a label counts for the nearest label, and a label without a text, an arrow alone, for the nearest name.
+- Its look is in one place, `labels.exit` and `labels.exit_city` of the tokens: `sub_size_px`, `sub_font`, `sub_opacity` (`draw.sub_style`). `text` in `mapnumbers.py` has the wording, for the title too.
+- The name and the line grow away from what they name, where the arrow comes from: a name above its exit moves up by the height of the line, one below it stays, one beside it moves up half of it (`draw.sub_share`). This holds for a label with `valign` middle; `top` and `bottom` grow that way already.
+- Passages between maps of one zone get no number.
+
+**The wrong towers.** Until 2026-12-26 `tools/gatherers/bounds.json` had the maps of ten zones, Pso'Xja's among them, under each other's numbers, so the exits of Beaucedine Glacier led to the wrong ones. The boxes were set right by the map id in the game's collision; `test_mapnumbers.py` holds the six towers.
+
 ## 52. What the floor hides, exits and drops: `barriers.py`, `ways.py`
 
 Added 2026-12-29. A check of 100 zones found 65 rock faces on 10 maps that read as floor people cross, walls drawn as open ground, and exits and drops without their sign. All of this only informs the roles: nothing here refuses a role's work, is asked for, or sends a map back (Akaden: "Warnings only, no enforcement").
@@ -2159,7 +2177,7 @@ Added 2026-12-29, approved by Akaden ("Yes, for every map, as an extra file"). `
 - A zone line to another place of the same zone, a door, a lift and the marker of a climb join what lies at their ends. A door's two sides are looked for within 6 yalms along the way through it, over the middle half of its width (a box about as deep as wide is no door: 262 has one that reaches into the closed wood), those of a climb within 12 yalms of its marker. Two doors with following ids and equal boxes, over 40 yalms apart, are one way: the Engraved Tablets of 51, 61 and 79, the gates to the caves of 25 and 216.
 - **A wall stops people only from the side it looks to**, as in section 53; from behind they pass it, on level ground and down a drop. Tries in the game showed this at the hedges of 51, the palisades of 82 and the snow bank of 267. Many ledges have such a wall on their edge that only keeps people from getting up: the tester came down one on 51 (G-9) and three on 79/2. A wall stays shut from behind only where nobody can get behind it: where the walker is there by a guess alone (the inside of a thing near a door, with no other marker or door on that ground; ground past a block).
 - **Nobody drops, or passes a wall from behind, over an edge of less than 2 yalms.** On 94/1 cracks under a yalm wide let the walker off the deck, down and also on the level through the back of a wall, and all through the land round the lake, where nobody gets in the game.
-- A kerb of up to .35 yalm stops the walker's ball, but no player, so people step up it.
+- A kerb of up to ~~.35~~ .5 yalm (section 55) stops the walker's ball, but no player, so people step up it. An upright one of more than .45 the walker still does not take: its own feet, measured in section 53, step up no more, and when this rule let it up a full half yalm it got out of 94/1 through the cracks.
 - 261 and 267 have an object at the mouth of an arena (`kei_stop`, `col_la_en_re` in the zone's object list) that nobody walks past, though people get in: on 261 the server carries them. The ground behind is `doubtful`, `past a block`. On 263 and 265 the way to the arena is shut too, by two boxes without a name and by two rockfalls; these four places stand in a list in the code (`PLACES`). A marker alone puts nobody on ground of up to 12,000 yalm² beside a block: nearly all places of home points and the like are estimates, and the one of 263 lay in the arena. Objects with such names in other zones (`en_stop` in 262, `mo_stop` in 265) stand in open ways and stop nobody.
 - What is reached is laid on the floor of each level. Floor within 1.5 yalms of a place where people stand belongs to it, since the body keeps off the walls. A strip out of reach under 4 yalms wide is the foot of a wall and a piece under 60 yalm² a rock or a crate: neither is told apart.
 
@@ -2176,6 +2194,28 @@ The first version called 7 % of that floor reached by a drop, nearly all of it w
 Known faults: some raised plates of the teleporters on 73 and 75 are out of reach; the middle of the Tor on 215 is doubtful, since the floor data has no way up to it.
 
 **No finished map is out of date for it.** As with `stops.geojson`, neither the file nor its code is in `made.DATA` or `made.CODE`. When the stage fails, for example without numba, the log says so, there is no file, and the brief says that it is not known. `notfloor` makes it anew with the floor. The stage takes the walker's ground over from `stops`.
+
+## 55. How steep and how high people climb: `params.LIMITS`, `loss.py`
+
+Added 2026-12-29, decided by Akaden ("Yes, both limits: 44.9 degrees and half a yalm"). Until then the floor rule was 50 degrees and a step of 1 yalm.
+
+**Tried in the game.** A character climbed eleven slopes of 42.2 to 44.79 degrees every time, and none of 44.96 to 46.85. Many ramps are modelled at just 45 degrees, and nobody gets up those. Steps of .25 to .5 yalm worked 12 of 12 times at six places, steps of .52 and more nearly never. So `floor_slope_deg` is 44.9 and `climb` .5. The bake has whole cells of .1 yalm, and a step of exactly .5 comes out a rounding error more, so what compares two of its floors allows half a cell (`params.over`). `measure` adds one step of the height map's gray.
+
+**A second job of the old limit** has a name of its own now: `NEAR`, 1 yalm, is how far the floor of a door's box, a shop's shell, a shore or a cut may lie from the floor it belongs to. It says nothing about climbing and stays. The cut of a zone into maps (section 32) also keeps the old limits, `FORMER`: with others the maps of a zone would get other objects. compose shades and lines from a drop of 1 yalm on, as before (`MIN_DROP`).
+
+**Which maps have them.** Setup runs at the start of every run, also of a review loop, in which nobody draws the floor again. New limits would then change the data under a drawing that is approved. So (`frame.limits`):
+- A map without a drawing has today's limits, a `mapgen fresh` one too.
+- A map with a drawing keeps the limits in its `frame.json`, in a review loop and a compose-only run as well.
+- The first run for a ticket that asks for the work of all roles (`full-regeneration`, or a reason without a kind) gives it today's.
+- An alternate has the limits of its original, since it is drawn as changes to the original's drawing. A ticket of its own does not change them. When the original has been drawn anew, the alternate keeps its own limits until `mg patch <map> --update` has brought the new drawing in (`late.is_late`), and takes the new ones at the next setup.
+
+`params` in a map's `settings.json` go before all of these. No finished map is out of date for the change: at the limits it keeps, `frame.json`, `walkable.geojson`, `edges.geojson` and `features.geojson` come out byte for byte as before. The hints change a little: the lists of barriers and drops, since a step of exactly the limit no longer counts as more, and `reachable.geojson` by the kerbs of half a yalm.
+
+**The warning** (`loss.py`). After the floor part, setup compares the walkable floor with the one on `origin/master`, and that of a map which has none there with a bake at the old limits. When more than a quarter is gone, it prints a `warning` line that `mg run` passes on to the coordinator: the share, the largest places, and how much of the lost ground the simulated walker (section 54) gets to or is in doubt about, with a start for `settings.json` for each. Most of what goes is rock that nobody gets on: 71 % of 241/0, where the walker loses nearly nothing. The other lines say when a map keeps the old limits, or has others than on `origin/master`. Nothing waits for any of them.
+
+**Start points.** The new limits can cut off the place where the flood starts. On 40/0 the only exit's marker stands on a path behind a barricade, and 99 % of the ground went. Where the floor at the marker of such an exit is not a tenth of another one within 16 px, the error of a marker, the flood starts on both (`reach.entrances`).
+
+**Ground that people get to and the data now leaves out.** The floor is joined by what the collision shows, so a closed gate or a stretch that people cross in another way cuts it. The map then needs a start in its `settings.json`. Known, for their next full run: the pier of 232/0 (1,127 yalm², too little for the warning), the fields in the north-east of 267/0 and its way to Outer Ra'Kaznar (47,300), places at the edge of 39/0 (13,400), the glade of 261/0 past its block and the ends of its ways north (8,100), and two yards on 241/0 (1,200). The walker does not put such ground back by itself: it needs the finished floor first, so setup would have to make the floor twice, and its own code would become one more reason for the data of a map to be out of date.
 
 ## Review responses
 

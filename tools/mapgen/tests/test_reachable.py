@@ -69,10 +69,12 @@ class ReachableTests(unittest.TestCase):
         self.assertIsNone(self.at(self.made(s, [box('z', 37, 20, 1, bid='z001')]), 10, 20))
 
     def test_a_kerb(self):
-        """A kerb with an upright face stops the walker's ball, but no player; a wall of a yalm does."""
-        for high, got in ((.2, 'foot'), (1, None)):
-            s = Soup().floor(0, 0, 20, 40, 0).wall(20, 40, 20, 0, 0, high).floor(20, 0, 40, 40, high)
-            self.assertEqual(self.at(self.made(s), 30, 20), got, high)
+        """A kerb with an upright face stops the walker's ball, but no player. Over .45 the walker's own feet do not come up."""
+        for high, got, base in ((.2, 'foot', 0), (.44, 'foot', -13.55), (.44, 'foot', 187.4), (.6, None, 0), (1, None, 0)):
+            s = Soup().floor(0, 0, 20, 40, base).wall(20, 40, 20, 0, base, base + high).floor(20, 0, 40, 40, base + high)
+            self.assertEqual(self.at(self.made(s, [box('z', 3, 20, base + 1, bid='z001')]), 30, 20), got, (high, base))
+        s = Soup().floor(0, 0, 20, 40, 0).wall(20, 40, 20, 0, 0, .49).floor(20, 0, 40, 40, .44)          # its edge stands half a yalm high
+        self.assertEqual(self.at(self.made(s), 30, 20), 'foot')
 
     def test_a_pair_of_doors_far_apart(self):
         """The Engraved Tablets of 51: into one, and out at the other."""

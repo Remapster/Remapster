@@ -37,7 +37,7 @@ from .bundle import polygons
 from .collision import own
 from .frame import project
 from .layout import PX, SIZE
-from .params import DEFAULTS, floor_cos
+from .params import floor_cos
 
 FILE = ('geometry', 'differences.json')
 WALKED = ('walkable', 'interior', 'water')
@@ -70,7 +70,7 @@ def _side(bundle, client, whole=False):
     mine = slice(None) if whole else own(solid, bundle.frame())
     solid = {k: solid[k][mine] for k in ('a', 'b', 'c', 'normal')}
     p, t = _thin(np.stack([solid[k] for k in 'abc'], 1))
-    out = {'solid': p, 'floor': p[(solid['normal'][:, 2] >= floor_cos(DEFAULTS))[t]]}
+    out = {'solid': p, 'floor': p[(solid['normal'][:, 2] >= floor_cos(bundle.frame()['params']))[t]]}
     placed = [q for q in placed if len(q.tri) and np.ptp(q.xnh[:, :2], axis=0).max() < HUGE]
     for kind, some in (('things', [q for q in placed if not q.alpha_test]), ('plants', [q for q in placed if q.alpha_test])):
         if not some:

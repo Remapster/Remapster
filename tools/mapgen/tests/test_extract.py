@@ -17,12 +17,12 @@ def spans(points, reached=True, source='main', level=0):
     p = np.asarray(points, float)
     n = len(p)
     return {'u': p[:, 0], 'v': p[:, 1], 'h': p[:, 2], 'source': np.full(n, source),
-            'level': np.full(n, level), 'reached': np.full(n, reached), 'cell_u2': 0.04}
+            'level': np.full(n, level), 'reached': np.full(n, reached), 'cell_u2': 0.04, 'step': 1.05}
 
 
 def join(*parts):
-    out = {k: np.concatenate([p[k] for p in parts]) for k in parts[0] if k != 'cell_u2'}
-    out['cell_u2'] = parts[0]['cell_u2']
+    out = {k: np.concatenate([p[k] for p in parts]) for k in parts[0] if k not in ('cell_u2', 'step')}
+    out |= {k: parts[0][k] for k in ('cell_u2', 'step')}
     return out
 
 
@@ -187,7 +187,7 @@ class SurveyTests(unittest.TestCase):
             sp = {'u': ij[:, 0] + 0.5, 'v': 512 - (ij[:, 1] + 0.5), 'h': h, 'source': np.full(len(h), 'main'),
                   'level': np.zeros(len(h), int), 'reached': reached, 'water': np.zeros(len(h), bool),
                   'vehicle': np.zeros(len(h), bool),
-                  'i': ij[:, 0], 'j': ij[:, 1], 'cell_u2': 1.0}
+                  'i': ij[:, 0], 'j': ij[:, 1], 'cell_u2': 1.0, 'step': 1.05}
             street = box(0, 472, 40, 512).difference(box(15, 487, 25, 497)).difference(box(30, 502, 40, 512))
             b.write_features([bundle.feature('walkable.0.a', 'walkable', street, level=0, piece=0, h=[0.0, 0.0])],
                              'geometry', 'walkable.geojson')

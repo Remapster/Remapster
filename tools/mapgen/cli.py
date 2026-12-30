@@ -124,6 +124,10 @@ def run_all(map_key, client, told=False):
                 print(line)
         for stage in stages:
             result = run_stage(stage, bundle, client)
+        if part == 'floor':
+            from . import loss
+            for line in loss.lines(bundle, client):
+                print(line)
         took[part] = round(time.time() - t0, 1)
     if told:
         SN.put(bundle, setup={**(SN.load(bundle).get('setup') or {}), 'parts': took})

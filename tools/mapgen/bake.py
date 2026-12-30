@@ -17,7 +17,7 @@ import numpy as np
 from . import collision, osys
 from .downloads import THIRD_PARTY, get, zig_cxx
 from .imgio import write_npz
-from .params import floor_cos
+from .params import NEAR, floor_cos
 from .raster import cover
 
 RECAST_TAG = 'v1.6.0'
@@ -203,11 +203,11 @@ def grid_origin(frame):
 
 
 def shell_floors(zone_tri, zone_floor, sub_tris, origin, params):
-    """SPEC-v1 6.3 main bake: zone-DAT floor triangles that lie on a sub-area's floor footprint within ±climb of that
+    """SPEC-v1 6.3 main bake: zone-DAT floor triangles that lie on a sub-area's floor footprint within ±NEAR of that
     floor (the shop shells' floors). zone_tri (N, 3, 3) world; zone_floor: mask of floor triangles; sub_tris: list of
     (M, 3, 3) floor triangles, one per sub-area. Returns a mask over zone_tri. A triangle goes when at least half of
     its cell samples hit."""
-    cs, climb = params['cell_size'], params['climb']
+    cs = params['cell_size']
     drop = np.zeros(len(zone_tri), bool)
     for st in sub_tris:
         if not len(st):
@@ -231,7 +231,7 @@ def shell_floors(zone_tri, zone_floor, sub_tris, origin, params):
         for off in range(int((end - start).max(initial=0))):
             p = start + off
             ok = p < end
-            hit[ok] |= np.abs(z[np.minimum(p, len(z) - 1)][ok] - z2[ok]) <= climb
+            hit[ok] |= np.abs(z[np.minimum(p, len(z) - 1)][ok] - z2[ok]) <= NEAR
         total = np.bincount(t, minlength=len(cand))
         hits = np.bincount(t, weights=hit, minlength=len(cand))
         drop[cand[(total > 0) & (hits * 2 >= total)]] = True

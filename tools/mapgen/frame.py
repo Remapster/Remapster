@@ -10,6 +10,7 @@ from tools.gatherers.dat import zone_model_file
 from . import geopatch
 from . import params as P
 from . import zonefile
+from .bundle import Bundle
 
 ZONES_DIR = 'addons/remapster/metadata/zones'      # the old addon's: the floor numbers and pictures of the hand-drawn maps
 
@@ -75,13 +76,27 @@ def drawn(bundle):
     return None
 
 
+def limits(bundle, repo='.'):
+    """The LIMITS (params.py) that the map keeps, or None: it takes today's. A map that has a drawing keeps those it was drawn with, so that
+    no setup changes the floor under a drawing that is approved: in a review loop no role would draw it again. Work of all roles
+    (ticket.whole) and `mapgen fresh` give it today's. An alternate has those of its original, also in a run of its own for all roles: it is
+    drawn as changes to the original's drawing. While it lacks the original's new drawing (late.py), it keeps its own."""
+    from . import alternate, late, ticket
+    read = lambda b: {k: b.frame()['params'][k] for k in P.LIMITS} if b.exists('frame.json') else None
+    of = None if alternate.of_its_own(bundle) else alternate.original(bundle)
+    if of:
+        mine, its = read(bundle) if alternate.is_one(bundle) else None, read(Bundle(of, repo))
+        return mine if mine and mine != its and late.is_late(bundle) else its
+    return None if not drawn(bundle) or ticket.whole(bundle) else read(bundle)
+
+
 def build(bundle, client, repo='.'):
     t0 = time.time()
     zone, map_id = zonefile.resolve(bundle.map, repo)
     rec, entry = find_record(client, zone, map_id, repo), zonefile.entry(bundle.map, repo)
     n_records = len(client.map_records().get(zone, []))
     old = drawn(bundle)
-    params = P.effective(bundle.map, zone, n_records, repo, old)
+    params = P.effective(bundle.map, zone, n_records, repo, old, limits(bundle, repo))
     kind, look, _ = zonefile.style_of(bundle.map, repo)
     style = {k: old[k] for k in ('type', 'look') if k in old} if old else \
         {'type': kind, **({'look': look} if kind == zonefile.BATTLEFIELD else {})}
