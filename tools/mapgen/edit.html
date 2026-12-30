@@ -153,7 +153,7 @@ dialog p { margin: 0 0 10px; }
 dialog .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
 dialog.tall .acts { flex-direction: column; } dialog.tall .acts button { text-align: left; padding: 8px 12px; }
 .maps { display: grid; gap: 1px; overflow: auto; }
-.maps button { display: flex; gap: 10px; text-align: left; padding: 6px 9px; align-items: baseline; content-visibility: auto; contain-intrinsic-height: auto 33px; }      /* over 600 rows: only those in sight are laid out */
+.maps button { display: flex; gap: 10px; text-align: left; padding: 6px 9px; align-items: baseline; height: 33px; content-visibility: auto; }      /* over 600 rows: only those in sight are laid out. The height is fixed, so that none moves when it comes in sight */
 .maps button.at { background: var(--on); }
 .maps .z { width: 46px; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
 .maps .grow { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -663,6 +663,10 @@ class Drive:
         self.nudge()
         first, state = js('tab.map'), js('tab.state.labels')
         self.chooser()
+        rows = "JSON.stringify([...document.querySelectorAll('dialog.choose .maps button')].map(e => e.getBoundingClientRect().height))"
+        at_once = js(f"(() => {{ document.querySelector('dialog.choose input').dispatchEvent(new Event('input')); return {rows}; }})()")
+        time.sleep(.3)
+        self.ok('no row of the list moves once it is drawn', at_once == js(rows))
         b.type('dynamis')
         self.wait("document.querySelectorAll('dialog.choose .maps button').length < 50", 'the search')
         keys = [k for k, _ in self.rows()]
