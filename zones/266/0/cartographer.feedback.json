@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "cartographer",
+ "remarks": [
+  {
+   "id": "strip-south-left-out",
+   "by": "Akaden",
+   "at": "2026-12-29",
+   "kind": "draw",
+   "text": "J-12 and J-13: leave out the narrow strip south of the round pit, px (1244, 1580) to (1326, 1731), with its lines and its floor. Of wall-t3841e, take away everything from its start at (1264, 1598) round the south end to (1324, 1594). The rest of it, the plateau's edge from (1327, 1592) east, stays. Carry that edge on west to the rim of the pit as one natural wall: (1327, 1592) (1320, 1588) (1313, 1582) (1306, 1573). It ends on the point (1306, 1573) of wall-t45409, the pit's rim. The rim stays whole and at full strength down to (1264, 1598), where wall-29 meets it. In floor-4, the same three points (1306, 1573) (1313, 1582) (1320, 1588) and then (1327, 1592) take the place of everything between (1306, 1573) and (1327, 1592), so no floor stays south of the new line. The pit keeps its floor, floor-12. Nothing is drawn where the strip was. This settles the decorator's handoff strip-south.",
+   "why": "Akaden's decision of 2026-12-29: leave the strip out, as the game map does. Remy's tries in the game of 2026-12-29 show that nobody gets onto it: the client's own collision stopped the tester at the foot of the strip, about px (1322, 1588). 0 of 2 walks along the way the map shows and 0 of 25 walks along the whole rim of the pit got up. From above one can walk the strip and drop down to the plateau or into the pit, but nobody gets up there first. The walkable data still has the strip as floor that people reach; leaving it out is meant, and is no gap to repair. F-03 lets a remark leave out a part nobody can reach.",
+   "applies_to": {
+    "box": [
+     310.0,
+     393.0,
+     333.0,
+     434.0
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}
