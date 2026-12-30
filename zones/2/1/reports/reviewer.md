@@ -1,28 +1,32 @@
-# Review r1 of map 2/1, for regeneration ticket #325
+# Review r0 of map 2/1, after the remark south-landing-bay
 
-The 29 cells of this review looked at. F007 and F008 are fixed, nothing new was found. F009, the bay at J-9, stays open for the editors, so the map has two of the ticket's three spots on it: (1025,1176) and (977,933) are closed, (1282,1209) is not.
+All 40 cells looked at. The bay at J-9 is closed as the remark asks, so F009 is fixed. The map has all three spots of the regeneration ticket: (1025,1176), (1282,1209) and (977,933). Nothing new was found.
 
 ## Routes
 
-- Jugner Forest (F-10) to the southern Newtpool landing: F-10, F-9, G-9, G-10, H-10. Walked again. The way north to H-9 now ends at a wall. The new red arrow on ledge-1 points down to the lower east side; the way round the ledge's west end is open.
-- Jugner Forest (F-10) to the west landing of Newtpool: F-10, F-9, G-9, G-8. Walked again. The landing now ends at a wall at G-9/c2.
-- Jugner Forest (F-10) to the Central Landing and its pier: F-10, F-9, F-8, G-8, G-7, G-6, H-6. Walked again. The bays at H-7 and H-8 are closed off.
-- Jugner Forest (I-12) to the South Landing and its pier: I-12, I-11, I-10, J-10. Clear. The bay at J-9 still looks open: F009.
-- River from 2/2 (G-4) to L-12 and to its south end (H-11): from r0, clear.
-- Dead ends of the tunnels, F-8, F-9 and I-11: from r0, drawn closed, no exit is in the data.
+- Jugner Forest (F-10) to the southern Newtpool landing: F-10, F-9, G-9, G-10, H-10. Clear. The way north to H-9 ends at a wall; the red arrow on ledge-1 points down to the east, and the way round the ledge's west end is open.
+- Jugner Forest (F-10) to the west landing of Newtpool: F-10, F-9, G-9, G-8. Clear. The landing ends at a wall at G-9/c2.
+- Jugner Forest (F-10) to the Central Landing and its pier: F-10, F-9, F-8, G-8, G-7, G-6, H-6. Clear. The bays at H-7 and H-8 are closed off.
+- Jugner Forest (I-12) to the South Landing and its pier: I-12, I-11, I-10, J-10. Clear. The bay at J-9 is closed off at (1249,1234) to (1265,1246), on the rocks the height map shows there.
+- River from 2/2 (G-4) to L-12 and to its south end (H-11): both arms join at K-11, all three ends fade out. Clear.
+- Dead ends of the tunnels, F-8, F-9 and I-11: drawn closed, no exit is in the data (tunnel-ends).
 
 ## Unsure of
 
-- **The bay at J-9 (F009).** The data has it out of reach, the game map colours it as land. F-03 leaves that to an editor.
-- **How the closed bays look.** They keep their floor with pale lines, as F-03 has it. The ticket complains of bays "drawn as floor"; if the editors want bare paper there, a remark should say so.
-- **The neck at H-9** has no unseen wall across it. That it is closed rests on the simulated walker, the steep ground and the game map's missing colour.
-- **Newtpool's leader** crosses the landing's edge twice and the shore once, more than N-11 allows. The landing lies between the name and the pool, and the old course would now cross the wall in the neck at H-8 and the bay's line. Not raised.
-- **The red arrow on ledge-1:** people can walk back up round the west end. The edge itself, some 4 to 5 yalms high, only goes down, so the arrow is right by E-09.
+- **How the closed bays look.** They keep their floor with pale lines, as F-03 and the remark south-landing-bay have it. The ticket complains of bays "drawn as floor"; the remark is the later word, so this is not raised.
+- **The neck at H-9** has no unseen wall across it. That it is closed rests on the simulated walker, the steep ground and the game map's missing colour. The files here tell of no try in the game at this one.
+- **Newtpool's leader** crosses the landing's edge twice and the shore once, more than N-11 allows. The landing lies between the name and the pool (water-names-moved). Not raised.
+- **The red arrow on ledge-1:** people can walk back up round the west end. The edge itself only goes down, so the arrow is right by E-09.
+
+## Large ground out of reach
+
+- Islands and far banks: bare paper, as on the game map and for river-course and east-bank-strips.
+- The bays at H-7, H-8, G-9, H-9 and J-9: closed at the neck, pale lines, floor kept.
 
 ## Tool warnings
 
-- lint: the same seven loose ends as in r0, the river's open ends and ledge-1.
-- reach: the four new islands are the closed bays, meant (bay-h7, bay-h8, bay-g9, bay-h9). The other nine are as in r0.
+- lint: seven loose ends, six at the river's open ends and one at ledge-1, which ends where the slope can be walked.
+- reach: nothing but places meant by a handoff; the reasons hold.
 - doors: _02s and _02t belong to the barges at the piers.
-- drops: fewer than in r0, the tallest unchanged; not gone through again one by one.
+- drops: judged from the list and the pictures, not each one on the height map. The tallest are at the piers and barges.
 - leaders: Newtpool, see above. labels and decor-check are clean.

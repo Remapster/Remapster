@@ -298,6 +298,63 @@
     "I-12": "tunnel to Jugner Forest and its cave unchanged"
    },
    "summary": "The four closed bays by the western landings now have a wall across their necks and pale lines, so the ways end where people stop. The loop at I-9 is gone, and nothing new was found. Of the regeneration ticket only the bay at J-9 is left as it was: the data and the game map disagree there, and an editor has to decide."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2026-12-30T12:19Z",
+   "reviewed": {
+    "decor.svg": "73132b593f957abc7b4bb75f431418adccd56692",
+    "drawing.svg": "0b64ed7247c2b19071cf25507e89c2dea66441b7",
+    "labels.json": "215edb2d98fa7879d9a8194333b4dc7e294aa721",
+    "map.svg": "000312d6e7db0ce7bf63832dfd03ae0e44af227c"
+   },
+   "coverage": {
+    "I-9": "river corner at (1138,1193) is one plain corner, landing arm closed all round, clean",
+    "J-9": "bay north of the South Landing now has pale lines and keeps its floor; the shore beside it is at full strength and joins it, clean",
+    "I-10": "landing's west arm and knoll, no wall across the way, clean",
+    "J-10": "wall-26 closes the bay's neck (1249,1234) to (1265,1246) at full strength; landing, pier (_02s belongs to the barge) and leader of South Landing unchanged and right",
+    "G-8": "neck of the bay closed at full strength, landing and tunnel mouth right; Newtpool's leader crosses three lines, explained by water-names-moved",
+    "H-8": "bay pale with its floor, islet and pool clean, leader ends on open water",
+    "G-9": "mouths at (886,1132) and (914,1206) open, neck of the bay closed, its lines pale, clean",
+    "H-9": "bay pale with its floor, neck at (999,1200) to (1008,1210) closed, clean",
+    "G-6": "landing, tunnel mouth at (886,812) open, leader of Central Landing crosses one line, clean",
+    "H-6": "pier open to the landing, _02t belongs to the barge, shores clean",
+    "G-7": "landing and knoll right, bay's neck closed at (935,946) to (944,958), clean",
+    "H-7": "bay pale with its floor, shores join at (1006,949), clean",
+    "G-4": "river's west bank tapers and the water fades out as on the game map, clean",
+    "H-4": "east bank tapers, water fades, clean",
+    "G-5": "bare bank and shore, clean",
+    "H-5": "shores and islet follow the game map, clean",
+    "I-5": "river's east shore, clean",
+    "I-6": "both shores of the river and the tongue between them as on the game map, clean",
+    "F-7": "west tip of the landing and Newtpool's leader, clean",
+    "F-8": "tunnels dashed, dead end at (784,1044) closed (tunnel-ends), clean",
+    "I-7": "islands bare with coast lines, as on the game map, clean",
+    "J-7": "east shore, no strips of land; Emfea Waterway clear beside the river",
+    "I-8": "winding arm and islands follow the game map, clean",
+    "J-8": "east shore and island tips, clean",
+    "F-9": "tunnels and cave dashed and open to each other, dead end at (724,1140) closed (tunnel-ends), clean",
+    "F-10": "tunnel runs on to the exit without a line across, clean",
+    "K-9": "river's fork round the south island, clean",
+    "L-9": "east shore, no strips, clean",
+    "K-10": "south island bare, both arms run on, clean",
+    "L-10": "east shore, no strips, clean",
+    "G-10": "landing closed all round, ledge-1 tapers where the slope can be walked, clean",
+    "H-10": "knoll, ledge-1 with its red arrow down to the east, shores; clean",
+    "H-11": "river's south end open, banks taper and water fades, clean",
+    "I-11": "mouth at (1200,1356) open, dead end at (1166,1360) closed short of the wall (tunnel-ends), tunnels join, clean",
+    "J-11": "river's west shore and South Landing's leader, clean",
+    "I-12": "tunnel runs west to the exit, cave closed, name clear",
+    "K-11": "two arms meet below the south island, as on the game map, clean",
+    "L-11": "east shore, clean",
+    "K-12": "south shore after the arms join, clean",
+    "L-12": "river runs on and fades between open banks, clean"
+   },
+   "remarks": {
+    "cartographer:south-landing-bay": "followed"
+   },
+   "summary": "The bay north of the South Landing is now closed: a wall at full strength crosses its neck, and the bay keeps its floor behind pale lines, like the four bays by the western landings. With that the map has all three spots the regeneration ticket names. The rest is right, and nothing new was found."
   }
  ],
  "findings": [
@@ -724,7 +781,7 @@
    ],
    "severity": "medium",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "For the editors: is the bay north of the South Landing's pier closed?",
@@ -743,6 +800,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "The bay is drawn as before, open to the landing. No editor has answered yet; the cartographer's handoff bay-j9 asks the same question."
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Settled by the remark south-landing-bay: wall-26 crosses the neck at full strength from (1249,1234) to (1265,1246), wall-52 round the bay is pale, and the floor stays. The lines join without gaps; the landing and its pier are open to each other as before."
     }
    ]
   }
