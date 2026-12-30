@@ -1,33 +1,41 @@
 import json
 p='out/handoff.json'; h=json.load(open(p)); d={e['id']:e for e in h}
-i=h.index(d['south-passage'])
-h[i]={"id":"west-bank-left-out","for":["decorator","reviewer"],"meant":True,
- "applies_to":{"box":[1132,1088,1268,1244]},
- "text":"Remark west-bank-strip: the low west bank, real ground in the data that nobody can reach, is left out on purpose, as on the east side. That includes its strip past y 1184. Only the river's shore is drawn, dark, as one line (wall-tbeb37), with bare paper behind it. This replaces the light bank of the last run and what F001 asked for here. The ways to 2/1 in the brief at y 1184 are this bank and the cliff over it, so no floor is drawn at them. No floor covers the water west of this line any more: the river water must end at it. Past y 1184 there is no measured data here: the shore turns east and then south as on the game map."}
-h.insert(i+1,{"id":"join-with-2-1","for":["reviewer"],
- "applies_to":{"box":[1190,1180,1336,1244]},
- "text":"Remarks river-course and west-bank-strip: 2/1 was not in this folder. The last run's handoff said that the west bank is light on 2/1 too. If 2/1 still draws it as light land, the two maps no longer match at the join, and that is to be settled on 2/1."})
+e=d['river-course-drawn']
+e['text']="Remark river-course: where nobody can walk, both shores follow the game map, not the data, so they lie up to about 10 px off the texture. Since this run that includes the headland east of the North Landing (headland-left-out). The shores of the North Landing itself, west of (1046,1066), and its dock stay on the data. The river water needs the new shores as its edge."
+i=h.index(d['narrow-shelf'])
+h[i]={"id":"headland-left-out","for":["decorator","reviewer"],"applies_to":{"box":[1038,1038,1128,1080]},
+"text":"F003: nobody gets to the headland east of the North Landing or along the foot of the cliff to it, so both are left out on purpose, with bare paper behind the shore. The landing closes at (1046,1066). For the decorator: the shore wall-t653f3 has moved by up to about 9 px between (1046,1066) and (1124,1072), onto the game map's line, and water.river still has the old points there. Its edge should now run (1046,1066) (1052,1071) (1060,1073) (1068,1071) (1072,1064) (1075,1057) (1082,1050) (1088,1045) (1095,1046) (1100,1053) (1103,1061) (1106,1071) (1114,1076) (1124,1072). Both ends are where they were. This replaces the handoff narrow-shelf."}
 json.dump(h,open(p,'w'),indent=2,ensure_ascii=False)
+json.dump([{"id":"F003","reply":"fixed","text":"The landing now closes on its east side: floor-4 ends at (1046,1066), and wall-t03c99 runs from (1030,1073) by (1038,1073) to end there on wall-t653f3. The floor and the line east of that are gone. wall-t653f3 stays as one dark line to wall-tbeb37 at (1124,1072), with bare paper behind it. Between those two points it moved by up to about 9 px, onto the game map's line, as river-course asks. The handoff headland-left-out gives the decorator the new points for water.river and replaces narrow-shelf. The dock and the shore west of (1046,1066) have not moved.","changed":["floor-4","wall-t03c99","wall-t653f3"]}],open('out/replies.json','w'),indent=2)
 open('out/report.md','w').write("""# Report, map 2/2, Carpenters' Landing, r0
 
-## Remark west-bank-strip
-- **Strip taken out:** the light west bank is gone from I-9 to J-9, with its floor, the line at its back and its short run past y 1184 (`floor-6`, `floor-7`, `wall-tdd7a0`).
-- **Shore:** it stays exactly where it was, and is now dark like the east shore. It is one line from the headland of the North Landing to the south end, `wall-tbeb37`, which also takes the place of `wall-t6fb37`.
-- This goes before F001, which had asked for light lines on this bank.
+## Finding F003 and the regeneration ticket (#323, the bay at (1088,1057))
+- **Headland taken out:** nobody gets to the headland east of the North Landing. The reached floor ends at about (1041,1067), and past it the data has only steep rock at the foot of the cliff. The game map leaves the headland without floor colour too.
+- **Landing closed:** its floor (`floor-4`) and south wall (`wall-t03c99`) now end at (1046,1066), on the shore.
+- **Shore moved:** from there to (1124,1072) the shore (`wall-t653f3`) follows the game map, up to about 9 px from where it was. It is one dark line with bare paper behind it.
+- The ticket's other three places are on map 1, not here.
 
 ## Remark river-course
-- Carried out in the last run and kept: both shores follow the game map where nobody can walk, the landing stays on the data, and the east bank is left out. The course was not changed this round.
+- Kept, and now carried out on the headland as well. The landing stays on the data, and the east bank stays left out.
+
+## Remark west-bank-strip
+- Kept as it was: only the dark shore is drawn from I-9 to J-9.
 
 ## Unchanged
-- Everything else, as the remark asks. A comparison of the preview before and after shows changes only along the west bank.
+- Everything else. The drawing differs from the last one only in the three shapes named above.
+
+## For the decorator
+- `water.river` still has the old points round the headland. The handoff headland-left-out lists the new ones. Until it follows, the water and the shore do not match there.
 
 ## Checks
 - The four loose ends are the open ends of the river.
-- The ways to 2/1 with no floor are cliff tops, the river bed and the bank now left out. The handoff names them as meant.
+- The ways to 2/1 with no floor are cliff tops, the river bed and the banks left out. The handoff names them as meant.
 - The door _02u belongs to the ferry and needs no opening.
-- The check lists 53 drops with no line beside walked floor, the tallest 7.1 yalms. They were not looked at one by one, in this run or the last, because the remark wants the rest to stay as it is.
+- The check lists 53 drops with no line beside walked floor, the tallest 7.1 yalms. They were not looked at one by one, because remark west-bank-strip wants the rest to stay as it is.
 
 ## Unsure
-- The drawing of 2/1 is not in this folder, so the join was not checked against it. If 2/1 still shows its side of the west bank as light land, the strip now stops at the join, and 2/1 needs the same change.
-- The east shore south of about (1295, 1147) is not on the game map. It is a smoothed form of the data, and past y 1184 it is by eye.
+- At the north end of the landing, round (1050,912), the floor runs out in a thin point that `reachable.geojson` has out of reach. The game map colours the landing to about there, and no finding names it, so it stays.
+- The game map is coarse, so the headland's shore is read from it to about 2 or 3 px.
+- The drawing of 2/1 is not in this folder, so the join was not checked against it.
+- The east shore south of about (1295,1147) is not on the game map. It is a smoothed form of the data, and past y 1184 it is by eye.
 """)
