@@ -54,6 +54,24 @@
    "by": "coordinator",
    "at": "2026-12-28",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "a94114bf4618563c0c7779f9e0b9aebd29717bef",
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -169,16 +187,16 @@
    "at": "2026-12-28"
   },
   {
+   "applies_to": {
+    "box": [
+     876,
+     476,
+     1580,
+     1592
+    ]
+   },
    "id": "river-from-game-map",
    "text": "For river-course the river, its islands and its outer banks are traced from the game map, not from the data, so they lie off the texture and height maps on purpose. Only the shores of the landings follow the data; the two join at the landings' corners.",
-   "applies_to": {
-    "box": [
-     876,
-     476,
-     1580,
-     1592
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -188,16 +206,16 @@
    "at": "2026-12-28"
   },
   {
+   "applies_to": {
+    "box": [
+     876,
+     476,
+     1580,
+     1592
+    ]
+   },
    "id": "river",
    "text": "The river is the bare area between the shore lines: fill it from bank to bank, both arms round the south island and on to L-12. It has three open ends, with no line across, where the water fades out as on the game map: north-west between (883,497) and (966,484), south between (1037,1353) and (1065,1357), south-east between (1572,1537) and (1570,1585). A river shape kept from the last run no longer fits these shores and has to be drawn again.",
-   "applies_to": {
-    "box": [
-     876,
-     476,
-     1580,
-     1592
-    ]
-   },
    "for": [
     "decorator",
     "reviewer"
@@ -207,8 +225,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "islands-bare",
-   "text": "The islands and far banks have no floor: they are bare paper, as on the game map, and nobody is known to walk there. Keep the water out of the closed outlines wall-32 to wall-36 and of the two islets wall-t35a7c and wall-t92dc1, as nothing covers it there. Their lines are full, as coast (S-04).",
    "applies_to": {
     "box": [
      936,
@@ -217,6 +233,8 @@
      1482
     ]
    },
+   "id": "islands-bare",
+   "text": "The islands and far banks have no floor: they are bare paper, as on the game map, and nobody is known to walk there. Keep the water out of the closed outlines wall-32 to wall-36 and of the two islets wall-t35a7c and wall-t92dc1, as nothing covers it there. Their lines are full, as coast (S-04).",
    "for": [
     "decorator",
     "reviewer"
@@ -226,9 +244,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "bank-north-ways",
-   "meant": true,
-   "text": "No floor is drawn at the brief's ways to 2/2 along y 608. Those at 13 to 43 yalms are cliff slopes, (979,608) is a bank left bare for river-course, and (1072,608) is the river itself.",
    "applies_to": {
     "box": [
      920,
@@ -237,12 +252,133 @@
      616
     ]
    },
+   "id": "bank-north-ways",
+   "meant": true,
+   "text": "No floor is drawn at the brief's ways to 2/2 along y 608. Those at 13 to 43 yalms are cliff slopes, (979,608) is a bank left bare for river-course, and (1072,608) is the river itself.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-28"
+  },
+  {
+   "id": "bay-h7",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     930,
+     910,
+     1012,
+     962
+    ]
+   },
+   "text": "For F008: the bay at H-7 is ground nobody can reach (F-03). It keeps its floor, its own line wall-48 is pale, and the landing's wall crosses its neck at full strength. No opening is missing there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "bay-h8",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     938,
+     972,
+     980,
+     1016
+    ]
+   },
+   "text": "For F008: the bay at H-8 is ground nobody can reach (F-03). It keeps its floor, its own line wall-49 is pale, and the landing's wall crosses its neck at full strength. No opening is missing there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "bay-g9",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     903,
+     1123,
+     952,
+     1171
+    ]
+   },
+   "text": "For F008: the bay at G-9 is ground nobody can reach (F-03). It keeps its floor, its own line wall-50 is pale, and the landing's wall crosses its neck at full strength. No opening is missing there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "bay-h9",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     969,
+     1133,
+     1043,
+     1213
+    ]
+   },
+   "text": "For F008: the bay at H-9 is ground nobody can reach (F-03). It keeps its floor, its own line wall-51 is pale, and the landing's wall crosses its neck at full strength. No opening is missing there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "bay-j9",
+   "applies_to": {
+    "box": [
+     1250,
+     1166,
+     1304,
+     1246
+    ]
+   },
+   "text": "F009, open: the bay north of the South Landing's pier is still drawn open. The data has it out of reach, the game map gives it the landing's floor colour, so F-03 leaves it to an editor. Can people walk in from the landing at about (1258,1238)? If not, a wall goes across that neck and the bay's own lines turn pale.",
+   "for": [
+    "editor",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "corner-i9",
+   "applies_to": {
+    "box": [
+     1128,
+     1174,
+     1152,
+     1204
+    ]
+   },
+   "text": "For F007 the river's shore wall-8 now ends on wall-26 in one corner at (1138,1193); before, they met at (1135,1184). The water has to follow the lines there.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -290,6 +426,22 @@
    },
    "outputs": {
     "drawing.svg": "75929a9373926aa3a2544d44db03674f5abb77da"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "a94114bf4618563c0c7779f9e0b9aebd29717bef",
+    "edges.geojson": "f4a6d628620e43384ae26e70c4b791422e1f9c96",
+    "features.geojson": "7eec6c7a6e801eb387c462ec0035bb040aaa65a2",
+    "frame.json": "c2221f58fa6aa8e0300966e3fb686fc0a808f540",
+    "trim.json": "0ea9ca8f06c0065b714a929b33317bcfc7747a11",
+    "walkable.geojson": "fa79e8aee34816472e3e01f6c006d8114db05f25"
+   },
+   "outputs": {
+    "drawing.svg": "be77d6e2d8614fdb7998f87ca7e68587f290e456"
    }
   }
  ]

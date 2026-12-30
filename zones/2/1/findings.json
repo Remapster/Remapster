@@ -582,6 +582,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "The drawing has not changed: at (1135,1184) wall-26 still turns back in the narrow hook, and the finished map shows the eyelet at zoom 8."
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "The hook is gone. wall-26 has one corner at (1138,1193) and goes on to (1148,1200), wall-8 ends on that corner, and floor-5 follows. The eyelet no longer shows in the preview. The water is the decorator's; the handoff names the spot.",
+     "changed": [
+      "wall-8",
+      "wall-26",
+      "floor-5"
+     ]
     }
    ]
   },
@@ -617,6 +629,25 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 4,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "A wall at full strength now closes each of the four necks: (935,946) to (944,958), (943,983) to (956,976), (906,1138) to (917,1130) and (999,1200) to (1008,1210). They follow the end of the reached floor and the rock in the height map, so some ends lie a few px from the ones you gave. wall-20, wall-21 and wall-23 run on across the necks as one line each. The bays keep their floor; their own lines are wall-48 to wall-51, with data-unreached.",
+     "changed": [
+      "wall-20",
+      "wall-21",
+      "wall-23",
+      "wall-48",
+      "wall-49",
+      "wall-50",
+      "wall-51",
+      "floor-1",
+      "floor-3",
+      "floor-4"
+     ]
     }
    ]
   },
