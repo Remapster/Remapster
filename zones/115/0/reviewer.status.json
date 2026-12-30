@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "completed",
+ "state": "review",
  "loops": [
   {
    "loop": 1,
@@ -90,6 +90,31 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #274",
+   "new_remarks": [
+    "cartographer:balga-tunnel-ledge",
+    "cartographer:northwest-nook-ledge",
+    "cartographer:two-rocks-outlined",
+    "cartographer:horutoto-towers-no-floor",
+    "decorator:balga-tunnel-one-way",
+    "decorator:northwest-ruins-leader",
+    "decorator:no-hills-on-open-ground",
+    "decorator:banner-windurst",
+    "decorator:horutoto-towers-on-their-place"
+   ],
+   "rounds": [],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": []
   }
  ],
  "history": [
@@ -112,6 +137,11 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r1: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #274; first the cartographer"
   }
  ]
 }
