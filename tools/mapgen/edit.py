@@ -8,7 +8,7 @@ with git. It needs rsvg-convert and the fonts of the maps, and neither the game 
 page has, a Host of this server and, where there is one, its Origin. A map is one of the list of finished maps, never a path. What it
 serves besides are the pictures of our own maps in build/edit/, the fonts and the sheets of paper (Editor.assets). So never img/maps, the game's art or a ref/ folder.
 
-**What it writes.** On save the files of a map (editdoc.save); build/edit/ (drafts, open.json, server.json, pictures). Compose runs as a
+**What it writes.** On save the files of a map (editdoc.save); build/edit/ (drafts, open.json, server.json, work.json, pictures). Compose runs as a
 process of its own (Jobs, `compose`), which writes map.svg and renders/map.webp.
 """
 import argparse
@@ -33,7 +33,7 @@ import urllib.parse
 import urllib.request
 import webbrowser
 
-from . import alternate, editdecor, editdoc, osys, paper, picture, zonefile
+from . import alternate, editdecor, editdoc, editwork, osys, paper, picture, zonefile
 from .bundle import Bundle
 from .imgio import atomic_write
 
@@ -120,11 +120,12 @@ class Jobs:
 
     def _run(self, job, turn):
         with turn, self.slots:
-            t0 = time.time()
+            t0, since = time.time(), time.time_ns()
             with self.lock:
                 job.update(state='runs', since=t0)
             try:
                 got = {'state': 'done', **self._compose(job)}
+                editwork.composed(Bundle(job['map'], self.repo), since)
             except Exception as e:
                 if not isinstance(e, Refused):
                     log.exception('composing %s', job['map'])
@@ -237,7 +238,8 @@ class Editor:
                 'stencils': editdecor.stencils(self.repo), 'kinds': editdecor.kinds(), 'gives_way': editdecor.gives_way(self.repo), **self.lists(None)}
 
     def lists(self, _):
-        return {'drafts': editdoc.drafts(self.repo), 'changed': changed(self.repo)}
+        got = changed(self.repo)
+        return {'drafts': editdoc.drafts(self.repo), 'changed': got, 'work': editwork.states(self.repo, got)}
 
     def put_open(self, body):
         got = body.get('open')
@@ -313,12 +315,17 @@ class Editor:
         return {'doc': doc, 'state': got, 'both': both}
 
     def save(self, key, body):
-        b = self.bundle(key)
+        b, who = self.bundle(key), body.get('who')
+        was = editwork.before(b)
         try:
             wrote = editdoc.save(b, *state_of(body))
         except editdoc.Behind as e:
             raise Refused(409, str(e), files=e.files) from None
         log.info('%s: saved %s', key, ', '.join(wrote) or 'nothing new')
+        try:
+            editwork.saved(b, who if isinstance(who, str) else None, was)
+        except OSError:                          # the map is saved, and only the filter of the list goes without it
+            log.exception('%s: who saved it could not be kept', key)
         editdoc.put_away(b, *signed(body), body.get('over'))
         return {'doc': self.doc(key), **(self.compose(key) if body.get('compose') else {'job': None})}
 

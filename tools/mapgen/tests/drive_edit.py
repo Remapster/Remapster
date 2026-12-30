@@ -7,7 +7,7 @@ screenshots. It needs `chromium` (or $CHROMIUM) and nothing beside Python: a sma
 It changes zones/ of CHECKOUT, so give it one that nobody works in, with the maps 230/0, 104/0, 82/0, 151/1 and 245/0. With changes in zones/ it
 refuses, unless `--reset` lets it put zones/ back to git and clear the drafts. It never touches the checkout that it is run from.
 
-The steps are in three parts that do not need each other: each begins with zones/ as in git and no drafts. `--part 2` runs one, so that
+The steps are in five parts that do not need each other: each begins with zones/ as in git and no drafts. `--part 2` runs one, so that
 they can run side by side, each in a checkout of its own; without it they run one after the other, and zones/ is put back in between.
 """
 import argparse
@@ -243,7 +243,7 @@ class Drive:
 
     def button(self, words):
         """Click the button with these words, or this tooltip."""
-        find = f"""(() => {{ const root = document.querySelector('dialog[open]') || document, w = {json.dumps(words)};
+        find = f"""(() => {{ const root = [...document.querySelectorAll('dialog[open]')].at(-1) || document, w = {json.dumps(words)};
             const e = [...root.querySelectorAll('button')].find(b => (b.querySelector('.name') || b).textContent.trim() === w || b.title.startsWith(w)); if (!e) return null;
             e.scrollIntoView({{block: 'nearest'}}); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()"""
         self.b.click(self.wait(find, f'a button "{words}"'))
@@ -258,7 +258,9 @@ class Drive:
 
     PARTS = (('move', 'edit', 'look', 'alignment', 'leader', 'add', 'remove', 'tabs', 'save', 'compose', 'behind', 'typed', 'typing_on', 'answers'),
              ('title', 'slowly', 'line', 'exits', 'back', 'under', 'numbers', 'many', 'snapping', 'several', 'arrow', 'fields', 'nameless'),
-             ('leaving', 'closed', 'older', 'stopped', 'asked', 'broken', 'sizes'))
+             ('leaving', 'closed', 'older', 'stopped', 'asked', 'broken', 'sizes'),
+             ('two_people', 'filtered', 'together', 'next_map'),
+             ('ten',))
 
     def run(self):
         b, js = self.b, self.js
@@ -272,7 +274,10 @@ class Drive:
         self.ok('the map opens from the start page', js('tab.state.labels.length') >= 21)
         self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
         self.shot('map')
-        for step in self.PARTS[self.part - 1]:
+        steps = self.PARTS[self.part - 1]
+        if not {'two_people', 'remarks'} & {*steps}:       # these are asked who it is
+            js("by = 'Akaden', localStorage.setItem('edit.by', by)")
+        for step in steps:
             getattr(self, step)()
         # the question of `behind` begins with a 409, and the server was away for a while
         b.errors = [e for e in b.errors if not (' 409 ' in e and ('/api/save/' in e or '/api/draft/' in e) or 'ERR_CONNECTION_REFUSED' in e)]
@@ -570,6 +575,160 @@ class Drive:
         self.ok('and redo', not js('tab.compare') and js('tab.state.labels') == was)
         self.wait('[...document.querySelectorAll("#stage > img")].every(i => i.complete && i.naturalWidth)', 'the pictures', 30)
         self.shot('after')
+
+    # ---- the list of maps: whose changes, several at once, the next one
+
+    def rows(self):
+        return self.js("[...document.querySelectorAll('dialog.choose .maps button')].map(b => [b.lastChild.textContent, b.querySelector('.work')?.textContent ?? null])")
+
+    def listed(self, what, want):
+        try:
+            until(lambda: self.rows() == want, what, 5)
+        except AssertionError:
+            print(self.rows())
+        self.ok(what, self.rows() == want)
+
+    def chooser(self):
+        self.b.key('o', CTRL)
+        self.wait("!!document.querySelector('dialog.choose')", 'the chooser')
+
+    def nudge(self):
+        self.b.click(self.middle(self.js("tab.state.labels.find(e => e.type !== 'exit' && !e.leader && shownOf(tab, e)).id")))
+        self.b.key('ArrowRight')
+        self.quiet()
+
+    def two_people(self):
+        b, js = self.b, self.js
+        self.nudge()
+        b.key('s', CTRL)
+        self.wait("!!document.querySelector('dialog[open] h1')?.textContent.startsWith('Who are you')", 'the first save asks who it is')
+        self.button('Spalose')
+        self.wait('!tab.saving && !tab.dirty', 'saved')
+        self.wait("workOf('230/0') === 'saved'", 'it is kept under the name')
+        self.open('104_1', '104/0')
+        self.nudge()
+        b.key('s', CTRL | SHIFT)
+        self.wait("!tab.job && !tab.saving && tab.result?.state === 'done' && workOf('104/0') === 'composed'", 'composed', 180)
+        self.ok('the name is asked for once', not js("document.querySelector('dialog[open]')"))
+        self.chooser()
+        self.button('I am Spalose')                       # the other person, in the same browser
+        self.button('Akaden')
+        self.wait("by === 'Akaden' && document.querySelector('dialog.choose .reset').textContent === 'I am Akaden'", 'the other name')
+        self.ok('nothing is theirs yet', not any(w for _, w in self.rows()))
+        b.key('Escape')
+        self.open('245', '245/0')
+        self.nudge()
+        b.key('s', CTRL)
+        self.wait("!tab.dirty && workOf('245/0') === 'saved'", 'saved by the other')
+
+    def filtered(self):
+        b, js = self.b, self.js
+        self.chooser()
+        self.button('Changed by me')
+        self.listed('the other has one map', [['245/0', 'only saved']])
+        self.button('I am Akaden')
+        self.button('Spalose')
+        self.wait("by === 'Spalose' && document.querySelectorAll('dialog.choose .maps button').length === 2", 'the maps of the first')
+        self.listed('those of the first, with their states', [['104/0', 'composed'], ['230/0', 'only saved']])
+        self.shot('mine')
+        for name, want in (('Only saved', ['230/0', 'only saved']), ('Composed', ['104/0', 'composed'])):
+            self.button(name)
+            self.listed(name, [want])
+        b.type('230')
+        self.listed('the search is within the filter', [])
+        self.ok('and says so', js("document.querySelector('dialog.choose .maps').textContent") == 'No map in this filter has that name or number.')
+        b.key('Escape')
+        self.chooser()
+        self.ok('the filter is kept', [k for k, _ in self.rows()] == ['104/0'])
+        b.call('Page.reload')
+        self.wait("typeof tabs !== 'undefined' && !!tab?.state", 'the page again', 30)
+        self.quiet()
+        self.chooser()
+        self.ok('also over a reload', [k for k, _ in self.rows()] == ['104/0'])
+        self.button('All maps')
+        self.wait("document.querySelectorAll('dialog.choose .maps button').length > 500", 'all maps')
+        self.ok('all maps, with the marks of the two', len(self.rows()) > 500 and sum(w is not None for _, w in self.rows()) == 2)
+        took = js("(() => { const t0 = performance.now(), f = document.querySelector('dialog.choose input'); for (let i = 0; i < 10; i++) f.dispatchEvent(new Event('input')); f.offsetHeight; return (performance.now() - t0) / 10; })()")
+        print(f'         the whole list takes {took:.0f} ms')
+        b.key('Escape')
+
+    def together(self):
+        b, js = self.b, self.js
+        js("tabs.filter(t => t !== tab).forEach(dropTab)")
+        self.nudge()
+        first, state = js('tab.map'), js('tab.state.labels')
+        self.chooser()
+        b.type('dynamis')
+        self.wait("document.querySelectorAll('dialog.choose .maps button').length < 50", 'the search')
+        keys = [k for k, _ in self.rows()]
+        b.key('Enter', SHIFT)                             # the first two by the keys
+        b.key('Enter', SHIFT)
+        box = js("(() => { const r = document.querySelectorAll('dialog.choose .maps .box')[3].getBoundingClientRect(); return [r.left + 7, r.top + 7]; })()")
+        b.click(box)
+        self.wait("document.querySelectorAll('dialog.choose .maps button.on').length === 3", 'three are ticked')
+        self.shot('several')
+        b.click(box)
+        b.click(box)
+        self.button('Open 3 maps')
+        self.wait('!!tab?.state && tabs.length === 4', 'they are open', 30)
+        self.quiet()
+        want = [keys[0], keys[1], keys[3]]
+        self.ok('in tabs, the first in front, and only that one is loaded', js('tabs.map(t => t.map)') == [first, *want] and js('tab.map') == want[0] and js('tabs.map(t => !!t.doc)') == [True, True, False, False])
+        self.ok('each begins with its number', js("[...document.querySelectorAll('.tab span')].every((e, i) => e.textContent.startsWith(`(${mapOf(tabs[i].map).number}) `))") and js('document.title').startswith(f'({js("mapOf(tab.map).number")}) '))
+        self.shot('tabs')
+        b.click(js("(() => { const r = document.querySelector('.tab').getBoundingClientRect(); return [r.left + 60, r.top + 15]; })()"))
+        self.quiet()
+        self.ok('what was not saved is still there', js('tab.map') == first and js('tab.dirty') and js('tab.state.labels') == state and js('document.title').startswith('• ('))
+        self.keys = keys
+
+    def next_map(self):
+        b, js, keys = self.b, self.js, self.keys
+        shown = lambda key: (self.wait(f"tab?.map === '{key}' && !!tab.state && !openNext.busy", f'{key} is shown', 30), self.quiet())
+        first = js('tab.map')
+        self.ok('the button names the map', js("$('next').textContent") == f"Next: {js(f'tabName(mapOf({json.dumps(keys[0])}))')}")
+        b.key('g')
+        self.wait("!!document.querySelector('dialog[open]')", 'it asks first')
+        self.shot('next-asks')
+        self.button('Cancel')
+        self.ok('Cancel stays', js('tab.map') == first and js('tab.dirty'))
+        self.button('Open the next map')
+        self.button('Save')
+        shown(keys[0])
+        self.wait(f"workOf('{first}') === 'saved'", 'it was saved')
+        self.ok('its tab is closed', not js(f"tabs.some(t => t.map === '{first}')"))
+        b.key('g')
+        shown(keys[1])
+        b.key('g')
+        shown(keys[2])
+        self.ok('one that was not ticked comes in its order, beside the others', js('tabs.map(t => t.map)') == [keys[2], keys[3]])
+        self.nudge()
+        b.key('s', CTRL | SHIFT)
+        self.wait('!!tab.job', 'compose begins')
+        b.key('g')
+        shown(keys[3])
+        self.ok('one that is being composed stays open', js('tabs.map(t => t.map)') == [keys[2], keys[3]])
+        self.wait(f"!tabs[0].job && workOf('{keys[2]}') === 'composed'", 'it ends meanwhile', 180)
+        js(f"openMap('{keys[-1]}')")
+        shown(keys[-1])
+        self.ok('the button says that it is the end', js("$('next').textContent") == 'End of the list')
+        b.key('g')
+        self.ok('and so does the key', js("$('notes').textContent.includes('is the last map of the list')") and js('tab.map') == keys[-1])
+        self.shot('end')
+
+    def ten(self):
+        b, js = self.b, self.js
+        js("(() => { const k = START.maps.map(m => m.map).filter(k => !tabs.some(t => t.map === k)).slice(100, 110); openMaps(k, k); })()")
+        for n in range(-10, 0):
+            js(f'show(tabs.at({n}))')
+            self.wait('!!tab.state && tab.stage?.ready', 'a map of the ten', 60)
+            time.sleep(1)
+            pss = 0
+            for p in filter(str.isdigit, os.listdir('/proc')):
+                with contextlib.suppress(OSError, ValueError):
+                    if b.tmp in open(f'/proc/{p}/cmdline').read():
+                        pss += int(re.search(r'^Pss:\s+(\d+)', open(f'/proc/{p}/smaps_rollup').read(), re.M)[1])
+            print(f'         {n + 11} looked at: the browser has {pss // 1024} MB')
+        self.ok('ten maps are open and looked at', js('tabs.slice(-10).every(t => !!t.state)'))
 
     def behind(self):
         b, js = self.b, self.js
@@ -1482,7 +1641,7 @@ def main(what=Drive, doc=__doc__):
     def reset():
         git('checkout', '-q', '--', 'zones')
         git('clean', '-fdq', 'zones')
-        for n in ('drafts', 'open.json'):
+        for n in ('drafts', 'open.json', 'work.json'):
             path = os.path.join(repo, 'build/edit', n)
             shutil.rmtree(path) if os.path.isdir(path) else os.path.exists(path) and os.remove(path)
     if a.reset:

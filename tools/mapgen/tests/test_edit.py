@@ -207,6 +207,22 @@ class Calls(Served):
         self.call('PUT', f'/api/draft/{MAP}', {'state': state, 'base': base})
         self.assertEqual((self.call('DELETE', f'/api/draft/{MAP}'), self.call('GET', '/api/lists')[1]['drafts']), ((200, {}), []))
 
+    def test_a_save_and_a_compose_are_kept_under_the_name_of_who_saved(self):
+        work = lambda: self.call('GET', '/api/lists')[1]['work']
+        doc = self.call('GET', f'/api/map/{MAP}')[1]
+        self.assertEqual(work(), {})
+        for who, text, want in ((None, 'A', {}), (7, 'B', {}), ('Spalose', 'C', {'Spalose': {MAP: 'saved'}})):
+            state = json.loads(json.dumps(doc['base']['state']))
+            state['labels'][0]['label']['text'] = text
+            code, got = self.call('POST', f'/api/save/{MAP}', {'state': state, 'base': doc['base'], 'who': who})
+            self.assertEqual((code, work()), (200, want))
+            doc = got['doc']
+        with mock.patch.object(self.editor.jobs, '_compose', lambda job: self.write('map.svg', '<svg n="2"/>') or {}):
+            i = self.call('POST', f'/api/compose/{MAP}')[1]['job']
+            while self.call('GET', f'/api/job/{i}')[1]['state'] != 'done':
+                time.sleep(.01)
+        self.assertEqual(work(), {'Spalose': {MAP: 'composed'}})
+
     def test_what_a_tool_says_of_a_broken_file_reaches_the_person(self):
         self.write('labels.json', '{"half')
         code, got = self.call('GET', f'/api/map/{MAP}')
