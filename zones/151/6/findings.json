@@ -1,7 +1,7 @@
 {
  "format": "remapster-findings/2",
  "map": "151/6",
- "next_id": 12,
+ "next_id": 13,
  "rounds": [
   {
    "loop": 1,
@@ -82,6 +82,29 @@
     "I-9": "corner tower closed and joined; the east way fades out at its south end; its bend follows the game map"
    },
    "summary": "The map follows the style guide of today: straight built walls, uneven garden wall, natural and built floor, covered and faded ways out, the pool in the pond colour, one exit label. It has no hole or pit, as the data has none. Four small blemishes are left, three of them for compose."
+  },
+  {
+   "loop": 5,
+   "round": 0,
+   "at": "2026-12-30T07:19Z",
+   "reviewed": {
+    "decor.svg": "8675eb76bfa141da06f41ba8d05ca91942672ff7",
+    "drawing.svg": "1cae68e53f1ac1aecde1f7efda944b1978b91e01",
+    "labels.json": "b6eeaac480bbbdf5ee3078cc94e062e77d0c2126",
+    "map.svg": "957d649fc9da80d20f4de34e7973fc8a013757aa"
+   },
+   "coverage": {
+    "G-7": "the covered way to the Altar Room is as before: two dashed sides, open to the gallery wall, fading at its end; nothing else here",
+    "H-7": "bays, straight wall, gallery edge and the dashed way under the gallery are whole; palm.1 stands clear of the lines",
+    "H-8": "no red arrow is left; palm.7 is back at (1036,1062), clear of the pool, the channel and the south wall; the ledge line has its full ink",
+    "I-7": "the way to 151/15 is open with dashed sides that fade; bays, corner tower and gallery edge are whole; palm.2 and palm.3 clear of lines",
+    "I-8": "bay t8d1a8, gallery floor and the edge are clean where the arrow was; the east way is open; the bridge's ends are judged under F010 and F011",
+    "I-9": "the south-east corner tower is closed and joins the wall; the east way fades out at its end"
+   },
+   "remarks": {
+    "decorator:no-gallery-arrow": "followed"
+   },
+   "summary": "The map is right and reads well. The red arrow at the gallery's edge is gone, as the remark asks; the ledge has its full line, and palm.7 stands at its true place. The low findings F010 and F011 on the bridge's east end stay open for compose; one new low finding asks for the island's drop into the pool to be marked."
   }
  ],
  "findings": [
@@ -493,7 +516,7 @@
    ],
    "severity": "low",
    "category": "correctness",
-   "status": "open",
+   "status": "fixed",
    "loop": 4,
    "raised": 0,
    "title": "The red arrow's tail starts on the outline of a solid bay",
@@ -516,6 +539,13 @@
       "drop.gallery",
       "palm.7"
      ]
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "drop.gallery is gone from decor.svg and map.svg, as the remark no-gallery-arrow asks, so no tail stands on the bay any more; the bay's outline wall-t8d1a8 is whole"
     }
    ]
   },
@@ -534,7 +564,7 @@
    ],
    "severity": "low",
    "category": "design",
-   "status": "open",
+   "status": "withdrawn",
    "loop": 4,
    "raised": 0,
    "title": "The red arrow's light border bleaches the walls it passes",
@@ -546,6 +576,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "withdrawn",
+     "text": "the arrow is gone, and the lines it paled have their full ink again. E-09 now also says that a line the arrow crosses fades in its border, so this would be no fault on another arrow"
     }
    ]
   },
@@ -577,6 +614,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "still there at zoom 16: the bridge's floor changes tone along the slant from about (1101,989) to (1099,994). It is faint and hard to see at normal size"
     }
    ]
   },
@@ -604,6 +648,43 @@
    "history": [
     {
      "loop": 4,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "raised"
+    },
+    {
+     "loop": 5,
+     "round": 0,
+     "by": "reviewer",
+     "status": "open",
+     "text": "both edges of the bridge still end square and at full width at about x 1107, with no line within 6 px"
+    }
+   ]
+  },
+  {
+   "id": "F012",
+   "role": "decorator",
+   "cell": "H-8/c2",
+   "box": [
+    1010,
+    978,
+    1046,
+    1000
+   ],
+   "ids": [
+    "ledge-t2655f"
+   ],
+   "severity": "low",
+   "category": "missing",
+   "status": "open",
+   "loop": 5,
+   "raised": 0,
+   "title": "The island's drop into the pool has no red arrow",
+   "text": "stops.geojson has a drop round the island, about 5 yalms down to the pool, with no way back up there and no unseen wall; in 3D, from (1085,1000), its edge is open and has no railing. E-09 asks for a red arrow where a ledge works one way only, whether or not a remark names it. Right: one small rm-one-way across ledge-t2655f, for example on the west side near (1033,990), pointing west, with its tail on the island clear of the tower's ring (wall-td199f) and its head on the water clear of the shore line. One arrow is enough. There are only about 14 px between the ring and the edge, so it has to be near the smallest size of L-06. If it does not fit without touching the ring, say so in the reply.",
+   "history": [
+    {
+     "loop": 5,
      "round": 0,
      "by": "reviewer",
      "status": "open",
