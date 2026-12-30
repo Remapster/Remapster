@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -83,6 +83,25 @@
     "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
     "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "7369dd618f9cd5e6452d8daa30714ab93f212df7",
+    "drawing.svg": "aabebdf4c13f44f51290fd6ec39a24eaafdc25d1",
+    "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+    "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+    "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+    "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+    "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -168,7 +187,7 @@
      1036
     ]
    },
-   "text": "To decide: stops.geojson has a drop of 21 yalm at the end of each of the three spurs of the round deck: west (1016, 992), north (1056, 953), south (1056, 1031). The data has unseen walls along much of the deck's rim and the bridge, but none across these ends. The 3D view, looked at for the south spur only, shows spikes on both sides and an open end. E-09 would ask for a red one-way arrow at each. None is drawn: nobody has tried these drops in the game, and the finished map had none. If they are wanted, size 0.3 to 0.4 fits the spurs, which are 6 to 8 px wide at their ends.",
+   "text": "F005: a red one-way arrow stands at the end of each of the three spurs of the round deck: drop.spur-west (1016, 992), drop.spur-north (1056, 953), drop.spur-south (1056, 1031), at size 0.3 as the spurs are narrow. They rest on the data alone: stops.geojson has a drop of 21 yalm at each end, with no way back and no unseen wall across it. Nobody has tried these drops in the game. The remark no-gallery-arrow is about the south gallery, not these.",
    "for": [
     "reviewer"
    ],
@@ -227,6 +246,24 @@
    },
    "outputs": {
     "decor.svg": "d5cbfa9b8d3b2a1be40dbabd74272d6010b1e49c",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "7369dd618f9cd5e6452d8daa30714ab93f212df7",
+    "drawing.svg": "aabebdf4c13f44f51290fd6ec39a24eaafdc25d1",
+    "edges.geojson": "ba08a6a1feae2176f078fd0ec836846af5bb1162",
+    "features.geojson": "720f734251e9093a51293fb131a1346be6013e0e",
+    "frame.json": "c0c6941d6d191b9ef8b8a8fcb4cbb4b73ca5beb5",
+    "trim.json": "338e9b18e1cf3194a3cb26a2a75f8c436c9cab1a",
+    "walkable.geojson": "d524e324b424763521c712a2797b9ecbf3575726"
+   },
+   "outputs": {
+    "decor.svg": "9d06fa5755c56c88ef83d4b47305020a0a196aa3",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

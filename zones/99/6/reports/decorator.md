@@ -1,14 +1,16 @@
-# Castle Oztroja [S], map 99/6, round r0 (regeneration ticket)
+# Castle Oztroja [S], map 99/6, round r1 (regeneration ticket)
 
 ## Remark
 
-- no-gallery-arrow: done. The red one-way arrow drop.gallery at (1068, 1073) is out. It was already gone from decor.svg when this round began, so nothing was left to take out. Nothing takes its place, and the ledge stays.
+- no-gallery-arrow: done. The red one-way arrow drop.gallery at (1068, 1073) is out. It was already gone from decor.svg when round r0 began, so nothing was left to take out. Nothing takes its place, and the ledge stays.
 
-decor.svg and labels.json are unchanged in this round. There were no findings.
+## Finding
+
+- F005: fixed. A small red one-way arrow stands at the end of each of the three spurs of the round deck, west, north and south, pointing outwards (drop.spur-west, drop.spur-north, drop.spur-south). Nothing else in decor.svg changed, and labels.json is as it was.
 
 ## The ticket's reason
 
-The new glow and the longer tail of the red arrows change nothing here: this map has no red arrow now.
+The three new arrows have the narrower, brighter glow, and the end lines fade a little under them. This map has no two-way arrow.
 
 ## Checked and kept
 
@@ -20,6 +22,6 @@ decor-check reports nothing.
 
 ## Unsure
 
-- The three short spurs of the round deck (west, north, south) end in the air. By the data people can drop about 21 yalm off each end. No arrows are drawn, as nobody has tried it in the game. A try there would settle it; the handoff has the places (deck-spur-drops).
+- The three new arrows rest on the data alone: a drop of about 21 yalm at the end of each spur, with no unseen wall across it. Nobody has tried them in the game. If a try shows that people are stopped there, the arrows go.
 - The low dais in the west chamber is left out as too small. If its twin on 99/5 has one, it should be here too.
 - The game map shows a small round island with a faint way east, not the deck, its spurs and the tower. The drawing follows the game's data.
