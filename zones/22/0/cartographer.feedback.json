@@ -35,6 +35,23 @@
     ]
    },
    "units": "map"
+  },
+  {
+   "id": "spire-ground-plain-floor",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "In F-8 to F-11, make the way to the Spire and the ground round it ordinary floor. floor-6 stays on floor-L0 in the shape it has now, joined without a seam to the floor of the western ground at y 1056. Its outline, wall-22, gets the full strength of the other natural walls: take data-unreached off it. It goes from px (787, 1056) down the west side, round the closed south end at about y 1358, and up the east side to (813, 1056). Nothing fades and no line is pale. No line crosses the way. The gate at y 1056 (wall-13 and wall-14) stays, with its opening of about 10 px. The floor goes on whole under the Spire.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: Akaden called the way drawn as an exit, and the ground of the Spire drawn unlike the rest, a problem on 2026-12-30, on Promyvion - Holla and in the same way here. The floor round the Spire is Akaden's wish: the data has walkable floor only as far as y 1119, and none round the Spire. So this ground is not drawn as a part nobody can reach (F-03), and does not fade as past an exit (E-02). The gate is a real doorway in the height map and leaves the way open.",
+   "applies_to": {
+    "box": [
+     167.5,
+     261.5,
+     232.5,
+     340.5
+    ]
+   },
+   "units": "map"
   }
  ]
 }
