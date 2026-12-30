@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -157,7 +157,55 @@
    "new_remarks": [
     "cartographer:canal-bank-ledges"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "16dcf98dfc9ca4e8a4dfe28d908719dcc21105fb",
+      "drawing.svg": "96d3f69b2d787efc3bd790cc4faf8b13b0306ed2",
+      "labels.json": "55e235aa6d4687a5fba83466e43f427d945e70db",
+      "map.svg": "d514db4ca3ed3fbac257d5c2d4e01ae6ad26760b"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "H-4/a3",
+       "severity": "low",
+       "category": "design",
+       "title": "The canal's four lines end blunt while its water fades"
+      },
+      {
+       "id": "F003",
+       "role": "cartographer",
+       "cell": "I-9/d2",
+       "severity": "medium",
+       "category": "missing",
+       "title": "Three raised shelves in the great chamber have no ledge"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "H-11/b4",
+       "severity": "low",
+       "category": "wrong",
+       "title": "The green pool in the southwest looks like a dry hollow"
+      }
+     ],
+     "remarks": {
+      "cartographer:canal-bank-ledges": "057630009c2f",
+      "cartographer:small-loop-rocks-closed": "377d33c12ade"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -206,6 +254,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 3 started: regeneration ticket #230; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 3 r0: open for the roles: 1 medium, 1 low, sent back from the cartographer"
   }
  ]
 }
