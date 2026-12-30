@@ -43,7 +43,7 @@ A community mapping effort of about ten years ago gave us two things. We thank e
 - in `addons/remapster/metadata/zones`, the positions in the world that stand in comments beside the markers. A few more stand there, which are not ours either
 - in `zones/<zone>/<id>/features.geojson`, the places of many of the same markers on the map
 
-The packages of the addon do not have them.
+The packages of the addon do not have them. The pictures that we make for BG-Wiki do show places of chests and coffers from it, and we do not claim those there either.
 
 **The 1,290 boxes in `tools/gatherers/bounds.json`.** Each box says which map a part of a zone belongs to. 1,276 of them have the corners that the effort gave them, and 14 we added or changed. Some also got another map number from us. We do not claim any of them. This is where they end up:
 
