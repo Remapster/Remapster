@@ -1,0 +1,10 @@
+import json
+p='out/handoff.json'; h=json.load(open(p)); d={e['id']:e for e in h}
+d['unreached-parts']['text']="Three parts nobody reaches are drawn with data-unreached: the way west of G-6, shut by a wooden gate at (877, 720), the maze corner at (1008, 1048), whose outline is my reading of the height map, and the terrace south of Gemini Falls (1456, 1022). The cave under the outpost valley is no longer one of them (remark outpost-cave-full)."
+d['unreached-parts']['applies_to']={'box':[781,684,1494,1070]}
+c=d['outpost-cave-drawn']; c['meant']=True
+c['text']="The dashed way at (850, 1386) to (884, 1424) is the cave under the outpost valley. It has full strength since the remark outpost-cave-full: people drop in through the holes ledge-36 and ledge-37 and walk on to its mouth. Ledge-20 runs on across the mouth on purpose, as the remark asks: the mouth is in the cliff, some yalms over the low ground. Its two narrow side stubs are left out."
+h.append({"id":"outpost-cave-way-out","for":["decorator","reviewer"],"text":"At (852, 1391) people can jump from the cave's mouth down to the low ground in the west, but not get back up: a drop that works one way (E-09), for a red arrow pointing west across ledge-20. I read this from the heights and a 3D view; nobody has tried it in the game.","applies_to":{"box":[840,1382,866,1400]}})
+h.append({"id":"tunnel-mouths","for":["decorator","reviewer"],"text":"The ledges ledge-19 at (751, 1327) and ledge-21 at (1391, 947) are open on purpose, 9 and 10 px wide: the lower mouths of two short tunnels people walk up and down (remarks f10-tunnel-mouth and k7-tunnel-mouth). No arrow there, and keep trees and labels off them.","applies_to":{"box":[738,936,1400,1336]}})
+h.append({"id":"unreached-on-game-map","for":["editor","reviewer"],"text":"The game map gives the terrace south of Gemini Falls (1456, 1022) and the maze corner (1008, 1048) its floor colour, but the data has no way to them. F-03 leaves such a case to an editor. They stay pale until one decides.","applies_to":{"box":[973,1001,1494,1070]}})
+json.dump(h,open(p,'w'),indent=2,ensure_ascii=False)
