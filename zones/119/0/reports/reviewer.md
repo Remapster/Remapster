@@ -1,14 +1,29 @@
-# Review r1 of map 119/0, Meriphataud Mountains
+# Review r0 of map 119/0, Meriphataud Mountains (regeneration ticket #211)
 
-The 31 cells of this review were looked at. F001, F002 and F003 are fixed, and there is no new finding. The shadow of F002 went away because the ledge moved; nothing shows that compose itself was changed, so another map with a landmark high over a ledge may show the same fault.
+All 75 cells were looked at. The three changed remarks are followed and nothing of them got lost. There is one new finding, low, for compose: faint shadows on the high ground beside some ends of the road banks.
+
+## Routes
+
+- Sauromugue Champaign to the Outpost: D-4, D-5, E-5. Clear; the leader crosses the outer wall as on the game map.
+- Outpost to Drogaroga's Spine along the road: E-5, E-6, F-6, F-5, G-5, G-6, G-7, F-7. Banks whole, ends and rock bridges open.
+- Under the Spine and on to Tahrongi Canyon: F-7, F-8, E-8, D-8, D-9, D-10, E-10, F-10, F-11, F-12. The road goes on at both sides of the chain, so the way under it can be read.
+- Fork at G-7 to the Castle Oztroja exit: G-7, H-7, H-8, I-8, I-7, J-7, J-8, K-8, L-8. The road ends in the open at J-8, as on the game map; people walk round the east end of the chain or stay north of it.
+- Castle Oztroja to The Sanctuary of Zi'Tah: L-8, K-8, K-7, K-6, J-6, J-5, K-5, K-4, L-4. Clear, both ways round the rock islands open.
+- Road to Galesmouth and its canyon steps, then to the field in the south-east: F-8, G-8, G-9, H-9, I-9, J-9, J-10, K-10, K-11. The steps end where people walk round them. The darker middle of the last field is a hollow about 16 yalms deep with gentle sides, so it has no line.
+- The south-west field behind the short ridge: E-6, D-6, D-7. The way leads round the south end of the chain.
 
 ## Unsure
 
-- **The two ledges under the bone** lie 4 to 8 px from where the data has the cliffs. The bone covers them, so only their shadow shows, on the low side.
-- **The top of the Spine** counts as floor in the data (x 1116 to 1440). The map shows no way up, as the game map does. Whether players get there was not checked in the game.
+- **Under the Spine away from the road** the chain looks like a barrier along its whole length, though people can walk under much of it from x 671 to 1226. The remark and L-06 want it so; only the road shows a way.
+- **The label Drogaroga's Spine has no leader.** The remark crystal-ridges-as-chains speaks of one, but the map had none before and the game map has none. I took the decorator's reason as good (N-08, N-10).
+- **The ids of the chain walls** are wall-301 to wall-304 and not chain-wall-1 and so on, as mg refuses those. The lines are where the remark wants them.
+- **Drops into the sunken road and down the canyon steps** have no red arrow. For the drops it lists, the data marks a way back up. Nobody tried it in the game for this review.
+- **The top of the Spine** counts as floor in the data (x 1116 to 1440). The map shows no way up, as the game map does. Not checked in the game.
+- **The cause of the shadows** in the new finding was not looked for in compose.
 
 ## Checks that say NOT OK, and why that is fine
 
-- reach: the closed way at (611, 941) is the inside of the bone. All four exits can be reached.
-- lint: the loose ends are canyon steps and road banks that end where people walk round them, and the two ends under the bone.
-- drops: read only in part, the tallest first, in the review before this one; they were mostly the sides of the Spine. Now the list has 1983 beside walked floor (2005 before), and was not read again.
+- lint, 56 loose ends: the ends of the road banks, the canyon steps, the free ends of the two ridges and the ledges under the chain.
+- drops, 15 without a line: steps at the open rock bridges, spots beside the ridges that the chain covers, and drops of 1 to 2 yalms.
+- decor-check, 23: the road lies on its own banks, which the decorator's handoff road-width explains, and the Outpost house on its own outline.
+- leaders: the Outpost's leader crosses the outer wall and the road, which has no outline.

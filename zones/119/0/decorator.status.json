@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -33,26 +33,43 @@
     "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
     "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
    }
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "d85b4fc377137f2a4ad3ceb04eaaf9fcc6e72d81",
+    "drawing.svg": "ad1ed958a0d0e5b23c247ec16239a7b8453a3873",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "road-width",
-   "text": "The road is traced from the texture, where it is only 2 to 7 px wide. It is drawn 6.5 to 9 px wide, so that it still shows with its soft edges; the game map draws it about 10 px wide. The road-bank ledges lie on its edge, so decor-check names them: that is meant.",
-   "meant": true,
    "applies_to": {
     "feature": "road"
    },
+   "id": "road-width",
+   "meant": true,
+   "text": "The road is traced from the texture, where it is only 2 to 7 px wide. It is drawn 6.5 to 9 px wide, so that it still shows with its soft edges; the game map draws it about 10 px wide. On the sunken stretches the bank ledges (ledge-30 to ledge-51) lie on its edges, so decor-check names them: that is meant.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "castle-towers-left-out",
-   "text": "The three round towers of Castle Oztroja east of the gate are not drawn: the game map does not show them, and the arrow of the exit stands there.",
    "applies_to": {
     "box": [
      1502,
@@ -61,6 +78,8 @@
      1104
     ]
    },
+   "id": "castle-towers-left-out",
+   "text": "The three round towers of Castle Oztroja east of the gate are not drawn: the game map does not show them, and the arrow of the exit stands there.",
    "for": [
     "reviewer"
    ],
@@ -69,17 +88,54 @@
    "at": "2026-12-27"
   },
   {
-   "id": "plants-left-out",
-   "text": "The cacti and low plants in the texture are left out: the game map draws none (L-07).",
    "applies_to": {
     "sub_area": "mountains"
    },
+   "id": "plants-left-out",
+   "text": "The cacti and low plants in the texture are left out: the game map draws none (L-07).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "spine-label-no-leader",
+   "applies_to": {
+    "box": [
+     1404,
+     970,
+     1744,
+     1020
+    ]
+   },
+   "text": "The remark crystal-ridges-as-chains says that the label Drogaroga's Spine and its leader stay. The label stays where it was, but it has no leader: labels.json had none, and the game map prints none. None was added, as the name is a region and stands about 90 px from the end of the chain. If one is wanted, it can end on the last link, near (1405, 1008).",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "chain-shadow-east",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1320,
+     975,
+     1424,
+     1004
+    ]
+   },
+   "text": "The soft shadow north of the east end of the Spine is right: the L0 height map has the ground at 15 to 16.5 yalms north of the ridge and mostly 20 to 25 yalms south of it at x 1360 to 1390, so north is the low side.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -98,6 +154,24 @@
    "outputs": {
     "decor.svg": "75cdf488d003870b8f92349e140416e6bb1f24b2",
     "labels.json": "87eba91a3ce0191f90ca0493e21d96fb07f93ecc"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "d85b4fc377137f2a4ad3ceb04eaaf9fcc6e72d81",
+    "drawing.svg": "ad1ed958a0d0e5b23c247ec16239a7b8453a3873",
+    "edges.geojson": "c721bf609ce350f37dd76e24994322d4f13d707b",
+    "features.geojson": "6c93b7b9d6d51cdd24d7b1d5337aac0d9f7c3383",
+    "frame.json": "9ccdf034c40ffdf151145a580f6beda0bc53ab57",
+    "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+    "walkable.geojson": "184040b1f744256cb60aac4801068308212c5879"
+   },
+   "outputs": {
+    "decor.svg": "e9e765c416a13c4b3c4ae9aade08ddd4f1102c40",
+    "labels.json": "3b4736ee3a59b50c91915d61cc29f2d205b7f6d2"
    }
   }
  ]
