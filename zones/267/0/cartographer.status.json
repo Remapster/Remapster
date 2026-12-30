@@ -19,12 +19,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "58febc5aea12ab3609de4e5628e7d340156a60d2",
+    "edges.geojson": "0333a1fb2e34dcfdea49238e6a70086f8ba70df9",
+    "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+    "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+    "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e",
+    "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "caves-covered",
-   "text": "The caves between the snow fields are covered ways: paper floor and two dashed sides, round their chambers too. The game map stops at their mouths. They join fields that look separate, so leave them clear of mountains.",
    "applies_to": {
     "box": [
      714,
@@ -33,6 +49,8 @@
      1472
     ]
    },
+   "id": "caves-covered",
+   "text": "The caves between the snow fields are covered ways: paper floor and two dashed sides, round their chambers too. The game map stops at their mouths. They join fields that look separate, so leave them clear of mountains.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +60,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-chasm-pit",
-   "text": "The chasm is a pit (data-pit) from rock to rock. The data has no path across or down. It parts the west field in two on purpose.",
    "applies_to": {
     "box": [
      836,
@@ -52,6 +68,8 @@
      1076
     ]
    },
+   "id": "west-chasm-pit",
+   "text": "The chasm is a pit (data-pit) from rock to rock. The data has no path across or down. It parts the west field in two on purpose.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-chasm-pit",
-   "text": "The band is a pit (data-pit), about 18 yalms deep, with no path to its bottom. The fields north and south of it do not meet here.",
    "applies_to": {
     "box": [
      1160,
@@ -71,6 +87,8 @@
      1400
     ]
    },
+   "id": "south-chasm-pit",
+   "text": "The band is a pit (data-pit), about 18 yalms deep, with no path to its bottom. The fields north and south of it do not meet here.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +98,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-hollow-pit",
-   "text": "The hollow is drawn as a pit (data-pit). The data flags water at -22.5 in it, the game map and the pictures show none. If you judge it a pool, the mark has to go before water is drawn.",
    "applies_to": {
     "box": [
      1266,
@@ -90,6 +106,8 @@
      1044
     ]
    },
+   "id": "east-hollow-pit",
+   "text": "The hollow is drawn as a pit (data-pit). The data flags water at -22.5 in it, the game map and the pictures show none. If you judge it a pool, the mark has to go before water is drawn.",
    "for": [
     "decorator",
     "reviewer"
@@ -99,8 +117,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ice-ledge",
-   "text": "The line across the east field is a low wall of ice, about 1 to 3 yalms high on its north side, where the game map has a dark line too. The data joins the floor over it. Tried in the game on 2026-12-27: people get over it from south to north only, at most places along it, and nowhere from north to south.",
    "applies_to": {
     "box": [
      1288,
@@ -109,6 +125,8 @@
      918
     ]
    },
+   "id": "ice-ledge",
+   "text": "The line across the east field is a low wall of ice, about 1 to 3 yalms high on its north side, where the game map has a dark line too. The data joins the floor over it. Tried in the game on 2026-12-27: people get over it from south to north only, at most places along it, and nowhere from north to south.",
    "for": [
     "decorator",
     "reviewer"
@@ -118,8 +136,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ice-spires",
-   "text": "The short lines south of the ice wall are the faces of the tallest ice spires. Several more stand round them and have no line. They would make good landmarks.",
    "applies_to": {
     "box": [
      1276,
@@ -128,6 +144,8 @@
      950
     ]
    },
+   "id": "ice-spires",
+   "text": "The short lines south of the ice wall are the faces of the tallest ice spires. Several more stand round them and have no line. They would make good landmarks.",
    "for": [
     "decorator",
     "reviewer"
@@ -137,8 +155,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "crevasse",
-   "text": "The darker floor is the crevasse, about 20 yalms below the field. People walk in it. It goes on east under the field (dashed) and up through a cave to the field at (976, 1373). Tried in the game on 2026-12-27: that cave is the only way in and out, and it works both ways. Nobody drops in from the field over the rim or climbs out over it, so the rim is a closed line and gets no arrow.",
    "applies_to": {
     "box": [
      868,
@@ -147,6 +163,8 @@
      1458
     ]
    },
+   "id": "crevasse",
+   "text": "The darker floor is the crevasse, about 20 yalms below the field. People walk in it. It goes on east under the field (dashed) and up through a cave to the field at (976, 1373). Tried in the game on 2026-12-27: that cave is the only way in and out, and it works both ways. Nobody drops in from the field over the rim or climbs out over it, so the rim is a closed line and gets no arrow.",
    "for": [
     "decorator",
     "reviewer"
@@ -156,8 +174,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "crevasse-cave-moved",
-   "text": "Moved on purpose: a snow bank covers part of this cave near (945, 1360). The field ends at the cave's west side there, so that the way can be followed. The cave's north side lies up to 3 px south of the data.",
    "applies_to": {
     "box": [
      936,
@@ -166,6 +182,8 @@
      1390
     ]
    },
+   "id": "crevasse-cave-moved",
+   "text": "Moved on purpose: a snow bank covers part of this cave near (945, 1360). The field ends at the cave's west side there, so that the way can be followed. The cave's north side lies up to 3 px south of the data.",
    "for": [
     "reviewer"
    ],
@@ -174,16 +192,16 @@
    "at": "2026-12-27"
   },
   {
+   "applies_to": {
+    "box": [
+     700,
+     680,
+     1440,
+     1480
+    ]
+   },
    "id": "shelves-left-out",
    "text": "Snow shelves over 2 yalms high at the foot of the rock are drawn as rock: the wall runs along their front, as on the game map. walkable.geojson has floor on top of them, so drops and floor differ there by up to 10 px.",
-   "applies_to": {
-    "box": [
-     700,
-     680,
-     1440,
-     1480
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -192,16 +210,16 @@
    "at": "2026-12-27"
   },
   {
+   "applies_to": {
+    "box": [
+     700,
+     680,
+     1440,
+     1480
+    ]
+   },
    "id": "narrow-ways-wider",
    "text": "Ways under about 7 px wide are drawn 1 to 3 px wider than the data, so that the walls' ink does not close them.",
-   "applies_to": {
-    "box": [
-     700,
-     680,
-     1440,
-     1480
-    ]
-   },
    "for": [
     "reviewer"
    ],
@@ -210,8 +228,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-gate",
-   "text": "The way ends open at a tall carved gate, with a marker for zone 274 but no exit in the brief. The data has no floor past it, so none is drawn. The gate would make a good landmark.",
    "applies_to": {
     "box": [
      780,
@@ -220,6 +236,8 @@
      1048
     ]
    },
+   "id": "west-gate",
+   "text": "The way ends open at a tall carved gate, with a marker for zone 274 but no exit in the brief. The data has no floor past it, so none is drawn. The gate would make a good landmark.",
    "for": [
     "decorator",
     "reviewer"
@@ -229,27 +247,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-end-open",
-   "text": "This cave ends open where the data's floor is cut off straight at y 1404. The brief names no exit here.",
-   "applies_to": {
-    "box": [
-     712,
-     1380,
-     742,
-     1408
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "columns",
-   "text": "Tall carved columns stand at (824, 1028), (824, 1044), (862, 1028) and (862, 1044), and two at the chasm's edge near (842, 1028) and (842, 1044). Not drawn as walls.",
    "applies_to": {
     "box": [
      820,
@@ -258,6 +255,8 @@
      1048
     ]
    },
+   "id": "columns",
+   "text": "Tall carved columns stand at (824, 1028), (824, 1044), (862, 1028) and (862, 1044), and two at the chasm's edge near (842, 1028) and (842, 1044). Not drawn as walls.",
    "for": [
     "decorator"
    ],
@@ -266,8 +265,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "north-gully",
-   "text": "The game map goes about 18 px further north-west here. In 3D that is a gully that climbs steeply behind rock, with no walkable floor, so the wall is closed.",
    "applies_to": {
     "box": [
      992,
@@ -276,12 +273,92 @@
      700
     ]
    },
+   "id": "north-gully",
+   "text": "The game map goes about 18 px further north-west here. In 3D that is a gully that climbs steeply behind rock, with no walkable floor, so the wall is closed.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "west-arm-closed",
+   "applies_to": {
+    "box": [
+     712,
+     1378,
+     750,
+     1408
+    ]
+   },
+   "text": "Remark west-cave-closed: the west arm of the field ends at a wall (wall-69) at the foot of the rock. The dashed cave behind it is taken out on purpose, though walkable.geojson has floor there. The covered way farther south stays.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "snow-bank",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1188,
+     798,
+     1244,
+     836
+    ]
+   },
+   "text": "Remark snow-bank-closed: the way over the snow bank is closed by a wall at both feet (wall-70, wall-71). The piece between them is drawn as a part nobody can reach, with paler sides (wall-te7b6f.2, wall-tc954e.2). No one-way arrow at either wall.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "field-behind-ice",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1234,
+     812,
+     1374,
+     918
+    ]
+   },
+   "text": "The field behind the ice is closed all round in the drawing on purpose (remark snow-bank-closed). The only way in is over the ice line from the south, and there is no way out on foot. People do get in, so its walls have full strength.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "way-past-z7f2",
+   "applies_to": {
+    "box": [
+     730,
+     1438,
+     768,
+     1458
+    ]
+   },
+   "text": "The way past the passage z7f2 runs on to x 733 (F002). The data has cave rock only to about x 755; the rest is the short piece that E-02 asks for.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -298,6 +375,22 @@
    },
    "outputs": {
     "drawing.svg": "b3de8bf4baeb86b9459ad6b90a3ac2789be55996"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "58febc5aea12ab3609de4e5628e7d340156a60d2",
+    "edges.geojson": "0333a1fb2e34dcfdea49238e6a70086f8ba70df9",
+    "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+    "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+    "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e",
+    "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+   },
+   "outputs": {
+    "drawing.svg": "d81cec0beac98a93308c52f603410bbe4adaccd5"
    }
   }
  ]

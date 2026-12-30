@@ -69,6 +69,94 @@
      }
     }
    }
+  },
+  {
+   "loop": 2,
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "why": "regeneration ticket #234",
+   "new_remarks": [
+    "cartographer:west-cave-closed",
+    "cartographer:snow-bank-closed",
+    "decorator:cave-drops-one-way"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "b87d50d42c0a5b174090eef7f9ae04dccc291ecb",
+      "drawing.svg": "d81cec0beac98a93308c52f603410bbe4adaccd5",
+      "labels.json": "e104f62cad0346c2a7ead0b3612786d55dea3a06",
+      "map.svg": "b85644dedc6b7188ab01ef64ead2b0a3d8749f7c"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "F-11/a4",
+       "severity": "low",
+       "category": "design",
+       "title": "The arrow to Leafallia starts beside its road, not at its end"
+      }
+     ],
+     "remarks": {
+      "cartographer:snow-bank-closed": "ae1a5cb62952",
+      "cartographer:west-cave-closed": "d3f74ae912c2",
+      "decorator:cave-drops-one-way": "351677ab5d82"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [
+     "cartographer:west-cave-closed",
+     "cartographer:snow-bank-closed",
+     "decorator:cave-drops-one-way"
+    ],
+    "remarks": {
+     "cartographer:west-cave-closed": "d3f74ae912c2",
+     "cartographer:snow-bank-closed": "ae1a5cb62952",
+     "decorator:cave-drops-one-way": "351677ab5d82"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+      "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+      "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "58febc5aea12ab3609de4e5628e7d340156a60d2",
+      "edges.geojson": "0333a1fb2e34dcfdea49238e6a70086f8ba70df9",
+      "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+      "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+      "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e",
+      "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+     },
+     "decorator": {
+      "decorator.feedback.json": "28a03df6f1e9019b64657723db39f1628b824c15",
+      "drawing.svg": "d81cec0beac98a93308c52f603410bbe4adaccd5",
+      "edges.geojson": "0333a1fb2e34dcfdea49238e6a70086f8ba70df9",
+      "features.geojson": "3ef51f061dbe013992c57cc0899c37e6489428d6",
+      "frame.json": "e81528f638fbb8dfa34fc3326e13da7cf496d005",
+      "trim.json": "e1dcd3708e72e37340fcb51b149d8d1222f1e03e",
+      "walkable.geojson": "9cb7e0013fe2a9fb4454a72f5fd9dae9e7e6bce0"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -86,6 +174,21 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 1 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "loop 2 started: regeneration ticket #234; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
