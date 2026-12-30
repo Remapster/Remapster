@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -158,7 +158,46 @@
    "new_remarks": [
     "cartographer:north-east-terrace-no-floor"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "f369c0c960926d0879fc7f3170945685079c9ed6",
+      "drawing.svg": "7ffe86d9dcf7cc071fef1a59a66673554de9e0af",
+      "labels.json": "6b6fe18402add198a126c5730ad5dba2e43a4ea8",
+      "map.svg": "05dd9637f2b2c40e3afacbf8f38ecddc8adbe709"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "K-4/d4",
+       "severity": "low",
+       "category": "design",
+       "title": "Dark knot where the two coast lines meet"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "G-10/c2",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "floor-5 gives floor to a ledge nobody can reach"
+      }
+     ],
+     "remarks": {
+      "cartographer:north-east-terrace-no-floor": "02f3a1061aa3"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -197,6 +236,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #221; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, sent back from the cartographer"
   }
  ]
 }
