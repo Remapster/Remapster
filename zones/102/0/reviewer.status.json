@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "fixing",
  "loops": [
   {
    "loop": 1,
@@ -140,7 +140,78 @@
     "decorator:ordelles-caves-f8-exit-type",
     "decorator:crystal-ridges-as-chains"
    ],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "fc607dc18b01fd9befefaf87b4b7f72776ba336d",
+      "drawing.svg": "2057393d789a71244328d61e213dc683b2febed7",
+      "labels.json": "83ec20eaf0b5b65c3b419936f4b7b0196857c0b4",
+      "map.svg": "95579e77755c0e8951f82cd0065a64aa0a2570b8"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F001",
+       "role": "compose",
+       "cell": "C-6/c1",
+       "severity": "low",
+       "category": "design",
+       "title": "ledge-t3a3d2 ends blunt at the narrow way"
+      },
+      {
+       "id": "F006",
+       "role": "decorator",
+       "cell": "F-6/a1",
+       "severity": "medium",
+       "category": "missing",
+       "title": "The one-way ledges round the gorges have no red arrows"
+      },
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "H-9/d4",
+       "severity": "low",
+       "category": "correctness",
+       "title": "Two ledges stop about 10 px before their slope begins"
+      },
+      {
+       "id": "F008",
+       "role": "cartographer",
+       "cell": "J-6/a3",
+       "severity": "low",
+       "category": "readability",
+       "title": "The way through at J-6 is hardly to be seen"
+      },
+      {
+       "id": "F009",
+       "role": "decorator",
+       "cell": "I-8/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "Three trees touch a line"
+      }
+     ],
+     "remarks": {
+      "cartographer:crag-lines-out": "2f5ab639b3e0",
+      "cartographer:gorge-tip-j7-close": "143c62a2637f",
+      "cartographer:ledge-c6-to-wall": "0abe6b9cf1ac",
+      "cartographer:ledge-d4-pocket": "1ee7185dca5c",
+      "cartographer:ledge-e10-close": "7cb9305c14ca",
+      "cartographer:ledge-f7-close": "9f1861379813",
+      "decorator:crag-front-view": "c1d31157b2c1",
+      "decorator:crystal-ridges-as-chains": "87fae887bfd0",
+      "decorator:ordelles-caves-f8-exit-type": "ae5436ec4b59"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": []
+    }
+   ],
    "ticket": true,
    "redo": [
     "cartographer",
@@ -179,6 +250,11 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #199; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 1 medium, 3 low, sent back from the cartographer"
   }
  ]
 }
