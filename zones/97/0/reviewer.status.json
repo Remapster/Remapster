@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "reviewer",
- "state": "review",
+ "state": "completed",
  "loops": [
   {
    "loop": 1,
@@ -108,14 +108,73 @@
    "at": "2026-12-30",
    "why": "regeneration ticket #212",
    "new_remarks": [],
-   "rounds": [],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-30",
+     "reviewed": {
+      "decor.svg": "56c899bf0c8bf58c70cf9b33a079bcacdab31155",
+      "drawing.svg": "269ca41657a59b4efbcd96eab1b49557b62f00cb",
+      "labels.json": "8a20d9185ac5be2637db8d5f07f2743c546af6bc",
+      "map.svg": "b58a7963454b9f7c28271ecb342d5a9f1eee630b"
+     },
+     "sent_back": false,
+     "findings": [
+      {
+       "id": "F003",
+       "role": "decorator",
+       "cell": "I-8/b2",
+       "severity": "low",
+       "category": "design",
+       "title": "Two dashes of the way under the Spine lie in the open"
+      },
+      {
+       "id": "F004",
+       "role": "cartographer",
+       "cell": "G-9/b1",
+       "severity": "low",
+       "category": "design",
+       "title": "The ledge end at the ramp of G-9 north runs to a point"
+      }
+     ],
+     "remarks": {}
+    }
+   ],
    "ticket": true,
    "redo": [
     "compose"
    ],
    "done": [
     "compose"
-   ]
+   ],
+   "end": {
+    "at": "2026-12-30",
+    "how": "r0: no open medium+",
+    "seen": [],
+    "remarks": {},
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+      "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+      "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+     },
+     "cartographer": {
+      "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+      "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+      "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+      "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+      "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+     },
+     "decorator": {
+      "drawing.svg": "269ca41657a59b4efbcd96eab1b49557b62f00cb",
+      "edges.geojson": "e5e4729579a978ef2fa575c52783733cd79af942",
+      "features.geojson": "8780c21f8c039533f94bb6392386c063c0761e52",
+      "frame.json": "0154ead9915725e90dfaba5543a1bf329d05823a",
+      "trim.json": "a9529482db82c0e6c849f98a5e462faca647bc55",
+      "walkable.geojson": "3992efd7b7da09fdea3c01bb9db2c3c809834b31"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -143,6 +202,16 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "loop 2 started: regeneration ticket #212; first the compose"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 r0: open for the roles: 2 low"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-30",
+   "what": "loop 2 completed: r0: no open medium+"
   }
  ]
 }
