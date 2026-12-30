@@ -1,6 +1,29 @@
 # Decorator, map 116/0
 
-## This run (regeneration ticket: names of waters, sea to the edge)
+## This run (regeneration ticket: the map numbers under exit names, #92)
+There were no findings to answer.
+
+Remarks:
+- **lake-name-beside-lake**: done. Lake Tepokalipuka stands at (612,1152), two centred lines, no leader.
+- **banner-windurst**: done. The banner stands at (120,983) to (504,1274), at 80 % of its size, as the full size fits nowhere. The label windurst is gone. It covers neither lake nor coast.
+
+Ticket:
+- **Outer Horutoto Ruins, Map #3** (south): moved up 24 px and 4 px east. Its number stands above the grid line, the name clear of the headland. Its arrow is shorter.
+- **Outer Horutoto Ruins, Map #2** (north): moved down 18 px, so that name and number lie between two grid lines. Its arrow is shorter.
+- No other exit here has a number.
+
+Also changed:
+- **West Sarutabaruta** (north): arrow and name follow the way, which now ends at x 667.
+- **Six red one-way arrows** at the terrace ledges (G-6, H-5, I-6, J-8, I-10, J-10), for E-09. The ticket did not ask for them.
+
+The label check, the leader check and the decor check are clean.
+
+Unsure:
+- The one-way arrows: they rest on the simulated walker's drops and the height map, not on a test in the game. Those at G-6 and J-8 are very small (0.3), as the river is close.
+- The banner is far from the Windurst exit (about 660 px), because the lake's name has its given place between them.
+- The number Map #2 has only about 3 px to the grid line under it.
+
+# Earlier run of 2026-12-27
 There were no remarks and no findings to answer.
 - **Names of waters**: Pamtam Straits, Zanbibi River, Nompipi River and Lake Tepokalipuka stand at the positions of `water-names.json`, with its line breaks.
 - **Windurst Woods**: the exit's name moved under its arrow. It stood 5 px below the new place of the lake's name.
