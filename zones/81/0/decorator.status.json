@@ -38,12 +38,29 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-30",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "ea4a84151dc5c54e9f3a665a7d5b358d6bd969ef",
+    "drawing.svg": "c30d61b71c8c358fdbc2e75cbfca7b88e8bc6752",
+    "edges.geojson": "8d4cf866e1cfbe97a7616fa828e6ef208ef69d85",
+    "features.geojson": "d421d12655c8935d1230b939f668e468b1272d6e",
+    "frame.json": "2046b26108babade7d67a2d796f31fb0b5105403",
+    "trim.json": "1d8c59d086ed9bc1c5db89ff88dd5568251b608f",
+    "walkable.geojson": "c65c89a8be6745f74690d296e9d8aae1b6b2fc70"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "river-name-leader",
-   "text": "The name Cheval River stands where water-names.json puts it, about 270 px east of the river. It has a leader although N-08 gives river names none: the game map draws one too, and without it nobody could tell what the name belongs to. The leader crosses the cliff and a road band.",
    "applies_to": {
     "box": [
      1160,
@@ -52,6 +69,8 @@
      1270
     ]
    },
+   "id": "river-name-leader",
+   "text": "The name Cheval River stands where water-names.json puts it, about 270 px east of the river. It has a leader although N-08 gives river names none: the game map draws one too, and without it nobody could tell what the name belongs to. The leader crosses the cliff and a road band.",
    "for": [
     "reviewer"
    ],
@@ -60,8 +79,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "square-north",
-   "text": "The game map draws a small square here, so it is drawn, 14 px wide. The data has only a wooden fence and a lamp at this spot.",
    "applies_to": {
     "box": [
      1186,
@@ -70,6 +87,8 @@
      636
     ]
    },
+   "id": "square-north",
+   "text": "The game map draws a small square here, so it is drawn, 14 px wide. The data has only a wooden fence and a lamp at this spot.",
    "for": [
     "reviewer"
    ],
@@ -78,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "square-gatehouse",
-   "text": "The game map's second small square, at (1330, 1423), is the gatehouse. The floorplan draws it in its true shape, so there is no square.",
    "applies_to": {
     "box": [
      1316,
@@ -88,6 +105,8 @@
      1476
     ]
    },
+   "id": "square-gatehouse",
+   "text": "The game map's second small square, at (1330, 1423), is the gatehouse. The floorplan draws it in its true shape, so there is no square.",
    "for": [
     "reviewer"
    ],
@@ -96,8 +115,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "trees-moved",
-   "text": "Trees follow the game map's places. About a dozen stand up to some 40 px beside them, to keep clear of ruin walls, cliffs, the river, the tower and other trees.",
    "applies_to": {
     "box": [
      900,
@@ -106,6 +123,8 @@
      1400
     ]
    },
+   "id": "trees-moved",
+   "text": "Trees follow the game map's places. About a dozen stand up to some 40 px beside them, to keep clear of ruin walls, cliffs, the river, the tower and other trees.",
    "for": [
     "reviewer"
    ],
@@ -114,8 +133,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "ridge-hills",
-   "text": "The two hills south of the northeast road stand behind the rocks' true outlines, not on them, so that the rocks stay readable.",
    "applies_to": {
     "box": [
      1195,
@@ -124,16 +141,16 @@
      840
     ]
    },
+   "id": "ridge-rocks",
+   "text": "The two rocks have no hill signs: no-hills-on-open-ground took them away. The game map's two hills here are the rocks themselves, too small to hold a sign.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "city-outline",
-   "text": "West and north of the gate the walls of San d'Oria follow the data as far as it goes. The long sides up to y = 572 come from the game map alone. The nation heading and crest are left out (P-01).",
    "applies_to": {
     "box": [
      670,
@@ -142,16 +159,16 @@
      912
     ]
    },
+   "id": "city-outline",
+   "text": "West and north of the gate the walls of San d'Oria follow the data as far as it goes. The long sides up to y = 572 come from the game map alone.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-30"
   },
   {
-   "id": "river-piece-south",
-   "text": "The short piece of water at (1200, 1433) is left out: the game map ends the river at the cliff.",
    "applies_to": {
     "box": [
      1190,
@@ -160,12 +177,50 @@
      1444
     ]
    },
+   "id": "river-piece-south",
+   "text": "The short piece of water at (1200, 1433) is left out: the game map ends the river at the cliff.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
    "at": "2026-12-27"
+  },
+  {
+   "id": "banner-place",
+   "applies_to": {
+    "box": [
+     144,
+     323,
+     624,
+     709
+    ]
+   },
+   "text": "The banner stands at full size, close to where the game map has it. svgq.py banner lists four places nearer to the gate, but they lie wholly or partly south of E-5, and banner-san-doria asks for A-2 to E-5. This is the nearest listed place in that area; its box ends 5 px below row 5, the crest itself inside it.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
+  },
+  {
+   "id": "trees-at-road-edges",
+   "applies_to": {
+    "box": [
+     1150,
+     1060,
+     1204,
+     1116
+    ]
+   },
+   "text": "trees-off-the-roads names three trees and wants the others left as they are. tree-30 at (1180, 1090) still touches the edge of road-6 with its left crown; the road reads unbroken beside it. L-07 would have it a few px further east.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-30"
   }
  ],
  "pending": [
@@ -201,6 +256,24 @@
    "outputs": {
     "decor.svg": "580849d05c59888e598e37c653dfd9ad972d72d4",
     "labels.json": "db040a1787ae48087480a88bcd9b84718050e080"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-30",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "ea4a84151dc5c54e9f3a665a7d5b358d6bd969ef",
+    "drawing.svg": "c30d61b71c8c358fdbc2e75cbfca7b88e8bc6752",
+    "edges.geojson": "8d4cf866e1cfbe97a7616fa828e6ef208ef69d85",
+    "features.geojson": "d421d12655c8935d1230b939f668e468b1272d6e",
+    "frame.json": "2046b26108babade7d67a2d796f31fb0b5105403",
+    "trim.json": "1d8c59d086ed9bc1c5db89ff88dd5568251b608f",
+    "walkable.geojson": "c65c89a8be6745f74690d296e9d8aae1b6b2fc70"
+   },
+   "outputs": {
+    "decor.svg": "ef2242a1f74b1dbc176d2df2ae37c62a6c2b2ab8",
+    "labels.json": "8c6952e03146d187db4e928238e9610c46983273"
    }
   }
  ]
