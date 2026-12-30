@@ -68,6 +68,25 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-29",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "6bdbc03f82842d3f7980c308c2debc996a8f790f",
+    "drawing.svg": "2054b4c117b13a55c674c25039a26f93d56adda7",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -127,7 +146,7 @@
   },
   {
    "id": "ways-cut-to-composed-walls",
-   "text": "ways-west and ways-east were cut again from the ground of this map, up to the edge of the wall lines as compose draws them. That edge differs a little from the straight lines in drawing.svg, so decor-check says the fill lies on walls; on the composed map it does not lie over them. When a wall changes, both shapes have to be cut again.",
+   "text": "ways-west and ways-east run up to the edge of the wall lines as compose draws them, which differs a little from drawing.svg. So decor-check says the fill lies on walls; on the composed map it does not cover them. In this run ways-east changed only at the foot of the Tor, within 5 px of it; ways-west did not change.",
    "for": [
     "reviewer"
    ],
@@ -136,16 +155,16 @@
    "at": "2026-12-29"
   },
   {
-   "id": "tor-cliffs-recut",
    "applies_to": {
     "box": [
      1250,
-     1026,
-     1378,
-     1182
+     1023,
+     1386,
+     1181
     ]
    },
-   "text": "cliff-faces and the cliff lines of the Tor were made again from the cartographer's floor and the heights of 215/0. Lines run where floor meets rock, and where two floors that touch differ by more than 1 yalm. cliff-7 is now part of cliff-1. A ledge with no line towards the ground has no step over 1 yalm there: people may walk up. On the flat top the height map has a few short gaps with a rise of about 1.3 to 2.3 yalm across them; no line was drawn there, as the cartographer has floor across most of them.",
+   "id": "tor-cliffs-recut",
+   "text": "cliff-faces and cliff-1 to cliff-6 were made anew from the cartographer's floor on quarter px (remark tor-fine-lines). The rock colour fills what lies between the floors and the ground, with the floor's own corners. The lines are 0.4 px wide, 0.5 before, and lie on the rock side of each edge. Where the rock is narrower than about 1.1 px, one line runs along its middle in place of two that would merge into a thick one: so one line there stands for the top and the foot of that cliff. The line shapes are outlines filled with ink, as no class is that thin, so their own points are finer than quarter px.",
    "for": [
     "reviewer"
    ],
@@ -154,16 +173,16 @@
    "at": "2026-12-29"
   },
   {
-   "id": "tor-lowest-ledge-open",
    "applies_to": {
     "box": [
-     1350,
-     1074,
-     1376,
-     1146
+     1296,
+     1033,
+     1301,
+     1036
     ]
    },
-   "text": "The two ways up and the lowest ledge round the bay (remark tor-lowest-ledge) have no line and no rock colour across them. In the bay other ledges lie over it in the height map, so a strip about 0.8 px wide was kept clear by hand from (1357,1129) to (1355,1142), with a line on its ground side. That follows the cartographer's handoff and was not walked in this zone.",
+   "id": "tor-ledge-407-line",
+   "text": "floor-407 touches the ground here with no rock between, but the heights drop from about -8 to -18 within one or two of their pixels. It got a cliff line along that edge.",
    "for": [
     "reviewer"
    ],
@@ -172,18 +191,73 @@
    "at": "2026-12-29"
   },
   {
-   "id": "narrow-way-1420-1196",
    "applies_to": {
     "box": [
-     1412,
+     1254,
+     1092,
+     1374,
+     1181
+    ]
+   },
+   "id": "tor-open-edges",
+   "text": "No line stands where a ledge meets the ground on a slope: the two ways up of the remark tor-lowest-ledge near (1371,1097) and (1367,1107), and three more like them near (1257,1139), (1325,1175) and (1335,1179). Beside the first way up, from (1370,1095) to (1371,1098), and at the west end of the last place, near (1334,1178), the heights also show a lip of about 2 yalm inside or along the floor. No line was drawn on it, as the ground runs on beside it. None of these was walked in this zone.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1270,
+     1046,
+     1352,
+     1160
+    ]
+   },
+   "id": "tor-slits-plain",
+   "text": "Two slits in the floor of the top, (1347,1047)-(1352,1048) and (1271,1155)-(1272,1159), have no line and no rock colour. The heights rise there by about 1 to 1.7 yalm in even small steps, a slope and no cliff.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1306,
+     1100,
+     1317,
+     1108
+    ]
+   },
+   "id": "tor-shaft-line",
+   "text": "floor-460, the bottom of the shaft, has its cliff line all round. The floor has the same light colour as the top, some 14 yalm higher, so only the line and the cracks beside it show that it is deep.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-29"
+  },
+  {
+   "applies_to": {
+    "box": [
+     1226,
      1188,
      1428,
-     1202
+     1227
     ]
    },
-   "text": "svgq reach says the ink closes a way 4 px wide at (1420,1196), between the hill wall-518 and the hill south of it. On the composed map it still shows as a very narrow way, and the texture shows open ground there. Look whether the two outlines can stand a little farther apart.",
+   "id": "small-faults-outside-tor",
+   "text": "Outside the Tor nothing was changed, as tor-fine-lines asks. Seen there: the edge of gas-12 lies on the wall wall-712 for about 8 px near (1232,1219); and the way near (1420,1195), between wall-518 and the hill south of it, is so narrow that svgq reach calls it closed, though the texture shows open ground.",
    "for": [
-    "cartographer"
+    "cartographer",
+    "reviewer"
    ],
    "units": "px",
    "by": "decorator",
@@ -277,6 +351,24 @@
    },
    "outputs": {
     "decor.svg": "a385cdec9021f8491c81e12852b613760a2fdf87",
+    "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-29",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "6bdbc03f82842d3f7980c308c2debc996a8f790f",
+    "drawing.svg": "2054b4c117b13a55c674c25039a26f93d56adda7",
+    "edges.geojson": "c11d1a6d7dc8f89878e22e389c7d96f2a6984e6e",
+    "features.geojson": "f2f469d83ac7d2dcbb59e4a9903e0d683e515d9b",
+    "frame.json": "608c34556523c15d500a7e91712d7e68b0164b23",
+    "trim.json": "4ca9e026c47dc1f89a57ab1511b984add2c9ec68",
+    "walkable.geojson": "b65d4b730e5c68cf1dfdc2b25674d479157b7cda"
+   },
+   "outputs": {
+    "decor.svg": "9fb4dfc7acaa1549e348d0f27b57738c125b6b84",
     "labels.json": "f26efdaf19c9df6a18ff49a4c45bad9a94c1d28b"
    }
   }
