@@ -1,29 +1,32 @@
 # Abyssea - Attohwa, map 215/0, decorator, round r1
 
-This map is an alternate of 7/0. The work of r0: the shapes in `decor.svg` that were cut from the floor of 7/0. `labels.json` is unchanged.
-
 ## Round r1
 
-- **F001**: fixed. The red arrow at ledge-4 has the size it has on the original, with floor free on both sides.
-- **New floorplan near (1436, 1223)**: `ways-east` was cut again. The darker ground now runs through the gap between the hill and the free-standing rock, and round the rock. The edges along the rest of that hill's wall were fitted too. Nothing else changed.
+The cartographer cut back the west end of floor-457 (F003). The cliff line there, in `cliff-1`, follows the new edge, and the rock colour in `cliff-faces` lies below it. Nothing else in the drawing changed. What follows is from r0 and still holds.
+
+## Round r0
+
+This run is about Parradamo Tor (remark tor-fine-lines). Changed in `decor.svg`: `cliff-faces`, `cliff-1` to `cliff-6`, and `ways-east` at the foot of the Tor. Everything else, `labels.json` too, is as it was.
 
 ## The remarks
 
-- **whole-zone**: looked over both plains, the tunnels and the Tor. Made again: `ways-west`, `ways-east`, `cliff-faces` and the cliff lines. The gas marks and leaders still fit.
-- **ways-darker**: both shapes were cut again from this map's ground, up to the wall lines. The pale rims beside hills that the cartographer moved are gone, and so is a thin dark rim outside the outer walls. In the Abyssea colours ways and hills are easy to tell apart, at full size too.
-- **tor-cliff-lines**: made again from this map's floor and heights, 0.5 px wide (walls are 3 px). Nothing was smoothed beyond 0.12 px. Lines stand where floor meets rock and where touching floors differ by more than 1 yalm. `cliff-7` is now part of `cliff-1`.
-- **tor-lowest-ledge**: no line or rock colour crosses the two ways up or the ledge round the bay.
-- **tor-ledges-apart**: the ledges have the lighter floor colour, the ground the darker one.
-- **tor-cliff-tone**: the rock colour on the cliff faces stays, and fits the new ledges.
+- **tor-fine-lines**: rock faces and cliff lines were made anew from the cartographer's floor on quarter px. The lines are 0.4 px wide, 0.5 before, and turn only where the floor turns. Where the rock is narrower than about 1.1 px, one line runs along its middle, as two would merge into a thick one.
+- **tor-cliff-lines**: no nook was smoothed away and no ledge widened. The lines lie on the rock, not on the ledges; only in the narrowest rock do they reach over the edge, by less than 0.25 px.
+- **tor-lowest-ledge**: both ways up are open, and the ledge runs on round the bay with no line across it.
+- **tor-ledges-apart, tor-cliff-tone**: the ledges are light, the ground dark, the rock colour is the same as before.
 - **tor-no-route, tor-no-arrows**: none is drawn on the Tor.
-- **gas-blocked**: all 16 marks looked at one by one. Each stands across its gap; none was moved.
-- **miasmas**: nothing is drawn at the 22 places.
+- **ways-darker**: `ways-east` meets the new foot of the Tor with no gap. It reads well in the Abyssea colours.
+- **whole-zone**: the shapes on the Tor were cut from this map's floor. The plains, gas marks and leaders were left as they are.
+- **gas-blocked, miasmas**: the 16 marks were not touched; nothing is drawn at the 22 miasmas.
 - **pages-not-to-open**: none was opened.
 
 ## Unsure
 
-- The lowest ledge in the bay, near (1352, 1136): other ledges lie over it in the height map. The clear strip there was set by hand from the cartographer's handoff and the few heights that show. Nobody has walked it in this zone.
-- Short gaps in the heights on the flat top, with a rise of about 1.3 to 2.3 yalm across: read as slopes people walk over, so no line. That was not tested.
-- The boulders at the Tor's south-east corner, near (1372, 1165), show as small ledges with cliff lines. Whether people can stand on them is not known.
-- The way at (1420, 1195) is very narrow between its two walls; handed to the cartographer in r0 and still so.
+- Nobody has walked the Tor in this zone. The lines follow the heights and the cartographer's floor.
+- Beside the way up near (1371, 1097) the heights show a lip of about 2 yalm. It has no line, as the slope runs on next to it.
+- Three more places look like slopes from the ground onto a ledge: near (1257, 1139), (1325, 1175) and (1335, 1179). They have no line.
+- At (1253, 1131) a tip of floor under 1 px wide leaves a tiny ring in the line, seen only at a very high zoom.
+- The bottom of the shaft in the middle of the top has the colour of the top; only its line sets it apart.
 - As before: whether people reach the tunnel north of ledge-4 by warp. Its one-way arrow stays.
+
+Small faults outside the Tor are in the handoff, not changed.
