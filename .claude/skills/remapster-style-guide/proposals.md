@@ -17,26 +17,23 @@ By Spalose on 2026-12-29, some with words by Akaden. Each has its picture in `pi
 
 Waiting for a change of compose: W-10 `arc-end`, R-06 `gold-fades`, L-07 `wood-fill`, E-05 `arrow-colour`.
 
-By Akaden on 2026-12-30, from the second check:
+By Akaden and Spalose on 2026-12-30, from the second check:
 
 | page | criterion and picture |
 |---|---|
-| `walls.html` | W-11 `round-drop` |
-| `exits.html` | E-09 `drop-both-maps` (to confirm), `tunnel-drop` |
-| `labels.html` | N-02 `vortex-name`, N-15 `tower-nameless`, P-03 (not built; Spalose picks the look) |
-| `dungeon.html` | L-01 `spire` |
+| `walls.html` | W-11 `round-drop`, W-05 `low-shelf`, `low-stage` and `tunnel-ledge`, W-07 `burrows`, W-12 `railed-shaft` and `tiny-gap`, E-01 `grille`, E-02 `cave-way` |
+| `exits.html` | E-09 `drop-both-maps`, `tunnel-drop` and `hall-ledge` |
+| `labels.html` | N-02 `teleport-name`, N-15 `tower-nameless` |
+| `dungeon.html` | L-01 `spire`, W-08 `free-rock` |
 | `world.html` | L-01 `glacier-tower` |
 
-## 2. Suggested, in the guide as proposed
+Decided on the same day, and in the guide once they are built: the sign and box for many ways into one zone, and the names at Swirling Vortices and Cavernous Maws.
 
-From the second check, marked "(proposed, 2026-12-30)". A rule an editor turns down comes out again.
+## 2. Suggested, not in the guide
 
-| page | criterion and picture |
-|---|---|
-| `walls.html` | W-05 `low-shelf`, `low-stage` and `tunnel-ledge`, W-07 `burrows`, W-12 `railed-shaft` and `tiny-gap`, E-01 `grille`, E-02 `cave-way` |
-| `exits.html` | E-09 `one-way-door`, `hall-ledge` |
-| `labels.html` | N-02 `teleport-name` |
-| `dungeon.html` | W-08 `free-rock` |
+| near | rule | waits for |
+|---|---|---|
+| E-09 | A door people can pass from one side only stays open and has the red arrow through it, the way they can go. Seen on 9/1 (16 stone doors), 9/2, 9/6, 9/7 and 9/12. | a try in the game: whether the 16 doors of 9/1 work one way, and which way they open |
 
 ## 3. Questions for the editors (53)
 

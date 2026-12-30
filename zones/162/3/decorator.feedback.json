@@ -1,0 +1,23 @@
+{
+ "format": "remapster-feedback/1",
+ "role": "decorator",
+ "remarks": [
+  {
+   "id": "cross-ledge-arrows",
+   "by": "Bev",
+   "at": "2026-12-30",
+   "kind": "draw",
+   "text": "Draw a red one-way arrow (rm-one-way) at size 0.5 across the ledge of each of the four raised corners of the main hall, tail on the corner, head in the sunken cross. North-west corner: across the edge at (980,1016), pointing east. North-east corner: at (1035,1044), pointing south. South-east corner: at (1004,1096), pointing west. South-west corner: at (950,1068), pointing north. The aisles are 24 px wide, so at this size about 5 px stay free before the ledge on the other side. Keep the arrows clear of the five circles.",
+   "why": "Bev's check of 2026-12-30; an editor's word counts more: the height map falls from 52 to 48 yalms at an upright edge all round the cross, with no stairs or ramp. The collision data has no unseen wall at the edge and no way to walk round and back up, and a drop that people cannot climb back has a red arrow (E-09). A smaller arrow is allowed in a narrow place (L-06). Tried in the game on 2026-12-30: at all four corners people get down into the middle and never back up.",
+   "applies_to": {
+    "box": [
+     228.0,
+     244.0,
+     267.5,
+     283.5
+    ]
+   },
+   "units": "map"
+  }
+ ]
+}

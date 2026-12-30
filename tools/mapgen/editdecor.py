@@ -40,11 +40,14 @@ STENCILS = {'tree': 'Broadleaf tree', 'conifer': 'Conifer', 'palm': 'Palm', 'can
             'bush-2': 'Bushes, two heads', 'bush-3': 'Bush, small', 'high-hill-1': 'High hill, one back', 'high-hill-2': 'High hills, two backs',
             'high-hill-3': 'High hill with a dip', 'crystal-cluster': 'Crystals, dark blades', 'tower-aht-urhgan': 'Signal tower',
             'tower-horutoto': 'Tower of the Horutoto Ruins', 'burrow-hill': 'Hill of a burrow', 'burrow-door-south-west': 'Burrow entrance, south-west', 'burrow-door-south-east': 'Burrow entrance, south-east', 'burrow-door-north-west': 'Burrow entrance, north-west', 'burrow-door-north-east': 'Burrow entrance, north-east',
-            'watchtower-aht-urhgan': 'Watchtower of Aht Urhgan', 'watchtower-whitegate': 'Watchtower with the way to Whitegate', 'crag': 'Crag', 'bamboo-1': 'Bamboo, large', 'bamboo-2': 'Bamboo, small', 'bamboo-3': 'Bamboo leaves', 'crystal-chain-1': 'Crystal chain, large link', 'crystal-chain-2': 'Crystal chain, small link', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
+            'watchtower-aht-urhgan': 'Watchtower of Aht Urhgan', 'watchtower-whitegate': 'Watchtower with the way to Whitegate', 'crag': 'Crag', 'bamboo-1': 'Bamboo, large', 'bamboo-2': 'Bamboo, small', 'bamboo-3': 'Bamboo leaves', 'spire': 'Spire of Promyvion', 'grid-edge-1': 'Grid edge, two bars', 'grid-edge-2': 'Grid edge, large', 'grid-edge-3': 'Grid edge, three bars across',
+            'giant-clam': 'Giant clam', 'tower-beaucedine': 'Tower of Beaucedine', 'gate-reisenjima': 'Gate of Reisenjima', 'pine-1': 'Pine', 'pine-2': 'Pine, low', 'great-root': "Great root of Ra'Kaznar", 'teleporter-aht-urhgan': 'Teleporter platform',
+            'wave-red': 'Red portal', 'wave-green': 'Green portal', 'wave-blue': 'Blue portal', 'wave-purple': 'Purple portal', 'wave-white': 'White portal',
+            'crystal-chain-1': 'Crystal chain, large link', 'crystal-chain-2': 'Crystal chain, small link', 'one-way': 'One-way arrow', 'two-way': 'Two-way arrow', 'ship-airship': 'Airship', 'ship-ferry': 'Ferry',
             'ship-manaclipper': 'Manaclipper', 'banner-sandoria': "Banner of San d'Oria", 'banner-bastok': 'Banner of Bastok',
             'banner-windurst': 'Banner of Windurst'}
 # what a person calls all of a kind (glow.kind_of_stencil) that has several stencils
-FAMILIES = {G.ARROW: 'Red arrow', 'tree-bare': 'Bare tree', 'bush': 'Bushes', 'high-hill': 'High hill', 'bamboo': 'Bamboo', 'crystal-chain': 'Crystal chain'}
+FAMILIES = {G.ARROW: 'Red arrow', 'tree-bare': 'Bare tree', 'bush': 'Bushes', 'high-hill': 'High hill', 'bamboo': 'Bamboo', 'grid-edge': 'Grid edge', 'pine': 'Pine', 'crystal-chain': 'Crystal chain'}
 # name, layer, class, closed, more attributes
 KINDS = {
     'water': ('Sea, lake or river', 'water', 'rm-f-water', True),
@@ -61,6 +64,7 @@ KINDS = {
     'wood-tree-adoulin': ('Wood of Ulbuka', 'decorations', 'rm-s-wood', True, {'data-tree': 'tree-adoulin'}),
     'wood-bush': ('Bushes', 'decorations', 'rm-s-wood', True, {'data-tree': 'bush'}),
     'wood-bamboo': ('Bamboo thicket', 'decorations', 'rm-s-wood', True, {'data-tree': 'bamboo'}),
+    'wood-pine': ('Wood of pines', 'decorations', 'rm-s-wood', True, {'data-tree': 'pine'}),
     'crystal-chain': ('Crystal chain', 'decorations', 'rm-s-detail', False, {'data-chain': 'crystal-chain'}),
     'vegetation': ('Grass or farmland', 'decorations', 'rm-f-vegetation', True),
     'rock': ('Rock', 'decorations', 'rm-f-rock rm-s-decoration', True),

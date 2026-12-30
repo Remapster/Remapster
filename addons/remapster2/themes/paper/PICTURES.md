@@ -108,4 +108,4 @@ Home points, shops and the like are PNG files. Their names say what they are, an
 
 The three ships are made from the stencils of the maps, and are under the licence of the code: `LICENSE.txt` in the folder `licences` of the addon. What follows is about the other pictures.
 
-All markers, and the templates of the hand-drawn Remapster maps, are custom-made. Spalose drew nearly all of them, and Akaden a very few. The old paper under the maps is one of these templates. The route over the map of Attohwa Chasm, which no theme changes, is Spalose's drawing too. Both editors may do with them whatever they want. What you may do with them is in `ART-LICENCE.txt`, in the folder `licences` of the addon.
+All markers, and the templates of the hand-drawn Remapster maps, are custom-made. Spalose drew nearly all of them, and Akaden a very few. The old paper under the maps is one of these templates. The route over the map of Attohwa Chasm and the notes over map #4 of Castle Oztroja, which no theme changes, are Spalose's too. Both editors may do with them whatever they want. What you may do with them is in `ART-LICENCE.txt`, in the folder `licences` of the addon.

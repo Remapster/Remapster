@@ -52,7 +52,7 @@ class Keys(unittest.TestCase):
 
     def test_the_addons_pictures_keep_remapsters_names(self):
         self.assertEqual([Z.data_name(k, REPO) for k in ('245', '151/1', '238/1', '9/2')], ['245', '151_1', '238_1', '9_3'])
-        self.assertEqual([Z.data_name(k, REPO) for k in ('9/8', '9/16')], ['9-8', '9-16'])      # one picture for two; none
+        self.assertEqual([Z.data_name(k, REPO) for k in ('9/8', '147/16', '9/16')], ['9-8', '147-16', '9_19'])      # one picture for two; none; its own
 
     def test_old_names(self):
         self.assertEqual([Z.old_id(*x, REPO) for x in ((239, 1), (238, 1), (151, 7), (9, 16), (9, 2))], [0, 1, 15, 8, None])
