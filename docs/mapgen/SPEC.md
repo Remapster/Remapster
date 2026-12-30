@@ -2307,13 +2307,14 @@ Added 2026-12-30, decided by Akaden and Spalose. How it looks is in the style gu
 | `hidden` | sign, box | `true`: not drawn. The name of a hidden sign does not come back |
 | `zone`, `n`, `kind` | sign, generated only | the zone it leads to, the number on the day of the step, and what it is when it is no bracket |
 
-- `generated` is the step's alone, `by_hand` the editors' alone. `by_hand` counts first, key by key: with only `at` there, the rest stays as generated. With nothing by hand it is `{}`.
+- `generated` is the step's alone, `by_hand` the editors' alone: a box placed by hand leaves the step's own place in `generated`. `by_hand` counts first, key by key: with only `at` there, the rest stays as generated. With nothing by hand it is `{}`.
 - To change something in a text editor: write it under `by_hand`, then `mg compose <map>`. A new run of the step keeps it, and so does `mg fresh`. An alternate has a `signs.json` of its own.
+- A box with only `at` by hand takes `size` and `lines` from the step, and those can change at its next run. To keep the box as it is, put both under `by_hand` too.
 - A sign by hand whose exit the map no longer has stays in the file and is not drawn; compose warns.
 - What is wrong in `by_hand` (an unknown key, a word for a number) is named, and the map is composed without signs.
 - The colour is the exit's `color` in `exits.json`. Without one a zone gets the first colour of `signs.COLOURS` that the map does not have yet. An editor sets it in `exits.json`.
 
-**For the map editor** (remy): `signs.read(bundle)` gives the file, `signs.work_out(bundle, repo, hand)` what the step would write for this `by_hand`, and `signs.drawn(bundle, tokens, repo)` each sign, number and the box as SVG with its frame in px. Until the editor uses them, its page shows the names in `labels.json` and no signs; the composed map has them.
+**For the map editor** (remy): `signs.read(bundle)` gives the file, `signs.work_out(bundle, repo, hand)` what the step would write for this `by_hand`, and `signs.drawn(bundle, tokens, repo, doc)` each sign, number and the box as SVG with its frame in px, by the file or by `doc`, such as a change not saved yet. Until the editor uses them, its page shows the names in `labels.json` and no signs; the composed map has them.
 
 **The addon** gets the brackets as shapes and the numbers and the box's names as label data (section 41).
 

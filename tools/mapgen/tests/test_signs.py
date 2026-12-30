@@ -145,6 +145,24 @@ class ByHand(Case):
         self.assertEqual((got.signs[SIGN('a')]['at'], got.signs[SIGN('a')]['turn']), ([1100, 160], gen['signs'][SIGN('a')]['turn']))
         self.assertEqual(got.box[1], [1500, 1500])
 
+    def test_a_box_by_hand_leaves_the_steps_own_place_as_generated(self):
+        box = self.step()['generated']['box']
+        got = self.step({'box': {'at': [1500, 1500]}})
+        self.assertEqual((got['generated']['box'], got['by_hand']['box']), (box, {'at': [1500, 1500]}))
+        self.assertIn('legend at [1500, 1500]', self.line)
+        self.assertNotIn('covers', self.line)
+        self.step({'box': {'at': [500, 300]}})                          # on the floor
+        self.assertIn('the legend covers something there', self.line)
+
+    def test_a_change_that_is_not_saved_can_be_drawn(self):
+        saved = self.step()
+        tokens = json.load(open(os.path.join(REPO, compose.TOKENS), encoding='utf-8'))
+        doc = {**saved, 'by_hand': {'signs': {SIGN('a'): {'at': [1100, 160]}}, 'box': {'at': [1500, 1500], 'size': 0.7, 'lines': 2}}}
+        got = S.drawn(self.b, tokens, self.repo.root, doc)
+        self.assertEqual((got[SIGN('a')]['at'], got['box']['at'], got['box']['size'], got['box']['lines']), ([1100, 160], [1500, 1500], 0.7, 2))
+        self.assertEqual(S.drawn(self.b, tokens, self.repo.root)['box']['at'], saved['generated']['box']['at'])
+        self.assertEqual(S.read(self.b), saved)
+
     def test_the_number_goes_along_with_its_sign_unless_it_has_a_place_by_hand(self):
         gen = self.step()['generated']['signs'][SIGN('a')]
         off = np.subtract(gen['number_at'], gen['at'])
