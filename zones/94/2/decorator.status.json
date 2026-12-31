@@ -76,6 +76,25 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "1c90fc861ca4ec3bb23599c6c615d1bb6268d43b",
+    "drawing.svg": "b27613391311f817c33daae4e903a91fcf235b1a",
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -228,8 +247,6 @@
    "at": "2026-12-28"
   },
   {
-   "id": "pond-green",
-   "meant": true,
    "applies_to": {
     "box": [
      776,
@@ -238,6 +255,8 @@
      1306
     ]
    },
+   "id": "pond-green",
+   "meant": true,
    "text": "The pond and the Blacktea River have the greener pond colour (rm-f-pond), as the remark pond-green-water asks. It goes before S-03 and before finding F005, which had asked for the lake colour. The remark says that 94/1 turns green as well; that map cannot be seen from here.",
    "for": [
     "reviewer"
@@ -245,6 +264,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-30"
+  },
+  {
+   "id": "river-south-end",
+   "applies_to": {
+    "box": [
+     1540,
+     690,
+     1632,
+     764
+    ]
+   },
+   "text": "The south end of the Blacktea River is open since the cartographer's change (blacktea-south-end-open, F007). The preview shows the water fading out between the banks, as at the north end. water.blacktea-river has no line of its own, so its shape stays as it was.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -316,6 +353,24 @@
    "outputs": {
     "decor.svg": "4030bd1b2c9c02a8f944c1742f0aa364714e87d2",
     "labels.json": "232a4ff509de5d476d07044364ebb7ef153f874e"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "1c90fc861ca4ec3bb23599c6c615d1bb6268d43b",
+    "drawing.svg": "b27613391311f817c33daae4e903a91fcf235b1a",
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   },
+   "outputs": {
+    "decor.svg": "4030bd1b2c9c02a8f944c1742f0aa364714e87d2",
+    "labels.json": "d2ab9cf2754f7c0cf71be4916e8449d35fd22be2"
    }
   }
  ]

@@ -1,14 +1,15 @@
-# Decorator, map 94/1, regeneration run, r0
+# Decorator, map 94/1, regeneration run of 2026-12-31, r0
 
-Three remarks, all done as written:
-- pond-green-water: the west lake, the north-east lake and the Blacktea River have the greener colour of ponds. Shapes and edges are unchanged.
-- river-name-on-water: Blacktea River lies on the river at (1281, 1355), turned by 94 degrees, on one line. It keeps clear of both banks. This also answers F008.
-- guild-houses-unreached: both houses of the Culinarians' Guild have paler lines, like the link between them. No walkway is drawn.
+Changed in this round:
+- F011, fixed: the link between the two houses of the Culinarians' Guild has lines only on its two long sides. Each side it shares with a house shows one pale line, with no dark corners.
+- blacktea-south-end-open (the cartographer's remark, handed on to me): the line that closed the Blacktea River at y 1587 is gone. The two banks end apart and the water fades out between them.
 
-One finding:
-- F010, fixed: the posts of the gate over the road east stand at x 1408, in one line with wall-107. The towers are unchanged.
+My three remarks were carried out in the last run. I looked at them again, and they still hold:
+- pond-green-water: all three waters have the greener colour of ponds.
+- river-name-on-water: Blacktea River lies on the river at (1281, 1355), turned by 94 degrees, on one line.
+- guild-houses-unreached: both houses and the link have paler lines. No walkway is drawn.
 
-All other shapes and labels are as they were.
+All other shapes and all labels are as they were.
 
 ## Drawn
 - Water: west lake, north-east lake, Blacktea River.
@@ -24,3 +25,4 @@ All other shapes and labels are as they were.
 - The game map has an arrow without a name at the end of the road south. It is not drawn: a passage has no label here.
 - The four tents on the streets are left out, as on the game map.
 - Gate over the road east: wall-107 is 3 px wide and the posts 2.5 px. Close up, the middle is wider by about 0.25 px on each side; at normal size it does not show.
+- Blacktea River: it now ends at y 1568, where this map's data stops. The game map draws it further south, to about y 1700. I did not see 94/2, so whether both maps end the river alike is not checked.

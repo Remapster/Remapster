@@ -37,6 +37,24 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "70c90002dca4f72df8e87b4caae90417a491a837",
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -185,14 +203,14 @@
     ]
    },
    "id": "river-banks",
-   "text": "The banks of the Blacktea River lie outside this map's data. Their shape is measured in the 3D view of the whole zone, to within a few px: down to about y 540 they agree with the game map, further south the river really runs south-east under the ground and ends at (1600,756), while the game map bends it west and ends it near (1540,890). It needs water inside and its name to make sense. The north end is open on purpose, as on the game map.",
+   "text": "The banks of the Blacktea River lie outside this map's data. Their shape is measured in the 3D view of the whole zone, to within a few px: down to about y 540 they agree with the game map, further south the river really runs south-east under the ground and ends at (1600,756), while the game map bends it west and ends it near (1540,890). It needs water inside and its name to make sense. Both ends are open on purpose: the banks are two lines (wall-t475e6 in the west, wall-t475e6.1 in the east) that stop apart, in the north at y 440 and in the south at (1581,755) and (1613,755), with no line across (S-05, remark blacktea-south-end-open, finding F007). For the decorator: water.blacktea-river has to fade out at the south end as it does in the north. If it still ends there in a hard edge, give it the same open end.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
    "applies_to": {
@@ -269,7 +287,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "paler-parts-ask",
    "applies_to": {
     "box": [
      536,
@@ -278,6 +295,7 @@
      992
     ]
    },
+   "id": "paler-parts-ask",
    "text": "For an editor to confirm: the game map gives both the grove yard and the islet its floor colour, so only one of the two conditions of F-03 holds, and F-03 leaves that case to an editor. In the yard the walkable floor is missing in an exact rectangle, x 576 to 704, y 736 to about 991, while the texture map shows ground, the house and its porch there. That may be a gap in the data and no proof that players cannot get there. The paler lines follow Bev's remarks; if players do reach the yard, take data-unreached off wall-t8715a and floor-2.",
    "for": [
     "editor",
@@ -318,6 +336,22 @@
    },
    "outputs": {
     "drawing.svg": "22999d520b0925ea874d4f9cc03b3019adf84627"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "70c90002dca4f72df8e87b4caae90417a491a837",
+    "edges.geojson": "5178cafebe85965339fb5c0cea391c4be040b36c",
+    "features.geojson": "f06de25d6232e26cd364a7406bdb0c9dba51f1e9",
+    "frame.json": "b9ae9ebab790d518e27fc82c53363aa6011c4ca7",
+    "trim.json": "4f16b07668d93e53423bddfd0faa800bfbf722d3",
+    "walkable.geojson": "790559d8985dd20cb0a92ba6f1711fee37c4d0f7"
+   },
+   "outputs": {
+    "drawing.svg": "b27613391311f817c33daae4e903a91fcf235b1a"
    }
   }
  ]

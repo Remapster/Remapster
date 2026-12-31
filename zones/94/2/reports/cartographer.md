@@ -1,11 +1,12 @@
 # Report, 94/2 Windurst Waters [S], r0
 
-Regeneration run. The drawing goes on from the last run; only three marks were added, no shape was changed.
+Regeneration run. The drawing goes on from the last run; only the line of the Blacktea River was changed.
 
 ## Remarks and findings
 
-- islet-paler-line and F002: done. The islet's line (wall-t28aa7) has half its strength.
-- grove-yard-paler-lines: done. The yard's wall (wall-t8715a) and the sides of its open end (floor-2) have half their strength. The road farther south is as it was.
+- blacktea-south-end-open and F007: done. The line across the river's south end is gone. The banks are two lines now, wall-t475e6 (west) and wall-t475e6.1 (east), which stop apart at (1581,755) and (1613,755). Their course and the north end are as before.
+- islet-paler-line: done in the last run and kept (wall-t28aa7).
+- grove-yard-paler-lines: done in the last run and kept (wall-t8715a, floor-2).
 
 ## Drawn (from the last run)
 
@@ -34,3 +35,5 @@ Regeneration run. The drawing goes on from the last run; only three marks were a
 - Whether the road's south and west ends are open to players.
 - Whether players can get to the grove's house. The walkable floor is missing there in an exact rectangle (x 576 to 704, y 736 to about 991), though the texture map shows ground and the house: this may be a gap in the data. Its lines are pale, as the remark asks.
 - The game map gives the yard and the islet its floor colour. F-03 leaves such a case to an editor, so an editor should confirm both.
+- Whether the river's water fades out at the south end: the water is the decorator's and not in this sandbox. The handoff river-banks asks for it.
+- `svgq.py finish` still lists 19 drops with no line, and ways to 94/1 with no floor, in parts this run did not change. The drops were not looked at again one by one; the ways are the wooded banks of the handoff wooded-land.
