@@ -1,0 +1,15 @@
+trim: out/trim.json
+point | floors within 1 m.u.: h and status | top surface | cut here
+256 30 | unreached 439.9 | nothing drawn | 436.9 (ops[0])
+100 30 | unreached 440.5 | nothing drawn | 436.8 (ops[0])
+450 200 | unreached 439.4 | nothing drawn | 436.9 (ops[0])
+480 60 | unreached 442.6 to 442.7 | nothing drawn | 436.9 (ops[0])
+480 350 | unreached 442.7 to 442.9 | nothing drawn | 437.3 (ops[0])
+20 20 | unreached 442.6 | nothing drawn | 437.8 (ops[0])
+2 285 | unreached 436.8 | h 436.75, 0:52 pl_slb_st1_m | 436.9 (ops[0])
+2 415 | unreached 435.9 | nothing drawn | 435.8 (ops[0])
+81 417 | unreached 431.8 to 434.2 | h 434.17, 0:626 iw_f1_m | 435.2 (ops[0])
+440 120 | unreached 438.4 to 438.6 | nothing drawn | 436.9 (ops[0])
+30 40 | unreached 440.3 to 440.5 | nothing drawn | 437.8 (ops[0])
+500 440 | none | nothing drawn | 436.9 (ops[0])
+every surface over each point: scratch/probe.txt
