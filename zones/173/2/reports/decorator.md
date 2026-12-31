@@ -1,4 +1,8 @@
-# Decorator, 173/2, round 0
+# Decorator, 173/2, rounds 0 and 1
+
+Round 1, finding F009: done. Four small red arrows, one on each ledge people can only drop down: the north shelf, the north gallery on both sides of the bridge, and the south gallery.
+
+Round 0:
 
 What I did with each remark:
 
@@ -13,4 +17,3 @@ Unsure of:
 
 - hall-rocks: Bev's remark and W-08 ask for different things. An editor should say which holds. Map 173/1 is said to have stencils for its rocks, so the two maps differ until then.
 - The top stair line lies at x 788 to 791, just west of the range in the remark, where the texture has the edge.
-- The drops from the galleries (4 to 6 yalms) and the north shelf (3.6 yalms) have no red arrows, as before. stops.geojson lists them as drops with a way back up for each, but does not say whether that way is in the same hall, which is what E-09 asks for. No remark or finding names them, so I left them; the reviewer may want to look.

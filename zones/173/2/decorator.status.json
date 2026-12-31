@@ -75,6 +75,25 @@
    "by": "coordinator",
    "at": "2026-12-31",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "cb489e263bed45a8b757119d49df4a0063b7c867",
+    "drawing.svg": "ff726c3c54ad3dcf5f30e8ad86f3dac6bff430da",
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
@@ -167,6 +186,24 @@
    "units": "px",
    "by": "decorator",
    "at": "2026-12-31"
+  },
+  {
+   "id": "decor-drops",
+   "applies_to": {
+    "box": [
+     1010,
+     1040,
+     1155,
+     1132
+    ]
+   },
+   "text": "The galleries and the north shelf (1536, 935) have one small red arrow for each ledge (E-09, finding F009). The sides of the rock bridge are drops too, but have none of their own, as the finding says.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -236,6 +273,24 @@
    },
    "outputs": {
     "decor.svg": "bf8bc31424f375c3eee9cc15f68089f50305c802",
+    "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "cb489e263bed45a8b757119d49df4a0063b7c867",
+    "drawing.svg": "ff726c3c54ad3dcf5f30e8ad86f3dac6bff430da",
+    "edges.geojson": "4f3adf4deba74ad4e74feb51be8b29fb3ed22945",
+    "features.geojson": "4299e5eb6fb67c39543e6539b99e9a2030d8984a",
+    "frame.json": "4e59935fadc007d87749760cf3ea58e92cc98914",
+    "trim.json": "e8c68839d23c8c40292f4d4ec1ada53f5d5f055a",
+    "walkable.geojson": "1ecaef1f58a4fcf2b30e0287b6b2ad417d6e20c0"
+   },
+   "outputs": {
+    "decor.svg": "a2d3cb653fe6b7e5984854afa1921dbc17970b30",
     "labels.json": "8b5d35366d8769aa1945ad9b920b1852da404cab"
    }
   }
