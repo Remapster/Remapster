@@ -1,4 +1,13 @@
-# Cartographer's report, map 176/4, rounds r0 to r2
+# Cartographer's report, map 176/4
+
+## Regeneration run of 2026-12-31, round r0
+- Remark steps-ledges, done: four natural ledges across the tunnel in I-7, ledge-123 to ledge-126, on the points of the remark. The height map and the simulated drops agree with it: four falls of about 2 yalm, the low side in the east.
+- The two tunnel walls and the floor's edge got a point where each ledge ends, so that they meet exactly. This moved the edge by up to 1.4 px. Nothing else in the drawing changed.
+- The stair lines and the red arrow are the decorator's; the handoff tunnel-steps tells them.
+- The single drops svgq still lists, nine of 1.1 to 1.5 yalm and at most 2.3 yalm long, stay without a line.
+- Unsure: nothing new. The older points below still hold.
+
+# The run of 2026-12-27, rounds r0 to r2
 
 ## Round r2
 - F003, fixed: a short ledge (ledge-122) west of the pool, where the rock drops 2.8 yalm to the pebble ground. Its north end is open, so the way down stays free.
@@ -7,7 +16,7 @@
 ## Round r1
 - F002, fixed: the trench and burrow in the south-west chamber (wall-120) are the shore of a pool now, not a pit. Line and place are the same; the inside has no floor, for the decorator's water. Nothing else changed.
 
-No remarks came with any round.
+No remarks came with any round of that run.
 
 ## What I did
 - The whole cave is natural ground, one level of floor. Its outline comes from the height map, smoothed and simplified; nooks under about 1.5 yalms are gone. The walls keep the id of the traced line they follow most.

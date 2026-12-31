@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "decorator",
- "state": "review",
+ "state": "pending",
  "history": [
   {
    "by": "decorator",
@@ -51,12 +51,34 @@
     "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
     "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
    }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "9f284cc1b5e39db31b01a9a9ac24c362ebc1c660",
+    "drawing.svg": "7f4d04f3c78e739aee6cbf47c0e78027338c3a70",
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "no-water-drawn",
-   "text": "Left out on purpose: the pools in the west half of both caverns, the southwest tunnel and the bend at H-8, and the puddles. The data has water there, but the game map draws plain ground, and S-01 draws water where the game map shows it. People walk through all of it. If the pools are wanted, the cartographer has to cut them out of floor-1 first, as floor hides water.",
    "applies_to": {
     "box": [
      744,
@@ -65,6 +87,8 @@
      1345
     ]
    },
+   "id": "no-water-drawn",
+   "text": "Left out on purpose: the pools in the west half of both caverns, the southwest tunnel and the bend at H-8, and the puddles. The data has water there, but the game map draws plain ground, and S-01 draws water where the game map shows it. People walk through all of it. If the pools are wanted, the cartographer has to cut them out of floor-1 first, as floor hides water.",
    "for": [
     "reviewer"
    ],
@@ -73,8 +97,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "no-labels-no-landmarks",
-   "text": "labels.json is empty on purpose, and decor.svg holds only the one-way arrow. Beside the cave's outline the game map has only the title and the compass, which mapgen adds. It prints no place name and shows no landmark, and the brief lists no exit to another zone. The two passages get no label (E-04).",
    "applies_to": {
     "box": [
      704,
@@ -83,16 +105,16 @@
      1370
     ]
    },
+   "id": "no-labels-no-landmarks",
+   "text": "labels.json is empty on purpose, and decor.svg holds only the two red one-way arrows. Beside the cave's outline the game map has only the title and the compass, which mapgen adds. It prints no place name and shows no landmark, and the brief lists no exit to another zone. The two passages get no label (E-04).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "one-arrow-for-the-steps",
-   "text": "One red arrow, oneway.tunnel, stands for all four ledges on the way down to the south cavern. It crosses ledge-3 and ledge-4, as two arrows do not fit in the tunnel. It is the stencil in its own size, turned and mirrored, so that its bow follows the bend. The game map does not show it. No stairs: each ledge is a single rock step without treads (F-08).",
    "applies_to": {
     "box": [
      1005,
@@ -101,12 +123,32 @@
      1200
     ]
    },
+   "id": "one-arrow-for-the-steps",
+   "text": "One red arrow, oneway.tunnel, stands for all four ledges on the way down to the south cavern, as two arrows do not fit in the tunnel. Its tail lies between ledge-3 and ledge-4, it crosses ledge-4, and its head lies on the floor below. It is the stencil in its own size, turned, and it was not changed in this run. The game map does not show it. No stairs: each ledge is a single rock step without treads (F-08).",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "arrow-to-map-4",
+   "text": "The red arrow oneway.to-map-4 at the north mouth of the southwest tunnel is asked for by the remark drop-to-map-4-arrow. Tail (768, 1142) and head (761, 1097) are the remark's points, which gives the stencil 0.9 of its size and about 7 px free on each side of the head. The tip lies about 11 px past the end of the drawn floor (y 1108), where the way has faded out. No ledge is drawn on purpose: the edge lies farther north, on map 4.",
+   "applies_to": {
+    "box": [
+     738,
+     1080,
+     802,
+     1172
+    ]
+   },
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "decorator",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -141,6 +183,42 @@
    },
    "outputs": {
     "decor.svg": "188ca57059d28f9ca9b0a4f38fee0dd12921c6b3",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9f284cc1b5e39db31b01a9a9ac24c362ebc1c660",
+    "drawing.svg": "7f4d04f3c78e739aee6cbf47c0e78027338c3a70",
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   },
+   "outputs": {
+    "decor.svg": "f6100611d9aae828dc39747d9ec85e510f48377e",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "9f284cc1b5e39db31b01a9a9ac24c362ebc1c660",
+    "drawing.svg": "7f4d04f3c78e739aee6cbf47c0e78027338c3a70",
+    "edges.geojson": "75ee5cd62e89fc6438dd4fa5bf486751628e61de",
+    "features.geojson": "65be104ed5066099c9e3101cc61fe1ec18fb6f45",
+    "frame.json": "38dd34bd7972c11349715e8c6fa3095208884275",
+    "trim.json": "dfae4257bbc007365551614997b16ba1335da567",
+    "walkable.geojson": "8129e9e950641b87881ded914874c4f3dd582af5"
+   },
+   "outputs": {
+    "decor.svg": "7601e74c8a2f6ba56af3bb92c185533679ba0e41",
     "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c"
    }
   }

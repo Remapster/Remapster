@@ -183,6 +183,150 @@
      }
     }
    }
+  },
+  {
+   "loop": 3,
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "why": "regeneration ticket #929",
+   "new_remarks": [
+    "cartographer:central-steps-ledges",
+    "cartographer:east-steps-ledges",
+    "decorator:central-steps-arrow",
+    "decorator:east-steps-arrow"
+   ],
+   "rounds": [
+    {
+     "round": 0,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "2a29e68f299acb15f1559d906bd7aa2368b12026",
+      "drawing.svg": "81b243703758261747fdd0753f14e309303230b2",
+      "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298",
+      "map.svg": "712331ae25642bb73382012e640bec35d41514ce"
+     },
+     "sent_back": true,
+     "findings": [
+      {
+       "id": "F007",
+       "role": "cartographer",
+       "cell": "J-12/c3",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "The three deep dry hollows are ponds, not pits"
+      },
+      {
+       "id": "F008",
+       "role": "decorator",
+       "cell": "H-7/c4",
+       "severity": "medium",
+       "category": "wrong",
+       "title": "Three green pond fills lie in dry hollows"
+      },
+      {
+       "id": "F009",
+       "role": "cartographer",
+       "cell": "C-5/c3",
+       "severity": "low",
+       "category": "design",
+       "title": "The low plank stage has a line the game map does not draw"
+      },
+      {
+       "id": "F010",
+       "role": "decorator",
+       "cell": "N-14/a1",
+       "severity": "low",
+       "category": "design",
+       "title": "Low mounds that people can walk over have outlines"
+      }
+     ],
+     "remarks": {
+      "cartographer:central-steps-ledges": "794254c53a89",
+      "cartographer:east-steps-ledges": "ff701929343f",
+      "decorator:central-steps-arrow": "a1ddc2fded9f",
+      "decorator:east-steps-arrow": "d68832175475"
+     },
+     "redo": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ],
+     "done": [
+      "cartographer",
+      "decorator",
+      "compose"
+     ]
+    },
+    {
+     "round": 1,
+     "at": "2026-12-31",
+     "reviewed": {
+      "decor.svg": "790e75b1a010ed1e2bbf4541d6d0e12193a8b89b",
+      "drawing.svg": "c5d609c29bd8de79e6ea01260f8da7d8f19c768b",
+      "labels.json": "a23fb3de939b5be8d3722c1de5516b8305bda298",
+      "map.svg": "0534ecf8e15a513db028eff0469b62157aa6a30f"
+     },
+     "sent_back": false,
+     "findings": [],
+     "remarks": {
+      "cartographer:central-steps-ledges": "794254c53a89",
+      "cartographer:east-steps-ledges": "ff701929343f",
+      "decorator:central-steps-arrow": "a1ddc2fded9f",
+      "decorator:east-steps-arrow": "d68832175475"
+     }
+    }
+   ],
+   "ticket": true,
+   "redo": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "done": [
+    "cartographer",
+    "decorator",
+    "compose"
+   ],
+   "end": {
+    "at": "2026-12-31",
+    "how": "r1: no open medium+",
+    "seen": [
+     "cartographer:central-steps-ledges",
+     "cartographer:east-steps-ledges",
+     "decorator:central-steps-arrow",
+     "decorator:east-steps-arrow"
+    ],
+    "remarks": {
+     "cartographer:central-steps-ledges": "794254c53a89",
+     "cartographer:east-steps-ledges": "ff701929343f",
+     "decorator:central-steps-arrow": "a1ddc2fded9f",
+     "decorator:east-steps-arrow": "d68832175475"
+    },
+    "inputs": {
+     "surveyor": {
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+     },
+     "cartographer": {
+      "cartographer.feedback.json": "f397c66792d176586f08f001cf11212ef75c0c71",
+      "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+      "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+     },
+     "decorator": {
+      "decorator.feedback.json": "4081c0a71a5aad2afb9f05be3f63621c572dd79b",
+      "drawing.svg": "c5d609c29bd8de79e6ea01260f8da7d8f19c768b",
+      "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+      "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+      "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+      "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+      "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+     }
+    }
+   }
   }
  ],
  "history": [
@@ -220,6 +364,26 @@
    "by": "reviewer",
    "at": "2026-12-27",
    "what": "loop 2 completed: r0: no open medium+"
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "loop 3 started: regeneration ticket #929; first the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r0: open for the roles: 2 medium, 2 low, sent back from the cartographer"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 r1: open for the roles: none"
+  },
+  {
+   "by": "reviewer",
+   "at": "2026-12-31",
+   "what": "loop 3 completed: r1: no open medium+"
   }
  ]
 }

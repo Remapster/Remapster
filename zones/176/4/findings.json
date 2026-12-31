@@ -122,6 +122,65 @@
     "E-12": "unchanged, south end of the pool; clean"
    },
    "summary": "The map is right in its ways, passages, ledges, door and pool. The bank beside the pool has its ledge now and the way to 176/1 has solid sides. Only one small blemish is left, for compose: a rock step too many in I-7."
+  },
+  {
+   "loop": 3,
+   "round": 0,
+   "at": "2026-12-31T06:37Z",
+   "reviewed": {
+    "decor.svg": "24b699b2615e78db07dc201999adf16ddf09a08e",
+    "drawing.svg": "d521ebd30953512ba45a5a7f83fb4693ea4742e0",
+    "labels.json": "64561634fbf1149cbf37aca89803e2878f37d55c",
+    "map.svg": "d4ce8b30ee2ef3c7742bc5d4f1b0b247b37f822f"
+   },
+   "coverage": {
+    "H-7": "cave bend and its walls join, way south to the crossing open",
+    "I-7": "ledge-123 to ledge-126 cross the tunnel from wall to wall, no stair lines left, drop-steps points down to the east with floor on both sides",
+    "H-8": "ledge-109 joins both walls, drop-ne crosses it to the low side",
+    "I-8": "tunnel with two clean walls, open at both ends",
+    "M-4": "way to 176/1 is open, solid sides fade out as a cave way should",
+    "K-5": "north-west corner of the big chamber, wall whole",
+    "J-6": "tunnel bend with both walls clean, open at both ends",
+    "K-6": "tunnel opens into the big chamber, nothing across the mouth",
+    "L-5": "way to 176/1 leaves the big chamber open, walls join",
+    "M-5": "way north with two whole walls, no seam at the cut",
+    "L-6": "east wall of the big chamber, whole",
+    "D-8": "tunnel bend with two whole walls, darker tone fits its low level",
+    "E-8": "tunnel with two whole walls, clean",
+    "F-7": "loop tunnel, both walls whole",
+    "G-7": "loop tunnel, both walls whole; the faint tone step at b3 is the height shade of the sloping way",
+    "F-8": "ledge-105 joins both walls, drop-nw points to the low side",
+    "G-8": "ledge-107 joins both walls, drop-n points to the low side",
+    "J-7": "drop-steps ends on clear low floor; tunnel walls whole",
+    "K-7": "chamber wall whole; mound-14 and mound-15: each is a rock table with upright sides about 1 yalm high in the 3D view, kept as a free rock (W-08)",
+    "J-8": "tunnel opens into the big chamber, nothing across it",
+    "K-8": "south wall whole; mound-13 is a rock table with upright sides about 1 yalm high in the 3D view, kept as a free rock (W-08)",
+    "L-7": "east wall whole; mound-15 is a rock table with upright sides about 1 yalm high in the 3D view, kept as a free rock (W-08)",
+    "L-8": "ledge-112 joins both walls, drop-passage points down into the big chamber, as people only arrive here",
+    "D-9": "wide tunnel, both walls whole",
+    "D-10": "bend, both walls whole",
+    "E-9": "tunnel bend, both walls whole",
+    "E-10": "ledge-111 joins both walls, drop-west points to the low side; a wing of its head touches the slanted ledge but it reads well",
+    "F-9": "ledge-106 joins both walls, drop-sw points to the low side",
+    "G-9": "ledge-108 joins both walls, drop-s points to the low side",
+    "F-10": "chamber with whole walls, its three ways open",
+    "G-10": "tunnel bend, both walls whole",
+    "H-9": "ledge-110 joins both walls, drop-se points to the low side",
+    "I-9": "tunnel bend, both walls whole",
+    "H-10": "tunnel bend, both walls whole",
+    "I-10": "round end chamber, closed all round, a true dead end",
+    "L-9": "way to 176/5 is open, solid sides fade out",
+    "E-11": "pool filled up to its line; ledge-122 ends open at the slope on purpose; walls join",
+    "E-12": "south end of the pool, closed and filled to its line",
+    "F-11": "tunnel to door _4w8, both walls whole",
+    "G-11": "door _4w8 open, hall wall whole; the mounds are steep rock tables with jars and chests, by the 3D view, so people walk round them and their outlines are right (W-08)",
+    "H-11": "hall outline follows the texture; the mounds are steep rock tables with jars and chests, by the 3D view, so people walk round them and their outlines are right (W-08)"
+   },
+   "remarks": {
+    "cartographer:steps-ledges": "followed: ledge-123 to ledge-126 cross the whole tunnel, end on both walls and drop to the east",
+    "decorator:steps-arrow": "followed: no stair line is left; drop-steps crosses the easternmost ledge from about (1183,888) to (1227,894), with floor free on both sides"
+   },
+   "summary": "The four rock steps in I-7 are now four ledges from wall to wall with one red arrow, as both remarks ask, and the thin stair lines are gone. The ways, passages, crossings, door and pool are right as before. Nothing new is raised."
   }
  ],
  "findings": [
@@ -140,7 +199,7 @@
    ],
    "severity": "low",
    "category": "wrong",
-   "status": "open",
+   "status": "fixed",
    "loop": 1,
    "raised": 0,
    "title": "A fifth rock step that the cave does not have",
@@ -166,6 +225,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "compose still draws step-1.half0 between step-1 and step-2; nothing changed there"
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "step-1.half0 is gone with the other stair lines; the tunnel has only the four ledges"
     }
    ]
   },

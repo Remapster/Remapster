@@ -36,12 +36,28 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "0aae350c25af919ae7e2ee43924f700e68b8686b",
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "8e92243fc3e8868e24e00c054bbbdceaf27315f6"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "pool-shore",
-   "text": "The pool against the east wall of the pool chamber is cut out of the floor, as the game map tints it. Its shore was rounded in r1 (F001): the water and its edge have to follow the new points on the side of the floor: 926,857 920,859 914,865 908,872 903,879 899,885 897,890 897,895 899,901 903,907 907,914 911,921 916,928 922,933 928,934. On the east it reaches the wall.",
    "applies_to": {
     "box": [
      896,
@@ -50,6 +66,8 @@
      936
     ]
    },
+   "id": "pool-shore",
+   "text": "The pool against the east wall of the pool chamber is cut out of the floor, as the game map tints it. Its shore was rounded in r1 (F001): the water and its edge have to follow the new points on the side of the floor: 926,857 920,859 914,865 908,872 903,879 899,885 897,890 897,895 899,901 903,907 907,914 911,921 916,928 922,933 928,934. On the east it reaches the wall.",
    "for": [
     "decorator",
     "reviewer"
@@ -71,18 +89,16 @@
   },
   {
    "id": "rock-faces",
-   "text": "Three ledges part the upper way from the lower one, 8 to 10 yalm high: (874,668) to (921,607), (996,1001) to (1057,1049), (1120,1383) to (1181,1427). The game map draws the last one as an open junction and leaves out the lower way at the other two. The line stands at the top edge of the rock. The data does not say whether people jump down there; the arrows are the decorator's, by F002.",
+   "text": "Three ledges part the upper way from the lower one, 8 to 10 yalm high: (874,668) to (921,607), (996,1001) to (1057,1049), (1120,1383) to (1181,1427). The game map draws the last one as an open junction and leaves out the lower way at the other two. The line stands at the top edge of the rock. stops.geojson now has a drop at each: a simulated walker gets down there, and back up only by another way round. The red arrows (F002) fit that.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "crossing",
-   "text": "Two tunnels cross and do not meet. The upper one, from the west and turning south, lies on top with solid edges; the west wall of the lower one is dashed under it.",
    "applies_to": {
     "box": [
      876,
@@ -91,6 +107,8 @@
      790
     ]
    },
+   "id": "crossing",
+   "text": "Two tunnels cross and do not meet. The upper one, from the west and turning south, lies on top with solid edges; the west wall of the lower one is dashed under it.",
    "for": [
     "decorator",
     "reviewer"
@@ -100,8 +118,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "tunnels-touch",
-   "text": "The west tunnel and the ramp of the west loop touch here but are about 10 yalm apart in height. They share one wall line on purpose.",
    "applies_to": {
     "box": [
      776,
@@ -110,6 +126,8 @@
      776
     ]
    },
+   "id": "tunnels-touch",
+   "text": "The west tunnel and the ramp of the west loop touch here but are about 10 yalm apart in height. They share one wall line on purpose.",
    "for": [
     "reviewer"
    ],
@@ -118,8 +136,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "pedestals",
-   "text": "The mounds of rock in the northern chamber, about 1.6 yalm high and more, with crates and jars on them, have no outline in my drawing since r1 (F003): plain floor lies there, for the decorator's circles. Centres and radii in px, from the texture: (1007,378) 6, (1019,377) 6, (1009,407) 6, (1010,435) 6, (1037,443) 8, (1055,422) 8, (1034,405) 7, (1031,415) 7, (1058,399) 7, (1068,398) 6, (1054,470) 6, (1054,479) 6. They are no holes. The missing ledge lines round them are meant.",
    "applies_to": {
     "box": [
      1000,
@@ -128,6 +144,8 @@
      488
     ]
    },
+   "id": "pedestals",
+   "text": "The mounds of rock in the northern chamber, about 1.6 yalm high and more, with crates and jars on them, have no outline in my drawing since r1 (F003): plain floor lies there, for the decorator's circles. Centres and radii in px, from the texture: (1007,378) 6, (1019,377) 6, (1009,407) 6, (1010,435) 6, (1037,443) 8, (1055,422) 8, (1034,405) 7, (1031,415) 7, (1058,399) 7, (1068,398) 6, (1054,470) 6, (1054,479) 6. They are no holes. The missing ledge lines round them are meant.",
    "for": [
     "decorator",
     "reviewer"
@@ -138,22 +156,41 @@
   },
   {
    "id": "way-to-map-1",
-   "text": "The two passages to 176/1 at (768,833) and (831,896) lead into the same chamber on that map, so the floor past them is one piece, shaped after the game map. Its south-west side fades out.",
    "applies_to": {
     "box": [
-     745,
+     716,
      832,
      832,
-     933
+     950
     ]
    },
+   "text": "By the remark drop-to-map-1-ledge. The passages to 176/1 at (768,833) and (831,896) lead onto one high floor, about -10, which now is ordinary floor (floor-20) and ends at the ledge ledge-11: 746,870 752,874 758,883 765,899 773,909 779,917 791,931. South-west of it lies the low ground of 176/1, about -20: a strip 32 px deep (floor-22) that fades out. People only get down here, not back up. The red one-way arrow is the decorator's: across the ledge near (768,903), head to the south-west. This map's data stops at x 832 and y 832, so the pictures show nothing here; mg view --of zone does, from below the roof (at 765,892, height 2, pitch -90).",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "low-strip-is-cut-off",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     716,
+     868,
+     794,
+     950
+    ]
+   },
+   "text": "svgq reach calls the strip south-west of ledge-11 an island. It is meant: it is the ground of 176/1 below a one-way drop. Reach also calls the two sides about level, because this map's height data does not cover the place.",
+   "for": [
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   },
   {
    "id": "not-on-game-map",
@@ -196,6 +233,22 @@
    },
    "outputs": {
     "drawing.svg": "16dba9b647e59fbc459082d2b659d02982059064"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "0aae350c25af919ae7e2ee43924f700e68b8686b",
+    "edges.geojson": "2e37474cf81e0f40f48e99279dc683b2b78db1d8",
+    "features.geojson": "559e4a1c9f92f44d168c5d7e32bf30721a1235cf",
+    "frame.json": "8ccedb748db36533e821e653aaa4a3289a71846f",
+    "trim.json": "b32bb9093e1a65fac31055244e940df051719de8",
+    "walkable.geojson": "8e92243fc3e8868e24e00c054bbbdceaf27315f6"
+   },
+   "outputs": {
+    "drawing.svg": "df54627a1c5ddf68fec485e3babd49b583d34b02"
    }
   }
  ]

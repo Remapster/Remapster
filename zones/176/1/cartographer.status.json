@@ -53,50 +53,46 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "f397c66792d176586f08f001cf11212ef75c0c71",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "f397c66792d176586f08f001cf11212ef75c0c71",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
-   "id": "green-hollows",
-   "text": "Three hollows are cut out of the floor on purpose, with a line round each: one at the east wall of the central caves and two beside the walkway in the south chamber. The game map fills them green and the data flags water in them, so I take them for water and gave them no pit mark. The decorator should fill them; until then they show bare paper. If the decision is that they are dry, they become pits (W-12).",
-   "applies_to": {
-    "box": [
-     1022,
-     886,
-     1078,
-     972
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "green-hollows-south",
-   "text": "The two hollows of the south chamber, west and east of the raised walkway: see green-hollows. The fill ends at the walkway's edges; the walkway stays floor.",
-   "applies_to": {
-    "box": [
-     1226,
-     1508,
-     1334,
-     1620
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "dark-gravel",
-   "text": "The other water the brief lists is drawn as plain floor on purpose: the pictures show dark gravel in shallow dips and the game map shows plain ground there. Water put there would lie hidden under the floor.",
    "applies_to": {
     "box": [
      1500,
@@ -105,6 +101,8 @@
      1830
     ]
    },
+   "id": "dark-gravel",
+   "text": "The other water the brief lists is drawn as plain floor on purpose: the pictures show dark gravel in shallow dips and the game map shows plain ground there. Water put there would lie hidden under the floor.",
    "for": [
     "decorator",
     "reviewer"
@@ -114,8 +112,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "south-chamber-walkway",
-   "text": "The walkway at about -3 yalm runs over the chamber floor at about -11. Its two edges are ledges, as on the game map. It crosses the floor on two rock bridges, near (1258,1498) and (1303,1631); the dashed lines are the rock and the hollows' rims under them.",
    "applies_to": {
     "box": [
      1220,
@@ -124,17 +120,17 @@
      1690
     ]
    },
+   "id": "south-chamber-walkway",
+   "text": "The walkway at about -3 yalm runs over the chamber floor at about -11. Its two edges are ledges, as on the game map. It crosses the floor on two rock bridges, near (1258,1498) and (1303,1631); the dashed lines are the rock and the pits' rims under them.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-27"
+   "at": "2026-12-31"
   },
   {
-   "id": "norg-way",
-   "text": "The way to Norg is on this map though the game map leaves it out. It is drawn to the zone line at (766,174) and about 50 px past it. The data's tunnel goes on to (577,30), but that is past the zone line, so it is left out.",
    "applies_to": {
     "box": [
      570,
@@ -143,6 +139,8 @@
      190
     ]
    },
+   "id": "norg-way",
+   "text": "The way to Norg is on this map though the game map leaves it out. It is drawn to the zone line at (766,174) and about 50 px past it. The data's tunnel goes on to (577,30), but that is past the zone line, so it is left out.",
    "for": [
     "decorator",
     "reviewer"
@@ -152,8 +150,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "plank-chamber",
-   "text": "The game map leaves this chamber out. The planks are laid floor with straight walls, the lower rock east of them is natural ground, with a ledge between the two (see plank-edge). The holes in the planks are broken boards, not pits. Plank steps lead down from the south, about (365,768) to (391,792): stairs for the decorator, open at both ends.",
    "applies_to": {
     "box": [
      344,
@@ -162,6 +158,8 @@
      800
     ]
    },
+   "id": "plank-chamber",
+   "text": "The game map leaves this chamber out. The planks are laid floor with straight walls, the lower rock east of them is natural ground, with a ledge between the two (see plank-edge). The holes in the planks are broken boards, not pits. Plank steps lead down from the south, about (365,768) to (391,792): stairs for the decorator, open at both ends.",
    "for": [
     "decorator",
     "reviewer"
@@ -171,8 +169,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "side-burrows",
-   "text": "The five narrow burrows in the walls of the south-east chamber are left out on purpose: they lead nowhere, are not joined to the walked floor and the game map has none.",
    "applies_to": {
     "box": [
      1672,
@@ -181,6 +177,8 @@
      1860
     ]
    },
+   "id": "side-burrows",
+   "text": "The five narrow burrows in the walls of the south-east chamber are left out on purpose: they lead nowhere, are not joined to the walked floor and the game map has none.",
    "for": [
     "reviewer"
    ],
@@ -189,8 +187,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "door-w5-tunnel",
-   "text": "The brief warns of floor behind door _4w5. It is the tunnel from the chamber to that door and on to map 176/2, and the game map draws it as open way, so it is floor with walls and no room.",
    "applies_to": {
     "box": [
      1768,
@@ -199,6 +195,8 @@
      1842
     ]
    },
+   "id": "door-w5-tunnel",
+   "text": "The brief warns of floor behind door _4w5. It is the tunnel from the chamber to that door and on to map 176/2, and the game map draws it as open way, so it is floor with walls and no room.",
    "for": [
     "decorator",
     "reviewer"
@@ -208,8 +206,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-ledge",
-   "text": "The two ways to map 176/2 lie some 10 yalm above the ring of tunnels. The line is the top of that drop; I have not checked whether people can jump down it.",
    "applies_to": {
     "box": [
      1636,
@@ -218,6 +214,8 @@
      1350
     ]
    },
+   "id": "east-ledge",
+   "text": "The two ways to map 176/2 lie some 10 yalm above the ring of tunnels. The line is the top of that drop; I have not checked whether people can jump down it.",
    "for": [
     "decorator",
     "reviewer"
@@ -227,28 +225,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "plank-stage",
-   "text": "The north end of the planks is a stage 1.5 yalm above the rest. Its edge is a ledge along y 652. The gap at x 378 to 387 is meant: a small rope ramp leads up there, and the short piece west of it is the rest of the ledge, no stray line.",
-   "applies_to": {
-    "box": [
-     370,
-     644,
-     420,
-     660
-    ]
-   },
-   "for": [
-    "decorator",
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-27"
-  },
-  {
-   "id": "plank-edge",
-   "meant": true,
-   "text": "The ledge along the planks' east edge closes off the rock beside them, and that is meant. It is drawn as on map 176/3 (F005). The visible drop is 1.1 to 1.5 yalm and a rope fence runs along it, but the floor people stand on drops only 0.87 yalm, the same on both maps, so by that measure they can step back up. No red arrow belongs here.",
    "applies_to": {
     "box": [
      388,
@@ -257,6 +233,9 @@
      782
     ]
    },
+   "id": "plank-edge",
+   "meant": true,
+   "text": "The ledge along the planks' east edge closes off the rock beside them, and that is meant. It is drawn as on map 176/3 (F005). The visible drop is 1.1 to 1.5 yalm and a rope fence runs along it, but the floor people stand on drops only 0.87 yalm, the same on both maps, so by that measure they can step back up. No red arrow belongs here.",
    "for": [
     "decorator",
     "reviewer"
@@ -264,6 +243,103 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "central-steps",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     960,
+     992,
+     1046,
+     1080
+    ]
+   },
+   "text": "Remark central-steps-ledges: four rock steps of about 2 yalm, ledge-44 to ledge-47 from north to south, high side south. They are no stairs: take out the thin stair lines there. People get down northwards over ledge-44, ledge-46 and ledge-47 and not back up, so the red arrow points north. ledge-45 is walked both ways round its east end: its free end at (1016,1031) and the gap to the wall are meant, so keep the arrow off that gap. The wall beside it (wall-19, x 1007 to 1030) was moved out by up to 4 px to the edge of the rock, as compose closed the gap otherwise. The floor between the ledges is cut off from one side on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "east-steps",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     1390,
+     904,
+     1470,
+     986
+    ]
+   },
+   "text": "Remark east-steps-ledges: four rock steps of about 2 yalm, ledge-48 to ledge-51 from north to south, high side north, each from wall to wall. They are no stairs: take out the thin stair lines there. People get down southwards and never back up, so the red arrow points south. The floor between the ledges is cut off on purpose.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pit-h7",
+   "applies_to": {
+    "box": [
+     1022,
+     886,
+     1078,
+     972
+    ]
+   },
+   "text": "F007: the deep hollow at the east wall of the central caves is a dry pit, ledge-t68c4f with data-pit. compose fills it brown: no green or water here. The game map tints more ground than the pit. The gravel shelf west and north of it, about x 1026 to 1055, is now floor: the unseen wall runs along its inner rim, at the height of the shelf. The walkable data leaves the shelf out only where it carries the water flag, as with the other dark gravel. That people can stand there is read from the data, not tried in the game. The low bank down to the shelf has no ledge, like the other gravel dips; its height could not be measured.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "pits-south",
+   "applies_to": {
+    "box": [
+     1226,
+     1508,
+     1334,
+     1620
+    ]
+   },
+   "text": "F007: the two hollows beside the raised walkway are dry pits, ledge-t25a07 and ledge-t295ee with data-pit. compose fills them brown: no green or water here. Each is one closed line, so the walkway's edge along a pit is part of the pit's line; ledge-t5b001, ledge-1, ledge-52 and ledge-53 are the rest of the walkway's edges.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "plank-stage",
+   "applies_to": {
+    "box": [
+     370,
+     644,
+     420,
+     660
+    ]
+   },
+   "text": "F009: the plank stage at the north end, about 1.5 yalm high with a rope ramp, has no line on purpose (W-05). Map 176/3 shows the same chamber, so if it has a line there, it should go too; this folder does not show that drawing.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -310,6 +386,38 @@
    },
    "outputs": {
     "drawing.svg": "b02fdd49c5e7afa04fde9d2f36176fbe94e474cd"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "f397c66792d176586f08f001cf11212ef75c0c71",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   },
+   "outputs": {
+    "drawing.svg": "81b243703758261747fdd0753f14e309303230b2"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "f397c66792d176586f08f001cf11212ef75c0c71",
+    "edges.geojson": "5b91456df59e14817fdb96c8610098a4144b723a",
+    "features.geojson": "ddf8c1afe2bb087c232b6abadab2a86ff4e8c21d",
+    "frame.json": "8bd6537930ae73f969cb0afb117d80b542e63049",
+    "trim.json": "e2552aeb949b488c56827c2de50a7ecbfd662b51",
+    "walkable.geojson": "837a498923120809d0373bad514efbab4fa1d66a"
+   },
+   "outputs": {
+    "drawing.svg": "c5d609c29bd8de79e6ea01260f8da7d8f19c768b"
    }
   }
  ]

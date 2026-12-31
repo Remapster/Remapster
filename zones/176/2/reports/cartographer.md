@@ -1,22 +1,17 @@
-# Report, map 176/2, round r1
+# Report, map 176/2, round r0 of the regeneration
 
 ## This round
-- F001: the shore of the pool is rounded; the ends stay on the wall.
-- F003: the eight outlines of the mounds in the northern chamber are out, plain floor lies there. The decorator draws the circles.
-- Nothing else changed. The drops check now also lists the sides of the mounds; that is meant.
+- drop-to-map-1-ledge: done. A natural ledge line runs across the way to the south-west at F-7, on the seven points of the remark. The two walls end on it, at (746,870) and (791,931). The floor north-east of it is ordinary floor up to the line. South-west of it lies a strip of low ground 32 px deep, which fades out.
+- I checked the place in the 3D view of the whole zone. The high floor breaks off there from north-west to south-east. The remark's line lies in the rock face, up to about 12 px from its top edge as I read it by eye in the north and a few px in the south. I kept the remark's points.
+- Nothing else in the drawing changed.
 
-## What I drew
-- All walls as natural rock, following the traced lines, with fewer points and closed corners. Floor is natural ground throughout.
-- Three ledges at the rock faces, the crossing of the two tunnels on two levels, the opening of door _4w6 at its true width.
-- The parts the game map leaves out: northern chamber, northern hall, lower way, west tunnel.
-
-## Moved or left out on purpose
-- wall-t03735 lies under water in the pool, and wall-tff68e is a jag in a rock face: both left out.
-- The traced line at each rock face zigzags halfway down; the ledge runs smoothly along the top edge instead.
-- Steps of 1 to 1.5 yalm and a few yalm long inside the tunnels have no line. Most of the larger drops the check still lists are in the lower trim, outside the box the surveyor gives for it.
-- The height tone is left as mapgen sets it: a stronger one was refused, as the scale has a fixed least span.
+## As before
+- All walls as natural rock, floor as natural ground. Three ledges at the rock faces, the crossing of the two tunnels on two levels, the opening of door _4w6 at its true width.
+- The parts the game map leaves out are drawn: northern chamber, northern hall, lower way, west tunnel.
+- wall-t03735 (under water in the pool) and wall-tff68e (a jag in a rock face) are left out on purpose. The mounds of the northern chamber have no outline (F003).
+- The six drops the check still lists are 1.0 to 1.3 yalm high and at most 2.3 yalm long, at the mounds and round the pool. They have no line on purpose.
 
 ## Unsure
+- The new ledge shows no clear shadow on its low side in the preview. This map's height data stops before the place, which is the likely reason. I added none by hand.
 - Water: the brief lists it in five places. Only the pool near (920,892) is cut out; the other four are floor (handoff `dark-beds-are-floor`).
-- Whether people can jump down the three rock faces.
-- The floor past the two western passages is shaped after the game map, not measured.
+- The walls between the edge of the data and the ledge are shaped after the game map, not measured.
