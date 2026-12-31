@@ -323,6 +323,32 @@
     "decorator:covered-way-arrow-j8": "followed: small red arrow across the step, pointing east and a little down"
    },
    "summary": "The drawing is sound: all six remarks are followed, every way is open and walls and coasts join. The numbers of the Halvung signs do not all stand clear yet: those of z1p6 and z1p0 lie on a wall and on the coast. The teleport to Aht Urhgan Whitegate has no name, and nothing shows the jump to the south islet."
+  },
+  {
+   "loop": 2,
+   "round": 1,
+   "at": "2026-12-31T08:06Z",
+   "reviewed": {
+    "decor.svg": "183773593ad49510ac0997e1c9119cd91a8385d6",
+    "drawing.svg": "ce3716fd094f3a292063697c23efdddd48968e3f",
+    "labels.json": "e827cea635e7f134f8a84ec3ecf389ce37eef6a8",
+    "map.svg": "02c929b9225fd10b9215ba273062fb5afc6e390e"
+   },
+   "coverage": {
+    "K-5": "Aht Urhgan Whitegate stands small and pale on two lines, about 7 px clear of the covered way and well below the volcano foot",
+    "K-6": "the new name ends about 18 px above the room, so it reads as belonging to the teleport there; walls unchanged",
+    "L-6": "unchanged and clean; ledge-3 and hut-1 as before",
+    "I-6": "unchanged, Alzadaal Undersea Ruins clear above wall-116",
+    "J-6": "Halvung unchanged; the new name stands above it across the grid line, clearly smaller and paler, so the two do not read as one",
+    "G-7": "unchanged: the number 1 of z1p6 still lies across the rampart wall, F014",
+    "H-7": "unchanged: the sign of z1p6 still covers a bend of the rampart wall, F015; wall-9 still ends square, F007",
+    "G-8": "unchanged: turret and ramp clear, wall-7 narrows; the foot of the number of z1p6 reaches in, F014",
+    "H-8": "unchanged: the lower end of the sign of z1p6 on wall-1, F015; wall-8 still ends square, F007",
+    "I-10": "unchanged: the south tip still shows nothing of the jump to the islet, F016",
+    "I-11": "unchanged and clean; the sea between the tip and the islet shows no jump, F016",
+    "I-12": "unchanged: islet lines at full strength, no jump and no key, F016"
+   },
+   "summary": "The teleport to Aht Urhgan Whitegate has its name now, clear of everything, and nothing else changed. What is left is for compose and data: two map numbers and three signs on walls, two square wall ends, and the jump to the south islet."
   }
  ],
  "findings": [
@@ -659,6 +685,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "wall-7, wall-10 and wall-11 now narrow at their open ends; wall-8 at (984, 1012) and wall-9 at (1080, 951) are still cut off square. For compose, low."
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: wall-8 at (984, 1012) and wall-9 at (1080, 951) still end square. For compose."
     }
    ]
   },
@@ -906,7 +939,7 @@
    ],
    "severity": "medium",
    "category": "missing",
-   "status": "open",
+   "status": "fixed",
    "loop": 2,
    "raised": 0,
    "title": "The teleport to Aht Urhgan Whitegate has no name",
@@ -928,6 +961,13 @@
      "changed": [
       "door.aht-urhgan-whitegate"
      ]
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "fixed",
+     "text": "Aht Urhgan Whitegate stands north-west of the room on two lines, type door, small and pale, without arrow; it is clear of the volcano, the covered way and Halvung. The reason for not taking the north-east is good."
     }
    ]
   },
@@ -959,6 +999,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: the number of z1p6 lies across wall-1 and that of z1p0 on the coast wall-112. For compose, as mapgen places the numbers; this is the part of the ticket that is still missing."
     }
    ]
   },
@@ -991,6 +1038,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: the signs of z1p6, z1p4 and z1pg still lie on wall-1, wall-33 and wall-89. For compose."
     }
    ]
   },
@@ -1018,6 +1072,13 @@
      "by": "reviewer",
      "status": "open",
      "text": "raised"
+    },
+    {
+     "loop": 2,
+     "round": 1,
+     "by": "reviewer",
+     "status": "open",
+     "text": "unchanged: neither the dashed line nor the key between (1152, 1327) and (1150, 1492) is on the map. For data."
     }
    ]
   }
