@@ -1,11 +1,12 @@
 # Report, map 175/2, round r0
 
-- **F001, fixed.** The way west out of the chamber at L-13 is closed with a natural wall at about x 1487. The floor west of it is taken out and the two side walls end at the new wall. Views from both sides show the rock there, and nothing lies beyond x 1472.
-- Everything else is left as in the approved original. There were no remarks.
+- **no-ledge-m-8, done.** The ledge across the tunnel in M-8 (`ledge-14`) had come over from the original, 195/16, and is taken out. Checked here: the height map rises evenly from 17.4 yalms at x 1680 to 23.1 at x 1720 along the middle of the tunnel, and the 3D view shows a plain slope. The two side walls are unchanged.
+- **The ledge in L-7 stays** (`ledge-13`), as the same remark says. The floor drops about 2 yalms to the east there.
+- The other 12 ledges were measured too, and each stands on a drop of about 4 to 5 yalms. Nothing else in the drawing was changed.
+- The way west at L-13 stays closed, from the last run (F001).
 
 ## Unsure
 
-- The brief lists no difference from the original, and the walkable floor in the data runs on through the rock to x 1472. The rock is plain in the 3D views and the game map draws the chamber closed, so the wall follows those. Whether a player can walk through the rock in the game was not tested.
-- The original, 195/16, cannot be viewed from this sandbox, so whether the same rock stands there is unchecked.
-- With the west closed, no drawn floor leads into the pocket at L-12 and L-13. It is kept, because an open shaft in the ceiling at L-12, with broken slabs under it, looks like the way in, and people can drop out over ledge-5. Which place above the shaft leads to was not traced.
-- `finish` still lists the drops along the two sides of the old way west (left out on purpose) and two small ones elsewhere, at (731, 1185) and (228, 1057), that this round did not touch.
+- The pocket at L-12 and L-13 has no way in on foot. A ceiling shaft with broken slabs under it looks like the way in, and the way to 175/3 beside it has a second one. The brief lists only one arrival from 175/1 here, at the second shaft. Where the first shaft comes from was not traced.
+- The original cannot be viewed from this sandbox, so its step in M-8 is known only from the remark.
+- `reach` still says that some exits do not join. The wings of this map are separate, as on the original. It names exit z4vc in D-4 as new only because the largest joined area is another one now; the handoff says so.
