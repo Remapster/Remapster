@@ -1,19 +1,22 @@
-# Report, map 16/0, round r0 of the regeneration for remark yard-fences-missing
+# Report, map 16/0, round r0 of the regeneration for remarks spire-ground-plain-floor and close-shut-ruin-door
 
-**Remark yard-fences-missing: done**
-- Pieces 1 to 14 are drawn as built walls, wall-91 to wall-106, at the measured places. Pieces 11 and 13 are two lines each.
-- Piece 1 ends at 973,1096, on the line of the island's edge, and not at 974, so that it does not poke out.
-- Piece 4 starts on wall-79 at 962,1211, so that it joins piece 10 and the fence there.
-- Piece 15 and the two places without a fence: nothing added. No drawn fence was moved or taken out, and no floor changed.
+**Remark spire-ground-plain-floor: done**
+- floor-90, the way that faded out, is gone. floor-17 runs on through the points of the remark, without a seam.
+- wall-ta0d58 takes the same points as natural wall and is now one closed outline round the island, the way and the Spire's ground.
+- wall-20 and wall-21 stay, with the 12 px open between them.
 
-**Remark openings-are-pits: was done, checked again**
-- The seven openings have data-pit="1" and their lines are as they were. The way and the round platform in the large one are floor.
+**Remark close-shut-ruin-door: done**
+- wall-22 is now one straight built wall from 1219,1200 to 1270,1200. wall-23 is part of it and gone as a line of its own. The other ruined walls are as they were.
+
+**Remarks openings-are-pits and yard-fences-missing: were done, nothing changed**
+- The seven openings still have data-pit="1", and the fence pieces wall-91 to wall-106 are all there.
 
 **Looked at**
-- Every part of the island is still connected. Some ways in the yard are now narrow, about 5 to 7 px from line to line: near 872,1083, 865,1157, 919,1138, 941,1093 and 945,1316. They are open in the preview and keep the measured width.
+- The whole map in the preview, and both changed places up close. The way to the Spire is open, about 9 px wide at its narrowest.
+- The two short drops without a line that finish names, near 830,1129 and 846,1064, are a plant and a gravestone in the yard. They need no line.
 
 **Unsure**
-- Whether wall-64 to wall-84, drawn before the remark, were each tried in the game. The way to the north-west of the island depends on wall-64 and wall-65.
-- Whether people really fit through the narrow ways named above. The pictures show no fence across them.
-- About a dozen free-standing ruins of 12 to 13 px on the other islands are not drawn, though wall-33 is as short.
+- The preview still has the exit arrow and the name of the last run on the Spire's ground. They are the decorator's to change.
+- Whether wall-64 to wall-84, drawn before remark yard-fences-missing, were each tried in the game. The way to the north-west of the island depends on wall-64 and wall-65.
+- Whether people fit through the narrow ways in the yard, about 5 to 7 px from line to line.
 - The game map shows neither fences nor ruins, and could not be lined up exactly with the data. Positions follow the data.
