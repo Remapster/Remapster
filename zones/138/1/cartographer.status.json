@@ -1,7 +1,7 @@
 {
  "format": "remapster-status/2",
  "role": "cartographer",
- "state": "pending",
+ "state": "review",
  "history": [
   {
    "by": "cartographer",
@@ -19,12 +19,43 @@
    "by": "coordinator",
    "at": "2026-12-27",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "f059d28464b8d497c67b45eab7af691e6ecf7a1d",
+    "edges.geojson": "58b1dd3a150b0e3552b940cca289e3056150024b",
+    "features.geojson": "caf8363b3f9eed5085ac6f09a31fcaeb7b79150a",
+    "frame.json": "8e754dca4453e7936b1a39bfadd1e2c134520689",
+    "trim.json": "ecce246f8b36cb1bf6d8d003ab4f543b0fd0eef3",
+    "walkable.geojson": "98ca49da4f0792d4f37ed2d0167d45530ae6ab48"
+   }
   }
  ],
  "handoff": [
   {
-   "id": "west-side-ways-closed",
-   "text": "The two low side ways beside the west gate end at a wall at x 732 (places 2 and 3 of the brief's table: a door object fills each, with no floor behind). The original has them open; here their floor, walls and ledges west of x 732 are taken out, following E-11. The game map still draws lines there. The gate in the middle stays open to 138/2. Put no name or arrow at the side ways.",
+   "id": "west-gate-open",
+   "applies_to": {
+    "box": [
+     668,
+     976,
+     740,
+     1008
+    ]
+   },
+   "text": "The raised middle way at the west gate stays open to 138/2, as west-gate-way-open asks: no line across it, its floor runs on to x 672. The original 161/1 differs at floor-9, wall-t26cf2 and wall-1; its changes there are left out here on purpose. The 3D view shows a grille in the gate (door _3u3), which the zone's data lists as a door. It opens by the remark and that list; nobody in this run saw it move. It could become a marker.",
+   "for": [
+    "decorator",
+    "reviewer",
+    "editor"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
    "applies_to": {
     "box": [
      672,
@@ -33,6 +64,8 @@
      1020
     ]
    },
+   "id": "west-side-ways-closed",
+   "text": "The two low side ways beside the west gate end at a wall at x 732 (places 2 and 3 of the brief's table: a door object fills each, with no floor behind). The original has them open; here their floor, walls and ledges west of x 732 are taken out, following E-11. The game map still draws lines there. The gate in the middle stays open to 138/2. Put no name or arrow at the side ways.",
    "for": [
     "decorator",
     "reviewer"
@@ -42,8 +75,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "west-markers",
-   "text": "The markers map_a (695, 974) and map_b (696, 1016) lie west of the closed side ways, where this map has no floor. No floor is drawn for them.",
    "applies_to": {
     "box": [
      688,
@@ -52,6 +83,8 @@
      1024
     ]
    },
+   "id": "west-markers",
+   "text": "The markers map_a (695, 974) and map_b (696, 1016) lie west of the closed side ways, where this map has no floor. No floor is drawn for them.",
    "for": [
     "decorator",
     "reviewer"
@@ -61,8 +94,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "east-tunnel-length",
-   "text": "The new last piece of the tunnel (place 1, floor to x 1491) is not drawn: E-02 draws the way past an exit as far as the game map does, about x 1350, and the original's way already runs to x 1384. The way to Xarcabard [S] is open.",
    "applies_to": {
     "box": [
      1304,
@@ -71,6 +102,8 @@
      1064
     ]
    },
+   "id": "east-tunnel-length",
+   "text": "The new last piece of the tunnel (place 1, floor to x 1491) is not drawn: E-02 draws the way past an exit as far as the game map does, about x 1350, and the original's way already runs to x 1384. The way to Xarcabard [S] is open.",
    "for": [
     "decorator",
     "reviewer"
@@ -80,8 +113,6 @@
    "at": "2026-12-27"
   },
   {
-   "id": "small-things",
-   "text": "Places 4 to 17 of the table are cages, crates, banners, lamps and pillars in the halls. They change no wall or floor, so the drawing stays as the original's there. The drops svgq still lists at (921, 857), (859, 1051) and (929, 1118) are the sides of crate stacks.",
    "applies_to": {
     "box": [
      780,
@@ -90,6 +121,8 @@
      1150
     ]
    },
+   "id": "small-things",
+   "text": "Places 4 to 17 of the table are cages, crates, banners, lamps and pillars in the halls. They change no wall or floor, so the drawing stays as the original's there. The drops svgq still lists at (921, 857), (859, 1051) and (929, 1118) are the sides of crate stacks.",
    "for": [
     "decorator",
     "reviewer"
@@ -97,6 +130,26 @@
    "units": "px",
    "by": "cartographer",
    "at": "2026-12-27"
+  },
+  {
+   "id": "low-floor-stairs",
+   "applies_to": {
+    "box": [
+     775,
+     839,
+     825,
+     1145
+    ]
+   },
+   "text": "Question for an editor: can players walk down to the low floor (height 20) round the raised halls? stops.geojson has an unseen wall, both ways, across each of the two stairs, at (793, 859 to 869) and (793, 1112 to 1127), and reachable.geojson leaves out the low floor, about 2300 square yalms on each side. The 3D view shows plain stairs with nothing across, and the game map draws this floor like the rest. As only the data speaks against it (F-03), the drawing keeps it at full strength and the stairs open. If nobody gets down there, the two stairs need a closing line, and F-03 (paler lines) or E-11 (left out) decides the rest.",
+   "for": [
+    "editor",
+    "reviewer",
+    "decorator"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
