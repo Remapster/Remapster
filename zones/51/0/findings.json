@@ -1412,6 +1412,18 @@
      "by": "reviewer",
      "status": "open",
      "text": "Looked at all four ponds again: the thin rim of floor behind them is unchanged. The cartographer did not run, and mamook-clearing-drop allows no other change in this correction. Open for a later round."
+    },
+    {
+     "loop": 3,
+     "round": 0,
+     "by": "cartographer",
+     "reply": "fixed",
+     "text": "At all four ponds the wall now runs along the pond's own edge on the far side, so no floor is left between them, and the floor touches the pond on its open side only: pond.south (wall-416), pond.southwest (wall-416), pond.north and pond.east (wall-410). The ponds keep their shape; each is an opening at the floor's edge now, no longer a hole inside it. The small spit of wall south-east of pond.south at (994, 1397) is gone too, as it only closed off part of the rim.",
+     "changed": [
+      "wall-416",
+      "wall-410",
+      "floor-1"
+     ]
     }
    ]
   }

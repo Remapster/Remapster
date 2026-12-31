@@ -54,19 +54,37 @@
    "by": "coordinator",
    "at": "2026-12-29",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "cartographer",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took drawing.svg into zones/",
+   "inputs": {
+    "cartographer.feedback.json": "25bf118be45fa986ad9f1b141c21f44fe24fc496",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
   {
    "id": "broad-ways",
-   "text": "Drawn anew for cartographer:broad-ways. Floor is now only the ways, hollows and pockets; all other land is plain, with no ledge in it. The walls follow the banks, about 2 yalms high. Where the ground is level, the line stands at the dense hedge that closes the way in the 3D, close to where the game map has its edge, so a wall with no drop beside it is meant.",
+   "text": "Drawn in the last run for cartographer:broad-ways. Floor is now only the ways, hollows and pockets; all other land is plain, with no ledge in it. The walls follow the banks, about 2 yalms high. Where the ground is level, the line stands at the dense hedge that closes the way in the 3D, close to where the game map has its edge, so a wall with no drop beside it is meant.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
    "id": "walkable-land",
@@ -81,17 +99,16 @@
   },
   {
    "id": "further-ways",
-   "text": "Four pieces are not on the game map or are joined differently: the sunken way from (715, 1455) by (800, 1540) to (710, 1640), the way from (850, 1510) up to the pond at (880, 1427), the way from (1490, 947) to the eastern watchtower, and the two pockets at tunnel mouths (tunnel-pocket, mamook-clearing).",
+   "text": "Five pieces are not on the game map or are joined differently: the sunken way from (715, 1455) by (800, 1540) to (710, 1640), the way from (850, 1510) up to the pond at (880, 1427), the way from (1490, 947) to the eastern watchtower, the two pockets at tunnel mouths (tunnel-pocket, mamook-clearing), and the hollow of cartographer:hollow-g9.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
-   "id": "mamook-clearing",
    "applies_to": {
     "box": [
      550,
@@ -100,18 +117,18 @@
      1762
     ]
    },
+   "id": "mamook-clearing",
    "meant": true,
-   "text": "The clearing at the Mamook exit z1fu is reached from its tunnel. ledge-1, 1.2 to 2 yalms high, parts it from the lower hollow to the north: too high to climb, but people drop down it and cannot get back up. (Settled on 2026-12-29 by tries in the game client, at the request of Akaden.) The decorator's red arrow across it points north.",
+   "text": "The clearing at the Mamook exit z1fu is reached from its tunnel. ledge-1, 1.2 to 2 yalms high, parts it from the lower hollow to the north: too high to climb, but people drop down it and cannot get back up. (Settled on 2026-12-29 by tries in the game client, at the request of Akaden.) The decorator's red arrow across it points north. The wood on its west side is closed now. The way from the tunnel runs along the bank, by (640, 1748) and (656, 1738); wall-405 stands on that bank now, up to 8 px further out than before, so that the way stays open.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
-   "id": "tunnel-pocket",
    "applies_to": {
     "box": [
      786,
@@ -120,36 +137,18 @@
      1276
     ]
    },
+   "id": "tunnel-pocket",
    "meant": true,
-   "text": "The hollow at the Aydeewa Subterrane exit z1fg has steep banks all round and is reached only through its tunnel. The game map does not draw it.",
+   "text": "The hollow at the Aydeewa Subterrane exit z1fg is reached only through its tunnel. People leave it over the drop at its north end, (830, 1178) to (840, 1175), into the hollow north of it (hollow-g9), and cannot get back up. The game map does not draw it.",
    "for": [
     "decorator",
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
-   "id": "closed-clearing",
-   "applies_to": {
-    "box": [
-     805,
-     1090,
-     890,
-     1168
-    ]
-   },
-   "text": "Open ground without trees, but behind banks too steep to walk on every side, so it is left as plain land (H-03).",
-   "for": [
-    "reviewer"
-   ],
-   "units": "px",
-   "by": "cartographer",
-   "at": "2026-12-29"
-  },
-  {
-   "id": "islet",
    "applies_to": {
     "box": [
      1115,
@@ -158,6 +157,7 @@
      1865
     ]
    },
+   "id": "islet",
    "meant": true,
    "text": "Hazklah Islet has no way on foot. Only its hollow is floor, as on the game map. The doors _1f1 and _1f2 stand at rocks, so nothing is opened for them.",
    "for": [
@@ -179,7 +179,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "sea-inlet",
    "applies_to": {
     "box": [
      620,
@@ -188,6 +187,7 @@
      850
     ]
    },
+   "id": "sea-inlet",
    "text": "The bay on the northwest shore is real: the data has the sea there, further east than on the game map.",
    "for": [
     "decorator"
@@ -219,7 +219,6 @@
    "at": "2026-12-29"
   },
   {
-   "id": "signal-tower",
    "applies_to": {
     "box": [
      1396,
@@ -228,6 +227,7 @@
      1216
     ]
    },
+   "id": "signal-tower",
    "text": "Judenah Signal Tower stands here, now on plain land outside the ways, as on the game map. It needs its landmark; the tunnel z1f0 runs beside it.",
    "for": [
     "decorator"
@@ -238,23 +238,23 @@
   },
   {
    "id": "ponds",
-   "text": "Four ponds are cut out of the floor and have no edge of their own, at (979, 1392), (880, 1427), (1263, 1011) and (1199, 908). The wall runs round their far side. They need their water and its edge.",
+   "text": "Four ponds are cut out of the floor, at (979, 1392), (880, 1427), (1263, 1011) and (1199, 908), with the same shapes as before (F018). On its far side the wall now runs along the pond's own edge; only the side open to the floor has no line and needs the water's edge. Take the outline from the wall there and from the floor's edge on the open side. Open sides: east for (979, 1392), south and west for (880, 1427), south and east for (1263, 1011), north for (1199, 908).",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
    "id": "land-for-woods",
-   "text": "The plain land between the ways is dense wood in the 3D, and the game map has its hills and trees there. The room that the old ledges took is free now.",
+   "text": "The plain land between the ways is dense wood in the 3D, and the game map has its hills and trees there. More of it is plain now: see wood-edges.",
    "for": [
     "decorator"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
   },
   {
    "id": "arches",
@@ -269,13 +269,44 @@
   },
   {
    "id": "tone",
-   "text": "The heights of the tone are set anew: main floor 22, highest 52 yalms. With the 14 of the last run (F012) the northern ways came out paler than the bare land. The closed high ground F012 compared them with is no floor any more.",
+   "text": "The heights of the tone are unchanged from the last run: main floor 22, highest 52 yalms.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "cartographer",
-   "at": "2026-12-29"
+   "at": "2026-12-31"
+  },
+  {
+   "id": "wood-edges",
+   "text": "At the 13 places of cartographer:wood-edge-walls the wall stands at the edge of the dense wood, and the land behind it is plain. walkable.geojson and the heights still show floor there; that is meant. The ways beside it are narrow, about 7 to 10 px, and must stay clear of stencils and names. Places: (1160, 790), (1165, 1280), (975, 1345), (500, 1530), (830, 1450), (1310, 1655), (1150, 960), (1470, 910), (670, 1185), (645, 1705), (1410, 1155), (915, 1090), (860, 765).",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
+  },
+  {
+   "id": "hollow-g9",
+   "meant": true,
+   "applies_to": {
+    "box": [
+     804,
+     1072,
+     888,
+     1182
+    ]
+   },
+   "text": "New floor for cartographer:hollow-g9, reached by a drop, so at full strength. Two stretches of its edge are drops people take one way only, tried in the game client: from the pocket north into the hollow at about (830, 1177), over the top of wall-418, and from the hollow north-east onto the way at about (878, 1093), over wall-415. Each needs a red arrow in that direction. All the rest of its edge is closed.",
+   "for": [
+    "decorator",
+    "reviewer"
+   ],
+   "units": "px",
+   "by": "cartographer",
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -323,6 +354,22 @@
    },
    "outputs": {
     "drawing.svg": "6b6206d4188d3b842f1e4dcfa2f6637ad02bce33"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "cartographer.feedback.json": "25bf118be45fa986ad9f1b141c21f44fe24fc496",
+    "edges.geojson": "8423726b9b6897ca590209c7e0c227365be8e1ca",
+    "features.geojson": "ca018ae868911af2348b8b848eb9ff8e5f8f7305",
+    "frame.json": "9ce7f259b97c73964f054dd61eddf8190c40359f",
+    "trim.json": "ca633199dfadfe89caf36f4b257a4f50b43d35eb",
+    "walkable.geojson": "547a654ace498426c337c2b72cb3ba6fe3c0c844"
+   },
+   "outputs": {
+    "drawing.svg": "fb87f7761a2e7cacbce8a3a273d1b077894efe50"
    }
   }
  ]

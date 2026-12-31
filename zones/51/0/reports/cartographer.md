@@ -2,41 +2,34 @@
 
 ## Changed
 
-- **cartographer:broad-ways**: the floor and all inner walls are drawn anew. Only the ways, hollows and pockets are floor, with closed walls. All other land is plain and has no ledges. The ways of the game map were the guide.
-- **F014**: fixed. The land south of the Al Zahbi road is plain now, so the rectangle is gone.
-- **Tone**: main floor 22, highest 52 yalms. With the 14 of the last run the northern ways were paler than the bare land.
+- **cartographer:wood-edge-walls**: done at all 13 places, with the points of the remark. Each line joins the old wall at both ends, and the floor behind it is gone.
+  - Place 10 (E-13) has two lines. Ended on the nearest wall each, they would have shut the tunnel z1fu off from its clearing. They meet at the wood's corner instead, (654, 1733) to (644, 1743), and wall-405 opposite moved up to 8 px out, onto the bank the height map shows. The way runs between them.
+  - At D-12 and H-10 the way beside the new line was under 7 px wide. The wall on its other side moved out by 1 to 3 px.
+  - Place 6 (J-13) ends 10 px short of the wall in the remark. The line runs on to it at (1333, 1674).
+- **cartographer:hollow-g9**: the hollow is floor (floor-35), closed by wall-420 in the west and wall-421 in the east. It shares the top of wall-418 with the pocket, and wall-415 with the way north-east of it. That way stays open.
+- **F018**: fixed at all four ponds. On the far side the wall is the pond's edge.
+- **cartographer:broad-ways**: holds as drawn in the last run.
 
-Coast, tunnels, watchtowers and pond outlines are as before.
+Coast, tunnels, watchtowers and tone are as before.
 
-## How the edges were found
+## Left to the other roles
 
-- The ways are sunken: mostly a bank of about 2 yalms runs along them. The walls follow it.
-- In some places the ground beside a way is level. The 3D shows a dense hedge there in the places looked at, and the picture with its trees shows woods beyond it. The line stands at the hedge or, where that is loose, about where the game map has its edge.
-- The split was worked out by a script from the banks, the tree cover, the game map and points set by hand, then checked on the pictures.
-- Check: all 18 harvesting points of the brief lie on the drawn ways, none on the closed land.
-
-## More than the game map shows
-
-- The sunken way from (715, 1455) by (800, 1540) to (710, 1640), and its branch to the pond at (880, 1427). The game map has only two pockets of it.
-- The way from the middle to the eastern watchtower goes through.
-- The pockets at the tunnels z1fg (830, 1230) and z1fu (665, 1700).
+Bushes, the signal tower, map numbers under exit names, entrance signs and the banner are not walls or floors. The names in the preview are the starting ones and still lie over walls. The two drops of the hollow each need a red arrow; the handoff says where.
 
 ## Left out on purpose
 
-- The wooded high ground and the narrow strips beside the ways, though walkable.geojson counts them as floor.
-- The clearing at (845, 1125): open, but steep banks shut it off on every side.
+- The wooded high ground and the land behind the new lines, though walkable.geojson counts them as floor.
 - The tops of the ruin arches.
 - Openings for the doors _1f1 and _1f2, which stand at rocks.
 
 ## Checks
 
-- `svgq.py reach`: 14 of 16 exits are joined. z1fg and z1fu are pockets reached from their tunnels.
+- `svgq.py reach`: 14 of 16 exits are joined. z1fg and z1fu are reached from their tunnels, and people leave their pockets only over a drop. The other islands it names are the hollow, the islet and the insides of two watchtowers, all meant.
 - `svgq.py lint`: 8 loose ends, all on the far shores and meant.
-- `measure.py drops` lists about 1600 drops with no line, as the closed land has none now. They were not gone through one by one.
-- walls.svg was not in the folder this time, so no traced line could be compared.
-- The style of Bhaflau Thickets 52/1 was not looked at: it is not in the folder. Its description in the remark was followed.
+- `svgq.py doors`: no line at any of the three doors, as before.
+- `measure.py drops` lists about 1600 drops with no line, as the closed land has none. They were not gone through one by one.
 
 ## Unsure
 
-- Whether the hedges really stop people. They look closed, but the data has no wall for them and nobody tried it in the game. The least certain edges, on level ground: west of (1150, 960), south of Giwahb Watchtower, west of (530, 1450) and at (1030, 1580).
-- Whether people can drop from the Mamook clearing over ledge-1 into the hollow north of it. A red arrow is left to the decorator and the editors. *Added 2026-12-29: settled by tries in the game client, at the request of Akaden. People drop there and cannot get back up, and the decorator's red arrow shows it.*
+- Place 10: the join of the two lines, and the bank opposite, are read from the heights and a 3D view. Nobody tried that way in the game for this.
+- Other edges on level ground that the remark does not name still rest on the hedges of the 3D: south of Giwahb Watchtower, west of (530, 1450) and at (1030, 1580).
