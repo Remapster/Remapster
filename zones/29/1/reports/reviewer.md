@@ -1,6 +1,6 @@
-# Review r0 of loop 3, Riverne - Site #B01 (29/1)
+# Review r1 of loop 3, Riverne - Site #B01 (29/1)
 
-The four changed remarks are followed, and the seven jump lines and the key are on the map. One new finding for the cartographer (medium): eight more gaps in the coast, of the same kind as those in coast-notches, are still drawn as floor. F003 and F005 stay open for the editors.
+F006 is fixed: the eight gaps in the coast follow the measured rim, and the cartographer drew two more of the same kind. No new finding. F003 and F005 stay open for the editors, both of low severity.
 
 ## Routes
 
@@ -16,13 +16,13 @@ The map has no exits or passages in the data, so the walk starts at the ends of 
 - J-8 to the tip at (1422,977) and the east tip (1554,1040), by K-9, L-9, L-8, K-8: open between wall-7 and wall-8. The rim of the bay and wall-7 read as one line.
 - K-9 to the southeast tip (1583,1200), by K-10, L-10, L-9: open south of wall-8 only.
 - K-10 to the east cave: open mouth, blind end.
-- Coast all round: eight gaps raised (new finding).
+- Coast all round, walked again in r1: the eight gaps of F006 and two more are bends now; the ways beside them, by G-8, G-9, J-8, K-8, L-8, L-9, are still wide open.
 
 Checks: the 15 loose ends are cave mouths and tapered ends in the south; the pieces reach names are meant (islands-in-the-air); the unseen walls all run along drawn edges but one short piece at (1142,1052), beside the cleft, which closes no way.
 
 ## Unsure
 
-- **The eight gaps.** The cartographer asked an editor about them. I read the remark's reason as an answer for all of them; an editor may see it otherwise.
+- **Bends left out.** At (917,1032), (1194,1013) and (1458,1067) the drawn edge is about 3 to 4 px off the rim. I let these stay as too small to read; W-07 strictly lets go only of nooks under 1.5 yalms.
 - **Markers (F005)** and **the four western islands (F003):** nothing in this folder settles them.
 - **Jump lines.** I have no jumps.json here, so I checked that the seven lines and the key are drawn and end on land, not that they are the right seven.
 - **Pit fill round the plateau:** kept as settled before; no picture shows what one sees in it.
