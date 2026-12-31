@@ -1,0 +1,22 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "cave",
+   "why": "the whole cave: both tunnels and the crystal chamber, all on one level",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 2,
+     "why": "the ceiling of the tunnels and the chamber, up to 11 yalm over the floor; 2 keeps the foot of the walls"
+    }
+   ]
+  }
+ ]
+}
