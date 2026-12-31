@@ -1,0 +1,138 @@
+{
+ "format": "remapster-trim/2",
+ "trims": [
+  {
+   "name": "sepulcher",
+   "why": "the only floor: the halls and tunnels, and the arena south of them",
+   "target": [
+    {
+     "source": "main",
+     "level": 0
+    }
+   ],
+   "ops": [
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      0,
+      512,
+      284
+     ],
+     "why": "the cave roof over the halls and tunnels"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      220,
+      284,
+      512,
+      512
+     ],
+     "why": "the roof of the south tunnels, and the trees, platforms and upper rim over the round arena"
+    },
+    {
+     "op": "cut",
+     "above": 3,
+     "box": [
+      0,
+      382,
+      220,
+      512
+     ],
+     "why": "branches south of the west tunnel"
+    },
+    {
+     "op": "cut",
+     "h": -5.3,
+     "box": [
+      176,
+      284,
+      220,
+      293
+     ],
+     "why": "the west tunnel's roof, here with its floor at -8.9 to -8: it climbs over floor nobody reaches, which a cut over the floor does not follow"
+    },
+    {
+     "op": "cut",
+     "h": -3.4,
+     "box": [
+      176,
+      293,
+      220,
+      305
+     ],
+     "why": "the west tunnel's roof, here with its floor at -8 to -6.2: it climbs over floor nobody reaches, which a cut over the floor does not follow"
+    },
+    {
+     "op": "cut",
+     "h": -1,
+     "box": [
+      176,
+      305,
+      220,
+      317
+     ],
+     "why": "the west tunnel's roof, here with its floor at -6.2 to -3.9: it climbs over floor nobody reaches, which a cut over the floor does not follow"
+    },
+    {
+     "op": "cut",
+     "h": 1.2,
+     "box": [
+      176,
+      317,
+      220,
+      328
+     ],
+     "why": "the west tunnel's roof, here with its floor at -3.9 to -1.8: it climbs over floor nobody reaches, which a cut over the floor does not follow"
+    },
+    {
+     "op": "cut",
+     "h": 3.2,
+     "box": [
+      176,
+      328,
+      220,
+      351
+     ],
+     "why": "the west tunnel's roof, here with its floor at -1.8 to 0.4: it climbs over floor nobody reaches, which a cut over the floor does not follow"
+    },
+    {
+     "op": "cut",
+     "h": 1,
+     "box": [
+      176,
+      351,
+      202,
+      361
+     ],
+     "why": "the west tunnel's roof, here with its floor at -3.9 to -1.4: it climbs over floor nobody reaches, which a cut over the floor does not follow"
+    },
+    {
+     "op": "cut",
+     "h": -2.8,
+     "box": [
+      176,
+      361,
+      208,
+      382
+     ],
+     "why": "the west tunnel's roof, here with its floor at -6.8 to -3.7: it climbs over floor nobody reaches, which a cut over the floor does not follow"
+    },
+    {
+     "op": "cut",
+     "h": -4.8,
+     "box": [
+      208,
+      351,
+      220,
+      382
+     ],
+     "why": "the west tunnel's roof, here with its floor at -8.8 to -7: it climbs over floor nobody reaches, which a cut over the floor does not follow"
+    }
+   ]
+  }
+ ]
+}
