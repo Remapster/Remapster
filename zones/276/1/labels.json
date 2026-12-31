@@ -5,28 +5,109 @@
       "type": "exit",
       "anchor": {
         "map": [
-          1106,
+          1165,
           888
         ]
       },
-      "arrow": {
-        "angle": 180,
-        "gap": 4,
-        "length": 90
-      },
       "label": {
-        "text": "Outer\nRa'Kaznar",
+        "text": "Outer Ra'Kaznar",
         "offset": [
-          -146,
-          0
+          -45,
+          117
         ],
-        "align": "right",
+        "align": "center",
         "valign": "middle"
+      },
+      "leader": {
+        "points": [],
+        "shape": "straight",
+        "start": "dot",
+        "attach": "top"
       },
       "link": {
         "zone": 274
       },
-      "note": "brief: exits table, Outer Ra'Kaznar (274) at (1118, 888), set by hand, no zone line (E-04). Left of the thin square, as the name is wider than the square; on two lines, as one line runs into the room at (724, 888)"
+      "note": "brief: exits table, Outer Ra'Kaznar (274) at (1118, 888), set by hand, no zone line (E-04). No arrow, on one line south-east of the shaft with a leader from the corridor, as the remark west-shaft-label asks"
+    },
+    {
+      "id": "teleport-moh",
+      "type": "door",
+      "anchor": {
+        "map": [
+          919,
+          254
+        ]
+      },
+      "label": {
+        "text": "Moh Gates",
+        "offset": [
+          35,
+          -6
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "note": "brief: exits table, Moh Gates at (919,254), set by hand, 'Teleport to', people only leave here. A teleport to another zone has its name beside it, small and pale (N-02)"
+    },
+    {
+      "id": "teleport-woh",
+      "type": "door",
+      "anchor": {
+        "map": [
+          471,
+          960
+        ]
+      },
+      "label": {
+        "text": "Woh Gates",
+        "offset": [
+          -41,
+          -18
+        ],
+        "align": "right",
+        "valign": "middle"
+      },
+      "note": "brief: exits table, Woh Gates at (471,960), set by hand, 'Teleport to', people only leave here. A teleport to another zone has its name beside it, small and pale (N-02)"
+    },
+    {
+      "id": "teleport-sih",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1689,
+          771
+        ]
+      },
+      "label": {
+        "text": "Sih Gates",
+        "offset": [
+          33,
+          -11
+        ],
+        "align": "left",
+        "valign": "middle"
+      },
+      "note": "brief: exits table, Sih Gates at (1689,771), set by hand, 'Teleport to', people only leave here. A teleport to another zone has its name beside it, small and pale (N-02)"
+    },
+    {
+      "id": "teleport-dho",
+      "type": "door",
+      "anchor": {
+        "map": [
+          1108,
+          1535
+        ]
+      },
+      "label": {
+        "text": "Dho Gates",
+        "offset": [
+          -38,
+          -7
+        ],
+        "align": "right",
+        "valign": "middle"
+      },
+      "note": "brief: exits table, Dho Gates at (1108,1535), set by hand, 'Teleport to', people only leave here. A teleport to another zone has its name beside it, small and pale (N-02)"
     }
   ],
   "units": "px"

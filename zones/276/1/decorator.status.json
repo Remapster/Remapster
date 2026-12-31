@@ -51,28 +51,28 @@
    "by": "coordinator",
    "at": "2026-12-30",
    "what": "pending: mapgen run"
+  },
+  {
+   "by": "decorator",
+   "at": "2026-12-31",
+   "what": "sandbox clean; agent-out took decor.svg, labels.json into zones/",
+   "inputs": {
+    "decorator.feedback.json": "117b0e1a07788c90aeca26c4ef121fcc09809f9e",
+    "drawing.svg": "db6defa344cc11eee82184062e93f89b1675667b",
+    "edges.geojson": "85b85306171d77bd487b2811ade44f0e6f9cc0a9",
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+    "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4",
+    "walkable.geojson": "4a5a9ed15e4f90bf98bd389f85af53a0af742b2b"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "pending: mapgen run"
   }
  ],
  "handoff": [
-  {
-   "applies_to": {
-    "box": [
-     968,
-     812,
-     1124,
-     966
-    ]
-   },
-   "id": "west-square",
-   "text": "The thin square of the game map is drawn as a landmark, in the place and size the game map gives it, open where the corridor runs in. It has no fill of its own: the ground in it is plain paper already, and a fill would cover the end of the corridor. In 3D there is an open shaft with the same middle (1046, 888), but its walls stand clearly farther out, roughly 300 px across instead of 144. The size is therefore the game map's, not the data's. The arrow of the exit to Outer Ra'Kaznar runs through the square on purpose; it starts at the end of the corridor and ends inside the square.",
-   "for": [
-    "reviewer",
-    "cartographer"
-   ],
-   "units": "px",
-   "by": "decorator",
-   "at": "2026-12-30"
-  },
   {
    "applies_to": {
     "box": [
@@ -95,37 +95,37 @@
    "id": "exit-label",
    "applies_to": {
     "box": [
-     776,
-     846,
-     1106,
-     938
+     824,
+     816,
+     1280,
+     1032
     ]
    },
-   "text": "Outer Ra'Kaznar is the only label (E-04, asked for by the ticket). The data has no zone line there, so exits.json is empty and the label exit.outer-rakaznar is added by hand from the brief's list of exits. It stands left of the thin square, on two lines: one line would run into the room at (724, 888). The game map prints no name but the title. The platforms with a funnel are listed as teleporters to map 276/2, so they get neither a name nor an Elevator label.",
+   "text": "Drawn as the remark west-shaft-label asks: the outline west-square is gone, so the shaft has the cartographer's line only. The name Outer Ra'Kaznar stands on one line south-east of the shaft, its middle at (1120, 1008), with a straight leader from a dot at (1165, 888) on the corridor's floor. The exit has no arrow on purpose. The place round (1120, 888) is free for the later sign of the lift; the leader is 45 px from it. The name keeps the exit type, as the remark asks for no other. The data has no zone line there, so exits.json is empty and the label is added by hand from the brief's list of exits.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   },
   {
-   "id": "four-gates-unnamed",
+   "id": "four-gates-named",
    "applies_to": {
     "box": [
-     376,
-     220,
-     1712,
-     1556
+     319,
+     236,
+     1818,
+     1544
     ]
    },
-   "text": "To decide: the brief also lists Moh Gates (919, 254), Woh Gates (471, 960), Sih Gates (1689, 771) and Dho Gates (1108, 1535), each marked 'people only leave here; Teleport to', set by hand. They have no label. The ticket names only the way to Outer Ra'Kaznar, and E-04 speaks of a door, gate or boat, not of a teleporter. All four points lie on the floor of an end chamber. If E-04 is meant for teleporters too, these four names are missing.",
+   "text": "To check: Moh Gates (919, 254), Woh Gates (471, 960), Sih Gates (1689, 771) and Dho Gates (1108, 1535) now have their names, small and pale, beside their end chambers. No remark asks for them: N-02 gives a teleport to another zone that zone's name. The brief lists all four as 'Teleport to', 'people only leave here'. Their marker is called zone_from, which could also mean a place of arrival; N-02 gives those no name. If they are places of arrival, take out the labels teleport-moh, teleport-woh, teleport-sih and teleport-dho. The teleporters to map 276/2 have no name, as they stay inside the zone.",
    "for": [
     "reviewer"
    ],
    "units": "px",
    "by": "decorator",
-   "at": "2026-12-30"
+   "at": "2026-12-31"
   }
  ],
  "pending": [
@@ -161,6 +161,24 @@
    "outputs": {
     "decor.svg": "70c50ce5477923597088d2ac7b4abdc3531e251d",
     "labels.json": "066c2c7704b3aded26d280b818000af985c87905"
+   }
+  },
+  {
+   "by": "coordinator",
+   "at": "2026-12-31",
+   "what": "mapgen run",
+   "inputs": {
+    "decorator.feedback.json": "117b0e1a07788c90aeca26c4ef121fcc09809f9e",
+    "drawing.svg": "db6defa344cc11eee82184062e93f89b1675667b",
+    "edges.geojson": "85b85306171d77bd487b2811ade44f0e6f9cc0a9",
+    "features.geojson": "6ac248742788f4ff427910e7d410a2431f8fa777",
+    "frame.json": "c3bfc52d0388b63461386ff2bb7bd288126df78f",
+    "trim.json": "c46e04b35e7973f1f80ee9cb45787ec64a92b7b4",
+    "walkable.geojson": "4a5a9ed15e4f90bf98bd389f85af53a0af742b2b"
+   },
+   "outputs": {
+    "decor.svg": "3646123b91cd513043cc534c31e17f1f7b80686f",
+    "labels.json": "8f3591bb17682f819ab99852a8798ad0e6bf7250"
    }
   }
  ]

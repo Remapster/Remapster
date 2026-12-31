@@ -1,57 +1,58 @@
 {
   "labels": [
     {
-      "id": "exit.rakaznar-turris",
-      "type": "exit",
-      "link": {
-        "zone": 277
-      },
       "anchor": {
         "map": [
-          1124,
+          1205,
           1064
         ]
       },
+      "id": "exit.rakaznar-turris",
       "label": {
-        "text": "Ra'Kaznar Turris",
+        "align": "center",
         "offset": [
-          -16,
+          -97,
           97
         ],
-        "align": "center"
+        "text": "Ra'Kaznar Turris"
       },
-      "arrow": {
-        "angle": 180,
-        "length": 24
+      "link": {
+        "zone": 277
       },
-      "note": "brief: table of exits, Ra'Kaznar Turris (277) at (1140, 1072), no zone line (E-04). Below the square of the shaft, as the name is wider than the square"
+      "note": "brief: table of exits, Ra'Kaznar Turris (277) at (1140, 1072), no zone line (E-04). Below the square of the shaft, with a leader to the corridor's floor and no arrow, by the remark central-shaft-label",
+      "type": "exit",
+      "leader": {
+        "attach": "top",
+        "shape": "straight",
+        "start": "dot"
+      }
     },
     {
-      "id": "exit.cirdas-caverns",
-      "type": "exit",
-      "link": {
-        "zone": 270
-      },
       "anchor": {
         "map": [
           1278,
           1001
         ]
       },
+      "id": "exit.cirdas-caverns",
       "label": {
-        "text": "Cirdas Caverns",
+        "align": "left",
         "offset": [
           22,
           -69
         ],
-        "align": "left"
+        "text": "Cirdas Caverns"
       },
-      "note": "brief: table of exits, Cirdas Caverns (270) at (1278, 1001), a teleport on the floor of the chamber: no way through the wall, so no arrow. Moved east with a leader, so that it does not read as the name of the chamber in J-7 (F003)",
       "leader": {
+        "attach": "left",
         "shape": "straight",
-        "start": "dot",
-        "attach": "left"
-      }
+        "start": "dot"
+      },
+      "link": {
+        "zone": 270
+      },
+      "note": "brief: table of exits, Cirdas Caverns (270) at (1278, 1001), a teleport on the floor of the chamber: small and pale, type door (N-02), no arrow. East of the chamber with a leader, so that it does not read as the name of the chamber in J-7 (F003)",
+      "type": "door"
     }
   ],
   "units": "px"
